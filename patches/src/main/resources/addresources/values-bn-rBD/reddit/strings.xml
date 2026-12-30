@@ -199,7 +199,7 @@ Second \"item\" text"</string>
   <string name="morphe_flair_filters_title">ফ্লেয়ার ফিল্টারস</string>
   <string name="morphe_flair_filters_ai_hint">একটি সাবরেডিটে নির্দিষ্ট টপিক ট্যাগ থাকা পোস্টগুলো ব্লক বা মিউট করুন</string>
   <string name="morphe_flair_filters_summary">একটি কমিউনিটির ফ্লেয়ারযুক্ত ফিড পোস্টগুলো হাইড করুন। ম্যাচিং করার সময় কেস উপেক্ষা করা হবে</string>
-  <string name="morphe_flair_filters_hint">কমিউনিটি::ফ্লেয়ার</string>
+  <string name="morphe_flair_filters_hint">community::flair</string>
   <string name="morphe_flair_filters_empty">কোনো ফ্লেয়ার ফিল্টার নেই</string>
   <string name="morphe_flair_filters_invalid">একটি কমিউনিটি এবং একটি ফ্লেয়ার লিখুন, উদাহরণস্বরূপ gaming::Discussion</string>
   <string name="morphe_flair_filters_remember_seen_title">দেখা ফ্লেয়ারগুলো মনে রাখুন</string>
@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">সংরক্ষণ করুন</string>
   <string name="morphe_quick_button_entry_follow">পোস্টটি অনুসরণ করুন</string>
   <string name="morphe_quick_button_entry_hide">লুকান</string>
-  <string name="morphe_quick_buttons_action_failed">এই অ্যাকশনটি চালানো সম্ভব হয়নি। শেয়ার বোতামটি চেষ্টা করুন।</string>
+  <string name="morphe_quick_buttons_action_failed">এই অ্যাকশনটি চালানো সম্ভব হয়নি। Share বাটনটি চেষ্টা করুন</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">স্ক্রিনশট পপআপ নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_screenshot_popup_summary">স্ক্রিনশট নেওয়ার সময় যে পপআপটি দেখা যায় সেটি নিষ্ক্রিয় করা হয়েছে</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">\'একটি কমিউনিটি শুরু করুন\' শেল্ফ লুকান</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">সম্প্রতি ভিজিট করা কমিউনিটির সীমা</string>
-  <string name="morphe_recently_visited_limit_summary">কয়টি কমিউনিটি রাখতে চান তা বেছে নিন (%1$s–%2$s)। আপনি যদি সীমা কমিয়ে দেন, তবে আপনি যখন পরবর্তীবার কোনো কমিউনিটি ভিজিট করবেন তখন Reddit পুরনো এন্ট্রিগুলো মুছে ফেলবে</string>
+  <string name="morphe_recently_visited_limit_summary">কয়টি কমিউনিটি রাখতে চান তা বেছে নিন (%1$s-%2$s)। আপনি যদি সীমা কমিয়ে দেন, তবে পরবর্তীবার কোনো কমিউনিটি ভিজিট করার সময় Reddit পুরনো এন্ট্রিগুলো মুছে ফেলবে</string>
   <string name="morphe_recently_visited_limit_invalid">%1$s থেকে %2$s এর মধ্যে একটি পূর্ণসংখ্যা লিখুন</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe সেটিংস দেখান</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">সাবরেডিট ভিজিট করার সময় স্বয়ংক্রিয়ভাবে নোটিফিকেশন পরামর্শ ডায়ালগটি খারিজ করে দেয়</string>
   <string name="morphe_permanently_disable_nsfw_title">স্থায়ীভাবে NSFW কন্টেন্ট নিষ্ক্রিয় করুন</string>
   <string name="morphe_permanently_disable_nsfw_summary">সমস্ত অ্যাকাউন্ট এবং বেনামী ব্রাউজিংয়ের জন্য NSFW কন্টেন্ট এবং NSFW সার্চ ফলাফল নিষ্ক্রিয় করে। এটি আর পরিবর্তন করা যাবে না</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"সমস্ত অ্যাকাউন্ট এবং বেনামী ব্রাউজিংয়ের জন্য NSFW কন্টেন্ট এবং NSFW সার্চ ফলাফল নিষ্ক্রিয় করা হবে।
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"সব অ্যাকাউন্ট এবং অ্যানোনিমাস ব্রাউজিংয়ের জন্য NSFW কন্টেন্ট এবং NSFW সার্চ রেজাল্ট নিষ্ক্রিয় করা হবে।
 
-এটি অ্যাপের ভেতর থেকে বন্ধ করা যাবে না। শুধুমাত্র অ্যাপ ডাটা ক্লিয়ার করলে এটি বাতিল হবে।"</string>
+এটি অ্যাপের ভেতর থেকে বন্ধ করা যাবে না। শুধুমাত্র অ্যাপ ডেটা ক্লিয়ার করলে এটি পূর্বাবস্থায় ফিরে আসবে"</string>
   <string name="morphe_nsfw_blocked_title">NSFW কন্টেন্ট স্থায়ীভাবে নিষ্ক্রিয় করা হয়েছে</string>
   <string name="morphe_nsfw_blocked_message">NSFW কন্টেন্ট স্থায়ীভাবে নিষ্ক্রিয় করা থাকায় এই কন্টেন্টটি অনুপলব্ধ</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW সতর্কতা ডায়ালগ সরান</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! টেক্সট পড়া কঠিন হতে পারে (%s:1)। অ্যাপটি সেখানে Reddit-এর রঙ বজায় রাখে</string>
   <string name="morphe_theme_reset_all">সব রঙ রিসেট করুন</string>
   <string name="morphe_theme_reset_all_title">সব রঙ রিসেট করবেন?</string>
-  <string name="morphe_theme_reset_all_message">প্রতিটি থিম রঙ Reddit-এর নিজস্ব রঙে ফিরে যাবে। লোগো এবং ফন্ট সেটিংস অপরিবর্তিত থাকবে।</string>
+  <string name="morphe_theme_reset_all_message">প্রতিটি থিম কালার Reddit-এর নিজস্ব কালারে ফিরে যাবে। লোগো এবং ফন্ট সেটিংস অপরিবর্তিত থাকবে</string>
   <string name="morphe_theme_apply">প্রয়োগ করুন</string>
   <string name="morphe_theme_apply_hint">নতুন রঙগুলো ব্যবহার করতে Reddit রিস্টার্ট করুন</string>
   <string name="morphe_theme_advanced_colors_title">উন্নত রঙ</string>
-  <string name="morphe_theme_advanced_colors_summary">প্রতিটি আলাদা রঙ, Material You-এর তীব্রতা এবং ওয়ালপেপার বোতাম।</string>
+  <string name="morphe_theme_advanced_colors_summary">প্রতিটি রং আলাদাভাবে, Material You এর শক্তি এবং ওয়ালপেপার বাটন</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">ট্রেন্ডিং শেলফগুলো লুকিয়ে রাখুন</string>
   <string name="morphe_hide_trending_shelves_summary">অনুসন্ধান পরামর্শ এবং ফিড থেকে \'ট্রেন্ডিং\' শেলফগুলি লুকায়</string>
@@ -858,7 +858,7 @@ Second \"item\" text"</string>
 &lt;br/&gt;&lt;br/&gt;
 নতুন ভার্সনের অ্যাপ ডেটা পুরনো ভার্সনের সাথে কাজ করে না এবং অ্যাপটি সঠিকভাবে কাজ নাও করতে পারে।
 &lt;br/&gt;&lt;br/&gt;
-পুরনো ভার্সন ব্যবহার করতে, আপনাকে Reddit &lt;b&gt;আনইনস্টল&lt;/b&gt; করতে হবে এবং তারপরে পুরনো ভার্সনটি ইনস্টল করতে হবে।"</string>
+পুরনো ভার্সন ব্যবহার করতে হলে, আপনাকে Reddit &lt;b&gt;আনইনস্টল&lt;/b&gt; করতে হবে এবং তারপর পুরনো ভার্সনটি ইনস্টল করতে হবে"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">অ্যাপ ইনফো খুলুন</string>
   <string name="morphe_app_downgrade_dialog_title">ডাউনগ্রেড সমর্থিত নয়</string>
   <string name="morphe_comments_screen_title">মন্তব্য</string>
@@ -912,7 +912,7 @@ Second \"item\" text"</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">যেমন: বটম বারটি স্বচ্ছ করুন, ভিডিওর অটো-প্লে বন্ধ করুন</string>
   <string name="morphe_settings_assistant_offtopic_note">আমি কেবল %s অ্যাপটি কাস্টমাইজ এবং মোড করার সেটিংস খুঁজে পাই। \"hide promoted posts\" বা \"make the bar see-through\"-এর মতো কিছু চেষ্টা করে দেখুন</string>
-  <string name="morphe_navigation_bar_tabs_ai_hint">একটি এডিটর খোলে: রিনাশ করার জন্য বাটনগুলো ড্র্যাগ করুন, একটি লুকাতে Remove ট্যাপ করুন, Search, Chat, Create অথবা Inbox ফিরিয়ে আনতে Add ব্যবহার করুন, অথবা একটি কমিউনিটি শর্টকাট যোগ করুন। সেভ করার পর Reddit রিস্টার্ট করুন</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">একটি এডিটর খোলে: পুনরায় সাজাতে বাটনগুলো ড্র্যাগ করুন, একটি লুকাতে Remove ট্যাপ করুন, Search, Chat, Create অথবা Inbox ফিরিয়ে আনতে Add ব্যবহার করুন, অথবা একটি কমিউনিটি শর্টকাট যোগ করুন। সেভ করার পর Reddit রিস্টার্ট করুন</string>
   <string name="morphe_finer_text_size_ai_hint">৮৫% থেকে ২০০% পর্যন্ত সূক্ষ্ম ধাপসহ Reddit-এর টেক্সট সাইজ স্লাইডার খোলে</string>
   <string name="morphe_reddit_builtin_dark_mode_title">ডার্ক মোড</string>
   <string name="morphe_reddit_builtin_dark_mode_path">সেটিংস &gt; ডার্ক মোড &gt; ডার্ক মোড</string>

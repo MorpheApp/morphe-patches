@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Salvar</string>
   <string name="morphe_quick_button_entry_follow">Seguir publicação</string>
   <string name="morphe_quick_button_entry_hide">Ocultar</string>
-  <string name="morphe_quick_buttons_action_failed">Não foi possível executar esta ação. Tente o botão Compartilhar.</string>
+  <string name="morphe_quick_buttons_action_failed">Não foi possível executar esta ação. Tente o botão Compartilhar</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Desabilitar popup de captura de tela</string>
   <string name="morphe_disable_screenshot_popup_summary">Desabilita o popup que aparece ao tirar uma captura de tela</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Ocultar prateleira \'Criar uma comunidade\'</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Limite de comunidades visitadas recentemente</string>
-  <string name="morphe_recently_visited_limit_summary">Escolha quantas comunidades manter (%1$s–%2$s). Se você diminuir o limite, o Reddit removerá as entradas mais antigas na próxima vez que você visitar uma comunidade</string>
+  <string name="morphe_recently_visited_limit_summary">Escolha quantas comunidades manter (%1$s-%2$s). Se diminuir o limite, o Reddit remove as entradas mais antigas na próxima vez que você visitar uma comunidade</string>
   <string name="morphe_recently_visited_limit_invalid">Digite um número inteiro de %1$s a %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Mostrar configurações do Morphe</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Fecha automaticamente a caixa de diálogo de sugestão de notificação ao visitar um subreddit</string>
   <string name="morphe_permanently_disable_nsfw_title">Desativar permanentemente conteúdo NSFW</string>
   <string name="morphe_permanently_disable_nsfw_summary">Desativa o conteúdo NSFW e os resultados de pesquisa NSFW para todas as contas e navegação anônima. Isso não pode ser desfeito</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"O conteúdo NSFW e os resultados de pesquisa NSFW serão desativados para todas as contas e navegação anônima.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"O conteúdo NSFW e os resultados de pesquisa NSFW serão desativados para todas as contas e na navegação anônima.
 
-Isso não pode ser desativado no aplicativo. Somente a limpeza dos dados do aplicativo desfaz essa ação."</string>
+Isso não pode ser desativado no app. Somente limpar os dados do app desfaz essa alteração"</string>
   <string name="morphe_nsfw_blocked_title">Conteúdo NSFW desativado permanentemente</string>
   <string name="morphe_nsfw_blocked_message">Este conteúdo está indisponível porque o conteúdo NSFW está permanentemente desativado</string>
   <string name="morphe_remove_nsfw_dialog_title">Remover diálogo de aviso NSFW</string>
@@ -672,11 +672,11 @@ Isso não pode ser desativado no aplicativo. Somente a limpeza dos dados do apli
   <string name="morphe_theme_contrast_bad_boxes">! O texto pode estar difícil de ler (%s:1). O app mantém a cor do Reddit ali</string>
   <string name="morphe_theme_reset_all">Redefinir todas as cores</string>
   <string name="morphe_theme_reset_all_title">Redefinir todas as cores?</string>
-  <string name="morphe_theme_reset_all_message">Cada cor do tema volta para a cor original do Reddit. O logotipo e as configurações de fonte permanecem.</string>
+  <string name="morphe_theme_reset_all_message">Todas as cores do tema voltam às originais do Reddit. As configurações de logotipo e fonte permanecem</string>
   <string name="morphe_theme_apply">Aplicar</string>
   <string name="morphe_theme_apply_hint">Reinicie o Reddit para usar as novas cores</string>
   <string name="morphe_theme_advanced_colors_title">Cores avançadas</string>
-  <string name="morphe_theme_advanced_colors_summary">Cada cor individualmente, a intensidade do Material You e o botão de papel de parede.</string>
+  <string name="morphe_theme_advanced_colors_summary">Cada cor separadamente, intensidade do Material You e o botão de papel de parede</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Ocultar prateleiras em alta</string>
   <string name="morphe_hide_trending_shelves_summary">Oculta as prateleiras de Tendências do feed e das sugestões de pesquisa</string>
@@ -856,9 +856,9 @@ Isso não pode ser desativado no aplicativo. Somente a limpeza dos dados do apli
   <string name="morphe_appearance_theme_screen_summary">Temas, pré-visualização e cores</string>
   <string name="morphe_app_downgrade_dialog_message">"Esta instalação do Reddit foi rebaixada de &lt;b&gt;%1$s&lt;/b&gt; para &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-Os dados do aplicativo de uma versão mais recente não funcionam com versões mais antigas e o aplicativo pode não funcionar corretamente.
+Dados do app de uma versão mais recente não funcionam com uma versão mais antiga e o app pode não funcionar corretamente.
 &lt;br/&gt;&lt;br/&gt;
-Para usar uma versão mais antiga, você deve &lt;b&gt;desinstalar&lt;/b&gt; o Reddit e então instalar a versão mais antiga."</string>
+Para usar uma versão mais antiga, você precisa &lt;b&gt;desinstalar&lt;/b&gt; o Reddit e depois instalar a versão mais antiga"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Abrir informações do app</string>
   <string name="morphe_app_downgrade_dialog_title">Downgrade não suportado</string>
   <string name="morphe_comments_screen_title">Comentários</string>

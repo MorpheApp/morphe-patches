@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Saqlash</string>
   <string name="morphe_quick_button_entry_follow">Postni kuzatish</string>
   <string name="morphe_quick_button_entry_hide">Yashirish</string>
-  <string name="morphe_quick_buttons_action_failed">Ushbu amalni bajarib bo\'lmadi. \"Ulashish\" tugmasini sinab ko\'ring.</string>
+  <string name="morphe_quick_buttons_action_failed">Ushbu amalni bajarib bo\"lib bo\"lmadi. \"Ulashish\" tugmasini sinab ko\"ring</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Skrinshot olinganda paydo bo\'ladigan oynani o\'chirish</string>
   <string name="morphe_disable_screenshot_popup_summary">Skrinshot qilinganda paydo bo\'ladigan oynani o\'chirib qo\'yish</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"Hamjamiyat oching\" javonini yashirish</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Yaqinda tashrif buyurilgan hamjamiyatlar limiti</string>
-  <string name="morphe_recently_visited_limit_summary">Nechta hamjamiyatni saqlashni tanlang (%1$s–%2$s). Agar limitni kamaytirsangiz, keyingi safar hamjamiyatga tashrif buyurganingizda Reddit eski yozuvlarni o\'chirib tashlaydi</string>
+  <string name="morphe_recently_visited_limit_summary">Nechta hamjamiyatni saqlashni tanlang (%1$s-%2$s). Agar limitni kamaytirsangiz, keyingi safar hamjamiyatga kirganingizda Reddit eski yozuvlarni o\"chirib tashlaydi</string>
   <string name="morphe_recently_visited_limit_invalid">%1$s dan %2$s gacha bo\'lgan butun sonni kiriting</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe sozlamalarini ko\'rsatish</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Subredditga tashrif buyurganingizda bildirishnoma taklif dialogini avtomatik ravishda yopib qo\'yadi</string>
   <string name="morphe_permanently_disable_nsfw_title">NSFW kontentni butunlay o\"chirish</string>
   <string name="morphe_permanently_disable_nsfw_summary">Barcha akkauntlar va anonim brauzer uchun NSFW kontent hamda NSFW qidiruv natijalarini o\"chiradi. Buni ortga qaytarib bo\"lmaydi</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Barcha akkauntlar va anonim brauzer uchun NSFW kontent hamda NSFW qidiruv natijalari o\"chiriladi.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Barcha akkauntlar va anonim brauzer uchun NSFW kontenti va NSFW qidiruv natijalari o\"chiriladi.
 
-Buni ilova ichida qayta yoqib bo\"lmaydi. Faqat ilova ma\"lumotlarini tozalash orqali buni bekor qilish mumkin."</string>
+Buni ilovada qayta yoqib bo\"lmaydi. Faqat ilova ma\"lumotlarini tozalash orqali buni bekor qilish mumkin"</string>
   <string name="morphe_nsfw_blocked_title">NSFW kontent butunlay o\"chirildi</string>
   <string name="morphe_nsfw_blocked_message">NSFW kontenti butunlay o\'chirilganligi sababli ushbu kontent mavjud emas</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW ogohlantirish dialogini olib tashlash</string>
@@ -672,11 +672,11 @@ Buni ilova ichida qayta yoqib bo\"lmaydi. Faqat ilova ma\"lumotlarini tozalash o
   <string name="morphe_theme_contrast_bad_boxes">! Matnni o\'qish qiyin bo\'lishi mumkin (%s:1). Ilova u yerda Reddit rangini saqlab qoladi</string>
   <string name="morphe_theme_reset_all">Barcha ranglarni tiklash</string>
   <string name="morphe_theme_reset_all_title">Barcha ranglarni tiklash?</string>
-  <string name="morphe_theme_reset_all_message">Har bir mavzu rangi Reddit\'ning asl rangiga qaytadi. Logotip va shrift sozlamalari saqlanib qoladi.</string>
+  <string name="morphe_theme_reset_all_message">Barcha mavzu ranglari Reddit\'ning asl ranglariga qaytariladi. Logotip va shrift sozlamalari saqlanib qoladi</string>
   <string name="morphe_theme_apply">Qo\'llash</string>
   <string name="morphe_theme_apply_hint">Yangi ranglardan foydalanish uchun Reddit\'ni qayta ishga tushiring</string>
   <string name="morphe_theme_advanced_colors_title">Kengaytirilgan ranglar</string>
-  <string name="morphe_theme_advanced_colors_summary">Har bir rang alohida, Material You kuchi va fon rasmi tugmasi.</string>
+  <string name="morphe_theme_advanced_colors_summary">Har bir rang alohida, Material You kuchi va wallpaper tugmasi</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Trending javonlarni yashirish</string>
   <string name="morphe_hide_trending_shelves_summary">Lenta va qidirish takliflaridan Trending javonlarni yashiradi</string>
@@ -854,11 +854,11 @@ Buni ilova ichida qayta yoqib bo\"lmaydi. Faqat ilova ma\"lumotlarini tozalash o
   <string name="morphe_appearance_post_cards_screen_summary">Karta uslubi, dumaloq kartochkalar, media o’lchami va planshet to’ri</string>
   <string name="morphe_appearance_section_theme_title">Mavzu</string>
   <string name="morphe_appearance_theme_screen_summary">Mavzular, ko’rinish va ranglar</string>
-  <string name="morphe_app_downgrade_dialog_message">"Ushbu Reddit ilovasi &lt;b&gt;%1$s&lt;/b&gt; versiyasidan &lt;b&gt;%2$s&lt;/b&gt; versiyasigacha pasaytirildi
+  <string name="morphe_app_downgrade_dialog_message">"Ushbu Reddit versiyasi &lt;b&gt;%1$s&lt;/b&gt; dan &lt;b&gt;%2$s&lt;/b&gt; ga tushirildi
 &lt;br/&gt;&lt;br/&gt;
-Yangi versiyadagi ilova ma'lumotlari eski versiyalar bilan ishlamaydi va ilova noto'g'ri ishlashi mumkin.
+Yangiroq versiyadagi ilova ma\"lumotlari eski versiyalar bilan ishlamaydi va ilova noto\"g\"ri ishlashi mumkin.
 &lt;br/&gt;&lt;br/&gt;
-Eski versiyadan foydalanish uchun, Reddit ilovasini &lt;b&gt;o'chirishingiz&lt;/b&gt; va so'ngra eski versiyani o'rnatishingiz kerak."</string>
+Eski versiyadan foydalanish uchun Reddit'ni &lt;b&gt;o\"chirishingiz&lt;/b&gt; va so\"ngra eski versiyani o\"rnatishingiz kerak"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Ilova ma\'lumotlarini ochish</string>
   <string name="morphe_app_downgrade_dialog_title">Versiyani pasaytirish qo\'llab-quvvatlanmaydi</string>
   <string name="morphe_comments_screen_title">Izohlar</string>

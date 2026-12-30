@@ -553,6 +553,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">ग्लास मिनीप्लेअरचे आर्टवर्क गोलाकार करते आणि गाणे प्ले होत असताना ते रेकॉर्डप्रमाणे फिरवते</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">प्रोग्रेस बार लपवा</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">ग्लास मिनीप्लेअरच्या तळाशी असलेला प्रोग्रेस बार लपवते</string>
+  <string name="morphe_music_liquid_glass_tint_title">टिंट</string>
+  <string name="morphe_music_liquid_glass_tint_summary">एक सॉफ्ट लेयर जोडते जेणेकरून ब्राइट कंटेंटवर आयकॉन्स आणि मजकूर वाचणे सोपे राहील</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">होम</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">सॅम्पल्स</string>
@@ -702,9 +704,9 @@ Discord खात्याने लॉग इन करणे आवश्य�
   <string name="morphe_music_soundproof_sheet_live_failed">SoundProof शी संपर्क होऊ शकला नाही. मते दैनंदिन डेटाबेसमधून आहेत आणि मतदान उपलब्ध नाही</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof मतदान अयशस्वी झाले</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"कलाकारांची माहिती SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) वरून येते, जी दिवसातून एकदा डाउनलोड केली जाते. Skipping निवडल्यास तुम्ही काय ऐकत आहात याबद्दल कोणतीही माहिती पाठवली जात नाही. SoundProof शीट उघडल्यास, ताजी मते पाहण्यासाठी आणि मत देण्यासाठी सध्याच्या कलाकाराचे नाव SoundProof सर्व्हरला पाठवले जाते. सर्व्हर मतदारांची ओळख IP पत्त्याद्वारे करतो, त्यामुळे तुमचे मत दुसऱ्या नेटवर्कवर वेगळे दिसू शकते.
+  <string name="morphe_music_soundproof_about_summary">"कलाकारांचा डेटा SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) वरून येतो, जो दिवसातून एकदा डाउनलोड केला जातो. स्किपिंग केल्यास तुम्ही काय प्ले करत आहात याबद्दल काहीही पाठवले जात नाही. SoundProof शीट उघडल्यास नवीन व्होट्स पाहण्यासाठी आणि व्होट करण्यासाठी सध्याच्या कलाकाराचे नाव SoundProof सर्व्हरला पाठवले जाते. सर्व्हर व्होटर्सना IP ॲड्रेसद्वारे ओळखतो, त्यामुळे तुमचे व्होट दुसऱ्या नेटवर्कवर वेगळे दिसू शकते.
 
-डेटाबेस ODC Open Database License (ODbL) अंतर्गत लायसन्सप्राप्त आहे. xoundbyte च्या Soul Over AI मधील नोंदी CC BY 4.0 अंतर्गत लायसन्सप्राप्त आहेत. SoundProof किंवा Soul Over AI शी संलग्न किंवा त्यांच्याद्वारे समर्थित नाही."</string>
+डेटाबेस ODC Open Database License (ODbL) अंतर्गत लायसन्स आहे. xoundbyte च्या Soul Over AI मधील नोंदी CC BY 4.0 अंतर्गत लायसन्स आहेत. SoundProof किंवा Soul Over AI शी संलग्न नाही किंवा त्यांच्याद्वारे समर्थित नाही"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">तुम्ही सदस्यता घेतलेल्या कलाकार आणि चॅनेलचे नवीन व्हिडिओ, अल्बम आणि सिंगल्स येथे दिसतात</string>
   <string name="morphe_music_subscriptions_loading">तुमच्या उर्वरित सदस्यता लोड होत आहेत</string>
@@ -730,7 +732,6 @@ Discord खात्याने लॉग इन करणे आवश्य�
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">ग्लास क्रिया बटणे</string>
   <string name="morphe_music_glass_action_buttons_summary">प्लेयरची क्रिया बटणे, जसे की लाइक आणि शेअर, काचेच्या शैलीत दाखवते, जेणेकरून ॲनिमेटेड कलाकृतींवर ती वाचण्यास सोपी राहतील</string>
   <string name="morphe_music_sharp_album_art_corners_title">अल्बम आर्टचे टोकदार कोपरे</string>
   <string name="morphe_music_sharp_album_art_corners_summary">गोल कोपऱ्यांऐवजी प्लेयरचे अल्बम आर्ट चौकोनी कोपऱ्यांसह दर्शवते</string>
@@ -760,14 +761,14 @@ Discord खात्याने लॉग इन करणे आवश्य�
   <string name="morphe_music_lyrics_source_all_disabled">सर्व प्रोव्हायडर्स अक्षम आहेत - बिल्ट-इन लिरिक्स आणि एम्बेडेड लिरिक्स</string>
   <string name="morphe_music_lyrics_source_reset_title">प्रोव्हायडर क्रम रीसेट करायचा आहे का?</string>
   <string name="morphe_music_lyrics_source_reset_message">प्रोव्हायडर्स डीफॉल्ट प्रायोरिटी क्रमात पुनर्संचयित करा</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist ला UniDict देखील आवश्यक आहे: Offline Dictionary provider मध्ये \"Chinese and Cantonese characters (UniDict)\" निवडा आणि आधी डाउनलोड पूर्ण होऊ द्या. त्याशिवाय, जी सूची अक्षरे वाचते ती कोणताही उच्चार देणार नाही.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist ला UniDict ची देखील आवश्यकता आहे: Offline Dictionary provider मध्ये, \"Chinese and Cantonese characters (UniDict)\" वर टिक करा आणि ते प्रथम डाउनलोड होऊ द्या. त्याशिवाय, अक्षरे वाचणारी यादी कोणतेही वाचन देत नाही.
 
-Rime Wordlist ने वाचायच्या सूची निवडा, नंतर त्या डाउनलोड करण्यासाठी Save वर टॅप करा. तुम्ही जोडलेली सूची निवड रद्द केल्यास ती काढली जाते.
+Rime Wordlist ने कोणत्या याद्या वाचाव्यात त्यांना टिक करा, त्यानंतर त्या डाउनलोड करण्यासाठी Save वर टॅप करा. तुम्ही टिक काढल्यानंतर तुम्ही जोडलेली यादी काढून टाकली जाते.
 
-प्रत्येक सूची ही तुमचे स्वतःचे शब्द-ते-उच्चार टेबल असते, म्हणजे .dict.yaml फाइल, ज्यामध्ये अशा ओळी असतात:
+प्रत्येक यादी हे तुमचे स्वतःचे शब्द-ते-वाचन टेबल आहे, एक .dict.yaml ज्यामध्ये अशा ओळी आहेत:
 字 ham
 典 din2
-स्तंभ टॅबने वेगळे केले जातात: शब्द, त्याचा उच्चार, आणि पर्यायाने त्या उच्चाराचे वजन. # ने सुरू होणाऱ्या ओळी दुर्लक्षित केल्या जातात. हेडरमध्ये आयात केलेल्या सूची देखील डाउनलोड केल्या जातात."</string>
+टॅब कॉलम्स वेगळे करतात: शब्द, त्याचे वाचन आणि पर्यायीपणे त्या वाचनाचे वजन. # ने सुरू होणाऱ्या ओळी दुर्लक्षित केल्या जातात. हेडरद्वारे आयात केलेल्या याद्या देखील डाउनलोड केल्या जातात"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">वरील भाषेसाठी कोणतीही Rime शब्दसूची निवडलेली नाही. एक निवडण्यासाठी या नावावर टॅप करा, किंवा सूची असलेली भाषा निवडा</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Rime शब्दसूची जोडा</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">.dict.yaml फाइल, किंवा त्यात एक असलेली zip फाइल, ज्यामध्ये 字 ham आणि 典 din2 सारख्या ओळी असतात. टॅबने शब्द, त्याचा उच्चार आणि पर्यायाने त्या उच्चाराचे वजन वेगळे केले जाते. हेडरमध्ये आयात केलेल्या सूची देखील डाउनलोड केल्या जातात. तुम्ही ती निवडून Save वर टॅप करता तेव्हा सूची आणली जाते, आणि तिच्या परवान्याची तपासणी करण्याची जबाबदारी तुमची आहे</string>
@@ -829,8 +830,8 @@ Rime Wordlist ने वाचायच्या सूची निवडा, �
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">डाउनलोड करताना गाण्यांचे बोल आपोआप मिळवा</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">डाउनलोड केलेल्या गाण्यांसाठी आणि प्लेलिस्टसाठी गीत स्वतंत्रपणे जतन करा, ज्यामध्ये विद्यमान डाउनलोड्सचा समावेश आहे, डाउनलोड हटवल्यावर ते काढून टाका आणि एक्सपोर्ट केलेल्या ऑडिओ फाइल्समध्ये ते जोडा</string>
   <string name="morphe_music_lyrics_download_notif_title">ऑफलाइन लिरिक्स</string>
-  <string name="morphe_music_lyrics_download_notif_finding">ऑफलाइन लिरिक्ससाठी गाणी शोधत आहे...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">ऑफलाइन लिरिक्स सेव्ह होत आहेत (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">ऑफलाइन लिरिक्ससाठी गाणी शोधत आहे…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">ऑफलाइन लिरिक्स सेव्ह करत आहे (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">ऑफलाइन लिरिक्स सेव्ह झाले (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">टोकन मिळवा</string>
   <string name="morphe_music_token_dialog_log_in">लॉग इन करा</string>
@@ -854,11 +855,11 @@ Rime Wordlist ने वाचायच्या सूची निवडा, �
 २. DevTools → Application → Cookies → open.spotify.com उघडा
 ३. \"sp_dc\" ची व्हॅल्यू कॉपी करा"</string>
   <string name="morphe_music_spotify_login_title">Spotify मध्ये लॉग इन करा</string>
-  <string name="morphe_music_spotify_login_confirm">"Spotify लॉग इन पेज या ॲपमध्ये उघडते आणि तुम्ही लॉग इन केल्यावर sp_dc कुकी सेव्ह केली जाते.
+  <string name="morphe_music_spotify_login_confirm">"Spotify लॉगिन पेज या ॲपमध्ये उघडते आणि तुम्ही लॉगिन केल्यावर sp_dc कुकी सेव्ह केली जाते.
 
-Spotify खाते या पद्धतीने वापरणे Spotify च्या वापराच्या अटींद्वारे समर्थित नाही आणि Spotify खाते ब्लॉक किंवा अक्षम करू शकते.
+Spotify खाते अशा प्रकारे वापरणे Spotify च्या वापराच्या अटींद्वारे समर्थित नाही आणि Spotify खाते ब्लॉक किंवा अक्षम करू शकते.
 
-ईमेल आणि पासवर्ड किंवा लॉग इन कोड वापरून लॉग इन करा. Google, Facebook किंवा Apple वापरून लॉग इन करणे येथे कदाचित काम करणार नाही."</string>
+ईमेल आणि पासवर्ड किंवा लॉगिन कोड वापरून लॉगिन करा. Google, Facebook किंवा Apple वापरून लॉगिन करणे येथे कदाचित काम करणार नाही"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc सेव्ह झाले</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc हटवले</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc आता काम करत नाही. सेटिंग्जमध्ये नवीन टोकन पेस्ट करा</string>
@@ -867,7 +868,7 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics क्लायंट की</string>
   <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics ॲप कॅटलॉगमधून Morphe जोडा, त्यानंतर तुम्हाला मिळालेली क्लायंट की पेस्ट करा.
 
-पब्लिशेबल की (sl_pk_...) वापरा. सीक्रेट की (sl_sk_...) कधीही प्रविष्ट करू नका - सीक्रेट की सर्व्हरवरच राहिल्या पाहिजेत."</string>
+पब्लिशेबल की (sl_pk_...) वापरा. सिक्रेट की (sl_sk_...) कधीही प्रविष्ट करू नका - सिक्रेट की सर्व्हरवरच राहिल्या पाहिजेत"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: क्लायंट की जतन केली</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: क्लायंट की हटवली</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: अवैध क्लायंट की - sl_pk_ ने सुरू होणारी पब्लिशेबल की वापरा</string>
@@ -1020,8 +1021,8 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_lyrics_share_photo_failed">निवडलेली प्रतिमा लोड होऊ शकली नाही</string>
   <string name="morphe_music_lyrics_share_card_cta">शेअर कार्ड</string>
   <string name="morphe_music_lyrics_copy_text_cta">मजकूर कॉपी करा</string>
-  <string name="morphe_music_lyrics_share_loading_photo">फोटो लोड होत आहे...</string>
-  <string name="morphe_music_lyrics_share_preparing">कार्ड तयार होत आहे...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">फोटो लोड होत आहे…</string>
+  <string name="morphe_music_lyrics_share_preparing">कार्ड तयार होत आहे…</string>
   <string name="morphe_music_lyrics_share_color_swatch">कलर स्वॅच %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">अज्ञात ट्रॅक</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">चिनी आणि कॅन्टोनीज अक्षरे (UniDict, ~८ MB)</string>
@@ -1169,12 +1170,12 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">किमान 0 किंवा त्यापेक्षा जास्त असावे. कमाल 0 पेक्षा जास्त आणि किमान मूल्याइतके किंवा त्यापेक्षा जास्त असावे</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">ओळीच्या लांबीची मर्यादा</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">मिनीप्लेयर आणि MediaSession साठी लिरिक्स आणि कलाकार ओळींची मर्यादा, आणि पूर्ण-रुंदीच्या अक्षरांचे वजन</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"गीतांच्या ओळींची मर्यादा
-लांब गीतांना संतुलित अर्ध्या भागात विभाजित करा. 0 विभाजन बंद करते."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_artist">"कलाकार ओळ मर्यादा
-भरलेल्या ट्रॅक फॉरमॅटला सायकलिंग फ्रेम्समध्ये विभाजित करा. 0 विभाजन बंद करते."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_weight">"पूर्ण-रुंदीच्या अक्षरांचे वजन
-दोन्ही मर्यादांना लागू होते. १.७५ वर, चार पूर्ण-रुंदीची अक्षरे ७ म्हणून मोजली जातात."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"लिरिक्स लाईन मर्यादा
+दीर्घ लिरिक्सना संतुलित अर्ध्या भागात विभाजित करा. 0 विभाजन बंद करते"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_artist">"कलाकार लाईन मर्यादा
+भरलेल्या ट्रॅक फॉरमॅटला सायकलिंग फ्रेम्समध्ये विभाजित करा. 0 विभाजन बंद करते"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_weight">"पूर्ण-रुंदीच्या कॅरेक्टरचे वजन
+दोन्ही मर्यादांना लागू होते. 1.75 वर, चार पूर्ण-रुंदीची कॅरेक्टर्स 7 म्हणून मोजली जातात"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">० ते १०००० पर्यंतच्या पूर्ण-संख्या मर्यादा आणि ० पेक्षा जास्त अक्षरांचे वजन प्रविष्ट करा</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">इन्स्ट्रुमेंटल ब्रेक</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">इन्स्ट्रुमेंटल ब्रेक दरम्यान मिनीप्लेयर आणि MediaSession मध्ये दाखवले जाते. प्रत्येक ओळ एक ॲनिमेशन फ्रेम आहे. {t} हे शीर्षक आहे, {a} हा कलाकार आहे आणि {lrc} ही शेवटची लिरिक्स ओळ आहे</string>
@@ -1269,9 +1270,9 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_lyrics_transcribe_no_text">अलाइन करण्यासाठी लिरिक्स उपलब्ध नाहीत - त्याऐवजी ट्रान्सक्रिप्शन केले जात आहे</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC या ट्रॅकवर प्रक्रिया करू शकले नाही</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">या ट्रॅकसाठी QuickLRC क्रेडिट्स संपले आहेत</string>
-  <string name="morphe_music_lyrics_about_summary">"गीते शीर्षक आणि कलाकाराद्वारे जुळवली जातात, असामान्य मेटाडेटा मुळे काहीही न मिळण्याची किंवा चुकीची आवृत्ती मिळण्याची शक्यता असते. आवृत्त्या बदलण्यासाठी refresh वापरा. * चिन्हांकित प्रदात्यांसाठी टोकन आवश्यक आहे. सर्व सक्षम केलेले प्रदाते नेहमी तुमच्या क्रमाने विनंती केलेले नसतात, तर ते त्यांच्या वेगावर आधारित प्रतिसाद देतात.
+  <string name="morphe_music_lyrics_about_summary">"गीते शीर्षक आणि कलाकाराद्वारे मॅच केली जातात, असामान्य मेटाडेटा मुळे काहीही न मिळण्याची किंवा चुकीची आवृत्ती मिळण्याची शक्यता असते. आवृत्ती बदलण्यासाठी रिफ्रेश वापरा. * चिन्हांकित प्रदात्यांसाठी टोकन आवश्यक आहे. सर्व सक्षम प्रदात्यांना नेहमी तुमच्या क्रमाने विनंती केली जात नाही, तर ते त्यांच्या वेगावर आधारित प्रतिसाद देतात.
 
-गीते तृतीय-पक्ष सेवांकडून येतात ज्या Morphe शी संलग्न, प्रायोजित किंवा समर्थित नाहीत. प्रत्येकाचा वापर तो जसा आहे तसा केला जातो: गीते, त्यांची उपलब्धता आणि त्यांचे परवाने त्या सेवांकडे आणि त्यांच्या परवानाधारकांकडे राहतात आणि त्यांचा वापर त्यांच्या सेवाशर्तींच्या अधीन असू शकतो. सक्षम सेवेपर्यंत केवळ तुम्ही शोधलेली माहिती पोहोचते - शीर्षक, कलाकार आणि ज्या सेवेला गरज आहे तिथे व्हिडिओ ID. पर्यायी AI एंडपॉइंट आणि QuickLRC ट्रान्सक्रिप्शन केवळ तुम्ही ते कॉन्फिगर केल्यानंतरच चालतात आणि त्यांना गीतांचा मजकूर किंवा ट्रॅकचा व्हिडिओ URL प्राप्त होतो."</string>
+गीते तृतीय-पक्ष सेवांकडून येतात ज्यांचा Morphe शी संबंध नाही, त्या प्रायोजित नाहीत किंवा Morphe द्वारे समर्थित नाहीत. प्रत्येक सेवा आहे तशीच वापरली जाते: गीते, त्यांची उपलब्धता आणि त्यांचे लायसन्स त्या सेवांकडे आणि त्यांच्या लायसन्स देणाऱ्यांकडे असते आणि त्यांचा वापर त्यांच्या सेवाशर्तींच्या अधीन असू शकतो. सक्षम सेवेपर्यंत केवळ तुम्ही शोधलेले तपशील पोहोचतात - शीर्षक, कलाकार आणि, जिथे त्या सेवेला गरज असते, तिथे व्हिडिओ आयडी. पर्यायी AI एंडपॉइंट आणि QuickLRC ट्रान्सक्रिप्शन तुम्ही ते कॉन्फिगर केल्यानंतरच चालतात आणि त्यांना गीतांचा मजकूर किंवा ट्रॅकचा व्हिडिओ URL मिळतो."</string>
   <string name="morphe_music_lyrics_source_advice_summary">तुम्ही वापरत असलेल्या प्रोव्हायडर्सनाच सक्षम करा, किंवा डीफॉल्ट ठेवा - सततच्या विनंत्यांमुळे लहान कम्युनिटी लिरिक्स साइट्सवर ताण येऊ शकतो</string>
   <string name="morphe_music_lyrics_hide_info_title">क्रेडिट लाईन लपवा</string>
   <string name="morphe_music_lyrics_hide_info_summary">गीतांच्या खाली दिसणारी क्रेडिट लाईन लपवा</string>
@@ -1386,9 +1387,9 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">या गाण्यासाठी कोणतीही %s लिंक आढळली नाही</string>
   <string name="morphe_music_background_audio_video_search_title">बॅकग्राउंडमध्ये शोधा</string>
-  <string name="morphe_music_background_audio_video_search_summary">ट्रॅक प्ले होत असताना तो दुसऱ्या आवृत्तीसाठी शोधतो, जेणेकरून स्विच करणे जलद होते आणि स्विचवरील ठिपका संगीत व्हिडिओ सापडला असल्याचे दर्शवतो. यासाठी अधिक डेटा आणि बॅटरी वापरली जाते</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">केवळ वाय-फायवर शोधा</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">मोबाईल डेटावर बॅकग्राउंडमध्ये शोधणे थांबवले आहे. स्विचवर टॅप केल्यावर तरीही शोधले जाईल</string>
+  <string name="morphe_music_audio_video_search_summary">ट्रॅक प्ले होत असताना त्याच्या दुसऱ्या आवृत्तीसाठी शोध घेते, जेणेकरून स्विचिंग जलद होते आणि स्विचवरील एक डॉट संगीत व्हिडिओ सापडला असल्याचे दर्शवतो. यासाठी जास्त डेटा आणि बॅटरी वापरली जाते</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">फक्त वाय-फाय वर</string>
+  <string name="morphe_music_audio_video_search_entry_always">नेहमी</string>
   <string name="morphe_music_audio_video_switch_versions">आवृत्ती निवडा</string>
   <string name="morphe_music_audio_video_switch_search_again">पुन्हा शोधा</string>
   <string name="morphe_music_audio_video_switch_current_picture">सध्याचा व्हिडिओ दाखवा</string>
@@ -1673,9 +1674,19 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_smart_downloads_sync_other_account_message">"या खात्यात या डिव्हाइसची बॅकअप प्लेलिस्ट आढळली नाही. ती बदलली किंवा हटवली गेली आहे, किंवा दुसरे खाते साइन इन केलेले आहे.
 
 आतापासून बॅकअपसाठी हे खाते वापरायचे का?"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">अरे, तुमची आवडती गाणी घेऊन मी परत आलो आहे! %1$s गाणी पुनर्संचयित केली (%2$s डाउनलोडसाठी रांगेत).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">हे, मी तुमच्या आवडत्या गाण्यांसह परत आलो आहे! %1$s गाणी रिस्टोअर केली (%2$s डाउनलोड करण्यासाठी रांगेत आहेत)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">अरे, तुमची आवडती गाणी घेऊन मी परत आलो आहे!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">तुमची आठवण आली! तुमची आवडती स्मार्ट डाउनलोड्स इथेच परत आली आहेत.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">मलाही तुमची आठवण आली! तुमचे आवडते स्मार्ट डाउनलोड्स पुन्हा इथेच आहेत</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">कमेंट्स अनुवादित करण्यासाठी वापरली जाणारी भाषा आणि सेवा</string>
+  <string name="morphe_live_chat_translate_exclude_title">वगळलेल्या भाषा</string>
+  <string name="morphe_live_chat_translate_exclude_summary">या भाषांमधील कमेंट्स अनुवादित केल्या जात नाहीत</string>
+  <string name="morphe_caption_language_search">भाषा शोधा</string>
+  <string name="morphe_caption_language_no_matches">जुळणाऱ्या भाषा नाहीत</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">अनुवाद प्रदाता</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API की</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">तुमची DeepL API की. जर DeepL अयशस्वी झाले, जसे की की ची मासिक मर्यादा संपली असेल, तर Google Translate वापरले जाते</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">उदा. अपग्रेड बटण लपवा, लिरिक्स दाखवा, प्रायोजित विभाग वगळा</string>
   <string name="morphe_settings_assistant_offtopic_note">मला फक्त YouTube Music ॲप कस्टमाइझ आणि मॉड करण्यासाठी सेटिंग्ज आढळतात. \"अपग्रेड बटण लपवा\" किंवा \"गीत दाखवा\" यांसारखे काहीतरी वापरून पहा</string>
@@ -1844,9 +1855,9 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_ask_music_replace_message">%s च्या जागी दुसरे गाणे ठेवा</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">स्पेक्ट्रोग्राम</string>
-  <string name="morphe_music_spectrogram_summary">प्लेयर मेनूमध्ये स्पेक्ट्रोग्राम जोडते, जे गाण्याचा थेट स्पेक्ट्रोग्राम दाखवते</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">वरच्या पट्टीमधील स्पेक्ट्रोग्राम बटण</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">स्पेक्ट्रोग्राम प्लेयर मेनूमधून प्लेयरच्या वरच्या पट्टीमध्ये हलवते</string>
+  <string name="morphe_music_spectrogram_button_summary">गाण्याचे लाइव्ह स्पेक्ट्रोग्राम दाखवते</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">प्लेअर मेनूमध्ये</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">प्लेअरच्या टॉप बारमध्ये</string>
   <string name="morphe_music_spectrogram_settings">सेटिंग्ज</string>
   <string name="morphe_music_spectrogram_now">आता</string>
   <string name="morphe_music_spectrogram_waiting">येथे पाहण्यासाठी गाणे प्ले करा</string>

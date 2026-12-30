@@ -139,14 +139,14 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView გამორთულია ან არ არის დაინსტალირებული.
 
-ვიდეოს მოსათამაშებლად საჭიროა Android System WebView. ჩართეთ იგი და განაახლეთ ბოლო ვერსიამდე.
+ვიდეოს უკეთ करण्यासाठी საჭიროა Android System WebView. ჩართეთ იგი და განაახლეთ ბოლო ვერსიამდე.
 
-დააჭირეთ OK-ს Android System WebView-ის გახსნელად."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView მოძველებულია (ვერსია %s).
+დააჭირეთ OK-ს Android System WebView-ის გასახსნელად"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView-ის ვერსია მოძველებულია (%s).
 
-ვიდეოს გაშვება შესაძლოა ვერ მოხერხდეს, სანამ Android System WebView არ განახლდება ბოლო ვერსიამდე.
+ვიდეოს უკეთება შესაძლოა ვერ მოხერხდეს, სანამ Android System WebView არ განახლდება ბოლო ვერსიამდე.
 
-დააჭირეთ OK-ს Android System WebView-ის გახსნელად."</string>
+დააჭირეთ OK-ს Android System WebView-ის გასახსნელად"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView არ არის დაინსტალირებული. დააინსტალირეთ ვიდეოს დაკვრის პრობლემის გამოსასწორებლად</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">აუდიოს ორიგინალი ვერსია ნაცვლად შეკუმშული დინამიკური დიაპაზონის ვერსიისა</string>
   <string name="morphe_disable_loudness_normalization_title">გამორთეთ ხმის სიმძლავრის ნორმალიზაცია</string>
   <string name="morphe_disable_loudness_normalization_summary">აუდიოს დაკვრა ორიგინალი ხმით, ნაცვლად მისი სტანდარტულ დონემდე დაწევისა</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">აუდიო ფოკუსის იგნორირება</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">აურიეთ ბგერა მუსიკასთან, თამაშებთან, პოდკასტებთან ან სხვა აპლიკაციიდან სტრიმთან ისე, რომ არცერთი მათგანი არ შეDataSource შეაჩეროს მეორეს</string>
+  <string name="morphe_ignore_audio_focus_summary">უკრავს იმავე დროს, როგორც სხვა აპლიკაციები, რომლებიც უკრავენ ან записывают ბგერას. დაკვრა ასევე არ შეჩერდება ტელეფონის ზარების ან განቂያრების დროს</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">აუდიოს ორიგინალი ენის იძულებითი გამოყენება</string>
   <string name="morphe_force_original_audio_summary">ყოველთვის უკრავს ვიდეოს ორიგინალ აუდიოთრეკს დუბლირებული ვერსიის ნაცვლად</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"ვიდეოები გამოჩნდება ეფექტის გარეშე, სანამ კოდი არ გამოსწორდება. მიაწოდეთ ეს შეცდომა AI-ს, რომელმაც დაწერა კოდი:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"კოდი სრულდება ფუნქციაში ან კომენტარში, ამიტომ ის სავარაუდოდ გაწყდა კოპირების ან ჩასმის დროს. ჩასმული ტექსტი შეიძლება გაწყდეს %s სიმბოლოს შემდეგ.
+  <string name="morphe_video_effects_custom_cut_off_message">"კოდი სრულდება ფუნქციის ან კომენტარის შიგნით, ამიტომ ის სავარაუდოდ შეწყდა კოპირების ან ჩასმის დროს. ჩასმული ტექსტი შეიძლება შეწყდეს %s სიმბოლოს შემდეგ.
 
-სთხოვეთ AI-ს უფრო მოკლე კოდი, ან ჩასვით კოდი ნაწილებად."</string>
+სთხოვეთ AI-ს უფრო მოკლე კოდი, ან ჩასვით კოდი ნაწილ-ნაწილ"</string>
   <string name="morphe_video_effects_custom_copy_error">შეცდომის კოპირება</string>
   <string name="morphe_video_effects_custom_save_anyway">მიუხედავად ამისა, შეინახეთ</string>
   <string name="morphe_video_effects_custom_delete_title">წაიშალოს ეფექტი?</string>
@@ -414,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">აირჩიეთ TTF ან OTF ფონტის ფაილი</string>
   <string name="morphe_custom_font_file_invalid">შერჩეული ფაილი არ არის TTF ან OTF ფონტი</string>
   <string name="morphe_custom_font_failed_to_load">მორგებული ფონტის ჩატვირთვა ვერ მოხერხდა და ის გამორთულია</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">შუშის სტილი</string>
+  <string name="morphe_glass_style_summary">„დაღაბული შუშა“ აბუნტებს მის უკან არსებულს, „სითხისებრი შუშა“ კი მას ამრუებსაც. „გამორთვა“ თიშავს შუშის ეფექტს ყველგან, მიუხედავად იმისა, თუ რა არის არჩეული ქვემოთ</string>
+  <string name="morphe_glass_style_entry_frosted">დაღაბული</string>
+  <string name="morphe_glass_style_entry_liquid">სითხისებრი</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">შუშის მენიები</string>
-  <string name="morphe_glass_menus_screen_summary">მენიები, როგორც მქრქალი მინა ფონი მათ უკან არსებულ გაბუნდულ კონტენტზე</string>
+  <string name="morphe_glass_menus_screen_title">მენიები一项</string>
   <string name="morphe_glass_menus_title">გლას-მენიუების ჩართვა</string>
-  <string name="morphe_glass_menus_summary">აჩვენებს მენიუებსა და ქვედა პანელებს როგორც რბილ შუშას, ხოლო მათ უკან არსებული კონტენტი გაბუნდოვნებულია</string>
+  <string name="morphe_glass_menus_summary">აჩვენებს მენიებსა და ქვედა პანელებს შუშის ეფექტით, რის შედეგადაც მათ უკან არსებული კონტენტი ბუნდოვანი ხდება</string>
   <string name="morphe_glass_menus_opacity_summary">რამდენად ფარავს მენიუ გაბუნდოვნებულ კონტენტს (0 არის გამჭვირვალე, 100 არის andგამჭვირვალე)</string>
   <string name="morphe_glass_menus_blur_title">ბუნდოვანება</string>
   <string name="morphe_glass_menus_blur_summary">რამდენად არის გაბუნდოვნებული მენიუს უკან არსებული კონტენტი</string>
@@ -505,6 +513,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_appearance_title">გარეგნობა</string>
   <string name="morphe_buttons_category_title">ღილაკები</string>
   <string name="morphe_glass_category_title">შუშა</string>
+  <string name="morphe_glass_places_category_title">სად გამოვიყენოთ</string>
+  <string name="morphe_glass_screen_summary">ნავიგაციის პანელის, მინი-პლეერის, მენიებისა და აპლიკაციის სხვა ნაწილების შუშის ეფექტი</string>
   <string name="morphe_cancel">გაუქმება</string>
   <string name="morphe_comments_screen_summary">აირჩიეთ, რომელი კომპონენტები გამოჩნდეს კომენტარების სექციაში</string>
   <string name="morphe_comment_translate_title">კომენტარების თარგმნა</string>

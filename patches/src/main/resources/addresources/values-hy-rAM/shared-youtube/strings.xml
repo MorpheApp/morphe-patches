@@ -139,14 +139,14 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView-ն անջատված է կամ տեղադրված չէ:
 
-Տեսանյութի հետևման համար անհրաժեշտ է Android System WebView-ն: Միացրեք այն և թարմացրեք մինչև վերջին տարբերակը:
+Տեսանյութի andարձակման համար անհրաժեշտ է Android System WebView-ն: Միացրեք այն և թարմացրեք մինչև վերջին տարբերակը:
 
-Սեղմեք OK՝ Android System WebView-ը բացելու համար:"</string>
+Սեղմեք OK՝ Android System WebView-ն բացելու համար"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView-ն հնացած է (%s տարբերակ):
 
-Տեսանյութի հետևումը կարող է ձախողվել, մինչև Android System WebView-ը թարմացվի մինչև վերջին տարբերակը:
+Տեսանյութի արձակումը կարող է ձախողվել, մինչև Android System WebView-ն թարմացվի մինչև վերջին տարբերակը:
 
-Սեղմեք OK՝ Android System WebView-ը բացելու համար:"</string>
+Սեղմեք OK՝ Android System WebView-ն բացելու համար"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView-ը տեղադրված չէ: Տեղադրեք այն՝ տեսանյութի հետևումը շտկելու համար</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">Հնչեցնում է բնօրինակ աուդիոն՝ սեղմված դինամիկ տիրույքով տարբերակի փոխարեն</string>
   <string name="morphe_disable_loudness_normalization_title">Անջատել բարձրության նորմալացումը</string>
   <string name="morphe_disable_loudness_normalization_summary">Հնչեցնում է բարձր աուդիոն իր բնօրինակ ծավալով՝ այն ստանդարտ մակարդակիまで իջեցնելու փոխարեն</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Անտեսել աուդիո ֆոկուսը</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Խառնեք ձայնը երաժշտության, խաղերի, փոդքասթների կամ մեկ այլ հավելվածի հոսքի հետ, առանց որ-មួយի կանգարեցնելու մյուսին</string>
+  <string name="morphe_ignore_audio_focus_summary">Հնչում է միաժամանակ այլ հավելվածների հետ, որոնք միացնում կամ ձայնագրում են ձայնը: Վերարտադրումը նաև չի կանգարեցվում հեռախոսազանգերի կամ զարթուցիչների ժամանակ</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Հարկադիր բնօրինակ աուդիո լեզու</string>
   <string name="morphe_force_original_audio_summary">Միշտ միացնում է տեսանյութի բնօրինակ ձայնային գիծը՝ դուբլյաժված տարբերակի փոխարեն</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Տեսանյութերը ցուցադրվում են առանց էֆեկտի, մինչև կոդը ուղղվի: Տրամադրեք այս սխալը AI-ին, որը գրել է կոդը.
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Կոդն ավարտվում է ֆունկցիայի կամ մեկնաբանության ներսում, ուստի այն հավանաբար կտրվել է պատճենելու կամ տեղադրելու ժամանակ: Տեղադրված տեքստը կարող է կտրվել %s նիշերից հետո:
+  <string name="morphe_video_effects_custom_cut_off_message">"Կոդն ավարտվում է ֆունկցիայի կամ մեկնաբանության ներսում, ուստի այն հավանաբար կտրվել է պատճենելիս կամ տեղադրելիս: Տեղադրված տեքստը կարող է կտրվել %s նիշի դեպքում:
 
-Խնդրեք AI-ին տրամադրել ավելի կարճ կոդ, կամ տեղադրեք կոդը մասៗով:"</string>
+Խնդրեք AI-ին ավելի կարճ կոդ, կամ տեղադրեք կոդը մասերով"</string>
   <string name="morphe_video_effects_custom_copy_error">Պատճենման սխալ</string>
   <string name="morphe_video_effects_custom_save_anyway">Այնուամենայնիվ, պահպանել</string>
   <string name="morphe_video_effects_custom_delete_title">Ջնջե՞լ էֆեկտը։</string>
@@ -414,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">Ընտրեք TTF կամ OTF տառատեսակի ֆայլ</string>
   <string name="morphe_custom_font_file_invalid">Ընտրված ֆայլը TTF կամ OTF տառատեսակ չէ</string>
   <string name="morphe_custom_font_failed_to_load">Անհատական տառատեսակը չհաջողվեց բեռնել և այն անջատվել է</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Ապակու ոճը</string>
+  <string name="morphe_glass_style_summary">Մգնամուտ ապակին ঘোմնում է իր հետևում գտնվողը, լիքվիդ ապակին նաև ծռുകեցնում է այն: «Անջատված» տարբերակն անջատում է ապակին ամենուր, անկախ նրանից, թե ինչ է ընտրված ստորև</string>
+  <string name="morphe_glass_style_entry_frosted">Մգնամուտ</string>
+  <string name="morphe_glass_style_entry_liquid">Լիքվիդ</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Ապակյա մենյուներ</string>
-  <string name="morphe_glass_menus_screen_summary">Մենյուներ՝ որպես մատային ապակի՝ իրենց հետևում գտնվող լղոզված բովանդակության վրա</string>
+  <string name="morphe_glass_menus_screen_title">Մենյուներ</string>
   <string name="morphe_glass_menus_title">Միացնել ապակյա մենյուները</string>
-  <string name="morphe_glass_menus_summary">Ցուցադրում է մենյուները և ներքևի թերթերը որպես մատտset ապակի, որոնց հետևի բովանդակությունը լղոզված է</string>
+  <string name="morphe_glass_menus_summary">Ցուցադրում է մենյուները և ներքևի վահանակները ապակե էֆեկտով, ընդ որում դրանց հետևի բովանդակությունը լինում է 흐ողված</string>
   <string name="morphe_glass_menus_opacity_summary">Որքանով է մենյուն ծածկում լղոզված բովանդակությունը (0-ն թափանցիկ է, 100-ը՝ անթափանց)</string>
   <string name="morphe_glass_menus_blur_title">Մշուշում</string>
   <string name="morphe_glass_menus_blur_summary">Որքանով է լղոզված մենյուի հետևի բովանդակությունը</string>
@@ -505,6 +513,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_appearance_title">Արտաքին տեսք</string>
   <string name="morphe_buttons_category_title">Կոճակներ</string>
   <string name="morphe_glass_category_title">Ապակի</string>
+  <string name="morphe_glass_places_category_title">Որտե՞ղ օգտագործել</string>
+  <string name="morphe_glass_screen_summary">Նավիգացիոն վահանակի, մինի-նվագարկիչի, մենյուների և հավելվածի այլ մասերի ապակե էֆեկտ</string>
   <string name="morphe_cancel">Չեղարկել</string>
   <string name="morphe_comments_screen_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն մեկնաբանությունների բաժնում</string>
   <string name="morphe_comment_translate_title">Թարգմանել մեկնաբանությունները</string>

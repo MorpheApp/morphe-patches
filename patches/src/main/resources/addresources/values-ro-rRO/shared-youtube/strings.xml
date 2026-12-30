@@ -141,12 +141,12 @@ Faci din %2$s clientul implicit?"</string>
 
 Redarea video necesită Android System WebView. Activați-l și actualizați-l la cea mai recentă versiune.
 
-Atingeți OK pentru a deschide Android System WebView."</string>
+Atingeți OK pentru a deschide Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView este depășit (versiunea %s).
 
-Redarea video poate eșua până când Android System WebView este actualizat la cea mai recentă versiune.
+Redarea video ar putea eșua până când Android System WebView este actualizat la cea mai recentă versiune.
 
-Atingeți OK pentru a deschide Android System WebView."</string>
+Atingeți OK pentru a deschide Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView nu este instalat. Instalați-l pentru a repara redarea video</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Pentru a te autentifica, apasă continuă mai jos"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Redă audio originalul în loc de versiunea cu gamă dinamică comprimată</string>
   <string name="morphe_disable_loudness_normalization_title">Dezactivează normalizarea volumului</string>
   <string name="morphe_disable_loudness_normalization_summary">Redă sunetul puternic la volumul său original în loc să îl reducă la un nivel standard</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignoră focusul audio</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Mixează sunetul cu muzica, jocurile, podcasturile sau un flux dintr-o altă aplicație, fără ca una dintre acestea să oprească cealaltă</string>
+  <string name="morphe_ignore_audio_focus_summary">Redă simultan cu alte aplicații care redau sau înregistrează sunet. Redarea nu se oprește nici pentru apeluri telefonice sau alarme</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Forțează limba audio originală</string>
   <string name="morphe_force_original_audio_summary">Redă întotdeauna piesa audio originală a videoclipului în loc de o versiune dublată</string>
@@ -305,9 +309,9 @@ Pentru a te autentifica, apasă continuă mai jos"</string>
   <string name="morphe_video_effects_custom_error_message">"Videoclipurile sunt afișate fără efect până când codul este corectat. Trimiteți această eroare AI-ului care a scris codul:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Codul se termină în interiorul unei funcții sau al unui comentariu, deci probabil a fost tăiat în timpul copierii sau lipirii. Textul lipit poate fi tăiat la %s caractere.
+  <string name="morphe_video_effects_custom_cut_off_message">"Codul se termină în interiorul unei funcții sau comentarii, deci probabil a fost tăiat în timpul copierii sau lipirii. Textul lipit poate fi tăiat la %s caractere.
 
-Cere AI-ului un cod mai scurt sau lipește codul în mai multe părți."</string>
+Cereți AI-ului un cod mai scurt sau lipiți codul în fragmente"</string>
   <string name="morphe_video_effects_custom_copy_error">Copiere eroare</string>
   <string name="morphe_video_effects_custom_save_anyway">Salvează oricum</string>
   <string name="morphe_video_effects_custom_delete_title">Șterge efectul?</string>
@@ -414,11 +418,15 @@ Dacă această opțiune este dezactivată ulterior, se recomandă ștergerea dat
   <string name="morphe_custom_font_file_summary">Alegeți un fișier font TTF sau OTF</string>
   <string name="morphe_custom_font_file_invalid">Fișierul selectat nu este un font TTF sau OTF</string>
   <string name="morphe_custom_font_failed_to_load">Fontul personalizat nu a putut fi încărcat și este dezactivat</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Stil de sticlă</string>
+  <string name="morphe_glass_style_summary">Sticla mată difuzează ceea ce se află în spatele ei, sticla lichidă o curbează, de asemenea. Opțiunea Off dezactivează sticla peste tot, indiferent de ce este ales mai jos</string>
+  <string name="morphe_glass_style_entry_frosted">Mat</string>
+  <string name="morphe_glass_style_entry_liquid">Lichid</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Meniu de sticlă</string>
-  <string name="morphe_glass_menus_screen_summary">Meniu sub formă de sticlă mată peste conținutul blurat de dedesubt</string>
+  <string name="morphe_glass_menus_screen_title">Meniuuri</string>
   <string name="morphe_glass_menus_title">Activați meniurile de sticlă</string>
-  <string name="morphe_glass_menus_summary">Afișează meniurile și foile de jos ca sticlă mată, cu conținutul din spatele lor blurat</string>
+  <string name="morphe_glass_menus_summary">Afișează meniurile și panourile inferioare ca sticlă, cu conținutul din spatele lor blurat</string>
   <string name="morphe_glass_menus_opacity_summary">Cât de mult acoperă meniul conținutul blurat (0 este transparent, 100 este opac)</string>
   <string name="morphe_glass_menus_blur_title">Estombare</string>
   <string name="morphe_glass_menus_blur_summary">Cât de mult este blurat conținutul din spatele meniului</string>
@@ -505,6 +513,8 @@ ID-ul videoclipului pe care îl urmărești este trimis către API-ul Return You
   <string name="morphe_appearance_title">Aspect</string>
   <string name="morphe_buttons_category_title">Butoane</string>
   <string name="morphe_glass_category_title">Sticlă</string>
+  <string name="morphe_glass_places_category_title">Unde să fie utilizat</string>
+  <string name="morphe_glass_screen_summary">Efect de sticlă pentru bara de navigare, miniplayer, meniuri și alte părți ale aplicației</string>
   <string name="morphe_cancel">Anulează</string>
   <string name="morphe_comments_screen_summary">Alegeți ce componente apar în secțiunea de comentarii</string>
   <string name="morphe_comment_translate_title">Traduce comentariile</string>

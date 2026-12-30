@@ -137,16 +137,16 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">এই সেটিং বন্ধ করলে প্লেব্যাক সমস্যা হতে পারে</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView বন্ধ করা হয়েছে অথবা ইনস্টল করা নেই।
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView বন্ধ করা আছে অথবা ইনস্টল করা নেই।
 
-ভিডিও প্লেব্যাক করার জন্য Android System WebView প্রয়োজন। এটি চালু করুন এবং সর্বশেষ ভার্সনে আপডেট করুন।
+ভিডিও প্লেব্যাক করার জন্য Android System WebView প্রয়োজন। এটি চালু করুন এবং সর্বশেষ সংস্করণে আপডেট করুন।
 
-Android System WebView খুলতে OK ট্যাপ করুন।"</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView পুরনো হয়ে গেছে (ভার্সন %s)।
+Android System WebView খুলতে OK ট্যাপ করুন"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView পুরনো হয়ে গিয়েছে (সংস্করণ %s)।
 
-Android System WebView সর্বশেষ ভার্সনে আপডেট না করা পর্যন্ত ভিডিও প্লেব্যাক ব্যর্থ হতে পারে।
+Android System WebView সর্বশেষ সংস্করণে আপডেট না করা পর্যন্ত ভিডিও প্লেব্যাক ব্যর্থ হতে পারে।
 
-Android System WebView খুলতে OK ট্যাপ করুন।"</string>
+Android System WebView খুলতে OK ট্যাপ করুন"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView ইনস্টল করা নেই। ভিডিও প্লেব্যাক ঠিক করতে এটি ইনস্টল করুন</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -157,7 +157,7 @@ Android System WebView খুলতে OK ট্যাপ করুন।"</stri
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript ইঞ্জিন স্ক্রিপ্টলেটস</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"প্লেয়ার JavaScript লোড হওয়ার আগে WebView (V8)-এর JavaScript ইঞ্জিনে রান করা JavaScript কোড
 
-ইঞ্জিনটি শুধুমাত্র সেই ক্লায়েন্টদের ভিডিও স্ট্রিমগুলোর ডিঅঅবফাসকেট করে যাদের এটি প্রয়োজন"</string>
+ইঞ্জিনটি শুধুমাত্র সেই ক্লায়েন্টদের ভিডিও স্ট্রিমগুলোর ডিঅবফাসকেট করে যাদের এটি প্রয়োজন"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript ইঞ্জিন স্ক্রিপ্টলেটস ব্যর্থ হয়েছে: %s</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_title">ওয়েবসাইট পেজ স্ক্রিপ্টলেটস</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 
 1. নিচের 'ওয়েবসাইট খুলুন' ট্যাপ করে 'কনেক্ট এ ডিভাইস' ওয়েবসাইট খুলুন
 2. ক্লিপবোর্ড থেকে পেস্ট করুন (অথবা টাইপ করুন) উপরে দেখানো অ্যাক্টিভেশন কোড
-3. গুগলে সাইন ইন করতে প্রম্পট হলে। যদি আপনার একাধিক অ্যাকাউন্ট থাকে তাহলে এই ইউটিউব অ্যাকাউন্ট বেছে নিন
+3. প্রম্পট দেখালে গুগলে সাইন ইন করুন। যদি আপনার একাধিক অ্যাকাউন্ট থাকে তাহলে এই ইউটিউব অ্যাকাউন্ট বেছে নিন
 4. 'ইউটিউব ভিআর' অ্যাক্সেস অনুমতি দিন
 5. 'ডিভাইস কনেক্টেড' মেসেজ পাওয়ার পর এই অ্যাপে ফিরে আসুন"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">অ্যাক্টিভেশন কোড জারি করতে ব্যর্থ হয়েছে</string>
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">কম্প্রেসড ডাইনামিক রেঞ্জ সংস্করণের পরিবর্তে আসল অডিও বাজায়</string>
   <string name="morphe_disable_loudness_normalization_title">লাউডনেস নরমালাইজেশন নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_loudness_normalization_summary">একটি স্ট্যান্ডার্ড লেভেলে নামিয়ে আনার পরিবর্তে উচ্চ অডিওটি তার আসল ভলিউমে বাজায়</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">অডিও ফোকাস উপেক্ষা করুন</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">অন্য কোনো অ্যাপ থেকে মিউজিক, গেমস, পডকাস্ট বা স্ট্রিমের সাথে শব্দ মিশিয়ে নিন, যাতে একটির কারণে অন্যটি বন্ধ না হয়ে যায়</string>
+  <string name="morphe_ignore_audio_focus_summary">শব্দ প্লে বা রেকর্ড করে এমন অন্যান্য অ্যাপের সাথে একই সময়ে চলে। ফোন কল বা অ্যালার্মের জন্যও প্লেব্যাক বন্ধ হয় না</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">মূল অডিও ভাষা বলপূর্বক চালু করুন</string>
   <string name="morphe_force_original_audio_summary">ডাব করা সংস্করণের পরিবর্তে ভিডিওর মূল অডিও ট্র্যাক সবসময় প্লে করে</string>
@@ -293,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effect_title">ভিডিও ইফেক্ট</string>
   <string name="morphe_video_effect_entry_none">বন্ধ</string>
   <string name="morphe_video_effects_custom_title">ভিডিও ইফেক্ট সম্পাদনা করুন</string>
-  <string name="morphe_video_effects_custom_summary">ভিডিও ইফেক্ট পরিবর্তন, রিনেম, ডিলিট বা যোগ করুন। ইফেক্টগুলি হলো শেডার কোড, তাই একটি AI চ্যাটবট নতুন ones লিখতে পারে</string>
+  <string name="morphe_video_effects_custom_summary">ভিডিও ইফেক্ট পরিবর্তন, রিনেম, ডিলিট বা যোগ করুন। ইফেক্টগুলি হলো শেডার কোড, তাই একটি AI চ্যাটবট নতুনগুলো লিখতে পারে</string>
   <string name="morphe_video_effects_custom_empty">কোনো ভিডিও ইফেক্ট নেই। একটি তৈরি করতে Add effect-এ ট্যাপ করুন</string>
   <string name="morphe_video_effects_custom_add">ইফেক্ট যোগ করুন</string>
   <string name="morphe_video_effects_custom_restore">ডিফল্ট পুনরুদ্ধার করুন</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"কোডটি ঠিক না হওয়া পর্যন্ত ভিডিওগুলো ইফেক্ট ছাড়াই দেখানো হবে। এই ত্রুটিটি সেই AI-কে দিন যে কোডটি লিখেছে:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"কোডটি একটি ফাংশন বা কমেন্টের ভেতরে শেষ হয়েছে, তাই এটি কপি বা পেস্ট করার সময় সম্ভবত কেটে গেছে। পেস্ট করা টেক্সট %s ক্যারেক্টারে কেটে যেতে পারে।
+  <string name="morphe_video_effects_custom_cut_off_message">"কোডটি একটি ফাংশন বা কমেন্টের ভেতরে শেষ হয়েছে, তাই কপি বা পেস্ট করার সময় এটি সম্ভবত কাটা পড়েছে। পেস্ট করা টেক্সট %s অক্ষরের পর কাটা পড়তে পারে।
 
-AI-এর কাছে ছোট কোড চান, অথবা কোডটি খণ্ড খণ্ড করে পেস্ট করুন।"</string>
+AI-এর কাছে ছোট কোড চান, অথবা কোডটি খণ্ড খণ্ড করে পেস্ট করুন"</string>
   <string name="morphe_video_effects_custom_copy_error">কপি করার ত্রুটি হয়েছে</string>
   <string name="morphe_video_effects_custom_save_anyway">তবুও সেভ করুন</string>
   <string name="morphe_video_effects_custom_delete_title">ইফেক্টটি মুছে ফেলবেন?</string>
@@ -414,11 +418,15 @@ AI-এর কাছে ছোট কোড চান, অথবা কোডট�
   <string name="morphe_custom_font_file_summary">একটি TTF বা OTF ফন্ট ফাইল নির্বাচন করুন</string>
   <string name="morphe_custom_font_file_invalid">নির্বাচিত ফাইলটি একটি TTF বা OTF ফন্ট নয়</string>
   <string name="morphe_custom_font_failed_to_load">কাস্টম ফন্ট লোড করা যায়নি এবং এটি বন্ধ করে দেওয়া হয়েছে</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">গ্লাসের শৈলী</string>
+  <string name="morphe_glass_style_summary">ফ্রস্টেড গ্লাস এর পেছনের অংশকে ঘোলা করে দেয়, লিকুইড গ্লাস এটিকে বাঁকিয়ে দেয়। Off করলে নিচে যা-ই পছন্দ করা হোক না কেন, সব জায়গায় গ্লাস বন্ধ হয়ে যায়</string>
+  <string name="morphe_glass_style_entry_frosted">ফ্রস্টেড</string>
+  <string name="morphe_glass_style_entry_liquid">লিকুইড</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">গ্লাস মেনু</string>
-  <string name="morphe_glass_menus_screen_summary">পেছনের ঝাপসা কন্টেন্টের উপর ফ্রস্টেড গ্লাসের মতো মেনু</string>
+  <string name="morphe_glass_menus_screen_title">মেনুসমূহ</string>
   <string name="morphe_glass_menus_title">গ্লাস মেনু সক্ষম করুন</string>
-  <string name="morphe_glass_menus_summary">মেনু এবং বটম শিটগুলোকে ফ্রস্টেড গ্লাসের মতো দেখায়, যার পেছনের কন্টেন্ট ব্লার হয়ে থাকে</string>
+  <string name="morphe_glass_menus_summary">মেনু এবং বটম শিটগুলোকে গ্লাস হিসেবে দেখায়, যার পেছনের বিষয়বস্তু ঝাপসা থাকে</string>
   <string name="morphe_glass_menus_opacity_summary">মেনুটি ব্লার করা কন্টেন্টকে কতটা ঢেকে রাখবে (০ মানে স্বচ্ছ, ১০০ মানে অস্বচ্ছ)</string>
   <string name="morphe_glass_menus_blur_title">ব্লার</string>
   <string name="morphe_glass_menus_blur_summary">মেনুর পেছনের কন্টেন্ট কতটা ব্লার হবে</string>
@@ -505,6 +513,8 @@ AI-এর কাছে ছোট কোড চান, অথবা কোডট�
   <string name="morphe_appearance_title">রূপ</string>
   <string name="morphe_buttons_category_title">বাটনসমূহ</string>
   <string name="morphe_glass_category_title">গ্লাস</string>
+  <string name="morphe_glass_places_category_title">কোথায় ব্যবহার করবেন</string>
+  <string name="morphe_glass_screen_summary">ন্যাভিগেশন বার, মিনিপ্লেয়ার, মেনু এবং অ্যাপের অন্যান্য অংশের গ্লাস ইফেক্ট</string>
   <string name="morphe_cancel">বাতিল করুন</string>
   <string name="morphe_comments_screen_summary">কমেন্ট সেকশনে কোন উপাদানগুলো প্রদর্শিত হবে তা নির্বাচন করুন</string>
   <string name="morphe_comment_translate_title">মন্তব্য অনুবাদ করুন</string>

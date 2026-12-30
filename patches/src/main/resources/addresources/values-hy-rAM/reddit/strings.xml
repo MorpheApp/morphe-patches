@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Պահպանել</string>
   <string name="morphe_quick_button_entry_follow">Հետևել գրառմանը</string>
   <string name="morphe_quick_button_entry_hide">Թաքցնել</string>
-  <string name="morphe_quick_buttons_action_failed">Չհաջողվեց կատարել այս գործողությունը: Փորձեք օգտագործել «Կիսվել» կոճակը:</string>
+  <string name="morphe_quick_buttons_action_failed">Չհաջողվեց կատարել այս գործողությունը: Փորձեք օգտագործել «Կիսվել» կոճակը</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Անջատել սքրինշոթի պատուհանը</string>
   <string name="morphe_disable_screenshot_popup_summary">Անջատում է պատուհանը, որը հայտնվում է սքրինշոթ անելիս</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Թաքցնել «Ստեղծել համայնք» դարակը</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Վերջերս այցելած համայնքների սահմանափակում</string>
-  <string name="morphe_recently_visited_limit_summary">Ընտրեք, թե քանի համայնք պահպանել (%1$s–%2$s): Եթե իջեցնեք սահմանափակումը, Reddit-ը կհեռացնի հին գրառումները հաջորդ անգամ համայնք այցելելիս</string>
+  <string name="morphe_recently_visited_limit_summary">Ընտրեք, թե քանի համայնք պահպանել (%1$s-%2$s): Եթե նվազեցնեք սահմանը, Reddit-ը կհեռացնի հին գրառումները հաջորդ անգամ համայնք այցելելիս</string>
   <string name="morphe_recently_visited_limit_invalid">Մուտքագրեք ամբողջ թիվ %1$s-ից մինչև %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Ցուցադրել Morphe-ի կարգավորումները</string>
@@ -555,7 +555,7 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">Անջատում է NSFW բովանդակությունը և NSFW որոնման արդյունքները բոլոր հաշիվների և անանուն շրջայցի համար: Սա հնարավոր չէ չեղարկել</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW բովանդակությունը և NSFW որոնման արդյունքները կանջատվեն բոլոր հաշիվների և անանուն շրջայցի համար:
 
-Սա հնարավոր չէ անջատել հավելվածի միջոցով: Միայն հավելվածի տվյալների մաքրումը կչեղարկի այն:"</string>
+Սա հնարավոր չէ անջատել հավելվածի միջոցով: Միայն հավելվածի տվյալների մաքրումը կչեղարկի այն"</string>
   <string name="morphe_nsfw_blocked_title">NSFW բովանդակությունը մշտապես անջատված է</string>
   <string name="morphe_nsfw_blocked_message">Այս բովանդակությունը andասելի չէ, քանի որ NSFW բովանդակությունը մշտապես անջատված է</string>
   <string name="morphe_remove_nsfw_dialog_title">Հեռացնել NSFW զգուշացման երկխոսությունը</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! Տեքստը կարող է դժվար ընթեռնելի լինել (%s:1): Հավելվածը պահպանում է Reddit-ի գույնն այնտեղ</string>
   <string name="morphe_theme_reset_all">Վերակայել բոլոր գույները</string>
   <string name="morphe_theme_reset_all_title">Վերակայել բոլոր գույները՞</string>
-  <string name="morphe_theme_reset_all_message">Թեմայի յուրաքանչյուր գույն վերադառնում է Reddit-ի սեփականին: Լոգոն և տառատեսակի կարգավորումները մնում են:</string>
+  <string name="morphe_theme_reset_all_message">Թեմայի բոլոր գույները կվերադարձնեն Reddit-ի սեփական գույները: Լոգոն և տառատեսակի կարգավորումները կմնան նույնը</string>
   <string name="morphe_theme_apply">Կիրառել</string>
   <string name="morphe_theme_apply_hint">Վերագործարկեք Reddit-ը՝ նոր գույները օգտագործելու համար</string>
   <string name="morphe_theme_advanced_colors_title">Ընդլայնված գույներ</string>
-  <string name="morphe_theme_advanced_colors_summary">Յուրաքանչյուր գույն առանձին, Material You-ի հզորությունն ու պաստառների կոճակը:</string>
+  <string name="morphe_theme_advanced_colors_summary">Յուրաքանչյուր գույն առանձին, Material You-ի ուժգնություն և պատկերասրահի կոճակ</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Թաքցնել թրենդային բաժինները</string>
   <string name="morphe_hide_trending_shelves_summary">Թաքցնում է թրենդային բաժինները հոսքից և որոնման առաջարկներից</string>
@@ -854,11 +854,11 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_post_cards_screen_summary">Քարտերի ոճ, կլորացված քարտեր, մեդիայի չափս և պլանշետի ցանց</string>
   <string name="morphe_appearance_section_theme_title">Թեմա</string>
   <string name="morphe_appearance_theme_screen_summary">Թեմաներ, նախադիտում և գույներ</string>
-  <string name="morphe_app_downgrade_dialog_message">"Reddit-ի այս տեղադրումը նվազեցվել է &lt;b&gt;%1$s&lt;/b&gt;-ից մինչև &lt;b&gt;%2$s&lt;/b&gt;.
+  <string name="morphe_app_downgrade_dialog_message">"Reddit-ի այս տեղադրումը նվազեցվել է &lt;b&gt;%1$s&lt;/b&gt; տարբերակից &lt;b&gt;%2$s&lt;/b&gt; տարբերակի
 &lt;br/&gt;&lt;br/&gt;
-Ավելի նոր տարբերակի հավելվածի տվյալները չեն աշխատում ավելի հին տարբերակների հետ, և հավելվածը կարող է ճիշտ չաշխատել:
+Ավելի նոր տարբերակի հավելվածի տվյալները չեն աշխատում հին տարբերակների հետ, և հավելվածը կարող է ճիշտ չաշխատել:
 &lt;br/&gt;&lt;br/&gt;
-Ավելի հին տարբերակն օգտագործելու համար դուք պետք է &lt;b&gt;ջնջեք&lt;/b&gt; Reddit-ը, ապա տեղադրեք ավելի հին տարբերակը:"</string>
+Հին տարբերակն օգտագործելու համար դուք պետք է &lt;b&gt;ջնջեք&lt;/b&gt; Reddit-ը, այնուհետև տեղադրեք հին տարբերակը"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Բացել հավելվածի տեղեկությունները</string>
   <string name="morphe_app_downgrade_dialog_title">Տարբերակի նվազեցումը չի աջակցվի</string>
   <string name="morphe_comments_screen_title">Մեկնաբանություններ</string>

@@ -103,16 +103,16 @@ Da biste preveli nove jezike ili poboljšali postojeće prevode, posjetite morph
 
 Privatni podaci su kao lozinke i nikada ih ne treba dijeliti"</string>
   <string name="morphe_settings_copy_too_large_title">Postavke su prevelike za kopiranje</string>
-  <string name="morphe_settings_copy_too_large_message">"Vaše postavke su prevelike da bi ih neke tastature kopirale, i dio postavki može biti izgubljen.
+  <string name="morphe_settings_copy_too_large_message">"Vaše postavke su prevelike da bi ih neke tastature kopirale, te dio postavki može biti izgubljen.
 
-Izvezite postavke u datoteku kako biste ih sve sačuvali, ili kopirajte bez najvećih postavki."</string>
+Izvezite postavke u datoteku kako biste sačuvali sve njih, ili kopirajte bez najvećih postavki"</string>
   <string name="morphe_settings_copy_without_large">Kopiraj bez najvećih</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Postavke su kopirane, izuzev: %s</string>
   <string name="morphe_auto_export_title">Postavke auto-eksporta</string>
   <string name="morphe_auto_export_summary_off">Isključeno</string>
   <!-- %s is the path of the folder the settings file is saved to -->
-  <string name="morphe_auto_export_summary_location">Spremja u %s</string>
+  <string name="morphe_auto_export_summary_location">Sprema u %s</string>
   <string name="morphe_auto_export_change_folder">Promijeni mapu</string>
   <string name="morphe_auto_export_turn_off">Isključi</string>
   <string name="morphe_auto_export_existing_title">Datoteka s postavkama već postoji</string>
@@ -149,9 +149,9 @@ Izvezite postavke u datoteku kako biste ih sve sačuvali, ili kopirajte bez najv
   <string name="morphe_settings_about_contributor_commits">+%s commitova</string>
   <string name="morphe_settings_about_contributor_profile">GitHub profil</string>
   <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Prilikaši</string>
+  <string name="morphe_settings_about_supporters">Podržavaoci</string>
   <string name="morphe_settings_about_supporters_summary">Podrška na Open Collectivu</string>
-  <string name="morphe_settings_about_supporters_become">Postani prilaikaš</string>
+  <string name="morphe_settings_about_supporters_become">Postani podržavalac</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
   <string name="morphe_settings_about_people_more">I još %s</string>
   <string name="morphe_settings_about_people_unavailable">Lista nije mogla biti učitana</string>
@@ -298,7 +298,7 @@ Ako se optimizacije baterije ne promijene, može doći do sljedećeg:
 &lt;br/&gt;&lt;br/&gt;
 🔧 Očekujte neobično ponašanje aplikacije ili neidentifikovane greške dok preciziramo zakrpe za ovu verziju aplikacije.
 &lt;br/&gt;&lt;br/&gt;
-Ako želite iskustvo bez najviše problema, tada &lt;b&gt;deinstalirajte&lt;/b&gt; ovo i zakrpite preporučenu verziju aplikacije ✅ &lt;b&gt;%2$s&lt;/b&gt;"</string>
+Ako želite iskustvo s najmanje problema, tada &lt;b&gt;deinstalirajte&lt;/b&gt; ovo i zakrpite preporučenu verziju aplikacije ✅ &lt;b&gt;%2$s&lt;/b&gt;"</string>
   <string name="morphe_experimental_app_version_dialog_confirm">⚠️ Želim eksperimentalno</string>
   <string name="morphe_experimental_app_version_dialog_open_homepage">✅ Želim stabilno</string>
   <!-- misc.announcements.patchesUpdateNoticePatch -->
@@ -381,7 +381,7 @@ Ako želite iskustvo bez najviše problema, tada &lt;b&gt;deinstalirajte&lt;/b&g
   <string name="morphe_settings_assistant_model_download_failed">Preuzimanje nije uspjelo. Provjerite svoju vezu i pokušajte ponovo</string>
   <string name="morphe_settings_assistant_model_no_space">Nema dovoljno prostora. Za preuzimanje je potrebno %s slobodno</string>
   <string name="morphe_settings_assistant_no_match">Morphe to još uvijek ne može uraditi</string>
-  <string name="morphe_settings_assistant_reason_match">Podudara se sa „%s”</string>
+  <string name="morphe_settings_assistant_reason_match">Podudara se sa \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Spomenuto od strane %s iznad</string>
   <string name="morphe_settings_assistant_more">Ostala podešavanja koja mogu pomoći</string>
   <string name="morphe_settings_assistant_builtin_header">U vlastitim postavkama %s</string>

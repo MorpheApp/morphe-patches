@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">שמור</string>
   <string name="morphe_quick_button_entry_follow">מעקב אחרי פוסט</string>
   <string name="morphe_quick_button_entry_hide">הסתר</string>
-  <string name="morphe_quick_buttons_action_failed">לא ניתן היה לבצע פעולה זו. נסה את כפתור השיתוף.</string>
+  <string name="morphe_quick_buttons_action_failed">לא ניתן היה להפעיל פעולה זו. נסה את כפתור השיתוף</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">השבת את חלון הקופץ של צילום המסך</string>
   <string name="morphe_disable_screenshot_popup_summary">מבטל את החלון הקופץ שמופיע בעת צילום מסך</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">הסתר מדף \"הקם קהילה\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">מגבלת קהילות שביקרת בהן לאחרונה</string>
-  <string name="morphe_recently_visited_limit_summary">בחר כמה קהילות לשמור (%1$s–%2$s). אם תוריד את המגבלה, Reddit יסיר רשומות ישנות בפעם הבאה שתבקר בקהילה</string>
+  <string name="morphe_recently_visited_limit_summary">בחר כמה קהילות לשמור (%1$s-%2$s). אם תוריד את המגבלה, Reddit יסיר רשומות ישנות בפעם הבאה שתבקר בקהילה</string>
   <string name="morphe_recently_visited_limit_invalid">הזן מספר שלם מ-%1$s עד %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">הצג הגדרות Morphe</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">סוגר אוטומטית את תיבת ההצעה להפעלת התראות בעת ביקור בתת-רדיט</string>
   <string name="morphe_permanently_disable_nsfw_title">השבתה קבועה של תוכן NSFW</string>
   <string name="morphe_permanently_disable_nsfw_summary">משבית תוכן NSFW ותוצאות חיפוש NSFW עבור כל החשבונות וגלישה אנונימית. לא ניתן לבטל פעולה זו</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"תוכן NSFW ותוצאות חיפוש NSFW יושבתו עבור כל החשבונות וגלישה אנונימית.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"תוכן NSFW ותוצאות חיפוש NSFW יבוטלו עבור כל החשבונות ועבור גלישה אנונימית.
 
-לא ניתן לבטל זאת בתוך האפליקציה. רק ניקוי נתוני האפליקציה יבטל זאת."</string>
+לא ניתן לבטל זאת בתוך האפליקציה. רק ניקוי נתוני האפליקציה יבטל זאת"</string>
   <string name="morphe_nsfw_blocked_title">תוכן NSFW הושבת לצמיתות</string>
   <string name="morphe_nsfw_blocked_message">תוכן זה אינו זמין מכיוון שתוכן NSFW מנוטרל באופן קבוע</string>
   <string name="morphe_remove_nsfw_dialog_title">הסרת חלון האזהרה NSFW</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! ייתכן שהטקסט יהיה קשה לקריאה (%s:1). האפליקציה שומרת שם את הצבע של Reddit</string>
   <string name="morphe_theme_reset_all">אפס את כל הצבעים</string>
   <string name="morphe_theme_reset_all_title">לאפס את כל הצבעים?</string>
-  <string name="morphe_theme_reset_all_message">כל צבע של ערכת הנושא חוזר לצבע המקורי של Reddit. הגדרות הלוגו והגופן נשמרות.</string>
+  <string name="morphe_theme_reset_all_message">כל צבעי הנושא יחזרו לצבעי ברירת המחדל של Reddit. הגדרות הלוגו והגופן יישמרו</string>
   <string name="morphe_theme_apply">החל</string>
   <string name="morphe_theme_apply_hint">הפעל מחדש את Reddit כדי להשתמש בצבעים החדשים</string>
   <string name="morphe_theme_advanced_colors_title">צבעים מתקדמים</string>
-  <string name="morphe_theme_advanced_colors_summary">כל צבע בנפרד, עוצמת Material You וכפתור טפט.</string>
+  <string name="morphe_theme_advanced_colors_summary">כל צבע בנפרד, עוצמת Material You וכפתור טפט הרקע</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">הסתר מדפים פופולריים</string>
   <string name="morphe_hide_trending_shelves_summary">מסתיר את המדפים הפופולריים מהפיד והצעות החיפוש</string>
@@ -858,7 +858,7 @@ Second \"item\" text"</string>
 &lt;br/&gt;&lt;br/&gt;
 נתוני אפליקציה מגרסה חדשה יותר אינם עובדים עם גרסאות ישנות יותר, והאפליקציה עשויה שלא לעבוד כראוי.
 &lt;br/&gt;&lt;br/&gt;
-כדי להשתמש בגרסה ישנה יותר, עליך &lt;b&gt;להסיר את ההתקנה&lt;/b&gt; של Reddit ואז להתקין את הגרסה הישנה יותר."</string>
+כדי להשתמש בגרסה ישנה יותר, עליך &lt;b&gt;להסיר את ההתקנה&lt;/b&gt; של Reddit ואז להתקין את הגרסה הישנה יותר"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">פתח את מידע האפליקציה</string>
   <string name="morphe_app_downgrade_dialog_title">הורדת גרסה אינה נתמכת</string>
   <string name="morphe_comments_screen_title">תגובות</string>

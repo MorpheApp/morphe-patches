@@ -103,9 +103,9 @@ Second \"item\" text"</string>
 
 داتای تایبەت وەک وشەی نهێنی وایە، و هەرگیز نابێت هاوبەش بکرێت"</string>
   <string name="morphe_settings_copy_too_large_title">ڕێکخستنەکان زۆر گەورەن بۆ کۆپیکردن</string>
-  <string name="morphe_settings_copy_too_large_message">"ڕێکخستنەکانت زۆر گەورەن بۆ ئەوەی هەندێک کیبۆرد کۆپیان بکەن، و ڕەنگە بەشێکی ڕێکخستنەکان ون ببن.
+  <string name="morphe_settings_copy_too_large_message">"ڕێکخستنەکانت زۆر گەورەن بۆ ئەوەی هەندێک لە تەختەکلیلەکان کۆپی بکەن، و ڕەنگە بەشێکی ڕێکخستنەکان ون ببن.
 
-ڕێکخستنەکان بۆ فایلێک وەربگێڕە بۆ هەموویان پاشکەوت بکەیت، یان بێ کۆپیکردنی گەورەترین ڕێکخستنەکان کۆپیان بکە."</string>
+ڕێکخستنەکان بۆ فایلێک بنێرە بۆ ئەوەی هەموویان بپارێزیت، یان بەبێ گەورەترین ڕێکخستنەکان کۆپی بکە"</string>
   <string name="morphe_settings_copy_without_large">کۆپی بکە بەبێ گەورەترینەکان</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">ڕێکخستنەکان کۆپی کران، بەبێ: %s</string>
@@ -114,7 +114,7 @@ Second \"item\" text"</string>
   <!-- %s is the path of the folder the settings file is saved to -->
   <string name="morphe_auto_export_summary_location">پاشکەوت دەکرێت بۆ %s</string>
   <string name="morphe_auto_export_change_folder">گۆڕینی فۆڵدەر</string>
-  <string name="morphe_auto_export_turn_off">داخاگراوە</string>
+  <string name="morphe_auto_export_turn_off">کوژاندنەوە</string>
   <string name="morphe_auto_export_existing_title">پەڕگەی ڕێکخستنێک پێشتر لێرەدا هەبووە</string>
   <!-- %s is the name of the settings file -->
   <string name="morphe_auto_export_existing_message">ڕێکخستنەکانی لە %s بهێنە ناوەوە، یان پەڕگەکە بە ڕێکخستنەکانی ئێستا بگۆڕە؟</string>
@@ -254,7 +254,7 @@ MicroG کەونی ناکارە ببێت بە نوکە.
 
 تکایە MicroG نوێ بکەرەوە بۆ نوێترین وەشان v%2$s"</string>
   <string name="microg_dialog_ignore_text">پشتگوێخستن</string>
-  <string name="microg_dialog_conflict_message">"ئەو MicroGـەی دامەزراوە لەلایەن Morphe پێشنیارなکرایە:
+  <string name="microg_dialog_conflict_message">"ئەو MicroGـەی دامەزراوە لەلایەن Morphe پێشنیار نەکراوە:
 
 %s
 
@@ -284,7 +284,7 @@ MicroG کەونی ناکارە ببێت بە نوکە.
   <string name="morphe_microg_remote_auth_not_available">پێویستی بە نوێکردنەوەیە بۆ نوێترین MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">کردنەوەی شیتی بەشکردنی سیستەم</string>
-  <string name="morphe_open_system_share_sheet_summary">Opens the system share sheet instead of the in-app one when sharing content</string>
+  <string name="morphe_open_system_share_sheet_summary">کاتێک ناوەڕۆک هاوبەش دەکرێت، شیتی بەشکردنی سیستەم دەکاتەوە لەجیاتی شیتی ناو ئەپەکە</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">بەڕێوەبردنی لینکی ئەپ</string>
   <string name="morphe_link_handling_summary">ڕێکخستنی لینکەکان بۆ ئەوەی لەم ئەپڵیکەیشنەدا بکرێنەوە</string>
@@ -368,21 +368,21 @@ MicroG کەونی ناکارە ببێت بە نوکە.
   <string name="morphe_settings_assistant_downloading_starting">Gemini ئامادە دەکرێت...</string>
   <string name="morphe_settings_assistant_looking">گەڕان لە %s…</string>
   <string name="morphe_settings_assistant_unavailable">وەڵامە زیرەکەکانی بۆ پێویستی بە مۆبایلێکە کە Gemini Nanoی تێدا بێت. لەجیاتی ئەوە گەڕان بەکاردێت</string>
-  <string name="morphe_settings_assistant_unavailable_download">ئەم تەلەفۆنە Gemini Nanoی تێدا نییە. گەڕانی AI دابەزێنە بۆ دۆزینەوەی ڕێکخستنەکان بەپێی مەبەستەکەت، یان بەردەوام بە لە بەکارهێنانی گەڕانی وشەکان</string>
-  <string name="morphe_settings_assistant_model_failed">گەڕانی AI نەتوانی دابەستێت لەم تەلەفۆنە. لەجیاتی ئەوە گەڕانی وشەکان بەکاردێت</string>
+  <string name="morphe_settings_assistant_unavailable_download">ئەم تەلەفۆنە Gemini Nanoی تێدا نییە. گەڕانی AI دابەزێنە بۆ دۆزینەوەی ڕێکخستنەکان بەپێی مەبەستەکەت، یان بەردەوام بە بەکارهێنانی گەڕانی وشەکان</string>
+  <string name="morphe_settings_assistant_model_failed">گەڕانی AI نەتوانی دەستپێبکات لەم تەلەفۆنە. لەجیاتی ئەوە گەڕانی وشەکان بەکاردێت</string>
   <string name="morphe_settings_assistant_model_download">دابەزاندنی گەڕانی AI</string>
   <string name="morphe_settings_assistant_model_download_title">گەڕانی AI دابەزێنە؟</string>
-  <string name="morphe_settings_assistant_model_download_message">گەڕانی AI ڕێکخستنەکان بەپێی مەبەستی تۆ دەدۆزێتەوە، نەک تەنها بەپێی ئەو وشانەی دەینوسیت. یەکجار %s دایبەزێنێت و لەسەر مۆبایلەکەت کاردەکات، بۆیە ئەوەی دەینوسیت هەرگیز مۆبایلەکەت نابێت</string>
+  <string name="morphe_settings_assistant_model_download_message">گەڕانی AI ڕێکخستنەکان بەپێی مەبەستی تۆ دەدۆزێتەوە، نەک تەنها بەپێی ئەو وشانەی دەینوسیت. یەکجار %s دایبەزێنێت و لەسەر مۆبایلەکەت کاردەکات، بۆیە ئەوەی دەینوسیت هەرگیز لە مۆبایلەکەت دەرناچێت</string>
   <string name="morphe_settings_assistant_model_download_confirm">دابەزاندن</string>
-  <string name="morphe_settings_assistant_model_cancel">پسوتاندنی دابەزاندن</string>
+  <string name="morphe_settings_assistant_model_cancel">هەڵوەشاندنەوەی دابەزاندن</string>
   <string name="morphe_settings_assistant_model_downloading">داگرتنی گەڕانی AI... %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">پشکنینی دابەزاندنەکە…</string>
   <string name="morphe_settings_assistant_model_loading">دەستپێکردنی گەڕانی AI…</string>
   <string name="morphe_settings_assistant_model_indexing">ئامادەکردنی گەڕانی AI... %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">داگرتنی فایلەکە سەرکەوتوو نەبوو. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەوە</string>
-  <string name="morphe_settings_assistant_model_no_space">بۆردی کۆگاکە پێویستی بە زیاترە. بۆ داگرتنی فایلەکە پێویستی بە %s بۆشە</string>
+  <string name="morphe_settings_assistant_model_no_space">بۆشایی کۆگا بەس نییە. بۆ داگرتنی فایلەکە پێویستی بە %s بۆشە</string>
   <string name="morphe_settings_assistant_no_match">Morphe هێشتا ناتوانێت ئەوە بکات</string>
-  <string name="morphe_settings_assistant_reason_match">گونجاوە لەگەڵ “%s”</string>
+  <string name="morphe_settings_assistant_reason_match">گونجاوە لەگەڵ \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">لە لایەن %s لە سەرەوە ئاماژەی پێکراوە</string>
   <string name="morphe_settings_assistant_more">ڕێکخستنەکانی تر کە ڕەنگە یارمەتیدەر بن</string>
   <string name="morphe_settings_assistant_builtin_header">لە ڕێکخستنەکانی %s</string>

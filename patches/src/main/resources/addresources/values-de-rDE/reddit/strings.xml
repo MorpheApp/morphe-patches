@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Speichern</string>
   <string name="morphe_quick_button_entry_follow">Beitrag folgen</string>
   <string name="morphe_quick_button_entry_hide">Ausblenden</string>
-  <string name="morphe_quick_buttons_action_failed">Diese Aktion konnte nicht ausgeführt werden. Versuche es über die Teilen-Schaltfläche.</string>
+  <string name="morphe_quick_buttons_action_failed">Diese Aktion konnte nicht ausgeführt werden. Versuchen Sie es über die Teilen-Schaltfläche</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Screenshot-Pop-up deaktivieren</string>
   <string name="morphe_disable_screenshot_popup_summary">Deaktiviert das Pop-up bei einem Screenshot</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"Community gründen\"-Bereich ausblenden</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Limit für kürzlich besuchte Communities</string>
-  <string name="morphe_recently_visited_limit_summary">Wähle aus, wie viele Communities beibehalten werden sollen (%1$s–%2$s). Wenn du das Limit senkst, entfernt Reddit ältere Einträge, wenn du das nächste Mal eine Community besuchst</string>
+  <string name="morphe_recently_visited_limit_summary">Wählen Sie aus, wie viele Communities beibehalten werden sollen (%1$s-%2$s). Wenn Sie das Limit senken, entfernt Reddit ältere Einträge, wenn Sie das nächste Mal eine Community besuchen</string>
   <string name="morphe_recently_visited_limit_invalid">Gib eine ganze Zahl von %1$s bis %2$s ein</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe-Einstellungen anzeigen</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Entfernt den Benachrichtigungsvorschlagsdialog automatisch beim Besuch eines Subreddits</string>
   <string name="morphe_permanently_disable_nsfw_title">NSFW-Inhalte dauerhaft deaktivieren</string>
   <string name="morphe_permanently_disable_nsfw_summary">Deaktiviert NSFW-Inhalte und NSFW-Suchergebnisse für alle Konten und das anonyme Surfen. Dies kann nicht rückgängig gemacht werden</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW-Inhalte und NSFW-Suchergebnisse werden für alle Konten und das anonyme Surfen deaktiviert.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW-Inhalte und NSFW-Suchergebnisse werden für alle Konten und das anonyme Surfen deaktiviert
 
-Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten macht dies rückgängig."</string>
+Dies kann nicht in der App rückgängig gemacht werden. Nur das Löschen der App-Daten macht dies rückgängig"</string>
   <string name="morphe_nsfw_blocked_title">NSFW-Inhalte sind dauerhaft deaktiviert</string>
   <string name="morphe_nsfw_blocked_message">Dieser Inhalt ist nicht verfügbar, da NSFW-Inhalte dauerhaft deaktiviert sind</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW-Warnungsdialog entfernen</string>
@@ -618,7 +618,7 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
   <string name="morphe_theme_dark_color_title">Benutzerdefinierter dunkler Hintergrund</string>
   <string name="morphe_theme_dark_color_summary">Hintergrundfarbe des dunklen Designs</string>
   <string name="morphe_theme_dark_canvas_title">Dunkles Theme: hinter dem Feed</string>
-  <string name="morphe_theme_dark_canvas_summary">Obere Leiste, Tabs und der Bereich um das Beitragsblatt. Der App-Standard folgt dem Haupt Hintergrund</string>
+  <string name="morphe_theme_dark_canvas_summary">Obere Leiste, Tabs und der Bereich um das Beitragsblatt. Der App-Standard folgt dem Haupthintergrund</string>
   <string name="morphe_theme_dark_canvas_color_title">Benutzerdefinierte dunkle Farbe hinter dem Feed</string>
   <string name="morphe_theme_dark_canvas_color_summary">Obere Leiste, Tabs und der Bereich um das Beitragsblatt des dunklen Designs</string>
   <string name="morphe_theme_dark_secondary_title">Dunkles Theme: Felder und Schaltflächen</string>
@@ -630,7 +630,7 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
   <string name="morphe_theme_light_color_title">Benutzerdefinierter heller Hintergrund</string>
   <string name="morphe_theme_light_color_summary">Hintergrundfarbe des hellen Designs</string>
   <string name="morphe_theme_light_canvas_title">Helles Design: hinter dem Feed</string>
-  <string name="morphe_theme_light_canvas_summary">Obere Leiste, Tabs und der Bereich um das Beitragsblatt. Der App-Standard folgt dem Haupt Hintergrund</string>
+  <string name="morphe_theme_light_canvas_summary">Obere Leiste, Tabs und der Bereich um das Beitragsblatt. Der App-Standard folgt dem Haupthintergrund</string>
   <string name="morphe_theme_light_canvas_color_title">Benutzerdefinierte helle Farbe hinter dem Feed</string>
   <string name="morphe_theme_light_canvas_color_summary">Obere Leiste, Tabs und der Bereich um das Beitragsblatt des hellen Designs</string>
   <string name="morphe_theme_light_secondary_title">Helles Design: Felder und Schaltflächen</string>
@@ -672,11 +672,11 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
   <string name="morphe_theme_contrast_bad_boxes">! Text könnte schwer lesbar sein (%s:1). Die App behält dort die Reddit-Farbe bei</string>
   <string name="morphe_theme_reset_all">Alle Farben zurücksetzen</string>
   <string name="morphe_theme_reset_all_title">Alle Farben zurücksetzen?</string>
-  <string name="morphe_theme_reset_all_message">Jede Themenfarbe wird auf die ursprüngliche Reddit-Farbe zurückgesetzt. Das Logo und die Schriftarten-Einstellungen bleiben erhalten.</string>
+  <string name="morphe_theme_reset_all_message">Alle Themenfarben werden auf die Standardfarben von Reddit zurückgesetzt. Das Logo und die Schriftarten-Einstellungen bleiben erhalten</string>
   <string name="morphe_theme_apply">Anwenden</string>
   <string name="morphe_theme_apply_hint">Starte Reddit neu, um die neuen Farben zu verwenden</string>
   <string name="morphe_theme_advanced_colors_title">Erweiterte Farben</string>
-  <string name="morphe_theme_advanced_colors_summary">Jede Farbe einzeln, Material You-Intensität und die Hintergrundbild-Schaltfläche.</string>
+  <string name="morphe_theme_advanced_colors_summary">Jede Farbe einzeln, die Material-You-Intensität und die Hintergrundbild-Schaltfläche</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">\"Im Trend\"-Bereich ausblenden</string>
   <string name="morphe_hide_trending_shelves_summary">Blendet die Im-Trend-Bereiche im Feed und in den Suchvorschlägen aus</string>
@@ -705,7 +705,7 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
   <string name="morphe_hide_viewed_posts_entry_opened_or_seen">Beiträge, die ich geöffnet habe oder in einem Feed gesehen habe</string>
   <string name="morphe_viewed_posts_title">Gesehene Beiträge</string>
   <string name="morphe_viewed_posts_summary">Suche nach den von „Gesehene Beiträge ausblenden“ gespeicherten Beiträgen und öffne sie erneut</string>
-  <string name="morphe_viewed_posts_empty">Noch keine gesehene Beiträge. Aktiviere „Gesehene Beiträge ausblenden“ und durchsuche den Feed</string>
+  <string name="morphe_viewed_posts_empty">Noch keine gesehenen Beiträge. Aktiviere „Gesehene Beiträge ausblenden“ und durchsuche den Feed</string>
   <string name="morphe_viewed_posts_search_hint">Titel oder Community suchen</string>
   <string name="morphe_viewed_posts_no_match">Keine Beiträge gefunden</string>
   <string name="morphe_viewed_posts_filter_all">Alle</string>
@@ -717,7 +717,7 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
   <string name="morphe_viewed_posts_clear_confirm">Alle Beiträge aus dieser Liste entfernen? Sie können dann wieder in deinen Feeds erscheinen</string>
   <!-- layout.swipeposts.swipePostsPatch -->
   <string name="morphe_swipe_posts_title">Beiträge wischen</string>
-  <string name="morphe_swipe_posts_summary">Wische einen Beitrag im Feed nach links oder rechts, um eine Aktion auszuführen. Hierfür muss \"Home-Feed-Wischen deaktivieren\" aktiviert oder \"Home-Feed-Tabs\" deaktiviert sein. Gewischte Beiträge gelten als gelesen für \"Gelesene Beiträge ausblenden\"</string>
+  <string name="morphe_swipe_posts_summary">Wische einen Beitrag im Feed nach links oder rechts, um eine Aktion auszuführen. Hierfür muss \"Home-Feed-Wischen deaktivieren\" aktiviert oder \"Home-Feed-Tabs\" deaktiviert sein. Gewischte Beiträge gelten als gelesen für \"Gesehene Beiträge ausblenden\"</string>
   <string name="morphe_swipe_posts_right_title">Nach rechts wischen</string>
   <string name="morphe_swipe_posts_right_summary">Was passiert, wenn du einen Beitrag nach rechts wischst</string>
   <string name="morphe_swipe_posts_left_title">Nach links wischen</string>
@@ -765,7 +765,7 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
   <string name="morphe_disable_home_feed_auto_refresh_summary">Wenn man nach einer Weile zur App zurückkehrt, wird der Home-Feed nicht mehr neu geladen und an den Anfang verschoben. „Nach unten ziehen zum Aktualisieren“ funktioniert weiterhin</string>
   <!-- misc.chatbubbles.chatBubblesPatch -->
   <string name="morphe_chat_bubbles_title">Chats als Blasen öffnen</string>
-  <string name="morphe_chat_bubbles_summary">Halte einen Chat unter Posteingang $\rightarrow$ Chats gedrückt und tippe auf \"Als Blase öffnen\", um ihn in einem schwebenden Fenster über anderen Apps zu behalten. Wähle beim ersten Mal auf der sich öffnenden Android-Seite \"Alle Konversationen können Blasen sein\"</string>
+  <string name="morphe_chat_bubbles_summary">Halte einen Chat unter Posteingang → Chats gedrückt und tippe auf \"Als Blase öffnen\", um ihn in einem schwebenden Fenster über anderen Apps zu behalten. Wähle beim ersten Mal auf der sich öffnenden Android-Seite \"Alle Konversationen können Blasen sein\"</string>
   <string name="morphe_chat_bubbles_action">Als Blase öffnen</string>
   <string name="morphe_chat_bubbles_allow">Wähle \"Alle Konversationen können Blasen sein\" und tippe dann erneut auf \"Als Blase öffnen\"</string>
   <string name="morphe_chat_bubbles_notifications">Aktiviere Reddit-Benachrichtigungen, um Chat-Blasen zu verwenden</string>
@@ -858,7 +858,7 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
 &lt;br/&gt;&lt;br/&gt;
 App-Daten einer neueren Version funktionieren nicht mit älteren Versionen, und die App funktioniert möglicherweise nicht korrekt.
 &lt;br/&gt;&lt;br/&gt;
-Um eine ältere Version zu verwenden, musst du Reddit &lt;b&gt;deinstallieren&lt;/b&gt; und dann die ältere Version installieren."</string>
+Um eine ältere Version zu verwenden, musst du Reddit &lt;b&gt;deinstallieren&lt;/b&gt; und dann die ältere Version installieren"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">App-Info öffnen</string>
   <string name="morphe_app_downgrade_dialog_title">Downgrade nicht unterstützt</string>
   <string name="morphe_comments_screen_title">Kommentare</string>
@@ -966,7 +966,7 @@ Um eine ältere Version zu verwenden, musst du Reddit &lt;b&gt;deinstallieren&lt
   <string name="morphe_reddit_builtin_keyword_highlights_path">Einstellungen &gt; Erweitert &gt; Keyword-Hervorhebungen in Kommentaren</string>
   <string name="morphe_reddit_builtin_keyword_highlights_does">Hervorhebung von Schlüsselwörtern in Kommentaren, die durch Antippen gesucht werden können</string>
   <string name="morphe_reddit_builtin_image_attribution_title">Urhebernachweis für gespeicherte Bilder</string>
-  <string name="morphe_reddit_builtin_image_attribution_path">Einstellungen &gt; Kontoeinstellungen &gt; Urhebernachweis für gespeicherte Bilder</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Einstellungen &gt; Erweitert &gt; Urhebernachweis für gespeicherte Bilder</string>
   <string name="morphe_reddit_builtin_image_attribution_does">Fügt gespeicherten oder geteilten Bildern einen Reddit-Urhebernachweis hinzu</string>
   <string name="morphe_reddit_builtin_notifications_title">Benachrichtigungen</string>
   <string name="morphe_reddit_builtin_notifications_path">Einstellungen &gt; Kontoeinstellungen &gt; Benachrichtigungen verwalten</string>

@@ -456,7 +456,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_unpin_from_speed_dial_title">Скрий менюто \"Премахни от бърз набор\"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Скрий менюто \"Виж информация за песента\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
-  <string name="morphe_change_start_page_entry_charts">Графики</string>
+  <string name="morphe_change_start_page_entry_charts">Класации</string>
   <string name="morphe_change_start_page_entry_device_files">Файлове на устройството</string>
   <string name="morphe_change_start_page_entry_downloads">Изтеглени файлове</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Епизоди за по-късно</string>
@@ -553,6 +553,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Прави обложката на стъкления миниплейър кръгла и я върти като плоча, докато песента се възпроизвежда</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Скриване на лентата за прогрес</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Скрива лентата за прогрес в долната част на стъкления миниплейър</string>
+  <string name="morphe_music_liquid_glass_tint_title">Цвят</string>
+  <string name="morphe_music_liquid_glass_tint_summary">Добавя мек слой, така че иконите и текстът да останат лесни за четене върху ярко съдържание</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Начало</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Примери</string>
@@ -702,9 +704,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_sheet_live_failed">SoundProof не е достъпен. Гласовете са от дневната база данни и гласуването е unavailable</string>
   <string name="morphe_music_soundproof_vote_failed_toast">Гласуването в SoundProof не успя</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"Данните за изпълнителите идват от SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) и се изтеглят веднъж дневно. Прескачането не изпраща нищо относно това какво възпроизвеждате. Отварянето на таблицата на SoundProof изпраща текущото име на изпълнителя към сървъра на SoundProof, за да се покажат актуалните гласове и да се гласува. Сървърът разпознава гласуващите по IP адрес, така че вашият глас може да се вижда различно в друга мрежа.
+  <string name="morphe_music_soundproof_about_summary">"Данните за изпълнителите идват от SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) и се изтеглят веднъж дневно. Прескачането не изпраща нищо относно това, което възпроизвеждате. Отварянето на листа на SoundProof изпраща текущото име на изпълнителя към сървъра на SoundProof, за да се покажат актуалните гласове и да гласувате. Сървърът разпознава гласуващите по IP адрес, така че вашият глас може да изглежда различно в друга мрежа.
 
-Базата данни е лицензирана по ODC Open Database License (ODbL). Записите от Soul Over AI на xoundbyte са лицензирани по CC BY 4.0. Не е свързано с или одобрено от SoundProof или Soul Over AI."</string>
+Базата данни е лицензирана по ODC Open Database License (ODbL). Записите от Soul Over AI на xoundbyte са лицензирани по CC BY 4.0. Без връзка с или одобрение от SoundProof или Soul Over AI"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">Новите видеа, албуми и сингли на изпълнителите и каналите, за които сте се абонирали, се показват тук</string>
   <string name="morphe_music_subscriptions_loading">Зареждане на останалите ви абонаменти</string>
@@ -715,7 +717,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_subscriptions_go_to_artist">Към изпълнителя</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Анимирано изображение</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Показване на анимираното обложка на Spotify, Apple Music и Yandex Music в плейъра</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Показване на анимираната обложка на Spotify, Apple Music и Yandex Music в плейъра</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
   <string name="morphe_music_spotify_canvas_summary">Показва Spotify Canvas на песента като фон на плейъра, ако песента има такъв. Изисква се Spotify токен</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify токен</string>
@@ -724,13 +726,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_yandex_music_video_shot_title">Видео кадри на Yandex Music</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Показва видео кадъра на Yandex Music като фон на плейъра, ако песента има такъв. Не е налично във всички страни</string>
   <string name="morphe_music_artwork_background_brightness_title">Яркост на фоновото видео</string>
-  <string name="morphe_music_apple_music_artwork_title">Анимирано обложка на Apple Music</string>
+  <string name="morphe_music_apple_music_artwork_title">Анимирана обложка на Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">Показва анимираната обложка на албума на Apple Music в плейъра, ако албумът има такава</string>
   <string name="morphe_music_animated_artwork_priority_title">Предпочитано изображение</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">Стъклени бутони за действие</string>
   <string name="morphe_music_glass_action_buttons_summary">Показва бутоните за действие на плейъра, като например „харесване“ и „споделяне“, в стъклен стил, за да останат четими върху анимираното изображение</string>
   <string name="morphe_music_sharp_album_art_corners_title">Остри ъгли на обложката на албума</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Показва обложката на албума на плейъра с квадратни ъгли вместо заоблени</string>
@@ -740,7 +741,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Показва квадратните обложки на Apple Music върху обложката на плейъра или в стила на плейъра на Apple Music, вместо като фон на плейъра, където по-голямата част от тях се отрязва</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Скриване на лентата със статус в плеъра на цял екран</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Скрива лентата със статус, докато контролите на плеъра са скрити</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Показва зацикленото видео Canvas като фон на плейъра. Използва вашия Spotify токен, същият като за текстовете на Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork на Apple Music&lt;/b&gt;&lt;br&gt;Показва анимираното обложка на албума върху обложката на плейъра.&lt;br&gt;&lt;br&gt;&lt;b&gt;Видео кадри на Yandex Music&lt;/b&gt;&lt;br&gt;Показва зациклен видео кадър като фон на плейъра. Не е необходим акаунт, но Yandex Music не е налична във всички страни.&lt;br&gt;&lt;br&gt;&lt;b&gt;Предпочитана обложка&lt;/b&gt;&lt;br&gt;Ако са активирани повече от една, се използва предпочитаната обложка, когато песента разполага с такава. Анимираната обложка не се показва, докато плейърът възпроизвежда видео.&lt;br&gt;&lt;br&gt;&lt;b&gt;Пълноекранен плейър&lt;/b&gt;&lt;br&gt;Показва анимираната обложка от всички източници като фон на плейъра. Контролите на плейъра се скриват след 5 секунди или при докосване на обложката, а лента показва песента, текстовете на живо и прогреса. Докоснете, за да покажете контролите отново, или докоснете текстовете, за да ги отворите.&lt;br&gt;&lt;br&gt;&lt;b&gt;Стъклени бутони за действие&lt;/b&gt;&lt;br&gt;Изчертава бутоните за действие на плейъра, като например „харесване“ и „споделяне“, като стъклени капсули. Работи с или без анимирана обложка.&lt;br&gt;&lt;br&gt;&lt;b&gt;Отказ от отговорност&lt;/b&gt;&lt;br&gt;Spotify Canvas използва неофициален Spotify API с вашия Spotify акаунт. Използвайте го с внимание</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Показва зацикленото видео Canvas като фон на плейъра. Използва вашия Spotify токен, същият като за текстовете на Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Обложка на Apple Music&lt;/b&gt;&lt;br&gt;Показва анимираната обложка на албума върху обложката на плейъра.&lt;br&gt;&lt;br&gt;&lt;b&gt;Видео кадри на Yandex Music&lt;/b&gt;&lt;br&gt;Показва зациклен видео кадър като фон на плейъра. Не е необходим акаунт, но Yandex Music не е налична във всички страни.&lt;br&gt;&lt;br&gt;&lt;b&gt;Предпочитана обложка&lt;/b&gt;&lt;br&gt;Ако са активирани повече от една, се използва предпочитаната обложка, когато песента разполага с такава. Анимираната обложка не се показва, докато плейърът възпроизвежда видео.&lt;br&gt;&lt;br&gt;&lt;b&gt;Пълноекранен плейър&lt;/b&gt;&lt;br&gt;Показва анимираната обложка от всички източници като фон на плейъра. Контролите на плейъра се скриват след 5 секунди или при докосване на обложката, а лента показва песента, текстовете на живо и прогреса. Докоснете, за да покажете контролите отново, или докоснете текстовете, за да ги отворите.&lt;br&gt;&lt;br&gt;&lt;b&gt;Стъклени бутони за действие&lt;/b&gt;&lt;br&gt;Изчертава бутоните за действие на плейъра, като например „харесване“ и „споделяне“, като стъклени капсули. Работи с или без анимирана обложка.&lt;br&gt;&lt;br&gt;&lt;b&gt;Отказ от отговорност&lt;/b&gt;&lt;br&gt;Spotify Canvas използва неофициален Spotify API с вашия Spotify акаунт. Използвайте го с внимание</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Apple Music плейър</string>
   <string name="morphe_music_apple_music_player_summary">Показва обложката на песента от край до край в горната част на плейъра, слита с фона. Музикалните клипове не се променят</string>
@@ -760,15 +761,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_source_all_disabled">Всички доставчици са деактивирани - вградени текстове и текстове, вградени във файла</string>
   <string name="morphe_music_lyrics_source_reset_title">Да се нулира редът на доставчиците?</string>
   <string name="morphe_music_lyrics_source_reset_message">Възстановяване на реда по подразбиране на доставчиците.</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist изисква и UniDict: в доставчика Offline Dictionary маркирайте „Chinese and Cantonese characters (UniDict)“ и първо изчакайте изтеглянето да приключи. Без него списък, който чете знаци, не дава четене.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist също изисква UniDict: в доставчика на офлайн речници отбележете \"Китайски и кантонски символи (UniDict)\" и изчакайте изтеглянето да приключи. Без него списък, който чете символи, няма да върне прочит
 
-Маркирайте списъците, които Rime Wordlist трябва да чете, след което натиснете „Запази“, за да ги изтеглите. Добавен от вас списък се премахва, когато го размаркирате.
+Отбележете списъците, които Rime Wordlist трябва да чете, след което докоснете Запази, за да ги изтеглите. Списък, който сте добавили, се премахва, когато го отбележите като неактивен
 
-Всеки списък е вашата таблица дума-към-четене, файл .dict.yaml с редове като:
+Всеки списък е ваша собствена таблица за съответствие между дума и прочит, .dict.yaml с редове като:
 字 ham
 典 din2
-Табулациите разделят колоните: думата, нейното четене и по желание теглото на това четене. Редовете, започващи с #, се игнорират. Списъците, които заглавката импортира, също се изтеглят."</string>
-  <string name="morphe_music_lyrics_rime_dict_no_table">Няма отметнат списък с думи за Rime за езика по-горе. Докоснете това име, за да отметнете такъв, или изберете език, който има списъкNo Rime word list is ticked for the language above. Tap this name to tick one, or pick a language that has a list</string>
+Табулации разделят колоните: думата, нейният прочит и по желание теглото на този прочит. Редовете, започващи с #, се игнорират. Списъците, които заглавието импортира, също се изтеглят"</string>
+  <string name="morphe_music_lyrics_rime_dict_no_table">Няма отметнат списък с думи за Rime за езика по-горе. Докоснете това име, за да отметнете такъв, или изберете език, който има списък</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Добавете списък с думи Rime</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">Файл .dict.yaml или zip архив, който съдържа такъв файл, с редове като 字 ham и 典 din2. Табулациите разделят думата, нейното четене и по желание теглото на това четене. Списъците, които заглавката импортира, също се изтеглят. Списъкът се извлича, когато го маркирате и натиснете „Запази“, а лицензът му е ваша отговорност да проверите</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Езиков код</string>
@@ -829,8 +830,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Автоматично извличане на текстове при сваляне</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Запазвайте текстовете отделно за изтеглените песни и плейлисти, включително и за съществуващите изтегляния, премахвайте ги при изтриване на изтеглянето и ги добавяйте към експортираните аудио файлове</string>
   <string name="morphe_music_lyrics_download_notif_title">Офлайн текстове</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Търсене на песни за офлайн текстове...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Запазване на офлайн текстове (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Търсене на песни за офлайн текстове…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Запазване на офлайн текстове (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Запазени офлайн текстове (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Вземи токен</string>
   <string name="morphe_music_token_dialog_log_in">Вход</string>
@@ -854,11 +855,11 @@ Second \"item\" text"</string>
 2. Отворете DevTools → Application → Cookies → open.spotify.com
 3. Копирайте стойността на \"sp_dc\""</string>
   <string name="morphe_music_spotify_login_title">Влезте в Spotify</string>
-  <string name="morphe_music_spotify_login_confirm">"Страницата за вход в Spotify се отваря в това приложение и бисквитката sp_dc се запазва, след като влезете.
+  <string name="morphe_music_spotify_login_confirm">"Страницата за вход в Spotify се отваря в това приложение и sp_dc бисквитката се запазва, след като влезете в профила си
 
-Използването на акаунт в Spotify по този начин не се подкрепя от условията за ползване на Spotify и Spotify може да блокира или деактивира акаунта.
+Използването на акаунт в Spotify по този начин не се подкрепя от условията за ползване на Spotify и Spotify може да блокира или деактивира акаунта
 
-Влезте с имейл и парола или с код за вход. Влизането чрез Google, Facebook или Apple може да не работи тук."</string>
+Влезте с имейл и парола или код за вход. Входът чрез Google, Facebook или Apple може да не работи тук"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc е запазен.</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc е изчистен</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc вече не работи. Поставете нов в настройките</string>
@@ -867,7 +868,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_spicylyrics_key_title">Клиентски ключ на Spicy Lyrics</string>
   <string name="morphe_music_spicylyrics_key_dialog_instruction">"Добавете Morphe от каталога на приложението Spicy Lyrics, след което поставете получения клиентски ключ.
 
-Използвайте публичния ключ (sl_pk_...). Никога не въвеждайте таен ключ (sl_sk_...) - тайните ключове трябва да останат на сървъра."</string>
+Използвайте публичния ключ (sl_pk_...). Никога не въвеждайте таен ключ (sl_sk_...) - тайните ключове трябва да останат на сървъра"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: клиентският ключ е запазен</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: клиентският ключ е изтрит</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: невалиден клиентски ключ - използвайте публикуем ключ, започващ с sl_pk_</string>
@@ -976,13 +977,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_time_literary_04_06">Първа светлина</string>
   <string name="morphe_music_lyrics_share_time_literary_06_08">Ранна сутрин</string>
   <string name="morphe_music_lyrics_share_time_literary_08_11">Сутрин</string>
-  <string name="morphe_music_lyrics_share_time_literary_11_13">Празен планински връх</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">Пладне</string>
   <string name="morphe_music_lyrics_share_time_literary_13_15">Следобед</string>
   <string name="morphe_music_lyrics_share_time_literary_15_17">Късен следобед</string>
   <string name="morphe_music_lyrics_share_time_literary_17_18">Смирак</string>
   <string name="morphe_music_lyrics_share_time_literary_18_19">Вечер</string>
   <string name="morphe_music_lyrics_share_time_literary_19_21">Залез</string>
-  <string name="morphe_music_lyrics_share_time_literary_21_00">Глубока нощ</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">Дълбока нощ</string>
   <string name="morphe_music_lyrics_share_layer_weekday">Ден от седмицата</string>
   <string name="morphe_music_lyrics_share_guess">Познай</string>
   <string name="morphe_music_lyrics_share_guess_prompt">Познай песента?</string>
@@ -1020,8 +1021,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_photo_failed">Избраната снимка не можа да бъде заредена</string>
   <string name="morphe_music_lyrics_share_card_cta">Сподели карта</string>
   <string name="morphe_music_lyrics_copy_text_cta">Копирай текст</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Зареждане на снимка...</string>
-  <string name="morphe_music_lyrics_share_preparing">Създаване на карта...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Зареждане на снимка…</string>
+  <string name="morphe_music_lyrics_share_preparing">Създаване на карта…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Цветова палитра %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Неизвестна песен</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Китайски и кантонски знаци (UniDict, ~8 MB)</string>
@@ -1155,7 +1156,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_player_live_gap_interlude_4">Интерлюдия</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_1">Текстът приключи</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_2">Край на текста</string>
-  <string name="morphe_music_lyrics_player_live_gap_outro_3">Инструментален аутро</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Инструментално аутро</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_4">Аутро</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Формат на заглавието/изпълнителя на песента</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Формат на песента, показана с текстовете в миниплейъра и MediaSession. {t} е заглавието, {a} е изпълнителят и {v} е версията, например Acoustic, когато източникът на текстовете предоставя такава. Текстът между две двоеточки се показва само когато всяка променлива в него има стойност; напишете \\: за обикновено двоеточие. Всеки ред се показва поредно, като се сменя при всяка промяна на текста</string>
@@ -1169,12 +1170,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Минималната стойност трябва да бъде 0 или повече. Максималната стойност трябва да бъде по-голяма от 0 и поне колкото минималната</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Ограничения за дължина на реда</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Лимити на редовете за текст и изпълнител за миниплеера и MediaSession, както и тегло на символи с пълна ширина</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Ограничение за реда на текста
-Разделете по-дългите текстове на балансирани половини. 0 изключва разделянето."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Лимит на редовете с текст
+Разделя по-дългите текстове на балансирани половини. 0 изключва разделянето"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Ограничение за реда на изпълнителя
-Разделя попълнения формат на песента на циклични кадри. 0 изключва разделянето."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_weight">"Тегло на знаци с пълна ширина
-Важи и за двете ограничения. При 1.75, четири знака с пълна ширина се броят като 7."</string>
+Разделя попълнения формат на песента на циклични кадри. 0 изключва разделянето"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_weight">"Тегло на пълноширинни символи
+Важи и за двата лимита. При 1,75 четири пълноширинни символа се броят като 7"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">Въведете цели числа за лимитите от 0 до 10000 и тегло на знака, по-голямо от 0</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">Инструментална пауза</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">Показва се в миниплейъра и MediaSession по време на инструментална пауза. Всеки ред е един анимационен кадър. {t} е заглавието, {a} е изпълнителят, а {lrc} е последният ред от текста</string>
@@ -1269,9 +1270,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_no_text">Няма текст за синхронизиране – вместо това се транскрибира</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC не може да обработи тази песен</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">Кредитите за QuickLRC са изчерпани за тази песен</string>
-  <string name="morphe_music_lyrics_about_summary">"Текстовете на песните се съпоставят по заглавие и изпълнител; необичайните метаданни може да не върнат резултат или да покажат грешната версия. Използвайте refresh за смяна на версиите. Доставчиците, означени с *, изискват токен. Всички активирани доставчици не винаги се заявяват във вашия ред, но отговарят според скоростта си.
+  <string name="morphe_music_lyrics_about_summary">"Текстовете се съответстват по заглавие и изпълнител; необичайните метаданни може да не върнат резултати или да върнат грешната версия. Използвайте \"обновяване\", за да превключите версиите. Доставчиците, маркирани с *, изискват токен. Всички активирани доставчици не винаги се запитват в предоставения от вас ред, а отговарят въз основа на своята скорост.
 
-Текстовете идват от услуги на трети страни, които нямат връзка с Morphe, не са спонсорирани или одобрени от него. Всяка от тях се използва както е предоставена: текстовете, наличността им и лицензирането остават при тези услуги и лицензиращите ги страни, а използването им може да подлежи на техните условия за ползване. До активираната услуга достига само заявката за справка - заглавието, изпълнителят и, където е необходимо, видео ID-то. Незадължителната AI крайна точка и транскрипцията QuickLRC се изпълняват само след като ги конфигурирате и получават текста на песните или URL адреса на видеото."</string>
+Текстовете идват от услуги на трети страни, които не са свързани с Morphe, не са спонсорирани или одобрени от Morphe. Всеки от тях се използва в оригиналния си вид: текстовете, тяхната наличност и лицензирането им остават при тези услуги и техните лицензодатели, а използването им може да бъде обект на техните условия за ползване. До активираната услуга достига само запитването, което сте поискали – заглавието, изпълнителят и, когато услугата изисква това, видеото ID. Опционалният AI ендпоинт и транскрипцията на QuickLRC се изпълняват само след като ги конфигурирате и получават текста на песента или URL адреса на видеото на тракта"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Активирайте само доставчиците, които използвате, или запазете настройките по подразбиране – постоянните заявки могат да претоварят малките общностни сайтове за текстове</string>
   <string name="morphe_music_lyrics_hide_info_title">Скриване на реда с кредитна информация</string>
   <string name="morphe_music_lyrics_hide_info_summary">Скриване на реда с кредитна информация, показан под текста.</string>
@@ -1286,7 +1287,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_translation_provider_title">Превод</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Романизация или транслитерация</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Изберете кой език да има фуригана или ръководства за произношение над знаците</string>
-  <string name="morphe_music_lyrics_text_size_ai_hint">Стил на текста: размер на шрифта в sp, цвят на текста (по подразбиране white, цвят на албума, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, персонален цвят) и персонален качен шрифт ttf или otf, отделно за панела и за цял екран или заедно за двете</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Стил на текста: размер на шрифта в sp, цвят на текста (по подразбиране бял, цвят на албума, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, персонален цвят) и персонален качен шрифт ttf или otf, отделно за панела и за цял екран или заедно за двете</string>
   <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Стил на фона на текстовете: по подразбиране, динамично размазване (анимирано или статично), обложка на албума, плътен цвят, персонална снимка или анимирано изображение; анимиране на динамичния фон; предварително зададени фонови цветове и персонален цвят; отделен фон за панела и за цял екран</string>
   <string name="morphe_music_lyrics_animation_style_ai_hint">Стил на подчертаване на думите (Smooth, Sharp, Character, Karaoke) и анимация на превъртане (Simple, Spring, Relaxed)</string>
   <string name="morphe_music_lyrics_save_format_ai_hint">Кои файлове се записват при запазване на текстовете: само оригиналният файл, TTML, LRC или всички формати</string>
@@ -1306,7 +1307,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">Подкана за ключови думи</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">URL адрес на API endpoint (напр. https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Заместители: {task}, {language}, {title}, {artist}, {count}, {lines}. Неизвестните се оставят така, както са въведени.</string>
-  <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Настройките бяха запазени, но AI крайната точка все още не е използвана</string>
+  <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Настройките бяха запазени, но AI крайната точка все още не може да се използва</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Настройките бяха запазени</string>
   <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Запазено в слот %s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Настройките са възстановени по подразбиране</string>
@@ -1331,8 +1332,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_config_api_token_label">API ключ (по желание)</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_label">Допълнително тяло на заявката (опционален JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Допълнителни заглавки за заявка (по желание JSON)</string>
-  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Заключвайте имената и стойностите в кавички, напр. {\"api-key\": \"abc\"}. Незаключена стойност, съдържаща / : или число, се отхвърля. Празна стойност премахва заглавието</string>
-  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Заключвайте имената и стойностите в кавички, напр. {\"temperature\": 0.3}. Незаключена стойност, съдържаща / или :, се отхвърля. Моделът и съобщенията не могат да бъдат задавани тук</string>
+  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Поставяйте имената и стойностите в кавички, напр. {\"api-key\": \"abc\"}. Стойност без кавички, съдържаща / : или число, се отхвърля. Празна стойност премахва заглавието</string>
+  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Поставяйте имената и стойностите в кавички, напр. {\"temperature\": 0.3}. Стойност без кавички, съдържаща / или :, се отхвърля. Моделът и съобщенията не могат да бъдат задавани тук</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Усилие на разсъждението</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">По подразбиране</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Изключително високо</string>
@@ -1386,9 +1387,9 @@ Second \"item\" text"</string>
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Не е намерена връзка към %s за тази песен</string>
   <string name="morphe_music_background_audio_video_search_title">Търсене във фонов режим</string>
-  <string name="morphe_music_background_audio_video_search_summary">Търси другата версия на всяка песен, докато тя се възпроизвежда, така че превключването да е по-бързо, а точката на превключвателя показва, че е намерено музикално видео. Използва повече данни и батерия</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Търсене само през Wi-Fi</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">Търсенето във фонов режим е временно спряно при мобилни данни. Докосването на превключвателя все още стартира търсене</string>
+  <string name="morphe_music_audio_video_search_summary">Търси другата версия на всеки трак, докато той се възпроизвежда, така че превключването да е по-бързо, а точката върху превключвателя да показва, че е намерено музикално видео. Използва повече данни и батерия</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Само при Wi-Fi</string>
+  <string name="morphe_music_audio_video_search_entry_always">Винаги</string>
   <string name="morphe_music_audio_video_switch_versions">Изберете версия</string>
   <string name="morphe_music_audio_video_switch_search_again">Търсене отново</string>
   <string name="morphe_music_audio_video_switch_current_picture">Показване на текущото видео</string>
@@ -1673,9 +1674,19 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_sync_other_account_message">"Резервното копие на плейлистата на това устройство не е намерено в този акаунт. Тя е била променена или изтрита, или е влязъл друг акаунт.
 
 Да се използва ли този акаунт за резервно копиране от сега нататък?"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">Хей, върнах се с твоите „Любими“! Възстановени са %1$s песни (%2$s са в опашка за изтегляне).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Хей, върнах се с Любимите ти! Възстановени са %1$s песни (%2$s са в опашка за изтегляне)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">Хей, върнах се с твоите „Любими“!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">И аз ти липсвах! Твоите любими интелигентни изтегляния са отново тук.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">И аз ти липсвах! Твоите любими интелигентни изтегляния са отново тук</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">Език и услуга, използвани за превод на коментари</string>
+  <string name="morphe_live_chat_translate_exclude_title">Изключени езици</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Коментарите на тези езици не се превеждат</string>
+  <string name="morphe_caption_language_search">Търсене на езици</string>
+  <string name="morphe_caption_language_no_matches">Няма съвпадащи езици</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Доставчик на преводи</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">API ключ за DeepL</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">Вашият API ключ за DeepL. Google Преводач се използва, ако DeepL не успее, например когато месечният лимит на ключа бъде достигнат</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">напр. скриване на бутона за надграждане, показване на текстове, прескачане на спонсорирани сегменти</string>
   <string name="morphe_settings_assistant_offtopic_note">Намирам само настройки за персонализиране и модифициране на приложението YouTube Music. Опитайте нещо като \"скрий бутона за надграждане\" или \"покажи текст на песните\"</string>
@@ -1713,22 +1724,22 @@ Second \"item\" text"</string>
   <string name="morphe_music_builtin_no_podcast_videos_path">Настройки &gt; Спестяване на данни &gt; Не възпроизвеждай видеоклипове на подкасти</string>
   <string name="morphe_music_builtin_no_podcast_videos_does">Възпроизвежда епизоди на подкасти само като аудио</string>
   <string name="morphe_music_builtin_device_files_title">Покажи файлове от устройството</string>
-  <string name="morphe_music_builtin_device_files_path">Настройки &gt; Изтегляния и памет &amp; памет &gt; Покажи файлове от устройството</string>
+  <string name="morphe_music_builtin_device_files_path">Настройки &gt; Изтегляния и памет &gt; Покажи файлове от устройството</string>
   <string name="morphe_music_builtin_device_files_does">Показва аудио файловете, съхранени на вашия телефон</string>
   <string name="morphe_music_builtin_download_wifi_title">Изтегляне само през Wi-Fi</string>
-  <string name="morphe_music_builtin_download_wifi_path">Настройки &gt; Изтегляния и памет &amp; памет &gt; Изтегляне само през Wi-Fi</string>
+  <string name="morphe_music_builtin_download_wifi_path">Настройки &gt; Изтегляния и памет &gt; Изтегляне само през Wi-Fi</string>
   <string name="morphe_music_builtin_download_wifi_does">Изтегля само през Wi-Fi</string>
   <string name="morphe_music_builtin_download_quality_title">Качество на изтегляне</string>
-  <string name="morphe_music_builtin_download_quality_path">Настройки &gt; Изтегляния и памет &amp; памет &gt; Аудио качество / Видео качество</string>
+  <string name="morphe_music_builtin_download_quality_path">Настройки &gt; Изтегляния и памет &gt; Аудио качество / Видео качество</string>
   <string name="morphe_music_builtin_download_quality_does">Задава качеството на изтегляне</string>
   <string name="morphe_music_builtin_smart_downloads_title">Интелигентни изтегляния</string>
-  <string name="morphe_music_builtin_smart_downloads_path">Настройки &gt; Изтегляния и памет &amp; памет &gt; Интелигентни изтегляния</string>
+  <string name="morphe_music_builtin_smart_downloads_path">Настройки &gt; Изтегляния и памет &gt; Интелигентни изтегляния</string>
   <string name="morphe_music_builtin_smart_downloads_does">Изтегля автоматично наскоро възпроизведени песни</string>
   <string name="morphe_music_builtin_notifications_title">Известия</string>
   <string name="morphe_music_builtin_notifications_path">Настройки &gt; Известия</string>
   <string name="morphe_music_builtin_notifications_does">Избира кои известия да ви изпраща YouTube Music</string>
   <string name="morphe_music_builtin_history_title">История на гледането и търсенето</string>
-  <string name="morphe_music_builtin_history_path">Настройки &gt; Поверителност и данни &amp; данни &gt; Паузиране на историята на гледането / Паузиране на историята на търсенето</string>
+  <string name="morphe_music_builtin_history_path">Настройки &gt; Поверителност и данни &gt; Паузиране на историята на гледането / Паузиране на историята на търсенето</string>
   <string name="morphe_music_builtin_history_does">Паузира историята на гледане или търсене</string>
   <!-- interaction.askmusic.askMusicPatch -->
   <string name="morphe_music_ask_music_screen_title">Попитайте Music Studio</string>
@@ -1844,9 +1855,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">Замяна на %s с друга песен</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Спектрограма</string>
-  <string name="morphe_music_spectrogram_summary">Добавя спектрограма към менюто на плейъра, която показва жива спектрограма на песента</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">Бутон за спектрограма в горната лента</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">Премества спектрограмата от менюто на плейъра в горната лента на плейъра</string>
+  <string name="morphe_music_spectrogram_button_summary">Показва спектрограма на живо на песента</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">В менюто на плейъра</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">В горната лента на плейъра</string>
   <string name="morphe_music_spectrogram_settings">Настройки</string>
   <string name="morphe_music_spectrogram_now">сега</string>
   <string name="morphe_music_spectrogram_waiting">Пуснете песен, за да я видите тук</string>

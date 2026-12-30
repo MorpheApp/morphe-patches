@@ -141,12 +141,12 @@ Wil je %2$s als standaardclient instellen?"</string>
 
 Voor het afspelen van video's is Android System WebView nodig. Schakel het in en update het naar de nieuwste versie.
 
-Tik op OK om Android System WebView te openen."</string>
+Tik op OK om Android System WebView te openen"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView is verouderd (versie %s).
 
 Het afspelen van video's kan mislukken totdat Android System WebView is bijgewerkt naar de nieuwste versie.
 
-Tik op OK om Android System WebView te openen."</string>
+Tik op OK om Android System WebView te openen"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView is niet geïnstalleerd. Installeer het om het afspelen van video\'s op te lossen</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Druk hieronder op doorgaan om aan te melden"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Speelt de originele audio af in plaats van de versie met een gecomprimeerd dynamisch bereik</string>
   <string name="morphe_disable_loudness_normalization_title">Schakel luidthenormalisatie uit</string>
   <string name="morphe_disable_loudness_normalization_summary">Speelt harde audio af op het originele volume in plaats van het te verlagen naar een standaardniveau</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Audiofocus negeren</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Mix het geluid met muziek, games, podcasts of een stream van een andere app zonder dat een van beide de ander pauzeert</string>
+  <string name="morphe_ignore_audio_focus_summary">Speelt tegelijkertijd met andere apps die geluid afspelen of opnemen. Het afspelen wordt ook niet gepauzeerd voor telefoongesprekken of alarmen</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Forceer de originele audiotaal</string>
   <string name="morphe_force_original_audio_summary">Speelt altijd het originele audiospoor van de video af in plaats van een nagesynchroniseerde versie</string>
@@ -307,7 +311,7 @@ Druk hieronder op doorgaan om aan te melden"</string>
 %s"</string>
   <string name="morphe_video_effects_custom_cut_off_message">"De code eindigt in een functie of opmerking, dus deze is waarschijnlijk afgekapt tijdens het kopiëren of plakken. Geplakte tekst kan worden afgekapt bij %s tekens.
 
-Vraag de AI om kortere code, of plak de code in delen."</string>
+Vraag de AI om kortere code, of plak de code in delen"</string>
   <string name="morphe_video_effects_custom_copy_error">Fout kopiëren</string>
   <string name="morphe_video_effects_custom_save_anyway">Toch opslaan</string>
   <string name="morphe_video_effects_custom_delete_title">Effect verwijderen?</string>
@@ -414,11 +418,15 @@ Als dit later wordt uitgeschakeld, wordt aanbevolen de appgegevens te wissen om 
   <string name="morphe_custom_font_file_summary">Kies een TTF- of OTF-lettertypebestand</string>
   <string name="morphe_custom_font_file_invalid">Het gekozen bestand is geen TTF- of OTF-lettertype</string>
   <string name="morphe_custom_font_failed_to_load">Het aangepaste lettertype kon niet worden geladen en is uitgeschakeld</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Glasstijl</string>
+  <string name="morphe_glass_style_summary">Matglas vervaagt wat erachter staat, vloeibaar glas buigt het ook. \'Uit\' schakelt het glas overal uit, ongeacht wat er hieronder is gekozen</string>
+  <string name="morphe_glass_style_entry_frosted">Mat</string>
+  <string name="morphe_glass_style_entry_liquid">Vloeibaar</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Glazen menu\'s</string>
-  <string name="morphe_glass_menus_screen_summary">Menu\'s als matglas over de vervaagde inhoud erachter</string>
+  <string name="morphe_glass_menus_screen_title">Menu\'s</string>
   <string name="morphe_glass_menus_title">Glazen menu\'s inschakelen</string>
-  <string name="morphe_glass_menus_summary">Toont menu\'s en bottom sheets als matglas, waarbij de inhoud erachter vervaagd is</string>
+  <string name="morphe_glass_menus_summary">Toont menu\'s en bottom sheets als glas, waarbij de inhoud erachter vervaagd is</string>
   <string name="morphe_glass_menus_opacity_summary">In hoeverre het menu de vervaagde inhoud bedekt (0 is transparant, 100 is ondoorzichtig)</string>
   <string name="morphe_glass_menus_blur_title">Vervaging</string>
   <string name="morphe_glass_menus_blur_summary">In hoeverre de inhoud achter het menu wordt vervaagd</string>
@@ -505,6 +513,8 @@ De ID van de video die je bekijkt wordt naar de Return YouTube Dislike API gestu
   <string name="morphe_appearance_title">Uiterlijk</string>
   <string name="morphe_buttons_category_title">Knoppen</string>
   <string name="morphe_glass_category_title">Glas</string>
+  <string name="morphe_glass_places_category_title">Waar het te gebruiken</string>
+  <string name="morphe_glass_screen_summary">Glaseffect van de navigatiebalk, de miniplayer, menu\'s en andere delen van de app</string>
   <string name="morphe_cancel">Annuleren</string>
   <string name="morphe_comments_screen_summary">Kies welke componenten er in het reactiegedeelte verschijnen</string>
   <string name="morphe_comment_translate_title">Opmerkingen vertalen</string>

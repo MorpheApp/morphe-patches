@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Mentés</string>
   <string name="morphe_quick_button_entry_follow">Bejegyzés követése</string>
   <string name="morphe_quick_button_entry_hide">Elrejtés</string>
-  <string name="morphe_quick_buttons_action_failed">Személyes beállítások miatt ez a művelet nem futtatható. Próbálja meg a Megosztás gombbal.</string>
+  <string name="morphe_quick_buttons_action_failed">Nem sikerült elindítani ezt a műveletet. Próbálja meg a Megosztás gombbal</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Képernyőfotó-felugró párbeszéd letiltása</string>
   <string name="morphe_disable_screenshot_popup_summary">Letiltja a képernyőfotó készítésekor megjelenő felugró párbeszédet</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"Közösség alapítása\" sáv elrejtése</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Nemrég látogatott közösségek korláta</string>
-  <string name="morphe_recently_visited_limit_summary">Válaszd ki, hogy hány közösséget szeretnél megtartani (%1$s–%2$s). Ha csökkented a határot, a Reddit eltávolítja a régebbi bejegyzéseket a következő alkalommal, amikor meglátogatod a közösséget</string>
+  <string name="morphe_recently_visited_limit_summary">Válassza ki, hogy hány közösséget tartson meg (%1$s-%2$s). Ha csökkenti a limitet, a Reddit eltávolítja a régebbi bejegyzéseket a következő alkalommal, amikor ellátogat egy közösségbe</string>
   <string name="morphe_recently_visited_limit_invalid">Adj meg egy egész számot %1$s és %2$s között</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe beállítások megjelenítése</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Automatikusan elutasítja az értesítési javaslatok ablakot egy subreddit felkeresésekor</string>
   <string name="morphe_permanently_disable_nsfw_title">NSFW tartalmak végleges tiltása</string>
   <string name="morphe_permanently_disable_nsfw_summary">Tiltja az NSFW tartalmakat és az NSFW keresési eredményeket minden fiók számára és az anonim böngészésnél is. Ez a művelet visszafordíthatatlan</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Az NSFW tartalmak és az NSFW keresési eredmények minden fiók számára és az anonim böngészésnél is le lesz tiltszve.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Az NSFW tartalmak és az NSFW keresési eredmények le lesznek tiltva minden fiókban és a névtelen böngészésnél is.
 
-Ez az alkalmazásban nem kapcsolható ki. Csak az alkalmazás adatainak törlése tudja visszaállítani."</string>
+Ez az alkalmazáson belül nem kapcsolható ki. Csak az alkalmazás adatainak törlése vonja vissza"</string>
   <string name="morphe_nsfw_blocked_title">Az NSFW tartalmak véglegesen le vannak tiltva</string>
   <string name="morphe_nsfw_blocked_message">Ez a tartalom nem érhető el, mert az NSFW tartalom véglegesen ki van kapcsolva</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW tartalomra figyelmeztető ablak elrejtése</string>
@@ -672,11 +672,11 @@ Ez az alkalmazásban nem kapcsolható ki. Csak az alkalmazás adatainak törlés
   <string name="morphe_theme_contrast_bad_boxes">! A szöveg nehezen olvasható lehet (%s:1). Az alkalmazás itt megtartja a Reddit színét</string>
   <string name="morphe_theme_reset_all">Összes szín alaphelyzetbe állítása</string>
   <string name="morphe_theme_reset_all_title">Minden szín alaphelyzetbe állítása?</string>
-  <string name="morphe_theme_reset_all_message">Minden témaszín visszálly vissza a Reddit saját színeire. A logó és a betűkészlet beállításai változatlanok maradnak.</string>
+  <string name="morphe_theme_reset_all_message">Minden témaszín visszatér a Reddit saját színeire. A logó és a betűkészlet beállításai megmaradnak</string>
   <string name="morphe_theme_apply">Alkalmaz</string>
   <string name="morphe_theme_apply_hint">Indítsd újra a Redditet az új színek használatához</string>
   <string name="morphe_theme_advanced_colors_title">Haladó színek</string>
-  <string name="morphe_theme_advanced_colors_summary">Egyenként beállítható színek, Material You intenzitás és a háttérkép gomb.</string>
+  <string name="morphe_theme_advanced_colors_summary">Minden szín külön, a Material You erőssége és a háttérkép gomb</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Népszerű polcok elrejtése</string>
   <string name="morphe_hide_trending_shelves_summary">Elrejti a népszerű polcokat a hírfolyamból és a keresési javaslatokból</string>
@@ -858,7 +858,7 @@ Ez az alkalmazásban nem kapcsolható ki. Csak az alkalmazás adatainak törlés
 &lt;br/&gt;&lt;br/&gt;
 Az újabb verzióból származó alkalmazásadatok nem működnek a régebbi verziókkal, és az alkalmazás nem működhet megfelelően.
 &lt;br/&gt;&lt;br/&gt;
-A régebbi verzió használatához &lt;b&gt;törölnie&lt;/b&gt; kell a Redditet, majd telepítenie a régebbi verziót."</string>
+A régebbi verzió használatához &lt;b&gt;törölnie&lt;/b&gt; kell a Redditet, majd telepítenie a régebbi verziót"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Alkalmazásinformációk megnyitása</string>
   <string name="morphe_app_downgrade_dialog_title">Visszalépés nem támogatott</string>
   <string name="morphe_comments_screen_title">Megjegyzések</string>

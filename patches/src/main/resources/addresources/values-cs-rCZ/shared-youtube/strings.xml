@@ -111,7 +111,7 @@ Toto nastavení nezmění ikonu v žádném z těchto umístění:
 • Ikona Android Auto
 
 Pokud chcete ikonu změnit všude, aplikujte záplatu znovu a změňte volbu záplaty „Ikona aplikace“"</string>
-  <string name="morphe_custom_branding_notification_icon_title">Oznámení</string>
+  <string name="morphe_custom_branding_notification_icon_title">Ikona oznámení</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Malá ikona v stavovém řádku a oznámeních</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Přizpůsob ikonu aplikace</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe přehrávání</string>
@@ -139,14 +139,14 @@ Nastavit %2$s jako výchozího klienta?"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView je vypnut nebo není nainstalován.
 
-Pro přehrávání videí je vyžadován Android System WebView. Zapněte jej a aktualizujte na nejnovější verzi.
+Pro přehrávání videa je vyžadován Android System WebView. Zapněte jej a aktualizujte na nejnovější verzi.
 
-Klepněte na OK pro otevření Android System WebView."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Verze Android System WebView je zastaralá (verze %s).
+Klepněte na OK pro otevření Android System WebView"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView je zastaralý (verze %s).
 
-Přehrávání videí nemusí fungovat, dokud nebude Android System WebView aktualizován na nejnovější verzi.
+Přehrávání videa může selhat, dokud nebude Android System WebView aktualizován na nejnovější verzi.
 
-Klepněte na OK pro otevření Android System WebView."</string>
+Klepněte na OK pro otevření Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView není nainstalován. Pro opravu přehrávání videí jej nainstalujte</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -168,22 +168,22 @@ Chyba může zastavit videostreamy těchto klientů"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Spustí se jednou na každé stránce, když se stránka začíná načítat, před přehrávačem stránky
 // Chyba se zobrazí v oznámení. Po změně aplikaci restartujte
 
-// Set a value before the player of the page reads it
+// Nastavte hodnotu dříve, než ji přehrávač stránky přečte
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Wrap a function of the page, such as its network requests
+// Obalte funkci stránky, například její síťové požadavky
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
 };
 
-// Change the data the page reads
+// Změňte data, která stránka čte
 const parse = JSON.parse;
 JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Run code once the page is loaded. console.error is shown in the debug log
+// Spusťte kód po načtení stránky. Hodnota console.error se zobrazí v ladicím protokolu
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
@@ -280,6 +280,10 @@ Chcete-li se přihlásit, stiskněte níže tlačítko Pokračovat"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Přehrává původní audio namísto verze s komprimovaným dynamickým rozsahem</string>
   <string name="morphe_disable_loudness_normalization_title">Zakázat normalizaci hlasitosti</string>
   <string name="morphe_disable_loudness_normalization_summary">Přehrává hlasité audio v původní hlasitosti namísto jeho snížení na standardní úroveň</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignorovat audio fokus</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Míchejte zvuk s hudbou, hrami, podcasty nebo streamem z jiné aplikace, aniž by jedna z nich druhou pozastavila</string>
+  <string name="morphe_ignore_audio_focus_summary">Hraje současně s ostatními aplikacemi, které přehrávají nebo nahrávají zvuk. Přehrávání se rovněž nepozastaví při telefonických hovorech nebo u alarmů</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Vynutit původní jazyk zvuku</string>
   <string name="morphe_force_original_audio_summary">Vždy přehrává původní zvukovou stopu videa namísto dabované verze</string>
@@ -302,12 +306,12 @@ Chcete-li se přihlásit, stiskněte níže tlačítko Pokračovat"</string>
   <string name="morphe_video_effects_custom_name_empty">Zadejte název efektu</string>
   <string name="morphe_video_effects_custom_name_exists">Efekt s tímto názvem již existuje</string>
   <string name="morphe_video_effects_custom_error_title">Efekt obsahuje chybu</string>
-  <string name="morphe_video_effects_custom_error_message">"Videa jsou zobrazována bez efektu, dokud nebude kód opraven. Tuto chybu předați AI, která kód napsala:
+  <string name="morphe_video_effects_custom_error_message">"Videa jsou zobrazována bez efektu, dokud nebude kód opraven. Tuto chybu předejte AI, která kód napsala:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kód končí uvnitř funkce nebo komentáře, takže byl pravděpodobně při kopírování nebo vkládání odříznut. Vložený text může být odříznut u %s znaků.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kód končí uvnitř funkce nebo komentáře, takže byl pravděpodobně při kopírování nebo vkládání odříznut. Vložený text může být odříznut na %s znacích.
 
-Požádejte AI o kratší kód, nebo kód vložte po částech."</string>
+Požádejte AI o kratší kód nebo kód vkládejte po částech"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopírovat chybu</string>
   <string name="morphe_video_effects_custom_save_anyway">Uložit i tak</string>
   <string name="morphe_video_effects_custom_delete_title">Smazat efekt?</string>
@@ -414,11 +418,15 @@ Pokud je funkce později vypnuta, doporučuje se vymazat data aplikace, aby se p
   <string name="morphe_custom_font_file_summary">Vyberte soubor písma TTF nebo OTF</string>
   <string name="morphe_custom_font_file_invalid">Vybraný soubor není písmo TTF nebo OTF</string>
   <string name="morphe_custom_font_failed_to_load">Vlastní písmo se nepodařilo načíst a je vypnuto</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Styl skla</string>
+  <string name="morphe_glass_style_summary">Matné sklo rozostřuje to, co je za ním, tekuté sklo to navíc ohýbá. Možnost Vypnuto vypne sklo všude, bez ohledu na to, co je vybráno níže</string>
+  <string name="morphe_glass_style_entry_frosted">Matné</string>
+  <string name="morphe_glass_style_entry_liquid">Tekuté</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Skleněná menu</string>
-  <string name="morphe_glass_menus_screen_summary">Menu jako mléčné sklo nad rozostřeným obsahem za nimi</string>
+  <string name="morphe_glass_menus_screen_title">Menu</string>
   <string name="morphe_glass_menus_title">Zapnout skleněná menu</string>
-  <string name="morphe_glass_menus_summary">Zobrazuje menu a spodní panely jako mléčné sklo, přičemž obsah za nimi je rozmazaný</string>
+  <string name="morphe_glass_menus_summary">Zobrazuje menu a spodní panely jako sklo, přičemž obsah za nimi je rozmazán</string>
   <string name="morphe_glass_menus_opacity_summary">Jak moc menu překrývá rozmazaný obsah (0 je čiré, 100 je neprůhledné)</string>
   <string name="morphe_glass_menus_blur_title">Rozmazání</string>
   <string name="morphe_glass_menus_blur_summary">Jak moc je obsah za menu rozmazaný</string>
@@ -444,7 +452,7 @@ Pokud je funkce později vypnuta, doporučuje se vymazat data aplikace, aby se p
 
 Počty pocházejí z dat archivovaných před odstraněním a pro novější videa jsou odhadovány na základě hlasů uživatelů, takže jsou přibližné a aktualizují se každých pár dní.
 
-ID videa, které sledujete, je odesláno do API Return YouTube Dislike a vaše likes a dislikes jsou odesílány anonymně pro zlepšení odhadů"</string>
+ID videa, které sledujete, je odesláno do API Return YouTube Dislike a vaše lajky a nelíbí se mi jsou odesílány anonymně pro zlepšení odhadů"</string>
   <!-- Statistic strings are shown in the settings only when Morphe debug mode is enabled. Typical users will never see these. -->
   <string name="morphe_ryd_statistics_category_title">Statistiky Return YouTube Dislike pro toto zařízení</string>
   <string name="morphe_ryd_statistics_getFetchCallResponseTimeAverage_title">Doba odezvy API, průměr</string>
@@ -500,13 +508,15 @@ ID videa, které sledujete, je odesláno do API Return YouTube Dislike a vaše l
   <string name="morphe_change_start_page_entry_search">Hledat</string>
   <string name="morphe_change_start_page_entry_subscriptions">Odběry</string>
   <string name="morphe_change_start_page_title">Počáteční stránka</string>
-  <string name="morphe_change_start_page_ai_hint">Která karta nebo stránka se při otevření aplikace zobrazí, například Předplatná, Objevovat nebo Knihovna</string>
+  <string name="morphe_change_start_page_ai_hint">Která karta nebo stránka se při otevření aplikace zobrazí, například Odběry, Prozkoumat nebo Knihovna</string>
   <string name="morphe_action_buttons_screen_title">Akční tlačítka</string>
   <string name="morphe_flyout_menu_screen_title">Rozbalovací nabídka</string>
   <string name="morphe_miniplayer_screen_title">Mini přehrávač</string>
   <string name="morphe_appearance_title">Vzhled</string>
   <string name="morphe_buttons_category_title">Tlačítka</string>
   <string name="morphe_glass_category_title">Sklo</string>
+  <string name="morphe_glass_places_category_title">Kde použít</string>
+  <string name="morphe_glass_screen_summary">Skleněný efekt navigační lišty, miniplayeru, menu a jiných částí aplikace</string>
   <string name="morphe_cancel">Zrušit</string>
   <string name="morphe_comments_screen_summary">Vyberte, které prvky se mají zobrazovat v sekci komentářů</string>
   <string name="morphe_comment_translate_title">Přeložit komentáře</string>
@@ -561,7 +571,7 @@ ID videa, které sledujete, je odesláno do API Return YouTube Dislike a vaše l
   <string name="morphe_time_adjustment_step_title">Krok úpravy času</string>
   <string name="morphe_toast_on_connection_error_title">Zobrazovat upozornění o chybě připojení</string>
   <string name="morphe_toast_on_skip_title">Zobrazit oznámení o přeskočení</string>
-  <string name="morphe_translated_only">Pouze přeločené</string>
+  <string name="morphe_translated_only">Pouze přeložené</string>
   <string name="morphe_translating">Překládání…</string>
   <string name="morphe_translation_language_title">Jazyk překladu</string>
   <string name="morphe_username_change_unknown_error">Nelze změnit uživatelské jméno: Stav: %1$s %2$s</string>

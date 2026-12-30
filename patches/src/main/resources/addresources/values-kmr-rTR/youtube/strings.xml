@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Ask ji bo vê vîdyoyê nehat vekirin</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Bendeka Ask li menuya flyout zêde bike</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Bendekê kurteya vîdyoyê li menuya flyout a feedê zêde dike</string>
-  <string name="morphe_ask_summarize_loading">Kurteya vîdyoyê tê kirin...</string>
+  <string name="morphe_ask_summarize_loading">Kurteya vîdyoyê tê kirin…</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Ask ji bo hesaba we an welatê we yê niha berdest nîne</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
@@ -100,6 +100,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_relevance">Têkilî</string>
   <string name="morphe_channel_search_sort_shortest">Herî kurt</string>
   <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_other">Encamên din</string>
   <string name="morphe_search_results_show_more">Zêdetir nîşan bide</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Li şîroveyan bigere</string>
@@ -247,7 +248,6 @@ Foldera eksportê: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">\'Bi pressingê bikeşe\' veguherîne</string>
   <string name="morphe_hold_gesture_screen_unlock">Ji bo vekirinê bitikîne</string>
   <string name="morphe_hold_gesture_slide_to_seek_summary">Gava \'slide to seek\' vekirî ye nayê bikaranîn</string>
-  <string name="morphe_hold_gesture_slide_to_seek_toast">Gava \'slide to seek\' vekirî ye, gestureya hold nayê bikaranîn</string>
   <string name="morphe_hold_gesture_speed_max_title">Leza herî lehvî</string>
   <string name="morphe_hold_gesture_speed_max_summary">Leza le xira kirin a herî bilez ku kishan dikare bigihîje (heta 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Leza herî hêdî</string>
@@ -407,6 +407,10 @@ Foldera eksportê: %s"</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Li ser rê</string>
   <string name="morphe_on_the_go_video_mode">Biguherîne ser moda vîdyoyê</string>
+  <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
+  <string name="morphe_feed_menu_open_channel_title">Kanalê vekirî di menyuya vîdyoyên feed-ê de nîşan bide</string>
+  <string name="morphe_feed_menu_open_channel_summary">Karekî \'Kanal veke\' li menyuya vîdyoyan a di feed-an de zêde dike</string>
+  <string name="morphe_feed_menu_open_channel_item">Kanal veke</string>
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <string name="morphe_pip_actions_screen_title">Çalakiyên wêneyê-di-nav-wêneyî</string>
   <string name="morphe_pip_actions_screen_summary">Bişkoan ên di wêneyê-di-nav-wêneyî de hatine nîşandan biguhere</string>
@@ -505,10 +509,10 @@ Agahî: Dibe ku li ser weşanên zindî nexebite"</string>
   <string name="morphe_open_post_images_fullscreen_title">Wêne yên postan di ekrana tam de veke</string>
   <string name="morphe_open_post_images_fullscreen_summary">Tikandina wêneyek şandiyê wê bi tev-ekranê vedike, li şûna fîda şandiyan an komê</string>
   <string name="morphe_open_post_images_fullscreen_failed">Wêne nehat barkirin</string>
-  <string name="morphe_show_full_feed_post_text_title">Nivîsa tevahî ya şandiyên raf-ên civakê nîşan bide</string>
-  <string name="morphe_show_full_feed_post_text_summary">Nivîsa şandiyên di raf-ên civakî yên fîdê de nayê birîn</string>
-  <string name="morphe_expand_feed_post_text_title">Nivîsa şandiyên raf-ên civakê dirêj bike</string>
-  <string name="morphe_expand_feed_post_text_summary">Tikandina nivîsa birîn a şandiyek di rafa civakê de wê dirêj an kurt dike, li şûna vekirina civakê</string>
+  <string name="morphe_feed_post_text_title">Teksta postên rafa civakê</string>
+  <string name="morphe_feed_post_text_entry_default">Bixweber</string>
+  <string name="morphe_feed_post_text_entry_expand">Bi lîkirinê tekste berfireh dibe an kêm dibe, li şûma vekirina civakê</string>
+  <string name="morphe_feed_post_text_entry_full">Teksta tam nîşan bide</string>
   <string name="morphe_disable_post_card_community_navigation_title">Tikandina şandiyên raf-ên civakê neçalak bike</string>
   <string name="morphe_disable_post_card_community_navigation_summary">Tikandina şandiyek di rafa civakê de civakê venake. Ji bo vekirina wê sernavê rafê bitikîne</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
@@ -578,9 +582,9 @@ Agahî: Dibe ku li ser weşanên zindî nexebite"</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Moda lêgerîna rast ku dema barê lêgerînê radikişe çalak dibe asteng dike</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Ji bo pêşnaviyê thumbnailan bikişîne</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">Demekê li thumbnailê vîdyoyeke feedê bigire û ber bi aliyê wan ve bikişîne da ku pêşnaviyê bikişîne û wê di wextê hatî hilbijartin de veke. Ji bo betalkirinê, li derveyî thumbnailê ber bi jor an jî xwarê bikişîne</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Srubkirin vîdyoyê vedike</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Dema ku hûn srubkirina thumbnailê berdidin, vîdyoyê li wextê hatî hilbijartin veke. Ji bo tenê pêşbazkirinê veguherîne \"veguherandine\"</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">Demeke kurt li ser thumbnail-a vîdyoyek a feed-ê bigire û ber bi yan ve bikişîne da ku vîdyoyê pêşbend bikî. Heke berdana wê vîdyoyê veke, ji bo betalkirinê li derve thumbnail-ê ber bi jor an jêr ve bikişîne</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">Tenê pêşbend</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_open">Pêşbend bike, û vîdyoyê di wextê hatî hilbijartin de veke</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Berde da ku were betalkirin</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Lêgerîna bi xişandinê çalak bike</string>
@@ -700,8 +704,39 @@ Ji bo rastkirina vê, 'Spoof video streams' çalak bike û 'Default client' bike
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">Xwerêg</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">Hilbijêre kîjan bişkojên çalakiyê di moda portre û tam-ekranê de xuya bibin</string>
+  <string name="morphe_action_buttons_screen_summary">Bişkojên portreya xwe li gorî daxwaza xwe bike û hilbijêre kîjan bişkoj di modên portre û tam-ekranê de xuya bibin</string>
   <string name="morphe_portrait_buttons">Bişkojên portreyê</string>
+  <string name="morphe_customize_portrait_buttons_title">Bişkojên portreya xwe li gorî daxwaza xwe bike</string>
+  <string name="morphe_show_action_bar_subscribers_title">Hejmara aboneyan nîşan bide</string>
+  <string name="morphe_show_action_bar_subscribers_summary">Hejmara aboneyên kanalê nîşan dide, ku heke app wê tunebe ji YouTube tê barkirin. Layoutê klasîk ê asta du-rêyan ji bo asta çalakiyê ya vîdyoyê bikar tîne, mêjî heke bişkoj di rêyeke tenê de bin</string>
+  <!-- The placeholder is a short count, such as 1.25M. -->
+  <string name="morphe_action_button_subscribers">%s aboneyan</string>
+  <string name="morphe_action_button_subscribers_one">%s aboney</string>
+  <string name="morphe_portrait_subscribers_suffix_title">Paxşana aboneyan nîşan bide</string>
+  <string name="morphe_portrait_subscribers_suffix_summary">Peyva \'aboneyan\' li pişt hejmara aboneyan zêde dike, wekî 1.25M aboneyan</string>
+  <string name="morphe_portrait_single_row_title">Bişkokên portrait di yek rêzê de bihêle</string>
+  <string name="morphe_portrait_single_row_summary">Avatarê kanalê, bişkokê Abone bibe an jî zengil, û bişkokênlele di yek rêza skrolkirî de nîşan dide, bi bikaranîna layoutê Classic One-Row video action bar. Hejmara aboneyan li bin bişkokê Abone bibe an jî zengil tê nîşandan</string>
+  <string name="morphe_compact_portrait_single_row_title">Spacinga rêza tekê kêm bike</string>
+  <string name="morphe_compact_portrait_single_row_summary">Avatarê kanalê, bişkokê Abone bibe an jî zengil, û bişkokênlele nêzî hev dike</string>
+  <string name="morphe_portrait_subscriber_count_position_title">Pozîsyona hejmara aboneyan (du rêz)</string>
+  <string name="morphe_portrait_subscriber_count_position_name">Li kêleka navê kanalê</string>
+  <string name="morphe_portrait_subscriber_count_position_side">Li kêleka Abonebe yan jengilê</string>
+  <string name="morphe_portrait_subscriber_count_position_under">Bin Abonebe yan jengilê</string>
+  <string name="morphe_portrait_rating_shape_title">Şikla konteynera Like û Dislike</string>
+  <string name="morphe_portrait_subscribe_shape_title">Şikla butonê Abonebe û jengilê</string>
+  <string name="morphe_compact_portrait_bell_title">Jengilê agahdariyê yê kompak</string>
+  <string name="morphe_compact_portrait_bell_summary">Jengilê agahdariyê tengtir dike, bi îkona jengileke mezin li ser tîrekê fireh</string>
+  <string name="morphe_portrait_control_rounded">Sêgoşeya gilîkirî</string>
+  <string name="morphe_portrait_control_rectangle">Sêgoşe</string>
+  <string name="morphe_compact_action_button_spacing_title">anserê bişkojan kêm bike</string>
+  <string name="morphe_compact_action_button_spacing_summary">Bişkojên çalakiyê nêzikî hev dike, di nav tê wê ya piştî \'Bihezkirin\' û \'Nenêzkirin\' de</string>
+  <string name="morphe_hide_action_button_labels_title">Etîketên bişkojên çalakiyê veşêre</string>
+  <string name="morphe_hide_action_button_labels_summary">Tenê îkonên bişkojên wekî \'Daxînan\', \' paranormal\' û \'Raportkirinê\' nîşan dide. Hejmara hezkirinê û etîketên di menyuyan de dimînin</string>
+  <string name="morphe_portrait_button_shape_title">Şikla bişkojê</string>
+  <string name="morphe_portrait_button_shape_entry_1">Orjînal</string>
+  <string name="morphe_portrait_button_shape_entry_2">Dor</string>
+  <string name="morphe_portrait_button_shape_entry_3">Çargoşeya borî</string>
+  <string name="morphe_portrait_button_shape_entry_4">Çargoşe</string>
   <string name="morphe_disable_like_subscribe_glow_title">Ronahiya Like û Subscribe asteng bike</string>
   <string name="morphe_disable_like_subscribe_glow_summary">Nahêle ku bişkojên Like û Subscribe dema afirînerek behs dike ronahî bibin</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
@@ -852,8 +887,9 @@ Ji bo gihîştina Settings, bişka Settings bi vî rengî çalak bike:
   <string name="morphe_player_top_buttons_background_title">Paşperê bişkokên jor</string>
   <string name="morphe_player_top_buttons_background_summary">Paşpera bişkokên kontrolê li pişt bişkokên jor ên dravê nîşan dide, da ku li ser vîdyoyek ronî bi hêsanî bêne xwendin</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_controls_screen_title">Kontrolên lîstîker</string>
   <string name="morphe_glass_player_control_buttons_title">Paşxana kontrolên lîstikvanê yên camê</string>
-  <string name="morphe_glass_player_control_buttons_summary">Paşbingehê kontrolên lîstikvanî wekî şûşeyê şîvê dikişîne. Li jêr hilbijêre ku li ku dê bikeve. Android 12 an pêştir dixwaze</string>
+  <string name="morphe_glass_player_control_buttons_summary">Paşbingehê kontrolên lîstîker wekîşê dikşîne. Li jêr hilbijêre ku li ku dê were bikaranîn. Android 12 an nûกว่า pêwîst e</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Bişkojên lîstikvanî</string>
   <string name="morphe_glass_player_controls_player_buttons_summary">Bişkanên lîstikvan, wextê vîdyoyê û nivîsên thumbnailên seekbarî wekî camê dikişîne</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Bişkojên minîlîstikê</string>
@@ -891,7 +927,7 @@ Ji bo gihîştina Settings, bişka Settings bi vî rengî çalak bike:
   <string name="morphe_caption_known_audio_languages_title">Zimanên naskirî</string>
   <string name="morphe_caption_known_audio_languages_summary">Kaptionên otomatik ji bo wan zimanan ên ku tu dizanî veşêre</string>
   <string name="morphe_caption_channel_memory_title">Captionên li gorî kanalê bîranîn bike</string>
-  <string name="morphe_caption_channel_memory_summary">Ji bo her kanalekî di vîdyoyên asayî de, hilbijartina we ya destê ya captionên vekirî yan girtî bîranîn dike. Kanalên bêyî hilbijartina hatî savekirin, mîsakên xwe yên otomatîk bikar tînin.</string>
+  <string name="morphe_caption_channel_memory_summary">Ji bo her kanalekî di vîdyoyên asayî de, hilbijartina we ya captionên destkarî (vekirî an girtî) bi bîr tîne. Kanalên bêyî hilbijartineke saved, mînasên xwe yên otomatîk bikar tînin</string>
   <string name="morphe_caption_channel_memory_reset_title">Hilbijartinên captionên kanalê reset bike</string>
   <string name="morphe_caption_channel_memory_reset_summary">Hilbijartinên captionên hatine savekirin ji bo kanala niha yan hemû kanalan ji bîr bike</string>
   <string name="morphe_caption_channel_memory_reset_message">Hilbijartina captionê ya savekirî ji bo kanala niha ji bîr bike da ku dîsa li gorî mîsakên otomatîk be, yan hilbijartinên hemû kanalan ji bîr bike?</string>
@@ -947,15 +983,15 @@ Divê 'Caption cookies' bêne dayîn."</string>
   <string name="morphe_community_captions_error">Subtitles ên civakê nehatin barkirin. Subtitles ên niha dê bimînin</string>
   <string name="morphe_community_captions_ready">Binnivîsên civakê ji bo vê vîdyoyê hatin danîn</string>
   <string name="morphe_captions_about_automatic_visibility_title">Xuyabûna otomatîk</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Default li YouTube dipêhive. Ji bo ku modeyekî din ji bo Shorts hilbijêrî, Nivîsên otomatîk veke û \"Di Shorts de heman mînasê bikar bîne\" veguherîne. Li her tabekê modeyekê hilbijêre, paşê li Save bitikîne.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Default li pey YouTube ye. Ji bo Shorts modekî cuda hilbijêre, captionên otomatîk veke û \"Ji bo Shorts heman mînasê bikar bîne\" vegire. Li her tabekî modekî hilbijêre, paşê li Save bitikîne.
 
-Bişka CC dîtina vîdyoya niha diguhere. Gava Remember captions by channel vekirî be, bijartiyên vîdyoyên asayî ji bo wê kanalê tên parastin û li şûna mînasê wê yê otomatîk derdikevin. Kanalên bêyî bijartiya parastî mînasê xwe yê otomatîk bikar tînin. Guhertina modeya vîdyoyên asayî an jî bikaranîna Reset channel caption choices bijartiyên kanalên parastî paqij dike."</string>
+Bişka CC dîtina vîdyoya niha diguherîne. Gava \"Remember captions by channel\" vekirî be, hilbijartinên vîdyoyên asayî ji bo wê kanalê tên savekirin û li ser mînasê wê yê otomatîk derbas dibin. Kanalên bêyî hilbijartineke saved, mînasên xwe yên otomatîk bikar tînin. Guhertina modeya vîdyoyên asayî an bikaranîna Reset channel caption choices, hilbijartinên kanalên saved paqij dike"</string>
   <string name="morphe_captions_about_languages_title">Preferansên ziman</string>
-  <string name="morphe_captions_about_languages_summary">"Zimanên Prefered li gorî rêza pêşînîyê birêkûrin. Hilbijartina yekem a berdest tê bikaranîn. Zimana App li gorî zimana current a appê ye; zimana vîdyoya orîjînal li gorî vîdyoyê ye ne li gorî zimanekî fiks.
+  <string name="morphe_captions_about_languages_summary">"Zimanên Preferî li gorî rêza pêşînîyê birêkûvin. Hilbijartina yekem a berdest tê bikaranîn. Zimanê App-ê li pey zimanê current App-ê ye; zimanê vîdyoya orjînal li pey vîdyoyê ye ne li pey zimanekî sabit
 
-Zimanên naskirî captionsên otomatikî yên aktîf dişopînin gava ku zimana audio ya current wekî zimanekî ku hûn têgehiştî tê piştrastkirin. Ev audioyên dubbed ên piştrgir kirî jî dihewîne.
+Zimanên naskirî captions-ên otomatikî yên aktîf dişopînin gava zimanê audio yê current wekî yê ku hûn têgehiştin hatî piştrastkirin. Ev audioyên dubbed ên piştrgirî kirî jî dihewîne
 
-Menuyê Auto-translate bikaranin da ku favorite birêkûrin û hilbijêrin ka zimanên nêzîk an zimanên zêde derkevin. Berî ku hûn derkevin, guhertinên zimana xwe save bikin."</string>
+Menuya Auto-translate bikaranin da ku favorite birêkûvin û hilbijêrin ka zimanên nêzîk an jî yên zêde derkevin. Guherînên zimanê xwe berî ku hûn derkevin save bikin"</string>
   <string name="morphe_captions_about_bilingual_title">Captionsên bilingual</string>
   <string name="morphe_captions_about_bilingual_summary">"Zimanekî Duyem hilbijêre. Ger subtitles-ên her du zimanî di menyuya player-î de jixwe vekirî bin, ev dikare piştî restartê wergerê çalak bike.
 
@@ -965,36 +1001,38 @@ Bi vekirina \"Remember bilingual captions by channel\", guhertoya subtitles-ên 
 
 Namên statusê agahdar dikin gava zimanê duyem tê amadekirin yan neberdest e"</string>
   <string name="morphe_captions_about_stable_title">Blokên captionê yên stable</string>
-  <string name="morphe_captions_about_stable_summary">"Blokên captionê yên Stable aktîf bikin da ku captionsên otomatikî yên piştrgir kirî di blokên temam de bixwînin li şûmê parçeyên ku zûzû diguherin. Blok timingê captionê yê orîjînal dişopînin, di nav wan de piştî seekekê.
+  <string name="morphe_captions_about_stable_summary">"Stable caption blocks aktîf bikin da ku hûn captions-ên otomatikî yên piştrgirî kirî di blokên temam de bixwînin, ne di parçeyên ku zû zû diguherin de. Blok li pey timing-ê caption-a orjînal e, diyarîya piştî seek-ê jî dihewîne
 
-Gava timing rê dide, blok di nav du xetan de difitin bêyî ku tekstan rakejin an qebareya fonta we ya hilbijartî kêm bikin. Captionsên uploadkirî layouta xwe ya orîjînal diparêzin."</string>
+Li wir ku timing rê bidê, blok di nav du xetan de dijîn bêyî ku text jê bibe yan jî qebareya fonta ku we hilbijartir bikele. Captions-ên uploadkirî layout-a xwe ya orjînal diparêzin"</string>
   <string name="morphe_captions_about_appearance_title">Dersxistin û layout</string>
-  <string name="morphe_captions_about_appearance_summary">"Customize captions, an jî Size and style di menyuya playerê de veke. Guherîn bi xwe ve têne savekirin. Profîlên Single û Bilingual serbixwe ne. Di Bilingual de, şêweyekî hevpar bikar bîne an jî Primary û Secondary bi cuda customize bike; spacing û rêza nîşandan hevpar dimînin.
+  <string name="morphe_captions_about_appearance_summary">"Customize captions, an jî Size and style di menuya player-ê de vekin. Guherîn bi xwe ve save dibin. Profileyên Single û Bilingual serbixwe ne. Di Bilingual de, style-ek shared bikaranin yan jî Primary û Secondary bi serê xwe customize bikin; spacing û rêza nîşandanê shared dimînin.
 
-Size, font, reng, opacity, edgesên nivîsê û backgroundan rênîs bike. Automatic width ji bo blokên Stable yên pişgirîkirî width’ekî xwendbar dibijêre; manual width maximumekê diyar dike. Automatic position cihê playerê diparêze. Manual position captionsên asayî di nav herêma ewle ya playerê de, bi tevba barên reş ên fullscreen, li her derê dibe. Vegerandina kontrola automatic bi manual valueya wê ya dawî ve"</string>
+Qebare, font, reng, opacity, edges-ên text û background-an rast bikin. Width-a otomatikî width-ek xwendinevan ji bo blokên Stable yên piştrgirî kirî hiltîxe; width-a manual maximum-ekê diyar dike. Position-a otomatikî placement-a player-ê diparêze. Position-a manual captions-ên asayî di nav herêma ewledar a player-ê de dimevaşîne, her wiha barên reş ên fullscreen jî dihewîne. Girtina kontrola otomatikî, nirxa wê ya manual a dawî vedigerîne.
+
+Hûn dikarin şêwazê caption-a Android ji bo her du ziman bikaranin. Profileyên Morphe yên we save dimînin. Placement-a weşanderê dibe ku pêşînîya wê be. Reset rê dide ku hûn scope-a guncav ji bo profileyê hilbijêrin"</string>
   <string name="morphe_captions_about_publisher_title">Formatkirina weşander</string>
-  <string name="morphe_captions_about_publisher_summary">"Captionên uploadkirî yên piştgirîkirî fônt, mezinahiyên nivîsê yên relatîf, reng, şefafî, background, kenarên nivîsê û cihê xwe diparêzin, bi tevba cudahiyên di nav xetê de. Xwendinên Ruby, nivîsên vertîkal, karakterên rotatekirî û nivîsên packed ji bo kombinasyonên piştgirîkirî tên parastin.
+  <string name="morphe_captions_about_publisher_summary">"Kaptîonên barkirî yên piştgirîkirî fontên xwe, mezinahiya nivîsê ya relatîf, reng, şeffafî, paşbingav, kenarên nivîsê û cihê xwe diparêzin, tevî cudahiyên di nav xetê de. Xandina Ruby, nivîsa vertîkal, karakterên zivirandî û nivîsa tifêr ji bo kombînasyonên piştgirîkirî tên parastin
 
-Guherînên Karaoke û animation li gorî timing-a bi captionan re hatî peyda kirin tên kirin. Kombinasyonên nepiştgirî rendering-a orîjînal a lêyerînerê an jî fallback-ek xwendinê bikar tînin."</string>
+Guherînên karaoke û animated li gorî demên ku bi kaptîonan re hatine dayîn tên kirin. Kombînasyonên nepiştgirî rendering-a orîjînal a player-î yan jî alternatîvek xwendbar bikar tînin"</string>
   <string name="morphe_captions_about_playback_title">Modên lêdanê</string>
   <string name="morphe_captions_about_playback_summary">"Subtitley gellekêrê şop dikin gava hûn digerin an derbasî ekrana tam dibin. Ji bo ku subtitley di her yekîyê de bimînin, \"Subtitley di wêneyê-di-nav-wêneyê de\" û \"Subtitley di miniplayerê de\" bikar bînin. Astên mînimale subtitleyan vedişêrin heta hûn gellekêrê fireh bikin.
 
 Gellekêrêkî kompakt dibe ku tenê zimanê sereke nîşan bide heke her du zimanan nayên guncankirin"</string>
   <string name="morphe_captions_about_limitations_title">Sînorkirn</string>
-  <string name="morphe_captions_about_limitations_summary">"Berhembûna nivîsên binê û wergerê li gorî vîdyoyê û xizmetkirîna hatî hilbijartinê ye. Dibe ku zimanê duyem demek bigire heta derkeve yan jî dibe ku neberhem be.
+  <string name="morphe_captions_about_limitations_summary">"Berhembûna kaptîon û wergeran girêdayî vîdyoyê û xizmeta hatî hilbijartin e. Dibe ku zimanê duyem hinekî dem bigire heta derkeve yan jî dibe ku tune be
 
-Blokên îsebat dibe ku ji du rêyan zêdetir bin yan jî vegere nivîsên binê yên lîstkerê yên orîjînal, gava dem, cih an şiyana şineyê rê li ber komkirina ewle dixin.
+Blokên îsektir dibe ku ji du xetan zêdetir bin yan jî gava dem, cih an kapasîteya track-ê rê li komkirina ewle nagire, vegerin kaptîonên orîjînal ên player-î
 
-Hinek çapên li ser hev, bandorên kenaran, sînorên pencereyê û tîpografyaya pêşkeftî tenê bibeşekî wan tê piştgirîkirin. Taybetmendiyên berhem jî li gorî versiyona YouTubeê û moda lîstanê ne."</string>
+Hinek çapên serhevçap, efektên kenaran, sînorên pencereyê û tîpografiyên pêşkeftî tenê bibeşekî wan hatine piştgirîkirin. Taybetmendiyên berdest her wiha girêdayî versiyona YouTube û moda lîstankirinê ne"</string>
   <string name="morphe_captions_about_community_title">Kaptîyonên civakê</string>
-  <string name="morphe_captions_about_community_summary">"Kaptîyonên civakê çalak bike da ku bi karanîdana ID-ya vîdyoyê ya niha, şopên giştî li ser NekoCap bibîne. Gava şop tên dîtin, NekoCap di menyuya Kaptîyonên vîdyoyê de derdikeve. Ziman û wergerê kontrol bike, piştre şopekê hilbijêre da ku wê daxîn bike û lê bibe.
+  <string name="morphe_captions_about_community_summary">"Kaptîonên civakê etkin bike da ku bi nivîsana ID-ya vîdyoya niha track-ên giştî li ser NekoCap bibînî. Gava track tên dîtin, NekoCap di menyuya Kaptîonan a vîdyoyê de derdikeve. Ziman û wergêrer kontrol bike, piştre track-ek hilbijêre da ku lê biçî û wê lîst bike
 
-Kaptîyonên civakê li gorî wextê vîdyoyê dimeşin, her çend CC-ya YouTube xistibe navê an jî tu şopa kaptîyonên YouTube tune bin. Ji bo rawestandina wan, \"Off\" an \"Turn off NekoCap\" bikar bîne.
+Kaptîonên civakê li gorî vîdyoyê tên lîstkirin, tequila ku CC-ya YouTube vekirî ne an jî tu track-a kaptîona YouTube tune be. Ji bo rawandina wan, \"Off\" yan jî \"Turn off NekoCap\" bikar bîne
 
-Discovery tenê ID-ya vîdyoyê dişîne, ne kûkiyên YouTube an agahiyên hesabê. Naveroka kaptîyonan tenê piştî ku tu şopekê hilbijêrî tê daxînin. Ev taybetmendiya eksperîmental ji bo lîstera Watch hatiye çêkirin û li gorî berhembûna NekoCap e."</string>
+Discovery tenê ID-ya vîdyoyê dişîne, ne cookie-yên YouTube an agahiyên hesabê. Naveroka kaptîonan tenê piştî ku tu track-ek hilbijêrî tê barkirin. Ev taybetmendiya eksperîmental ji bo player-a Watch e û girêdayî berhembûna NekoCap e"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">Şêwazê captionê yê Android bikar bîne</string>
-  <string name="morphe_caption_appearance_android_summary">Her du ziman jî şêwazê captionê yê amûrê te bikar tînin</string>
+  <string name="morphe_caption_appearance_android_summary">Her du ziman jî şêwazê kaptîonên amûrê we bikar tînin</string>
   <string name="morphe_caption_appearance_android_settings">Mîhengên nivîsên Android</string>
   <string name="morphe_caption_appearance_android_unavailable">Nekarî mîhengên nivîsên Android veke</string>
   <string name="morphe_caption_appearance_editor_title">Kaptîyonan kesane bike</string>
@@ -1014,7 +1052,7 @@ Discovery tenê ID-ya vîdyoyê dişîne, ne kûkiyên YouTube an agahiyên hesa
   <string name="morphe_caption_appearance_independent">Her zimanekî bidastkirin</string>
   <string name="morphe_caption_appearance_match_primary">Li gorî nivîsên sereke bikin</string>
   <string name="morphe_caption_appearance_override_publisher_styles">Stîlên weşander biguherîne</string>
-  <string name="morphe_caption_appearance_override_publisher_styles_summary">Ji bo nivîsên tek-ziman û du-zimanî, bijardeyên mezinahî û stîlên xwe bikar bîne. Cihê ku afirîner diyar kiriye û her stîlê ku li ser Default ma, wekî wê bihêle</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">Ji bo nivîsên tek-zimanî û du-zimanî bijardeyên mezinahî û şêwazê xwe bikar bîne. Cihê ku afirîner hatine belirîkirin û her şêwazekî ku li ser \'Default\' ma, weha bihêle</string>
   <string name="morphe_caption_appearance_automatic_width">Berê otomatîk</string>
   <string name="morphe_caption_appearance_automatic_position">Pozîsiyona otomatîk</string>
   <string name="morphe_caption_appearance_gap">Boşa di navbera zimanan de (dp)</string>
@@ -1083,9 +1121,9 @@ Discovery tenê ID-ya vîdyoyê dişîne, ne kûkiyên YouTube an agahiyên hesa
   <string name="morphe_hide_captions_on_fullscreen_drag_title">Captions di ekrana tamê bi kişandinê veşêre</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">Di ekrana tamê de hinekî xwarê bikşîne da ku captions heta tu berde bike veşerîbin</string>
   <string name="morphe_captions_about_export_title">Eksporta transkrîptê</string>
-  <string name="morphe_captions_about_export_summary">"Di beşa Advanced de 'Copy transcript' çalak bike, piştre panela transkrîpta vîdyoyê veke. Copy nivîsê di clipboard-ê de dixe; Export bi karanîna hilbijêra dokümanên Android, TXT, SRT an WebVTT save dike.
+  <string name="morphe_captions_about_export_summary">"Di beşa Advanced de 'Copy transcript' çalak bike, piştre panela nivîsa vîdyoyê veke. Copy nivîsê li clipboard-ê dixîne; Export bi rêya vebijartina belgeyên Android, TXT, SRT an WebVTT save dike
 
-Divê transkrîptek hebe. SRT û WebVTT timestampên wan ên berdest bikar tînin; dosyeyên eksportkirî ne hemû efektên vîzuel ên weşanderê nîşan didin."</string>
+Divê nivîsek hebe. SRT û WebVTT timestampên wan ên berdest bikar tînin; dosyên exportkirî ne hemû efektên vîdyoyê yên weşanderê nîşan didin"</string>
   <string name="morphe_copy_transcript_title">Kopîkirina transkriptê</string>
   <string name="morphe_copy_transcript_ai_hint">Teksta tevahola her tiştê ku di vîdyoyê de hat gotin kopî bike</string>
   <string name="morphe_copy_transcript_summary">Bişkokeyekê li panela transkrîptê zêde dike ku transkrîptê bi zimanê ku panel pê vedibe kopî dike. Ji bo guhertina vebijark û zimanê kopiyekê, bi dirêjî li bişkokeyê bitikîne</string>
@@ -1155,7 +1193,7 @@ Divê transkrîptek hebe. SRT û WebVTT timestampên wan ên berdest bikar tîni
   <string name="morphe_secondary_caption_language_title">Zimanê duyem</string>
   <string name="morphe_secondary_caption_language_summary">Hilbijartina zimanekî dikare wergerê çalak bike heke \'Nivîsên her du zimanan\' vekirî be. Şopên barkirî dem û şêwazên xwe diparêzin. Ji bo wergera dabinkeran, nivîsên nivîsan ji bo Google an Microsoft tên şandin</string>
   <string name="morphe_bilingual_caption_channel_memory_title">Subtitles-ên her du zimanî li gorî kanalê bihatin bîranîn</string>
-  <string name="morphe_bilingual_caption_channel_memory_summary">Guhertoya subtitles-ên her du zimanî ji bo her kanalekî di vîdyoyên asayî de diparêze. Kanalên bêyî bijarteyeke parastî, û Shorts, guhertoya default bikar tînin.</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Ji bo her kanalekî di vîdyoyên asayî de, guhertina nivîsên du-zimanî bi bîr tîne. Kanalên bêyî bijardeya savekirî, û Shorts, guhertina default bikar tînin</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_title">Bijarteyên bilingual ên kanalê reset bike</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_summary">Bijarteyên subtitles-ên her du zimanî yên parastî ji bo kanala niha yan hemû kanalan ji bîr bike</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_message">Bijwariya hilbikirinê ya nivîsên herduzimanî ya kanalê ya niha ji bo ku dîsa li gorî guherîna pêşniyarkirî be, an jî bijwariyên hemû kanalan ji bîr bike?</string>
@@ -1201,11 +1239,11 @@ Heke vîdyoyek thumbnaila DeArrow tune be, ya orjînal an wêneyekî statîk tê
   <string name="morphe_dearrow_account_username_change">Li vir bitikîne da ku navê xwe yê bikarhêner biguherînin. Navê bikarhêner wekî yê li ser SponsorBlock e</string>
   <string name="morphe_dearrow_anonymize_title">Bikaranîya DeArrow bênav bike</string>
   <string name="morphe_dearrow_anonymize_summary">Daxwaz vîdyoyên din jî di nav de hene, lewma servera DeArrow nikare bizanibe ku tu kîjan vîdyoyê temaşedikî. Naver û wêne yên piştperde dibe ku hêdî barkibin</string>
-  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow jixwe taybet e. Ji bo girtina naver û wêne yên piştperde şopandinê, kûkiyên an hesaban nabikaran.
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow jixwe private ye. Ji bo girtina naveh û thumbnailan şopandinê, cookies an hesaban bikar nake
 
-Bi vê mîhengê, her daxwaz daxwaza gelek vîdyoyên din jî dike, lewma daxwaz bi xwe naxiyîne ku tu kîjan vîdyoyê temaşedikî.
+Bi vî settings-î, her daxwazek jî ji bo gelek vîdyoyên din daxwazê dike, lewma daxwaz bi xwe nîşan nade ka hûn kîjan vîdyoyê temaşe dikin
 
-Paşê her bersiv daneyên zêdetir digire, lewma naver û wêne yên piştperde dibe ku hêdî barkibin."</string>
+Piştre her bersivek daneyên zêdetir digire, lewma naveh û thumbnail dikarin hêdîkar barkirin"</string>
   <string name="morphe_dearrow_api_url_title">Endpointê API</string>
   <string name="morphe_dearrow_api_url_summary">URL-ya endpointa cache-ya thumbnailên DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Moda asayî</string>
@@ -1318,8 +1356,8 @@ Guherînên ku tê de hene:
   <string name="morphe_feed_view_count_title">Hejmara dîtinan li ser thumbnailan nîşan bide</string>
   <string name="morphe_feed_view_count_summary">Hejmara temaşeyan a vîdyoyên feedê li binê çepê ya thumbnailan tê nîşandan, ne li binê sernavê. Hin vîdyo, wek yên di refan de, dibe ku hejmara temaşeyan nîşan nedin</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">Nîşanên thumbnail-ên şûşeyî</string>
-  <string name="morphe_feed_glass_badges_summary">Nîşanên li ser thumbnail-ên vîdyoyên feed-ê, wekî dirêjî, hejmara dîtinan, hejmara beğandinan û bişka Paşê Binêre, wek şûşeya sarîhatî têne kişandin. Android 12 an nûwer girastir pêwîst e</string>
+  <string name="morphe_feed_glass_badges_title">Nîşanên thumbnailê</string>
+  <string name="morphe_feed_glass_badges_summary">Nîşanên li ser thumbnailên vîdyoyên feedê, wekî dirêjî, hejmara dîtinan, hejmara beğandanan û buttona \"Paşê temaşe bike\", wekî şûşeyê tên kişandin. Android 12 an nûtir têwê</string>
   <!-- layout.feedviews.shortsDurationPatch -->
   <string name="morphe_feed_shorts_duration_title">Dirîja wextê li ser thumbnailên Shorts nîşan bide</string>
   <string name="morphe_feed_shorts_duration_summary">Dirîja Shorts li ser thumbnailên wan di feedan de tê nîşandan. Ger YouTube wê di feedê de neyîne, ji bo her Short ê ku li ser ekranê xuya dibe tê hûnandin</string>
@@ -1336,9 +1374,8 @@ Guherînên ku tê de hene:
   <string name="morphe_native_queue_fetch_on_scroll_title">Rûpelên rêza li ser scroll barkirin</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">Dema ku hûn nêzî dawiya rêzê scroll dikin, vîdyoyên playlistê yên din barkirîne</string>
   <string name="morphe_native_queue_thumbnail_button_title">Bijmêya rêza li ser thumbnailan nîşan bide</string>
-  <string name="morphe_native_queue_thumbnail_button_summary">Bijmêya rêzê li ser thumbnailên vîdyoyên feedê tê nîşandan. Bi lêdanê vîdyoyê lê dohra rêzê zêde dike, û bi lêdan û girtinê vîdyoyê wekî ya din lîstik dike</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_title">Çalakiyên rêza thumbnailan biguherîne</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_summary">Bi lêdana bijmêya rêzê vîdyo wekî ya din lîstik dike, û bi lêdan û girtinê vîdyoyê lê dohra rêzê zêde dike</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_last">Bi lîdanê vîdyoyê lê dawiya rêzê zêde dike, bi lîdan û girtinê ew wekî ya yekem lê dileyze</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_next">Bi lîdanê vîdyoyê wekî ya yekem lê dileyze, bi lîdan û girtinê ew lê dawiya rêzê zêde dike</string>
   <string name="morphe_queue_flyout_title">Li rêza Morphe zêde bike</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Cureyê \'Play next in queue\'</string>
@@ -1473,7 +1510,6 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_handle_summary">Handle\'ê kanala te di tabê \'You\' de veşêre</string>
   <string name="morphe_hide_help_feedback_menu_summary">Dema bişkoja sê-xalan tê bikaranîn, mînak li encamên lêgerînê, menuya \'Help &amp; feedback\' veşêre</string>
   <string name="morphe_hide_history_shelf_title">Rafa Dîrokê vedişêre</string>
-  <string name="morphe_hide_horizontal_shelves_summary">Rafên horizontal ên wekî Breaking news, Community posts you may like, Continue watching, Explore more channels, Explore more topics, For You, Latest videos, Most relevant, Posts from Creator\'s Community, Shopping û Watch it again veşêre</string>
   <string name="morphe_hide_image_shelf_title">Şelfa wênekê bidin veqêşînin</string>
   <string name="morphe_hide_image_shelf_summary">Refên wêneyan di encamên lêgerînê de veşêre</string>
   <string name="morphe_hide_in_this_video_button_title">Bişkoja \'Di vê vîdyoyê de\' veşêre</string>
@@ -1615,6 +1651,11 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Beşa \'Serdana Civakê bike\' veşêre</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Girêdên lêgerînê yên ronahîkirî paqij bike</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Girêdên lêgerînê yên ronahîkirî paqij dike, tenê nivîsa asayî tê hiştin</string>
+  <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_show_comments_menu_reply_title">Bersivê di menyuya şîveyê de nîşan bide</string>
+  <string name="morphe_show_comments_menu_reply_summary">Bersivê li menyuya 3-xalan a her şîveyekî zêde dike</string>
+  <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_comments_menu_reply_label">Bersiv bide</string>
   <string name="morphe_explore_menu_screen_title">Menuya Explore</string>
   <string name="morphe_explore_menu_screen_summary">Hilbijêre kîjan beşên menûyê Explore xuya bibin</string>
   <string name="morphe_hide_courses_menu_title">Menûya Kursan veşêre</string>
@@ -1910,29 +1951,11 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Demê vîdyoyê veşêre</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
-  <string name="morphe_liquid_glass_settings_title">Şişeya şaviş</string>
-  <string name="morphe_liquid_glass_settings_summary">Nav-bara camî, mini-lîstikvan, menu, nîşanên wêneyan, snackbar, bara jorîn, û bişkojkên lîstikvan û mini-lîstikvanê wekî camê şil dikişîne</string>
-  <string name="morphe_liquid_glass_badges_summary">Şişeya şaviş li nîşanên thumbnail ên şîşeyî lêdide</string>
-  <string name="morphe_liquid_glass_badges_title">Nîşanên thumbnail</string>
-  <string name="morphe_liquid_glass_menus_summary">Şişeya şaviş li pelên şîşeyî, menu û pop-upan lêdide</string>
-  <string name="morphe_liquid_glass_menus_title">Menû û pop-up</string>
-  <string name="morphe_liquid_glass_miniplayer_summary">Şûşeya şav li miniplayerê şûşeya mînimale aplîke dike</string>
-  <string name="morphe_liquid_glass_navigation_bar_summary">Şûşeya şav li barê navîgasyonê yê şûşeyî aplîke dike</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Camê şivik li bişkanên lîstikvan, wextê vîdyoyê û nivîsên thumbnailên seekbarî lê dide</string>
-  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Şûşeya şil li ser bişkokên miniplayer lêdide</string>
-  <string name="morphe_liquid_glass_quick_actions_summary">Şûşeya şil li ser çalakiyên xira ya ekranê ya tam lêdide</string>
-  <string name="morphe_liquid_glass_skip_buttons_summary">Şûşeya şil li ser bişkokên derbasakirina SponsorBlock lêdide</string>
-  <string name="morphe_liquid_glass_swipe_overlay_summary">Şûşeya şil li ser overlayê kontrolên swipe lêdide</string>
-  <string name="morphe_liquid_glass_heatmap_summary">Şûşeya şil li ser heatmapê ku di dema lêgerînê de xuya dibe lêdide</string>
-  <string name="morphe_liquid_glass_snackbar_summary">Camê şil li snackbara camî dixe</string>
-  <string name="morphe_liquid_glass_top_bar_summary">Camê şil li bara jorîn a camî ya fîda seretayê dixebitîne. Ew li şûna ku kêm bibe, bi lêvekî qelandî diqede</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Bişkokeke lêgeranê di xoka xwe ya şûşeyî de nîşan dide</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Bişkoja lêgerîna veqetandî</string>
-  <string name="morphe_liquid_glass_studio_enabled_summary">Bandora camê şilekî li her derê veke an bigire</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Bi lensê camê ya bilind li ser taban bigire û bikişîne</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Taban bigire û bişilîne</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Abone</string>
-  <string name="morphe_liquid_glass_studio_section_where">Li ku dê bê bikaranîn</string>
   <string name="morphe_liquid_glass_studio_tint_summary">Çireyeke nerm lê zêde dike da ku îkon û nivîs li ser naveroka ronahî hêsan bixwînin</string>
   <string name="morphe_liquid_glass_studio_tint_title">Reng</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
@@ -1978,8 +2001,9 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_miniplayer_disable_rounded_corners_title">Kênarên gir asteng bike</string>
   <string name="morphe_miniplayer_docked_title">Miniplayerê girêdayî</string>
   <string name="morphe_miniplayer_docked_summary">Miniplayerê girê dide şirîta navberê û aliyên ekranê, li şûma ku li ser wan bimeşe</string>
-  <string name="morphe_miniplayer_glass_title">Miniplayerê şûşeyê</string>
   <string name="morphe_miniplayer_glass_summary">Miniplayerê wekî şûşeyeke şefaf bi goşeyên borî nîşan dide, mîna barê navîgasyonê yê şûşeyê. Barê navîgasyonê yê şûşeyê pêwîst e</string>
+  <string name="morphe_miniplayer_tab_glass_title">Tabê miniplayerê veşartî</string>
+  <string name="morphe_miniplayer_tab_glass_summary">Tabê ku tê nîşandan gava miniplayer li aliyekî ekranê veşartî ye, wekî şûşeyê li ser rûpelê tê kişandin. Android 12 an nûtir pêwîst e</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">Bişkojên pêşandanê veşêre</string>
   <string name="morphe_miniplayer_hide_title_title">Nav û kanal veşêre</string>
   <string name="morphe_miniplayer_not_available_title">Miniplayerên zêde</string>
@@ -2054,9 +2078,9 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_niconico_comments_separate_portrait_title">Mîhengên jiyeve ji bo stana stûnî</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">Di stana stûnî de mezinahiya fontê, dirêjhiya rêwîtiyê û qada nîşandanê ya cuda bikar bîne. Dema were vekirin, ew ji nirxên niha dest pê dikin</string>
   <string name="morphe_niconico_comments_timed_comments_title">Komentên bi dem nîşan bide</string>
-  <string name="morphe_niconico_comments_timed_comments_summary">Li ser vîdyoyan ku chatê nîn e, komentên sereke yên ku wextekî mîna 1:23 tê de heye, di wê demê de tên nîşandan</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_title">Komentên demdar bi replay-ê chatê nîşan bide</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Di replay-ên streamên zind û Premiereyan de, komentên demdar bi chatê re tên nîşandan</string>
+  <string name="morphe_niconico_comments_timed_summary">Komentên sereke yên ku demeke wekî 1:23 tê de heye, di wê demê de tên nîşandan</string>
+  <string name="morphe_niconico_comments_timed_entry_without_chat">Li ser vîdyoyên bêyî chatê</string>
+  <string name="morphe_niconico_comments_timed_entry_replay">Her wiha bi replaya chatê ya streamên zindî û Premieran re</string>
   <string name="morphe_niconico_comments_translate_title">Şîroveyan wergerîne</string>
   <string name="morphe_niconico_comments_translate_summary">Komentarên bi zimanên biyanî berî ku li ekranê were nîşandan wergerîne</string>
   <string name="morphe_niconico_comments_translate_color_title">Rengê nivîsa wergerandî</string>
@@ -2115,9 +2139,7 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_fullscreen_video_scale_entry_stretch">Dirêjkirin (dagirtina ekranê)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Zûmkirin (ji bo dagirtinê)</string>
   <string name="morphe_fullscreen_video_scale_button_title">Nîşandana bişkoka pîvana vîdyoyê</string>
-  <string name="morphe_fullscreen_video_scale_button_summary">Bikirtînin ji bo guhertina Default, Dirêjkirin û Zûmkirin</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_title">Tenê di ekrana tam de nîşan bide</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Bişkoja pîvana vîdyoyê di lîstikvana portreyê de veşêre</string>
+  <string name="morphe_fullscreen_video_scale_button_mode_summary">Bi lîdanê di navbera Default, Stretch û Zoom de bigere</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Vîdyoyan di moda tam-ekranê de veke</string>
   <string name="morphe_open_videos_fullscreen_ai_hint">Her vîdyoyekî di ekrana tam a landscape de dest pê bike</string>
@@ -2234,7 +2256,7 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Boşa alî</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
-  <string name="morphe_snackbar_screen_summary">Snackbaran veşêre, wan wekî cam xuya bike, an rengên û şiklê wan biguherîne</string>
+  <string name="morphe_snackbar_screen_summary">Snackbars vediye, an reng û şiklê wan biguherîne</string>
   <string name="morphe_custom_snackbar_color_dark_title">Rengê pîşta temayê tarî</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Rengê pîşta snackbaran di temayê tarî de. Nivîs reş an spî ye, her çi hêsantir be xwendin</string>
   <string name="morphe_custom_snackbar_color_light_title">Rengê pîşta temayê ronî</string>
@@ -2244,8 +2266,7 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_custom_snackbar_stroke_color_summary">Rengê sînorê li dora snackbaran. Rengeke şeffaf sînorê nîşan nade</string>
   <string name="morphe_custom_snackbar_theme_title">Snackbarê taybet</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbaran li şûna rengên temayê dijber, reng û tîrêjên quncikên jêrîn bikar tînin</string>
-  <string name="morphe_snackbar_glass_title">Snackbara camî</string>
-  <string name="morphe_snackbar_glass_summary">Snackbar wekî camê mat li ser rûpelê xuya dikin. Rengên xwerû nayên bikaranîn</string>
+  <string name="morphe_snackbar_glass_summary">Snackbars wekî şûşeyê li ser rûpelê tên kişandin. Rengên taybet nayên bikaranîn</string>
   <string name="morphe_hide_snackbar_title">Snackbarê veşêre</string>
   <string name="morphe_hide_snackbar_ai_hint">Astira peyama piçûk a ku li binê derdikeve, mînak \'Hat ji bo paşê hat save kirin\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2277,7 +2298,11 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_hide_status_bar_mode_entry_always">Her dem</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Lîstera vîdyoyê li jêrê qada jêbirî ya ekranê bihêle</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Gava şirita rewşê veşartî ye, lîstera vîdyoyê ya portreyê dikeve jêrê qada jêbirî ya ekranê û şiriteke vala li serê ekranê dihêle. Ji bo ku vîdyo li pişt qada jêbirî hemû ekranê dagire, vê veguherîne</string>
+  <!-- layout.refresh.glassRefreshIndicatorPatch -->
+  <string name="morphe_refresh_indicator_glass_title">Nîşandera nûkirinê</string>
+  <string name="morphe_refresh_indicator_glass_summary">Bala ku tê nîşandan gava feed ji bo nûkirinê ber bi xwarê ve tê kişandin, wekî şûşeyê li ser feed tê kişandin. Android 12 an nûtir pêwîst e</string>
   <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_glass_top_bar_screen_title">Şirîta jorîn</string>
   <string name="morphe_top_bar_glass_title">Şirîta jorîn a şeffaf</string>
   <string name="morphe_top_bar_glass_summary">Li Sêrutê, vîdyoyên li pişt şirîta jorîn û şirîta rewşê diherikin, û mîna şûşeyê di nav wan de tîr dibin. Android 12 an nûกว่า pêwîst e</string>
   <string name="morphe_top_bar_glass_opacity_summary">Asta şeffafiya şirîta jorîn a şeffaf biguherîne (0 şeffaf e, 100 neşeffaf e)</string>
@@ -2424,13 +2449,13 @@ Lîste ji GitHub tê daxistin û vîdyoyên li ser cîhaza te têne fîltrekirin
   <!-- misc.litho.filter.lithoThreadLimitPatch -->
   <string name="morphe_disable_litho_thread_limit_title">Sînora zincîra Litho neçalak bike</string>
   <string name="morphe_disable_litho_thread_limit_summary">Destûrê dide ku sepan çend pêkhateyên sêwiranê bi hev re amade bike li şûna yek bi yek, ku dibe sedema barkirina zûtir a rûpelan</string>
-  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe Litho, render kerê sêwirana sepanê, bi 1 zincîrê sînordar dike da ku pirsgirêkên sêwiranê çênebin.
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe Litho, renderera layout a appê, sînordar dikeye 1 thread da ku pirsgirêkên layoutê pêş bikeve.
 
-Neçalakkirina sînorê dikare bibe sedem:
-• Refên tabloya You, wek Dîrok û Lîsteyan, carinan winda dibin
-• Pêkhateyên ku tenê di hin tabloyan de veşartî ne, carinan xuya dibin, an jî di tabloya çewt de veşartî dibin
+Rêgrahiya sînordarîyê dikare bibe sedema:
+• Rafên tabê \"Tu\", wekî Dîrok û Lîsteyên Dawerê, carinan winda dibin
+• Komponentên ku tenê di hinek taban de veşartî ne, carinan tên nîşandan, an di tabên şaş de veşartî ne
 
-Eger van pirsgirêkan dibînin, vê mîhengê bigire."</string>
+Heke tu van pirsgirêkan bibînî, vê mîhengê veguherîne \"off\""</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">RenderNext bi zorê bike</string>
   <string name="morphe_force_rendernext_summary">Komponentên layout bi RenderNext, rendererê nû yê appê dixîne. Komponentên ku ji aliyê Morphe ve hatine veşartin hîn jî bi Litho têne xêzkirin</string>
@@ -2720,9 +2745,9 @@ AVC (H.264)
   <string name="morphe_shorts_quality_default_wifi_title">Kalîteya Shorts-a ya pêşdideya li ser torika Wi-Fi</string>
   <!-- video.quality.videoQualityDialogButtonPatch -->
   <string name="morphe_video_quality_dialog_button_title">Bişkoja kalîteyê nîşan bide</string>
-  <string name="morphe_video_quality_dialog_button_summary">Bitikîne û bigire da ku kalîteyê vegerîne ya pêşdebir</string>
-  <string name="morphe_video_quality_dialog_button_resolution_title">Rezolusyon li ser buttona Kalîteyê nîşan bide</string>
-  <string name="morphe_video_quality_dialog_button_resolution_summary">Rezolusyonê, wekî 1080, li şûna etiketekê wekî FHD nîşan bide</string>
+  <string name="morphe_video_quality_button_summary">Bitikîne û bigire da ku kalîteyê vegerîne ya pêşdebir</string>
+  <string name="morphe_video_quality_button_entry_label">Navnîşan, wekî FHD</string>
+  <string name="morphe_video_quality_button_entry_resolution">Çareserî, wekî 1080</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">Şopikera Rêze</string>
   <string name="morphe_series_tracker_screen_summary">Lîsteyên lîstana we wekî rêze şop bikin û cihê xwe biparêzin</string>
@@ -2871,8 +2896,6 @@ Tomarkirina otomatîk di incognito de, gava nasnameya hesabê tune be, an gava h
   <string name="morphe_series_tracker_youtube_progress_title">Pêşkeftina YouTube bikar bîne</string>
   <string name="morphe_series_tracker_youtube_progress_summary">Piştî temaşekirina li ser cîhazeke din, rêzên şopkirî bidomîne</string>
   <!-- video.speed.button.playbackSpeedButtonPatch -->
-  <string name="morphe_playback_speed_button_cycle_title">Ji bo guherîna lezayê li butonê leza lêdanê bitikîne</string>
-  <string name="morphe_playback_speed_button_cycle_summary">Tikevîn berêve leza din a di lîsteyê de diçe. Tikevîn û bistibandin menyuya lezê dikeve</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Lezên butonê leza lêdanê</string>
   <string name="morphe_playback_speed_button_cycle_speeds_summary">Lezên ku bi her lêdanekê diguherin. Piştî leza dawî, lêdanekê vegereleza yekem</string>
   <string name="morphe_playback_speed_button_cycle_speeds_picked">Lezên bişkokê</string>
@@ -2880,7 +2903,8 @@ Tomarkirina otomatîk di incognito de, gava nasnameya hesabê tune be, an gava h
   <string name="morphe_playback_speed_button_cycle_speeds_empty">Lezên ku bi her lêdanekê diguherin hilbijêre</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Lîsteya cycle a lezê neyê qebûlkirin, vegerandine ser default</string>
   <string name="morphe_playback_speed_dialog_button_title">Bişkoja leza lêxistinê nîşan bide</string>
-  <string name="morphe_playback_speed_dialog_button_summary">Bitikîne û bigire da ku leza lêxistinê vegere ya pêşdebir</string>
+  <string name="morphe_playback_speed_button_entry_menu">Tapkirin menyuya leza vedike, tapkirin û girtin lezê dîsa saz dike</string>
+  <string name="morphe_playback_speed_button_entry_cycle">Bi lêdanê herê leza din a di lîsteyê de, bi lêdan û girtinê menyuya lezê veke</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">Lezên lêxistinê yên xwerêz</string>
   <string name="morphe_custom_playback_speeds_summary">Vebijarkên leza lêxistinê ya xwe yên tercîhkirî binivîse</string>
@@ -2978,6 +3002,8 @@ Ji bo vekirina OpenRouter.ai vê bitikîne"</string>
   <string name="morphe_vot_openrouter_not_configured_message">Berî hilbijartina vê dabînkerê, di mîhengan de API key ya OpenRouter binivîse</string>
   <string name="morphe_vot_openrouter_open_website">OpenRouter.ai veke</string>
   <string name="morphe_vot_original_audio_volume_title">Hêza dengê ya orjînal</string>
+  <!-- Language that is spoken in the video. -->
+  <string name="morphe_vot_source_language">Zimanê çavkaniyê</string>
   <string name="morphe_vot_translation_service_title">Dabînkerê wergerê</string>
   <string name="morphe_vot_translation_volume_title">Hêza wergerê</string>
   <string name="morphe_vot_tts_sample">Wextê guhertinê ye!</string>
@@ -3030,6 +3056,10 @@ Denga zindî tenê rasterast an bi serverekî taybet dixebite, ku ew jî gihîş
   <string name="morphe_vot_yandex_sign_in">Têkeve</string>
   <string name="morphe_vot_yandex_sign_in_again">Ji bo bikaranîna dengê zindî dîsa têkeve Yandex</string>
   <string name="morphe_vot_yandex_sign_in_failed">Nehat ketin Yandex</string>
+  <string name="morphe_vot_yandex_source_language_title">Zimanê çavkaniyê yê Yandex</string>
+  <string name="morphe_vot_yandex_source_language_summary">Zimanê wergêranê heger vîdyoyek çend zimanî be. Ji bo vîdyoyên bêyî nivîsên binî bi vê zimanî, Otomatîk tê bikaranîn</string>
+  <!-- The placeholder is the name of a language, such as English. -->
+  <string name="morphe_vot_yandex_source_language_missing">Ev vîdyo bi zimanê çavkaniyê (%s) nivîsên binî tune ne, Otomatîk tê bikaranîn</string>
   <string name="morphe_vot_yandex_token_title">Tokenê binivîse</string>
   <string name="morphe_vot_yandex_token_message">"Eger rûpela têketinê nexebite vê bikar bîne. Tokenê Yandex ya Voice Over Translation bilêve bike, wek mînak ji zêdekirina wê ya gerokê, an navnîşana rûpela ku token tê de ye
 

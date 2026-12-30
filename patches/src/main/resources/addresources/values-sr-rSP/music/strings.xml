@@ -553,6 +553,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Чини омотач стакленог миниплеера округлим и окреће га као плочу док се песма пушта</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Сакриј траку напретка</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Сакрива траку напретка на дну стакленог миниплеера</string>
+  <string name="morphe_music_liquid_glass_tint_title">Нијанса</string>
+  <string name="morphe_music_liquid_glass_tint_summary">Додаје меки слој како би иконице и текст остали лако читљиви преко светлог садржаја</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Почетна</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Узроци</string>
@@ -700,9 +702,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_sheet_live_failed">Није могуће повезати се са SoundProof-ом. Гласови су из дневне базе података, а гласање није доступно</string>
   <string name="morphe_music_soundproof_vote_failed_toast">Гласање за SoundProof је неуспело</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"Подаци о извођачима потичу из SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), преузети једном дневно. Прескакање не шаље ништа о томе шта пуштате. Отварање SoundProof табеле шаље тренутно име извођача SoundProof серверу како би се приказала најновија гласања и како бисте могли да гласате. Сервер разликује гласаче по IP адреси, па ваш глас може изгледати другачије на другој мрежи.
+  <string name="morphe_music_soundproof_about_summary">"Подаци о извођачима потичу из SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), преузети једном дневно. Прескакање не шаље никакве податке о ономе што пуштате. Отварање SoundProof таблице шаље име тренутног извођача SoundProof серверу како би се приказали свежи гласови и како бисте могли да гласате. Сервер разликује гласаче по IP адреси, па ваш глас може изгледати другачије на другој мрежи.
 
-База података је лиценцирана под ODC Open Database License (ODbL). Уноси из Soul Over AI од xoundbyte-а су лиценцирани под CC BY 4.0. Није повезано нити одобрено од стране SoundProof или Soul Over AI."</string>
+База података је лиценцирана под ODC Open Database License (ODbL). Уноси из Soul Over AI од xoundbyte-а лиценцирани су под CC BY 4.0. Није повезано нити одобрено од стране SoundProof или Soul Over AI"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">Нови видеи, албуми и синглови уметника и канала на које сте претплаћени појављују се овде</string>
   <string name="morphe_music_subscriptions_loading">Учитавање осталих ваших претплата</string>
@@ -728,7 +730,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">Стаклена дугмад за акције</string>
   <string name="morphe_music_glass_action_buttons_summary">Приказује дугмади за акције плејера, као што су „свиђа ми се“ и „дели“, у стакленом стилу, како би остала читљива преко анимиране уметности</string>
   <string name="morphe_music_sharp_album_art_corners_title">Оштри углови омота альбома</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Приказује омот альбома у плејеру са квадратним угловима уместо заobljenih</string>
@@ -758,14 +759,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_source_all_disabled">Сви провајдери су онемогућени - уграђени текстови песама и уметнути текстови песама</string>
   <string name="morphe_music_lyrics_source_reset_title">Ресетовати редослед провајдера?</string>
   <string name="morphe_music_lyrics_source_reset_message">Врати провајдере на подразумевани редослед приоритета.</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist такође захтева UniDict: у провајдеру Offline Dictionary означите \"Chinese and Cantonese characters (UniDict)\" и сачекајте да се преузимање прво заврши. Без тога, листа која чита знакове не даје читање.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist такође захтева UniDict: у провајдеру офлајн речника, означите \"Кинески и кантонски карактери (UniDict)\" и сачекајте да се преузимање заврши. Без тога, листа која чита карактере неће пружити изговор
 
-Означите листе које Rime Wordlist треба да чита, па додирните Сачувај да их преузмете. Листа коју додате биће уклоњена када уклоните ознаку с ње.
+Означите листе које Rime Wordlist треба да чита, а затим додирните Сачувај да бисте их преузели. Листа коју сте додали биће уклоњена када је одзначите
 
-Сваки списак је ваша сопствена табела речи и читања, .dict.yaml датотека са редовима попут:
+Свака листа је ваша сопствена табела речи и изговора, .dict.yaml са редовима као што су:
 字 ham
 典 din2
-Табулатори раздвајају колоне: реч, њено читање и, по жељи, тежину тог читања. Редови који почињу знаком # се игноришу. Листе које заглавље увози такође се преузимају."</string>
+Табови раздвајају колоне: реч, њен изговор и, опционо, тежину тог изговора. Редови који почињу са # се игноришу. Листе које заглавље увози се такође преузимају"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Није означен ни један списак речи Рима за горе наведен језик. Притисните ово име да означите један, или изаберите језик који има списак</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Додај списак речи Рима</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">Датотека .dict.yaml или zip архива која садржи такву датотеку, са редовима попут 字 ham и 典 din2. Табулатори раздвајају реч, њено читање и, по жељи, тежину тог читања. Листе које заглавље увози такође се преузимају. Листа се преузима када је означите и додирнете Сачувај, а њену лиценцу морате сами да проверите</string>
@@ -827,8 +828,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Аутоматско преузимање текстова при преузимању</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Сачувај тек посебно за преузмете песне и плейлисте, укључујући постојеће преуззимања, уклони их када се преуззимање обрише и додај их у извезине аудио датотека</string>
   <string name="morphe_music_lyrics_download_notif_title">Офлајн текстови песама</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Тражење песама за офлајн текстове...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Чување офлајн текстова (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Тражење песама за офлајн текстове…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Чување офлајн текстова (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Сачувани офлајн текстови (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Преузми токен</string>
   <string name="morphe_music_token_dialog_log_in">Пријави се</string>
@@ -854,18 +855,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_spotify_login_title">Пријавите се на Spotify</string>
   <string name="morphe_music_spotify_login_confirm">"Страница за пријављивање на Spotify се отвара у овој апликацији, а sp_dc колачић се чува након што се пријавите.
 
-Коришћење Spotify налога на овај начин није одобрено условима коришћења Spotify-а, и Spotify може блокирати или онемогућити налог.
+Коришћење Spotify налога на овај начин није одобрено условима употребе Spotify-а, и Spotify може блокирати или онемогућити налог.
 
-Пријавите се помоћу е-поште и лозинке или кода за пријаву. Пријављивање путем Google-а, Facebook-а или Apple-а овде можда неће радити."</string>
+Пријавите се помоћу имејла и лозинке или кода за пријављивање. Пријављивање путем Google-а, Facebook-а или Apple-а овде можда неће радити"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc сачуван.</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc обрисан</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc више не ради. Налепите нови у подешавањима</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: неважећи sp_dc — проверите и покушајте поново</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music токен није обавезан. Без њега, Lyrically ће се користити као резервна опција.</string>
   <string name="morphe_music_spicylyrics_key_title">Кључ клијента Spicy Lyrics</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Додајте Morphe из каталога апликација Spicy Lyrics, а затим залепите кључ клијента који добијете.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Додајте Morphe из каталога апликације Spicy Lyrics, а затим залепите клијентски кључ који сте примили.
 
-Користите објављивачки кључ (sl_pk_...). Никада не уносите тајни кључ (sl_sk_...) - тајни кључеви морају остати на серверу."</string>
+Користите јавни кључ (sl_pk_...). Никада не уносите тајни кључ (sl_sk_...) - тајни кључеви морају остати на серверу"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: кључ клијента је сачуван</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: кључ клијента је обрисан</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: неваљидан кључ клијента - користите објављивачки кључ који почиње са sl_pk_</string>
@@ -1018,8 +1019,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_photo_failed">Изабрана слика није могла да се учита</string>
   <string name="morphe_music_lyrics_share_card_cta">Дели картицу</string>
   <string name="morphe_music_lyrics_copy_text_cta">Копирај текст</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Учитавање фотографије...</string>
-  <string name="morphe_music_lyrics_share_preparing">Креирање картице...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Учитавање фотографије…</string>
+  <string name="morphe_music_lyrics_share_preparing">Креирање картице…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Узорак боје %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Непозната трака</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Кинески и кантонски знакови (UniDict, ~8 MB)</string>
@@ -1167,12 +1168,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Минимум мора бити 0 или већи. Максимум мора бити већи од 0 и најмање онолико колико је минимум</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Ограничења дужине линије</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Лимити редова за текст песме и извођача за минимизирани плејер и MediaSession, као и тежина карактера пуне ширине</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Ограничење линије текста песме
-Поделите дуже текстове на уравнотежене половине. 0 онемогућава делење."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Лимит редова текста
+Поделите дужи текст на сбалансиране половине. 0 онемогућава делење"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Лимит линија за извођача
-Подели попуњени формат нумере у цикличне фрејмове. 0 онемогућава делење."</string>
+Подели попуњени формат нумере у цикличне фрејмове. 0 онемогућава делење"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"Тежина карактера пуне ширине
-Примењује се на оба лимита. На 1.75, четири карактера пуне ширине рачунају се као 7."</string>
+Примењује се на оба лимита. При вредности 1.75, четири карактера пуне ширине рачунају се као 7"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">Унесите лимите као целе бројеве од 0 до 10000 и тежину карактера већу од 0</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">Инструментална пауза</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">Приказује се у Миниплејеру и MediaSession-у током инструменталне паузе. Свака линија је један фрејм анимације. {t} је наслов, {a} је извођач, а {lrc} је последња линија текста песме</string>
@@ -1267,9 +1268,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_no_text">Нема текстова за усклађивање - уместо тога ће се транскрибовати</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC није могао да обради ову нумеру</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">Кредити за QuickLRC су потрошени за ову нумеру</string>
-  <string name="morphe_music_lyrics_about_summary">"Песме се упарују према наслову и извођачу, а необични метаподаци могу не наћи ништа или погрешну верзију. Користите освежавање за пребацивање између верзија. Провајдери означени * захтевају токен. Нису сви омогућени провајдери увек позивани редом којим су наведени, већ одговарају према својој брзини.
+  <string name="morphe_music_lyrics_about_summary">"Текстови се усклађују према наслову и извођачу, необични метаподаци могу резултирати тиме да ништа не буде пронађено или да буде пронађена погрешна верзија. Користите освежавање за промену верзије. Пружаоци означени са * захтевају токен. Сви омогућени пружаоци не буду увек упитивани по вашем редоследу, већ одговарају на основу своје брзине.
 
-Песме долазе од услуга треће стране које нису повезане, спонзорисане нити одобрене од стране Morphe. Свака се користи онако како јесте: песме, њихова доступност и лиценце остају код тих услуга и њихових лиценцодаваца, а коришћење може бити предмет услова коришћења. Оно што стиже до укључене услуге је само упит који сте затражили: наслов, извођач и, тамо где та услуга то захтева, ID видеа. Опционална AI крајња тачка и QuickLRC транскрипција покрећу се тек након што их подесите, и примају текст песме или URL видеа нумере."</string>
+Текстови долазе са сервиса трећих страна који нису повезани са Morphe-ом, нису спонзорисани нити одобрени од стране Morphe-а. Сваки се користи таквим какав јесте: текстови, њихова доступност и њихово лиценцирање остају код тих сервиса и њихових лиценцираних особа, а њихово коришћење може бити подложно њиховим условима коришћења. Оно што стиже до омогућеног сервиса је само претрага коју сте затражили - наслов, извођач и, где тај сервис то захтева, видео ИД. Опционална AI тачка приступа и QuickLRC транскрипција раде само након што их конфигуришете, и примају текст песме или видео УРЛ траке"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Укључите само провајдере које користите, или оставите подразумевано - стални захтеви могу оптеретити мале заједничке сајтове са текстовима</string>
   <string name="morphe_music_lyrics_hide_info_title">Сакриј линију са заслугама</string>
   <string name="morphe_music_lyrics_hide_info_summary">Сакриј линију са заслугама приказану испод текстова.</string>
@@ -1384,9 +1385,9 @@ Second \"item\" text"</string>
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Није пронађен %s линк за ову песму</string>
   <string name="morphe_music_background_audio_video_search_title">Претрага у позадини</string>
-  <string name="morphe_music_background_audio_video_search_summary">Тражи другу верзију сваке траке док се она пушта, тако да је пребацивање брже, а тачка на прекидачу показује да је музички видео пронађен. Троши више података и батерије</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Претрага само преко Wi-Fi-ја</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">Претрага у позадини је заустављена на мобилним подацима. Додир прекидача и даље покреће претрагу</string>
+  <string name="morphe_music_audio_video_search_summary">Тражи другу верзију сваке траке док се она пушта, тако да је пребацивање брже, а тачка на прекидачу показује да је музички видео пронађен. Троши више података и батерије</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Само на Wi-Fi мрежи</string>
+  <string name="morphe_music_audio_video_search_entry_always">Увек</string>
   <string name="morphe_music_audio_video_switch_versions">Изаберите верзију</string>
   <string name="morphe_music_audio_video_switch_search_again">Претражи поново</string>
   <string name="morphe_music_audio_video_switch_current_picture">Прикажи тренутни видео</string>
@@ -1671,9 +1672,19 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_sync_other_account_message">"Резервна листа за репродукцију овог уређаја није пронађена на овом налогу. Она је измењена или обрисана, или је пријављен други налог.
 
 Да ли желите да од сада користите овај налог за резервну копију?"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">Ево ме поново са вашим омиљеним песмама! Враћено је %1$s песама (%2$s у реду за преузимање).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Хеј, вратио сам се са твојим омиљеним сٹوмама! Враћено је %1$s песама (%2$s је у реду за преузимање)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">Ево ме поново са вашим омиљеним песмама!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">И ја сам вас пропустио! Ваше омиљене песме из Smart downloads су одмах овде.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">И ја сам те пропустио! Твоји омиљени паметни преузимања су поново овде</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">Језик и сервис који се користе за превод коментара</string>
+  <string name="morphe_live_chat_translate_exclude_title">Искључени језици</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Коментари на овим језицима се не преводе</string>
+  <string name="morphe_caption_language_search">Претражи језике</string>
+  <string name="morphe_caption_language_no_matches">Нема одговарајућих jezika</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Пружалац превода</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API кључ</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">Ваш DeepL API кључ. Google Translate се користи ако DeepL закаже, на пример када се достигне месечни лимит кључа</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">нпр. сакрий дугме за надградњу, прикажи текст песме, прескочи спонзорисане сегменте</string>
   <string name="morphe_settings_assistant_offtopic_note">Проналазим само подешавања за прилагођавање и модификовање апликације YouTube Music. Пробајте нешто као што је \"сакрий дугме за надградњу\" или \"прикажи текст песме\"</string>
@@ -1842,9 +1853,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">Замени %s другом песмом</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Спектрограм</string>
-  <string name="morphe_music_spectrogram_summary">Додаје Спектрограм у мени плејера, који приказује спектрограм песме у реалном времену</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">Дугме Спектрограм у горњој траци</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">Премешта Спектрограм из менија плејера у горњу траку плејера</string>
+  <string name="morphe_music_spectrogram_button_summary">Приказује спекторограм песме у реалном времену</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">У менију плејера</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">У горњој траци плејера</string>
   <string name="morphe_music_spectrogram_settings">Подешавања</string>
   <string name="morphe_music_spectrogram_now">sada</string>
   <string name="morphe_music_spectrogram_waiting">Пусти песму да је видиш овде</string>

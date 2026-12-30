@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Vista</string>
   <string name="morphe_quick_button_entry_follow">Fylgja færslu</string>
   <string name="morphe_quick_button_entry_hide">Fela</string>
-  <string name="morphe_quick_buttons_action_failed">Gat ekki framkvæmt þessa aðgerð. Prófaðu deiluhnappinn.</string>
+  <string name="morphe_quick_buttons_action_failed">Gat ekki framkvæmt þessa aðgerð. Reyndu að nota hlutunarhnappinn</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Slökkva á sprettiglugga við skjámynd</string>
   <string name="morphe_disable_screenshot_popup_summary">Slekkur á sprettiglugganum sem birtist þegar skjámynd er tekin</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Fela röðina \"Stundu samfélag\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Mörk fyrir nýlega heimsótt samfélög</string>
-  <string name="morphe_recently_visited_limit_summary">Veldu hversu mörg samfélög eigi að halda (%1$s–%2$s). Ef þú lækkar mörkin fjarlægir Reddit eldri atriðjum næst þegar þú heimsækir samfélag</string>
+  <string name="morphe_recently_visited_limit_summary">Veldu hversu margar samfélög eiga að vera virtar (%1$s-%2$s). Ef þú lægkir mörkin fjarlægir Reddit eldri færslum næst þegar þú heimsækir samfélag</string>
   <string name="morphe_recently_visited_limit_invalid">Sláðu inn heiltnúmer frá %1$s til %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Sýna Morphe stillingar</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Fjarlægir sjálfkrafa tilkynningartillögu gluggann þegar heimsótt er undirredditt</string>
   <string name="morphe_permanently_disable_nsfw_title">Öldugga NSFW-efni varanlega</string>
   <string name="morphe_permanently_disable_nsfw_summary">Ölduggar NSFW-efni og NSFW-leitarsetForeground fyrir öll reikningar og nafnlausa blaðrun. Þetta má ekki afturkalla</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW-efni og NSFW-leitarsetForeground verða örguð fyrir öll reikningar og nafnlausa blaðrun.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW efni og NSFW leitarniðurstöður verða afsettar fyrir öll reikningar og nafnlausa browsing.
 
-Þetta má ekki slökkva í appinu. Aðeins með því að hreinsa gögn appsins má þetta afturkalla."</string>
+Þetta er ekki hægt að slökkva á í appinu. Aðeins það að hreinsa gögn appsins afturkallar það"</string>
   <string name="morphe_nsfw_blocked_title">NSFW-efni er varanlega örguð</string>
   <string name="morphe_nsfw_blocked_message">Þetta efni er ekki aðgengilegt vegna þess að NSFW-efni er varanlega afstillað</string>
   <string name="morphe_remove_nsfw_dialog_title">Fjarlægja NSFW viðvörunargluggann</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! Texti gæti verið erfiður í lestri (%s:1). Appið heldur litnum frá Reddit þar</string>
   <string name="morphe_theme_reset_all">Endurstilla alla liti</string>
   <string name="morphe_theme_reset_all_title">Endurstilla alla liti?</string>
-  <string name="morphe_theme_reset_all_message">Allir litir þema endurstillast í upprunalita Reddit. Uppsetning á lógó og letri haldast.</string>
+  <string name="morphe_theme_reset_all_message">Allir litir þemasins fara aftur í upprunalita Reddit. Uppsetning lógós og leturs helst óbreytt</string>
   <string name="morphe_theme_apply">Nota</string>
   <string name="morphe_theme_apply_hint">Endurræs Reddit til að nota nýja litina</string>
   <string name="morphe_theme_advanced_colors_title">Háaða litastillingar</string>
-  <string name="morphe_theme_advanced_colors_summary">Hver lit fyrir sig, styrkur Material You og hnappur fyrir veggpappír.</string>
+  <string name="morphe_theme_advanced_colors_summary">Hver litur fyrir sig, styrkur Material You og tákn fyrir veggpappir</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Fela vinsældahillur</string>
   <string name="morphe_hide_trending_shelves_summary">Felur vinsældahillur úr straumi og leitartillögum</string>
@@ -858,7 +858,7 @@ Second \"item\" text"</string>
 &lt;br/&gt;&lt;br/&gt;
 Forritagögn úr nýrri útgáfu virka ekki með eldri útgáfum og forritið gæti ekki virkað rétt.
 &lt;br/&gt;&lt;br/&gt;
-Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og setja síðan upp eldri útgáfuna."</string>
+Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og setja síðan upp eldri útgáfuna"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Opna upplýsingar um forrit</string>
   <string name="morphe_app_downgrade_dialog_title">Niðurfærsla ekki studd</string>
   <string name="morphe_comments_screen_title">Athugasemdir</string>

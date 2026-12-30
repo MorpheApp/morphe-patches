@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">ບັນທຶກ</string>
   <string name="morphe_quick_button_entry_follow">ຕິດຕາມໂພສ</string>
   <string name="morphe_quick_button_entry_hide">ເຊື່ອງ</string>
-  <string name="morphe_quick_buttons_action_failed">ບໍ່ສາມາດດຳເນີນການນີ້ໄດ້. ກະລຸນາລອງໃຊ້ປຸ່ມແຊຣ໌.</string>
+  <string name="morphe_quick_buttons_action_failed">ບໍ່ສາມາດດຳເນີນການນີ້ໄດ້. ກະລຸນາລອງໃຊ້ປຸ່ມແບ່ງປັນ</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">ປິດປັອບອັບການແຄັບໜ້າຈໍ</string>
   <string name="morphe_disable_screenshot_popup_summary">ປິດປັອບອັບທີ່ຈະປາກົດຂຶ້ນເມື່ອມີການແຄັບໜ້າຈໍ</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">ເຊື່ອງຊັ້ນ \"ເລີ່ມຕົ້ນຊຸມຊົນ\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">ຂີດຈຳກັດຂອງຊຸມຊົນທີ່ເຂົ້າເບິ່ງຫຼ້າສຸດ</string>
-  <string name="morphe_recently_visited_limit_summary">ເລືອກຈຳນວນຊຸມຊົນທີ່ຈະເກັບໄວ້ (%1$s–%2$s). ຖ້າທ່ານຫຼຸດຂີດຈຳກັດລົງ, Reddit ຈະລຶບລາຍການທີ່ເກົ່າກວ່າໃນຄັ້ງຕໍ່ໄປທີ່ທ່ານເຂົ້າເບິ່ງຊຸມຊົນ</string>
+  <string name="morphe_recently_visited_limit_summary">ເລືອກຈຳນວນຊຸມຊົນທີ່ຈະເກັບໄວ້ (%1$s-%2$s). ຖ້າທ່ານຫຼຸດຂີດຈຳກັດລົງ, Reddit ຈະລຶບລາຍການເກົ່າອອກໃນຄັ້ງຕໍ່ໄປທີ່ທ່ານເຂົ້າຊຸມຊົນ</string>
   <string name="morphe_recently_visited_limit_invalid">ປ້ອນຕົວເລກຖ້ວນຕັ້ງແຕ່ %1$s ຫາ %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">ສະແດງການຕັ້ງຄ່າ Morphe</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">ປິດກ່ອງໂຕ້ຕອບແນະນຳການແຈ້ງເຕືອນໂດຍອັດຕະໂນມັດ ເມື່ອເຂົ້າເຖິງ subreddit</string>
   <string name="morphe_permanently_disable_nsfw_title">ປິດເນື້ອຫາ NSFW ຢ່າງຖາວອນ</string>
   <string name="morphe_permanently_disable_nsfw_summary">ປິດເນື້ອຫາ NSFW ແລະ ຜົນການຄົ້ນຫາ NSFW ສຳລັບທຸກບັນຊີ ແລະ ການທ່ອງເວັບແບບບໍ່ລະບຸຕົວຕົນ. ການດຳເນີນການນີ້ບໍ່ສາມາດຍົກເລີກໄດ້</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"ເນື້ອຫາ NSFW ແລະ ຜົນການຄົ້ນຫາ NSFW ຈະຖືກປິດສຳລັບທຸກບັນຊີ ແລະ ການທ່ອງເວັບແບບບໍ່ລະບຸຕົວຕົນ.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"ເນື້ອຫາ NSFW ແລະ ຜົນການຄົ້ນຫາ NSFW ຈະຖືກປິດໃຊ້ງານສຳລັບທຸກບັນຊີ ແລະ ການທ່ອງເວັບແບບບໍ່ລະບຸຕົວຕົນ.
 
-ສິ່ງນີ້ບໍ່ສາມາດປິດໄດ້ໃນແອັບ. ມີພຽງແຕ່ການລຶບຂໍ້ມູນແອັບເທົ່ານັ້ນທີ່ຈະຍົກເລີກມັນໄດ້."</string>
+ສິ່ງນີ້ບໍ່ສາມາດປິດໄດ້ໃນແອັບ. ມີພຽງແຕ່ການລຶບຂໍ້ມູນແອັບເທົ່ານັ້ນທີ່ຈະຍົກເລີກມັນໄດ້"</string>
   <string name="morphe_nsfw_blocked_title">ເນື້ອຫາ NSFW ຖືກປິດຢ່າງຖາວອນ</string>
   <string name="morphe_nsfw_blocked_message">ເນື້ອຫານີ້ບໍ່ສາມາດນຳໃຊ້ໄດ້ ເນື່ອງຈາກເນື້ອຫາ NSFW ຖືກປິດການໃຊ້ງານຢ່າງຖາວອນ</string>
   <string name="morphe_remove_nsfw_dialog_title">ລຶບກ່ອງໂຕ້ຕອບເຕືອນ NSFW</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! ຂໍ້ຄວາມອາດຈະອ່ານຍາກ (%s:1). ແອັບຍັງຄົງໃຊ້ສີຂອງ Reddit ຢູ່ບ່ອນນັ້ນ</string>
   <string name="morphe_theme_reset_all">ຣີເຊັດສີທັງໝົດ</string>
   <string name="morphe_theme_reset_all_title">ຣີເຊັດສີທັງໝົດບໍ?</string>
-  <string name="morphe_theme_reset_all_message">ທຸກສີຂອງຮູບແບບຈະກັບໄປເປັນສີຂອງ Reddit ເອງ. ໂລໂກ້ ແລະ ການຕັ້ງຄ່າຟອນຈະຍັງຄົງເດີມ.</string>
+  <string name="morphe_theme_reset_all_message">ສີຂອງທຸກຮູບແບບຈະກັບຄືນໄປເປັນສີຂອງ Reddit ເອງ. ໂລໂກ້ ແລະ ການຕັ້ງຄ່າຟອນຍັງຄົງເດີມ</string>
   <string name="morphe_theme_apply">ນຳໃຊ້</string>
   <string name="morphe_theme_apply_hint">ເລີ່ມຕົ້ນ Reddit ໃໝ່ເພື່ອໃຊ້ສີໃໝ່</string>
   <string name="morphe_theme_advanced_colors_title">ສີຂັ້ນສູງ</string>
-  <string name="morphe_theme_advanced_colors_summary">ແຕ່ລະສີແຍກກັນ, ຄວາມເຂັ້ມຂອງ Material You ແລະ ປຸ່ມວໍລເປເປີ.</string>
+  <string name="morphe_theme_advanced_colors_summary">ແຕ່ລະສີແຍກກັນ, ຄວາມເຂັ້ມຂອງ Material You ແລະ ປຸ່ມວໍລະເປເປີ</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">ເຊື່ອງຊັ້ນ Trending</string>
   <string name="morphe_hide_trending_shelves_summary">ເຊື່ອງຊັ້ນ Trending ຈາກ feed ແລະ ການແນະນຳການຄົ້ນຫາ</string>
@@ -856,9 +856,9 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_theme_screen_summary">ທີມ, ການສະແດງຕົວຢ່າງ ແລະ ສີ</string>
   <string name="morphe_app_downgrade_dialog_message">"ການຕິດຕັ້ງ Reddit ນີ້ຖືກຫຼຸດເວີຊັນຈາກ &lt;b&gt;%1$s&lt;/b&gt; ມາເປັນ &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-ຂໍ້ມູນແອັບຈາກເວີຊັນທີ່ໃໝ່ກວ່າ ຈະບໍ່ສາມາດເຮັດວຽກກັບເວີຊັນທີ່ເກົ່າກວ່າໄດ້ ແລະ ແອັບອາດຈະເຮັດວຽກບໍ່ຖືກຕ້ອງ.
+ຂໍ້ມູນແອັບຈາກເວີຊັນທີ່ໃໝ່ກວ່ານັ້ນ ຈະບໍ່ສາມາດໃຊ້ງານກັບເວີຊັນທີ່ເກົ່າກວ່າໄດ້ ແລະ ແອັບອາດຈະເຮັດວຽກບໍ່ຖືກຕ້ອງ.
 &lt;br/&gt;&lt;br/&gt;
-ເພື່ອໃຊ້ເວີຊັນທີ່ເກົ່າກວ່າ, ທ່ານຕ້ອງ &lt;b&gt;ຖອນການຕິດຕັ້ງ&lt;/b&gt; Reddit ແລ້ວຈຶ່ງຕິດຕັ້ງເວີຊັນທີ່ເກົ່າກວ່ານັ້ນ."</string>
+ເພື່ອໃຊ້ເວີຊັນທີ່ເກົ່າກວ່າ, ທ່ານຕ້ອງ &lt;b&gt;ຖອນການຕິດຕັ້ງ&lt;/b&gt; Reddit ແລ້ວຕິດຕັ້ງເວີຊັນທີ່ເກົ່າກວ່ານັ້ນ}"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">ເປີດຂໍ້ມູນແອັບ</string>
   <string name="morphe_app_downgrade_dialog_title">ບໍ່ຮອງຮັບການຫຼຸດເວີຊັນ</string>
   <string name="morphe_comments_screen_title">ຄຳຄິດເຫັນ</string>

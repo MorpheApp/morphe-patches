@@ -139,14 +139,14 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView बंद आहे किंवा इंस्टॉल केलेले नाही.
 
-व्हिडिओ प्लेबॅकसाठी Android System WebView आवश्यक आहे. ते सुरू करा आणि नवीनतम आवृत्तीमध्ये अपडेट करा.
+व्हिडिओ प्लेबॅकसाठी Android System WebView आवश्यक आहे. ते चालू करा आणि नवीनतम आवृत्तीमध्ये अपडेट करा.
 
-Android System WebView उघडण्यासाठी OK वर टॅप करा."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView ची आवृत्ती जुनी आहे (आवृत्ती %s).
+Android System WebView उघडण्यासाठी OK वर टॅप करा"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView जुने झाले आहे (आवृत्ती %s).
 
-Android System WebView नवीनतम आवृत्तीमध्ये अपडेट करेपर्यंत व्हिडिओ प्लेबॅक अयशस्वी होऊ शकतो.
+Android System WebView नवीनतम आवृत्तीमध्ये अपडेट होईपर्यंत व्हिडिओ प्लेबॅक अयशस्वी होऊ शकते.
 
-Android System WebView उघडण्यासाठी OK वर टॅप करा."</string>
+Android System WebView उघडण्यासाठी OK वर टॅप करा"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView इंस्टॉल केलेले नाही. व्हिडिओ प्लेबॅक दुरुस्त करण्यासाठी ते इंस्टॉल करा</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">कॉम्प्रेस केलेल्या डायनॅमिक रेंजच्या आवृत्तीऐवजी मूळ ऑडिओ प्ले होतो</string>
   <string name="morphe_disable_loudness_normalization_title">लाउटनेस नॉर्मलायझेशन अक्षम करा</string>
   <string name="morphe_disable_loudness_normalization_summary">मोठ्या आवाजाचा ऑडिओ प्रमाण पातळीपर्यंत कमी करण्याऐवजी त्याच्या मूळ आवाजात प्ले होतो</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">ऑडिओ फोकस दुर्लक्षित करा</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">संगीत, गेम्स, पॉडकास्ट किंवा दुसऱ्या ॲपमधील स्ट्रीमसोबत आवाज मिक्स करा, जेणेकरून कोणतेही एक दुसऱ्याला थांबवणार नाही</string>
+  <string name="morphe_ignore_audio_focus_summary">ध्वनी प्ले करणाऱ्या किंवा रेकॉर्ड करणाऱ्या इतर ॲप्ससोबतच हे प्ले होते. फोन कॉल किंवा अलार्मसाठी प्लेबॅक थांबत नाही</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">मूळ ऑडिओ भाषेचा वापर करा</string>
   <string name="morphe_force_original_audio_summary">डब केलेल्या आवृत्तीऐवजी व्हिडिओचा मूळ ऑडिओ ट्रॅक नेहमी प्ले करा</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"कोड दुरुस्त होईपर्यंत व्हिडिओ इफेक्टशिवाय दिसतील. ही त्रुटी त्या AI ला द्या ज्याने हा कोड लिहिला आहे:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"कोड फंक्शन किंवा कमेंटच्या आत संपतो, त्यामुळे कॉपी किंवा पेस्ट करताना तो कदाचित कापला गेला असावा. पेस्ट केलेले मजकूर %s कॅरेक्टर्सवर कापला जाऊ शकतो.
+  <string name="morphe_video_effects_custom_cut_off_message">"कोड फंक्शन किंवा कमेंटच्या आत संपतो, त्यामुळे कॉपी किंवा पेस्ट करताना तो कदाचित कापला गेला असावा. पेस्ट केलेले टेक्स्ट %s कॅरेक्टर्सवर कापले जाऊ शकते.
 
-AI ला लहान कोडसाठी विचारा किंवा कोड भागाभागांत पेस्ट करा."</string>
+AI ला संक्षिप्त कोडसाठी विचारा, किंवा कोड भागांमध्ये पेस्ट करा"</string>
   <string name="morphe_video_effects_custom_copy_error">कॉपी एरर</string>
   <string name="morphe_video_effects_custom_save_anyway">तरीही सेव्ह करा</string>
   <string name="morphe_video_effects_custom_delete_title">इफेक्ट डिलीट करायचा आहे?</string>
@@ -414,11 +418,15 @@ AI ला लहान कोडसाठी विचारा किंवा 
   <string name="morphe_custom_font_file_summary">TTF किंवा OTF फॉन्ट फाईल निवडा</string>
   <string name="morphe_custom_font_file_invalid">निवडलेली फाईल TTF किंवा OTF फॉन्ट नाही</string>
   <string name="morphe_custom_font_failed_to_load">कस्टम फॉन्ट लोड होऊ शकला नाही आणि तो बंद करण्यात आला आहे</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">ग्लास स्टाईल</string>
+  <string name="morphe_glass_style_summary">फ्रॉस्टेड ग्लास त्याच्या मागे असलेल्या गोष्टींना ब्लर करते, लिक्विड ग्लास त्यांना वाकवते देखील. Off निवडल्यास खाली जे काही निवडले असेल, त्या regardless सर्व ठिकाणी ग्लास बंद होतो</string>
+  <string name="morphe_glass_style_entry_frosted">फ्रॉस्टेड</string>
+  <string name="morphe_glass_style_entry_liquid">लिक्विड</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">ग्लास मेन्यूज</string>
-  <string name="morphe_glass_menus_screen_summary">मागील अस्पष्ट सामग्रीवर फ्रॉस्टेड ग्लासप्रमाणे दिसणारे मेन्यूज</string>
+  <string name="morphe_glass_menus_screen_title">मेनूज</string>
   <string name="morphe_glass_menus_title">ग्लास मेनू सक्षम करा</string>
-  <string name="morphe_glass_menus_summary">मेनू आणि बॉटम शीट्स फ्रॉस्टेड ग्लासप्रमाणे दाखवते, ज्यामुळे त्यांच्या मागचे कंटेंट ब्लर होते</string>
+  <string name="morphe_glass_menus_summary">मेनू आणि बॉटम शीट्स ग्लासप्रमाणे दाखवते, ज्यांच्या मागे असलेले कंटेंट ब्लर होते</string>
   <string name="morphe_glass_menus_opacity_summary">मेनू ब्लर कंटेंटला किती प्रमाणात व्यापतो (0 म्हणजे पारदर्शक, 100 म्हणजे अपारदर्शक)</string>
   <string name="morphe_glass_menus_blur_title">ब्लर</string>
   <string name="morphe_glass_menus_blur_summary">मेनूच्या मागचे कंटेंट किती प्रमाणात ब्लर करायचे</string>
@@ -505,6 +513,8 @@ AI ला लहान कोडसाठी विचारा किंवा 
   <string name="morphe_appearance_title">दिसणे</string>
   <string name="morphe_buttons_category_title">बटणे</string>
   <string name="morphe_glass_category_title">काच</string>
+  <string name="morphe_glass_places_category_title">कुठे वापरावे</string>
+  <string name="morphe_glass_screen_summary">नेव्हिगेशन बार, मिनीप्लेअर, मेनू आणि ॲपच्या इतर भागांचा ग्लास इफेक्ट</string>
   <string name="morphe_cancel">रद्द करा</string>
   <string name="morphe_comments_screen_summary">कमेंट सेक्शनमध्ये कोणते घटक दिसतील ते निवडा</string>
   <string name="morphe_comment_translate_title">टिप्पण्यांचे भाषांतर करा</string>

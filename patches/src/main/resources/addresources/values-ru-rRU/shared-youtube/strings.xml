@@ -137,16 +137,16 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">Выключение этой настройки может привести к возникновению проблем с воспроизведением</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView отключен или не установлен.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView выключен или не установлен.
 
-Для воспроизведения видео требуется Android System WebView. Включите его и обновите до последней версии.
+Для воспроизведения видео необходим Android System WebView. Включите его и обновите до последней версии.
 
-Нажмите ОК, чтобы открыть Android System WebView."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Версия Android System WebView устарела (%s).
+Нажмите ОК, чтобы открыть Android System WebView"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView устарел (версия %s).
 
 Воспроизведение видео может быть недоступно до обновления Android System WebView до последней версии.
 
-Нажмите ОК, чтобы открыть Android System WebView."</string>
+Нажмите ОК, чтобы открыть Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView не установлен. Установите его, чтобы исправить воспроизведение видео</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">Воспроизводит оригинальное аудио вместо версии со сжатым динамическим диапазоном</string>
   <string name="morphe_disable_loudness_normalization_title">Отключить нормализацию громкости</string>
   <string name="morphe_disable_loudness_normalization_summary">Воспроизводит громкое аудио с оригинальной громкостью вместо ее снижения до стандартного уровня</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Игнорировать аудиофокус</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Смешивайте звук с музыкой, играми, подкастами или потоком из другого приложения, чтобы они не ставили друг друга на паузу</string>
+  <string name="morphe_ignore_audio_focus_summary">Воспроизведение происходит одновременно с другими приложениями, которые воспроизводят или записывают звук. Воспроизведение также не прерывается при телефонных звонках или срабатывании будильников</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Принудительно включать оригинальную аудиодорожку</string>
   <string name="morphe_force_original_audio_summary">Всегда воспроизводит оригинальную аудиодорожку видео вместо дублированной версии</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Видео будут отображаться без эффекта, пока код не будет исправлен. Передайте эту ошибку ИИ, который написал код:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Код заканчивается внутри функции или комментария, поэтому он, вероятно, был обрезан при копировании или вставке. Вставленный текст может быть обрезан на отметке %s символов.
+  <string name="morphe_video_effects_custom_cut_off_message">"Код заканчивается внутри функции или комментария, поэтому он, вероятно, был обрезан при копировании или вставке. Вставленный текст может быть обрезан на %s символах.
 
-Попросите ИИ предоставить более короткий код или вставьте код частями."</string>
+Попросите ИИ сократить код или вставьте его по частям"</string>
   <string name="morphe_video_effects_custom_copy_error">Скопировать ошибку</string>
   <string name="morphe_video_effects_custom_save_anyway">Все равно сохранить</string>
   <string name="morphe_video_effects_custom_delete_title">Удалить эффект?</string>
@@ -414,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">Выберите TTF или OTF файл шрифта</string>
   <string name="morphe_custom_font_file_invalid">Выбранный файл не является TTF или OTF шрифтом</string>
   <string name="morphe_custom_font_failed_to_load">Не удалось загрузить и применить пользовательский шрифт</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Стиль стекла</string>
+  <string name="morphe_glass_style_summary">Матовое стекло размывает то, что находится за ним, жидкое стекло также искажает изображение. «Выкл.» отключает эффект стекла везде, независимо от выбранного ниже варианта</string>
+  <string name="morphe_glass_style_entry_frosted">Матовое</string>
+  <string name="morphe_glass_style_entry_liquid">Жидкое</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Стеклянные меню</string>
-  <string name="morphe_glass_menus_screen_summary">Меню в виде матового стекла поверх размытого контента позади них</string>
+  <string name="morphe_glass_menus_screen_title">Меню</string>
   <string name="morphe_glass_menus_title">Включить стеклянные меню</string>
-  <string name="morphe_glass_menus_summary">Отображает меню и нижние панели в виде матового стекла с размытием контента за ними</string>
+  <string name="morphe_glass_menus_summary">Отображает меню и нижние панели в виде стекла с размытием контента за ними</string>
   <string name="morphe_glass_menus_opacity_summary">Насколько сильно меню перекрывает размытый контент (0 - прозрачно, 100 - непрозрачно)</string>
   <string name="morphe_glass_menus_blur_title">Размытие</string>
   <string name="morphe_glass_menus_blur_summary">Степень размытия контента за меню</string>
@@ -505,6 +513,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_appearance_title">Внешний вид</string>
   <string name="morphe_buttons_category_title">Кнопки</string>
   <string name="morphe_glass_category_title">Стекло</string>
+  <string name="morphe_glass_places_category_title">Где использовать</string>
+  <string name="morphe_glass_screen_summary">Стеклянный эффект панели навигации, миниплеера, меню и других частей приложения</string>
   <string name="morphe_cancel">Отмена</string>
   <string name="morphe_comments_screen_summary">Выберите, какие компоненты будут отображаться в разделе комментариев</string>
   <string name="morphe_comment_translate_title">Переводить комментарии</string>

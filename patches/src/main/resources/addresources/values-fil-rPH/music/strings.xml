@@ -30,7 +30,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_android_auto_uploaded_albums">Mga na-upload na album</string>
   <string name="morphe_music_android_auto_uploaded_artists">Mga na-upload na artist</string>
   <!-- app.morphe.patches.music.interaction.jam -->
-  <string name="morphe_music_jam_update_host_controls">I-update ang Jam patch ng host para gamitin ang pause at resume</string>
+  <string name="morphe_music_jam_update_host_controls">I-update ang Jam patch ng host para gumamit ng pause at resume</string>
   <string name="morphe_music_jam_probe_title">Pagbabahagi ng queue ng Jam</string>
   <string name="morphe_music_jam_probe_summary">Mag-host o sumali sa kalapit na Jam at i-edit ang queue nito sa pamamagitan ng Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">I-enable ang pagbabahagi ng queue ng Jam</string>
@@ -553,6 +553,8 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Gawing bilog ang artwork ng glass miniplayer, at paikutin ito na parang record habang may kantang pino-play</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Itago ang progress bar</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Itinatago ang progress bar sa ibaba ng glass miniplayer</string>
+  <string name="morphe_music_liquid_glass_tint_title">Tint</string>
+  <string name="morphe_music_liquid_glass_tint_summary">Nagdaragdag ng soft layer para manatiling madaling basahin ang mga icon at text sa ibabaw ng maliwanag na content</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Bahay</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Mga sample</string>
@@ -702,9 +704,9 @@ Kailangang mag-log in gamit ang iyong Discord account"</string>
   <string name="morphe_music_soundproof_sheet_live_failed">Hindi maabot ang SoundProof. Ang mga boto ay mula sa daily database, at hindi available ang pagboto</string>
   <string name="morphe_music_soundproof_vote_failed_toast">Bigo ang SoundProof vote</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"Ang data ng artist ay galing sa SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), na dina-download minsan sa isang araw. Ang pag-skip ay walang ipapadalang impormasyon tungkol sa iyong pinapatugtog. Ang pagbubukas ng SoundProof sheet ay nagpapadala ng kasalukuyang pangalan ng artist sa SoundProof server upang ipakita ang mga bagong boto at para makaboto. Kinikilala ng server ang mga botante sa pamamagitan ng IP address, kaya ang iyong boto ay maaaring magpakita nang magkaiba sa ibang network.
+  <string name="morphe_music_soundproof_about_summary">"Ang data ng artist ay nagmumula sa SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), na dina-download isang beses sa isang araw. Ang pag-skip ay hindi nagpapadala ng anuman tungkol sa iyong pinapatugtog. Ang pagbubukas ng SoundProof sheet ay nagpapadala ng kasalukuyang pangalan ng artist sa SoundProof server para ipakita ang mga bagong boto at para bumoto. Kinikilala ng server ang mga botante sa pamamagitan ng IP address, kaya ang iyong boto ay maaaring magpakita nang magkaiba sa ibang network.
 
-Ang database ay lisensyado sa ilalim ng ODC Open Database License (ODbL). Ang mga entry mula sa Soul Over AI ni xoundbyte ay lisensyado sa ilalim ng CC BY 4.0. Hindi kaakibat o hindi sinusuportahan ng SoundProof o Soul Over AI."</string>
+Ang database ay lisensyado sa ilalim ng ODC Open Database License (ODbL). Ang mga entry mula sa Soul Over AI ni xoundbyte ay lisensyado sa ilalim ng CC BY 4.0. Hindi kaanib o hindi kinikilala ng SoundProof o Soul Over AI"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">Lalabas dito ang mga bagong video, album at single ng mga artist at channel na sinusubscribe mo</string>
   <string name="morphe_music_subscriptions_loading">Naglo-load ng iba pang subscriptions mo</string>
@@ -730,7 +732,6 @@ Ang database ay lisensyado sa ilalim ng ODC Open Database License (ODbL). Ang mg
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">Mga glass action button</string>
   <string name="morphe_music_glass_action_buttons_summary">Ipinapakita ang mga action button ng player, tulad ng like at share, gamit ang glass style, upang manatili itong nababasa sa ibabaw ng animated artwork</string>
   <string name="morphe_music_sharp_album_art_corners_title">Matalas na mga kanto ng album art</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Ipinapakita ang album art ng player na may mga kanto na parisukat sa halip na bilugan</string>
@@ -760,14 +761,14 @@ Ang database ay lisensyado sa ilalim ng ODC Open Database License (ODbL). Ang mg
   <string name="morphe_music_lyrics_source_all_disabled">Lahat ng provider ay naka-disable - built-in lyrics at embedded lyrics</string>
   <string name="morphe_music_lyrics_source_reset_title">I-reset ang pagkakasunud-sunod ng provider?</string>
   <string name="morphe_music_lyrics_source_reset_message">Ibalik ang mga provider sa default na pagkakasunud-sunod ng priyoridad.</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Kailangan din ng Rime Wordlist ang UniDict: sa Offline Dictionary provider, lagyan ng tsek ang \"Chinese and Cantonese characters (UniDict)\" at hayaang matapos muna ang pag-download nito. Kung wala ito, walang ibibigay na pagbasa ang listahang nagbabasa ng mga karakter.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Kailangan din ng Rime Wordlist ang UniDict: sa Offline Dictionary provider, lagyan ng tsek ang \"Chinese and Cantonese characters (UniDict)\" at hayaang matapos muna ang pag-download nito. Kung wala ito, ang listahang nagbabasa ng mga character ay walang ibibigay na pagbasa.
 
-Lagyan ng tsek ang mga listahang dapat basahin ng Rime Wordlist, pagkatapos i-tap ang Save para i-download ang mga ito. Tinatanggal ang listahang idinagdag mo kapag inalis mo ang tsek nito.
+Lagyan ng tsek ang mga listahang dapat basahin ng Rime Wordlist, pagkatapos ay i-tap ang Save para i-download ang mga ito. Ang listahang idinagdag mo ay tinatanggal kapag inalis mo ang tsek nito.
 
-Bawat listahan ay sarili mong talahanayan ng salita-sa-pagbasa, isang .dict.yaml na may mga linyang tulad ng:
+Bawat listahan ay iyong sariling talaan ng salita-at-pagbasa, isang .dict.yaml na may mga linyang tulad ng:
 字 ham
 典 din2
-Ginagamit ang tab para paghiwalayin ang mga column: ang salita, ang pagbasa nito, at opsyonal ang bigat ng pagbasang iyon. Hindi pinapansin ang mga linyang nagsisimula sa #. Dina-download din ang mga listahang inaangkat ng header."</string>
+Tab ang naghihiwalay sa mga column: ang salita, ang pagbasa nito, at opsyon na ang weight ng pagbasang iyon. Ang mga linyang nagsisimula sa # ay hindi pinapansin. Ang mga listahang ini-import ng header ay ida-download din"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Walang listang word sa Rime ang naka-tick para sa wika sa itaas. I-tap ang pangalang ito upang i-tick ang isa, o pumili ng wika na may listang</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Magdagdag ng listang word sa Rime</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">Isang .dict.yaml na file, o zip na naglalaman nito, na may mga linyang tulad ng 字 ham at 典 din2. Ginagamit ang tab para paghiwalayin ang salita, ang pagbasa nito, at opsyonal ang bigat ng pagbasang iyon. Dina-download din ang mga listahang inaangkat ng header. Kinukuha ang listahan kapag may tsek mo ito at na-tap mo ang Save, at ikaw ang dapat tumingin sa lisensya nito</string>
@@ -829,8 +830,8 @@ Ginagamit ang tab para paghiwalayin ang mga column: ang salita, ang pagbasa nito
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Auto-fetch ng lyrics sa pag-download</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">I-save ang mga lyrics nang hiwalay para sa mga na-download na kanta at playlist, kabilang ang mga kasalukuyang download, alisin ang mga ito kapag binura ang isang download, at idagdag ang mga ito sa mga na-export na audio file</string>
   <string name="morphe_music_lyrics_download_notif_title">Mga liriko na offline</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Naghahanap ng mga kanta para sa offline lyrics...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Nag-se-save ng offline lyrics (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Naghahanap ng mga kanta para sa offline lyrics…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Sinasave ang offline lyrics (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Na-save ang offline lyrics (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Kumuha ng token</string>
   <string name="morphe_music_token_dialog_log_in">Mag-log in</string>
@@ -854,20 +855,20 @@ Mga hakbang para i-paste ang cookie:
 2. Buksan ang DevTools → Application → Cookies → open.spotify.com
 3. Kopyahin ang value ng \"sp_dc\""</string>
   <string name="morphe_music_spotify_login_title">Mag-log in sa Spotify</string>
-  <string name="morphe_music_spotify_login_confirm">"Magbubukas ang Spotify login page sa app na ito, at ise-save ang sp_dc cookie kapag nakapag-log in ka na.
+  <string name="morphe_music_spotify_login_confirm">"Ang Spotify login page ay magbubukas sa app na ito, at ang sp_dc cookie ay ise-save kapag naka-log in ka na
 
-Ang paggamit ng account ng Spotify sa paraang ito ay hindi kinikilala ng mga tuntunin sa paggamit ng Spotify, at maaaring i-block o i-disable ng Spotify ang account.
+Ang paggamit ng Spotify account sa ganitong paraan ay hindi kinikilala ng mga tuntunin sa paggamit ng Spotify, at maaaring i-block o i-disable ng Spotify ang account
 
-Mag-log in gamit ang email at password o isang login code. Maaaring hindi gumana rito ang pag-log in gamit ang Google, Facebook o Apple."</string>
+Mag-log in gamit ang email at password o login code. Ang pag-log in gamit ang Google, Facebook o Apple ay maaaring hindi gumana rito"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: nai-save ang sp_dc</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: na-clear ang sp_dc</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: hindi na gumagana ang sp_dc. Mag-paste ng bago sa settings</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: hindi wasto ang sp_dc - pakiusap suriin at subukan muli</string>
   <string name="morphe_music_apple_token_optional_hint">Ang Apple Music token ay opsyonal. Kung wala ito, gagamitin ang Lyrically bilang fallback.</string>
   <string name="morphe_music_spicylyrics_key_title">Client key ng Spicy Lyrics</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Idagdag ang Morphe mula sa catalog ng app ng Spicy Lyrics, pagkatapos ay i-paste ang client key na iyong natanggap.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Idagdag ang Morphe mula sa Spicy Lyrics app catalog, pagkatapos ay i-paste ang client key na iyong natanggap.
 
-Gamitin ang publishable key (sl_pk_...). Huwag kailanman ilagay ang secret key (sl_sk_...) - ang mga secret key ay dapat manatili sa isang server."</string>
+Gamitin ang publishable key (sl_pk_...). Huwag na huwag maglalagay ng secret key (sl_sk_...) - ang mga secret key ay dapat manatili sa server"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: na-save ang client key</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: nabura ang client key</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: hindi wastong client key - gumamit ng publishable key na nagsisimula sa sl_pk_</string>
@@ -1015,8 +1016,8 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_share_photo_failed">Hindi ma-load ang napiling larawan</string>
   <string name="morphe_music_lyrics_share_card_cta">Ibahagi ang card</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopyahin ang teksto</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Inilo-load ang larawan...</string>
-  <string name="morphe_music_lyrics_share_preparing">Gumagawa ng card...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Nilo-load ang larawan…</string>
+  <string name="morphe_music_lyrics_share_preparing">Gumagawa ng card…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Color swatch %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Hindi Kilalang Track</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Mga character na Chinese at Cantonese (UniDict, ~8 MB)</string>
@@ -1164,12 +1165,12 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Ang minimum ay dapat 0 o higit pa. Ang maximum ay dapat na mas mataas sa 0 at hindi bababa sa minimum</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Mga limitasyon sa haba ng linya</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Mga limitasyon sa linya ng liriko at artist para sa miniplayer at MediaSession, at bigat ng full-width character</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limitasyon sa linya ng liriko
-Hatiin ang mas mahahabang liriko sa balanseng kalahati. I-disable ang paghahati gamit ang 0."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_artist">"Limit ng linya ng artist
-Hatiin ang populated track format sa mga cycling frame. I-disable ang paghahati gamit ang 0."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limitasyon sa linya ng lyric
+Hatiin ang mas mahahabang lyrics sa balanseng kalahati. I-disable ang paghahati sa 0"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_artist">"Limitasyon sa linya ng artist
+Hatiin ang napunuang format ng track sa mga cycling frame. I-disable ang paghahati sa 0"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"Bigat ng full-width character
-Nalalapat sa parehong limitasyon. Sa 1.75, ang apat na full-width character ay mabibilang bilang 7."</string>
+Nalalapat sa parehong limitasyon. Sa 1.75, ang apat na full-width character ay bibilangin bilang 7"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">Maglagay ng whole-number limit mula 0 hanggang 10000 at bigat ng character na higit sa 0</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">Instrumental break</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">Ipinapakita sa miniplayer at MediaSession habang may instrumental break. Ang bawat linya ay isang animation frame. Ang {t} ay ang pamagat, ang {a} ay ang artist at ang {lrc} ay ang huling linya ng lyrics</string>
@@ -1264,9 +1265,9 @@ I-tap ang ibaba nang dalawang beses para mag-record ng SponsorBlock segment"</st
   <string name="morphe_music_lyrics_transcribe_no_text">Walang lyrics para i-align - imbes ay nagtutranscribe.</string>
   <string name="morphe_music_lyrics_transcribe_failed">Hindi na-processing ng QuickLRC ang track na ito</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">Tumapos na ang QuickLRC credits para sa track na ito</string>
-  <string name="morphe_music_lyrics_about_summary">"Ang mga lyrics ay itinutugma ayon sa pamagat at artist. Ang hindi karaniwang metadata ay maaaring walang makitang resulta o maling bersyon. Gamitin ang refresh para lumipat ng bersyon. Ang mga provider na may markang * ay nangangailangan ng token. Hindi laging hinihiling ang lahat ng naka-enable na provider ayon sa iyong pagkakasunod-sunod, sa halip ay tumutugon sila ayon sa bilis nila.
+  <string name="morphe_music_lyrics_about_summary">"Ang mga liriko ay itinutugma ayon sa pamagat at artist, ang hindi pangkaraniwang metadata ay maaaring walang mahanap o maling bersyon. Gamitin ang refresh para magpalit ng bersyon. Ang mga provider na may markang * ay nangangailangan ng token. Ang lahat ng enabled na provider ay hindi laging hinihiling sa iyong pagkakasunod-sunod, kundi tumutugon base sa kanilang bilis.
 
-Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi sinusuportahan ng, o inaprubahan ng Morphe. Ginagamit ang bawat isa kung ano ito: ang mga lyrics, ang availability nito, at ang lisensya nila ay nananatili sa mga serbisyong iyon at sa mga may-ari ng lisensya, at ang paggamit sa mga ito ay maaaring sakop ng kanilang terms of service. Ang ipinapadala sa bawat naka-enable na service ay ang lookup lamang na hiniling mo: ang pamagat, ang artist, at, kung kailangan ng service na iyon, ang video ID. Ang opsyonal na AI endpoint at QuickLRC transcription ay tumatakbo lamang pagkatapos mo itong i-configure, at tumatanggap ng teksto ng lyrics o video URL ng track."</string>
+Ang mga liriko ay nanggagaling sa mga third-party service na hindi kaanib, hindi sponsored, o hindi inendorso ng Morphe. Ang bawat isa ay ginagamit kung ano ito: ang mga liriko, ang kanilang availability, at ang kanilang paglilisensya ay nananatili sa mga serbisyong iyon at sa kanilang mga licensor, at ang paggamit sa mga ito ay maaaring sumailalim sa kanilang mga tuntunin ng serbisyo. Ang nakakarating lamang sa isang enabled na serbisyo ay ang lookup na iyong hinihiling - ang pamagat, ang artist, at, kung kailangan iyon ng serbisyo, ang video ID. Ang optional na AI endpoint at QuickLRC transcription ay tumatakbo lamang pagkatapos mong i-configure ang mga ito, at tumatanggap ng text ng liriko o ang video URL ng track"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Gawing enabled lamang ang mga provider na ginagamit mo, o panatilihin ang default - ang tuloy-tuloy na mga request ay maaaring magpabigat sa maliit na community lyrics sites</string>
   <string name="morphe_music_lyrics_hide_info_title">Itago ang linya ng kredito</string>
   <string name="morphe_music_lyrics_hide_info_summary">Itago ang linya ng kredito na ipinapakita sa ibaba ng lyrics.</string>
@@ -1381,9 +1382,9 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Walang nahanap na link ng %s para sa kantang ito</string>
   <string name="morphe_music_background_audio_video_search_title">Maghanap sa background</string>
-  <string name="morphe_music_background_audio_video_search_summary">Hahanapin ang ibang bersyon ng bawat track habang nagpe-play ito, para mas mabilis ang paglipat at may tuldok sa switch na nagpapakitang may nahanap na music video. Gumagamit ng mas maraming data at baterya</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Maghanap sa Wi-Fi lang</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">Naka-pause ang paghahanap sa background kapag mobile data ang gamit. Ang pagtap sa switch ay maghahanap pa rin</string>
+  <string name="morphe_music_audio_video_search_summary">Naghahanap ng ibang bersyon ng bawat track habang tumutugtog ito, kaya mas mabilis ang pagpapalit at ang tuldok sa switch ay nagpapakita na may nahanap na music video. Gumagamit ng mas maraming data at baterya</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Sa Wi-Fi lamang</string>
+  <string name="morphe_music_audio_video_search_entry_always">Palagi</string>
   <string name="morphe_music_audio_video_switch_versions">Pumili ng bersyon</string>
   <string name="morphe_music_audio_video_switch_search_again">Maghanap muli</string>
   <string name="morphe_music_audio_video_switch_current_picture">Ipakita ang kasalukuyang video</string>
@@ -1668,9 +1669,19 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_smart_downloads_sync_other_account_message">"Hindi nakita ang backup playlist ng device na ito sa account na ito. Binago o binura ito, o may ibang account na naka-sign in.
 
 Gamitin ang account na ito para sa backup mula ngayon?"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">Uy, nandito na ulit ako kasama ang iyong Favorites! Na-restore ang %1$s kanta (%2$s ang naka-pila para i-download).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Hey, nagbalik ako kasama ang iyong mga Paborito! Naibalik ang %1$s na mga kanta (%2$s ang nakapila para i-download)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">Uy, nandito na ulit ako kasama ang iyong Favorites!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Na-miss din kita! Nandito agad ang paborito mong Smart downloads.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Namiss din kita! Ang iyong mga paboritong Smart download ay narito na ulit</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">Wika at serbisyong ginamit upang isalin ang mga komento</string>
+  <string name="morphe_live_chat_translate_exclude_title">Mga hindi kasamang wika</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Ang mga komento sa mga wikang ito ay hindi isinasalin</string>
+  <string name="morphe_caption_language_search">Maghanap ng mga wika</string>
+  <string name="morphe_caption_language_no_matches">Walang tumutugmang wika</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Tagapagbigay ng pagsasalin</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API key</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">Ang iyong DeepL API key. Gagamitin ang Google Translate kung mabigo ang DeepL, gaya ng kapag naabot na ang buwanang limitasyon ng key</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">hal. itago ang upgrade button, ipakita ang lyrics, laktawan ang mga sponsored segment</string>
   <string name="morphe_settings_assistant_offtopic_note">Nakakahanap lang ako ng mga setting para i-customize at i-mod ang YouTube Music app. Subukan ang gaya ng \"itago ang upgrade button\" o \"ipakita ang lyrics\"</string>
@@ -1839,9 +1850,9 @@ Gamitin ang account na ito para sa backup mula ngayon?"</string>
   <string name="morphe_music_ask_music_replace_message">Palitan ang %s ng ibang kanta</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spectrogram</string>
-  <string name="morphe_music_spectrogram_summary">Nagdadagdag ng Spectrogram sa menu ng player, na nagpapakita ng live na spectrogram ng kanta</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">Button ng Spectrogram sa itaas na bar</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">Inililipat ang Spectrogram mula sa menu ng player patungo sa itaas na bar ng player</string>
+  <string name="morphe_music_spectrogram_button_summary">Nagpapakita ng live spectrogram ng kanta</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">Sa menu ng player</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">Sa top bar ng player</string>
   <string name="morphe_music_spectrogram_settings">Mga setting</string>
   <string name="morphe_music_spectrogram_now">ngayon</string>
   <string name="morphe_music_spectrogram_waiting">Mag-play ng kanta para makita ito dito</string>

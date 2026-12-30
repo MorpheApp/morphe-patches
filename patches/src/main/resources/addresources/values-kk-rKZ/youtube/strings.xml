@@ -100,6 +100,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_relevance">Сәйкестік</string>
   <string name="morphe_channel_search_sort_shortest">Ең қысқа</string>
   <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_other">Басқа нәтижелер</string>
   <string name="morphe_search_results_show_more">Көбірек көрсету</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Пікірлерді іздеу</string>
@@ -247,7 +248,6 @@ Discord есептік жазбаңызбен кіруді талап етеді
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">«Сыдырып өткізу үшін басу» функциясын өшіру</string>
   <string name="morphe_hold_gesture_screen_unlock">Құлды ашу үшін түртіңіз</string>
   <string name="morphe_hold_gesture_slide_to_seek_summary">Сыртқа сырғыту арқылы іздеу қосылғанда қолданылмайды</string>
-  <string name="morphe_hold_gesture_slide_to_seek_toast">Сыртқа сырғыту арқылы іздеу қосылғанда ұстап тұру қимылы қолданылмайды</string>
   <string name="morphe_hold_gesture_speed_max_title">Ең жоғары жылдамдық</string>
   <string name="morphe_hold_gesture_speed_max_summary">Сырғыту кезіндегі ең жоғары жылдамдық (8-ге дейін)</string>
   <string name="morphe_hold_gesture_speed_min_title">Ең баяу жылдамдық</string>
@@ -407,6 +407,10 @@ Discord есептік жазбаңызбен кіруді талап етеді
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Жолда</string>
   <string name="morphe_on_the_go_video_mode">Видео режиміне ауысу</string>
+  <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
+  <string name="morphe_feed_menu_open_channel_title">Лентаның бейне мәзірінде «Арнаны ашу» функциясын көрсету</string>
+  <string name="morphe_feed_menu_open_channel_summary">Лентадағы бейнелердің жылдам мәзіріне «Арнаны ашу» тармағын қосады</string>
+  <string name="morphe_feed_menu_open_channel_item">Арнаны ашу</string>
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <string name="morphe_pip_actions_screen_title">Суреттегі сурет әрекеттері</string>
   <string name="morphe_pip_actions_screen_summary">Суреттегі суретте көрсетілетін түймелерді өзгертіңіз</string>
@@ -505,10 +509,10 @@ Discord есептік жазбаңызбен кіруді талап етеді
   <string name="morphe_open_post_images_fullscreen_title">Жазба кескіндерін толық экранда ашу</string>
   <string name="morphe_open_post_images_fullscreen_summary">Жазба суретін басқанда, ол лентада немесе қоғамдастықта емес, толық экранда ашылады</string>
   <string name="morphe_open_post_images_fullscreen_failed">Суретті жүктеу мүмкін болмады</string>
-  <string name="morphe_show_full_feed_post_text_title">Қауымдастық жолағындағы жазбалардың толық мәтінін көрсету</string>
-  <string name="morphe_show_full_feed_post_text_summary">Лентадағы қауымдастық жолағындағы жазбалардың мәтіні қиылмайды</string>
-  <string name="morphe_expand_feed_post_text_title">Қауымдастық жолағындағы жазбалар мәтінін жаю</string>
-  <string name="morphe_expand_feed_post_text_summary">Қауымдастық жолағындағы жазбаның қиылған мәтінін басқанда, ол жайылады немесе жиналады, қауымдастық ашылмайды</string>
+  <string name="morphe_feed_post_text_title">Қауымдастық сөресіндегі жазбалардың мәтіні</string>
+  <string name="morphe_feed_post_text_entry_default">Әдепкі</string>
+  <string name="morphe_feed_post_text_entry_expand">Кетінді ашудың орнына, мәтінді кеңейту немесе жинақтау үшін түктіңіз</string>
+  <string name="morphe_feed_post_text_entry_full">Толық мәтінді көрсету</string>
   <string name="morphe_disable_post_card_community_navigation_title">Қауымдастық жолағындағы жазбаларды басуды өшіру</string>
   <string name="morphe_disable_post_card_community_navigation_summary">Қауымдастық жолағындағы жазбаны басқанда, қауымдастық ашылмайды. Оны ашу үшін жолақ атауын басыңыз</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
@@ -578,9 +582,9 @@ Discord есептік жазбаңызбен кіруді талап етеді
   <string name="morphe_disable_precise_seeking_gesture_summary">Іздеу жолағын жоғары тартқанда іске қосылатын дәл іздеу режимін өшіреді</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Алдын ала қарау үшін мынтырақтарды жылжытыңыз</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">Лентадағы бейне мынтырағын қысқа уақыт басып тұрып, бейнені алдын ала қарау және оны таңдалған уақытта ашу үшін бүйірге жылжытыңыз. Бас тарту үшін мынтырақтан тыс жерде жоғары немесе төмен сырғытыңыз</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Скрраббинг кезінде бейнені ашу</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Миниатюраны скраббинг жасап жібергенде, бейнені таңдалған уақытта ашады. Тек алдын ала қарау үшін өшіріңіз</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">Видеоны алдын ала қарау үшін лентадағы видео м miniature-ын қысқа уақыт басып тұрып, бүйірге сүйреңіз. Егер қолды жібергенде видео ашылса, басып тұруды тоқтату үшін miniature-дан тыс жерде жоғары немесе төмен сырғытыңыз</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">Тек алдын ала қарау</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_open">Алдын ала қарау және видеоны таңдалған уақытта ашу</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Бас тарту үшін қойыңыз</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Іздеуді сырғытуды қосу</string>
@@ -700,8 +704,39 @@ Discord есептік жазбаңызбен кіруді талап етеді
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">Жеке</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">Портрет және толық экранды режимдерде қай әрекет түймелері пайда болатынын таңдаңыз</string>
+  <string name="morphe_action_buttons_screen_summary">Портрет батырмаларын баптаңыз және портрет пен толық экран режимінде қай батырмалар көрсетілетінін таңдаңыз</string>
   <string name="morphe_portrait_buttons">Портреттік батырмалар</string>
+  <string name="morphe_customize_portrait_buttons_title">Портрет батырмаларын баптау</string>
+  <string name="morphe_show_action_bar_subscribers_title">Жазылушылар санын көрсету</string>
+  <string name="morphe_show_action_bar_subscribers_summary">Арнаның жазылушылар санын көрсетеді, егер қосымшада ол болмаса, YouTube-тен жүктеледі. Батырмалар бір жолға сыйдырылмаса, Классикалық екі жолды видео әрекеттер жолағының макетін қолданады</string>
+  <!-- The placeholder is a short count, such as 1.25M. -->
+  <string name="morphe_action_button_subscribers">%s жазылушы</string>
+  <string name="morphe_action_button_subscribers_one">%s жазылушы</string>
+  <string name="morphe_portrait_subscribers_suffix_title">Жазылушылар суффиксін көрсету</string>
+  <string name="morphe_portrait_subscribers_suffix_summary">Жазылушылар санынан кейін \"жазылушылар\" сөзін қосады, мысалы, 1.25M жазылушы</string>
+  <string name="morphe_portrait_single_row_title">Портрет батырмаларын бір жолда сақтау</string>
+  <string name="morphe_portrait_single_row_summary">Классикалық бір жолды видео әрекеттер жолағы макетін қолдана отырып, арна аватарын, Жазылу батырмасын немесе қоңырауды және әрекет батырмаларын бір айналмалы жолда көрсетеді. Жазылушылар саны Жазылу батырмасының немесе қоңыраудың астында көрсетіледі</string>
+  <string name="morphe_compact_portrait_single_row_title">Бір жолды арақашықтықты азайту</string>
+  <string name="morphe_compact_portrait_single_row_summary">Арна аватарын, Жазылу батырмасын немесе қоңырауды және әрекет батырмаларын бір-біріне жақындатады</string>
+  <string name="morphe_portrait_subscriber_count_position_title">Жазылушылар санының орны (екі жол)</string>
+  <string name="morphe_portrait_subscriber_count_position_name">Арна атауының жанында</string>
+  <string name="morphe_portrait_subscriber_count_position_side">Жазылу немесе қоңырау жанында</string>
+  <string name="morphe_portrait_subscriber_count_position_under">Жазылу немесе қоңырау астында</string>
+  <string name="morphe_portrait_rating_shape_title">Лайк пен лайксіз контейнердің пішіні</string>
+  <string name="morphe_portrait_subscribe_shape_title">Жазылу және қоңырау батырмасының пішіні</string>
+  <string name="morphe_compact_portrait_bell_title">Ықшамдалған хабарландыру қоңырауы</string>
+  <string name="morphe_compact_portrait_bell_summary">Хабарландыру қоңырауын тарytaды, кең көрсеткіштің үстінде үлкенірек қоңырау белгісі болады</string>
+  <string name="morphe_portrait_control_rounded">Бұрышталған тіктөртбұрыш</string>
+  <string name="morphe_portrait_control_rectangle">Тіктөртбұрыш</string>
+  <string name="morphe_compact_action_button_spacing_title">Батырмалар арасындағы қашықтықты азайту</string>
+  <string name="morphe_compact_action_button_spacing_summary">Әрекет батырмаларын, соның ішінде «Ұнады» және «Ұнамады» батырмаларынан кейінгі аралықты жақындатады</string>
+  <string name="morphe_hide_action_button_labels_title">Әрекет батырмаларының таңбаларын жасыру</string>
+  <string name="morphe_hide_action_button_labels_summary">Тек «Жүктеу», «Сақтау» және «Шағымдану» сияқты батырмалардың белгішелерін көрсетеді. Лайк саны мен мәзірлердегі таңбалар сақталады</string>
+  <string name="morphe_portrait_button_shape_title">Батырма пішіні</string>
+  <string name="morphe_portrait_button_shape_entry_1">Түпнұсқа</string>
+  <string name="morphe_portrait_button_shape_entry_2">Дөңгелек</string>
+  <string name="morphe_portrait_button_shape_entry_3">Бұрыштары дөңгеленген шаршы</string>
+  <string name="morphe_portrait_button_shape_entry_4">Шаршы</string>
   <string name="morphe_disable_like_subscribe_glow_title">\"Лайк\" пен \"Жазылу\" түймелерінің жарқырауын өшіру</string>
   <string name="morphe_disable_like_subscribe_glow_summary">Автор атап өткенде «Лайк» және «Жазылу» түймелерінің жарқырауын болдырмайды</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
@@ -852,8 +887,9 @@ Discord есептік жазбаңызбен кіруді талап етеді
   <string name="morphe_player_top_buttons_background_title">Жоғарғы батырмалардың фоны</string>
   <string name="morphe_player_top_buttons_background_summary">Плеердің жоғарғы жағындағы басқару батырмаларының артына да фонды көрсетеді, сонда олар ашық түсті бейнелерде де анық көрінеді</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_controls_screen_title">Плеер басқару элементтері</string>
   <string name="morphe_glass_player_control_buttons_title">Плеер басқару элементтерінің шыны фоны</string>
-  <string name="morphe_glass_player_control_buttons_summary">Плеер басқару элементтерінің фонын күңгірт шыны ретінде салады. Оны қай жерде қолдануды төменнен таңдаңыз. Android 12 немесе одан жоғары нұсқасы қажет</string>
+  <string name="morphe_glass_player_control_buttons_summary">Плеер басқару элементтерінің фонын шыны сияқты салады. Оны қай жерде қолдану керектігін төменнен таңдаңыз. Android 12 немесе одан кейінгі нұсқасы қажет</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Плеер батырмалары</string>
   <string name="morphe_glass_player_controls_player_buttons_summary">Плеер батырмаларын, бейне уақытын және іздеу жолағын шағырендерінің мәтіндерін шыны ретінде салады</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Миниплеер батырмалары</string>
@@ -891,7 +927,7 @@ Discord есептік жазбаңызбен кіруді талап етеді
   <string name="morphe_caption_known_audio_languages_title">Белгілі тілдер</string>
   <string name="morphe_caption_known_audio_languages_summary">Сіз түсінетін тілдердегі автоматты субтитрлерді жасыру</string>
   <string name="morphe_caption_channel_memory_title">Субтитрлерді арна бойынша есте сақтау</string>
-  <string name="morphe_caption_channel_memory_summary">Әрбір арнадағы қарапайым бейнелер үшін субтитрлерді қолмен қосу немесе өшіру таңдауыңызды есте сақтайды. Таңдауы сақталмаған арналар автоматты параметрлерді қолданады.</string>
+  <string name="morphe_caption_channel_memory_summary">Кәдімгі бейнелердегі әрбір арна үшін субтитрлерді қолмен қосу немесе өшіру таңдауыңызды есте сақтайды. Таңдауы сақталмаған арналар автоматты параметрлерін қолданады</string>
   <string name="morphe_caption_channel_memory_reset_title">Арна субтитрлерінің таңдауын sıяқтау</string>
   <string name="morphe_caption_channel_memory_reset_summary">Ағымдағы арна үшін немесе барлық арналар үшін сақталған субтитр таңдауларын ұмыту</string>
   <string name="morphe_caption_channel_memory_reset_message">Ағымдағы арна үшін сақталған субтитр таңдауын ұмытып, оны қайтадан автоматты параметрлерге бағықтау керек пе, әлде барлық арналар үшін таңдауларды ұмыту керек пе?</string>
@@ -947,15 +983,15 @@ Discord есептік жазбаңызбен кіруді талап етеді
   <string name="morphe_community_captions_error">Қоғамдық субтитрлерді жүктеу мүмкін болмады. Ағымдағы субтитрлер сақталады</string>
   <string name="morphe_community_captions_ready">Бұл видео үшін қауымдастық субтитрлері орнатылды</string>
   <string name="morphe_captions_about_automatic_visibility_title">Автоматты көріну</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Әдепкі бойынша YouTube баптаулары қолданылады. Shorts үшін басқа режимді таңдау үшін «Автоматты субтитрлер» бөлімін ашып, \"Shorts үшін бірдей баптауды қолдану\" функциясын өшіріңіз. Әр қойындыда режимді таңдап, содан кейін «Сақтау» түймесін басыңыз.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Әдепкі бойынша YouTube параметрлері қолданылады. Shorts үшін басқа режимді таңдау үшін \"Автоматты субтитрлер\" бөлімін ашып, \"Shorts үшін бірдей параметрді қолдану\" опциясын өшіріңіз. Әр бетте режимді таңдап, содан кейін Сақтау түймесін басыңыз.
 
-CC түймесі ағымдағы бейне үшін көрінуді өзгертеді. «Субтитрлерді арна бойынша есте сақтау» қосылғанда, әдеттегі бейнелер үшін жасалған таңдаулар сол арна үшін сақталады және оның автоматты баптауын алмастырады. Сақталған таңдауы жоқ арналар автоматты баптауларын қолданады. Әдеттегі бейне режимін өзгерту немесе «Арна субтитрлерінің таңдауларын тазарту» функциясын қолдану сақталған арна таңдауларын тазартады."</string>
+CC түймесі ағымдағы бейне үшін көрінуді өзгертеді. \"Субтитрлерді арна бойынша есте сақтау\" қосулы болса, кәдімгі бейнелер үшін жасалған таңдаулар сол арна үшін сақталады және оның автоматты параметрлерінен басым болады. Таңдауы сақталмаған арналар автоматты параметрлерін қолданады. Кәдімгі бейне режимін өзгерту немесе \"Арна субтитрлерінің таңдауларын sıғыру\" функциясын қолдану сақталған арна таңдауларын тазартады"</string>
   <string name="morphe_captions_about_languages_title">Тілдік түзілімдер</string>
-  <string name="morphe_captions_about_languages_summary">"Артықшылықты тілдерді басымдық ретімен орналастырыңыз. Бірінші қолжетімді таңдау қолданылады. Қосымша тілі сіздің қазіргі қосымша тіліңізге сәйкес келеді; Видеоның түпнұсқа тілі бекітілген тілден гөрі видеоға сәйкес келеді.
+  <string name="morphe_captions_about_languages_summary">"Үздік көрілетін тілдерді басымдық ретімен орналастырыңыз. Бірінші қолжетімді нұсқа қолданылады. Қосымша тілі сіздің қазіргі қосымша тіліңізге сәйкес келеді; Түпнұсқа бейне тілі бекітілген тілден гөрі бейнеге сәйкес келеді
 
-Белгілі тілдер ағымдағы аудио тілі сіз түсінетін тіл ретінде расталғанда, автоматты түрде қосылған субтитрлерді жасырады. Бұған қолдау көрсетілетін дубляж аудиосы кіреді.
+Белгілі тілдер, қазіргі аудио тілі сіз түсінетін тіл екені расталғанда, автоматты түрде қосылған субтитрлерді жасырады. Бұған қолдау көрсетілетін дубляж аудиосы да кіреді
 
-Сүйікті тілдерді орналастыру және соңғы немесе қосымша тілдердің көрінуін таңдау үшін Авто-аударма мәзірін қолданыңыз. Шығмас бұрын тілдік өзгерістеріңізді сақтаңыз."</string>
+Таңдаулы тілдерді орналастыру және жақында қолданылған немесе қосымша тілдердің көрінуін таңдау үшін «Автоматты аудару» мәзірін қолданыңыз. Бөлімнен шығар алдында тілдік өзгерістерді сақтаңыз"</string>
   <string name="morphe_captions_about_bilingual_title">Екі тілді субтитрлер</string>
   <string name="morphe_captions_about_bilingual_summary">"Екінші тілді таңдаңыз. Егер плеер мәзірінде екі тілді субтитрлер қосулы болса, бұл қайта қосылғаннан кейін аударманы іске қоса алады.
 
@@ -965,38 +1001,38 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
 
 Мәзірлік хабарламалар екінші тілдің дайындалып жатқанын немесе қолжетімсіз екенін хабарлайды"</string>
   <string name="morphe_captions_about_stable_title">Тұрақты субтитр блоктары</string>
-  <string name="morphe_captions_about_stable_summary">"Жиі өзгеретін фрагменттердің орнына қолдау көрсетілетін автоматты субтитрлерді толық блоктар түрінде оқу үшін Тұрақты субтитр блоктарын қосыңыз. Блоктар, соның ішінде іздеуден кейін де, түпнұсқа субтитр уақытын сақтайды.
+  <string name="morphe_captions_about_stable_summary">"Қолдау көрсетілетін автоматты субтитрлерді жиі өзгеретін фрагменттердің орнына толық блоктар түрінде оқу үшін Тұрақты субтитр блоктарын қосыңыз. Блоктар, соның ішінде іздеуден кейін де, түпнұсқа субтитр уақытына сәйкес келеді.
 
-Уақыты мүмкіндік берген жағдайда, блоктар мәтінді жоймай немесе таңдалған қаріп өлшемін азайтпай, екі жолға сыяды. Жүктелген субтитрлер өз макетін сақтайды."</string>
+Уақыты мүмкіндік берген жағдайда, блоктар мәтінді алып тастамай немесе таңдалған қаріп өлшемін азайтпай екі жолға сыяды. Жүктелген субтитрлер өздерінің түпнұсқа макетін сақтайды"</string>
   <string name="morphe_captions_about_appearance_title">Сыртқы түрі және макеті</string>
-  <string name="morphe_captions_about_appearance_summary">"Плеер мәзіріндегі «Субтитрлерді баптау» немесе «Көлемі мен стилі» бөлімін ашыңыз. Өзгерістер автоматты түрде сақталады. Біртілді және екітілді профильдер тәуелсіз жұмыс істейді. Екітілді режимде ортақ стильді қолданыңыз немесе Негізгі және Қосалқы стильдерді бөлек баптаңыз; арақашықтық пен көрсету реті ортақ болып қалады.
+  <string name="morphe_captions_about_appearance_summary">"Плеер мәзіріндегі «Субтитрлерді баптау» немесе «Өлшемі мен стилі» бөлімін ашыңыз. Өзгерістер автоматты түрде сақталады. Жеке және Екі тілді профильдер тәуелсіз. Екі тілді режимде ортақ стильді қолданыңыз немесе Негізгі және Қосымша стильдерді бөлек баптаңыз; арақашықтық пен көрсету реті ортақ болып қалады.
 
-Көллемді, қаріпті, түстерді, мөлдірлік деңгейін, мәтін жиектерін және фонды реттеңіз. Автоматты ені қолдау көрсетілетін тұрақты блоктар үшін оқылатын ені таңдайды; қолмен баптау максималды ені белгілейді. Автоматты позиция плеердің орналасуын сақтайды. Қолмен баптау кәдімгі субтитрлерді плеердің қауіпсіз аймағына, соның ішінде толық экранды қара жолақтарға ауыстырады. Автоматты басқаруды өшіру оның соңғы қолмен белгіленген мәнін қалпына келтіреді.
+Өлшемін, қаріпті, түстерді, мөлдірлікті, мәтін жиектерін және фондарды реттеңіз. Автоматты ені қолдау көрсетілетін Тұрақты блоктар үшін оқылатын ені таңдайды; қолмен орнату максималды мәнді белгілейді. Автоматты позиция плеердің орналасуын сақтайды. Қолмен орнату қарапайым субтитрлерді плеердің қауіпсіз аймағына, соның ішінде толық экранды қара жолақтарға жылжытады. Автоматты басқаруды өшіру оның соңғы қолмен орнатылған мәнін қалпына келтіреді.
 
-Оның орнына екі тіл үшін де Android субтитр стилін қолдана аласыз. Morphe профильдері сақталады. Жариялаушының орналасу параметрлері басым болуы мүмкін. «Қалпына келтіру» профиліңіз үшін тиісті ауқымды таңдауға мүмкіндік береді"</string>
+Оның орнына екі тіл үшін де Android субтитр стилін қолдана аласыз. Morphe профильдері сақталады. Жариялаушының орналастыру басымдылығы болуы мүмкін. «Қалпына келтіру» профиліңіз үшін тиісті ауқымды таңдауға мүмкіндік береді."</string>
   <string name="morphe_captions_about_publisher_title">Жариялаушының форматтауы</string>
-  <string name="morphe_captions_about_publisher_summary">"Қолдау көрсетілетін жүктелген субтитрлер өз қаріптерін, мәтіннің салыстырмалы өлшемдерін, түстерін, мөлдірлігін, фондарын, мәтін жиектері мен орналасуын, соның ішінде бір жол ішіндегі айырмашылықтарды сақтайды. Қолдау көрсетілетін комбинациялар үшін Ruby оқылымдары, тік мәтін, бұрылған таңбалар және жинақталған мәтін сақталады.
+  <string name="morphe_captions_about_publisher_summary">"Қолдау көрсетілетін жүктелген субтитрлер өз шрифтеріңізді, мәтіннің салыстырмалы өлшемдерін, түстерін, мөлдірлігін, фондарын, мәтін жиектері мен орналасуын, соның ішінде бір жол ішіндегі айырмашылықтарды сақтайды. Қолдау көрсетілетін комбинациялар үшін Ruby оқулары, тік мәтін, бұрылған таңбалар және жинақталған мәтін сақталады.
 
-Караоке және анимация өзгерістері субтитрлермен бірге берілген уақыт бойынша жүреді. Қолдау көрсетілмейтін комбинациялар плеердің бастапқы рендерингін немесе оқылатын балама нұсқасын қолданады."</string>
+Караоке және анимация өзгерістері субтитрлермен бірге берілген уақыт кестесіне сәйкес келеді. Қолдау көрсетілмейтін комбинациялар плеердің түпнұсқа рендерингін немесе оқылатын балама нұсқасын қолданады"</string>
   <string name="morphe_captions_about_playback_title">Ойнату режимдері</string>
   <string name="morphe_captions_about_playback_summary">"Сіз перемоттағанда немесе толық экранды режимге ауысқанда субтитрлер плеерді ілеседі. Әрбір ықшамдатылған плеерде субтитрлерді көріп тұру үшін \"Субтитрлерді суретте-суретте\" және \"Субтитрлерді миниплеерде\" функцияларын қолданыңыз. Минималистік жолақтар плеерді кеңейткеніңізге дейін субтитрлерді жасырады.
 
 Егер екі тіл де сыймаса, ықшамдатылған плеер тек негізгі тілді ғана көрсетуі мүмкін"</string>
   <string name="morphe_captions_about_limitations_title">Шектеулер</string>
-  <string name="morphe_captions_about_limitations_summary">"Субтитрлер мен аудармалардың қолжетімділігі бейнебаянға және таңдалған сервиске байланысты. Екінші тілдің пайда болуына уақыт кетуі мүмкін немесе ол қолжетімсіз болуы мүмкін.
+  <string name="morphe_captions_about_limitations_summary">"Субтитрлер мен аудармалардың қолжетімділігі бейнебаянға және таңдалған сервиске байланысты. Екінші тілдің пайда болуына уақыт кетуі мүмкін немесе ол қолжетімді болмауы мүмкін.
 
-Тайминг, орын немесе трек сыйымдылығы қауіпсіз топтастыруға кедергі келтірген жағдайда, тұрақты блоктар екі жолдан асуы мүмкін немесе плеердің түпнұсқа субтитрлеріне қайтылуы мүмкін.
+Тұрақты блоктар екі жолдан асып кетуі мүмкін немесе уақыт, кеңістік немесе тректің сыйымдылығы қауіпсіз топтастыруға кедергі келтірген жағдайда плеердің түпнұсқа субтитрлеріне қайта оралуы мүмкін.
 
-Кейбір қабаттардың бір-бірін жабуы, шеткі әсерлер, терезе жиектері және кеңейтілген типографика тек ішінара қолдайды. Қолжетімді функциялар сондай-ақ YouTube нұсқасына және ойнату режиміне байланысты."</string>
+Кейбір қабаттасатын қабаттар, жиек эффектілері, терезе жиектері және кеңейтілген типографика тек ішінара қолдау тапқан. Қолжетімді функциялар сондай-ақ YouTube нұсқасына және ойнату режиміне байланысты"</string>
   <string name="morphe_captions_about_community_title">Қоғамдық субтитрлер</string>
-  <string name="morphe_captions_about_community_summary">"Ағымдағы бейне ID-і арқылы NekoCap-тан көпшілік тректерді табу үшін қауымдастық субтитрлерін қосыңыз. Тректер табылғанда, NekoCap бейненің «Субтитрлер» мәзірінде пайда болады. Тіл мен аудармашыны тексеріп, содан кейін жүктеу және ойнату үшін тректі таңдаңыз.
+  <string name="morphe_captions_about_community_summary">"Ағымдағы бейнебаян ID-сін пайдаланып NekoCap-тан көпшілік тректерді іздеу үшін қауымдастық субтитрлерін қосыңыз. Тректер табылғанда, NekoCap бейнебаянның «Субтитрлер» мәзірінде пайда болады. Тіл мен аудармашыны тексеріп, содан кейін жүктеп алу және ойнату үшін тректі таңдаңыз.
 
-Қауымдастық субтитрлері YouTube CC өшірулі болғанда немесе YouTube субтитрлер трегі қолжетімді болмағанда да бейнемен бірге ойнатылады. Оларды тоқтату үшін «Өшіру» немесе «NekoCap-ты өшіру» батырмасын қолданыңыз.
+Қауымдастық субтитрлері YouTube CC өшірілгенде немесе YouTube субтитр трегі қолжетімді болмаған кезде де бейнебаянмен бір уақытта ойнатылады. Оларды тоқтату үшін «Өшіру» немесе «NekoCap-ты өшіру» батырмасын қолданыңыз.
 
-Іздеу функциясы YouTube cookie-файлдарын немесе аккаунт деректерін емес, тек бейне ID-іін жібереді. Субтитрлер мазмұны тек сіз тректі таңдағаннан кейін жүктеледі. Бұл эксперименттік мүмкіндік Watch плееріне арналған және NekoCap қолжетімділігіне байланысты болады."</string>
+Іздеу функциясы YouTube cookie-файлдарын немесе аккаунт мәліметтерін емес, бейнебаян ID-сін жібереді. Субтитр мазмұны тек сіз тректі таңдағаннан кейін жүктеледі. Бұл эксперименттік функция Watch плееріне арналған және NekoCap қолжетімділігіне байланысты"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">Android субтитр стилін қолдану</string>
-  <string name="morphe_caption_appearance_android_summary">Екі тіл үшін де құрылғыңыздың субтитр стилі қолданылады</string>
+  <string name="morphe_caption_appearance_android_summary">Екі тіл де құрылғыңыздың субтитр стилін қолданады</string>
   <string name="morphe_caption_appearance_android_settings">Android субтитрлерінің баптаулары</string>
   <string name="morphe_caption_appearance_android_unavailable">Android субтитрлерінің баптауларын ашу мүмкін болмады</string>
   <string name="morphe_caption_appearance_editor_title">Субтитрлерді баптау</string>
@@ -1016,7 +1052,7 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_caption_appearance_independent">Әр тілді жеке баптау</string>
   <string name="morphe_caption_appearance_match_primary">Негізгі субтитрлерге сәйкестендіру</string>
   <string name="morphe_caption_appearance_override_publisher_styles">Баяпшы стильдерін алмастыру</string>
-  <string name="morphe_caption_appearance_override_publisher_styles_summary">Бір тілді және екі тілді субтитрлер үшін өз өлземіңіз бен стильіңізді қолданыңыз. Автордың орналастыруын және «Әдепкі» күйінде қалған кез келген стильдерді сақтаңыз</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">Бір тілді және екі тілді субтитрлер үшін өзіңіз таңдаған өлшем мен стильді қолданыңыз. Автордың орналастыруын және Default күйінде қалдырылған кез келген стильдерді сақтаңыз</string>
   <string name="morphe_caption_appearance_automatic_width">Автоматты ені</string>
   <string name="morphe_caption_appearance_automatic_position">Автоматты позиция一项</string>
   <string name="morphe_caption_appearance_gap">Тілдер арасындағы бос орын (dp)</string>
@@ -1085,9 +1121,9 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_hide_captions_on_fullscreen_drag_title">Толық экранды жылжыту кезінде субтитрлерді жасыру</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">Субтитрлерді жіберкенге дейін жасыру үшін толық экранда сәл төмен қарай тартыңыз</string>
   <string name="morphe_captions_about_export_title">Транскрипцияны экспорттау</string>
-  <string name="morphe_captions_about_export_summary">"«Кеңейтілген» бөлімінде «Транскрипцияны көшіру» мүмкіндігін қосыңыз, содан кейін бейнебаянның транскрипция панелін ашыңыз. «Көшіру» мәтінді алмасу буферіне сақтайды; «Экспорт» Android құжат таңдағышын пайдалана отырып TXT, SRT немесе WebVTT форматында сақтайды.
+  <string name="morphe_captions_about_export_summary">"«Кеңейтілген» бөлімінде «Транскриптті көшіру» мүмкіндігін қосыңыз, содан кейін бейненің транскрипт панелін ашыңыз. «Көшіру» мәтінді алмасу буферіне қояды; «Экспорт» Android құжат таңдағышын қолдана отырып TXT, SRT немесе WebVTT форматында сақтайды.
 
-Транскрипция қолжетімді болуы тиіс. SRT және WebVTT оның қолжетімді уақыт белгілерін қолданады; экспортталған файлдар жариялаушының барлық визуалды эффектілерін қайталамайды."</string>
+Транскрипт қолжетімді болуы тиіс. SRT және WebVTT оның қолжетімді уақыт белгілерін қолданады; экспортталған файлдар автордың барлық визуалды эффектілерін қайталамайды"</string>
   <string name="morphe_copy_transcript_title">Транскриптты көшіру</string>
   <string name="morphe_copy_transcript_ai_hint">Видеода айтылғанның бәрін толық мәтін ретінде көшіріңіз</string>
   <string name="morphe_copy_transcript_summary">Транскрипция панеліне панель ашылған тілдегі транскрипцияны көшіретін батырманы қосады. Бір көшірменің параметрлерін және тілін өзгерту үшін батырманы ұзақ басыңыз</string>
@@ -1157,7 +1193,7 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_secondary_caption_language_title">Екінші тіл</string>
   <string name="morphe_secondary_caption_language_summary">Қос тілді субтитрлер қосулы болса, тілді таңдау аударманы белсендіруі мүмкін. Жүктелген жолдар өз уақыты мен стильдерін сақтайды. Провайдер аудармасы үшін субтитр мәтіні Google-ге немесе Microsoft-қа жіберіледі</string>
   <string name="morphe_bilingual_caption_channel_memory_title">Екі тілді субтитрлерді арна бойынша есте сақтау</string>
-  <string name="morphe_bilingual_caption_channel_memory_summary">Кәдімгі бейнелердегі әрбір арна үшін екі тілді субтитрлер аут switching-і есте сақталады. Таңдауы сақталмаған арналар мен Shorts әдепкі аут switching-ді қолданады.</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Кәдімгі бейнелерде әрбір арна үшін екі тілді субтитрлер ауыстырып-қосқышын есте сақтайды. Таңдауы сақталмаған арналар және Shorts әдепті ауыстырып-қосқышты қолданады</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_title">Арнаның екі тілді таңдауларын sı resetting жасау</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_summary">Ағымдағы арна немесе барлық арналар үшін сақталған екі тілді субтитр таңдауларын жою</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_message">Ағымдағы арна үшін сақталған екі тілді субтитр таңдауын ұмытып, оны қайтадан әдепкі ауыстырып-қосқышқа сәйкестендіресіз бе, әлде барлық арналар үшін таңдауларды ұмытасыз ба?</string>
@@ -1203,11 +1239,11 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_dearrow_account_username_change">Пайдаланушы атын өзгерту үшін осында түртіңіз. Пайдаланушы аты SponsorBlock-тағымен бірдей</string>
   <string name="morphe_dearrow_anonymize_title">DeArrow қолданылуын анонимді ету</string>
   <string name="morphe_dearrow_anonymize_summary">Сұраныстарға басқа видеолар да кіреді, сондықтан DeArrow сервері сіздің қай видеоны көріп жатқаныңызды біле алмайды. Тақырыптар мен мұқабалар баяу жүктелуі мүмкін</string>
-  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow бұрыннан-ақ жеке. Ол тақырыптар мен мұқабаларды алу үшін бақылауды, куки-файлдарды немесе аккаунттарды қолданбайды.
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow бұрыннан-ақ жеке. Ол тақырыптар мен мұқабаларды алу үшін трекингті, куки файлдарын немесе аккаунттарды қолданбайды.
 
-Бұл параметр қосылғанда, әрбір сұраныс басқа көптеген бейнелерді де сұрайды, сондықтан сұраныстың өзі сіздің қай бейнені көріп жатқаныңызды ашпайды.
+Бұл параметр қосулы болғанда, әрбір сұраныс басқа да көптеген бейнелерді сұрайды, сондықтан сұраныстың өзі сіздің қай бейнені көріп жатқаныңызды ашпайды.
 
-Сондықтан әрбір жауап көбірек деректерді қамтиды, бұл тақырыптар мен мұқабалардың баяу жүктелуіне әкелуі мүмкін."</string>
+Содан кейін әрбір жауап көбірек деректерді қамтиды, сондықтан тақырыптар мен мұқабалар баяу жүктелуі мүмкін"</string>
   <string name="morphe_dearrow_api_url_title">API нүктесі</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow мұқабалар кэші нүктесінің URL-мекенжайы</string>
   <string name="morphe_dearrow_casual_mode_title">Еркін режим</string>
@@ -1320,8 +1356,8 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_feed_view_count_title">Мұқабаларда қаралым санын көрсету</string>
   <string name="morphe_feed_view_count_summary">Лентадағы бейнелердің қаралым саны тақырыптың астында емес, мұқабаларының төменгі сол жағында көрсетіледі. Кейбір бейнелерде, мысалы, сөрелерде, қаралым саны көрсетілмеуі мүмкін</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">Шаблондардың шыны белгілері</string>
-  <string name="morphe_feed_glass_badges_summary">Лентадағы бейнелер шаблондарындағы ұзақтығы, қаралым саны, лайк саны және \"Кейінірек көру\" батырмасы сияқты белгілер күңгірт шыны ретінде көрсетіледі. Android 12 немесе одан кейінгі нұсқасы қажет</string>
+  <string name="morphe_feed_glass_badges_title">Мұқаба белгілері</string>
+  <string name="morphe_feed_glass_badges_summary">Фид видеоларының шағын көшірмелеріндегі белгілер, мысалы, ұзақтығы, қаралым саны, лайк саны және «Кейінірек көру» түймесі, шыны эффектісімен көрсетіледі. Android 12 немесе одан жоғары нұсқасы қажет</string>
   <!-- layout.feedviews.shortsDurationPatch -->
   <string name="morphe_feed_shorts_duration_title">Shorts мұқабаларында ұзақтықты көрсету</string>
   <string name="morphe_feed_shorts_duration_summary">Shorts ұзақтығы лентадағы олардың мұқабаларында көрсетіледі. Егер YouTube оны лентаға қоспаса, ол экранда көрсетілетін әрбір Short үшін жеке алынады</string>
@@ -1338,9 +1374,8 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_native_queue_fetch_on_scroll_title">Кезек беттерін айналдыру кезінде жүктеу</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">Кезектің соңына жақындағанда плейлист видеоларының көбірек жүктеледі</string>
   <string name="morphe_native_queue_thumbnail_button_title">Мұқабаларда кезек батырмасын көрсету</string>
-  <string name="morphe_native_queue_thumbnail_button_summary">Лента видеоларының мұқабаларында кезек батырмасы көрсетіледі. Оны басу видеоны кезектің соңына қосады, ал басып тұру видеоны келесі ретте ойнатады</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_title">Мұқабадағы кезек әрекеттерін ауыстыру</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_summary">Кезек батырмасын басу видеоны келесі ретте ойнатады, ал басып тұру видеоны кезектің соңына қосады</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_last">Кетіру кезегінің соңына видеоны қосу үшін бір рет басыңыз, келесі рет қосып ойнату үшін басып тұрыңыз</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_next">Видеоны келесі рет ойнату үшін бір рет басыңыз, кетіру кезегінің соңына қосу үшін басып тұрыңыз</string>
   <string name="morphe_queue_flyout_title">Morphe кезекке қосу</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Кезектегі келесіні ойнату түрі</string>
@@ -1475,7 +1510,7 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_hide_handle_summary">\"Сіз\" қойындысындағы арнаңыздың хэндлын жасырады</string>
   <string name="morphe_hide_help_feedback_menu_summary">Іздеу нәтижелеріндегі сияқты үш нүктелі түймені қолданғанда \"Көмек &amp; кері байланыс\" мәзірін жасырады</string>
   <string name="morphe_hide_history_shelf_title">Тарих сөресін жасыру</string>
-  <string name="morphe_hide_horizontal_shelves_summary">Келесідей көлденең сөрелерді жасырады: Шұғыл жаңалықтар, Сізге ұнауы мүмкін қауымдастық жазбалары, Көруді жалғастыру, Басқа арналарды зерттеу, Басқа тақырыптарды зерттеу, Сіз үшін, Соңғы бейнелер, Ең өзектілері, Автордың қауымдастығынан жазбалар, Сауда және Қайта көру</string>
+  <string name="morphe_hide_horizontal_shelves_summary">Келесідей көлденең сөрелерді жасырады: Соңғы жаңалықтар, Сізге ұнауы мүмкін қауымдастық жазбалары, Көруді жалғастыру, Басқа арналарды зерттеу, Басқа тақырыптарды зерттеу, Сіз үшін, Соңғы бейнебаяндар, Ең өзекті, Автордың қауымдастығынан жазбалар, Сауда және Қайта көру. Жазылымдар қойындысындағы жазбалардың \"Қауымдастық жазбаларын жасыру\" бөлімінде өз баптаулары бар</string>
   <string name="morphe_hide_image_shelf_title">Кескін сөресін жасыру</string>
   <string name="morphe_hide_image_shelf_summary">Іздеу нәтижелеріндегі кескіндер сөресін жасырады</string>
   <string name="morphe_hide_in_this_video_button_title">«Осы бейнеде» түймесін жасыру</string>
@@ -1617,6 +1652,11 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_hide_comments_visit_the_community_section_title">\"Қоғамдастыққа кіріңіз\" бөлімін жасыру</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Белгіленген іздеу сілтемелерін тазарту</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Белгіленген іздеу сілтемелерін тазартады, тек түпнұсқа қарапайым мәтінді қалдырады</string>
+  <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_show_comments_menu_reply_title">Пікір мәзірінде \"Жауап беруді\" көрсету</string>
+  <string name="morphe_show_comments_menu_reply_summary">Әр пікірдің 3-нүктелі мәзіріне \"Жауап беруді\" қосады</string>
+  <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_comments_menu_reply_label">Жауап беру</string>
   <string name="morphe_explore_menu_screen_title">Зерттеу мәзірі</string>
   <string name="morphe_explore_menu_screen_summary">Зерттеу мәзірінде қай компоненттер көрсетілетінін таңдаңыз</string>
   <string name="morphe_hide_courses_menu_title">Курстар мәзірін жасыру</string>
@@ -1909,29 +1949,11 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Бейне уақытын жасыру</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
-  <string name="morphe_liquid_glass_settings_title">Сұйық шыны</string>
-  <string name="morphe_liquid_glass_settings_summary">Навигациялық жолақты, кішірейтілген плеерді, мәзірлерді, нобай белгішелерін, snackbar хабарламасын, жоғарғы жолақты, сондай-ақ плеер мен кішірейтілген плеер батырмаларын сұйық шыны ретінде көрсетеді</string>
-  <string name="morphe_liquid_glass_badges_summary">Шыны минiatura белгілеріне сұйық шыныны қолданады</string>
-  <string name="morphe_liquid_glass_badges_title">Минiatura белгілері</string>
-  <string name="morphe_liquid_glass_menus_summary">Шыны парақтарына, мәзірлерге және терезелерге сұйық шыныны қолданады</string>
-  <string name="morphe_liquid_glass_menus_title">Мәзірлер мен всплывающие терезелер</string>
-  <string name="morphe_liquid_glass_miniplayer_summary">Минималистік шыны миниплеерге сұйық шыны әсерін қолданады</string>
-  <string name="morphe_liquid_glass_navigation_bar_summary">Шыны навигациялық панеліне сұйық шыны әсерін қолданады</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Плеер батырмаларына, бейне уақытына және іздеу жолағын шағырендерінің мәтіндеріне сұйық шыны әсерін қолданады</string>
-  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Миниплеер батырмаларына сұйық шыныны қолданады</string>
-  <string name="morphe_liquid_glass_quick_actions_summary">Толық экранды жылдам әрекеттерге сұйық шыныны қолданады</string>
-  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock өткізіп жіберу батырмаларына сұйық шыныны қолданады</string>
-  <string name="morphe_liquid_glass_swipe_overlay_summary">Сырғыту басқару қабатына сұйық шыныны қолданады</string>
-  <string name="morphe_liquid_glass_heatmap_summary">Іздеу кезінде көрсетілетін жылу картасына сұйық шыныны қолданады</string>
-  <string name="morphe_liquid_glass_snackbar_summary">Шыны қысқа хабарламаға сұйық шыны әсерін қолданады</string>
-  <string name="morphe_liquid_glass_top_bar_summary">Басты беттегі лентаның шыны жоғарғы жолағына сұйық шыны әсерін қолданады. Ол өшудің орнына иілген жиекпен аяқталады</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Іздеу түймесін жеке шыны шеңберде көрсетеді</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Бөлек іздеу түймесі</string>
-  <string name="morphe_liquid_glass_studio_enabled_summary">Сұйық шыны эффектісін барлық жерде қосады немесе өшіреді</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Көтерілген шыны линзасымен қойындылар бойынша басып сүйреңізіңіз</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Қойындыларды басып сырғытыңыз</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Жазылымдар</string>
-  <string name="morphe_liquid_glass_studio_section_where">Оны қай жерде қолдану керек</string>
   <string name="morphe_liquid_glass_studio_tint_summary">Жарық контент үстінде белгішелер мен мәтіннің оқылуын жеңілдету үшін жұмсақ қабат қосады</string>
   <string name="morphe_liquid_glass_studio_tint_title">Түс</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
@@ -1977,8 +1999,9 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_miniplayer_disable_rounded_corners_title">Дөңгелек бұрыштарды өшіру</string>
   <string name="morphe_miniplayer_docked_title">Бекітілген миниплеер</string>
   <string name="morphe_miniplayer_docked_summary">Миниплеерді олардың үстінде қалқытып тұрудың орнына, навигациялық панельге және экранның шеттеріне бекітеді</string>
-  <string name="morphe_miniplayer_glass_title">Шыны миниплеер</string>
   <string name="morphe_miniplayer_glass_summary">Миниплеерді шыны навигациялық панель сияқты бұрыштары дөңгеленген жартылай мөлдір шыны ретінде көрсетеді. Шыны навигациялық панельді қажет етеді</string>
+  <string name="morphe_miniplayer_tab_glass_title">Жасырылған шағын плеер қосымшасы</string>
+  <string name="morphe_miniplayer_tab_glass_summary">Шағын плеер экранның шетінде жасырылғанда көрсетілетін қосымша беттің үстінде шыны ретінде салынады. Android 12 немесе одан кейінгі нұсқаларды талап етеді</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">Қабат батырмаларын жасыру</string>
   <string name="morphe_miniplayer_hide_title_title">Тақырып пен арнаны жасыру</string>
   <string name="morphe_miniplayer_not_available_title">Қосымша миниплеерлер</string>
@@ -2053,9 +2076,9 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_niconico_comments_separate_portrait_title">Портрет режимі үшін бөлек баптаулар</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">Портрет режимінде басқа қаріп өлшемін, қозғалыс ұзақтығын және көрсету аймағын қолданыңыз. Қосылған кезде, олар ағымдағы мәндерден басталады</string>
   <string name="morphe_niconico_comments_timed_comments_title">Уақыт бойынша пікірлерді көрсету</string>
-  <string name="morphe_niconico_comments_timed_comments_summary">Чат жоқ бейнебаяндарда, 1:23 сияқты уақыты көрсетілген жоғарғы пікірлер сол уақытта көрсетіледі</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_title">Уақытты пікірлерді чат қайталануымен көрсету</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Тікелей эфирлер мен Премьералардың қайталануында уақытты пікірлер чатпен бірге көрсетіледі</string>
+  <string name="morphe_niconico_comments_timed_summary">Құрамында 1:23 сияқты уақыты көрсетілген ең танымал пікірлер сол уақытта көрсетіледі</string>
+  <string name="morphe_niconico_comments_timed_entry_without_chat">Чат жоқ видеоларда</string>
+  <string name="morphe_niconico_comments_timed_entry_replay">Сондай-ақ тікелей эфирлер мен Премьералардың чат қайталаනයларында да</string>
   <string name="morphe_niconico_comments_translate_title">Пікірлерді аудару</string>
   <string name="morphe_niconico_comments_translate_summary">Шетел тілдеріндегі пікірлерді экранда көрсетпес бұрын аударады</string>
   <string name="morphe_niconico_comments_translate_color_title">Аударылған мәтіннің түсі</string>
@@ -2114,9 +2137,7 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_fullscreen_video_scale_entry_stretch">Созу (экранды толтыру)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Зум (толтыру үшін қию)</string>
   <string name="morphe_fullscreen_video_scale_button_title">Бейне масштабы түймесін көрсету</string>
-  <string name="morphe_fullscreen_video_scale_button_summary">Әдепкі, Созу және Зум режимдері арасында ауысу үшін түртіңіз</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_title">Тек толық экранда көрсету</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Портретті ойнатқышта бейне масштабы батырмасын жасыру</string>
+  <string name="morphe_fullscreen_video_scale_button_mode_summary">Әдепкі, Созу және Зум режимдері арасында ауысу үшін түртіңіз</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Бейнелерді толық экран режимінде ашу</string>
   <string name="morphe_open_videos_fullscreen_ai_hint">Әрбір бейнебаянды толық экранды ландшафтты режимінде бастаңыз</string>
@@ -2233,7 +2254,7 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Бүйірлік кеңістік</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Снэкбар</string>
-  <string name="morphe_snackbar_screen_summary">Қысқа хабарламаларды жасыру, оларды шыны ретінде салу немесе олардың түсі мен пішінін өзгерту</string>
+  <string name="morphe_snackbar_screen_summary">Снэкбарларды жасыру немесе олардың түстері мен пішінін өзгерту</string>
   <string name="morphe_custom_snackbar_color_dark_title">Қараңғы тақырыптың фон түсі</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Қараңғы тақырыптағы снэкбарлардың фон түсі. Мәтін оқуға ыңғайлы болуына қарай қара немесе ақ түсті болады</string>
   <string name="morphe_custom_snackbar_color_light_title">Жарық тақырыптың фон түсі</string>
@@ -2243,8 +2264,7 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_custom_snackbar_stroke_color_summary">Snackbar-лардың айналасындағы жиектің түсі. Мөлдір түс жиектің жоқтығын білдіреді</string>
   <string name="morphe_custom_snackbar_theme_title">Теңшелетін снэкбар</string>
   <string name="morphe_custom_snackbar_theme_summary">Снэкбарлар қарсы тақырып түстерінің орнына төмендегі түстер мен бұрыштар радиусын қолданады</string>
-  <string name="morphe_snackbar_glass_title">Шыны қысқа хабарлама</string>
-  <string name="morphe_snackbar_glass_summary">Қысқа хабарламалар бетте мат шыны ретінде салынады. Теңшелген түстер пайдаланылмайды</string>
+  <string name="morphe_snackbar_glass_summary">Снэкбарлар бет үстіндегі шыны ретінде салынады. Жетістірілген түстер қолданылмайды</string>
   <string name="morphe_hide_snackbar_title">Snackbar-ды жасыру</string>
   <string name="morphe_hide_snackbar_ai_hint">Төменгі жағында пайда болатын «Кейінірек қарауға сақталды» сияқты кішігірім хабарлама жолағы</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2276,7 +2296,11 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_hide_status_bar_mode_entry_always">Әрқашан</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Плеерді дисплей қиындығынан төмен ұстау</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Мәзір жолағы жасырылғанда, портреттік бейне плеерді дисплей қиындығынан төмен жылжытып, жоғарғы жағында бос жолақ қалдырады. Бейне файлдың қиындықтың артында бүкіл экранды толтыруы үшін бұл функцияны өшіріңіз</string>
+  <!-- layout.refresh.glassRefreshIndicatorPatch -->
+  <string name="morphe_refresh_indicator_glass_title">Жаңарту индикаторы</string>
+  <string name="morphe_refresh_indicator_glass_summary">Тапсырмалар лентасын жаңарту үшін төмен қарай тартылғанда көрсетілетін шеңбер лентаның үстінде шыны ретінде салынады. Android 12 немесе одан кейінгі нұсқаларды талап етеді</string>
   <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_glass_top_bar_screen_title">Жоғарғы панель</string>
   <string name="morphe_top_bar_glass_title">Шыны жоғарғы панель</string>
   <string name="morphe_top_bar_glass_summary">Басты бетте бейнелер жоғарғы панель мен мәртебе жолағының артында жылжиды және олар арқылы шыны сияқты бұлдыратылады. Android 12 немесе одан кейінгі нұсқасы қажет</string>
   <string name="morphe_top_bar_glass_opacity_summary">Шыны жоғарғы панельдің мөлдірлік деңгейін реттеңіз (0 — мөлдір, 100 — мөлдір емес)</string>
@@ -2423,13 +2447,13 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <!-- misc.litho.filter.lithoThreadLimitPatch -->
   <string name="morphe_disable_litho_thread_limit_title">Litho ағын шегін өшіру</string>
   <string name="morphe_disable_litho_thread_limit_summary">Қолданбаға макеттің бірнеше компонентін бір-бірден емес, бір уақытта дайындауға мүмкіндік береді, бұл беттердің тезірек жүктелуіне көмектеседі</string>
-  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe қолданбасының макет көрсетушісі Litho-ны макет мәселелерінің алдын алу үшін 1 ағынмен шектейді.
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe интерфейс мәселелерін болдырмау үшін қолданбаның лейаут рендерері Litho-ны 1 потокпен шектейді.
 
-Шекті өшіру мыналарды тудыруы мүмкін:
-• Сіз (You) қойындысындағы Тарих және Плейлистер сияқты бөлімдер кейде жоғалады
-• Тек кейбір қойындыларда жасырылған компоненттер кейде көрсетіледі немесе дұрыс емес қойындыда жасырылады
+Шектеуді өшіру келесі мәселелерге әкелуі мүмкін:
+• «Сіз» қойындысының «Тарих» және «Плейлисттер» сияқты сөрелері кейде жоғалып кетеді
+• Кейбір қойындыларда ғана жасырылатын компоненттер кейде көрсетіледі немесе қате қойындыда жасырылады
 
-Егер осы мәселелерді байқасаңыз, бұл параметрді өшіріңіз."</string>
+Егер осы мәселелерді байқасаңыз, бұл параметрді өшіріңіз"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">RenderNext-ті мәжбүрлеп қолдану</string>
   <string name="morphe_force_rendernext_summary">Кейіпкер компоненттерін қолданбаның жаңа RenderNext рендерерімен сызады. Morphe арқылы жасырылған компоненттер әлі де Litho-мен сызылады</string>
@@ -2719,9 +2743,9 @@ AVC (H.264)
   <string name="morphe_shorts_quality_default_wifi_title">Wi-Fi желісіндегі Shorts сапасының әдепті мәні</string>
   <!-- video.quality.videoQualityDialogButtonPatch -->
   <string name="morphe_video_quality_dialog_button_title">Сапа батырмасын көрсету</string>
-  <string name="morphe_video_quality_dialog_button_summary">Сапаны әдепкі мәнге қайтару үшін басып тұрыңыз</string>
-  <string name="morphe_video_quality_dialog_button_resolution_title">Сапа батырмасында рұқсатты көрсету</string>
-  <string name="morphe_video_quality_dialog_button_resolution_summary">FHD сияқты белгінің орнына 1080 сияқты рұқсатты көрсету</string>
+  <string name="morphe_video_quality_button_summary">Сапаны әдепкі мәнге қайтару үшін басып тұрыңыз</string>
+  <string name="morphe_video_quality_button_entry_label">Белгі, мысалы FHD</string>
+  <string name="morphe_video_quality_button_entry_resolution">Ау çözүнөірлкілік, мысалы 1080</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">Серияларды бақылау</string>
   <string name="morphe_series_tracker_screen_summary">Плейлисттерді серия ретінде бақылаңыз және өз орныңызды сақтаңыз</string>
@@ -2795,11 +2819,11 @@ AVC (H.264)
   <string name="morphe_series_tracker_playback_changed">Бұл плейлист өзгертілді. Қай жерден жалғастыруды таңдау үшін серияны ашыңыз</string>
   <string name="morphe_series_tracker_playlist_failed">YouTube бұл плейлистті аша алмады</string>
   <string name="morphe_series_tracker_playlist_order">Плейлист реті</string>
-  <string name="morphe_series_tracker_record_consent">"Прогресті тек сақталған серияларыңыз бен белгіленген бейнелер үшін жазыңыз
+  <string name="morphe_series_tracker_record_consent">"Прогресті тек сақталған серияларыңыз бен белгілеріңіз бекітілген бейнероликтер үшін жазыңыз.
 
-Бұл кітапхана осы құрылғыда сақталады және YouTube аккаунттары арасында бөліседі. YouTube-тің тарихты тоқтату және тазалау бағдарлаулары оны өзгертпейді. Оны өшіру үшін Сериялар → Көбірек → Жергілікті прогресті тазалау функциясын қолданыңыз
+Бұл кітапхана осы құрылғыда сақталады және YouTube аккаунттары арасында бөліседі. YouTube-тің тарихты тоқтату және тазалау басқару элементтері оған әсер етпейді. Оны өшіру үшін Сериялар $\rightarrow$ Толығырақ $\rightarrow$ Жергілікті прогрессті тазалау функциясын қолданыңыз.
 
-Автоматты жазу инкогнито режимінде, аккаунт деректері қолжетімсіз болғанда немесе басқа аккаунтқа ауысқанда тоқтайды. Оны сол аккаунтпен қолдану үшін бақылауды қайта қосыңыз"</string>
+Автоматты жазу инкогнито режимінде, аккаунт сәйкестігі қолжетімсіз болғанда немесе басқа аккаунтқа ауысқанда тоқтайды. Оны сол аккаунтпен қолдану үшін бақылауды қайта қосыңыз"</string>
   <string name="morphe_series_tracker_record_followed_progress_title">Бақыланатын сериялардың прогресін жазу</string>
   <string name="morphe_series_tracker_record_followed_progress_summary">Сақталған сериялар мен белгілер үшін осы телефонда ойнатуды жазу</string>
   <string name="morphe_series_tracker_record_short">Прогресті осы құрылғыда жазу</string>
@@ -2870,8 +2894,6 @@ AVC (H.264)
   <string name="morphe_series_tracker_youtube_progress_title">YouTube прогресін қолдану</string>
   <string name="morphe_series_tracker_youtube_progress_summary">Басқа құрылғыда қарағаннан кейін бақыланатын сериалды жалғастыру</string>
   <!-- video.speed.button.playbackSpeedButtonPatch -->
-  <string name="morphe_playback_speed_button_cycle_title">Жылдамдықтарды ауыстыру үшін Ойнату жылдамдығы түймесін басыңыз</string>
-  <string name="morphe_playback_speed_button_cycle_summary">Басу тізімдегі келесі жылдамдыққа ауысады. Басып тұру жылдамдық мәзірін ашады</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Ойнату жылдамдығы түймесінің жылдамдықтары</string>
   <string name="morphe_playback_speed_button_cycle_speeds_summary">Тіктегенде ауысатын жылдамдықтар. Соңғы жылдамдықтан кейін тіктегенде біріншісіне қайта оралады</string>
   <string name="morphe_playback_speed_button_cycle_speeds_picked">Түйменің жылдамдықтары</string>
@@ -2879,7 +2901,8 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_speeds_empty">Кетіп-келу кезінде ауысатын жылдамдықтарды таңдаңыз</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Жылдамдық ауыстыру тізімі дұрыс емес, әдепкі мәнге қайта орнатылды</string>
   <string name="morphe_playback_speed_dialog_button_title">Ойнату жылдамдығы батырмасын көрсету</string>
-  <string name="morphe_playback_speed_dialog_button_summary">Жылдамдықты әдепкі мәнге қайтару үшін басып тұрыңыз</string>
+  <string name="morphe_playback_speed_button_entry_menu">Кетіру жылдамдық мәзірін ашады, басып тұру жылдамдықты қайта орнатады</string>
+  <string name="morphe_playback_speed_button_entry_cycle">Кетіру тізімдегі келесі жылдамдыққа ауысады, басып тұру жылдамдық мәзінін ашады</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">Ойнатудың жеке жылдамдықтары</string>
   <string name="morphe_custom_playback_speeds_summary">Өзіңізге ыңғайлы ойнату жылдамдығын енгізіңіз</string>
@@ -2977,6 +3000,8 @@ OpenRouter.ai сайтына өту үшін осы жерді басыңыз"</
   <string name="morphe_vot_openrouter_not_configured_message">Осы провайдерді таңдамас бұрын, баптаулар бөліміне OpenRouter API кілтін енгізіңіз</string>
   <string name="morphe_vot_openrouter_open_website">OpenRouter.ai сайтына өту</string>
   <string name="morphe_vot_original_audio_volume_title">Түпнұсқа аудио көлемі</string>
+  <!-- Language that is spoken in the video. -->
+  <string name="morphe_vot_source_language">Түпн тілі</string>
   <string name="morphe_vot_translation_service_title">Аударма провайдері</string>
   <string name="morphe_vot_translation_volume_title">Аударма дыбысы</string>
   <string name="morphe_vot_tts_sample">Морфинг уақыты келді!</string>
@@ -3023,6 +3048,10 @@ OpenRouter.ai сайтына өту үшін осы жерді басыңыз"</
   <string name="morphe_vot_yandex_sign_in">Кіру</string>
   <string name="morphe_vot_yandex_sign_in_again">Тірі дауысты пайдалану үшін Yandex-ке қайта кіріңіз</string>
   <string name="morphe_vot_yandex_sign_in_failed">Yandex-ке кіру мүмкін болмады</string>
+  <string name="morphe_vot_yandex_source_language_title">Yandex түпн тілі</string>
+  <string name="morphe_vot_yandex_source_language_summary">Видеода бірнеше тіл болса, аудару керек тіл. Бұл тілде субтитрлері жоқ видеолар үшін Авто қолданылады</string>
+  <!-- The placeholder is the name of a language, such as English. -->
+  <string name="morphe_vot_yandex_source_language_missing">Бұл видеода түпн тілінде (%s) субтитрлер жоқ, Авто қолданылуда</string>
   <string name="morphe_vot_yandex_token_title">Токенді енгізіңіз</string>
   <string name="morphe_vot_yandex_token_message">"Кіру беті жұмыс istemесе, осыны пайдаланыңыз. Voice Over Translation үшін Yandex токенін, мысалы, оның браузер кеңейтімінен, немесе токенді қамтитын беттің мекенжайын қойыңыз
 

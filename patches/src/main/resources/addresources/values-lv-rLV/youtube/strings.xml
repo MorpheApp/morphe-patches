@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Neizdevās atvērt Uzdot jautājumu šim videoklipam</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Pievienot vienumu \"Ask\" izlaiduma izvēlnei</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Pievieno video kopsavilkuma vienumu plūsmas izlaiduma izvēlnei</string>
-  <string name="morphe_ask_summarize_loading">Tiek veidots video kopsavilkums...</string>
+  <string name="morphe_ask_summarize_loading">Tiek izveidots video kopsavilkums…</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Funkcija Uzdot jautājumu nav pieejama jūsu kontam vai pašreizējai valstij</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
@@ -100,6 +100,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_relevance">Atbilstība</string>
   <string name="morphe_channel_search_sort_shortest">Īsākie</string>
   <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_other">Citi rezultāti</string>
   <string name="morphe_search_results_show_more">Rādīt vairāk</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Meklēt komentāros</string>
@@ -247,7 +248,6 @@ Eksportēšanas mappa: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Izslēgt funkciju \"nospied, lai slidētu\"</string>
   <string name="morphe_hold_gesture_screen_unlock">Pieskaries, lai atbloķētu</string>
   <string name="morphe_hold_gesture_slide_to_seek_summary">Netiek izmantots, ja ir ieslēgta slīdīšana meklēšanai</string>
-  <string name="morphe_hold_gesture_slide_to_seek_toast">Turēšanas žests netiek izmantots, ja ir ieslēgta slīdīšana meklēšanai</string>
   <string name="morphe_hold_gesture_speed_max_title">Ātrākais ātrums</string>
   <string name="morphe_hold_gesture_speed_max_summary">Ātrākais ātrums, kuru var sasniegt velkot (līdz 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Lēnākais ātrums</string>
@@ -407,6 +407,10 @@ Eksportēšanas mappa: %s"</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Ceļā</string>
   <string name="morphe_on_the_go_video_mode">Pārejiet uz video režīmu</string>
+  <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
+  <string name="morphe_feed_menu_open_channel_title">Rādīt \"Atvērt kanālu\" plūmes video izvēlnē</string>
+  <string name="morphe_feed_menu_open_channel_summary">Pievieno \"Atvērt kanālu\" elementu video izlaiduma izvēlnē plūmēs</string>
+  <string name="morphe_feed_menu_open_channel_item">Atvērt kanālu</string>
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <string name="morphe_pip_actions_screen_title">Attēla attēlā darbības</string>
   <string name="morphe_pip_actions_screen_summary">Mainīt pogas, kas tiek rādītas režīm\"attēls attēlā\"</string>
@@ -505,10 +509,10 @@ Info: Var nedarboties tiešraidēs"</string>
   <string name="morphe_open_post_images_fullscreen_title">Atvērt ieraksta attēlus pilnā ekrāna režīm laukumā</string>
   <string name="morphe_open_post_images_fullscreen_summary">Pieskaroties ziņas attēlam, tas tiek atvērts pilnekrāna režīmā, nevis ziņu plūsmā vai kopienā</string>
   <string name="morphe_open_post_images_fullscreen_failed">Nevarēja ielādēt attēlu</string>
-  <string name="morphe_show_full_feed_post_text_title">Rādīt kopienas sadaļu ziņu pilno tekstu</string>
-  <string name="morphe_show_full_feed_post_text_summary">Plūsmas kopienas sadaļu ziņu teksts nav apgriezts</string>
-  <string name="morphe_expand_feed_post_text_title">Izvērst kopienas sadaļu ziņu tekstu</string>
-  <string name="morphe_expand_feed_post_text_summary">Pieskaroties apgrieztam ziņas tekstam kopienas sadaļā, tas tiek izvērsts vai sakļauts, nevis tiek atvērta kopiena</string>
+  <string name="morphe_feed_post_text_title">Kopienas plakta ierakstu teksts</string>
+  <string name="morphe_feed_post_text_entry_default">Noklusējuma</string>
+  <string name="morphe_feed_post_text_entry_expand">Pieskaršanās paplašina vai saloci tekstu, nevis atver kopienu</string>
+  <string name="morphe_feed_post_text_entry_full">Rādīt visu tekstu</string>
   <string name="morphe_disable_post_card_community_navigation_title">Atspējot kopienas sadaļu ziņu pieskaršanos</string>
   <string name="morphe_disable_post_card_community_navigation_summary">Pieskaroties ziņai kopienas sadaļā, kopiena netiek atvērta. Lai to atvērtu, pieskarieties sadaļas nosaukumam</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
@@ -578,9 +582,9 @@ Info: Var nedarboties tiešraidēs"</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Atslēdz precīzas meklēšanas režīmu, kas aktivizējas, velkot meklēšanas joslu uz augšu</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Skrubējiet miniaturu, lai apskatītu</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">Īsi aizturiet plūsmas video miniaturu un velciet sāniski, lai apskatītu video un atvērtu to izvēlētajā laikā. Lai atceltu, slīdziniet uz augšu vai lejup ārpus miniaturas</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Skrubēšana atver video</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Atveriet video izvēlētajā laikā, atlaidot miniaturu skrubēšanu. Izslēdziet, lai redzētu tikai priekšskatījumu</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">Īsi aizturi plakta video miniaturu un velc sāniski, lai apskatītu video. Ja palaidīšana atver video, lai atceltu, velc uz augšu vai lejup ārpus miniaturas</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">Tikai priekšskatījums</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_open">Priekšskatījums un video atvēršana izvēlētajā laikā</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Atlaidiet, lai atceltu</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Iespējot pārvilkšanu meklēšanai</string>
@@ -700,8 +704,39 @@ Lai to labotu, ieslēdziet \"Viltot video straumes\" un mainiet \"Noklusējuma k
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">Pielāgots</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">Izvēlieties, kuras darbības pogas rādīt portreta un pilnekrāna režīmos</string>
+  <string name="morphe_action_buttons_screen_summary">Pielagoiet portreta pogas un izvēlieties, kuras pogas rādīt portreta un pilnekrāna režīmos</string>
   <string name="morphe_portrait_buttons">Portreta režīma pogas</string>
+  <string name="morphe_customize_portrait_buttons_title">Pielagojiet portreta pogas</string>
+  <string name="morphe_show_action_bar_subscribers_title">Rādīt abonentu skaitu</string>
+  <string name="morphe_show_action_bar_subscribers_summary">Rāda kanāla abonentu skaitu, kas tiek ielādēts no YouTube, ja lietotnei tas nav pieejams. Izmanto klasisko divu rindu video darbību joslu izkārtojumu, ja vien pogas netiek turētas vienā rindā</string>
+  <!-- The placeholder is a short count, such as 1.25M. -->
+  <string name="morphe_action_button_subscribers">%s abonenti</string>
+  <string name="morphe_action_button_subscribers_one">%s abonents</string>
+  <string name="morphe_portrait_subscribers_suffix_title">Rādīt abonentu skaita sufiksu</string>
+  <string name="morphe_portrait_subscribers_suffix_summary">Pievieno vārdu \"abonenti\" pēc abonentu skaita, piemēram, 1,25M abonenti</string>
+  <string name="morphe_portrait_single_row_title">Atstāt portreta pogas vienā rindā</string>
+  <string name="morphe_portrait_single_row_summary">Rāda kanāla avatāru, pogu \"Pierakstīties\" vai zvana ikonu un darbības pogas vienā skritojamā rindā, izmantojot klasisko vienas rindas video darbību joslas izkārtojumu. Abonentu skaits tiek rādīts zem pogas \"Pierakstīties\" vai zvana ikonas</string>
+  <string name="morphe_compact_portrait_single_row_title">Samazināt vienas rindas starpmaiņu</string>
+  <string name="morphe_compact_portrait_single_row_summary">Novieto kanāla avatāru, pogu \"Pierakstīties\" vai zvana ikonu un darbības pogas tuvāk vienas otrai</string>
+  <string name="morphe_portrait_subscriber_count_position_title">Abonentu skaita pozīcija (divas rindas)</string>
+  <string name="morphe_portrait_subscriber_count_position_name">Blakus kanāla nosaukumam</string>
+  <string name="morphe_portrait_subscriber_count_position_side">Blakus abonēšanas pogai vai zvanam</string>
+  <string name="morphe_portrait_subscriber_count_position_under">Zem abonēšanas pogas vai zvana</string>
+  <string name="morphe_portrait_rating_shape_title">Patīk un nepatīk elementu kopas forma</string>
+  <string name="morphe_portrait_subscribe_shape_title">Abonēšanas pogas un zvana forma</string>
+  <string name="morphe_compact_portrait_bell_title">Kompakta paziņojumu zvana ikona</string>
+  <string name="morphe_compact_portrait_bell_summary">Padara paziņojumu zvana ikonu šaurāku, ar lielāku zvana ikonu virs platas bēles</string>
+  <string name="morphe_portrait_control_rounded">Noapaļots taisstūris</string>
+  <string name="morphe_portrait_control_rectangle">Taisstūris</string>
+  <string name="morphe_compact_action_button_spacing_title">Samazināt pogu atstarpi</string>
+  <string name="morphe_compact_action_button_spacing_summary">Novieto darbības pogas tuvāk viens otram, tostarp atstātu pēc Patīkt un Nepatīkt</string>
+  <string name="morphe_hide_action_button_labels_title">Slēpt darbības pogu etiķetes</string>
+  <string name="morphe_hide_action_button_labels_summary">Rāda tikai tādu pogu ikonas kā Lejupielādēt, Saglabāt un Ziņot. Patīkuma skaits un etiķetes izvēlnēs tiek saglabātas</string>
+  <string name="morphe_portrait_button_shape_title">Pogas forma</string>
+  <string name="morphe_portrait_button_shape_entry_1">Oriģināls</string>
+  <string name="morphe_portrait_button_shape_entry_2">Aplis</string>
+  <string name="morphe_portrait_button_shape_entry_3">Noapaļots kvadrāts</string>
+  <string name="morphe_portrait_button_shape_entry_4">Kvadrāts</string>
   <string name="morphe_disable_like_subscribe_glow_title">Atslēgt \"Patikt\" un \"Pierakstīties\" mirdzēšanu</string>
   <string name="morphe_disable_like_subscribe_glow_summary">Novērš \"Patīkt\" un \"Pierakstīties\" pogu mirdzēšanu, ja izveidotājs tās piemin</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
@@ -852,8 +887,9 @@ Lai piekļūtu iestatījumiem, iespējojiet Iestatījumu pogu šeit:
   <string name="morphe_player_top_buttons_background_title">Augšējās pogu fona krāsa</string>
   <string name="morphe_player_top_buttons_background_summary">Rāda arī vadības pogu fonu aiz pogām spēlētāja augšdaļā, lai tās paliktu lasāmas uz gaiša video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_controls_screen_title">Skaņpilna vadības elementi</string>
   <string name="morphe_glass_player_control_buttons_title">Stikla atskaītes vadības fona krāsa</string>
-  <string name="morphe_glass_player_control_buttons_summary">Zīmē atskaņotāja vadības pogu fonu kā matēnu stiklu. Zemāk izvēlieties, kur to izmantot. Nepieciešams Android 12 vai jaunāka versija</string>
+  <string name="morphe_glass_player_control_buttons_summary">Zīmē spēlētāja vadības pogu fonu kā stiklu. Zemāk izvēlieties, kur to izmantot. Nepieciešams Android 12 vai jaunāks</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Atskaņotāja pogas</string>
   <string name="morphe_glass_player_controls_player_buttons_summary">Attēla spēlētāja pogas, video laiku un meklēšanas joslas miniaturu tekstus kā stiklu</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Miniatūrā atskaņotāja pogas</string>
@@ -891,7 +927,7 @@ Lai piekļūtu iestatījumiem, iespējojiet Iestatījumu pogu šeit:
   <string name="morphe_caption_known_audio_languages_title">Zināmas valodas</string>
   <string name="morphe_caption_known_audio_languages_summary">Slēpt automātiskos titrus valodām, kuras jūs saprotat</string>
   <string name="morphe_caption_channel_memory_title">Atcerēties subtitrus pēc kanāla</string>
-  <string name="morphe_caption_channel_memory_summary">Atceras jūsu manuālo izvēli ieslēgt vai izslēgt subtitrus katram kanālam parastajos video. Kanāliem bez saglabātas izvēles tiek izmantoti automātiskie iestatījumi.</string>
+  <string name="morphe_caption_channel_memory_summary">Atceras jūsu manuālo izvēli ieslēgt vai izslēgt titrus katram kanālam parastajos video. Kanāliem bez saglabātas izvēles tiek izmantots to automātiskais iestatījums</string>
   <string name="morphe_caption_channel_memory_reset_title">Atiestatīt kanālu subtitru izvēles</string>
   <string name="morphe_caption_channel_memory_reset_summary">Aizmirstīt saglabātās subtitru izvēles pašajam kanālam vai visiem kanāliem</string>
   <string name="morphe_caption_channel_memory_reset_message">Aizmirstīt saglabāto subtitru izvēli pašajam kanālam, lai tas atkal sekotu automātiskajiem iestatījumiem, vai aizmirstīt izvēles visiem kanāliem?</string>
@@ -947,15 +983,15 @@ Jānorāda subtitru sīkfaili"</string>
   <string name="morphe_community_captions_error">Neizdevās ielādēt kopienas subtitrus. Pašreizējie subtitri tiks saglabāti</string>
   <string name="morphe_community_captions_ready">Šim video ir izvēlēti kopienas subtitri</string>
   <string name="morphe_captions_about_automatic_visibility_title">Automātiskā redzamība</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Noklusējums sekot līdzi YouTube. Lai izvēlētos citu režīmu Shorts, atveriet Automātiskos subtitrus un izslēdziet \"Izmantot to samo iestatījumu Shorts\". Izvēlieties režīmu katrā cilnē, pēc tam nospiediet Saglabāt.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Noklusējums sekot līdzi YouTube. Lai izvēlētos citu režīmu Shorts, atveriet Automātiskos titrus un izslēdziet \"Izmantot to pašu iestatījumu Shorts\". Izvēlieties režīmu katrā cilnē, pēc tam nospiediet Saglabāt.
 
-CC poga maina redzamību pašreizējam video. Ja ir ieslēgts Atcerēties subtitrus pēc kanāla, parastā video izvēles tiek saglabātas tajam kanālam un pārraksta tā automātiskos iestatījumus. Kanāliem bez saglabātas izvēles tiek izmantoti viņu automātiskie iestatījumi. Mainot parastā video režīmu vai izmantojot Atiestatīt kanāla subtitru izvēles, tiek dzēstas saglabātās kanālu izvēles."</string>
+CC poga maina redzamību pašreizējam video. Ja funkcija Atcerēties titrus pēc kanāla ir ieslēgta, parasto video izvēles tiek saglabātas tam kanālam un pārraksta tā automātisko iestatījumu. Kanāliem bez saglabātas izvēles tiek izmantots to automātiskais iestatījums. Mainot parasto video režīmu vai izmantojot Atiestatīt kanāla titru izvēles, tiek dzēstas saglabātās kanāla izvēles"</string>
   <string name="morphe_captions_about_languages_title">Valodas preferences</string>
-  <string name="morphe_captions_about_languages_summary">"Sakārtojiet preferred valodas prioritātes secībā. Tiek izmantota pirmā pieejamā izvēle. App language sekot līdzi jūsu pašreizējai lietotnes valodai; Original video language sekot līdzi video, nevis fiksētai valodai.
+  <string name="morphe_captions_about_languages_summary">"Sakārtojiet izvēlētās valodas prioritātes secībā. Tiek izmantota pirmā pieejamā izvēle. Lietotnes valoda sekot līdzi jūsu pašreizējai lietotnes valodai; oriģinālās video valodas sekot līdzi video, nevis fiksētai valodai
 
-Known languages automātiski slēdz nodalītos subtitrus, ja pašreizējā audio valoda ir apstiprināta kā tāda, kuru jūs saprotat. Tas ietver arī atbalstītu dublāto audio.
+Pazīstamās valodas automātiski slēdz nodalītos subtitrus, ja pašreizējā audio valoda tiek apstiprināta kā tāda, kuru jūs saprošat. Tas ietver atbalstītu dublāto audio
 
-Izmantojiet Auto-translate izvēlni, lai sakārtojiet izlūkotes un izvēlētos, vai parādīt nesenās vai papildu valodas. Pirms iziešanas saglabājiet valodas izmaiņas."</string>
+Izmantojiet Auto-tulkošanas izvēlni, lai sakārtotu izlūktos un izvēlētos, vai rādīt nesenās vai papildu valodas. Saglabājiet valodas izmaiņas pirms iziešanas"</string>
   <string name="morphe_captions_about_bilingual_title">Divvalodu subtitri</string>
   <string name="morphe_captions_about_bilingual_summary">"Izvēlieties sekundāro valodu. Ja spēlētāja izvēlnē jau ir ieslēgti divvalodīgie titri, šī darbība var aktivizēt tulkošanu pēc restartēšanas
 
@@ -965,38 +1001,38 @@ Ja ir ieslēgta opcija “Atcerēties divvalodīgos titrus katram kanālam”, s
 
 Statusa ziņojumi informē jūs, kad otrā valoda tiek sagatavota vai nav pieejama"</string>
   <string name="morphe_captions_about_stable_title">Stabili titru bloki</string>
-  <string name="morphe_captions_about_stable_summary">"Iespējojiet Stabili titru bloki, lai lasītu atbalstītus automātiskos titrus pilnos blokos, nevis bieži mainīgos fragmentos. Bloki ievēro oriģinālo titru izkārtojumu laika ziņā, pat pēc pārvirzīšanās uz citu video posmu.
+  <string name="morphe_captions_about_stable_summary">"Iespējiet stabilus subtitru blokus, lai lasītu atbalstītus automātiskos subtitrus pilnos blokos, nevis bieži mainīgos fragmentos. Bloki sekot oriģinālajam subtitru laika anlīnijai, tostarp pēc pārvirzīšanās
 
-Ja laika ierobežojumi to ļauj, bloki iekļaujas divās rindās, neizdzēšot tekstu un nesamazinot izvēlēto fonta izmēru. Augšupielādētie titri saglabā savu oriģinālo izkārtojumu."</string>
+Tur, kur laiks ļauj, bloki iekļaujas divās rindās, neatņemot tekstu vai samazinot izvēlēto fonti izmēru. Augcdnāktie subtitri saglabā savu oriģinālo izkārtojumu"</string>
   <string name="morphe_captions_about_appearance_title">Izskats un izkārtojums</string>
-  <string name="morphe_captions_about_appearance_summary">"Atveriet \"Pielāgot subtitrus\" vai \"Izmērs un stils\" atskaitsmenija. Izmaiņas tiek saglabātas automātiski. Vienvalodīgo un divvalodīgo profilu iestatījumi ir neatkarīgi. Divvalodīgajā režīm izmantojiet kopīgu stilu vai pielāgojiet primāro un sekundāro atsevišķi; starpmaiņas un rādīšanas secība paliek kopīga.
+  <string name="morphe_captions_about_appearance_summary">"Atveriet \"Pielāgot subtitrus\" vai \"Izmērs un stils\" atskaitslēdēja izvēlnē. Izmaiņas tiek saglabātas automātiski. Vienvalodu un divvalodu profili ir neatkarīgi. Divvalodu režīmā izmantojiet kopīgu stilu vai pielāgojiet galveno un sekundāro atsevišķi; attālums un rādīšanas secība paliek kopīga.
 
-Pielāgojiet izmēru, fontu, krāsas, caurskatu, teksta malas un fonu. Automātiskais platums izvēlas lasāmu platumu atbalstītiem Stable blokiem; manuālais platums nosaka maksimālo robežu. Automātiskā pozīcija saglabā atskaitsmeņa izvietojumu. Manuālā pozīcija pārvieto parastos subtitrus drošās atskaitsmeņa zonā, ieskaitot piln ekrāna melnās joslas. Izslēdzot automātisko vadību, tiek atjaunota pēdējā manuālā vērtība.
+Pielāgojiet izmēru, fontu, krāsas, caurspīdīgumu, teksta malas un fonu. Automātiskais platums izvēlas lasāmu platumu atbalstītiem stabiliem blokiem; manuālais platums iestata maksimumu. Automātiskā pozīcija saglabā atskaitslēdēja novietojumu. Manuālā pozīcija pārvieto parastus subtitrus drošajā atskaitslēdēja zonā, ieskaitot pilnas ekrāna melnās joslas. Izslēdzot automātisku vadību, tiek atjaunota pēdējā manuālā vērtība.
 
-Tā vietā var izmantot Android subtitru stilu abām valodām. Jūsu Morphe profili paliek saglabāti. Izdevēja norādītais izvietojums var būt prioritārs. Atiestatīšana ļauj izvēlēties atbilstošu apjomu jūsu profilam"</string>
+Tā vietā var izmantot Android subtitru stilu abām valodām. Jūsu Morphe profili paliek saglabāti. Izdevēja novietojums var būt prioritārs. Atiestatīšana ļauj izvēlēties atbilstošu apjomu jūsu profilam"</string>
   <string name="morphe_captions_about_publisher_title">Izdevēja formatēšana</string>
-  <string name="morphe_captions_about_publisher_summary">"Atbalstīti augšupielādētie titri saglabā savus fontus, relatīvos teksta izmērus, krāsas, caurspīdumu, fonu, teksta malas un novietojumu, ieskaitot atšķirības vienas rindas ietvaros. Ruby rakstzīmes, vertikāls teksts, rotētas rakstzīmes un blīvi izvietots teksts tiek saglabāti atbalstītiem kombinācijām.
+  <string name="morphe_captions_about_publisher_summary">"Atbalstīti augšupielādētie titri saglabā savus fontus, relativos teksta izmērus, krāsas, caurskatamību, fonus, teksta malas un izvietojumu, ieskaitot atšķirības vienas rindas ietvaros. Ruby rakstīšanai, vertikālam tekstam, rotētiem rakstzīmēm un blīvjam tekstam tiek saglabātas atbalstītās kombinācijas.
 
-Karaoke un animācijas izmaiņas seko titru laiknošanai. Neatbalstītās kombinācijas izmanto atskaņotāja sākotnējo renderēšanu vai lasāmu alternatīvu."</string>
+Karaoke un animācijas izmaiņas notiek saskaņā ar titriem norādīto laika plānu. Neatbalstītām kombinācijām tiek izmantota spēlētāja oriģinālā renderēšana vai lasāms rezervvariants"</string>
   <string name="morphe_captions_about_playback_title">Atskaņošanas režīmi</string>
   <string name="morphe_captions_about_playback_summary">"Subtitri seko spēlētājam, kad meklājat saturu vai pārslēdzieties uz piln ekranu. Izmantojiet subtitrus attēla attēlā un subtitrus miniplayerī, lai subtitri būtu redzami katrā kompaktā spēlētājā. Minimalistiskās josliņas slēpj subtitrus, līdz paplašināt spēlētāju
 
 Kompaktā spēlētājā var tikt rādīta tikai galvenā valoda, ja abas valodas neietilpst"</string>
   <string name="morphe_captions_about_limitations_title">Ierobežojumi</string>
-  <string name="morphe_captions_about_limitations_summary">"Titru un tulkojumu pieejamība ir atkarīga no video un izvēlētajā pakalpojuma. Otrajai valodai var būt nepieciešams laiks, lai parādītos, vai tā var būt nepieejama.
+  <string name="morphe_captions_about_limitations_summary">"Titru un tulkojumu pieejamība ir atkarīga no video un izvēlētais pakalpojuma. Otrajai valodai var būt nepieciešams laiks, lai tā parādītos, vai tā var būt nepieejama.
 
-Stabili bloki var pārsniegt divas rindas vai atgriezties pie spēlētāja oriģinālajiem titriem, ja nolīcinājums, vieta vai izsegas apjoms neļauj drošu grupēšanu.
+Stabili bloki var pārsniegt divas rindas vai atgriezties pie spēlētāja oriģinālajiem titriem, ja laika plāns, vieta vai iztreka ietilpība neļauj drošu grupēšanu.
 
-Daži pārklājuma slāņi, malas efekti, logu robežas un uzlabota tipogrāfija tiek atbalstīti tikai daļēji. Pieejamās funkcijas ir atkarīgas arī no YouTube versijas un atskaņošanas režīma."</string>
+Daži pārklājumi, malu efekti, logu robežas un paplašinātā tipogrāfija tiek atbalstīti tikai daļēji. Pieejamās funkcijas ir atkarīgas arī no YouTube versijas un atskaņošanas režīma"</string>
   <string name="morphe_captions_about_community_title">Kopienas titri</string>
-  <string name="morphe_captions_about_community_summary">"Ienable kopienas titrus, lai meklētu publiskos trekus NekoCap, izmantojot pašreizējo video ID. Ja treki tiek atrasti, NekoCap parādās video titru izvēlnē. Pārbaudiet valodu un tulkotāju, pēc tam izvēlieties treku, lai to lejupielādētu un atskañotu.
+  <string name="morphe_captions_about_community_summary">"I iespējo kopienas titrus, lai meklētu publiskos iztrekus NekoCap, izmantojot pašreizējo video ID. Ja iztreki tiek atrasti, video titru izvēlnē parādās NekoCap. Pārbaudi valodu un tulkotāju, pēc tam izvēlies iztreku, lai to lejupielādētu un atskaņotu.
 
-Kopienas titri tiek atskaņoti sinkronizēti ar video pat tad, ja YouTube CC ir izslēgts vai YouTube titru treks nav pieejams. Izmantojiet \"Izslēgt\" vai \"Izslēgt NekoCap\", lai tos apturētu.
+Kopienas titri tiek atskaņoti sinhronizēti ar video pat tad, ja YouTube CC ir izslēgts vai nav pieejams YouTube titru iztreks. Lai tos apturētu, izmanto \"Izslēgt\" vai \"Izslēgt NekoCap\".
 
-Meklēšana nosūta video ID, nevis YouTube sīkfailus vai konta datus. Titru saturs tiek lejupielādāts tikai pēc tam, kad esat izvēlējies treku. Šī eksperimentālā funkcija ir paredzēta skatīšanas plejerim un ir atkarīga no NekoCap pieejamības."</string>
+Meklēšana nosūta video ID, nevis YouTube sīkfailus vai konta kredenciālus. Titru saturs tiek lejupielādēts tikai pēc tam, kad izvēlies iztreku. Šī eksperimentālā funkcija ir paredzēta skatīšanas spēlētājam un ir atkarīga no NekoCap pieejamības"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">Izmantot Android subtitru stilu</string>
-  <string name="morphe_caption_appearance_android_summary">Abām valodām tiek izmantots jūsu ierīces subtitru stils</string>
+  <string name="morphe_caption_appearance_android_summary">Abas valodas izmanto jūsu ierīces titru stilu</string>
   <string name="morphe_caption_appearance_android_settings">Android titru iestatījumos</string>
   <string name="morphe_caption_appearance_android_unavailable">Neizdevās atvērt Android titru iestatījumus</string>
   <string name="morphe_caption_appearance_editor_title">Pielāgot titrus</string>
@@ -1016,7 +1052,7 @@ Meklēšana nosūta video ID, nevis YouTube sīkfailus vai konta datus. Titru sa
   <string name="morphe_caption_appearance_independent">Pielāgot katru valodu</string>
   <string name="morphe_caption_appearance_match_primary">Saskaņot ar primārajiem titriem</string>
   <string name="morphe_caption_appearance_override_publisher_styles">Pārrakstīt izdevēja stilus</string>
-  <string name="morphe_caption_appearance_override_publisher_styles_summary">Vienvalodīgu un divvalodīgu titru izmēram un stilam izmantot jūsu izvēles. Saglabāt izveidotāja novietojumu un visus stilus, kas atstāti kopīgotajā vērtībā</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">Izmantojiet savu izvēlēto izmēru un stilu vienvalodīgiem un divvalodīgiem tituliem. Saglabājiet izveidotāja izvietojumu un visus stilus, kas atstāti pielāgotos</string>
   <string name="morphe_caption_appearance_automatic_width">Automātiskais platums</string>
   <string name="morphe_caption_appearance_automatic_position">Automātiskā pozīcija</string>
   <string name="morphe_caption_appearance_gap">Atstatums starp valodām (dp)</string>
@@ -1085,9 +1121,9 @@ Meklēšana nosūta video ID, nevis YouTube sīkfailus vai konta datus. Titru sa
   <string name="morphe_hide_captions_on_fullscreen_drag_title">Slēpt titrus, velkot pilnā ekrāna režīmā</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">Pilnā ekrāna režīmā nedaudz velciet uz leju, lai slēptu titrus, līdz atlasiat</string>
   <string name="morphe_captions_about_export_title">Transkripta eksportēšana</string>
-  <string name="morphe_captions_about_export_summary">"Sadaļā \"Kārtība\" iespējojiet \"Kopēt transkriptu\", pēc tam atveriet video transkriptu paneli. \"Kopēt\" novieto tekstu starukopētāja plātnē; \"Eksportēt\" saglabā TXT, SRT vai WebVTT failu, izmantojot Android dokumentu izvēles logu.
+  <string name="morphe_captions_about_export_summary">"Sadaļā Advanced iespējojiet Copy transcript, pēc tam atveriet video transkripcijas logu. Copy novieto tekstu starpuklājā; Export saglabā TXT, SRT vai WebVTT, izmantojot Android dokumentu izvēlnes logu.
 
-Transkripts jābūt pieejamam. SRT un WebVTT izmanto pieejamos laika zīmju intervālus; eksportētie faili neat reproducing visus vizuālos izdevēja efektus."</string>
+Transkripcija ir jābūt pieejamai. SRT un WebVTT izmanto pieejamos laika zīmju; eksportētie faili neatrodu visus vizuālos izveidotāja efektus"</string>
   <string name="morphe_copy_transcript_title">Kopēt transkriptu</string>
   <string name="morphe_copy_transcript_ai_hint">Kopējiet visu video tekstu</string>
   <string name="morphe_copy_transcript_summary">Pievieno pogu transkriptu panelei, kas kopē transkriptu tajā valodā, kurā panele tiek atvērta. Lai mainītu kopēšanas iespējas un valodu, ilgi nospiediet pogu</string>
@@ -1157,7 +1193,7 @@ Transkripts jābūt pieejamam. SRT un WebVTT izmanto pieejamos laika zīmju inte
   <string name="morphe_secondary_caption_language_title">Sekundārā valoda</string>
   <string name="morphe_secondary_caption_language_summary">Valodas izvēle var aktivizēt tulkošanu, ja ir ieslēgti divvalodīgie titri. Augšup augšupielādētie izsegas saglabā savu sinhronizāciju un stilus. Pakalpojuma tulkošanai titru teksts tiek sūtīts Google vai Microsoft</string>
   <string name="morphe_bilingual_caption_channel_memory_title">Atcerēties divvalodīgos titrus katram kanālam</string>
-  <string name="morphe_bilingual_caption_channel_memory_summary">Atceras divvalodīgo titru pārslēgumu katram kanālam parastajos video. Kanāliem bez saglabātas izvēles un Shorts tiek izmantots noklūstīgais pārslēgums.</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Atceras divvalodīgo titulu pārslēgumu katram kanālam parastajos video. Kanāliem bez saglabātas izvēles un Shorts tiek izmantots noklājuma pārslēgums</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_title">Atiestatīt kanālu divvalodu izvēles</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_summary">Aizmirst saglabātās divvalodīgo titru izvēles pašajam kanālam vai visiem kanāliem</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_message">Aizmierēt saglabāto divvalodu subtitru izvēli pašam kanālam, lai tā atkal sekotu noklusētajam slēdzim, vai arī aizmierēt izvēles visiem kanāliem?</string>
@@ -1203,11 +1239,11 @@ Ja video nav DeArrow miniatūras, tiek rādīta oriģinālā vai fiksēta kadra 
   <string name="morphe_dearrow_account_username_change">Pieskarieties šeit, lai mainītu lietotājvārdu. Lietotājvārds ir tas pats, kas SponsorBlock</string>
   <string name="morphe_dearrow_anonymize_title">Anonimizēt DeArrow lietošanu</string>
   <string name="morphe_dearrow_anonymize_summary">Pieprasījumi ietver arī citas video, tāpēc DeArrow serveris nevarat zināt, kuru video jūs skatāties. Virsraksti un miniaturētie attēli var ielādēties lēnāk</string>
-  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow jau ir privāts. Tas neizmanto izsekošanu, failus vai kontus, lai iegūtu virsrakstus un miniaturētos attēlus.
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow jau ir privāts. Tas neizmanto izsekošanu, failus sīkfailus vai kontus, lai iegūtu nosaukumus un miniaturu attēlus.
 
-Ieslēdzot šo iestatījumu, katrā pieprasījumā tiek pieprasīti arī daudzi citi video, tāpēc pats pieprasījums neatklāj, kuru video jūs skatāties.
+Ja šī iestatījums ir ieslēgts, katrs pieprasījums lūdz arī daudzus citus video, tādēļ pats pieprasījums neatklāj, kuru video jūs skatāties.
 
-Katrā atbildē tad ir vairāk datu, tāpēc virsraksti un miniaturētie attēli var ielādēties lēnāk."</string>
+Katra atbilde tad satur vairāk datu, tāpēc nosaukumi un miniaturu attēli var ielādēties lēnāk"</string>
   <string name="morphe_dearrow_api_url_title">API gala punkts</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow miniatūru kešatmiņas galapunkta URL adrese</string>
   <string name="morphe_dearrow_casual_mode_title">Neformālais režīms</string>
@@ -1320,8 +1356,8 @@ Izmaiņas ietver:
   <string name="morphe_feed_view_count_title">Rādīt skatījumu skaitu miniaturēs</string>
   <string name="morphe_feed_view_count_summary">Plūsmas video skatījumu skaits tiek rādīts miniatūru apakšējā kreisajā stūrī, nevis zem virsraksta. Daži video, piemēram, plauktos, var nerādīt skatījumu skaitu</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">Stikla miniaturu zīmes</string>
-  <string name="morphe_feed_glass_badges_summary">Zīmes uz plūsmas video miniaturēm, piemēram, ilgums, skatījumu skaits, patīkošanas skaits un poga \"Skatīt vēlāk\", tiek attēlotas kā matēts stikls. Nepieciešams Android 12 vai jaunāka versija</string>
+  <string name="morphe_feed_glass_badges_title">Miniatūra attēlu žēmojumi</string>
+  <string name="morphe_feed_glass_badges_summary">Plakstiņi video miniatures plūsmā, piemēram, ilgums, skatījumu skaits, patīgojošo skaits un poga \"Skatīt vēlāk\", tiek attēlots kā stikla efekts. Nepieciešams Android 12 vai jaunāka versija</string>
   <!-- layout.feedviews.shortsDurationPatch -->
   <string name="morphe_feed_shorts_duration_title">Rādīt ilgumu Shorts miniaturēs</string>
   <string name="morphe_feed_shorts_duration_summary">Shorts ilgums tiek rādīts to miniaturēs plūsmās. Ja YouTube to neiekļauj plūsmā, tas tiek iegūts katram ekrānā redzamam Short</string>
@@ -1338,9 +1374,8 @@ Izmaiņas ietver:
   <string name="morphe_native_queue_fetch_on_scroll_title">Ielādēt rindas lapas ritinot</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">Ielādē vairāk saraksta video, ritinot tuvu rindas beigām</string>
   <string name="morphe_native_queue_thumbnail_button_title">Rādīt rindas pogu miniaturās</string>
-  <string name="morphe_native_queue_thumbnail_button_summary">Plūmes video miniaturās tiek rādīta rindas poga. Pieskaroties tai, video tiek pievienots rindas beigās, bet, pieskaroties un turot, video tiek atskaņots nākamais</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_title">Mainīt miniaturu rindas darbības</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_summary">Pieskaroties rindas pogai, video tiek atskaņots nākamais, bet, pieskaroties un turot, video tiek pievienots rindas beigās</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_last">Klikšķis pievieno video rindas beigās, noklikšķināšana un aizturēšana atskaņo to nākamais</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_next">Klikšķis atskaņo video nākamais, noklikšķināšana un aizturēšana pievieno to rindas beigās</string>
   <string name="morphe_queue_flyout_title">Pievienot Morphe rindai</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Atskaņot nākamo rindā tips</string>
@@ -1475,7 +1510,7 @@ Iestatījumi → Atskaņošana (vai Automātiska atskaņošana) → Automātiski
   <string name="morphe_hide_handle_summary">Slēpj jūsu kanāla rokturi cilnē \"Jūs\"</string>
   <string name="morphe_hide_help_feedback_menu_summary">Slēpj izvēlni \"Palīdzība un atsauksmes\", izmantojot trīs punktu pogu, piemēram, meklēšanas rezultātos</string>
   <string name="morphe_hide_history_shelf_title">Slēpt vēstures plauktu</string>
-  <string name="morphe_hide_horizontal_shelves_summary">Slēpt horizontālos plauktus</string>
+  <string name="morphe_hide_horizontal_shelves_summary">Slēpt horizontālos plauktus, piemēram, Svarīgākās ziņas, Kopienas ieraksti, kas var jums patikt, Turpināt skatīties, Izpētiet vairāk kanālu, Izpētiet vairāk tēmu, jums, Jaunākie video, Visaktuālākie, Ieraksti no izveidotāja kopienas, Iepirkšanās un Skatīties vēlreiz. Ierakstiem abonementu cilnē ir savs iestatījums sadaļā \"Slēpt kopienas ierakstus\"</string>
   <string name="morphe_hide_image_shelf_title">Slēpt attēlu plauktu</string>
   <string name="morphe_hide_image_shelf_summary">Nerādīt attēlu plauktus meklēšanas rezultātos</string>
   <string name="morphe_hide_in_this_video_button_title">Slēpt pogu \"Šajā video\"</string>
@@ -1617,6 +1652,11 @@ Iestatījumi → Atskaņošana (vai Automātiska atskaņošana) → Automātiski
   <string name="morphe_hide_comments_visit_the_community_section_title">Slēpt sadaļu \"Apmeklējiet kopienu\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Sanitizēt izceltās meklēšanas saites</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Tīrīmeklē izceltās meklēšanas saites, atstājot tikai oriģinālo vienkāršo tekstu</string>
+  <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_show_comments_menu_reply_title">Rādīt \"Atbildēt\" komentāru izvēlnē</string>
+  <string name="morphe_show_comments_menu_reply_summary">Pievieno \"Atbildēt\" katra komentāra 3 punktu izvēlnei</string>
+  <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_comments_menu_reply_label">Atbildēt</string>
   <string name="morphe_explore_menu_screen_title">Izpētīt izvēlni</string>
   <string name="morphe_explore_menu_screen_summary">Izvēlieties, kuras komponentes parādīs izpētīšanas izvēlnē</string>
   <string name="morphe_hide_courses_menu_title">Slēpt Kursu izvēlni</string>
@@ -1912,29 +1952,11 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Slēpt video laika zīmogu</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
-  <string name="morphe_liquid_glass_settings_title">Šķidrais stikls</string>
-  <string name="morphe_liquid_glass_settings_summary">Zīmē stikla navigācijas joslu, mini atskaņotāju, izvēlnes, sīktēlu emblēmas, snackbar, augšējo joslu un atskaņotāja un mini atskaņotāja pogas kā šķidro stiklu</string>
-  <string name="morphe_liquid_glass_badges_summary">Pielieto šķidro stiklu stikla miniaturu zīmēm</string>
-  <string name="morphe_liquid_glass_badges_title">Miniaturu zīmes</string>
-  <string name="morphe_liquid_glass_menus_summary">Pielieto šķidro stiklu stikla lapām, izvēlnēm un uznirstošajiem logam</string>
-  <string name="morphe_liquid_glass_menus_title">Izvēlnes un uznirstošie logi</string>
-  <string name="morphe_liquid_glass_miniplayer_summary">Pielieto šķidruma stikla efektu stikla minimalistiskajam miniplejerim</string>
-  <string name="morphe_liquid_glass_navigation_bar_summary">Pielieto šķidruma stikla efektu stikla navigācijas joslai</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Pielieto šķidro stiklu spēlētāja pogām, video laikam un meklēšanas joslas miniaturu tekstiem</string>
-  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Pielieto šķidro stiklu minimizētā atskaitītāja pogām</string>
-  <string name="morphe_liquid_glass_quick_actions_summary">Pielieto šķidro stiklu piln ekrāna ātrās darbībām</string>
-  <string name="morphe_liquid_glass_skip_buttons_summary">Pielieto šķidro stiklu SponsorBlock izlaišanas pogām</string>
-  <string name="morphe_liquid_glass_swipe_overlay_summary">Pielieto šķidro stiklu slaucīšanas vadības pārklājumam</string>
-  <string name="morphe_liquid_glass_heatmap_summary">Pielieto šķidro stiklu siltumkartē, kas rādīta meklēšanas laikā</string>
-  <string name="morphe_liquid_glass_snackbar_summary">Šķidro stiklu piemēro stikla ziņojumu joslai</string>
-  <string name="morphe_liquid_glass_top_bar_summary">Lieto šķidro stiklu sākumlapas plūsmas stikla augšējai joslai. Tā beidzas ar izliektu malu, nevis izbalē</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Rāda meklēšanas pogu savā stikla apļā</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Atdalīta meklēšanas poga</string>
-  <string name="morphe_liquid_glass_studio_enabled_summary">Iesaɪslēdz vai izslēdz šķidrā stikla efektu visur</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Turiet un velciet pāri cilnēm ar paceltu stikla lēni</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Turiet un slīdiniet cilnes</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Abonementi</string>
-  <string name="morphe_liquid_glass_studio_section_where">Kur to izmantot</string>
   <string name="morphe_liquid_glass_studio_tint_summary">Pievieno mīkstu slāni, lai ikonas un teksts būtu viegli lasāmi uz gaiša satura</string>
   <string name="morphe_liquid_glass_studio_tint_title">Toni</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
@@ -1980,8 +2002,9 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_miniplayer_disable_rounded_corners_title">Aizliegt noapaļotus stūrus</string>
   <string name="morphe_miniplayer_docked_title">Iestiprināts miniplejeris</string>
   <string name="morphe_miniplayer_docked_summary">Iestiprina miniplejeru pie navigācijas joslas un ekrāna malām, nevis ļauj tam peldēt virs tām</string>
-  <string name="morphe_miniplayer_glass_title">Stikla minimspēlieris</string>
   <string name="morphe_miniplayer_glass_summary">Rāda minimspēlieri kā puscaurspīdīgu stiklu ar noapaļotiem stūrņiem, līdzīgi kā stikla navigācijas josla. Nepieciešama stikla navigācijas josla</string>
+  <string name="morphe_miniplayer_tab_glass_title">Slēptā miniplejera cilne</string>
+  <string name="morphe_miniplayer_tab_glass_summary">Cilne, kas tiek rādīta, kad miniplejers ir slēpts ekrāna malā, tiek attēlota kā stikls pār lapu. Nepieciešams Android 12 vai jaunāka versija</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">Slēpt pārklājuma pogas</string>
   <string name="morphe_miniplayer_hide_title_title">Slēpt nosaukumu un kanālu</string>
   <string name="morphe_miniplayer_not_available_title">Papildu minimizēti atskaņātāji</string>
@@ -2056,9 +2079,9 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_niconico_comments_separate_portrait_title">Atsevišķi iestatījumi portreta režīmam</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">Izmantot citu fonta izmēru, pārvietošanās ilgumu un rādīšanas zonu portreta režīmā. Kad šī opcija ir ieslēgta, tās sākumā tiek izmantotas pašreizējās vērtības</string>
   <string name="morphe_niconico_comments_timed_comments_title">Rādīt laikotos komentārus</string>
-  <string name="morphe_niconico_comments_timed_comments_summary">Video bez tērzēšanas rādīs augstāk vērtētos komentārus, kuriem ir norādīts laiks, piemēram, 1:23, attiecīgajā laikpunktā</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_title">Rādīt laikotos komentārus kopā ar tērzēšanas atkārtošanu</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Tiešraides un pirmieru atkārtošanās laikā laikotie komentāri tiek rādīti arī kopā ar tērzēšanu</string>
+  <string name="morphe_niconico_comments_timed_summary">Populārākie komentāri, kuriem ir norādīts laiks, piemēram, 1:23, tiek rādīti tajā laikā</string>
+  <string name="morphe_niconico_comments_timed_entry_without_chat">Video bez tērzēšanas</string>
+  <string name="morphe_niconico_comments_timed_entry_replay">Tārpēc arī tiešraides un pirmārajūras tērzēšanas atkārtotais atskaņojums</string>
   <string name="morphe_niconico_comments_translate_title">Tulkot komentārus</string>
   <string name="morphe_niconico_comments_translate_summary">Tulko ļaunduvas komentārus citā valodā pirms to rādīšanas ekrānā</string>
   <string name="morphe_niconico_comments_translate_color_title">Tulkotā teksta krāsa</string>
@@ -2117,9 +2140,7 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_fullscreen_video_scale_entry_stretch">Stretch (aizpildīt ekrānu)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Zoom (apkopt, lai aizpildītu)</string>
   <string name="morphe_fullscreen_video_scale_button_title">Rādīt video mēroga pogu</string>
-  <string name="morphe_fullscreen_video_scale_button_summary">Pieskarieties, lai pārslēgtos starp Noklusējums, Stretch un Zoom</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_title">Rādīt tikai pilnā ekrāna režīmā</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Slēpt video mēroga pogu portreta režīma spēlētājā</string>
+  <string name="morphe_fullscreen_video_scale_button_mode_summary">Pieskarieties, lai pārslēgtos starp Noklusējums, Stretch un Zoom</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Atvērt video pilnā ekrāna režīmā</string>
   <string name="morphe_open_videos_fullscreen_ai_hint">Sāciet katru video pilnā ekrāna ainavas režīm</string>
@@ -2236,7 +2257,7 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Sānu atstūpe</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
-  <string name="morphe_snackbar_screen_summary">Paslēpt ziņojumu joslas, zīmēt tās kā stiklu vai mainīt to krāsas un formu</string>
+  <string name="morphe_snackbar_screen_summary">Slēgiet snackbarus vai mainiet to krāsas un formu</string>
   <string name="morphe_custom_snackbar_color_dark_title">Tumšās tēmas fona krāsa</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Snackbaru fona krāsa tumšajā tēmā. Teksts būs melns vai balts, atkarībā no tā, kurš ir vieglāk lasāms</string>
   <string name="morphe_custom_snackbar_color_light_title">Gaišās tēmas fona krāsa</string>
@@ -2246,8 +2267,7 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_custom_snackbar_stroke_color_summary">Snackbaru robežas krāsa. Caurspīdīga krāsa nozīmē, ka robeža netiek rādīta</string>
   <string name="morphe_custom_snackbar_theme_title">Pielagots snackbars</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbāros tiek izmantotas tālāk norādītās krāsas un stūra rādiuss, nevis pretējās tēmas krāsas</string>
-  <string name="morphe_snackbar_glass_title">Stikla ziņojumu josla</string>
-  <string name="morphe_snackbar_glass_summary">Ziņojumu joslas tiek zīmētas kā matēts stikls pāri lapai. Pielāgotās krāsas netiek izmantotas</string>
+  <string name="morphe_snackbar_glass_summary">Snackbarstīkli tiek attēlaini kā stikls pār lapu. Custom krāsas netiek izmantotas</string>
   <string name="morphe_hide_snackbar_title">Slēpt paziņojuma joslu</string>
   <string name="morphe_hide_snackbar_ai_hint">Mazā ziņojumu josla, kas uznirst apakšā, piemēram, \"Saglabāts skatīšanai vēlāk\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2279,7 +2299,11 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_hide_status_bar_mode_entry_always">Vienmēr</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Atstāt atskaņotāju zem ekrāna izgriezuma</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Pārvieto portreta video atskaņotāju zem ekrāna izgriezuma, kad statusa josla ir slēpta, atstājot tukšu joslu augšpusē. Izslēdziet šo iespēju, lai video aizpildītu ekrānu aiz izgriezuma</string>
+  <!-- layout.refresh.glassRefreshIndicatorPatch -->
+  <string name="morphe_refresh_indicator_glass_title">Atjaunināšanas indikators</string>
+  <string name="morphe_refresh_indicator_glass_summary">Aplis, kas parādās, velkot plūmi uz leju, lai to atjauninātu, tiek attēlots kā stikls pār plūmi. Nepieciešams Android 12 vai jaunāka versija</string>
   <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_glass_top_bar_screen_title">Augšējā josla</string>
   <string name="morphe_top_bar_glass_title">Stikla augšējā josla</string>
   <string name="morphe_top_bar_glass_summary">Sākuma lapā video skrolē aiz augšējās joslas un statusjoslas un tās izskatās izplūmīti, līdzīgi kā cauri stiklam. Nepieciešams Android 12 vai jaunāka versija</string>
   <string name="morphe_top_bar_glass_opacity_summary">Pielāgojiet stikla augšējās joslas caurspīdības līmeni (0 ir caurspīdīgs, 100 ir necaurspīdīgs)</string>
@@ -2426,13 +2450,13 @@ Saraksts tiek lejupielādēts no GitHub, un video tiek filtrēti jūsu ierīcē"
   <!-- misc.litho.filter.lithoThreadLimitPatch -->
   <string name="morphe_disable_litho_thread_limit_title">Atspējot Litho pavedienu ierobežojumu</string>
   <string name="morphe_disable_litho_thread_limit_summary">Ļauj lietotnei sagatavot vairākus izkārtojuma komponentus vienlaikus, nevis pa vienam, kas var padarīt lapu ielādi ātrāku</string>
-  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe ierobežo Litho, lietotnes izkārtojuma renderētāju, līdz 1 pavedienam, lai novērstu izkārtojuma problēmas.
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe ierobežo Litho, lietotnes izkārtojuma renderētāju, līdz 1 pavedamajai, lai novērstu izkārtojuma problēmas.
 
-Izslēdzot ierobežojumu, var rasties:
-• Cilnes „Jūs” sadaļas, piemēram, Vēsture un Atskaņošanas saraksti, dažreiz pazūd
-• Komponenti, kas paslēpti tikai dažās cilnēs, dažreiz tiek rādīti vai paslēpti nepareizajā cilnē
+Ierobežojuma izslēgšana var izraisīt:
+• Cilnes You plaukti, piemēram, vēsture un saraksti, dažreiz pazūd
+• Komponenti, kas slēpti tikai dažās cilnēs, dažreiz tiek rādīti vai slēpti nepareizajā cilnē
 
-Ja pamanāt šīs problēmas, izslēdziet šo iestatījumu."</string>
+Ja pamanāt šīs problēmas, izslēdziet šo iestatījumu"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Piespiedu RenderNext</string>
   <string name="morphe_force_rendernext_summary">Zīmē izkārtojuma komponentus ar RenderNext, lietotnes jaunāko renderētāju. Komponenti, kurus Morphe ir paslēpusis, joprojām tiek zīmēti ar Litho</string>
@@ -2722,9 +2746,9 @@ AVC (H.264)
   <string name="morphe_shorts_quality_default_wifi_title">Īso video noklusējuma kvalitāte, kad izmanto bezvadu, Wi-Fi, tīklu</string>
   <!-- video.quality.videoQualityDialogButtonPatch -->
   <string name="morphe_video_quality_dialog_button_title">Rādīt kvalitātes pogu</string>
-  <string name="morphe_video_quality_dialog_button_summary">Pieskarieties un turiet, lai atiestatītu kvalitāti uz noklusējumu</string>
-  <string name="morphe_video_quality_dialog_button_resolution_title">Rādīt izšķirtspēju Kvalitātes pogā</string>
-  <string name="morphe_video_quality_dialog_button_resolution_summary">Rādīt izšķirtspēju, piemēram, 1080, vietā par apzīmēkli, piemēram, FHD</string>
+  <string name="morphe_video_quality_button_summary">Pieskarieties un turiet, lai atiestatītu kvalitāti uz noklusējumu</string>
+  <string name="morphe_video_quality_button_entry_label">Etiķete, piemēram, FHD</string>
+  <string name="morphe_video_quality_button_entry_resolution">Rezolūcija, piemēram, 1080</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">Sērijas izsekotojs</string>
   <string name="morphe_series_tracker_screen_summary">Seko atskaņošanas sarakstiem kā sērijām un atceries savu vietu</string>
@@ -2798,11 +2822,11 @@ Automātiskā ierakstīšana ir neobligāta. Tā tiek apturēta inkognito režī
   <string name="morphe_series_tracker_playback_changed">Šis atskaņošanas saraksts ir mainījies. Atvēriet seriālu, lai izvēlētos, kur turpināt</string>
   <string name="morphe_series_tracker_playlist_failed">YouTube nevarēja atvērt šo atskaņošanas sarakstu</string>
   <string name="morphe_series_tracker_playlist_order">Atskaņošanas saraksta secība</string>
-  <string name="morphe_series_tracker_record_consent">"Reģistrēt progresu tikai jūsu saglabātajiem seriāliem un grāmatzīmēs pievienotajiem video.
+  <string name="morphe_series_tracker_record_consent">"Reģistrēt progresu tikai jūsu saglabātajiem seriāliem un grāmatzīmēm pievienotajām video
 
-Šī bibliotēka tiek glabāta šajā ierīcē un kopīgotā starp YouTube kontiem. YouTube pauzes un vēstures dzēšanas vadības elementi to nemaina. Lai to dzēsitu, izmantojiet Seriāli → Vairāk → Dzēst vietējo progresu.
+Šī bibliotēka tiek glabāta šajā ierīcē un kopīgota starp YouTube kontiem. YouTube pauzes un vēstures dzēšanas kontroles to nemaina. Lai to dzēsītu, izmantojiet Seriāli → Vairāk → Dzēst vietējo progresu
 
-Automātiskā reģistrācija pārtraucas incognito režīmā, ja konta identitāte nav pieejama vai, ja pārslēdzaties uz citu kontu. Lai izmantotu to ar šo kontu, iespējojiet izsekošanu no jauna"</string>
+Automātiskā reģistrācija beidzas incognito režīmā, ja konta identitāte nav pieejama vai, ja pārslēdzieties uz citu kontu. Lai to izmantotu ar šo kontu, iespējojiet izsekošanu vēlreiz"</string>
   <string name="morphe_series_tracker_record_followed_progress_title">Ierakstīt sekoto sērijas progresu</string>
   <string name="morphe_series_tracker_record_followed_progress_summary">Ierakstīt atskaņošanu šajā tālrunī saglabātajām sērijām un grāmatzīmēm</string>
   <string name="morphe_series_tracker_record_short">Reģistrēt progresu šajā ierīcē</string>
@@ -2873,8 +2897,6 @@ Automātiskā reģistrācija pārtraucas incognito režīmā, ja konta identitā
   <string name="morphe_series_tracker_youtube_progress_title">Izmantot YouTube progresu</string>
   <string name="morphe_series_tracker_youtube_progress_summary">Turpināt sekotos seriālus pēc skatīšanas citā ierīcē</string>
   <!-- video.speed.button.playbackSpeedButtonPatch -->
-  <string name="morphe_playback_speed_button_cycle_title">Pieskarieties Atskaņošanas ātruma pogai, lai pārslēgtu ātrumus</string>
-  <string name="morphe_playback_speed_button_cycle_summary">Pieskaršanās pārved uz nākamo ātrumu sarakstā. Nospiežot un aisturot, atveras ātruma izvēlne</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Atskaņošanas ātruma pogas ātrumi</string>
   <string name="morphe_playback_speed_button_cycle_speeds_summary">Ātrumi, starp kuriem mainās ar pieskārumu. Pēc pēdējā ātruma pieskarums atgriežas pie pirmā</string>
   <string name="morphe_playback_speed_button_cycle_speeds_picked">Pogas ātrumi</string>
@@ -2882,7 +2904,8 @@ Automātiskā reģistrācija pārtraucas incognito režīmā, ja konta identitā
   <string name="morphe_playback_speed_button_cycle_speeds_empty">Izvēlieties ātrumus, starp kuriem pārslēgšanās ar pieskarumu</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Nepareizs ātrumu cikla saraksts, atstāts nokirsnējais</string>
   <string name="morphe_playback_speed_dialog_button_title">Rādīt atskaidzes ātruma pogu</string>
-  <string name="morphe_playback_speed_dialog_button_summary">Pieskarieties un turiet, lai atiestatītu ātrumu uz noklusējumu</string>
+  <string name="morphe_playback_speed_button_entry_menu">Pieskaršanās atver ātruma izvēlni, pieskaršanās un turošana atsetē ātrumu</string>
+  <string name="morphe_playback_speed_button_entry_cycle">Pieskaršanās pārvietojas uz nākamo ātrumu sarakstā, pieskaršanās un turošana atver ātruma izvēlni</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">Pielāgoti atskaņošanas ātrumi</string>
   <string name="morphe_custom_playback_speeds_summary">Ievadiet vēlamo atskaņošanas ātruma opciju</string>
@@ -2980,6 +3003,8 @@ Pieskarieties šeit, lai atvērtu OpenRouter.ai"</string>
   <string name="morphe_vot_openrouter_not_configured_message">Ievadiet savu OpenRouter API atslēgu iestatījumos, pirms izvēlaties šo pakalpojumu sniedzēju</string>
   <string name="morphe_vot_openrouter_open_website">Atvērt OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">Oriģinālā skaņa</string>
+  <!-- Language that is spoken in the video. -->
+  <string name="morphe_vot_source_language">Avotvaloda</string>
   <string name="morphe_vot_translation_service_title">Tulkošanas pakalpojumu sniedzējs</string>
   <string name="morphe_vot_translation_volume_title">Tulkojuma skaļums</string>
   <string name="morphe_vot_tts_sample">Ir morfinga laiks!</string>
@@ -3032,6 +3057,10 @@ Tiešraides balss darbojas tikai tieši vai ar pielāgotu serveri, kas saņem ar
   <string name="morphe_vot_yandex_sign_in">Pierakstīties</string>
   <string name="morphe_vot_yandex_sign_in_again">Lai izmantotu tiešraides balsi, vēlreiz pierakstieties Yandex</string>
   <string name="morphe_vot_yandex_sign_in_failed">Nevarēja pierakstīties Yandex</string>
+  <string name="morphe_vot_yandex_source_language_title">Yandex avotvaloda</string>
+  <string name="morphe_vot_yandex_source_language_summary">Valoda, no kuras tulkot, ja video ir vairākas valodas. Automātisks režīms tiek izmantots video, kuriem šajā valodā nav titru</string>
+  <!-- The placeholder is the name of a language, such as English. -->
+  <string name="morphe_vot_yandex_source_language_missing">Šim video nav titru avotvalodā (%s), tiek izmantots automātiskais režīms</string>
   <string name="morphe_vot_yandex_token_title">Ievadiet marķieri</string>
   <string name="morphe_vot_yandex_token_message">"Izmantojiet to, ja pierakstīšanās lapa nedarbojas. Ievietojiet Yandex marķieri no Voice Over Translation, piemēram, no tā pārlūkprogrammas paplašinājuma, vai lapas adresi, kurā ir marķieris
 

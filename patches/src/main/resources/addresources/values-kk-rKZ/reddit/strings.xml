@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Сақтау</string>
   <string name="morphe_quick_button_entry_follow">Жазбаны бақылау</string>
   <string name="morphe_quick_button_entry_hide">Жасыру</string>
-  <string name="morphe_quick_buttons_action_failed">Бұл әрекетті орындау мүмкін болмады. «Бөлісу» батырмасын қолданып көріңіз.</string>
+  <string name="morphe_quick_buttons_action_failed">Бұл әрекетті орындау мүмкін болмады. «Бөлісу» батырмасын пайдаланып көріңіз</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Скриншот терезесін өшіру</string>
   <string name="morphe_disable_screenshot_popup_summary">Скриншот жасағанда пайда болатын терезені өшіреді</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"Қауымдастық құру\" сөресін жасыру</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Соңғы келу қашықтығындағы қауымдастықтар шектеуі</string>
-  <string name="morphe_recently_visited_limit_summary">Қанша қауымдастықты сақтауды таңдаңыз (%1$s–%2$s). Егер шектеуді төмендетсеңіз, келесі жолы қауымдастыққа кіргенде Reddit ескі жазбаларды жояды</string>
+  <string name="morphe_recently_visited_limit_summary">Қанша қауымдастықты сақтауды таңдаңыз (%1$s-%2$s). Егер шекті мәнді төмендетсеңіз, келесі жолы қауымдастыққа кіргенде Reddit ескі жазбаларды жояды</string>
   <string name="morphe_recently_visited_limit_invalid">%1$s пен %2$s аралығындағы бүтін санды енгізіңіз</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe баптауларын көрсету</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Subreddit-ке кірген кезде хабарлама ұсынысы диалогын автоматты түрде жабады</string>
   <string name="morphe_permanently_disable_nsfw_title">NSFW мазмұнын біржола өшіру</string>
   <string name="morphe_permanently_disable_nsfw_summary">Барлық аккаунттар мен анонимді браузинг үшін NSFW мазмұнын және NSFW іздеу нәтижелерін өшіреді. Бұл әрекетті қайтару мүмкін емес</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Барлық аккаунттар мен анонимді браузинг үшін NSFW мазмұны және NSFW іздеу нәтижелері өшіріледі.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Барлық аккаунттар және анонимді қарау үшін NSFW контенті мен NSFW іздеу нәтижелері өшіріледі.
 
-Бұны қолданбада өшіру мүмкін емес. Тек қолданба деректерін тазалау арқылы қайтаруға болады."</string>
+Бұны қолданбада өшіру мүмкін емес. Тек қолданба деректерін тазалау арқылы бұрынғы күйіне келтіруге болады"</string>
   <string name="morphe_nsfw_blocked_title">NSFW мазмұны біржола өшірілді</string>
   <string name="morphe_nsfw_blocked_message">NSFW мазмұны біржола өшірілгендіктен, бұл мазмұн қолжетімсіз</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW ескерту диалогын жою</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! Мәтінді оқу қиын болуы мүмкін (%s:1). Қолданба сол жерде Reddit түсін сақтайды</string>
   <string name="morphe_theme_reset_all">Барлық түстерді қалпына келтіру</string>
   <string name="morphe_theme_reset_all_title">Барлық түстерді қалпына келтіру керек пе?</string>
-  <string name="morphe_theme_reset_all_message">Тақырыптың әрбір түсі Reddit-тің өз түстеріне қайтады. Логотип пен қаріп баптаулары сақталады.</string>
+  <string name="morphe_theme_reset_all_message">Әрбір тақырып түсі Reddit-тің өз түсіне қайтады. Логотип пен қаріп параметрлері сақталады</string>
   <string name="morphe_theme_apply">Қолдану</string>
   <string name="morphe_theme_apply_hint">Жаңа түстерді пайдалану үшін Reddit-ті қайта қосыңыз</string>
   <string name="morphe_theme_advanced_colors_title">Кеңейтілген түстер</string>
-  <string name="morphe_theme_advanced_colors_summary">Әрбір түс жеке, Material You күші және тұсқағаз түймесі.</string>
+  <string name="morphe_theme_advanced_colors_summary">Әрбір түс жеке, Material You күші және тұсқағаз батырмасы</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Трендтегі сөрелерді жасыру</string>
   <string name="morphe_hide_trending_shelves_summary">Лента және іздеу ұсыныстарынан Трендтегі сөрелерді жасырады</string>
@@ -854,11 +854,11 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_post_cards_screen_summary">Карточка стилі, дөңгелектенген карточкалар, медиа өлшемі және планшет торы</string>
   <string name="morphe_appearance_section_theme_title">Тақырып</string>
   <string name="morphe_appearance_theme_screen_summary">Тақырыптар, алдын ала қарау және түстер</string>
-  <string name="morphe_app_downgrade_dialog_message">"Бұл Reddit орнатылымы &lt;b&gt;%1$s&lt;/b&gt; нұсқасынан &lt;b&gt;%2$s&lt;/b&gt; нұсқасына дейін төмендетілді
+  <string name="morphe_app_downgrade_dialog_message">"Reddit-тің бұл нұсқасы &lt;b&gt;%1$s&lt;/b&gt; нұсқасынан &lt;b&gt;%2$s&lt;/b&gt; нұсқасына дейін төмендетілді
 &lt;br/&gt;&lt;br/&gt;
-Жаңа нұсқаның қолданба деректері ескі нұсқалармен жұмыс істемейді және қолданба дұрыс жұмыс істемеуі мүмкін.
+Жаңа нұсқадағы қолданба деректері ескі нұсқалармен жұмыс істемейді және қолданба дұрыс жұмыс істемеуі мүмкін.
 &lt;br/&gt;&lt;br/&gt;
-Ескі нұсқаны пайдалану үшін Reddit қолданбасын &lt;b&gt;жою&lt;/b&gt; керек, содан кейін ескі нұсқасын орнатыңыз."</string>
+Ескі нұсқаны пайдалану үшін Reddit-ті &lt;b&gt;жою&lt;/b&gt; керек, содан кейін ескі нұсқаны орнатыңыз"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Қолданба ақпаратын ашу</string>
   <string name="morphe_app_downgrade_dialog_title">Нұсқаны төмендетуге қолдау көрсетілмейді</string>
   <string name="morphe_comments_screen_title">Пікірлер</string>

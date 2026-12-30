@@ -553,6 +553,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">グラスミニプレーヤーのアートワークを円形にし、曲の再生中にレコードのように回転させます</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">進行状況バーを非表示</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">グラスミニプレーヤーの下部にあるプログレスバーを非表示にします</string>
+  <string name="morphe_music_liquid_glass_tint_title">ティント</string>
+  <string name="morphe_music_liquid_glass_tint_summary">明るいコンテンツの上でもアイコンやテキストが読みやすくなるよう、ソフトレイヤーを追加します</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">ホーム</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">サンプル</string>
@@ -702,9 +704,9 @@ Discord アカウントでのログインが必要です"</string>
   <string name="morphe_music_soundproof_sheet_live_failed">SoundProofに接続できませんでした。投票数は日次データベースのものであり、投票は利用できません</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProofの投票に失敗しました</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"アーティストデータは、1日に1回ダウンロードされるSoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps)から提供されています。スキップしても、再生内容に関する情報は送信されません。SoundProofシートを開くと、最新の投票結果の表示および投票のために、現在のアーティスト名がSoundProofサーバーに送信されます。サーバーはIPアドレスで投票者を識別するため、別のネットワークでは投票状況が異なる場合があります。
+  <string name="morphe_music_soundproof_about_summary">"アーティストデータは SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) から取得され、1日に1回ダウンロードされます。「スキップ」を選択すると、再生内容に関する情報は何も送信されません。SoundProof シートを開くと、最新の投票状況の表示および投票のために、現在のアーティスト名が SoundProof サーバーに送信されます。サーバーは IP アドレスで投票者を識別するため、別のネットワークでは投票結果が異なる場合があります
 
-データベースはODC Open Database License (ODbL)の下でライセンスされています。xoundbyteによるSoul Over AIからのエントリはCC BY 4.0の下でライセンスされています。SoundProofまたはSoul Over AIとの提携や承認を受けているものではありません。"</string>
+データベースは ODC Open Database License (ODbL) の下でライセンスされています。xoundbyte による Soul Over AI のエントリは CC BY 4.0 の下でライセンスされています。SoundProof または Soul Over AI との提携や承認は受けていません"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">登録したアーティストやチャンネルの新しい動画、アルバム、シングルがここに表示されます</string>
   <string name="morphe_music_subscriptions_loading">残りの登録チャンネルを読み込んでいます</string>
@@ -730,7 +732,6 @@ Discord アカウントでのログインが必要です"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">グラス形式のアクションボタン</string>
   <string name="morphe_music_glass_action_buttons_summary">「いいね」や「共有」などのプレイヤーのアクションボタンをグラススタイルで表示し、アニメーション付きのアートワーク上でも読みやすくします</string>
   <string name="morphe_music_sharp_album_art_corners_title">アルバムアートの角を鋭角にする</string>
   <string name="morphe_music_sharp_album_art_corners_summary">プレーヤーのアルバムアートを、角丸ではなく四角い角で表示します</string>
@@ -760,14 +761,14 @@ Discord アカウントでのログインが必要です"</string>
   <string name="morphe_music_lyrics_source_all_disabled">すべてのプロバイダーが無効 - 内蔵歌詞と埋め込み歌詞</string>
   <string name="morphe_music_lyrics_source_reset_title">プロバイダーの順序をリセットしますか？</string>
   <string name="morphe_music_lyrics_source_reset_message">プロバイダーを既定の優先順位に戻します</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist には UniDict も必要です: オフライン辞書プロバイダで「中国語と広東語の文字 (UniDict)」にチェックを入れ、先にダウンロードを完了させてください。UniDict がないと、文字を読み取るリストで読みが得られません。
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime WordlistにはUniDictも必要です。オフライン辞書プロバイダーで\"中国語および広東語文字 (UniDict)\"にチェックを入れ、ダウンロードが完了するまでお待ちください。これがないと、文字を読み取るリストで読みが取得されません
 
-Rime Wordlist で読み込むリストにチェックを入れ、保存をタップしてダウンロードします。追加したリストは、チェックを外すと削除されます。
+Rime Wordlistが読み込むべきリストにチェックを入れ、[保存]をタップしてダウンロードします。チェックを外すと、追加したリストは削除されます
 
-各リストは独自の単語と読みの対応表で、次のような行を含む .dict.yaml です:
+各リストは独自の単語・読み対応テーブルであり、次のような行を持つ .dict.yaml ファイルです：
 字 ham
 典 din2
-タブで列を区切ります: 単語、その読み、そして必要に応じてその読みの重み。# で始まる行は無視されます。ヘッダーでインポートされるリストもダウンロードされます。"</string>
+列（単語、その読み、およびオプションでその読みの重み）はタブで区切ります。# で始まる行は無視されます。ヘッダーでインポートされているリストも同様にダウンロードされます"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">上記の言語には、チェックが入っている Rime 単語リストがありません。言語名をタップしてリストにチェックを入れるか、チェックを入れたリストを持つ言語を選択してください。</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Rime 単語リストを追加</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">字 ham や 典 din2 のような行を含む .dict.yaml ファイル、またはそれを含む zip ファイル。タブで単語、その読み、必要に応じてその読みの重みを区切ります。ヘッダーでインポートされるリストもダウンロードされます。リストは、チェックを入れて保存をタップした時に取得され、そのライセンスはユーザー自身で確認してください</string>
@@ -854,20 +855,20 @@ Cookie を貼り付ける手順:
 2. DevTools を開く → [Application] → [Cookies] → [open.spotify.com]
 3. \"sp_dc\" の値をコピー"</string>
   <string name="morphe_music_spotify_login_title">Spotify にログイン</string>
-  <string name="morphe_music_spotify_login_confirm">"Spotify のログインページがこのアプリ内で開き、ログインすると sp_dc Cookie が保存されます。
+  <string name="morphe_music_spotify_login_confirm">"Spotifyのログインページがこのアプリ内で開き、ログインすると sp_dc クッキーが保存されます
 
-この方法で Spotify アカウントを使用することは Spotify の利用規約で推奨されておらず、Spotify によってアカウントがブロックまたは無効化される可能性があります。
+このような方法でのSpotifyアカウントの使用は、Spotifyの利用規約で承認されておらず、Spotifyによってアカウントがブロックまたは無効化される可能性があります
 
-メールアドレスとパスワード、またはログインコードでログインしてください。Google、Facebook、Apple でのログインはここでは機能しない場合があります。"</string>
+メールアドレスとパスワード、またはログインコードでログインしてください。Google、Facebook、Appleでのログインはここでは動作しない場合があります"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc を保存しました</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc 削除済み</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dcが機能しなくなりました。設定で新しいものを貼り付けてください</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: 無効なsp_dcです - 確認してもう一度お試しください</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music のトークンは必須ではありません。このトークンがない場合は、代替として Lyrically を使用します</string>
   <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics クライアントキー</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics アプリカタログから Morphe を追加し、受け取ったクライアントキーを貼り付けてください。
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics アプリのカタログから Morphe を追加し、受け取ったクライアントキーを貼り付けてください
 
-公開可能キー (sl_pk_...) を使用してください。シークレットキー (sl_sk_...) は絶対に入力しないでください。シークレットキーはサーバーに保存される必要があります。"</string>
+公開可能キー (sl_pk_...) を使用してください。シークレットキー (sl_sk_...) は絶対に入力しないでください。シークレットキーはサーバー側に保存する必要があります"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: クライアントキーを保存しました</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: クライアントキーを消去しました</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: クライアントキーが無効です。sl_pk_ で始まる公開可能キーを使用してください</string>
@@ -1170,11 +1171,11 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_mini_line_limits_title">行の文字数制限</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">ミニプレーヤーおよび MediaSession の歌詞・アーティスト名の行数制限、および全角文字の重み付け</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"歌詞行の文字数制限
-この値を超える文字数の歌詞をなるべく均等に 2 つに分割します。0 を指定すると分割処理自体が無効になります。"</string>
-  <string name="morphe_music_lyrics_mini_line_limits_artist">"曲 / アーティスト行の文字数制限
-この値を超える文字数の曲情報 (変数に値を代入した曲 / アーティスト行のフォーマット) の行を複数の行に分割して巡回表示のリストに挿入します。0 を指定すると分割処理自体が無効になります。"</string>
+長い歌詞を均等な半分に分割します。0 を指定すると分割が無効になります"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_artist">"アーティスト行の文字数制限
+値を代入したトラックフォーマットを巡回フレームに分割します。0 を指定すると分割が無効になります"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"全角文字の換算比率
-両方の文字数制限の判定に使用します。例えば 1.75 を指定した場合、全角文字 4 文字は 7 文字としてカウントされます。"</string>
+両方の制限に適用されます。1.75の場合、全角文字4文字は7文字としてカウントされます"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">文字数制限には 0 から 10000 の整数を、全角文字の換算比率には 0 より大きい値を入力してください</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">間奏中の歌詞表示</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">ミニプレーヤー / メディア コントロールの歌詞行の間奏中のフォーマット。間奏が流れている間、各行を一行ずつ巡回しながら表示します。{t} は曲名、{a} はアーティスト名、{lrc} は間奏の直前に表示された歌詞を表す変数です</string>
@@ -1269,10 +1270,9 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_transcribe_no_text">アラインする歌詞がありません - 代わりに文字起こししています</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRCはこのトラックを処理できませんでした</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">QuickLRCのクレジットがこのトラックに対して使い切られました</string>
-  <string name="morphe_music_lyrics_about_summary">"歌詞は、曲名とアーティスト名に基づいて照合されます。そのため、楽曲が通常とは異なるメタデータを持つ場合、歌詞が見つからなかったり、別のバージョンの歌詞が検出されたりすることがあります。歌詞のバージョンを切り替えるには、更新機能 (更新ボタン) をご利用ください。* 印の付いた歌詞配信サービスまたは翻訳サービスを利用するにはトークンが必要です。有効になっている歌詞配信サービスへのリクエストは、必ずしも指定した順序どおりには行われず、それぞれの応答速度に依存します。
+  <string name="morphe_music_lyrics_about_summary">"歌詞は曲名とアーティスト名で照合されます。メタデータが特殊な場合は、何も見つからないか、誤ったバージョンが表示されることがあります。「更新」を使用してバージョンを切り替えてください。*印の付いたプロバイダーにはトークンが必要です。有効なすべてのプロバイダーが常に指定した順序で要求されるわけではなく、応答速度に基づいて応答します
 
-歌詞の提供元となる外部サービスは、Morphe と提携、スポンサー関係にはなく、Morphe が公式に推奨、承認しているというわけでもありません。各サービスはそれぞれが独立したサービスであり、歌詞の内容や提供状況は各サービスに依存し、利用許諾に関する権利は各サービスおよびそのライセンスの許諾元に帰属します。そのため、サービスの利用が各サービスの利用規約によって制限される場合があります。
-サービスに送信されるのは、曲を検索するための情報、すなわち、曲名、アーティスト名、動画 ID (そのサービスが必要とする場合) のみです。設定した場合にのみ実行される AI エンドポイントと QuickLRC (文字起こし) では、歌詞のテキストや楽曲の動画 URL が送信されます。"</string>
+歌詞は、Morpheと提携、後援、または承認されていないサードパーティサービスから提供されます。各サービスはそのままの状態で使用されます。歌詞、その可用性、およびライセンスは、それらのサービスおよびライセンサーに帰属し、使用にあたっては各サービスの利用規約が適用される場合があります。有効なサービスに送信されるのは、要求した照会内容（曲名、アーティスト名、およびサービスが必要とする場合はビデオID）のみです。オプションのAIエンドポイントとQuickLRC文字起こしは、設定後にのみ実行され、歌詞テキストまたはトラックのビデオURLを受信します"</string>
   <string name="morphe_music_lyrics_source_advice_summary">使用中のプロバイダーのみ有効にするか、デフォルトのままにしてください。定期的なリクエストにより小規模なコミュニティの歌詞サイトが過負荷になる可能性があります</string>
   <string name="morphe_music_lyrics_hide_info_title">クレジット行を非表示</string>
   <string name="morphe_music_lyrics_hide_info_summary">歌詞欄最下部の、作詞作曲などのクレジット情報を表示する行を非表示にします</string>
@@ -1387,9 +1387,9 @@ Cookie を貼り付ける手順:
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">この曲の %s リンクは見つかりませんでした</string>
   <string name="morphe_music_background_audio_video_search_title">バックグラウンドで検索</string>
-  <string name="morphe_music_background_audio_video_search_summary">再生中に各トラックの別バージョンを検索します。これにより切り替えが高速になり、切り替えスイッチ上のドットでミュージックビデオが見つかったことがわかります。データ通信量とバッテリー消費量が増加します</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Wi-Fi接続時のみ検索</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">モバイルデータ通信中はバックグラウンド検索が一時停止されます。スイッチをタップすると引き続き検索されます</string>
+  <string name="morphe_music_audio_video_search_summary">再生中に各トラックの別のバージョンを検索するため、切り替えが高速になり、切り替えボタン上のドットでミュージックビデオが見つかったことが示されます。データ通信量とバッテリー消費量が増加します</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Wi-Fi のみ</string>
+  <string name="morphe_music_audio_video_search_entry_always">常に適用</string>
   <string name="morphe_music_audio_video_switch_versions">バージョンを選択</string>
   <string name="morphe_music_audio_video_switch_search_again">再検索</string>
   <string name="morphe_music_audio_video_switch_current_picture">現在の動画を表示</string>
@@ -1674,9 +1674,19 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_smart_downloads_sync_other_account_message">"このデバイスのバックアップ用プレイリストは、このアカウントで見つかりませんでした。変更または削除されたか、別のアカウントでサインインしています。
 
 今後、このアカウントをバックアップに使用しますか？"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">お気に入りが戻ってきました！%1$s曲を復元しました（%2$s曲がダウンロード待ちです）。</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">お気に入りの曲を持って戻ってきました！ %1$s 曲を復元しました（%2$s 曲をダウンロード待ちに登録）</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">お気に入りが戻ってきました！</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">私も会えて嬉しいです！お気に入りのスマートダウンロードがすぐここに戻ってきました。</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">私も寂しかったです！ お気に入りのスマートダウンロードがここに戻ってきました</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">コメントの翻訳に使用される言語とサービス</string>
+  <string name="morphe_live_chat_translate_exclude_title">除外される言語</string>
+  <string name="morphe_live_chat_translate_exclude_summary">これらの言語のコメントは翻訳されません</string>
+  <string name="morphe_caption_language_search">言語を検索</string>
+  <string name="morphe_caption_language_no_matches">一致する言語はありません</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">翻訳サービス</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API キー</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">DeepL API キーを入力してください。キーの月間利用制限に達した場合など、DeepL 翻訳が利用できないときは Google 翻訳が使用されます</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">例：アップグレードボタンを非表示にする、歌詞を表示する、スポンサーセグメントをスキップする</string>
   <string name="morphe_settings_assistant_offtopic_note">YouTube Musicアプリをカスタマイズおよびモッドするための設定のみを見つけることができます。「アップグレードボタンを非表示にする」や「歌詞を表示する」などを試してください</string>
@@ -1845,9 +1855,9 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_ask_music_replace_message">%sを別の曲で置き換えます</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">スペクトログラム</string>
-  <string name="morphe_music_spectrogram_summary">プレーヤーメニューにスペクトログラムを追加します。曲のライブスペクトログラムを表示します</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">上部バーのスペクトログラムボタン</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">スペクトログラムをプレーヤーメニューからプレーヤーの上部バーに移動します</string>
+  <string name="morphe_music_spectrogram_button_summary">曲のライブスペクトログラムを表示します</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">プレーヤーメニュー内</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">プレイヤーの上部バーに</string>
   <string name="morphe_music_spectrogram_settings">設定</string>
   <string name="morphe_music_spectrogram_now">現在の再生位置</string>
   <string name="morphe_music_spectrogram_waiting">曲を再生するとここに表示されます</string>

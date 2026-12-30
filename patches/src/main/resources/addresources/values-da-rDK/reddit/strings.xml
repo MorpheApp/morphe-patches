@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Gem</string>
   <string name="morphe_quick_button_entry_follow">Følg opslag</string>
   <string name="morphe_quick_button_entry_hide">Skjul</string>
-  <string name="morphe_quick_buttons_action_failed">Kunne ikke udføre denne handling. Prøv Del-knappen.</string>
+  <string name="morphe_quick_buttons_action_failed">Kunne ikke udføre denne handling. Prøv Del-knappen</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Deaktiver skærmbilledpop-up</string>
   <string name="morphe_disable_screenshot_popup_summary">Deaktiverer pop-up\'en, der vises, når der tages et skærmbillede</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Skjul hylden \"Start et fællesskab\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Grænse for for nylig besøgte fællesskaber</string>
-  <string name="morphe_recently_visited_limit_summary">Vælg, hvor mange fællesskaber der skal gemmes (%1$s–%2$s). Hvis du sænker grænsen, fjerner Reddit ældre indgange næste gang, du besøger et fællesskab</string>
+  <string name="morphe_recently_visited_limit_summary">Vælg hvor mange communities der skal gemmes (%1$s-%2$s). Hvis du sænker grænsen, fjerner Reddit ældre poster næste gang du besøger et community</string>
   <string name="morphe_recently_visited_limit_invalid">Indtast et helt tal fra %1$s til %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Vis Morphe-indstillinger</string>
@@ -555,7 +555,9 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">Deaktiverer NSFW-indhold og NSFW-søgeresultater for alle konti og anonym browsing. Dette kan ikke fortrydes</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW-indhold og NSFW-søgeresultater vil blive deaktiveret for alle konti og anonym browsing.
 
-Dette kan ikke slås fra i appen. Kun sletning af app-data fortryder det."</string>
+
+
+Dette kan ikke slås fra i appen. Kun sletning af app-data fortryder dette"</string>
   <string name="morphe_nsfw_blocked_title">NSFW-indhold er permanent deaktiveret</string>
   <string name="morphe_nsfw_blocked_message">Dette indhold er utilgængeligt, fordi NSFW-indhold er permanent deaktiveret</string>
   <string name="morphe_remove_nsfw_dialog_title">Fjern NSFW-advarselsdialog</string>
@@ -672,11 +674,11 @@ Dette kan ikke slås fra i appen. Kun sletning af app-data fortryder det."</stri
   <string name="morphe_theme_contrast_bad_boxes">! Tekst kan være svær at læse (%s:1). Appen beholder Reddits farve her</string>
   <string name="morphe_theme_reset_all">Nulstil alle farver</string>
   <string name="morphe_theme_reset_all_title">Nulstil alle farver?</string>
-  <string name="morphe_theme_reset_all_message">Hver temafarve går tilbage til Reddits egen. Logo- og skrifttypeindstillingerne bevares.</string>
+  <string name="morphe_theme_reset_all_message">Hver temafarve går tilbage til Reddits egen. Logo- og skrifttypeindstillinger bevares</string>
   <string name="morphe_theme_apply">Anvend</string>
   <string name="morphe_theme_apply_hint">Genstart Reddit for at bruge de nye farver</string>
   <string name="morphe_theme_advanced_colors_title">Avancerede farver</string>
-  <string name="morphe_theme_advanced_colors_summary">Hver farve for sig, Material You-styrke og knappen til tapet.</string>
+  <string name="morphe_theme_advanced_colors_summary">Hver farve for sig, Material You-styrke og knappen til tapet</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Skjul Trending hylder</string>
   <string name="morphe_hide_trending_shelves_summary">Skjuler de Trending hylder fra feed og søgeforslag</string>
@@ -856,9 +858,9 @@ Dette kan ikke slås fra i appen. Kun sletning af app-data fortryder det."</stri
   <string name="morphe_appearance_theme_screen_summary">Temaer, forhåndsvisning og farver</string>
   <string name="morphe_app_downgrade_dialog_message">"Denne Reddit-installation blev nedgraderet fra &lt;b&gt;%1$s&lt;/b&gt; til &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-Appdata fra en nyere version fungerer ikke med ældre versioner, og appen fungerer muligvis ikke korrekt.
+App-data fra en nyere version fungerer ikke med ældre versioner, og appen fungerer muligvis ikke korrekt.
 &lt;br/&gt;&lt;br/&gt;
-For at bruge en ældre version skal du &lt;b&gt;afinstallere&lt;/b&gt; Reddit og derefter installere den ældre version."</string>
+For at bruge en ældre version skal du &lt;b&gt;afinstallere&lt;/b&gt; Reddit og derefter installere den ældre version"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Åbn app-info</string>
   <string name="morphe_app_downgrade_dialog_title">Nedgradering understøttes ikke</string>
   <string name="morphe_comments_screen_title">Kommentarer</string>

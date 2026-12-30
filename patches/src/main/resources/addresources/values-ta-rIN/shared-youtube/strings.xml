@@ -67,16 +67,16 @@ Second \"item\" text"</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView முடக்கப்பட்டுள்ளது அல்லது நிறுவப்படவில்லை.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView அணைக்கப்பட்டுள்ளது அல்லது நிறுவப்படவில்லை.
 
-வீடியோ பிளேபேக்கிற்கு Android System WebView தேவை. அதை இயக்கி சமீபத்திய பதிப்பிற்குப் புதுப்பிக்கவும்.
+வீடியோ பதிப்புரப்பிற்கு Android System WebView தேவை. அதை ஆன் செய்து சமீபத்திய பதிப்பிற்கு மேம்படுத்தவும்.
 
-Android System WebView-ஐத் திறக்க OK-வைத் தட்டவும்."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView காலாவதியானது (பதிப்பு %s).
+Android System WebView-ஐத் திறக்க சரி என்பதைக் கிளிக் செய்யவும்"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView காலாவதியாகியுள்ளது (பதிப்பு %s).
 
-Android System WebView சமீபத்திய பதிப்பிற்குப் புதுப்பிக்கப்படும் வரை வீடியோ பிளேபேக் தோல்வியடையக்கூடும்.
+Android System WebView சமீபத்திய பதிப்பிற்கு மேம்படுத்தப்படும் வரை வீடியோ பதிப்புரப்பு தோல்வியடையக்கூடும்.
 
-Android System WebView-ஐத் திறக்க OK-வைத் தட்டவும்."</string>
+Android System WebView-ஐத் திறக்க சரி என்பதைக் கிளிக் செய்யவும்"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView நிறுவப்படவில்லை. வீடியோ பிளேபேக்கைச் சரிசெய்ய அதை நிறுவவும்</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -168,6 +168,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">சுருக்கப்பட்ட டைனமிக் ரேஞ்ச் பதிப்பிற்குப் பதிலாக அசல் ஆடியோவை இயக்குகிறது</string>
   <string name="morphe_disable_loudness_normalization_title">சத்தத்தின் இயல்பான நிலையை முடக்கவும்</string>
   <string name="morphe_disable_loudness_normalization_summary">சத்தமான ஆடியோவை ஒரு தரநிலைக்குக் குறைப்பதற்குப் பதிலாக, அதன் அசல் அளவிலேயே இயக்குகிறது</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">ஆடியோ ஃபோகஸை புறக்கணிக்கவும்</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">இசை, விளையாட்டுகள், பாட்காஸ்ட்கள் அல்லது மற்றொரு ஆப்பிலிருந்து வரும் ஸ்ட்ரீம் ஆகியவற்றின் ஒலியுடன், ஒன்று மற்றொன்றை நிறுத்தாமல் ஒலியை மிக்ஸ் செய்யவும்</string>
+  <string name="morphe_ignore_audio_focus_summary">ஒலியை இயக்கும் அல்லது பதிவு செய்யும் பிற ஆப்புகளுடன் ஒரே நேரத்தில் இயங்கும். போன் கால்கள் அல்லது அலாரங்களுக்காகவும் பிளேபேக் நிறுத்தப்படாது</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_ai_hint">ஒலி இல்லாத அமைதியான பகுதிகளைத் தவிர்க்கவும்</string>
@@ -187,9 +191,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"குறியீடு சரிசெய்யப்படும் வரை வீடியோக்கள் விளைவு இல்லாமல் காட்டப்படும். குறியீட்டை எழுதிய AI-க்கு இந்தப் பிழையை வழங்கவும்:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"குறியீடு ஒரு செயல்பாட்டிற்குள்ளோ அல்லது கருத்துக்குள்ளோ முடிகிறது, எனவே அது நகலெடுக்கப்பட்ட போதோ அல்லது ஒட்டப்பட்ட போதோ துண்டிக்கப்பட்டிருக்கலாம். ஒட்டப்பட்ட உரை %s எழுத்துக்களில் துண்டிக்கப்படலாம்.
+  <string name="morphe_video_effects_custom_cut_off_message">"குறியீடு ஒரு செயல்பாடு அல்லது கருத்துக்குள் முடிவடைகிறது, எனவே அது நகலெடுக்கப்பட்ட அல்லது ஒட்டப்பட்ட போது துண்டிக்கப்பட்டிருக்கலாம். ஒட்டப்பட்ட உரை %s எழுத்துக்களில் துண்டிக்கப்படலாம்.
 
-AI-யிடம் குறுகிய குறியீட்டைக் கேட்கவும் அல்லது குறியீட்டைப் பகுதிகளாக ஒட்டவும்."</string>
+குறுகிய குறியீட்டிற்கு AI-யிடம் கேட்கவும், அல்லது குறியீட்டைப் பகுதிகளாக ஒட்டவும்"</string>
   <string name="morphe_video_effects_custom_copy_error">நகல் எடுத்ததில் பிழை</string>
   <string name="morphe_video_effects_custom_save_anyway">எப்படியும் சேமி</string>
   <string name="morphe_video_effects_custom_delete_title">விளைவை நீக்கவா?</string>
@@ -238,11 +242,15 @@ AI-யிடம் குறுகிய குறியீட்டைக் �
   <string name="morphe_spoof_app_version_ai_hint">ஆப்பின் பழைய தோற்றம் மற்றும் தளவமைப்பைக் கொண்டு வரவும்</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <!-- layout.font.baseCustomFontPatch -->
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">கண்ணாடி பாணி</string>
+  <string name="morphe_glass_style_summary">Frosted glass அதன் பின்னால் இருப்பதை மங்கலாக்குகிறது, liquid glass அதை வளைக்கிறது. Off என்பது கீழே எதைத் தேர்ந்தெடுத்தாலும் எல்லா இடங்களிலும் கண்ணாடியை அணைக்கும்</string>
+  <string name="morphe_glass_style_entry_frosted">மங்கலானது</string>
+  <string name="morphe_glass_style_entry_liquid">திரவம்</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">கண்ணாடி மெனுக்கள்</string>
-  <string name="morphe_glass_menus_screen_summary">மங்கலான உள்ளடக்கத்திற்கு மேல் உறைந்த கண்ணாடி போன்ற மெனுக்கள்</string>
+  <string name="morphe_glass_menus_screen_title">மெனுக்கள்</string>
   <string name="morphe_glass_menus_title">கிளாஸ் மெனுக்களை இயக்கவும்</string>
-  <string name="morphe_glass_menus_summary">மெனுக்கள் மற்றும் பாட்டம் ஷீட்களை உறைந்த கண்ணாடி போல் காட்டும், அவற்றிற்குப் பின்னால் உள்ள உள்ளடக்கம் மங்கலாக இருக்கும்</string>
+  <string name="morphe_glass_menus_summary">மெனுக்கள் மற்றும் பாட்டம் ஷீட்களை கண்ணாடி போன்ற தோற்றத்தில் காட்டும், அவற்றிற்குப் பின்னால் உள்ள உள்ளடக்கம் மங்கலாகத் தெரியும்</string>
   <string name="morphe_glass_menus_opacity_summary">மங்கலான உள்ளடக்கத்தை மெனு எவ்வளவு தூரம் மறைக்கிறது (0 என்பது தெளிவானது, 100 என்பது ஒளிபுகாதது)</string>
   <string name="morphe_glass_menus_blur_title">பிளர்</string>
   <string name="morphe_glass_menus_blur_summary">மெனுவிற்குப் பின்னால் உள்ள உள்ளடக்கம் எவ்வளவு தூரம் மங்கலாக உள்ளது</string>
@@ -300,6 +308,8 @@ AI-யிடம் குறுகிய குறியீட்டைக் �
   <string name="morphe_appearance_title">தோற்றம்</string>
   <string name="morphe_buttons_category_title">பொத்தான்கள்</string>
   <string name="morphe_glass_category_title">கண்ணாடி</string>
+  <string name="morphe_glass_places_category_title">இதை எங்கே பயன்படுத்துவது</string>
+  <string name="morphe_glass_screen_summary">நேவிகேஷன் பார், மினிப்ளேயர், மெனுக்கள் மற்றும் ஆப்பின் மற்ற பகுதிகளுக்கான கண்ணாடி விளைவு</string>
   <string name="morphe_cancel">ரத்துசெய்</string>
   <string name="morphe_comments_screen_summary">கருத்துக்கள் பகுதியில் எந்தக் கூறுகள் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
   <string name="morphe_copy_code">குறியீட்டை நகலெடு</string>

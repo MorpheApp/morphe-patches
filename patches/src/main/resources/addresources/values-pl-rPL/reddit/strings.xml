@@ -111,17 +111,17 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_default">Strona główna (domyślna)</string>
   <string name="morphe_change_start_page_custom_feed">Własna strona…</string>
   <!-- layout.blockedcomments.showBlockedCommentsPatch -->
-  <string name="morphe_show_blocked_comments_title">Pokaż komentarze użytkowników, którzy Cię zablokowali</string>
-  <string name="morphe_show_blocked_comments_summary">Komentarze, które wyglądają na usunięte, są wyszukiwane na reddit.com bez Twojego logowania. Nadal nie możesz odpowiadać użytkownikom, którzy Cię zablokowali</string>
-  <string name="morphe_show_blocked_comments_on_tap_title">Ładuj ukryte komentarze tylko po dotknięciu</string>
-  <string name="morphe_show_blocked_comments_on_tap_summary">Posty otwierają się szybciej. W miejscu każdego komentarza, który może być ukryty, wyświetla się przycisk</string>
+  <string name="morphe_show_blocked_comments_title">Pokazuj komentarze użytkowników, którzy Cię zablokowali</string>
+  <string name="morphe_show_blocked_comments_summary">Komentarze wyglądające na usunięte są wyszukiwane na reddit.com bez Twojego logowania. Nadal nie możesz odpowiadać użytkownikom, którzy Cię zablokowali</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Wczytuj ukryte komentarze dopiero po dotknięciu</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Posty otwierają się szybciej. W miejscu każdego komentarza, który może być ukryty, wyświetlany jest przycisk</string>
   <string name="morphe_show_blocked_comments_label">u/%s - Zablokował Cię</string>
   <string name="morphe_show_blocked_comments_button">Pokaż ukryty komentarz</string>
-  <string name="morphe_show_blocked_comments_loading">Ładowanie ukrytego komentarza</string>
+  <string name="morphe_show_blocked_comments_loading">Wczytywanie ukrytego komentarza</string>
   <string name="morphe_show_blocked_comments_dialog_title">Ukryty komentarz</string>
-  <string name="morphe_show_blocked_comments_refresh">Odśwież post, aby zobaczyć go w odpowiednim miejscu</string>
-  <string name="morphe_show_blocked_comments_not_found">Nie znaleziono również bez Twojego logowania. Komentarz został usunięty lub nie udało się go dopasować</string>
-  <string name="morphe_show_blocked_comments_failed">Nie udało się załadować komentarza. Spróbuj ponownie później</string>
+  <string name="morphe_show_blocked_comments_refresh">Odśwież post, aby zobaczyć go na swoim miejscu</string>
+  <string name="morphe_show_blocked_comments_not_found">Nie znaleziono również bez logowania. Komentarz został usunięty lub nie udało się go dopasować</string>
+  <string name="morphe_show_blocked_comments_failed">Nie udało się wczytać komentarza. Spróbuj ponownie później</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Utrzymuj widoczność paska podczas przewijania</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Utrzymuje widoczność dolnego paska nawigacji podczas przewijania</string>
@@ -308,10 +308,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_interactive_posts_title">Ukryj interaktywne posty</string>
   <string name="morphe_hide_interactive_posts_summary">Ukrywa posty z grami i innymi interaktywnymi aplikacjami na stronie głównej oraz na innych polecanych stronach</string>
   <!-- layout.keywordfilter.keywordFiltersPatch -->
-  <string name="morphe_keyword_filters_title">Filtry słów</string>
+  <string name="morphe_keyword_filters_title">Filtry słów kluczowych</string>
   <string name="morphe_keyword_filters_summary">Ukryj posty na stronie, których tytuł lub treść pasuje do wyrażenia regularnego. Dopasowywanie ignoruje wielkość liter</string>
   <string name="morphe_keyword_filters_hint">Wyrażenie regularne</string>
-  <string name="morphe_keyword_filters_empty">Brak filtrów słów</string>
+  <string name="morphe_keyword_filters_empty">Brak filtrów słów kluczowych</string>
   <string name="morphe_keyword_filters_invalid">Nieprawidłowe wyrażenie regularne: %s</string>
   <!-- layout.subredditfilter.subredditFiltersPatch -->
   <string name="morphe_subreddit_filters_title">Filtry subredditów</string>
@@ -464,10 +464,10 @@ Second \"item\" text"</string>
   <string name="morphe_search_hidden_profiles_title">Przeszukuj ukryte profile</string>
   <string name="morphe_search_hidden_profiles_summary">Sprawia, że wyszukiwanie na profilu znajduje posty profili, które ukrywają swoje posty lub komentarze</string>
   <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
-  <string name="morphe_show_hidden_profile_activity_title">Pokaż ukrytą aktywność profilu</string>
-  <string name="morphe_show_hidden_profile_activity_summary">Wyświetla posty i komentarze profili, które je ukrywają, korzystając z wyszukiwarki Reddit. Niektóre z nich mogą być nieobecne</string>
-  <string name="morphe_show_hidden_profile_notice_title">Pokaż powiadomienie o ukrytym profilu</string>
-  <string name="morphe_show_hidden_profile_notice_summary">Zachowuje powiadomienie Reddita nad postami i komentarzami ukrytego profilu</string>
+  <string name="morphe_show_hidden_profile_activity_title">Pokazuj ukrytą aktywność profilu</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Wyświetla posty i komentarze profili, które je ukrywają, korzystając z wyszukiwarki Reddit. Części z nich może brakować</string>
+  <string name="morphe_show_hidden_profile_notice_title">Pokazuj komunikat o ukrytym profilu</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Zachowuje komunikat Reddita nad postami i komentarzami ukrytego profilu</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Ukryj sekcję \"Powiązane posty\"</string>
   <string name="morphe_hide_related_posts_section_summary">Ukrywa sekcję \"Powiązane posty\" pod komentarzami do posta</string>
@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Zapisz</string>
   <string name="morphe_quick_button_entry_follow">Obserwuj post</string>
   <string name="morphe_quick_button_entry_hide">Ukryj</string>
-  <string name="morphe_quick_buttons_action_failed">Nie udało się wykonać tej akcji. Wypróbuj przycisk Udostępnij.</string>
+  <string name="morphe_quick_buttons_action_failed">Nie udało się wykonać tej akcji. Wypróbuj przycisk Udostępnij</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Wyłącz okienko zrzutu ekranu</string>
   <string name="morphe_disable_screenshot_popup_summary">Wyłącza okienko pojawiające się po zrobieniu zrzutu ekranu</string>
@@ -555,7 +555,7 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">Wyłącza treści NSFW oraz wyniki wyszukiwania NSFW dla wszystkich kont i przeglądania anonimowego. Tej operacji nie można cofnąć</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Treści NSFW oraz wyniki wyszukiwania NSFW zostaną wyłączone dla wszystkich kont i przeglądania anonimowego.
 
-​Tej opcji nie można wyłączyć w aplikacji. Cofnie ją jedynie wyczyszczenie danych aplikacji."</string>
+​Tej opcji nie można wyłączyć w aplikacji. Cofnie ją jedynie wyczyszczenie danych aplikacji"</string>
   <string name="morphe_nsfw_blocked_title">Treści NSFW są trwale wyłączone</string>
   <string name="morphe_nsfw_blocked_message">Ta zawartość jest niedostępna, ponieważ treści NSFW są trwale wyłączone</string>
   <string name="morphe_remove_nsfw_dialog_title">Usuń okno z ostrzeżeniem NSFW</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! Tekst może być trudny do odczytania (%s:1). Aplikacja zachowuje tam kolor Reddita</string>
   <string name="morphe_theme_reset_all">Zresetuj wszystkie kolory</string>
   <string name="morphe_theme_reset_all_title">Zresetować wszystkie kolory?</string>
-  <string name="morphe_theme_reset_all_message">Wszystkie kolory motywu wrócą do domyślnych kolorów Reddita. Ustawienia logo i czcionki pozostaną bez zmian.</string>
+  <string name="morphe_theme_reset_all_message">Wszystkie kolory motywu wrócą do domyślnych kolorów Reddita. Ustawienia logo i czcionki pozostaną bez zmian</string>
   <string name="morphe_theme_apply">Zastosuj</string>
   <string name="morphe_theme_apply_hint">Uruchom ponownie Reddit, aby zastosować nowe kolory</string>
   <string name="morphe_theme_advanced_colors_title">Zaawansowane kolory</string>
-  <string name="morphe_theme_advanced_colors_summary">Każdy kolor osobno, intensywność Material You oraz przycisk tapety.</string>
+  <string name="morphe_theme_advanced_colors_summary">Każdy kolor osobno, intensywność Material You oraz przycisk tapety</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Ukryj sekcje \"Zyskujące popularność\"</string>
   <string name="morphe_hide_trending_shelves_summary">Ukrywa sekcje \"Zyskujące popularność\" ze strony i sugestii wyszukiwania</string>
@@ -841,24 +841,24 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">Odtwarza filmy z Redgifs w jakości HD. Filmy w jakości HD zajmują więcej miejsca i mogą zatrzymywać się na czas buforowania</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Pasek boczny</string>
-  <string name="morphe_navigation_sidebar_screen_summary">Ustawienia Morphe, niestandardowe kanały i ukryte sekcje</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Ustawienia Morphe, niestandardowe strony i ukryte sekcje</string>
   <string name="morphe_screen_filters_title">Filtry</string>
   <string name="morphe_about_summary">Wersja modyfikacji i oficjalne linki</string>
   <string name="morphe_ads_and_filters_screen_title">Reklamy i filtry</string>
-  <string name="morphe_ads_screen_summary">Reklamy, filtry treści, wyświetlone posty i treści для dorosłych</string>
+  <string name="morphe_ads_screen_summary">Reklamy, filtry treści, wyświetlone posty i treści dla dorosłych</string>
   <string name="morphe_ads_section_mature_title">Treści dla dorosłych</string>
   <string name="morphe_appearance_screen_title">Wygląd</string>
   <string name="morphe_appearance_section_fonts_title">Czcionki i tekst</string>
   <string name="morphe_appearance_section_icons_title">Ikony i awatary</string>
-  <string name="morphe_appearance_section_post_cards_title">Kanał i karty postów</string>
-  <string name="morphe_appearance_post_cards_screen_summary">Styl kart, zaokrąglone karty, rozmiar multimediów i siatka na tablecie</string>
+  <string name="morphe_appearance_section_post_cards_title">Strona i karty postów</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Styl kart, zaokrąglone karty, rozmiar multimediów i siatka na tabletach</string>
   <string name="morphe_appearance_section_theme_title">Motyw</string>
   <string name="morphe_appearance_theme_screen_summary">Motywy, podgląd i kolory</string>
   <string name="morphe_app_downgrade_dialog_message">"Ta instalacja aplikacji Reddit została cofnięta z wersji &lt;b&gt;%1$s&lt;/b&gt; do &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Dane z nowszej wersji nie są zgodne ze starszymi wersjami, przez co aplikacja może nie działać prawidłowo.
 &lt;br/&gt;&lt;br/&gt;
-Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplikację Reddit, a następnie zainstalować starszą wersję."</string>
+Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplikację Reddit, a następnie zainstalować starszą wersję"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Otwórz informacje o aplikacji</string>
   <string name="morphe_app_downgrade_dialog_title">Instalacja starszej wersji nie jest obsługiwana</string>
   <string name="morphe_comments_screen_title">Komentarze</string>
@@ -867,7 +867,7 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_comments_section_display_title">Wyświetlanie</string>
   <string name="morphe_comments_section_replying_title">Odpowiadanie</string>
   <string name="morphe_feed_screen_title">Strona główna</string>
-  <string name="morphe_feed_screen_summary">Karty główne, odświeżanie, przewijanie, sekcje i wyszukiwanie</string>
+  <string name="morphe_feed_screen_summary">Zakładki strony głównej, odświeżanie, przewijanie, sekcje i wyszukiwanie</string>
   <string name="morphe_feed_section_refresh_title">Odświeżanie i przewijanie</string>
   <string name="morphe_feed_section_search_title">Wyszukiwanie</string>
   <string name="morphe_feed_section_shelves_title">Sekcje i wyróżnienia</string>
@@ -894,11 +894,11 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_navigation_bar_style_screen_title">Styl paska</string>
   <string name="morphe_navigation_section_top_bar_title">Górny pasek</string>
   <string name="morphe_posts_screen_title">Posty</string>
-  <string name="morphe_posts_screen_summary">Przyciski, szczegóły postów, gesty i czytanie</string>
+  <string name="morphe_posts_screen_summary">Przyciski, szczegóły posta, gesty i czytanie</string>
   <string name="morphe_posts_section_buttons_title">Przyciski</string>
-  <string name="morphe_posts_buttons_screen_summary">Ukrywanie, zastępowanie i przenoszenie przycisków postów</string>
-  <string name="morphe_posts_section_details_title">Szczegóły postu</string>
-  <string name="morphe_posts_details_screen_summary">Nazwy użytkowników, awatary, oznaczenia, liczba wyświetleń i treść postów</string>
+  <string name="morphe_posts_buttons_screen_summary">Ukrywaj, zamieniaj i przenoś przyciski postów</string>
+  <string name="morphe_posts_section_details_title">Szczegóły posta</string>
+  <string name="morphe_posts_details_screen_summary">Nazwy użytkowników, awatary, wyróżniki, liczba wyświetleń i treść posta</string>
   <string name="morphe_posts_section_gestures_title">Gesty i sterowanie</string>
   <string name="morphe_posts_section_reading_title">Otwieranie i czytanie</string>
   <string name="reddit_privacy_policy">Polityka prywatności Reddita</string>

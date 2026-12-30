@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Kukwazekile ukuvula iBuza kule vidiyo</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Yengeza into ye-Ask kumenyu ye-flyout</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Yengeza into yokufingqa ividiyo kumenyu ye-flyout ye-feed</string>
-  <string name="morphe_ask_summarize_loading">Kufingqiwe kuvidiyo...</string>
+  <string name="morphe_ask_summarize_loading">Kufingqa ividiyo…</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">IBuza ayitholakali ku-akhawunti yakho noma ezweni lakho lamanje</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
@@ -100,6 +100,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_relevance">Ukufaneleka</string>
   <string name="morphe_channel_search_sort_shortest">Efushane kakhulu</string>
   <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_other">Imiphumela eyengeziwe</string>
   <string name="morphe_search_results_show_more">Khombisa okuningi</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Funa imibhalo</string>
@@ -247,7 +248,6 @@ Ifolda yokuthumela: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Vala ukucindezela ukuze uswebe</string>
   <string name="morphe_hold_gesture_screen_unlock">Thinta ukuze uvule</string>
   <string name="morphe_hold_gesture_slide_to_seek_summary">Ayisebenziswa ngenkathi i-slide to seek isebenza</string>
-  <string name="morphe_hold_gesture_slide_to_seek_toast">I-Hold gesture ayisebenziswa ngenkathi i-slide to seek isebenza</string>
   <string name="morphe_hold_gesture_speed_max_title">Isivinywa esisheshayo</string>
   <string name="morphe_hold_gesture_speed_max_summary">Isivinywa esisheshayo ukuba i-drag ingafinyelela kukho (kuze kube ngu-8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Isivinywa esiphansi kakhulu</string>
@@ -407,6 +407,10 @@ Ifolda yokuthumela: %s"</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Endle</string>
   <string name="morphe_on_the_go_video_mode">Shintshela emodini yevidiyo</string>
+  <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
+  <string name="morphe_feed_menu_open_channel_title">Khombisa Vula isayini ku-menu yevidiyo ye-feed</string>
+  <string name="morphe_feed_menu_open_channel_summary">Yenge ithemba elithi Vula isayini ku-menu yevidiyo eku-feed</string>
+  <string name="morphe_feed_menu_open_channel_item">Vula isayini</string>
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <string name="morphe_pip_actions_screen_title">Izenzo ze-picture-in-picture</string>
   <string name="morphe_pip_actions_screen_summary">Shintsha amabhathoni abonakala ku-picture-in-picture</string>
@@ -505,10 +509,10 @@ Ulwazi: Kungase kungasebenzi kuma-live streams"</string>
   <string name="morphe_open_post_images_fullscreen_title">Vula izithombe ze-post ngesikrinimbono esiphelele</string>
   <string name="morphe_open_post_images_fullscreen_summary">Ukuthepha isithombe sokuthunyelwe kuvula sigcwele isikrini, esikhundleni sokuvula ifidi yokuthunyelwe noma umphakathi</string>
   <string name="morphe_open_post_images_fullscreen_failed">Ayikwazanga ukulayisha isithombe</string>
-  <string name="morphe_show_full_feed_post_text_title">Bonisa umbhalo wonke wokuthunyelwe kweshefu yomphakathi</string>
-  <string name="morphe_show_full_feed_post_text_summary">Umbhalo wokuthunyelwe kumashefu omphakathi kwifidi awusikwa</string>
-  <string name="morphe_expand_feed_post_text_title">Nweba umbhalo wokuthunyelwe kweshefu yomphakathi</string>
-  <string name="morphe_expand_feed_post_text_summary">Ukuthepha umbhalo osikiwe wokuthunyelwe eshefini yomphakathi kunweba noma kugoqe, esikhundleni sokuvula umphakathi</string>
+  <string name="morphe_feed_post_text_title">Umbhalo wezithamo ze-community shelf</string>
+  <string name="morphe_feed_post_text_entry_default">Okujwayelekile</string>
+  <string name="morphe_feed_post_text_entry_expand">Thinta ukuze uvule noma uvalisise umbhalo, esikhundleni sokuvula i-community</string>
+  <string name="morphe_feed_post_text_entry_full">Khombisa umbhalo ophelele</string>
   <string name="morphe_disable_post_card_community_navigation_title">Vimbela ukuthepha okuthunyelwe kweshefu yomphakathi</string>
   <string name="morphe_disable_post_card_community_navigation_summary">Ukuthepha okuthunyelwe eshefini yomphakathi akuvuli umphakathi. Thepha isihloko seshefu ukuze uyivule</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
@@ -578,9 +582,9 @@ Ulwazi: Kungase kungasebenzi kuma-live streams"</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Khubaza i-precise seeking mode esebenza lapho udonsa i-seekbar phezulu</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Sula imifanekiso encane ukuze ubone isibonelo</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">Hamba kancane ufake isandla kumifanekiso encane yevidiyo ye-feed bese udonsa ngohlangothi ukuze ubone isibonelo sevidiyo futhi uyivule ngesikhathi esikhethiwe. Sula phezulu noma phansi ngaphandle kwemifanekiso encane ukuze ukhansele</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Ukuhlikihla kuvula ividiyo</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Vula ividiyo ngesikhathi esikhethiwe lapho ukhulula ukuhlikihla kwethumbnail. Cima ukuze ubone isiq hereby kuphela</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">Bamba kancane isithombe se-thumbnail sevidiyo ye-feed bese udonsa eceleni ukuze ubuke isibonelo sevidiyo. Uma ukuyiyeka kuvula ividiyo, slide phezulu noma phansi ngaphandle kwe-thumbnail ukuze ukhansele</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">Isibonelo kuphela</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_open">Isibonelo, futhi uvule ividiyo ngesikhathi esikhethiwe</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Yiyise ukuze ukhansele</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Vumela ukuslayida ukuze ufune</string>
@@ -700,8 +704,39 @@ Ukuze ukulungise lokhu, vula 'Spoof video streams' bese ushintsha 'Default clien
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">Okukhethiwe</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">Khetha ukuthi yiziphi izinkinobho zezenzo ezivela emodini emile nasemodini yesikrini sawonke</string>
+  <string name="morphe_action_buttons_screen_summary">Lungisa izinkinobho zemodini emile futhi ukhethe ukuthi yiziphi izinkinobho ezivela emodini emile nasemodini yesikrini sawonke</string>
   <string name="morphe_portrait_buttons">Izinkinobho ze-Portrait</string>
+  <string name="morphe_customize_portrait_buttons_title">Lungisa izinkinobho zemodini emile</string>
+  <string name="morphe_show_action_bar_subscribers_title">Khombisa isibalo sababhalise</string>
+  <string name="morphe_show_action_bar_subscribers_summary">Khombisa isibalo sababhalise beshanneli, esilayishwa ku-YouTube uma uhlelo lungasinabo. Usebenzisa indlela yokubala yevidiyo ye-Classic Two-Rows, ngaphandle kokuba izinkinobho zigcinwe emugqeni owodwa</string>
+  <!-- The placeholder is a short count, such as 1.25M. -->
+  <string name="morphe_action_button_subscribers">%s abalandeli</string>
+  <string name="morphe_action_button_subscribers_one">%s umlandeli</string>
+  <string name="morphe_portrait_subscribers_suffix_title">Bonisa isijobelelo sabalandeli</string>
+  <string name="morphe_portrait_subscribers_suffix_summary">Yengeza igama elithi \'abalandeli\' ngemva kwenani labalandeli, njengo-1.25M abalandeli</string>
+  <string name="morphe_portrait_single_row_title">Gcina izinkinobho zomfanekiso emugqeni owodwa</string>
+  <string name="morphe_portrait_single_row_summary">Ibonisa i-avatar yesiteshi, inkinobho ethi Subscribe noma i-bell, kanye nezinkinobho zesenzo emugqeni owodwa oskrolayo, kusetshenziswa isakhiwo se-Classic One-Row video action bar. Inani labalandeli libonakala ngaphansi kwenkinobho ethi Subscribe noma i-bell</string>
+  <string name="morphe_compact_portrait_single_row_title">Nciphisa isikhala somugqa owodwa</string>
+  <string name="morphe_compact_portrait_single_row_summary">Isondeza i-avatar yesiteshi, inkinobho ethi Subscribe noma i-bell, kanye nezinkinobho zesenzo eduze komunye nomunye</string>
+  <string name="morphe_portrait_subscriber_count_position_title">Indawo yenani labalandeli (imigqa emibili)</string>
+  <string name="morphe_portrait_subscriber_count_position_name">Ecaleni kwegama lesiteshi</string>
+  <string name="morphe_portrait_subscriber_count_position_side">Ecaleni kwe-Subscribe noma i-bell</string>
+  <string name="morphe_portrait_subscriber_count_position_under">Ngaphansi kwe-Subscribe noma i-bell</string>
+  <string name="morphe_portrait_rating_shape_title">Ukwakheka kwesitsha se-Like ne-Dislike</string>
+  <string name="morphe_portrait_subscribe_shape_title">Ukwakheka kwenkinobho ye-Subscribe kanye ne-bell</string>
+  <string name="morphe_compact_portrait_bell_title">Ibhele yesaziso ecijile</string>
+  <string name="morphe_compact_portrait_bell_summary">Yenza ibhele yesaziso libe mncane, nesithombe sebhele esikhulu phezu kwomcibisholo obanzi</string>
+  <string name="morphe_portrait_control_rounded">Unxande onemiphetho egobile</string>
+  <string name="morphe_portrait_control_rectangle">Unxande</string>
+  <string name="morphe_compact_action_button_spacing_title">Nciphisa isikhala sezinkinobho</string>
+  <string name="morphe_compact_action_button_spacing_summary">Isondeza izinkinobho zesenzo eduze komunye nomunye, kufaka phakathi isikhala ngemva kwe-Like ne-Dislike</string>
+  <string name="morphe_hide_action_button_labels_title">Fihla amalebula ezinkinobho zesenzo</string>
+  <string name="morphe_hide_action_button_labels_summary">Ibonisa izithonjana zezinkinobho ezifana no-Download, Save kanye no-Report kuphela. Inani le-like namalebula emenyuni kuyagcinwa</string>
+  <string name="morphe_portrait_button_shape_title">Ukwakheka kwenkinobho</string>
+  <string name="morphe_portrait_button_shape_entry_1">Okwangempela</string>
+  <string name="morphe_portrait_button_shape_entry_2">Isiyingi</string>
+  <string name="morphe_portrait_button_shape_entry_3">Isikwele esigobile</string>
+  <string name="morphe_portrait_button_shape_entry_4">Isikwele</string>
   <string name="morphe_disable_like_subscribe_glow_title">Khise ukukhanya kwe-Like ne-Subscribe</string>
   <string name="morphe_disable_like_subscribe_glow_summary">Kuvimbela izinkinobho ze-Like ne-Subscribe ukuba zikhanye lapho umdali ekukhuluma ngazo</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
@@ -852,8 +887,9 @@ Ukuze ufinyelele eZilungiselelweni, vula inkinobho yeZilungiselelo nge:
   <string name="morphe_player_top_buttons_background_title">Isizinda sezinkinobho zesezingeni</string>
   <string name="morphe_player_top_buttons_background_summary">Ikhombisa isizinda sezinkinobho zokulawula ngemuva kwezinobho zesezingeni lomdlali nayo, ukuze zihlale zifundeka phezu kwevidiyo ekhanyayo</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_controls_screen_title">Izilawuli zomdlali</string>
   <string name="morphe_glass_player_control_buttons_title">Isizindalo sezilawuli zomdlali we-Glass</string>
-  <string name="morphe_glass_player_control_buttons_summary">Idweba isizinda sezilawuli zomdlali njengeglasi elishiswayo. Khetha ngezansi ukuthi usisebenzise kuphi. Kudinga i-Android 12 noma engaphezulu</string>
+  <string name="morphe_glass_player_control_buttons_summary">Idweba ingemuva yezilawuli zomdlali njengengilazi. Khetha ngezansi ukuthi kusebenziswe kuphi. Kudingeka i-Android 12 noma entsha</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Izinkinobho zomdlali</string>
   <string name="morphe_glass_player_controls_player_buttons_summary">Idweba izinkinobho zomdlali, isikhathi sevidiyo nemibhalo yezithombe ezincane ze-seekbar njengeglasi</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Izinkinobho ze-miniplayer</string>
@@ -891,7 +927,7 @@ Ukuze ufinyelele eZilungiselelweni, vula inkinobho yeZilungiselelo nge:
   <string name="morphe_caption_known_audio_languages_title">Izilimi ezaziwayo</string>
   <string name="morphe_caption_known_audio_languages_summary">Fihla ama-caption azenzayo ezilimini ozizwayo</string>
   <string name="morphe_caption_channel_memory_title">Khumbula imibhalo ngomshini</string>
-  <string name="morphe_caption_channel_memory_summary">Khumbula ukukhetha kwakho kwemibhalo ukuthi ivulwe noma ivalwe kulo mshini ngamunye emavidiyweni ajwayelekile. Imishini engenakukhethwa okugcinwe isebenzisa izilungiselelo zayo ezizenzakalelayo.</string>
+  <string name="morphe_caption_channel_memory_summary">Ikhumbula ukukhetha kwakho kokuvula noma ukuvala ama-captions ezandla kuleyo channel kuما-video ajwayelekile. Ama-channel angenakukhetha okugciniwe asebenzisa izilungiselelo zawo ezizenzakalelayo</string>
   <string name="morphe_caption_channel_memory_reset_title">Sethuza kabusha izinketho zemibhalo yomshini</string>
   <string name="morphe_caption_channel_memory_reset_summary">Khohlwa izinketho zemibhalo ezigcinwe zomshini wamanje noma yazo zonke izinhlobo zemishini</string>
   <string name="morphe_caption_channel_memory_reset_message">Khohlwa inketho yemibhalo egcinwe yomshini wamanje ukuze ilandele futhi izilungiselelo ezizenzakalelayo, noma ukhohlwa izinketho zazo zonke izinhlobo zemishini?</string>
@@ -947,15 +983,15 @@ Kumele kunikezwe ama-'Caption cookies'"</string>
   <string name="morphe_community_captions_error">Akukwazanga ukulodwa kwezincwadi zezincazelo zomphakathi. Izincwadi zezincazelo zamanje zizogcinwa</string>
   <string name="morphe_community_captions_ready">Imibhalo yomphakathi isethulwe kule vidiyo</string>
   <string name="morphe_captions_about_automatic_visibility_title">Ukubonakala okuzenzakalelayo</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"I-default ilandela iYouTube. Ukuze ukhethe imode ehlukile yeShorts, vula Automatic captions bese ucima u\"Use the same setting for Shorts\". Khetha imode kulelo thebhu ngalinye, bese uchofoza uSave.
+  <string name="morphe_captions_about_automatic_visibility_summary">"I-Default ilandela i-YouTube. Ukuze ukhethe imode ehlukile ye-Shorts, vula ama-Automatic captions bese ucisha u-\"Use the same setting for Shorts\". Khetha imode kuleyo tab, bese uchofoza u-Save.
 
-Inkinobho yeCC ishintsha ukubonakala kwevidiyo yamanje. Uma iRemember captions by channel ivuliwe, izikhetho zevidiyo ezijwayelekile zisindiswa kuleyo channel futhi zishintshe isetingi sayo esizenzakalelayo. Ama-channel angenazo izikhetho ezisindisiwe asebenzisa isetingi sawo esizenzakalelayo. Ukushintsha imode yevidiyo ejwayelekile noma ukusebenzisa iReset channel caption choices kusula izikhetho zechannel ezisindisiwe."</string>
+Inkinobho ye-CC ishintsha ukubonakala kwe-video yamanje. Uma i-Remember captions by channel ivuliwe, izikhetho ze-video ejwayelekile zigcinjelwa leyo channel futhi zidlula izilungiselelo zawo ezizenzakalelayo. Ama-channel angenakukhetha okugciniwe asebenzisa izilungiselelo zawo ezizenzakalelayo. Ukushintsha imode ye-video ejwayelekile noma ukusebenzisa u-Reset channel caption choices kusula izikhetho ze-channel ezigciniwe"</string>
   <string name="morphe_captions_about_languages_title">Izinketho zolimi</string>
-  <string name="morphe_captions_about_languages_summary">"Hlela izilimi ezikhethiwe ngokulandelana kokubaluleka. Isikhetho sokuqala esitholakalayo siyisona esisetshenziswayo. Ulimi lwe-app lulandela ulimi lwakho lwe-app lwanamanje; Ulimi lwevidiyo lokuqala lulandela ividiyo kunalokuba lube ulimi olulodwa olugcwele.
+  <string name="morphe_captions_about_languages_summary">"Hlela izilimi okhethile ngokulandelana kokubaluleka. Inketho yokuqala etholakala iyona esetshenziswayo. Ulimi lwe-App lulandela ulimi lwakho lwe-app lwangamanje; ulimi lwevidiyo lwangokuqala lulandela ividiyo kunokuba kube ulimi olulondolwe.
 
-Izilimi ezaziwayo zifihla imibhalo evuliwe ngokuzenzakalelayo lapho ulimi lomsindo lwanamanje luqinisekiswa njengolulimi oluylaqondayo. Lokhu kubandakanya umsindo ohunyushwe osekelwe.
+Izilimi ezaziwayo zifihla izincaphuno ezivuliwe ngokuzenzakalelayo lapho ulimi lwe-audio lwangamanje luqinisekisiwe ukuthi lungolulwazi oluwuqwuphelayo. Lokhu kubandakanya audio ehunyushwe esekelwe.
 
-Sebenzisa imenyu ye-Auto-translate ukuze uhlele izintandane futhi ukhethe ukuthi izilimi zakamuva noma ezengeziwe zivele yini. Gcina ushintsho lwakho lolimi ngaphambi kokuba uhambe."</string>
+Sebenzisa imenyu ye-Auto-translate ukuhlela izintandane nokukhetha ukuthi izilimi zakamuva noma ezengeziwe zivela yini. Londolo izinguquko zakho zolimi ngaphambi kokuba uhambe"</string>
   <string name="morphe_captions_about_bilingual_title">Imibhalo yolimi olubili</string>
   <string name="morphe_captions_about_bilingual_summary">"Khetha ulimi lwesibili. Uma izincazelo ezimbili (Bilingual captions) sezivuliwe kumenyu ye-player, lokhu kungase kuvule ukuhunyushwa emva kokuvuselela.
 
@@ -965,38 +1001,38 @@ Uma iRemember bilingual captions by channel ivuliwe, iswitshi ye-Bilingual capti
 
 Imilayezo yesimo yakwazisa lapho ulimi lwesibili lulungiswa noma lungatholakali"</string>
   <string name="morphe_captions_about_stable_title">Amabhulokhi ezincazelo zezwi azizinzile</string>
-  <string name="morphe_captions_about_stable_summary">"Vula amabhulokhi ezincazelo zezwi azizinzile ukuze ufunde izincazelo zezwi ezizenzakalelayo ezisekelwe ngamabhulokhi aphelele esikhundleni sezicicimbi ezishintsha njalo. Amabhulokhi alandela isikhathi sokuqala sencazelo zezwi, kuhlanganise nangesikhathi sesikhathi sokufuna.
+  <string name="morphe_captions_about_stable_summary">"Vula ama-Stable caption blocks ukuze ufunde izincaphuno ezizenzakalelayo esekelwe ngama-blocks aphelele esikhundleni seziqeshana ezishintsha njalo. Ama-blocks alandela isikhathi sencaphuno yokuqala, kuhlanganise nangesikhathi sokufuna.
 
-Lapho isikhathi sivuma, amabhulokhi alingana emigqeni emibili ngaphandle kokususa umbhalo noma ukunciphisa usayizi wefonti owukhethile. Izincazelo zezwi ezilandisiwe zigcina uhlelo lwazo lwangokuqala."</string>
+Lapho isikhathi sivuma, ama-blocks alingana emigqeni emibili ngaphandle kokukhipha Umbhalo noma ukunciphisa usayizi wofonti owukhethile. Izincaphuno ezilayishwe zigcina ukuhleleka kwazo kokuqala"</string>
   <string name="morphe_captions_about_appearance_title">Ukubukeka nohlelo</string>
-  <string name="morphe_captions_about_appearance_summary">"Vula ukulungisa izincazelo, noma Usayizi nendlela kumenyu yomdlali. Izinguquko zigcinwa ngokuzenzakalela. Amaphrofayili e-Single ne-Bilingual azimele. Ku-Bilingual, sebenzisa indlela eyabelwe kwazo zonke noma lungisa i-Primary ne-Secondary ngokuhlukaniseka; ispace nokuhleleka kokubonakala kusahlala kuyabelwe.
+  <string name="morphe_captions_about_appearance_summary">"Vula ukulungisa izincaphuno, noma Usayizi nesitayela emenywini we-player. Izinguquko zigcinwa ngokuzenzakalelayo. Ama-profiles e-Single ne-Bilingual azimele. Ku-Bilingual, sebenzisa isitayela esihlanganyelwe noma ulungise i-Primary ne-Secondary ngokuhlukile; isikhala nokulandelana kokubonakala kusala kuhlanganyelwe.
 
-Lungisa usayizi, ifonti, imibala, opacity, imiphetho yombhalo nezizindalo. Ubukhopho obuzenzakalelayo ukhetha ubukhopho obufundekayo kuma-Stable blocks asekelwe; ubukhopho obenziwa ngesandla beka isilinganiso esiphezulu. Isikhundla esizenzakalelayo sigcina ukubekwa komdlali. Isikhundla esenziwa ngesandla sishintsha izincazelo ezijwayelekile phakathi endaweni ephephile yomdlali, kuhlanganise namabhala amnyama e-fullscreen. Ukucima isilawuli esizenzakalelayo kubuyisela inani lalo lokugcina elenziwe ngesandla.
+Lungisa usayizi, ifonti, imibala, ukucaca, imigenwe yombhalo nezizinda. Ububanzi bezenzakalelayo bukhetha ububanzi obufundekayo kuma-Stable blocks esekelwe; ububanzi benyala bebeka isilinganiso esiphezulu. Isikhundla sezenzakalelayo sigcina ukubekwa kwe-player. Isikhundla senyala sishintsha izincaphuno ezijwayelekile phakathi kwendawo ephephile ye-player, kuhlanganise ne-black bars ze-fullscreen. Ukucisha ukulawula okuzenzakalelayo kubuyisela inani layo lokugcina lenyala.
 
-Ungasebenzisa indlela yezincazelo ze-Android kuzo zombili izilimi esikhundleni salokho. Amaphrofayili akho eMorphe ahlala egcinwe. Ukubekwa komshicileli kungase kube nokuphatha okuningi. I-Reset ikuvumela ukuba ukhethe inyaka efanele yephrofayili yakho"</string>
+Ungasebenzisa isitayela sencaphuno se-Android kuzo zombili izilimi esikhundleni salokhu. Ama-profiles akho e-Morphe ahlala egcinwe. Ukubekwa komshicileli kungase kube nokubaluleka okuningi. I-Reset ikuvumela ukuba ukhethe ubangela obufanele be-profile yakho"</string>
   <string name="morphe_captions_about_publisher_title">Ukuhlela kombhadliso</string>
-  <string name="morphe_captions_about_publisher_summary">"Imibhalo eyandiswe esekelwayo igcina amafonti ayo, usayizi wombhalo ohambisana nayo, imibala, ukucaca, izizindalo, imiphetho yombhalo nokubekwa, kuhlanganise nezinguquko ngaphakathi ohayeni.
+  <string name="morphe_captions_about_publisher_summary">"Izincazelo ezilandiswe ezisekelwayo zigcina amafonti azo, usayizi wombhalo ohambisanayo, imibala, ukucaca, imizilwane, imikhawulo yombhalo nokubekwa kwawo, kuhlanganise umehluko ngaphakathi komugqa. Izifundo ze-Ruby, umbhalo omelele, izinhlamvu ezijikile nombhalo ohlangene zigcinwa ekuhlanganisweni okusekelwayo.
 
-Izinguquko zeKaraoke nokunyakazisa zilandela isikhathi esihambisana nemibhalo. Izinhlanganisela ezingasekelwa zisebenzisa ukukhombisa kokuqala kodlali noma indlela efundekayo yokugcina."</string>
+Ushintsho lwe-Karaoke nolwenganiméshini kulandela isikhathi esihlinzekwe nezincazelo. Ukuhlanganiswa okungasekelwa kusebenzisa ukukhiqiza kwayo kwesiqondiso noma inketho efundekayo"</string>
   <string name="morphe_captions_about_playback_title">Izindlela zokudlala</string>
   <string name="morphe_captions_about_playback_summary">"Izincazelo zilandela isidlali lapho ufuna noma ushintshe uye kwesikrini esigcwele. Sebenzisa Izincazelo esithombeni-esincaneni kanye neZincazelo ku-miniplayer ukuze izincazelo zihlale zibonakala kumsizi omude ngamunye. Amabhala aqondiswe kancane afihla izincazelo kuze kube yilapho ondisa isidlali.
 
 Isidlali esincane singase sikhombise ulimi lweqala kuphela uma izilimi zombili zingangeni"</string>
   <string name="morphe_captions_about_limitations_title">Imingcele</string>
-  <string name="morphe_captions_about_limitations_summary">"Ukutholakala kwezincazelo nokuhunyushwa kuncike ku-video nasenkonzweni ekhethiwe. Ulimi lwesibili lungathatha isikhathi ukuze luvele noma lungatholakali.
+  <string name="morphe_captions_about_limitations_summary">"Ukutholakala kwezincazelo nohuhushisho kuncike evidiyweni nasenkonzweni ekhethiwe. Ulimi lwesibili lungathatha isikhathi ukuze luvele noma lungatholakali.
 
-Amabhulokhi azinzile angase adlule imigqa emibili noma abuyele ezincazelweni zoqala zesidlali lapho isikhathi, indawo noma amandla ethreki kuvimbela ukuqondiswa okuphephile.
+Amabhulokhi azinzile angadlula imigqa emibili noma abuyele ezincazelweni zokuqala zesiqondiso lapho isikhathi, indawo noma amandla ethreka kuvimbela ukuqondiswa okuphephile.
 
-Ezinye izigaba ezihlanganayo, imiphumela emikhonweni, imingcele yewindi kanye ne-typography ethuthukile sekusekelwa ngokwashalala. Izici ezitholakalayo ziphinde zincike ehlolelweni le-YouTube nendlela yokudlala."</string>
+Ezinye izigaba ezihlanganayo, imiphumela yemikhawulo, imingcele yewindi nokubhala okuthuthukile kusekelwe ngokwashona. Izici ezitholakalayo ziphinde zincike enguqulweni ye-YouTube nendlela yokudlala"</string>
   <string name="morphe_captions_about_community_title">Izincazelo zomphakathi</string>
-  <string name="morphe_captions_about_community_summary">"Vumela izincazelo zomphakathi ukuze uthole imikhondo yomphakathi ku-NekoCap usebenzisa i-video ID yamanje. Uma utholwe imikhondo, u-NekoCap uvela kumenyu yezincazelo (Captions) yevidiyo. Hlola ulimi nomhumushi, bese ukhetha umkhondo ukuze uwudownloade futhi uwudlale.
+  <string name="morphe_captions_about_community_summary">"Vula izincazelo zomphakathi ukuze uthole ama-track omphakathi ku-NekoCap usebenzisa i-ID yevidiyo yamanje. Uma ama-track etholakala, i-NekoCap ivele kumenyu yeZincazelo yevidiyo. Hlola ulimi nomuhumushi, bese ukhetha i-track ukuze uyilandise uyidlale.
 
-Izincazelo zomphakathi zidlalwa ngesikhathi savidiyo ngisho noma i-YouTube CC icishiwe noma kungekho umkhondo wezincazelo we-YouTube otholakalayo. Sebenzisa u-Off noma u-Turn off NekoCap ukuze uzimise.
+Izincazelo zomphakathi zidlalwa ngesikhathi savidiyo ngisho noma i-YouTube CC icishiwe noma kungekho i-track yezincazelo ze-YouTube etholakalayo. Sebenzisa u-Off noma u-Turn off NekoCap ukuze uzimise.
 
-I-Discovery ithumela i-video ID, hhayi ama-cookies e-YouTube noma imininingwane ye-akhawunti. Okuqukethwe kwezincazelo kudownloadwa kuphela ngemuva kokuba ukhethe umkhondo. Le mpawu yokuzama ibenzelwe i-Watch player futhi incike ekutholakaleni kuka-NekoCap."</string>
+Ukutholwa kukuthumela i-ID yevidiyo, hhayi ama-cookies e-YouTube noma imininingwane ye-akhawunti. Okuqukethwe kwezincazelo kulandwa kuphela ngemuva kokukhetha i-track. Lesi sici sokuhlola siqondiswe kumeshini yokubuka futhi sincike ekutholakaleni kwe-NekoCap"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">Sebenzisa indlela yezincazelo ze-Android</string>
-  <string name="morphe_caption_appearance_android_summary">Zombili izilimi zisebenzisa indlela yezincazelo yesikhudo zakho</string>
+  <string name="morphe_caption_appearance_android_summary">Zombili izilimi zisebenzisa isitayela sezincazelo sesikhombi sakho</string>
   <string name="morphe_caption_appearance_android_settings">Izilungiselelo ze-caption ze-Android</string>
   <string name="morphe_caption_appearance_android_unavailable">Kwenzeke ukungavulwa kwezilungiselelo ze-caption ze-Android</string>
   <string name="morphe_caption_appearance_editor_title">Lungisa izincazelo</string>
@@ -1016,7 +1052,7 @@ I-Discovery ithumela i-video ID, hhayi ama-cookies e-YouTube noma imininingwane 
   <string name="morphe_caption_appearance_independent">Lungisa ulimi ngalunye</string>
   <string name="morphe_caption_appearance_match_primary">Fana ne-captions eyinhloko</string>
   <string name="morphe_caption_appearance_override_publisher_styles">Dlula izitayela zomshicileli</string>
-  <string name="morphe_caption_appearance_override_publisher_styles_summary">Sebenzisa izinketho zakho zosayizi nesitayela ezincazelweni ezinolimi olulodwa nezolimi olubili. Gcina indawo eyahlawulelwe umdali nanoma yiziphi izitayela ezishiywe ku-Default</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">Sebenzisa izinketho zakho zosayizi nestayela ezama-caption anolimi olulodwa nalawo anolimi olubili. Gcina indawo yokubeka komdali nanoma yiziphi izitayela ezishiywe ku-Default</string>
   <string name="morphe_caption_appearance_automatic_width">Ubukhulu obuzenzakalelayo</string>
   <string name="morphe_caption_appearance_automatic_position">Isikhundla esizenzakalayo</string>
   <string name="morphe_caption_appearance_gap">Isikhala phakathi kwezilimi (dp)</string>
@@ -1085,9 +1121,9 @@ I-Discovery ithumela i-video ID, hhayi ama-cookies e-YouTube noma imininingwane 
   <string name="morphe_hide_captions_on_fullscreen_drag_title">Fihla ama-caption lapho udonsa isikrin sokuphumelela</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">Donsa phansi kancane esikrin sokuphumelela ukuze ufihle ama-caption kuze kube yilapho ukhulula</string>
   <string name="morphe_captions_about_export_title">Ukuthumela ukuhumushwa kwemibhalo</string>
-  <string name="morphe_captions_about_export_summary">"Vumela ukuKopisha ukuhumushwa kwemibhalo ngaphansi kwe-Advanced, bese uvula iphenela lokuhumushwa kwevidiyo. UKopisha kubeka umbhalo ku-clipboard; Ukuthumela kusindisa i-TXT, i-SRT noma i-WebVTT usebenzisa isikhethi samadokhumenti we-Android.
+  <string name="morphe_captions_about_export_summary">"Vula i-Copy transcript ngaphansi kwe-Advanced, bese uvula iphenela le-transcript yevidiyo. I-Copy ibeka Umbhalo ku-clipboard; i-Export igcina i-TXT, SRT noma i-WebVTT usebenzisa i-Android document picker.
 
-Kumele kube nokuhumushwa kwemibhalo okutholakala. I-SRT ne-WebVTT zisebenzisa izikhathi zazo ezitholakala; amafayela athunyelwe awaphinda zonke izimpawu zomshicileli wevisual."</string>
+Kumele kube khona i-transcript. I-SRT ne-WebVTT zisebenzisa izikhathi zawo ezikhona; amafayela athunyelwe awaphinda zonke imiphumela yomdali ebonakalayo"</string>
   <string name="morphe_copy_transcript_title">Kopisha imibhalo</string>
   <string name="morphe_copy_transcript_ai_hint">Kopisha umbhalo ophelele wakho konke okushiwo evidiyweni</string>
   <string name="morphe_copy_transcript_summary">Yengeza inkinobho ephandle kwephaneli yencwadi yokubhala ekopisha incwadi yokubhala olimini ivulwa ngalo iphaneli. Cindezela inkinobho isikhathi eside ukuze ushintshe izinketho nolimi lokukopisha kakhulu okukodwa</string>
@@ -1157,7 +1193,7 @@ Kumele kube nokuhumushwa kwemibhalo okutholakala. I-SRT ne-WebVTT zisebenzisa iz
   <string name="morphe_secondary_caption_language_title">Ulimi lwesibili</string>
   <string name="morphe_secondary_caption_language_summary">Ukukhetha ulimi kungase kuvule uhulumagama uma izincazelo zezilimi ezimbili zivuliwe. Imikhondo elandiswe igcina isikhathi nemikhuba yayo. Kokuhunyushwa komhlinzeki, Umbhalo wezincazelo uthumelwa ku-Google noma ku-Microsoft</string>
   <string name="morphe_bilingual_caption_channel_memory_title">Khumbula i-bilingual captions ngokwe-channel</string>
-  <string name="morphe_bilingual_caption_channel_memory_summary">Khumbula iswitshi yezincazelo ezimbili (Bilingual captions) yochannel ngalunye kuvidiyo ezijwayelekile. Ama-channel angenakhetho egcinwe, kanye ne-Shorts, asebenzisa iswitshi evamile.</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Ikhumbula iswitshi yama-Bilingual captions yeqhaza ngalinye kuvidiyo ezijwayelekile. Ama-channel angenazo izinketho ezisindiswe, kanye ne-Shorts, asebenzisa iswitshi eyisisekelo</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_title">Sethula kabusha izikhetho zolimi olubili ze-channel</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_summary">Khohlwa izikhetho zezincazelo ezimbili kwezilimi ezigcinwe ze-channel yamanje noma zo-channel wonke</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_message">Khohlwa isikhetho sezincazelo ezimbili kwezilimi esigcinwe se-channel yamanje ukuze ilandele iswitshi evamile futhi, noma ukhohlwe izikhetho zo-channel wonke?</string>
@@ -1203,11 +1239,11 @@ Uma ividiyo ingenalo isithombe se-DeArrow, isithombe sokuqala noma isithombe esi
   <string name="morphe_dearrow_account_username_change">Thinta lapha ukuze ushintshe igama lakho lomsebenzisi. Igama lomsebenzisi lifana nalelo laku-SponsorBlock</string>
   <string name="morphe_dearrow_anonymize_title">Yenza ukusetshenziswa kwe-DeArrow kube yimfihlo</string>
   <string name="morphe_dearrow_anonymize_summary">Izicelo zihlanganisa amanye amavidiyo, ngakho iserba ye-DeArrow ayikwazi ukwazi ukuthi yikuphi ividiyo oyibukayo. Izihloko nezithombe zengqophamsindo zingathatha isikhathi eside ukulanda</string>
-  <string name="morphe_dearrow_anonymize_user_dialog_message">"I-DeArrow isiyimfihlo. Ayisebenzisi ukulandelela, amakhuki noma ama-akhawunti ukuze ithole izihloko nezithombe zengqophamsindo.
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"I-DeArrow isiyimfihlo. Ayisebenzisi ukulandela, ama-cookies noma ama-akhawunti ukuze ithole izihloko nezithombe.
 
-Ngesetingi elivuliwe, isicelo ngasinye sicele namanye amavidiyo amaningi, ngakho isicelo uqobo asivezi ukuthi yikuphi ividiyo oyibukayo.
+Ngalesi sethi sivuliwe, isicelo ngasinye sicele futhi amavidiyo amaningi amanye, ngakho isicelo ngokwalo asivezi ukuthi iyiphi ividiyo oyibukayo.
 
-Iphendulo ngalinye libamba idatha eningi, ngakho izihloko nezithombe zengqophamsindo zingathatha isikhathi eside ukulanda."</string>
+Isiphendulo ngasinye sibe nedatha eningi, ngakho izihloko nezithombe zingathatha isikhathi eside ukuloda"</string>
   <string name="morphe_dearrow_api_url_title">I-API endpoint</string>
   <string name="morphe_dearrow_api_url_summary">I-URL ye-endpoint ye-cache ye-thumbnail yeDeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Imodi yokuziphethela</string>
@@ -1320,8 +1356,8 @@ Izinguquko zihlanganisa:
   <string name="morphe_feed_view_count_title">Khombisa isibalo sokubukwa kuma-thumbnails</string>
   <string name="morphe_feed_view_count_summary">Isibalo sokubukwa kwamavidiyo e-feed sikhonjiswa phansi ngesobunxelebayo kuma-thumbnails azo esikhundleni sokuba sibe ngaphansi kwesihloko. Amanye amavidiyo, njengalawo ase-shelves, angase angakhombisanga isibalo sokubukwa</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">Amabhaji engilazi emifanekisweni encane</string>
-  <string name="morphe_feed_glass_badges_summary">Amabhaji emifanekisweni encane yama-feed evidiyo, afana nesikhathi, isibalo sokubuka, isibalo sokuthanda kanye nenkinobho ethi Buka kamuva, adweba njengengilazi eqibilishile. Kudingeka i-Android 12 noma eyedume kakhulu</string>
+  <string name="morphe_feed_glass_badges_title">Ama-badge ezithombe</string>
+  <string name="morphe_feed_glass_badges_summary">Amabhaji kuma-thumbnail amavidiyo e-feed, afana nesikhathi, isibalo sokubukwa, isibalo sezithandwa kanye nenkinobho ethi Buka ngokuhamba kwesikhathi, adweba njengeglasi. Kudingeka i-Android 12 noma engaphezulu</string>
   <!-- layout.feedviews.shortsDurationPatch -->
   <string name="morphe_feed_shorts_duration_title">Khombisa isikhathi kuma-Shorts thumbnails</string>
   <string name="morphe_feed_shorts_duration_summary">Isikhathi sama-Shorts sikhonjiswa kuma-thumbnails kwawo ema-feed. Uma i-YouTube ingakufaki e-feed, sitholakala kuwo wonke ama-Short akhonjiswe esikrinini</string>
@@ -1338,9 +1374,8 @@ Izinguquko zihlanganisa:
   <string name="morphe_native_queue_fetch_on_scroll_title">Loadinga amakhasi omugqa lapho uskrolila</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">Loadinga amanye amavidiyo ohlukaniso lapho uskrolila eduze kokuphela komugqa</string>
   <string name="morphe_native_queue_thumbnail_button_title">Khombisa inkinobho yomugqa kuma-thumbnail</string>
-  <string name="morphe_native_queue_thumbnail_button_summary">Inkinobho yomugqa ibonakala kuma-thumbnail amavidiyo e-feed. Uma uchofoza kuyo, ividiyo yengezwa ekugcineni komugqa, kanti uma uchofoza uyibambe, idlala ividiyo elandelayo</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_title">Shintsha izenzo zomugqa we-thumbnail</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_summary">Ukuchofoza inkinobho yomugqa kudlala ividiyo elandelayo, kanti ukuchofoza uyibambe kungeza ividiyo ekugcineni komugqa</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_last">Chofoza ukuze ufake ividiyo ekugcineni kohlelo, chofoza ubambe ukuze uyidlale elandelayo</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_next">Chofoza ukuze udlale ividiyo elandelayo, chofoza ubambe ukuze uyifake ekugcineni kohlelo</string>
   <string name="morphe_queue_flyout_title">Yengeza ohlwini lweMorphe</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Dlala okulandelayo ohlwini</string>
@@ -1475,7 +1510,7 @@ Izilungiselelo → Playback (noma Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_handle_summary">Fihla i-handle ye-channel yakho kuthebhu elithi \'Wena\'</string>
   <string name="morphe_hide_help_feedback_menu_summary">Ifihla imenyu ye-\'Usizo &amp; imibono\' lapho usebenzisa inkinobho yezichashazi ezintathu, njengakuimiphumela yokusesha</string>
   <string name="morphe_hide_history_shelf_title">Fihla ishelufu yeMLando</string>
-  <string name="morphe_hide_horizontal_shelves_summary">Fihla ama-shelves ahamba ngokunye njenge-Breaking news, Community posts ongase uzithande, Continue watching, Explore more channels, Explore more topics, For You, Latest videos, Most relevant, Posts from Creator\'s Community, Shopping, kanye ne-Watch it again</string>
+  <string name="morphe_hide_horizontal_shelves_summary">Fihla ama-shelves ahamba ngokunye njenge-Breaking news, Community posts ongase uzithande, Continue watching, Explore more channels, Explore more topics, For You, Latest videos, Most relevant, Posts from Creator\'s Community, Shopping, kanye ne-Watch it again. Ama-posts ekhethiwe (Subscriptions tab) anemisebenzi yawo ku-\'Hide community posts\'</string>
   <string name="morphe_hide_image_shelf_title">Fihla ishelufu lezithombe</string>
   <string name="morphe_hide_image_shelf_summary">Ifihla ama-shelf ezithombe emiphumeleni yokusesha</string>
   <string name="morphe_hide_in_this_video_button_title">Fihla inkinobho ethi \'Kule video\'</string>
@@ -1617,6 +1652,11 @@ Izilungiselelo → Playback (noma Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Fihla isigaba esithi \'Visit the Community\'</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Hlanza ama-link okusesha agundwe</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Ihlanzanisa ama-link okusesha agundwe, ishiye kuphela Umbhalo ovamile wokuqala</string>
+  <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_show_comments_menu_reply_title">Bonisa i-Reply emenyuwini wamachashazi wezimvo</string>
+  <string name="morphe_show_comments_menu_reply_summary">Yengeza i-Reply kumenyu yamachashazi amathathu ka-comment ngayinye</string>
+  <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_comments_menu_reply_label">Phendula</string>
   <string name="morphe_explore_menu_screen_title">Imenyu ye-Explore</string>
   <string name="morphe_explore_menu_screen_summary">Khetha ukuthi yiziphi izinto ezivela ohlwini lokuhlola</string>
   <string name="morphe_hide_courses_menu_title">Fihla imenyu yeZifundo</string>
@@ -1912,29 +1952,11 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Fihla isikhathi sevidiyo</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
-  <string name="morphe_liquid_glass_settings_title">Iglasi elizithobile</string>
-  <string name="morphe_liquid_glass_settings_summary">Idweba ibha yokuzulazula yengilazi, umdlali oncishisiwe, izinhlu zokukhetha, amabheji ezithonjana, i-snackbar, ibha yangaphezulu, kanye nezinkinobho zomdlali nomdlali oncishisiwe njengengilazi yoketshezi</string>
-  <string name="morphe_liquid_glass_badges_summary">Ifaka iglasi ezithobile kumabhaji e-thumbnail eglasi</string>
-  <string name="morphe_liquid_glass_badges_title">Amabhaji e-thumbnail</string>
-  <string name="morphe_liquid_glass_menus_summary">Ifaka iglasi ezithobile ema-sheet eglasi, emenywini kanye ne-popups</string>
-  <string name="morphe_liquid_glass_menus_title">Imenyu nezinto ezivulayo</string>
-  <string name="morphe_liquid_glass_miniplayer_summary">Kufaka i-liquid glass ku-miniplayer we-glass minimal</string>
-  <string name="morphe_liquid_glass_navigation_bar_summary">Kufaka i-liquid glass ku-navigation bar we-glass</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Ifaka ingilazi eqhuba izinkinobho zomdlali, isikhathi sevidiyo nemibhalo yezithombe ezincane ze-seekbar</string>
-  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Faka i-liquid glass kuma-buttons ominiplayer</string>
-  <string name="morphe_liquid_glass_quick_actions_summary">Faka i-liquid glass kuma-quick actions esikrinini esigcwele</string>
-  <string name="morphe_liquid_glass_skip_buttons_summary">Faka i-liquid glass kuma-buttons okweqa we-SponsorBlock</string>
-  <string name="morphe_liquid_glass_swipe_overlay_summary">Faka i-liquid glass ku-overlay lwezilawulo zokuswayipha</string>
-  <string name="morphe_liquid_glass_heatmap_summary">Faka i-liquid glass ku-heatmap ebonakala ngenkathi ufuna isikhathi</string>
-  <string name="morphe_liquid_glass_snackbar_summary">Isebenzisa ingilazi yoketshezi ku-snackbar yengilazi</string>
-  <string name="morphe_liquid_glass_top_bar_summary">Isebenzisa ingilazi yoketshezi ebhareni langaphezulu lengilazi ye-Ifidi Yasekhaya. Iphela ngomphetho ogoqekile esikhundleni sokuncipha</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Kukhombisa inkinobho yokusesha esing circle sayo ye-glass</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Inkinobho yokusesha ehlukile</string>
-  <string name="morphe_liquid_glass_studio_enabled_summary">Ivula noma ivale umphumela we-liquid glass yonke indawo</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Bamba uhambise kuma-tab usebenzisa i-glass lens ephakeme</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Bamba uslide ama-tab</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Izithatyelwa</string>
-  <string name="morphe_liquid_glass_studio_section_where">Lapho okusebenziswa khona</string>
   <string name="morphe_liquid_glass_studio_tint_summary">Yenza layer ethambile ukuze izithombe nombhalo kuhlale kulula ukufundwa phezu okuqukethwe okukhanyayo</string>
   <string name="morphe_liquid_glass_studio_tint_title">Umbala</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
@@ -1980,8 +2002,9 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_miniplayer_disable_rounded_corners_title">Khumbanisa amakona aqwayizile</string>
   <string name="morphe_miniplayer_docked_title">I-miniplayer elokishwe</string>
   <string name="morphe_miniplayer_docked_summary">Inamathelisa i-miniplayer kuba yingxenye yebha yokuzungeza kanye nezinhlangothi zesikrini, kunokuba ihambe phezu kwawo</string>
-  <string name="morphe_miniplayer_glass_title">I-miniplayer engilazi</string>
   <string name="morphe_miniplayer_glass_summary">Ibonisa i-miniplayer njengengilazi ebonakalayo enezona eziyindilinga, njengebha lokuzulazula lengilazi. Idinga ibha lokuzulazula lengilazi</string>
+  <string name="morphe_miniplayer_tab_glass_title">Ithebh ya-miniplayer efihliwe</string>
+  <string name="morphe_miniplayer_tab_glass_summary">Ithebh ebonakala ngenkathi i-miniplayer ifihliwe ohlangothini lwesikrini idweba njengengilazi phezu kwekhasi. Idinga i-Android 12 noma ephambilini</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">Fihla izinkinobho zangaphandle</string>
   <string name="morphe_miniplayer_hide_title_title">Fihla isihloko neshannel</string>
   <string name="morphe_miniplayer_not_available_title">Omunye miniplayer</string>
@@ -2056,9 +2079,9 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_niconico_comments_separate_portrait_title">Izilungiselelo ezihlukile ze-portrait</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">Sebenzisa usayizi wefonth ohlukile, isikhathi sokuhamba nendawo yokukhombisa ku-portrait. Lapho kuvulwe, kuqala ngamanani amanje</string>
   <string name="morphe_niconico_comments_timed_comments_title">Khombisa imibhalo enemikhathi</string>
-  <string name="morphe_niconico_comments_timed_comments_summary">Kuvidiyo engenalo ishadi, imibhalo ephezulu equkethe isikhathi esifana no-1:23 ikhombiswa ngaleso sikhathi</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_title">Khombisa imibhalo enemikhathi ngokudluliswa kwe-chat</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Ekudluliseni kabusha kwe-live streams ne-Premieres, imibhalo enemikhathi iyabonakala futhi ne-chat</string>
+  <string name="morphe_niconico_comments_timed_summary">Imibhalo ephambili equkethe isikhathi esifana no-1:23 ibonakala ngaleso sikhathi</string>
+  <string name="morphe_niconico_comments_timed_entry_without_chat">Kuma-vidiyo angenayo i-chat</string>
+  <string name="morphe_niconico_comments_timed_entry_replay">Kanye nokudlala kabusha kwe-chat yama-live stream nama-Premiere</string>
   <string name="morphe_niconico_comments_translate_title">Humusha amaziphawulo</string>
   <string name="morphe_niconico_comments_translate_summary">Ihumusha imibhalo yamazwe ngaphandle ngaphambi kokuba ibonakale esikrinini</string>
   <string name="morphe_niconico_comments_translate_color_title">Umbala wombhalo ohunyushiwe</string>
@@ -2117,9 +2140,7 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_fullscreen_video_scale_entry_stretch">Ukwelula (gcwalisa isikrini)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Zoom (sika ukuze ugcwalise)</string>
   <string name="morphe_fullscreen_video_scale_button_title">Khombisa inkinobho yesayizi ye-video</string>
-  <string name="morphe_fullscreen_video_scale_button_summary">Thinta ukushintsha phakathi kwe-Default, Stretch, kanye ne-Zoom</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_title">Khombisa kuphela esikrinini esigcwele</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Fihla inkinobho yesikala sevidiyo kudlala-vidiyo okumile</string>
+  <string name="morphe_fullscreen_video_scale_button_mode_summary">Chofoza ukuze ushintshe phakathi kwe-Default, Stretch, kanye ne-Zoom</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Vula amavidiyo ngendlela yesikrin siphelele</string>
   <string name="morphe_open_videos_fullscreen_ai_hint">Qala zonke izividiyo ku-fullscreen landscape</string>
@@ -2236,7 +2257,7 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Isikhala socimi</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">I-Snackbar</string>
-  <string name="morphe_snackbar_screen_summary">Fihla ama-snackbar, uwadwebe njengengilazi, noma ushintshe imibala nesimo sawo</string>
+  <string name="morphe_snackbar_screen_summary">Fihla ama-snackbar, noma ushintshe imibala nokuqukethwa kwayo</string>
   <string name="morphe_custom_snackbar_color_dark_title">Imbala yengemuva yethema elimnyama</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Imbala yengemuva yama-snackbar ethemeni elimnyama. Umbhalo umnyama noma umhlophe, kuye ngokuthi yikuphi okulula ukufundwa</string>
   <string name="morphe_custom_snackbar_color_light_title">Imbala yengemuva yethema elikhanyayo</string>
@@ -2246,8 +2267,7 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_custom_snackbar_stroke_color_summary">Umbala webhoda elizungeze ama-snackbar. Umbala ocacile ubonisa ukuthi alikho ibhoda</string>
   <string name="morphe_custom_snackbar_theme_title">Snackbar eyenzelwe wena</string>
   <string name="morphe_custom_snackbar_theme_summary">Ama-snackbar asebenzisa imibala kanye ne-corner radius engaphansi kunemibala yethema ephikisanayo</string>
-  <string name="morphe_snackbar_glass_title">I-snackbar yengilazi</string>
-  <string name="morphe_snackbar_glass_summary">Ama-snackbar adwetshwa njengengilazi eqandayo phezu kwekhasi. Imibala yezifiso ayisetshenziswa</string>
+  <string name="morphe_snackbar_glass_summary">Ama-snackbar adweba njengeglasi phezu kwekhasi. Imibala eyenziwe ngokukhetha ayisetshenziswa</string>
   <string name="morphe_hide_snackbar_title">Fihla i-snackbar</string>
   <string name="morphe_hide_snackbar_ai_hint">Ubhala lomyalezo omncane ovela phansi, njenge-\'Save to Watch later\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2279,7 +2299,11 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_hide_status_bar_mode_entry_always">Njalo</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Gcina umdlali ngaphansi kokukhipha kwesikrinishi</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Yisusa umdlali wevidiyo we-portrait ukuba abe ngaphansi kokukhipha kwesikrinishi lapho ibha yesimo ifihliwe, kushiyelwe ibha engenalutho phezulu. Cima lokhu ukuze uvideyo ugcwalise isikrinishi ngemuva kokukhipha</string>
+  <!-- layout.refresh.glassRefreshIndicatorPatch -->
+  <string name="morphe_refresh_indicator_glass_title">Isikhombisi sokuvuselela</string>
+  <string name="morphe_refresh_indicator_glass_summary">Isingqorba esibonakala lapho i-feed idonswa phansi ukuze ivuselelwe sidweba njengengilazi phezu kwe-feed. Idinga i-Android 12 noma ephambilini</string>
   <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_glass_top_bar_screen_title">Ibhala lasephezulu</string>
   <string name="morphe_top_bar_glass_title">Ibhala lasezingeni langaphezulu lengilasi</string>
   <string name="morphe_top_bar_glass_summary">KuHome, amavidiyo asongela ngemuva kwebhala lasezingeni langaphezulu nebhala lesimo, futhi ayabonakala ngokufifala njengengilasi. Kudingeka i-Android 12 noma engaphezulu</string>
   <string name="morphe_top_bar_glass_opacity_summary">Lungisa izinga lokubona ngaphakathi kwebhala lasezingeni langaphezulu lengilasi (0 kubonakala ngokuphelele, 100 akubonakali)</string>
@@ -2426,13 +2450,13 @@ Uhlu lulandwa ku-GitHub futhi amavidiyo ahlukaniswa kudivayisi yakho"</string>
   <!-- misc.litho.filter.lithoThreadLimitPatch -->
   <string name="morphe_disable_litho_thread_limit_title">Vala umkhawulo wentambo ye-Litho</string>
   <string name="morphe_disable_litho_thread_limit_summary">Ivumela uhlelo lokusebenza ukulungisa izingxenye eziningi zesakhiwo ngesikhathi esisodwa esikhundleni sezinye ngayinye, okungenza amakhasi alayishe ngokushesha</string>
-  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"I-Morphe ikhawulela i-Litho, isilungisi sesakhiwo sohlelo lokusebenza, ku-intambo eyodwa ukuze kuvinjelwe izinkinga zesakhiwo.
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"UMorphe unqanda i-Litho, i-layout renderer yo-app, kube i-thread eyodwa ukuze kuvikelwe izinkinga ze-layout.
 
-Ukuvala umkhawulo kungadala:
-• Amashelufu ethebhu ethi You, njengo-History nama-Playlist, kwesinye isikhathi anyamalala
-• Izingxenye ezifihlwe kuphela kwezinye amathebhu kwesinye isikhathi ziyabonakala, noma zifihlwe kuthebhu engalungile
+Ukukhishwa kwalolu nqande kungabangela:
+• I-Shelves ye-tab ye-You, efana ne-History ne-Playlists, kwesinye isikhathi ziyanyamalala
+• Izinto ezifihliwe kwizinhlobo ze-tab ezithile kwesinye isikhathi ziyabonakala, noma zifihliwe kwi-tab engalungile
 
-Uma ubona lezi zinkinga, vala lesi silungiselelo."</string>
+Uma uqaphela lezi zinkinga, cisha le sethingi"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Phusha uRenderNext</string>
   <string name="morphe_force_rendernext_summary">Idweba izakhiwo ze-layout nge-RenderNext, i-renderer entsha ye-app. Izakhiwo ezifihliwe yi-Morphe zisadwebwa nge-Litho</string>
@@ -2722,9 +2746,9 @@ AVC (H.264)
   <string name="morphe_shorts_quality_default_wifi_title">Ikhwalithi ye-Shorts evamile kunethiwekhi ye-Wi-Fi</string>
   <!-- video.quality.videoQualityDialogButtonPatch -->
   <string name="morphe_video_quality_dialog_button_title">Khombisa inkinobho yeKhwalithi</string>
-  <string name="morphe_video_quality_dialog_button_summary">Thinta ubambe ukuze ubuyisele ikhwalithi kwesetingi esijwayelekile</string>
-  <string name="morphe_video_quality_dialog_button_resolution_title">Khombisa isixazululo enkinobhweni ye-Quality</string>
-  <string name="morphe_video_quality_dialog_button_resolution_summary">Khombisa isixazululo, njenge-1080, esikhundleni selabel njenge-FHD</string>
+  <string name="morphe_video_quality_button_summary">Thinta ubambe ukuze ubuyisele ikhwalithi kwesethingi esijwayelekile</string>
+  <string name="morphe_video_quality_button_entry_label">Ilabeli, efana ne-FHD</string>
+  <string name="morphe_video_quality_button_entry_resolution">Ukuphawulwa, okunjengokuthi 1080</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">Umlandisi we-Series</string>
   <string name="morphe_series_tracker_screen_summary">Landela uhlu lwezingoma njenge-series futhi ugcine lapho ufikile khona</string>
@@ -2798,11 +2822,11 @@ Ukuqopha ngokuzenzakalelayo kuyinketho. Kuyama ku-incognito noma lapho i-account
   <string name="morphe_series_tracker_playback_changed">Le playlist ishintshile. Vula i-series ukuze ukhethe lapho uqhubeka khona</string>
   <string name="morphe_series_tracker_playlist_failed">I-YouTube ayikwazanga ukuvula le playlist</string>
   <string name="morphe_series_tracker_playlist_order">Ukuhleleka kohlu lwezingoma</string>
-  <string name="morphe_series_tracker_record_consent">"Bhala phansi inqubekelaphambili kuphela yohlelo lwakho olugcinwe kanye namavidiyo owabhukimake.
+  <string name="morphe_series_tracker_record_consent">"Qopha inqubekela phambili kuphela yezinhlelo zakho ezigcinwe namavidiyo obukhamake.
 
-Lolu library lugcinwe kuleli device futhi lihlanganyelwa phakathi kwe-accounts ze-YouTube. Izilawuli zoku-pause nokucoca umlando ze-YouTube azikushintshi. Sebenzisa i-Series → More → Clear local progress ukuze ukusule.
+Lelilayibrari ligcinwe kuleli device futhi lihlanganyelwa phakathi kwe-accounts ze-YouTube. Izilawulo ze-YouTube zokumisa nokucoca umlando azikushintshi. Sebenzisa IZinhlelo $\rightarrow$ Okwengeziwe $\rightarrow$ Coca inqubekela phambili yasendaweni ukuze ukususe.
 
-Ukuqopshwa ngokuzenzakalelayo kuyama ku-incognito, lapho ubunikazi be-account lungatholakali, noma lapho ushintsha uye kwenye account. Vula ukulandelela futhi ukuze ukusebenzise naleyo account"</string>
+Ukuqopisha ngokuzenzakalelayo kuyama ku-incognito, lapho ubunikazi be-account lungatholakali, noma lapho ushintsha uye kwenye i-account. Vula ukulandelela futhi ukuze ukusebenzise nale account"</string>
   <string name="morphe_series_tracker_record_followed_progress_title">Bhala inqubo ye-series elandelekile</string>
   <string name="morphe_series_tracker_record_followed_progress_summary">Bhala ukudlala kule foni ye-series ezongwe kanye namabhukumaki</string>
   <string name="morphe_series_tracker_record_short">Qopha inqubekelaphambili kuleli device</string>
@@ -2873,8 +2897,6 @@ Ukuqopshwa ngokuzenzakalelayo kuyama ku-incognito, lapho ubunikazi be-account lu
   <string name="morphe_series_tracker_youtube_progress_title">Sebenzisa inqubekela phambili ye-YouTube</string>
   <string name="morphe_series_tracker_youtube_progress_summary">Qhubeka ne-series oyilandelayo ngemuva kokubuka kwenye idivayisi</string>
   <!-- video.speed.button.playbackSpeedButtonPatch -->
-  <string name="morphe_playback_speed_button_cycle_title">Thinta inkinobha yesivinyela sokudlala ukuze ushintshe isivinyela</string>
-  <string name="morphe_playback_speed_button_cycle_summary">Ukuthinta kuya esivinyeleni esilandelayo ohluweni. Thinta ubambe ukuvula imenyu yesivinyela</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Izivinyela zenkinobha yesivinyela sokudlala</string>
   <string name="morphe_playback_speed_button_cycle_speeds_summary">Izivinywa okushintshwa ngazo ngokuthinta. Emva kwezinywa yokugcina, ukuthinta kubuyela kweyaqala</string>
   <string name="morphe_playback_speed_button_cycle_speeds_picked">Izivinywa zininkinikezi</string>
@@ -2882,7 +2904,8 @@ Ukuqopshwa ngokuzenzakalelayo kuyama ku-incognito, lapho ubunikazi be-account lu
   <string name="morphe_playback_speed_button_cycle_speeds_empty">Khetha izivinywa ezishintshwayo ngoku-tap</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Uhlu lwezivinyela olungelona, buyisela kokuma kwangokuqala</string>
   <string name="morphe_playback_speed_dialog_button_title">Khombisa inkinobho yesivinini sokudlala</string>
-  <string name="morphe_playback_speed_dialog_button_summary">Thinta ubambe ukuze ubuyisele isivinini kwesethingi esijwayelekile</string>
+  <string name="morphe_playback_speed_button_entry_menu">Thinta ukuvula imenyu yesivinywa, thinta ubambe ukusetha kabusha isivinywa</string>
+  <string name="morphe_playback_speed_button_entry_cycle">Thinta ukuya esivinyweni esilandelayo ohlwini, thinta ubambe ukuvula imenyu yesivinywa</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">Isivinini sokudlala esikhethiwe</string>
   <string name="morphe_custom_playback_speeds_summary">Faka inketho yesivinini sokudlala okukhethayo</string>
@@ -2980,6 +3003,8 @@ Thinta lapha ukuvula i-OpenRouter.ai"</string>
   <string name="morphe_vot_openrouter_not_configured_message">Faka ikey yakho ye-OpenRouter API kuzilungiselelo ngaphambi kokukhetha lo mhlinzeki</string>
   <string name="morphe_vot_openrouter_open_website">Vula i-OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">Ivolumu ye-audio yokuqala</string>
+  <!-- Language that is spoken in the video. -->
+  <string name="morphe_vot_source_language">Ulimi womthombo</string>
   <string name="morphe_vot_translation_service_title">Umhlinzeki wokuhumusha</string>
   <string name="morphe_vot_translation_volume_title">Ivolumu yokuhumusha</string>
   <string name="morphe_vot_tts_sample">Isikhathi sokushintsha!</string>
@@ -3032,6 +3057,10 @@ Ilizwi eliqondile lisebenza kuphela ngokuqondile noma neseva yezifiso, nale seva
   <string name="morphe_vot_yandex_sign_in">Ngena ngemvume</string>
   <string name="morphe_vot_yandex_sign_in_again">Ngena ku-Yandex futhi ukuze usebenzise ilizwi eliqondile</string>
   <string name="morphe_vot_yandex_sign_in_failed">Ayikwazanga ukungena ku-Yandex</string>
+  <string name="morphe_vot_yandex_source_language_title">Ulimi womthombo lwe-Yandex</string>
+  <string name="morphe_vot_yandex_source_language_summary">Ulimi okuhunyushwa luguquleka lucashelwe amavidiyo anolimi oluningi. I-Auto isetshenziswa amavidiyo angenazo izincazelo zalolu limi</string>
+  <!-- The placeholder is the name of a language, such as English. -->
+  <string name="morphe_vot_yandex_source_language_missing">Leli vidiyo alinazo izincazelo olimini lomthombo (%s), kusetshenziswa i-Auto</string>
   <string name="morphe_vot_yandex_token_title">Faka ithokheni</string>
   <string name="morphe_vot_yandex_token_message">"Sebenzisa lokhu uma ikhasi lokungena lingasebenzi. Namathisela ithokheni ye-Yandex ye-Voice Over Translation, njengalena yesandiso sesiphequluli sayo, noma ikheli lekhasi eliqukethe ithokheni
 

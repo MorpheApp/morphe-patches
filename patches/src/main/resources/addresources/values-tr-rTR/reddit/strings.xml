@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Kaydet</string>
   <string name="morphe_quick_button_entry_follow">Gönderiyi takip et</string>
   <string name="morphe_quick_button_entry_hide">Gizle</string>
-  <string name="morphe_quick_buttons_action_failed">Bu işlem gerçekleştirilemedi. Paylaş düğmesini deneyin.</string>
+  <string name="morphe_quick_buttons_action_failed">Bu işlem gerçekleştirilemedi. Paylaş butonunu deneyin</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Ekran görüntüsü açılır penceresini devre dışı bırak</string>
   <string name="morphe_disable_screenshot_popup_summary">Ekran görüntüsü alındığında görünen açılır pencereyi devre dışı bırakır</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"Bir topluluk başlat\" rafını gizle</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Son ziyaret edilen topluluk sınırı</string>
-  <string name="morphe_recently_visited_limit_summary">Kaç topluluğun tutulacağını seçin (%1$s–%2$s). Sınırı düşürürseniz, bir topluluğu bir sonraki ziyaretinizde Reddit eski girişleri kaldırır</string>
+  <string name="morphe_recently_visited_limit_summary">Kaç topluluğun tutulacağını seçin (%1$s-%2$s). Limiti düşürürseniz, bir topluluğu bir sonraki ziyaretinizde Reddit eski girişleri kaldırır</string>
   <string name="morphe_recently_visited_limit_invalid">%1$s ile %2$s arasında bir tam sayı girin</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe ayarlarını göster</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Bir subreddit ziyaret edildiğinde bildirim önerisi iletişim kutusunu otomatik olarak kapatır</string>
   <string name="morphe_permanently_disable_nsfw_title">NSFW içeriği kalıcı olarak devre dışı bırak</string>
   <string name="morphe_permanently_disable_nsfw_summary">Tüm hesaplar ve gizli gezinme için NSFW içeriği ve NSFW arama sonuçlarını devre dışı bırakır. Bu işlem geri alınamaz</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Tüm hesaplar ve gizli gezinme için NSFW içeriği ve NSFW arama sonuçları devre dışı bırakılacaktır.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW içerikler ve NSFW arama sonuçları tüm hesaplar ve anonim gezinme için devre dışı bırakılacaktır.
 
-Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlemek bunu geri alır."</string>
+Bu işlem uygulama içinden geri alınamaz. Sadece uygulama verilerini temizlemek bunu geri alır"</string>
   <string name="morphe_nsfw_blocked_title">NSFW içeriği kalıcı olarak devre dışı bırakıldı</string>
   <string name="morphe_nsfw_blocked_message">NSFW içerik kalıcı olarak devre dışı bırakıldığı için bu içerik kullanılamıyor</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW uyarı iletişim kutusunu kaldır</string>
@@ -672,11 +672,11 @@ Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlem
   <string name="morphe_theme_contrast_bad_boxes">! Metni okumak zor olabilir (%s:1). Uygulama orada Reddit\'in rengini koruyor</string>
   <string name="morphe_theme_reset_all">Tüm renkleri sıfırla</string>
   <string name="morphe_theme_reset_all_title">Tüm renkler sıfırlansın mı?</string>
-  <string name="morphe_theme_reset_all_message">Her tema rengi Reddit\'in kendi rengine döner. Logo ve yazı tipi ayarları kalır.</string>
+  <string name="morphe_theme_reset_all_message">Her tema rengi Reddit\'in kendi rengine döner. Logo ve yazı tipi ayarları kalır</string>
   <string name="morphe_theme_apply">Uygula</string>
   <string name="morphe_theme_apply_hint">Yeni renkleri kullanmak için Reddit\'i yeniden başlatın</string>
   <string name="morphe_theme_advanced_colors_title">Gelişmiş renkler</string>
-  <string name="morphe_theme_advanced_colors_summary">Her renk tek başına, Material You gücü ve duvar kağıdı düğmesi.</string>
+  <string name="morphe_theme_advanced_colors_summary">Her renk tek başına, Material You gücü ve duvar kağıdı butonu</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Trendler rafını gizle</string>
   <string name="morphe_hide_trending_shelves_summary">Arama önerilerinde Trendler rafını gizler</string>
@@ -857,7 +857,7 @@ Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlem
   <string name="morphe_app_downgrade_dialog_message">"Bu Reddit kurulumu &lt;b&gt;%1$s&lt;/b&gt; sürümünden &lt;b&gt;%2$s&lt;/b&gt; sürümüne düşürüldü&lt;br/&gt;&lt;br/&gt;
 Yeni bir sürümdeki uygulama verisi eski sürümlerle çalışmaz ve uygulama düzgün çalışmayabilir.
 &lt;br/&gt;&lt;br/&gt;
-Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; eski sürümü yüklemelisiniz."</string>
+Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; eski sürümü yüklemelisiniz"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Uygulama bilgisini aç</string>
   <string name="morphe_app_downgrade_dialog_title">Eski sürüme düşürme desteklenmiyor</string>
   <string name="morphe_comments_screen_title">Yorumlar</string>

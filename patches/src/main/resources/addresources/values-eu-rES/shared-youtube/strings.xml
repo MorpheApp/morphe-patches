@@ -137,16 +137,16 @@ YouTube Premium erabiltzailea bazara, agian ez da ezarpen hau behar"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">Ezarpen hau desaktibatzeak erreprodukzio arazoak eragin ditzake</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView txalrarik dago edo ez dago instalatuta.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView txututa dago edo ez dago instalatua.
 
-Bideoak erreproduziteko Android System WebView behar da. Aktibatu eta eguneratu azken bertsiora.
+Bideoak erreproduziteko Android System WebView behar da. Aktibatu eta egunizatu azken bertsiora.
 
-Sakatu AD to Android System WebView irekitzeko."</string>
+Sakatu OK Android System WebView irekitzeko"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView bertsio zaharra da (%s bertsioa).
 
-Bideoak erreproduzitea huts egin dezake Android System WebView azken bertsiora eguneratu arte.
+Bideoen erreprodukzioa huts egin dezake Android System WebView azken bertsiora eguneratzen den arte.
 
-Sakatu AD to Android System WebView irekitzeko."</string>
+Sakatu OK Android System WebView irekitzeko"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView ez dago instalatuta. Instalatu bideoak erreproduziteko arazoa konpontzeko</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Saioa hasteko, sakatu beheko jarraipena"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Jualdu audio originala, narasi dinaminiko konpresatuko bertsioaren ordez</string>
   <string name="morphe_disable_loudness_normalization_title">Desaktibu bolumen normalizazioa</string>
   <string name="morphe_disable_loudness_normalization_summary">Jualdu audio gogorra bere bolumen originalean, maila estandar batean jaitsi beharrean</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ezaitz audio fokusa</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Nahasi soinua musika, jokoak, podcastak edo beste aplikazio baten stream-arekin, batak bestea pausetu gabe</string>
+  <string name="morphe_ignore_audio_focus_summary">Soinua play edo grabak egiten duten beste aplikazioekin baterara 재생 egiten du. Erregaleratzea ez da pausetu telefono-deiekin edo alarmekin}</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Audioren jatorrizko hizkuntza behartu</string>
   <string name="morphe_force_original_audio_summary">Bideoaren jatorrizko audio-pista beti erreproduzitzen du, bertsio doblatua erabili beharrean</string>
@@ -305,9 +309,9 @@ Saioa hasteko, sakatu beheko jarraipena"</string>
   <string name="morphe_video_effects_custom_error_message">"Bideoak efekturik gabe erakutsiko dira kodea konpondu arte. Eman errore hau kodea idatzi duen AI-ari:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kodea funtzio baten edo komentario baten barruan amaitzen da, beraz, kopiatu edo pasting beiman moztu egin zen probabilitate handia dago. Pastatutako testua %s karakteretan moztu daiteke.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kodea funtzio baten edo komentario baten barruan amaitzen da, beraz, kopiatzean edo pastingean mozketu egin da probabilitatez. Pastatutako testua %s karakteretan moztu egin daiteke.
 
-AIari kode laburragoa eskatu, edo kodea zatietan pasteatu."</string>
+Eskatu AI-ari kode laburragoa, edo pasteatu kodea zatietan"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopiatze errorea</string>
   <string name="morphe_video_effects_custom_save_anyway">Gorde hala ere</string>
   <string name="morphe_video_effects_custom_delete_title">Efektua ezabatu?</string>
@@ -414,11 +418,15 @@ Gero desaktibatuz gero, gomendagarria da aplikazioaren datuak garbitzea UI akats
   <string name="morphe_custom_font_file_summary">Hautatu TTF edo OTF letra-tipo fitxategi bat</string>
   <string name="morphe_custom_font_file_invalid">Hautatutako fitxategia ez da TTF edo OTF letra-tipo bat</string>
   <string name="morphe_custom_font_failed_to_load">Letra pertsonalizatua ezin izan da kargatu eta desaktibatu da</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Itsas estiloa</string>
+  <string name="morphe_glass_style_summary">Itsas frostedak bere atzean dagoena blurratzen du; itsas likidoak, berriz, kurbatzen du. Itzaldu egiteak itsas efektua guztiz kentzea dakar, behean zer aukeratu den arrain</string>
+  <string name="morphe_glass_style_entry_frosted">Frostatua</string>
+  <string name="morphe_glass_style_entry_liquid">Likidoa</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Beiruen menuak</string>
-  <string name="morphe_glass_menus_screen_summary">Menuak beiru opako gisa, atzealdeko edukia difuminatuta</string>
+  <string name="morphe_glass_menus_screen_title">Menuak</string>
   <string name="morphe_glass_menus_title">Gactivate beilak menuak</string>
-  <string name="morphe_glass_menus_summary">Menuak eta beheko honekin beilak bezala erakusten ditu, haien atzean dagoen edukia bluratuta</string>
+  <string name="morphe_glass_menus_summary">Menuak eta beheko panelak beirale gisa erakusten ditu, hauen atzean dagoen edukia bluratuta</string>
   <string name="morphe_glass_menus_opacity_summary">Menuak zenbat coverdu duen edukia bluratua (0 garbia da, 100 opaez)</string>
   <string name="morphe_glass_menus_blur_title">Lausotu</string>
   <string name="morphe_glass_menus_blur_summary">Menua atzean dagoen edukia zenbat bluratzen den</string>
@@ -505,6 +513,8 @@ Ikusten ari zaren bideoaren IDa Return YouTube Dislike APIra bidaltzen da, eta z
   <string name="morphe_appearance_title">Itxura</string>
   <string name="morphe_buttons_category_title">Botoiak</string>
   <string name="morphe_glass_category_title">Beira</string>
+  <string name="morphe_glass_places_category_title">Non erabili</string>
+  <string name="morphe_glass_screen_summary">Nabigazio-barraren, mini-erreproduzitorearen, menuen eta aplikazioaren beste parteen beirale efektua</string>
   <string name="morphe_cancel">Utzi</string>
   <string name="morphe_comments_screen_summary">Aukeratu zein osagai agertu behar diren iruzkinen atalean</string>
   <string name="morphe_comment_translate_title">Itzuli iruzkinak</string>

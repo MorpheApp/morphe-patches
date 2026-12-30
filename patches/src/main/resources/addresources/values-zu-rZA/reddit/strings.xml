@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Gcina</string>
   <string name="morphe_quick_button_entry_follow">Landela iphosti</string>
   <string name="morphe_quick_button_entry_hide">Fihla</string>
-  <string name="morphe_quick_buttons_action_failed">Akukwazanga ukusebenza lo sebenziso. Zama inkinobho yokwabelana.</string>
+  <string name="morphe_quick_buttons_action_failed">Kwenzeke ukulandela le senzo. Zama inkinobho ye-Share</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Vala i-popup yesikrinishoti</string>
   <string name="morphe_disable_screenshot_popup_summary">Kuvala i-popup evele lapho uthatha isikrinishoti</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Fihla ishelufu ethi \'Qala umphakathi\'</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Umunyalo womphakathi ovisithwe muva nje</string>
-  <string name="morphe_recently_visited_limit_summary">Khetha ukuthi zingaki imiphakathi okufanele igcinwe (%1$s–%2$s). Uma wehlisa umunyalo, iReddit isusa imibhalo endala ngesikhathi osivakashela ngaso omphakathi</string>
+  <string name="morphe_recently_visited_limit_summary">Khetha ukuthi zingaki imiphakathi okumele igcinwe (%1$s-%2$s). Uma wehlisa umkhawulo, i-Reddit isusa imibhalo endala ngesikhathi ovakashela imiphakathi ngokulandelayo</string>
   <string name="morphe_recently_visited_limit_invalid">Faka inombolo ephelele kusuka ku-%1$s kuya ku-%2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Khombisa izilungiselelo ze-Morphe</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Iqeda ngokuzenzakalela idayalogi yesiphakamiso sesaziso lapho uvakashela i-subreddit</string>
   <string name="morphe_permanently_disable_nsfw_title">Vala okuphakathi kwezinto ze-NSFW unomphela</string>
   <string name="morphe_permanently_disable_nsfw_summary">Kuvala okuphakathi kwezinto ze-NSFW nemiphumela yokusesha ye-NSFW kuzo zonke izakhali nokubheka ngokungaziwa. Lokhu akuveleki ukukuhoxisa</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Okuphakathi kwezinto ze-NSFW nemiphumela yokusesha ye-NSFW kuzovalwa kuzo zonke izakhali nokubheka ngokungaziwa.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Okuqukethwe kwe-NSFW nemiphumela yokusesha kwe-NSFW kuyohlanganiswa kuzo zonke izakhonto nokubuka okungaziwa.
 
-Lokhu angeke kuvalwe ohlelweni lwe-app. Ukusula idatha ye-app kuphela okungakuhoxisa."</string>
+Lokhu akuvumeleki ukukucisha ku-app. Ukucisha lokhu kudinga ukuthi ususe idatha ye-app"</string>
   <string name="morphe_nsfw_blocked_title">Okuphakathi kwezinto ze-NSFW kuvaliwe unomphela</string>
   <string name="morphe_nsfw_blocked_message">Lo mkhakha awutholakali ngoba okuqukethwe kwe-NSFW kukhishwa ngokuphelele</string>
   <string name="morphe_remove_nsfw_dialog_title">Susa i-dialog yewarning ye-NSFW</string>
@@ -672,11 +672,11 @@ Lokhu angeke kuvalwe ohlelweni lwe-app. Ukusula idatha ye-app kuphela okungakuho
   <string name="morphe_theme_contrast_bad_boxes">! Umbhalo ungase ube nzima ukufundwa (%s:1). I-app igcina umbala we-Reddit lapho</string>
   <string name="morphe_theme_reset_all">Buyisela yonke imibala</string>
   <string name="morphe_theme_reset_all_title">Buyisela yonke imibala?</string>
-  <string name="morphe_theme_reset_all_message">Yonke imibala yendikimba ibuyela kweyo kaReddit. Ilogo nezilungiselelo zofonti ziyahlala.</string>
+  <string name="morphe_theme_reset_all_message">Yonke imibala yethema ibuyela kweya-Reddit. I-logo nezilungiselelo zezifondo ziyahlala</string>
   <string name="morphe_theme_apply">Sebenzisa</string>
   <string name="morphe_theme_apply_hint">Qala kabusha uReddit ukuze usebenzise imibala emisha</string>
   <string name="morphe_theme_advanced_colors_title">Imibala ethuthukile</string>
-  <string name="morphe_theme_advanced_colors_summary">Umbala ngamunye, amandla e-Material You kanye nenkinobho yephepha lokuhlobisa.</string>
+  <string name="morphe_theme_advanced_colors_summary">Umbala ngamunye, amandla e-Material You nenkinobho yesifondo</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Fihla ama-shelves we-Trending</string>
   <string name="morphe_hide_trending_shelves_summary">Ifihla ama-shelves we-Trending ku-feed kanye neziphakamiso zokusesha</string>
@@ -854,11 +854,11 @@ Lokhu angeke kuvalwe ohlelweni lwe-app. Ukusula idatha ye-app kuphela okungakuho
   <string name="morphe_appearance_post_cards_screen_summary">Isitayela sekhadi, amakhadi azungezile, usayizi wemidiya kanye negridi yethebhulethi</string>
   <string name="morphe_appearance_section_theme_title">Itimu</string>
   <string name="morphe_appearance_theme_screen_summary">Amatimu, ukubuka kuqala nemibala</string>
-  <string name="morphe_app_downgrade_dialog_message">"Lokhu kufakwa kwe-Reddit kwehliswe kusuka ku-&lt;b&gt;%1$s&lt;/b&gt; kuya ku-&lt;b&gt;%2$s&lt;/b&gt;
+  <string name="morphe_app_downgrade_dialog_message">"Lokhu kufakwe kwe-Reddit kuhleliswe phansi kusuka ku-&lt;b&gt;%1$s&lt;/b&gt; kuya ku-&lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-Idatha yohlelo lwe-app evela enguqulwini entsha ayisebenzi nezinguqulwana ezindala futhi i-app ingase ingasebenzi ngendlela efanele.
+Idatha ye-app evela enguqulatho entsha ayisebenzi nezinguqulatho ezindala futhi i-app ingase ingasebenzi ngendlela efanele.
 &lt;br/&gt;&lt;br/&gt;
-Ukuze usebenzise inguqulwana endala, kumele &lt;b&gt;ususe&lt;/b&gt; i-Reddit bese ufaka inguqulwana endala."</string>
+Ukuze usebenzise inguqulatho endala, kumele &lt;b&gt;ususe&lt;/b&gt; i-Reddit bese ufaka inguqulatho endala"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Vula imininingwane ye-app</string>
   <string name="morphe_app_downgrade_dialog_title">Ukwehlisa izinga akusekelwa</string>
   <string name="morphe_comments_screen_title">Imibono</string>

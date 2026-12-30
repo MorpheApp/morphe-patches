@@ -62,12 +62,12 @@ Second \"item\" text"</string>
 • ወደ ቅንብሩ ለመሄድ ቅንብሩን ተጭነው ይያዙ
 • የፍለጋ ጥያቄውን በታሪክ ውስጥ ለመመዝገብ Enterን ይጫኑ
 • ፍለጋው የፊደላትን ትልቅ እና ትንሽነት እንዲሁም ሥርዓተ ነጥቦችን ግምት ውስጥ አያስገባም
-• ዋና ዋና ቅንብሮች ከተጠፉ ንዑስ ቅንብሮች በላይ ይታያሉ"</string>
+• የተጠፉ ንዑስ ቅንብሮች ከዋና ቅንብሮች በታች ይታያሉ"</string>
   <string name="morphe_settings_search_empty_history_title">የፍለጋ ታሪክ ባዶ ነው</string>
   <string name="morphe_settings_search_empty_history_summary">የፍለጋ ታሪክን ለማስቀመጥ፣ የፍለጋ ቃላትን ይጻፉ እና Enterን ይጫኑ</string>
   <string name="morphe_settings_search_history_title">የቅንብሮች ፍለጋ ታሪክን አሳይ</string>
   <string name="morphe_settings_search_bar_title">የፍለጋ አሞሌን በቅንብሮች ውስጥ አሳይ</string>
-  <string name="morphe_settings_search_bar_summary">የቅንብሮች ስክሪን ከቅንብሮች ስም እና ከፍለጋ ቁልፍ ይልቅ የቋንቋ እና ስለ እኛ ቁልፎችን የያዘ የፍለጋ አሞላል ያሳያል</string>
+  <string name="morphe_settings_search_bar_summary">የቅንብሮች ስክሪን ከቅንብሮች ስም እና ከፍለጋ ቁልፍ ይልቅ የቋንቋ እና ስለ እኛ ቁልፎችን የያዘ የፍለጋ አሞሌ ያሳያል</string>
   <string name="morphe_settings_name_title">የMorphe ቅንብሮች ስም</string>
   <string name="morphe_settings_name_default_item">መደበኛ</string>
   <string name="morphe_settings_name_entry_2">ተጨማሪዎች</string>
@@ -76,7 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_custom_item">ብጁ</string>
   <string name="morphe_settings_name_custom_item_hint">ስም ያስገቡ</string>
   <string name="morphe_settings_name_empty_warning">ስም ባዶ ሊሆን አይችልም</string>
-  <string name="morphe_settings_new_indicator_days_title">አዳዲስ ቅንብሮችን አጉል አድርጎ አሳይ</string>
+  <string name="morphe_settings_new_indicator_days_title">አዳዲስ ቅንብሮችን አጉልቶ አሳይ</string>
   <string name="morphe_settings_new_indicator_days_summary">በማሻሻያ የተጨመሩ ቅንብሮች እና አማራጮች አጠገብ ነጥብ የሚታይባቸው ቀናት ብዛት</string>
   <string name="morphe_settings_new_indicator_days_off">ጠፍቷል</string>
   <string name="morphe_settings_new_indicator_clear_title">ሁሉንም ቅንብሮች እንደታዩ ምልክት አድርግ</string>
@@ -87,7 +87,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_menu_copy_path">ተቀድቷል: %s</string>
   <string name="morphe_language_title">የMorphe ቋንቋ</string>
   <string name="morphe_language_ai_hint">መተግበሪያውን ከስልኩ የተለየ ቋንቋ በመጠቀም ይጠቀሙ</string>
-  <string name="morphe_language_user_dialog_message">"ለአንዳንድ ቋንቋዎች ትርጉሞች ላይጎድሉ ወይም ያልተሟሉ ሊሆኑ ይችላሉ።
+  <string name="morphe_language_user_dialog_message">"ለአንዳንድ ቋንቋዎች ትርጉሞች ሊጎድሉ ወይም ያልተሟሉ ሊሆኑ ይችላሉ።
 
 አዳዲስ ቋንቋዎችን ለመተርጎም ወይም ያሉትን ትርጉሞች ለማሻሻል morphe.software/translate ይጎብኙ"</string>
   <string name="morphe_language_DEFAULT">የመተግበሪያ ቋንቋ</string>
@@ -99,16 +99,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ወደ ፋይል ላክ</string>
   <string name="morphe_settings_export_file_success">ቅንብሮች በተሳካ ሁኔታ ተልከዋል</string>
   <string name="morphe_settings_export_file_failed">ቅንብሮችን መላክ አልተቻለም</string>
-  <string name="morphe_settings_export_private_data_warning">"የእርሶ ቅንብሮች እንደ API ቁልፍ፣ ኩኪ ወይም የគንታብቶክን ያሉ የግል መረጃዎችን ይዘዋል።
+  <string name="morphe_settings_export_private_data_warning">"የእርሶ ቅንብሮች እንደ API ቁልፍ፣ ኩኪ ወይም የአካውንት ቶክን ያሉ የግል መረጃዎችን ይዘዋል።
 
 የግል መረጃ እንደ የይለፍ ቃል ነው፣ እና በፍጹም መጋራት የለበትም"</string>
   <string name="morphe_settings_copy_too_large_title">ቅንብሮች ለመቅዳት በጣም ትልቅ ናቸው</string>
-  <string name="morphe_settings_copy_too_large_message">"የእርስዎ ቅንብሮች ለአንዳንድ የቁልፍ ሰሌዳዎች ለመቅዳት በጣም ትልቅ ናቸው፣ እና የቅንብሮቹ የተወሰነ ክፍል ሊጠፋ ይችላል።
+  <string name="morphe_settings_copy_too_large_message">"የእርስዎ ቅንብሮች ለአንዳንድ ቁልፍ ሰሌዳዎች ለመቅዳት በጣም ትልቅ ናቸው፣ እና የቅንብሮቹ የተወሰነ ክፍል ሊጠፋ ይችላል።
 
-ሁሉንም ለማስቀመጥ ቅንብሮቹን ወደ ፋይል ይላኩ፣ ወይም ትልቁን ቅንብሮች ትቶ ይቅዱ።"</string>
+ሁሉንም ለማስቀመጥ ቅንብሮቹን ወደ ፋይል ላኩ፣ ወይም ትላልቅ ቅንብሮቹን ትተው ቅዳ"</string>
   <string name="morphe_settings_copy_without_large">ትልቁን ትቶ ቅዳ</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
-  <string name="morphe_settings_copy_without_large_success">ቅንብሮች ተቅዳዋል፣ የሚከተሉት ስል በይፋ አልተካተቱም፡ %s</string>
+  <string name="morphe_settings_copy_without_large_success">ቅንብሮች ተቅዳዋል፣ የሚከተሉት አልተካተቱም፡ %s</string>
   <string name="morphe_auto_export_title">የራስ-ወጪ ቅንብሮች</string>
   <string name="morphe_auto_export_summary_off">ጠፍቷል</string>
   <!-- %s is the path of the folder the settings file is saved to -->
@@ -125,7 +125,7 @@ Second \"item\" text"</string>
   <string name="morphe_auto_export_write_failed">የቅንብሮች ፋይሉን ማስቀመጥ አልተቻለም</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">ፓቾች</string>
-  <string name="morphe_settings_about_version">ትዕይንት</string>
+  <string name="morphe_settings_about_version">ስሪት</string>
   <string name="morphe_settings_about_prerelease">ቅድመ-ልቀት</string>
   <string name="morphe_settings_about_update_available">ማዘመኛ ይገኛል: %s</string>
   <string name="morphe_settings_about_update_hint">ፓቾችዎን ለማዘመን፣ ይህንን መተግበሪያ እንደገና ለመፓች Morpheን ይጠቀሙ</string>
@@ -166,7 +166,7 @@ Second \"item\" text"</string>
   <string name="morphe_debug_screen_title">ዲባጊንግ</string>
   <string name="morphe_debug_screen_summary">የላቁ የልማት አማራጮችን እና የምርመራ መዝገቦችን ያዋቅሩ</string>
   <string name="morphe_debug_level_title">የዲባግ ሎጊንግ</string>
-  <string name="morphe_debug_level_entry_disabled">ተሰርዟል</string>
+  <string name="morphe_debug_level_entry_disabled">ተሰናክሏል</string>
   <string name="morphe_debug_level_entry_debug">ዲባግ</string>
   <string name="morphe_debug_level_entry_verbose">ዝርዝር</string>
   <string name="morphe_debug_toast_on_error_title">በ Morphe ስህተት ላይ የቶስት ማሳወቂያ አሳይ</string>
@@ -244,7 +244,7 @@ Second \"item\" text"</string>
   <string name="microg_toast_not_installed_message">MicroG አልተጫነም። ይጫኑት</string>
   <string name="microg_dialog_title">ድርጊት ያስፈልጋል</string>
   <string name="microg_dialog_old_microg_title">አዲስ MicroG ያስፈልጋል</string>
-  <string name="microg_dialog_old_microg_message">"ይህ መተግበሪያ አሁን አዲሱን MicroG ይፈልጋል፣ እና ካጫኑት የድሮው MicroG ጋርこれაღመራ።
+  <string name="microg_dialog_old_microg_message">"ይህ መተግበሪያ አሁን አዲሱን MicroG ይፈልጋል፣ እና ካጫኑት የድሮው MicroG ጋር አይሰራም።
 
 የድሮው MicroG ወደ አዲሱ ሊዘመን አይችልም። ድረ-ገጹን ለመክፈት ይጫኑ፣ ከዚያ አዲሱን MicroG ያውርዱ እና ይጫኑ።
 
@@ -282,7 +282,7 @@ Second \"item\" text"</string>
   <string name="morphe_microg_remote_auth_summary">በMicroG በኩል ወደ ሌሎች የGoogle መተግበሪያዎች ለመግባት ያስችላል</string>
   <string name="morphe_microg_remote_auth_not_available">ወደ የቅርብ ጊዜው MicroG ማዘመን ያስፈልጋል</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
-  <string name="morphe_open_system_share_sheet_title">የስርዓቱን የမျှራ ሉህ ክፈት</string>
+  <string name="morphe_open_system_share_sheet_title">የስርዓቱን የማጋሪያ ሉህ ክፈት</string>
   <string name="morphe_open_system_share_sheet_summary">ይዘቶችን ሲያጋሩ ከመተግበሪያው ውስጠኛ ማጋሪያ ይልቅ በምትኩ የሲስተም ማጋሪያ ገጹን ይከፍታል</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">የመተግበሪያ ሊንክ አያያዝ</string>
@@ -302,7 +302,7 @@ Second \"item\" text"</string>
   <string name="morphe_experimental_app_version_dialog_confirm">⚠️ የሙከራውን እፈልጋለሁ</string>
   <string name="morphe_experimental_app_version_dialog_open_homepage">✅ የተረጋጋውን እፈልጋለሁ</string>
   <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">ለፓች ማሻሻያዎች በ应用程序 ውስጥ ማሳወቂያ አሳይ</string>
+  <string name="morphe_patches_update_notice_title">ለፓች ማሻሻያዎች በመተግበሪያው ውስጥ ማሳወቂያ አሳይ</string>
   <string name="morphe_patches_update_notice_entry_off">ጠፍቷል</string>
   <string name="morphe_patches_update_notice_entry_stable">የተረጋጉ ስሪቶች</string>
   <string name="morphe_patches_update_notice_entry_dev">የተረጋጉ እና የልማት ስሪቶች</string>
@@ -328,7 +328,7 @@ Second \"item\" text"</string>
   <string name="morphe_about_screen_title">ስለ Morphe</string>
   <string name="morphe_ads_screen_title">ማስታወቂያዎች</string>
   <string name="morphe_misc_screen_title">ልዩ ልዩ</string>
-  <string name="morphe_navigation_bar_screen_title">የማሰማሚያ ባር</string>
+  <string name="morphe_navigation_bar_screen_title">የናቪጌሽን ባር</string>
   <string name="morphe_post_buttons_screen_title">የፖስት ቁልፎች</string>
   <string name="morphe_custom_branding_icon_title">የመተግበሪያ ምልክት</string>
   <string name="morphe_download">አውርድ</string>
@@ -355,9 +355,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_type_entry_none">AI ያልሆነ ፍለጋ</string>
   <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
   <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
-  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano በዚህ መሣሪያ ላይ አይ поддержиም</string>
-  <string name="morphe_settings_ai_search_summary_gemini_nano">የሚፈልጉትን በመግለጽ ቅንብሮችን ያግኙ። በឧបករណ៍ው ላይ ያለውን Gemini Nano ይጠቀማል</string>
-  <string name="morphe_settings_ai_search_summary_embedding_gemma">የሚፈልጉትን በመግለጽ ቅንብሮችን ያግኙ። በឧបករណ៍ው ላይ ያለውን Gemma AI ይጠቀማል</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano በዚህ መሣሪያ ላይ አይደገፍም</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">የሚፈልጉትን በመግለጽ ቅንብሮችን ያግኙ። በመሳሪያው ላይ ያለውን Gemini Nano ይጠቀማል</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">የሚፈልጉትን በመግለጽ ቅንብሮችን ያግኙ። በመሳሪያው ላይ ያለውን Gemma AI ይጠቀማል</string>
   <string name="morphe_settings_ai_search_summary_unavailable">የAI ፍለጋ በአዳዲስ ስልኮች ላይ ይገኛል</string>
   <string name="morphe_settings_ai_search_delete_title">የAI ፍለጋ ማውረጃውን ይሰርዙ?</string>
   <string name="morphe_settings_ai_search_delete_message">%s ነፃ ያደርጋል። እንደገና Gemma Embeddings የሚመርጡ ከሆነ፣ በWi-Fi እንደገና ይወርዳል</string>
@@ -381,7 +381,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_download_failed">ማውረድ አልተሳካም። እባክዎ ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ</string>
   <string name="morphe_settings_assistant_model_no_space">በቂ የክምችት ቦታ የለም። ማውረዱ %s ነፃ ቦታ ይፈልጋል</string>
   <string name="morphe_settings_assistant_no_match">Morphe ገና ይህንን ማድረግ አይችልም</string>
-  <string name="morphe_settings_assistant_reason_match">ከ“%s” ጋር ይዛመዳል</string>
+  <string name="morphe_settings_assistant_reason_match">\"%s\"ን ያዛምዳል</string>
   <string name="morphe_settings_assistant_linked_reason">ከላይ በ%s ተጠቅሷል</string>
   <string name="morphe_settings_assistant_more">ሊረዱ የሚችሉ ሌሎች ቅንብሮች</string>
   <string name="morphe_settings_assistant_builtin_header">በ%s የራሱ ቅንጅቶች ውስጥ</string>

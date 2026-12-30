@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Gorde</string>
   <string name="morphe_quick_button_entry_follow">Jarraitu postua</string>
   <string name="morphe_quick_button_entry_hide">Ezkutatu</string>
-  <string name="morphe_quick_buttons_action_failed">Ezin izan da ekintza honek egin. Probatu Partekatzeko botoia.</string>
+  <string name="morphe_quick_buttons_action_failed">Ezin da ekintza hau egin. Saiatu Partekatze botoiaren hitzarmendia</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Desaktibu pantaila-argazkiaren popup-a</string>
   <string name="morphe_disable_screenshot_popup_summary">Pantaila-argazkia egitean agertzen den popup-a desaktibatzen du</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Ezkutatu \"Komunitate bat hasi\" atala</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Berriki bisitatutako komunitateen limitea</string>
-  <string name="morphe_recently_visited_limit_summary">Aukeratu zenbat komunitate gordetzeko (%1$s–%2$s). Limitea jaitsi إذا, Reddit-ek sarrerak zaharrenak ezabatuko ditu hurrengo bisitan</string>
+  <string name="morphe_recently_visited_limit_summary">Aukeratu zenbat komunitatea gordetzeko (%1$s-%2$s). Muga txikitu egiten baduzu, Redditek sarrera zaharrenak kenduko ditu komunitate batean hurrengo bisitan</string>
   <string name="morphe_recently_visited_limit_invalid">Sartu %1$s eta %2$s arteko zenbaki oso bat</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Erakutsi Morphe ezarpenak</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Jakinarazpen-iradokizunaren elkarrizketa automatikoki ixten du subreddit bat bisitatzean</string>
   <string name="morphe_permanently_disable_nsfw_title">Desgaitu betirako NSFW edukia</string>
   <string name="morphe_permanently_disable_nsfw_summary">Desgaitzen du NSFW edukia eta NSFW bilaketen emaitzak kontu guztirako eta aipatze gabeko arakastan. Ezin da honi bide atzera egin</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW edukia eta NSFW bilaketen emaitzak desgaituko dira kontu guztirako eta aipatze gabeko arakastan.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW edukia eta NSFW bilaketen emaitzak desaktibatuko dira kontu guztietan eta aupa anonimoan.
 
-Aplikazioan ezin da haudesgaitu. Aplikazioaren datuak garbitzeak bakarrik undo egiten du."</string>
+Ez da aplikazioan desaktiba daiteke. Aplikazioaren datuak garbitzeak bakarrik undo egiten du"</string>
   <string name="morphe_nsfw_blocked_title">NSFW edukia betirako desgaituta dago</string>
   <string name="morphe_nsfw_blocked_message">Eduki hau eskuragarri ez da, NSFW edukia betiko desaktibatuta dagoelako</string>
   <string name="morphe_remove_nsfw_dialog_title">Kendu NSFW ohartarazpen elkarrizketa-koadroa</string>
@@ -672,11 +672,11 @@ Aplikazioan ezin da haudesgaitu. Aplikazioaren datuak garbitzeak bakarrik undo e
   <string name="morphe_theme_contrast_bad_boxes">! Testua irakurtzea zailagoa izan daiteke (%s:1). Aplikazioak Redditren kolorea mantentzen du han</string>
   <string name="morphe_theme_reset_all">Berrezarri kolore guztiak</string>
   <string name="morphe_theme_reset_all_title">Berrezarri kolore guztiak?</string>
-  <string name="morphe_theme_reset_all_message">Tema kolore guztiak Reddit-en koloreetara itzuliko dira. Logoa eta letra-estiloaren konfigurazioak bermaizteko dira.</string>
+  <string name="morphe_theme_reset_all_message">Tema-kolore guztiak Reddit-en koloreetara itzuliko dira. Logoko eta letra- konfigurazioak mantenduko dira</string>
   <string name="morphe_theme_apply">Aplikatu</string>
   <string name="morphe_theme_apply_hint">Berraktazio Reddit kolore berriak erabiltzeko</string>
   <string name="morphe_theme_advanced_colors_title">Kolore aurreratuak</string>
-  <string name="morphe_theme_advanced_colors_summary">Kolore bakoitza bere aldetik, Material You-ren indarra eta hormigune botoia.</string>
+  <string name="morphe_theme_advanced_colors_summary">Kolore bakoitza bere aldetik, Material You-ren indarra eta horma-irudiaren botoia</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Ezkutatu Joera estanteak</string>
   <string name="morphe_hide_trending_shelves_summary">Joera-estanteak ezkutatzen ditu feed-etik eta bilaketa-iradokizunetatik</string>
@@ -858,7 +858,7 @@ Aplikazioan ezin da haudesgaitu. Aplikazioaren datuak garbitzeak bakarrik undo e
 &lt;br/&gt;&lt;br/&gt;
 Bertsio berriago bateko aplikazio-datuak ez dabiltza bertsio zaharragoekin, eta aplikazioak agian ez du behar bezala funtzionatuko.
 &lt;br/&gt;&lt;br/&gt;
-Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duzu eta ondoren bertsio zaharragoa instalatu."</string>
+Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duzu eta ondoren bertsio zaharragoa instalatu"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Ireki aplikazioaren informazioa</string>
   <string name="morphe_app_downgrade_dialog_title">Bertsio zaharragoa instalatzea ez da onartzen</string>
   <string name="morphe_comments_screen_title">Iruzkinak</string>

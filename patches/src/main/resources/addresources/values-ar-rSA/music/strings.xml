@@ -553,6 +553,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">يجعل غلاف العمل الفني للمشغل المصغر الزجاجي مستديراً، ويدوره مثل الأسطوانة أثناء تشغيل الأغنية</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">إخفاء شريط التقدم</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">يخفي شريط التقدم الموجود في أسفل المشغل المصغر الزجاجي</string>
+  <string name="morphe_music_liquid_glass_tint_title">تظليل</string>
+  <string name="morphe_music_liquid_glass_tint_summary">يضيف طبقة ناعمة بحيث تظل الأيقونات والنصوص سهلة القراءة فوق المحتوى الساطع</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">الصفحة الرئيسية</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">عينات</string>
@@ -702,9 +704,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_sheet_live_failed">تعذر الوصول إلى SoundProof. الأصوات مأخوذة من قاعدة البيانات اليومية، والتصويت غير متاح</string>
   <string name="morphe_music_soundproof_vote_failed_toast">فشل التصويت في SoundProof</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"تأتي بيانات الفنان من SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps)، ويتم تنزيلها مرة واحدة يومياً. التخطي لا يرسل أي شيء بخصوص ما تشغله. فتح ورقة SoundProof يرسل اسم الفنان الحالي إلى خادم SoundProof لعرض أحدث الأصوات وللتصويت. يميز الخادم المصوتين عن طريق عنوان IP، لذا قد يظهر تصويتك بشكل مختلف على شبكة أخرى.
+  <string name="morphe_music_soundproof_about_summary">"تأتي بيانات الفنانين من SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps)، ويتم تنزيلها مرة واحدة يومياً. التخطي لا يرسل أي معلومات عما تشغله. فتح ورقة SoundProof يرسل اسم الفنان الحالي إلى خادم SoundProof لعرض التصويتات الحديثة وللتصويت. يميز الخادم المصوتين عن طريق عنوان IP، لذا قد يظهر تصويتك بشكل مختلف على شبكة أخرى
 
-قاعدة البيانات مرخصة بموجب رخصة قاعدة البيانات المفتوحة ODC (ODbL). المدخلات من Soul Over AI بواسطة xoundbyte مرخصة بموجب CC BY 4.0. غير تابع لـ SoundProof أو Soul Over AI أو معتمد منهما."</string>
+قاعدة البيانات مرخصة بموجب رخصة قاعدة البيانات المفتوحة ODC (ODbL). الإدخالات من Soul Over AI بواسطة xoundbyte مرخصة بموجب CC BY 4.0. غير تابع لـ SoundProof أو Soul Over AI ولا معتمد منهما"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">تظهر هنا الفيديوهات والألبومات والأغاني المنفردة الجديدة للفنانين والقنوات التي تشترك فيها</string>
   <string name="morphe_music_subscriptions_loading">جارٍ تحميل بقية اشتراكاتك</string>
@@ -730,7 +732,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">أزرار الإجراءات الزجاجية</string>
   <string name="morphe_music_glass_action_buttons_summary">يعرض أزرار الإجراءات الخاصة بالمشغل، مثل الإعجاب والمشاركة، بنمط زجاجي، بحيث تظل مقروءة فوق الأعمال الفنية المتحركة</string>
   <string name="morphe_music_sharp_album_art_corners_title">زوايا حادة لغلاف الألبوم</string>
   <string name="morphe_music_sharp_album_art_corners_summary">يظهر غلاف الألبوم في المشغل بزوايا مربعة بدلاً من الزوايا المستديرة</string>
@@ -760,14 +761,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_source_all_disabled">جميع مزودي الخدمة معطّلون - كلمات الأغاني المدمجة وكلمات الأغاني المضمنة</string>
   <string name="morphe_music_lyrics_source_reset_title">إعادة تعيين ترتيب المزوّدين؟</string>
   <string name="morphe_music_lyrics_source_reset_message">استعادة الطلب الافتراضي للمزوّدين.</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"تتطلب قائمة Rime Wordlist أيضًا UniDict: في موفر القاموس غير المتصل، حدد \"الأحرف الصينية والكانتونية (UniDict)\" واترك التنزيل ينتهي أولًا. بدونه، لن تُعطي القائمة التي تقرأ الأحرف أي قراءة.
+  <string name="morphe_music_lyrics_rime_dict_empty">"تتطلب قائمة كلمات Rime أيضاً UniDict: في مزود القاموس غير المتصل بالإنترنت، حدد \"Chinese and Cantonese characters (UniDict)\" واتركها تكمل التنزيل أولاً. بدونها، لن تؤدي القائمة التي تقرأ الأحرف إلى أي قراءة
 
-حدد القوائم التي ينبغي أن تقرأها Rime Wordlist، ثم اضغط على حفظ لتنزيلها. تتم إزالة القائمة التي أضفتها عند إلغاء تحديدها.
+حدد القوائم التي يجب أن تقرأها قائمة كلمات Rime، ثم اضغط على حفظ لتنزيلها. يتم إزالة القائمة التي أضفتها عند إلغاء تحديدها
 
-كل قائمة هي جدول الكلمة إلى القراءة الخاص بك، وهو ملف .dict.yaml يحتوي على أسطر مثل:
+كل قائمة هي جدول خاص بك لتحويل الكلمة إلى قراءة، وهو ملف .dict.yaml يحتوي على أسطر مثل:
 字 ham
 典 din2
-تفصل الجداول بين الأعمدة: الكلمة، وقراءتها، واختياريًا وزن تلك القراءة. الأسطر التي تبدأ بـ # يتم تجاهلها. القوائم التي يستوردها الرأس يتم تنزيلها أيضًا."</string>
+تفصل علامات التبويب بين الأعمدة: الكلمة، وقراءتها، واختيارياً وزن تلك القراءة. يتم تجاهل الأسطر التي تبدأ بـ #. كما يتم تنزيل القوائم التي يستوردها الرأس أيضاً"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">لم يتم تحديد أي قائمة كلمات Rime للغة المذكورة أعلاه. انقر على هذا الاسم لتحديد واحد، أو اختر لغة تحتوي على قائمة</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">إضافة قائمة كلمات Rime</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">ملف .dict.yaml، أو ملف zip يحتويه، بأسطر مثل 字 ham و典 din2. تفصل الجداول بين الكلمة وقراءتها واختياريًا وزن تلك القراءة. القوائم التي يستوردها الرأس يتم تنزيلها أيضًا. يتم جلب القائمة عند تحديدها والضغط على حفظ، وعليك التحقق من ترخيصها</string>
@@ -829,8 +830,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">جلب كلمات الأغاني تلقائيًا عند التنزيل</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">حفظ كلمات الأغاني بشكل منفصل للأغاني وقوائم التشغيل التي تم تنزيلها، بما في ذلك التنزيلات الموجودة، وإزالتها عند حذف التنزيل، وإضافتها إلى الملفات الصوتية المصدرة</string>
   <string name="morphe_music_lyrics_download_notif_title">كلمات أغاني بلا اتصال</string>
-  <string name="morphe_music_lyrics_download_notif_finding">جاري البحث عن أغاني للحصول على كلمات أغاني بلا اتصال...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">جاري حفظ كلمات الأغاني بلا اتصال (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">البحث عن أغاني لكلمات الأغاني غير المتصلة بالإنترنت…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">جاري حفظ كلمات الأغاني غير المتصلة بالإنترنت (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">تم حفظ كلمات الأغاني بلا اتصال (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">الحصول على الرمز</string>
   <string name="morphe_music_token_dialog_log_in">تسجيل الدخول</string>
@@ -854,20 +855,20 @@ Second \"item\" text"</string>
 2. افتح DevTools ← Application ← Cookies ← open.spotify.com
 3. انسخ قيمة \"sp_dc\""</string>
   <string name="morphe_music_spotify_login_title">تسجيل الدخول إلى Spotify</string>
-  <string name="morphe_music_spotify_login_confirm">"تفتح صفحة تسجيل الدخول إلى Spotify في هذا التطبيق، ويتم حفظ ملف تعريف الارتباط sp_dc بمجرد تسجيل الدخول.
+  <string name="morphe_music_spotify_login_confirm">"تفتح صفحة تسجيل الدخول إلى Spotify في هذا التطبيق، ويتم حفظ ملف تعريف الارتباط sp_dc بمجرد تسجيل الدخول
 
-استخدام حساب Spotify بهذه الطريقة غير معتمد في شروط استخدام Spotify، وقد تقوم Spotify بحظر الحساب أو تعطيله.
+استخدام حساب Spotify بهذه الطريقة غير معتمد في شروط استخدام Spotify، وقد يقوم Spotify بحظر الحساب أو تعطيله
 
-سجل الدخول باستخدام بريد إلكتروني وكلمة مرور أو رمز تسجيل دخول. قد لا يعمل تسجيل الدخول باستخدام Google أو Facebook أو Apple هنا."</string>
+سجل الدخول باستخدام البريد الإلكتروني وكلمة المرور أو رمز تسجيل الدخول. قد لا يعمل تسجيل الدخول باستخدام Google أو Facebook أو Apple هنا"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: تم حفظ sp_dc</string>
   <string name="morphe_music_spotify_token_toast_cleared">سبوتيفاي: \"sp_cd\" تم مسحه</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: لم يعد sp_dc يعمل. قم بلصق رمز جديد في الإعدادات</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: رمز sp_dc غير صالح - يرجى التحقق والمحاولة مرة أخرى</string>
   <string name="morphe_music_apple_token_optional_hint">رمز Apple Music اختياري. بدونه، سيتم استخدام Lyrically كبديل</string>
   <string name="morphe_music_spicylyrics_key_title">مفتاح عميل Spicy Lyrics</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"أضف Morphe من كتالوج تطبيق Spicy Lyrics، ثم الصق مفتاح العميل الذي تتلقاه.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"أضف Morphe من دليل تطبيق Spicy Lyrics، ثم الصق مفتاح العميل الذي تتلقاه.
 
-استخدم المفتاح القابل للنشر (sl_pk_...). لا تدخل أبداً مفتاحاً سرياً (sl_sk_...) - يجب أن تظل المفاتيح السرية على الخادم."</string>
+استخدم المفتاح القابل للنشر (sl_pk_...). لا تدخل أبداً مفتاحاً سرياً (sl_sk_...) - يجب أن تبقى المفاتيح السرية على الخادم"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: تم حفظ مفتاح العميل</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: تم مسح مفتاح العميل</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: مفتاح العميل غير صالح - استخدم مفتاحاً قابلاً للنشر يبدأ بـ sl_pk_</string>
@@ -1020,8 +1021,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_photo_failed">تعذر تحميل الصورة المختارة</string>
   <string name="morphe_music_lyrics_share_card_cta">بطاقة مشاركة</string>
   <string name="morphe_music_lyrics_copy_text_cta">نسخ النص</string>
-  <string name="morphe_music_lyrics_share_loading_photo">جارٍ تحميل الصورة...</string>
-  <string name="morphe_music_lyrics_share_preparing">جارٍ إنشاء البطاقة...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">جارٍ تحميل الصورة…</string>
+  <string name="morphe_music_lyrics_share_preparing">جارٍ إنشاء البطاقة…</string>
   <string name="morphe_music_lyrics_share_color_swatch">عينة اللون %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">مسار غير معروف</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">الأحرف الصينية والكانتونية (UniDict، ~8 ميغابايت)</string>
@@ -1169,12 +1170,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">يجب أن يكون الحد الأدنى 0 أو أكبر. ويجب أن يكون الحد الأقصى أكبر من 0 وبحد أدنى يساوي الحد الأدنى</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">حدود طول السطر</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">حدود أسطر الكلمات والفنان للمشغل المصغر و MediaSession، ووزن الأحرف كاملة العرض</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"حد سطر كلمات الأغاني
-تقسيم الكلمات الطويلة إلى نصفين متوازنين. 0 لتعطيل التقسيم."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_artist">"حد أسطر الفنان
-تقسيم تنسيق المسار المأهول إلى إطارات متناوبة. 0 لتعطيل التقسيم."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"حد سطر كلمات الأغنية
+تقسيم كلمات الأغاني الطويلة إلى نصفين متوازنين. 0 يعطل التقسيم"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_artist">"حد سطر الفنان
+تقسيم تنسيق المسار المعبأ إلى إطارات دورية. 0 يعطل التقسيم"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"وزن الأحرف كاملة العرض
-ينطبق على كلا الحدين. عند 1.75، تُحسب أربعة أحرف كاملة العرض على أنها 7."</string>
+ينطبق على كلا الحدين. عند 1.75، تُحتسب أربعة أحرف كاملة العرض كـ 7"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">أدخل حدوداً بأرقام صحيحة من 0 إلى 10000 ووزناً للأحرف أكبر من 0</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">فاصل موسيقي</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">يظهر في المشغل المصغر و MediaSession أثناء الفاصل الموسيقي. كل سطر يمثل إطار حركة واحداً. {t} هو العنوان، و {a} هو الفنان، و {lrc} هو آخر سطر من كلمات الأغنية</string>
@@ -1269,9 +1270,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_no_text">لا توجد نصوص للمحاذاة - جاري النسخ بدلاً من ذلك</string>
   <string name="morphe_music_lyrics_transcribe_failed">تعذّر على QuickLRC معالجة هذا المسار</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">نفد رصيد QuickLRC لهذا المسار</string>
-  <string name="morphe_music_lyrics_about_summary">"تتم مطابقة الكلمات بالعنوان والفنان، وقد لا تعثر البيانات الوصفية غير المعتادة على شيء أو تجد نسخة خاطئة. استخدم التحديث للتبديل بين النسخ. المزوّدون المعلّمون بـ * يتطلبون رمزًا. لا يتم طلب جميع المزوّدين المفعّلين دائمًا بالترتيب الذي حددته، بل يستجيبون بحسب سرعتهم.
+  <string name="morphe_music_lyrics_about_summary">"يتم مطابقة كلمات الأغاني حسب العنوان والفنان، وقد لا تؤدي البيانات الوصفية غير العادية إلى العثور على شيء أو قد تؤدي إلى العثور على الإصدار الخاطئ. استخدم التحديث لتبديل الإصدارات. تتطلب المزودات المميزة بعلامة * رمز وصول. لا يتم طلب جميع المزودات المفعلة دائمًا بترتيبك، بل تستجيب بناءً على سرعتها
 
-تأتي الكلمات من خدمات تابعة لجهات خارجية غير مرتبطة بـ Morphe أو مدعومة أو معتمدة منها. يُستخدم كل منها كما هو: تبقى الكلمات ومدى توفرها وترخيصها لدى تلك الخدمات وأصحاب حقوقها، وقد يخضع استخدامها لشروط الخدمة الخاصة بها. ما يصل إلى خدمة مفعّلة هو فقط الاستعلام الذي طلبته - العنوان والفنان ومعرّف الفيديو حيث تحتاجه تلك الخدمة. تعمل نقطة نهاية الذكاء الاصطناعي الاختيارية ونسخ QuickLRC فقط بعد تكوينهما، وتتلقيان نص الكلمات أو عنوان URL لفيديو المسار."</string>
+كلمات الأغاني تأتي من خدمات خارجية غير تابعة لـ Morphe أو برعايتها أو مصادقتها. يتم استخدام كل منها كما هي: تظل كلمات الأغاني وتوافرها وتراخيصها تابعة لتلك الخدمات ومرخصيها، وقد يخضع استخدامها لشروط الخدمة الخاصة بهم. ما يصل إلى الخدمة المفعلة هو فقط البحث الذي طلبته - العنوان، والفنان، ومعرف الفيديو حيثما تحتاجه تلك الخدمة. لا يعمل نقطة نهاية الذكاء الاصطناعي الاختيارية ونسخ QuickLRC إلا بعد تهيئتهما، ويستلمان نص كلمات الأغاني أو رابط فيديو المسار"</string>
   <string name="morphe_music_lyrics_source_advice_summary">قم بتمكين مزوّدي الخدمة الذين تستخدمهم فقط، أو احتفظ بالإعدادات الافتراضية - يمكن أن تؤدي الطلبات المستمرة إلى إرهاق مواقع الكلمات الخاصة بالمجتمعات الصغيرة</string>
   <string name="morphe_music_lyrics_hide_info_title">إخفاء سطر الإسناد</string>
   <string name="morphe_music_lyrics_hide_info_summary">إخفاء سطر الإسناد الظاهر أسفل الكلمات.</string>
@@ -1386,9 +1387,9 @@ Second \"item\" text"</string>
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">لم يتم العثور على رابط %s لهذه الأغنية</string>
   <string name="morphe_music_background_audio_video_search_title">البحث في الخلفية</string>
-  <string name="morphe_music_background_audio_video_search_summary">يبحث عن الإصدار الآخر من كل مقطع أثناء تشغيله، بحيث يكون التبديل أسرع وتظهر نقطة على مفتاح التبديل تشير إلى العثور على فيديو موسيقي. يستهلك المزيد من البيانات والبطارية</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">البحث عبر Wi-Fi فقط</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">يتم إيقاف البحث في الخلفية مؤقتًا عند استخدام بيانات الهاتف. يؤدي النقر على مفتاح التبديل إلى البحث يدويًا</string>
+  <string name="morphe_music_audio_video_search_summary">يبحث عن الإصدار الآخر من كل مسار أثناء تشغيله، بحيث يكون التبديل أسرع وتظهر نقطة على مفتاح التبديل تشير إلى العثور على فيديو موسيقي. يستهلك المزيد من البيانات والبطارية</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">فقط Wi-Fi</string>
+  <string name="morphe_music_audio_video_search_entry_always">دائمًا</string>
   <string name="morphe_music_audio_video_switch_versions">اختر إصدارًا</string>
   <string name="morphe_music_audio_video_switch_search_again">بحث مرة أخرى</string>
   <string name="morphe_music_audio_video_switch_current_picture">عرض الفيديو الحالي</string>
@@ -1673,9 +1674,19 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_sync_other_account_message">"لم يتم العثور على قائمة التشغيل الاحتياطية لهذا الجهاز في هذا الحساب. ربما تم تغييرها أو حذفها، أو أن حسابًا آخر قد سجل الدخول.
 
 هل تريد استخدام هذا الحساب للنسخ الاحتياطي من الآن فصاعدًا؟"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">لقد عدت ومعي مفضلاتك! تم استعادة %1$s أغنية (%2$s في قائمة انتظار التنزيل).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">مرحبًا، لقد عدت ومعي مفضلاتك! تم استعادة %1$s أغنية (%2$s في قائمة انتظار التنزيل)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">لقد عدت ومعي مفضلاتك!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">لقد افتقدتك أيضاً! تنزيلاتك الذكية المفضلة عادت إلى هنا.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">لقد افتقدتك أيضًا! تنزيلاتك الذكية المفضلة عادت إلى هنا</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">اللغة والخدمة المستخدمة لترجمة التعليقات</string>
+  <string name="morphe_live_chat_translate_exclude_title">اللغات المستبعدة</string>
+  <string name="morphe_live_chat_translate_exclude_summary">التعليقات بهذه اللغات غير مترجمة</string>
+  <string name="morphe_caption_language_search">بحث عن اللغات</string>
+  <string name="morphe_caption_language_no_matches">لا توجد لغات مطابقة</string>
+  <string name="morphe_caption_language_separator">"، "</string>
+  <string name="morphe_vot_translation_service_title">مزوّد الترجمة</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">مفتاح DeepL API</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">مفتاح DeepL API الخاص بك. يتم استخدام ترجمة Google في حال فشل DeepL، كما هو الحال عند الوصول إلى الحد الشهري للمفتاح</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">مثلاً: إخفاء زر الترقية، إظهار كلمات الأغاني، تخطي المقاطع الممولة</string>
   <string name="morphe_settings_assistant_offtopic_note">أجد فقط إعدادات لتخصيص وتعديل تطبيق YouTube Music. جرّب شيئًا مثل \"إخفاء زر الترقية\" أو \"إظهار كلمات الأغاني\"</string>
@@ -1844,9 +1855,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">استبدل %s بأغنية أخرى</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">مخطط الطيف</string>
-  <string name="morphe_music_spectrogram_summary">يضيف مخطط الطيف إلى قائمة المشغل، والذي يعرض مخططًا طيفيًا مباشرًا للأغنية</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">زر مخطط الطيف في الشريط العلوي</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">ينقل مخطط الطيف من قائمة المشغل إلى الشريط العلوي للمشغل</string>
+  <string name="morphe_music_spectrogram_button_summary">يعرض مخطط طيف حي للأغنية</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">في قائمة المشغل</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">في الشريط العلوي للمشغل</string>
   <string name="morphe_music_spectrogram_settings">الإعدادات</string>
   <string name="morphe_music_spectrogram_now">الآن</string>
   <string name="morphe_music_spectrogram_waiting">شغّل أغنية لرؤية الطيف هنا</string>

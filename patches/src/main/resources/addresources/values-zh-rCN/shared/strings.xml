@@ -103,9 +103,9 @@ Second \"item\" text"</string>
 
 私密数据就和密码一样，绝不应分享"</string>
   <string name="morphe_settings_copy_too_large_title">设置内容过多，无法复制</string>
-  <string name="morphe_settings_copy_too_large_message">"您的设置内容过多，部分键盘可能无法复制，导致部分设置丢失。
+  <string name="morphe_settings_copy_too_large_message">"您的设置内容过大，某些键盘无法复制，部分设置可能会丢失。
 
-请将设置导出为文件以保存所有内容，或在不包含最大设置项的情况下进行复制。"</string>
+请将设置导出到文件以保存全部内容，或在不包含最大设置的情况下进行复制"</string>
   <string name="morphe_settings_copy_without_large">不包含最大项复制</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">设置已复制，排除项：%s</string>
@@ -381,7 +381,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_download_failed">下载失败。请检查网络连接后重试</string>
   <string name="morphe_settings_assistant_model_no_space">存储空间不足。下载需要 %s 的可用空间</string>
   <string name="morphe_settings_assistant_no_match">Morphe 尚不支持此操作</string>
-  <string name="morphe_settings_assistant_reason_match">匹配 “%s”</string>
+  <string name="morphe_settings_assistant_reason_match">匹配 \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">由上方的 %s 提及</string>
   <string name="morphe_settings_assistant_more">其他可能有所帮助的设置</string>
   <string name="morphe_settings_assistant_builtin_header">在 %s 的自有设置中</string>

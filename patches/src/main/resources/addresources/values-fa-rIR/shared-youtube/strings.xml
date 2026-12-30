@@ -139,14 +139,14 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView خاموش است یا نصب نشده است.
 
-پخش ویدیو به Android System WebView نیاز دارد. آن را فعال کرده و به آخرین نسخه به‌روزرسانی کنید.
+پخش ویدیو به Android System WebView نیاز دارد. آن را روشن کرده و به آخرین نسخه به‌روزرسانی کنید.
 
-برای باز کردن Android System WebView روی OK ضربه بزنید."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView قدیمی است (نسخه %s).
+برای باز کردن Android System WebView روی OK ضربه بزنید"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"نسخه Android System WebView قدیمی است (نسخه %s).
 
-پخش ویدیو ممکن است تا زمانی که Android System WebView به آخرین نسخه به‌روزرسانی نشود، با خطا مواجه شود.
+تا زمانی که Android System WebView به آخرین نسخه به‌روزرسانی نشود، ممکن است پخش ویدیو با خطا مواجه شود.
 
-برای باز کردن Android System WebView روی OK ضربه بزنید."</string>
+برای باز کردن Android System WebView روی OK ضربه بزنید"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView نصب نیست. برای رفع مشکل پخش ویدیو، آن را نصب کنید</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">صوت اصلی را به جای نسخه‌ای با محدوده دینامیکی فشرده پخش می‌کند</string>
   <string name="morphe_disable_loudness_normalization_title">غیرفعال کردن نرمال‌سازی بلندی صدا</string>
   <string name="morphe_disable_loudness_normalization_summary">صداهای بلند را با صدای اصلی پخش می‌کند، به جای اینکه آن‌ها را به یک سطح استاندارد کاهش دهد</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">نادیده گرفتن تمرکز صوتی</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">صدا را با موسیقی، بازی‌ها، پادکست‌ها یا استریم از برنامه دیگری ترکیب کنید، بدون اینکه هیچ‌کدام باعث توقف دیگری شود</string>
+  <string name="morphe_ignore_audio_focus_summary">هم‌زمان با سایر برنامه‌هایی که صدا پخش یا ضبط می‌کنند، پخش می‌شود. همچنین پخش برای تماس‌های تلفنی یا هشدارها متوقف نمی‌شود</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">اجبار زبان صدای اصلی</string>
   <string name="morphe_force_original_audio_summary">همیشه ترک صوتی اصلی ویدئو را به‌جای نسخهٔ دوبله‌شده پخش می‌کند</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"تا زمانی که کد اصلاح شود، ویدیوها بدون افکت نمایش داده می‌شوند. این خطا را به هوش مصنوعی که کد را نوشته است بدهید:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"کد در داخل یک تابع یا کامنت به پایان می‌رسد، بنابراین احتمالاً هنگام کپی یا چسباندن قطع شده است. متن چسبانده شده می‌تواند در %s کاراکتر قطع شود.
+  <string name="morphe_video_effects_custom_cut_off_message">"کد در داخل یک تابع یا کامنت به پایان می‌رسد، بنابراین احتمالا هنگام کپی یا چسباندن قطع شده است. متن چسبانده شده می‌تواند در %s کاراکتر قطع شود.
 
-از هوش مصنوعی بخواهید کد کوتاه‌تری ارائه دهد یا کد را در بخش‌های مختلف بچسبانید."</string>
+از هوش مصنوعی بخواهید کد کوتاه‌تری ارائه دهد یا کد را در بخش‌های مختلف بچسبانید"</string>
   <string name="morphe_video_effects_custom_copy_error">کپی خطا</string>
   <string name="morphe_video_effects_custom_save_anyway">به‌هر‌حال ذخیره کن</string>
   <string name="morphe_video_effects_custom_delete_title">حذف افکت؟</string>
@@ -414,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">یک فایل فونت TTF یا OTF انتخاب کنید</string>
   <string name="morphe_custom_font_file_invalid">فایل انتخاب‌شده فونت TTF یا OTF نیست</string>
   <string name="morphe_custom_font_failed_to_load">فونت سفارشی بارگذاری نشد و غیرفعال است</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">سبک شیشه</string>
+  <string name="morphe_glass_style_summary">شیشه مات آنچه را که پشت آن است محو می‌کند، شیشه مایع همچنین آن را خم می‌کند. گزینه Off شیشه را در همه جا خاموش می‌کند، صرف‌نظر از آنچه در پایین انتخاب شده است</string>
+  <string name="morphe_glass_style_entry_frosted">مات</string>
+  <string name="morphe_glass_style_entry_liquid">مایع</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">منوهای شیشه‌ای</string>
-  <string name="morphe_glass_menus_screen_summary">منوها به صورت شیشه مات روی محتوای محو شده در پشت آن‌ها</string>
+  <string name="morphe_glass_menus_screen_title">منوها</string>
   <string name="morphe_glass_menus_title">فعال‌سازی منوهای شیشه‌ای</string>
-  <string name="morphe_glass_menus_summary">منوها و صفحات پایین را به صورت شیشه مات نمایش می‌دهد، در حالی که محتوای پشت آن‌ها تار می‌شود</string>
+  <string name="morphe_glass_menus_summary">منوها و صفحات پایین را به صورت شیشه‌ای نمایش می‌دهد، به‌طوری که محتوای پشت آن‌ها مات شود</string>
   <string name="morphe_glass_menus_opacity_summary">میزان پوشش محتوای تار شده توسط منو (۰ شفاف، ۱۰۰ کدر)</string>
   <string name="morphe_glass_menus_blur_title">تاری</string>
   <string name="morphe_glass_menus_blur_summary">میزان تاری محتوای پشت منو</string>
@@ -505,6 +513,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_appearance_title">ظاهر</string>
   <string name="morphe_buttons_category_title">دکمه‌ها</string>
   <string name="morphe_glass_category_title">شیشه</string>
+  <string name="morphe_glass_places_category_title">کجا استفاده شود</string>
+  <string name="morphe_glass_screen_summary">افکت شیشه‌ای برای نوار ناوبری، مینی‌پلیر، منوها و سایر بخش‌های برنامه</string>
   <string name="morphe_cancel">لغو</string>
   <string name="morphe_comments_screen_summary">انتخاب کنید کدام مؤلفه‌ها در بخش دیدگاه‌ها نمایش داده شوند</string>
   <string name="morphe_comment_translate_title">ترجمه نظرات</string>

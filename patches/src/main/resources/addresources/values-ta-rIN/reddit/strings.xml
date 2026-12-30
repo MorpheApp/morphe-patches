@@ -453,7 +453,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">சேமி</string>
   <string name="morphe_quick_button_entry_follow">பதிவைப் பின்தொடர்</string>
   <string name="morphe_quick_button_entry_hide">மறைக்கவும்</string>
-  <string name="morphe_quick_buttons_action_failed">இந்தச் செயலை இயக்க முடியவில்லை. பகிர் பொத்தானை முயற்சிக்கவும்.</string>
+  <string name="morphe_quick_buttons_action_failed">இந்தச் செயலை இயக்க முடியவில்லை. பகிர் பொத்தானை முயற்சிக்கவும்</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">தேடல் பட்டை லோகோவை மறைக்கவும்</string>
@@ -473,7 +473,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">\'ஒரு சமூகத்தைத் தொடங்குங்கள்\' அடுக்கு மறைக்கவும்</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">சமீபத்தில் பார்வையிட்ட சமூக வரம்பு</string>
-  <string name="morphe_recently_visited_limit_summary">எத்தனை சமூகங்களை வைத்திருக்க வேண்டும் என்பதைத் தேர்வு செய்யவும் (%1$s–%2$s). நீங்கள் வரம்பைக் குறைத்தால், அடுத்த முறை நீங்கள் ஒரு சமூகத்தைப் பார்வையிடும்போது, Reddit பழைய பதிவுகளை நீக்கிவிடும்</string>
+  <string name="morphe_recently_visited_limit_summary">எத்தனை சமூகங்களை வைத்திருக்க வேண்டும் என்பதைத் தேர்வு செய்யவும் (%1$s-%2$s). நீங்கள் வரம்பைக் குறைத்தால், அடுத்த முறை நீங்கள் ஒரு சமூகத்தைப் பார்வையிடும்போது, Reddit பழைய பதிவுகளை நீக்கிவிடும்</string>
   <string name="morphe_recently_visited_limit_invalid">%1$s முதல் %2$s வரையிலான முழு எண்ணை உள்ளிடவும்</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe அமைப்புகளைக் காட்டு</string>
@@ -511,9 +511,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ பதிவை திறக்கும்போது முதிர்ந்த உள்ளடக்க எச்சரிக்கையைத் தானாகவே ஏற்கிறது. இதற்கு Reddit அமைப்புகளில் முதிர்ந்த உள்ளடக்கத்தை இயக்க வேண்டும்</string>
   <string name="morphe_permanently_disable_nsfw_title">NSFW உள்ளடக்கத்தை நிரந்தரமாக முடக்கவும்</string>
   <string name="morphe_permanently_disable_nsfw_summary">அனைத்து கணக்குகளுக்கும் மற்றும் அநாமதேய உலாவலுக்கும் NSFW உள்ளடக்கம் மற்றும் NSFW தேடல் முடிவுகளை முடக்குகிறது. இதை மாற்ற முடியாது</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"அனைத்து கணக்குகளுக்கும் மற்றும் அநாமதேய உலாவலுக்கும் NSFW உள்ளடக்கம் மற்றும் NSFW தேடல் முடிவுகள் முடக்கப்படும்.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"அனைத்து கணக்குகளுக்கும் மற்றும் பெயர் குறிப்பிடாத உலாச்சலுக்கும் NSFW உள்ளடக்கம் மற்றும் NSFW தேடல் முடிவுகள் முடக்கப்படும்.
 
-இதை செயலியினூடாக ஆஃப் செய்ய முடியாது. செயலி தரவை அழித்தால் மட்டுமே இதை மாற்ற முடியும்."</string>
+இதை ஆப்-இல் ஆஃப் செய்ய முடியாது. ஆப் தரவை அழித்தால் மட்டுமே இதை மாற்ற முடியும்"</string>
   <string name="morphe_nsfw_blocked_title">NSFW உள்ளடக்கம் நிரந்தரமாக முடக்கப்பட்டுள்ளது</string>
   <string name="morphe_nsfw_blocked_message">NSFW உள்ளடக்கம் நிரந்தரமாக முடக்கப்பட்டிருப்பதால், இந்த உள்ளடக்கம் கிடைக்கவில்லை</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -628,11 +628,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! உரையைப் படிப்பது கடினமாக இருக்கலாம் (%s:1). ஆப் அங்கு Reddit-ன் நிறத்தை அப்படியே வைத்திருக்கிறது</string>
   <string name="morphe_theme_reset_all">அனைத்து நிறங்களையும் மீட்டமைக்கவும்</string>
   <string name="morphe_theme_reset_all_title">அனைத்து நிறங்களையும் மீட்டமைக்கவா?</string>
-  <string name="morphe_theme_reset_all_message">ஒவ்வொரு தீம் நிறமும் மீண்டும் Reddit-ன் சொந்த நிறத்திற்கு மாறும். லோகோ மற்றும் எழுத்துரு அமைப்புகள் அப்படியே இருக்கும்.</string>
+  <string name="morphe_theme_reset_all_message">ஒவ்வொரு தீம் நிறமும் மீண்டும் Reddit-இன் சொந்த நிறத்திற்குத் திரும்பும். லோகோ மற்றும் எழுத்துரு அமைப்புகள் அப்படியே இருக்கும்</string>
   <string name="morphe_theme_apply">பயன்படுத்து</string>
   <string name="morphe_theme_apply_hint">புதிய நிறங்களைப் பயன்படுத்த Reddit-ஐ மீண்டும் தொடங்கவும்</string>
   <string name="morphe_theme_advanced_colors_title">மேம்படுத்தப்பட்ட நிறங்கள்</string>
-  <string name="morphe_theme_advanced_colors_summary">தனித்தனி நிறங்கள், Material You வலிமை மற்றும் வால்பேப்பப் பொத்தான்.</string>
+  <string name="morphe_theme_advanced_colors_summary">ஒவ்வொரு நிறமும் தனித்தனியாக, Material You வலிமை மற்றும் வால்பேப்பர் பொத்தான்</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <!-- layout.videopip.videoPipPatch -->
   <string name="morphe_video_pip_title">பிக்சர்-இன்-பிக்சர்</string>
@@ -787,11 +787,11 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_post_cards_screen_summary">கார்டு стиль, உருண்டையான கார்டுகள், மீடியா அளவு மற்றும் டேப்லெட் கிரிட்</string>
   <string name="morphe_appearance_section_theme_title">தீம்</string>
   <string name="morphe_appearance_theme_screen_summary">தீம்கள், முன்னோட்டம் மற்றும் வண்ணங்கள்</string>
-  <string name="morphe_app_downgrade_dialog_message">"இந்த Reddit நிறுவல் &lt;b&gt;%1$s&lt;/b&gt;-லிருந்து &lt;b&gt;%2$s&lt;/b&gt; ஆகக் குறைக்கப்பட்டுள்ளது
+  <string name="morphe_app_downgrade_dialog_message">"இந்த Reddit நிறுவல் &lt;b&gt;%1$s&lt;/b&gt;-லிருந்து &lt;b&gt;%2$s&lt;/b&gt;-க்குக் குறைக்கப்பட்டுள்ளது
 &lt;br/&gt;&lt;br/&gt;
-புதிய பதிப்பின் செயலி தரவு பழைய பதிப்புகளுடன் வேலை செய்யாது மற்றும் செயலி சரியாக வேலை செய்யாமல் போகலாம்.
+புதிய பதிப்பின் ஆப் தரவு பழைய பதிப்புகளுடன் வேலை செய்யாது மற்றும் ஆப் சரியாக வேலை செய்யாமல் போகலாம்.
 &lt;br/&gt;&lt;br/&gt;
-பழைய பதிப்பைப் பயன்படுத்த, நீங்கள் Reddit-ஐ &lt;b&gt;நீக்கிவிட்டு&lt;/b&gt; அதன் பிறகு பழைய பதிப்பை நிறுவ வேண்டும்."</string>
+பழைய பதிப்பைப் பயன்படுத்த, நீங்கள் Reddit-ஐ &lt;b&gt;அன்இன்ஸ்டால் செய்ய வேண்டும்&lt;/b&gt; மற்றும் பிறகு பழைய பதிப்பை நிறுவ வேண்டும்"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">செயலி தகவலைத் திறக்கவும்</string>
   <string name="morphe_app_downgrade_dialog_title">பதிப்பு குறைப்பு ஆதரிக்கப்படவில்லை</string>
   <string name="morphe_comments_screen_title">கருத்துகள்</string>

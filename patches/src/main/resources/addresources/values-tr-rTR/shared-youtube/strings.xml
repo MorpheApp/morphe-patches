@@ -138,14 +138,14 @@ YouTube Premium kullanıcısıysanız, bu ayar gerekli olmayabilir"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView kapalı veya yüklü değil.
 
-Video oynatma Android System WebView gerektirir. Lütfen bunu açın ve en son sürüme güncelleyin.
+Video oynatma için Android System WebView gereklidir. Lütfen açın ve en son sürüme güncelleyin.
 
-Android System WebView'u açmak için TAMAM'a dokunun."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView güncel değil (sürüm %s).
+Android System WebView'ı açmak için Tamam'a dokunun"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView sürümü eski (%s).
 
 Android System WebView en son sürüme güncellenene kadar video oynatma başarısız olabilir.
 
-Android System WebView'u açmak için TAMAM'a dokunun."</string>
+Android System WebView'ı açmak için Tamam'a dokunun"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView yüklü değil. Video oynatmayı düzeltmek için yükleyin</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -279,6 +279,10 @@ Oturum açmak için aşağıdan devam'a basın"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Sıkıştırılmış dinamik aralığa sahip sürüm yerine orijinal sesi çalar</string>
   <string name="morphe_disable_loudness_normalization_title">Ses yüksekliği normalleştirmeyi devre dışı bırak</string>
   <string name="morphe_disable_loudness_normalization_summary">Yüksek sesi standart bir seviyeye düşürmek yerine orijinal ses seviyesinde çalar</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ses odağını yoksay</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Sesi müzik, oyunlar, podcast\'ler veya başka bir uygulamadan gelen bir yayınla, birbirini durdurmadan karıştırın</string>
+  <string name="morphe_ignore_audio_focus_summary">Ses çalan veya kaydeden diğer uygulamalarla aynı anda çalışır. Ayrıca telefon aramaları veya alarmlar için oynatma duraklatılmaz</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Orijinal ses dilini zorla</string>
   <string name="morphe_force_original_audio_summary">Videoda dublajlı versiyon yerine her zaman orijinal ses parçasını oynatır</string>
@@ -304,9 +308,9 @@ Oturum açmak için aşağıdan devam'a basın"</string>
   <string name="morphe_video_effects_custom_error_message">"Kod düzeltilene kadar videolar efekt olmadan gösterilir. Bu hatayı kodu yazan yapay zekaya iletin:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kod bir fonksiyonun veya yorumun içinde bitiyor, bu nedenle kopyalanırken veya yapıştırılırken muhtemelen kesilmiş. Yapıştırılan metin %s karakterde kesilebilir.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kod bir fonksiyon veya yorumun içinde bitiyor, bu nedenle kopyalanırken veya yapıştırılırken muhtemelen kesildi. Yapıştırılan metin %s karakterde kesilmiş olabilir.
 
-Yapay zekadan daha kısa bir kod isteyin veya kodu parçalar halinde yapıştırın."</string>
+Yapay zekadan daha kısa bir kod isteyin veya kodu parçalar halinde yapıştırın"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopyalama hatası</string>
   <string name="morphe_video_effects_custom_save_anyway">Yine de kaydet</string>
   <string name="morphe_video_effects_custom_delete_title">Efekt silinsin mi?</string>
@@ -413,11 +417,15 @@ Daha sonra kapatılırsa, arayüz hatalarını önlemek için uygulama verilerin
   <string name="morphe_custom_font_file_summary">Bir TTF veya OTF yazı tipi dosyası seçin</string>
   <string name="morphe_custom_font_file_invalid">Seçilen dosya bir TTF veya OTF yazı tipi değil.</string>
   <string name="morphe_custom_font_failed_to_load">Özel yazı tipi yüklenemedi ve devre dışı bırakıldı.</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Cam stili</string>
+  <string name="morphe_glass_style_summary">Buzlu cam arkasındakini bulanıklaştırır, sıvı cam ise aynı zamanda büker. Kapalı seçeneği, aşağıda ne seçilirse seçilsin cam efektini her yerde kapatır</string>
+  <string name="morphe_glass_style_entry_frosted">Buzlu</string>
+  <string name="morphe_glass_style_entry_liquid">Sıvı</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Cam menüler</string>
-  <string name="morphe_glass_menus_screen_summary">Arkalarındaki bulanık içeriğin üzerinde buzlu cam şeklinde menüler</string>
+  <string name="morphe_glass_menus_screen_title">Menüler</string>
   <string name="morphe_glass_menus_title">Cam menüleri etkinleştir</string>
-  <string name="morphe_glass_menus_summary">Menüleri ve alt sayfaları, arkalarındaki içerik bulanıklaştırılmış şekilde buzlu cam olarak gösterir</string>
+  <string name="morphe_glass_menus_summary">Menüleri ve alt sayfaları, arkalarındaki içerik bulanıklaştırılmış şekilde cam efektiyle gösterir</string>
   <string name="morphe_glass_menus_opacity_summary">Menünün bulanık içeriği ne kadar kapladığı (0 şeffaf, 100 opaktır)</string>
   <string name="morphe_glass_menus_blur_title">Bulanıklık</string>
   <string name="morphe_glass_menus_blur_summary">Menünün arkasındaki içeriğin ne kadar bulanıklaştırılacağı</string>
@@ -504,6 +512,8 @@ Daha sonra kapatılırsa, arayüz hatalarını önlemek için uygulama verilerin
   <string name="morphe_appearance_title">Görünüm</string>
   <string name="morphe_buttons_category_title">Butonlar</string>
   <string name="morphe_glass_category_title">Cam</string>
+  <string name="morphe_glass_places_category_title">Nerede kullanılır</string>
+  <string name="morphe_glass_screen_summary">Gezinti çubuğunun, mini oynatıcının, menülerin ve uygulamanın diğer bölümlerinin cam efekti</string>
   <string name="morphe_cancel">İptal</string>
   <string name="morphe_comments_screen_summary">Yorumlar bölümünde hangi bileşenlerin görüneceğini seçin</string>
   <string name="morphe_comment_translate_title">Yorumları çevir</string>

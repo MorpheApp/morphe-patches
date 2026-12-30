@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Saglabāt</string>
   <string name="morphe_quick_button_entry_follow">Sekot ierakstam</string>
   <string name="morphe_quick_button_entry_hide">Slēpt</string>
-  <string name="morphe_quick_buttons_action_failed">Šo darbību neizdevās izveikt. Mēģiniet izmantot pogu \"Kopīgot\".</string>
+  <string name="morphe_quick_buttons_action_failed">Neizdevās izpildīt šo darbību. Mēģiniet izmantot pogu \"Kopīgot\"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Atslēgt ekrānuzņēmuma uznirstošo logu</string>
   <string name="morphe_disable_screenshot_popup_summary">Atslēgt uznirstošo logu, kas parādās, veicot ekrānuzņēmumu</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Slēpt plauktu \"Izveido kopienu\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Nesen apmeklēto kopienu limits</string>
-  <string name="morphe_recently_visited_limit_summary">Izvēlieties, cik kopienas saglabāt (%1$s–%2$s). Ja samazināsiet limitu, Reddit izdzēs vecākos ierakstus nākamreiz, kad apmeklēsiet kopienu</string>
+  <string name="morphe_recently_visited_limit_summary">Izvēlieties, cik kopienas saglabāt (%1$s-%2$s). Ja samazināsiet ierobežojumu, Reddit izdzēs vecākos ierakstus nākamajā reizē, kad apmeklēsiet kopienu</string>
   <string name="morphe_recently_visited_limit_invalid">Ievadiet vesalo skaitli no %1$s līdz %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Rādīt Morphe iestatījumus</string>
@@ -555,7 +555,7 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">Deaktivē NSFW saturu un NSFW meklēšanas rezultātus visiem kontiem un anonīmai pārlūkošanai. Šo darbību nevar atsaukt</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW saturs un NSFW meklēšanas rezultāti tiks deaktivēti visiem kontiem un anonīmai pārlūkošanai.
 
-Šo iestatījumu nevar izmainīt lietotnē. To var atsaukt tikai, izdzēšot lietotnes datus."</string>
+To nevar izslēgt lietotnē. To var atsaukt, tikai izdzēšot lietotnes datus"</string>
   <string name="morphe_nsfw_blocked_title">NSFW saturs ir pastāvīgi deaktivēts</string>
   <string name="morphe_nsfw_blocked_message">Šis saturs nav pieejams, jo NSFW saturs ir pastāvīgi deaktivēts</string>
   <string name="morphe_remove_nsfw_dialog_title">Noņemt NSFW brīdinājuma dialogu</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! Tekstu var būt grūti lasīt (%s:1). Lietotne tur saglabāja Reddit krāsu</string>
   <string name="morphe_theme_reset_all">Atiestat visas krāsas</string>
   <string name="morphe_theme_reset_all_title">Atiestat visas krāsas?</string>
-  <string name="morphe_theme_reset_all_message">Katra tēmas krāsa tiek mainīta atpakaļ uz Reddit oriģinālajām. Logo un fonta iestatījumi paliek.</string>
+  <string name="morphe_theme_reset_all_message">Katra tēmas krāsa tiek mainīta atpakaļ uz Reddit oriģinālo. Logotips un fonta iestatījumi paliek</string>
   <string name="morphe_theme_apply">Lietot</string>
   <string name="morphe_theme_apply_hint">Restartējiet Reddit, lai izmantotu jaunās krāsas</string>
   <string name="morphe_theme_advanced_colors_title">Papildus krāsas</string>
-  <string name="morphe_theme_advanced_colors_summary">Katra krāsa atsevišķi, Material You intensitāte un tapetes pogas.</string>
+  <string name="morphe_theme_advanced_colors_summary">Katra krāsa atsevišķi, Material You intensitāte un tapetes poga</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Slēpt Trending plauktus</string>
   <string name="morphe_hide_trending_shelves_summary">Slēpj Trending plauktus no plūsmes un meklēšanas ieteikumiem</string>
@@ -858,7 +858,7 @@ Second \"item\" text"</string>
 &lt;br/&gt;&lt;br/&gt;
 Jaunākas versijas lietotnes dati nedarbojas ar vecākām versijām, un lietotne var nedarboties pareizi.
 &lt;br/&gt;&lt;br/&gt;
-Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; Reddit un pēc tam jāinstalē vecākā versija."</string>
+Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; Reddit un pēc tam jāinstalē vecākā versija"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Atvērt lietotnes informāciju</string>
   <string name="morphe_app_downgrade_dialog_title">Downgrade nav atbalstīts</string>
   <string name="morphe_comments_screen_title">Komentāri</string>

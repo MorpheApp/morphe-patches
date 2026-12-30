@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Lưu</string>
   <string name="morphe_quick_button_entry_follow">Theo dõi bài viết</string>
   <string name="morphe_quick_button_entry_hide">Ẩn</string>
-  <string name="morphe_quick_buttons_action_failed">Không thể thực hiện hành động này. Hãy thử nút Chia sẻ.</string>
+  <string name="morphe_quick_buttons_action_failed">Không thể thực hiện hành động này. Hãy thử nút Chia sẻ</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Tắt hộp thoại chụp màn hình</string>
   <string name="morphe_disable_screenshot_popup_summary">Tắt hộp thoại xuất hiện khi chụp màn hình</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Ẩn kệ \"Bắt đầu một cộng đồng\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Giới hạn cộng đồng đã truy cập gần đây</string>
-  <string name="morphe_recently_visited_limit_summary">Chọn số lượng cộng đồng cần giữ lại (%1$s–%2$s). Nếu bạn giảm giới hạn, Reddit sẽ xóa các mục cũ hơn vào lần tiếp theo bạn truy cập một cộng đồng</string>
+  <string name="morphe_recently_visited_limit_summary">Chọn số lượng cộng đồng muốn giữ lại (%1$s-%2$s). Nếu bạn giảm giới hạn, Reddit sẽ xóa các mục cũ hơn trong lần tới khi bạn truy cập cộng đồng</string>
   <string name="morphe_recently_visited_limit_invalid">Nhập một số nguyên từ %1$s đến %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Hiển thị cài đặt Morphe</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Tự động tắt hộp thoại gợi ý thông báo khi vào subreddit</string>
   <string name="morphe_permanently_disable_nsfw_title">Vô hiệu hóa vĩnh viễn nội dung NSFW</string>
   <string name="morphe_permanently_disable_nsfw_summary">Vô hiệu hóa nội dung NSFW và kết quả tìm kiếm NSFW cho tất cả tài khoản và duyệt web ẩn danh. Hành động này không thể hoàn tác</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Nội dung NSFW và kết quả tìm kiếm NSFW sẽ bị vô hiệu hóa cho tất cả tài khoản và duyệt web ẩn danh.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Nội dung NSFW và kết quả tìm kiếm NSFW sẽ bị vô hiệu hóa cho tất cả các tài khoản và trình duyệt ẩn danh.
 
-Điều này không thể tắt trong ứng dụng. Chỉ việc xóa dữ liệu ứng dụng mới hoàn tác được điều này."</string>
+Điều này không thể tắt trong ứng dụng. Chỉ việc xóa dữ liệu ứng dụng mới có thể hoàn tác"</string>
   <string name="morphe_nsfw_blocked_title">Nội dung NSFW đã bị vô hiệu hóa vĩnh viễn</string>
   <string name="morphe_nsfw_blocked_message">Nội dung này không khả dụng vì nội dung NSFW đã bị vô hiệu hóa vĩnh viễn</string>
   <string name="morphe_remove_nsfw_dialog_title">Xóa hộp thoại cảnh báo NSFW</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! Văn bản có thể khó đọc (%s:1). Ứng dụng vẫn giữ màu của Reddit ở đó</string>
   <string name="morphe_theme_reset_all">Đặt lại tất cả màu sắc</string>
   <string name="morphe_theme_reset_all_title">Đặt lại tất cả màu sắc?</string>
-  <string name="morphe_theme_reset_all_message">Mọi màu chủ đề sẽ quay về mặc định của Reddit. Cài đặt logo và phông chữ vẫn được giữ nguyên.</string>
+  <string name="morphe_theme_reset_all_message">Mọi màu chủ đề sẽ quay trở lại mặc định của Reddit. Cài đặt logo và phông chữ vẫn được giữ nguyên</string>
   <string name="morphe_theme_apply">Áp dụng</string>
   <string name="morphe_theme_apply_hint">Khởi động lại Reddit để sử dụng các màu mới</string>
   <string name="morphe_theme_advanced_colors_title">Màu nâng cao</string>
-  <string name="morphe_theme_advanced_colors_summary">Tùy chỉnh từng màu riêng biệt, cường độ Material You và nút hình nền.</string>
+  <string name="morphe_theme_advanced_colors_summary">Từng màu riêng biệt, cường độ Material You và nút hình nền</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Ẩn kệ Xu hướng</string>
   <string name="morphe_hide_trending_shelves_summary">Ẩn các kệ Xu hướng khỏi bảng tin và gợi ý tìm kiếm</string>
@@ -854,11 +854,11 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kiểu thẻ, thẻ bo tròn, kích thước phương tiện và lưới máy tính bảng</string>
   <string name="morphe_appearance_section_theme_title">Chủ đề</string>
   <string name="morphe_appearance_theme_screen_summary">Chủ đề, xem trước và màu sắc</string>
-  <string name="morphe_app_downgrade_dialog_message">"Bản cài đặt Reddit này đã được hạ cấp từ &lt;b&gt;%1$s&lt;/b&gt; xuống &lt;b&gt;%2$s&lt;/b&gt;
+  <string name="morphe_app_downgrade_dialog_message">"Bản cài đặt Reddit này đã bị hạ cấp từ &lt;b&gt;%1$s&lt;/b&gt; xuống &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động với các phiên bản cũ hơn và ứng dụng có thể không hoạt động chính xác.
 &lt;br/&gt;&lt;br/&gt;
-Để sử dụng phiên bản cũ hơn, bạn phải &lt;b&gt;gỡ cài đặt&lt;/b&gt; Reddit và sau đó cài đặt phiên bản cũ hơn."</string>
+Để sử dụng phiên bản cũ hơn, bạn phải &lt;b&gt;gỡ cài đặt&lt;/b&gt; Reddit và sau đó cài đặt phiên bản cũ hơn"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Mở thông tin ứng dụng</string>
   <string name="morphe_app_downgrade_dialog_title">Không hỗ trợ hạ cấp</string>
   <string name="morphe_comments_screen_title">Bình luận</string>

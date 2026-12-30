@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">ذخیره</string>
   <string name="morphe_quick_button_entry_follow">دنبال کردن پست</string>
   <string name="morphe_quick_button_entry_hide">پنهان‌کردن</string>
-  <string name="morphe_quick_buttons_action_failed">امکان اجرای این عملیات وجود نداشت. دکمه اشتراک‌گذاری را امتحان کنید.</string>
+  <string name="morphe_quick_buttons_action_failed">این عملیات اجرا نشد. دکمه Share را امتحان کنید</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">غیرفعال‌کردن پنجرهٔ بازشوی عکس صفحه</string>
   <string name="morphe_disable_screenshot_popup_summary">پنجرهٔ بازشویی را که هنگام گرفتن عکس صفحه ظاهر می‌شود غیرفعال می‌کند</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">پنهان‌کردن قفسهٔ \"ایجاد یک انجمن\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">محدودیت جامعه‌های اخیراً بازدیدشده</string>
-  <string name="morphe_recently_visited_limit_summary">انتخاب کنید که چه تعداد جامعه حفظ شوند (%1$s–%2$s). اگر محدودیت را کاهش دهید، ردیت در بازدید بعدی شما از یک جامعه، ورودی‌های قدیمی‌تر را حذف می‌کند</string>
+  <string name="morphe_recently_visited_limit_summary">تعداد انجمن‌هایی که می‌خواهید نگه دارید را انتخاب کنید (%1$s-%2$s). اگر محدودیت را کاهش دهید، Reddit در بازدید بعدی از یک انجمن، موارد قدیمی‌تر را حذف می‌کند</string>
   <string name="morphe_recently_visited_limit_invalid">یک عدد صحیح از %1$s تا %2$s وارد کنید</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">نمایش تنظیمات Morphe</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">هنگام بازدید از یک ساب‌ردیت، گفت‌وگوی پیشنهاد اعلان را به‌طور خودکار می‌بندد</string>
   <string name="morphe_permanently_disable_nsfw_title">غیرفعال کردن دائمی محتوای NSFW</string>
   <string name="morphe_permanently_disable_nsfw_summary">محتوای NSFW و نتایج جستجوی NSFW را برای تمامی حساب‌ها و مرور ناشناس غیرفعال می‌کند. این عملیات قابل بازگشت نیست</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"محتوای NSFW و نتایج جستجوی NSFW برای تمامی حساب‌ها و مرور ناشناس غیرفعال خواهند شد.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"محتوای NSFW و نتایج جستجوی NSFW برای همه حساب‌ها و مرور ناشناس غیرفعال خواهد شد.
 
-این قابلیت را نمی‌توان در برنامه خاموش کرد. تنها با پاک کردن داده‌های برنامه، این تغییر بازگردان می‌شود."</string>
+این تنظیم را نمی‌توان در برنامه خاموش کرد. تنها پاک کردن داده‌های برنامه آن را خنثی می‌کند"</string>
   <string name="morphe_nsfw_blocked_title">محتوای NSFW به‌طور دائمی غیرفعال است</string>
   <string name="morphe_nsfw_blocked_message">این محتوا در دسترس نیست زیرا محتوای NSFW به طور دائمی غیرفعال شده است</string>
   <string name="morphe_remove_nsfw_dialog_title">حذف گفت‌وگوی هشدار NSFW</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! متن ممکن است سخت خوانده شود (%s:1). برنامه رنگ Reddit را در آنجا حفظ می‌کند</string>
   <string name="morphe_theme_reset_all">بازنشانی تمام رنگ‌ها</string>
   <string name="morphe_theme_reset_all_title">بازنشانی تمام رنگ‌ها؟</string>
-  <string name="morphe_theme_reset_all_message">هر رنگ تم به حالت پیش‌فرض Reddit بازمی‌گردد. تنظیمات لوگو و فونت بدون تغییر می‌مانند.</string>
+  <string name="morphe_theme_reset_all_message">تمام رنگ‌های تم به حالت پیش‌فرض Reddit باز می‌گردند. تنظیمات لوگو و فونت باقی می‌مانند</string>
   <string name="morphe_theme_apply">اعمال</string>
   <string name="morphe_theme_apply_hint">برای استفاده از رنگ‌های جدید، Reddit را مجدداً راه‌اندازی کنید</string>
   <string name="morphe_theme_advanced_colors_title">رنگ‌های پیشرفته</string>
-  <string name="morphe_theme_advanced_colors_summary">هر رنگ به‌طور مجزا، شدت Material You و دکمه تصویر پس‌زمینه.</string>
+  <string name="morphe_theme_advanced_colors_summary">هر رنگ به تنهایی، شدت Material You و دکمه والپیپر</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">پنهان‌کردن قفسه‌های محبوب</string>
   <string name="morphe_hide_trending_shelves_summary">قفسه‌های محبوب را از خوراک و پیشنهادهای جست‌وجو پنهان می‌کند</string>
@@ -854,11 +854,11 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_post_cards_screen_summary">سبک کارت، کارت‌های گرد، اندازه رسانه و شبکه تبلت</string>
   <string name="morphe_appearance_section_theme_title">پوسته</string>
   <string name="morphe_appearance_theme_screen_summary">پوسته‌ها، پیش‌نمایش و رنگ‌ها</string>
-  <string name="morphe_app_downgrade_dialog_message">"این نصب Reddit از نسخه &lt;b&gt;%1$s&lt;/b&gt; به &lt;b&gt;%2$s&lt;/b&gt; کاهش یافته است
+  <string name="morphe_app_downgrade_dialog_message">"این نسخه از Reddit از &lt;b&gt;%1$s&lt;/b&gt; به &lt;b&gt;%2$s&lt;/b&gt; کاهش یافته است
 &lt;br/&gt;&lt;br/&gt;
 داده‌های برنامه از یک نسخه جدیدتر با نسخه‌های قدیمی‌تر سازگار نیست و ممکن است برنامه به درستی کار نکند.
 &lt;br/&gt;&lt;br/&gt;
-برای استفاده از نسخه قدیمی‌تر، باید Reddit را &lt;b&gt;لغو نصب&lt;/b&gt; کنید و سپس نسخه قدیمی‌تر را نصب نمایید."</string>
+برای استفاده از نسخه قدیمی‌تر، باید Reddit را &lt;b&gt;uninstall&lt;/b&gt; کنید و سپس نسخه قدیمی‌تر را نصب نمایید"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">باز کردن اطلاعات برنامه</string>
   <string name="morphe_app_downgrade_dialog_title">کاهش نسخه پشتیبانی نمی‌شود</string>
   <string name="morphe_comments_screen_title">دیدگاه‌ها</string>

@@ -117,7 +117,7 @@ Simvolu hər yerdə dəyişdirmək üçün təkrar yamaqlayın və 'Tətbiq simv
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe oynat</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
   <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe Bildirişi</string>
-  <string name="morphe_check_watch_history_domain_name_dialog_message">Baxış tarixçəniz saxlanılmır.&lt;br&gt;&lt;br&gt;Bu çox güman ki, DNS reklam əngəlləyici və ya şəbəkə proksisinə görədir.&lt;br&gt;&lt;br&gt;Bunu düzəltmək üçün s.youtube.com-u&lt;/b&gt; &lt;b&gt;ağ siyahıya salın və ya bütün DNS əngəlləyiciləri və proksiləri bağlayın</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_message">Baxış tarixçəniz saxlanılmır.&lt;br&gt;&lt;br&gt;Bu çox güman ki, DNS reklam əngəlləyici və ya şəbəkə proksisinə görədir.&lt;br&gt;&lt;br&gt;Bunu düzəltmək üçün &lt;b&gt;s.youtube.com-u&lt;/b&gt; ağ siyahıya salın və ya bütün DNS əngəlləyiciləri və proksiləri bağlayın</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Video yayımların saxtalaşdır</string>
   <string name="morphe_spoof_video_streams_screen_summary">Oynatma problemlərin önləmək üçün qəbuledici saxtakarlığını tənzimlə</string>
@@ -137,16 +137,16 @@ YouTube Premium istifadəçisisinizsə, bu tənzimləmə tələb olunmaya bilər
   <string name="morphe_spoof_video_streams_user_dialog_message">Bu tənzimləməni qapatmaq oynatma problemlərinə səbəb ola bilər</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView bağlanıb və ya quraşdırılmayıb.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView söndürülüb və ya quraşdırılmayıb.
 
 ​Video oynatmaq Android System WebView tələb edir. Onu aktivləşdirin və ən son versiyaya yeniləyin.
 
-​Android System WebView-nu açmaq üçün \"Olduya\" toxunun."</string>
+​Android System WebView-nu açmaq üçün \"Tamam\" toxunun"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView köhnəlib (%s versiyası).
 
 ​Android System WebView ən son versiyaya yenilənənə qədər video oynatma uğursuz ola bilər.
 
-​Android System WebView-u açmaq üçün \"Olduya\" toxunun."</string>
+​Android System WebView-u açmaq üçün \"Tamam\" toxunun"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView quraşdırılmayıb. Video oynatmanı düzəltmək üçün onu quraşdır</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -157,7 +157,7 @@ YouTube Premium istifadəçisisinizsə, bu tənzimləmə tələb olunmaya bilər
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript mühərrik skriptləri</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Oynadıcının JavaScript faylı yüklənməzdən əvvəl WebView-in JavaScript mühərrikində (V8) işləyən JavaScript kodu
 
-Mühərrik yalnız buna ehtiyacı olan qəbulediciləri video yayımlarını deobfuscates-dən təmizləyir"</string>
+Mühərrik yalnız buna ehtiyacı olan qəbulediciləri video yayımlarının gizlədilməsini aradan qaldırır"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript mühərriki skriptləri uğursuz oldu: %s</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Veb-sayt səhifə skriptləri</string>
@@ -166,7 +166,7 @@ Mühərrik yalnız buna ehtiyacı olan qəbulediciləri video yayımlarını deo
 Xəta bu qəbuledicilərin video yayımlarını dayandıra bilər"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Səhifə yüklənməyə başlayanda, səhifənin pleyerindən əvvəl hər səhifədə bir dəfə icra olunur
-// Xəta bildirişdə göstərilir. Dəyişiklikdən sonra tətbiqi yenidən başladın
+// Xəta bildirişdə göstərilir. Dəyişiklikdən sonra tətbiqi yenidən başlayın
 
 // Səhifənin pleyeri onu oxumazdan əvvəl dəyər təyin edin
 Object.defineProperty(window, 'exampleFlag', { value: false });
@@ -280,6 +280,10 @@ Daxil olmaq üçün aşağıda davam et-i vurun"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Sıxılmış dinamik diapazonlu əvəzinə orijinal səsi oynadır</string>
   <string name="morphe_disable_loudness_normalization_title">Gurultunun normallaşdırılmasını qapat</string>
   <string name="morphe_disable_loudness_normalization_summary">Standart səviyyəyə endirmək əvəzinə, yüksək səsi orijinal səs səviyyəsində səsləndirir</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Audio fokusunu görməzdən gəl</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Səsi musiqi, oyunlar, podkastlar və ya digər tətbiqdən gələn axınla qarışdırın, beləliklə, heç biri digərini dayandırmayacaq</string>
+  <string name="morphe_ignore_audio_focus_summary">Səs oxudan və ya qeyd edən digər tətbiqlərlə eyni vaxtda çalışır. Oxutma həmçinin telefon zəngləri və ya budilniklər zamanı dayanmır</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Orijinal səs dilini zorla</string>
   <string name="morphe_force_original_audio_summary">Həmişə videonun dublyaj olunan versiyası əvəzinə əsil audio trekini oynadır</string>
@@ -294,7 +298,7 @@ Daxil olmaq üçün aşağıda davam et-i vurun"</string>
   <string name="morphe_video_effect_entry_none">Qapalı</string>
   <string name="morphe_video_effects_custom_title">Video effektlərinə düzəliş et</string>
   <string name="morphe_video_effects_custom_summary">Video effektlərini dəyişdir, adını dəyiş, sil və ya əlavə et. Effektlər shader kodudur, ona görə də Sİ söhbət botu yenilərini yaza bilər</string>
-  <string name="morphe_video_effects_custom_empty">Video effekti yoxdur. Effekt yaratmaq üçün Effekt əlavə etə toxunun</string>
+  <string name="morphe_video_effects_custom_empty">Video effekti yoxdur. Effekt yaratmaq üçün Effekt əlavə et düyməsinə toxunun</string>
   <string name="morphe_video_effects_custom_add">Effekt əlavə et</string>
   <string name="morphe_video_effects_custom_restore">Standartları bərpa et</string>
   <string name="morphe_video_effects_custom_add_title">Yeni effekt</string>
@@ -305,9 +309,9 @@ Daxil olmaq üçün aşağıda davam et-i vurun"</string>
   <string name="morphe_video_effects_custom_error_message">"Videolar kod düzəldilənə qədər effektsiz göstərilir. Bu xətanı kodu yazan süni intellektə ver:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kod funksiya və ya şərh daxilində bitir, ona görə də köçürülərkən və ya yapışdırılarkən böyük ehtimalla kəsilib. Yapışdırılan mətn %s simvolda kəsilə bilər.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kod funksiya və ya şərh daxilində bitir, ona görə də köçürülərkən və ya yapışdırılarkən böyük ehtimalla kəsilib. Yapışdırılan mətn %s simvolda kəsilə bilər
 
-​Süni intellektdən daha qısa kod istə və ya kodu hissə-hissə yapışdır."</string>
+Süni intellektdən daha qısa kod istə və ya kodu hissə-hissə yapışdır"</string>
   <string name="morphe_video_effects_custom_copy_error">Xətanı köçür</string>
   <string name="morphe_video_effects_custom_save_anyway">Yenə də saxla</string>
   <string name="morphe_video_effects_custom_delete_title">Effekti silsin?</string>
@@ -375,11 +379,11 @@ Daxil olmaq üçün aşağıda davam et-i vurun"</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Bu, yaş məhdudiyyətini ötürmür. Sadəcə bunu birbaşa qəbul edir</string>
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG yayım saxtalaşdırma</string>
-  <string name="morphe_microg_stream_spoofing_entry_1">Qapalıdı</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Qapalı</string>
   <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG yerli saxtalaşdırma (tövsiyə olunur)</string>
   <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API saxtalaşdırma</string>
-  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG-ni yeniləyin. Quraşdırılmış versiya stream spoofing-i dəstəkləmir</string>
-  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG stream spoofing işləmir</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG-ni yeniləyin. Quraşdırılmış versiya yayım saxtalaşdırmasını dəstəkləmir</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG yayım saxtalaşdırma işləmir</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
   <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG videoları oxutmaq üçün lazım olan məlumatları əldə edə bilmədi
 
@@ -414,11 +418,15 @@ Sonradan söndürülərsə, interfeys xətalarının qarşısını almaq üçün
   <string name="morphe_custom_font_file_summary">TTF və ya OTF şrift faylı seç</string>
   <string name="morphe_custom_font_file_invalid">Seçilmiş fayl TTF və ya OTF şrifti deyil</string>
   <string name="morphe_custom_font_failed_to_load">Fərdi şrift yüklənilə bilmədi və qapalıdır</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Şüşə üslubu</string>
+  <string name="morphe_glass_style_summary">Mat şüşə arxasındakıları bulandırır, maye şüşə isə həmçinin onları əyir. Sönülü seçimi, aşağıda nə seçildiyindən asılı olmayaraq, şüşə effektini hər yerdə söndürür</string>
+  <string name="morphe_glass_style_entry_frosted">Buzlu</string>
+  <string name="morphe_glass_style_entry_liquid">Maye</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Şüşə menyular</string>
-  <string name="morphe_glass_menus_screen_summary">Arxasındakı bulanıq məzmun üzərində buzlu şüşə kimi menyular</string>
+  <string name="morphe_glass_menus_screen_title">Menyular</string>
   <string name="morphe_glass_menus_title">Şüşə menyuları aktivləşdir</string>
-  <string name="morphe_glass_menus_summary">Menyuları və alt vərəqləri arxasındakı məzmun bulanıqlaşdırılmış, buzlu şüşə kimi göstərir</string>
+  <string name="morphe_glass_menus_summary">Menyuları və alt vərəqləri arxasındakı məzmun bulanıqlaşdırılmış, şüşə kimi göstərir</string>
   <string name="morphe_glass_menus_opacity_summary">Menyunun bulanıq məzmunu nə qədər örtməsi (0 şəffaf, 100 qeyri-şəffafdır)</string>
   <string name="morphe_glass_menus_blur_title">Bulanıqlıq</string>
   <string name="morphe_glass_menus_blur_summary">Menyunun arxasındakı məzmun nə qədər bulanıqlaşdırılır</string>
@@ -503,8 +511,10 @@ Sonradan söndürülərsə, interfeys xətalarının qarşısını almaq üçün
   <string name="morphe_flyout_menu_screen_title">Açılan pəncərə menyusu</string>
   <string name="morphe_miniplayer_screen_title">Kiçik oynadıcı</string>
   <string name="morphe_appearance_title">Görünüş</string>
-  <string name="morphe_buttons_category_title">Düymәlәr</string>
+  <string name="morphe_buttons_category_title">Düymələr</string>
   <string name="morphe_glass_category_title">Şüşə</string>
+  <string name="morphe_glass_places_category_title">Harada istifadə etməli</string>
+  <string name="morphe_glass_screen_summary">Naviqasiya panelinin, miniplayer-in, menyuların və tətbiqin digər hissələrinin şüşə effekti</string>
   <string name="morphe_cancel">Ləğv et</string>
   <string name="morphe_comments_screen_summary">Şərhlər bölməsində hansı elementlər görünür seç</string>
   <string name="morphe_comment_translate_title">Şərhləri tərcümə et</string>
@@ -544,8 +554,8 @@ Sonradan söndürülərsə, interfeys xətalarının qarşısını almaq üçün
   <string name="morphe_navigation_bar_glass_size_height">Hündürlük</string>
   <string name="morphe_navigation_bar_glass_size_width">Ən yüksək en</string>
   <string name="morphe_navigation_bar_glass_title">Şüşə fəaliyyət cərgəsini aktivləşdir</string>
-  <string name="morphe_navigation_buttons_order_title">Fəaliyyət düymələrinin ardıcıllığı</string>
-  <string name="morphe_navigation_buttons_order_summary">Fəaliyyət zolağındakı sıralarını dəyişdirmək üçün düymələri sürüklə</string>
+  <string name="morphe_navigation_buttons_order_title">Naviqasiya düymələrinin ardıcıllığı</string>
+  <string name="morphe_navigation_buttons_order_summary">Naviqasiya zolağındakı sıralarını dəyişdirmək üçün düymələri sürüklə</string>
   <string name="morphe_positive_number_invalid">Dəyər müsbət rəqəm olmalıdır</string>
   <string name="morphe_private_user_id_invalid">Şəxsi istifadəçi ID-si ən azı 30 simvol uzunluğunda olmalıdır</string>
   <string name="morphe_private_user_id_title">Şəxsi istifadəçi ID-niz</string>

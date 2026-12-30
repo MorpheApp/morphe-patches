@@ -139,14 +139,14 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView ຖືກປິດ ຫຼື ບໍ່ໄດ້ຕິດຕັ້ງ.
 
-ການຫຼິ້ນວິດີໂອຕ້ອງໃຊ້ Android System WebView. ກະລຸນາເປີດໃຊ້ ແລະ ອັບເດດໃຫ້ເປັນເວີຊັນຫຼ້າສຸດ.
+ການຫຼິ້ນວິດີໂອຕ້ອງການ Android System WebView. ກະລຸນາເປີດໃຊ້ງານ ແລະ ອັບເດດໃຫ້ເປັນເວີຊັນຫຼ້າສຸດ.
 
-ແຕະ ຕົກລົງ ເພື່ອເປີດ Android System WebView."</string>
+ແຕະ ຕົກລົງ ເພື່ອເປີດ Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView ເກົ່າເກີນໄປ (ເວີຊັນ %s).
 
-ການຫຼິ້ນວິດີໂອອາດຈະລົ້ມເຫຼວ ຈົນກວ່າ Android System WebView ຈະຖືກອັບເດດເປັນເວີຊັນຫຼ້າສຸດ.
+ການຫຼິ້ນວິດີໂອອາດຈະຫຼົ້ມເຫຼວ ຈົນກວ່າ Android System WebView ຈະຖືກອັບເດດເປັນເວີຊັນຫຼ້າສຸດ.
 
-ແຕະ ຕົກລົງ ເພື່ອເປີດ Android System WebView."</string>
+ແຕະ ຕົກລົງ ເພື່ອເປີດ Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView ບໍ່ໄດ້ຕິດຕັ້ງ. ຕິດຕັ້ງເພື່ອແກ້ໄຂການຫຼິ້ນວິດີໂອ</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">ຫຼິ້ນສຽງຕົ້ນສະບັບ ແທນທີ່ຈະເປັນເວີຊັນທີ່ມີການບີບອັດ dynamic range</string>
   <string name="morphe_disable_loudness_normalization_title">ປິດການປັບລະດັບຄວາມັງດັງໃຫ້ສະໝ່ຳສະເໝີ</string>
   <string name="morphe_disable_loudness_normalization_summary">ຫຼິ້ນສຽງທີ່ດັງດ້ວຍລະດັບສຽງຕົ້ນສະບັບ ແທນທີ່ຈະຫຼຸດມັນລົງມາຢູ່ໃນລະດັບມາດຕະຖານ</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">ບໍ່ສົນໃຈຈຸດສຸມຂອງສຽງ</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">ປະສົມສຽງກັບເພງ, ເກມ, ພອດແຄສ ຫຼື ສະຕຣີມຈາກແອັບອື່ນ ໂດຍທີ່ບໍ່ມີຝ່າຍໃດຝ່າຍໜຶ່ງຢຸດອີກຝ່າຍໜຶ່ງ</string>
+  <string name="morphe_ignore_audio_focus_summary">ຫຼິ້ນພ້ອມກັບແອັບອື່ນທີ່ຫຼິ້ນ ຫຼື ບັນທຶກສຽງ. ການຫຼິ້ນສຽງຈະບໍ່ຢຸດຊົ່ວຄາວສຳລັບການໂທລະສັບ ຫຼື ການປລຸກ</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">ບັງຄັບໃຊ້ພາສາສຽງດັ້ງເດີມ</string>
   <string name="morphe_force_original_audio_summary">ຫຼິ້ນແທຣັກສຽງດັ້ງເດີມຂອງວິດີໂອສະເໝີ ແທນທີ່ເວີຊັນພາກສຽງ</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"ວິດີໂອຈະຖືກສະແດງໂດຍບໍ່ມີເອັບເຟັກ ຈົນກວ່າໂຄ້ດຈະຖືກແກ້ໄຂ. ສົ່ງຂໍ້ຜິດພາດນີ້ໃຫ້ກັບ AI ທີ່ຂຽນໂຄ້ດ:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"ລະຫັດສິ້ນສຸດພາຍໃນຟັງຊັນ ຫຼື ຄຳອະທິບາຍ, ດັ່ງນັ້ນມັນອາດຈະຖືກຕັດອອກໃນຂະນະທີ່ຄັດລອກ ຫຼື ວາງ. ຂໍ້ຄວາມທີ່ວາງອາດຖືກຕັດອອກທີ່ %s ຕົວອັກສອນ.
+  <string name="morphe_video_effects_custom_cut_off_message">"ໂຄ້ດສິ້ນສຸດພາຍໃນຟັງຊັນ ຫຼື ຄຳອະທິບາຍ, ດັ່ງນັ້ນມັນອາດຈະຖືກຕັດອອກໃນຂະນະທີ່ຄັດລອກ ຫຼື ວາງ. ຂໍ້ຄວາມທີ່ວາງອາດຈະຖືກຕັດອອກທີ່ %s ຕົວອັກສອນ.
 
-ຂໍໃຫ້ AI ຂຽນລະຫັດໃຫ້ສັ້ນລົງ, ຫຼື ວາງລະຫັດເປັນສ່ວນໆ."</string>
+ຂໍໃຫ້ AI ສ້າງໂຄ້ດທີ່ສັ້ນລົງ, ຫຼື ວາງໂຄ້ດເປັນສ່ວນໆ"</string>
   <string name="morphe_video_effects_custom_copy_error">ຂໍ້ຜິດພາດໃນການຄັດລອກ</string>
   <string name="morphe_video_effects_custom_save_anyway">ບັນທຶກທັງໝົດ</string>
   <string name="morphe_video_effects_custom_delete_title">ລຶບເອັບເຟັກບໍ?</string>
@@ -414,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">ເລືອກໄຟລ໌ຟອນ TTF ຫຼື OTF</string>
   <string name="morphe_custom_font_file_invalid">ໄຟລ໌ທີ່ເລືອກບໍ່ແມ່ນຟອນ TTF ຫຼື OTF</string>
   <string name="morphe_custom_font_failed_to_load">ບໍ່ສາມາດໂຫຼດຟອນຕ໌ທີ່ກຳນົດເອງໄດ້ ແລະ ຖືກປິດການໃຊ້ງານ</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">ຮູບແບບແກ້ວ</string>
+  <string name="morphe_glass_style_summary">ແກ້ວຝ້າມົວສິ່ງທີ່ຢູ່ທາງຫຼັງມັນ, ແກ້ວຂອງແຫຼວຈະເຮັດໃຫ້ມັນໂຄ້ງ. ປິດ ຈະປິດການໃຊ້ງານແກ້ວທຸກບ່ອນ, ບໍ່ວ່າຈະເລືອກຫຍັງຢູ່ລຸ່ມນີ້ກໍຕາມ</string>
+  <string name="morphe_glass_style_entry_frosted">ຝ້າ</string>
+  <string name="morphe_glass_style_entry_liquid">ຂອງແຫຼວ</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">ເມນູແບບແກ້ວ</string>
-  <string name="morphe_glass_menus_screen_summary">ເມນູທີ່ມີລັກສະນະຄືກັບແກ້ວຝ້າ ທັບເທິງເນື້ອຫາທີ່ມົວຢູ່ທາງຫຼັງ</string>
+  <string name="morphe_glass_menus_screen_title">ເມນູ</string>
   <string name="morphe_glass_menus_title">ເປີດໃຊ້ງານເມນູແບບແກ້ວ</string>
-  <string name="morphe_glass_menus_summary">ສະແດງເມນູ ແລະ ແຜງດ້ານລຸ່ມເປັນແບບແກ້ວຝ້າ, ໂດຍທີ່ເນື້ອຫາທາງຫຼັງຈະຖືກເຮັດໃຫ້ເບີ</string>
+  <string name="morphe_glass_menus_summary">ສະແດງເມນູ ແລະ bottom sheets ເປັນແບບແກ້ວ ໂດຍໃຫ້ເນື້ອໃນທີ່ຢູ່ທາງຫຼັງມົວລົງ</string>
   <string name="morphe_glass_menus_opacity_summary">ລະດັບທີ່ເມນູປົກຄຸມເນື້ອຫາທີ່ເບີ (0 ແມ່ນໃສ, 100 ແມ່ນທຶບ)</string>
   <string name="morphe_glass_menus_blur_title">ຄວາມເບີ</string>
   <string name="morphe_glass_menus_blur_summary">ລະດັບຄວາມເບີຂອງເນື້ອຫາທີ່ຢູ່ທາງຫຼັງເມນູ</string>
@@ -505,6 +513,8 @@ ID ຂອງວິດີໂອທີ່ທ່ານເບິ່ງຈະຖື�
   <string name="morphe_appearance_title">ຮູບລັກສະນະ</string>
   <string name="morphe_buttons_category_title">ປຸ່ມ</string>
   <string name="morphe_glass_category_title">ແກ້ວ</string>
+  <string name="morphe_glass_places_category_title">ບ່ອນທີ່ຈະນຳໃຊ້</string>
+  <string name="morphe_glass_screen_summary">ເອັບເຟັກແບບແກ້ວຂອງແຖບນຳທາງ, ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ, ເມນູ ແລະ ສ່ວນອື່ນໆຂອງແອັບ</string>
   <string name="morphe_cancel">ຍົກເລີກ</string>
   <string name="morphe_comments_screen_summary">ເລືອກສ່ວນປະກອບທີ່ຈະໃຫ້ສະແດງໃນພາກສ່ວນຄຳຄິດເຫັນ</string>
   <string name="morphe_comment_translate_title">ແປຄຳເຫັນ</string>

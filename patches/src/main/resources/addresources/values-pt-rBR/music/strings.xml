@@ -30,7 +30,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_android_auto_uploaded_albums">Álbuns enviados</string>
   <string name="morphe_music_android_auto_uploaded_artists">Artistas carregados</string>
   <!-- app.morphe.patches.music.interaction.jam -->
-  <string name="morphe_music_jam_update_host_controls">Atualize a modificação Jam do host para usar pausa e retomada</string>
+  <string name="morphe_music_jam_update_host_controls">Atualize o patch Jam do anfitrião para usar pausar e retomar</string>
   <string name="morphe_music_jam_probe_title">Compartilhamento de fila do Jam</string>
   <string name="morphe_music_jam_probe_summary">Crie ou participe de uma Jam próxima e edite a fila dela pelo Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">Ativar o compartilhamento de fila do Jam</string>
@@ -553,6 +553,8 @@ Pausar o crossfade para assistir a um videoclipe pode deixar alguns vídeos pret
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Torna a arte do miniplayer de vidro redonda e a faz girar como um disco enquanto a música toca</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Ocultar barra de progresso</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Oculta a barra de progresso na parte inferior do miniplayer de vidro</string>
+  <string name="morphe_music_liquid_glass_tint_title">Matiz</string>
+  <string name="morphe_music_liquid_glass_tint_summary">Adiciona uma camada suave para que ícones e textos continuem fáceis de ler sobre conteúdo claro</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Início</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Amostras</string>
@@ -702,9 +704,9 @@ Requer login com sua conta do Discord"</string>
   <string name="morphe_music_soundproof_sheet_live_failed">Não foi possível acessar SoundProof. Os votos são de um banco de dados diário, e a votação está indisponível</string>
   <string name="morphe_music_soundproof_vote_failed_toast">Falha ao votar no SoundProof</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"Os dados dos artistas vêm do SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), baixados uma vez por dia. Pular não envia nada sobre o que você toca. Abrir a planilha do SoundProof envia o nome do artista atual para o servidor do SoundProof para mostrar votos atualizados e para votar. O servidor diferencia os votantes pelo endereço IP, portanto, seu voto pode aparecer de forma diferente em outra rede.
+  <string name="morphe_music_soundproof_about_summary">"Os dados de artistas vêm do SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), baixado uma vez por dia. Pular faixas não envia nada sobre o que você reproduz. Abrir o painel do SoundProof envia o nome do artista atual ao servidor do SoundProof para exibir votos recentes e votar. O servidor diferencia os votantes pelo endereço IP, portanto o seu voto pode aparecer diferente em outra rede.
 
-O banco de dados é licenciado sob a Licença de Banco de Dados Aberto ODC (ODbL). Entradas do Soul Over AI por xoundbyte são licenciadas sob CC BY 4.0. Não afiliada ou endossada pelo SoundProof ou Soul Over AI."</string>
+O banco de dados é licenciado sob a ODC Open Database License (ODbL). As entradas do Soul Over AI por xoundbyte são licenciadas sob CC BY 4.0. Sem afiliação ou endosso do SoundProof ou do Soul Over AI"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">Novos vídeos, álbuns e singles dos artistas e canais que você segue aparecem aqui</string>
   <string name="morphe_music_subscriptions_loading">Carregando o restante das suas inscrições</string>
@@ -730,7 +732,6 @@ O banco de dados é licenciado sob a Licença de Banco de Dados Aberto ODC (ODbL
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">Botões de ação em vidro</string>
   <string name="morphe_music_glass_action_buttons_summary">Mostra os botões de ação do player, como curtir e compartilhar, com um estilo de vidro, para que permaneçam legíveis sobre a arte animada</string>
   <string name="morphe_music_sharp_album_art_corners_title">Cantos vivos da arte do álbum</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Exibe a arte do álbum do player com cantos quadrados em vez de cantos arredondados</string>
@@ -760,14 +761,14 @@ O banco de dados é licenciado sob a Licença de Banco de Dados Aberto ODC (ODbL
   <string name="morphe_music_lyrics_source_all_disabled">Todos os provedores desativados — letras integradas e letras incorporadas</string>
   <string name="morphe_music_lyrics_source_reset_title">Redefinir ordem dos provedores?</string>
   <string name="morphe_music_lyrics_source_reset_message">Restaurar a ordem de prioridade padrão dos provedores.</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"O Rime Wordlist também precisa do UniDict: no provedor de Dicionário Offline, marque \"Caracteres chineses e cantonês (UniDict)\" e aguarde o download terminar primeiro. Sem ele, uma lista que lê caracteres não produz nenhuma leitura.
+  <string name="morphe_music_lyrics_rime_dict_empty">"O Rime Wordlist também precisa do UniDict: no provedor Dicionário Offline, marque \"Caracteres chineses e cantoneses (UniDict)\" e aguarde o download terminar primeiro. Sem ele, uma lista que lê caracteres não gera nenhuma leitura.
 
-Marque as listas que o Rime Wordlist deve ler e toque em Salvar para baixá-las. Uma lista que você adicionou é removida quando você desmarca a opção.
+Marque as listas que o Rime Wordlist deve ler e toque em Salvar para baixá-las. Uma lista adicionada por você é removida ao desmarcá-la.
 
-Cada lista é sua própria tabela de palavra para leitura, um .dict.yaml com linhas como:
+Cada lista é a sua própria tabela de palavra para leitura, um arquivo .dict.yaml com linhas como:
 字 ham
 典 din2
-Tabulações separam as colunas: a palavra, sua leitura e, opcionalmente, o peso dessa leitura. Linhas que começam com # são ignoradas. As listas importadas pelo cabeçalho também são baixadas."</string>
+Tabulações separam as colunas: a palavra, a leitura e, opcionalmente, o peso dessa leitura. Linhas que começam com # são ignoradas. Listas importadas pelo cabeçalho também são baixadas"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Nenhuma lista de palavras Rime está marcada para o idioma acima. Toque neste nome para marcar uma, ou escolha um idioma que tenha uma lista</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Adicionar uma Lista de Palavras Rime</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">Um arquivo .dict.yaml, ou um zip contendo um, com linhas como 字 ham e 典 din2. Tabulações separam a palavra, sua leitura e, opcionalmente, o peso dessa leitura. As listas importadas pelo cabeçalho também são baixadas. A lista é obtida quando você a marca e toca em Salvar, e verificar a licença dela é sua responsabilidade</string>
@@ -829,8 +830,8 @@ Tabulações separam as colunas: a palavra, sua leitura e, opcionalmente, o peso
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Busca automática de letras ao baixar</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Salvar letras separadamente para músicas e playlists baixadas, incluindo downloads existentes, removê-las quando um download for excluído e adicioná-las aos arquivos de áudio exportados</string>
   <string name="morphe_music_lyrics_download_notif_title">Letras offline</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Buscando músicas para letras offline...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Salvando letras offline (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Procurando músicas para letras offline…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Salvando letras offline (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Letras offline salvas (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Obter token</string>
   <string name="morphe_music_token_dialog_log_in">Entrar</string>
@@ -854,20 +855,20 @@ Etapas para colar o cookie:
 2. Abra DevTools → Application → Cookies → open.spotify.com
 3. Copie o valor de \"sp_dc\""</string>
   <string name="morphe_music_spotify_login_title">Fazer login no Spotify</string>
-  <string name="morphe_music_spotify_login_confirm">"A página de login do Spotify abre neste aplicativo e o cookie sp_dc é salvo assim que você fizer login.
+  <string name="morphe_music_spotify_login_confirm">"A página de login do Spotify abre neste app e o cookie sp_dc é salvo assim que você faz login.
 
-O uso de uma conta do Spotify desta forma não é endossado pelos termos de uso do Spotify, e o Spotify pode bloquear ou desativar a conta.
+Usar uma conta do Spotify dessa forma não é aprovado pelos termos de uso do Spotify, e o Spotify pode bloquear ou desativar a conta.
 
-Faça login com um e-mail e senha ou um código de login. Fazer login com Google, Facebook ou Apple pode não funcionar aqui."</string>
+Faça login com e-mail e senha ou com um código de login. Entrar com Google, Facebook ou Apple pode não funcionar aqui"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc salvo</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc removido</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: o sp_dc não funciona mais. Cole um novo nas configurações</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: sp_dc inválido — verifique e tente novamente</string>
   <string name="morphe_music_apple_token_optional_hint">O token do Apple Music é opcional. Sem ele, o Lyrically será usado como alternativa</string>
   <string name="morphe_music_spicylyrics_key_title">Chave do cliente Spicy Lyrics</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Adicione o Morphe a partir do catálogo de apps do Spicy Lyrics e, em seguida, cole a chave do cliente que você receber.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Adicione o Morphe no catálogo de apps do Spicy Lyrics e cole a chave do cliente recebida.
 
-Use a chave publicável (sl_pk_...). Nunca insira uma chave secreta (sl_sk_...) - chaves secretas devem permanecer em um servidor."</string>
+Use a chave publicável (sl_pk_...). Nunca insira uma chave secreta (sl_sk_...) - chaves secretas devem ficar em um servidor"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: chave do cliente salva</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: chave do cliente limpa</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: chave do cliente inválida - use uma chave publicável começando com sl_pk_</string>
@@ -1015,8 +1016,8 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_photo_failed">Não foi possível carregar a imagem selecionada</string>
   <string name="morphe_music_lyrics_share_card_cta">Compartilhar cartão</string>
   <string name="morphe_music_lyrics_copy_text_cta">Copiar texto</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Carregando foto...</string>
-  <string name="morphe_music_lyrics_share_preparing">Criando cartão...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Carregando foto…</string>
+  <string name="morphe_music_lyrics_share_preparing">Criando cartão…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Amostra de cor %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Faixa desconhecida</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Caracteres chineses e cantoneses (UniDict, ~8 MB)</string>
@@ -1164,12 +1165,12 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">O mínimo deve ser 0 ou maior. O máximo deve ser maior que 0 e pelo menos o mínimo</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Limites de comprimento de linha</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Limites de linha de letra e artista para o miniplayer e MediaSession, e peso de caractere de largura total</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limite de linha da letra
-Divida letras mais longas em metades equilibradas. 0 desativa a divisão."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_artist">"Limite de linhas do artista
-Divide o formato de faixa preenchido em quadros cíclicos. 0 desativa a divisão."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limite da linha da letra
+Divide letras mais longas em metades equilibradas. 0 desativa a divisão"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_artist">"Limite da linha do artista
+Divide o formato preenchido da faixa em quadros alternados. 0 desativa a divisão"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"Peso de caracteres de largura total
-Aplica-se a ambos os limites. Em 1,75, quatro caracteres de largura total contam como 7."</string>
+Aplica-se a ambos os limites. Em 1,75, quatro caracteres de largura total contam como 7"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">Insira limites de números inteiros de 0 a 10000 e um peso de caractere maior que 0</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">Intervalo instrumental</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">Exibido no Miniplayer e na MediaSession durante um intervalo instrumental. Cada linha é um quadro de animação. {t} é o título, {a} é o artista e {lrc} é a última linha da letra</string>
@@ -1264,9 +1265,9 @@ Toque duas vezes abaixo para gravar um segmento do SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_no_text">Nenhuma letra para alinhar - transcrevendo em vez disso</string>
   <string name="morphe_music_lyrics_transcribe_failed">O QuickLRC não pôde processar esta faixa</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">Os créditos do QuickLRC se esgotaram para esta faixa</string>
-  <string name="morphe_music_lyrics_about_summary">"As letras são correspondidas por título e artista; metadados incomuns podem não encontrar nada ou a versão errada. Use atualizar para trocar de versões. Provedores marcados * requerem um token. Nem sempre todos os provedores habilitados são solicitados na sua ordem, mas respondem com base na velocidade.
+  <string name="morphe_music_lyrics_about_summary">"As letras são correspondidas por título e artista; metadados incomuns podem não encontrar nada ou retornar a versão errada. Use atualizar para trocar de versão. Provedores marcados com * exigem um token. Nem sempre todos os provedores ativados são consultados na sua ordem, pois respondem conforme a velocidade.
 
-As letras vêm de serviços de terceiros que não estão afiliados, patrocinados ou endossados pela Morphe. Cada um é usado conforme está: as letras, sua disponibilidade e seu licenciamento permanecem com esses serviços e seus licenciantes, e seu uso pode estar sujeito aos termos de serviço deles. O que chega a um serviço habilitado é apenas a consulta que você pediu - o título, o artista e, onde esse serviço precisar, o ID do vídeo. O endpoint opcional de IA e a transcrição QuickLRC executam somente após você configurá-los, e recebem o texto das letras ou a URL do vídeo da faixa."</string>
+As letras vêm de serviços de terceiros sem afiliação, patrocínio ou endosso do Morphe. Cada serviço é usado como está: as letras, a disponibilidade e o licenciamento pertencem a esses serviços e seus licenciadores, e o uso pode estar sujeito aos respectivos termos de serviço. O que chega a um serviço ativado é apenas a busca solicitada por você - o título, o artista e, quando o serviço exigir, o ID do vídeo. O endpoint opcional de IA e a transcrição QuickLRC só rodam depois de configurados por você e recebem o texto da letra ou a URL do vídeo da faixa"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Habilite apenas os provedores que você usa, ou mantenha o padrão — solicitações constantes podem sobrecarregar sites de letras de pequenas comunidades</string>
   <string name="morphe_music_lyrics_hide_info_title">Ocultar linha de créditos.</string>
   <string name="morphe_music_lyrics_hide_info_summary">Ocultar a linha de crédito mostrada abaixo das letras</string>
@@ -1381,9 +1382,9 @@ As letras vêm de serviços de terceiros que não estão afiliados, patrocinados
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Nenhum link do %s encontrado para esta música</string>
   <string name="morphe_music_background_audio_video_search_title">Pesquisar em segundo plano</string>
-  <string name="morphe_music_background_audio_video_search_summary">Procura a outra versão de cada faixa enquanto ela é reproduzida, para que a troca seja mais rápida e um ponto no interruptor indique que um vídeo musical foi encontrado. Consome mais dados e bateria</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Pesquisar apenas no Wi-Fi</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">A pesquisa em segundo plano está pausada nos dados móveis. Tocar no interruptor ainda realiza a pesquisa</string>
+  <string name="morphe_music_audio_video_search_summary">Procura a outra versão de cada faixa enquanto ela toca, tornando a troca mais rápida e mostrando um ponto no botão quando um videoclipe é encontrado. Usa mais dados e bateria</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Somente no Wi-Fi</string>
+  <string name="morphe_music_audio_video_search_entry_always">Sempre</string>
   <string name="morphe_music_audio_video_switch_versions">Escolha uma versão</string>
   <string name="morphe_music_audio_video_switch_search_again">Pesquisar novamente</string>
   <string name="morphe_music_audio_video_switch_current_picture">Mostrar vídeo atual</string>
@@ -1668,9 +1669,19 @@ As letras vêm de serviços de terceiros que não estão afiliados, patrocinados
   <string name="morphe_music_smart_downloads_sync_other_account_message">"A playlist de backup deste dispositivo não foi encontrada nesta conta. Ela foi alterada ou excluída, ou outra conta está conectada.
 
 Usar esta conta para o backup a partir de agora?"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">Oi, voltei com seus Favoritos! %1$s músicas restauradas (%2$s na fila de download).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Voltei com os seus Favoritos! %1$s músicas restauradas (%2$s na fila para download)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">Oi, voltei com seus Favoritos!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Também senti sua falta! Seus Downloads inteligentes favoritos estão de volta aqui.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Também senti sua falta! Seus Downloads inteligentes favoritos estão de volta aqui</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">Idioma e serviço usados para traduzir comentários</string>
+  <string name="morphe_live_chat_translate_exclude_title">Idiomas excluídos</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Comentários nestes idiomas não são traduzidos</string>
+  <string name="morphe_caption_language_search">Buscar idiomas</string>
+  <string name="morphe_caption_language_no_matches">Nenhum idioma correspondente</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Provedor de tradução</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">Chave da API DeepL</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">Sua chave da API DeepL. O Google Tradutor é usado se o DeepL falhar, como quando o limite mensal da chave é atingido</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ex.: ocultar o botão de upgrade, mostrar letras, pular segmentos patrocinados</string>
   <string name="morphe_settings_assistant_offtopic_note">Eu só encontro preferências para customizar e modificar o aplicativo do YouTube Music. Tente algo como \"esconder o botão de upgrade\" ou \"mostrar letras\"</string>
@@ -1839,9 +1850,9 @@ Usar esta conta para o backup a partir de agora?"</string>
   <string name="morphe_music_ask_music_replace_message">Substituir %s por outra música</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Espectrograma</string>
-  <string name="morphe_music_spectrogram_summary">Adiciona o Espectrograma ao menu do player, que mostra um espectrograma ao vivo da música</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">Botão de espectrograma na barra superior</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">Move o Espectrograma do menu do player para a barra superior do player</string>
+  <string name="morphe_music_spectrogram_button_summary">Mostra um espectrograma ao vivo da música</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">No menu do player</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">Na barra superior do player</string>
   <string name="morphe_music_spectrogram_settings">Configurações</string>
   <string name="morphe_music_spectrogram_now">agora</string>
   <string name="morphe_music_spectrogram_waiting">Reproduza uma música para vê-la aqui</string>

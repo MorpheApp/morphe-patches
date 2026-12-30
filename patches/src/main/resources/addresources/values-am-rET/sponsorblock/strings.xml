@@ -21,7 +21,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlockን አግብር</string>
-  <string name="morphe_sb_enabled_ai_hint">ስፖንሰሮችን፣ መግቢያዎችን፣ መውጫዎችን እና ሌሎች ክፍሎችን በራስ-ሰር ዘለሉ</string>
+  <string name="morphe_sb_enabled_ai_hint">ስፖንሰሮችን፣ መግቢያዎችን፣ መውጫዎችን እና ሌሎች ክፍሎችን በራስ-ሰር ዝለል</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock የYouTube ቪዲዮዎች አሰልቺ ክፍሎችን ለመዝለል የሚያገለግል በብዙዎች ተሳትፎ የሚሰራ ስርዓት ነው</string>
   <string name="morphe_sb_player_button_title">የSponsorBlock ቁልፍን አሳይ</string>
   <string name="morphe_sb_player_button_summary">በSponsorBlock ክፍሎች ላይ ለመምረጥ ወይም አዳዲስ ለመላክ በቪዲዮ ማጫወቻው ላይ ቁልፍ ይጨምራል</string>
@@ -139,7 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_skip_automatically_once">አንድ ጊዜ በራስ-ሰር ዝለል</string>
   <string name="morphe_sb_skip_showbutton">የዝለል ቁልፍ አሳይ</string>
   <string name="morphe_sb_skip_seekbaronly">በፍለጋ አሞሌው ላይ አሳይ</string>
-  <string name="morphe_sb_skip_ignore">አግድ</string>
+  <string name="morphe_sb_skip_ignore">አሰናክል</string>
   <string name="morphe_sb_submit_failed_invalid">ክፍሉን ለመላክ አልተቻለም: %s</string>
   <string name="morphe_sb_submit_failed_timeout">SponsorBlock ለጊዜው ተቋርጧል</string>
   <string name="morphe_sb_submit_failed_unknown_error">ክፍለ-ጊዜውን ማስገባት አልተቻለም (ሁኔታ: %1$s %2$s)</string>
@@ -155,6 +155,9 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">ለክፍለ-ጊዜው ድምጽ ለመስጠት አልተቻለም (API ጊዜው አልቋል)</string>
   <string name="morphe_sb_vote_failed_unknown_error">ለክፍለ-ጊዜው ድምጽ መስጠት አልተቻለም (ሁኔታ: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">ለክፍለ-ጊዜው ድምጽ መስጠት አልተቻለም: %s</string>
+  <string name="morphe_sb_vote_submitted">ድምጽ ወደ SponsorBlock ተላከ</string>
+  <string name="morphe_sb_vote_downvote_submitted">የተቃውሞ ድምጽ ወደ SponsorBlock ተላከ</string>
+  <string name="morphe_sb_vote_undo_submitted">የድምጽ መሰረዝ ጥያቄ ወደ SponsorBlock ተላከ</string>
   <string name="morphe_sb_vote_category">ምድብ ይቀይሩ</string>
   <string name="morphe_sb_vote_no_segments">ድምጽ የሚሰጥባቸው ምንም ክፍለ-ጊዜዎች የሉም</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -173,7 +176,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_create">አዲስ ክፍል ፍጠር</string>
   <string name="morphe_sb_new_segment_rewind">ወደ ኋላ ተመለስ</string>
   <string name="morphe_sb_new_segment_forward">ወደ ፊት እለፍ</string>
-  <string name="morphe_sb_new_segment_preview">ክፍልን አስቀድሞ ይመልከቱ</string>
+  <string name="morphe_sb_new_segment_preview">ክፍልን አስቀድመው ይመልከቱ</string>
   <string name="morphe_sb_new_segment_mark_start">መጀመሪያ</string>
   <string name="morphe_sb_new_segment_mark_end">መጨረሻ</string>
   <string name="morphe_sb_new_segment_time_start">ክፍሉ የሚጀምርበት ሰዓት</string>

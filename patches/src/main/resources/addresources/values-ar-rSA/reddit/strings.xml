@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">حفظ</string>
   <string name="morphe_quick_button_entry_follow">متابعة المنشور</string>
   <string name="morphe_quick_button_entry_hide">إخفاء</string>
-  <string name="morphe_quick_buttons_action_failed">تعذر تنفيذ هذا الإجراء. جرب زر المشاركة.</string>
+  <string name="morphe_quick_buttons_action_failed">تعذر تشغيل هذا الإجراء. جرب زر المشاركة</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">تعطيل نافذة التقاط الشاشة المنبثقة</string>
   <string name="morphe_disable_screenshot_popup_summary">يُعطل النافذة المنبثقة التي تظهر عند التقاط لقطة شاشة</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">إخفاء رف \"بدء مجتمع\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">حد المجتمعات التي تمت زيارتها مؤخراً</string>
-  <string name="morphe_recently_visited_limit_summary">اختر عدد المجتمعات التي تود الاحتفاظ بها (%1$s–%2$s). إذا قمت بخفض الحد، فسيقوم Reddit بإزالة الإدخالات الأقدم في المرة القادمة التي تزور فيها مجتمعاً ما</string>
+  <string name="morphe_recently_visited_limit_summary">اختر عدد المجتمعات التي تريد الاحتفاظ بها (%1$s-%2$s). إذا قمت بخفض الحد، سيقوم Reddit بإزالة الإدخالات القديمة في المرة القادمة التي تزور فيها مجتمعاً</string>
   <string name="morphe_recently_visited_limit_invalid">أدخل عدداً صحيحاً من %1$s إلى %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">عرض إعدادات Morphe</string>
@@ -555,7 +555,7 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">تعطيل محتوى NSFW ونتائج بحث NSFW لجميع الحسابات والتصفح المجهول. لا يمكن التراجع عن هذا الإجراء</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"سيتم تعطيل محتوى NSFW ونتائج بحث NSFW لجميع الحسابات والتصفح المجهول.
 
-لا يمكن إيقاف هذا الخيار من داخل التطبيق. مسح بيانات التطبيق هو الطريقة الوحيدة للتراجع عن ذلك."</string>
+لا يمكن إيقاف هذا الإعداد من داخل التطبيق. مسح بيانات التطبيق هو الطريقة الوحيدة للتراجع عن ذلك"</string>
   <string name="morphe_nsfw_blocked_title">محتوى NSFW معطل نهائيًا</string>
   <string name="morphe_nsfw_blocked_message">هذا المحتوى غير متوفر لأن محتوى NSFW معطل بشكل دائم</string>
   <string name="morphe_remove_nsfw_dialog_title">إزالة مربع حوار تحذير NSFW</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! قد يصعب قراءة النص (%s:1). يحافظ التطبيق على لون Reddit هناك</string>
   <string name="morphe_theme_reset_all">إعادة تعيين جميع الألوان</string>
   <string name="morphe_theme_reset_all_title">إعادة تعيين جميع الألوان؟</string>
-  <string name="morphe_theme_reset_all_message">يعود كل لون في المظهر إلى لون Reddit الأصلي. تظل إعدادات الشعار والخط كما هي.</string>
+  <string name="morphe_theme_reset_all_message">ستعود جميع ألوان السمة إلى ألوان Reddit الأصلية. تظل إعدادات الشعار والخط كما هي</string>
   <string name="morphe_theme_apply">تطبيق</string>
   <string name="morphe_theme_apply_hint">أعد تشغيل Reddit لاستخدام الألوان الجديدة</string>
   <string name="morphe_theme_advanced_colors_title">ألوان متقدمة</string>
-  <string name="morphe_theme_advanced_colors_summary">كل لون على حدة، وقوة Material You وزر خلفية الشاشة.</string>
+  <string name="morphe_theme_advanced_colors_summary">كل لون على حدة، وقوة Material You وزر خلفية الشاشة</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">إخفاء الرفوف الرائجة</string>
   <string name="morphe_hide_trending_shelves_summary">يخفي رفوف \"الترند\" من موجز الأخبار واقتراحات البحث</string>
@@ -858,7 +858,7 @@ Second \"item\" text"</string>
 &lt;br/&gt;&lt;br/&gt;
 بيانات التطبيق من إصدار أحدث لا تعمل مع الإصدارات الأقدم وقد لا يعمل التطبيق بشكل صحيح.
 &lt;br/&gt;&lt;br/&gt;
-لاستخدام إصدار أقدم، يجب عليك &lt;b&gt;إلغاء تثبيت&lt;/b&gt; Reddit ثم تثبيت الإصدار الأقدم."</string>
+لاستخدام إصدار أقدم، يجب عليك &lt;b&gt;إلغاء تثبيت&lt;/b&gt; Reddit ثم تثبيت الإصدار الأقدم"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">فتح معلومات التطبيق</string>
   <string name="morphe_app_downgrade_dialog_title">الرجوع إلى إصدار أقدم غير مدعوم</string>
   <string name="morphe_comments_screen_title">التعليقات</string>

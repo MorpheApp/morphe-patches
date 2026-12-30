@@ -103,9 +103,9 @@ Yeni dilleri çevirmek veya mevcut çevirileri iyileştirmek için morphe.softwa
 
 Özel veriler parola gibidir ve asla paylaşılmamalıdır"</string>
   <string name="morphe_settings_copy_too_large_title">Kopyalamak için ayarlar çok büyük</string>
-  <string name="morphe_settings_copy_too_large_message">"Ayarlarınız bazı klavyelerin kopyalaması için çok büyük ve ayarların bir kısmı kaybolabilir.
+  <string name="morphe_settings_copy_too_large_message">"Ayarlarınız bazı klavyelerle kopyalanamayacak kadar büyük ve ayarların bir kısmı kaybolabilir.
 
-Tümünü kaydetmek için ayarları bir dosyaya dışa aktarın veya en büyük ayarlar olmadan kopyalayın."</string>
+Tüm ayarları kaydetmek için ayarları bir dosyaya dışa aktarın veya en büyük ayarlar olmadan kopyalayın"</string>
   <string name="morphe_settings_copy_without_large">En büyükler olmadan kopyala</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Şunlar hariç ayarlar kopyalandı: %s</string>
@@ -381,7 +381,7 @@ En sorunsuz deneyimi istiyorsanız, bunu &lt;b&gt;kaldırın&lt;/b&gt; ve öneri
   <string name="morphe_settings_assistant_model_download_failed">İndirme başarısız oldu. Bağlantınızı kontrol edin ve tekrar deneyin</string>
   <string name="morphe_settings_assistant_model_no_space">Yetersiz depolama alanı. İndirme işlemi için %s boş alan gerekiyor</string>
   <string name="morphe_settings_assistant_no_match">Morphe bunu henüz yapamıyor</string>
-  <string name="morphe_settings_assistant_reason_match">“%s” ile eşleşiyor</string>
+  <string name="morphe_settings_assistant_reason_match">\"%s\" ile eşleşiyor</string>
   <string name="morphe_settings_assistant_linked_reason">Yukarıda %s tarafından belirtildi</string>
   <string name="morphe_settings_assistant_more">Yardımcı olabilecek diğer ayarlar</string>
   <string name="morphe_settings_assistant_builtin_header">%s\'nin kendi ayarlarında</string>

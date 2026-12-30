@@ -137,16 +137,16 @@ Gera %2$s að sjálfgefnum biðlara?"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">Að slökkva á þessari stillingu gæti valdið spilunarvandamálum</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView er slökkað eða ekki sett upp.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView er slökkuð eða ekki uppsett.
 
-Myndspilun þarf Android System WebView. Kveiktu á því og uppfærið í nýjasta útgáfuna.
+Myndspilun þarf Android System WebView. Kveiktu á henni og uppfærið í nýjasta útgáfuna.
 
-Ýttu OK til að opna Android System WebView."</string>
+Ýttu OK til að opna Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView er úrelt (útgáfa %s).
 
-Myndspilun gæti mistekist þar til Android System WebView er uppfært í nýjasta útgáfuna.
+Myndspilun gæti mistekist þar til Android System WebView er uppfærð í nýjasta útgáfuna.
 
-Ýttu OK til að opna Android System WebView."</string>
+Ýttu OK til að opna Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView er ekki sett upp. Settu það upp til að laga myndspilun</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Til að skrá þig inn, Ýttu á halda áfram hér að neðan"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Spilar upp upprunalega hljóðin í stað útgáfunnar með þrýstum hljóðsviglum</string>
   <string name="morphe_disable_loudness_normalization_title">Slökkva á jafnvægi hljóðstyrks</string>
   <string name="morphe_disable_loudness_normalization_summary">Spilar hátt hljóð á upprunalegum styrk í stað þess að lækka það í staðalstigi</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Hversveigla hljóðfokus</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Blandaðu hljóðinu við tónlist, leiki, kastparadóksa eða streymingu frá öðrum forritum án þess að þau stöðvi hvert annað</string>
+  <string name="morphe_ignore_audio_focus_summary">Spilar samtímis og önnur forrit sem spila eða taka upp hljóð. Endurtalning stöðvar ekki heldur vegna símtala eða vísvara</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Nota upprunalega hljóðrás</string>
   <string name="morphe_force_original_audio_summary">Spilar alltaf upprunalega hljóðrás myndbandsins í stað talsettra útgáfa</string>
@@ -305,9 +309,9 @@ Til að skrá þig inn, Ýttu á halda áfram hér að neðan"</string>
   <string name="morphe_video_effects_custom_error_message">"Myndband sýnst án áhrifa þar til kóðinn er lagaður. Gefðu þessa villu á AI sem skrifaði kóðann:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kóðinn lýkur innan functions eða athugasemdar, svo var hann líklega skorið af þegar hann var afritaður eða límdur. Límdur texti getur verið skorið af við %s stafi.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kóðinn lýkur inni í falli eða athugasemd, svo hann var líklega skorið af við afritun eða límingu. Līmt texti getur verið skorið af við %s stafi.
 
-Biððu AI um styttra kóða eða límðu kóðann í hlutum."</string>
+Biðu gervigreindina um styttri kóða eða límdu kóðann í hluta"</string>
   <string name="morphe_video_effects_custom_copy_error">Afrita villu</string>
   <string name="morphe_video_effects_custom_save_anyway">Vista samt</string>
   <string name="morphe_video_effects_custom_delete_title">Eyða áhrifum?</string>
@@ -414,11 +418,15 @@ Ef slökkt er á þessu síðar er mælt með því að hreinsa gögn forritsins
   <string name="morphe_custom_font_file_summary">Veldu TTF- eða OTF-leturskrá</string>
   <string name="morphe_custom_font_file_invalid">Valda skráin er ekki TTF- eða OTF-letur</string>
   <string name="morphe_custom_font_failed_to_load">Ekki tókst að hlaða sérsniðna letrið og það er því óvirkt</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Glerstíll</string>
+  <string name="morphe_glass_style_summary">Frostað gler óskýrir það sem er á bak við sig, fljótandi gler beygir það líka. Slökkt slökkvir á glerinu alls staðar, óháð því hvað er valið hér að neðan</string>
+  <string name="morphe_glass_style_entry_frosted">Frostað</string>
+  <string name="morphe_glass_style_entry_liquid">Fljótandi</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Glerstæðir valmyndir</string>
-  <string name="morphe_glass_menus_screen_summary">Valmyndir sem útsýnast eins og frostað gler yfir óskýrum efni bak við þær</string>
+  <string name="morphe_glass_menus_screen_title">Valmyndir</string>
   <string name="morphe_glass_menus_title">Virkja glerkerfi</string>
-  <string name="morphe_glass_menus_summary">Sýnir valmyndir og botnblað blaðsins sem frostað gler, þar sem efnið á bak við þau er óskýrt</string>
+  <string name="morphe_glass_menus_summary">Sýnir valmyndir og botnblöð sem gler, þar sem efnið á bak við þau er óskýrt</string>
   <string name="morphe_glass_menus_opacity_summary">Hversu mikið valmyndin hylur óskýrt efni (0 er gegnsætt, 100 er ógegnsætt)</string>
   <string name="morphe_glass_menus_blur_title">Þoka</string>
   <string name="morphe_glass_menus_blur_summary">Hversu mikið efnið á bak við valmyndina er óskýrt</string>
@@ -505,6 +513,8 @@ Auðkenni myndbandsins sem þú horfir á er sent til Return YouTube Dislike API
   <string name="morphe_appearance_title">Útlit</string>
   <string name="morphe_buttons_category_title">Hnappar</string>
   <string name="morphe_glass_category_title">Gler</string>
+  <string name="morphe_glass_places_category_title">Hvar skal nota það</string>
+  <string name="morphe_glass_screen_summary">Gleráhrif á vistunarlínuna, minnilutarlutann, valmyndir og aðra hluta appsins</string>
   <string name="morphe_cancel">Hætta við</string>
   <string name="morphe_comments_screen_summary">Veldu hvaða hlutar birtast í athugasemdahlutanum</string>
   <string name="morphe_comment_translate_title">Þýða athugasemdir</string>

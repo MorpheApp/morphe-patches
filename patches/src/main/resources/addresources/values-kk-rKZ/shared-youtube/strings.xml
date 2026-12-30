@@ -139,14 +139,14 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView өшірілген немесе орнатылмаған.
 
-Бейнеді ойнату үшін Android System WebView қажет. Оны қосып, соңғы нұсқасына дейін жаңартыңыз.
+Бейнеойнату үшін Android System WebView қажет. Оны қосып, соңғы нұсқасына дейін жаңартыңыз.
 
-Android System WebView қолданбасын ашу үшін OK түймесін басыңыз."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView нұсқасы ескірген (%s нұсқасы).
+Android System WebView қолданбасын ашу үшін OK түймесін басыңыз"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView ескірген (%s нұсқасы).
 
-Android System WebView соңғы нұсқасына дейін жаңартылмағанша бейнеді ойнату мүмкін емес.
+Android System WebView соңғы нұсқасына дейін жаңартылғанға дейін бейнеойнату сәтсіз аяқталуы мүмкін.
 
-Android System WebView қолданбасын ашу үшін OK түймесін басыңыз."</string>
+Android System WebView қолданбасын ашу үшін OK түймесін басыңыз"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView орнатылмаған. Бейнеді ойнатуды түзету үшін оны орнатыңыз</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">Динамикалық диапазомы сығылған нұсқаның орнына түпнұсқа аудионы ойнатады</string>
   <string name="morphe_disable_loudness_normalization_title">Дыбыс деңгейін нормализациялауды өшіру</string>
   <string name="morphe_disable_loudness_normalization_summary">Қатты аудионы стандартты деңгейге дейін төмендетпей, түпнұсқа дыбыс деңгейінде ойнатады</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Аудиофокусты елеңсіздік</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Дыбысты музыкамен, ойындармен, подкасттармен немесе басқа қолданбадан келетін стриммен араластырыңыз, бұл ретте ешқайсысы екіншісін тоқтатпайды</string>
+  <string name="morphe_ignore_audio_focus_summary">Дыбысты ойнататын немесе жазатын басқа қолданбалармен бір уақытта ойнатылады. Сондай-ақ, телефон қоңыраулары немесе ояту сигналдары кезінде ойнату тоқтатылмайды</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Түпнұсқа аудио тілін мәжбүрлеу</string>
   <string name="morphe_force_original_audio_summary">Дубляжталған нұсқасының орнына әрқашан бейнебаянның түпнұсқа аудио жолағын ойнатады</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Код түзетілгенше бейнелер эффектісіз көрсетіледі. Осы қатені кодты жазған AI-ға жіберіңіз:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Код функцияның немесе түсініктеменің ішінде аяқталады, сондықтан ол көшірілгенде немесе қойылғанда қиылып кеткен болуы мүмкін. Қойылған мәтін %s таңбадан кейін қиылуы мүмкін.
+  <string name="morphe_video_effects_custom_cut_off_message">"Код функцияның немесе түсініктеменің ішінде аяқталған, сондықтан ол көшірілгенде немесе қойылғанда қиылып кеткен болуы мүмкін. Қойылған мәтін %s таңбадан кейін қиылуы мүмкін.
 
-ЖИ-ден қысқарақ код сұраңыз немесе кодты бөліктерге бөліп қойыңыз."</string>
+ЖИ-ден қысқарақ код сұраңыз немесе кодты бөліктермен қойыңыз"</string>
   <string name="morphe_video_effects_custom_copy_error">Қатені көшіру</string>
   <string name="morphe_video_effects_custom_save_anyway">Бәрібір сақтау</string>
   <string name="morphe_video_effects_custom_delete_title">Эффектіні өшіру керек пе?</string>
@@ -414,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">TTF немесе OTF шрифт файлын таңдаңыз</string>
   <string name="morphe_custom_font_file_invalid">Таңдалған файл TTF немесе OTF шрифті емес</string>
   <string name="morphe_custom_font_failed_to_load">Жеке қаріп жүктелмеді және өшірілді</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Шыны стилі</string>
+  <string name="morphe_glass_style_summary">Мұңды шыны оның артындағыларды бұлдыратады, сұйық шыны оларды сонымен қатар бүгілдіреді. «Өшіру» төменде не таңдалса да, барлық жерде шыныны өшіреді</string>
+  <string name="morphe_glass_style_entry_frosted">Мұңды</string>
+  <string name="morphe_glass_style_entry_liquid">Сұйық</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Шыны мәзірлер</string>
-  <string name="morphe_glass_menus_screen_summary">Көрінетін мазмұнның үстіндегі күңгірт шыны тәрізді мәзірлер</string>
+  <string name="morphe_glass_menus_screen_title">Мәзірлер</string>
   <string name="morphe_glass_menus_title">Шиша мәзірлерді қосу</string>
-  <string name="morphe_glass_menus_summary">Мәзірлер мен төменгі парақшаларды мамыл шиша ретінде көрсетеді, олардың артындағы мазмұн бұлдыратылады</string>
+  <string name="morphe_glass_menus_summary">Мәзірлер мен төменгі беттерді шыны сияқты көрсетеді, ал олардың артындағы мазмұн бұлдырланады</string>
   <string name="morphe_glass_menus_opacity_summary">Мәзір бұлдыратылған мазмұнды қаншалықты жабады (0 - мөлдір, 100 - мөлдір емес)</string>
   <string name="morphe_glass_menus_blur_title">Бұлдырату</string>
   <string name="morphe_glass_menus_blur_summary">Мәзірдің артындағы мазмұн қаншалықты бұлдыратылады</string>
@@ -505,6 +513,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_appearance_title">Сыртқы келбет</string>
   <string name="morphe_buttons_category_title">Түймелер</string>
   <string name="morphe_glass_category_title">Шыны</string>
+  <string name="morphe_glass_places_category_title">Қай жерде қолдану керек</string>
+  <string name="morphe_glass_screen_summary">Навигациялық жолақтың, миниплеердің, мәзірлердің және қолданбаның басқа бөліктерінің шыны эффектісі</string>
   <string name="morphe_cancel">Бас тарту</string>
   <string name="morphe_comments_screen_summary">Пікірлер бөлімінде қай компоненттер көрсетілетінін таңдаңыз</string>
   <string name="morphe_comment_translate_title">Пікірлерді аудару</string>

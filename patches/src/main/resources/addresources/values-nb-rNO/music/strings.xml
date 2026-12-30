@@ -30,7 +30,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_android_auto_uploaded_albums">Lastet opp album</string>
   <string name="morphe_music_android_auto_uploaded_artists">Lastet opp artister</string>
   <!-- app.morphe.patches.music.interaction.jam -->
-  <string name="morphe_music_jam_update_host_controls">Oppdater vertens Jam-patch for å bruke pause og fortsett</string>
+  <string name="morphe_music_jam_update_host_controls">Oppdater vertens Jam-patch til å bruke pause og gjenoppta</string>
   <string name="morphe_music_jam_probe_title">Deling av Jam-kø</string>
   <string name="morphe_music_jam_probe_summary">Vær vert for eller bli med i en Jam i nærheten, og rediger køen via Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">Aktiver deling av Jam-kø</string>
@@ -553,6 +553,8 @@ Låseskjermen eller varselet kan kort vise en utdatert tilstand midt i en overga
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Gjør albumkunsten i glassminispilleren rund, og roterer den som en plate mens en sang spilles</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Skjul fremdriftsfelt</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Skjuler fremdriftsfeltet nederst i glassminispilleren</string>
+  <string name="morphe_music_liquid_glass_tint_title">Toning</string>
+  <string name="morphe_music_liquid_glass_tint_summary">Legger til et mykt lag slik at ikoner og tekst forblir lette å lese over lyst innhold</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Hjem</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Prøver</string>
@@ -702,9 +704,9 @@ Krever pålogging med Discord-kontoen din"</string>
   <string name="morphe_music_soundproof_sheet_live_failed">Kunne ikke koble til SoundProof. Stemmer er fra den daglige databasen, og stemmegivning er utilgjengelig</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof-stemme mislyktes</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"Artistdata kommer fra SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), lastet ned én gang om dagen. Ved å hoppe over sendes det ingenting om hva du spiller. Ved å åpne SoundProof-arket sendes det gjeldende artistnavnet til SoundProof-serveren for å vise ferske stemmer og for å stemme. Serveren skiller velgere basert på IP-adresse, så stemmen din kan vises annerledes på et annet nettverk.
+  <string name="morphe_music_soundproof_about_summary">"Artistdata kommer fra SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), lastet ned én gang om dagen. Ved å hoppe over sendes det ingenting om hva du spiller. Ved å åpne SoundProof-arket sendes det gjeldende artistnavn til SoundProof-serveren for å vise ferske stemmer og for å stemme. Serveren skiller velgere basert på IP-adresse, så stemmen din kan vises annerledes på et annet nettverk.
 
-Databasen er lisensiert under ODC Open Database License (ODbL). Oppføringer fra Soul Over AI av xoundbyte er lisensiert under CC BY 4.0. Ikke tilknyttet eller støttet av SoundProof eller Soul Over AI."</string>
+Databasen er lisensiert under ODC Open Database License (ODbL). Oppføringer fra Soul Over AI av xoundbyte er lisensiert under CC BY 4.0. Ikke tilknyttet eller støttet av SoundProof eller Soul Over AI"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">Nye videoer, album og singler fra artistene og kanalene du abonnerer på vises her</string>
   <string name="morphe_music_subscriptions_loading">Laster inn resten av abonnementene dine</string>
@@ -730,7 +732,6 @@ Databasen er lisensiert under ODC Open Database License (ODbL). Oppføringer fra
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">Glass-handlingsknapper</string>
   <string name="morphe_music_glass_action_buttons_summary">Viser spillerens handlingsknapper, som liker og del, med en glassstil, slik at de forblir lesbare over animert coverkunst</string>
   <string name="morphe_music_sharp_album_art_corners_title">Skarpe hjørner på albumkunst</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Viser spillerens albumkunst med firkantede hjørner i stedet for avrundede hjørner</string>
@@ -760,14 +761,14 @@ Databasen er lisensiert under ODC Open Database License (ODbL). Oppføringer fra
   <string name="morphe_music_lyrics_source_all_disabled">Alle leverandører deaktivert - innebygde tekster og innebygde tekster</string>
   <string name="morphe_music_lyrics_source_reset_title">Tilbakestill leverandørrekkefølgen?</string>
   <string name="morphe_music_lyrics_source_reset_message">Tilbakestill leverandørene til standard prioritetsrekkefølge</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist trenger også UniDict: I leverandøren Offline Dictionary, kryss av for \"Chinese and Cantonese characters (UniDict)\" og la den fullføre nedlastingen først. Uten den gir en liste som leser tegn ingen lesing.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime-ordlisten trenger også UniDict: merk av for \"Kinesiske og kantonesiske tegn (UniDict)\" under Offline Dictionary-leverandøren, og la nedlastingen fullføres først. Uten denne vil en liste som leser tegn ikke gi noen uttale.
 
-Kryss av for listene Rime Wordlist skal lese, og trykk deretter på Lagre for å laste dem ned. En liste du har lagt til, fjernes når du fjerner haken for den.
+Merk av for listene Rime-ordlisten skal lese, og trykk deretter Lagre for å laste dem ned. En liste du har lagt til, blir fjernet når du fjerner markeringen.
 
-Hver liste er din egen ord-til-lesing-tabell, en .dict.yaml med linjer som:
+Hver liste er din egen ord-til-uttale-tabell, en .dict.yaml med linjer som:
 字 ham
 典 din2
-Tabulatorer skiller kolonnene: ordet, lesingen og eventuelt vekten for den lesingen. Linjer som starter med # ignoreres. Lister som overskriften importerer, lastes også ned."</string>
+Tabulatorer skiller kolonnene: ordet, uttalen, og valgfritt vekten av den uttalen. Linjer som starter med # blir ignorert. Lister som overskriften importerer, blir også lastet ned"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Ingen Rime-ordliste er merket for språket ovenfor. Trykk på navnet for å merke én, eller velg et språk som har en liste</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Legg til en Rime-ordliste</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">En .dict.yaml-fil, eller en zip-fil som inneholder en, med linjer som 字 ham og 典 din2. Tabulatorer skiller ordet, lesingen og eventuelt vekten for den lesingen. Lister som overskriften importerer, lastes også ned. Listen hentes når du krysser av for den og trykker på Lagre, og du må selv sjekke lisensen</string>
@@ -829,8 +830,8 @@ Tabulatorer skiller kolonnene: ordet, lesingen og eventuelt vekten for den lesin
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Hent sangtekster automatisk ved nedlasting</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Lagre sangtekster separat for nedlastede sanger og spillelister, inkludert eksisterende nedlastinger, slett dem når en nedlasting slettes, og legg dem til i eksporterte lydfiler</string>
   <string name="morphe_music_lyrics_download_notif_title">Frakoblede sangtekster</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Finner sanger for frakoblede sangtekster...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Lagrer frakoblede sangtekster (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Finner sanger for frakoblede sangtekster…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Lagrer frakoblede sangtekster (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Lagret frakoblede sangtekster (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Hent token</string>
   <string name="morphe_music_token_dialog_log_in">Logg inn</string>
@@ -858,7 +859,7 @@ Trinn for å lime inn infokapselen:
 
 Bruk av en Spotify-konto på denne måten er ikke godkjent i Spotifys brukervilkår, og Spotify kan blokkere eller deaktivere kontoen.
 
-Logg inn med e-post og passord eller en innloggingskode. Innlogging med Google, Facebook eller Apple fungerer kanskje ikke her."</string>
+Logg inn med e-post og passord eller en innloggingskode. Innlogging med Google, Facebook eller Apple fungerer kanskje ikke her"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc lagret</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc slettet</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc fungerer ikke lenger. Lim inn en ny i innstillingene</string>
@@ -867,7 +868,7 @@ Logg inn med e-post og passord eller en innloggingskode. Innlogging med Google, 
   <string name="morphe_music_spicylyrics_key_title">Klientnøkkel for Spicy Lyrics</string>
   <string name="morphe_music_spicylyrics_key_dialog_instruction">"Legg til Morphe fra Spicy Lyrics-appkatalogen, og lim deretter inn klientnøkkelen du mottar.
 
-Bruk den publiserbare nøkkelen (sl_pk_...). Oppgi aldri en hemmelig nøkkel (sl_sk_...) - hemmelige nøkler må oppbevares på en server."</string>
+Bruk den publiserbare nøkkelen (sl_pk_...). Oppgi aldri en hemmelig nøkkel (sl_sk_...) - hemmelige nøkler må oppbevares på en server"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: klientnøkkel lagret</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: klientnøkkel slettet</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: ugyldig klientnøkkel - bruk en publiserbar nøkkel som starter med sl_pk_</string>
@@ -1020,8 +1021,8 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_share_photo_failed">Kunne ikke laste valgt bilde</string>
   <string name="morphe_music_lyrics_share_card_cta">Del kort</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopier tekst</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Laster bilde...</string>
-  <string name="morphe_music_lyrics_share_preparing">Oppretter kort...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Laster bilde…</string>
+  <string name="morphe_music_lyrics_share_preparing">Oppretter kort…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Fargeprøve %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Ukjent spor</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Kinesiske og kantonesiske tegn (UniDict, ~8 MB)</string>
@@ -1169,12 +1170,12 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimum må være 0 eller høyere. Maksimum må være høyere enn 0 og minst like mye som minimum</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Grenser for linjelengde</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Linjegrenser for tekst og artist for minispilleren og MediaSession, samt vekt for tegn med full bredde</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Grense for sangtekstlinje
-Del lengre tekster inn i balanserte halvdeler. 0 deaktiverer oppdeling."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Linjegrense for sangtekst
+Del lengre sangtekster i balanserte halvdeler. 0 deaktiverer deling"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Linjegrense for artist
-Del det utfylte sporformatet inn i sykliske rammer. 0 deaktiverer oppdeling."</string>
+Del det utfylte sporformatet i sykliske rammer. 0 deaktiverer deling"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"Vekt for tegn med full bredde
-Gjelder for begge grenser. Ved 1,75 teller fire tegn med full bredde som 7."</string>
+Gjelder for begge grenser. Ved 1,75 teller fire tegn med full bredde som 7"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">Angi heltallsgrenser fra 0 til 10000 og en tegnvekt større enn 0</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">Instrumental pause</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">Vises i minispilleren og MediaSession under en instrumental pause. Hver linje er én animasjonsramme. {t} er tittelen, {a} er artisten og {lrc} er den siste tekstlinjen</string>
@@ -1269,9 +1270,9 @@ Trykk to ganger nedenfor for å ta opp et SponsorBlock-segment"</string>
   <string name="morphe_music_lyrics_transcribe_no_text">Ingen sangtekster å justere - transkriberer i stedet</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC kunne ikke behandle dette sporet</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">QuickLRC-kredittene er oppbrukt for dette sporet</string>
-  <string name="morphe_music_lyrics_about_summary">"Sangtekster finnes ved å søke etter tittel og artist; uvanlig metadata kan gi ingen treff eller feil versjon. Bruk oppdatering for å bytte versjon. Leverandører merket * krever et token. Alle aktiverte leverandører blir ikke alltid spurt i din rekkefølge, men svarer etter hastighet.
+  <string name="morphe_music_lyrics_about_summary">"Sangtekster matches basert på tittel og artist; uvanlige metadata kan føre til at ingenting eller feil versjon blir funnet. Bruk oppdatering for å bytte versjon. Leverandører merket med * krever en token. Alle aktiverte leverandører forespørres ikke alltid i din rekkefølge, men svarer basert på hastigheten sin.
 
-Sangtekster kommer fra tredjepartstjenester som ikke er tilknyttet, sponset av eller godkjent av Morphe. Hver brukes slik den er: sangtekstene, tilgjengeligheten og lisensieringen tilhører disse tjenestene og deres lisensgivere, og bruk kan være underlagt deres bruksvilkår. Det som sendes til en aktivert tjeneste er bare oppslaget du ba om – tittelen, artisten og, der tjenesten trenger det, video-ID-en. Det valgfrie AI-endepunktet og QuickLRC-transkripsjonen kjører først etter at du har konfigurert dem, og mottar sangteksten eller sporets video-URL."</string>
+Sangtekster kommer fra tredjepartstjenester som ikke er tilknyttet, sponset eller støttet av Morphe. Hver enkelt brukes som den er: sangtekstene, deres tilgjengelighet og deres lisensiering forblir hos disse tjenestene og deres lisensgivere, og bruk av dem kan være underlagt deres tjenestevilkår. Det som når en aktivert tjeneste er kun oppslaget du ba om - tittelen, artisten og, der tjenesten trenger det, video-ID-en. Det valgfrie AI-endepunktet og QuickLRC-transkripsjonen kjører kun etter at du har konfigurert dem, og mottar sangtekstene eller sporets video-URL"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Aktiver kun leverandørene du bruker, eller behold standardverdien – kontinuerlige forespørsler kan overbelaste små samfunnsbaserte tekstnettsider</string>
   <string name="morphe_music_lyrics_hide_info_title">Skjul krediteringslinjen</string>
   <string name="morphe_music_lyrics_hide_info_summary">Skjul krediteringslinjen som vises under teksten</string>
@@ -1386,9 +1387,9 @@ Sangtekster kommer fra tredjepartstjenester som ikke er tilknyttet, sponset av e
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Ingen %s-lenke funnet for denne sangen</string>
   <string name="morphe_music_background_audio_video_search_title">Søk i bakgrunnen</string>
-  <string name="morphe_music_background_audio_video_search_summary">Leter etter den andre versjonen av hvert spor mens det spilles, slik at bytting går raskere, og et punkt på bryteren viser at en musikkvideo ble funnet. Bruker mer data og batteri</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Søk kun over Wi-Fi</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">Søk i bakgrunnen er satt på pause ved bruk av mobildata. Ved å trykke på bryteren utføres søket likevel</string>
+  <string name="morphe_music_audio_video_search_summary">Leter etter den andre versjonen av hvert spor mens det spilles, slik at bytting går raskere og et punkt på bryteren viser at en musikkvideo ble funnet. Bruker mer data og batteri</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Kun på Wi-Fi</string>
+  <string name="morphe_music_audio_video_search_entry_always">Alltid</string>
   <string name="morphe_music_audio_video_switch_versions">Velg en versjon</string>
   <string name="morphe_music_audio_video_switch_search_again">Søk igjen</string>
   <string name="morphe_music_audio_video_switch_current_picture">Vis gjeldende video</string>
@@ -1673,9 +1674,19 @@ Sangtekster kommer fra tredjepartstjenester som ikke er tilknyttet, sponset av e
   <string name="morphe_music_smart_downloads_sync_other_account_message">"Den interne spillelisten for denne enheten ble ikke funnet på denne kontoen. Den er endret eller slettet, eller så er en annen konto logget inn.
 
 Vil du bruke denne kontoen for sikkerhetskopiering fra nå av?"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">Hei, jeg er tilbake med favorittene dine! Gjenopprettet %1$s sanger (%2$s satt i kø for nedlasting).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Hei, jeg er tilbake med favorittene dine! Gjenopprettet %1$s sanger (%2$s i kø for nedlasting)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">Hei, jeg er tilbake med favorittene dine!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Savnet deg også! Dine favoritt-Smart-nedlastinger er tilbake her.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Savnet deg også! Dine favoritt-smartnedlastinger er tilbake her</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">Språk og tjeneste som brukes til å oversette kommentarer</string>
+  <string name="morphe_live_chat_translate_exclude_title">Ekskluderte språk</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Kommentarer på disse språkene blir ikke oversatt</string>
+  <string name="morphe_caption_language_search">Søk etter språk</string>
+  <string name="morphe_caption_language_no_matches">Ingen samsvarende språk</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Oversettelsesleverandør</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API-nøkkel</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">Din DeepL API-nøkkel. Google Translate brukes hvis DeepL feiler, for eksempel når den månedlige grensen for nøkkelen er nådd</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">f.eks. skjul oppgraderingsknappen, vis sangtekster, hopp over sponsede segmenter</string>
   <string name="morphe_settings_assistant_offtopic_note">Jeg finner bare innstillinger for å tilpasse og modifisere YouTube Music-appen. Prøv noe som \"skjul oppgraderingsknappen\" eller \"vis sangtekster\"</string>
@@ -1844,9 +1855,9 @@ Vil du bruke denne kontoen for sikkerhetskopiering fra nå av?"</string>
   <string name="morphe_music_ask_music_replace_message">Erstatt %s med en annen sang</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogram</string>
-  <string name="morphe_music_spectrogram_summary">Legger til Spektrogram i spillermenyen, som viser et live spektrogram av sangen</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">Spektrogramknapp i topplinjen</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">Flytter Spektrogram fra spillermenyen til topplinjen i spilleren</string>
+  <string name="morphe_music_spectrogram_button_summary">Viser et live spektrogram av sangen</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">I spiller-menyen</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">I topplinjen i spilleren</string>
   <string name="morphe_music_spectrogram_settings">Innstillinger</string>
   <string name="morphe_music_spectrogram_now">nå</string>
   <string name="morphe_music_spectrogram_waiting">Spill av en sang for å se den her</string>

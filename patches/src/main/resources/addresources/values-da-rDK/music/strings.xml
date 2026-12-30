@@ -553,6 +553,8 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Gør albumcoveret i glass-miniafspilleren rundt og roterer det som en plade, mens en sang afspilles</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Skjul statuslinje</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Skjuler statuslinjen i bunden af glass-miniafspilleren</string>
+  <string name="morphe_music_liquid_glass_tint_title">Farvetone</string>
+  <string name="morphe_music_liquid_glass_tint_summary">Tilføjer et blødt lag, så ikoner og tekst forbliver lette at læse over lyst indhold</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Hjem</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Prøver</string>
@@ -704,7 +706,7 @@ Kræver login med din Discord-konto"</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
   <string name="morphe_music_soundproof_about_summary">"Kunstnerdata kommer fra SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), downloadet én gang om dagen. At springe over sender intet om, hvad du afspiller. Ved at åbne SoundProof-arket sendes det aktuelle kunstnernavn til SoundProof-serveren for at vise nye stemmer og for at stemme. Serveren skelner mellem vælgere via IP-adresse, så din stemme kan fremstå anderledes på et andet netværk.
 
-Databasen er licenseret under ODC Open Database License (ODbL). Indlæg fra Soul Over AI af xoundbyte er licenseret under CC BY 4.0. Ikke tilknyttet eller godkendt af SoundProof eller Soul Over AI."</string>
+Databasen er licenseret under ODC Open Database License (ODbL). Indlæg fra Soul Over AI af xoundbyte er licenseret under CC BY 4.0. Ikke tilknyttet eller godkendt af SoundProof eller Soul Over AI"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">Nye videoer, albums og singler fra de kunstnere og kanaler, du abonnerer på, vises her</string>
   <string name="morphe_music_subscriptions_loading">Indlæser resten af dine abonnementer</string>
@@ -730,7 +732,6 @@ Databasen er licenseret under ODC Open Database License (ODbL). Indlæg fra Soul
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">Glas-handlingsknapper</string>
   <string name="morphe_music_glass_action_buttons_summary">Viser afspillerens handlingsknapper, såsom synes godt om og del, med en glasstil, så de forbliver læsbare over animerede coverbilleder</string>
   <string name="morphe_music_sharp_album_art_corners_title">Skarpe hjørner på albumcover</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Viser afspillerens albumcover med firkantede hjørner i stedet for afrundede hjørner</string>
@@ -760,14 +761,14 @@ Databasen er licenseret under ODC Open Database License (ODbL). Indlæg fra Soul
   <string name="morphe_music_lyrics_source_all_disabled">Alle udbydere deaktiveret - indbygget tekst og indlejret tekst</string>
   <string name="morphe_music_lyrics_source_reset_title">Nulstil udbyderrækkefølgen?</string>
   <string name="morphe_music_lyrics_source_reset_message">Gendan udbyderne til standardprioriteten</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist kræver også UniDict: Markér \"Kinesiske og kantonesiske tegn (UniDict)\" i udbyderen Offline Dictionary, og lad den først blive færdig med at downloade. Uden den giver en liste, der læser tegn, ingen udtale.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime-ordliste har også brug for UniDict: i den offline ordbogsudbyder skal du markere \"Kinesiske og kantonesiske tegn (UniDict)\" og lade den blive færdig med at hente først. Uden det vil en liste, der læser tegn, ikke give nogen aflæsning
 
-Markér de lister, Rime Wordlist skal læse, og tryk derefter på Gem for at downloade dem. En liste, du har tilføjet, fjernes, når du fjerner markeringen.
+Markér de lister, Rime-ordlisten skal læse, og tryk derefter på Gem for at downloade dem. En tilføjet liste fjernes, når du fjerner markeringen
 
-Hver liste er din egen tabel med ord til udtale, en .dict.yaml med linjer som:
+Hver liste er din egen ord-til-aflæsning-tabel, en .dict.yaml med linjer som:
 字 ham
 典 din2
-Tabulatorer adskiller kolonnerne: ordet, dets udtale og eventuelt vægten af den udtale. Linjer, der starter med #, ignoreres. Lister, som headeren importerer, downloades også."</string>
+Tabulatorer adskiller kolonnerne: ordet, dets aflæsning og valgfrit vægten af den aflæsning. Linjer, der starter med #, ignoreres. Lister, som overskriften importerer, downloades også"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Ingen Rime-ordliste er markeret for sproget ovenfor. Tryk på dette navn for at markere en, eller vælg et sprog, der har en liste</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Tilføj en Rime-ordliste</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">En .dict.yaml-fil eller en zip-fil, der indeholder en, med linjer som 字 ham og 典 din2. Tabulatorer adskiller ordet, dets udtale og eventuelt vægten af den udtale. Lister, som headeren importerer, downloades også. Listen hentes, når du markerer den og trykker på Gem, og det er din egen opgave at kontrollere licensen</string>
@@ -829,8 +830,8 @@ Tabulatorer adskiller kolonnerne: ordet, dets udtale og eventuelt vægten af den
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Hent automatisk sangtekster ved download</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gem sangtekster separat for downloadede sange og playlister, inklusive eksisterende downloads, fjern dem, når en download slettes, og tilføj dem til eksporterede lydfiler</string>
   <string name="morphe_music_lyrics_download_notif_title">Offline sangtekster</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Finder sange til offline sangtekster...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Gemmer offline sangtekster (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Finder sange til offline-sangtekster…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Gemmer offline-sangtekster (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Gemte offline sangtekster (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Hent token</string>
   <string name="morphe_music_token_dialog_log_in">Log ind</string>
@@ -854,20 +855,20 @@ Trin til at indsætte cookien:
 2. Åbn DevTools $\rightarrow$ Application $\rightarrow$ Cookies $\rightarrow$ open.spotify.com
 3. Kopier værdien af \"sp_dc\""</string>
   <string name="morphe_music_spotify_login_title">Log ind på Spotify</string>
-  <string name="morphe_music_spotify_login_confirm">"Spotify-loginside åbnes i denne app, og sp_dc-cookien gemmes, når du har logget ind.
+  <string name="morphe_music_spotify_login_confirm">"Spotify-loginsiden åbnes i denne app, og sp_dc-cookien gemmes, når du er logget ind.
 
 Brug af en Spotify-konto på denne måde er ikke godkendt af Spotifys brugsvilkår, og Spotify kan blokere eller deaktivere kontoen.
 
-Log ind med en e-mail og adgangskode eller en login-kode. Login med Google, Facebook eller Apple fungerer muligvis ikke her."</string>
+Log ind med en e-mail og adgangskode eller en login-kode. Login med Google, Facebook eller Apple virker muligvis ikke her"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc gemt</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc fjernet</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc virker ikke længere. Indsæt en ny i indstillingerne</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: ugyldig sp_dc - kontrollér og prøv igen</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music token er valgfrit. Uden det vil Lyrically blive brugt som fallback</string>
   <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics klientnøgle</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Tilføj Morphe fra Spicy Lyrics app-kataloget, og indsæt derefter den klientnøgle, du modtager.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Tilføj Morphe fra Spicy Lyrics-appkataloget, og indsæt derefter den klientnøgle, du modtager.
 
-Brug den publicerbare nøgle (sl_pk_...). Indtast aldrig en hemmelig nøgle (sl_sk_...) - hemmelige nøgler skal forblive på en server."</string>
+Brug den publicerbare nøgle (sl_pk_...). Indtast aldrig en hemmelig nøgle (sl_sk_...) - hemmelige nøgler skal blive på en server"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: klientnøgle gemt</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: klientnøgle ryddet</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: ugyldig klientnøgle - brug en publicerbar nøgle, der starter med sl_pk_</string>
@@ -1020,8 +1021,8 @@ Krævede cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_share_photo_failed">Kunne ikke indlæse det valgte billede</string>
   <string name="morphe_music_lyrics_share_card_cta">Del kort</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopier tekst</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Indlæser foto...</string>
-  <string name="morphe_music_lyrics_share_preparing">Opretter kort...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Indlæser foto…</string>
+  <string name="morphe_music_lyrics_share_preparing">Opretter kort…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Farveprøve %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Ukendt nummer</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Kinesiske og kantonesiske tegn (UniDict, ~8 MB)</string>
@@ -1169,12 +1170,12 @@ Krævede cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimum skal være 0 eller højere. Maksimum skal være højere end 0 og mindst det samme som minimum</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Grænser for linjelængde</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Linjegrænser for sangtekster og kunstnere til miniplayeren og MediaSession, samt vægt for fuldbredde-tegn</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Grænse for tekstlinje
-Opdel længere tekster i balancerede halvdele. 0 deaktiverer opdeling."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_artist">"Grænse for kunstnerlinjer
-Opdel det udfyldte sporformat i cykliske rammer. 0 deaktiverer opdeling."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Linjegrænse for sangtekst
+Opdel længere sangtekster i balancerede halvdele. 0 deaktiverer opdeling"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_artist">"Linjegrænse for artist
+Opdel det udfyldte trackformat i cykliske rammer. 0 deaktiverer opdeling"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"Vægt for fuldbredde-tegn
-Gælder for begge grænser. Ved 1,75 tæller fire fuldbredde-tegn som 7."</string>
+Gælder for begge grænser. Ved 1,75 tæller fire fuldbredde-tegn som 7"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">Indtast heltalgrænser fra 0 til 10000 og en tegnvægt større end 0</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">Instrumentalt stykke</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">Vises i Miniplayeren og MediaSession under et instrumentalt stykke. Hver linje er én animationsramme. {t} er titlen, {a} er kunstneren og {lrc} er den sidste sangtekstlinje</string>
@@ -1269,9 +1270,9 @@ Tryk to gange nedenfor for at optage et SponsorBlock-segment"</string>
   <string name="morphe_music_lyrics_transcribe_no_text">Ingen sangtekster at justere - transskriberer i stedet</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC kunne ikke behandle dette spor</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">QuickLRC-kreditpoint er brugt op for dette spor</string>
-  <string name="morphe_music_lyrics_about_summary">"Sangtekster findes ud fra titel og artist; usædvanlig metadata kan give ingen resultater eller den forkerte version. Brug opdater-knappen til at skifte version. Udbydere markeret med * kræver et token. Alle aktiverede udbydere anmodes ikke altid i din rækkefølge, men svarer ud fra deres hastighed.
+  <string name="morphe_music_lyrics_about_summary">"Sangtekster matches efter titel og artist; usædvanlige metadata kan medføre, at intet findes eller den forkerte version findes. Brug opdater for at skifte version. Udbydere markeret med * kræver en token. Alle aktiverede udbydere forespørges ikke altid i din rækkefølge, men svarer baseret på deres hastighed
 
-Sangteksterne stammer fra tredjepartstjenester, som ikke er tilknyttet, sponsoreret eller godkendt af Morphe. Hver bruges, som den er: sangteksterne, deres tilgængelighed og licensering forbliver hos disse tjenester og deres licensgivere, og brugen af dem kan være underlagt deres servicevilkår. Det, der sendes til en aktiveret tjeneste, er kun det opslag, du har bedt om: titlen, kunstneren og, hvor tjenesten har brug for det, video-ID'et. Det valgfrie AI-endepunkt og QuickLRC-transskription kører kun, efter du har konfigureret dem, og modtager sangteksten eller sporets video-URL."</string>
+Sangtekster kommer fra tredjepartstjenester, som ikke er tilknyttet, sponsoreret eller godkendt af Morphe. Hver tjeneste bruges som den er: sangteksterne, deres tilgængelighed og deres licensering forbliver hos disse tjenester og deres licensgivere, og brug af dem kan være underlagt deres servicevilkår. Det, der når en aktiveret tjeneste, er kun det opslag, du har anmodet om - titlen, artisten og, hvor tjenesten har brug for det, video-id'et. Det valgfri AI-endpoint og QuickLRC-transskription kører kun efter, at du har konfigureret dem, og modtager sangtekstteksten eller sporets video-URL"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Slå kun udbyderne til, du bruger, eller behold standardindstillingerne - konstante anmodninger kan overvælde små fællesskabssangtekstwebsider</string>
   <string name="morphe_music_lyrics_hide_info_title">Skjul kreditlinje</string>
   <string name="morphe_music_lyrics_hide_info_summary">Skjul kreditlinjen, der vises under teksterne</string>
@@ -1386,9 +1387,9 @@ Sangteksterne stammer fra tredjepartstjenester, som ikke er tilknyttet, sponsore
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Intet %s-link fundet til denne sang</string>
   <string name="morphe_music_background_audio_video_search_title">Søg i baggrunden</string>
-  <string name="morphe_music_background_audio_video_search_summary">Leder efter den anden version af hvert nummer, mens det afspilles, så skift sker hurtigere, og en prik på kontakten viser, at der blev fundet en musikvideo. Bruger mere data og batteri</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Søg kun via Wi-Fi</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">Søgning i baggrunden er sat på pause ved mobildata. Tryk på kontakten for stadig at søge</string>
+  <string name="morphe_music_audio_video_search_summary">Søger efter den anden version af hvert spor, mens det afspilles, så skift går hurtigere, og en prik på skifteren viser, at der blev fundet en musikvideo. Bruger mere data og batteri</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Kun via Wi-Fi</string>
+  <string name="morphe_music_audio_video_search_entry_always">Altid</string>
   <string name="morphe_music_audio_video_switch_versions">Vælg en version</string>
   <string name="morphe_music_audio_video_switch_search_again">Søg igen</string>
   <string name="morphe_music_audio_video_switch_current_picture">Vis nuværende video</string>
@@ -1673,9 +1674,19 @@ Sangteksterne stammer fra tredjepartstjenester, som ikke er tilknyttet, sponsore
   <string name="morphe_music_smart_downloads_sync_other_account_message">"Playlisten med sikkerhedskopi for denne enhed blev ikke fundet på denne konto. Den er blevet ændret eller slettet, eller en anden konto er logget ind.
 
 Vil du bruge denne konto til sikkerhedskopien fra nu af?"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">Hej, jeg er tilbage med dine favoritter! Gendannede %1$s sange (%2$s sat i kø til download).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Hej, jeg er tilbage med dine favoritter! Gendannede %1$s sange (%2$s i kø til download)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">Hej, jeg er tilbage med dine favoritter!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Jeg har også savnet dig! Dine favorit-Smart downloads er lige tilbage her.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Savnede dig også! Dine favorit-Smart-downloads er lige her igen</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">Sprog og tjeneste brugt til at oversætte kommentarer</string>
+  <string name="morphe_live_chat_translate_exclude_title">Ekskluderede sprog</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Kommentarer på disse sprog oversættes ikke</string>
+  <string name="morphe_caption_language_search">Søg efter sprog</string>
+  <string name="morphe_caption_language_no_matches">Ingen matchende sprog</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Oversættelsesudbyder</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API-nøgle</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">Din DeepL API-nøgle. Google Translate bruges, hvis DeepL fejler, f.eks. når den månedlige grænse for nøglen er nået</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">f.eks. skjul knappen til opgradering, vis sangtekster, spring sponsorerede segmenter over</string>
   <string name="morphe_settings_assistant_offtopic_note">Jeg finder kun indstillinger til at tilpasse og modde YouTube Music-appen. Prøv noget i retning af \"skjul opgraderingsknappen\" eller \"vis sangtekster\"</string>
@@ -1844,9 +1855,9 @@ Vil du bruge denne konto til sikkerhedskopien fra nu af?"</string>
   <string name="morphe_music_ask_music_replace_message">Erstat %s med en anden sang</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogram</string>
-  <string name="morphe_music_spectrogram_summary">Tilføjer Spektrogram til afspillermenuen, som viser et live spektrogram af sangen</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">Spektrogram-knap i topbjælken</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">Flytter Spektrogram fra afspillermenuen til afspillerens topbjælke</string>
+  <string name="morphe_music_spectrogram_button_summary">Viser et live spektrogram af sangen</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">I afspillermenuen</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">I afspillerens topbjælke</string>
   <string name="morphe_music_spectrogram_settings">Indstillinger</string>
   <string name="morphe_music_spectrogram_now">nu</string>
   <string name="morphe_music_spectrogram_waiting">Afspil en sang for at se den her</string>

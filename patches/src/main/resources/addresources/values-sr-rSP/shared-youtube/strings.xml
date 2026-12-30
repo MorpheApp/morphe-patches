@@ -139,14 +139,14 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView је искључен или није инсталиран.
 
-За репродукцију видео записа потребан је Android System WebView. Укључите га и ажурирајте га на најновију верзију.
+За репродукцију видео записа потребан је Android System WebView. Укључите га и ажурирајте на најновију верзију.
 
-За tapping OK да бисте отворили Android System WebView."</string>
+За tapping OK да отворите Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView је застарео (верзија %s).
 
 Репродукција видео записа можда неће радити све док Android System WebView не буде ажуриран на најновију верзију.
 
-За tapping OK да бисте отворили Android System WebView."</string>
+За tapping OK да отворите Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView није инсталиран. Инсталирајте га да бисте поправили репродукцију видео записа</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">Пушта оригинални аудио уместо верзије са компримованим динамичким опсегом</string>
   <string name="morphe_disable_loudness_normalization_title">Онемогући нормализацију јачине звука</string>
   <string name="morphe_disable_loudness_normalization_summary">Пушта гласан аудио на оригиналној јачини уместо смањивања на стандардни ниво</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Занемари аудио фокус</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Мешајте звук са музиком, играма, подкастима или стримом из друге апликације без паузирања било које од њих</string>
+  <string name="morphe_ignore_audio_focus_summary">Пуштајте истовремено са другим апликацијама које пуштају или снимају звук. Репродукција се такође не паузира при телефонским позивима или алармима</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Присили оригинални језик звука</string>
   <string name="morphe_force_original_audio_summary">Увек пушта оригиналну аудио нумеру видеа уместо синхронизоване верзије.</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Видео снимци се приказују без ефекта док код не буде исправљен. Дајте ову грешку вештачкој интелигенцији која је написала код:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Код се завршава унутар функције или коментара, па је вероватно одсечен приликом копирања или налепивања. Налепљени текст може бити одсечен на %s карактера.
+  <string name="morphe_video_effects_custom_cut_off_message">"Код се завршава унутар функције или коментара, па је вероватно одсечен приликом копирања или налепљивања. Налепљени текст може бити одсечен на %s карактера.
 
-Затражите од АИ краћи код или налепите код у деловима."</string>
+Затражите од AI краћи код или налепите код у деловима"</string>
   <string name="morphe_video_effects_custom_copy_error">Грешка при копирању</string>
   <string name="morphe_video_effects_custom_save_anyway">Ипак сачувај</string>
   <string name="morphe_video_effects_custom_delete_title">Обриши ефекат?</string>
@@ -414,11 +418,15 @@ Oво ће променити изглед и функције апликаци�
   <string name="morphe_custom_font_file_summary">Изаберите TTF или OTF датотеку фонта</string>
   <string name="morphe_custom_font_file_invalid">Изабрана датотека није TTF или OTF фонт</string>
   <string name="morphe_custom_font_failed_to_load">Прилагођени фонт није могао да се учита и искључен је</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Стил стакла</string>
+  <string name="morphe_glass_style_summary">Матно стакло замућује оно што је иза њега, течно стакло га такође искривљује. Опција Off искључује стакло свуда, без обзира на то шта је одабрано испод</string>
+  <string name="morphe_glass_style_entry_frosted">Матно</string>
+  <string name="morphe_glass_style_entry_liquid">Течно</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Стаклени менији</string>
-  <string name="morphe_glass_menus_screen_summary">Менији као матирано стакло преко замућеног садржаја иза њих</string>
+  <string name="morphe_glass_menus_screen_title">Менији</string>
   <string name="morphe_glass_menus_title">Омогући стаклене меније</string>
-  <string name="morphe_glass_menus_summary">Приказује меније и доње плоче као матирано стакло, са замућеним садржајем иза њих</string>
+  <string name="morphe_glass_menus_summary">Приказује меније и доње плоче као стакло, са замућеним садржајем иза њих</string>
   <string name="morphe_glass_menus_opacity_summary">Колико мени покрива замућени садржај (0 је прозирно, 100 је непрозирно)</string>
   <string name="morphe_glass_menus_blur_title">Замућење</string>
   <string name="morphe_glass_menus_blur_summary">Колико је садржај иза менија замућен</string>
@@ -505,6 +513,8 @@ ID видео снимка који гледате шаље се Return YouTube 
   <string name="morphe_appearance_title">Изглед</string>
   <string name="morphe_buttons_category_title">Дугмад</string>
   <string name="morphe_glass_category_title">Стакло</string>
+  <string name="morphe_glass_places_category_title">Где користити</string>
+  <string name="morphe_glass_screen_summary">Ефекат стакла за导航траку, миниплејер, меније и друге делове апликације</string>
   <string name="morphe_cancel">Откажи</string>
   <string name="morphe_comments_screen_summary">Изаберите које компоненте ће се појавити у одељку за коментаре</string>
   <string name="morphe_comment_translate_title">Преведи коментаре</string>

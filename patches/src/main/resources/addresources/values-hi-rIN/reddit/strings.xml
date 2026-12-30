@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">सेव करें</string>
   <string name="morphe_quick_button_entry_follow">पोस्ट को फॉलो करें</string>
   <string name="morphe_quick_button_entry_hide">छुपायें</string>
-  <string name="morphe_quick_buttons_action_failed">यह एक्शन नहीं चलाया जा सका। शेयर बटन आज़माएं।</string>
+  <string name="morphe_quick_buttons_action_failed">यह एक्शन नहीं चलाया जा सका। शेयर बटन आज़माएं</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">स्क्रीनशॉट पॉपअप बंद करें</string>
   <string name="morphe_disable_screenshot_popup_summary">स्क्रीनशॉट लेने पर दिखाई देने वाले पॉपअप को बंद करता है</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">\'कम्युनिटी शुरू करें\' शेल्फ़ छिपाएँ</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">हाल ही में विज़िट किए गए समुदाय की सीमा</string>
-  <string name="morphe_recently_visited_limit_summary">चुनें कि कितने समुदायों को रखना है (%1$s–%2$s)। यदि आप सीमा कम करते हैं, तो अगली बार किसी समुदाय पर जाने पर Reddit पुराने प्रविष्टियों को हटा देता है</string>
+  <string name="morphe_recently_visited_limit_summary">कितने समुदायों को रखना है चुनें (%1$s-%2$s)। यदि आप सीमा कम करते हैं, तो अगली बार किसी समुदाय में जाने पर Reddit पुराने प्रविष्टियों को हटा देगा</string>
   <string name="morphe_recently_visited_limit_invalid">%1$s से %2$s तक एक पूर्ण संख्या दर्ज करें</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe सेटिंग्स दिखाएँ</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">किसी सबरेडिट पर जाने पर नोटिफ़िकेशन सुझाव डायलॉग अपने आप हटा देता है</string>
   <string name="morphe_permanently_disable_nsfw_title">NSFW कंटेंट को स्थायी रूप से अक्षम करें</string>
   <string name="morphe_permanently_disable_nsfw_summary">सभी खातों और गुमनाम ब्राउजिंग के लिए NSFW कंटेंट और NSFW खोज परिणामों को अक्षम करता है। इसे वापस नहीं बदला जा सकता</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"सभी खातों और गुमनाम ब्राउजिंग के लिए NSFW कंटेंट और NSFW खोज परिणाम अक्षम कर दिए जाएंगे।
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"सभी खातों और गुमनाम ब्राउज़िंग के लिए NSFW सामग्री और NSFW खोज परिणाम अक्षम कर दिए जाएंगे।
 
-इसे ऐप में बंद नहीं किया जा सकता। केवल ऐप डेटा साफ़ करने से ही इसे वापस बदला जा सकता है।"</string>
+इसे ऐप में बंद नहीं किया जा सकता। केवल ऐप डेटा साफ़ करने से यह वापस ठीक होगा"</string>
   <string name="morphe_nsfw_blocked_title">NSFW कंटेंट स्थायी रूप से अक्षम है</string>
   <string name="morphe_nsfw_blocked_message">यह सामग्री अनुपलब्ध है क्योंकि NSFW सामग्री स्थायी रूप से अक्षम है</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW चेतावनी डायलॉग हटाएँ</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! टेक्स्ट पढ़ना मुश्किल हो सकता है (%s:1)। ऐप वहां Reddit के रंग को बरकरार रखता है</string>
   <string name="morphe_theme_reset_all">सभी रंग रीसेट करें</string>
   <string name="morphe_theme_reset_all_title">सभी रंग रीसेट करें?</string>
-  <string name="morphe_theme_reset_all_message">हर थीम रंग Reddit के अपने रंग पर वापस चला जाता है। लोगो और फ़ॉन्ट सेटिंग्स वैसी ही रहती हैं।</string>
+  <string name="morphe_theme_reset_all_message">प्रत्येक थीम रंग वापस Reddit के अपने रंग पर चला जाता है। लोगो और फ़ॉन्ट सेटिंग्स वैसी ही रहती हैं</string>
   <string name="morphe_theme_apply">लागू करें</string>
   <string name="morphe_theme_apply_hint">नए रंगों का उपयोग करने के लिए Reddit को रीस्टार्ट करें</string>
   <string name="morphe_theme_advanced_colors_title">उन्नत रंग</string>
-  <string name="morphe_theme_advanced_colors_summary">प्रत्येक रंग अलग से, Material You की तीव्रता और वॉलपेपर बटन।</string>
+  <string name="morphe_theme_advanced_colors_summary">प्रत्येक रंग अपने आप में, Material You की तीव्रता और वॉलपेपर बटन</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">ट्रेंडिंग शेल्फ़ छिपाएँ</string>
   <string name="morphe_hide_trending_shelves_summary">फ़ीड और सर्च सुझावों से ट्रेंडिंग शेल्फ़ छिपाता है</string>
@@ -854,11 +854,11 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_post_cards_screen_summary">कार्ड शैली, गोलाकार कार्ड, मीडिया आकार और टैबलेट ग्रिड</string>
   <string name="morphe_appearance_section_theme_title">थीम</string>
   <string name="morphe_appearance_theme_screen_summary">थीम, पूर्वावलोकन और रंग</string>
-  <string name="morphe_app_downgrade_dialog_message">"इस Reddit इंस्टालेशन को &lt;b&gt;%1$s&lt;/b&gt; से &lt;b&gt;%2$s&lt;/b&gt; पर डाउनग्रेड किया गया था
+  <string name="morphe_app_downgrade_dialog_message">"इस Reddit इंस्टॉलेशन को &lt;b&gt;%1$s&lt;/b&gt; से घटाकर &lt;b&gt;%2$s&lt;/b&gt; कर दिया गया है
 &lt;br/&gt;&lt;br/&gt;
-नए वर्ज़न का ऐप डेटा पुराने वर्ज़न के साथ काम नहीं करता है और ऐप सही ढंग से काम नहीं कर सकता है।
+नए वर्शन का ऐप डेटा पुराने वर्शन के साथ काम नहीं करता है और ऐप सही ढंग से काम नहीं कर सकता है।
 &lt;br/&gt;&lt;br/&gt;
-पुराने वर्ज़न का उपयोग करने के लिए, आपको Reddit को &lt;b&gt;अनइंस्टॉल&lt;/b&gt; करना होगा और फिर पुराना वर्ज़न इंस्टॉल करना होगा।"</string>
+पुराने वर्शन का उपयोग करने के लिए, आपको Reddit को &lt;b&gt;अनइंस्टॉल&lt;/b&gt; करना होगा और फिर पुराना वर्शन इंस्टॉल करना होगा"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">ऐप जानकारी खोलें</string>
   <string name="morphe_app_downgrade_dialog_title">डाउनग्रेड समर्थित नहीं है</string>
   <string name="morphe_comments_screen_title">टिप्पणियाँ</string>

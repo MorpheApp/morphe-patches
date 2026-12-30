@@ -141,12 +141,12 @@ Izveidot %2$s par noklusējuma klientu?"</string>
 
 Video atskaņošanai ir nepieciešams Android System WebView. Ieslēdziet to un atjauniniet līdz jaunākajai versijai.
 
-Nospiediet OK, lai atvērtu Android System WebView."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView versija ir novecotināja (%s).
+Nospiediet OK, lai atvērtu Android System WebView"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView versija ir novecojusi (%s).
 
-Video atskaņošana var neizdotities, līdz Android System WebView tiks atjaunināts līdz jaunākajai versijai.
+Video atskaņošana var neizdoties, līdz Android System WebView tiks atjaunināts līdz jaunākajai versijai.
 
-Nospiediet OK, lai atvērtu Android System WebView."</string>
+Nospiediet OK, lai atvērtu Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView nav instalēts. Instalējiet to, lai labotu video atskaņošanu</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Lai pierakstītos, nospiediet turpmākālīgo pogu \"Turpināt\""</string>
   <string name="morphe_disable_drc_audio_stream_summary">Atskaņo oriģinālo audio vietā versijai ar komprimētu dinamikas diapazonu</string>
   <string name="morphe_disable_loudness_normalization_title">Aizliegt skaļuma normalizāciju</string>
   <string name="morphe_disable_loudness_normalization_summary">Atskaņo skaļu audio tās oriģinālajā skaļumā, nepiestādāmu to līdz standartlīmenim</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignorēt audio fokusu</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Sajaucet skaņu ar mūziku, spēlēm, podkāstiem vai citas lietotnes straumei, lai neviena no tām nepārtrauktu otru</string>
+  <string name="morphe_ignore_audio_focus_summary">Atskaņo vienlaikus ar citām lietotnēm, kas atskaņo vai ieraksta skaņu. Atskaņošana nepārtraucas arī tālruņa zvanu vai trauksmes signalu dēļ</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Piespiest oriģinālo audio valodu</string>
   <string name="morphe_force_original_audio_summary">Vienmēr atskaņo video oriģinālo audio celiņu, nevis dublētu versiju</string>
@@ -305,9 +309,9 @@ Lai pierakstītos, nospiediet turpmākālīgo pogu \"Turpināt\""</string>
   <string name="morphe_video_effects_custom_error_message">"Video tiek rādīti bez efekta, līdz kods tiek labots. Nosūtiet šo kļūdu AI, kas rakstīja kodu:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kods beidzas funkcijas vai komentāra vidū, tāpēc tas, visticamāk, tika apgriezts kopēšanas vai ievietošanas laikā. Ievietotais teksts var tikt apgriezts pie %s rakstzīmēm.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kods beidzas funkcijas vai komentāra vidū, tāpēc tas, iespējams, tika nogriezts kopēšanas vai ielipīšanas laikā. Ielipīts teksts var tikt nogriezts pie %s rakstzīmēm.
 
-Lūdziet AI īsāku kodu vai ievietojiet kodu daļām."</string>
+Lūdziet AI shorter kodu vai ielipiet kodu pa daļām"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopēšanas kļūda</string>
   <string name="morphe_video_effects_custom_save_anyway">Saglabāt jebkurā gadījumā</string>
   <string name="morphe_video_effects_custom_delete_title">Dzēst efektu?</string>
@@ -414,11 +418,15 @@ Ja vēlāk šo funkciju izslēdz, ieteicams notīrīt lietotnes datus, lai novē
   <string name="morphe_custom_font_file_summary">Izvēlieties TTF vai OTF fonta failu</string>
   <string name="morphe_custom_font_file_invalid">Izvēlētais fails nav TTF vai OTF fonts</string>
   <string name="morphe_custom_font_failed_to_load">Pielāgotu fontu neizdevās ielādēt, tāpēc tas ir izslēgts</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Stikla stils</string>
+  <string name="morphe_glass_style_summary">Matēts stikls izplūrina to, kas atrodas aiz tā; šķidrais stikls to arī izliek. Izvēle \"Izslēgt\" izslēdz stikla efektu visur, neatkarīgi no tā, kas izvēlēts zemāk</string>
+  <string name="morphe_glass_style_entry_frosted">Matēts</string>
+  <string name="morphe_glass_style_entry_liquid">Šķidrais</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Stikla izvēlnes</string>
-  <string name="morphe_glass_menus_screen_summary">Izvēlnes kā matēts stikls pāri izplūmētam satura fona attēlumam</string>
+  <string name="morphe_glass_menus_screen_title">Izvēlnes</string>
   <string name="morphe_glass_menus_title">Iespējot stikla izvēlnes</string>
-  <string name="morphe_glass_menus_summary">Rāda izvēlnes un apakšlapas kā matēto stiklu, izblurējot saturu aiz tām</string>
+  <string name="morphe_glass_menus_summary">Rāda izvēlnes un apakšlapas kā stikla efektu, izpludinot saturu aiz tām</string>
   <string name="morphe_glass_menus_opacity_summary">Cik ļoti izvēlne pārklāj blurētu saturu (0 ir caurspīdīgs, 100 ir necaurspīdīgs)</string>
   <string name="morphe_glass_menus_blur_title">Blurēšana</string>
   <string name="morphe_glass_menus_blur_summary">Cik ļoti saturs aiz izvēlnes ir izblurēts</string>
@@ -505,6 +513,8 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <string name="morphe_appearance_title">Izskats</string>
   <string name="morphe_buttons_category_title">Pogas</string>
   <string name="morphe_glass_category_title">Stikls</string>
+  <string name="morphe_glass_places_category_title">Kur izmantot</string>
+  <string name="morphe_glass_screen_summary">Navigācijas joslas, miniplejera, izvēlnu un citu lietotnes daļu stikla efekts</string>
   <string name="morphe_cancel">Atcelt</string>
   <string name="morphe_comments_screen_summary">Izvēlieties, kuras komponentes parādās komentāru sadaļā</string>
   <string name="morphe_comment_translate_title">Tulkot komentārus</string>

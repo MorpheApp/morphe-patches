@@ -141,12 +141,12 @@ Second \"item\" text"</string>
 
 影片播放需要 Android System WebView。請將其開啟並更新至最新版本。
 
-點擊「確定」以開啟 Android System WebView。"</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView 版本過舊（版本 %s）。
+點擊「確定」以開啟 Android System WebView"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView 版本過舊 (%s)。
 
 在 Android System WebView 更新至最新版本前，影片播放可能會失敗。
 
-點擊「確定」以開啟 Android System WebView。"</string>
+點擊「確定」以開啟 Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView 未安裝。請安裝以修復影片播放</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">播放原始音訊，而非動態範圍壓縮版本</string>
   <string name="morphe_disable_loudness_normalization_title">停用響度標準化</string>
   <string name="morphe_disable_loudness_normalization_summary">以原始音量播放大聲的音訊，而非將其降低至標準準位</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">忽略音訊焦點</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">將聲音與音樂、遊戲、播客或其他應用程式的串流混合，且兩者均不會互相暫停</string>
+  <string name="morphe_ignore_audio_focus_summary">與其他播放或錄製聲音的應用程式同時播放。播放期間在接聽電話或鬧鐘響起時也不會暫停</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">強制使用原始音訊語言</string>
   <string name="morphe_force_original_audio_summary">一律播放影片的原始音軌，而非配音版本</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"在代碼修正之前，影片將在不套用效果的情況下顯示。請將此錯誤提供給撰寫該代碼的 AI：
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"程式碼在函數或註釋中結束，因此在複製或貼上時可能被截斷。貼上的文字可能會在 %s 個字元處被截斷。
+  <string name="morphe_video_effects_custom_cut_off_message">"代碼在函數或註釋中結束，因此在複製或貼上時可能被截斷。貼上的文本可能會在 %s 個字符處被截斷。
 
-請要求 AI 提供較短的程式碼，或分段貼上程式碼。"</string>
+請要求 AI 提供較短的代碼，或分段貼上代碼"</string>
   <string name="morphe_video_effects_custom_copy_error">複製錯誤</string>
   <string name="morphe_video_effects_custom_save_anyway">仍要儲存</string>
   <string name="morphe_video_effects_custom_delete_title">刪除效果？</string>
@@ -414,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">選取 TTF 或 OTF 字型檔案</string>
   <string name="morphe_custom_font_file_invalid">所選取的檔案不是 TTF 或 OTF 字型</string>
   <string name="morphe_custom_font_failed_to_load">無法載入自訂字型，因此已將其關閉</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">玻璃風格</string>
+  <string name="morphe_glass_style_summary">磨砂玻璃會模糊其後方的內容，液態玻璃則會使其彎曲。「關閉」會關閉所有地方的玻璃效果，無論下方選擇了什麼</string>
+  <string name="morphe_glass_style_entry_frosted">磨砂</string>
+  <string name="morphe_glass_style_entry_liquid">液態</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">玻璃菜單</string>
-  <string name="morphe_glass_menus_screen_summary">將菜單呈現為覆蓋在後方模糊內容上的磨砂玻璃</string>
+  <string name="morphe_glass_menus_screen_title">選單</string>
   <string name="morphe_glass_menus_title">啟用玻璃材質選單</string>
-  <string name="morphe_glass_menus_summary">將選單和底部工作表顯示為磨砂玻璃效果，並模糊其後方的內容</string>
+  <string name="morphe_glass_menus_summary">將選單和底層工作表顯示為玻璃效果，並模糊其後方的內容</string>
   <string name="morphe_glass_menus_opacity_summary">選單覆蓋模糊內容的程度（0 為透明，100 為不透明）</string>
   <string name="morphe_glass_menus_blur_title">模糊</string>
   <string name="morphe_glass_menus_blur_summary">選單後方內容的模糊程度</string>
@@ -505,6 +513,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_appearance_title">外觀</string>
   <string name="morphe_buttons_category_title">按鈕</string>
   <string name="morphe_glass_category_title">玻璃</string>
+  <string name="morphe_glass_places_category_title">使用位置</string>
+  <string name="morphe_glass_screen_summary">導覽列、迷你播放器、選單以及應用程式其他部分的玻璃效果</string>
   <string name="morphe_cancel">取消</string>
   <string name="morphe_comments_screen_summary">選擇要在評論區中顯示哪些元件</string>
   <string name="morphe_comment_translate_title">翻譯留言</string>

@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">عدم امکان باز کردن Ask برای این ویدیو</string>
   <string name="morphe_ask_summarize_flyout_menu_title">افزودن آیتم Ask به منوی شناور</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">افزودن آیتم خلاصه‌سازی ویدیو به منوی شناور فید</string>
-  <string name="morphe_ask_summarize_loading">در حال خلاصه‌سازی ویدیو...</string>
+  <string name="morphe_ask_summarize_loading">در حال خلاصه کردن ویدیو…</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Ask برای حساب کاربری یا کشور فعلی شما در دسترس نیست</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
@@ -100,6 +100,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_relevance">مرتبط‌ترین</string>
   <string name="morphe_channel_search_sort_shortest">کوتاه‌ترین</string>
   <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_other">نتایج دیگر</string>
   <string name="morphe_search_results_show_more">نمایش بیشتر</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">جست‌وجوی نظرات</string>
@@ -247,7 +248,6 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">خاموش کردن فشار برای کشیدن</string>
   <string name="morphe_hold_gesture_screen_unlock">برای باز کردن ضربه بزنید</string>
   <string name="morphe_hold_gesture_slide_to_seek_summary">زمانی که گزینه \"لغزش برای جستجو\" فعال است، استفاده نمی‌شود</string>
-  <string name="morphe_hold_gesture_slide_to_seek_toast">زمانی که گزینه \"لغزش برای جستجو\" فعال است، ژست نگه داشتن استفاده نمی‌شود</string>
   <string name="morphe_hold_gesture_speed_max_title">سریع‌ترین سرعت</string>
   <string name="morphe_hold_gesture_speed_max_summary">بیشترین سرعتی که یک کشیدن می‌تواند به آن برسد (تا ۸)</string>
   <string name="morphe_hold_gesture_speed_min_title">کندترین سرعت</string>
@@ -407,6 +407,10 @@ Second \"item\" text"</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">در حال حرکت</string>
   <string name="morphe_on_the_go_video_mode">تغییر به حالت ویدئویی</string>
+  <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
+  <string name="morphe_feed_menu_open_channel_title">نمایش باز کردن کانال در منوی ویدیو در فید</string>
+  <string name="morphe_feed_menu_open_channel_summary">یک مورد باز کردن کانال به منوی شناور ویدیو در فیدها اضافه می‌کند</string>
+  <string name="morphe_feed_menu_open_channel_item">باز کردن کانال</string>
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <string name="morphe_pip_actions_screen_title">عملیات تصویر-در-تصویر</string>
   <string name="morphe_pip_actions_screen_summary">تغییر دکمه‌های نمایش‌داده‌شده در حالت تصویر-در-تصویر</string>
@@ -505,10 +509,10 @@ Second \"item\" text"</string>
   <string name="morphe_open_post_images_fullscreen_title">باز کردن تصاویر پست در حالت تمام‌صفحه</string>
   <string name="morphe_open_post_images_fullscreen_summary">با زدن روی تصویر یک پست، آن در حالت تمام‌صفحه باز می‌شود، به‌جای فید پست‌ها یا جامعه</string>
   <string name="morphe_open_post_images_fullscreen_failed">تصویر بارگذاری نشد</string>
-  <string name="morphe_show_full_feed_post_text_title">نمایش متن کامل پست‌های بخش‌های جامعه</string>
-  <string name="morphe_show_full_feed_post_text_summary">متن پست‌های بخش‌های جامعه در فید قطع نمی‌شود</string>
-  <string name="morphe_expand_feed_post_text_title">گسترش متن پست‌های بخش‌های جامعه</string>
-  <string name="morphe_expand_feed_post_text_summary">زدن روی متن قطع‌شده یک پست در بخش جامعه، آن را گسترش یا جمع می‌کند، به‌جای باز کردن جامعه</string>
+  <string name="morphe_feed_post_text_title">متن پست‌های قفسه جامعه</string>
+  <string name="morphe_feed_post_text_entry_default">پیش‌فرض</string>
+  <string name="morphe_feed_post_text_entry_expand">ضرب کردن باعث باز یا بسته شدن متن می‌شود، به جای باز کردن جامعه</string>
+  <string name="morphe_feed_post_text_entry_full">نمایش متن کامل</string>
   <string name="morphe_disable_post_card_community_navigation_title">غیرفعال کردن زدن روی پست‌های بخش جامعه</string>
   <string name="morphe_disable_post_card_community_navigation_summary">زدن روی یک پست در بخش جامعه، جامعه را باز نمی‌کند. برای باز کردن آن، روی عنوان بخش بزنید</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
@@ -578,9 +582,9 @@ Second \"item\" text"</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">حالت جست‌وجوی دقیقی را که هنگام کشیدن نوار جست‌وجو به بالا فعال می‌شود غیرفعال می‌کند</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">برای پیش‌نمایش، روی تصاویر بندانگشتی بکشید</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">برای پیش‌نمایش ویدیو و باز کردن آن در زمان انتخاب‌شده، تصویر بندانگشتی یک ویدیو در فید را لحظاتی نگه دارید و به طرفین بکشید. برای لغو، خارج از تصویر بندانگشتی به بالا یا پایین بکشید</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">باز کردن ویدیو هنگام پیمایش</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">با رها کردن انگشت هنگام پیمایش روی تصویر بندانگشتی، ویدیو در زمان انتخاب‌شده باز شود. برای پیش‌نمایش تنها، این گزینه را خاموش کنید</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">برای پیش‌نمایش ویدیو، لحظه‌ای روی تصویر بندانگشتی ویدیوی فید نگه دارید و آن را به طرفین بکشید. اگر رها کردن باعث باز شدن ویدیو می‌شود، برای لغو، خارج از تصویر بندانگشتی به بالا یا پایین بکشید</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">فقط پیش‌نمایش</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_open">پیش‌نمایش و باز کردن ویدیو در زمان انتخاب شده</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">برای لغو رها کنید</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">فعال‌کردن کشیدن برای جست‌وجو</string>
@@ -700,8 +704,39 @@ Second \"item\" text"</string>
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">سفارشی</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">انتخاب کنید کدام دکمه‌های عملیات در حالت عمودی و تمام‌صفحه نمایش داده شوند</string>
+  <string name="morphe_action_buttons_screen_summary">دکمه‌های حالت عمودی را سفارشی‌سازی کنید و انتخاب کنید کدام دکمه‌ها در حالت‌های عمودی و تمام‌صفحه نمایش داده شوند</string>
   <string name="morphe_portrait_buttons">دکمه‌های عمودی</string>
+  <string name="morphe_customize_portrait_buttons_title">سفارشی‌سازی دکمه‌های حالت عمودی</string>
+  <string name="morphe_show_action_bar_subscribers_title">نمایش تعداد مشترکین</string>
+  <string name="morphe_show_action_bar_subscribers_summary">تعداد مشترکین کانال را نمایش می‌دهد که در صورت عدم موجود بودن در برنامه، از YouTube بارگذاری می‌شود. از چیدمان نوار عملیات ویدیو کلاسیک دو-ردیفی استفاده می‌کند، مگر اینکه دکمه‌ها در یک ردیف نگه داشته شوند</string>
+  <!-- The placeholder is a short count, such as 1.25M. -->
+  <string name="morphe_action_button_subscribers">%s مشترک</string>
+  <string name="morphe_action_button_subscribers_one">%s مشترک</string>
+  <string name="morphe_portrait_subscribers_suffix_title">نمایش پسوند مشترک‌ها</string>
+  <string name="morphe_portrait_subscribers_suffix_summary">کلمه «مشترک‌ها» را پس از تعداد مشترک‌ها اضافه می‌کند، مانند 1.25M مشترک‌ها</string>
+  <string name="morphe_portrait_single_row_title">نگه داشتن دکمه‌های حالت پرتره در یک ردیف</string>
+  <string name="morphe_portrait_single_row_summary">آواتار کانال، دکمه اشتراک یا زنگ، و دکمه‌های عملیات را در یک ردیف قابل پیمایش نمایش می‌دهد، با استفاده از چیدمان کلاسیک یک‌ردیفه نوار عملیات ویدیو. تعداد مشترک‌ها زیر دکمه اشتراک یا زنگ نمایش داده می‌شود</string>
+  <string name="morphe_compact_portrait_single_row_title">کاهش فاصله تک‌ردیفی</string>
+  <string name="morphe_compact_portrait_single_row_summary">آواتار کانال، دکمه اشتراک یا زنگ، و دکمه‌های عملیات را به هم نزدیک‌تر می‌کند</string>
+  <string name="morphe_portrait_subscriber_count_position_title">موقعیت تعداد مشترک‌ها (دو ردیف)</string>
+  <string name="morphe_portrait_subscriber_count_position_name">کنار نام کانال</string>
+  <string name="morphe_portrait_subscriber_count_position_side">کنار اشتراک یا زنگ</string>
+  <string name="morphe_portrait_subscriber_count_position_under">زیر اشتراک یا زنگ</string>
+  <string name="morphe_portrait_rating_shape_title">شکل ظرف پسند و نپسند</string>
+  <string name="morphe_portrait_subscribe_shape_title">شکل دکمه اشتراک و زنگ</string>
+  <string name="morphe_compact_portrait_bell_title">زنگ اعلان فشرده</string>
+  <string name="morphe_compact_portrait_bell_summary">زنگ اعلان را باریک‌تر می‌کند، با آیکون زنگ بزرگ‌تر در بالای فلش پهن</string>
+  <string name="morphe_portrait_control_rounded">مستطیل با گوشه‌های گرد</string>
+  <string name="morphe_portrait_control_rectangle">مستطیل</string>
+  <string name="morphe_compact_action_button_spacing_title">کاهش فاصله دکمه‌ها</string>
+  <string name="morphe_compact_action_button_spacing_summary">دکمه‌های عملیات را به هم نزدیک‌تر می‌کند، از جمله فاصله بعد از پسند و نپسند</string>
+  <string name="morphe_hide_action_button_labels_title">پنهان کردن برچسب دکمه‌های عملیات</string>
+  <string name="morphe_hide_action_button_labels_summary">فقط آیکون دکمه‌هایی مانند دانلود، ذخیره و گزارش را نشان می‌دهد. تعداد پسندها و برچسب‌های منوها حفظ می‌شوند</string>
+  <string name="morphe_portrait_button_shape_title">شکل دکمه</string>
+  <string name="morphe_portrait_button_shape_entry_1">اصلی</string>
+  <string name="morphe_portrait_button_shape_entry_2">دایره</string>
+  <string name="morphe_portrait_button_shape_entry_3">مربع با گوشه‌های گرد</string>
+  <string name="morphe_portrait_button_shape_entry_4">مربع</string>
   <string name="morphe_disable_like_subscribe_glow_title">غیرفعال‌کردن درخشش پسندیدن و عضویت</string>
   <string name="morphe_disable_like_subscribe_glow_summary">وقتی سازنده به دکمه‌های پسندیدن و عضویت اشاره می‌کند، از درخشیدن آن‌ها جلوگیری می‌کند</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
@@ -852,8 +887,9 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_title">پس‌زمینه دکمه‌های بالا</string>
   <string name="morphe_player_top_buttons_background_summary">پس‌زمینه دکمه‌های کنترل را در پشت دکمه‌های بالای پخش‌کننده نیز نمایش می‌دهد تا در ویدیوهای روشن، خوانایی آن‌ها حفظ شود</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_controls_screen_title">کنترل‌های پخش‌کننده</string>
   <string name="morphe_glass_player_control_buttons_title">پس‌زمینه شیشه‌ای کنترل‌های پخش‌کننده</string>
-  <string name="morphe_glass_player_control_buttons_summary">پس‌زمینه کنترل‌های پخش‌کننده را به صورت شیشه مات رسم می‌کند. در ادامه انتخاب کنید که در کجا از آن استفاده شود. به اندروید ۱۲ یا نسخه‌های جدیدتر نیاز دارد</string>
+  <string name="morphe_glass_player_control_buttons_summary">پس‌زمینه کنترل‌های پخش‌کننده را به صورت شیشه‌ای رسم می‌کند. در ادامه انتخاب کنید که کجا از آن استفاده شود. به اندروید ۱۲ یا نسخه‌های جدیدتر نیاز دارد</string>
   <string name="morphe_glass_player_controls_player_buttons_title">دکمه‌های پخش‌کننده</string>
   <string name="morphe_glass_player_controls_player_buttons_summary">دکمه‌های پخش‌کننده، زمان ویدیو و متن‌های پیش‌نمایش‌های نوار پیشرفت را به صورت شیشه‌ای رسم می‌کند</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">دکمه‌های مینی‌پخش‌کننده</string>
@@ -891,7 +927,7 @@ Second \"item\" text"</string>
   <string name="morphe_caption_known_audio_languages_title">زبان‌های شناخته‌شده</string>
   <string name="morphe_caption_known_audio_languages_summary">پنهان کردن زیرنویس‌های خودکار برای زبان‌هایی که به آن‌ها تسلط دارید</string>
   <string name="morphe_caption_channel_memory_title">به خاطر سپردن زیرنویس‌ها بر اساس کانال</string>
-  <string name="morphe_caption_channel_memory_summary">انتخاب شما برای فعال یا غیرفعال بودن زیرنویس‌های دستی برای هر کانال در ویدیوهای معمولی به خاطر سپرده می‌شود. کانال‌هایی که انتخابی برای آن‌ها ذخیره نشده باشد، از تنظیمات خودکار استفاده می‌کنند.</string>
+  <string name="morphe_caption_channel_memory_summary">انتخاب شما برای فعال یا غیرفعال بودن زیرنویس‌های دستی را برای هر کانال در ویدیوهای معمولی به خاطر می‌سپارد. کانال‌هایی که انتخابی برای آن‌ها ذخیره نشده است، از تنظیمات خودکارشان استفاده می‌کنند</string>
   <string name="morphe_caption_channel_memory_reset_title">بازنشانی انتخاب‌های زیرنویس کانال</string>
   <string name="morphe_caption_channel_memory_reset_summary">فراموش کردن انتخاب‌های ذخیره شده زیرنویس برای کانال فعلی یا تمام کانال‌ها</string>
   <string name="morphe_caption_channel_memory_reset_message">انتخاب ذخیره شده زیرنویس برای کانال فعلی فراموش شود تا دوباره از تنظیمات خودکار پیروی کند، یا انتخاب‌های تمام کانال‌ها فراموش شوند؟</string>
@@ -947,15 +983,15 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_error">امکان بارگذاری زیرنویس‌های جامعه وجود نداشت. زیرنویس‌های فعلی حفظ خواهند شد</string>
   <string name="morphe_community_captions_ready">زیرنویس‌های جامعه برای این ویدیو تنظیم شد</string>
   <string name="morphe_captions_about_automatic_visibility_title">قابل‌مشاهده‌بودن خودکار</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"تنظیمات پیش‌فرض از YouTube پیروی می‌کند. برای انتخاب حالت متفاوتی برای Shorts، بخش زیرنویس‌های خودکار را باز کرده و گزینه \"استفاده از تنظیمات مشابه برای Shorts\" را خاموش کنید. در هر زبانه یک حالت را انتخاب کرده و سپس روی ذخیره ضربه بزنید.
+  <string name="morphe_captions_about_automatic_visibility_summary">"تنظیم پیش‌فرض از YouTube پیروی می‌کند. برای انتخاب حالت متفاوتی برای Shorts، بخش «زیرنویس‌های خودکار» را باز کرده و گزینه \"از تنظیمات مشابه برای Shorts استفاده شود\" را غیرفعال کنید. در هر تب یک حالت را انتخاب کرده و سپس روی ذخیره ضربه بزنید.
 
-دکمه CC قابلیت مشاهده را برای ویدیوی فعلی تغییر می‌دهد. در صورت فعال بودن گزینه به‌خاطر سپردن زیرنویس‌ها بر اساس کانال، انتخاب‌های ویدیوهای معمولی برای آن کانال ذخیره شده و جایگزین تنظیمات خودکار آن می‌شود. کانال‌هایی که انتخابی ذخیره نشده دارند، از تنظیمات خودکارشان استفاده می‌کنند. تغییر حالت ویدیوهای معمولی یا استفاده از بازنشانی انتخاب‌های زیرنویس کانال، انتخاب‌های ذخیره شده کانال را پاک می‌کند."</string>
+دکمه CC قابلیت مشاهده را برای ویدیوی فعلی تغییر می‌دهد. با فعال بودن گزینه «به خاطر سپردن زیرنویس‌ها بر اساس کانال»، انتخاب‌های مربوط به ویدیوهای معمولی برای آن کانال ذخیره شده و جایگزین تنظیمات خودکار آن می‌شود. کانال‌هایی که انتخابی برای آن‌ها ذخیره نشده است، از تنظیمات خودکارشان استفاده می‌کنند. تغییر حالت ویدیوهای معمولی یا استفاده از «بازنشانی انتخاب‌های زیرنویس کانال»، انتخاب‌های ذخیره شده کانال را پاک می‌کند"</string>
   <string name="morphe_captions_about_languages_title">ترجیحات زبان</string>
-  <string name="morphe_captions_about_languages_summary">"زبان‌های ترجیحی را به ترتیب اولویت مرتب کنید. اولین گزینه موجود استفاده می‌شود. زبان برنامه از زبان فعلی برنامه شما پیروی می‌کند؛ زبان اصلی ویدیو به جای یک زبان ثابت، از ویدیو پیروی می‌کند.
+  <string name="morphe_captions_about_languages_summary">"زبان‌های ترجیحی را به ترتیب اولویت مرتب کنید. اولین گزینه موجود استفاده می‌شود. زبان برنامه از زبان فعلی برنامه شما پیروی می‌کند؛ زبان اصلی ویدیو به جای یک زبان ثابت، از ویدیو پیروی می‌کند
 
-وقتی تایید شود که زبان صوتی فعلی زبانی است که شما می‌فهمید، زبان‌های شناخته‌شده به طور خودکار زیرنویس‌های فعال را پنهان می‌کنند. این شامل صدای دوبله شده پشتیبانی شده نیز می‌شود.
+در صورتی که تایید شود زبان صوتی فعلی یکی از زبان‌هایی است که شما می‌فهمید، زبان‌های شناخته‌شده به‌طور خودکار زیرنویس‌های فعال را مخفی می‌کنند. این مورد شامل صداهای دوبله شده پشتیبانی‌شده نیز می‌شود
 
-از منوی ترجمه خودکار برای مرتب‌سازی موارد مورد علاقه و انتخاب اینکه آیا زبان‌های اخیر یا اضافی نمایش داده شوند یا خیر، استفاده کنید. قبل از خروج، تغییرات زبان خود را ذخیره کنید."</string>
+از منوی ترجمه خودکار برای مرتب‌سازی موارد مورد علاقه و انتخاب نمایش زبان‌های اخیر یا اضافی استفاده کنید. پیش از خروج، تغییرات زبان خود را ذخیره کنید"</string>
   <string name="morphe_captions_about_bilingual_title">زیرنویس‌های دوزبانه</string>
   <string name="morphe_captions_about_bilingual_summary">"یک زبان ثانویه انتخاب کنید. اگر زیرنویس‌های دوزبانه در منوی پخش‌کننده فعال باشد، این مورد می‌تواند پس از راه‌اندازی مجدد، ترجمه را فعال کند
 
@@ -965,35 +1001,35 @@ Second \"item\" text"</string>
 
 پیام‌های وضعیت به شما اطلاع می‌دهند که زبان دوم در حال آماده‌سازی است یا در دسترس نیست"</string>
   <string name="morphe_captions_about_stable_title">بلاک‌های زیرنویس ثابت</string>
-  <string name="morphe_captions_about_stable_summary">"بلاک‌های کپشن پایدار را فعال کنید تا کپشن‌های خودکار پشتیبانی‌شده را به‌جای قطعاتی که مدام تغییر می‌کنند، در بلاک‌های کامل بخوانید. بلاک‌ها از زمان‌بندی اصلی کپشن، از جمله پس از جستجو، پیروی می‌کنند.
+  <string name="morphe_captions_about_stable_summary">"بلاک‌های زیرنویس پایدار را فعال کنید تا زیرنویس‌های خودکار پشتیبانی‌شده را به‌جای قطعاتی که مکرراً تغییر می‌کنند، در بلاک‌های کامل بخوانید. بلاک‌ها از زمان‌بندی اصلی زیرنویس، از جمله پس از seek، پیروی می‌کنند
 
-در جایی که زمان‌بندی اجازه دهد، بلاک‌ها بدون حذف متن یا کاهش اندازه فونت انتخابی شما، در دو خط جای می‌گیرند. کپشن‌های آپلودشده چیدمان اصلی خود را حفظ می‌کنند."</string>
+در جاهایی که زمان‌بندی اجازه دهد، بلاک‌ها بدون حذف متن یا کاهش اندازه فونت انتخابی شما، در دو خط جای می‌گیرند. زیرنویس‌های آپلود شده چیدمان اصلی خود را حفظ می‌کنند"</string>
   <string name="morphe_captions_about_appearance_title">ظاهر و چیدمان</string>
-  <string name="morphe_captions_about_appearance_summary">"گزینه شخصی‌سازی زیرنویس‌ها، یا اندازه و استایل را در منوی پخش‌کننده باز کنید. تغییرات به‌طور خودکار ذخیره می‌شوند. پروفایل‌های تک‌زبانه و دوزبانه مستقل هستند. در حالت دوزبانه، از یک استایل مشترک استفاده کنید یا زبان‌های اصلی و ثانویه را به‌طور جداگانه شخصی‌سازی کنید؛ فاصله و ترتیب نمایش مشترک باقی می‌مانند.
+  <string name="morphe_captions_about_appearance_summary">"منوی «سفارشی‌سازی زیرنویس‌ها» یا «اندازه و استایل» را در منوی پخش‌کننده باز کنید. تغییرات به‌طور خودکار ذخیره می‌شوند. پروفایل‌های تک‌زبانه و دوزبانه مستقل هستند. در حالت دوزبانه، از یک استایل مشترک استفاده کنید یا استایل‌های اصلی و ثانویه را به‌طور جداگانه سفارشی کنید؛ فاصله و ترتیب نمایش مشترک باقی می‌ماند.
 
-اندازه، فونت، رنگ‌ها، شفافیت، لبه‌های متن و پس‌زمینه را تنظیم کنید. عرض خودکار، عرضی خوانا را برای بلوک‌های Stable پشتیبانی‌شده انتخاب می‌کند؛ عرض دستی، یک مقدار حداکثری تعیین می‌کند. موقعیت خودکار، جایگذاری پخش‌کننده را حفظ می‌کند. موقعیت دستی، زیرنویس‌های معمولی را در محدوده امن پخش‌کننده، از جمله نوارهای سیاه تمام‌صفحه، جابه‌جا می‌کند. خاموش کردن یک کنترل خودکار، آخرین مقدار دستی آن را بازیابی می‌کند.
+اندازه، فونت، رنگ‌ها، شفافیت، لبه‌های متن و پس‌زمینه‌ها را تنظیم کنید. عرض خودکار، عرضی خوانا را برای بلاک‌های پایدار پشتیبانی‌شده انتخاب می‌کند؛ عرض دستی، یک حداکثر را تعیین می‌کند. موقعیت خودکار، جای‌گذاری پخش‌کننده را حفظ می‌کند. موقعیت دستی، زیرنویس‌های معمولی را در محدوده امن پخش‌کننده، از جمله نوارهای سیاه تمام‌صفحه، جابه‌جا می‌کند. خاموش کردن یک کنترل خودکار، آخرین مقدار دستی آن را بازیابی می‌کند.
 
-در عوض می‌توانید از استایل زیرنویس اندروید برای هر دو زبان استفاده کنید. پروفایل‌های Morphe شما ذخیره می‌مانند. جایگذاری ناشر ممکن است در اولویت باشد. بازنشانی به شما اجازه می‌دهد محدوده مناسب را برای پروفایل خود انتخاب کنید"</string>
+در عوض می‌توانید از استایل زیرنویس اندروید برای هر دو زبان استفاده کنید. پروفایل‌های Morphe شما ذخیره می‌مانند. جای‌گذاری ناشر ممکن است در اولویت باشد. دکمه بازنشانی به شما اجازه می‌دهد محدوده مناسب را برای پروفایل خود انتخاب کنید"</string>
   <string name="morphe_captions_about_publisher_title">فرمت‌بندی ناشر</string>
-  <string name="morphe_captions_about_publisher_summary">"کپشن‌های آپلودشده پشتیبانی‌شده، فونت‌ها، اندازه‌های نسبی متن، رنگ‌ها، شفافیت، پس‌زمینه‌ها، لبه‌های متن و جایگذاری، از جمله تفاوت‌ها در یک خط را حفظ می‌کنند. خوانش‌های روبی، متن عمودی، کاراکترهای چرخانده شده و متن‌های فشرده برای ترکیبات پشتیبانی‌شده حفظ می‌شوند.
+  <string name="morphe_captions_about_publisher_summary">"زیرنویس‌های آپلود شده پشتیبانی‌شده، فونت‌ها، اندازه‌های نسبی متن، رنگ‌ها، شفافیت، پس‌زمینه‌ها، لبه‌های متن و جای‌گذاری، از جمله تفاوت‌های درون یک خط را حفظ می‌کنند. خوانش‌های روبی، متن عمودی، نویسه‌های چرخانده‌شده و متن‌های متراکم برای ترکیب‌های پشتیبانی‌شده حفظ می‌شوند
 
-تغییرات کارائوکه و انیمیشن از زمان‌بندی ارائه شده همراه با کپشن‌ها پیروی می‌کنند. ترکیبات پشتیبانی‌نشده از رندرینگ اصلی پلیر یا یک جایگزین خوانا استفاده می‌کنند."</string>
+تغییرات کارائوکه و انیمیشن از زمان‌بندی ارائه‌شده همراه با زیرنویس‌ها پیروی می‌کنند. ترکیب‌های پشتیبانی‌نشده از رندرینگ اصلی پخش‌کننده یا یک جایگزین خوانا استفاده می‌کنند"</string>
   <string name="morphe_captions_about_playback_title">حالت‌های پخش</string>
   <string name="morphe_captions_about_playback_summary">"زیرنویس‌ها هنگام جست‌وجو یا تغییر به حالت تمام‌صفحه، پخش‌کننده را دنبال می‌کنند. برای اینکه زیرنویس‌ها در هر پخش‌کننده فشرده قابل مشاهده باشند، از \"زیرنویس‌ها در تصویر-در-تصویر\" و \"زیرنویس‌ها در پخش‌کننده کوچک\" استفاده کنید. نوارهای مینیمال تا زمانی که پخش‌کننده را گسترش ندهید، زیرنویس‌ها را پنهان می‌کنند
 
 اگر هر دو زبان جا نشوند، یک پخش‌کننده فشرده ممکن است فقط زبان اصلی را نشان دهد"</string>
   <string name="morphe_captions_about_limitations_title">محدودیت‌ها</string>
-  <string name="morphe_captions_about_limitations_summary">"در دسترس بودن زیرنویس و ترجمه به ویدیو و سرویس انتخاب‌شده بستگی دارد. ممکن است نمایش زبان دوم زمان‌بر باشد یا در دسترس نباشد.
+  <string name="morphe_captions_about_limitations_summary">"در دسترس بودن زیرنویس و ترجمه به ویدیو و سرویس انتخاب‌شده بستگی دارد. ظاهر شدن زبان دوم ممکن است زمان‌بر باشد یا در دسترس نباشد.
 
-در مواردی که زمان‌بندی، فضا یا ظرفیت ترک مانع از گروه‌بندی ایمن شود، بلوک‌های پایدار ممکن است از دو خط بیشتر شوند یا به زیرنویس‌های اصلی پخش‌کننده بازگردند.
+بلاک‌های پایدار ممکن است بیش از دو خط شوند یا در صورتی که زمان‌بندی، فضا یا ظرفیت ترک از گروه‌بندی ایمن جلوگیری کند، به زیرنویس‌های اصلی پخش‌کننده بازگردند.
 
-برخی از لایه‌های هم‌پوشان، جلوه‌های لبه، حاشیه پنجره‌ها و تایپوگرافی پیشرفته تنها به طور جزئی پشتیبانی می‌شوند. قابلیت‌های موجود همچنین به نسخه YouTube و حالت پخش بستگی دارد."</string>
+برخی از لایه‌های هم‌پوشان، جلوه‌های لبه، حاشیه‌های پنجره و تایپوگرافی پیشرفته تنها به صورت جزئی پشتیبانی می‌شوند. ویژگی‌های موجود همچنین به نسخه YouTube و حالت پخش بستگی دارد"</string>
   <string name="morphe_captions_about_community_title">زیرنویس‌های جامعه</string>
-  <string name="morphe_captions_about_community_summary">"زیرنویس‌های جامعه را فعال کنید تا تراک‌های عمومی در NekoCap را با استفاده از شناسه ویدیو فعلی پیدا کنید. در صورت یافتن تراک‌ها، NekoCap در منوی زیرنویس‌های ویدیو ظاهر می‌شود. زبان و مترجم را بررسی کرده، سپس یک تراک را برای دانلود و پخش انتخاب کنید.
+  <string name="morphe_captions_about_community_summary">"زیرنویس‌های جامعه را فعال کنید تا با استفاده از شناسه ویدیوی فعلی، ترک‌های عمومی را در NekoCap بیابید. هنگامی که ترک‌ها پیدا شوند، NekoCap در منوی زیرنویس‌های ویدیو ظاهر می‌شود. زبان و مترجم را بررسی کرده و سپس ترکی را برای دانلود و پخش انتخاب کنید
 
-زیرنویس‌های جامعه حتی زمانی که CC یوتیوب خاموش است یا هیچ تراک زیرنویس یوتیوبی در دسترس نیست، همزمان با ویدیو پخش می‌شوند. برای متوقف کردن آن‌ها از گزینه Off یا Turn off NekoCap استفاده کنید.
+زیرنویس‌های جامعه حتی زمانی که CC در YouTube خاموش است یا هیچ ترک زیرنویس YouTube در دسترس نیست، هم‌زمان با ویدیو پخش می‌شوند. برای متوقف کردن آن‌ها از گزینه Off یا Turn off NekoCap استفاده کنید
 
-Discovery تنها شناسه ویدیو را ارسال می‌کند و کوکی‌های YouTube یا اطلاعات حساب کاربری را نمی‌فرستد. محتوای زیرنویس تنها پس از انتخاب تراک دانلود می‌شود. این قابلیت آزمایشی برای پخش‌کننده Watch در نظر گرفته شده و به در دسترس بودن NekoCap بستگی دارد."</string>
+بخش Discovery شناسه ویدیو را ارسال می‌کند و نه کوکی‌های YouTube یا اطلاعات حساب کاربری را. محتوای زیرنویس تنها پس از انتخاب یک ترک دانلود می‌شود. این ویژگی آزمایشی برای پخش‌کننده Watch در نظر گرفته شده و به در دسترس بودن NekoCap بستگی دارد"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">استفاده از استایل زیرنویس اندروید</string>
   <string name="morphe_caption_appearance_android_summary">هر دو زبان از استایل زیرنویس دستگاه شما استفاده می‌کنند</string>
@@ -1016,7 +1052,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_caption_appearance_independent">سفارشی‌سازی هر زبان</string>
   <string name="morphe_caption_appearance_match_primary">مطابق با زیرنویس‌های اصلی</string>
   <string name="morphe_caption_appearance_override_publisher_styles">نادیده گرفتن استایل‌های ناشر</string>
-  <string name="morphe_caption_appearance_override_publisher_styles_summary">برای زیرنویس‌های تک‌زبانه و دوزبانه از اندازه و استایل‌های انتخابی خود استفاده کنید. جایگذاری سازنده و هر استایلی که روی حالت Default باقی مانده است را حفظ کنید</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">از انتخاب‌های اندازه و استایل خود برای زیرنویس‌های تک‌زبانه و دوزبانه استفاده کنید. جایگذاری سازنده و هر استایلی که روی Default مانده است را حفظ کنید</string>
   <string name="morphe_caption_appearance_automatic_width">عرض خودکار</string>
   <string name="morphe_caption_appearance_automatic_position">موقعیت خودکار</string>
   <string name="morphe_caption_appearance_gap">فاصله‌ بین زبان‌ها (dp)</string>
@@ -1085,9 +1121,9 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_captions_on_fullscreen_drag_title">مخفی کردن زیرنویس‌ها هنگام کشیدن در حالت تمام‌صفحه</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">در حالت تمام‌صفحه، برای مخفی کردن زیرنویس‌ها تا زمان رها کردن، صفحه را کمی به پایین بکشید</string>
   <string name="morphe_captions_about_export_title">خروجی متن پیاده‌شده</string>
-  <string name="morphe_captions_about_export_summary">"گزینه کپی متن پیاده‌شده را در بخش پیشرفته فعال کنید، سپس پنل متن پیاده‌شده ویدیو را باز کنید. کپی، متن را در کلیپ‌بورد قرار می‌دهد؛ خروجی، فایل‌های TXT، SRT یا WebVTT را با استفاده از انتخاب‌کننده اسناد اندروید ذخیره می‌کند.
+  <string name="morphe_captions_about_export_summary">"گزینه Copy transcript را در بخش Advanced فعال کرده، سپس پنل متن زیرنویس ویدیو را باز کنید. Copy متن را در کلیپ‌بورد قرار می‌دهد؛ Export فایل‌های TXT، SRT یا WebVTT را با استفاده از انتخاب‌گر اسناد اندروید ذخیره می‌کند
 
-متن پیاده‌شده باید در دسترس باشد. SRT و WebVTT از برچسب‌های زمانی موجود استفاده می‌کنند؛ فایل‌های خروجی تمام جلوه‌های بصری ناشر را بازتولید نمی‌کنند."</string>
+متن زیرنویس باید در دسترس باشد. SRT و WebVTT از برچسب‌های زمانی موجود استفاده می‌کنند؛ فایل‌های صادر شده تمام جلوه‌های بصری ناشر را بازتولید نمی‌کنند"</string>
   <string name="morphe_copy_transcript_title">کپی متن پیاده‌شده</string>
   <string name="morphe_copy_transcript_ai_hint">کپی کردن متن کامل تمام گفته‌های داخل ویدیو</string>
   <string name="morphe_copy_transcript_summary">دکمه‌ای را به پنل متن پیاده‌شده اضافه می‌کند که متن را به زبانی که پنل با آن باز شده است، کپی می‌کند. برای تغییر گزینه‌ها و زبان تک کپی، دکمه را فشار دهید و نگه دارید</string>
@@ -1157,7 +1193,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_secondary_caption_language_title">زبان ثانویه</string>
   <string name="morphe_secondary_caption_language_summary">انتخاب یک زبان می‌تواند در صورت فعال بودن زیرنویس‌های دو زبانه، ترجمه را فعال کند. ترک‌های آپلودشده زمان‌بندی و استایل‌های خود را حفظ می‌کنند. برای ترجمه توسط ارائه‌دهنده، متن زیرنویس به گوگل یا مایکروسافت ارسال می‌شود</string>
   <string name="morphe_bilingual_caption_channel_memory_title">به خاطر سپردن زیرنویس‌های دوزبانه بر اساس کانال</string>
-  <string name="morphe_bilingual_caption_channel_memory_summary">سوئیچ زیرنویس‌های دوزبانه را برای هر کانال در ویدیوهای معمولی به خاطر می‌سپارد. کانال‌هایی که انتخابی ذخیره نکرده‌اند و Shorts، از سوئیچ پیش‌فرض استفاده می‌کنند.</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">سوییچ زیرنویس‌های دوزبانه را برای هر کانال در ویدیوهای معمولی به خاطر می‌سپارد. کانال‌های بدون انتخاب ذخیره‌شده و Shorts، از سوییچ پیش‌فرض استفاده می‌کنند</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_title">بازنشانی انتخاب‌های دوزبانه کانال</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_summary">فراموش کردن انتخاب‌های ذخیره شده زیرنویس دوزبانه برای کانال فعلی یا همه کانال‌ها</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_message">انتخاب زیرنویس دو زبانه ذخیره شده برای کانال فعلی فراموش شود تا دوباره از سوئیچ پیش‌فرض پیروی کند، یا انتخاب‌ها برای همه کانال‌ها فراموش شوند؟</string>
@@ -1203,11 +1239,11 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_dearrow_account_username_change">برای تغییر نام کاربری خود اینجا را لمس کنید. نام کاربری مشابه نام کاربری در SponsorBlock است</string>
   <string name="morphe_dearrow_anonymize_title">ناشناس‌سازی استفاده از DeArrow</string>
   <string name="morphe_dearrow_anonymize_summary">درخواست‌ها شامل ویدیوهای دیگر نیز می‌شوند، بنابراین سرور DeArrow نمی‌تواند تشخیص دهد که شما در حال مشاهده کدام ویدیو هستید. ممکن است عناوین و تصاویر بندانگشتی دیرتر بارگذاری شوند</string>
-  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow از پیش خصوصی است. این قابلیت برای دریافت عنوان‌ها و تصاویر بندانگشتی از ردیابی، کوکی‌ها یا حساب‌های کاربری استفاده نمی‌کند.
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow در حال حاضر خصوصی است. برای دریافت عناوین و تصاویر بندانگشتی از ردیابی، کوکی‌ها یا حساب‌های کاربری استفاده نمی‌کند
 
-با فعال بودن این تنظیم، هر درخواست همچنین اطلاعات ویدیوهای بسیار زیاد دیگری را می‌طلبد، بنابراین خود درخواست فاش نمی‌کند که شما در حال مشاهده کدام ویدیو هستید.
+با فعال بودن این تنظیم، هر درخواست همچنین برای بسیاری از ویدیوهای دیگر درخواست می‌فرستد، بنابراین خود درخواست فاش نمی‌کند که شما در حال مشاهده کدام ویدیو هستید
 
-در نتیجه، هر پاسخ حاوی داده‌های بیشتری است، لذا ممکن است عنوان‌ها و تصاویر بندانگشتی دیرتر بارگذاری شوند."</string>
+هر پاسخ سپس داده‌های بیشتری دارد، بنابراین ممکن است عناوین و تصاویر بندانگشتی کندتر بارگذاری شوند"</string>
   <string name="morphe_dearrow_api_url_title">نقطه پایانی API</string>
   <string name="morphe_dearrow_api_url_summary">نشانی نقطهٔ پایانی حافظهٔ پنهان تصاویر بندانگشتی DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">حالت غیررسمی</string>
@@ -1320,8 +1356,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_feed_view_count_title">نمایش تعداد بازدید روی تصاویر کوچک</string>
   <string name="morphe_feed_view_count_summary">تعداد بازدید ویدیوهای فید در گوشه پایین سمت چپ تصاویر کوچک آن‌ها نمایش داده می‌شود، به جای زیر عنوان. برخی از ویدیوها، مانند آن‌ها در قفسه‌ها، ممکن است تعداد بازدید را نشان ندهند</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">نشان‌های شیشه‌ای روی پیش‌نمایش‌ها</string>
-  <string name="morphe_feed_glass_badges_summary">نشان‌های روی پیش‌نمایش ویدیوهای فید، مانند مدت‌زمان، تعداد بازدید، تعداد لایک و دکمه \"بعداً تماشا شود\"، به صورت شیشه مات نمایش داده می‌شوند. نیازمند اندروید ۱۲ یا نسخه‌های جدیدتر است</string>
+  <string name="morphe_feed_glass_badges_title">نشان‌های تصویر بندانگشتی</string>
+  <string name="morphe_feed_glass_badges_summary">نشان‌های روی تصاویر بندانگشتی ویدیوهای فید، مانند مدت زمان، تعداد بازدید، تعداد لایک و دکمه \"بعداً تماشا شود\"، به صورت شیشه‌ای رسم می‌شوند. نیازمند اندروید ۱۲ یا نسخه‌های جدیدتر است</string>
   <!-- layout.feedviews.shortsDurationPatch -->
   <string name="morphe_feed_shorts_duration_title">نمایش مدت‌زمان روی تصاویر بندانگشتی Shorts</string>
   <string name="morphe_feed_shorts_duration_summary">مدت‌زمان Shorts روی تصاویر بندانگشتی آن‌ها در فیدها نمایش داده می‌شود. اگر YouTube آن را در فید قرار نداده باشد، برای هر Short نمایش داده شده در صفحه دریافت می‌شود</string>
@@ -1338,9 +1374,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_native_queue_fetch_on_scroll_title">بارگذاری صفحات صف هنگام اسکرول</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">هنگام اسکرول به نزدیکی انتهای صف، ویدیوهای بیشتری از لیست پخش بارگذاری می‌شود</string>
   <string name="morphe_native_queue_thumbnail_button_title">نمایش دکمه صف روی تصاویر کوچک</string>
-  <string name="morphe_native_queue_thumbnail_button_summary">یک دکمه صف روی تصاویر کوچک ویدیوهای فید نمایش داده می‌شود. ضربه زدن روی آن، ویدیو را به انتهای صف اضافه می‌کند و ضربه طولانی، ویدیو را در ترتیب بعدی پخش می‌کند</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_title">جابه‌جایی عملیات صف در تصویر کوچک</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_summary">ضربه زدن روی دکمه صف، ویدیو را در ترتیب بعدی پخش می‌کند و ضربه طولانی، ویدیو را به انتهای صف اضافه می‌کند</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_last">ضربه‌زدن، ویدیو را به انتهای صف اضافه می‌کند؛ ضربه و نگه داشتن، آن را در ترتیب بعدی پخش می‌کند</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_next">ضربه‌زدن، ویدیو را در ترتیب بعدی پخش می‌کند؛ ضربه و نگه داشتن، آن را به انتهای صف اضافه می‌کند</string>
   <string name="morphe_queue_flyout_title">افزودن به صف Morphe</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">نوع پخش بعدی در صف</string>
@@ -1474,7 +1509,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_handle_summary">شناسه کانال شما را در برگه «شما» پنهان می‌کند</string>
   <string name="morphe_hide_help_feedback_menu_summary">منوی «راهنما و بازخورد» را هنگام استفاده از دکمه سه‌نقطه، مانند نتایج جستجو، پنهان می‌کند</string>
   <string name="morphe_hide_history_shelf_title">پنهان کردن قفسه تاریخچه</string>
-  <string name="morphe_hide_horizontal_shelves_summary">قفسه‌های افقی مانند اخبار فوری، پست‌های جامعهٔ پیشنهادی، ادامهٔ تماشا، کاوش کانال‌های بیشتر، کاوش موضوعات بیشتر، برای شما، ویدئوهای جدید، مرتبط‌ترین‌ها، پست‌های جامعهٔ سازندگان، خرید و دوباره تماشا کن را پنهان می‌کند</string>
+  <string name="morphe_hide_horizontal_shelves_summary">قفسه‌های افقی مانند اخبار فوری، پست‌های جامعهٔ پیشنهادی، ادامهٔ تماشا، کاوش کانال‌های بیشتر، کاوش موضوعات بیشتر، برای شما، ویدئوهای جدید، مرتبط‌ترین‌ها، پست‌های جامعهٔ سازندگان، خرید و دوباره تماشا کن را پنهان می‌کند. پست‌های تب اشتراکات، تنظیمات خاص خود را در «پنهان کردن پست‌های جامعه» دارند</string>
   <string name="morphe_hide_image_shelf_title">پنهان‌کردن قفسهٔ تصویر</string>
   <string name="morphe_hide_image_shelf_summary">قفسه‌های تصویر در نتایج جست‌وجو را پنهان می‌کند</string>
   <string name="morphe_hide_in_this_video_button_title">پنهان‌کردن دکمهٔ «در این ویدئو»</string>
@@ -1616,6 +1651,11 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_comments_visit_the_community_section_title">مخفی کردن بخش \"از انجمن دیدن کنید\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">پاک‌سازی پیوندهای جست‌وجوی برجسته</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">پیوندهای جست‌وجوی برجسته را پاک‌سازی می‌کند و فقط متن سادهٔ اصلی را نگه می‌دارد</string>
+  <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_show_comments_menu_reply_title">نمایش پاسخ در منوی نظر</string>
+  <string name="morphe_show_comments_menu_reply_summary">پاسخ را به منوی سه‌نقطه هر نظر اضافه می‌کند</string>
+  <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_comments_menu_reply_label">پاسخ</string>
   <string name="morphe_explore_menu_screen_title">منوی کاوش</string>
   <string name="morphe_explore_menu_screen_summary">انتخاب کنید کدام مؤلفه‌ها در منوی کاوش نمایش داده شوند</string>
   <string name="morphe_hide_courses_menu_title">پنهان‌کردن منوی دوره‌ها</string>
@@ -1911,29 +1951,11 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">پنهان‌کردن زمان‌نمای ویدئو</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
-  <string name="morphe_liquid_glass_settings_title">شیشه مایع</string>
-  <string name="morphe_liquid_glass_settings_summary">نوار پیمایش شیشه‌ای، مینی‌پلیر، منوها، نشان‌های تصویر بندانگشتی، اسنک‌بار، نوار بالا، و دکمه‌های پخش‌کننده و مینی‌پلیر را به‌صورت شیشه مایع ترسیم می‌کند</string>
-  <string name="morphe_liquid_glass_badges_summary">شیشه مایع را روی نشان‌های بندانگشتی شیشه‌ای اعمال می‌کند</string>
-  <string name="morphe_liquid_glass_badges_title">نشان‌های بندانگشتی</string>
-  <string name="morphe_liquid_glass_menus_summary">شیشه مایع را روی صفحات شیشه‌ای، منوها و پاپ‌آپ‌ها اعمال می‌کند</string>
-  <string name="morphe_liquid_glass_menus_title">منوها و پاپ‌آپ‌ها</string>
-  <string name="morphe_liquid_glass_miniplayer_summary">افزودن شیشه مایع به مینی‌پلییر مینیمال شیشه‌ای</string>
-  <string name="morphe_liquid_glass_navigation_bar_summary">افزودن شیشه مایع به نوار ناوبری شیشه‌ای</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">افکت شیشه مایع را روی دکمه‌های پخش‌کننده، زمان ویدیو و متن‌های پیش‌نمایش‌های نوار پیشرفت اعمال می‌کند</string>
-  <string name="morphe_liquid_glass_miniplayer_buttons_summary">افکت شیشه مایع را روی دکمه‌های پخش‌کننده کوچک اعمال می‌کند</string>
-  <string name="morphe_liquid_glass_quick_actions_summary">افکت شیشه مایع را روی اقدامات سریع حالت تمام‌صفحه اعمال می‌کند</string>
-  <string name="morphe_liquid_glass_skip_buttons_summary">افکت شیشه مایع را روی دکمه‌های رد کردن SponsorBlock اعمال می‌کند</string>
-  <string name="morphe_liquid_glass_swipe_overlay_summary">افکت شیشه مایع را روی لایه کنترل‌های کشویی اعمال می‌کند</string>
-  <string name="morphe_liquid_glass_heatmap_summary">شیشه مایع را به نقشه‌ی حرارتی نمایش‌ داده شده هنگام جست‌وجو اعمال می‌کند</string>
-  <string name="morphe_liquid_glass_snackbar_summary">شیشه مایع را روی اسنک‌بار شیشه‌ای اعمال می‌کند</string>
-  <string name="morphe_liquid_glass_top_bar_summary">اعمال شیشه مایع روی نوار بالایی شیشه‌ای فید صفحه اصلی. به‌جای محو شدن، با یک لبه خمیده به پایان می‌رسد</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">نمایش دکمهٔ جست‌وجو در دایره شیشه‌ای مجزا</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">دکمهٔ جست‌وجوی مجزا</string>
-  <string name="morphe_liquid_glass_studio_enabled_summary">افکت شیشه مایع را در همه جا فعال یا غیرفعال می‌کند</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">با یک لنز شیشه‌ای بلند شده، نگه دارید و روی تب‌ها بکشید</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">نگه داشتن و لغزاندن تب‌ها</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">اشتراک‌ها</string>
-  <string name="morphe_liquid_glass_studio_section_where">کجا استفاده شود</string>
   <string name="morphe_liquid_glass_studio_tint_summary">یک لایه نرم اضافه می‌کند تا آیکون‌ها و متن روی محتوای روشن، خوانا باقی بمانند</string>
   <string name="morphe_liquid_glass_studio_tint_title">تینت</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
@@ -1979,8 +2001,9 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_miniplayer_disable_rounded_corners_title">غیرفعال‌کردن گوشه‌های گرد</string>
   <string name="morphe_miniplayer_docked_title">پخش‌کننده کوچک متصل</string>
   <string name="morphe_miniplayer_docked_summary">پخش‌کننده کوچک را به نوار پیمایش و کناره‌های صفحه متصل می‌کند، به جای اینکه روی آن‌ها شناور باشد</string>
-  <string name="morphe_miniplayer_glass_title">مینی‌پلیر شیشه‌ای</string>
   <string name="morphe_miniplayer_glass_summary">مینی‌پلیر را به صورت شیشه‌ای نیمه‌شفاف با گوشه‌های گرد، مانند نوار پیمایش شیشه‌ای نمایش می‌دهد. نیازمند نوار پیمایش شیشه‌ای است</string>
+  <string name="morphe_miniplayer_tab_glass_title">زبانه پخش‌کننده کوچک پنهان</string>
+  <string name="morphe_miniplayer_tab_glass_summary">زبانه نمایش داده شده در حالی که پخش‌کننده کوچک در کنار صفحه پنهان است، به صورت شیشه‌ای روی صفحه ترسیم می‌شود. به اندروید ۱۲ یا نسخه‌های جدیدتر نیاز دارد</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">پنهان‌کردن دکمه‌های روی‌هم‌افتاده</string>
   <string name="morphe_miniplayer_hide_title_title">پنهان کردن عنوان و کانال</string>
   <string name="morphe_miniplayer_not_available_title">مینی‌پلیرهای اضافی</string>
@@ -2055,9 +2078,9 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_niconico_comments_separate_portrait_title">تنظیمات مجزا برای حالت عمودی</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">استفاده از اندازه فونت، مدت زمان پیمایش و ناحیه نمایش متفاوت در حالت عمودی. هنگام فعال‌سازی، این مقادیر از مقادیر فعلی شروع می‌شوند</string>
   <string name="morphe_niconico_comments_timed_comments_title">نمایش نظرات زمان‌بندی شده</string>
-  <string name="morphe_niconico_comments_timed_comments_summary">در ویدیوهای بدون چت، نظرات برتری که حاوی زمانی مانند 1:23 هستند، در همان زمان نمایش داده می‌شوند</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_title">نمایش نظرات زمان‌بندی شده با بازپخش چت</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_summary">در بازپخش‌های پخش زنده و نمایش‌های اولیه، نظرات زمان‌بندی شده همراه با چت نیز نمایش داده می‌شوند</string>
+  <string name="morphe_niconico_comments_timed_summary">نظرات برتری که حاوی زمان مثل ۱:۲۳ هستند، در همان زمان نمایش داده می‌شوند</string>
+  <string name="morphe_niconico_comments_timed_entry_without_chat">در ویدیوهای بدون چت</string>
+  <string name="morphe_niconico_comments_timed_entry_replay">همچنین در بازپخش چت پخش‌های زنده و نمایش‌های اولیه</string>
   <string name="morphe_niconico_comments_translate_title">ترجمه نظرات</string>
   <string name="morphe_niconico_comments_translate_summary">کامنت‌های زبان‌های خارجی را پیش از نمایش روی صفحه ترجمه می‌کند</string>
   <string name="morphe_niconico_comments_translate_color_title">رنگ متن ترجمه‌شده</string>
@@ -2116,9 +2139,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_fullscreen_video_scale_entry_stretch">کشیده (پرکردن صفحه)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">بزرگ‌نمایی (برش برای پرکردن)</string>
   <string name="morphe_fullscreen_video_scale_button_title">نمایش دکمهٔ مقیاس ویدئو</string>
-  <string name="morphe_fullscreen_video_scale_button_summary">برای جابه‌جایی بین حالت‌های پیش‌فرض، کشیده و بزرگ‌نمایی ضربه بزنید</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_title">فقط در حالت تمام‌صفحه نمایش داده شود</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">دکمه مقیاس ویدئو را در پخش‌کننده حالت عمودی مخفی کنید</string>
+  <string name="morphe_fullscreen_video_scale_button_mode_summary">برای جابه‌جایی بین حالت‌های پیش‌فرض، کشیده و بزرگ‌نمایی ضربه بزنید</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">بازکردن ویدئوها در حالت تمام‌صفحه</string>
   <string name="morphe_open_videos_fullscreen_ai_hint">شروع تمام ویدیوها در حالت تمام‌صفحه افقی</string>
@@ -2235,7 +2256,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_shorts_seekbar_studio_side_margin_title">فضای کناری</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">اسنک‌بار</string>
-  <string name="morphe_snackbar_screen_summary">اسنک‌بارها را پنهان کنید، آن‌ها را شیشه‌ای رسم کنید یا رنگ و شکلشان را تغییر دهید</string>
+  <string name="morphe_snackbar_screen_summary">پنهان کردن اسنک‌بارها، یا تغییر رنگ و شکل آن‌ها</string>
   <string name="morphe_custom_snackbar_color_dark_title">رنگ پس‌زمینهٔ طرح تاریک</string>
   <string name="morphe_custom_snackbar_color_dark_summary">رنگ پس‌زمینهٔ اسنک‌بارها در طرح تاریک. متن، بسته به اینکه کدام خواناتر باشد، سیاه یا سفید خواهد بود</string>
   <string name="morphe_custom_snackbar_color_light_title">رنگ پس‌زمینهٔ طرح روشن</string>
@@ -2245,8 +2266,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_custom_snackbar_stroke_color_summary">رنگ حاشیهٔ دور اسنک‌بارها. رنگ شفاف به معنای عدم نمایش حاشیه است</string>
   <string name="morphe_custom_snackbar_theme_title">اسنک‌بار سفارشی</string>
   <string name="morphe_custom_snackbar_theme_summary">اسنک‌بارها به جای رنگ‌های طرح متضاد، از رنگ‌ها و شعاع گوشه‌های زیر استفاده می‌کنند</string>
-  <string name="morphe_snackbar_glass_title">اسنک‌بار شیشه‌ای</string>
-  <string name="morphe_snackbar_glass_summary">اسنک‌بارها به‌صورت شیشه مات روی صفحه رسم می‌شوند. رنگ‌های سفارشی استفاده نمی‌شوند</string>
+  <string name="morphe_snackbar_glass_summary">اسنک‌بارها به صورت شیشه‌ای روی صفحه رسم می‌شوند. رنگ‌های سفارشی استفاده نمی‌شوند</string>
   <string name="morphe_hide_snackbar_title">پنهان‌کردن نوار پیام</string>
   <string name="morphe_hide_snackbar_ai_hint">نوار پیام کوچک که در پایین ظاهر می‌شود، مانند \"ذخیره شد در موردای بعداً تماشا شود\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2278,7 +2298,11 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_status_bar_mode_entry_always">همیشه</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">نگه‌داشتن پخش‌کننده پایین‌تر از بریدگی نمایشگر</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">هنگامی که نوار وضعیت پنهان است، پخش‌کننده ویدئوی عمودی را به پایین‌تر از بریدگی نمایشگر منتقل می‌کند و یک نوار خالی در بالا باقی می‌گذارد. برای اینکه ویدئو کل صفحه را حتی پشت بریدگی پر کند، این گزینه را خاموش کنید</string>
+  <!-- layout.refresh.glassRefreshIndicatorPatch -->
+  <string name="morphe_refresh_indicator_glass_title">نشانگر به‌روزرسانی</string>
+  <string name="morphe_refresh_indicator_glass_summary">دایره‌ای که هنگام کشیدن فید به پایین برای به‌روزرسانی نمایش داده می‌شود، به صورت شیشه‌ای روی فید ترسیم می‌شود. به اندروید ۱۲ یا نسخه‌های جدیدتر نیاز دارد</string>
   <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_glass_top_bar_screen_title">نوار بالا</string>
   <string name="morphe_top_bar_glass_title">نوار بالای شیشه‌ای</string>
   <string name="morphe_top_bar_glass_summary">در صفحه اصلی، ویدیوها پشت نوار بالا و نوار وضعیت اسکرول می‌شوند و مانند شیشه از طریق آن‌ها مات می‌شوند. نیازمند اندروید ۱۲ یا بالاتر است</string>
   <string name="morphe_top_bar_glass_opacity_summary">سطح شفافیت نوار بالای شیشه‌ای را تنظیم کنید (۰ شفاف و ۱۰۰ کدر است)</string>
@@ -2425,13 +2449,13 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <!-- misc.litho.filter.lithoThreadLimitPatch -->
   <string name="morphe_disable_litho_thread_limit_title">غیرفعال کردن محدودیت رشته Litho</string>
   <string name="morphe_disable_litho_thread_limit_summary">به برنامه اجازه می‌دهد چند جزء طرح‌بندی را هم‌زمان آماده کند، نه یک‌به‌یک، که می‌تواند بارگذاری صفحات را سریع‌تر کند</string>
-  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe محدودیت Litho، موتور رندر طرح‌بندی برنامه، را به ۱ رشته محدود می‌کند تا از مشکلات طرح‌بندی جلوگیری شود.
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe برای جلوگیری از مشکلات چیدمان، Litho، رندرکننده چیدمان برنامه را به ۱ رشته محدود می‌کند.
 
 غیرفعال کردن این محدودیت می‌تواند باعث موارد زیر شود:
-• بخش‌های برگه «شما»، مانند «سابقه» و «فهرست‌های پخش»، گاهی ناپدید می‌شوند
-• اجزایی که فقط در برخی برگه‌ها پنهان هستند گاهی نمایش داده می‌شوند یا در برگه اشتباه پنهان می‌شوند
+• قفسه‌های تب «شما»، مانند تاریخچه و فهرست‌های پخش، گاهی ناپدید می‌شوند
+• اجزایی که فقط در برخی تب‌ها پنهان هستند، گاهی نمایش داده می‌شوند یا در تب اشتباهی پنهان می‌شوند
 
-اگر این مشکلات را دیدید، این تنظیم را خاموش کنید."</string>
+اگر متوجه این مشکلات شدید، این تنظیم را خاموش کنید"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">اجبار RenderNext</string>
   <string name="morphe_force_rendernext_summary">اجزای لایوت را با RenderNext، رندرکننده جدیدتر اپلیکیشن، رسم می‌کند. اجزایی که توسط Morphe پنهان شده‌اند همچنان با Litho رسم می‌شوند</string>
@@ -2721,9 +2745,9 @@ AVC (H.264)
   <string name="morphe_shorts_quality_default_wifi_title">کیفیت پیش‌فرض Shorts در شبکهٔ Wi-Fi</string>
   <!-- video.quality.videoQualityDialogButtonPatch -->
   <string name="morphe_video_quality_dialog_button_title">نمایش دکمهٔ کیفیت</string>
-  <string name="morphe_video_quality_dialog_button_summary">برای بازنشانی کیفیت به مقدار پیش‌فرض، ضربه بزنید و نگه دارید</string>
-  <string name="morphe_video_quality_dialog_button_resolution_title">نمایش وضوح روی دکمه کیفیت</string>
-  <string name="morphe_video_quality_dialog_button_resolution_summary">نمایش وضوح، مانند 1080، به‌جای برچسبی مانند FHD</string>
+  <string name="morphe_video_quality_button_summary">برای بازنشانی کیفیت به مقدار پیش‌فرض، ضربه بزنید و نگه دارید</string>
+  <string name="morphe_video_quality_button_entry_label">برچسب، مانند FHD</string>
+  <string name="morphe_video_quality_button_entry_resolution">رزولوشن، مانند ۱۰۸۰</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">ردیاب سریال</string>
   <string name="morphe_series_tracker_screen_summary">پلی‌لیست‌ها را به عنوان سریال دنبال کنید و جایگاه خود را حفظ کنید</string>
@@ -2797,11 +2821,11 @@ AVC (H.264)
   <string name="morphe_series_tracker_playback_changed">این فهرست پخش تغییر کرده است. مجموعه را باز کنید تا انتخاب کنید از کجا ادامه دهید</string>
   <string name="morphe_series_tracker_playlist_failed">YouTube نتوانست این فهرست پخش را باز کند</string>
   <string name="morphe_series_tracker_playlist_order">ترتیب فهرست پخش</string>
-  <string name="morphe_series_tracker_record_consent">"پیشرفت را فقط برای مجموعه‌های ذخیره شده و ویدئوهای نشان‌گذاری شده خود ثبت کنید.
+  <string name="morphe_series_tracker_record_consent">"فقط پیشرفت سریال‌های ذخیره‌شده و ویدیوهای علامت‌گذاری‌شده خود را ثبت کنید
 
-این کتابخانه روی این دستگاه ذخیره می‌شود و بین حساب‌های YouTube به اشتراک گذاشته می‌شود. کنترل‌های توقف و پاک کردن تاریخچه YouTube آن را تغییر نمی‌دهند. برای پاک کردن آن از Series → More → Clear local progress استفاده کنید.
+این کتابخانه روی این دستگاه ذخیره می‌شود و بین حساب‌های YouTube به اشتراک گذاشته می‌شود. کنترل‌های توقف و پاک کردن تاریخچه YouTube آن را تغییر نمی‌دهند. برای پاک کردن آن از مسیر Series $\rightarrow$ More $\rightarrow$ Clear local progress استفاده کنید
 
-ضبط خودکار در حالت ناشناس متوقف می‌شود، زمانی که هویت حساب در دسترس نیست، یا زمانی که به حساب دیگری سوئیچ می‌کنید. برای استفاده از آن با آن حساب، پیگیری را دوباره فعال کنید"</string>
+ثبت خودکار در حالت ناشناس، زمانی که هویت حساب در دسترس نیست، یا هنگام تغییر به یک حساب دیگر متوقف می‌شود. برای استفاده از آن با آن حساب، دوباره ردیابی را فعال کنید"</string>
   <string name="morphe_series_tracker_record_followed_progress_title">ثبت پیشرفت سریال‌های دنبال‌شده</string>
   <string name="morphe_series_tracker_record_followed_progress_summary">پخش در این گوشی را برای سریال‌ها و نشانک‌های ذخیره‌شده ثبت کنید</string>
   <string name="morphe_series_tracker_record_short">تنها پیشرفت روی این دستگاه ثبت شود</string>
@@ -2872,8 +2896,6 @@ AVC (H.264)
   <string name="morphe_series_tracker_youtube_progress_title">استفاده از پیشرفت YouTube</string>
   <string name="morphe_series_tracker_youtube_progress_summary">سریال‌های دنبال‌شده را پس از تماشا روی دستگاه دیگر ادامه دهید</string>
   <!-- video.speed.button.playbackSpeedButtonPatch -->
-  <string name="morphe_playback_speed_button_cycle_title">برای چرخش بین سرعت‌ها روی دکمه سرعت پخش ضربه بزنید</string>
-  <string name="morphe_playback_speed_button_cycle_summary">با ضربه زدن به سرعت بعدی در لیست می‌رود. ضربه زدن و نگه داشتن، منوی سرعت را باز می‌کند</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">سرعت‌های دکمه سرعت پخش</string>
   <string name="morphe_playback_speed_button_cycle_speeds_summary">سرعت‌هایی که با هر ضربه تغییر می‌کنند. پس از آخرین سرعت، ضربه بعدی به اولین سرعت بازمی‌گردد</string>
   <string name="morphe_playback_speed_button_cycle_speeds_picked">سرعت‌های دکمه</string>
@@ -2881,7 +2903,8 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_speeds_empty">سرعت‌هایی که با هر ضربه تغییر کنند را انتخاب کنید</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">لیست چرخش سرعت نامعتبر است، به حالت پیش‌فرض بازگردانده شد</string>
   <string name="morphe_playback_speed_dialog_button_title">نمایش دکمهٔ سرعت پخش</string>
-  <string name="morphe_playback_speed_dialog_button_summary">برای بازنشانی سرعت به مقدار پیش‌فرض، ضربه بزنید و نگه دارید</string>
+  <string name="morphe_playback_speed_button_entry_menu">ضرب کردن منوی سرعت را باز می‌کند، ضرب کردن و نگه داشتن سرعت را بازنشانی می‌کند</string>
+  <string name="morphe_playback_speed_button_entry_cycle">ضرب کردن به سرعت بعدی در لیست می‌رود، ضرب کردن و نگه داشتن منوی سرعت را باز می‌کند</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">سرعت‌های پخش سفارشی</string>
   <string name="morphe_custom_playback_speeds_summary">گزینهٔ سرعت پخش دلخواه خود را وارد کنید</string>
@@ -2979,6 +3002,8 @@ AVC (H.264)
   <string name="morphe_vot_openrouter_not_configured_message">پیش از انتخاب این ارائه‌دهنده، کلید API OpenRouter خود را در تنظیمات وارد کنید</string>
   <string name="morphe_vot_openrouter_open_website">بازکردن OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">بلندی صدای اصلی</string>
+  <!-- Language that is spoken in the video. -->
+  <string name="morphe_vot_source_language">زبان منبع</string>
   <string name="morphe_vot_translation_service_title">ارائه‌دهندهٔ ترجمه</string>
   <string name="morphe_vot_translation_volume_title">بلندی صدای ترجمه</string>
   <string name="morphe_vot_tts_sample">وقت مورف‌کردن است!</string>
@@ -3031,6 +3056,10 @@ Yandex پیوند و عنوان هر ویدیویی را که ترجمه می‌
   <string name="morphe_vot_yandex_sign_in">ورود</string>
   <string name="morphe_vot_yandex_sign_in_again">برای استفاده از صدای زنده دوباره به Yandex وارد شوید</string>
   <string name="morphe_vot_yandex_sign_in_failed">ورود به Yandex انجام نشد</string>
+  <string name="morphe_vot_yandex_source_language_title">زبان منبع یاندکس</string>
+  <string name="morphe_vot_yandex_source_language_summary">زبانی که در صورت وجود چندین زبان در ویدیو، ترجمه از آن انجام می‌شود. برای ویدیوهای بدون زیرنویس به این زبان، از خودکار استفاده می‌شود</string>
+  <!-- The placeholder is the name of a language, such as English. -->
+  <string name="morphe_vot_yandex_source_language_missing">این ویدیو در زبان منبع (%s) زیرنویس ندارد، در حال استفاده از خودکار</string>
   <string name="morphe_vot_yandex_token_title">کد توکن را وارد کنید</string>
   <string name="morphe_vot_yandex_token_message">"اگر صفحه ورود کار نمی‌کند از این گزینه استفاده کنید. توکن Yandex مربوط به Voice Over Translation را جایگذاری کنید، مانند توکنی که از افزونه مرورگر آن دریافت می‌شود، یا نشانی صفحه‌ای که توکن را در خود دارد
 

@@ -141,12 +141,12 @@ Second \"item\" text"</string>
 
 Для відтворення відео потрібен Android System WebView. Увімкніть його та оновіть до останньої версії.
 
-Натисніть OK, щоб відкрити Android System WebView."</string>
+Натисніть OK, щоб відкрити Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView застарів (версія %s).
 
 Відтворення відео може не працювати, доки Android System WebView не буде оновлено до останньої версії.
 
-Натисніть OK, щоб відкрити Android System WebView."</string>
+Натисніть OK, щоб відкрити Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView не встановлено. Встановіть його, щоб виправити відтворення відео</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">Відтворює оригінальне аудіо замість версії зі стиснутим динамічним діапазоном</string>
   <string name="morphe_disable_loudness_normalization_title">Вимкнути нормалізацію гучності</string>
   <string name="morphe_disable_loudness_normalization_summary">Відтворює гучне аудіо з оригінальною гучністю замість зниження її до стандартного рівня</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ігнорувати аудіофокус</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Змішуйте звук із музикою, іграми, подкастами або стрімом з іншого додатка, щоб жоден із них не ставив інший на паузу</string>
+  <string name="morphe_ignore_audio_focus_summary">Відтворює звук одночасно з іншими додатками, які відтворюють або записують звук. Відтворення також не переривається під час телефонних дзвінків або сигналів будильника</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Примусово оригінальна мова звукової доріжки</string>
   <string name="morphe_force_original_audio_summary">Завжди відтворює оригінальну аудіодоріжку відео замість дубльованої</string>
@@ -307,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 %s"</string>
   <string name="morphe_video_effects_custom_cut_off_message">"Код закінчується всередині функції або коментаря, тож його, імовірно, обірвало під час копіювання чи вставлення. Вставлений текст може обриватися на %s символах.
 
-Попросіть ШІ надати коротший код або вставте код частинами."</string>
+Попросіть ШІ надати коротший код або вставте код частинами"</string>
   <string name="morphe_video_effects_custom_copy_error">Скопіювати помилку</string>
   <string name="morphe_video_effects_custom_save_anyway">Усе одно зберегти</string>
   <string name="morphe_video_effects_custom_delete_title">Видалити ефект?</string>
@@ -414,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">Виберіть файл шрифту TTF або OTF</string>
   <string name="morphe_custom_font_file_invalid">Вибраний файл не є шрифтом TTF або OTF</string>
   <string name="morphe_custom_font_failed_to_load">Не вдалося завантажити власний шрифт, його вимкнено</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Стиль скла</string>
+  <string name="morphe_glass_style_summary">Матове скло розмиває те, що за ним, а рідке скло також викривляє. \"Вимк.\" вимикає скло всюди, незалежно від того, що вибрано нижче</string>
+  <string name="morphe_glass_style_entry_frosted">Матове</string>
+  <string name="morphe_glass_style_entry_liquid">Рідке</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Скляні меню</string>
-  <string name="morphe_glass_menus_screen_summary">Меню у вигляді матового скла над розмитим вмістом за ними</string>
+  <string name="morphe_glass_menus_screen_title">Меню</string>
   <string name="morphe_glass_menus_title">Увімкнути скляні меню</string>
-  <string name="morphe_glass_menus_summary">Показує меню та нижні панелі як матове скло, а вміст за ними розмивається</string>
+  <string name="morphe_glass_menus_summary">Показує меню та нижні панелі як скло, а вміст за ними розмивається</string>
   <string name="morphe_glass_menus_opacity_summary">Наскільки меню перекриває розмитий вміст (0 - прозоре, 100 - непрозоре)</string>
   <string name="morphe_glass_menus_blur_title">Розмиття</string>
   <string name="morphe_glass_menus_blur_summary">Наскільки розмитий вміст за меню</string>
@@ -505,6 +513,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_appearance_title">Вигляд</string>
   <string name="morphe_buttons_category_title">Кнопки</string>
   <string name="morphe_glass_category_title">Скло</string>
+  <string name="morphe_glass_places_category_title">Де використовувати</string>
+  <string name="morphe_glass_screen_summary">Ефект скла для панелі навігації, міні плеєра, меню та інших частин застосунку</string>
   <string name="morphe_cancel">Скасувати</string>
   <string name="morphe_comments_screen_summary">Виберіть, які компоненти показувати в розділі коментарів</string>
   <string name="morphe_comment_translate_title">Перекладати коментарі</string>

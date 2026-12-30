@@ -139,14 +139,14 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView өчүрүлгөн же орнотулган эмес.
 
-Видеону ойнотуу үчүн Android System WebView керек. Аны күйгүзүңүз жана акыркы версиясына чейин жаңыртыңыз.
+Видео playback үчүн Android System WebView керек. Аны күйгүзүңүз жана эң акыркы версиясына чейин жаңыртыңыз.
 
-Android System WebView колдонмосун ачуу үчүн OK баскычын басыңыз."</string>
+Android System WebView'ди ачуу үчүн ОК баскычын басыңыз"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView эскирген (версиясы %s).
 
-Android System WebView акыркы версиясына чейин жаңыртылмайынча, видеону ойнотуу мүмкүн болбой калышы мүмкүн.
+Android System WebView эң акыркы версиясына чейин жаңыртылмайынча видео playback иштебей калышы мүмкүн.
 
-Android System WebView колдонмосун ачуу үчүн OK баскычын басыңыз."</string>
+Android System WebView'ди ачуу үчүн ОК баскычын басыңыз"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView орнотулган эмес. Видеону ойнотууну оңдоо үчүн аны орнотуңуз</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">Динамикалык диапазона压缩 кылынган версиянын ордуна түп нусқадагы аудиону ойнотот</string>
   <string name="morphe_disable_loudness_normalization_title">Катуулукту нормализациялоону өчүрүү</string>
   <string name="morphe_disable_loudness_normalization_summary">Катуу аудиону стандарттык деңгээлге чейин төмөндөтүүнүн ордуна, аны түп нусқадагы көлөмдө ойнотот</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Аудио фокусту эске албоо</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Үндү музыка, оюндар, подкасттар же башка колдонмонун стрими менен аралаштырыңыз, мында бири экинчисин токтотпойт</string>
+  <string name="morphe_ignore_audio_focus_summary">Үндү ойнотуучу же жаздыруучу башка колдонмолор менен бир убакта иштейт. Ошондой эле, телефон чалуулары же ойготкучтар үчүн ойнотуу токтобойт</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Түпкү аудио тилин мажбурлоо</string>
   <string name="morphe_force_original_audio_summary">Дубляждалган версиянын ордуна ар дайым видеонун түпкү аудио жологун ойнотуу</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Код оңдолгонго чейин видеолор эффектсиз көрсөтүлөт. Бул катаны кодду жазган AIга бериңиз:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Код функциянын же комментарийдин ичинде аяктады, демек, ал көчүрүлгөндө же чапталганда кесилген болушу мүмкүн. Чапталган текст %s белгиден кийин кесилиши мүмкүн.
+  <string name="morphe_video_effects_custom_cut_off_message">"Код функциянын же комментарийдин ичинде аяктайт, ошондуктан ал көчүрүлгөндө же чапталгандыр келгенде кесилген болушу мүмкүн. Чапталган текст %s белгиден кийин кесилиши мүмкүн.
 
-Жасалма интеллекттен кыскараак код сураңыз же кодду бөлүк-бөлүк кылып чаптаңыз."</string>
+Жасалма интеллекттен кыскараак код сураңыз же кодду бөлүк-бөлүк кылып чаптаңыз"</string>
   <string name="morphe_video_effects_custom_copy_error">Катаны көчүрүү</string>
   <string name="morphe_video_effects_custom_save_anyway">Баары бир сактоо</string>
   <string name="morphe_video_effects_custom_delete_title">Эффектти өчүрөсүзбү?</string>
@@ -414,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">TTF же OTF шрифт файлын тандаңыз</string>
   <string name="morphe_custom_font_file_invalid">Тандалган файл TTF же OTF шрифти эмес</string>
   <string name="morphe_custom_font_failed_to_load">Ыйыкталган шрифт жүктөлгөн жок жана өчүрүлдү</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Айнек стили</string>
+  <string name="morphe_glass_style_summary">Мат айнек анын артындагыларды бүлөйт, ал эми суюк айнек аларды ийрилет. «Өчүрүү» режими төмөндө эмне тандалганына карабастан, айнекти бардык жерде өчүрөт</string>
+  <string name="morphe_glass_style_entry_frosted">Мат</string>
+  <string name="morphe_glass_style_entry_liquid">Суюк</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Айнек менюлар</string>
-  <string name="morphe_glass_menus_screen_summary">Арткы жагындагы бүдөмүк мазмундун үстүндөгү матирленген айнек сыяктуу менюлар</string>
+  <string name="morphe_glass_menus_screen_title">Менюлар</string>
   <string name="morphe_glass_menus_title">Айнек менюлөрүн иштетүү</string>
-  <string name="morphe_glass_menus_summary">Менюларды жана төмөнкү барактарды бүдөмүк айнек катары көрсөтөт, алардын артындагы мазмун бүдөмүк болот</string>
+  <string name="morphe_glass_menus_summary">Менюларды жана төмөнкү барактарды айнек сыяктуу көрсөтөт, алардын артындагы мазмун бүдөмүк болот</string>
   <string name="morphe_glass_menus_opacity_summary">Меню бүдөмүк мазмунду канчалык деңгээлде жабат (0 - тунук, 100 - тунук эмес)</string>
   <string name="morphe_glass_menus_blur_title">Бүдөмүктөө</string>
   <string name="morphe_glass_menus_blur_summary">Менюнун артындагы мазмун канчалык деңгээлде бүдөмүк болору</string>
@@ -505,6 +513,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_appearance_title">Сырткы көрүнүш</string>
   <string name="morphe_buttons_category_title">Баскычтар</string>
   <string name="morphe_glass_category_title">Айнек</string>
+  <string name="morphe_glass_places_category_title">Кайсы жерде колдонуу керек</string>
+  <string name="morphe_glass_screen_summary">Навигациялык панелдин, миниплеердин, менюлардын жана колдонмонун башка бөлүктөрүнүн айнек эффекти</string>
   <string name="morphe_cancel">Жокко чыгаруу</string>
   <string name="morphe_comments_screen_summary">Комментарийлер бөлүмүндө кайсы компоненттер көрүнөрүн тандаңыз</string>
   <string name="morphe_comment_translate_title">Пикирлерди которуу</string>

@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Ezin izan da Ask ireki bideo honentzat</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Gehitu Galdetu elementua menu gainerakorrari</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Bideoaren laburpen elementu bat gehitzen du feed-eko menu gainerakorrean</string>
-  <string name="morphe_ask_summarize_loading">Bideoa laburtzen...</string>
+  <string name="morphe_ask_summarize_loading">Bideoa laburbiltzen...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Ask ez dago eskuragarri zure kontuarentzat edo egungo herrialdean</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
@@ -100,6 +100,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_relevance">Garrantzia</string>
   <string name="morphe_channel_search_sort_shortest">Laburrenak</string>
   <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_other">Beste emaitzak</string>
   <string name="morphe_search_results_show_more">Gehiago erakutsi</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Bilatu iruzkinak</string>
@@ -247,7 +248,6 @@ Esportazio karpeta: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Desaktibu \'sakatu eta irrastu\'</string>
   <string name="morphe_hold_gesture_screen_unlock">Sakatu desblokeatzeko</string>
   <string name="morphe_hold_gesture_slide_to_seek_summary">Ez da erabiltzen \"irabazi kanggo irrastu\" aktibatuta dagoen bitartean</string>
-  <string name="morphe_hold_gesture_slide_to_seek_toast">Eusteko keizea ez da erabiltzen \"irabazi kanggo irrastu\" aktibatuta dagoen bitartean</string>
   <string name="morphe_hold_gesture_speed_max_title">Abiadarekin azkarrena</string>
   <string name="morphe_hold_gesture_speed_max_summary">Arrastapen batek iragarri dion abiadarekin azkarrena (8 arte)</string>
   <string name="morphe_hold_gesture_speed_min_title">Abiadura motelena</string>
@@ -407,6 +407,10 @@ Esportazio karpeta: %s"</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Bidean</string>
   <string name="morphe_on_the_go_video_mode">Pasatu bideo modura</string>
+  <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
+  <string name="morphe_feed_menu_open_channel_title">Erakutsi «Ireki kanala» jarioko bideo menuan</string>
+  <string name="morphe_feed_menu_open_channel_summary">Jarioetako bideoen menu irekian «Ireki kanala» elementua gehitzen du</string>
+  <string name="morphe_feed_menu_open_channel_item">Ireki kanala</string>
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <string name="morphe_pip_actions_screen_title">Irudi-barruko-irudiko ekintzak</string>
   <string name="morphe_pip_actions_screen_summary">Aldatu irudi-barruko-irudian erakusten diren botoiak</string>
@@ -505,10 +509,10 @@ Info: Agian ez da funtzionatuko zuzeneko emankizunetan"</string>
   <string name="morphe_open_post_images_fullscreen_title">Ireki postu-iruditsak pantaila osoan</string>
   <string name="morphe_open_post_images_fullscreen_summary">Argitalpen baten irudi bat sakatzean pantaila osoan irekitzen da, argitalpen jarioaren edo komunitatearen ordez</string>
   <string name="morphe_open_post_images_fullscreen_failed">Ezin izan da irudia kargatu</string>
-  <string name="morphe_show_full_feed_post_text_title">Erakutsi komunitate-atalen argitalpenen testu osoa</string>
-  <string name="morphe_show_full_feed_post_text_summary">Jarioko komunitate-ataletako argitalpenen testua ez da moztuta agertzen</string>
-  <string name="morphe_expand_feed_post_text_title">Zabaldu komunitate-atalen argitalpenen testua</string>
-  <string name="morphe_expand_feed_post_text_summary">Komunitate-atal bateko argitalpen baten moztutako testua sakatzean zabaldu edo tolestu egiten da, komunitatea ireki beharrean</string>
+  <string name="morphe_feed_post_text_title">Komunitate-estanteetako postuen testua</string>
+  <string name="morphe_feed_post_text_entry_default">Lehenetsia</string>
+  <string name="morphe_feed_post_text_entry_expand">Tokatzeko fitxategia zabaltzen edo itziltzen da, komunitatea irekitzeko ordez</string>
+  <string name="morphe_feed_post_text_entry_full">Testu osoa erakutsi</string>
   <string name="morphe_disable_post_card_community_navigation_title">Desgaitu komunitate-atalen argitalpenak sakatzea</string>
   <string name="morphe_disable_post_card_community_navigation_summary">Komunitate-atal bateko argitalpen bat sakatzean ez da komunitatea irekitzen. Atalaren izenburua sakatu irekitzeko</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
@@ -578,9 +582,9 @@ Info: Agian ez da funtzionatuko zuzeneko emankizunetan"</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Bilatzailea gora tiratzean aktibatzen den bilaketa zehatz modua desaktibatzen du</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Miniaturak irasi aurbitzeko</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">Huts egin feed bide bateko miniaturan eta arrasta aldu aldekarik aurbitzekan bideoa eta hautatutako unean irekitzeko. Miniaturatik kanpo gorratu edo behera slide egin bertak kanpelaiteko</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Kiskosakiak sakatzean bideoa irekitzen da</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Miniatura sakatuta utzi zuenean, bideoa hautatutako unean ireki. Desaktibatu aurbizutzeko soilik</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">Huts irpian sakatu feed-eko bideo-miniaturan eta arrastatu albo batera bideoa aurreikusteko. Utzi honek bideoa irekitzen badu, miniaturen kanpoan gora edo behera irrastu ekintza bertan eutseko</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">Aurreikustea soilik</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_open">Aurreikustea eta bideoa hautatutako unean irekitzea</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Askatu bertak kanpelaiteko</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Gaitu irristatzeko bilaketa</string>
@@ -700,8 +704,39 @@ Hau konpontzeko, aktibatu 'Spoof video streams' eta aldatu 'Default client' 'TV 
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">Pertsonalizatua</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">Aukeratu zein ekintza botoi agertzen diren bertikal eta pantaila osoko moduetan</string>
+  <string name="morphe_action_buttons_screen_summary">Kustomizatu bertikaleko botoiak eta aukeratu zein botoi agertzen diren bertikal eta pantaila osoko moduetan</string>
   <string name="morphe_portrait_buttons">Bertikaleko botoiak</string>
+  <string name="morphe_customize_portrait_buttons_title">Kustomizatu bertikaleko botoiak</string>
+  <string name="morphe_show_action_bar_subscribers_title">Erabiltzaileen kopurua erakutsi</string>
+  <string name="morphe_show_action_bar_subscribers_summary">Kanalaren iznatzaileen kopurua erakusten du, aplikazioak ez badu, YouTube-tik karga egiten du. Bideo ekintza barraren Bi-lerroko Diseño Klasikoa erabiltzen du, botoiak lerro bakarrean mantentzen badira ere</string>
+  <!-- The placeholder is a short count, such as 1.25M. -->
+  <string name="morphe_action_button_subscribers">%s izписatzaile</string>
+  <string name="morphe_action_button_subscribers_one">%s izписatzaile</string>
+  <string name="morphe_portrait_subscribers_suffix_title">Erakutsi izписatzaileen fitxuragarria</string>
+  <string name="morphe_portrait_subscribers_suffix_summary">\'izписatzaile\' hitza gehitzen du izписatzaileen kopuruaren ondoren, adibidez, 1.25M izписatzaile</string>
+  <string name="morphe_portrait_single_row_title">Mantendu erretrato botoiak lerro bakarrean</string>
+  <string name="morphe_portrait_single_row_summary">Kanalak avatarra, Harrail botoia edo kanpaia, eta ekintza botoiak lerro mugikor bakarrean erakusten ditu, Bideo ekintza barrako Erasekiko Lerro Bakarreko diseinua erabiliz. Izписatzaileen kopurua Harrail botoiaren edo kanpaiaren azpian erakusten da</string>
+  <string name="morphe_compact_portrait_single_row_title">Kendu lerro bakarreko espazioa</string>
+  <string name="morphe_compact_portrait_single_row_summary">Kanalak avatarra, Harrail botoia edo kanpaia, eta ekintza botoiak elkar gertuago mugitzen ditu</string>
+  <string name="morphe_portrait_subscriber_count_position_title">Izписatzaileen kopuruaren kokapena (bi lerro)</string>
+  <string name="morphe_portrait_subscriber_count_position_name">Kanal izenaren ondoan</string>
+  <string name="morphe_portrait_subscriber_count_position_side">Harpidetu edo kanpaiaren ondoan</string>
+  <string name="morphe_portrait_subscriber_count_position_under">Harpidetu edo kanpaiaren azpian</string>
+  <string name="morphe_portrait_rating_shape_title">Atsegin eta Atsegin ez duten kontaineraren forma</string>
+  <string name="morphe_portrait_subscribe_shape_title">Harpidetu eta kanpaia botoiaren forma</string>
+  <string name="morphe_compact_portrait_bell_title">Jakinarazpen kanpaia konpaktoa</string>
+  <string name="morphe_compact_portrait_bell_summary">Jakinarazpen kanpaia estuagoa egiten du, gezi zabati gainean kanpaia-ikono handiago batekin</string>
+  <string name="morphe_portrait_control_rounded">Laiku erraztua</string>
+  <string name="morphe_portrait_control_rectangle">Laukadakia</string>
+  <string name="morphe_compact_action_button_spacing_title">Butoi azaltu botoien artean</string>
+  <string name="morphe_compact_action_button_spacing_summary">Ekintza botoiak gertuago ekartzen ditu, Atsegin eta Atsegina ez duten botoien arteko hutsunea barne</string>
+  <string name="morphe_hide_action_button_labels_title">Ezkutatu ekintza botoien etiketak</string>
+  <string name="morphe_hide_action_button_labels_summary">Deskargatu, Gorde eta Salatu botoien ikonoak soilik erakusten ditu. Atsegin kopurua eta menuetako etiketak mantentzen dira</string>
+  <string name="morphe_portrait_button_shape_title">Botoien forma</string>
+  <string name="morphe_portrait_button_shape_entry_1">Jatorrizkoa</string>
+  <string name="morphe_portrait_button_shape_entry_2">Zirkulua</string>
+  <string name="morphe_portrait_button_shape_entry_3">Koadro roundinga</string>
+  <string name="morphe_portrait_button_shape_entry_4">Koadro</string>
   <string name="morphe_disable_like_subscribe_glow_title">Desaktibatu Gustatzen zait eta Harpidetu distira</string>
   <string name="morphe_disable_like_subscribe_glow_summary">Sortzaileek aipatzen dituztenean Gustatzen zait eta Harpidetu botoiek distira egitea saihesten du</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
@@ -852,8 +887,9 @@ Ezagutpenetara sartzeko, aktibatu Ezagutpen botoia honen bidez:
   <string name="morphe_player_top_buttons_background_title">GoiwaitFor botoien atzeondoa</string>
   <string name="morphe_player_top_buttons_background_summary">Kontrol-botoien atzeondoa erakutsi ere seiatzailearen goiko botoien atzean, bideo argien gainean irakurgarriak jarraitzeko</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_controls_screen_title">Sekoiklariaren kontrolak</string>
   <string name="morphe_glass_player_control_buttons_title">Erreprodukzio kontrolen atzeko planoa beiratsua</string>
-  <string name="morphe_glass_player_control_buttons_summary">Jokalari-kontrolen atzeondoa beirama frosted bezalakoa egiten du. Aukeratu behean non erabili. Android 12 edo berriagoa behar du</string>
+  <string name="morphe_glass_player_control_buttons_summary">Jokalari-kontrolen atzeondoa beiragixo gisa marrazten du. Aukeratu behean non erabili. Android 12 bertsioa edo berriagoa behar du</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Jokalari-botoiak</string>
   <string name="morphe_glass_player_controls_player_buttons_summary">Jokoaren botoiak, bideoaren denbora eta bilatzaileko irudien testuak beiramen gisa marrazten ditu</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Miniplayer-botoiak</string>
@@ -891,7 +927,7 @@ Ezagutpenetara sartzeko, aktibatu Ezagutpen botoia honen bidez:
   <string name="morphe_caption_known_audio_languages_title">Ezagutzeen hizkuntzak</string>
   <string name="morphe_caption_known_audio_languages_summary">Ezkutatu automatikoki sortutako azpitituluak ulertzen dituzun hizkuntzetan</string>
   <string name="morphe_caption_channel_memory_title">Gogoratu azpitituluak kanal bakoitzeko</string>
-  <string name="morphe_caption_channel_memory_summary">Bideo arruntetan, kanal bakoitzeko azpitituluak aktibatze edo desaktibatze erabakia gogoratzen du. Aukerarik ez duen kanalek bere automatiko konfigurazioa erabiltzen du.</string>
+  <string name="morphe_caption_channel_memory_summary">Bideo arruntetan kanal bakoitzeko subtituluen eskuzko aukera (aktibo edo desaktibo) gogoratzen du. Aukerarik ez duen kanalek bere konfigurazio automatikoa erabiltzen dute</string>
   <string name="morphe_caption_channel_memory_reset_title">Resetatu kanalen azpititulu aukerak</string>
   <string name="morphe_caption_channel_memory_reset_summary">Ahaztu gunean dauden azpititulu aukerak kanal current-erako edo 모든 kanalen</string>
   <string name="morphe_caption_channel_memory_reset_message">Ahaztu kanal current-erako azpititulu aukera gordetakoa, automatiko konfigurazioak berriro jarraitu own ondo, edo ahaztu kanalen guztien aukerak?</string>
@@ -947,15 +983,15 @@ Ezagutpenetara sartzeko, aktibatu Ezagutpen botoia honen bidez:
   <string name="morphe_community_captions_error">Ez izan da komunitateko subtituluak kargatu. Subtitulu egunguneak mantenduko dira</string>
   <string name="morphe_community_captions_ready">Bideo honeko komunitateko azpitituluak konfiguratu dira</string>
   <string name="morphe_captions_about_automatic_visibility_title">Ikusgarritasun automatikoa</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Lehenagik YouTube-ari jarraitzen dio. Shorts-entzat modu desberdin bat aukeratzeko, ireki Kaptuak automatikoak eta desaktibu \"Erabili konfigurazio bera Shorts-entzat\". Aukeratu modu bat fitxa bakoitzean eta sakatu Gordetu.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Lehenesteko aukera YouTube-ari jarraitzen dio. Shortsentzat modu desberdin bat aukeratzeko, ireki Subtitulu automatikoak eta desaktibu \"Erabili konfigurazio bera Shortsentzat\". Aukeratu modu bat fitxategi bakoitzean eta sakatu Gorde
 
-CC botoiak bideo korritzearen ikusgarritasuna aldatzen du. Kanalen kaptuak gogoratzea aktibatuta badago, bideo ohikoen aukerak kanal horretarako gordetzen dira eta bere konfigurazio automatikoari lehentasuna ematen dio. Aukerarik ez duen kanalek konfigurazio automatikoa erabiltzen du. Bideo ohikoen modua aldatzeak edo Kanalen kaptuen aukerak berreskuratzeak gordetako kanal aukerak garbitzen ditu."</string>
+CC botoiak bideo egungoaren ikusgarritasuna aldatzen du. \"Gogoratu subtituluak kanala bakoitzeko\" aktibo badago, bideo arruntetako aukerak kanala horretarako gordetzen dira eta bere konfigurazio automatikoa gainditzen dute. Aukerarik ez duen kanalek bere konfigurazio automatikoa erabiltzen dute. Bideo arruntetako modua aldatzeak edo \"Reset kanaleko subtitulu aukerak\" erabiltzeak kanaleko aukera gordetuen ezabatzen ditu"</string>
   <string name="morphe_captions_about_languages_title">Hizkuntza lehentasunak</string>
-  <string name="morphe_captions_about_languages_summary">"Ordenar ezagutze nahi dituzun hizkuntzak lehentasun arabera. Lehen eskubidea duen aukera erosituko da. Aplikazioaren hizkuntza zure aplikazioaren gunean dagoen hizkuntzari jarraituko dio; bideo originalaren hizkuntzak bideoari jarraituko dio, hizkuntza finkoa ez den ere.
+  <string name="morphe_captions_about_languages_summary">"Ordenar lehenagoen hizkuntzak lehentasunen arabera. Lehenengo aukera eskuragarria erabiltzen da. Aplikazioaren hizkuntza zure aplikazioaren hizkuntza jasotzen du; bideo originaleko hizkuntzak bideoa jarraitzen du hizkuntza finkatu baten ordez
 
-Ezagutze hizkuntzak automatikoki aktibatutako subtituluak ezkutatzen ditu, audio hizkuntza gaur egungo hizkuntza ulertzen duzula baieztatu denean. Honek onartutako audio doblajeak ere barne ditu.
+Ezaguteko hizkuntzak automatikoki aktibatutako azpitituluak ezkutatzen ditu audio-hizkuntza egungunea ulertzen duzuna dela konfirmatzean. Honek onartutako audio doblajeak ere barne ditu
 
-Erabili Auto-itzulpen menua gogokoak ordenatzeko eta berriak edo hizkuntza gehigizkoak agertzea ala ez aukeratzeko. Gorde hizkuntza aldaketak irten aurretik."</string>
+Erabili Auto-itzuli menua gogokoak ordenatzeko eta berriak edo hizkuntza gehigizkoak agertu nahi dituzun decidesez. Gorde hizkuntza-aldaketak irten aurretik"</string>
   <string name="morphe_captions_about_bilingual_title">Bi hizkuntzetako azpituluak</string>
   <string name="morphe_captions_about_bilingual_summary">"Aukeratu hizkuntza sekundario bat. Azpititulu bilingueak aktibatuta badira jgaussian, honek berrantzukendu ondoren itzulpena aktiba dezake.
 
@@ -965,38 +1001,38 @@ Igoitako pistak beren timinga eta estiloak mantentzen dituzte. Pista bat ez dago
 
 Mezu estatukoek bigarren hizkuntza prestatzen ari dela edo ez dago eskuragarri dela jakinaraziko dizute"</string>
   <string name="morphe_captions_about_stable_title">Azpitituluen blokeak egonkorrak</string>
-  <string name="morphe_captions_about_stable_summary">"Aktibatu Subtitulu bloke egonak onartutako subtitulu automatikoak bloke osoetan irakurtzeko, maiz aldatzen diren fragmentuen ordez. Blokeek subtitulu originalen denbora jarraitzen dute, bilaketa baten ondoren ere.
+  <string name="morphe_captions_about_stable_summary">"Aktibatu Azpititulu-blok egonak onartutako azpititulu automatikoak blok osoetan irakurtzeko, maiz aldatzen diren fragmentuen ordez. Blokek azpititulu originaleko denbora jarraitzen dute, bilaketan ondoren ere
 
-Denborak utaltzen badu, blokeak bi lerretan eg egokituko dira, testua kendu gabe edo hautatutako letra-tamanduzioa txikitu gabe. Igoitako subtituluek beren diseinu originala mantentzen dute."</string>
+Denborak aukera ematen badu, blokak bi lerro tan egokitzen dira testua kendu gabe edo aukeratu duzun letra-tamaina gutxitze gabe. Igoitako azpitituluak beren diseinu originala mantentzen dute"</string>
   <string name="morphe_captions_about_appearance_title">Itxura eta diseinua</string>
-  <string name="morphe_captions_about_appearance_summary">"Ireki Azpitituluak pertsonalizatu, edo Tamaina eta estiloa sezioa playback menuan. Aldaketak automatikoki gordetzen dira. Profil bakarra eta Biligumeak independenteak dira. Biligumean, erabili estilo komun bat edo pertsonalizatu Lehensekoa eta Bigarrena bakandik; distantzia eta bisturatze-orduna komunak izaten dira.
+  <string name="morphe_captions_about_appearance_summary">"Ireki Azpitituluak pertsonalizatu, edo Tamaina eta estiloa atzalariaren menuan. Aldaketak automatikoki gordetzen dira. Bakarreko eta Bilingual profilak independenteak dira. Bilingual-ean, erabili estilo komun bat edo pertsonalizatu Leheneko eta Bigarrena txandan; espazioak eta pantailako ordena komun izaten dira.
 
-Doitu tamaina, letra, koloreak, opazitatea, testu-ertzak eta fondoak. Zabalera automatikoak irakurgarria den zabalera bat aukeratzen du Stable blok eusgarrietarako; zabalera manualak maximo bat ezartzen du. Posizio automatikoak playback-aren kokapena mantentzen du. Posizio manualak azpititulu arruntak playback-aren area seguruan mugitzen ditu, pantaila osoko barra beltzak barne. Kontrol automatiko bat desaktibatzeak azken balio manuala berreskuratzen du.
+Doitu tamaina, letra, koloreak, opazitatea, testu-ertzak eta fondoak. Zabalera automatikoak irakurgarria den zabalera aukeratzen du onartutako Stable blokentzat; zabalera manualak maximo bat ezartzen du. Posizio automatikoak atzalariaren kokapena mantentzen du. Posizio manualak azpititulu arruntak atzalariaren area seguruan mugitzen ditu, pantaila osoko barra beltzak barne. Kontrol automatiko bat desaktibatzeak azken balio manuala berakutzen du.
 
-Android-eko azpititulu-estiloa erabili daku bi hizkuntzetarako. Zure Morphe profilak gorde dira. Argitaletzailearen kokapenak lehentasuna izan dezake. Berresnatu botoiak zure profilarentzat egokia den scope-a aukeratzen uzten dizu"</string>
+Android-eko azpititulu-estiloa erabil dakioke bi hizkuntzei ordez. Zure Morphe profileak gordetuta geratzen dira. Argitarlearen kokapenak lehentasuna izan dezake. Reset-ek zure profilarentzat egoki den scopea aukeratzen uzten dizu"</string>
   <string name="morphe_captions_about_publisher_title">Argitaritzailearen formatua</string>
-  <string name="morphe_captions_about_publisher_summary">"Onartutako azpititulu igotuek mantentzen dituzte letra, testu-tamaina erlatiboak, koloreak, transparenzia, fondoak, testu-ertzak eta kokapena, lerro baten barruko aldeak barne. Ruby irakurtzeak, testu bertikalak, karakterak biratuak eta testu pack-eatuta kontuan hartzen dira onartutako konbinazioentzat.
+  <string name="morphe_captions_about_publisher_summary">"Ontzestutako subirapiak mantentzen dituzte haien letra-estiloak, testu-neurri erlatiboak, koloreak, transparenzia, fondoak, testu-ertzak eta kokapena, lerro bateko diferentziak barne. Ruby irakurtzeak, testu bertikalak, karakterak biratuta eta testu konprimatuak kontuan hartzen dira ondo konbinatzen badira
 
-Karaoke eta animazio aldaketak azpitituluekin eskainitako denbora jarraitzen dute. Konbinazio onartu gabekoei erreproduzitzailearen jatorrizko renderizazioa edo irakurgarria den fallback bat erabiltzen zaie."</string>
+Karaoke eta animazio aldaketak subtituluekin batera eskainitako denbora-tarteak jarraitzen dituzte. Konbinazio ez-onestatuak sejatzailearen jatorrizko renderizazioa edo irakurgarriagoa den alternatiba bat erabiltzen dituzte"</string>
   <string name="morphe_captions_about_playback_title">Erreproduzkzio moduak</string>
   <string name="morphe_captions_about_playback_summary">"Kaptureak atseguen dute erreproduzitzailea bilatzen zuen edo pantaila osora aldatzen zuen bitartean. Erabili Kaptureak irudi-denbartan eta Kaptureak mini-erreproduzitzailean kaptureak ikusgarriak mantentzeko neurri txikiko erreproduzitzaile bakoitzean. Barrak minimalisteek kaptureak ezkutatzen dituzte erreproduzitzailea zabaltu arte.
 
 Neurri txikiko erreproduzitzaileak hizkuntza nagusia bakarrik erakutsi ditzake bi hizkuntzaren guztia ez badago kabertzen"</string>
   <string name="morphe_captions_about_limitations_title">Mugak</string>
-  <string name="morphe_captions_about_limitations_summary">"Kapturen eta itzulpenen erabilgarritasuna bideoaren eta hautatutako zerbitzuan depende egiten du. Bigarren hizkuntza agertzeko denbora behar izan dezake edo ez egon eskuragarri.
+  <string name="morphe_captions_about_limitations_summary">"Subtituluen eta itzulpenen eskuragarritasuna bideoaren eta hautatutako zerbitzuan depende. Bigarren hizkuntza agertzeko denbora behar da edo eskuragarri egon nahi da
 
-Bloke egonkorrak bi leru gainditu ditzakete edo atariari jatorrizko kaptureak itzuli diezakiok timingak, espazioak edo track-eko gaitasunak grouping seguruak eragoitzen badute.
+Bloke egonak bi lerro baino gehiago izan ditzakete edo sejatzailearen jatorrizko subtituluetara itzuliko dira denborak, espazioak edo kanalaren gaitasunak talde seguru batospenak eragoitzen badituzte
 
-Overlap layer batzuk, ertz efektuak, leiho mugaak eta tipografia aurreratua partean bakarrik supportatzen dira. Eskuragarri diren funtzionaltateak YouTube bertsioaren eta erreprodukzio modukoaren arabera aldaatzen dira ere."</string>
+Gearrizko geruzok eta ertzeko efektuek, leiho-muga eta tipografia aurreratuak partez bakarrik ondo funtzionatzen dute. Eskuragarri diren ezaugarriak YouTube bertsioaren eta erreprodukzio moduan ere depende dute"</string>
   <string name="morphe_captions_about_community_title">Komunitateko azpitituluak</string>
-  <string name="morphe_captions_about_community_summary">"Aktibatu komunitateko azpitituluak NekoCap-en pista publikoak aurkitzeko bideoaren ID guztidea erabiliz. Pistak aurkitzen badira, NekoCap bideoaren Azpitituluen menuan agertuko da. Egitezak hizkuntza eta itzulileak, eta ondoren hautatu pista bat deskargatzen eta erreproduzitzen duten kategoriatik.
+  <string name="morphe_captions_about_community_summary">"Aktiba komunitateko subtituluak NekoCap-en publiko trackak aurkitzeko bideoaren ID guztiz erabiliz. Trackak aurkitzen badira, NekoCap bideoaren Subtituluak menuan agertuko da. Egiaztatu hizkuntza eta itzultzailea, eta hautatu track bat deskargatu eta erreproduzitzeko
 
-Komunitateko azpitituluak bideoarekin batera erreproduzitzen dira, YouTube CC desaktizatuta egonez ere edo YouTube-en azpititulu-pistarik ez badago. Desaktibatu edo Itzali NekoCap aukerak erabili etengildean utziteko.
+Komunitateko subtituluak bideoarekin batera erreproduzitzen dira, YouTube CC desaktuatuta egonez ere edo YouTube-en subtitulu-trackik ez badago eskuragarri. Desaktibatzeko, 'Off' edo 'Turn off NekoCap' aukera erabili
 
-Deskubrimentuak bideoaren ID-a bidaltzen du, ez YouTube-en cookie-ak edo kontu-datuak. Azpitituluen edukia pista bat hautatu ondoren bakarrik deskargatzen da. Ezaugarri esperimental hau Watch atariari zuzenduta dago eta NekoCap-en erabilgarritasunari dependencea du."</string>
+Deskubrimentuak bideoaren IDa bidaltzen du, ez YouTube-en cookieak edo kontu-datuak. Subtituluen edukia track bat hautatu ondoren bakarrik deskargatzen da. Ezaugarri esperimental hau Watch sejatzailearentzat diseinatuta dago eta NekoCap-en eskuragarritasunari depende egiten du"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">Erabili Android-eko azpititulu-estiloa</string>
-  <string name="morphe_caption_appearance_android_summary">Bi hizkuntziek zure gailuaren azpititulu-estiloa erabiltzen dute</string>
+  <string name="morphe_caption_appearance_android_summary">Hizkuntza biek zure gailuaren subtitulu-estiloa erabiltzen dute</string>
   <string name="morphe_caption_appearance_android_settings">Androiden azpitituluen konfigurazioa</string>
   <string name="morphe_caption_appearance_android_unavailable">Androiden azpitituluen konfigurazioa ezin izan da ireki</string>
   <string name="morphe_caption_appearance_editor_title">Pertsonalizatu azpitituluak</string>
@@ -1016,7 +1052,7 @@ Deskubrimentuak bideoaren ID-a bidaltzen du, ez YouTube-en cookie-ak edo kontu-d
   <string name="morphe_caption_appearance_independent">Kustomizatu hizkuntza bakoitza</string>
   <string name="morphe_caption_appearance_match_primary">Match primarioak subtitle-ekin</string>
   <string name="morphe_caption_appearance_override_publisher_styles">Gaineztu argitaritzailearen estiloak</string>
-  <string name="morphe_caption_appearance_override_publisher_styles_summary">Erabili zure neurri eta estilo aukerak azalpen bakarretarako eta elebidaltzatarako. Mantendu sortzailearen kokapena eta Default-en utziko diren edozein estiloak</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">Erabili zure tamaina eta estilo aukerak subtitulu bakarka eta elebidatzetakoentzat. Mantendu sortzailearen kokapena eta Default-ean utziko dituzun estiloak</string>
   <string name="morphe_caption_appearance_automatic_width">Zubura automatikoa</string>
   <string name="morphe_caption_appearance_automatic_position">Kokapen automatikoa</string>
   <string name="morphe_caption_appearance_gap">Hizkuntzen arteko espazioa (dp)</string>
@@ -1085,9 +1121,9 @@ Deskubrimentuak bideoaren ID-a bidaltzen du, ez YouTube-en cookie-ak edo kontu-d
   <string name="morphe_hide_captions_on_fullscreen_drag_title">Ezkutatu azpitituluak pantaila osoan arrastatzean</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">Pantaila osoan behera arrasta apur bat azpitituluak ezkutatzeko, askatu arte</string>
   <string name="morphe_captions_about_export_title">Transkripzioaren esportazioa</string>
-  <string name="morphe_captions_about_export_summary">"Gaitu Transkripzioa kopiatu aukera Aurreratuean, eta ondoren ireki bideoko transkripzio panela. Kopiatu botoiak testua clipboarden jartzen du; Esportatuek TXT, SRT edo WebVTT fitxategiak gordetzen dituzte Android dokumentu hautatzailea erabiliz.
+  <string name="morphe_captions_about_export_summary">"Gaitu Transkripzioa kopiatu aukera Aurreratu atalean, eta gero ireki videoko transkripzioen panela. Kopiatzeak testua klima-beltzean jartzen du; Esportatzeak TXT, SRT edo WebVTT fitxategiak gordetzen ditu Android dokumentu-hautagailua erabiliz
 
-Transkripzio bat eskuragarri izan behar da. SRT eta WebVTT-k gai diren denbora-zigiluak erabiltzen dituzte; esportatutako fitxategiek ez dute argitaritzailearen efektu bisual guztiak erreprodukitzen."</string>
+Transkripzio bat eskuragarri izan behar da. SRT eta WebVTT-k beren denbora-zigilu eskuragarriak erabiltzen dituzte; esportatutako fitxategiek ez dute sortzailearen efektu bisual guztiak erreproduzitzen"</string>
   <string name="morphe_copy_transcript_title">Kopiaitu transkripzioa</string>
   <string name="morphe_copy_transcript_ai_hint">Kopiatu bideon esandako guztien testu osoa</string>
   <string name="morphe_copy_transcript_summary">Transkripzio-panelean botoi bat gehitu, paneleak irekitzen den hizkuntzan transkripzioa kopiatzeko. Lutsu botoia aukerak eta kopia bakarreko hizkuntza aldatzeko</string>
@@ -1157,7 +1193,7 @@ Transkripzio bat eskuragarri izan behar da. SRT eta WebVTT-k gai diren denbora-z
   <string name="morphe_secondary_caption_language_title">Bigarren azpitituluen hizkuntza</string>
   <string name="morphe_secondary_caption_language_summary">Hizkuntza bat aukeratzeak itzulpena aktibatuko du Subtitulu bilingualak aktibatuta badago. Igoitako trackek haien timinga eta estiloak mantentzen dituzte. Itzulpen-estaltzaileari bidaltzeko, subtituluen testua Google-i edo Microsoft-i bidaltzen da</string>
   <string name="morphe_bilingual_caption_channel_memory_title">Gogoratu bilingueko azpititulak kanalakzaz</string>
-  <string name="morphe_bilingual_caption_channel_memory_summary">Bideo arruntetan, kanal bakoitzeko azpititulu bilingueen g SWITCH-a gogoratzen du. Aukerarik ez duten kanalek eta Shorts-ek lehenagiko switch-a erabiltzen dute.</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Gogoratzen du bideo ohikoetan kanal bakoitzeko Pantailapeko testu elebidatzetako errore-galtzakia. Aukerarik gordetako kanalek eta Shorts-ek lehenseko galtzakia erabiltzen dute</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_title">Resetatu kanalen aukera bilingueak</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_summary">Ahaztu gorde dituen bilingueko azpitulen aukerak kanal egungunean edo 모든 kanaletan</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_message">Ahaztu gaur egungo kanalen gogoratutako azpitituluen aukera bilinguea, lehenseko aldaceta berriro jarraitzen duen fuselagean, edo 모든 kanalen aukerak ahaztu?</string>
@@ -1203,11 +1239,11 @@ Bideo batek DeArrow miniaturarik ez badu, jatorrizkoa edo irudi geldia erakusten
   <string name="morphe_dearrow_account_username_change">Sakatu hemen zure erabiltzaile-izena aldatzeko. Erabiltzaile-izena SponsorBlock-eko bera da</string>
   <string name="morphe_dearrow_anonymize_title">Anonymizatzen DeArrow erabilera</string>
   <string name="morphe_dearrow_anonymize_summary">Eskaeretan beste bideoak ere sartzen dira, beraz, DeArrow zerbitzarrak ez daki zein bideoa ikusi ari zaren. Izenburuak eta miniaturak motelago kargatu daitezke</string>
-  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow pribatua dagoleba. Ez ditu jarraipenak, cookie-ak edo kontuak erabiltzen izenburuak eta miniaturak lortzeko.
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow pribatua dagole. Ez du jarraipenak, cookie-ak edo kontuak erabiltzen izenburuak eta miniaturak lortzeko
 
-Ajustu hau aktibatuta, eskaera bakoitzak beste bideo asko ere eskatzen ditu, beraz, eskaerak berak ez du azaltzen zein bideoa ikusi ari zaren.
+aukera honek aktibatuta, eskaera bakoitzak beste bideo asko ere eskatzen ditu, beraz eskaerak berak ez du azaltzen zein bideo ikusi ari zaren
 
-Erantzun bakoitzak datu gehiago ditu, beraz, izenburuak eta miniaturak motelago kargatu daitezke."</string>
+Erasun bakoitzak datu gehiago ditu, beraz izenburuak eta miniaturak motelago kargatu daitezke"</string>
   <string name="morphe_dearrow_api_url_title">API endpoint-a</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow miniatura cache endpoint-aren URL-a</string>
   <string name="morphe_dearrow_casual_mode_title">Modu informala</string>
@@ -1320,8 +1356,8 @@ Aldaketen artean daude:
   <string name="morphe_feed_view_count_title">Erakutsi ikustaldi kopurua miniaturetan</string>
   <string name="morphe_feed_view_count_summary">Feed-eko bideoen ikustaldi kopurua miniaturen behe-ezkerrean agertzen da, izenburuaren azpian agertu beharrean. Bideo batzuek, adibidez apalategietan daudenek, agian ez dute ikustaldi kopurua erakutsiko</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">Miniaturen baskiluen badge beirameak</string>
-  <string name="morphe_feed_glass_badges_summary">Feed-eko bideoen miniaturen baskiluak, iraupena, ikusimenduen kopurua, gustukoen kopurua eta Gero ikusi botoia adibidez, beirame frosted glass efektuarekin marrazten dira. Android 12 bertsioa edo berriagoa behar du</string>
+  <string name="morphe_feed_glass_badges_title">Miniaturaren insignia</string>
+  <string name="morphe_feed_glass_badges_summary">Feed-eko bideoen thumbnail-etako badge-ak, adibidez iraupena, bisturatzeen kopurua, gustukoen kopurua eta Gero ikusi botoia, beiramen gisa marrazten dira. Android 12 bertsioa edo berriagoa behar du</string>
   <!-- layout.feedviews.shortsDurationPatch -->
   <string name="morphe_feed_shorts_duration_title">Erakutsi iraupena Shorts miniaturetan</string>
   <string name="morphe_feed_shorts_duration_summary">Shorts-en iraupena erakusten da feed-eko miniaturetan. YouTube-ek ez badu feed-en sartzen, pantailan erakutsitako Short bakoitzeko lortuko da</string>
@@ -1338,9 +1374,8 @@ Aldaketen artean daude:
   <string name="morphe_native_queue_fetch_on_scroll_title">Karga egin herren orrialdeak scroll egitean</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">Playlisteko bideo gehiago kargatzen ditu herren amaierara hurbiltzean scroll egitean</string>
   <string name="morphe_native_queue_thumbnail_button_title">Erakutsi ilarako botoia miniaturetan</string>
-  <string name="morphe_native_queue_thumbnail_button_summary">Ilarako botoia erakutsizien bideko bideoen miniaturetan. Hori sakatzeak bideoa ilaran gehitu egingo du amaierara, eta sakatuz mantentzeak bideoa hurrengo gisa 재생du egingo du</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_title">Trukatu miniaturetako ilara ekintzak</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_summary">Ilarako botoia sakatzeak bideoa hurrengo gisa 재생tu egingo du, eta sakatuz mantentzeak bideoa ilaran gehitu egingo du amaierara</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_last">Tokatu eta bideoa herren amaieran gehituko da, tokatu eta mantendu eta hurrengo gisa joko du</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_next">Tokatu eta bideoa hurrengo gisa joko du, tokatu eta mantendu eta herren amaieran gehituko da</string>
   <string name="morphe_queue_flyout_title">Gehitu Morphe ilarara</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Hurrengo ilaran erreproduzitzeko mota</string>
@@ -1475,7 +1510,7 @@ Ezarpenak → Erreprodukzioa (edo Autoplay) → Hurrengo bideoa automatikoki err
   <string name="morphe_hide_handle_summary">Zure kanalaren erabiltzaile-izena ezkutatzen du \'Zu\' fitxan</string>
   <string name="morphe_hide_help_feedback_menu_summary">Hiru-puntu botoia erabiltzean \'Laguntza &amp; iritzia\' menua ezkutatzen du, bilaketa emaitzetan bezalakoetan</string>
   <string name="morphe_hide_history_shelf_title">Ezkutatu Historia estantea</string>
-  <string name="morphe_hide_horizontal_shelves_summary">Estante horizontalak ezkutatzen ditu, adibidez: Azken berriak, Gustatu zaizkizun komunitate-argitalpenak, Ikusten jarraitu, Kanal gehiago arakatu, Gai gehiago arakatu, Zuretzat, Azken bideoak, Garrantzitsuenak, Sortzailearen komunitateko argitalpenak, Dendak eta Berriro ikusi</string>
+  <string name="morphe_hide_horizontal_shelves_summary">Estante horizontalak ezkutatzen ditu, adibidez: Azken berriak, Gustatu zaizkizun komunitate-argitalpenak, Ikusten jarraitu, Kanal gehiago arakatu, Gai gehiago arakatu, Zuretzat, Azken bideoak, Garrantzitsuenak, Sortzailearen komunitateko argitalpenak, Dendak eta Berriro ikusi. Izakrzapenak fitxako argitalpenek beren konfigurazioa dute \"Komunitate-argitalpenak ezkutatu\" atalean</string>
   <string name="morphe_hide_image_shelf_title">Ezkutatu irudien estantea</string>
   <string name="morphe_hide_image_shelf_summary">Irudi-apalak ezkutatzen ditu bilaketa emaitzetan</string>
   <string name="morphe_hide_in_this_video_button_title">Ezkutatu \'Bideo honetan\' botoia</string>
@@ -1617,6 +1652,11 @@ Ezarpenak → Erreprodukzioa (edo Autoplay) → Hurrengo bideoa automatikoki err
   <string name="morphe_hide_comments_visit_the_community_section_title">Ezkutatu \"Bisitatu Komunitatea\" atala</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Garbitu bilaketa estekak nabarmenduta</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Bilaketa-estekak nabarmenduak garbitzen ditu, testu soil originala bakarrik utziz</string>
+  <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_show_comments_menu_reply_title">Erakutsi «Erantzun» iruzkinen menuan</string>
+  <string name="morphe_show_comments_menu_reply_summary">Iruzkin bakoitzaren 3 puntuko menuan «Erantzun» gehitzen du</string>
+  <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_comments_menu_reply_label">Erantzun</string>
   <string name="morphe_explore_menu_screen_title">Arakatu menua</string>
   <string name="morphe_explore_menu_screen_summary">Aukeratu zein osagai agertzen diren arakatu menuan</string>
   <string name="morphe_hide_courses_menu_title">Ezkutatu Ikastaroen menua</string>
@@ -1912,29 +1952,11 @@ Mugaak:
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Ezkutatu bideoaren denbora-zigilua</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
-  <string name="morphe_liquid_glass_settings_title">Beiramen likidoa</string>
-  <string name="morphe_liquid_glass_settings_summary">Marrazten du nabigazio-barra, miniplayerra, menuak, miniaturen txapak, snackbar, goiko barra, eta erreproduktorearen eta miniplayerraren botoiak beira likido gisa.</string>
-  <string name="morphe_liquid_glass_badges_summary">Beiramen likidoa thumbnail-en beira-etiketetan aplikatzen du</string>
-  <string name="morphe_liquid_glass_badges_title">Thumbnail-en etiketak</string>
-  <string name="morphe_liquid_glass_menus_summary">Beiramen likidoa beira-orrialdeetan, menuetan eta popup-etan aplikatzen du</string>
-  <string name="morphe_liquid_glass_menus_title">Menuak eta pop-upak</string>
-  <string name="morphe_liquid_glass_miniplayer_summary">LikidGlass efektua aplikatzen dio beiramen minimaleko miniplayerrari</string>
-  <string name="morphe_liquid_glass_navigation_bar_summary">LikidGlass efektua aplikatzen dio beiramen nabigazio-barrari</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Beirame likidoa aplikatzen dio jokoaren botoiei, bideoaren denborari eta bilatzaileko irudien testuei</string>
-  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Kristal likidoa aplikatzen du mini-seiatzailearen botoiei</string>
-  <string name="morphe_liquid_glass_quick_actions_summary">Kristal likidoa aplikatzen du pantaila osoko ekintza azkarrei</string>
-  <string name="morphe_liquid_glass_skip_buttons_summary">Kristal likidoa aplikatzen du SponsorBlock-en salto-botoiei</string>
-  <string name="morphe_liquid_glass_swipe_overlay_summary">Kristal likidoa aplikatzen du irrastek eta kontrolen gainjarian</string>
-  <string name="morphe_liquid_glass_heatmap_summary">Kristal likidoa aplikatzen du bilaketan bidaiatzen ari zaren bitartean agertzen den bero-mapari</string>
-  <string name="morphe_liquid_glass_snackbar_summary">Beira likidoa aplikatzen dio beiratutako snackbar-ari</string>
-  <string name="morphe_liquid_glass_top_bar_summary">Beira likidoa aplikatzen die Hasierako jarioaren beirazko goiko barrari. Desagertu beharrean, ertz okertu batekin amaitzen da.</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Bilaketa botoia berez gaindiki zirkulu beiratsun batean erakutsi</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Bilaketa botoi desartutakoa</string>
-  <string name="morphe_liquid_glass_studio_enabled_summary">Beiratsun likido efektua aktibatzen edo desaktibatzen du guztion own</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Eutsi eta arrastatu fitxaken gainean beiratsun lentil bat jasotuta</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Eutsi eta irikasi fitxak</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Iz Harpidedunak</string>
-  <string name="morphe_liquid_glass_studio_section_where">Non erabili</string>
   <string name="morphe_liquid_glass_studio_tint_summary">Geruzki leun bat gehitzen du, ikonak eta testuak edukizu distiratsuetan erraz irakurtzeko</string>
   <string name="morphe_liquid_glass_studio_tint_title">Tinta</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
@@ -1980,8 +2002,9 @@ Mugaak:
   <string name="morphe_miniplayer_disable_rounded_corners_title">Desaktibatu ertz borobilak</string>
   <string name="morphe_miniplayer_docked_title">Finkatutako miniplayer-a</string>
   <string name="morphe_miniplayer_docked_summary">Miniplayer-a nabigazio barrari eta pantailaren alboei lotzen die, haien gainean flotatu beharrean</string>
-  <string name="morphe_miniplayer_glass_title">Beira-miniplayer-a</string>
   <string name="morphe_miniplayer_glass_summary">Miniplayer-a beira tranparentzente gisa erakusten du gainetak birbilduarekin, nabigazio barra beirazkoaren bezala. Nabigazio barra beirazkoa behar du</string>
+  <string name="morphe_miniplayer_tab_glass_title">Miniplayerren fitxa ezkutua</string>
+  <string name="morphe_miniplayer_tab_glass_summary">Miniplayerra pantailaren albodetan ezkutatzen denean agertzen den fitxak beiraina bezalako itxura du orrialdearen gainean. Android 12 bertsioa edo berriagoa behar ditu</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">Ezkutatu gainjarriaren botoiak</string>
   <string name="morphe_miniplayer_hide_title_title">Ezkutatu izenburua eta kanala</string>
   <string name="morphe_miniplayer_not_available_title">Mini-erreproduzigailu gehigarriak</string>
@@ -2056,9 +2079,9 @@ Mugaak:
   <string name="morphe_niconico_comments_separate_portrait_title">Zutiko konfigurazio bereizia</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">Erabili letra-taman, iraupen-bidaia eta erakutze-eremuek desberdinak zutik. Aktibatzean, balio current-ekin hasten dira</string>
   <string name="morphe_niconico_comments_timed_comments_title">Erakutsi denbora-iruzkinak</string>
-  <string name="morphe_niconico_comments_timed_comments_summary">Txatik gabeko bideoetan, 1:23 bezalako denbora duten goi iruzkinak ordu horretan erakusten dira</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_title">Erakutsi denbora-iruzkinak txat berrerreproduzioarekin</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Zuzeneko emisioen eta Premiere-en berrerreproduzioetan, denbora-iruzkinak txatarekin batera ere erakusten dira</string>
+  <string name="morphe_niconico_comments_timed_summary">1:23 bezalako denbora duten goi iruzkinak ordu horretan erakusten dira</string>
+  <string name="morphe_niconico_comments_timed_entry_without_chat">Txatik gabeko bideoetan</string>
+  <string name="morphe_niconico_comments_timed_entry_replay">Zuzendirizko emitaisoen eta Esteren txat-berrakdartzearekin ere</string>
   <string name="morphe_niconico_comments_translate_title">Itzuli iruzkinak</string>
   <string name="morphe_niconico_comments_translate_summary">Atzerriko hizkuntsuko iruzkinak itzultzen ditu pantailan erakutsi aurretik</string>
   <string name="morphe_niconico_comments_translate_color_title">Itzulitako testuaren kolorea</string>
@@ -2117,9 +2140,7 @@ Mugaak:
   <string name="morphe_fullscreen_video_scale_entry_stretch">Luzatu (pantaila betetzeko)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Zoom (moztu betetzeko)</string>
   <string name="morphe_fullscreen_video_scale_button_title">Erakutsi bideo eskala botoia</string>
-  <string name="morphe_fullscreen_video_scale_button_summary">Sakatu Lehenetsia, Luzatu eta Zoom artean txandakatzeko</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_title">Pantaila osoan bakarrik erakutsi</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Ezkutatu bideoaren eskala botoia erreproduzigailu bertikalean</string>
+  <string name="morphe_fullscreen_video_scale_button_mode_summary">Sakatu Lehenetsia, Luzatu eta Zoom artean txandakatzeko</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Ireki bideoak pantaila osoko moduan</string>
   <string name="morphe_open_videos_fullscreen_ai_hint">Hasi bideo guztiak pantaila osoan eta landscape moduan</string>
@@ -2236,7 +2257,7 @@ Mugaak:
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Aldeko espazioa</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
-  <string name="morphe_snackbar_screen_summary">Ezkutatu snackbar-ak, marraztu beira gisa, edo aldatu haien koloreak eta forma</string>
+  <string name="morphe_snackbar_screen_summary">Ezkutatu snackbar-ak edo aldatu haien kolore eta forma</string>
   <string name="morphe_custom_snackbar_color_dark_title">Gai ilunaren atzeko planoaren kolorea</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Snackbar-en atzeko planoaren kolorea gai ilunean. Testua beltza edo zuria da, irakurtzeko errazena denaren arabera</string>
   <string name="morphe_custom_snackbar_color_light_title">Gai argiaren atzeko planoaren kolorea</string>
@@ -2246,8 +2267,7 @@ Mugaak:
   <string name="morphe_custom_snackbar_stroke_color_summary">Snackbar-en inguruko ertzaren kolorea. Kolore gardenak ertzik ez du erakusten</string>
   <string name="morphe_custom_snackbar_theme_title">Snackbar pertsonalizatua</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbar-ek beheko kolore eta izkin-erradioa erabiltzen dituzte, kontrako gaiaren koloreen ordez</string>
-  <string name="morphe_snackbar_glass_title">Beiratutako snackbar-a</string>
-  <string name="morphe_snackbar_glass_summary">Snackbar-ak izoztutako beira gisa marrazten dira orriaren gainean. Kolore pertsonalizatuak ez dira erabiltzen</string>
+  <string name="morphe_snackbar_glass_summary">Snackbar-ak bekitu gisa marrazten dira orrialdearen gainean. Kolore pertsonalizatuak ez dira erabiltzen</string>
   <string name="morphe_hide_snackbar_title">Ezkutatu snackbar-a</string>
   <string name="morphe_hide_snackbar_ai_hint">Behealdean agertzen den mezu-barra txikia, \'Gero ikusteko gordetuta\' bezalakoa</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2279,7 +2299,11 @@ Mugaak:
   <string name="morphe_hide_status_bar_mode_entry_always">Beti</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Mantendu jokalaria pantailako zubiaparen behean</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Status barra ezkututa dagoenean, bideo-jokalari bertikaldua pantailako zubiaparen behealdera lekukoa da, goian barra huts bat utziz. Desaktibu aukera hau bideoak pantaila guztia betetzea ahalbide ditzaten zubiaparen atzean</string>
+  <!-- layout.refresh.glassRefreshIndicatorPatch -->
+  <string name="morphe_refresh_indicator_glass_title">Freskagarai-adierazlea</string>
+  <string name="morphe_refresh_indicator_glass_summary">Feed bat freskatzeko behera arrastatzen denean agertzen den zirkuluak beiraina bezalako itxura du feedaren gainean. Android 12 bertsioa edo berriagoa behar ditu</string>
   <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_glass_top_bar_screen_title">Goiko barra</string>
   <string name="morphe_top_bar_glass_title">Goiko barra beira</string>
   <string name="morphe_top_bar_glass_summary">TxassertTruen, bideoak goiko barraren eta egoera barraren atzean scroll egiten dute, eta beiraren bidez blurratzen dira. Android 12 edo berriagoa behar du</string>
   <string name="morphe_top_bar_glass_opacity_summary">Doitu goiko barra beiraren gardentasun maila (0 gardena da, 100 opakua)</string>
@@ -2426,13 +2450,13 @@ Zerrenda GitHub-etik deskargatzen da eta bideoak zure gailuan iragazten dira"</s
   <!-- misc.litho.filter.lithoThreadLimitPatch -->
   <string name="morphe_disable_litho_thread_limit_title">Desgaitu Litho hari-muga</string>
   <string name="morphe_disable_litho_thread_limit_summary">Aplikazioak aldi berean hainbat diseinu-osagai prestatzea ahalbidetzen du, bata bestearen ondoren ordez, eta horrek orriak azkarrago kargatzen lagun dezake</string>
-  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe-k Litho-ri, aplikazioaren diseinu-errendatzaileari, hari bakar bat ezartzen dio diseinu-arazoak saihesteko.
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe-k aplikazioaren layout-errendatzailea, Litho, 1 hari bakarrean mugitzen du layout-arazoak saihesteko.
 
-Muga desgaitzeak honako hauek eragin ditzake:
-• Zu fitxako atalak, hala nola Historia eta Erreprodukzio-zerrendak, batzuetan desagertu egin daitezke
-• Fitxa batzuetan bakarrik ezkutatutako osagaiak batzuetan erakusten dira, edo okerreko fitxan ezkutatzen dira
+Muga honek desaktibatzeak honakoak eragindu ditzake:
+• \"Zu\" fitxategiko estanteak, Historia eta Zerrendak bezalakoak, batzuetan desagertzea
+• Fitxategi batzuetan bakarrik ezkuturatzen diren komponentak batzuetan agertzea, edo fitxategi 잘못ean ezkutua egotea
 
-Arazo hauek nabaritzen badituzu, itzali ezarpen hau."</string>
+Arazo hauek nabaritzen badituzu, desaktibu aukera hau"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Force RenderNext</string>
   <string name="morphe_force_rendernext_summary">Kezatu layout komponentak RenderNext-ekin, aplikazioaren renderizatzaile berriagoarekin. Morphe-k ezkutatu dituen komponentak Litho-rekin jarraindazioan marrako dira</string>
@@ -2722,9 +2746,9 @@ AVC (H.264)
   <string name="morphe_shorts_quality_default_wifi_title">Shorts kalitate lehenetsia Wi-Fi sarean</string>
   <!-- video.quality.videoQualityDialogButtonPatch -->
   <string name="morphe_video_quality_dialog_button_title">Erakutsi kalitate botoia</string>
-  <string name="morphe_video_quality_dialog_button_summary">Sakatu eta eutsi kalitatea lehenetsira berrezartzeko</string>
-  <string name="morphe_video_quality_dialog_button_resolution_title">Erakutsi erresoluzioa Kalitate botoian</string>
-  <string name="morphe_video_quality_dialog_button_resolution_summary">Erakutsi erresoluzioa, adibidez 1080, FHD bezalako etiketa baten ordez</string>
+  <string name="morphe_video_quality_button_summary">Sakatu eta eutsi kalitatea lehenetsira berrezartzeko</string>
+  <string name="morphe_video_quality_button_entry_label">Etiketa, FHD bezalakoa</string>
+  <string name="morphe_video_quality_button_entry_resolution">Erezoluzioa, adibidez 1080</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">Sailen Jarraipena</string>
   <string name="morphe_series_tracker_screen_summary">Jarraitu playlistak sail gisa eta gorde zure tokia</string>
@@ -2873,8 +2897,6 @@ Grabaketa automatikoa geldiarazten da inkognito moduan, kontuaren identitatea es
   <string name="morphe_series_tracker_youtube_progress_title">Erabili YouTube-ko aurrerapena</string>
   <string name="morphe_series_tracker_youtube_progress_summary">Jarraitu serieak beste gailu batean ikusi ondoren</string>
   <!-- video.speed.button.playbackSpeedButtonPatch -->
-  <string name="morphe_playback_speed_button_cycle_title">Sakatu Erreprodukzio-abialetako botoia abialduen artean altxakatzeko</string>
-  <string name="morphe_playback_speed_button_cycle_summary">Sakatu zerrendako hurrengo abialdua lortzeko. Sakatu eta mantendu abialduen menua irekitzeko</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Erreprodukzio-abialetako botoiaren abialduak</string>
   <string name="morphe_playback_speed_button_cycle_speeds_summary">Tokatzeak zehaztzen dituen abiadurak. Azken abiaduratik etahezin, tokatzeak lehenengora eramaten du</string>
   <string name="morphe_playback_speed_button_cycle_speeds_picked">Botoiaren abiadurak</string>
@@ -2882,7 +2904,8 @@ Grabaketa automatikoa geldiarazten da inkognito moduan, kontuaren identitatea es
   <string name="morphe_playback_speed_button_cycle_speeds_empty">Aukeratu tokatzeak zehaztzen dituen abiadurak</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Abialduen zirkulazio-zerrenda baligabea, berreskuratu lehenesteko</string>
   <string name="morphe_playback_speed_dialog_button_title">Erakutsi erreprodukzio abiadura botoia</string>
-  <string name="morphe_playback_speed_dialog_button_summary">Sakatu eta eutsi abiadura lehenetsira berrezartzeko</string>
+  <string name="morphe_playback_speed_button_entry_menu">Sakatu abiadura-menua irekitzeko, sakatu eta eutsi abiadura berreskuratzeko</string>
+  <string name="morphe_playback_speed_button_entry_cycle">Sakatu zerrendako hurrengo abiadurara joateko, sakatu eta eutsi abiadura-menua irekitzeko</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">Erreprodukzio abiadura pertsonalizatuak</string>
   <string name="morphe_custom_playback_speeds_summary">Sartu nahi duzun erreprodukzio abiadura aukera</string>
@@ -2980,6 +3003,8 @@ Sakatu hemen OpenRouter.ai irekitzeko"</string>
   <string name="morphe_vot_openrouter_not_configured_message">Sartu zure OpenRouter API gakoa ezarpenetan hornitzaile hau hautatu aurretik</string>
   <string name="morphe_vot_openrouter_open_website">Ireki OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">Jatorrizko audioaren bolumena</string>
+  <!-- Language that is spoken in the video. -->
+  <string name="morphe_vot_source_language">Iturri-hizkuntza</string>
   <string name="morphe_vot_translation_service_title">Itzulpen hornitzailea</string>
   <string name="morphe_vot_translation_volume_title">Itzulpenaren bolumena</string>
   <string name="morphe_vot_tts_sample">Morphing ordua da!</string>
@@ -3032,6 +3057,10 @@ Zuzeneko ahotsa zuzenean edo zerbitzari pertsonalizatu baten bidez bakarrik funt
   <string name="morphe_vot_yandex_sign_in">Hasi saioa</string>
   <string name="morphe_vot_yandex_sign_in_again">Berriro hasi saioa Yandex-en zuzeneko ahotsa erabiltzeko</string>
   <string name="morphe_vot_yandex_sign_in_failed">Ezin izan da Yandex-en saioa hasi</string>
+  <string name="morphe_vot_yandex_source_language_title">Yandex iturri-hizkuntza</string>
+  <string name="morphe_vot_yandex_source_language_summary">Itzuliko den hizkuntza, bideoak hizkuntza عدة baditu. Automatikoa erabiltzen da hizkuntza honetan subtituluak ez dituzten bideorako</string>
+  <!-- The placeholder is the name of a language, such as English. -->
+  <string name="morphe_vot_yandex_source_language_missing">Bideo honek ez ditu subtitulurik iturri-hizkuntzan (%s), Automatikoa erabiltzen da</string>
   <string name="morphe_vot_yandex_token_title">Sartu tokena</string>
   <string name="morphe_vot_yandex_token_message">"Erabili hau saioa hasteko orria ez badabil. Itsatsi Voice Over Translation-eko Yandex tokena, esaterako, arakatzailearen luzapenetik, edo tokena duen orriaren helbidea
 

@@ -553,6 +553,8 @@ Müzik videosu izlemek için çapraz geçişi duraklatmak bazı videoların siya
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Cam mini oynatıcının kapak resmini yuvarlak yapar ve bir şarkı çalarken bir plak gibi döndürür</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">İlerleme çubuğunu gizle</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Cam mini oynatıcının altındaki ilerleme çubuğunu gizler</string>
+  <string name="morphe_music_liquid_glass_tint_title">Renk Tonu</string>
+  <string name="morphe_music_liquid_glass_tint_summary">Simgelerin ve metinlerin parlak içerikler üzerinde kolayca okunabilmesi için yumuşak bir katman ekler</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Ana Sayfa</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Örnekler</string>
@@ -704,7 +706,7 @@ Discord hesabınızla giriş yapmanızı gerektirir"</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
   <string name="morphe_music_soundproof_about_summary">"Sanatçı verileri, günde bir kez indirilen SoundProof-Dumps'tan (github.com/NuclearBlox/SoundProof-Dumps) gelmektedir. Atlamak, çaldıklarınız hakkında hiçbir şey göndermez. SoundProof sayfasını açmak, güncel oyları göstermek ve oy vermek için mevcut sanatçı adını SoundProof sunucusuna gönderir. Sunucu, oylayanları IP adresiyle ayırır, bu nedenle oyunuz başka bir ağda farklı görünebilir.
 
-Veritabanı ODC Açık Veritabanı Lisansı (ODbL) kapsamında lisanslanmıştır. xoundbyte tarafından Soul Over AI'dan alınan kayıtlar CC BY 4.0 kapsamında lisanslanmıştır. SoundProof veya Soul Over AI ile bağlantılı değildir veya onlar tarafından onaylanmamıştır."</string>
+Veritabanı ODC Açık Veritabanı Lisansı (ODbL) kapsamında lisanslanmıştır. xoundbyte tarafından Soul Over AI'dan alınan kayıtlar CC BY 4.0 kapsamında lisanslanmıştır. SoundProof veya Soul Over AI ile bağlantılı değildir veya onlar tarafından onaylanmamıştır"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">Abone olduğunuz sanatçı ve kanalların yeni videoları, albümleri ve single\'ları burada görünür</string>
   <string name="morphe_music_subscriptions_loading">Diğer abonelikleriniz yükleniyor</string>
@@ -730,7 +732,6 @@ Veritabanı ODC Açık Veritabanı Lisansı (ODbL) kapsamında lisanslanmıştı
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Müzik</string>
-  <string name="morphe_music_glass_action_buttons_title">Cam işlem düğmeleri</string>
   <string name="morphe_music_glass_action_buttons_summary">Beğen ve paylaş gibi oynatıcı işlem düğmelerini, animasyonlu kapak görselleri üzerinde okunabilir kalmaları için cam stilinde gösterir</string>
   <string name="morphe_music_sharp_album_art_corners_title">Keskin albüm kapağı köşeleri</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Oynatıcının albüm kapağını yuvarlatılmış köşeler yerine kare köşelerle gösterir</string>
@@ -760,14 +761,14 @@ Veritabanı ODC Açık Veritabanı Lisansı (ODbL) kapsamında lisanslanmıştı
   <string name="morphe_music_lyrics_source_all_disabled">Tüm sağlayıcılar devre dışı - yerleşik sözler ve gömülü sözler</string>
   <string name="morphe_music_lyrics_source_reset_title">Sağlayıcı sırası sıfırlansın mı?</string>
   <string name="morphe_music_lyrics_source_reset_message">Sağlayıcıları varsayılan öncelik sırasına geri yükle</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist ayrıca UniDict gerektirir: Çevrimdışı Sözlük sağlayıcısında \"Çince ve Kantonca karakterler (UniDict)\" seçeneğini işaretleyin ve önce indirmenin bitmesini bekleyin. Bu olmadan, karakterleri okuyan bir liste okuma üretmez.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Kelime Listesi ayrıca UniDict'e ihtiyaç duyar: Çevrimdışı Sözlük sağlayıcısında \"Çince ve Kantonca karakterler (UniDict)\" seçeneğini işaretleyin ve önce indirme işleminin tamamlanmasını bekleyin. Bu olmadan, karakterleri okuyan bir liste herhangi bir okuma sonucu vermez
 
-Rime Wordlist'in okuması gereken listeleri işaretleyin, ardından indirmek için Kaydet'e dokunun. Eklediğiniz bir liste, işaretini kaldırdığınızda silinir.
+Rime Kelime Listesi'nin okuması gereken listeleri işaretleyin, ardından indirmek için Kaydet'e dokunun. İşaretini kaldırdığınız bir liste silinir
 
-Her liste, sizin kendi kelime-okunuş tablonuzdur; satırları şöyle olan bir .dict.yaml dosyasıdır:
+Her liste kendi kelime-okunuş tablonuzdur; şu tarz satırlar içeren bir .dict.yaml dosyasıdır:
 字 ham
 典 din2
-Sütunlar sekmelerle ayrılır: kelime, okunuşu ve isteğe bağlı olarak o okunuşun ağırlığı. # ile başlayan satırlar yoksayılır. Üst bilginin içe aktardığı listeler de indirilir."</string>
+Sütunları sekmeler ayırır: kelime, okunuşu ve isteğe bağlı olarak bu okunuşun ağırlığı. # ile başlayan satırlar yoksayılır. Üstbilginin içe aktardığı listeler de indirilir"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Yukarıdaki dil için seçilmiş hiç Rime kelime listesi yok. Bir tane seçmek için bu isme dokunun veya listesi olan başka bir dil seçin</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Rime Kelime Listesi ekle</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">Satırları 字 ham ve 典 din2 gibi olan bir .dict.yaml dosyası veya bunu içeren bir zip dosyası. Sekmeler kelimeyi, okunuşunu ve isteğe bağlı olarak o okunuşun ağırlığını ayırır. Üst bilginin içe aktardığı listeler de indirilir. Liste, işaretlediğinizde ve Kaydet\'e dokunduğunuzda alınır; lisansını kontrol etmek sizin sorumluluğunuzdadır</string>
@@ -829,8 +830,8 @@ Sütunlar sekmelerle ayrılır: kelime, okunuşu ve isteğe bağlı olarak o oku
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">İndirme sırasında şarkı sözlerini otomatik getir</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Şarkı sözlerini, mevcut indirmeler dahil olmak üzere indirilen şarkılar ve çalma listeleri için ayrı olarak kaydet, bir indirme silindiğinde bunları kaldır ve dışa aktarılan ses dosyalarına ekle</string>
   <string name="morphe_music_lyrics_download_notif_title">Çevrimdışı şarkı sözleri</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Çevrimdışı şarkı sözleri için şarkılar aranıyor...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Çevrimdışı şarkı sözleri kaydediliyor (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Çevrimdışı şarkı sözleri için şarkılar bulunuyor…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Çevrimdışı şarkı sözleri kaydediliyor (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Çevrimdışı şarkı sözleri kaydedildi (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Token alın</string>
   <string name="morphe_music_token_dialog_log_in">Giriş yap</string>
@@ -854,20 +855,20 @@ Adımlar:
 2. Geliştirici Araçları → Uygulama → Çerezler → open.spotify.com yolunu izleyin
 3. \"sp_dc\" değerini kopyalayın"</string>
   <string name="morphe_music_spotify_login_title">Spotify\'a Giriş Yap</string>
-  <string name="morphe_music_spotify_login_confirm">"Spotify giriş sayfası bu uygulamada açılır ve giriş yaptığınızda sp_dc çerezi kaydedilir.
+  <string name="morphe_music_spotify_login_confirm">"Spotify giriş sayfası bu uygulamada açılır ve giriş yaptığınızda sp_dc çerezi kaydedilir
 
-Spotify hesabını bu şekilde kullanmak Spotify kullanım koşulları tarafından desteklenmemektedir ve Spotify hesabı engelleyebilir veya devre dışı bırakabilir.
+Spotify hesabını bu şekilde kullanmak Spotify kullanım koşulları tarafından onaylanmamıştır ve Spotify hesabı engelleyebilir veya devre dışı bırakabilir
 
-E-posta ve şifre veya bir giriş kodu ile giriş yapın. Google, Facebook veya Apple ile giriş yapmak burada çalışmayabilir."</string>
+Bir e-posta ve şifre veya bir giriş kodu ile giriş yapın. Google, Facebook veya Apple ile giriş yapmak burada çalışmayabilir"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc kaydedildi</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc temizlendi</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc artık çalışmıyor. Ayarlara yeni bir tane yapıştırın</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: geçersiz sp_dc - lütfen kontrol edip tekrar deneyin</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music tokeni isteğe bağlıdır. Bu token yoksa, Lyrically yedek seçenek olarak kullanılacak.</string>
   <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics istemci anahtarı</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics uygulama kataloğundan Morphe'yi ekleyin, ardından aldığınız istemci anahtarını yapıştırın.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics uygulama kataloğundan Morphe'yi ekleyin, ardından aldığınız istemci anahtarını yapıştırın
 
-Yayımlanabilir anahtarı (sl_pk_...) kullanın. Gizli bir anahtar (sl_sk_...) asla girmeyin; gizli anahtarlar bir sunucuda kalmalıdır."</string>
+Yayınlanabilir anahtarı (sl_pk_...) kullanın. Gizli bir anahtar (sl_sk_...) asla girmeyin - gizli anahtarlar bir sunucuda kalmalıdır"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: istemci anahtarı kaydedildi</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: istemci anahtarı temizlendi</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: geçersiz istemci anahtarı - sl_pk_ ile başlayan yayınlanabilir bir anahtar kullanın</string>
@@ -1020,8 +1021,8 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_share_photo_failed">Seçilen görsel yüklenemedi</string>
   <string name="morphe_music_lyrics_share_card_cta">Kartı paylaş</string>
   <string name="morphe_music_lyrics_copy_text_cta">Metni kopyala</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Fotoğraf yükleniyor...</string>
-  <string name="morphe_music_lyrics_share_preparing">Kart oluşturuluyor...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Fotoğraf yükleniyor…</string>
+  <string name="morphe_music_lyrics_share_preparing">Kart oluşturuluyor…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Renk örneği %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Bilinmeyen Parça</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Çince ve Kantonca karakterler (UniDict, ~8 MB)</string>
@@ -1169,12 +1170,12 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimum 0 veya daha büyük olmalıdır. Maksimum 0\'dan büyük ve en az minimum değerde olmalıdır</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Satır uzunluğu sınırları</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Mini oynatıcı ve MediaSession için şarkı sözü ve sanatçı satır sınırları ve tam genişlikteki karakter ağırlığı</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Şarkı sözü satırı sınırı
-Uzun şarkı sözlerini dengeli iki yarıya bölün. 0, bölmeyi devre dışı bırakır."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Şarkı sözü satır sınırı
+Uzun şarkı sözlerini dengeli yarıya bölün. 0 bölmeyi devre dışı bırakır"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Sanatçı satır sınırı
-Doldurulmuş parça formatını döngüsel karelere ayırın. 0, ayırmayı devre dışı bırakır."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_weight">"Tam genişlikteki karakter ağırlığı
-Her iki sınır için de geçerlidir. 1,75 değerinde, dört tam genişlikteki karakter 7 olarak sayılır."</string>
+Doldurulmuş parça formatını döngüsel çerçevelere bölün. 0 bölmeyi devre dışı bırakır"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_weight">"Tam genişlikli karakter ağırlığı
+Her iki sınır için de geçerlidir. 1,75'te dört tam genişlikli karakter 7 olarak sayılır"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">0 ile 10000 arasında tam sayı sınırları ve 0\'dan büyük bir karakter ağırlığı girin</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">Enstrümantal ara</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">Enstrümantal bir ara sırasında Mini oynatıcıda ve MediaSession\'da gösterilir. Her satır bir animasyon karesidir. {t} başlık, {a} sanatçı ve {lrc} son şarkı sözü satırıdır</string>
@@ -1269,9 +1270,9 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <string name="morphe_music_lyrics_transcribe_no_text">Hizalanacak şarkı sözü yok - bunun yerine transkribe ediliyor</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC bu parçayı işleyemedi</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">Bu parça için QuickLRC kredileri tükendi</string>
-  <string name="morphe_music_lyrics_about_summary">"Şarkı sözleri başlık ve sanatçıyla eşleştirilir, olağandışı meta veriler hiçbir şey veya yanlış versiyon bulabilir. Versiyonları değiştirmek için yenile'yi kullanın. * ile işaretlenen sağlayıcılar bir anahtar gerektirir. Etkinleştirilmiş tüm sağlayıcılardan her zaman talepte bulunulmaz; bunun yerine, sağlayıcılar kendi hızlarına bağlı olarak yanıt verirler.
+  <string name="morphe_music_lyrics_about_summary">"Şarkı sözleri başlık ve sanatçıya göre eşleştirilir; sıra dışı meta veriler hiçbir sonuç vermeyebilir veya yanlış versiyonu bulabilir. Versiyonları değiştirmek için yenilemeyi kullanın. * ile işaretlenen sağlayıcılar bir token gerektirir. Etkinleştirilen tüm sağlayıcılar her zaman sırasına göre talep edilmez, hızlarına göre yanıt verirler
 
-Şarkı sözleri Morphe ile bağlantısı, sponsorluğu veya Morphe'nin onaylamadığı üçüncü taraf hizmetlerden gelir. Her biri olduğu gibi kullanılır; şarkı sözleri, kullanılabilirlikleri ve lisanslama hakları bu hizmetlerde ve lisans verenlerde kalır, kullanım hizmet şartlarına tabi olabilir. Etkinleştirilen bir hizmete ulaşan yalnızca istediğiniz arama sorgusudur - başlık, sanatçı ve hizmetin ihtiyaç duyduğu durumlarda video kimliği. İsteğe bağlı AI uç noktası ve QuickLRC transkripsiyonu yalnızca siz yapılandırdıktan sonra çalışır ve yalnızca şarkı sözü metnini veya parçanın video URL'sini alır."</string>
+Şarkı sözleri, Morphe ile bağlı olmayan, onun tarafından desteklenmeyen veya onaylanmayan üçüncü taraf hizmetlerden gelir. Her biri olduğu gibi kullanılır: şarkı sözleri, kullanılabilirlikleri ve lisansları bu hizmetlere ve lisans sahiplerine aittir ve bunları kullanmak hizmet şartlarına tabi olabilir. Etkinleştirilmiş bir hizmete ulaşan tek şey, istediğiniz arama bilgisidir: başlık, sanatçı ve hizmetin ihtiyaç duyması durumunda video kimliği. İsteğe bağlı Yapay Zeka uç noktası ve QuickLRC transkripsiyonu yalnızca siz onları yapılandırdıktan sonra çalışır ve şarkı sözü metnini veya parçanın video URL'sini alır"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Sadece kullandığınız sağlayıcıları etkinleştirin veya varsayılanı koruyun; sürekli istekler küçük topluluk şarkı sözü sitelerini aşırı yükleyebilir</string>
   <string name="morphe_music_lyrics_hide_info_title">Katkı satırını gizle</string>
   <string name="morphe_music_lyrics_hide_info_summary">Şarkı sözlerinin altında gösterilen künye satırını gizle</string>
@@ -1386,9 +1387,9 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Bu şarkı için %s bağlantısı bulunamadı</string>
   <string name="morphe_music_background_audio_video_search_title">Arka planda ara</string>
-  <string name="morphe_music_background_audio_video_search_summary">Parça çalarken diğer versiyonunu arar, böylece geçiş daha hızlı olur ve geçiş anahtarındaki bir nokta müzik videosu bulunduğunu gösterir. Daha fazla veri ve pil tüketir</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Yalnızca Wi-Fi üzerinden ara</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">Mobil veride arka planda arama duraklatıldı. Anahtara dokunmak yine de arama yapar</string>
+  <string name="morphe_music_audio_video_search_summary">Bir parça çalarken diğer versiyonunu arar, böylece geçiş daha hızlı olur ve geçiş anahtarındaki bir nokta müzik videosunun bulunduğunu gösterir. Daha fazla veri ve pil tüketir</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Yalnızca Wi-Fi üzerinden</string>
+  <string name="morphe_music_audio_video_search_entry_always">Her zaman</string>
   <string name="morphe_music_audio_video_switch_versions">Bir sürüm seçin</string>
   <string name="morphe_music_audio_video_switch_search_again">Tekrar ara</string>
   <string name="morphe_music_audio_video_switch_current_picture">Geçerli videoyu göster</string>
@@ -1673,9 +1674,19 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <string name="morphe_music_smart_downloads_sync_other_account_message">"Bu cihazın yedek çalma listesi bu hesapta bulunamadı. Değiştirilmiş ya da silinmiş olabilir veya başka bir hesap oturum açmış olabilir.
 
 Bu andan itibaren yedekleme için bu hesap kullanılsın mı?"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">Favorilerinizle tekrar buradayım! %1$s şarkı geri yüklendi (%2$s indirme sırasına eklendi).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Selam, Favorilerinle geri döndüm! %1$s şarkı geri yüklendi (%2$s indirme için sıraya alındı)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">Favorilerinizle tekrar buradayım!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Ben de özledim! Favori Akıllı indirmeleriniz hemen burada.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Ben de seni özledim! Favori Akıllı indirmelerin tam burada</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">Yorumları çevirmek için kullanılan dil ve hizmet</string>
+  <string name="morphe_live_chat_translate_exclude_title">Hariç tutulan diller</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Bu dillerdeki yorumlar çevrilmez</string>
+  <string name="morphe_caption_language_search">Dil ara</string>
+  <string name="morphe_caption_language_no_matches">Eşleşen dil yok</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Çeviri sağlayıcısı</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API anahtarı</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">DeepL API anahtarınız. Anahtarın aylık limitine ulaşılması gibi durumlarda DeepL başarısız olursa Google Çeviri kullanılır</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ör. yükseltme düğmesini gizle, şarkı sözlerini göster, sponsorlu bölümleri atla</string>
   <string name="morphe_settings_assistant_offtopic_note">Sadece YouTube Music uygulamasını özelleştirmek ve modlamak için ayarlar bulabiliyorum. \"Yükseltme düğmesini gizle\" veya \"şarkı sözlerini göster\" gibi bir şeyler deneyin</string>
@@ -1844,9 +1855,9 @@ Bu andan itibaren yedekleme için bu hesap kullanılsın mı?"</string>
   <string name="morphe_music_ask_music_replace_message">%s şarkısını başka bir şarkıyla değiştir</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogram</string>
-  <string name="morphe_music_spectrogram_summary">Oynatıcı menüsüne, şarkının canlı spektrogramını gösteren Spektrogram ekler</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">Üst çubukta Spektrogram düğmesi</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">Spektrogramı oynatıcı menüsünden oynatıcının üst çubuğuna taşır</string>
+  <string name="morphe_music_spectrogram_button_summary">Şarkının canlı bir spektrogramını gösterir</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">Oynatıcı menüsünde</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">Oynatıcının üst çubuğunda</string>
   <string name="morphe_music_spectrogram_settings">Ayarlar</string>
   <string name="morphe_music_spectrogram_now">şimdi</string>
   <string name="morphe_music_spectrogram_waiting">Burada görmek için bir şarkı çalın</string>

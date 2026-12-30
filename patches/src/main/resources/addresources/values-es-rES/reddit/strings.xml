@@ -206,7 +206,7 @@ Second \"item\" text"</string>
   <string name="morphe_flair_filters_remember_seen_summary">Recordar los flairs de las publicaciones del feed hasta que se cierre la aplicación, para elegir filtros de flair a partir de ellos</string>
   <string name="morphe_flair_filters_seen_title">Elegir flairs vistos</string>
   <string name="morphe_flair_filters_seen_summary">Elige filtros de etiquetas a partir de las etiquetas de las publicaciones del feed</string>
-  <string name="morphe_flair_filters_seen_empty">Aún no se han visto etiquetas. Activa Recordar etiquetas vistas y navega por el feed</string>
+  <string name="morphe_flair_filters_seen_empty">Aún no se han visto etiquetas. Activa Recordar flairs vistos y navega por el feed</string>
   <!-- layout.flair.showFlairsInHomeFeedPatch -->
   <string name="morphe_show_flairs_in_home_feed_title">Mostrar etiquetas en el feed principal</string>
   <string name="morphe_show_flairs_in_home_feed_summary">Muestra insignias de etiquetas en el feed principal</string>
@@ -268,7 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Los extremos tienen esquinas redondeadas</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Botón de Búsqueda</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">La búsqueda es un botón redondo junto a la barra de navegación, o debajo del riel lateral en tabletas. Para colocarlo dentro de la barra, añade Búsqueda en Editar barra de navegación</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_off">Búsqueda se encuentra en la parte superior de Inicio</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_off">La búsqueda se encuentra en la parte superior de Inicio</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Buscar</string>
   <string name="morphe_glass_navigation_bar_search_side_title">Lado del botón de búsqueda</string>
   <string name="morphe_glass_navigation_bar_search_side_entry_right">Derecha</string>
@@ -403,7 +403,7 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_label">Crear publicación</string>
   <string name="morphe_subreddit_create_button_description">Crear publicación en r/%s</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
-  <string name="morphe_hide_people_also_search_for_section_title">Ocultar sección \"Otras personas también buscan\"</string>
+  <string name="morphe_hide_people_also_search_for_section_title">Ocultar sección \'Otras personas también buscan\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Oculta la sección \"Otras personas también buscan\" de los resultados de búsqueda</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Ocultar publicaciones fijadas</string>
@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Guardar</string>
   <string name="morphe_quick_button_entry_follow">Seguir publicación</string>
   <string name="morphe_quick_button_entry_hide">Ocultar</string>
-  <string name="morphe_quick_buttons_action_failed">No se pudo ejecutar esta acción. Intenta con el botón Compartir.</string>
+  <string name="morphe_quick_buttons_action_failed">No se pudo ejecutar esta acción. Prueba el botón Compartir</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Desactivar ventana emergente de captura de pantalla</string>
   <string name="morphe_disable_screenshot_popup_summary">Desactiva la ventana emergente que aparece al tomar una captura de pantalla</string>
@@ -503,17 +503,17 @@ Second \"item\" text"</string>
   <string name="morphe_custom_feeds_sidebar_section_summary">Mueve los feeds personalizados fuera de las comunidades a su propia sección colapsable sobre Favoritos, con una fila para cada uno de tus feeds personalizados. Abre los feeds personalizados una vez para completar la lista</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Ocultar estantería \'Acerca de\'</string>
-  <string name="morphe_hide_discover_communities_shelf_title">Ocultar estantería \"Descubrir comunidades\"</string>
+  <string name="morphe_hide_discover_communities_shelf_title">Ocultar estantería \'Descubrir comunidades\'</string>
   <string name="morphe_hide_games_on_reddit_shelf_title">Ocultar estantería \'Juegos en Reddit\'</string>
   <string name="morphe_hide_latest_shelf_title">Ocultar estantería Recientes</string>
   <string name="morphe_hide_popular_shelf_title">Ocultar estantería Popular</string>
   <string name="morphe_hide_recently_visited_shelf_title">Ocultar estantería \'Visitados recientemente\'</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Ocultar estantería \'Reddit Pro\'</string>
   <string name="morphe_hide_resources_shelf_title">Ocultar estantería Recursos</string>
-  <string name="morphe_hide_start_a_community_shelf_title">Ocultar estantería \"Crear una comunidad\"</string>
+  <string name="morphe_hide_start_a_community_shelf_title">Ocultar estantería \'Crear una comunidad\'</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Límite de comunidades visitadas recientemente</string>
-  <string name="morphe_recently_visited_limit_summary">Elige cuántas comunidades conservar (%1$s–%2$s). Si reduces el límite, Reddit eliminará las entradas más antiguas la próxima vez que visites una comunidad</string>
+  <string name="morphe_recently_visited_limit_summary">Elige cuántas comunidades conservar (%1$s-%2$s). Si reduces el límite, Reddit eliminará las entradas más antiguas la próxima vez que visites una comunidad</string>
   <string name="morphe_recently_visited_limit_invalid">Introduce un número entero del %1$s al %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Mostrar ajustes de Morphe</string>
@@ -555,7 +555,7 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">Desactiva el contenido NSFW y los resultados de búsqueda NSFW para todas las cuentas y la navegación anónima. Esta acción no se puede deshacer</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"El contenido NSFW y los resultados de búsqueda NSFW se desactivarán para todas las cuentas y la navegación anónima.
 
-Esto no se puede desactivar en la aplicación. Solo borrar los datos de la aplicación lo deshace."</string>
+Esto no se puede desactivar en la aplicación. Solo borrar los datos de la aplicación lo anula"</string>
   <string name="morphe_nsfw_blocked_title">El contenido NSFW está desactivado permanentemente</string>
   <string name="morphe_nsfw_blocked_message">Este contenido no está disponible porque el contenido NSFW está desactivado permanentemente</string>
   <string name="morphe_remove_nsfw_dialog_title">Eliminar diálogo de advertencia NSFW</string>
@@ -672,11 +672,11 @@ Esto no se puede desactivar en la aplicación. Solo borrar los datos de la aplic
   <string name="morphe_theme_contrast_bad_boxes">! El texto puede ser difícil de leer (%s:1). La aplicación mantiene el color de Reddit allí</string>
   <string name="morphe_theme_reset_all">Restablecer todos los colores</string>
   <string name="morphe_theme_reset_all_title">¿Restablecer todos los colores?</string>
-  <string name="morphe_theme_reset_all_message">Cada color del tema vuelve al original de Reddit. El logotipo y la configuración de la fuente se mantienen.</string>
+  <string name="morphe_theme_reset_all_message">Cada color del tema vuelve al de Reddit. El logotipo y la configuración de la fuente permanecen</string>
   <string name="morphe_theme_apply">Aplicar</string>
   <string name="morphe_theme_apply_hint">Reinicia Reddit para usar los nuevos colores</string>
   <string name="morphe_theme_advanced_colors_title">Colores avanzados</string>
-  <string name="morphe_theme_advanced_colors_summary">Cada color por separado, la intensidad de Material You y el botón del fondo de pantalla.</string>
+  <string name="morphe_theme_advanced_colors_summary">Cada color por separado, la intensidad de Material You y el botón del fondo de pantalla</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Ocultar estantería Tendencias</string>
   <string name="morphe_hide_trending_shelves_summary">Oculta las estanterías de tendencias del feed y de las sugerencias de búsqueda</string>
@@ -696,7 +696,7 @@ Esto no se puede desactivar en la aplicación. Solo borrar los datos de la aplic
   <string name="morphe_video_background_text">Pulsa para volver al video</string>
   <string name="morphe_video_background_pause">Pausar</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Ocultar sección \"Videos para ti\"</string>
+  <string name="morphe_hide_videos_for_you_shelf_title">Ocultar sección \'Vídeos para ti\'</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Ocultar publicaciones vistas</string>
   <string name="morphe_hide_viewed_posts_summary">Las publicaciones que veas mientras esto esté activado se omitirán la próxima vez que se cargue el feed de Inicio, Siguiendo o Popular. Las páginas sin publicaciones nuevas conservarán una publicación para que el feed pueda seguir cargando. La lista de publicaciones vistas permanece en tu dispositivo y seleccionar Desactivado la borra</string>
@@ -858,7 +858,7 @@ Esto no se puede desactivar en la aplicación. Solo borrar los datos de la aplic
 &lt;br/&gt;&lt;br/&gt;
 Los datos de la aplicación de una versión más reciente no funcionan con versiones anteriores y es posible que la aplicación no funcione correctamente.
 &lt;br/&gt;&lt;br/&gt;
-Para usar una versión anterior, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddit y luego instalar la versión anterior."</string>
+Para usar una versión anterior, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddit y luego instalar la versión anterior"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Abrir información de app</string>
   <string name="morphe_app_downgrade_dialog_title">Degradación de versión no soportada</string>
   <string name="morphe_comments_screen_title">Comentarios</string>

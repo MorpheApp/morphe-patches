@@ -141,12 +141,12 @@ Si eres usuario de YouTube Premium, este ajuste puede no ser necesario"</string>
 
 La reproducción de video requiere Android System WebView. Actívalo y actualízalo a la versión más reciente.
 
-Pulsa Aceptar para abrir Android System WebView."</string>
+Pulsa Aceptar para abrir Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView está desactualizado (versión %s).
 
 Es posible que la reproducción de video falle hasta que Android System WebView se actualice a la versión más reciente.
 
-Pulsa Aceptar para abrir Android System WebView."</string>
+Pulsa Aceptar para abrir Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView no está instalado. Instálalo para solucionar la reproducción de video</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Para iniciar sesión, pulsa continuar a continuación"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Reproduce el audio original en lugar de la versión con rango dinámico comprimido</string>
   <string name="morphe_disable_loudness_normalization_title">Desactivar normalización de volumen</string>
   <string name="morphe_disable_loudness_normalization_summary">Reproduce el audio fuerte a su volumen original en lugar de reducirlo a un nivel estándar</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignorar el enfoque de audio</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Mezcla el sonido con música, juegos, podcasts o una transmisión de otra aplicación sin que ninguna pause a la otra</string>
+  <string name="morphe_ignore_audio_focus_summary">Se reproduce al mismo tiempo que otras aplicaciones que reproducen o graban sonido. La reproducción tampoco se pausa durante llamadas telefónicas o alarmas</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Forzar idioma original del audio</string>
   <string name="morphe_force_original_audio_summary">Siempre reproduce la pista de audio original del vídeo en lugar de una versión doblada</string>
@@ -307,7 +311,7 @@ Para iniciar sesión, pulsa continuar a continuación"</string>
 %s"</string>
   <string name="morphe_video_effects_custom_cut_off_message">"El código termina dentro de una función o comentario, por lo que probablemente se cortó al copiarlo o pegarlo. El texto pegado puede cortarse a los %s caracteres.
 
-Pide a la IA un código más corto o pega el código por partes."</string>
+Pide a la IA un código más corto o pega el código por partes"</string>
   <string name="morphe_video_effects_custom_copy_error">Copiar error</string>
   <string name="morphe_video_effects_custom_save_anyway">Guardar de todos modos</string>
   <string name="morphe_video_effects_custom_delete_title">¿Eliminar efecto?</string>
@@ -414,11 +418,15 @@ Si se desactiva más adelante, se recomienda borrar los datos de la aplicación 
   <string name="morphe_custom_font_file_summary">Elige un archivo de fuente TTF u OTF</string>
   <string name="morphe_custom_font_file_invalid">El archivo seleccionado no es una fuente TTF ni OTF</string>
   <string name="morphe_custom_font_failed_to_load">La fuente personalizada no se pudo cargar y está desactivada</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Estilo de cristal</string>
+  <string name="morphe_glass_style_summary">El cristal esmerilado desenfoca lo que hay detrás, el cristal líquido también lo curva. Desactivado apaga el cristal en todas partes, independientemente de lo que se elija a continuación</string>
+  <string name="morphe_glass_style_entry_frosted">Esmerilado</string>
+  <string name="morphe_glass_style_entry_liquid">Líquido</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Menús de cristal</string>
-  <string name="morphe_glass_menus_screen_summary">Menús como cristal esmerilado sobre el contenido desenfocado detrás de ellos</string>
+  <string name="morphe_glass_menus_screen_title">Menús</string>
   <string name="morphe_glass_menus_title">Habilitar menús de cristal</string>
-  <string name="morphe_glass_menus_summary">Muestra los menús y las hojas inferiores como cristal esmerilado, con el contenido detrás de ellos desenfocado</string>
+  <string name="morphe_glass_menus_summary">Muestra los menús y las hojas inferiores como cristal, con el contenido detrás de ellos desenfocado</string>
   <string name="morphe_glass_menus_opacity_summary">Cuánto cubre el menú el contenido desenfocado (0 es transparente, 100 es opaco)</string>
   <string name="morphe_glass_menus_blur_title">Desenfoque</string>
   <string name="morphe_glass_menus_blur_summary">Cuánto se desenfoca el contenido detrás del menú</string>
@@ -505,6 +513,8 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
   <string name="morphe_appearance_title">Apariencia</string>
   <string name="morphe_buttons_category_title">Botones</string>
   <string name="morphe_glass_category_title">Cristal</string>
+  <string name="morphe_glass_places_category_title">Dónde usarlo</string>
+  <string name="morphe_glass_screen_summary">Efecto de cristal de la barra de navegación, el miniplayer, los menús y otras partes de la aplicación</string>
   <string name="morphe_cancel">Cancelar</string>
   <string name="morphe_comments_screen_summary">Elige qué componentes aparecen en la sección de comentarios</string>
   <string name="morphe_comment_translate_title">Traducir comentarios</string>

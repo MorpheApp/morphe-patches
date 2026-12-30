@@ -139,14 +139,14 @@ Gjør %2$s til standardklient?"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView er slått av eller ikke installert.
 
-Videovilkåring krever Android System WebView. Slå det på og oppdater til nyeste versjon.
+Videoavspilling krever Android System WebView. Slå den på og oppdater den til nyeste versjon.
 
-Trykk OK for å åpne Android System WebView."</string>
+Trykk OK for å åpne Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView er utdatert (versjon %s).
 
 Videoavspilling kan feile frem til Android System WebView er oppdatert til nyeste versjon.
 
-Trykk OK for å åpne Android System WebView."</string>
+Trykk OK for å åpne Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView er ikke installert. Installer det for å fikse videoavspilling</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Trykk fortsett nedenfor for å logge på"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Spiller originallyden i stedet for versjonen med komprimert dynamisk område</string>
   <string name="morphe_disable_loudness_normalization_title">Deaktiver lydstyrkenormalisering</string>
   <string name="morphe_disable_loudness_normalization_summary">Spiller høy lyd med originalt volum i stedet for å senke den til et standardnivå</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignorer lydfokus</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Miks lyden med musikk, spill, podcaster eller en strøm fra en annen app uten at den ene pauser den andre</string>
+  <string name="morphe_ignore_audio_focus_summary">Spilles samtidig som andre apper som spiller av eller tar opp lyd. Avspilling pauses heller ikke for telefonsamtaler eller alarmer</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Tving originalt lydspråk</string>
   <string name="morphe_force_original_audio_summary">Spiller alltid av videoens originale lydspor i stedet for en dubbet versjon</string>
@@ -305,9 +309,9 @@ Trykk fortsett nedenfor for å logge på"</string>
   <string name="morphe_video_effects_custom_error_message">"Videoer vises uten effekten til koden er rettet. Gi denne feilmeldingen til AI-en som skrev koden:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Koden slutter inne i en funksjon eller kommentar, så den ble sannsynligvis kuttet av da den ble kopiert eller limt inn. Limt inn tekst kan kuttes av ved %s tegn.
+  <string name="morphe_video_effects_custom_cut_off_message">"Koden slutter inne i en funksjon eller kommentar, så den ble sannsynligvis kuttet av under kopiering eller liming. Limt tekst kan bli kuttet ved %s tegn.
 
-Be AI-en om kortere kode, eller lim inn koden i deler."</string>
+Be AI-en om kortere kode, eller lim inn koden i deler"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopier feilmelding</string>
   <string name="morphe_video_effects_custom_save_anyway">Lagre uansett</string>
   <string name="morphe_video_effects_custom_delete_title">Slett effekt?</string>
@@ -414,11 +418,15 @@ Hvis funksjonen senere slås av, anbefales det å tømme appdataene for å forhi
   <string name="morphe_custom_font_file_summary">Velg en TTF- eller OTF-fontfil</string>
   <string name="morphe_custom_font_file_invalid">Den valgte filen er ikke en TTF- eller OTF-font</string>
   <string name="morphe_custom_font_failed_to_load">Egendefinert font kunne ikke lastes inn og er slått av</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Glass-stil</string>
+  <string name="morphe_glass_style_summary">Frostet glass slører det som er bak, flytende glass bøyer det også. Av slår av glasset overalt, uavhengig av hva som er valgt nedenfor</string>
+  <string name="morphe_glass_style_entry_frosted">Frostet</string>
+  <string name="morphe_glass_style_entry_liquid">Flytende</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Glassmenyer</string>
-  <string name="morphe_glass_menus_screen_summary">Menyer som frostet glass over det uklare innholdet bak dem</string>
+  <string name="morphe_glass_menus_screen_title">Menyer</string>
   <string name="morphe_glass_menus_title">Aktiver glassmenyer</string>
-  <string name="morphe_glass_menus_summary">Viser menyer og bunnark som frostet glass, med innholdet bak dem uskarp</string>
+  <string name="morphe_glass_menus_summary">Viser menyer og bunnark som glass, med innholdet bak dem i uskarp fokus</string>
   <string name="morphe_glass_menus_opacity_summary">Hvor mye menyen dekker det uskarpe innholdet (0 er gjennomsiktig, 100 er ugjennomsiktig)</string>
   <string name="morphe_glass_menus_blur_title">Uskarphet</string>
   <string name="morphe_glass_menus_blur_summary">Hvor mye innholdet bak menyen er uskarpt</string>
@@ -505,6 +513,8 @@ ID-en til videoen du ser, sendes til Return YouTube Dislike API, og liker og mis
   <string name="morphe_appearance_title">Utseende</string>
   <string name="morphe_buttons_category_title">Knapper</string>
   <string name="morphe_glass_category_title">Glass</string>
+  <string name="morphe_glass_places_category_title">Hvor det skal brukes</string>
+  <string name="morphe_glass_screen_summary">Glasseffekt for navigasjonslinjen, miniplayeren, menyer og andre deler av appen</string>
   <string name="morphe_cancel">Avbryt</string>
   <string name="morphe_comments_screen_summary">Velg hvilke komponenter som vises i kommentarfeltet</string>
   <string name="morphe_comment_translate_title">Oversett kommentarer</string>

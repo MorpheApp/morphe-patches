@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Сохранить</string>
   <string name="morphe_quick_button_entry_follow">Отслеживать публикацию</string>
   <string name="morphe_quick_button_entry_hide">Скрыть</string>
-  <string name="morphe_quick_buttons_action_failed">Не удалось выполнить это действие. Попробуйте кнопку «Поделиться».</string>
+  <string name="morphe_quick_buttons_action_failed">Не удалось выполнить это действие. Попробуйте использовать кнопку «Поделиться»</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Отключить всплывающее окно снимка экрана</string>
   <string name="morphe_disable_screenshot_popup_summary">Отключает всплывающее окно, которое появляется при создании снимка экрана</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Скрыть раздел \"Создать сообщество\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Лимит недавно посещённых сообществ</string>
-  <string name="morphe_recently_visited_limit_summary">Выберите количество сообществ для сохранения (%1$s–%2$s). Если вы уменьшите лимит, Reddit удалит более старые записи при следующем посещении сообщества</string>
+  <string name="morphe_recently_visited_limit_summary">Выберите количество сообществ, которые нужно сохранить (%1$s-%2$s). Если вы уменьшите лимит, Reddit удалит старые записи при следующем посещении сообщества</string>
   <string name="morphe_recently_visited_limit_invalid">Введите целое число от %1$s до %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Показать настройки Morphe</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Автоматически закрывает диалоговое окно с предложением уведомления при посещении сабреддита</string>
   <string name="morphe_permanently_disable_nsfw_title">Отключить NSFW-контент навсегда</string>
   <string name="morphe_permanently_disable_nsfw_summary">Отключает контент NSFW и результаты поиска NSFW для всех аккаунтов и анонимного просмотра. Это действие нельзя отменить</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Контент NSFW и результаты поиска NSFW будут отключены для всех аккаунтов и анонимного просмотра.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Контент NSFW и результаты поиска NSFW будут отключены для всех аккаунтов и при анонимном просмотре.
 
-Эту настройку нельзя изменить в приложении. Отменить действие можно только путем очистки данных приложения."</string>
+Эту настройку нельзя изменить в приложении. Отменить действие можно только очисткой данных приложения"</string>
   <string name="morphe_nsfw_blocked_title">NSFW-контент отключён навсегда</string>
   <string name="morphe_nsfw_blocked_message">Этот контент недоступен, так как контент NSFW permanently отключен</string>
   <string name="morphe_remove_nsfw_dialog_title">Удалить диалоговое окно предупреждения о NSFW</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! Текст может быть трудночитаемым (%s:1). Приложение сохраняет здесь цвет Reddit</string>
   <string name="morphe_theme_reset_all">Сбросить все цвета</string>
   <string name="morphe_theme_reset_all_title">Сбросить все цвета?</string>
-  <string name="morphe_theme_reset_all_message">Все цвета темы вернутся к стандартным цветам Reddit. Настройки логотипа и шрифта сохранятся.</string>
+  <string name="morphe_theme_reset_all_message">Все цвета темы вернутся к стандартным цветам Reddit. Логотип и настройки шрифта сохранятся</string>
   <string name="morphe_theme_apply">Применить</string>
   <string name="morphe_theme_apply_hint">Перезапустите Reddit, чтобы использовать новые цвета</string>
   <string name="morphe_theme_advanced_colors_title">Расширенные цвета</string>
-  <string name="morphe_theme_advanced_colors_summary">Каждый цвет по отдельности, интенсивность Material You и кнопка обоев.</string>
+  <string name="morphe_theme_advanced_colors_summary">Каждый цвет по отдельности, интенсивность Material You и кнопка обоев</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Скрыть разделы \"В тренде\"</string>
   <string name="morphe_hide_trending_shelves_summary">Скрывает разделы \"В тренде\" из ленты и поисковых подсказок</string>
@@ -858,7 +858,7 @@ Second \"item\" text"</string>
 &lt;br/&gt;&lt;br/&gt;
 Данные приложения от более новой версии не подходят старым версиям, поэтому приложение может работать неправильно.
 &lt;br/&gt;&lt;br/&gt;
-Чтобы использовать старую версию, нужно &lt;b&gt;удалить&lt;/b&gt; Reddit, а затем установить старую версию."</string>
+Чтобы использовать старую версию, нужно &lt;b&gt;удалить&lt;/b&gt; Reddit, а затем установить старую версию"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Открыть сведения о приложении</string>
   <string name="morphe_app_downgrade_dialog_title">Понижение версии не поддерживается</string>
   <string name="morphe_comments_screen_title">Комментарии</string>

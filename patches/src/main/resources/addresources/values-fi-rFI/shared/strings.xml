@@ -103,9 +103,9 @@ Kääntääksesi uusia kieliä tai parantaaksesi olemassa olevia käännöksiä,
 
 Yksityiset tiedot ovat kuten salasana, eikä niitä tule koskaan jakaa"</string>
   <string name="morphe_settings_copy_too_large_title">Asetukset liian suuret kopioitavaksi</string>
-  <string name="morphe_settings_copy_too_large_message">"Asetuksesi ovat liian suuret jotta jotkin näppäimistöt voisivat kopioida ne, ja osa asetuksista saattaa hävitä.
+  <string name="morphe_settings_copy_too_large_message">"Asetuksesi ovat liian suuria joillekin näppäimistöille kopioitavaksi, ja osa asetuksista saattaa hävitä.
 
-Vie asetukset tiedostoon tallentaaksesi ne kaikki tai kopioi ilman suurimpia asetuksia."</string>
+Vie asetukset tiedostoon tallentaaksesi kaikki asetukset tai kopioi ilman suurimpia asetuksia"</string>
   <string name="morphe_settings_copy_without_large">Kopioi ilman suurimpia</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Asetukset kopioitu, pois lukien: %s</string>
@@ -381,7 +381,7 @@ Jos haluat mahdollisimman toimintavarman kokemuksen, &lt;b&gt;poista&lt;/b&gt; t
   <string name="morphe_settings_assistant_model_download_failed">Lataus epäonnistui. Tarkista yhteys ja yritä uudelleen</string>
   <string name="morphe_settings_assistant_model_no_space">Tallennustilaa ei ole riittävästi. Lataus vaatii %s vapaata tilaa</string>
   <string name="morphe_settings_assistant_no_match">Morphe ei osaa vielä tehdä sitä</string>
-  <string name="morphe_settings_assistant_reason_match">Vastaa hakua ”%s”</string>
+  <string name="morphe_settings_assistant_reason_match">Vastaa kohtaa \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">%s mainitsi tämän yläpuolella</string>
   <string name="morphe_settings_assistant_more">Muita asetuksia, jotka voivat auttaa</string>
   <string name="morphe_settings_assistant_builtin_header">%s:n omissa asetuksissa</string>

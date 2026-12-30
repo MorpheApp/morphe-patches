@@ -30,7 +30,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_android_auto_uploaded_albums">Վերբեռնված ալբոմներ</string>
   <string name="morphe_music_android_auto_uploaded_artists">Վերբեռնված կատարողներ</string>
   <!-- app.morphe.patches.music.interaction.jam -->
-  <string name="morphe_music_jam_update_host_controls">Թարմացրեք հոսթի Jam փաչը՝ դադարեցման և վերսկսման ֆունկցիաներն օգտագործելու համար</string>
+  <string name="morphe_music_jam_update_host_controls">Թարմացրեք հոսթի Jam փաթեթը՝ դադարեցման և վերսկսման ֆունկցիաներն օգտագործելու համար</string>
   <string name="morphe_music_jam_probe_title">Jam հերթի կիսում</string>
   <string name="morphe_music_jam_probe_summary">Ստեղծեք կամ միացեք մոտակա Jam-ին և խմբագրեք դրա հերթը Jam Layer-ի միջոցով</string>
   <string name="morphe_music_jam_enabled_title">Միացրեք Jam հերթի կիսումը</string>
@@ -553,6 +553,8 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Դարձնում է ապակե մինի-նվագարկիչի շապիկը կլոր և պտտում այն ինչպես and vinyl սկավառակը, երբ երգն է հնչում</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Թաքցնել առաջընթացի սահանակը</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Թաքցնում է առաջընթացի սահանակը ապակե մինի-նվագարկիչի ներքևի մասում</string>
+  <string name="morphe_music_liquid_glass_tint_title">Երանգ</string>
+  <string name="morphe_music_liquid_glass_tint_summary">Ավելացնում է փափուկ շերտ, որպեսզի պատկերակներն ու տեքստը հեշտ ընթեռնելի մնան պայծառ բովանդակության ֆոնին</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Գլխավոր</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Նմուշներ</string>
@@ -702,9 +704,9 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_soundproof_sheet_live_failed">Չհաջողվեց կապ հաստատել SoundProof-ի հետ: Ձայները վերցված են ամենօրյա տվյալների բազայից, և քվեարկությունը հասանելի չէ</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof քվեարկությունը ձախողվել է</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"Կատարողների տվյալները ստացվում են SoundProof-Dumps-ից (github.com/NuclearBlox/SoundProof-Dumps), որը ներբեռնվում է օրական մեկ անգամ: Բաց թողնելը նշանակում է, որ ոչինչ չի ուղարկվի ձեր լսած երգերի մասին: SoundProof աղյուսակի բացումը ուղարկում է արտիստի ընթացիկ անունը SoundProof սերվերին՝ թարմ ձայներ ցուցադրելու և քվեարկելու համար: Սերվերը տարբերակում է քվեարկողներին IP հասցեով, ուստի ձեր ձայնը կարող է տարբեր կերպ արտացոլվել մեկ այլ ցանցում:
+  <string name="morphe_music_soundproof_about_summary">"Արվեստների տվյալները ստացվում են SoundProof-Dumps-ից (github.com/NuclearBlox/SoundProof-Dumps), ներբեռնվում են օրական մեկ անգամ: Բաց թողնելը նշանակում է, որ ոչինչ չի ուղարկվել ձեր լսած երաժշտության մասին: SoundProof աղյուսակի բացումը ուղարկում է արտիստի ընթացիկ անունը SoundProof սերվերին՝ թարմ ձայներ ցուցադրելու և քվեարկելու համար: Սերվերը տարբերակում է քվեարկողներին IP հասցեով, ուստի ձեր ձայնը կարող է տարբեր կերպ երևալ մեկ այլ ցանցում:
 
-Տվյալների բազան լիցենզավորված է ODC Open Database License (ODbL)-ով: xoundbyte-ի Soul Over AI-ից վերցված գրառումները լիցենզավորված են CC BY 4.0-ով: Կապված չէ և չի հաստատվել SoundProof-ի կամ Soul Over AI-ի կողմից:"</string>
+Տվյալների բազան լիցենզավորված է ODC Open Database License (ODbL)-ով: xoundbyte-ի Soul Over AI-ից հատվածները լիցենզավորված են CC BY 4.0-ով: Կապված չէ և չի հավաստվում SoundProof-ի կամ Soul Over AI-ի կողմից:"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">Ձեր բաժանորդագրված կատարողների և ալիքների նոր տեսանյութերը, ալբոմները և սինգլները հայտնվում են այստեղ</string>
   <string name="morphe_music_subscriptions_loading">Բեռնվում են ձեր մնացած բաժանորդագրությունները</string>
@@ -730,7 +732,6 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">Ապակե գործողությունների կոճակներ</string>
   <string name="morphe_music_glass_action_buttons_summary">Ցուցադրում է նվագարկիչի գործողությունների կոճակները, ինչպիսիք են «հավանելը» և «կիսվելը», ապակե ոճով, որպեսզի դրանք մնան ընթեռնելի անիմացիոն պատկերների վրա</string>
   <string name="morphe_music_sharp_album_art_corners_title">Ալբոմի շապիկի սուր անկյուններ</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Ցուցադրում է նվագարկիչի ալբոմի շապիկը քառակուսի անկյուններով՝ կլորացված անկյունների փոխարեն</string>
@@ -760,14 +761,14 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_lyrics_source_all_disabled">Բոլոր մատակարարները անջատված են՝ ներկառուցված տեքստերը և ամրացված տեքստերը</string>
   <string name="morphe_music_lyrics_source_reset_title">Վերականգնե՞լ տրամադրողների հերթականությունը։</string>
   <string name="morphe_music_lyrics_source_reset_message">Վերականգնել տրամադրողները լռելյայն առաջնահերթության հերթականությամբ</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist-ին նաև անհրաժեշտ է UniDict: Offline Dictionary մատակարարում նշեք \"Չինական և կանտոնյան նիշեր (UniDict)\" և թույլ տվեք, որ նախ ավարտվի ներբեռնումը։ Առանց դրա, նիշեր կարդացող ցանկը ընթերցում չի տալիս։
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist-ին անհրաժեշտ է նաև UniDict. Offline Dictionary provider-ում նշեք \"Chinese and Cantonese characters (UniDict)\" և սպասեք, մինչև ներբեռնումն ավարտվի: Առանց դրա, նիշերը կարդացող ցուցակը արդյունք չի տա:
 
-Նշեք այն ցանկերը, որոնք Rime Wordlist-ը պետք է կարդա, ապա հպեք Save՝ դրանք ներբեռնելու համար։ Ձեր ավելացրած ցանկը հեռացվում է, երբ նշումը հանեք։
+Նշեք այն ցուցակները, որոնք Rime Wordlist-ը պետք է կարդա, ապա սեղմեք Save՝ դրանք ներբեռնելու համար: Ձեր կողմից ավելացված ցուցակը հեռացվում է, երբ հանում եք նշումը:
 
-Յուրաքանչյուր ցանկ ձեր սեփական բառ-ընթերցում աղյուսակն է՝ .dict.yaml ֆայլ, որի տողերը նման են.
+Յուրաքանչյուր ցուցակ ձեր սեփական բառ-ընթերցման աղյուսակն է՝ .dict.yaml ֆայլ հետևյալ տողերով.
 字 ham
 典 din2
-Սյունակները բաժանվում են թաբուլյացիայով՝ բառ, դրա ընթերցում և ըստ ցանկության այդ ընթերցման կշիռ։ # սկսվող տողերը անտեսվում են։ Վերնագրի կողմից ներմուծված ցանկերը նույնպես ներբեռնվում են։"</string>
+Սյունակները բաժանված են Tab-ով՝ բառը, դրա ընթերցումը և, ըստ ցանկության, այդ ընթերցման կշիռը: # նշանով սկսվող տողերը անտեսվում են: Նաև ներբեռնվում են այն ցուցակները, որոնք ներմուծված են գլխամասում:"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Վերոհիշյալ լեզվի համար Rime-ի բառերի ոչ մի ցուցակ նշված չէ: Հպեք այս անվան վրա՝ մեկը նշելու համար, կամ ընտրեք լեզու, որն ունի ցուցակ</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Ավելացնել Rime-ի բառերի ցուցակ</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">dict.yaml ֆայլ կամ դրա պարունակող zip արխիվ՝ \"字 ham\" և \"典 din2\" նման տողերով։ Թաբուլյացիաները բաժանում են բառը, դրա ընթերցումը և ըստ ցանկության այդ ընթերցման կշիռը։ Վերնագրի կողմից ներմուծված ցանկերը նույնպես ներբեռնվում են։ Ցանկը ներբեռնվում է, երբ նշում եք այն և հպում Save, և դրա լիցենզիան պետք է ստուգեք դուք։</string>
@@ -829,8 +830,8 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Ավտոմատ ներբեռնել տեքստերը ներբեռնման ժամանակ</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Պահպանել տեքստերը առանձին ներբեռնված երգերի և ցուցակների համար, ներառյալ գոյություն ունեցող ներբեռնումները, հեռացնել դրանք ներբեռնման ջնջման ժամանակ և ավելացնել արտահանված աուդիո ֆայլերին</string>
   <string name="morphe_music_lyrics_download_notif_title">Օֆլայն տեքստեր</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Փնտրվում են երգեր օֆլայն տեքստերի համար...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Պահպանվում են օֆլայն տեքստերը (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Փնտրվում են երգեր օֆլայն տեքստերի համար…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Պահվում են օֆլայն տեքստերը (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Օֆլայն տեքստերը պահպանվեցին (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Ստանալ թոքեն</string>
   <string name="morphe_music_token_dialog_log_in">Մուտք գործել</string>
@@ -854,20 +855,20 @@ Cookie-ն տեղադրելու քայլերը.
 2. Բացեք DevTools → Application → Cookies → open.spotify.com
 3. Պատճենեք \"sp_dc\"-ի արժեքը"</string>
   <string name="morphe_music_spotify_login_title">Մուտք գործեք Spotify</string>
-  <string name="morphe_music_spotify_login_confirm">"Spotify-ի մուտքի էջը բացվում է այս հավելվածում, և sp_dc cookie-ն պահպանվում է մուտք գործելուց հետո:
+  <string name="morphe_music_spotify_login_confirm">"Spotify-ի մուտքի էջը բացվում է այս հավելվածում, և sp_dc cookie-ն պահվում է մուտք գործելուց հետո:
 
-Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապատասխանում Spotify-ի օգտագործման պայմաններին, և Spotify-ը կարող է արգելափակել կամ անջատել հաշիվը:
+Spotify-ի հաշվի օգտագործումն այս կերպով չի համապատասխանում Spotify-ի օգտագործման պայմաններին, և Spotify-ը կարող է արգելափակել կամ անջատել հաշիվը:
 
-Մուտք գործեք էլ. փոստի և գաղտնաբառի կամ մուտքի կոդի միջոցով: Google-ի, Facebook-ի կամ Apple-ի միջոցով մուտք գործելը կարող է այստեղ չաշխատել:"</string>
+Մուտք գործեք էլ. փոստով և գաղտնաբառով կամ մուտքի կոդով: Google-ի, Facebook-ի կամ Apple-ի միջոցով մուտք գործելը կարող է չաշխատել այստեղ"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify. sp_dc-ն պահպանված է</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify. sp_dc-ն ջնջված է</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify. sp_dc-ն այլևս չի աշխատում: Տեղադրեք նորը կարգավորումներում</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify. անվավեր sp_dc. խնդրում ենք ստուգել և փորձել նորից</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music-ի տոկենը կամընտիր է: Առանց դրա կօգտագործվի Lyrically-ն որպես պահուստային տարբերակ</string>
   <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics-ի հաճախորդի բանալին</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Ավելացրեք Morphe-ը Spicy Lyrics հավելվածի կատալոգից, այնուհետև տեղադրեք ստացած հաճախորդի բանալին
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Ավելացրեք Morphe-ը Spicy Lyrics հավելվածի կատալոգից, այնուհետև տեղադրեք ստացված հաճախորդի բանալին
 
-Օգտագործեք հրապարակելի բանալինը (sl_pk_...): Երբեք մի մուտքագրեք գաղտնի բանալին (sl_sk_...). գաղտնի բանալինները պետք է մնան սերվերի վրա:"</string>
+Օգտագործեք հրապարակելի բանալին (sl_pk_...): Երբեք մի մուտքագրեք գաղտնի բանալին (sl_sk_...) - գաղտնի բանալիները պետք է մնան սերվերում"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics. հաճախորդի բանալինը պահպանված է</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics. հաճախորդի բանալինը ջնջված է</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics. անվալի հաճախորդի բանալի - օգտագործեք հրապարակելի բանալի, որը սկսվում է sl_pk_-ով</string>
@@ -1020,8 +1021,8 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_share_photo_failed">Չհաջողվեց բեռնել ընտրված պատկերը</string>
   <string name="morphe_music_lyrics_share_card_cta">Կիսվել քարտով</string>
   <string name="morphe_music_lyrics_copy_text_cta">Պատճենել տեքստը</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Լուսանկարի բեռնում...</string>
-  <string name="morphe_music_lyrics_share_preparing">Քարտի ստեղծում...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Լուսանկարը բեռնվում է…</string>
+  <string name="morphe_music_lyrics_share_preparing">Քարտը ստեղծվում է…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Գույնի նմուշ %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Անհայտ տրեկ</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Չինարեն և կանտոներեն նիշեր (UniDict, ~8 ՄԲ)</string>
@@ -1170,11 +1171,11 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_mini_line_limits_title">Տողի երկարության սահմանափակումներ</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Տեքստի և արտիստի տողերի սահմանափակումները մինի-նվագարկիչի և MediaSession-ի համար, ինչպես նաև լրիվ լայնությամբ նիշերի կշիռը</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Բառերի տողի սահմանափակում
-Բաժանել ավելի երկար բառերը հավասար կեսերի: 0-ն անջատում է բաժանումը:"</string>
+Բաժանեք ավելի երկար բառերը հավասար կեսերի: 0-ն անջատում է բաժանումը"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Արտիստի տողի սահմանափակում
-Բաժանել լրացված թրեքի ձևաչափը փոխվող շրջանակների: 0-ն անջատում է բաժանումը:"</string>
+Բաժանել լրացված թրեքի ձևաչափը փոխվող շրջանակների: 0-ն անջատում է բաժանումը"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"Լրիվ լայնությամբ նիշի կշիռը
-Կիրառվում է երկու սահմանափակումների համար էլ: 1.75-ի դեպքում չորս լրիվ լայնությամբ նիշերը հաշվարկվում են որպես 7:"</string>
+Կիրառվում է երկու սահմանափակումների համար էլ: 1.75-ի դեպքում չորս լրիվ լայնությամբ նիշերը հաշվվում են որպես 7"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">Մուտքագրեք ամբողջ թվային սահմանափակումներ 0-ից 10000-ի միջակայքում և նիշի կշիռ, որը մեծ է 0-ից</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">Ինստրումենտալ դադար</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">Ցուցադրվում է փոքրացված նվագարկիչում և MediaSession-ում գործիքային դադարի ժամանակ: Յուրաքանչյուր տողը մեկ անիմացիոն կադր է: {t}-ն վերնագիրն է, {a}-ն՝ արտիստը, իսկ {lrc}-ն՝ լիրիկայի վերջին տողը</string>
@@ -1269,9 +1270,9 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_transcribe_no_text">Համապատասխանեցնելու տեքստ չկա. փոխարենը կատարվում է տրանսկրիպցիա</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC-ն չկարողացավ մշակել այս տրեկը</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">QuickLRC-ի կրեդիտները սպառված են այս տրեկի համար</string>
-  <string name="morphe_music_lyrics_about_summary">" lyrics-ները համապատասխանեցվում են ըստ վերնագրի և կատարողի, անսովոր մետատվյալները կարող են ոչինչ չգտնել կամ գտնել սխալ տարբերակը: Տարբերակները փոխելու համար օգտագործեք refresh-ը: * նշանով մատակարարներին անհրաժեշտ է թոքեն: Միացված բոլոր մատակարարներին միշտ չէ, որ հարցումն ուղարկվում է Ձեր նշած հերթականությամբ, այլ պատասխանը ստացվում է ըստ նրանց արագության:
+  <string name="morphe_music_lyrics_about_summary">"Տեքստերը համապատասխանեցվում են վերնագրով և կատարողով, անսովոր մետատվյալները կարող են ոչինչ չգտնել կամ գտնել սխալ տարբերակը: Տարբերակները փոխելու համար օգտագործեք թարմացումը: * նշանով մատակարարները պահանջում են տոկեն: Միացված բոլոր մատակարարներին միշտ չէ, որ հարցում է ուղարկվում ձեր նշած հերթականությամբ, այլ նրանք պատասխանում են՝ կախված իրենց արագությունից:
 
-Lyrics-ները տրամադրվում են երրորդ կողմի ծառայությունների կողմից, որոնք կապված չեն Morphe-ի հետ, չեն հովանավորվում կամ խրախուսվում նրա կողմից: Յուրաքանչյուրը օգտագործվում է այնպես, ինչպես կա. lyrics-ները, դրանց հասանելիությունը և լիցենզավորումը մնում են այդ ծառայությունների և նրանց լիցենզարուների մոտ, իսկ դրանց օգտագործումը կարող է ենթակա լինել նրանց օգտագործման պայմաններին: Միացված ծառայությանը հասնում է միայն Ձեր խնդրած հարցումը՝ վերնագիրը, կատարողը և, այնտեղ, որտեղ այդ ծառայությանը դա անհրաժեշտ է, տեսանյութի ID-ն: Լրացուցիչ AI endpoint-ը և QuickLRC տրանսկրիպցիան աշխատում են միայն Ձեր կողմից կոնֆիգուրացիայից հետո և ստանում են lyrics-ների տեքստը կամ տրեկի տեսանյութի URL-ը:"</string>
+Տեքստերը ստացվում են երրորդ կողմի ծառայություններից, որոնք կապված չեն Morphe-ի հետ, չեն հովանավորվի կամ հավաստիացվի նրա կողմից: Յուրաքանչյուրն օգտագործվում է այնպես, ինչպես կա. տեքստերը, դրանց հասանելիությունը և լիցենզավորումը մնում են այդ ծառայությունների և նրանց լիցենզարուների մոտ, իսկ դրանց օգտագործումը կարող է ենթակայ լինել նրանց օգտագործման պայմաններին: Այն, ինչ հասնում է միացված ծառայությանը, միայն ձեր խնդրած որոնումն է՝ վերնագիրը, կատարողը, և, այնտեղ, որտեղ այդ ծառայությունը դա պահանջում է, տեսանյութի ID-ն: Կամընտիր AI վերջնակետը և QuickLRC տրանսկրիպցիան աշխատում են միայն ձեր կողմից դրանք կոնֆիգուրացնելուց հետո և ստանում են տեքստը կամ տրեկի տեսանյութի URL-ը:"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Ակտիվացրեք միայն ձեր օգտագործած մատակարարները կամ պահպանեք լռելյայն կարգավորումները. հաճախակի հարցումները կարող են գերբեռնել լիրիկայի փոքր համայնքային կայքերը</string>
   <string name="morphe_music_lyrics_hide_info_title">Թաքցնել հեղինակության տողը</string>
   <string name="morphe_music_lyrics_hide_info_summary">Թաքցնել տեքստի ներքևում ցուցադրվող հեղինակության տողը</string>
@@ -1386,9 +1387,9 @@ Lyrics-ները տրամադրվում են երրորդ կողմի ծառայո
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Այս երգի համար %s հղում չի գտնվել</string>
   <string name="morphe_music_background_audio_video_search_title">Որոնում հետին պլանում</string>
-  <string name="morphe_music_background_audio_video_search_summary">Որոնում է յուրաքանչյուր թրեքի մյուս տարբերակը նրա հնչելու ընթացքում, որպեսզի անցումն ավելի արագ լինի, իսկ անցման կոճակի վրայի կետը ցույց է տալիս, որ գտնվել է երաժշտական տեսահոլովակ: Օգտագործում է ավելի շատ տվյալներ և մարտկոցի զարյացվածություն</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Որոնում միայն Wi-Fi-ով</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">Հետին պլանում որոնումը դադարեցված է բջջային տվյալների դեպքում: Անցման կոճակին սեղմելը դեռևս իրականացնում է որոնում</string>
+  <string name="morphe_music_audio_video_search_summary">Նվագման ժամանակ փնտրում է յուրաքանչյուր տրեկի մյուս տարբերակը, որպեսզի անցումն ավելի արագ լինի, իսկ անջատիչի վրայի կետը ցույց է տալիս, որ տեսանյութ է գտնվել: Օգտագործում է ավելի շատ տվյալներ և մարտկոցի ռեսուրսներ</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Միայն Wi-Fi-ով</string>
+  <string name="morphe_music_audio_video_search_entry_always">Միշտ</string>
   <string name="morphe_music_audio_video_switch_versions">Ընտրել տարբերակը</string>
   <string name="morphe_music_audio_video_switch_search_again">Փնտրել նորից</string>
   <string name="morphe_music_audio_video_switch_current_picture">Ցուցադրել ընթացիկ տեսանյութը</string>
@@ -1673,9 +1674,19 @@ Lyrics-ները տրամադրվում են երրորդ կողմի ծառայո
   <string name="morphe_music_smart_downloads_sync_other_account_message">"Այս սարքի պահուստային նվագացանկը այս հաշվում չի գտնվել: Այն փոխվել կամ ջնջվել է, կամ մուտք է գործել այլ հաշիվ:
 
 Օգտագործե՞լ այս հաշիվը պահուստավորման համար այսուհետ:"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">Ողջույն, ես վերադարձա ձեր Favorites-ով։ Վերականգնվել է %1$s երգ (%2$s-ը հերթագրված է ներբեռնման)։</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Ողջույն, ես վերադարձա ձեր Ֆավորիտներով: Վերականգնվեց %1$s երգ (%2$s հերթի դրված է ներբեռնման համար)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">Ողջույն, ես վերադարձա ձեր Favorites-ով։</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Ես էլ եմ կարոտել ձեզ։ Ձեր սիրելի Smart downloads-ը արդեն այստեղ է։</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Մենք նույնպես կարոտել էինք ձեզ: Ձեր սիրելի Smart ներբեռնումներն արդեն այստեղ են</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">Մեկնաբանությունները թարգմանելու համար օգտագործվող լեզուն և ծառայությունը</string>
+  <string name="morphe_live_chat_translate_exclude_title">Բացառված լեզուներ</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Այս լեզուներով գրված մեկնաբանությունները չեն թարգմանվի</string>
+  <string name="morphe_caption_language_search">Փնտրել լեզուները</string>
+  <string name="morphe_caption_language_no_matches">Համապատասխան լեզուներ չկան</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Թարգմանության տրամադրող</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API բանալին</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">Ձեր DeepL API բանալին: Google Translate-ն օգտագործվում է, եթե DeepL-ը ձախողվում է, օրինակ՝ երբ բանալու ամսական սահմանն է սպառվել</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">օր.՝ թաքցնել թարմացման կոճակը, ցուցադրել տեքստերը, բաց թողնել հովարտվող հատվածները</string>
   <string name="morphe_settings_assistant_offtopic_note">Ես գտնում եմ միայն կարգավորումներ՝ YouTube Music հավելվածը հարմարեցնելու և մոդիֆիկացնելու համար: Փորձեք օրինակ՝ \"թաքցնել թարմացման կոճակը\" կամ \"ցուցադրել երգի տեքստերը\"</string>
@@ -1844,9 +1855,9 @@ Lyrics-ները տրամադրվում են երրորդ կողմի ծառայո
   <string name="morphe_music_ask_music_replace_message">Փոխարինել %s-ը մեկ այլ երգով</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Սպեկտրոգրամ</string>
-  <string name="morphe_music_spectrogram_summary">Ավելացնում է Սպեկտրոգրամը նվագարկիչի ցանկին, որը ցույց է տալիս երգի կենդանի սպեկտրոգրամը</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">Սպեկտրոգրամի կոճակ վերևի գոտում</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">Տեղափոխում է Սպեկտրոգրամը նվագարկիչի ցանկից նվագարկիչի վերևի գոտի</string>
+  <string name="morphe_music_spectrogram_button_summary">Ցույց է տալիս երգի իրական ժամանակի սպեկտրոգրամը</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">Նվագարկիչի մենյուում</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">Նվագարկիչի վերին սահմանակում</string>
   <string name="morphe_music_spectrogram_settings">Կարգավորումներ</string>
   <string name="morphe_music_spectrogram_now">հիմա</string>
   <string name="morphe_music_spectrogram_waiting">Նվագարկեք երգ՝ այն այստեղ տեսնելու համար</string>

@@ -30,7 +30,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_android_auto_uploaded_albums">Yuklangan albomlar</string>
   <string name="morphe_music_android_auto_uploaded_artists">Yuklangan ijrochilar</string>
   <!-- app.morphe.patches.music.interaction.jam -->
-  <string name="morphe_music_jam_update_host_controls">Tanaffus va davom ettirishdan foydalanish uchun mezbonning Jam patchini yangilang</string>
+  <string name="morphe_music_jam_update_host_controls">Hostning Jam patchini to\'xtatish va davom ettirish funksiyalarini ishlatish uchun yangilang</string>
   <string name="morphe_music_jam_probe_title">Jam navbatini baham ko\'rish</string>
   <string name="morphe_music_jam_probe_summary">Yaqindagi Jam-ga mezbonlik qiling yoki qo\'shiling va Jam qatlami orqali uning navbatini tahrirlang</string>
   <string name="morphe_music_jam_enabled_title">Jam navbatini baham ko\'rishni yoqish</string>
@@ -553,6 +553,8 @@ Musiqa videosini tomosha qilish uchun krossfeydni to'xtatish ba'zi videolarni qo
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Shishasimon miniplayerning muqovasini yumaloq qiladi va qo\'shiq ijro etilayotganda uni plastinka kabi aylantiradi</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Progress panelini yashirish</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Shishasimon miniplayerning pastki qismidagi progress panelini yashiradi</string>
+  <string name="morphe_music_liquid_glass_tint_title">Rang berish</string>
+  <string name="morphe_music_liquid_glass_tint_summary">Yorqin kontent ustidagi piktogramma va matnlarni o\'qish oson bo\'lishi uchun yumshoq qatlam qo\'shadi</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Bosh sahifa</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Namunalar</string>
@@ -704,7 +706,7 @@ Discord hisobingiz bilan kirishni talab qiladi"</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
   <string name="morphe_music_soundproof_about_summary">"Artist ma'lumotlari SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) sahifasidan olinadi va kuniga bir marta yuklab olinadi. Uni o'tkazib yuborish siz nima tinglayotganingiz haqida hech qanday ma'lumot yubormaydi. SoundProof varag'ini ochish, yangi ovozlarni ko'rsatish va ovoz berish uchun joriy artist nomini SoundProof serveriga yuboradi. Server ovoz beruvchilarni IP manzili orqali ajratadi, shuning uchun sizning ovozingiz boshqa tarmoqda turlicha ko'rinishi mumkin.
 
-Ma'lumotlar bazasi ODC Open Database License (ODbL) litsenziyasi ostida taqdim etilgan. xoundbyte tomonidan yaratilgan Soul Over AI yozuvlari CC BY 4.0 litsenziyasi ostida taqdim etilgan. SoundProof yoki Soul Over AI bilan bog'liq emas va ular tomonidan tasdiqlanmagan."</string>
+Ma'lumotlar bazasi ODC Open Database License (ODbL) litsenziyasi ostida taqdim etilgan. xoundbyte tomonidan yaratilgan Soul Over AI yozuvlari CC BY 4.0 litsenziyasi ostida taqdim etilgan. SoundProof yoki Soul Over AI bilan bog'liq emas va ular tomonidan tasdiqlanmagan"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">Obuna bo\'lgan ijrochi va kanallarning yangi videolari, albomlari va singllari shu yerda paydo bo\'ladi</string>
   <string name="morphe_music_subscriptions_loading">Qolgan obunalaringiz yuklanmoqda</string>
@@ -730,7 +732,6 @@ Ma'lumotlar bazasi ODC Open Database License (ODbL) litsenziyasi ostida taqdim e
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">Shishasimon amallar tugmalari</string>
   <string name="morphe_music_glass_action_buttons_summary">Pleerning yoqtirish va ulash kabi amallar tugmalarini shishasimon uslubda ko\'rsatadi, shunda ular animatsiyali tasvirlar ustida o\'qiladigan bo\'ladi</string>
   <string name="morphe_music_sharp_album_art_corners_title">Albom san\'ati uchlarini o\'tkir qilish</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Pleyer albom san\'atini yumaloq uchlar o\'rniga kvadrat uchlar bilan ko\'rsatadi</string>
@@ -760,14 +761,14 @@ Ma'lumotlar bazasi ODC Open Database License (ODbL) litsenziyasi ostida taqdim e
   <string name="morphe_music_lyrics_source_all_disabled">Barcha provayderlar o\'chirildi - ichki va joylashtirilgan matnlar</string>
   <string name="morphe_music_lyrics_source_reset_title">Provayderlar tartibini tiklash?</string>
   <string name="morphe_music_lyrics_source_reset_message">Provayderlarni standart ustuvorlik tartibiga qaytarish</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist ishlashi uchun UniDict ham kerak: Offline Dictionary provayderida \"Chinese and Cantonese characters (UniDict)\" belgisini qo'ying va avval yuklab olish tugashini kuting. Usiz belgilarni o'qiydigan ro'yxat o'qilishni bermaydi.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist uchun UniDict ham kerak: Oflayn lug'at provayderida \"Chinese and Cantonese characters (UniDict)\" bandini belgilang va yuklab olish tugashini kuting. Busiz, belgilarni o'qiydigan ro'yxat hech qanday o'qilishni bermaydi
 
-Rime Wordlist o'qishi kerak bo'lgan ro'yxatlarni belgilang, so'ng ularni yuklab olish uchun Saqlash tugmasini bosing. Qo'shgan ro'yxatingiz belgisi olib tashlansa, u o'chiriladi.
+Rime Wordlist o'qishi kerak bo'lgan ro'yxatlarni belgilang, so'ngra ularni yuklab olish uchun Saqlash tugmasini bosing. Belgini olib tashlaganingizda, qo'shgan ro'yxatingiz o'chiriladi
 
-Har bir ro'yxat sizning so'z-o'qilish jadvalingiz, ya'ni .dict.yaml fayli bo'lib, satrlari quyidagicha:
+Har bir ro'yxat sizning shaxsiy so'z-o'qilish jadvalingiz bo'lib, quyidagi qatorlardan iborat .dict.yaml faylidir:
 字 ham
 典 din2
-Ustunlar tabulyatsiya bilan ajratiladi: so'z, uning o'qilishi va ixtiyoriy ravishda o'sha o'qilishning og'irligi. # bilan boshlanadigan satrlar e'tiborga olinmaydi. Sarlavha orqali import qilinadigan ro'yxatlar ham yuklab olinadi."</string>
+Ustunlarni tabulyatsiya ajratadi: so'z, uning o'qilishi va ixtiyoriy ravishda o'sha o'qilishning vazni. # belgisi bilan boshlanadigan qatorlar e'tiborsiz qoldiriladi. Sarlavha import qiladigan ro'yxatlar ham yuklab olinadi"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Yuqoridagi til uchun hech qanday Rime so\'zlar ro\'yxati belgilanmagan. Birini belgilash uchun ushbu nomga bosing yoki ro\'yxati bor tilni tanlang</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Rime so\'zlar ro\'yxatini qo\'shish</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">.dict.yaml fayli yoki uni o\'z ichiga olgan zip arxivi, satrlari quyidagicha: 字 ham va 典 din2. Tabulyatsiyalar so\'zni, uning o\'qilishini va ixtiyoriy ravishda shu o\'qilishning og\'irligini ajratadi. Sarlavha orqali import qilinadigan ro\'yxatlar ham yuklab olinadi. Ro\'yxat belgilanib, Saqlash bosilganda yuklab olinadi va uning litsenziyasini o\'zingiz tekshirishingiz kerak</string>
@@ -829,8 +830,8 @@ Ustunlar tabulyatsiya bilan ajratiladi: so'z, uning o'qilishi va ixtiyoriy ravis
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Yuklab olganda matnlarni avtomatik yuklash</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Yuklab olingan qo\'shiqlar va pleylistlar uchun matnlarni alohida saqlash, jumladan mavjud yuklamalar uchun ham, yuklama o\'chirilganda ularni olib tashlash va eksport qilingan audio fayllarga qo\'shish</string>
   <string name="morphe_music_lyrics_download_notif_title">Oflayn matnlar</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Oflayn matnlar uchun qo\"shiqlar qidirilmoqda...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Oflayn matnlar saqlanmoqda (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Oflayn matnlar uchun qo\'shiqlar qidirilmoqda…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Oflayn matnlar saqlanmoqda (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Oflayn matnlar saqlandi (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Tokenni olish</string>
   <string name="morphe_music_token_dialog_log_in">Tizimga kirish</string>
@@ -854,20 +855,20 @@ Cookie-ni joylash qadamlari:
 2. DevTools → Application → Cookies → open.spotify.com bo'limini oching
 3. \"sp_dc\" qiymatini nusxalang"</string>
   <string name="morphe_music_spotify_login_title">Spotify-ga kirish</string>
-  <string name="morphe_music_spotify_login_confirm">"Spotify kirish sahifasi ushbu ilovada ochiladi va tizimga kirganingizdan so'ng sp_dc cookie-si saqlanadi.
+  <string name="morphe_music_spotify_login_confirm">"Spotify kirish sahifasi ushbu ilovada ochiladi va tizimga kirganingizdan so'ng sp_dc kuki saqlanadi.
 
-Spotify hisobidan ushbu usulda foydalanish Spotify foydalanish shartlari bilan tasdiqlanmagan va Spotify hisobni bloklashi yoki o'chirib qo'yishi mumkin.
+Spotify hisobidan bunday foydalanish Spotify foydalanish shartlari bilan tasdiqlanmagan va Spotify hisobni bloklashi yoki o'chirib qo'yishi mumkin.
 
-Elektron pochta va parol yoki kirish kodi bilan tizimga kiring. Google, Facebook yoki Apple orqali kirish bu yerda ishlamasligi mumkin."</string>
+Elektron pochta va parol yoki kirish kodi bilan tizimga kiring. Google, Facebook yoki Apple orqali kirish bu yerda ishlamasligi mumkin"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc saqlandi</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc tozalandi</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc endi ishlamaydi. Sozlamalarga yangisini joylang</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: noto\'g\'ri sp_dc - iltimos, tekshiring va qayta urinib ko\'ring</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music tokeni ixtiyoriy. Usiz Lyrically zaxira variant sifatida ishlatiladi</string>
   <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics mijoz kaliti</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics ilovasi katalogidan Morphe ni qo´shing, so´ngra olgan mijoz kalitingizni joylashtiring.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics ilovasi katalogidan Morphe'ni qo'shing, so'ngra olgan mijoz kalitingizni joylashtiring.
 
-Nashr etiladigan kalitdan (sl_pk_...) foydalaning. Hech qachon maxfiy kalitni (sl_sk_...) kiritmang - maxfiy kalitlar serverda qolishi kerak."</string>
+Nashr etiladigan kalitdan (sl_pk_...) foydalaning. Hech qachon maxfiy kalitni (sl_sk_...) kiritmang - maxfiy kalitlar serverda qolishi kerak"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: mijoz kaliti saqlandi</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: mijoz kaliti tozalandi</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: noto\'g\'ri mijoz kaliti - sl_pk_ bilan boshlanadigan nashr kalitidan foydalaning</string>
@@ -1020,8 +1021,8 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_share_photo_failed">Tanlangan tasvirni yuklab bo\'lmadi</string>
   <string name="morphe_music_lyrics_share_card_cta">Kartani ulashish</string>
   <string name="morphe_music_lyrics_copy_text_cta">Matnni nusxalash</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Foto yuklanmoqda...</string>
-  <string name="morphe_music_lyrics_share_preparing">Karta yaratilmoqda...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Foto yuklanmoqda…</string>
+  <string name="morphe_music_lyrics_share_preparing">Karta yaratilmoqda…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Rang namunasi %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Noma\'lum trek</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Xitoy va kanton belgilari (UniDict, ~8 MB)</string>
@@ -1169,12 +1170,12 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimal qiymat 0 yoki undan katta bo\'lishi kerak. Maksimal qiymat 0 dan katta va kamida minimal qiymatga teng bo\'lishi kerak</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Satr uzunligi chegaralari</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Miniplayer va MediaSession uchun matn va ijrochi qatorlari chegaralari hamda to\'liq kenglikdagi belgilar vazni</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Lirika satri chegarasi
-Uzunroq lirikani muvozanatli ikkita qismga bo'lish. 0 bo'lishni o'chiradi."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_artist">"Ijrochi satri chegarasi
-To'ldirilgan trek formatini siklli freymlarga bo'lish. 0 bo'lishni o'chiradi."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Lyric qatorlari limiti
+Uzun lyriclarni muvozanatlashgan yarmlarga bo'ling. 0 bo'lishni o'chiradi"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_artist">"Artist qatorlari limiti
+To'ldirilgan trek formatini sikllaydigan freymlarga bo'ling. 0 bo'lishni o'chiradi"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"To'liq kenglikdagi belgilar vazni
-Ikkala chegaraga ham ta'sir qiladi. 1.75 da to'rtta to'liq kenglikdagi belgi 7 ga teng hisoblanadi."</string>
+Ikkala cheklovga ham ta'sir qiladi. 1.75 da to'rtta to'liq kenglikdagi belgilar 7 deb hisoblanadi"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">0 dan 10000 gacha bo\'lgan butun sonli chegaralarni va 0 dan katta belgi vaznini kiriting</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">Instrumental tanaffus</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">Instrumental tanafas paytida Miniplayer va MediaSession-da ko\'rsatiladi. Har bir qator bitta animatsiya kadridir. {t} - sarlavha, {a} - ijrochi va {lrc} - oxirgi matn qatori</string>
@@ -1269,9 +1270,9 @@ SponsorBlock segmentini yozish uchun pastga ikki marta bosing"</string>
   <string name="morphe_music_lyrics_transcribe_no_text">Moslash uchun matnlar yo\'q - buning o\'rniga transkripsiya qilinmoqda</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC ushbu trekni qayta ishlay olmadi</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">Ushbu trek uchun QuickLRC kreditlari tugadi</string>
-  <string name="morphe_music_lyrics_about_summary">"Matnlar sarlavha va ijrochi bo'yicha moslashtiriladi, odatdan tashqari metadata hech narsa topmasligiga yoki noto'g'ri versiyani topishiga olib kelishi mumkin. Versiyalarni almashtirish uchun yangilashdan foydalaning. * belgisi bilan belgilangan provayderlar tokenni talab qiladi. Yoqilgan barcha provayderlar har doim siz ko'rsatgan tartibda so'ralmaydi, balki ularning tezligiga qarab javob berishadi.
+  <string name="morphe_music_lyrics_about_summary">"Matnlar sarlavha va ijrochi bo'yicha moslashtiriladi, g'ayritabiiy metadata hech narsa topmasligi yoki noto'g'ri versiyani topishi mumkin. Versiyalarni almashtirish uchun yangilashdan foydalaning. * belgisi bilan belgilangan provayderlar uchun token talab qilinadi. Yoqilgan barcha provayderlar har doim sizning ketma-ketligingizda so'ralmaydi, balki ularning tezligiga qarab javob berishadi
 
-Matnlar Morphe bilan bog'liq bo'lmagan, u tomonidan homiylik qilinmagan yoki tasdiqlanmagan uchinchi tomon xizmatlaridan keladi. Har biri boricha ishlatiladi: matnlar, ularning mavjudligi va litsenziyalari ushbu xizmatlar va ularning egalarida qoladi hamda ulardan foydalanish xizmat ko'rsatish shartlariga bo'ysunishi mumkin. Yoqilgan xizmatga faqat siz so'ragan qidiruv ma'lumotlari yuboriladi - sarlavha, ijrochi va xizmatga kerak bo'lgan hollarda video ID. Ixtiyoriy AI manzili va QuickLRC transkripsiyasi faqat siz ularni sozlaganingizdan keyin ishga tushadi va matn yoki trekning video URL manzilini qabul qiladi."</string>
+Matnlar Morphe bilan bog'liqligi yo'q, homiylik qilmaydigan yoki tasdiqlamagani uchinchi tomon xizmatlaridan keladi. Har biri boricha ishlatiladi: matnlar, ularning mavjudligi va litsenziyalari ushbu xizmatlar va ularning litsenziyalariga tegishli bo'lib, ulardan foydalanish ularning xizmat ko'rsatish shartlariga bog'liq bo'lishi mumkin. Yoqilgan xizmatga faqat siz so'ragan qidiruv — sarlavha, ijrochi va agar ushbu xizmatga kerak bo'lsa, video ID yuboriladi. Ixtiyoriy AI nuqtasi va QuickLRC transkripsiyasi faqat siz ularni sozlaganingizdan keyin ishlaydi va matn yoki trekning video URL manzilini qabul qiladi"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Faqat foydalanadigan provayderlaringizni yoqing yoki standart holatda qoldiring - doimiy so\'rovlar kichik hamjamiyat matnlari saytlarini yuklama bilan to\'ldirishi mumkin</string>
   <string name="morphe_music_lyrics_hide_info_title">Mualliflik qatorini yashirish</string>
   <string name="morphe_music_lyrics_hide_info_summary">Matn ostida ko\'rsatilgan mualliflik qatorini yashirish</string>
@@ -1386,9 +1387,9 @@ Matnlar Morphe bilan bog'liq bo'lmagan, u tomonidan homiylik qilinmagan yoki tas
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Ushbu qo\"shiq uchun %s havolasi topilmadi</string>
   <string name="morphe_music_background_audio_video_search_title">Fon rejimida qidirish</string>
-  <string name="morphe_music_background_audio_video_search_summary">Trek ijro etilayotgan vaqtda uning boshqa versiyasini qidiradi, shuning uchun almashish tezroq amalga oshiriladi va tugmadagi nuqta musiqa videosi topilganini bildiradi. Ko\'proq ma\'lumot va batareya sarflaydi</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Faqat Wi-Fi orqali qidirish</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">Mobil ma\'lumotlarda fon rejimida qidirish to\'xtatilgan. Tugmani bosish baribir qidiruvni amalga oshiradi</string>
+  <string name="morphe_music_audio_video_search_summary">Trek ijro etilayotganda uning boshqa versiyasini qidiradi, shuning uchun almashtirish tezroq amalga oshadi va almashtirgichdagi nuqta musiqa videosi topilganini ko\'rsatadi. Ko\'proq ma\'lumot va batareya sarflaydi</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Faqat Wi-Fi orqali</string>
+  <string name="morphe_music_audio_video_search_entry_always">Har doim</string>
   <string name="morphe_music_audio_video_switch_versions">Versiyani tanlang</string>
   <string name="morphe_music_audio_video_switch_search_again">Yana qidirish</string>
   <string name="morphe_music_audio_video_switch_current_picture">Hozirgi videoni ko\'rsatish</string>
@@ -1673,9 +1674,19 @@ Matnlar Morphe bilan bog'liq bo'lmagan, u tomonidan homiylik qilinmagan yoki tas
   <string name="morphe_music_smart_downloads_sync_other_account_message">"Ushbu qurilmaning zaxira pleylisti bu hisobda topilmadi. U o'zgartirilgan yoki o'chirilgan, yoki boshqa hisob kirilgan.
 
 Zaxira nusxa uchun shu hisobdan endi foydalanilsinmi?"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">Salom, sevimlilaringiz bilan qaytdim! %1$s ta qo\'shiq tiklandi (%2$s ta yuklab olish navbatiga qo\'shildi).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Salom, Sevimlilaringiz bilan qaytdim! %1$s qo\'shiq qayta tiklandi (%2$s yuklab olish uchun navbatda)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">Salom, sevimlilaringiz bilan qaytdim!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Siz ham juda sog\'indim! Sevimli Smart yuklab olishlaringiz aynan shu yerda.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Biz ham sizni sog\'indik! Sevimli Smart yuklamalaringiz yana shu yerda</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">Izohlarni tarjima qilish uchun foydalaniladigan til va xizmat</string>
+  <string name="morphe_live_chat_translate_exclude_title">Istisno qilingan tillar</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Ushbu tillardagi izohlar tarjima qilinmaydi</string>
+  <string name="morphe_caption_language_search">Tillar bo\'yicha qidiruv</string>
+  <string name="morphe_caption_language_no_matches">Mos keluvchi tillar topilmadi</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Tarjima provayderi</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API kaliti</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">Sizning DeepL API kalitingiz. Agar DeepL ishlamasa, masalan, kalitning oylik limiti tugasa, Google Translate ishlatiladi</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">masalan, yangilash tugmasini yashirish, matnlarni ko\'rsatish, homiylik segmentlarini tashlab o\'tish</string>
   <string name="morphe_settings_assistant_offtopic_note">Men faqat YouTube Music ilovasini sozlash va modlash uchun sozlamalarni topaman. Masalan, \"yangilash tugmasini yashirish\" yoki \"matnlarni ko\'rsatish\" kabi narsalarni sinab ko\'ring</string>
@@ -1844,9 +1855,9 @@ Zaxira nusxa uchun shu hisobdan endi foydalanilsinmi?"</string>
   <string name="morphe_music_ask_music_replace_message">%s qo\"shig\"ini boshqa qo\"shiq bilan almashtirish</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogramma</string>
-  <string name="morphe_music_spectrogram_summary">Pleyer menyusiga qo‘shiqning jonli spektrogrammasini ko‘rsatadigan Spektrogrammani qo‘shadi</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">Yuqori paneldagi spektrogramma tugmasi</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">Spektrogrammani pleyer menyusidan pleyerning yuqori paneliga ko‘chiradi</string>
+  <string name="morphe_music_spectrogram_button_summary">QoƳshiqning jonli spektrogrammasini koƳrsatadi</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">Pleer menyusida</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">Pleerning yuqori panelida</string>
   <string name="morphe_music_spectrogram_settings">Sozlamalar</string>
   <string name="morphe_music_spectrogram_now">hozir</string>
   <string name="morphe_music_spectrogram_waiting">Bu yerda ko\'rish uchun qo\'shiqni ijro eting</string>

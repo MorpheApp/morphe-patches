@@ -139,14 +139,14 @@ Urobiť %2$s predvoleným klientom?"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView je vypnutý alebo nie je nainštalovaný.
 
-Pre prehrávanie videa je potrebný Android System WebView. Zapnite ho a aktualizujte na najnovšiu verziu.
+Preyhrávanie videa vyžaduje Android System WebView. Zapnite ho a aktualizujte na najnovšiu verziu.
 
-Ťuknite na OK, aby ste otvorili Android System WebView."</string>
+Ťuknite na OK, aby ste otvorili Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView je zastaraný (verzia %s).
 
-Prehrávanie videa môže zlyhať, kým nebude Android System WebView aktualizovaný na najnovšiu verziu.
+Preyhrávanie videa môže zlyhať, kým nebude Android System WebView aktualizovaný na najnovšiu verziu.
 
-Ťuknite na OK, aby ste otvorili Android System WebView."</string>
+Ťuknite na OK, aby ste otvorili Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView nie je nainštalovaný. Nainštalujte ho, aby ste opravili prehrávanie videa</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Ak sa chcete prihlásiť, stlačte nižšie tlačidlo Pokračovať"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Prehráva pôvodné audio namiesto verzie so stlačeným dynamickým rozsahom</string>
   <string name="morphe_disable_loudness_normalization_title">Zakázať normalizáciu hlasitosti</string>
   <string name="morphe_disable_loudness_normalization_summary">Prehráva hlasité audio v pôvodnej hlasitosti namiesto jeho zníženia na štandardnú úroveň</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignorovať audio fokus</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Zmiešajte zvuk s hudbou, hrami, podcastmi alebo streamom z інaj aplikácie bez toho, aby jedna z nich zastavila druhú</string>
+  <string name="morphe_ignore_audio_focus_summary">Hrá súčasne s ostatnými aplikáciami, ktoré prehrávajú alebo nahrávajú zvuk. Prehrávanie sa taktiež nepozastaví pri telefonických hovoroch alebo alarmoch</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Vynútiť pôvodný jazyk zvukovej stopy</string>
   <string name="morphe_force_original_audio_summary">Vždy prehráva pôvodnú zvukovú stopu videa namiesto nadabovanej verzie</string>
@@ -305,9 +309,9 @@ Ak sa chcete prihlásiť, stlačte nižšie tlačidlo Pokračovať"</string>
   <string name="morphe_video_effects_custom_error_message">"Videá sa zobrazujú bez efektu, kým nebude kód opravený. Túto chybu poskytnite AI, ktorá kód napísala:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kód končí vo vnútri funkcie alebo komentára, takže bol pravdepodobne pri kopírovaní alebo vložení odrezaný. Vložený text môže byť odrezaný pri %s znakoch.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kód končí vo vnútri funkcie alebo komentára, takže bol pravdepodobne pri kopírovaní alebo vkladaní odrezaný. Vložený text môže byť odrezaný pri %s znakoch.
 
-Požiadajte AI o kratší kód alebo vložte kód po častiach."</string>
+Požiadajte AI o kratší kód alebo vložte kód po častiach"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopírovať chybu</string>
   <string name="morphe_video_effects_custom_save_anyway">Uložiť aj tak</string>
   <string name="morphe_video_effects_custom_delete_title">Odstrániť efekt?</string>
@@ -414,11 +418,15 @@ Ak sa táto funkcia neskôr vypne, odporúča sa vymazať údaje aplikácie, aby
   <string name="morphe_custom_font_file_summary">Vyberte súbor písma TTF alebo OTF</string>
   <string name="morphe_custom_font_file_invalid">Vybraný súbor nie je písmo TTF alebo OTF</string>
   <string name="morphe_custom_font_failed_to_load">Vlastné písmo sa nepodarilo načítať, a preto je vypnuté</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Štýl skla</string>
+  <string name="morphe_glass_style_summary">Mliečne sklo rozostruje to, čo je za ním, tekuté sklo to zároveň ohýba. Vypnutie vypne sklo všade, bez ohľadu na to, čo je vybrané nižšie</string>
+  <string name="morphe_glass_style_entry_frosted">Mliečne</string>
+  <string name="morphe_glass_style_entry_liquid">Tekuté</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Sklenené menu</string>
-  <string name="morphe_glass_menus_screen_summary">Menu vo forme ml spieho skla nad rozmazaným obsahom za nimi</string>
+  <string name="morphe_glass_menus_screen_title">Menu</string>
   <string name="morphe_glass_menus_title">Povoliť sklenené ponuky</string>
-  <string name="morphe_glass_menus_summary">Zobrazuje ponuky a spodné panely ako mrazené sklo, pričom obsah za nimi je rozmazaný</string>
+  <string name="morphe_glass_menus_summary">Zobrazuje menu a spodné panely ako sklo, pričom obsah za nimi je rozostrený</string>
   <string name="morphe_glass_menus_opacity_summary">Do aklej miery ponuka zakryje rozmazaný obsah (0 je priehľadné, 100 je nepriehľadné)</string>
   <string name="morphe_glass_menus_blur_title">Rozmazanie</string>
   <string name="morphe_glass_menus_blur_summary">Do aklej miery je obsah za ponukou rozmazaný</string>
@@ -505,6 +513,8 @@ ID videa, ktoré sledujete, sa posiela do Return YouTube Dislike API a vaše laj
   <string name="morphe_appearance_title">Vzhľad</string>
   <string name="morphe_buttons_category_title">Tlačidlá</string>
   <string name="morphe_glass_category_title">Sklo</string>
+  <string name="morphe_glass_places_category_title">Kde to použiť</string>
+  <string name="morphe_glass_screen_summary">Sklený efekt navigačného panela, miniplayera, menu a ostatných častí aplikácie</string>
   <string name="morphe_cancel">Zrušiť</string>
   <string name="morphe_comments_screen_summary">Vyberte, ktoré komponenty sa zobrazia v sekcii komentárov</string>
   <string name="morphe_comment_translate_title">Prekladať komentáre</string>

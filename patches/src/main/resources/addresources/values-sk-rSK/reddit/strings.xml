@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Uložiť</string>
   <string name="morphe_quick_button_entry_follow">Sledovať príspevok</string>
   <string name="morphe_quick_button_entry_hide">Skryť</string>
-  <string name="morphe_quick_buttons_action_failed">Nepodarilo sa vykonať túto akciu. Skúste tlačidlo Zdieľať.</string>
+  <string name="morphe_quick_buttons_action_failed">Nepodarilo sa spustiť túto akciu. Skúste tlačidlo Zdieľať</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Vypnúť zobrazovanie upozornenia na snímku obrazovky</string>
   <string name="morphe_disable_screenshot_popup_summary">Vypne upozornenie, ktoré sa zobrazí pri vytváraní snímky obrazovky</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Skryť ponuku \'Vytvoriť komunitu\'</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Limit nedávno navštívených komunít</string>
-  <string name="morphe_recently_visited_limit_summary">Vyberte, koľko komunít si chcete ponechať (%1$s–%2$s). Ak limit znížite, Reddit pri ďalšej návšteve komunity odstráni staršie záznamy</string>
+  <string name="morphe_recently_visited_limit_summary">Vyberte, koľko komunít si chcete ponechať (%1$s-%2$s). Ak znížite limit, Reddit pri ďalšej návšteve komunity odstráni staršie záznamy</string>
   <string name="morphe_recently_visited_limit_invalid">Zadajte celé číslo od %1$s do %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Zobraziť nastavenia Morphe</string>
@@ -555,7 +555,7 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">Zakáže obsah NSFW a výsledky vyhľadávania NSFW pre všetky účty a anonymné prehliadanie. Túto operáciu nemožno vziať späť</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Obsah NSFW a výsledky vyhľadávania NSFW budú zakázané pre všetky účty a anonymné prehliadanie.
 
-V aplikácii je toto nastavenie možné vypnúť. Operáciu zruší len vymazanie údajov aplikácie."</string>
+V aplikácii sa to nedá vypnúť. Zvrátiť to môžete len vymazaním údajov aplikácie"</string>
   <string name="morphe_nsfw_blocked_title">Obsah NSFW je trvalo zakázaný</string>
   <string name="morphe_nsfw_blocked_message">Tento obsah nie je dostupný, pretože obsah NSFW je trvalo zakázaný</string>
   <string name="morphe_remove_nsfw_dialog_title">Odstrániť varovanie pre NSFW obsah</string>
@@ -672,11 +672,11 @@ V aplikácii je toto nastavenie možné vypnúť. Operáciu zruší len vymazani
   <string name="morphe_theme_contrast_bad_boxes">! Text môže byť ťažko čitateľný (%s:1). Aplikácia tam ponecháva farbu Redditu</string>
   <string name="morphe_theme_reset_all">Resetovať všetky farby</string>
   <string name="morphe_theme_reset_all_title">Resetovať všetky farby?</string>
-  <string name="morphe_theme_reset_all_message">Každá farba témy sa vráti k tej pôvodnej z Redditu. Nastavenia loga a fontu zostanú.</string>
+  <string name="morphe_theme_reset_all_message">Každá farba témy sa vráti na pôvodnú farbu Redditu. Logo a nastavenia písma zostanú</string>
   <string name="morphe_theme_apply">Použiť</string>
   <string name="morphe_theme_apply_hint">Na použitie nových farieb reštartujte Reddit</string>
   <string name="morphe_theme_advanced_colors_title">Pokročilé farby</string>
-  <string name="morphe_theme_advanced_colors_summary">Každá farba samostatne, intenzita Material You a tlačidlo tapety.</string>
+  <string name="morphe_theme_advanced_colors_summary">Každá farba samostatne, intenzita Material You a tlačidlo tapety</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Skryť populárne police</string>
   <string name="morphe_hide_trending_shelves_summary">Skryje Trending police z kanála a návrhov na vyhľadávanie</string>
@@ -854,11 +854,11 @@ V aplikácii je toto nastavenie možné vypnúť. Operáciu zruší len vymazani
   <string name="morphe_appearance_post_cards_screen_summary">Štýl kariet, zaoblené karty, veľkosť médií a mriežka na tablete</string>
   <string name="morphe_appearance_section_theme_title">Motív</string>
   <string name="morphe_appearance_theme_screen_summary">Témy, náhľad a farby</string>
-  <string name="morphe_app_downgrade_dialog_message">"Táto inštalácia Redditu bola downgradovaná z &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;
+  <string name="morphe_app_downgrade_dialog_message">"Táto inštalácia Redditu bola znížená z &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Údaje aplikácie z novšej verzie nefungujú so staršími verziami a aplikácia nemusí fungovať správne.
 &lt;br/&gt;&lt;br/&gt;
-Ak chcete použiť staršiu verziu, musíte Reddit &lt;b&gt;odinštalovať&lt;/b&gt; a následne nainštalovať staršiu verziu."</string>
+Ak chcete použiť staršiu verziu, musíte Reddit &lt;b&gt;odinštalovať&lt;/b&gt; a následne nainštalovať staršiu verziu"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Otvoriť info o aplikácii</string>
   <string name="morphe_app_downgrade_dialog_title">Downgrade nie je podporovaný</string>
   <string name="morphe_comments_screen_title">Komentáre</string>

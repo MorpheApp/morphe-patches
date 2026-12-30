@@ -141,12 +141,12 @@ Postaviti %2$s kao zadani klijent?"</string>
 
 Za reprodukciju videa potreban je Android System WebView. Uključite ga i ažurirajte na najnoviju verziju.
 
-Dodirnite OK da otvorite Android System WebView."</string>
+Dodirnite OK da otvorite Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView je zastario (verzija %s).
 
-Reprodukcija videa možda neće raditi dok Android System WebView ne bude ažuriran na najnoviju verziju.
+Reprodukcija videa može ne uspjeti sve dok Android System WebView ne bude ažuriran na najnoviju verziju.
 
-Dodirnite OK da otvorite Android System WebView."</string>
+Dodirnite OK da otvorite Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView nije instaliran. Instalirajte ga kako biste popravili reprodukciju videa</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -235,13 +235,13 @@ Da biste se prijavili, pritisnite „Nastavi“ ispod"</string>
 • Prijava se sprema samo na ovom uređaju
 • Svaki web klijent ima svoju prijavu za odabrani podrazumijevani klijent
 
-Za prijavu pritisnite nastavite ispod"</string>
+Za prijavu pritisnite Nastavi ispod"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Prijava je sačuvana
 
 • Vaša Morphe postavke neće uvoziti/izvoziti prijavu na YouTube web stranici
 • Ako Google prekine prijavu, videozapisi se reproduciraju bez prijave dok se ponovo ne prijavite
 • Odjava također odjavljuje ovaj uređaj sa YouTube web stranice"</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Web prijava je istekaola, pokušajte se ponovo prijaviti</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Web prijava je istekla, pokušajte se ponovo prijaviti</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Odjavljeni ste sa YouTube web stranice</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' nije dostupan. Instalirajte ga ili omogućite kako biste se prijavili</string>
   <string name="morphe_oauth2_connection_failure_timeout">OAuth2 trenutno nije dostupan (isteklo je vrijeme za API)</string>
@@ -280,6 +280,10 @@ Za prijavu pritisnite nastavite ispod"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Reprodukuje originalni audio umjesto verzije sa kompresovanim dinamičkim opsegom</string>
   <string name="morphe_disable_loudness_normalization_title">Onemogući normalizaciju glasnoće</string>
   <string name="morphe_disable_loudness_normalization_summary">Reprodukuje glasan audio na originalnoj jačini umjesto njegovog smanjenja na standardni nivo</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignoriši audio fokus</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Pomiješajte zvuk s muzikom, igrama, podkastima ili streamom iz druge aplikacije bez da jedna drugu pauzira</string>
+  <string name="morphe_ignore_audio_focus_summary">Reprodukuje se istovremeno s drugim aplikacijama koje reprodukuju ili snimaju zvuk. Reprodukcija se također ne pauzira prilikom telefonskih poziva ili alarma</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Forsiraj originalni jezik audia</string>
   <string name="morphe_force_original_audio_summary">Uvijek reproducira originalni audio zapis videa umjesto sinkronizirane verzije</string>
@@ -307,7 +311,7 @@ Za prijavu pritisnite nastavite ispod"</string>
 %s"</string>
   <string name="morphe_video_effects_custom_cut_off_message">"Kod završava unutar funkcije ili komentara, pa je vjerovatno odsječen prilikom kopiranja ili lijepljenja. Zalijepljeni tekst može biti odsječen na %s znakova.
 
-Zatražite kraći kod od AI-ja ili zalijepite kod u dijelovima."</string>
+Zatražite kraći kod od AI-ja ili zalijepite kod u dijelovima"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopiraj grešku</string>
   <string name="morphe_video_effects_custom_save_anyway">Ipak sačuvaj</string>
   <string name="morphe_video_effects_custom_delete_title">Obrisati efekat?</string>
@@ -414,11 +418,15 @@ Ako se kasnije isključi, preporučuje se brisanje podataka aplikacije kako bi s
   <string name="morphe_custom_font_file_summary">Odaberite TTF ili OTF datoteku fonta</string>
   <string name="morphe_custom_font_file_invalid">Odabrana datoteka nije TTF ili OTF font</string>
   <string name="morphe_custom_font_failed_to_load">Prilagođeni font nije mogao biti učitan i isključen je</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Stil stakla</string>
+  <string name="morphe_glass_style_summary">Matirano staklo zamagljuje ono što je iza njega, tečno staklo ga dodatno savija. Opcija Isključeno gasi staklo svuda, bez obzira na to šta je odabrano ispod</string>
+  <string name="morphe_glass_style_entry_frosted">Matirano</string>
+  <string name="morphe_glass_style_entry_liquid">Tečno</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Stakleni meniji</string>
-  <string name="morphe_glass_menus_screen_summary">Meniji kao matirano staklo preko zamućenog sadržaja iza njih</string>
+  <string name="morphe_glass_menus_screen_title">Meniji</string>
   <string name="morphe_glass_menus_title">Omogući staklene menije</string>
-  <string name="morphe_glass_menus_summary">Prikazuje menije i donje ploče kao zamućeno staklo, pri čemu je sadržaj iza njih zamućen</string>
+  <string name="morphe_glass_menus_summary">Prikazuje menije i donje ploče kao staklo, sa zamućenim sadržajem iza njih</string>
   <string name="morphe_glass_menus_opacity_summary">U kojoj mjeri meni prekriva zamućeni sadržaj (0 je prozirno, 100 je neprozirno)</string>
   <string name="morphe_glass_menus_blur_title">Zamućenje</string>
   <string name="morphe_glass_menus_blur_summary">U kojoj mjeri je sadržaj iza menija zamućen</string>
@@ -498,13 +506,15 @@ ID videozapisa koji gledate šalje se Return YouTube Dislike API-ju, a vaši lik
   <string name="morphe_change_start_page_entry_search">Pretraga</string>
   <string name="morphe_change_start_page_entry_subscriptions">Pretplate</string>
   <string name="morphe_change_start_page_title">Početna stranica</string>
-  <string name="morphe_change_start_page_ai_hint">Koji kartica ili stranica se otvara pri pokretanju aplikacije, kao što su Pretplate, Istražite ili Biblioteka</string>
+  <string name="morphe_change_start_page_ai_hint">Koja kartica ili stranica se otvara pri pokretanju aplikacije, kao što su Pretplate, Istražite ili Biblioteka</string>
   <string name="morphe_action_buttons_screen_title">Dugmad za akcije</string>
   <string name="morphe_flyout_menu_screen_title">Flyout meni</string>
   <string name="morphe_miniplayer_screen_title">Mini-plejer</string>
   <string name="morphe_appearance_title">Izgled</string>
   <string name="morphe_buttons_category_title">Dugmad</string>
   <string name="morphe_glass_category_title">Staklo</string>
+  <string name="morphe_glass_places_category_title">Gdje koristiti</string>
+  <string name="morphe_glass_screen_summary">Stakleni efekat navigacijske trake, mini-plejera, menija i ostalih dijelova aplikacije</string>
   <string name="morphe_cancel">Otkaži</string>
   <string name="morphe_comments_screen_summary">Odaberite koje komponente se pojavljuju u odjeljku sa komentarima</string>
   <string name="morphe_comment_translate_title">Prevedi komentare</string>
@@ -516,7 +526,7 @@ ID videozapisa koji gledate šalje se Return YouTube Dislike API-ju, a vaši lik
   <string name="morphe_do_not_show_again">Ne prikazuj ponovo</string>
   <string name="morphe_download_force_4k_title">Prisili dostupnost 4K preuzimanja</string>
   <string name="morphe_glass_opacity_title">Neproziranost stakla</string>
-  <string name="morphe_header_logo_title">The </string>
+  <string name="morphe_header_logo_title">Logotip u zaglavlju</string>
   <string name="morphe_header_logo_ai_hint">Logotip u gornjem lijevom uglu početnog ekrana</string>
   <string name="morphe_hide_action_bar_title">Sakrij traku akcija</string>
   <string name="morphe_hide_cast_button_title">Sakrij dugme Cast</string>

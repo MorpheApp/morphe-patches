@@ -139,14 +139,14 @@ Ali naj %2$s postane privzeti odjemalec?"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView je izklopljen ali ni nameščen.
 
-Za predvajanje videoposnetkov je potreben Android System WebView. Vklopite ga in posodobite na najnovejšo različijo.
+Za predvajanje videov je potreben Android System WebView. Vklopite ga in posodobite na najnovejšo različijo.
 
-Kliknite V redu za odpiranje Android System WebView."</string>
+Tapnite V redu za odprtje Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView je zastarel (različica %s).
 
-Predvajanje videoposnetkov morda ne bo delovalo, dokler Android System WebView ne posodobite na najnovejšo različijo.
+Predvajanje videov morda ne bo delovalo, dokler Android System WebView ne posodobite na najnovejšo različijo.
 
-Kliknite V redu za odpiranje Android System WebView."</string>
+Tapnite V redu za odprtje Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView ni nameščen. Nameščite ga, da popravite predvajanje videoposnetkov</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Za prijavo pritisnite spodnji gumb za nadaljevanje"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Predvaja izvirni zvok namesto različice s stisnjenim dinamičnim razponom</string>
   <string name="morphe_disable_loudness_normalization_title">Onemogoči normalizacijo glasnosti</string>
   <string name="morphe_disable_loudness_normalization_summary">Glasen zvok predvaja z izvirno glasnostjo namesto tega, da jo zniža na standardno raven</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignoriraj audio fokus</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Zmešaj zvok z glasbo, igrami, podcasts ali potokom iz druge aplikacije, tako da eden drugega ne prekine</string>
+  <string name="morphe_ignore_audio_focus_summary">Predvaja hkrati z drugimi aplikacijami, ki predvajajo ali snemajo zvok. Predvajanje se prav tako ne prekine ob telefonskih klicih ali alarmih</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Vsili izvirni jezik zvoka</string>
   <string name="morphe_force_original_audio_summary">Vedno predvaja prvotni zvočni posnetek videoposnetka namesto sinhronizirane različice</string>
@@ -305,9 +309,9 @@ Za prijavo pritisnite spodnji gumb za nadaljevanje"</string>
   <string name="morphe_video_effects_custom_error_message">"Videi se prikazujejo brez učinka, dokler koda ni popravljena. To napako sporočite umetni inteligenci, ki je napisala kodo:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Koda se konča znotraj funkcije ali komentarja, zato je bila verjetno odrezana med kopiranjem ali prilepljanjem. Prilepljeno besedilo lahko odreže pri %s znakih.
+  <string name="morphe_video_effects_custom_cut_off_message">"Koda se konča znotraj funkcije ali komentarja, zato je bila med kopiranjem ali prilepljanjem verjetno odrezana. Prilepljen besedilo je lahko odrezano pri %s znakih.
 
-Prosite AI za krajšo kodo ali kodo prilepite v delih."</string>
+Prosite AI za krajšo kodo ali kodo prilepite v delih"</string>
   <string name="morphe_video_effects_custom_copy_error">Napaka pri kopiranju</string>
   <string name="morphe_video_effects_custom_save_anyway">Shrani kljub temu</string>
   <string name="morphe_video_effects_custom_delete_title">Izbriši učinek?</string>
@@ -414,11 +418,15 @@ Namesto uporabe te funkcije priporočamo, da uporabite način strokovnjaka v Mor
   <string name="morphe_custom_font_file_summary">Izberite datoteko pisave TTF ali OTF</string>
   <string name="morphe_custom_font_file_invalid">Izbrana datoteka ni pisava TTF ali OTF</string>
   <string name="morphe_custom_font_failed_to_load">Pisave po meri ni bilo mogoče naložiti, zato je izklopljena</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Slog stekla</string>
+  <string name="morphe_glass_style_summary">Mat steklo zamegli tisto, kar je za njim; tekoče steklo pa to tudi ukrivi. Možnost Izklopljeno izklopi steklo povsod, ne glede na to, kaj je izbrano spodaj</string>
+  <string name="morphe_glass_style_entry_frosted">Mat</string>
+  <string name="morphe_glass_style_entry_liquid">Tekoče</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Stekleni meniji</string>
-  <string name="morphe_glass_menus_screen_summary">Meniji v obliki matemiranega stekla nad zamegljeno vsebino za njimi</string>
+  <string name="morphe_glass_menus_screen_title">Meni</string>
   <string name="morphe_glass_menus_title">Omogoči steklene menije</string>
-  <string name="morphe_glass_menus_summary">Prikaže menije in spodnje plošče kot matirano steklo, pri čemer je vsebina za njimi zamegljena</string>
+  <string name="morphe_glass_menus_summary">Prikaže meni in spodnje plošče kot steklo, pri čemer je vsebina za njimi zamegljena</string>
   <string name="morphe_glass_menus_opacity_summary">Do katere mere meni prekriva zamegljeno vsebino (0 je prozorno, 100 je neprozorno)</string>
   <string name="morphe_glass_menus_blur_title">Zameglitev</string>
   <string name="morphe_glass_menus_blur_summary">Do katere mere je vsebina za menijem zamegljena</string>
@@ -505,6 +513,8 @@ ID videoposnetka, ki ga gledate, se pošlje API-ju Return YouTube Dislike, vaši
   <string name="morphe_appearance_title">Izgled</string>
   <string name="morphe_buttons_category_title">Gumbi</string>
   <string name="morphe_glass_category_title">Steklo</string>
+  <string name="morphe_glass_places_category_title">Kje uporabiti</string>
+  <string name="morphe_glass_screen_summary">Stekleni učinek navigacijske vrstice, mini predvajalnika, menijev in drugih delov aplikacije</string>
   <string name="morphe_cancel">Prekliči</string>
   <string name="morphe_comments_screen_summary">Izberi katere komponente so prikazane v odseku s komentarji</string>
   <string name="morphe_comment_translate_title">Prevajaj komentarje</string>

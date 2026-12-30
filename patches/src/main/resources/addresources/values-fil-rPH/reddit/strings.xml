@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">I-save</string>
   <string name="morphe_quick_button_entry_follow">I-follow ang post</string>
   <string name="morphe_quick_button_entry_hide">Itago</string>
-  <string name="morphe_quick_buttons_action_failed">Hindi mapatakbo ang aksyong ito. Subukan ang button na Share.</string>
+  <string name="morphe_quick_buttons_action_failed">Hindi mapatakbo ang action na ito. Subukan ang button na Share</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">I-disable ang screenshot popup</string>
   <string name="morphe_disable_screenshot_popup_summary">Hindi pinapagana ang popup na lumalabas kapag kumukuha ng screenshot</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Itago ang \'Start a community\' shelf</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Limitasyon ng kamakailang binisitang community</string>
-  <string name="morphe_recently_visited_limit_summary">Piliin kung ilang community ang pananatilihin (%1$s–%2$s). Kung bababaan mo ang limitasyon, aalisin ng Reddit ang mga mas lumang entry sa susunod na bibisita ka sa isang community</string>
+  <string name="morphe_recently_visited_limit_summary">Piliin kung ilang community ang pananatilihin (%1$s-%2$s). Kung bababaan mo ang limit, tatanggalin ng Reddit ang mga lumang entry sa susunod na pagbisita mo sa isang community</string>
   <string name="morphe_recently_visited_limit_invalid">Maglagay ng buong numero mula %1$s hanggang %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Ipakita ang mga setting ng Morphe</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Awtomatikong itatanggal ang suhestiyon ng notipikasyon kapag binisita ang isang subreddit</string>
   <string name="morphe_permanently_disable_nsfw_title">Permanenteng i-disable ang NSFW content</string>
   <string name="morphe_permanently_disable_nsfw_summary">I-di-disable ang NSFW content at mga resulta ng NSFW search para sa lahat ng account at anonymous browsing. Hindi na ito maaaring bawiin</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Ang NSFW content at mga resulta ng NSFW search ay i-di-disable para sa lahat ng account at anonymous browsing.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Ang NSFW content at mga NSFW search result ay ida-disable para sa lahat ng account at anonymous browsing.
 
-Hindi na ito maaaring i-off sa app. Mababawi lamang ito sa pamamagitan ng pag-clear ng app data."</string>
+Hindi ito maaaring i-off sa app. Ang pag-clear lamang ng app data ang makakapag-undo nito"</string>
   <string name="morphe_nsfw_blocked_title">Permanente nang naka-disable ang NSFW content</string>
   <string name="morphe_nsfw_blocked_message">Hindi available ang content na ito dahil permanently disabled ang NSFW content</string>
   <string name="morphe_remove_nsfw_dialog_title">Alisin ang NSFW warning dialog</string>
@@ -672,11 +672,11 @@ Hindi na ito maaaring i-off sa app. Mababawi lamang ito sa pamamagitan ng pag-cl
   <string name="morphe_theme_contrast_bad_boxes">! Maaaring mahirap basahin ang text (%s:1). Pinapanatili ng app ang kulay ng Reddit doon</string>
   <string name="morphe_theme_reset_all">Ipawalang-bisa ang lahat ng kulay</string>
   <string name="morphe_theme_reset_all_title">Ipawalang-bisa ang lahat ng kulay?</string>
-  <string name="morphe_theme_reset_all_message">Babalik ang bawat kulay ng tema sa sariling kulay ng Reddit. Mananatili ang logo at mga setting ng font.</string>
+  <string name="morphe_theme_reset_all_message">Lahat ng theme color ay babalik sa sarili ng Reddit. Mananatili ang logo at font settings</string>
   <string name="morphe_theme_apply">I-apply</string>
   <string name="morphe_theme_apply_hint">I-restart ang Reddit para gamitin ang mga bagong kulay</string>
   <string name="morphe_theme_advanced_colors_title">Advanced na mga kulay</string>
-  <string name="morphe_theme_advanced_colors_summary">Bawat kulay nang mag-isa, lakas ng Material You at ang button ng wallpaper.</string>
+  <string name="morphe_theme_advanced_colors_summary">Bawat kulay nang mag-isa, lakas ng Material You at ang wallpaper button</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Itago ang mga trending shelf</string>
   <string name="morphe_hide_trending_shelves_summary">Itinatago ang mga Trending na shelf mula sa feed at mga mungkahi sa paghahanap</string>
@@ -854,11 +854,11 @@ Hindi na ito maaaring i-off sa app. Mababawi lamang ito sa pamamagitan ng pag-cl
   <string name="morphe_appearance_post_cards_screen_summary">Istilo ng card, bilugang card, laki ng media, at tablet grid</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Mga tema, preview, at kulay</string>
-  <string name="morphe_app_downgrade_dialog_message">"Ang Reddit installation na ito ay na-downgrade mula sa &lt;b&gt;%1$s&lt;/b&gt; patungong &lt;b&gt;%2$s&lt;/b&gt;
+  <string name="morphe_app_downgrade_dialog_message">"Ang installation na ito ng Reddit ay na-downgrade mula &lt;b&gt;%1$s&lt;/b&gt; patungong &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-Ang data ng app mula sa mas bagong bersyon ay hindi gumagana sa mga mas lumang bersyon at maaaring hindi gumana nang tama ang app.
+Ang app data mula sa mas bagong version ay hindi gumagana sa mga mas lumang version at maaaring hindi gumana nang tama ang app.
 &lt;br/&gt;&lt;br/&gt;
-Para gumamit ng mas lumang bersyon, kailangang &lt;b&gt;i-uninstall&lt;/b&gt; ang Reddit at pagkatapos ay i-install ang mas lumang bersyon."</string>
+Upang gumamit ng mas lumang version, dapat mong &lt;b&gt;i-uninstall&lt;/b&gt; ang Reddit at pagkatapos ay i-install ang mas lumang version"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Buksan ang impormasyon ng app</string>
   <string name="morphe_app_downgrade_dialog_title">Hindi suportado ang downgrade</string>
   <string name="morphe_comments_screen_title">Mga Komento</string>

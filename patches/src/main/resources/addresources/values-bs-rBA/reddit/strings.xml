@@ -81,7 +81,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_count_title">Kartice u špilu</string>
   <string name="morphe_feed_cards_stack_count_summary">Koliko se nadolazećih objava gomila iznad donje trake</string>
   <string name="morphe_feed_cards_stack_dim_amount_title">Zatamnjenje špila</string>
-  <string name="morphe_feed_cards_stack_dim_amount_summary">Koliko kartice u špilu blijede u pozadinu. 0 ih isključuje</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Koliko kartica u špilu blijedi u pozadinu. 0 ih isključuje</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Zamagljenje slagača</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Koliko kartica u slagaču je zamagljeno. 0 isključuje ovu opciju</string>
   <!-- layout.postcardstyle.postCardStylePatch -->
@@ -171,7 +171,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_community_menu_badge_summary">Sakriva crvenu tačku na dugmetu za meni zajednice u gornjem lijevom uglu</string>
   <!-- layout.contenttypefilter.contentTypeFilterPatch -->
   <string name="morphe_content_type_filter_title">Filter za vrstu sadržaja</string>
-  <string name="morphe_content_type_filter_summary">Prikaži samo jednu vrstu objava u Home i Popular feedovima. Stranice bez odgovarajućih objava zadržavaju jednu objavu, tako da se feed nastavi učitavati. Objave u Classic prikazu se uvijek prikazuju. GIF-ovi se računaju kao videozapisi. Povuci za osvježavanje kako bi primijenio</string>
+  <string name="morphe_content_type_filter_summary">Prikaži samo jednu vrstu objava u Home i Popular feedovima. Stranice bez odgovarajućih objava zadržavaju jednu objavu, tako da se feed nastavi učitavati. Objave u Classic prikazu se uvijek prikazuju. GIF-ovi se računaju kao videozapisi. Povucite za osvježavanje da biste primijenili</string>
   <string name="morphe_content_type_filter_entry_all">Sve objave</string>
   <string name="morphe_content_type_filter_entry_videos">Videozapisi</string>
   <string name="morphe_content_type_filter_entry_images">Slike</string>
@@ -246,7 +246,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_opacity_summary">Niže vrijednosti prikazuju više stranice iza navigacijske trake</string>
   <string name="morphe_glass_navigation_bar_position_title">Udaljenost od dna</string>
   <string name="morphe_glass_navigation_bar_position_summary">Podiže navigacijsku traku s dna ekrana na telefonima</string>
-  <string name="morphe_glass_navigation_bar_preset_title">Predefinisanost</string>
+  <string name="morphe_glass_navigation_bar_preset_title">Unaprijed definirano</string>
   <string name="morphe_glass_navigation_bar_preset_entry_custom">Prilagođeno</string>
   <string name="morphe_glass_navigation_bar_preset_entry_reddit">Reddit standard</string>
   <string name="morphe_glass_navigation_bar_preset_entry_ios">iOS Liquid Glass</string>
@@ -279,14 +279,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Dugmad prikazuju svoje oznake</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Dugmad prikazuju samo ikone</string>
   <string name="morphe_glass_navigation_bar_sliding_selection_title">Klizni odabir</string>
-  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Istaknuti dio klizi do odabrane dugme</string>
-  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Istaknuti dio se pomjera na odabranu dugme bez klizanja</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Istaknuti dio klizi do odabranog dugmeta</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Istaknuti dio se pomjera na odabrano dugme bez klizanja</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrast</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Jasno</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Uravnoteženo</string>
   <string name="morphe_glass_navigation_bar_strength_entry_solid">Čvrsto</string>
   <string name="morphe_glass_navigation_bar_style_title">Efekat</string>
-  <string name="morphe_glass_navigation_bar_style_entry_tinted">Zatoničano</string>
+  <string name="morphe_glass_navigation_bar_style_entry_tinted">Zatonirano</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Zamagljenje</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Početne kartice u gornjoj traci</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Kartice početnog feeda nalaze se u kapsuli između menija i avatara</string>
@@ -355,7 +355,7 @@ Second \"item\" text"</string>
   <string name="morphe_home_saved_tab_summary">Prikazuje karticu Sačuvano u traci kartica početnog feeda koja otvara vaše sačuvane objave, kada ste prijavljeni</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">Onemogući prevlačenje početnog feeda</string>
-  <string name="morphe_disable_home_feed_swipe_summary">MenuItemove početnog feeda mijenjajte samo dodirivanjem, a ne prevlačenjem u stranu</string>
+  <string name="morphe_disable_home_feed_swipe_summary">Mijenjajte kartice početnog feeda samo dodirivanjem, a ne prevlačenjem u stranu</string>
   <string name="morphe_home_feed_tabs_title">Kartice početnog feeda</string>
   <string name="morphe_home_feed_tabs_summary">Prikazuje kartice Za vas, Praćeno i Popularno na početnom feedu i omogućava prebacivanje između njih prevlačenjem. Za karticu Praćeno potreban je prijavljen račun</string>
   <!-- layout.navigation.hideNavigationButtonsPatch -->
@@ -462,7 +462,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_text_in_feed_max_lines_summary">Maksimalan broj linija teksta objave koje se prikazuju ispod medija</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Pretraži skrivene profile</string>
-  <string name="morphe_search_hidden_profiles_summary">Omogućava da pretraga profila pronaĝlazy objave profila koji skrivaju svoje objave ili komentare</string>
+  <string name="morphe_search_hidden_profiles_summary">Omogućava da pretraga profila pronalazi objave profila koji skrivaju svoje objave ili komentare</string>
   <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
   <string name="morphe_show_hidden_profile_activity_title">Prikaži skrivenu aktivnost profila</string>
   <string name="morphe_show_hidden_profile_activity_summary">Prikazuje objave i komentare profila koji ih skrivaju, koristeći Reddit pretragu. Neki mogu nedostajati</string>
@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Sačuvaj</string>
   <string name="morphe_quick_button_entry_follow">Prati objavu</string>
   <string name="morphe_quick_button_entry_hide">Sakrij</string>
-  <string name="morphe_quick_buttons_action_failed">Nije bilo moguće izvršiti ovu radnju. Pokušajte dugmetom Podijeli.</string>
+  <string name="morphe_quick_buttons_action_failed">Nije bilo moguće izvršiti ovu radnju. Pokušajte dugmetom Podijeli</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Onemogući iskačući prozor za snimku ekrana</string>
   <string name="morphe_disable_screenshot_popup_summary">Onemogućava iskačući prozor koji se pojavljuje prilikom pravljenja snimke ekrana</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Sakrij policu \"Započni zajednicu\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Limit nedavno posjećenih zajednica</string>
-  <string name="morphe_recently_visited_limit_summary">Odaberite koliko zajednica želite zadržati (%1$s–%2$s). Ako smanjite limit, Reddit će ukloniti starije unose sljedećim putom kada posjetite zajednicu</string>
+  <string name="morphe_recently_visited_limit_summary">Odaberite koliko zajednica želite zadržati (%1$s-%2$s). Ako smanjite ograničenje, Reddit će ukloniti starije stavke sljedećim putom kada posjetite zajednicu</string>
   <string name="morphe_recently_visited_limit_invalid">Unesite cijeli broj od %1$s do %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Prikaži Morphe postavke</string>
@@ -555,7 +555,7 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">Onemogućava NSFW sadržaj i NSFW rezultate pretrage za sve račune i anonimno pregledavanje. Ovo se ne može poništiti</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW sadržaj i NSFW rezultati pretrage bit će onemogućeni za sve račune i anonimno pregledavanje.
 
-Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije može poništiti ovu postavku."</string>
+Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije može poništiti ovu radnju"</string>
   <string name="morphe_nsfw_blocked_title">NSFW sadržaj je trajno onemogućen</string>
   <string name="morphe_nsfw_blocked_message">Ovaj sadržaj nije dostupan jer je NSFW sadržaj trajno onemogućen</string>
   <string name="morphe_remove_nsfw_dialog_title">Ukloni dijalog upozorenja za NSFW sadržaj</string>
@@ -672,11 +672,11 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije mož
   <string name="morphe_theme_contrast_bad_boxes">! Tekst može biti težak za čitanje (%s:1). Aplikacija zadržava Redditove boje na tom mjestu</string>
   <string name="morphe_theme_reset_all">Resetuj sve boje</string>
   <string name="morphe_theme_reset_all_title">Resetuj sve boje?</string>
-  <string name="morphe_theme_reset_all_message">Svaka boja teme se vraća na Redditove originalne boje. Logotip i postavke fonta ostaju.</string>
+  <string name="morphe_theme_reset_all_message">Svaka boja teme se vraća na originalnu Redditovu. Logotip i postavke fonta ostaju</string>
   <string name="morphe_theme_apply">Primijeni</string>
   <string name="morphe_theme_apply_hint">Ponovo pokreni Reddit da bi koristio nove boje</string>
   <string name="morphe_theme_advanced_colors_title">Napredne boje</string>
-  <string name="morphe_theme_advanced_colors_summary">Svaka boja zasebno, intenzitet Material You i dugme za pozadinu.</string>
+  <string name="morphe_theme_advanced_colors_summary">Svaka boja pojedinačno, jačina Material You i dugme za pozadinu</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Sakrij Trending police</string>
   <string name="morphe_hide_trending_shelves_summary">Sakriva Trending police iz feeda i prijedloga za pretragu</string>
@@ -696,7 +696,7 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije mož
   <string name="morphe_video_background_text">Dodirnite da se vratite na video</string>
   <string name="morphe_video_background_pause">Pauziraj</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Sakrij policu \"Videozaprvo vama\"</string>
+  <string name="morphe_hide_videos_for_you_shelf_title">Sakrij policu \"Videozapisi za vas\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Sakrij pregledane objave</string>
   <string name="morphe_hide_viewed_posts_summary">Objave koje ste pregledali dok je ovo uključeno bit će izostavljene sljedećim putom kada se učitaju feed-ovi Početna, Praćeni ili Popularno. Stranice bez novih objava zadržavaju jednu objavu kako bi se feed nastavio učitavati. Lista pregledanih objava ostaje na vašem uređaju, a odabirom Isključi ona se briše</string>
@@ -854,11 +854,11 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije mož
   <string name="morphe_appearance_post_cards_screen_summary">Stil kartica, zaobljene kartice, veličina medija i mreža za tablet</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Teme, pregled i boje</string>
-  <string name="morphe_app_downgrade_dialog_message">"Ova instalacija Reddita je downgrade-ovana sa &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;
+  <string name="morphe_app_downgrade_dialog_message">"Ova instalacija Reddita je degradirana sa &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-Podaci aplikacije iz novije verzije ne rade sa starijim verzijama i aplikacija možda neće raditi ispravno.
+Podaci aplikacije iz novije verzije ne rade s starijim verzijama i aplikacija možda neće raditi ispravno.
 &lt;br/&gt;&lt;br/&gt;
-Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Reddit, a zatim instalirati stariju verziju."</string>
+Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Reddit, a zatim instalirati stariju verziju"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Otvori info o aplikaciji</string>
   <string name="morphe_app_downgrade_dialog_title">Downgrade nije podržan</string>
   <string name="morphe_comments_screen_title">Komentari</string>
@@ -920,7 +920,7 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_reddit_builtin_auto_dark_mode_title">Automatski tamni režim</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">Postavke &gt; Tamni režim &gt; Automatski tamni režim</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Prati tamni režim vašeg telefona ili se prebacuje pri izlasku i zalasku sunca</string>
-  <string name="morphe_reddit_builtin_themes_title">Свijetla tema i tamna tema</string>
+  <string name="morphe_reddit_builtin_themes_title">Svijetla tema i tamna tema</string>
   <string name="morphe_reddit_builtin_themes_path">Postavke &gt; Tamni način &gt; Svijetla tema / Tamna tema</string>
   <string name="morphe_reddit_builtin_themes_does">Bira temu boja za Reddit, kao što su Night ili Midnight (AMOLED)</string>
   <string name="morphe_reddit_builtin_default_view_title">Zadani prikaz</string>

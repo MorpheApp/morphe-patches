@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">保存</string>
   <string name="morphe_quick_button_entry_follow">关注帖子</string>
   <string name="morphe_quick_button_entry_hide">隐藏</string>
-  <string name="morphe_quick_buttons_action_failed">无法执行此操作。请尝试使用“分享”按钮。</string>
+  <string name="morphe_quick_buttons_action_failed">无法执行此操作。请尝试使用“分享”按钮</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">禁用截图弹窗</string>
   <string name="morphe_disable_screenshot_popup_summary">禁用在截屏时出现的弹窗</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">隐藏“创建社区”板块</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">最近访问的社区限制</string>
-  <string name="morphe_recently_visited_limit_summary">选择要保留的社区数量 (%1$s–%2$s)。如果您降低限制，Reddit 将在您下次访问社区时删除较旧的条目</string>
+  <string name="morphe_recently_visited_limit_summary">选择要保留的社区数量 (%1$s-%2$s)。如果您降低该限制，Reddit 将在您下次访问社区时删除较旧的条目</string>
   <string name="morphe_recently_visited_limit_invalid">请输入 %1$s 到 %2$s 之间的整数</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">显示 Morphe 设置</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">在访问subreddit时自动关闭通知建议对话框</string>
   <string name="morphe_permanently_disable_nsfw_title">永久禁用 NSFW 内容</string>
   <string name="morphe_permanently_disable_nsfw_summary">为所有账号和匿名浏览禁用 NSFW 内容及 NSFW 搜索结果。此操作无法撤销</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"所有账号和匿名浏览将禁用 NSFW 内容及 NSFW 搜索结果。
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"所有账号和匿名浏览都将禁用 NSFW 内容和 NSFW 搜索结果。
 
-此项设置无法在应用内关闭。只有清除应用数据才能撤销此操作。"</string>
+此设置无法在应用内关闭。只有清除应用数据才能撤销此操作"</string>
   <string name="morphe_nsfw_blocked_title">NSFW 内容已被永久禁用</string>
   <string name="morphe_nsfw_blocked_message">由于 NSFW 内容已被永久禁用，因此无法查看此内容</string>
   <string name="morphe_remove_nsfw_dialog_title">移除 NSFW 警告对话框</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! 文本可能难以阅读 (%s:1)。该应用在此保留了 Reddit 的颜色</string>
   <string name="morphe_theme_reset_all">重置所有颜色</string>
   <string name="morphe_theme_reset_all_title">重置所有颜色？</string>
-  <string name="morphe_theme_reset_all_message">所有主题颜色都将恢复为 Reddit 默认颜色。徽标和字体设置将保持不变。</string>
+  <string name="morphe_theme_reset_all_message">所有主题颜色将恢复为 Reddit 默认颜色。徽标和字体设置将予以保留</string>
   <string name="morphe_theme_apply">应用</string>
   <string name="morphe_theme_apply_hint">重启 Reddit 以使用新颜色</string>
   <string name="morphe_theme_advanced_colors_title">高级颜色</string>
-  <string name="morphe_theme_advanced_colors_summary">单独设置每种颜色、Material You 强度以及壁纸按钮。</string>
+  <string name="morphe_theme_advanced_colors_summary">独立颜色设置、Material You 强度和壁纸按钮</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">隐藏热门书架</string>
   <string name="morphe_hide_trending_shelves_summary">从信息流和搜索建议中隐藏热门标签</string>
@@ -856,9 +856,9 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_theme_screen_summary">主题、预览和颜色</string>
   <string name="morphe_app_downgrade_dialog_message">"此 Reddit 安装版本已从 &lt;b&gt;%1$s&lt;/b&gt; 降级至 &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-来自较新版本应用的数据无法在旧版本中运行，且应用可能无法正常工作。
+较高版本的应用数据无法与较低版本兼容，应用可能无法正常运行。
 &lt;br/&gt;&lt;br/&gt;
-若要使用旧版本，您必须先 &lt;b&gt;卸载&lt;/b&gt; Reddit，然后安装旧版本。"</string>
+若要使用较低版本，您必须&lt;b&gt;卸载&lt;/b&gt; Reddit，然后安装较低版本"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">打开应用详情</string>
   <string name="morphe_app_downgrade_dialog_title">不支持降级</string>
   <string name="morphe_comments_screen_title">评论</string>

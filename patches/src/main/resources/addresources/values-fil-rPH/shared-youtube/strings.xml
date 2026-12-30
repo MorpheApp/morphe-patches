@@ -137,16 +137,16 @@ Gawing default na kliyente ang %2$s?"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">Maaaring magdulot ng mga isyu sa playback ang pag-off ng setting na ito</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Naka-off ang Android System WebView o hindi ito naka-install.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Naka-off o hindi naka-install ang Android System WebView.
 
 Kailangan ng Android System WebView para sa pag-play ng video. I-on ito at i-update sa pinakabagong bersyon.
 
-I-tap ang OK para buksan ang Android System WebView."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Luma na ang bersyon ng Android System WebView (bersyon %s).
+I-tap ang OK para buksan ang Android System WebView"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Luma na ang bersyon ng Android System WebView (%s).
 
-Maaaring magkaroon ng error sa pag-play ng video hanggang sa ma-update ang Android System WebView sa pinakabagong bersyon.
+Maaaring mabigo ang pag-play ng video hanggang sa ma-update ang Android System WebView sa pinakabagong bersyon.
 
-I-tap ang OK para buksan ang Android System WebView."</string>
+I-tap ang OK para buksan ang Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Hindi naka-install ang Android System WebView. I-install ito para maayos ang pag-play ng video</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Para mag-sign in, pindutin ang continue sa ibaba"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Pinapatugtog ang orihinal na audio sa halip na ang bersyong may compressed dynamic range</string>
   <string name="morphe_disable_loudness_normalization_title">I-disable ang loudness normalization</string>
   <string name="morphe_disable_loudness_normalization_summary">Pinapatugtog ang malakas na audio sa orihinal nitong volume sa halip na ibaba ito sa isang standard na antas</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Balewalain ang audio focus</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Ihalo ang tunog sa musika, mga laro, podcast o stream mula sa ibang app nang hindi pinapatigil ng isa ang isa pa</string>
+  <string name="morphe_ignore_audio_focus_summary">Tumutugtog kasabay ng iba pang mga app na nagpapatugtog o nagrerekord ng tunog. Hindi rin hihinto ang pag-playback para sa mga tawag sa telepono o mga alarm</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Puwersahan ang orihinal na tunog ng wika</string>
   <string name="morphe_force_original_audio_summary">Palaging pinatutugtog ang orihinal na audio track ng video sa halip na isang dubbed na bersyon</string>
@@ -305,9 +309,9 @@ Para mag-sign in, pindutin ang continue sa ibaba"</string>
   <string name="morphe_video_effects_custom_error_message">"Ipinapakita ang mga video nang walang effect hanggang sa maayos ang code. Ibigay ang error na ito sa AI na sumulat ng code:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Ang code ay nagtatapos sa loob ng isang function o comment, kaya malamang na naputol ito habang kinokopya o i-pinapaste. Ang i-pinasteng text ay maaaring maputol sa %s na mga character.
+  <string name="morphe_video_effects_custom_cut_off_message">"Ang code ay nagtatapos sa loob ng isang function o comment, kaya malamang na naputol ito habang kinokopya o pino-paste. Ang pino-paste na text ay maaaring maputol sa %s na mga character.
 
-Hilingin sa AI ang mas maikling code, o i-paste ang code nang patingi-tingi."</string>
+Humingi ng mas maikling code sa AI, o i-paste ang code nang patingi-tingi"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopyahin ang error</string>
   <string name="morphe_video_effects_custom_save_anyway">I-save pa rin</string>
   <string name="morphe_video_effects_custom_delete_title">Burahin ang effect?</string>
@@ -414,11 +418,15 @@ Kapag na-off ito sa susunod, inirerekomenda na i-clear ang app data upang maiwas
   <string name="morphe_custom_font_file_summary">Pumili ng TTF o OTF na font file</string>
   <string name="morphe_custom_font_file_invalid">Ang napiling file ay hindi isang TTF o OTF na font</string>
   <string name="morphe_custom_font_failed_to_load">Hindi ma-load ang custom na font at naka-off ito</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Estilo ng glass</string>
+  <string name="morphe_glass_style_summary">Binubura ng frosted glass ang hitsura ng nasa likod nito, binabaluktot din ito ng liquid glass. Pinapatay ng Off ang glass kahit saan, anuman ang piliin sa ibaba</string>
+  <string name="morphe_glass_style_entry_frosted">Frosted</string>
+  <string name="morphe_glass_style_entry_liquid">Liquid</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Mga glass menu</string>
-  <string name="morphe_glass_menus_screen_summary">Mga menu na parang frosted glass sa ibabaw ng malabong content sa likod ng mga ito</string>
+  <string name="morphe_glass_menus_screen_title">Mga Menu</string>
   <string name="morphe_glass_menus_title">I-enable ang mga glass menu</string>
-  <string name="morphe_glass_menus_summary">Ipinapakita ang mga menu at bottom sheet bilang frosted glass, kung saan malabo ang nilalaman sa likuran nito</string>
+  <string name="morphe_glass_menus_summary">Ipinapakita ang mga menu at bottom sheet bilang glass, na may blurred na content sa likuran ng mga ito</string>
   <string name="morphe_glass_menus_opacity_summary">Kung gaano tinatakpan ng menu ang malabong nilalaman (0 ay malinaw, 100 ay opaque)</string>
   <string name="morphe_glass_menus_blur_title">Blur</string>
   <string name="morphe_glass_menus_blur_summary">Kung gaano kalabo ang nilalaman sa likod ng menu</string>
@@ -505,6 +513,8 @@ Ang ID ng video na iyong pinapanood ay ipinapadala sa Return YouTube Dislike API
   <string name="morphe_appearance_title">Hitsura</string>
   <string name="morphe_buttons_category_title">Mga Button</string>
   <string name="morphe_glass_category_title">Salamin</string>
+  <string name="morphe_glass_places_category_title">Saan ito gagamitin</string>
+  <string name="morphe_glass_screen_summary">Glass effect ng navigation bar, ng miniplayer, mga menu at iba pang bahagi ng app</string>
   <string name="morphe_cancel">Kanselahin</string>
   <string name="morphe_comments_screen_summary">Pumili kung aling mga component ang lalabas sa comments section</string>
   <string name="morphe_comment_translate_title">Isalin ang mga komento</string>

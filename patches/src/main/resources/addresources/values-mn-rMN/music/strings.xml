@@ -30,7 +30,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_android_auto_uploaded_albums">Байршуулсан цомгууд</string>
   <string name="morphe_music_android_auto_uploaded_artists">Байршуулсан уран бүтээлчид</string>
   <!-- app.morphe.patches.music.interaction.jam -->
-  <string name="morphe_music_jam_update_host_controls">Түр зогсоох болон үргэлжлүүлэх функцийг ашиглахын тулд хүлээн авагчийн Jam патчийг шинэчлээрэй</string>
+  <string name="morphe_music_jam_update_host_controls">Host-ийн Jam патчийг түр зогсоох болон үргэлжлүүлэх функцийг ашиглахаар шинэчлэх</string>
   <string name="morphe_music_jam_probe_title">Jam дарааллын хуваалцах</string>
   <string name="morphe_music_jam_probe_summary">Ойр орчинд байгаа Jam-ийг эхлүүлэх эсвэл нэгдэж, Jam Layer-ээр дамжуулан дарааллын жагсаалтыг засварлаарай</string>
   <string name="morphe_music_jam_enabled_title">Jam дарааллын хуваалцахыг идэвхжүүлэх</string>
@@ -553,6 +553,8 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Шилэн мини-плеерийн зургийг бөөрөнхий болгож, дуу тоглуулах үед диск шиг эргэлдүүлнэ</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Прогресс барыг нуух</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Шилэн мини-плеерийн доод хэсэгт байрлах прогресс барыг нууна</string>
+  <string name="morphe_music_liquid_glass_tint_title">Өнгө</string>
+  <string name="morphe_music_liquid_glass_tint_summary">Гэрэлтэй агуулгын дээр дүрс болон текстийг уншихад хялбар болгох зөөлөн давхарга нэмнэ</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Нүүр</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Дээжүүд</string>
@@ -702,9 +704,9 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_music_soundproof_sheet_live_failed">SoundProof-той холбогдож чадсангүй. Саналаа өгсөн тоо нь өдрийн мэдээллийн сангаас харагдаж байгаа бөгөөд санал өгөх боломжгүй байна</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof-ийн санал хураалт амжилтгүй боллоо</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"Уран бүтээлчдийн мэдээлэл SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps)-оос өдөр бүр нэг удаа татагдаж шинэчлэгддэг. Алгасах нь таны тоглуулж буй зүйлийн талаар юу ч илгээхгүй. SoundProof хүснэгтийг нээхэд сүүлийн үеийн саналаа харах болон санал өгөх зорилгоор одоогийн уран бүтээлчийн нэрийг SoundProof сервер рүү илгээдэг. Сервер нь санал өгөгчдийг IP хаягаар нь ялгадаг тул таны санал өөр сүлжээнд өөр харагдаж болно.
+  <string name="morphe_music_soundproof_about_summary">"Уран бүтээгчийн мэдээлэл нь SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps)-оос өдөрт нэг удаа татагддаг. Алгасах сонголтыг сонговол таны юу сонсож байгаа талаарх мэдээлэл илгээхгүй. SoundProof хуудсыг нээхэд сүүлийн үеийн саналаа харах болон санал өгөхийн тулд одоогийн уран бүтээгчийн нэрийг SoundProof сервер рүү илгээнэ. Сервер нь санал өгөгчдийг IP хаягаар нь ялгадаг тул таны санал өөр сүлжээнд өөрөөр харагдаж болно
 
-Өгөгдлийн сан нь ODC Open Database License (ODbL) лицензийн дагуу зөвшөөрөгдсөн. xoundbyte-ийн Soul Over AI-аас авсан бичлэгүүд нь CC BY 4.0 лицензийн дагуу зөвшөөрөгдсөн. SoundProof болон Soul Over AI-тай холбогдоогүй, тэдгээрийн дэмжлэггүйгээр ажилладаг."</string>
+Өгөгдлийн сан нь ODC Open Database License (ODbL)-ийн зөвшөөрөлтэй. xoundbyte-ийн Soul Over AI-аас авсан бичлэгүүд нь CC BY 4.0-ийн зөвшөөрөлтэй. SoundProof эсвэл Soul Over AI-тай холбогдоогүй, тэдгээрийн дэмжлэгийг аваагүй болно"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">Таны бүртгүүлсэн уран бүтээлчид болон сувгуудын шинэ видео, цомог, синглүүд энд харагдана</string>
   <string name="morphe_music_subscriptions_loading">Таны бүртгүүлсэн бусад сувгуудыг ачаалж байна</string>
@@ -730,7 +732,6 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">Шилэн үйлдлийн товчнууд</string>
   <string name="morphe_music_glass_action_buttons_summary">Тоглуулагчийн \"таалагдах\" болон \"хуваалцах\" гэх мэт үйлдлийн товчнуудыг шилэн загвараар харуулж, хөдөлгөөнт зургийн дээр уншигдах байдлыг хангана</string>
   <string name="morphe_music_sharp_album_art_corners_title">Альбомын зургийн хурц булан</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Тоглуулагчийн альбомын зургийг дугуй булангийн оронд дөрвөлжин булантайгаар харуулна</string>
@@ -760,14 +761,14 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_music_lyrics_source_all_disabled">Бүх үйлчилгээ үзүүлэгчид идэвхгүй болсон - суурилуулсан болон суулгагдсан дууны үгс</string>
   <string name="morphe_music_lyrics_source_reset_title">Нийлүүлэгчийн дарааллыг шинэчлэх үү?</string>
   <string name="morphe_music_lyrics_source_reset_message">Нийлүүлэгчдийг анхны тэргүүлэх дарааллаар нь сэргээх</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist-д мөн UniDict хэрэгтэй: Offline Dictionary үйлчилгээ үзүүлэгчид \"Chinese and Cantonese characters (UniDict)\"-ийг сонгоод, эхлээд татаж дуусгана уу. Үүнгүйгээр үсэгт суурилсан жагсаалт ямар ч уншлага өгөхгүй.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist-д UniDict шаардлагатай: Offline Dictionary провайдер дээр \"Chinese and Cantonese characters (UniDict)\"-ийг чагтлаад, эхлээд татаж дуусахыг хүлээгээрэй. Үүнгүйгээр тэмдэгт уншдаг жагсаалт нь уншлыг гаргаж ирэхгүй
 
-Rime Wordlist-ийн уншах жагсаалтуудыг сонгоод, татахын тулд Save дээр дарна уу. Нэмсэн жагсаалтыг сонголтоос хасвал устгагдана.
+Rime Wordlist-ийн унших ёстой жагсаалтуудыг чагталж, дараа нь татаж авахын тулд Хадгалах товчийг дарна уу. Таны нэмсэн жагсаалтыг чагталтыг нь авснаар устгана
 
-Жагсаалт бүр таны үг-уншлагын хүснэгт, мөр бүр ийм хэлбэртэй .dict.yaml файл байна:
+Жагсаалт бүр нь таны өөрийн үг-уншлгын хүснэгт бөгөөд дараах мөрүүд бүхий .dict.yaml файл байна:
 字 ham
 典 din2
-Табууд багануудыг тусгаарлана: үг, түүний уншлага, сонголтоор тэр уншлагын жин. # эхэлсэн мөрүүдийг үл тооно. Толгойд импортолсон жагсаалтуудыг мөн татна."</string>
+Баганануудыг Tab-аар тусгаарлана: үг, түүний уншлага, мөн сонголтоор уншлгын жин. # тэмдэгтээр эхэлсэн мөрүүдийг алгасна. Толгой хэсэгт импорт хийсэн жагсаалтууд мөн татагдана"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Дээрх хэлний хувьд Rime үгийн сан сонгогдоогүй байна. Сонгохын тулд энэ нэр дээр дарна уу, эсвэл жагсаалттай хэлийг сонгоно уу</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Rime-ийн үгийн сан нэмэх</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">字 ham, 典 din2 гэх мэт мөртэй .dict.yaml файл, эсвэл түүнийг агуулсан zip файл. Табууд үг, түүний уншлага, сонголтоор тэр уншлагын жинг тусгаарлана. Толгойд импортолсон жагсаалтуудыг мөн татна. Жагсаалтыг сонгоод Save дарахад татагдана. Лицензийг шалгах нь таны үүрэг</string>
@@ -829,8 +830,8 @@ Rime Wordlist-ийн уншах жагсаалтуудыг сонгоод, та�
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Татаж авах үед дууны үгийг автоматаар татах</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Татаж авсан дуунууд болон тоглолтын жагсаалтуудад одоо байгаа татаж авсан файлуудыг оролцуулан дууны үгийг тусдаа хадгалах, татаж авсан файлыг устгах үед тэдгээрийг устгах, мөн экспорт хийсэн аудио файлуудад нэмэх</string>
   <string name="morphe_music_lyrics_download_notif_title">Офлайн дууны үг</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Офлайн дууны үгтэй дуунуудыг хайж байна...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Офлайн дууны үг хадгалж байна (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Офлайн дууны үгсийг хайж байна…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Офлайн дууны үгсийг хадгалж байна (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Офлайн дууны үг хадгалагдлаа (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Токен авах</string>
   <string name="morphe_music_token_dialog_log_in">Нэвтрэх</string>
@@ -854,20 +855,20 @@ Cookie хуулж тавих алхмууд:
 2. DevTools → Application → Cookies → open.spotify.com цэсийг нээх
 3. \"sp_dc\" утгыг хуулах"</string>
   <string name="morphe_music_spotify_login_title">Spotify-д нэвтрэх</string>
-  <string name="morphe_music_spotify_login_confirm">"Spotify-ийн нэвтрэх хуудас энэ аппликейшн дотор нээгдэх бөгөөд та нэвтэрсний дараа sp_dc cookie хадгалагдана.
+  <string name="morphe_music_spotify_login_confirm">"Spotify-ийн нэвтрэх хуудас энэ аппликейшн дээр нээгдэх бөгөөд нэвтэрсний дараа sp_dc куки хадгалагдана
 
-Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ийн ашиглалтын нөхцөлд нийцэхгүй бөгөөд Spotify тухайн бүртгэлийг блоклох эсвэл идэвхгүй болгох магадлалтай.
+Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ийн ашиглалтын нөхцөлд нийцэхгүй бөгөөд Spotify тухайн бүртгэлийг хаах эсвэл түдгэлзүүлж болзошгүй
 
-Имэйл, нууц үг эсвэл нэвтрэх кодоор нэвтрэнэ үү. Google, Facebook эсвэл Apple-аар нэвтрэх нь энд ажиллахгүй байж болзошгүй."</string>
+Имэйл, нууц үг эсвэл нэвтрэх кодоор нэвтрэнэ үү. Google, Facebook эсвэл Apple-аар нэвтрэх нь энд ажиллахгүй байж болзошгүй"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc хадгалагдлаа</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc устгагдлаа</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc-ийн хугацаа дууссан. Тохиргоо хэсэгт шинээр оруулна уу</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: sp_dc буруу байна - шалгаад дахин оролдоно уу</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music токен нь сонголтоор оруулна. Токенгүй бол Lyrically-г нөөц хувилбараар ашиглана</string>
   <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics-ийн клиент түлхүүр</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics аппликейшны каталогоос Morphe-ийг нэмээд, хүлээн авсан клиент түлхүүрээ хуулж тавина уу.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics апп-ын каталогоос Morphe-ийг нэмээд, хүлээн авсан клиент түлхүүрээ хуулж тавина уу
 
-Нийтийн түлхүүрийг (sl_pk_...) ашиглана уу. Нууц түлхүүрийг (sl_sk_...) хэзээ ч бүү оруулна уу - нууц түлхүүрүүд зөвхөн сервер дээр байх ёстой."</string>
+Нийтилж болох түлхүүрийг (sl_pk_...) ашиглана уу. Нууц түлхүүр (sl_sk_...) хэзээ ч бүү оруул - нууц түлхүүрүүд зөвхөн сервер дээр байх ёстой"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: клиент түлхүүр хадгалагдлаа</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: клиент түлхүүр устгагдлаа</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: клиентийн түлхүүр буруу байна - sl_pk_-ээр эхлэх нийतлэл түлхүүр ашиглана уу</string>
@@ -1020,8 +1021,8 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_share_photo_failed">Сонгосон зургийг ачаалж чадсангүй</string>
   <string name="morphe_music_lyrics_share_card_cta">Картыг хуваалцах</string>
   <string name="morphe_music_lyrics_copy_text_cta">Текстийг хуулах</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Зураг ачаалж байна...</string>
-  <string name="morphe_music_lyrics_share_preparing">Карт үүсгэж байна...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Зураг ачаалж байна…</string>
+  <string name="morphe_music_lyrics_share_preparing">Карт үүсгэж байна…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Өнгөний дээж %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Үл мэдэгдэх трек</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Хятад болон Кантон ханз (UniDict, ~8 МБ)</string>
@@ -1169,12 +1170,12 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Хамгийн бага утга нь 0 эсвэл түүнээс их байх ёстой. Хамгийн их утга нь 0-ээс их бөгөөд хамгийн бага утгаас багагүй байх ёстой</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Мөрний уртын хязгаар</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Мини-тоглуулагч болон MediaSession-ийн дууны үг, уран бүтээлчийн мөрийн хязгаарлалт болон бүтэн өргөн тэмдэгтийн жин</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Дууны үгний мөрний хязгаар
-Урт дууны үгийг тэнцвэртэй хоёр хувааж зааглана. 0 нь хуваах үйлдлийг идэвхгүй болгоно."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_artist">"Уран бүтээлчийн мөрний хязгаар
-Бөглөсөн трекийн форматыг ээлжлэн гардаг фреймүүдэд хуваана. 0 нь хуваах үйлдлийг идэвхгүй болгоно."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Дууны үгийн мөрийн хязгаар
+Урт дууны үгсийг тэнцвэржүүлсэн хоёр хувааж салгана. 0 бол салгахгүй гэсэн үг"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_artist">"Уран бүтээлчийн мөрийн хязгаар
+Бүртгэгдсэн трек форматыг ээлжлэн гардаг фрэймүүдэд хуваана. 0 бол салгахгүй гэсэн үг"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"Бүрэн өргөний тэмдэгтийн жин
-Хоёр хязгаарлалтад хоёуланд нь хамаарна. 1.75 дээр дөрвөн бүрэн өргөний тэмдэгтийг 7 гэж тооцно."</string>
+Хоёр хязгаарлалтад хоёуланд нь хамаарна. 1.75 дээр дөрвөн бүрэн өргөний тэмдэгтийг 7 гэж тооцно"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">0-оос 10000 хүртэлх бүхэл тоон хязгаарлалт болон 0-ээс их тэмдэгтийн жинг оруулна уу</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">Хөгжмийн завсарлага</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">Хөгжмийн завсарлага үеэр Miniplayer болон MediaSession-д харагддаг. Мөр бүр нь нэг хөдөлгөөний фрейм юм. {t} нь гарчиг, {a} нь уран бүтээлч, {lrc} нь дууны сүүлчийн мөр юм</string>
@@ -1269,9 +1270,9 @@ SponsorBlock хэсгийг бүртгэхийн тулд доорх хэсэг�
   <string name="morphe_music_lyrics_transcribe_no_text">Тааруулах дууны үг алга - оронд нь хөрвүүлж байна</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC энэ дууг боловсруулж чадсангүй</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">Энэ дууны хувьд QuickLRC-ийн эрх дууссан байна</string>
-  <string name="morphe_music_lyrics_about_summary">"Дууны үгсийг гарчиг болон уран бүтээлчийн нэрээр хайж олно. Ердийн бус мета өгөгдөл нь юу ч олохгүй эсвэл буруу хувилбарыг олох магадлалтай. Хувилбарыг солихын тулд \"Шинэчлэх\" цэснүүдийг ашиглана уу. * тэмдэглэгээтэй нийлүүлэгчид токен шаарддаг. Идэвхжүүлсэн бүх нийлүүлэгчдэд таны заасан дарааллаар хүсэлт илгээхгүй бөгөөд хариу өгөх хурднээс нь хамаарч хариу ирнэ.
+  <string name="morphe_music_lyrics_about_summary">"Дууны үгийг гарчиг болон уран бүтээлчээр хайх бөгөөд мета өгөгдөл ер бусын тохиолдолд юу ч олохгүй эсвэл буруу хувилбарыг олох магадлалтай. Хувилбарыг солихын тулд шинэчлэлийг ашиглана уу. * тэмдэглэгээтэй нийлүүлэгчид токен шаарддаг. Идэвхжүүлсэн бүх нийлүүлэгчдийг үргэлж таны заасан дарааллаар хүсэхгүй, харин тэдгээрийн хариу өгөх хурдностийг үндэслэн хариу өгнө.
 
-Дууны үгс нь Morphe-тэй хамааралгүй, түүний ивээн тэтгэлийг авдаггүй эсвэл дэмждэггүй гуравдагч талын үйлчилгээнээс ирдэг. Тэдгээр нь байгаагаар нь ашиглагдах бөгөөд дууны үгс, тэдгээрийн хүртээмж болон лиценз нь тухайн үйлчилгээ болон лиценз эзэмшигчдэд хамаарна. Тэдгээрийг ашиглах нь тухайн үйлчилгээний үйлчилгээний нөхцөлд захирагдана. Идэвхжүүлсэн үйлчилгээнд зөвхөн таны хайсан мэдээлэл болох гарчиг, уран бүтээлчийн нэр, мөн тухайн үйлчилгээнд шаардлагатай бол видео ID илгээгдэнэ. Сонголттой AI endpoint болон QuickLRC транскрипц нь зөвхөн таныг тохируулсны дараа ажиллаж, дууны үгсийн текст эсвэл трекийн видео URL-ийг хүлээн авна."</string>
+Дууны үг нь Morphe-тэй хамааралгүй, түүний ивээн тэтгэлгэсэн эсвэл баталгаажуулсан бус гуравдагч талын үйлчилгээнээс ирдэг. Тэдгээрийг байгаагаар нь ашиглах бөгөөд дууны үг, тэдгээрийн хүртээмж, лиценз нь тухайн үйлчилгээ болон тэдгээрийн лицензлэгчдэд хамаарах бөгөөд тэдгээрийг ашиглах нь үйлчилгээний нөхцөлд захирагдана. Идэвхжүүлсэн үйлчилгээнд зөвхөн таны хүссэн хайлт буюу гарчиг, уран бүтээлч, мөн тухайн үйлчилгээнд шаардлагатай бол видео ID очих болно. Нэмэлт AI төгсгөл болон QuickLRC транскрипци нь зөвхөн таны тохируулгын дараа ажиллаж, дууны үг эсвэл трекийн видео URL-ыг хүлээн авна"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Зөвхөн ашигладаг үйлчилгээ үзүүлэгчдээ идэвхжүүлж эсвэл анхдагч тохиргоогоо үлдээгээрэй - байнгын хүсэлтүүд нь жижиг олон нийтийн дууны үгний сайтуудыг хэт ачаалж болзошгүй</string>
   <string name="morphe_music_lyrics_hide_info_title">Зохиогчийн мөрийг нуух</string>
   <string name="morphe_music_lyrics_hide_info_summary">Дууны үгний доор харагдаж буй зохиогчийн мөрийг нуух</string>
@@ -1386,9 +1387,9 @@ SponsorBlock хэсгийг бүртгэхийн тулд доорх хэсэг�
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Энэ дууны %s холбоос олдсонгүй</string>
   <string name="morphe_music_background_audio_video_search_title">Ард фон дээр хайх</string>
-  <string name="morphe_music_background_audio_video_search_summary">Дуу тоглогдож байх хооронд тухайн трекийн нөгөө хувилбарыг хайх бөгөөд ингэснээр шилжих хугацааг хурдасгаж, шилжүүлэгч дээрх цэг нь хөгжмийн видео олдсоныг илтгэнэ. Илүү их дата болон батерей зарцуулна</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Зөвхөн Wi-Fi дээр хайх</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">Мобайл дата дээр ард фон дээр хайх функц түр зогсно. Шилжүүлэгч дээр дарахад хайлт хийгдэнэ</string>
+  <string name="morphe_music_audio_video_search_summary">Трек тоглогдож байх үед тухайн трекийн өөр хувилбарыг хайх бөгөөд ингэснээр солих үйл явц хурдан болж, сольцын цэг нь хөгжмийн видео олдсоныг илтгэнэ. Илүү их дата болон батерей зарцуулна</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Зөвхөн Wi-Fi дээр</string>
+  <string name="morphe_music_audio_video_search_entry_always">Үргэлж</string>
   <string name="morphe_music_audio_video_switch_versions">Хувилбараа сонгоно уу</string>
   <string name="morphe_music_audio_video_switch_search_again">Дахин хайх</string>
   <string name="morphe_music_audio_video_switch_current_picture">Одоогийн видеог харуулах</string>
@@ -1673,9 +1674,19 @@ SponsorBlock хэсгийг бүртгэхийн тулд доорх хэсэг�
   <string name="morphe_music_smart_downloads_sync_other_account_message">"Энэ төхөөрөмжийн нөөцлөлтийн дуун жагсаалтыг энэ данснаас олж чадсангүй. Үүнийг өөрчилсөн эсвэл устгасан, эсвэл өөр данс нэвтэрсэн байна.
 
 Яг одоо энэ дансыг нөөцлөлтөд ашиглах уу?"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">Сайн байна уу, таны дуртай дуунуудтай буцаж ирлээ! %1$s дууг сэргээлээ (%2$s татахаар дараалалд орсон).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Сайн байна уу, би таны Дуртай дуунуудтай эргэж ирлээ! %1$s дуу сэргээгдлээ (%2$s татаж авахаар дараалалд орсон)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">Сайн байна уу, таны дуртай дуунуудтай буцаж ирлээ!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Би ч бас санаж байсан! Таны дуртай ухаалаг татсан дуунууд яг энд байна.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Би ч бас таныг санасан! Таны дуртай Ухаалаг татаж авалтууд энд буцаж ирлээ</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">Сэтгэгдлийг орчуулахад ашигласан хэл болон үйлчилгээ</string>
+  <string name="morphe_live_chat_translate_exclude_title">Хасагдуулсан хэлнүүд</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Эдгээр хэл дээрх сэтгэгдлүүдийг орчуулдаггүй</string>
+  <string name="morphe_caption_language_search">Хэл хайх</string>
+  <string name="morphe_caption_language_no_matches">Тохирох хэл олдсонгүй</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Орчуулгын үйлчилгээ үзүүлэгч</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API түлхүүр</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">Таны DeepL API түлхүүр. Хэрэв DeepL-ийн сарын хязгаар дүүрэх зэрэг алдаа гарвал Google Translate-ийг ашиглана</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ж.нь шинэчлэх товчийг нуух, дууны үгийг харуулах, ивээн тэтгэгчийн хэсгүүдийг алгасах</string>
   <string name="morphe_settings_assistant_offtopic_note">Би зөвхөн YouTube Music аппликейшнийг тохируулах болон өөрчлөх тохиргоонуудыг олдог. \"Шинэчлэх товчийг нуух\" эсвэл \"Текст харуулах\" гэх мэт зүйлийг туршаад үзээрэй</string>
@@ -1844,9 +1855,9 @@ SponsorBlock хэсгийг бүртгэхийн тулд доорх хэсэг�
   <string name="morphe_music_ask_music_replace_message">%s-ийг өөр дуугаар солих</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Спектрограм</string>
-  <string name="morphe_music_spectrogram_summary">Тоглуулагчийн цэсэнд Спектрограмм нэмнэ, энэ нь дууны шууд спектрограммыг харуулна</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">Дээд талын самбар дахь Спектрограмм товч</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">Спектрограммыг тоглуулагчийн цэснээс тоглуулагчийн дээд самбар руу зөөнө</string>
+  <string name="morphe_music_spectrogram_button_summary">Дууны шууд спектрограммыг харуулна</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">Тоглуулагчийн цэсэнд</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">Тоглуулагчийн дээд хэсэгт</string>
   <string name="morphe_music_spectrogram_settings">Тохиргоо</string>
   <string name="morphe_music_spectrogram_now">одоо</string>
   <string name="morphe_music_spectrogram_waiting">Энд харахын тулд дуу тоглуулна уу</string>

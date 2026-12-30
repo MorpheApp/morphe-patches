@@ -137,16 +137,16 @@ Jadikan %2$s sebagai klien bawaan?"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">Mematikan setelan ini dapat menyebabkan masalah pemutaran</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView dinonaktifkan atau tidak terinstal.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView dimatikan atau tidak terinstal.
 
-Pemutaran video memerlukan Android System WebView. Aktifkan dan perbarui ke versi terbaru.
+Pemutaran video membutuhkan Android System WebView. Aktifkan dan perbarui ke versi terbaru.
 
-Ketuk OK untuk membuka Android System WebView."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView sudah usang (versi %s).
+Ketuk OK untuk membuka Android System WebView"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView sudah kedaluwarsa (versi %s).
 
 Pemutaran video mungkin gagal sampai Android System WebView diperbarui ke versi terbaru.
 
-Ketuk OK untuk membuka Android System WebView."</string>
+Ketuk OK untuk membuka Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView tidak terinstal. Instal untuk memperbaiki pemutaran video</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Untuk masuk, tekan lanjutkan di bawah"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Memutar audio asli alih-alih versi dengan rentang dinamis yang terkompresi</string>
   <string name="morphe_disable_loudness_normalization_title">Nonaktifkan normalisasi loudness</string>
   <string name="morphe_disable_loudness_normalization_summary">Memutar audio keras pada volume aslinya alih-alih menurunkannya ke level standar</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Abaikan fokus audio</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Campurkan suara dengan musik, game, podcast, atau streaming dari aplikasi lain tanpa salah satunya menghentikan yang lain</string>
+  <string name="morphe_ignore_audio_focus_summary">Diputar bersamaan dengan aplikasi lain yang memutar atau merekam suara. Pemutaran juga tidak terhenti karena panggilan telepon atau alarm</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Paksa bahasa audio asli</string>
   <string name="morphe_force_original_audio_summary">Selalu memutar trek audio asli video tersebut daripada versi sulih suara</string>
@@ -307,7 +311,7 @@ Untuk masuk, tekan lanjutkan di bawah"</string>
 %s"</string>
   <string name="morphe_video_effects_custom_cut_off_message">"Kode berakhir di dalam fungsi atau komentar, jadi kemungkinan terpotong saat disalin atau ditempel. Teks yang ditempel dapat terpotong pada %s karakter.
 
-Minta kode yang lebih pendek kepada AI, atau tempel kode dalam beberapa bagian."</string>
+Minta kode yang lebih pendek kepada AI, atau tempelkan kode secara bertahap"</string>
   <string name="morphe_video_effects_custom_copy_error">Kesalahan penyalinan</string>
   <string name="morphe_video_effects_custom_save_anyway">Tetap simpan</string>
   <string name="morphe_video_effects_custom_delete_title">Hapus efek?</string>
@@ -414,11 +418,15 @@ Jika kemudian dinonaktifkan, disarankan untuk menghapus data aplikasi guna mence
   <string name="morphe_custom_font_file_summary">Pilih file font TTF atau OTF</string>
   <string name="morphe_custom_font_file_invalid">File yang dipilih bukan font TTF atau OTF</string>
   <string name="morphe_custom_font_failed_to_load">Font kustom tidak dapat dimuat dan dinonaktifkan</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Gaya kaca</string>
+  <string name="morphe_glass_style_summary">Kaca buram mengaburkan apa yang ada di belakangnya, kaca cair juga membengkokkannya. Matikan akan menonaktifkan kaca di mana saja, apa pun yang dipilih di bawah</string>
+  <string name="morphe_glass_style_entry_frosted">Buram</string>
+  <string name="morphe_glass_style_entry_liquid">Cair</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Menu kaca</string>
-  <string name="morphe_glass_menus_screen_summary">Menu seperti kaca buram di atas konten yang dikaburkan di belakangnya</string>
+  <string name="morphe_glass_menus_screen_title">Menu</string>
   <string name="morphe_glass_menus_title">Aktifkan menu kaca</string>
-  <string name="morphe_glass_menus_summary">Menampilkan menu dan lembar bawah sebagai kaca buram, dengan konten di belakangnya dibuat blur</string>
+  <string name="morphe_glass_menus_summary">Menampilkan menu dan bottom sheet sebagai kaca, dengan konten di belakangnya menjadi buram</string>
   <string name="morphe_glass_menus_opacity_summary">Seberapa banyak menu menutupi konten yang blur (0 adalah bening, 100 adalah tidak tembus pandang)</string>
   <string name="morphe_glass_menus_blur_title">Buram</string>
   <string name="morphe_glass_menus_blur_summary">Seberapa banyak konten di belakang menu dibuat blur</string>
@@ -505,6 +513,8 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
   <string name="morphe_appearance_title">Tampilan</string>
   <string name="morphe_buttons_category_title">Tombol</string>
   <string name="morphe_glass_category_title">Kaca</string>
+  <string name="morphe_glass_places_category_title">Tempat penggunaan</string>
+  <string name="morphe_glass_screen_summary">Efek kaca pada bilah navigasi, miniplayer, menu, dan bagian lain dari aplikasi</string>
   <string name="morphe_cancel">Batalkan</string>
   <string name="morphe_comments_screen_summary">Pilih komponen mana yang akan ditampilkan di bagian komentar</string>
   <string name="morphe_comment_translate_title">Terjemahkan komentar</string>

@@ -141,12 +141,12 @@ Définir %2$s comme client par défaut ?"</string>
 
 La lecture des vidéos nécessite Android System WebView. Activez-le et mettez-le à jour vers la dernière version.
 
-Appuyez sur 'OK' pour ouvrir Android System WebView."</string>
+Appuyez sur 'OK' pour ouvrir Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView n'est pas à jour (version %s).
 
 La lecture des vidéos risque de ne pas fonctionner tant qu'Android System WebView n'aura pas été mis à jour vers la dernière version.
 
-Appuyez sur 'OK' pour ouvrir Android System WebView."</string>
+Appuyez sur 'OK' pour ouvrir Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView n\'est pas installé. Installez-le pour corriger la lecture vidéo</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -253,14 +253,14 @@ Pour vous connecter, appuyez sur continuer ci-dessous"</string>
   <string name="morphe_oauth2_toast_reset">Déconnexion de \'Android VR\'</string>
   <string name="morphe_oauth2_toast_invalid">Jeton de connexion à VR invalide, veuillez réessayer la connexion à VR</string>
   <!-- misc.medianotification.mediaNotificationControlsPatch -->
-  <string name="morphe_notification_media_screen_title">Contrôles des notifications médias</string>
+  <string name="morphe_notification_media_screen_title">Contrôles multimédia dans les notifications</string>
   <string name="morphe_notification_media_screen_summary">Personnalisez les contrôles de lecture affichés sur votre écran de verrouillage et dans le panneau de notifications</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Masque les boutons \'Précédent\' et \'Suivant\' dans la notification multimédia, sur l\'écran de verrouillage et les contrôles du casque</string>
   <string name="morphe_disable_notification_media_seekbar_title">Désactiver la barre de progression</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Empêche le déplacement de la barre de progression sur l\'écran de verrouillage et le panneau de notifications</string>
   <string name="morphe_notification_media_prev_next_title">Boutons \'Précédent\' &amp; \'Suivant\'</string>
   <string name="morphe_notification_media_prev_next_ai_hint">Faire en sorte que les boutons des notifications et de l\'écran de verrouillage avancent ou reculent au lieu de changer de morceaux</string>
-  <string name="morphe_notification_media_prev_next_summary">Pour la notification média, l\'écran de verrouillage et les contrôles du casque</string>
+  <string name="morphe_notification_media_prev_next_summary">Pour la notification multimédia, l\'écran de verrouillage et les contrôles du casque</string>
   <string name="morphe_notification_media_prev_next_entry_change_video">Changer de vidéo</string>
   <string name="morphe_notification_media_prev_next_entry_seek">Revenir en arrière et avancer rapidement</string>
   <string name="morphe_notification_media_prev_next_entry_hide">Masquer</string>
@@ -280,6 +280,10 @@ Pour vous connecter, appuyez sur continuer ci-dessous"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Lit l\'audio original au lieu de la version avec une plage dynamique compressée</string>
   <string name="morphe_disable_loudness_normalization_title">Désactiver la normalisation du volume</string>
   <string name="morphe_disable_loudness_normalization_summary">Lit l\'audio fort à son volume d\'origine au lieu de le réduire à un niveau standard</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignorer le focus audio</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Mélangez le son avec de la musique, des jeux, des podcasts ou un flux provenant d\'une autre application, sans que l\'un ou l\'autre ne soit mis en pause</string>
+  <string name="morphe_ignore_audio_focus_summary">Lit en même temps que d\'autres applications qui diffusent ou enregistrent du son. La lecture ne s\'interrompt pas non plus lors des appels téléphoniques ou des alarmes</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Forcer la langue audio d\'origine</string>
   <string name="morphe_force_original_audio_summary">Lit toujours la piste audio originale de la vidéo au lieu d\'une version doublée</string>
@@ -307,7 +311,7 @@ Pour vous connecter, appuyez sur continuer ci-dessous"</string>
 %s"</string>
   <string name="morphe_video_effects_custom_cut_off_message">"Le code se termine à l'intérieur d'une fonction ou d'un commentaire, il a donc probablement été coupé lors de la copie ou du collage. Le texte collé peut être coupé à %s caractères.
 
-Demandez un code plus court à l'IA ou collez le code en plusieurs parties."</string>
+Demandez un code plus court à l'IA ou collez le code en plusieurs parties"</string>
   <string name="morphe_video_effects_custom_copy_error">Copier l\'erreur</string>
   <string name="morphe_video_effects_custom_save_anyway">Enregistrer quand même</string>
   <string name="morphe_video_effects_custom_delete_title">Supprimer l\'effet ?</string>
@@ -414,11 +418,15 @@ Si vous la désactivez plus tard, il est recommandé de vider les données de l'
   <string name="morphe_custom_font_file_summary">Choisissez un fichier de police au format TTF ou OTF</string>
   <string name="morphe_custom_font_file_invalid">Le fichier sélectionné n\'est pas une police au format TTF ou OTF</string>
   <string name="morphe_custom_font_failed_to_load">La police personnalisée n\'a pas pu être chargée et a été désactivée</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Style de verre</string>
+  <string name="morphe_glass_style_summary">Le verre dépoli floute ce qui se trouve derrière, tandis que le verre liquide le déforme également. L\'option \'Désactivée\' supprime l\'effet de verre partout, quel que soit le choix ci-dessous</string>
+  <string name="morphe_glass_style_entry_frosted">Dépoli</string>
+  <string name="morphe_glass_style_entry_liquid">Liquide</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Menus en verre</string>
-  <string name="morphe_glass_menus_screen_summary">Menus en verre dépoli sur le contenu flouté derrière eux</string>
+  <string name="morphe_glass_menus_screen_title">Menus</string>
   <string name="morphe_glass_menus_title">Activer les menus en verre</string>
-  <string name="morphe_glass_menus_summary">Affiche les menus et les panneaux inférieurs en verre dépoli, avec le contenu derrière eux flouté</string>
+  <string name="morphe_glass_menus_summary">Affiche les menus et les panneaux inférieurs avec un effet de verre, avec le contenu derrière eux flouté</string>
   <string name="morphe_glass_menus_opacity_summary">Niveau de recouvrement du contenu flouté par le menu (0 est transparent, 100 est opaque)</string>
   <string name="morphe_glass_menus_blur_title">Flou</string>
   <string name="morphe_glass_menus_blur_summary">Niveau de flou du contenu situé derrière le menu</string>
@@ -505,6 +513,8 @@ L'identifiant de la vidéo que vous regardez est envoyé à l'API de Return YouT
   <string name="morphe_appearance_title">Apparence</string>
   <string name="morphe_buttons_category_title">Boutons</string>
   <string name="morphe_glass_category_title">Verre</string>
+  <string name="morphe_glass_places_category_title">Où l\'utiliser</string>
+  <string name="morphe_glass_screen_summary">Effet verre de la barre de navigation, du mini-lecteur, des menus et d\'autres parties de l\'application</string>
   <string name="morphe_cancel">Annuler</string>
   <string name="morphe_comments_screen_summary">Choisissez les composants qui apparaissent dans la section des commentaires</string>
   <string name="morphe_comment_translate_title">Traduire les commentaires</string>

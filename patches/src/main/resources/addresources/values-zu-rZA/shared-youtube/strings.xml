@@ -137,16 +137,16 @@ Ukwenza u-%2$s abe yi-client evamile?"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">Ukucisha leli setting kungadala izinkinga zokudlala</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView icishwe noma ayifakwanga.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView icishiwe noma ayifakwanga.
 
-Ukudlala kwevidiyo kudinga i-Android System WebView. Yikhize bese uyivuselela kube yinguqulo yakamuva.
+Ukudlala amavidiyo kudinga i-Android System WebView. Iyivule bese uyithuthukisa ibe ngu-version yakamuva.
 
-Chofoza u-OK ukuze uvule i-Android System WebView."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"I-Android System WebView isele idala (inguqulo %s).
+Chofoza u-OK ukuvula i-Android System WebView"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"I-Android System WebView isele idala (version %s).
 
-Ukudlala kwevidiyo kungase kwehluleke kuze kube i-Android System WebView ivuselelwe kube yinguqulo yakamuva.
+Ukudlala amavidiyo kungahluleka kuze kube yilapho i-Android System WebView ithuthukiswe ibe ngu-version yakamuva.
 
-Chofoza u-OK ukuze uvule i-Android System WebView."</string>
+Chofoza u-OK ukuvula i-Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">I-Android System WebView ayifakwanga. Yifake ukuze ulungise ukudlala kwevidiyo</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Ukuze ungene, press qhubeka ngezansi"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Idlala umsindo wokuqala esikhundleni senguqulo ene-dynamic range ecindezelwe</string>
   <string name="morphe_disable_loudness_normalization_title">Khumesha i-loudness normalization</string>
   <string name="morphe_disable_loudness_normalization_summary">Idlala umsindo omkhulu ngomphiko wawo wokuqala esikhundleni sokuwuphonsa ezingeni elijwayelekile</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ngeuki i-audio focus</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Hlanganisa umsindo nomculo, imidlalo, ama-podcast noma umsindo ovalayo ovela kwenye i-app ngaphandle kokuba eyodwa imise eyinye</string>
+  <string name="morphe_ignore_audio_focus_summary">Idlala ngesikhathi esifanayo nezinye izinhlelo ezidlala noma ezirekhoda umsindo. Ukudlala akumi ngezocingo noma ama-alamu</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Phoqa ulimi lwe-audio lwangokuqala</string>
   <string name="morphe_force_original_audio_summary">Uhlale udlala umkhondo womculo wokuqala wevidiyo esikhundleni senye engihunyushwe</string>
@@ -305,9 +309,9 @@ Ukuze ungene, press qhubeka ngezansi"</string>
   <string name="morphe_video_effects_custom_error_message">"Amanama abonakala ngaphandle komfanekiso kuze kube yilapho ikhodi ilungiswe. Nikeza lolu phutha ku-AI ebhalile ikhodi:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Ikhodi iphela phakathi komsebenzi noma emshweni wokuchaza, ngakho kungenzeka ukuthi isikhiphelwe phansi ngenkathi ikopishwa noma inamatheliswa. Umbhalo onamathelisiwe ungase usikhiphelwe phansi ku- %s characters.
+  <string name="morphe_video_effects_custom_cut_off_message">"Ikhodi iphela phakathi komsebenzi noma emmyisweni, ngakho kungenzeka ukuthi icutshwa ngenkathi ikopishwa noma inamatheliswa. Umbhalo onamatheliswe ungacutshwa ku- %s characters.
 
-Cela i-AI ikunike ikhodi emfushane, noma unamathelise ikhodi ngezicucu."</string>
+Cela i-AI ikunike ikhodi emfushane, noma namathelise ikhodi ngezicucu"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopisha iphutha</string>
   <string name="morphe_video_effects_custom_save_anyway">Gcina noma kunjani</string>
   <string name="morphe_video_effects_custom_delete_title">Susa umphumela?</string>
@@ -414,11 +418,15 @@ Uma kuvalwa kamuva, kuyanconywa ukuthi usule idatha yohlelo lokusebenza ukuvimbe
   <string name="morphe_custom_font_file_summary">Khetha ifayela lefonti le-TTF noma le-OTF</string>
   <string name="morphe_custom_font_file_invalid">Ifayela ekhethiwe aliyona ifonti ye-TTF noma i-OTF</string>
   <string name="morphe_custom_font_failed_to_load">Ifonti ekhethiwe ayikwazanga ukulayishwa futhi icishiwe</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Isitayela segilasi</string>
+  <string name="morphe_glass_style_summary">Igilasi elifrosted lishayela ukungacaciswa kwalokho okungemuva kwalo, igilasi eliwuketshezi liphinda lilikwebe. Off icisha igilasi yonke indawo, noma yini ekhethiwe ngezansi</string>
+  <string name="morphe_glass_style_entry_frosted">Frosted</string>
+  <string name="morphe_glass_style_entry_liquid">Liquid</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Imenyu yengilazi</string>
-  <string name="morphe_glass_menus_screen_summary">Imenyu efana nengilazi efuphi phezu okuqukethwe okungacacile ngemuva kwayo</string>
+  <string name="morphe_glass_menus_screen_title">Imenyu</string>
   <string name="morphe_glass_menus_title">Vula imenyu yengilasi</string>
-  <string name="morphe_glass_menus_summary">Ikhombisa imenyu namashidi aphansi njengengilasi eyisikhanyiso, lapho okuqukethwe ngemuva kwawo kubukeka kungacacile</string>
+  <string name="morphe_glass_menus_summary">Ikhombisa imenyu namashidi aphansi njengeglasi, okuqukethwe ngemuva kwawo kubukeka kungacacile</string>
   <string name="morphe_glass_menus_opacity_summary">Ukuthi imenyu imboza kangakanani okuqukethwe okungacacile (0 kusho ukuthi kucace, 100 kusho ukuthi akucaci)</string>
   <string name="morphe_glass_menus_blur_title">Ukungacaci</string>
   <string name="morphe_glass_menus_blur_summary">Ukuthi okuqukethwe ngemuva kwemenyu kungacaci kangakanani</string>
@@ -505,6 +513,8 @@ I-ID ye-video oyibukayo ithunyelwa ku-Return YouTube Dislike API, kanti ukuthand
   <string name="morphe_appearance_title">Ukubonakala</string>
   <string name="morphe_buttons_category_title">Amabhathini</string>
   <string name="morphe_glass_category_title">Ingilazi</string>
+  <string name="morphe_glass_places_category_title">Ukusebenzisa kuphi</string>
+  <string name="morphe_glass_screen_summary">Umphumela weglasi webhali yezinhlelo, i-miniplayer, imenyu nezinye izindawo ze-app</string>
   <string name="morphe_cancel">Khansela</string>
   <string name="morphe_comments_screen_summary">Khetha ukuthi yiziphi izinto ezivela esigabeni semicabango</string>
   <string name="morphe_comment_translate_title">Humusha amazwana</string>

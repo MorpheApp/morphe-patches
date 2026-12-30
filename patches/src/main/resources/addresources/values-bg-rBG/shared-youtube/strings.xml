@@ -112,7 +112,7 @@ Second \"item\" text"</string>
 
 За да промените иконата навсякъде, приложете кръпката отново и променете опцията 'App icon'"</string>
   <string name="morphe_custom_branding_notification_icon_title">Икона на известие</string>
-  <string name="morphe_custom_branding_notification_icon_ai_hint">Малката икона в лентата за状态 и известията</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Малката икона в лентата за състояние и известията</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Съвпадение на иконата на приложението</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -139,14 +139,14 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView е изключен или не е инсталиран.
 
-Възпроизвеждането на видео изисква Android System WebView. Включете го и го актуализирайте до последната версия.
+За възпроизвеждане на видео е необходим Android System WebView. Включете го и го актуализирайте до последната версия.
 
-Докоснете OK, за да отворите Android System WebView."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView е остарял (версия %s).
+Докоснете OK, за да отворите Android System WebView"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView е с остаряла версия (%s).
 
 Възпроизвеждането на видео може да не успее, докато Android System WebView не бъде актуализиран до последната версия.
 
-Докоснете OK, за да отворите Android System WebView."</string>
+Докоснете OK, за да отворите Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView не е инсталиран. Инсталирайте го, за да поправите възпроизвеждането на видео</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -208,11 +208,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Код за активация: %s
 
-1. Натиснете 'Отвори уебсайт' отдолу, за да отворите уебсайта 'Приклейте уебсайт'
+1. Натиснете 'Отвори уебсайт' отдолу, за да отворите уебсайта 'Свържете устройство'
 2. Вмъкнете от клипборда (или напишете) кода за активация, показан отгоре
 3. Влезте в Google, ако ви е нужно. Ако имате повече сметки, изберете тази сметка YouTube
 4. Натиснете 'Разрешете YouTube VR' достъп
-5. Върнете се в това приложение след като достигнете съобщението 'Уебсайт приклеен'"</string>
+5. Върнете се в това приложение след като достигнете съобщението 'Устройството е свързано'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Неуспешно издаване на код за активация</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Неуспешно издаване на код за авторизация</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Успешно се влязохте</string>
@@ -242,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 • Ако Google прекрати сесията, видеоклиповете се възпроизвеждат без вход, докато влезете отново
 • Излизането от профила също извежда това устройство от уебсайта на YouTube"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Уеб входът е изтекъл, опитайте се да влезете отново</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Излезнахте от уебсайта на YouTube</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Излязохте от уебсайта на YouTube</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\"Android System WebView\" не е наличен. Инсталирайте го или го активирайте, за да влезете</string>
   <string name="morphe_oauth2_connection_failure_timeout">Временно не е възможно OAuth2 (изтекло време на API).</string>
   <string name="morphe_oauth2_connection_failure_status_400">Входът за \"Android VR\" е изтекъл, опитайте се да влезете в VR отново</string>
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">Възпроизвежда оригиналното аудио вместо версията със компресиран динамичен обхват</string>
   <string name="morphe_disable_loudness_normalization_title">Изключване на нормализирането на силата на звука</string>
   <string name="morphe_disable_loudness_normalization_summary">Възпроизвежда силното аудио с оригиналния му обем, вместо да го намалява до стандартно ниво</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Игнориране на аудио фокуса</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Смесвайте звука с музика, игри, подкасти или стрийм от друго приложение, без едното да спира другото</string>
+  <string name="morphe_ignore_audio_focus_summary">Възпроизвежда едновременно с други приложения, които възпроизвеждат или записват звук. Възпроизвеждането също така не се спира при телефонни разговори или аларми</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Принудително оригинален аудио език</string>
   <string name="morphe_force_original_audio_summary">Винаги възпроизвежда оригиналната аудио пътека на видеото вместо дублирана версия</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Видеото се показва без ефекта, докато кодът не бъде коригиран. Предайте тази грешка на AI, който е написал кода:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Кодът завършва вътре в функция или коментар, така че вероятно е бил отрязан при копиране или поставяне. Поставеният текст може да бъде отрязан при %s символа.
+  <string name="morphe_video_effects_custom_cut_off_message">"Кодът завършва вътре в функция или коментар, така че вероятно е бил отрязан при копиране или поставяне. Поставеният текст може да бъде ограничен до %s знака.
 
-Помолете AI за по-кратък код или поставете кода на части."</string>
+Поискайте по-кратък код от AI или поставете кода на части"</string>
   <string name="morphe_video_effects_custom_copy_error">Грешка при копиране</string>
   <string name="morphe_video_effects_custom_save_anyway">Запази въпреки това</string>
   <string name="morphe_video_effects_custom_delete_title">Изтриване на ефекта?</string>
@@ -395,7 +399,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 
 Вместо да използвате тази функция, силно се препоръчва да използвате експертен режим на Morphe Manager и да пропатчите по-стара поддържана версия на това приложение.
 
-Ако по-късно изключите тази функция, препоръчва се да изчistите данните на приложението, за да предотвратите грешки в потребителския интерфейс"</string>
+Ако по-късно изключите тази функция, препоръчва се да изчистите данните на приложението, за да предотвратите грешки в потребителския интерфейс"</string>
   <string name="morphe_spoof_app_version_target_title">Цел за подмяна на версията на приложението</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">Честота на опресняване на приложението</string>
@@ -414,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">Изберете TTF или OTF файл с шрифт</string>
   <string name="morphe_custom_font_file_invalid">Избраният файл не е TTF или OTF шрифт</string>
   <string name="morphe_custom_font_failed_to_load">Персонализираният шрифт не можа да бъде зареден и е изключен</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Стил на стъклото</string>
+  <string name="morphe_glass_style_summary">Матовото стъкло замъглява това, което е зад него; течното стъкло също го изкривява. Опцията \"Изкл.\" изключва стъклото навсякъде, независимо какво е избрано по-долу</string>
+  <string name="morphe_glass_style_entry_frosted">Матово</string>
+  <string name="morphe_glass_style_entry_liquid">Течно</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Стъклени менюта</string>
-  <string name="morphe_glass_menus_screen_summary">Менюта като матирано стъкло върху размитото съдържание зад тях</string>
+  <string name="morphe_glass_menus_screen_title">Менюта</string>
   <string name="morphe_glass_menus_title">Разрешаване на стъклени менюта</string>
-  <string name="morphe_glass_menus_summary">Показва менютата и долните панели като матирано стъкло, като съдържанието зад тях е размазано</string>
+  <string name="morphe_glass_menus_summary">Показва менютата и долните панели като стъкло, като съдържанието зад тях е размазано</string>
   <string name="morphe_glass_menus_opacity_summary">Доколко менюто покрива размазаното съдържание (0 е прозрачно, 100 е непрозрачно)</string>
   <string name="morphe_glass_menus_blur_title">Размазване</string>
   <string name="morphe_glass_menus_blur_summary">Доколко съдържанието зад менюто е размазано</string>
@@ -505,6 +513,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_appearance_title">Външен вид</string>
   <string name="morphe_buttons_category_title">Бутони</string>
   <string name="morphe_glass_category_title">Стъкло</string>
+  <string name="morphe_glass_places_category_title">Къде да се използва</string>
+  <string name="morphe_glass_screen_summary">Стъклен ефект на навигационната лента, миниплейъра, менютата и други части на приложението</string>
   <string name="morphe_cancel">Отказ</string>
   <string name="morphe_comments_screen_summary">Изберете кои компоненти да се показват в раздела с коментари</string>
   <string name="morphe_comment_translate_title">Превод на коментари</string>
@@ -528,12 +538,12 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_hide_comments_gifs_and_images_title">Скриване на GIF файлове и изображения</string>
   <string name="morphe_hide_comments_info_button_title">Скриване на бутона за информация</string>
   <string name="morphe_hide_comments_timestamp_button_title">Скриване на бутона за времевия печат</string>
-  <string name="morphe_hide_horizontal_shelves_title">Хоризонтални секции</string>
+  <string name="morphe_hide_horizontal_shelves_title">Скриване на хоризонтални секции</string>
   <string name="morphe_hide_like_dislike_button_title">Скриване на бутоните „Харесва ми“ и „Не харесва ми“</string>
   <string name="morphe_hide_like_dislike_buttons_title">Скриване на бутоните „Харесва ми“ и „Не харесва ми“</string>
   <string name="morphe_hide_navigation_bar_title">Скриване на навигационната лента</string>
   <string name="morphe_hide_navigation_button_labels_title">Скриване на етикетите на бутоните за навигация</string>
-  <string name="morphe_hide_previous_next_buttons_title">Скриване на бутоните „Предишна“ &amp; „Следваща“</string>
+  <string name="morphe_hide_previous_next_buttons_title">Скриване на бутоните „Предишен“ &amp; „Следващ“</string>
   <string name="morphe_hide_search_button_title">Скриване на бутона за Търсене</string>
   <string name="morphe_hide_translate_button_title">Скриване на бутона за Превод</string>
   <string name="morphe_hide_video_ads_title">Скрийте видеореклами</string>
@@ -579,7 +589,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_discord_rpc_account_summary_logged_in">Влезен като %s</string>
   <string name="morphe_discord_rpc_account_summary_logged_out">Не сте влезли. Докоснете, за да влезете</string>
   <string name="morphe_discord_rpc_account_log_out">Изход</string>
-  <string name="morphe_discord_rpc_account_logged_out_toast">Излезте от профила</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Излязохте от профила</string>
   <string name="morphe_discord_rpc_activity_name_title">Име на дейността</string>
   <string name="morphe_discord_rpc_activity_name_entry_custom">По избор</string>
   <string name="morphe_discord_rpc_button_label_title">Етикет на бутона</string>

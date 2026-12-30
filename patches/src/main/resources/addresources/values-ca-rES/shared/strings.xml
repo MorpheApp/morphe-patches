@@ -103,9 +103,9 @@ Per traduir nous idiomes o millorar les traduccions existents, visita morphe.sof
 
 Les dades privades són com una contrasenya i mai s'han de compartir"</string>
   <string name="morphe_settings_copy_too_large_title">La configuració és massa gran per copiar</string>
-  <string name="morphe_settings_copy_too_large_message">"La vostra configuració és massa gran perquè alguns teclats la puguin copiar i part d'ella es pot perdre.
+  <string name="morphe_settings_copy_too_large_message">"La teva configuració és massa gran perquè alguns teclats la puguin copiar, i part de la configuració es pot perdre.
 
-Exporteu la configuració a un fitxer per desar-ho tot, o copieu-la sense els elements més grans."</string>
+Exporta la configuració a un arxiu per desar-la tota, o copia sense els ajustos més grans"</string>
   <string name="morphe_settings_copy_without_large">Copiar sense els més grans</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Configuració copiada, excloent: %s</string>
@@ -149,7 +149,7 @@ Exporteu la configuració a un fitxer per desar-ho tot, o copieu-la sense els el
   <string name="morphe_settings_about_contributor_commits">+%s commits</string>
   <string name="morphe_settings_about_contributor_profile">Perfil de GitHub</string>
   <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Supports</string>
+  <string name="morphe_settings_about_supporters">Suports</string>
   <string name="morphe_settings_about_supporters_summary">Patrocinadors a Open Collective</string>
   <string name="morphe_settings_about_supporters_become">Converteix-te en un suport</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
@@ -166,7 +166,7 @@ Exporteu la configuració a un fitxer per desar-ho tot, o copieu-la sense els el
   <string name="morphe_debug_screen_title">Depuració</string>
   <string name="morphe_debug_screen_summary">Configureu les opcions avançades de desenvolupador i els registres de diagnòstic</string>
   <string name="morphe_debug_level_title">Registre de depuració</string>
-  <string name="morphe_debug_level_entry_disabled">Deshabilitat</string>
+  <string name="morphe_debug_level_entry_disabled">Desactivat</string>
   <string name="morphe_debug_level_entry_debug">Depuració</string>
   <string name="morphe_debug_level_entry_verbose">Detallat</string>
   <string name="morphe_debug_toast_on_error_title">Mostrar notificació en cas d\'error de Morphe</string>
@@ -302,7 +302,7 @@ Si vols l'experiència amb menys problemes, &lt;b&gt;desinstal·la&lt;/b&gt; aqu
   <string name="morphe_experimental_app_version_dialog_confirm">⚠️ Vull l\'experimental</string>
   <string name="morphe_experimental_app_version_dialog_open_homepage">✅ Vull la versió estable</string>
   <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">Mostrar notificació a l\'aplicació per a actualitzacions de mosaics</string>
+  <string name="morphe_patches_update_notice_title">Mostrar notificació a l\'aplicació per a actualitzacions de pegats</string>
   <string name="morphe_patches_update_notice_entry_off">Desactivat</string>
   <string name="morphe_patches_update_notice_entry_stable">Versions estables</string>
   <string name="morphe_patches_update_notice_entry_dev">Versions estables i de desenvolupament</string>
@@ -375,13 +375,13 @@ Si vols l'experiència amb menys problemes, &lt;b&gt;desinstal·la&lt;/b&gt; aqu
   <string name="morphe_settings_assistant_model_download_confirm">Descàrrega</string>
   <string name="morphe_settings_assistant_model_cancel">Cancel·la la descàrrega</string>
   <string name="morphe_settings_assistant_model_downloading">Descarregant la cerca d\'IA… %s%%</string>
-  <string name="morphe_settings_assistant_model_verifying">Comprobant la descàrrega…</string>
+  <string name="morphe_settings_assistant_model_verifying">Comprovant la descàrrega…</string>
   <string name="morphe_settings_assistant_model_loading">Iniciant la cerca per IA…</string>
   <string name="morphe_settings_assistant_model_indexing">Preparant la cerca d\'IA… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">La descàrrega ha fallat. Comprova la connexió i torna-ho a provar</string>
   <string name="morphe_settings_assistant_model_no_space">No hi ha prou espai d\'emmagatzematge. La descàrrega necessita %s lliure</string>
   <string name="morphe_settings_assistant_no_match">Morphe encara no pot fer això</string>
-  <string name="morphe_settings_assistant_reason_match">Coincideix amb \"%s\"</string>
+  <string name="morphe_settings_assistant_reason_match">Coincide amb \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Mencionat per %s a dalt</string>
   <string name="morphe_settings_assistant_more">Altres configuracions que podrien ajudar</string>
   <string name="morphe_settings_assistant_builtin_header">En els propis ajusts de %s</string>

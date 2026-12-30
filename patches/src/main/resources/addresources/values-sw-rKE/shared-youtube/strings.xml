@@ -139,14 +139,14 @@ Je, uiweke %2$s kuwa mteja chaguo-msingi?"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView imezimwa au haijasakinishwa.
 
-Uchezaji wa video unahitaji Android System WebView. Iwashe na uisasishe hadi toleo la hivi karibuni.
+Uchezaji wa video unahitaji Android System WebView. Iwashi na uisakinishe toleo jipya zaidi.
 
-Gusa Sawa ili kufungua Android System WebView."</string>
+Gusa Sawa ili kufungua Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView imepitwa na wakati (toleo %s).
 
-Uchezaji wa video unaweza kushindwa hadi Android System WebView itakaposasishwa hadi toleo la hivi karibuni.
+Uchezaji wa video unaweza kushindwa hadi Android System WebView itakaposasishwa hadi toleo jipya zaidi.
 
-Gusa Sawa ili kufungua Android System WebView."</string>
+Gusa Sawa ili kufungua Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView haijasakinishwa. Isakinishe ili kurekebisha uchezaji wa video</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Ili kuingia, bonyeza endelea hapa chini"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Inacheza sauti asilia badala ya toleo lenye kiwango cha sauti kilichopunguzwa</string>
   <string name="morphe_disable_loudness_normalization_title">Zima usawazishaji wa sauti</string>
   <string name="morphe_disable_loudness_normalization_summary">Inacheza sauti kubwa katika kiwango chake asilia badala ya kuipunguza hadi kiwango cha kawaida</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Puuza msisitizo wa sauti</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Changanya sauti na muziki, michezo, podikasti au utiririshaji kutoka programu nyingine bila mojawapo kusimamisha nyingine</string>
+  <string name="morphe_ignore_audio_focus_summary">Inacheza wakati huohuo na programu zingine zinazocheza au kurekodi sauti. Uchezaji pia hausimami kwa ajili ya simu au king\'ora</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Lazimisha lugha asilia ya sauti</string>
   <string name="morphe_force_original_audio_summary">Daima hucheza mkondo wa sauti asilia wa video badala ya toleo lililotafsiriwa</string>
@@ -305,9 +309,9 @@ Ili kuingia, bonyeza endelea hapa chini"</string>
   <string name="morphe_video_effects_custom_error_message">"Video zinaonyeshwa bila athari hadi kodi itakaporekebishwa. Toa kosa hili kwa AI iliyoandika kodi:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kodi inaishia ndani ya function au comment, hivyo inawezekana ilikatika wakati ikiwa inanakiliwa au kubandikwa. Maandishi yaliyobandikwa yanaweza kukatika katika herufi %s.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kodi inaishia ndani ya function au comment, kwa hivyo inaonekana ilikatwa wakati ikinakiliwa au kubandikwa. Maandishi yaliyobandikwa yanaweza kukatwa katika herufi %s.
 
-Omba AI itoe kodi fupi zaidi, au bandika kodi katika sehemu."</string>
+Omba AI itoe kodi fupi zaidi, au bandika kodi katika sehemu"</string>
   <string name="morphe_video_effects_custom_copy_error">Nakili kosa</string>
   <string name="morphe_video_effects_custom_save_anyway">Hifadhi vyovyote</string>
   <string name="morphe_video_effects_custom_delete_title">Futa athari?</string>
@@ -414,11 +418,15 @@ Ikizimwa baadaye, inashauriwa kufuta data ya programu ili kuzuia hitilafu za UI"
   <string name="morphe_custom_font_file_summary">Chagua faili la fonti la TTF au OTF</string>
   <string name="morphe_custom_font_file_invalid">Faili lililochaguliwa si fonti ya TTF au OTF</string>
   <string name="morphe_custom_font_failed_to_load">Fonti maalum haikuweza kupakiwa na imezimwa</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Mtindo wa kioo</string>
+  <string name="morphe_glass_style_summary">Kioo cha ukungu hufifisha kilicho nyuma yake, kioo cha majimaji pia hukipinda. Zima huzima kioo kila mahali, bila kujali kile kilichochaguliwa hapa chini</string>
+  <string name="morphe_glass_style_entry_frosted">Ukungu</string>
+  <string name="morphe_glass_style_entry_liquid">Majimaji</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Menyu za kioo</string>
-  <string name="morphe_glass_menus_screen_summary">Menyu kama kioo cha kigumu juu ya maudhui yaliyofifia nyuma yake</string>
+  <string name="morphe_glass_menus_screen_title">Menyu</string>
   <string name="morphe_glass_menus_title">Washa menyu ya kioo</string>
-  <string name="morphe_glass_menus_summary">Inaonyesha menyu na sehemu za chini kama kioo cha ukungu, huku maudhui yaliyo nyuma yake yakififishwa</string>
+  <string name="morphe_glass_menus_summary">Inaonyesha menyu na karatasi za chini kama kioo, huku maudhui yaliyo nyuma yao yakiwa yamefifishwa</string>
   <string name="morphe_glass_menus_opacity_summary">Kiasi ambacho menyu inafunika maudhui yaliyofifishwa (0 ni wazi, 100 ni isiyopitisha mwanga)</string>
   <string name="morphe_glass_menus_blur_title">Fifisha</string>
   <string name="morphe_glass_menus_blur_summary">Kiasi ambacho maudhui yaliyo nyuma ya menyu yamefifishwa</string>
@@ -505,6 +513,8 @@ ID ya video unayotazama hutumwa kwenye Return YouTube Dislike API, na likes na d
   <string name="morphe_appearance_title">Mwonekano</string>
   <string name="morphe_buttons_category_title">Vitufe</string>
   <string name="morphe_glass_category_title">Kioo</string>
+  <string name="morphe_glass_places_category_title">Pa kupata matumizi yake</string>
+  <string name="morphe_glass_screen_summary">Athari ya kioo ya baa ya urambazaji, miniplayer, menyu na sehemu nyingine za programu</string>
   <string name="morphe_cancel">Ghairi</string>
   <string name="morphe_comments_screen_summary">Chagua vipengele gani vionekane kwenye sehemu ya maoni</string>
   <string name="morphe_comment_translate_title">Tafsiri maoni</string>

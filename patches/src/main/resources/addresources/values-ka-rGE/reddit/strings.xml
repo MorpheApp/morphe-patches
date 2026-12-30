@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">შენახვა</string>
   <string name="morphe_quick_button_entry_follow">პოსტის თვალყურის დევნება</string>
   <string name="morphe_quick_button_entry_hide">დამალვა</string>
-  <string name="morphe_quick_buttons_action_failed">ამ მოქმედების შესრულება ვერ მოხერხდა. სცადეთ გაზიარების ღილაკი.</string>
+  <string name="morphe_quick_buttons_action_failed">ამ მოქმედების შესრულება ვერ მოხერხდა. სცადეთ ღილაკი \"გაზიარება\"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">სქრინშოთის ფანჯრის გამორთვა</string>
   <string name="morphe_disable_screenshot_popup_summary">გამორთავს ფანჯარას, რომელიც ჩნდება სქრინშოთის გადაღებისას</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"შექმენით საზოგადოება\" თაროს დამალვა</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">ბოლოს besucht cộngunity-ების ლიმიტი</string>
-  <string name="morphe_recently_visited_limit_summary">აირჩიეთ, რამდენი community შეინახოთ (%1$s–%2$s). თუ ლიმიტს შეამცირებთ, Reddit წაშლის ძველ ჩანაწერებს შემდეგჯერზე, როდესაც community-ს ეწვევით</string>
+  <string name="morphe_recently_visited_limit_summary">აირჩიეთ, რამდენი საზოგადოება შეინახოთ (%1$s-%2$s). თუ ლიმიტს შეამცირებთ, Reddit წაშლის ძველ ჩანაწერებს შემდეგჯერზე, როდესაც საზოგადოებას ეწვევით</string>
   <string name="morphe_recently_visited_limit_invalid">შეიყვანეთ მთელი რიცხვი %1$s-დან %2$s-მდე</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe-ს პარამეტრების ჩვენება</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">ავტომატურად ხურავს შეტყობინების შეთავაზების დიალოგის ფანჯარას subreddit-ის მონახულებისას</string>
   <string name="morphe_permanently_disable_nsfw_title">NSFW კონტენტის მუდმივად გათიშვა</string>
   <string name="morphe_permanently_disable_nsfw_summary">რთავს NSFW კონტენტსა და NSFW ძიების შედეგებს ყველა ანგარიშისთვის და ანონიმური ბრაუზინგისთვის. ამ მოქმედების გაუქმება შეუძლებელია</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW კონტენტი და NSFW ძიების შედეგები გაითიშება ყველა ანგარიშისთვის და ანონიმური ბრაუზინგისთვის.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW კონტენტი და NSFW ძიების შედეგები გამორთვება ყველა ანგარიშისთვის და ანონიმური ბრაუზინგისთვის.
 
-ამის ჩართვა აპლიკაციაში შეუძლებელია. ამის გასაუკვეთებლად საჭიროა მხოლოდ აპლიკაციის მონაცემების გასუფთავება."</string>
+ამის გამორთვა აპლიკაციაში შეუძლებელია. ამის გასაუქმებლად საჭიროა მხოლოდ აპლიკაციის მონაცემების გასუფთავება"</string>
   <string name="morphe_nsfw_blocked_title">NSFW კონტენტი მუდმივად გათიშულია</string>
   <string name="morphe_nsfw_blocked_message">ეს კონტენტი nedostაუფლებელია, რადგან NSFW კონტენტი მუდმივად გათიშულია</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW გაფრთხილების დიალოგის წაშლა</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! ტექსტის წაკითხვა შესაძლოა გაჭირდეს (%s:1). აპლიკაცია ამ ადგილას ინარჩუნებს Reddit-ის ფერს</string>
   <string name="morphe_theme_reset_all">ყველა ფერის გადაყენება</string>
   <string name="morphe_theme_reset_all_title">ყველა ფერის გადაყენება?</string>
-  <string name="morphe_theme_reset_all_message">თემის ყველა ფერი დაუბრუნდება Reddit-ის სტანდარტულს. ლოგოსა და შრიფტის პარამეტრები დარჩება უცვლელად.</string>
+  <string name="morphe_theme_reset_all_message">თემის ყველა ფერი დაუბრუნდება Reddit-ის საკუთარს. ლოგოსა და ფონტის პარამეტრები რჩება</string>
   <string name="morphe_theme_apply">გამოყენება</string>
   <string name="morphe_theme_apply_hint">ახალი ფერების გამოსაყენებლად გადატვირთეთ Reddit</string>
   <string name="morphe_theme_advanced_colors_title">გაფართოებული ფერები</string>
-  <string name="morphe_theme_advanced_colors_summary">თითოეული ფერი ცალკე, Material You-ს ინტენსივობა და შტენიცის ღილაკი.</string>
+  <string name="morphe_theme_advanced_colors_summary">თითოეული ფერი ცალკე, Material You-ს ინტენსივობა და შპალერის ღილაკი</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">პოპულარული თაროების დამალვა</string>
   <string name="morphe_hide_trending_shelves_summary">მალავს პოპულარული თაროებს ფიდიდან და ძიების რეკომენდაციებიდან</string>
@@ -858,7 +858,7 @@ Second \"item\" text"</string>
 &lt;br/&gt;&lt;br/&gt;
 აპლიკაციის მონაცემები ახალი ვერსიიდან არ მუშაობს ძველ ვერსიებთან და შესაძლოა აპლიკაციამ არასწორად იმუშაოს.
 &lt;br/&gt;&lt;br/&gt;
-ძველი ვერსიის გამოსაყენებლად, თქვენ უნდა &lt;b&gt;წაშალოთ&lt;/b&gt; Reddit და შემდეგ დააინსტალიროთ ძველი ვერსია."</string>
+ძველი ვერსიის გამოსაყენებლად, თქვენ უნდა &lt;b&gt;წაშალოთ&lt;/b&gt; Reddit და შემდეგ დააინსტალიროთ ძველი ვერსია"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">აპლიკაციის ინფორმაციის გახსნა</string>
   <string name="morphe_app_downgrade_dialog_title">ვერსიის დაქვეითება არ არის მხარდაჭერილი</string>
   <string name="morphe_comments_screen_title">კომენტარები</string>

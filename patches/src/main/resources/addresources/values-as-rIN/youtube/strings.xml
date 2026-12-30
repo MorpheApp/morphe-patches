@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">এই ভিডিঅ\'টোৰ বাবে Ask খুলিব পৰা নগ\'ল</string>
   <string name="morphe_ask_summarize_flyout_menu_title">ফ্লাইআউট মেনুলৈ Ask আইটেম যোগ কৰক</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">ফিড ফ্লাইআউট মেনুলৈ এটা ভিডিঅ\' সাৰাংশ আইটেম যোগ কৰে</string>
-  <string name="morphe_ask_summarize_loading">ভিডিঅ\'টোৰ সাৰাংশ প্ৰস্তুত কৰা হৈছে...</string>
+  <string name="morphe_ask_summarize_loading">ভিডিঅ\'টোৰ সাৰাংশ প্ৰস্তুত কৰা হৈছে…</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">আপোনাৰ একাউণ্ট বা বৰ্তমানৰ দেশৰ বাবে Ask উপলব্ধ নহয়</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
@@ -88,9 +88,9 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_summary">চেনেলৰ পৃষ্ঠাৰ ওপৰত কেৱল সেই চেনেলটোতহে অনুসন্ধান কৰিবলৈ দ্বিতীয়টো অনুসন্ধান বুটাম যোগ কৰে</string>
   <string name="morphe_channel_search_failed">এই চেনেলটোত সন্ধান কৰিব নোৱাৰিল</string>
   <string name="morphe_channel_search_hint">চেনেল সন্ধান কৰক</string>
-  <string name="morphe_channel_search_no_posts">এই চেনেলৰ কোনো পষ্ট মিলা নাই</string>
+  <string name="morphe_channel_search_no_posts">এই চেনেলৰ কোনো পোষ্ট মিলা নাই</string>
   <string name="morphe_channel_search_no_results">এই চেনেলত একো পোৱা নগ\'ল</string>
-  <string name="morphe_channel_search_posts">এই চেনেলৰ কোনো পোষ্ট মিলা নাই</string>
+  <string name="morphe_channel_search_posts">পোষ্টসমূহ</string>
   <string name="morphe_channel_search_results">চেনেল সন্ধানৰ ফলাফলসমূহ</string>
   <string name="morphe_channel_search_sort_least_viewed">সৰ্বনিম্ন দৰ্শিত</string>
   <string name="morphe_channel_search_sort_longest">আটাইতকৈ দীঘল</string>
@@ -100,6 +100,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_relevance">প্ৰাসংগিকতা</string>
   <string name="morphe_channel_search_sort_shortest">আটাইতকৈ চুটি</string>
   <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_other">অন্যান্য ফলাফল</string>
   <string name="morphe_search_results_show_more">আৰু দেখুওক</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">মন্তব্যৰ সন্ধান কৰক</string>
@@ -108,7 +109,7 @@ Second \"item\" text"</string>
   <string name="morphe_comment_search_cleared">খোজোৱা মচি পেলোৱা হৈছে। সকলো মন্তব্য দেখুৱাবলৈ সজোৱাৰ ক্ৰম সলনি কৰক বা মন্তব্যসমূহ পুনৰ খোলক</string>
   <string name="morphe_comment_search_hint">সন্ধান কৰিবলগীয়া শব্দসমূহ</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
-  <string name="morphe_continue_watching_prompt_title">\'চাব continuité?\' প্ৰম্পট</string>
+  <string name="morphe_continue_watching_prompt_title">\'চাই থাকিবনে?\' প্ৰম্পট</string>
   <string name="morphe_continue_watching_prompt_entry_1">ডিফল্ট</string>
   <string name="morphe_continue_watching_prompt_entry_2">অক্ষম</string>
   <string name="morphe_continue_watching_prompt_entry_3">অক্ষম, সদায় অটোপ্লে কাউন্টডাউন দেখুৱাওক</string>
@@ -147,7 +148,7 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">ভিডিঅ’ৰ শিৰোনাম</string>
   <string name="morphe_discord_rpc_button_label_summary">ভিডিঅ’টো খোলাৰ বাটনৰ পাঠ</string>
   <string name="morphe_discord_rpc_placeholders_summary">প্লেচহোল্ডাৰসমূহ: {video.name}, {channel.name}</string>
-  <string name="morphe_discord_rpc_hide_when_paused_summary">প্লেবেচ পজ হৈ থকাৰ সময়ত আপোনাৰ প্ৰফাইলৰ পৰা ভিডিঅ’টো আঁতৰ কৰক</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">প্লেবেক পজ হৈ থকাৰ সময়ত আপোনাৰ প্ৰফাইলৰ পৰা ভিডিঅ’টো আঁতৰ কৰক</string>
   <string name="morphe_discord_rpc_show_buttons_summary">YouTube-ত ভিডিঅ’টো খোলাৰ এটা বুটাম দেখুৱাওক</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">ভিডিঅ’টোৰ অতিবাহিত আৰু বাকী থকা সময় দেখুৱাওক</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -241,11 +242,10 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">প্ৰেছ টু সোৱাইপ অফ কৰক</string>
   <string name="morphe_hold_gesture_screen_unlock">আনলক কৰিবলৈ ট্যাপ কৰক</string>
   <string name="morphe_hold_gesture_slide_to_seek_summary">Slide to seek অন থাকাৰ সময়ত ব্যৱহাৰ নহয়</string>
-  <string name="morphe_hold_gesture_slide_to_seek_toast">Slide to seek অন থাকাৰ সময়ত Hold gesture ব্যৱহাৰ নহয়</string>
   <string name="morphe_hold_gesture_speed_max_title">আটাইতকৈ বেছি গতি</string>
   <string name="morphe_hold_gesture_speed_max_summary">এটা ড্রাগে লাভ কৰিব পৰা আটাইতকৈ বেছি গতি (৮ লৈকে)</string>
   <string name="morphe_hold_gesture_speed_min_title">আটাইতকৈ কম গতি</string>
-  <string name="morphe_hold_gesture_speed_min_summary">এটা এটাৰ আটাইতকৈ কম গতি যিটো ড্রাগৰ দ্বাৰা লাভ কৰিব পৰা যায়</string>
+  <string name="morphe_hold_gesture_speed_min_summary">এটা আটাইতকৈ কম গতি যিটো ড্রাগৰ দ্বাৰা লাভ কৰিব পৰা যায়</string>
   <string name="morphe_hold_gesture_speed_sensitivity_title">টানি অনাৰ সংবেদনশীলতা</string>
   <string name="morphe_hold_gesture_speed_sensitivity_entry_1">কম</string>
   <string name="morphe_hold_gesture_speed_sensitivity_entry_2">স্বাভাৱিক</string>
@@ -277,7 +277,7 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcut_percentage_title">০ ৰ পৰা ৯ ভিডিঅ\'টোৰ মাজেৰে জাপ মাৰে</string>
   <string name="morphe_keyboard_shortcut_percentage_summary">ভিডিঅ\'টোৰ সেই দশম অংশলৈ জাপ মাৰে, সেয়েহে ৫ মানে আধা অংশ</string>
   <string name="morphe_keyboard_shortcut_volume_title">Arrow up আৰু down-এ ভলিউম সলনি কৰে</string>
-  <string name="morphe_keyboard_shortcut_volume_summary">কেৱল এটা ভিডিঅ\' খোলা থাকোতে। অৰ্থাৎ অন্য সকলো ঠাইত তৰ চিহ্নবোৰে স্ক্ৰীনৰ বস্তুৰ মাজত ঘূৰা-পھেরা কৰে, আৰু ই সেইবোৰৰ পৰা আঁতৰাই লৈ যায়</string>
+  <string name="morphe_keyboard_shortcut_volume_summary">কেৱল এটা ভিডিঅ\' খোলা থাকোতে। অৰ্থাৎ অন্য সকলো ঠাইত তৰ চিহ্নবোৰে স্ক্ৰীনৰ বস্তুৰ মাজত ঘূৰা-ফুৰা কৰে, আৰু ই সেইবোৰৰ পৰা আঁতৰাই লৈ যায়</string>
   <string name="morphe_keyboard_shortcut_mute_title">M-এ মিউট কৰে</string>
   <string name="morphe_keyboard_shortcut_mute_summary">মিডিয়া ভলিউমটো নীৰৱ কৰি দিয়ে, যিহেতু এপটোৱে নিজে প্লেয়াৰটো মিউট কৰাৰ কোনো উপায় আগবঢ়োৱা নাই</string>
   <string name="morphe_keyboard_shortcut_fullscreen_title">F-এ ফুলস্ক্ৰীন টগল কৰে</string>
@@ -288,7 +288,7 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcut_search_title">Control আৰু F-এ চাৰ্চ খোল কৰে</string>
   <string name="morphe_keyboard_shortcut_refresh_title">Control আৰু R-এ ফিডটো ৰিলোড কৰে</string>
   <string name="morphe_keyboard_shortcut_refresh_summary">ফিডকৈ তললৈ টানি দিয়াৰ দৰেই ইয়াক ৰিলোড কৰে। কেৱল সেই ঠাইতে কাম কৰে য\'ত টানিব পৰা ফিড থাকে</string>
-  <string name="morphe_keyboard_shortcuts_show_list_title">কণ্ট্ৰলে চৰ্টকাট তালিকাটো খোল</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">কণ্ট্ৰলে চৰ্টকাট তালিকাটো খোলে</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">কেৱল কণ্ট্ৰলটো চাপিলে এপটোৱে ইয়াৰ নিজৰ চৰ্টকাট তালিকাটো খোলে। এইটো বন্ধ কৰিবলৈ ইয়াক অফ কৰক। কণ্ট্ৰলটো এতিয়াও এটা চৰ্টকাটৰ অংশ হিচাপে কাম কৰিব</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">প্লেয়াৰ কণ্ট্ৰলসমূহ লুকুৱাই ৰাখক</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">যেতিয়া কোনো চৰ্টকাটে পজ বা সীক কৰে তেতিয়া প্লেয়াৰ কণ্ট্ৰলসমূহ প্ৰকাশ হোৱাটো বন্ধ কৰে, কাৰণ আপুনি বুটামৰ পৰিৱৰ্তে কীবৰ্ডটো ব্যৱহাৰ কৰিছে</string>
@@ -369,6 +369,7 @@ Second \"item\" text"</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">যাত্ৰাৰ সময়ত</string>
   <string name="morphe_on_the_go_video_mode">ভিডিঅ\' মোডলৈ পৰিবৰ্তন কৰক</string>
+  <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <string name="morphe_pip_actions_screen_title">পিকচাৰ-ইন-পিকচাৰ কাৰ্যসমূহ</string>
   <string name="morphe_pip_actions_screen_summary">পিকচাৰ-ইন-পিকচাৰত প্ৰদৰ্শিত বুটামবোৰ সলনি কৰক</string>
@@ -418,7 +419,7 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_wide_drag_handles_title">প্লেলিষ্টৰ ড্ৰেগ হেণ্ডেলসমূহ বহল কৰক</string>
   <string name="morphe_playlist_wide_drag_handles_summary">প্লেলিষ্টৰ ড্ৰেগ হেণ্ডেলসমূহ ধৰিবলৈ অধিক সহজ হৈছে</string>
   <string name="morphe_restore_old_playlist_button_title">পুৰণি প্লেলিষ্ট বুটাম পুনৰুদ্ধাৰ কৰক</string>
-  <string name="morphe_restore_old_playlist_button_summary">গোলাকাৰ বুটামটোৰ পৰিৱৰ্তে পৰৱৰ্তী ভিডিঅ\'ৰ বাৰটোৱে প্লেয়াৰৰ তলত প্লেলিষ্টটো খোলাটো নিশ্চিত কৰে</string>
+  <string name="morphe_restore_old_playlist_button_summary">গোলাকাৰ বুটামটোৰ পৰিৱৰ্তে পৰৱৰ্তী ভিডিঅ\'ৰ বাৰটোৱে প্লেয়াৰৰ তলত প্লেলিষ্টটো খোলে</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">প্লেলিষ্ট বুটাম দেখুৱাওক</string>
   <string name="morphe_playlist_panel_button_summary">প্লেলিষ্ট প্যানেলটো খুলিবলৈ টেপ কৰক। কেৱল এটা প্লেলিষ্ট প্লে কৰাৰ সময়তহে দেখুৱায়</string>
@@ -465,6 +466,10 @@ Second \"item\" text"</string>
   <string name="morphe_save_to_playlist_search_hint">প্লেলিষ্টবোৰ সন্ধান কৰক</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">পোষ্টৰ ছবিসমূহ ফুলস্ক্ৰীনত খোলক</string>
+  <string name="morphe_feed_post_text_title">কমিউনিটি শ্বেল্ফ প’ষ্টৰ পাঠ</string>
+  <string name="morphe_feed_post_text_entry_default">ডিফল্ট</string>
+  <string name="morphe_feed_post_text_entry_expand">ট্যাপ কৰিলে কমিউনিটি খোলাৰ পৰিৱৰ্তে পাঠটো সম্প্ৰসাৰিত বা সংকুচিত হয়</string>
+  <string name="morphe_feed_post_text_entry_full">সম্পূৰ্ণ পাঠটো দেখুৱাওক</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">পোষ্টৰ ছবিসমূহ ডাউনলোড কৰক</string>
   <string name="morphe_post_image_download_summary">ছবি বা GIF থকা পোষ্টবোৰৰ Share বুটামত এটা ডাউনলোড বুটাম দেখুৱা হয়, আৰু সিহঁতৰ মেনুত এটা ডাউনলোড আইটেম যোগ কৰা হয়</string>
@@ -532,9 +537,9 @@ Second \"item\" text"</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">ছিকবাৰখন ওপৰলৈ টানিলে সক্ৰিয় হোৱা প্ৰিচাইচ ছিকিং মোডটো নিষ্ক্ৰিয় কৰে</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">প্ৰিভিউ কৰিবলৈ থাম্বনেইলসমূহ স্ক্ৰাব কৰক</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">ফিড ভিডিঅ\' থাম্বনেইল এটাৰ ওপৰত কিছু সময়ৰ বাবে টিপি ধৰক আৰু ভিডিঅ\'টোৰ প্ৰিভিউ কৰিবলৈ আৰু নিৰ্বাচিত সময়ত ইয়াক খুলিবলৈ কাষলৈ টানি লওক। বাতিল কৰিবলৈ থাম্বনেইলটোৰ বাহিৰত ওপৰলৈ বা তললৈ সৰক</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">স্কাৰাবিং কৰিলে ভিডিঅ\' মুকলি হয়</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">থাম্বনেইল স্কাৰাবটো এৰাৰ সময়ত নিৰ্বাচিত সময়ত ভিডিঅ\'টো মুকলি কৰক। কেৱল প্ৰিভিউ কৰিবলৈ ইয়াক বন্ধ কৰক</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">ফিড ভিডিঅ\'ৰ থাম্বনেইলৰ ওপৰত কিছু সময়ত টিপি ধৰিয়ক আৰু ভিডিঅ\'টোৰ প্ৰিভিউ চাবলৈ কাষলৈ টানি লওক। যদি মুক্তি দিলে ভিডিঅ\'টো খোল খাই যায়, তেন্তে বাতিল কৰিবলৈ থাম্বনেইলৰ বাহিৰত ওপৰলৈ বা তললৈ সৰক</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">কেৱল প্ৰিভিউ</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_open">প্ৰিভিউ কৰক আৰু নিৰ্বাচিত সময়ত ভিডিঅ\'টো খোলক</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">বাতিল কৰিবলৈ এৰি দিয়ক</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">স্লাইড টু ছিক সক্ৰিয় কৰক</string>
@@ -549,7 +554,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">আপুনি ইতিমধ্যে চাই থকা ভিডিঅ\'ৰ থাম্বনেইলত দেখুওৱা watch progress bar-টো লুকুৱাই ৰাখে</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">লাইভ ষ্ট্ৰীম DVR সক্ৰিয় কৰক</string>
-  <string name="morphe_live_stream_dvr_ai_hint">DVR নিষ্ক্ৰিয় থাকিলেও লাইভ প্ৰেৰ্শৰত ৰিৱাইণ্ড আৰু পিছলৈ স্ক্ৰাব কৰক</string>
+  <string name="morphe_live_stream_dvr_ai_hint">DVR নিষ্ক্ৰিয় থাকিলেও লাইভ প্ৰচাৰত ৰিৱাইণ্ড আৰু পিছলৈ স্ক্ৰাব কৰক</string>
   <string name="morphe_live_stream_dvr_summary">সকলো লাইভ ষ্ট্ৰীমত ছিক কৰিবলৈ অনুমতি দিয়ে, আনকি সেইবোৰতো যিবোৰত সাধাৰণতে এইটো সীমাবদ্ধ কৰা থাকে</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">লাইভ ষ্ট্ৰিম DVR ৰ সময়সীমা বৃদ্ধি কৰক</string>
@@ -652,8 +657,39 @@ Second \"item\" text"</string>
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">কষ্টম</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">পৰ্ট্ৰেট আৰু ফুলস্ক্ৰীন মোডত কোনবোৰ একচন বুটাম দেখা দিব তাৰ বাছনি কৰক</string>
+  <string name="morphe_action_buttons_screen_summary">পৰ্ট্ৰেইট বুটামবোৰ কাস্টমাইজ কৰক আৰু পৰ্ট্ৰেইট আৰু ফুলস্ক্ৰীন মোডত কোনবোৰ বুটাম দেখাব সেয়া বাছনি কৰক</string>
   <string name="morphe_portrait_buttons">পৰ্ট্ৰেট বুটামবোৰ</string>
+  <string name="morphe_customize_portrait_buttons_title">পৰ্ট্ৰেইট বুটামবোৰ কাস্টমাইজ কৰক</string>
+  <string name="morphe_show_action_bar_subscribers_title">চাবস্ক্ৰাইবাৰৰ সংখ্যা দেখুৱাওক</string>
+  <string name="morphe_show_action_bar_subscribers_summary">চেনেলটোৰ চাবস্ক্ৰাইবাৰৰ সংখ্যা দেখুৱায়, যিটো যদি এপটোত নাথাকে তেন্তে YouTube ৰ পৰা লোড কৰা হয়। যদি বুটামবোৰ এটা শাৰীত ৰখা নহয়, তেন্তে ই Classic Two-Rows ভিডিঅ একচন বাৰ লেআউট ব্যৱহাৰ কৰে</string>
+  <!-- The placeholder is a short count, such as 1.25M. -->
+  <string name="morphe_action_button_subscribers">%s গ্ৰাহক</string>
+  <string name="morphe_action_button_subscribers_one">%s গ্ৰাহক</string>
+  <string name="morphe_portrait_subscribers_suffix_title">গ্ৰাহকৰ ছফিক্স দেখুৱাওক</string>
+  <string name="morphe_portrait_subscribers_suffix_summary">গ্ৰাহকৰ সংখ্যাৰ পিছত \'গ্ৰাহক\' শব্দটো যোগ কৰে, যেনে ১.২৫M গ্ৰাহক</string>
+  <string name="morphe_portrait_single_row_title">পৰ্ট্ৰেইট বুটামবোৰ এটা শাৰীত ৰাখক</string>
+  <string name="morphe_portrait_single_row_summary">চেনেলৰ আভাটাৰ, Subscribe বুটাম বা বেল, আৰু একশ্যন বুটামবোৰ এটা স্ক্ৰলিং শাৰীত দেখুৱায়, য\'ত Classic One-Row ভিডিঅ একশ্যন বাৰ লেআউট ব্যৱহাৰ কৰা হয়। গ্ৰাহকৰ সংখ্যা Subscribe বুটাম বা বেলৰ তলত দেখুৱায়</string>
+  <string name="morphe_compact_portrait_single_row_title">একক-শাৰীৰ খালী ঠাই কম কৰক</string>
+  <string name="morphe_compact_portrait_single_row_summary">চেনেলৰ আভাটাৰ, Subscribe বুটাম বা বেল, আৰু একশ্যন বুটামবোৰক ইটোৰ কাষত সিটোৰ ওচৰলৈ নিয়ে</string>
+  <string name="morphe_portrait_subscriber_count_position_title">গ্ৰাহকৰ সংখ্যাৰ স্থান (দুটা শাৰী)</string>
+  <string name="morphe_portrait_subscriber_count_position_name">চেনেলৰ নামৰ কাষত</string>
+  <string name="morphe_portrait_subscriber_count_position_side">Subscribe বা ঘণ্টাৰ কাষত</string>
+  <string name="morphe_portrait_subscriber_count_position_under">Subscribe বা ঘণ্টাৰ তলত</string>
+  <string name="morphe_portrait_rating_shape_title">Like আৰু Dislike কন্টেইনাৰৰ আকৃতি</string>
+  <string name="morphe_portrait_subscribe_shape_title">Subscribe আৰু ঘণ্টা বুটামৰ আকৃতি</string>
+  <string name="morphe_compact_portrait_bell_title">কম্পেক্ট নটিফিকেচন বেল</string>
+  <string name="morphe_compact_portrait_bell_summary">নটিফিকেচন বেলটো অধিক ঠেক কৰে, য’ত এটা বহল তীৰৰ ওপৰত এটা ডাঙৰ ঘণ্টাৰ আইকন থাকে</string>
+  <string name="morphe_portrait_control_rounded">গোলাকৃতিৰ আয়ত</string>
+  <string name="morphe_portrait_control_rectangle">আয়ত</string>
+  <string name="morphe_compact_action_button_spacing_title">বুটামৰ ব্যৱধান কম কৰক</string>
+  <string name="morphe_compact_action_button_spacing_summary">Like আৰু Dislike ৰ পিছৰ খালী ঠাইসহ অ্যাকচন বুটামবোৰক একেলগে কাষলৈ নমায়</string>
+  <string name="morphe_hide_action_button_labels_title">অ্যাকচন বুটামৰ লেবেলবোৰ লুকুৱাওক</string>
+  <string name="morphe_hide_action_button_labels_summary">Download, Save আৰু Report ৰ দৰে বুটামৰ কেৱল আইকনবোৰ দেখুৱায়। Like ৰ সংখ্যা আৰু মেনুৰ লেবেলবোৰ ৰখা হয়</string>
+  <string name="morphe_portrait_button_shape_title">বুটামৰ আকৃতি</string>
+  <string name="morphe_portrait_button_shape_entry_1">মূল</string>
+  <string name="morphe_portrait_button_shape_entry_2">বৃত্ত</string>
+  <string name="morphe_portrait_button_shape_entry_3">গোলাকৃতিয়া বৰ্গ</string>
+  <string name="morphe_portrait_button_shape_entry_4">বৰ্গ</string>
   <string name="morphe_disable_like_subscribe_glow_title">Like আৰু Subscribe গ্লো নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_disable_like_subscribe_glow_summary">সৃষ্টিকাৰে উল্লেখ কৰিলে Like আৰু Subscribe বুটামবোৰ উজ্জ্বল হোৱাত বাধা দিয়ে</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
@@ -725,7 +761,7 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_hide_navigation_bar_user_dialog_message">"এয়া 'You' টেবৰো অন্তৰ্ভুক্ত কৰি নেভিগেচন বাৰটো সম্পূৰ্ণৰূপে লুকুৱাই ৰাখে।
 
 ছেটিংছত যাবলৈ, Navigation → Toolbar → Show Settings button-ৰ জৰিয়তে ছেটিংছ বুটামটো সক্ৰিয় কৰক"</string>
-  <string name="morphe_hide_navigation_new_content_dot_title">নতুন সমল্ড ডট লুকুৱাওক</string>
+  <string name="morphe_hide_navigation_new_content_dot_title">নতুন বিষয়বস্তু ডট লুকুৱাওক</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">নটিফিকেচন বুটামটো লুকুৱাওক</string>
   <!-- 'Shorts' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -736,12 +772,12 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_hide_toolbar_companion_button_title">Companion বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_toolbar_microphone_button_title">Microphone বুটাম লুকুৱাওক</string>
   <string name="morphe_hide_toolbar_settings_button_title">পেজত ছেটিঙছ বাটনটো লুকুৱাওক</string>
-  <string name="morphe_hide_toolbar_settings_button_summary">এക്കাউণ্ট পেজৰ টুলবাৰত থকা YouTube ছেটিঙছ বাটনটো লুকুৱাই ৰাখে</string>
+  <string name="morphe_hide_toolbar_settings_button_summary">একাউণ্ট পেজৰ টুলবাৰত থকা YouTube ছেটিঙছ বাটনটো লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_toolbar_settings_button_user_dialog_message">"এয়াকোৱে একাউণ্ট পেজৰ ছেটিঙছ বাটনটো লুকুৱায়, যিটো ছেটিঙছত যাবলৈ ব্যৱহাৰ কৰা হয়।
 
 ছেটিঙছত যাবলৈ, তলত দিয়া ধৰণে ছেটিঙছ বাটনটো সক্ৰিয় কৰক:
-• নেভিগেচন $\rightarrow$ নেভিগেচন বাৰ $\rightarrow$ ছেটিঙছ বাটন দেখুৱাওক
-• নেভিগেচন $\rightarrow$ টুলবাৰ $\rightarrow$ ছেটিঙছ বাটন দেখুৱাওক"</string>
+• নেভিগেচন → নেভিগেচন বাৰ → ছেটিঙছ বাটন দেখুৱাওক
+• নেভিগেচন → টুলবাৰ → ছেটিঙছ বাটন দেখুৱাওক"</string>
   <string name="morphe_narrow_navigation_buttons_title">সঙ্কুচিত নেভিগেচন বুটামবোৰ সক্ৰিয় কৰক</string>
   <string name="morphe_narrow_navigation_buttons_summary">বুটামবোৰৰ মাজৰ অনুভূমিক ব্যৱধান কম কৰে। গ্লাছ নেভিগেচন বাৰৰ সৈতে উপলব্ধ নহয়, যাৰ নিজৰ বুটামৰ ব্যৱধান আছে</string>
   <string name="morphe_navigation_bar_animations_title">নেভিগেশ্বন বাৰ এনিমেশ্বনসমূহ সক্ৰিয় কৰক</string>
@@ -751,7 +787,7 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_navigation_bar_glass_bottom_margin_summary">গ্লাছ নেভিগেচন বাৰ আৰু স্ক্ৰীনৰ তলৰ অংশ বা চিষ্টেম নেভিগেচনৰ মাজৰ খালী ঠাইটো মিলাই লওক</string>
   <string name="morphe_navigation_bar_glass_edge_title">গ্লাছ নেভিগেচন বাৰৰ এজ</string>
   <string name="morphe_navigation_bar_glass_edge_summary">গ্লাছ নেভিগেচন বাৰৰ চাৰিওফালে এটা পোহৰৰ এজ আঁকে</string>
-  <string name="morphe_navigation_bar_glass_opacity_summary">গ্লাছ নেভিগেচন বাৰৰ স্বচ্ছতাৰ স্তৰটো সামজৰু কৰক (০ মানে স্বচ্ছ, ১০০ মানে অপেক)</string>
+  <string name="morphe_navigation_bar_glass_opacity_summary">গ্লাছ নেভিগেচন বাৰৰ স্বচ্ছতাৰ স্তৰটো সামঞ্জস্য কৰক (০ মানে স্বচ্ছ, ১০০ মানে অস্বচ্ছ)</string>
   <string name="morphe_navigation_bar_glass_round_title">ৰাউণ্ড গ্লাছ নেভিগেচন বাৰ</string>
   <string name="morphe_navigation_bar_glass_round_summary">গ্লাছ মিনিপ্লেয়াৰৰ দৰে কোণৰ পৰিৱৰ্তে গ্লাছ নেভিগেচন বাৰটোক ৰাউণ্ড শেষৰ অংশ প্ৰদান কৰে</string>
   <string name="morphe_navigation_bar_glass_size_title">গ্লাছ নেভিগেচন বাৰৰ আকাৰ</string>
@@ -770,7 +806,7 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">পাছত চাম বুটামটো দেখুৱাওক</string>
   <string name="morphe_swap_create_with_notifications_button_title">Create বুটামটো Notifications বুটামটোৰ সৈতে সলনি কৰক</string>
-  <string name="morphe_swap_create_with_notifications_button_summary">Notifications বুটনটো নেভিগেচন বাৰলৈ আৰু Create বুটনটো টুলবাৰলৈ স্থানান্তৰ কৰে। যদি পৰিৱৰ্তনবোৰ কাৰ্যকৰী নহয়, তেন্তে Incognito মোডলৈ সংক্ৰান্তৰ কৰিবলৈ চেষ্টা কৰক</string>
+  <string name="morphe_swap_create_with_notifications_button_summary">Notifications বুটনটো নেভিগেচন বাৰলৈ আৰু Create বুটনটো টুলবাৰলৈ স্থানান্তৰ কৰে। যদি পৰিৱৰ্তনবোৰ কাৰ্যকৰী নহয়, তেন্তে Incognito মোডলৈ সলনি কৰিবলৈ চেষ্টা কৰক</string>
   <string name="morphe_toolbar_buttons_order_title">টুলবাৰ বুটামৰ ক্ৰম</string>
   <string name="morphe_toolbar_buttons_order_summary">টুলবাৰত বুটামবোৰৰ ক্ৰম সলনি কৰিবলৈ বুটামবোৰ টানি লৈ যাওক</string>
   <string name="morphe_you_button_account_switcher_title">একাউণ্ট পৰিৱৰ্তনৰ শ্বৰ্টকাট</string>
@@ -798,12 +834,13 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_player_top_buttons_background_title">একেবাৰ ওপৰৰ বুটামৰ পটভূমি</string>
   <string name="morphe_player_top_buttons_background_summary">প্লেয়াৰৰ ওপৰৰ বুটামবোৰৰ পিছত কণ্ট্ৰল বুটামৰ পটভূমিটোও দেখুৱায়, যাতে উজ্জ্বল ভিডিঅ’ৰ ওপৰত এইবোৰ পঢ়িব পৰা হয়</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_controls_screen_title">প্লেয়াৰ নিয়ন্ত্ৰণ</string>
   <string name="morphe_glass_player_control_buttons_title">গ্লাছ প্লেয়াৰ কন্ট্ৰোলছ বেকগ্ৰাউণ্ড</string>
-  <string name="morphe_glass_player_control_buttons_summary">প্লেয়াৰ কন্ট্ৰলবোৰৰ বেকগ্ৰাউণ্ডক ফ্ৰোষ্টেড গ্লাছ হিচাপে আঁকে। ইয়াৰ ব্যৱহাৰ ক’ত কৰিব সেইটো তলত বাছনি কৰক। ইয়াৰ বাবে Android 12 বা তাৰ পিছৰ সংস্কৰণৰ প্ৰয়োজন</string>
+  <string name="morphe_glass_player_control_buttons_summary">প্লেয়াৰ নিয়ন্ত্ৰণৰ পটভূমিটো কাঁচৰ দৰে কৰি আঁকে। ইয়াক ক’ত ব্যৱহাৰ কৰিব বিচাৰে তলত বাছি লওক। ইয়াৰ বাবে Android 12 বা তাৰ পিছৰ সংস্কৰণৰ প্ৰয়োজন</string>
   <string name="morphe_glass_player_controls_player_buttons_title">প্লেয়াৰ বুটামবোৰ</string>
   <string name="morphe_glass_player_controls_player_buttons_summary">প্লেয়াৰ বুটামসমূহ, ভিডিঅ\'ৰ সময় আৰু ছিকবাৰ থাম্বনেইলৰ পাঠসমূহক গ্লাছ হিচাপে অংকন কৰে</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">মিনিপ্লেয়াৰ বুটামবোৰ</string>
-  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Minimal miniplayer-ৰ বুটൺবোৰক কাঁচৰ দৰে আঁকে, আৰু সকলো miniplayer-ৰ বুটൺৰ বাবে liquid glass-ৰ অনুমতি দিয়ে</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Minimal miniplayer-ৰ বুটামবোৰক কাঁচৰ দৰে আঁকে, আৰু সকলো miniplayer-ৰ বুটামৰ বাবে liquid glass-ৰ অনুমতি দিয়ে</string>
   <string name="morphe_glass_player_controls_quick_actions_title">ফুলস্ক্ৰীন কুইক এক্সনবোৰ</string>
   <string name="morphe_glass_player_controls_quick_actions_summary">ফুলস্ক্ৰীন কুইক এক্সনবোৰক গ্লাছ হিচাপে আঁকে</string>
   <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock স্কিপ বুটামবোৰ</string>
@@ -837,10 +874,10 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_caption_known_audio_languages_title">পৰিচিত ভাষাসমূহ</string>
   <string name="morphe_caption_known_audio_languages_summary">আপুনি বুজি পোৱা ভাষাবোৰৰ বাবে স্বয়ংক্ৰিয় কেপচনসমূহ লুকুৱাই থওক</string>
   <string name="morphe_caption_channel_memory_title">চেনেল অনুসৰি কেপশ্বন মনত ৰাখক</string>
-  <string name="morphe_caption_channel_memory_summary">সাধাৰণ ভিডিঅ’ৰ প্ৰতিটো চেনেলৰ বাবে আপোনাৰ মینوৱেল কেপশ্বন অন বা অফ কৰাৰ পছন্দটো মনত ৰাখে। যিবোৰ চেনেলৰ পছন্দ সংৰক্ষিত নহয়, সেইবোৰে তেওঁলোকৰ স্বয়ংক্ৰিয় ছেটিংচ ব্যৱহাৰ কৰিব।</string>
+  <string name="morphe_caption_channel_memory_summary">সাধাৰণ ভিডিঅ’ৰ ক্ষেত্ৰত প্ৰতিটো চেনেলৰ বাবে আপুনি কেপচন অন বা অফ কৰাৰ পছন্দটো মনত ৰাখে। যিবোৰ চেনেলৰ পছন্দ সংৰক্ষণ কৰা নাই, সেইবোৰত স্বয়ংচালিত ছেটিং ব্যৱহাৰ কৰা হয়</string>
   <string name="morphe_caption_channel_memory_reset_title">চেনেল কেপশ্বন পছন্দবোৰ ৰিছেট কৰক</string>
   <string name="morphe_caption_channel_memory_reset_summary">বৰ্তমানৰ চেনেল বা সকলো চেনেলৰ বাবে সংৰক্ষিত কেপশ্বন পছন্দবোৰ পাহৰি যাওক</string>
-  <string name="morphe_caption_channel_memory_reset_message">বৰ্তমানৰ চেনেলৰ বাবে সংৰক্ষিত কেপশ্বন পছন্দটো পাহৰি যাওক যাতে ই পুনৰ স্বয়ংক্ৰিয় ছেটিংচ অনুসৰণ কৰে, নে সকলো চেনেলৰ পছন্দবোৰ পাহৰি যাব বিচাৰে?</string>
+  <string name="morphe_caption_channel_memory_reset_message">বৰ্তমানৰ চেনেলৰ বাবে সংৰক্ষিত কেপশ্বন পছন্দটো পাহৰি যাওক যাতে ই পুনৰ স্বয়ংক্ৰিয় ছেটিংছ অনুসৰণ কৰে, নে সকলো চেনেলৰ পছন্দবোৰ পাহৰি যাব বিচাৰে?</string>
   <string name="morphe_caption_regular_videos">নিয়মিত ভিডিঅ\'সমূহ</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">সাধাৰণ ভিডিঅ\'ৰ দৰেই</string>
   <string name="morphe_caption_link_shorts">Shorts-ৰ বাবে একেই ছেটিং ব্যৱহাৰ কৰক</string>
@@ -867,7 +904,7 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_captions_presentation_title">ৰূপ আৰু আচৰণ</string>
   <string name="morphe_caption_visibility_group_title">দৃশ্যমানতা</string>
   <string name="morphe_community_captions_title">কমিউনিটি কেপচন সক্ৰিয় কৰক</string>
-  <string name="morphe_community_captions_summary">জৰুৰী উপশিৰোনাম বিচাৰিবলৈ বৰ্তমানৰ YouTube ভিডিঅ\' ID-টো NekoCap-লৈ পঠিয়াওক। আপুনি এটা ট্ৰেক বাছনি কৰিলেহে উপশিৰোনামৰ বিষয়বস্তু আহিব</string>
+  <string name="morphe_community_captions_summary">সৰ্বজনীন উপশিৰোনাম বিচাৰিবলৈ বৰ্তমানৰ YouTube ভিডিঅ\' ID-টো NekoCap-লৈ পঠিয়াওক। আপুনি এটা ট্ৰেক বাছনি কৰিলেহে উপশিৰোনামৰ বিষয়বস্তু আহিব</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
   <string name="morphe_community_captions_track">"%1$s · %2$s
 %3$s · %4$s লাইক"</string>
@@ -883,44 +920,53 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_community_captions_retry">NekoCap পৰীক্ষা কৰিব পৰা নগ’ল। পুনৰ চেষ্টা কৰক</string>
   <string name="morphe_community_captions_unsupported">NekoCap সাবটাইটলৰ বাবে এটা অনুপলব্ধ ফৰ্মেটৰ প্ৰয়োজন</string>
   <string name="morphe_community_captions_off">NekoCap বন্ধ কৰক</string>
-  <string name="morphe_community_captions_loading">কমিউনিতি চাবটাইটল লোড হৈছে…</string>
+  <string name="morphe_community_captions_loading">কমিউনিটি চাবটাইটল লোড হৈছে…</string>
   <string name="morphe_community_captions_raw_format">এই NekoCap ট্ৰেকে এটা অসমৰ্থিত উপশিৰোনাম ফাইল ফৰমেট ব্যৱহাৰ কৰে। বৰ্তমানৰ উপশিৰোনামবোৰ ৰখা হ\'ব</string>
   <string name="morphe_community_captions_error">কমিউনিটি উপশিৰোনামবোৰ লোড কৰিব পৰা নগ\'ল। বৰ্তমানৰ উপশিৰোনামবোৰ ৰখা হ\'ব</string>
   <string name="morphe_community_captions_ready">এই ভিডিঅ\'টোৰ বাবে কমিউনিটি চাবটাইটেল ছেট কৰা হৈছে</string>
   <string name="morphe_captions_about_automatic_visibility_title">স্বয়ংক্ৰিয় দৃশ্যমানতা</string>
+  <string name="morphe_captions_about_automatic_visibility_summary">"ডিফল্ট ছেটিং YouTube ৰ সৈতে সংগতি ৰাখে। Shorts ৰ বাবে অন্য মোড বাছি ল’বলৈ, Automatic captions খোলক আৰু \"Use the same setting for Shorts\" বন্ধ কৰক। প্ৰতিটো টেবত এটা মোড বাছি লওক, তাৰ পিছত Save ত ক্লিক কৰক।
+
+CC বুটনে বৰ্তমানৰ ভিডিঅ’টোৰ দৃশ্যমানতা সলায়। Remember captions by channel অন থাকিলে, সেই চেনেলৰ বাবে সাধাৰণ ভিডিঅ’ৰ পছন্দবোৰ সংৰক্ষণ হয় আৰু ইয়াৰ স্বয়ংচালিত ছেটিংক অতিক্ৰম কৰে। যিবোৰ চেনেলৰ পছন্দ সংৰক্ষণ কৰা নাই, সেইবোৰত স্বয়ংচালিত ছেটিং ব্যৱহাৰ কৰা হয়। সাধাৰণ ভিডিঅ’ মোড সলাই বা Reset channel caption choices ব্যৱহাৰ কৰি সংৰক্ষণ কৰা চেনেলৰ পছন্দবোৰ মুছাব পাৰি"</string>
   <string name="morphe_captions_about_languages_title">ভাষাৰ পছন্দসমূহ</string>
-  <string name="morphe_captions_about_languages_summary">"পছন্দৰ ভাষাসমূহ অগ্ৰাধিকাৰ ক্ৰমত সজাই লওক। উপলব্ধ প্ৰথম পছন্দটো ব্যৱহাৰ কৰা হয়। এপৰ ভাষা আপোনাৰ বৰ্তমানৰ এপৰ ভাষাক অনুসৰণ কৰে; মূল ভিডিঅ'ৰ ভাষাই কোনো নিৰ্দিষ্ট ভাষাৰ পৰিবৰ্তে ভিডিঅ'টোক অনুসৰণ কৰে।
+  <string name="morphe_captions_about_languages_summary">"পছন্দৰ ভাষাসমূহক অগ্ৰাধিকাৰ অনুযায়ী সজাই থওক। উপলব্ধ প্ৰথম পছন্দটো ব্যৱহাৰ কৰা হয়। এপৰ ভাষা আপোনাৰ বৰ্তমানৰ এপৰ ভাষাক অনুসৰণ কৰে; মূল ভিডিঅ'ৰ ভাষা এটা নিৰ্ধাৰিত ভাষাৰ পৰিবৰ্তে ভিডিঅ'টোৰ ওপৰত নিৰ্ভৰ কৰে
 
-বৰ্তমানৰ অডিঅ' ভাষাটো আপুনি বুজি পোৱা এটা বুলি নিশ্চিত হোৱাৰ পিছত জাননী ভাষাসমূহে স্বয়ংক্ৰিয়ভাৱে সক্ৰিয় কৰা কেপচনবোৰ লুকুৱাই দিয়ে। ইয়াৰ ভিতৰত সমৰ্থিত ডাব কৰা অডিঅ'ও অন্তৰ্ভুক্ত হৈছে।
+বৰ্তমানৰ অডিঅ' ভাষাটো আপুনি বুজি পোৱা এটা বুলি নিশ্চিত হোৱাৰ পিছত জানিব পৰা ভাষাসমূহে স্বয়ংক্ৰিয়ভাৱে সক্ৰিয় কৰা কেপচনসমূহ লুকুৱাই পেলায়। ইয়াৰ ভিতৰত সমৰ্থিত ডাব কৰা অডিঅ'ও অন্তৰ্ভুক্ত
 
-প্ৰিয় ভাষাসমূহ সজাবলৈ আৰু শেহতীয়া বা অতিৰিক্ত ভাষাসমূহ প্ৰদৰ্শন কৰিব নেকি তাৰ বাবে Auto-translate মেনু ব্যৱহাৰ কৰক। গুচি যোৱাৰ আগতে আপোনাৰ ভাষাৰ পৰিৱৰ্তনসমূহ সংৰক্ষণ কৰক।"</string>
+পছন্দৰ ভাষাসমূহ সজাবলৈ আৰু শেহতীয়া বা অতিৰিক্ত ভাষাসমূহ প্ৰদৰ্শন কৰিব নেকি সেইটো বাছনি কৰিবলৈ Auto-translate মেনু ব্যৱহাৰ কৰক। যোৱাৰ আগতে আপোনাৰ ভাষাৰ পৰিৱৰ্তনসমূহ সংৰক্ষণ কৰক"</string>
   <string name="morphe_captions_about_bilingual_title">দ্বিভাষিক কেপচন</string>
   <string name="morphe_captions_about_stable_title">ষ্টেবল কেপচন ব্লকস</string>
-  <string name="morphe_captions_about_stable_summary">"বাৰে বাৰে সলনি হোৱা খণ্ডিত অংশৰ পৰিবৰ্তে সমৰ্থিত স্বয়ংক্ৰিয় কেপচনবোৰ সম্পূৰ্ণ ব্লকত পঢ়িবলৈ Stable caption blocks সক্ৰিয় কৰক। ব্লকেই মূল কেপচন টাইমিংক অনুসৰণ কৰে, যাৰ ভিতৰত seek কৰাৰ পিছৰ সময়খিনিও অন্তৰ্ভুক্ত থাকে।
+  <string name="morphe_captions_about_stable_summary">"সঘনাই সলনি হোৱা খণ্ডৰ পৰিবৰ্তে সমৰ্থিত স্বয়ংক্ৰিয় কেপচনসমূহ সম্পূৰ্ণ ব্লকত পঢ়িবলৈ Stable caption blocks সক্ৰিয় কৰক। ব্লকসমূহে মূল কেপচনৰ সময়ৰ অনুসৰণ কৰে, যাৰ ভিতৰত seek কৰাৰ পিছৰ সময়ো অন্তৰ্ভুক্ত
 
-য’ত টাইমিং অনুমতি দিয়ে, তাত পাঠটো আঁতৰ নকৰাকৈ বা আপোনাৰ বাছনি কৰা ফন্টৰ আকাৰ নকমাওকৈ ব্লকবোৰ দুটা লাইনৰ ভিতৰত খাপ খায়। আপলোড কৰা কেপচনে সিহঁতৰ মূল লেআউট বজাই ৰাখে।"</string>
+য’ত সময়ৰ সুবিধা থাকে, তাত পাঠটো আঁতৰ নকৰাকৈ বা আপুনি বাছনি কৰা ফণ্টৰ আকাৰ নকমাওকৈ ব্লকসমূহ দুটা লাইনৰ ভিতৰত খাপ খায়। আপলোড কৰা কেপচনসমূহে তেওঁলোকৰ মূল লেআউট বজাই ৰাখে"</string>
   <string name="morphe_captions_about_appearance_title">ৰূপ আৰু লেআউট</string>
-  <string name="morphe_captions_about_publisher_title">প্ৰকাশকৰ ফৰমেটিং</string>
-  <string name="morphe_captions_about_publisher_summary">"সমৰ্থিত আপলোড কৰা ক୍ୟাপচনবোৰে সেইবোৰৰ ফণ্ট, পাঠৰ আপেক্ষিক আকাৰ, ৰং, স্বচ্ছতা, পটভূমি, পাঠৰ কাৰুকাজ আৰু স্থান নিৰ্ধাৰণ (যিটো এটা লাইনৰ ভিতৰৰ পাৰ্থক্যসহ) বজাই ৰাখে। সমৰ্থিত সংমিশ্ৰণৰ বাবে ৰুবি ৰিডিংছ, উলম্ব পাঠ, ঘূৰ্ণন কৰা চৰিত্ৰ আৰু পেকড টেক্সট সংৰক্ষিত হয়।
+  <string name="morphe_captions_about_appearance_summary">"প্লেয়াৰ মেনুৰ পৰা Customize captions বা Size and style খোলক। পৰিৱৰ্তনসমূহ স্বয়ংক্ৰিয়ভাৱে সংৰক্ষণ হয়। Single আৰু Bilingual প্ৰফাইলসমূহ স্বতন্ত্ৰ। Bilingual-ত, এটা ভাগী কৰা শৈলী ব্যৱহাৰ কৰক অথবা Primary আৰু Secondary পৃথককৈ কাস্টমাইজ কৰক; স্পেচিং আৰু প্ৰদৰ্শনৰ ক্ৰম ভাগী কৰা হৈ থাকে।
 
-কৰা'অকে আৰু এনিমেচনৰ পৰিবৰ্তনবোৰ ক୍ୟাপচনৰ সৈতে প্ৰদান কৰা সময়ৰ অনুসৰণ কৰে। অসমৰ্থিত সংমিশ্ৰণবোৰে প্লেয়াৰৰ মূল ৰেণ্ডাৰিং বা পঢ়িব পৰা বিকল্প ব্যৱহাৰ কৰে।"</string>
+আকাৰ, ফণ্ট, ৰং, অপাচিটি, টেক্সট এজ আৰু বেকগ্ৰাউণ্ড ঠিক কৰক। Automatic width-এ সমৰ্থিত Stable ব্লকৰ বাবে এটা পঢ়িব পৰা বহলতা বাছনি কৰে; manual width-এ এটা সৰ্বোচ্চ সীমা নিৰ্ধাৰণ কৰে। Automatic position-এ প্লেয়াৰৰ স্থানটো বজাই ৰাখে। Manual position-এ সাধাৰণ কেপচনসমূহক ফুলস্ক্ৰীন ব্লেক বাৰসহ প্লেয়াৰৰ সুৰক্ষিত এলেকাৰ ভিতৰত স্থানান্তৰ কৰে। এটা স্বয়ংক্ৰিয় নিয়ন্ত্ৰক বন্ধ কৰিলে ইয়াৰ শেষৰ ম্যানুৱেল মানটো পুনৰ স্থাপন কৰে।
+
+ইয়াৰ পৰিৱৰ্তে আপুনি দুয়োটা ভাষাৰ বাবে Android caption style ব্যৱহাৰ কৰিব পাৰে। আপোনাৰ Morphe প্ৰফাইলসমূহ সংৰক্ষিত হৈ থাকে। Publisher placement-ক অগ্ৰাধিকাৰ দিয়া হ'ব পাৰে। Reset-এ আপোনাক আপোনাৰ প্ৰফাইলৰ বাবে উপযুক্ত পৰিসৰ বাছনি কৰিবলৈ সুবিধা দিয়ে।"</string>
+  <string name="morphe_captions_about_publisher_title">প্ৰকাশকৰ ফৰমেটিং</string>
+  <string name="morphe_captions_about_publisher_summary">"সমৰ্থিত আপলোড কৰা কেপচনসমূহে সেইবোৰৰ ফন্ট, আপেক্ষিক পাঠৰ আকাৰ, ৰং, স্বচ্ছতা, পটভূমি, পাঠৰ কাষ আৰু স্থানিকীকৰণ, এটা লাইনৰ ভিতৰত থকা পাৰ্থক্যসহ বজাই ৰাখে। সমৰ্থিত সংমিশ্ৰণৰ বাবে ৰুবি ৰিডিং, উলম্ব পাঠ, ঘূৰ্ণন কৰা আখৰ আৰু প্যাকড টেক্সট সংৰক্ষিত থাকে
+
+কাৰাওকে আৰু এনিমেশ্যনৰ পৰিৱৰ্তনসমূহ কেপচনৰ সৈতে যোগান ধৰা টাইমিঙক অনুসৰণ কৰে। অসমৰ্থিত সংমিশ্ৰণসমূহে প্লেয়াৰৰ মূল ৰেণ্ডাৰিং বা পঢ়িব পৰা বিকল্প ব্যৱহাৰ কৰে"</string>
   <string name="morphe_captions_about_playback_title">প্লেবেক মোডবোৰ</string>
   <string name="morphe_captions_about_playback_summary">"আপুনি যেতিয়া seek কৰে বা fullscreen-লৈ switch কৰে তেতিয়া captions-বোৰ প্লেয়াৰৰ সৈতে থাকে। প্ৰতিটো কম্পেক্ট প্লেয়াৰত captions দৃশ্যমান কৰি ৰাখিবলৈ picture-in-picture-ত Captions আৰু miniplayer-ত Captions ব্যৱহাৰ কৰক। minimal বাৰবোৰে আপুনি প্লেয়াৰটো সম্প্ৰসাৰিত নকৰালৈকে captions লুকুৱাই ৰাখে।
 
 যদি দুয়োটা ভাষাই খাপ নাখায় তেন্তে এটা কম্পেক্ট প্লেয়াৰত কেৱল প্ৰাথমিক ভাষাটো দেখুৱাব পাৰে"</string>
   <string name="morphe_captions_about_limitations_title">সীমাবদ্ধতাসমূহ</string>
-  <string name="morphe_captions_about_limitations_summary">"Caption আৰু অনুবাদৰ উপলব্ধতা ভিডিঅ' আৰু নিৰ্বাচিত সেৱাৰ ওপৰত নিৰ্ভৰ কৰে। দ্বিতীয়টো ভাষাটো প্ৰকাশ হ'বলৈ সময় লাগিব পাৰে বা উপলব্ধ নহ'ব পাৰে।
+  <string name="morphe_captions_about_limitations_summary">"কেপচন আৰু অনুবাদৰ উপলব্ধতা ভিডিঅ' আৰু নিৰ্বাচিত সেৱাৰ ওপৰত নিৰ্ভৰ কৰে। দ্বিতীয়টো ভাষাটো প্ৰকাশ হ'বলৈ সময় লাগিব পাৰে বা উপলব্ধ নহ'ব পাৰে
 
-Timing, ঠাই বা track capacity-য়ে সুৰক্ষিত গ্ৰুপিংত বাধা দিলে stable block-বোৰ দুটাৰতকৈ অধিক লাইন হ'ব পাৰে বা player-ৰ মূল captions-লৈ উভতি যাব পাৰে।
+ষ্টেবল ব্লকসমূহ দুটা লাইনতকৈ অধিক হ'ব পাৰে বা টাইমিং, ঠাই বা ট্ৰেকৰ ক্ষমতাৰ বাবে সুৰক্ষিত গ্ৰুপিং বাধাৰ মুখে পৰিলে প্লেয়াৰৰ মূল কেপচনলৈ উভতি যাব পাৰে
 
-কিছুমান overlapping layers, edge effects, window borders আৰু advanced typography আংশিকভাৱেহে সমৰ্থিত। উপলব্ধ বৈশিষ্ট্যবোৰ YouTube সংস্কৰণ আৰু playback mode-ৰ ওপৰতো নিৰ্ভৰ কৰে।"</string>
+কিছুমান অভাৰলেপিং লেয়াৰ, এজ ইফেক্ট, উইণ্ডো বৰ্ডাৰ আৰু উন্নত টাইপ’গ্ৰাফী কেৱল আংশিকভাৱে সমৰ্থিত। উপলব্ধ বৈশিষ্ট্যসমূহ YouTube সংস্কৰণ আৰু প্লেবেক মোডৰ ওপৰতো নিৰ্ভৰ কৰে"</string>
   <string name="morphe_captions_about_community_title">কমিউনিটি কেপশ্বন</string>
-  <string name="morphe_captions_about_community_summary">"বৰ্তমানৰ ভিডিঅ' ID ব্যৱহাৰ কৰি NekoCap-ত ৰাজহুৱা ট্ৰেকসমূহ বিচাৰিবলৈ কমিউনিটি কেপশ্বনসমূহ সক্ৰিয় কৰক। যেতিয়া ট্ৰেকসমূহ পোৱা যায়, NekoCap ভিডিঅ'টোৰ Captions মেনুত দেখা দিয়ে। ভাষা আৰু অনুবাদক পৰীক্ষা কৰক, তাৰ পিছত ডাউনলোড আৰু প্লে কৰিবলৈ এটা ট্ৰেক বাছনি কৰক।
+  <string name="morphe_captions_about_community_summary">"বৰ্তমানৰ ভিডিঅ' ID ব্যৱহাৰ কৰি NekoCap-ত ৰাজহুৱা ট্ৰেকসমূহ বিচাৰিবলৈ কমিউনিটি কেপচন সক্ৰিয় কৰক। যেতিয়া ট্ৰেকবোৰ পোৱা যায়, ভিডিঅ'ৰ কেপচন মেনুত NekoCap দেখা দিয়ে। ভাষা আৰু অনুবাদক পৰীক্ষা কৰক, তাৰ পিছত এটা ট্ৰেক ডাউনলোড আৰু প্লে কৰিবলৈ নিৰ্বাচন কৰক।
 
-YouTube CC বন্ধ থাকিলেও বা কোনো YouTube কেপশ্বন ট্ৰেক উপলব্ধ নহ'লেও কমিউনিটি কেপশ্বনবোৰ ভিডিঅ'ৰ সৈতে সঠিক সময়ত চলে। সেইবোৰ বন্ধ কৰিবলৈ Off বা Turn off NekoCap ব্যৱহাৰ কৰক।
+YouTube CC বন্ধ থাকিলেও বা কোনো YouTube কেপচন ট্ৰেক উপলব্ধ নাথাকিলেও কমিউনিটি কেপচন ভিডিঅ'ৰ সৈতে সঠিক সময়ত চলে। সেইবোৰ বন্ধ কৰিবলৈ 'Off' বা 'Turn off NekoCap' ব্যৱহাৰ কৰক।
 
-Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube কুকিজ বা একাউণ্টৰ তথ্য পঠিয়াই নাযায়। আপুনি এটা ট্ৰেক বাছনি কৰাৰ পিছতহে কেপশ্বনৰ বিষয়বস্তু ডাউনলোড কৰা হয়। এই পৰীক্ষামূলক বৈশিষ্ট্যটো Watch প্লেয়াৰৰ বাবে উদ্দেশ্য কৰা হৈছে আৰু ই NekoCap-ৰ উপলব্ধতাৰ ওপৰত নিৰ্ভৰ কৰে।"</string>
+Discovery-য়ে ভিডিঅ' ID পঠিয়াই, YouTube কুকিজ বা একাউণ্টৰ শংসাপত্ৰ (credentials) নহয়। আপুনি এটা ট্ৰেক নিৰ্বাচন কৰাৰ পিছতহে কেপচনৰ বিষয়বস্তু ডাউনলোড কৰা হয়। এই পৰীক্ষামূলক বৈশিষ্ট্যটো Watch প্লেয়াৰৰ বাবে উদ্দেশ্য কৰা হৈছে আৰু ই NekoCap-ৰ উপলব্ধতাৰ ওপৰত নিৰ্ভৰ কৰে।"</string>
   <!-- layout.captions.captionViewportPatch -->
+  <string name="morphe_caption_appearance_android_summary">দুয়োটা ভাষাই আপোনাৰ ডিভাইচৰ কেপচন শৈলী ব্যৱহাৰ কৰে</string>
   <string name="morphe_caption_appearance_editor_title">কেপশ্বনসমূহ কাস্টমাইজ কৰক</string>
   <string name="morphe_caption_width_title">বহল</string>
   <string name="morphe_caption_size_slider_title">আকাৰ</string>
@@ -929,7 +975,7 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_caption_appearance_back">পিছলৈ যাওক</string>
   <string name="morphe_caption_appearance_layout">লেআউট</string>
   <string name="morphe_caption_appearance_background">পৃষ্ঠভূমি</string>
-  <string name="morphe_caption_appearance_edge">ধৰা</string>
+  <string name="morphe_caption_appearance_edge">এজ</string>
   <string name="morphe_caption_appearance_profile_single">একক</string>
   <string name="morphe_caption_appearance_profile_bilingual">দ্বিভাষিক</string>
   <string name="morphe_caption_font_added">Font যোগ কৰা হৈছে। আপোনাৰ নতুন পছন্দটো ৰখা হৈছে</string>
@@ -937,8 +983,8 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_caption_appearance_secondary">গৌণ</string>
   <string name="morphe_caption_appearance_independent">প্ৰতিটো ভাষা কাস্টমাইজ কৰক</string>
   <string name="morphe_caption_appearance_match_primary">প্ৰাথমিক কেপশ্বনৰ সৈতে মিলাওক</string>
-  <string name="morphe_caption_appearance_override_publisher_styles">প্ৰকাশকৰ শৈলীসমূহ অভীক্ষা কৰক</string>
-  <string name="morphe_caption_appearance_override_publisher_styles_summary">একক আৰু দ্বভাষিক কেপচনৰ বাবে আপোনাৰ আকাৰ আৰু শৈলীৰ পছন্দসমূহ ব্যৱহাৰ কৰক। সৃষ্টিকৰ্তাৰ স্থান আৰু ডিফল্টত ৰখা যিকোনো শৈলী একেই ৰাখক</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">প্ৰকাশকৰ শৈলীসমূহ ওভাৰৰাইড কৰক</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">একক আৰু দ্বিলৈখিক কেপচনৰ বাবে আপোনাৰ আকাৰ আৰু শৈলীৰ পছন্দবোৰ ব্যৱহাৰ কৰক। ক্ৰিয়েটৰৰ প্লেচমেণ্ট আৰু যিকোনো শৈলী ডিফল্টত ৰাখক</string>
   <string name="morphe_caption_appearance_automatic_width">স্বয়ংক্ৰিয় বহলতা</string>
   <string name="morphe_caption_appearance_automatic_position">স্বয়ংক্ৰিয় স্থান</string>
   <string name="morphe_caption_appearance_gap">ভাষাসমূহৰ মাজৰ খালী ঠাই (dp)</string>
@@ -947,7 +993,7 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_caption_appearance_none">কোনোটি নহয়</string>
   <string name="morphe_caption_menu_appearance_title">আকাৰ আৰু শৈলী</string>
   <string name="morphe_caption_menu_appearance_summary">কেপশ্বনৰ আকাৰ, ৰং আৰু শৈলী নিয়ন্ত্ৰণ কৰক</string>
-  <string name="morphe_caption_appearance_editor_summary">আকাৰ, ৰং আৰু দ্ব ভাষিক শৈলী নিয়ন্ত্ৰণ কৰক</string>
+  <string name="morphe_caption_appearance_editor_summary">আকাৰ, ৰং আৰু দ্বিভাষিক শৈলী নিয়ন্ত্ৰণ কৰক</string>
   <string name="morphe_caption_appearance_default_opacity">ডিফল্ট অপেচিটি ব্যৱহাৰ কৰক</string>
   <string name="morphe_caption_appearance_opacity">অপেচিটি</string>
   <string name="morphe_caption_appearance_shared_layout">শেয়াৰ লেআউট</string>
@@ -957,12 +1003,12 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_caption_appearance_preview_primary_only">কেৱল প্ৰাথমিকটো খাপ খায়</string>
   <string name="morphe_caption_appearance_reset_primary">প্ৰাথমিক শৈলী ৰিছেট কৰক</string>
   <string name="morphe_caption_appearance_reset_secondary">গৌণ শৈলী ৰিছেট কৰক</string>
-  <string name="morphe_caption_appearance_reset_bilingual">সম্পূৰ্ণ দ্বিলৈখিক প্ৰফাইল ৰিছেট কৰক</string>
+  <string name="morphe_caption_appearance_reset_bilingual">সম্পূৰ্ণ দ্বিভাষিক প্ৰফাইল ৰিছেট কৰক</string>
   <string name="morphe_caption_appearance_reset_single">একক প্ৰফাইল ৰিছেট কৰক</string>
   <string name="morphe_caption_appearance_reset_primary_detail">প্ৰাথমিক পাঠ, আকাৰ, লাইনৰ পটভূমি আৰু এজৰ ডিফল্টসমূহ পুনৰুদ্ধাৰ কৰক। ভাগী লোৱা ছেটিংচ আৰু গৌণ ৰূপসমূহ যেনেকৈ আছে তেনেকৈয়ে থাকিব</string>
   <string name="morphe_caption_appearance_reset_secondary_detail">গৌণ পাঠ, আকাৰ, লাইনৰ পটভূমি আৰু এজৰ ডিফল্টসমূহ পুনৰুদ্ধাৰ কৰক। ভাগী লোৱা ছেটিংচ আৰু প্ৰাথমিক ৰূপসমূহ যেনেকৈ আছে তেনেকৈয়ে থাকিব</string>
   <string name="morphe_caption_appearance_reset_profile_detail">এই প্ৰফাইলটোৰ সকলো ছেটিংচ ইয়াৰ ডিফল্টত পুনৰুদ্ধাৰ কৰক</string>
-  <string name="morphe_caption_appearance_shared_window">ইণ্ডোৰ পটভূমি (ভাগী কৰা)</string>
+  <string name="morphe_caption_appearance_shared_window">উইণ্ডো পটভূমি (ভাগী কৰা)</string>
   <string name="morphe_caption_appearance_matches_primary">প্ৰাথমিকৰ সৈতে মিলা (%s)</string>
   <string name="morphe_caption_appearance_matches_primary_style">প্ৰাথমিক শৈলীৰ সৈতে মিলা</string>
   <string name="morphe_caption_appearance_edge_default_detail">ডিফল্ট (মূল এজটো ব্যৱহাৰ কৰক)</string>
@@ -979,7 +1025,7 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_caption_appearance_window_group">উইণ্ডো পটভূমি</string>
   <string name="morphe_caption_appearance_default">ডিফল্ট</string>
   <string name="morphe_caption_appearance_color_auto">অটো</string>
-  <string name="morphe_caption_appearance_sans_serif">চান্স চেৰিফ</string>
+  <string name="morphe_caption_appearance_sans_serif">স্যান্স চেৰিফ</string>
   <string name="morphe_caption_appearance_serif">চেৰিফ</string>
   <string name="morphe_caption_appearance_monospace">মনোস্পেচ</string>
   <string name="morphe_caption_appearance_add_font">ফণ্ট যোগ কৰক</string>
@@ -1006,10 +1052,10 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_captions_in_miniplayer_title">মিনিপ্লেয়াৰত কেপশ্বন</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_title">ফুলস্ক্ৰীন ড্ৰেগৰ সময়ত কেপচনবোৰ লুকুৱাওক</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">আপুনি এৰি দিয়াৰ আগলৈকে কেপচনবোৰ লুকুৱাবলৈ ফুলস্ক্ৰীনত সামান্য তললৈ টানিয়ক</string>
-  <string name="morphe_captions_about_export_title">ট্ৰেন্সক্ৰিপ্ট এক্সপৰ্ট</string>
-  <string name="morphe_captions_about_export_summary">"Advanced-ৰ অধীনত Copy transcript সক্ৰিয় কৰক, তাৰপিছত ভিডিঅ’টোৰ ট্ৰেন্সক্ৰিপ্ট পেনেলটো খোলক। Copy-এ টেক্সটবোৰক ক্লিপবৰ্ডত ৰাখে; Export-এ Android ডকুমেন্ট পিকাৰ ব্যৱহাৰ কৰি TXT, SRT বা WebVTT ছেভ কৰে।
+  <string name="morphe_captions_about_export_title">ট্ৰেন্সক্ৰিপ্ট এক্সপোর্ট</string>
+  <string name="morphe_captions_about_export_summary">"Advanced-ৰ অধীনত Copy transcript সক্ৰিয় কৰক, তাৰ পিছত ভিডিঅ’টোৰ ট্ৰেন্সক্ৰিপ্ট পেনেলটো খোলক। Copy-য়ে পাঠটো ক্লিপবৰ্ডত ৰাখে; Export-এ Android ডকুমেন্ট পিকাৰ ব্যৱহাৰ কৰি TXT, SRT বা WebVTT সংৰক্ষণ কৰে।
 
-এটা ট্ৰেন্সক্ৰিপ্ট উপলব্ধ থাকিব লাগিব। SRT আৰু WebVTT-এ ইয়াৰ উপলব্ধ টাইমষ্টেম্পসমূহ ব্যৱহাৰ কৰে; এক্সপৰ্ট কৰা ফাইলবোৰে প্ৰকাশকৰ সকলো দৃশ্যমান ইফেক্ট পুনৰ সৃষ্টি নকৰে।"</string>
+এটা ট্ৰেন্সক্ৰিপ্ট উপলব্ধ থাকিব লাগিব। SRT আৰু WebVTT-য়ে ইয়াৰ উপলব্ধ টাইমষ্টেম্প ব্যৱহাৰ কৰে; ৰপ্তানি কৰা ফাইলসমূহে প্ৰকাশকৰ সকলো দৃশ্যমান প্ৰভাৱ পুনৰুৎপাদন নকৰে"</string>
   <string name="morphe_copy_transcript_title">ট্ৰেন্সক্ৰিপ্ট কপি কৰক</string>
   <string name="morphe_copy_transcript_ai_hint">ভিডিঅ’টোত কোৱা সকলো কথাৰ সম্পূৰ্ণ পাঠ কপি কৰক</string>
   <string name="morphe_copy_transcript_summary">ট্ৰান্সক্ৰিপ্ট পেনেলত এটা বুটাম যোগ কৰে যিয়ে পেনেলটো খোলা হোৱা ভাষাতে ট্ৰান্সক্ৰিপ্টটো কপি কৰে। এটা কপিৰ বিকল্প আৰু ভাষা সলনি কৰিবলৈ বুটামটোত লং প্ৰেছ কৰক</string>
@@ -1078,16 +1124,17 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_dual_captions_enabled_title">দ্বিবাসিক কেপচন</string>
   <string name="morphe_secondary_caption_language_title">দ্বিতীয় ভাষা</string>
   <string name="morphe_secondary_caption_language_summary">দ্বিভাষিক কেপশ্যন অন থাকিলে এটা ভাষা বাছনি কৰিলে অনুবাদ সক্ৰিয় হ\'ব পাৰে। আপলোড কৰা ট্ৰেকসমূহে তেওঁলোকৰ টাইমিং আৰু ষ্টাইলসমূহ বজাই ৰাখে। প্ৰদানকাৰীৰ অনুবাদৰ বাবে, কেপশ্যনৰ পাঠ Google বা Microsoft-লৈ পঠোৱা হয়</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">সাধাৰণ ভিডিঅ’ৰ বাবে প্ৰতিটো চেনেলৰ Bilingual captionsৰ চুইচটো মনত ৰাখে। সংৰক্ষিত পছন্দ নথকা চেনেল আৰু Shorts-এ ডিফল্ট চুইচটো ব্যৱহাৰ কৰে</string>
   <string name="morphe_stable_caption_blocks_title">ষ্টেবল কেপচন ব্লক</string>
   <string name="morphe_stable_caption_blocks_ai_hint">শব্দ-পৰ-শব্দ পৰিৱৰ্তন হ্ৰাস কৰিবলৈ স্বয়ংক্ৰিয়ভাৱে সৃষ্টি হোৱা সাবটাইটেলসমূহ ব্লকত গ্ৰুপ কৰক</string>
   <string name="morphe_stable_caption_blocks_summary">টাইমিং আৰু ঠাই উপলব্ধ থাকিলে স্বয়ংক্ৰিয় কেপশ্যনসমূহ ব্লকত দেখুৱাওক</string>
   <string name="morphe_caption_primary_rendition">প্ৰাথমিক · %s</string>
   <string name="morphe_caption_showing_original">অনুবাদ উপলব্ধ নোহোৱাৰ বাবে মূল কেপশ্যনসমূহ দেখুওৱা হৈছে</string>
-  <string name="morphe_caption_resume_for_translation">দ্বিতীয় ভাষা লোড কৰিবলৈ প্লেব्याক পুনৰ আৰম্ভ কৰক</string>
+  <string name="morphe_caption_resume_for_translation">দ্বিতীয় ভাষা লোড কৰিবলৈ প্লেবেক পুনৰ আৰম্ভ কৰক</string>
   <string name="morphe_caption_companion_held">এই কেপচনটোৰ বাবে অনুবাদটো খুব পলয়কৈ আহিছে</string>
   <string name="morphe_caption_companion_hidden_for_space">দুয়োটা ভাষাই দেখিবলৈ প্লেয়াৰটো ডাঙৰ কৰক</string>
   <string name="morphe_caption_companion_rendition">কম্প্যানিয়ন · %s</string>
-  <string name="morphe_caption_provider_disclosure">যিকোনো এটা ভাষা অনুবাদ কৰিবলৈ গুগল বা మైক্ৰচফ্টে কেপচন টেক্সট লাভ কৰিব পাৰে</string>
+  <string name="morphe_caption_provider_disclosure">যিকোনো এটা ভাষা অনুবাদ কৰিবলৈ গুগল বা মাইক্ৰোসফ্টে কেপচন টেক্সট লাভ কৰিব পাৰে</string>
   <string name="morphe_caption_additional_target">অতিৰিক্ত অনুবাদ</string>
   <string name="morphe_caption_read_paused">ৰৈ থকা কেপচনসমূহ পঢ়ক</string>
   <string name="morphe_caption_retry_ready">কেপচন অনুবাদ সাজু হৈছে</string>
@@ -1109,7 +1156,7 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_dearrow_about_summary">"DeArrow-এ ক্লিকবেট শিৰোনাম আৰু থাম্বনেইলসমূহক জনসমুদায়ৰ দ্বাৰা সংগ্ৰহ কৰা অধিক সঠিক আৰু কম উত্তেজনাপূৰ্ণ শিৰোনাম আৰু থাম্বনেইলৰ সৈতে সলনি কৰা হয়। শিৰোনামসমূহ জনসমুদায়ৰ দ্বাৰা লিখা আৰু ভোট দি নিৰ্বাচন কৰা হয়, আৰু থাম্বনেইলসমূহ ভিডিঅ'ৰ পৰা লোৱা ফ্ৰেমহে হয়
 
 যদি কোনো ভিডিঅ'ৰ DeArrow থাম্বনেইল নাথাকে, তেন্তে মূলটো বা এটা স্থিৰ কেপচাৰ দেখুওৱা হয়"</string>
-  <string name="morphe_dearrow_account_connection_failure">পেৰাউণ্টৰ বিৱৰণে সাময়িকভাৱে উপলব্ধ নহয়</string>
+  <string name="morphe_dearrow_account_connection_failure">একাউণ্টৰ বিৱৰণে সাময়িকভাৱে উপলব্ধ নহয়</string>
   <string name="morphe_dearrow_account_thumbnails_summary">আপোনাৰ থাম্বনেইলসমূহ দেখতেলৈ ইয়াত ট্যাপ কৰক</string>
   <string name="morphe_dearrow_account_thumbnails">আপুনি &lt;b&gt;%s&lt;/b&gt; টা থাম্বনেইল জমা দিছে</string>
   <string name="morphe_dearrow_account_titles_summary">আপোনাৰ শিৰোনামসমূহ দেখতেলৈ ইয়াত টেপ কৰক</string>
@@ -1117,11 +1164,11 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_dearrow_account_username_change">আপোনাৰ ইউজাৰনেম সলনি কৰিবলৈ ইয়াত টেপ কৰক। ইউজাৰনেমটো SponsorBlock ৰ দৰেই হ\'ব</string>
   <string name="morphe_dearrow_anonymize_title">DeArrow ব্যৱহাৰক বেনামী কৰক</string>
   <string name="morphe_dearrow_anonymize_summary">অনুৰোধসমূহৰ ভিতৰত অন্যান্য ভিডিঅ\'ও অন্তৰ্ভুক্ত থাকে, সেয়েহে DeArrow চাৰ্ভাৰে আপুনি কোনটো ভিডিঅ\' চাই আছে সেয়া জানিব নোৱাৰে। শিৰোনাম আৰু থাম্বনেইলসমূহ লোড হ\'বলৈ অধিক সময় ল\'ব পাৰে</string>
-  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow ইতিমধ্যে ব্যক্তিগত। ইয়াৰ দ্বাৰা শিৰোনাম আৰু থাম্বনেইল সংগ্ৰহ কৰিবলৈ কোনো ট্ৰেকিং, কুকিজ বা একাউণ্ট ব্যৱহাৰ কৰা নহয়।
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow ইতিমধ্যে ব্যক্তিগত। ই শিৰোনাম আৰু থাম্বনেইলবোৰ পাবলৈ ট্ৰেকিং, কুকিজ বা একাউণ্ট ব্যৱহাৰ নকৰে।
 
-এই ছেটিংটো অন থাকিলে, প্ৰতিটো অনুৰোধত আন বহুতো ভিডিঅ’ৰ বাবেও অনুৰোধ জনোৱা হয়, সেয়েহে অনুৰোধটোৱে আপুনি কোনটো ভিডিঅ’ চাই আছে সেয়া প্ৰকাশ নকৰে।
+এই ছেটিংটো অন থাকিলে, প্ৰতিটো অনুৰোধে অন্য বহুতো ভিডিঅ’ৰ বাবেও অনুৰোধ কৰে, সেয়েহে অনুৰোধটোৱে নিজেই আপুনি কোনটো ভিডিঅ’ চাই আছে সেয়া প্ৰকাশ নকৰে।
 
-পৰিণামস্বৰূপে প্ৰতিটো উত্তৰত অধিক তথ্য থাকে, সেয়ে শিৰোনাম আৰু থাম্বনেইলবোৰ লোড হ'বলৈ অধিক সময় লাগিব পাৰে।"</string>
+প্ৰতিটো উত্তৰত অধিক ডাটা থাকে, সেয়েহে শিৰোনাম আৰু থাম্বনেইলবোৰ লোড হ’বলৈ অধিক সময় ল’ব পাৰে"</string>
   <string name="morphe_dearrow_api_url_title">API এনডপইণ্ট</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow থাম্বনেইল কেছ এণ্ডপয়েণ্টৰ URL</string>
   <string name="morphe_dearrow_casual_mode_title">কেজুৱেল মোড</string>
@@ -1190,7 +1237,7 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_dearrow_vote_locked">লক কৰা হৈছে</string>
   <string name="morphe_dearrow_vote_new_title">নতুন শিৰোনাম</string>
   <string name="morphe_dearrow_vote_new_thumbnail">নতুন থাম্বনেইল</string>
-  <string name="morphe_dearrow_vote_new_title_hint">এটা এটা শিৰোনাম টাইপ কৰক</string>
+  <string name="morphe_dearrow_vote_new_title_hint">এটা শিৰোনাম টাইপ কৰক</string>
   <string name="morphe_dearrow_vote_no_titles">এতিয়ালৈ কোনো শিৰোনাম নাই। প্ৰথমজন হ\'বলৈ এটা শিৰোনাম জমা কৰক</string>
   <string name="morphe_dearrow_vote_original_title">মূল শিৰোনাম</string>
   <string name="morphe_dearrow_vote_original_thumbnail">মূল থাম্বনেইল</string>
@@ -1211,7 +1258,7 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
 
 কিছুমান চাৰ্ভাৰ-চাইড লেআউট উভতি নাযাব পাৰে।
 
-পৰিবৰ্ততন্ত্ৰবোৰৰ ভিতৰত আছে:
+পৰিৱৰ্তনবোৰৰ ভিতৰত আছে:
 • ফুলস্ক্ৰীন ভিডিঅ' পৰামৰ্শবোৰত সমস্যা হ'ব পাৰে
 • প্লেয়াৰ ফ্লাউআউট মেনুৰ (বা সম্পৰ্কীয় ছেটিংছৰ) উপাদানবোৰ কাম নকৰিব পাৰে
 • ভিডিঅ' বৰ্ণনাৰ সংগীত বিভাগটো কাম নকৰিব পাৰে
@@ -1234,8 +1281,8 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_feed_view_count_title">থাম্বনেইলত ভিউ গণনা দেখুৱাওক</string>
   <string name="morphe_feed_view_count_summary">ফীড ভিডিঅ’ৰ ভিউ গণনাটো শীৰ্ষকৰ তলত থকাৰ পৰিৱৰ্তে সিহঁতৰ থাম্বনেইলৰ তলৰ বাওঁফালে দেখুৱা হয়। কিছুমান ভিডিঅ’, যেনে শ্বেল্ফৰ ভিতৰত থকা, তাত ভিউ গণনা দেখা নাযাবও পাৰে</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">গ্লাছ থাম্বনেইল বেজ</string>
-  <string name="morphe_feed_glass_badges_summary">ফিড ভিডিঅ\'ৰ থাম্বনেইলত থকা বেজবোৰ, যেনে সময়সীমা, ভিউৰ সংখ্যা, লাইকৰ সংখ্যা আৰু Watch later বুটামটো, ফ্ৰষ্টেড গ্লাছৰ দৰে দেখুৱাব। ইয়াৰ বাবে Android 12 বা তাৰ পিছৰ সংস্কৰণৰ প্ৰয়োজন</string>
+  <string name="morphe_feed_glass_badges_title">থাম্বনেইল বেজবোৰ</string>
+  <string name="morphe_feed_glass_badges_summary">ফীড ভিডিঅ’ৰ থাম্বনেইলৰ বেজসমূহ, যেনে সময়সীমা, ভিউৰ সংখ্যা, লাইকৰ সংখ্যা আৰু \'Watch later\' বুটামটো কাঁচৰ দৰে দেখুৱাব। ইয়াৰ বাবে Android 12 বা তাৰ পিছৰ সংস্কৰণৰ প্ৰয়োজন</string>
   <!-- layout.feedviews.shortsDurationPatch -->
   <string name="morphe_feed_shorts_duration_title">Shorts থাম্বনেইলত সময়সীমা দেখুৱাওক</string>
   <string name="morphe_feed_shorts_duration_summary">ফিডত Shorts ৰ সময়সীমা সিহঁতৰ থাম্বনেইলত দেখুওৱা হয়। যদি YouTube এ ইয়াক ফিডত অন্তৰ্ভুক্ত নকৰে, তেন্তে স্ক্ৰীনত দেখুওৱা প্ৰতিটো Short ৰ বাবে এই তথ্য সংগ্ৰহ কৰা হয়</string>
@@ -1252,9 +1299,8 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_native_queue_fetch_on_scroll_title">স্ক্ৰল কৰিলে কিউৰ পৃষ্ঠাৰবোৰ লোড কৰক</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">কিউৰ শেষৰ ফালে স্ক্ৰল কৰিলে প্লেলিষ্টৰ অধিক ভিডিঅ\' লোড হয়</string>
   <string name="morphe_native_queue_thumbnail_button_title">থাম্বনেইলত কিউ বুটনে দেখুৱাওক</string>
-  <string name="morphe_native_queue_thumbnail_button_summary">ফিড ভিডিঅ’ৰ থাম্বনেইলত এটা কিউ বুটনে দেখা যায়। ইয়াত টেপ কৰিলে ভিডিঅ’টো কিউৰ শেষত যোগ হয়, আৰু টেপ কৰি ধৰি ৰাখিলে ভিডিঅ’টো পিছত প্লে হয়</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_title">থাম্বনেইল কিউ একচনসমূহ সলনি কৰক</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_summary">কিউ বুটনেটেপ কৰিলে ভিডিঅ’টো পিছত প্লে হয়, আৰু টেপ কৰি ধৰি ৰাখিলে ভিডিঅ’টো কিউৰ শেষত যোগ হয়</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_last">টেপ কৰিলে ভিডিঅ’টো কিউৰ শেষত যোগ হয়, টেপ কৰি ধৰি ৰাখিলে ই পিছত প্লে হয়</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_next">টেপ কৰিলে ভিডিঅ’টো পিছত প্লে হয়, টেপ কৰি ধৰি ৰাখিলে ই কিউৰ শেষত যোগ হয়</string>
   <string name="morphe_queue_flyout_title">Morphe কিউত যোগ কৰক</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">কিউত পৰৱৰ্তীটো বজাওক প্ৰকাৰ</string>
@@ -1323,7 +1369,7 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_enhanced_ambient_mode_strength_summary">ঘড়ীৰ পৃষ্ঠা আৰু ক’লা বৰ্গুলাত পোহৰ কিমান শক্তিশালী হ’ব</string>
   <string name="morphe_interface_ambient_colors_title">ইণ্টাৰফেচ এম্বিয়েন্ট ৰঙবোৰ</string>
   <string name="morphe_interface_ambient_colors_summary">ইয়াৰ থাম্বনেইল, বেনাৰ বা অ্যাভাটাৰৰ পৰা এটা কোমল আভাৰ সৈতে হোম আৰু চেনেল পৃষ্ঠাৰ ওপৰৰ অংশত ৰং প্ৰয়োগ কৰে</string>
-  <string name="morphe_shorts_ambient_mode_title">Shorts Embient mode</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts Ambient mode</string>
   <string name="morphe_shorts_ambient_mode_summary">ভিডিঅ\'ৰ ৰংৰ সৈতে এটা কোমল উজ্জ্বলতাৰে Shorts ৰ চাৰিওফালৰ ক’লা অঞ্চলবোৰ পূৰণ কৰে</string>
   <string name="morphe_watch_page_ambient_colors_title">ৱাচ পেজৰ এম্বিয়েন্ট ৰং</string>
   <string name="morphe_watch_page_ambient_colors_summary">প্লেয়াৰ মেনুত এম্বিয়েন্ট মোড বন্ধ থাকিলে, ভিডিঅ\' থাম্বনেইলৰ এটা কোমল আভাৰ সৈতে ৱাচ পেজৰ প্লেয়াৰৰ তলৰ অংশটোক ৰঙীন কৰে। ই এনহ্যান্সড এম্বিয়েন্ট মোড বন্ধ কৰে</string>
@@ -1348,7 +1394,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_account_menu_filter_strings_summary">লুকুৱাব লগা লাইব্ৰেৰী / আপোনাৰ বটম মেনু আইটেমসমূহ</string>
   <string name="morphe_hide_account_menu_liked_videos_title">\'পছন্দ কৰা ভিডিঅ\'সমূহ\' লুকুৱাওক</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">\'গোপনীয়তা নীতি\' \'সেৱাৰ চৰ্ত\' ফুটাৰ লুকুৱাই ৰাখক</string>
-  <string name="morphe_hide_account_menu_watch_later_title">\'ৰৈ যোৱা ভিডিঅ\'সমূহ\' লুকুৱাওক</string>
+  <string name="morphe_hide_account_menu_watch_later_title">\'পাছত চাম\' লুকুৱাওক</string>
   <string name="morphe_hide_album_cards_title">এলবাম কাৰ্ডবোৰ লুকুৱাওক</string>
   <string name="morphe_hide_album_cards_summary">শিল্পীৰ বৰ্ণনাৰ তলত থকা এলবাম কাৰ্ডবোৰ লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_artist_cards_title">শিল্পী কাৰ্ডবোৰ লুকুৱাওক</string>
@@ -1383,7 +1429,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_handle_summary">\'You\' টেবত আপোনাৰ চেনেলৰ হ্যান্ডেলটো লুকুৱাই দিয়ে</string>
   <string name="morphe_hide_help_feedback_menu_summary">ত্ৰি-বিন্দু বুটামটো ব্যৱহাৰ কৰোঁতে \'সহায়তা আৰু মতামত\' মেনুটো লুকুৱাই ৰাখে, যেনে সন্ধানৰ ফলাফলত</string>
   <string name="morphe_hide_history_shelf_title">ইতিহাস শ্বেল লুকুৱাওক</string>
-  <string name="morphe_hide_horizontal_shelves_summary">Breaking news, Community posts you may like, Continue watching, Explore more channels, Explore more topics, For You, Latest videos, Most relevant, Posts from Creator\'s Community, Shopping, আৰু Watch it again ৰ দৰে অনুভূমিক শ্বেল্ফবোৰ লুকুৱাই পেলাব</string>
+  <string name="morphe_hide_horizontal_shelves_summary">Breaking news, Community posts you may like, Continue watching, Explore more channels, Explore more topics, For You, Latest videos, Most relevant, Posts from Creator\'s Community, Shopping, আৰু Watch it again ৰ দৰে অনুভূমিক শ্বেল্ফবোৰক লুকুৱাই ৰাখে। Subscriptions টেবৰ পোষ্টবোৰৰ বাবে \'Hide community posts\'ত নিজা ছেটিং আছে</string>
   <string name="morphe_hide_image_shelf_title">ছবিৰ শ্বেল্ফটো লুকুৱাওক</string>
   <string name="morphe_hide_image_shelf_summary">অনুসন্ধানৰ ফলাফলত ছবিৰ শ্বেল্ফসমূহ লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_in_this_video_button_title">\'এই ভিডিঅ\'ত\' বুটামটো লুকুৱাওক</string>
@@ -1445,7 +1491,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_upload_time_title">আপলোড কৰা সময় লুকুৱাওক</string>
   <!-- Translations should match the language used in 'morphe_hide_view_count_summary'. -->
   <string name="morphe_hide_upload_time_summary">"সীমাবদ্ধতা:
-• Shorts শ্বেল্ফবোৰত possibly আপলোডৰ সময় দেখুৱাব পাৰে
+• Shorts শ্বেল্ফবোৰত সম্ভৱতঃ আপলোডৰ সময় দেখুৱাব পাৰে
 • অটোমেটিভ লেআউটৰ সৈতে কাম নকৰে"</string>
   <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">ভিডিঅ’ লেবেলসমূহ লুকুৱাওক</string>
@@ -1456,7 +1502,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_view_count_title">ভিউ কাউন্ট লুকুৱাওক</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"সীমাবদ্ধতা:
-• Shorts শ্বেল্ফবোৰত possibly ভিউৰ সংখ্যা দেখুৱাব পাৰে
+• Shorts শ্বেল্ফবোৰত সম্ভৱতঃ ভিউৰ সংখ্যা দেখুৱাব পাৰে
 • অটোমেটিভ লেআউটৰ সৈতে কাম নকৰে"</string>
   <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
           This button appears under the account name at the top of the 'You' tab. -->
@@ -1509,7 +1555,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_comments_menu_button_summary">প্ৰতিটো মন্তব্যৰ ৩-ডট মেনু বুটামটো লুকুৱায়</string>
   <string name="morphe_hide_comments_none_yet_title">\'এতিয়াও কোনো মন্তব্য নাই\' প্ৰিভিউ লুকুৱাওক</string>
   <string name="morphe_hide_comments_preview_comment_title">প্ৰিভিউ কমেন্ট লুকুৱাওক</string>
-  <string name="morphe_hide_comments_preview_comment_summary">কমেন্ট বুটামতত প্ৰদৰ্শিত প্ৰিভিউ কমেন্ট, বা কমেন্ট লিখিবলৈ ব্যৱহাৰ কৰা বক্সটো লুকুৱাই ৰাখে</string>
+  <string name="morphe_hide_comments_preview_comment_summary">কমেন্ট বুটামত প্ৰদৰ্শিত প্ৰিভিউ কমেন্ট, বা কমেন্ট লিখিবলৈ ব্যৱহাৰ কৰা বক্সটো লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">প্ৰিভিউ কমেন্ট কাৰ্ডবোৰ লুকুৱাওক</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">কমেন্ট বুটামত প্ৰদৰ্শিত স্লাইডিং কাৰ্ড আৰু পেজ ইনডিকেটৰটো লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_comments_section_title">মন্তব্য বিভাগ লুকুৱাওক</string>
@@ -1519,6 +1565,11 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">\'কমিউনিটি ভিজিট কৰক\' অংশটো লুকুৱাওক</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">হাইলাইট কৰা সন্ধান লিংকসমূহ স্যানিটাইজ কৰক</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">হাইলাইট কৰা সন্ধান লিংকসমূহ স্যানিটাইজ কৰে, কেৱল মূল প্লেইন টেক্সটটো ৰাখি</string>
+  <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_show_comments_menu_reply_title">মন্তব্য মেনুত উত্তৰ দেখুৱাওক</string>
+  <string name="morphe_show_comments_menu_reply_summary">প্ৰতিটো মন্তব্যৰ ৩-ডট মেনুতো উত্তৰ যোগ কৰে</string>
+  <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_comments_menu_reply_label">উত্তৰ দিয়ক</string>
   <string name="morphe_explore_menu_screen_title">Explore মেনু</string>
   <string name="morphe_explore_menu_screen_summary">এক্সপ্লোৰ মেনুৰ কোনবোৰ উপাদান দেখা যাব বাছনি কৰক</string>
   <string name="morphe_hide_courses_menu_title">কোৰ্ছ মেনু লুকাই ৰাখক</string>
@@ -1673,7 +1724,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_live_chat_gift_button_title">উপহাৰ বুটামটো লুকুৱাই ৰাখক</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">তললৈ স্ক্ৰোল কৰা বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">সময়সীমাযুক্ত প্ৰতিক্ৰিয়াবোৰ লুকুৱাওক</string>
-  <string name="morphe_hide_live_chat_timed_reactions_summary">লাইভ চেটত ইমোজীৰ সৈতে প্ৰতিক্ৰিয়া জনোৱাৰ সুবিধাpৰ বুটামটো লুকুৱাই ৰাখে</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">লাইভ চ্যাটত ইমোজীৰ সৈতে প্ৰতিক্ৰিয়া জনোৱাৰ সুবিধাৰ বুটামটো লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_live_chat_tooltips_title">টুলটিপসমূহ লুকুৱাওক</string>
   <string name="morphe_hide_live_chat_tooltips_summary">চ্যাট ইনপুট বাৰৰ ওচৰত দেখুওৱা টুলটিপ পপ-আপসমূহ লুকুৱায়, যেনে কেৱল চাবস্ক্ৰাইব কৰা লোকৰ বাবেহে চ্যাটৰ জাননী</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">\'শীৰ্ষ সমৰ্থক\' বুটামটো লুকুৱাওক</string>
@@ -1690,7 +1741,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_post_buttons_layout_entry_2">বাধ্যতামূলক</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">তথ্য কাৰ্ডসমূহ লুকুৱাওক</string>
-  <string name="morphe_hide_info_cards_ai_hint">ভিডিঅ\'ৰ কোণত থকা popup i-icon বেনাৰ আৰু পৰামৰ্শ কৰা লিংকসমূহ আঁতৰ কৰক</string>
+  <string name="morphe_hide_info_cards_ai_hint">ভিডিঅ\'ৰ কোণত থকা popup i-icon বেনাৰ আৰু পৰামৰ্শ দিয়া লিংকসমূহ আঁতৰ কৰক</string>
   <!-- layout.hide.musicplaylists.hideMusicPlaylistsPatch -->
   <string name="morphe_hide_music_playlists_title">সংগীতৰ প্লেলিষ্টবোৰ লুকুৱাওক</string>
   <string name="morphe_hide_music_playlists_summary">Save to playlist মেনুৰ পৰা সংগীতৰ প্লেলিষ্টবোৰ লুকুৱায়। সংগীতৰ প্লেলিষ্টবোৰ হৈছে সেইবোৰ প্লেলিষ্ট যিবোৰ আপুনি তলত বা প্লেলিষ্ট পেজৰ মেনুৰ সৈতে চিনাক্ত কৰি বা যাৰ নামত তলত দিয়া শব্দবোৰৰ ভিতৰত যিকোনো এটা আছে</string>
@@ -1767,7 +1818,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_shorts_category_title">Shorts লুকুৱাওক</string>
   <string name="morphe_hide_shorts_effect_button_title">ইফেক্ট বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">ভিডিঅ’ লিংক লেবেল লুকুৱাওক</string>
-  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts শিৰ্বাকৰ ওপৰত থকা সম্পৰ্কিত সম্পূৰ্ণ দৈৰ্ঘ্যৰ ক্লিপ পিলটো আঁতৰ কৰক</string>
+  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts শিৰোনামৰ ওপৰত থকা সম্পৰ্কিত সম্পূৰ্ণ দৈৰ্ঘ্যৰ ক্লিপ পিলটো আঁতৰ কৰক</string>
   <string name="morphe_hide_shorts_gesture_hints_title">জেষ্টৰ ইঙ্গিতবোৰ লুকুৱাওক</string>
   <string name="morphe_hide_shorts_green_screen_button_title">\'গ্ৰীন স্ক্ৰীন\' বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_hashtag_button_title">হেচটেগ বুটামটো লুকুৱাওক</string>
@@ -1802,28 +1853,11 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">ভিডিঅ’ টাইমষ্টেম্প লুকুৱাওক</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
-  <string name="morphe_liquid_glass_settings_title">লিকুইড গ্লাছ</string>
-  <string name="morphe_liquid_glass_settings_summary">গ্লাছ নেভিগেচন বাৰ, মিনিপ্লেয়াৰ, মেনু, থাম্বনেইল বেজ, স্নাকবাৰ, টপ বাৰ আৰু প্লেয়াৰ তথা মিনিপ্লেয়াৰ বুটমবোৰক লিকুইড গ্লাছ হিচাপে আঁকে</string>
-  <string name="morphe_liquid_glass_badges_summary">গ্লাছ থাম্বনেইল বেজবোৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
-  <string name="morphe_liquid_glass_badges_title">থাম্বনেইল বেজ</string>
-  <string name="morphe_liquid_glass_menus_summary">গ্লাছ শ্বীট, মেনু আৰু পপআপবোৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
-  <string name="morphe_liquid_glass_menus_title">মেনু আৰু পপ-আপসমূহ</string>
-  <string name="morphe_liquid_glass_miniplayer_summary">গ্লাছ মিনিমাল মিনিপ্লেয়াৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
-  <string name="morphe_liquid_glass_navigation_bar_summary">গ্লাছ নেভিগেচন বাৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">প্লেয়াৰ বুটামসমূহ, ভিডিঅ\'ৰ সময় আৰু ছিকবাৰ থাম্বনেইলৰ পাঠসমূহলৈ লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
-  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Miniplayer বুটামবোৰত liquid glass প্ৰয়োগ কৰে</string>
-  <string name="morphe_liquid_glass_quick_actions_summary">Fullscreen quick actions-ত liquid glass প্ৰয়োগ কৰে</string>
-  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock skip বুটামবোৰত liquid glass প্ৰয়োগ কৰে</string>
-  <string name="morphe_liquid_glass_swipe_overlay_summary">Swipe controls overlay-ত liquid glass প্ৰয়োগ কৰে</string>
-  <string name="morphe_liquid_glass_heatmap_summary">ছন্দ অন্বেষণ কৰাৰ সময়ত দেখুওৱা হিটমেপটোত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
-  <string name="morphe_liquid_glass_top_bar_summary">হোম ফিডৰ গ্লাছ টপ বাৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে। ই ফিড-আউট হোৱাৰ পৰিৱৰ্তে এটা ভাঁজ হোৱা কাৰণেৰে শেষ হয়</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">নিজাক কাঁচৰ বৃত্তত এটা চাৰ্চ বুটাম দেখুৱায়</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">পৃথক কৰা চাৰ্চ বুটাম</string>
-  <string name="morphe_liquid_glass_studio_enabled_summary">সকলো ঠাইতে লিকুইড গ্লাছ এফেক্টটো অন বা অফ কৰে</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">এটা তোলা গ্লাছ লেন্সৰ সৈতে টেববোৰৰ ওপৰেৰে ধৰি টানি আনক</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">ধৰি টেববোৰ সলাই লওক</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">চাবস্ক্ৰিপচন</string>
-  <string name="morphe_liquid_glass_studio_section_where">ইয়াক ক’ত ব্যৱহাৰ কৰিব</string>
   <string name="morphe_liquid_glass_studio_tint_summary">এটি কোমল স্তৰ যোগ কৰে যাতে উজ্জ্বল বিষয়বস্তুৰ ওপৰত আইকন আৰু পাঠ পঢ়ি পাবলৈ সহজ হয়</string>
   <string name="morphe_liquid_glass_studio_tint_title">টিংট</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
@@ -1869,8 +1903,9 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_miniplayer_disable_rounded_corners_title">গোলাকাৰ কোণবোৰ নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_miniplayer_docked_title">ডক কৰা সৰু প্লেয়াৰ</string>
   <string name="morphe_miniplayer_docked_summary">সৰু প্লেয়াৰটোক নেভিগেচন বাৰ আৰু স্ক্ৰীণৰ দুই কাষত লগাই ৰাখে, তাৰ ওপৰত ওপঙি থকাৰ পৰিৱৰ্তে</string>
-  <string name="morphe_miniplayer_glass_title">গ্লাছ মিনিপ্লেয়াৰ</string>
   <string name="morphe_miniplayer_glass_summary">গ্লাছ নেভিগেচন বাৰৰ দৰে মিনিপ্লেয়াৰটোক ৰাউণ্ড কোণ থকা স্বচ্ছ গ্লাছ হিচাপে দেখুৱায়। ইয়াৰ বাবে গ্লাছ নেভিগেচন বাৰৰ প্ৰয়োজন</string>
+  <string name="morphe_miniplayer_tab_glass_title">লুকাই থকা মিনিপ্লেয়াৰ টেব</string>
+  <string name="morphe_miniplayer_tab_glass_summary">মিনিপ্লেয়াৰটো স্ক্ৰীনৰ এটা কাষত লুকাই থকাৰ সময়ত দেখা দিয়া টেবটো পৃষ্ঠাৰ ওপৰত গ্লাছৰ দৰে অংকন কৰা হয়। ইয়াৰ বাবে Android 12 বা তাৰ পিছৰ সংস্কৰণৰ প্ৰয়োজন</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">অভাৰলে বুটামবোৰ লুকুৱাওক</string>
   <string name="morphe_miniplayer_hide_title_title">শিৰোনাম আৰু চেনেল লুকুৱাওক</string>
   <string name="morphe_miniplayer_not_available_title">অতিৰিক্ত মিনিপ্লেয়াৰসমূহ</string>
@@ -1878,7 +1913,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_miniplayer_opacity_title">অভাৰলে অপাছিটি</string>
   <string name="morphe_miniplayer_restore_session_title">ষ্টাৰ্টআপত চোৱা অব্যাহত ৰাখক</string>
   <string name="morphe_miniplayer_restore_session_summary">এই ডিভাইচত আপোনাৰ প্লেবেক আৰু কিউ সংৰক্ষণ কৰে আৰু YouTube আৰম্ভ হোৱাৰ পিছত ইয়াক পজ অৱস্থাত খোলা হয়</string>
-  <string name="morphe_miniplayer_snap_to_sides_title">নৈকটম দিশত স্ন্যাপ কৰক</string>
+  <string name="morphe_miniplayer_snap_to_sides_title">নিকটতম দিশত স্ন্যাপ কৰক</string>
   <string name="morphe_miniplayer_snap_to_sides_summary">মিনিপ্লেয়াৰটোক ই যি উচ্চতাত ৰখা হৈছিল সেই উচ্চতাতে ৰাখে আৰু নিকটতম কোণৰ পৰিৱৰ্তে কেৱল বাওঁ বা সোঁ দিশৰ কাষত স্ন্যাপ কৰে</string>
   <string name="morphe_miniplayer_swipe_up_expand_title">সৰু প্লেয়াৰটো ওপৰলৈ সোয়াইপ কৰি সম্প্ৰসাৰিত কৰক</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">সৰু প্লেয়াৰটো ওপৰলৈ সোয়াইপ কৰিলে ইয়াক স্ক্ৰীণৰ ওপৰলৈ স্থানান্তৰ কৰাৰ পৰিৱৰ্তে প্লেয়াৰটো সম্প্ৰসাৰিত হয়</string>
@@ -1916,7 +1951,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_niconico_comments_filter_emoji_only">কেৱল ইমজী</string>
   <string name="morphe_niconico_comments_filter_text_only">কেৱল পাঠ</string>
   <string name="morphe_niconico_comments_font_color_title">মন্তব্যৰ ফণ্টৰ ৰং</string>
-  <string name="morphe_niconico_comments_font_color_summary">সாதாரண মন্তব্যৰ হেক্স ৰং নিৰ্ধাৰণ কৰক</string>
+  <string name="morphe_niconico_comments_font_color_summary">সাধাৰণ মন্তব্যৰ হেক্স ৰং নিৰ্ধাৰণ কৰক</string>
   <string name="morphe_niconico_comments_font_size_title">মন্তব্যৰ ফণ্টৰ আকাৰ</string>
   <string name="morphe_niconico_comments_font_size_summary">মন্তব্যৰ পাঠৰ আকাৰ (১২-৪০ sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">একে ওপৰত পৰিব পৰা মন্তব্যসমূহৰ ক্ষেত্ৰত সেইবোৰ লুকুৱাই থওক</string>
@@ -1945,9 +1980,9 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_niconico_comments_separate_portrait_title">পৰ্ট্ৰেইটৰ বাবে পৃথক ছেটিংছ</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">পৰ্ট্ৰেইটত ভিন্ন ফণ্টৰ আকাৰ, যাত্ৰাৰ সময় আৰু প্ৰদৰ্শন ক্ষেত্ৰ ব্যৱহাৰ কৰক। এইটো অন কৰিলে, বৰ্তমানৰ মানসমূহৰ পৰা আৰম্ভ হ\'ব</string>
   <string name="morphe_niconico_comments_timed_comments_title">সময়ানুযায়ী মন্তব্যসমূহ দেখুৱাওক</string>
-  <string name="morphe_niconico_comments_timed_comments_summary">চ্যাট নথকা ভিডিঅ’ৰ ক্ষেত্ৰত, ১:২৩ ৰ দৰে সময় উল্লেখ থকা শীৰ্ষ মন্তব্যসমূহ সেই সময়ত দেখুৱা হয়</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_title">চ্যাট ৰিপ্লেৰ সৈতে সময়নিৰ্দিষ্ট মন্তব্যসমূহ দেখুৱাওক</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_summary">লাইভ ষ্ট্ৰীম আৰু প্ৰিমিয়াৰৰ ৰিপ্লেত, চেটৰ সৈতে সময়নিৰ্দিষ্ট মন্তব্যসমূহো দেখুৱা হয়</string>
+  <string name="morphe_niconico_comments_timed_summary">১:২৩ ৰ দৰে সময় উল্লেখ থকা শীৰ্ষ মন্তব্যসমূহ সেই সময়ত দেখুৱা হয়</string>
+  <string name="morphe_niconico_comments_timed_entry_without_chat">চাট নথকা ভিডিঅ\'বোৰত</string>
+  <string name="morphe_niconico_comments_timed_entry_replay">লাইভ ষ্ট্ৰিম আৰু প্ৰিমিয়াৰৰ চাট ৰিপ্লেৰ সৈতেও</string>
   <string name="morphe_niconico_comments_translate_title">মন্তব্য অনুবাদ কৰক</string>
   <string name="morphe_niconico_comments_translate_summary">স্ক্ৰীনত দেখুৱাৰ আগতে বিদেশী ভাষাৰ মন্তব্যসমূহ অনুবাদ কৰে</string>
   <string name="morphe_niconico_comments_translation_title">অনুবাদ</string>
@@ -1962,13 +1997,13 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_restore_original_titles_summary">অটো-ট্ৰেন্সলেটেড বা স্বয়ংক্ৰিয়ভাৱে অনুবাদ কৰা শিৰোনামৰ পৰিৱৰ্তে মূল ভিডিঅ\'ৰ শিৰোনাম, ভিডিঅ\'ৰ বৰ্ণনা আৰু চেনেলৰ বৰ্ণনা দেখুৱায়</string>
   <string name="morphe_restore_original_titles_loading">শিৰোনাম লোড হৈছে…</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
-  <string name="morphe_playback_in_feeds_title">ফীডত প্লেবেকে</string>
+  <string name="morphe_playback_in_feeds_title">ফীডত প্লেবেক</string>
   <string name="morphe_playback_in_feeds_ai_hint">আপুনি স্ক্ৰল কৰাৰ লগতে ফিডৰ ভিডিঅ’বোৰ নিজে নিজে চলিবলৈ আৰম্ভ কৰিব</string>
   <string name="morphe_playback_in_feeds_entry_always_on">সদায় অন</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">কেৱল Wi-Fi</string>
   <string name="morphe_playback_in_feeds_entry_off">বন্ধ</string>
-  <string name="morphe_playback_in_feeds_seek_buttons_title">ফিডত сіক বাটনবোৰ দেখুৱাওক</string>
-  <string name="morphe_playback_in_feeds_seek_buttons_summary">ফিডত চলি থকা ভিডিঅ’বোৰত сіক বাটনবোৰ দেখুৱায়, আনকি যেতিয়া YouTube-এ সেইবোৰ নেদেখুৱায় তেতিয়াও</string>
+  <string name="morphe_playback_in_feeds_seek_buttons_title">ফিডত ছিক বাটনবোৰ দেখুৱাওক</string>
+  <string name="morphe_playback_in_feeds_seek_buttons_summary">ফিডত চলি থকা ভিডিঅ’বোৰত ছিক বাটনবোৰ দেখুৱায়, আনকি যেতিয়া YouTube-এ সেইবোৰ নেদেখুৱায় তেতিয়াও</string>
   <!-- layout.player.buttons.muteVideoButtonPatch -->
   <string name="morphe_mute_video_button_title">Mute বুটাম দেখুৱাওক</string>
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
@@ -1989,15 +2024,15 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_force_fullscreen_landscape_title">ফুলস্ক্ৰীনত লেণ্ডস্কেপ জোৰ কৰক</string>
   <string name="morphe_force_fullscreen_landscape_summary">ফুলস্ক্ৰীনত প্ৰৱেশ কৰাৰ সময়ত প্লেয়াৰটো লেণ্ডস্কেপলৈ ঘূৰাওক। সৰু স্ক্ৰীনৰ ক্ষেত্ৰত এইটো উপলব্ধ নহয়, য\'ত ইতিমধ্যে লেণ্ডস্কেপত ফুলস্ক্ৰীন খোলা থাকে</string>
   <!-- layout.player.fullscreen.fullscreenVideoScalePatch -->
-  <string name="morphe_fullscreen_video_alignment_title">ফুলস্ক্ৰীন ভিডিঅ\'ৰেৰে এলনমেণ্ট</string>
+  <string name="morphe_fullscreen_video_alignment_title">ফুলস্ক্ৰীন ভিডিঅ\'ৰেৰে এলাইনমেণ্ট</string>
   <string name="morphe_fullscreen_video_alignment_entry_top">ওপৰ</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">কেন্দ্ৰ</string>
-  <string name="morphe_fullscreen_video_alignment_entry_bottom">তল}]}</string>
+  <string name="morphe_fullscreen_video_alignment_entry_bottom">তল</string>
   <string name="morphe_fullscreen_video_alignment_entry_automatic">স্বয়ংক্ৰিয় (কেমেৰা পৰিহাৰ কৰক)</string>
   <string name="morphe_fullscreen_video_alignment_offset_title">ঐচ্ছিক ১৬:৯ অফছেট</string>
   <string name="morphe_fullscreen_video_alignment_offset_summary">কেমেৰাই এতিয়াও ভিডিঅ’টো ঢাকি ৰাখিলেহে ইয়াক ০ ৰ পৰা সলনি কৰক। ল্যান্ডস্কেপত ১৬:৯ ভিডিঅ’সমূহক ইমান পিক্সেল সৰকায়, আৰু অন্যান্য অ্যাসপেক্ট ৰেচিওৰ ভিডিঅ’সমূহক সেইমতে মিলাই লয়। আন দিশত সৰকাবলৈ ঋণাত্মক সংখ্যা ব্যৱহাৰ কৰক। যিবোৰ স্ক্ৰীনত এণ্ড্ৰইডে কেমেৰা কাটআউটৰ কথা জনায়, তাত ইয়াৰ কোনো প্ৰভাৱ নপৰে</string>
   <string name="morphe_fullscreen_video_alignment_offset_hint">যদি কেমেৰাই ভিডিঅ’টো ঢাকি ৰাখে, তেন্তে ভিডিঅ’ → পিকচাৰত \'ঐচ্ছিক ১৬:৯ অফছেট\' সলনি কৰক</string>
-  <string name="morphe_fullscreen_video_alignment_button_title">ভিডিঅ\'ৰ এললাইনমেণ্ট বুটামটো দেখুৱাওক</string>
+  <string name="morphe_fullscreen_video_alignment_button_title">ভিডিঅ\'ৰ এলাইনমেণ্ট বুটামটো দেখুৱাওক</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">ফুলস্ক্ৰীনত Top, Center, Bottom আৰু Automatic ৰ মাজত পৰিৱৰ্তন কৰিবলৈ টেপ কৰক</string>
   <string name="morphe_fullscreen_video_scale_title">ফুলস্ক্ৰীন ভিডিঅ\'ৰ স্কেল</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">ক\'লা বাৰবোৰ আঁতৰ কৰি সম্পূৰ্ণ স্ক্ৰীণ ভৰাই তুলিবলৈ জুম বা ক্ৰপ কৰক</string>
@@ -2005,9 +2040,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">ষ্ট্ৰেচ (স্ক্ৰীন ভৰাই তোলা)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">জুম (ভৰাবলৈ ক্ৰপ কৰা)</string>
   <string name="morphe_fullscreen_video_scale_button_title">ভিডিঅ\' স্কেল বুটামটো দেখুৱাওক</string>
-  <string name="morphe_fullscreen_video_scale_button_summary">ডিফল্ট, ষ্ট্ৰেচ আৰু জুমৰ মাজত পৰিৱৰ্তন কৰিবলৈ টেপ কৰক</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_title">কেৱল ফুলস্ক্ৰীণত দেখুৱাওক</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">পৰ্ট্ৰেইট প্লেয়াৰত ভিডিঅ\' স্কেল বুটামটো লুকুৱাই থৈ দিয়ক</string>
+  <string name="morphe_fullscreen_video_scale_button_mode_summary">ডিফল্ট, ষ্ট্ৰেচ আৰু জুমৰ মাজত পৰিৱৰ্তন কৰিবলৈ টেপ কৰক</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">ফুলস্ক্ৰীন মোডত ভিডিঅ\' খোলক</string>
   <string name="morphe_open_videos_fullscreen_ai_hint">প্ৰতিটো ভিডিঅ’ ফুলস্ক্ৰিন ল্যান্ডস্কেপত আৰম্ভ কৰক</string>
@@ -2024,7 +2057,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_player_overlay_opacity_title">প্লেয়াৰ অভাৰলে অপাছিটি</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">ফুলস্ক্ৰীণত প্লেলিষ্ট পেনেল দেখুওৱা</string>
-  <string name="morphe_fullscreen_playlist_panel_summary">ফুলস্ক্ৰীন প্লেয়াৰৰ ওপৰত প্লেলিষ্ট পেনেলটো খোল। যেতিয়া এইটো বন্ধ থাকে, টেবলেটত পেনেলটো খুলিলে ফুলস্ক্ৰীনৰ পৰা বাহিৰ হৈ যায়</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">ফুলস্ক্ৰীন প্লেয়াৰৰ ওপৰত প্লেলিষ্ট পেনেলটো খোলে। যেতিয়া এইটো বন্ধ থাকে, টেবলেটত পেনেলটো খুলিলে ফুলস্ক্ৰীনৰ পৰা বাহিৰ হৈ যায়</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">প্লেলিষ্ট অটোপ্লে নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_disable_playlist_autoplay_summary">প্লেলিষ্টবোৰ স্বয়ংক্ৰিয়ভাৱে পৰৱৰ্তী ভিডিঅ\'লৈ আগুৱাই যোৱাত বাধা দিয়ে</string>
@@ -2091,7 +2124,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_shorts_like_photo_studio_preview_unliked">লাইক কৰা হোৱা নাই। লাইক কৰিবলৈ টেপ কৰক</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">হাৰ্ট ফিল ফটোগুলোৰ চাৰিওফালে এটা পাতল আউটলাইন যোগ কৰে</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">পাতল বগা ৰিম</string>
-  <string name="morphe_shorts_like_photo_studio_size_summary">এটাৰ পৰা ডাঙৰ ফটো এখনৰ দ্বাৰা ৰঙা কাৰিনাশীসমূহ সম্পূৰ্ণৰূপে ঢাকি থাকে</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">এটাৰ পৰা ডাঙৰ ফটো এখনৰ দ্বাৰা ৰঙা কিনাৰবোৰ সম্পূৰ্ণৰূপে ঢাকি থাকে</string>
   <string name="morphe_shorts_like_photo_studio_size_title">ফটোৰ আকাৰ</string>
   <string name="morphe_shorts_like_photo_toast_invalid">সেই ছবিখন লোড কৰিব নোৱাৰিল</string>
   <string name="morphe_shorts_like_photo_toast_updated">Shorts লাইক কৰা হৃদযটো আপডেট কৰা হৈছে</string>
@@ -2112,10 +2145,11 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">Seekbar-টো তলৰ পৰা (0%) ওপৰলৈ (100%) লৈ নিয়ক</string>
   <string name="morphe_shorts_seekbar_studio_height_title">উচ্চতা</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (প্ৰায় %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Seekbar-ৰ দুই শেষৰ অংশক স্ক্ৰীৰ গোলাকাৰ কোণবোৰৰ পৰা আঁতৰত ৰাখে। 0-এ ডিফল্ট মাৰ্জিন ৰাখে</string>
-  <string name="morphe_shorts_seekbar_studio_side_margin_title">চামৰ ঠাই</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Seekbar-ৰ দুই শেষৰ অংশক স্ক্ৰীনৰ গোলাকাৰ কোণবোৰৰ পৰা আঁতৰত ৰাখে। 0-এ ডিফল্ট মাৰ্জিন ৰাখে</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">কাষৰ ঠাই</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">স্নেকবাৰ</string>
+  <string name="morphe_snackbar_screen_summary">স্নেকবাৰবোৰ লুকুৱাই থওক অথবা ইহঁতৰ ৰং আৰু আকৃতি সলনি কৰক</string>
   <string name="morphe_custom_snackbar_color_dark_title">গাঢ় থিমৰ পটভূমিৰ ৰং</string>
   <string name="morphe_custom_snackbar_color_dark_summary">গাঢ় থিমত Snackbars-ৰ পটভূমিৰ ৰং। পাঠটো ক\'লা বা বগা হ\'ব, যাৰ সহায়ত পঢ়িবলৈ সহজ হয়</string>
   <string name="morphe_custom_snackbar_color_light_title">হালকা থিমৰ পটভূমিৰ ৰং</string>
@@ -2125,6 +2159,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_custom_snackbar_stroke_color_summary">Snackbars-ৰ চাৰিওফালৰ সীমাৰ ৰং। স্বচ্ছ ৰঙে কোনো সীমা নেদেখুৱায়</string>
   <string name="morphe_custom_snackbar_theme_title">কষ্টম স্নেকবাৰ</string>
   <string name="morphe_custom_snackbar_theme_summary">বিৰোধী থিমৰ ৰঙৰ পৰিৱৰ্তে Snackbars-এ তলত উল্লেখ কৰা ৰং আৰু কোণৰ ব্যাসাৰ্ধ ব্যৱহাৰ কৰিব</string>
+  <string name="morphe_snackbar_glass_summary">স্নেকবাৰবোৰ পেজটোৰ ওপৰত গ্লাছৰ দৰে অংকন কৰা হয়। কাস্টম ৰংবোৰ ব্যৱহাৰ কৰা নহয়</string>
   <string name="morphe_hide_snackbar_title">স্নেকবাৰটো লুকুৱাই থওক</string>
   <string name="morphe_hide_snackbar_ai_hint">তলত পপ আপ হোৱা সৰু মেছেজ বাৰটো, যেনে \'Saved to Watch later\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2151,12 +2186,16 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_status_bar_title">ষ্টেটাচ বাৰ লুকুৱাই ৰাখক</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">প্লেয়াৰক ডিছপ্লে কাটআউটৰ তলত ৰাখক</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">ষ্টেটাছ বাৰটো লুকাই থকাৰ সময়ত পৰ্ট্ৰেট ভিডিঅ\' প্লেয়াৰটোক ডিছপ্লে কাটআউটৰ তললৈ স্থানান্তৰ কৰে, যাৰ ফলত ওপৰত এটা খালী বাৰ ৰৈ যায়। ভিডিঅ\'টোৱে কাটআউটৰ পিছত স্ক্ৰীণটো সম্পূৰ্ণকৈ ভৰাই তোলাৰ বাবে ইয়াক বন্ধ কৰক</string>
+  <!-- layout.refresh.glassRefreshIndicatorPatch -->
+  <string name="morphe_refresh_indicator_glass_title">ৰিফ্ৰেচ ইনডিকেটৰ</string>
+  <string name="morphe_refresh_indicator_glass_summary">ফিডটো ৰিফ্ৰেচ কৰিবলৈ তললৈ টানিলে যিটো বৃত্ত দেখা যায়, সেইটো ফিডটোৰ ওপৰত গ্লাছৰ দৰে অংকন কৰা হয়। ইয়াৰ বাবে Android 12 বা তাৰ পিছৰ সংস্কৰণৰ প্ৰয়োজন</string>
   <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_glass_top_bar_screen_title">টপ বাৰ</string>
   <string name="morphe_top_bar_glass_title">গ্লাছ টপ বাৰ</string>
   <string name="morphe_top_bar_glass_summary">হোমত, ভিডিঅ\'সমূহ টপ বাৰ আৰু ষ্টেটাছ বাৰৰ পিছফালে স্ক্ৰোল কৰে, আৰু গ্লাছৰ দৰে তাৰ মাজেৰে ধুঁৱলীয়া হৈ দেখা যায়। ইয়াৰ বাবে Android 12 বা তাৰ পিছৰ সংস্কৰণৰ প্ৰয়োজন</string>
   <string name="morphe_top_bar_glass_opacity_summary">গ্লাছ টপ বাৰৰ স্বচ্ছতাৰ স্তৰটো সামঞ্জস্য কৰক (০ মানে স্বচ্ছ, ১০০ মানে অস্বচ্ছ)</string>
   <string name="morphe_top_bar_glass_fade_title">গ্লাছ টপ বাৰ ফেড আউট কৰক</string>
-  <string name="morphe_top_bar_glass_fade_summary">কাঁচখন টপ বাৰৰ অলপ তলত থাকে আৰু তাৰ পৰা ম্লান হৈ যায়, এটা কাৰণৰ সৈতে শেষ হোৱাৰ পৰিৱৰ্তে</string>
+  <string name="morphe_top_bar_glass_fade_summary">কাঁচখন টপ বাৰৰ অলপ তলত থাকে আৰু তাৰ পৰা ম্লান হৈ যায়, এটা কিনাৰৰ সৈতে শেষ হোৱাৰ পৰিৱৰ্তে</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">গ্ৰেডিয়েন্ট লোডিং স্ক্ৰীণ সক্ৰিয় কৰক</string>
   <string name="morphe_gradient_loading_screen_summary">একেকটা নিৰ্দিষ্ট ৰঙৰ পৰিৱৰ্তে লোডিং স্ক্ৰীনত এটা গ্ৰেডিয়েণ্ট বেকগ্ৰাউণ্ড দেখুৱায়</string>
@@ -2291,6 +2330,13 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">ভাগ কৰা পাঠটোত কোনো YouTube লিংক নাই</string>
   <!-- misc.litho.filter.lithoThreadLimitPatch -->
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"লেআউটৰ সমস্যা প্ৰতিৰোধ কৰিবলৈ Morphe-এ এপৰ লেআউট ৰেণ্ডাৰাৰ Litho-ক ১ টা থ্ৰেডত সীমাবদ্ধ কৰি ৰাখে।
+
+এই সীমাবদ্ধতাটো নিষ্ক্ৰিয় কৰিলে এনে হ'ব পাৰে:
+• You টেবৰ শ্বেল্ফসমূহ, যেনে History আৰু Playlists, কেতিয়াবা নোহোৱা হৈ যায়
+• কিছুমান টেবতহে লুকুৱাই ৰখা উপাদানসমূহ কেতিয়াবা দেখা যায়, অথবা ভুল টেবত লুকুৱাই ৰখা হয়
+
+যদি আপুনি এই সমস্যাবোৰ লক্ষ্য কৰে, তেন্তে এই ছেটিংটো বন্ধ কৰক"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">RenderNext বলবৎ কৰক</string>
   <string name="morphe_force_rendernext_summary">RenderNext, এপটোৰ নতুন ৰেণ্ডাৰাৰে লেআউট উপাদানবোৰ আঁকে। Morphe ৰ দ্বাৰা লুকাই থকা উপাদানবোৰ এতিয়াও Litho ৰ দ্বাৰা অংকন কৰা হয়</string>
@@ -2305,7 +2351,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_ghost_play_screen_title">ঘোষ্ট মোড</string>
   <string name="morphe_ghost_play_screen_summary">ৱাচ হিষ্টৰী বা ৰিকমেণ্ডেশ্যনত প্ৰভাৱ নফলাবৰাকৈ ভিডিঅ\'সমূহ চাওক</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">আগেই YouTube চাই ইতিহাসত সংৰক্ষিত হৈছে</string>
-  <string name="morphe_ghost_play_anonymize_requests_title">প্লেবেকেক অনুৰোধসমূহ বেনামী কৰক</string>
+  <string name="morphe_ghost_play_anonymize_requests_title">প্লেবেক অনুৰোধসমূহ বেনামী কৰক</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">বেছি শক্তিশালী আইচলেশনৰ বাবে ঘ’ষ্ট প্লেবেকে আৰু ইভেণ্ট ৰিৰুৱেষ্টৰ পৰা একাউণ্ট হেডাৰবোৰ আঁতৰ কৰে। এইটো সক্ৰিয় হৈ থকাৰ সময়ত বয়স-সীমিত, কেৱল সদস্যৰ বাবে, ব্যক্তিগত প্লেলিষ্ট আৰু Premium বৈশিষ্ট্যসমূহ উপলব্ধ নহয়</string>
   <string name="morphe_ghost_play_auto_search_title">চাৰ্চৰ পৰা ভিডিঅ\'সমূহ Auto-ghost কৰক</string>
   <string name="morphe_ghost_play_auto_search_summary">Ghost mode-ত সন্ধানৰ ফলাফলৰ পৰা খোলা ভিডিঅ’সমূহ স্বয়ংক্ৰিয়ভাৱে চলেকৈ দেখে</string>
@@ -2341,8 +2387,8 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_ghost_play_external_links_entry_ghost">সদায় Ghost মোডত খোলক</string>
   <string name="morphe_ghost_play_external_links_no_details">ভিডিঅ’ৰ সবিশেষ তথ্য লোড কৰিব পৰা নগ’ল</string>
   <string name="morphe_ghost_play_external_links_open_ghost">Ghost মোডত খোলক</string>
-  <string name="morphe_ghost_play_external_links_open_ghost_hint">ই পটি পৰীক্ষিত ইতিহাস বা পৰামৰ্শৰ ওপৰত প্ৰভাৱ নেপেলায়</string>
-  <string name="morphe_ghost_play_external_links_open_normally_hint">সদায়ে দৰেই আপোনাৰ পটি পৰীক্ষিত ইতিহাসত সংৰক্ষিত হ\'ব</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">ই ৱাচ হিষ্টৰী বা পৰামৰ্শৰ ওপৰত প্ৰভাৱ নেপেলায়</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">সদায়ে দৰেই আপোনাৰ ৱাচ হিষ্টৰীত সংৰক্ষিত হ\'ব</string>
   <string name="morphe_ghost_play_external_links_remember">মোৰ পছন্দটো মনত ৰাখক</string>
   <string name="morphe_ghost_play_external_links_remembered_toast">সংৰক্ষিত কৰা হৈছে। আপুনি ইয়াক Ghost মোডৰ ছেটিংছত সলনি কৰিব পাৰে</string>
   <string name="morphe_ghost_play_flyout_action">Ghost মোডত প্লে কৰক</string>
@@ -2425,7 +2471,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_settings_screen_07_seekbar_title">ছিকবাৰ (Seekbar)</string>
   <string name="morphe_seekbar_screen_summary">ভিডিঅ\' প্ৰগ্ৰেছ বাৰৰ ৰূপ আৰু ব্যৱহাৰ কাস্টমাইজ কৰক</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">চুইপ নিয়ন্ত্ৰণ</string>
-  <string name="morphe_swipe_controls_screen_summary">brightness, volume আৰু speed সলনি কৰিবলৈ বা seek কৰিবলৈ ভিডিঅ\' প্লেয়াৰত সোয়াইপ কৰক</string>
+  <string name="morphe_swipe_controls_screen_summary">উজ্জ্বলতা, ভলিউম আৰু গতি সলনি কৰিবলৈ বা ছিক কৰিবলৈ ভিডিঅ\' প্লেয়াৰত সোয়াইপ কৰক</string>
   <string name="morphe_gestures_screen_title">জেচ্চাৰ</string>
   <string name="morphe_video_speed_category_title">প্লেবেকৰ গতি</string>
   <string name="morphe_player_fullscreen_category_title">ফুলস্ক্ৰীন</string>
@@ -2446,14 +2492,14 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_comments_section_category_title">মন্তব্য শাখা</string>
   <string name="morphe_shorts_autoplay_category_title">অটোপ্লে</string>
   <string name="morphe_shorts_menu_category_title">Shorts মেনু</string>
-  <string name="morphe_shorts_player_suggested_actions_category_title">পৰামৰ্শ কৰা কাৰ্যসমূহ</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">পৰামৰ্শ দিয়া কাৰ্যসমূহ</string>
   <string name="morphe_shorts_player_video_details_category_title">ভিডিঅ’ৰ সবিশেষ</string>
   <string name="morphe_feed_shelves_category_title">চেল্ফ আৰু ছেকচন</string>
   <string name="morphe_feed_channels_category_title">চেনেলসমূহ</string>
   <string name="morphe_feed_banners_category_title">বেনাৰ আৰু প্ৰমপ্ট</string>
   <string name="morphe_feed_thumbnails_category_title">থাম্বনেইলসমূহ</string>
   <string name="morphe_feed_video_menu_category_title">ভিডিঅ’ মেনু</string>
-  <string name="morphe_feed_posts_category_title">এই চেনেলৰ কোনো পোষ্ট মিলা নাই</string>
+  <string name="morphe_feed_posts_category_title">পোষ্টসমূহ</string>
   <string name="morphe_feed_playlists_category_title">প্লেলিষ্টসমূহ</string>
   <string name="morphe_shorts_player_screen_title">Shorts প্লেয়াৰ</string>
   <string name="morphe_shorts_player_screen_summary">Shorts প্লেয়াৰত কোনবোৰ উপাদান দেখা যাব সেইটো বাছনি কৰক</string>
@@ -2523,7 +2569,7 @@ AV1 ৰ সৈতে ভিডিঅ' প্লেবেকত বাধা আ�
   <string name="morphe_video_codec_ai_hint">বেটাৰী ৰাহি কৰিবলৈ আৰু গৰম হোৱা কমাবলৈ এটা পাতল ভিডিঅ’ ফৰ্মেট বাছুন কৰক</string>
   <string name="morphe_video_codec_entry_default">ডিফল্ট</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
-• বেটাৰীৰ জীৱনকাল উন্নত কৰিব পাৰে আৰু প্লেবেৰ্ৰোৰ ষ্টাটৰিং ঠিক কৰিব পাৰে
+• বেটাৰীৰ জীৱনকাল উন্নত কৰিব পাৰে আৰু প্লেবেকৰ ষ্টাটৰিং ঠিক কৰিব পাৰে
 • AV1তকৈ অধিক ইণ্টাৰনেট ডাটা ব্যৱহাৰ কৰে
 
 AVC (H.264)
@@ -2563,9 +2609,9 @@ AVC (H.264)
   <string name="morphe_shorts_quality_default_wifi_title">Wi-Fi নেটৱৰ্কত ডিফল্ট Shorts ৰ গুণগতমান</string>
   <!-- video.quality.videoQualityDialogButtonPatch -->
   <string name="morphe_video_quality_dialog_button_title">গুণগতমান বুটাম দেখুৱাওক</string>
-  <string name="morphe_video_quality_dialog_button_summary">গুণগতমানটো ডিফল্টত ৰাখিবলৈ টিপি ধৰি ৰাখক</string>
-  <string name="morphe_video_quality_dialog_button_resolution_title">Quality বুটামত ৰিজল্যুচন দেখুৱাওক</string>
-  <string name="morphe_video_quality_dialog_button_resolution_summary">FHD ৰ দৰে লেবেলৰ পৰিৱৰ্তে 1080 ৰ দৰে ৰিজল্যুচন দেখুৱাওক</string>
+  <string name="morphe_video_quality_button_summary">গুণগতমানটো ডিফল্টত ৰাখিবলৈ টিপি ধৰি ৰাখক</string>
+  <string name="morphe_video_quality_button_entry_label">লেবেল, যেনে FHD</string>
+  <string name="morphe_video_quality_button_entry_resolution">ৰিজলিউচন, যেনে 1080</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">চিৰিজ ট্ৰেককাৰ</string>
   <string name="morphe_series_tracker_screen_summary">প্লেতলিষ্টবোৰক চিৰিজ হিচাপে অনুসৰণ কৰক আৰু আপোনাৰ স্থানটো ৰাখক</string>
@@ -2638,11 +2684,11 @@ AVC (H.264)
   <string name="morphe_series_tracker_playback_changed">এই প্লেলিষ্টটো সলনি হৈছে। ক’ৰ পৰা আগবাঢ়িব বিচাৰে সেইটো বাছনি কৰিবলৈ ছিৰিজটো খোলক</string>
   <string name="morphe_series_tracker_playlist_failed">YouTube-এ এই প্লেলিষ্টটো খুলিব নোৱাৰিলে</string>
   <string name="morphe_series_tracker_playlist_order">প্লেলিষ্টৰ ক্ৰম</string>
-  <string name="morphe_series_tracker_record_consent">"আপোনাৰ সংৰক্ষিত ছিৰিজ আৰু বুকমাৰ্ক কৰা ভিডিঅ’ৰ বাবেহে প্ৰগতি ৰেকৰ্ড কৰক
+  <string name="morphe_series_tracker_record_consent">"আপোনাৰ সংৰক্ষিত চিৰিজ আৰু বুকমাৰ্ক কৰা ভিডিঅ'ৰ বাবেহে প্ৰগতি ৰেকৰ্ড কৰক
 
-এই লাইব্ৰেৰীটো এই ডিভাইচত সংৰক্ষিত হয় আৰু বিভিন্ন YouTube একাউণ্টৰ মাজত ভাগ কৰা হয়। YouTube-ৰ pause আৰু clear history নিয়ন্ত্ৰকবোৰৰ দ্বাৰা ইয়াক সলনি কৰিব নোৱাৰি। ইয়াক মচি পেলাবলৈ Series → More → Clear local progress ব্যৱহাৰ কৰক
+এই লাইব্ৰেৰীটো এই ডিভাইচত সংৰক্ষিত হয় আৰু YouTube একাউণ্টৰ মাজত ভাগ কৰা হয়। YouTube-ৰ pause আৰু clear history নিয়ন্ত্ৰকসমূহে ইয়াক পৰিৱৰ্তন নকৰে। ইয়াক মচি পেলাবলৈ Series → More → Clear local progress ব্যৱহাৰ কৰক
 
-ইনকগনিটোত, যেতিয়া একাউণ্টৰ পৰিচয় উপলব্ধ নহয়, অথবা যেতিয়া আপুনি আন এখন একাউণ্টলৈ সলনি কৰে, তেতিয়া স্বয়ংক্ৰিয় ৰেকৰ্ডিং বন্ধ হৈ যায়। সেই একাউণ্টৰ সৈতে ইয়াৰ ব্যৱহাৰৰ বাবে ট্ৰেকিং পুনৰ সক্ৰিয় কৰক"</string>
+ইনকগনিটোত, যেতিয়া একাউণ্টৰ পৰিচয় উপলব্ধ নহয়, অথবা যেতিয়া আপুনি অন্য একাউণ্টলৈ সলনি কৰে তেতিয়া স্বয়ংক্ৰিয় ৰেকৰ্ডিং বন্ধ হৈ যায়। সেই একাউণ্টৰ সৈতে ইয়াক ব্যৱহাৰ কৰিবলৈ ট্ৰেকিং পুনৰ সক্ৰিয় কৰক"</string>
   <string name="morphe_series_tracker_record_followed_progress_title">অনুসৰণ কৰা চিৰিজৰ প্ৰগতি ৰেকৰ্ড কৰক</string>
   <string name="morphe_series_tracker_record_followed_progress_summary">সংৰক্ষিত চিৰিজ আৰু বুকমাৰ্কৰ বাবে এই ফোনত প্লেবেক ৰেকৰ্ড কৰক</string>
   <string name="morphe_series_tracker_record_short">এই ডিভাইচত প্ৰগতি ৰেকৰ্ড কৰক</string>
@@ -2710,8 +2756,6 @@ AVC (H.264)
   <string name="morphe_series_tracker_youtube_progress_title">YouTube প্ৰগতি ব্যৱহাৰ কৰক</string>
   <string name="morphe_series_tracker_youtube_progress_summary">আনটো ডিভাইচত চোৱাৰ পিছত অনুসৰণ কৰা ছিৰিজটো পুনৰ আৰম্ভ কৰক</string>
   <!-- video.speed.button.playbackSpeedButtonPatch -->
-  <string name="morphe_playback_speed_button_cycle_title">স্পীডবোৰ চক্ৰ কৰিবলৈ প্লেবেক স্পীড বুটামটো ট্যাপ কৰক</string>
-  <string name="morphe_playback_speed_button_cycle_summary">ট্যাপ কৰিলে তালিকাৰ পৰৱৰ্তী স্পীডলৈ যায়। ট্যাপ কৰি ধৰি ৰাখিলে স্পীড মেনু খোল খাই যায়</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">প্লেবেক স্পীড বুটামৰ স্পীডবোৰ</string>
   <string name="morphe_playback_speed_button_cycle_speeds_summary">গতিৰ ক্ৰম যিটো এটা ট্যাপৰ জৰিয়তে সলনি হয়। শেষৰ গতিটোৰ পিছত, এটা ট্যাপে পুনৰ প্ৰথমটোত ঘূৰাই নিব</string>
   <string name="morphe_playback_speed_button_cycle_speeds_picked">বাটনৰ গতিবেগসমূহ</string>
@@ -2719,7 +2763,8 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_speeds_empty">ট্যাপ কৰি পৰিৱৰ্তন কৰিব পৰা গতিবেগসমূহ বাছনি কৰক</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">অবৈধ স্পীড চক্ৰ তালিকা, ডিফল্টত ৰিছেট কৰা হৈছে</string>
   <string name="morphe_playback_speed_dialog_button_title">প্লে’বেক স্পীড বুটাম দেখুৱাওক</string>
-  <string name="morphe_playback_speed_dialog_button_summary">গতিটো ডিফল্টত ৰাখিবলৈ টিপি ধৰি ৰাখক</string>
+  <string name="morphe_playback_speed_button_entry_menu">টেপ কৰিলে স্পীড মেনু খোল খাই যাব, টেপ কৰি ধৰি ৰাখিলে স্পীড ৰিছেট হ\'ব</string>
+  <string name="morphe_playback_speed_button_entry_cycle">ট্যাপ কৰিলে তালিকাৰ পৰৱৰ্তী গতিবেগত যাব, ট্যাপ কৰি ধৰি ৰাখিলে গতিৰ মেনু মুকলি হ\'ব</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">কষ্টম প্লেবেক স্পীড</string>
   <string name="morphe_custom_playback_speeds_summary">আপোনাৰ পছন্দৰ প্লে’বেক স্পীড বিকল্পটো প্ৰৱেশ কৰক</string>
@@ -2746,7 +2791,7 @@ AVC (H.264)
   <string name="morphe_remember_playback_speed_last_selected_toast_title">স্পীড পৰিৱৰ্তনৰ জাননী</string>
   <string name="morphe_remember_playback_speed_last_selected_toast_summary">এটা নতুন ডিফল্ট প্লেবেক স্পীড সংৰক্ষণ কৰিলে এটা জাননী দেখুৱায়</string>
   <string name="morphe_shorts_playback_speed_default_title">Shorts-ত ডিফল্ট প্লেব্যাক স্পীড</string>
-  <string name="morphe_shorts_remember_playback_speed_title">Shorts-ত প্লেবেকেৰ গতি মনত ৰাখক</string>
+  <string name="morphe_shorts_remember_playback_speed_title">Shorts-ত প্লেবেকৰ গতি মনত ৰাখক</string>
   <string name="morphe_shorts_remember_playback_speed_summary">আপোনাৰ হাতেৰে নিৰ্বাচিত Shorts-ৰ গতি ভৱিষ্যতৰ সকলো Shorts-ৰ বাবে প্ৰয়োগ কৰিব। যদি এইটো বন্ধ থাকে, তেন্তে Shorts প্লেয়াৰটো বন্ধ কৰাৰ পিছত গতি আকৌ ডিফল্টত উভতি আহিব</string>
   <!-- video.speed.replay.replaySlowerPatch -->
   <string name="morphe_replay_video_button_title">ৰিপ্লে স্লোৱাৰ বুটাম দেখুৱাওক</string>
@@ -2808,6 +2853,8 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_vot_openrouter_not_configured_message">এই প্ৰোভাইডাৰটো বাছনি কৰাৰ আগতে ছেটিংছত আপোনাৰ OpenRouter API কীটো লিখক</string>
   <string name="morphe_vot_openrouter_open_website">OpenRouter.ai খোলক</string>
   <string name="morphe_vot_original_audio_volume_title">মূল অডিঅ\' ভলিউম</string>
+  <!-- Language that is spoken in the video. -->
+  <string name="morphe_vot_source_language">উৎস ভাষা</string>
   <string name="morphe_vot_translation_service_title">অনুবাদ প্ৰদানকাৰী</string>
   <string name="morphe_vot_translation_volume_title">অনুবাদৰ শব্দৰ মাত্ৰা</string>
   <string name="morphe_vot_tts_sample">এয়া মৰ্ফিং সময়!</string>
@@ -2820,6 +2867,10 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_vot_voice_unavailable">ভইচ %1$s-এ সঁহাৰি পোৱা নাই, %2$s ব্যৱহাৰ কৰা হৈছে</string>
   <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
   <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <string name="morphe_vot_yandex_source_language_title">Yandex উৎস ভাষা</string>
+  <string name="morphe_vot_yandex_source_language_summary">যদি এটা ভিডিঅ’ত কেইবাটাও ভাষা থাকে, তেন্তে কোন ভাষাৰ পৰা অনুবাদ কৰিব লাগে তাৰ বাবে। এই ভাষাত কেপচন নথকা ভিডিঅ’ৰ বাবে Auto ব্যৱহাৰ কৰা হয়</string>
+  <!-- The placeholder is the name of a language, such as English. -->
+  <string name="morphe_vot_yandex_source_language_missing">এই ভিডিঅ’টোৰ উৎস ভাষাত (%s) কোনো কেপচন নাই, Auto ব্যৱহাৰ কৰা হৈছে</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">সকলো ছেটিংছ</string>
   <string name="morphe_clear_all">সকলো মুছক</string>
@@ -2864,7 +2915,7 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_settings_assistant_hint">যেনে, Shorts লুকুওক, স্পনছৰড চেগমেণ্টবোৰ স্কিপ কৰক, ভিডিঅ’ অটোপ্লে হোৱা বন্ধ কৰক</string>
   <string name="morphe_settings_assistant_offtopic_note">মই কেৱল YouTube এপ্পটো কাস্টমাইজ আৰু মড কৰিবলৈ সেটিংসহে বিচাৰি পাওঁ। \"hide Shorts\" বা \"skip sponsored segments\" ৰ দৰে কিবা চেষ্টা কৰক</string>
   <string name="morphe_youtube_builtin_appearance_title">ৰূপ</string>
-  <string name="morphe_youtube_builtin_appearance_path">Settings &gt; General &gt; Appearance</string>
+  <string name="morphe_youtube_builtin_appearance_path">ছেটিংছ &gt; জেনেৰেল &gt; ৰূপ</string>
   <string name="morphe_youtube_builtin_appearance_does">এটা লাইট বা ডাৰ্ক থিম বাছ কৰে, অথবা আপোনাৰ ফোনটোক অনুসৰণ কৰে</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_title">ফিডত প্লেবেক</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_path">ছেটিংছ &gt; জেনেৰেল &gt; ফিডত প্লেবেক</string>
@@ -2882,10 +2933,10 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_youtube_builtin_stats_for_nerds_path">ছেটিংছ &gt; সাধাৰণ &gt; বিশেষজ্ঞৰ বাবে পৰিসংখ্যা সক্ৰিয় কৰক</string>
   <string name="morphe_youtube_builtin_stats_for_nerds_does">প্লেয়াৰ মেনুৰ সৈতে কাৰিকৰী ভিডিঅ\' পৰিসংখ্যাসমূহ যোগ কৰে</string>
   <string name="morphe_youtube_builtin_autoplay_next_title">পিছৰ ভিডিঅ\'টো স্বয়ংক্ৰিয়ভাৱে চলাক</string>
-  <string name="morphe_youtube_builtin_autoplay_next_path">ছেটিংছ &gt; প্লে্ববেক &gt; পৰৱৰ্তী ভিডিঅ\' স্বয়ংক্ৰিয়ভাৱে প্লে্ব কৰক</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">ছেটিংছ &gt; প্লেবেক &gt; পৰৱৰ্তী ভিডিঅ\' স্বয়ংক্ৰিয়ভাৱে প্লে কৰক</string>
   <string name="morphe_youtube_builtin_autoplay_next_does">বৰ্তমানৰ ভিডিঅ\'টো শেষ হোৱাৰ পিছত এটা পৰামৰ্শ কৰা ভিডিঅ\' চলায়</string>
-  <string name="morphe_youtube_builtin_double_tap_seek_title">ছাঁট কৰিবলৈ ডাবল-ট্যাপ কৰক</string>
-  <string name="morphe_youtube_builtin_double_tap_seek_path">Settings &gt; Playback &gt; ছাঁট কৰিবলৈ ডাবল-ট্যাপ কৰক</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_title">ছিক কৰিবলৈ ডাবল-ট্যাপ কৰক</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_path">Settings &gt; Playback &gt; ছিক কৰিবলৈ ডাবল-ট্যাপ কৰক</string>
   <string name="morphe_youtube_builtin_double_tap_seek_does">ডাবল-টেপ কৰি কিমান ছেকেণ্ড স্কিপ কৰিব সেইটো নিৰ্ধাৰণ কৰে</string>
   <string name="morphe_youtube_builtin_zoom_to_fill_title">স্ক্ৰীন ভৰিবলৈ জুম কৰক</string>
   <string name="morphe_youtube_builtin_zoom_to_fill_path">Settings &gt; Playback &gt; স্ক্ৰীন ভৰিবলৈ জুম কৰক</string>
@@ -2902,8 +2953,8 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_youtube_builtin_video_quality_title">ভিডিঅ\' কোৱালিটি পছন্দসমূহ</string>
   <string name="morphe_youtube_builtin_video_quality_path">ছেটিংছ &gt; ভিডিঅ\' কোৱালিটি পছন্দসমূহ</string>
   <string name="morphe_youtube_builtin_video_quality_does">মোবাইল আৰু Wi-Fi ত ডিফল্ট ভিডিঅ\'ৰ গুণমান নিৰ্ধাৰণ কৰে</string>
-  <string name="morphe_youtube_builtin_background_play_title">বেকগ্ৰাউণ্ড প্লে্ব</string>
-  <string name="morphe_youtube_builtin_background_play_path">ছেটিংছ &gt; বেকগ্ৰাউণ্ড &amp; ডাউনলোড &gt; বেকগ্ৰাউণ্ড প্লে্ব</string>
+  <string name="morphe_youtube_builtin_background_play_title">বেকগ্ৰাউণ্ড প্লে</string>
+  <string name="morphe_youtube_builtin_background_play_path">ছেটিংছ &gt; বেকগ্ৰাউণ্ড &amp; ডাউনলোড &gt; বেকগ্ৰাউণ্ড প্লে</string>
   <string name="morphe_youtube_builtin_background_play_does">স্ক্ৰীন অফ থাকিলে বা অন্যান্য এপৰ মাজতো অডিঅ\' বজাই ৰাখে</string>
   <string name="morphe_youtube_builtin_download_quality_title">ডাউনলোড মান</string>
   <string name="morphe_youtube_builtin_download_quality_path">ছেটিংছ &gt; বেকগ্ৰাউণ্ড &amp; ডাউনলোড &gt; ডাউনলোড মান</string>
@@ -2914,7 +2965,7 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_youtube_builtin_app_language_title">এপৰ ভাষা</string>
   <string name="morphe_youtube_builtin_app_language_path">ছেটিংছ &gt; ভাষাসমূহ &gt; এপৰ ভাষা</string>
   <string name="morphe_youtube_builtin_app_language_does">YouTube ৰ মেনুসমূহৰ ভাষা নিৰ্ধাৰণ কৰে</string>
-  <string name="morphe_youtube_builtin_preferred_languages_title">পছন্দীয় ভাষাঠিং</string>
+  <string name="morphe_youtube_builtin_preferred_languages_title">পছন্দ কৰা ভাষাসমূহ</string>
   <string name="morphe_youtube_builtin_preferred_languages_path">ছেটিংছ &gt; ভাষাসমূহ &gt; পছন্দ কৰা ভাষাসমূহ</string>
   <string name="morphe_youtube_builtin_preferred_languages_does">আপুনি কোনটো ভাষাত ভিডিঅ\' চাব বিচাৰে সেয়া নিৰ্বাচন কৰে</string>
   <string name="morphe_youtube_builtin_bedtime_reminder_title">শুবৰ সময় হ\'লে মোক মনত পেলাওক</string>
@@ -2927,9 +2978,9 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_youtube_builtin_notifications_path">ছেটিংছ &gt; জাননীসমূহ</string>
   <string name="morphe_youtube_builtin_notifications_does">YouTube-এ আপোনাক কোনবোৰ জাননী পঠিয়াব সেয়া নিৰ্বাচন কৰে</string>
   <string name="morphe_youtube_builtin_watch_history_title">ৱাচ হিস্টৰী</string>
-  <string name="morphe_youtube_builtin_watch_history_path">ছেটিংছ &gt; ইতিহাস আৰু গোপনীয়তা &gt; পচ watch history ৰোৱক / মচি পেলাওক</string>
-  <string name="morphe_youtube_builtin_watch_history_does">আপোনাৰ ৱাচ ഹിষ্টৰী বন্ধ কৰে বা মুছে</string>
+  <string name="morphe_youtube_builtin_watch_history_path">ছেটিংছ &gt; ইতিহাস আৰু গোপনীয়তা &gt; পজ watch history ৰোৱক / মচি পেলাওক</string>
+  <string name="morphe_youtube_builtin_watch_history_does">আপোনাৰ ৱাচ হിষ্টৰী বন্ধ কৰে বা মুছে</string>
   <string name="morphe_youtube_builtin_search_history_title">চাৰ্চ হিস্টৰী</string>
-  <string name="morphe_youtube_builtin_search_history_path">ছেটিংছ &gt; ইতিহাস আৰু গোপনীয়তা &gt; পচ search history ৰোৱক / মচি পেলাওক</string>
-  <string name="morphe_youtube_builtin_search_history_does">আপোনাৰ চাৰ্চ ഹിষ্টৰী বন্ধ কৰে বা মুছে</string>
+  <string name="morphe_youtube_builtin_search_history_path">ছেটিংছ &gt; ইতিহাস আৰু গোপনীয়তা &gt; পজ search history ৰোৱক / মচি পেলাওক</string>
+  <string name="morphe_youtube_builtin_search_history_does">আপোনাৰ চাৰ্চ হിষ্টৰী বন্ধ কৰে বা মুছে</string>
 </resources>

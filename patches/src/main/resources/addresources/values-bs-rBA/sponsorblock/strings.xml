@@ -79,7 +79,7 @@ Second \"item\" text"</string>
 Ovo uključuje vaš privatni korisnički ID. Budite oprezni s dijeljenjem ovih informacija"</string>
   <string name="morphe_sb_settings_import_successful">Postavke su uspješno uvezene</string>
   <string name="morphe_sb_settings_import_failed">Uvoz nije uspio: %s</string>
-  <string name="morphe_sb_settings_import_partial">"Neke postavke nisu mogle biti uvezené:
+  <string name="morphe_sb_settings_import_partial">"Neke postavke nisu mogle biti uvezene:
 %s"</string>
   <string name="morphe_sb_settings_export_failed">Izvoz nije uspio: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Vaša podešavanja sadrže privatni SponsorBlock korisnički ID.
@@ -146,7 +146,7 @@ Vaš korisnički ID je kao lozinka i nikada ga ne biste trebali dijeliti"</strin
   <string name="morphe_sb_submit_failed_rate_limit">Nije moguće poslati segment. Ograničenje brzine (previše zahtjeva sa istog korisnika ili IP adrese)</string>
   <string name="morphe_sb_submit_failed_forbidden">Segment se ne može poslati: %s</string>
   <string name="morphe_sb_submit_failed_duplicate">"Segment se ne može poslati.
-Već postoji"</string>
+Več postoji"</string>
   <string name="morphe_sb_submit_succeeded">Segment je uspješno poslan</string>
   <!-- Notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="morphe_sb_sponsorblock_connection_failure_timeout">SponsorBlock je privremeno nedostupan (isteklo je vrijeme za API)</string>
@@ -155,6 +155,9 @@ Već postoji"</string>
   <string name="morphe_sb_vote_failed_timeout">Nije moguće glasati za segment (isteklo je vrijeme za API)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Nije moguće glasovati za segment (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Nije moguće glasati za segment: %s</string>
+  <string name="morphe_sb_vote_submitted">Glas poslan u SponsorBlock</string>
+  <string name="morphe_sb_vote_downvote_submitted">Negativan glas poslan u SponsorBlock</string>
+  <string name="morphe_sb_vote_undo_submitted">Zahtjev za uklanjanje glasa poslan u SponsorBlock</string>
   <string name="morphe_sb_vote_category">Promijeni kategoriju</string>
   <string name="morphe_sb_vote_no_segments">Nema segmenata za glasanje</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

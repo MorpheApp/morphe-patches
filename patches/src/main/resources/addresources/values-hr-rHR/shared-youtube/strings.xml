@@ -141,12 +141,12 @@ Postavi %2$s kao zadani klijent?"</string>
 
 Za reprodukciju videozapisa potreban je Android System WebView. Uključite ga i ažurirajte na najnoviju verziju.
 
-Dodirnite OK kako biste otvorili Android System WebView."</string>
+Dodirnite OK za otvaranje Android System WebViewa"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView je zastario (verzija %s).
 
 Reprodukcija videozapisa može ne uspjeti dok Android System WebView ne bude ažuriran na najnoviju verziju.
 
-Dodirnite OK kako biste otvorili Android System WebView."</string>
+Dodirnite OK za otvaranje Android System WebViewa"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView nije instaliran. Instalirajte ga kako biste popravili reprodukciju videozapisa</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Za prijavu pritisnite nastavite u nastavku"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Reproducira originalni zvuk umjesto verzije s komprimiranim dinamičkim rasponom</string>
   <string name="morphe_disable_loudness_normalization_title">Onemogući normalizaciju glasnoće</string>
   <string name="morphe_disable_loudness_normalization_summary">Reproducira glasan zvuk u originalnoj glasnoći umjesto njegovog smanjenja na standardnu razinu</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Zanemari audio fokus</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Pomiješajte zvuk s glazbom, igrama, podcastima ili streamom iz druge aplikacije tako da jedna drugu ne zaustavlja</string>
+  <string name="morphe_ignore_audio_focus_summary">Reproducira se istovremeno s drugim aplikacijama koje reproduciraju ili snimaju zvuk. Reprodukcija se također ne zaustavlja tijekom telefonskih poziva ili alarma</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Forsiraj originalni jezik zvuka</string>
   <string name="morphe_force_original_audio_summary">Uvijek reproducira izvorni zvučni zapis videozapisa umjesto sinkronizirane verzije</string>
@@ -305,9 +309,9 @@ Za prijavu pritisnite nastavite u nastavku"</string>
   <string name="morphe_video_effects_custom_error_message">"Videozapisi se prikazuju bez efekta dok kod ne bude ispravljen. Proslijedite ovu pogrešku AI-ju koji je napisao kod:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kod završava unutar funkcije ili komentara, pa je vjerojatno odsječen prilikom kopiranja ili lijepljenja. Zalijepljeni tekst može biti odsječen na %s znakova.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kod završava unutar funkcije ili komentara, pa je vjerojatno odrezan prilikom kopiranja ili lijepljenja. Zalijepljeni tekst može biti odrezan na %s znakova.
 
-Zatražite kraći kod od AI-ja ili zalijepite kod u dijelovima."</string>
+Zatražite kraći kod od AI-ja ili zalijepite kod u dijelovima"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopirajte grešku</string>
   <string name="morphe_video_effects_custom_save_anyway">Spremi svejedno</string>
   <string name="morphe_video_effects_custom_delete_title">Izbrisati efekt?</string>
@@ -414,11 +418,15 @@ Ako se kasnije isključi, preporučuje se obrisati podatke aplikacije kako bi se
   <string name="morphe_custom_font_file_summary">Odaberite TTF ili OTF datoteku fonta</string>
   <string name="morphe_custom_font_file_invalid">Odabrana datoteka nije TTF ili OTF font</string>
   <string name="morphe_custom_font_failed_to_load">Prilagođeni font nije moguće učitati pa je isključen</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Stil stakla</string>
+  <string name="morphe_glass_style_summary">Matirano staklo zamućuje ono što je iza njega, dok tekuće staklo to dodatno savija. Opcija Isključi isključuje staklo svuda, bez obzira na to što je odabrano u nastavku</string>
+  <string name="morphe_glass_style_entry_frosted">Matirano</string>
+  <string name="morphe_glass_style_entry_liquid">Tekuće</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Stakleni izbornici</string>
-  <string name="morphe_glass_menus_screen_summary">Izbornici kao matirano staklo preko zamućenog sadržaja iza njih</string>
+  <string name="morphe_glass_menus_screen_title">Izbornici</string>
   <string name="morphe_glass_menus_title">Omogući staklene izbornike</string>
-  <string name="morphe_glass_menus_summary">Prikazuje izbornike i donje ploče kao matirano staklo, uz zamućenje sadržaja iza njih</string>
+  <string name="morphe_glass_menus_summary">Prikazuje izbornike i donje ploče kao staklo, s zamućenim sadržajem iza njih</string>
   <string name="morphe_glass_menus_opacity_summary">U kojoj mjeri izbornik prekriva zamućeni sadržaj (0 je prozirno, 100 je neprozirno)</string>
   <string name="morphe_glass_menus_blur_title">Zamućenje</string>
   <string name="morphe_glass_menus_blur_summary">U kojoj mjeri je sadržaj iza izbornika zamućen</string>
@@ -505,6 +513,8 @@ ID videozapisa koji gledate šalje se u Return YouTube Dislike API, a vaša svi�
   <string name="morphe_appearance_title">Izgled</string>
   <string name="morphe_buttons_category_title">Gumbi</string>
   <string name="morphe_glass_category_title">Staklo</string>
+  <string name="morphe_glass_places_category_title">Gdje koristiti</string>
+  <string name="morphe_glass_screen_summary">Stakleni efekt navigacijske trake, miniplayera, izbornika i ostalih dijelova aplikacije</string>
   <string name="morphe_cancel">Odustani</string>
   <string name="morphe_comments_screen_summary">Odaberite koje komponente trebaju se pojaviti u rubrici komentara</string>
   <string name="morphe_comment_translate_title">Prevedi komentare</string>

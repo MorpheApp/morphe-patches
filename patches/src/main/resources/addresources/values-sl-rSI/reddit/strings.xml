@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Shrani</string>
   <string name="morphe_quick_button_entry_follow">Sledi objavi</string>
   <string name="morphe_quick_button_entry_hide">Skrij</string>
-  <string name="morphe_quick_buttons_action_failed">Tega ukrepa ni bilo mogoče izvesti. Poskusite s gumbom Deli.</string>
+  <string name="morphe_quick_buttons_action_failed">Tega ukrepa ni bilo mogoče izvesti. Poskusite gumb Deli</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Onemogoči pojavno okno o posnetku zaslona</string>
   <string name="morphe_disable_screenshot_popup_summary">Onemogoči pojavno okno, ki se pojavi ob zajetju zaslona</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Skrij polico \"Ustvari skupnost\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Meja nedavno obiskanih skupnosti</string>
-  <string name="morphe_recently_visited_limit_summary">Izberite, koliko skupnosti želite obdržati (%1$s–%2$s). Če znižate mejo, bo Reddit naslednjič, ko obiščete skupnost, odstranil starejše vnose</string>
+  <string name="morphe_recently_visited_limit_summary">Izberite, koliko skupnosti želite obdržati (%1$s-%2$s). Če znižate omejitev, bo Reddit ob naslednjem obisku skupnosti odstranil starejše vnose</string>
   <string name="morphe_recently_visited_limit_invalid">Vnesite celoto od %1$s do %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Prikaži nastavitve Morphe</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Samodejno skrije okno z obvestili, ko obiščete subreddit.</string>
   <string name="morphe_permanently_disable_nsfw_title">Trajno onemoči NSFW vsebino</string>
   <string name="morphe_permanently_disable_nsfw_summary">Onemoči NSFW vsebino in rezultate NSFW iskanja za vse račune in anonimno brskanje. Tega ni mogoče razviti</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW vsebina in rezultati NSFW iskanja bodo onemočeni za vse račune in anonimno brskanje.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Vsebina NSFW in iskalni rezultati NSFW bodo onemkljubljeni za vse račune in anonimno brskanje.
 
- tega v aplikaciji ni mogoče izklopiti. To lahko razvijete le z brisanjem podatkov aplikacije."</string>
+ tega v aplikaciji ni mogoče izklopiti. Razstopiti se lahko le z brisanjem podatkov aplikacije"</string>
   <string name="morphe_nsfw_blocked_title">NSFW vsebina je trajno onemočena</string>
   <string name="morphe_nsfw_blocked_message">Ta vsebina ni na voljo, ker je vsebina NSFW trajno onemogočena</string>
   <string name="morphe_remove_nsfw_dialog_title">Odstrani dialog za opozorilo NSFW</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! Besedilo je morda težko berljivo (%s:1). Aplikacija tam ohranja barvo Reddita</string>
   <string name="morphe_theme_reset_all">Ponastavi vse barve</string>
   <string name="morphe_theme_reset_all_title">Ponastaviti vse barve?</string>
-  <string name="morphe_theme_reset_all_message">Vsaka barva teme se vrne na prvotno barvo Reddita. Nastavitve logotipa in pisave ostanejo.</string>
+  <string name="morphe_theme_reset_all_message">Vsaka barva teme se vrne na Redditovo. Logotip in nastavitve pisave ostanejo</string>
   <string name="morphe_theme_apply">Uporabi</string>
   <string name="morphe_theme_apply_hint">Ponovni zagon Reddita za uporabo novih barv</string>
   <string name="morphe_theme_advanced_colors_title">Napredne barve</string>
-  <string name="morphe_theme_advanced_colors_summary">Vsaka barva posebej, intenziteta Material You in gumb za ozadje.</string>
+  <string name="morphe_theme_advanced_colors_summary">Vsaka barva posebej, intenzivnost Material You in gumb za ozadje</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Skrij priljubljene police</string>
   <string name="morphe_hide_trending_shelves_summary">Skrije priljubljene police iz vira in predlogov iskanja</string>
@@ -854,11 +854,11 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_post_cards_screen_summary">Slog kartic, zaobljene kartice, velikost predstavnosti in mreža za tablice</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Teme, predogled in barve</string>
-  <string name="morphe_app_downgrade_dialog_message">"Ta namestitev Reddita je bila razstopljena z različice &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;
+  <string name="morphe_app_downgrade_dialog_message">"Ta namestitev Reddita je bila razstopljena z različice &lt;b&gt;%1$s&lt;/b&gt; na različico &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-Podatki aplikacije iz novejše različice ne delujejo s starejšimi različnicami in aplikacija morda ne bo delovala pravilno.
+Podatki aplikacije iz novejše različice ne delujejo s starejšimi različicami in aplikacija morda ne bo delovala pravilno.
 &lt;br/&gt;&lt;br/&gt;
-Če želite uporabljati starejšo različico, morate &lt;b&gt;odnamestiti&lt;/b&gt; Reddit in nato namestiti starejšo različico."</string>
+Če želite uporabljati starejšo različico, morate &lt;b&gt;odnamestiti&lt;/b&gt; Reddit in nato namestiti starejšo različico"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Odpri informacije o aplikaciji</string>
   <string name="morphe_app_downgrade_dialog_title">Znižanje različice ni podprto</string>
   <string name="morphe_comments_screen_title">Komentarji</string>

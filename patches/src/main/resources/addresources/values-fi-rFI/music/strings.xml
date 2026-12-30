@@ -30,7 +30,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_android_auto_uploaded_albums">Ladatut albumit</string>
   <string name="morphe_music_android_auto_uploaded_artists">Ladatut artistit</string>
   <!-- app.morphe.patches.music.interaction.jam -->
-  <string name="morphe_music_jam_update_host_controls">Päivitä isännän Jam-patch käyttämään tauko- ja jatkotoimintoja</string>
+  <string name="morphe_music_jam_update_host_controls">Päivitä isännän Jam-paikka käyttämään taukoa ja jatkamista</string>
   <string name="morphe_music_jam_probe_title">Jam-jonon jakaminen</string>
   <string name="morphe_music_jam_probe_summary">Isännöi tai liity lähellä olevaan Jam-sessioon ja muokkaa sen jonoa Jam Layerin kautta</string>
   <string name="morphe_music_jam_enabled_title">Ota Jam-jonon jakaminen käyttöön</string>
@@ -553,6 +553,8 @@ Crossfaden keskeyttäminen musiikkivideon katsomiseksi voi jättää jotkin vide
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Muuttaa lasisen minisoittimen kansikuvan pyöreäksi ja pyörittää sitä kuin levyä kappaleen aikana</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Piilota edistymispalkki</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Piilottaa lasisen minisoittimen alareunassa olevan edistymispalkin</string>
+  <string name="morphe_music_liquid_glass_tint_title">Sävytys</string>
+  <string name="morphe_music_liquid_glass_tint_summary">Lisää pehmeä kerros, jotta kuvakkeet ja teksti pysyvät helposti luettavina kirkkaalla sisällöllä</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Koti</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Näytteet</string>
@@ -702,9 +704,9 @@ Vaatii kirjautumisen Discord-tiliisi"</string>
   <string name="morphe_music_soundproof_sheet_live_failed">Yhteyttä SoundProofiin ei saatu. Äänet ovat päivittäisestä tietokannasta, eikä äänestys ole käytettävissä</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof-äänestys epäonnistui</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"Artistitiedot tulevat SoundProof-Dumps-palvelusta (github.com/NuclearBlox/SoundProof-Dumps), josta tiedot ladataan kerran päivässä. Ohittaminen ei lähetä tietoja siitä, mitä kuuntelet. SoundProof-taulukon avaaminen lähettää nykyisen artistin nimen SoundProof-palvelimelle tuoreiden äänien näyttämiseksi ja äänestämistä varten. Palvelin tunnistaa äänestäjät IP-osoitteen perusteella, joten äänesi voi näkyä eri tavalla toisessa verkossa.
+  <string name="morphe_music_soundproof_about_summary">"Artistitiedot tulevat SoundProof-Dumpsista (github.com/NuclearBlox/SoundProof-Dumps) ja ne ladataan kerran päivässä. Ohittaminen ei lähetä tietoja siitä, mitä kuuntelet. SoundProof-taulukon avaaminen lähettää nykyisen artistin nimen SoundProof-palvelimelle tuoreiden äänestysten näyttämiseksi ja äänestämistä varten. Palvelin tunnistaa äänestäjät IP-osoitteen perusteella, joten äänesi voi näkyä eri tavalla toisessa verkossa
 
-Tietokanta on lisensoitu ODC Open Database License (ODbL) -lisenssillä. xoundbyten Soul Over AI -merkinnät on lisensoitu CC BY 4.0 -lisenssillä. Ei liity SoundProofiin tai Soul Over AI:hin, eikä niillä ole tämän tukea."</string>
+Tietokanta on lisensoitu ODC Open Database License (ODbL) -lisenssillä. xoundbyten Soul Over AI -merkinnät on lisensoitu CC BY 4.0 -lisenssillä. Ei liity SoundProofiin tai Soul Over AI:hin, eikä niitä ole suositeltu"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">Tilaamiesi artistien ja kanavien uudet videot, albumit ja singlet näkyvät täällä</string>
   <string name="morphe_music_subscriptions_loading">Ladataan loput tilauksistasi</string>
@@ -730,7 +732,6 @@ Tietokanta on lisensoitu ODC Open Database License (ODbL) -lisenssillä. xoundby
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">Lasimaiset toimintopainikkeet</string>
   <string name="morphe_music_glass_action_buttons_summary">Näyttää soittimen toimintopainikkeet, kuten tykkää ja jaa, lasimaisella tyylillä, jotta ne pysyvät luettavina animoidun kansikuvan päällä</string>
   <string name="morphe_music_sharp_album_art_corners_title">Albumin kuvituksen terävät kulmat</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Näyttää soittimen albumin kuvituksen neliön muotoisilla kulmilla pyöristettyjen kulmien sijaan</string>
@@ -760,14 +761,14 @@ Tietokanta on lisensoitu ODC Open Database License (ODbL) -lisenssillä. xoundby
   <string name="morphe_music_lyrics_source_all_disabled">Kaikki tarjoajat poistettu käytöstä - sisäänrakennetut sanoitukset ja upotetut sanoitukset</string>
   <string name="morphe_music_lyrics_source_reset_title">Palautetaanko palveluntarjoajien järjestys?</string>
   <string name="morphe_music_lyrics_source_reset_message">Palauta palveluntarjoajat oletusarvoiseen prioriteettijärjestykseen.</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist tarvitsee myös UniDictin: valitse Offline-sanakirjan palveluntarjoajasta \"Kiina- ja kantonilaiset merkit (UniDict)\" ja anna sen ensin latautua loppuun. Ilman sitä lista, joka lukee merkkejä, ei tuota lukutapaa.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist tarvitsee myös UniDictin: valitse Offline Dictionary -palveluntarjoajassa \"Chinese and Cantonese characters (UniDict)\" ja anna latauksen valmistua ensin. Ilman sitä merkkien lukulista ei tuota lukutapaa
 
-Valitse listat, jotka Rime Wordlistin pitää lukea, ja napauta sitten Tallenna ladataksesi ne. Lisäämäsi lista poistetaan, kun poistat sen valinnan.
+Valitse listat, jotka Rime Wordlistin tulee lukea, ja napauta Tallenna ladataksesi ne. Lisäämäsi lista poistetaan, kun poistat valinnan
 
-Jokainen lista on oma sana-lukutapa-taulukkosi, .dict.yaml-tiedosto, jonka rivit ovat muotoa:
+Jokainen lista on oma sana-lukutapa-taulukkosi, .dict.yaml-tiedosto, jossa on rivejä kuten:
 字 ham
 典 din2
-Sarakkeet erotetaan sarkainmerkeillä: sana, sen lukutapa ja valinnaisesti lukutavan painotus. Rivit, jotka alkavat #-merkillä, ohitetaan. Myös otsikon tuomat listat ladataan."</string>
+Sarakkeet erotetaan sarkaimilla: sana, sen lukutapa ja valinnaisesti lukutavan painoarvo. #-merkillä alkavat rivit jätetään huomioimatta. Myös otsikon tuomaan listoihin ladataan tiedot"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Yllä olevaa kieltä varten ei ole valittu yhtään Rime-sanaluetteloa. Napauta tätä nimeä valitaksesi luettelon tai valitse kieli, jolla on luettelo</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Lisää Rime-sanaluettelo</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">.dict.yaml-tiedosto tai sen sisältävä zip-tiedosto, jonka rivit ovat muotoa 字 ham ja 典 din2. Sarakkeet erotetaan sarkainmerkeillä: sana, sen lukutapa ja valinnaisesti lukutavan painotus. Myös otsikon tuomat listat ladataan. Lista haetaan, kun valitset sen ja napautat Tallenna, ja sen lisenssin tarkistus on sinun vastuullasi</string>
@@ -829,8 +830,8 @@ Sarakkeet erotetaan sarkainmerkeillä: sana, sen lukutapa ja valinnaisesti lukut
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Hae sanoitukset automaattisesti latauksen yhteydessä</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Tallenna sanoitukset erikseen ladatuille kappaleille ja soittolistoille, mukaan lukien nykyiset lataukset, poista ne latauksen poistettaessa ja lisää ne vietäviin äänitiedostoihin</string>
   <string name="morphe_music_lyrics_download_notif_title">Offline-sanoitukset</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Etsitään kappaleita offline-sanoituksia varten...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Tallenetaan offline-sanoituksia (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Etsitään kappaleita offline-lyriikoille…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Tallennetaan offline-lyriikoita (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Offline-sanoitukset tallennettu (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Hae tunnus</string>
   <string name="morphe_music_token_dialog_log_in">Kirjaudu sisään</string>
@@ -854,20 +855,20 @@ Ohjeet evästeen liittämiseen:
 2. Avaa DevTools → Application → Cookies → open.spotify.com
 3. Kopioi \"sp_dc\"-arvo"</string>
   <string name="morphe_music_spotify_login_title">Kirjaudu Spotifyyn</string>
-  <string name="morphe_music_spotify_login_confirm">"Spotifyn kirjautumissivu avautuu tässä sovelluksessa, ja sp_dc-eväste tallennetaan, kun olet kirjautunut sisään.
+  <string name="morphe_music_spotify_login_confirm">"Spotifyn kirjautumissivu avautuu tässä sovelluksessa, ja sp_dc-eväste tallennetaan, kun olet kirjautunut sisään
 
-Spotify-tilin käyttö tällä tavoin ei ole Spotifyn käyttöehtojen mukaista, ja Spotify voi estää tai poistaa tilin käytöstä.
+Spotifyn tilin käyttö tällä tavalla ei ole Spotifyn käyttöehtojen mukaista, ja Spotify voi estää tai poistaa tilin käytöstä
 
-Kirjaudu sisään sähköpostilla ja salasanalla tai kirjautumiskoodilla. Kirjautuminen Googlen, Facebookin tai Applen kautta ei välttämättä toimi tässä."</string>
+Kirjaudu sisään sähköpostilla ja salasanalla tai kirjautumiskoodilla. Kirjautuminen Googlen, Facebookin tai Applen kautta ei välttämättä toimi tässä"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc tallennettu</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc tyhjennetty</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc ei enää toimi. Liitä uusi asetuksiin</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: virheellinen sp_dc - tarkista ja yritä uudelleen</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music -token on valinnainen. Ilman sitä käytetään Lyricallyä varavaihtoehtona.</string>
   <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics -asiakasavain</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Lisää Morphe Spicy Lyrics -sovelluskatalogiin ja liitä sitten saamasi asiakasavain.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Lisää Morphe Spicy Lyrics -sovelluksen luettelosta ja liitä sitten saamasi asiakasavain
 
-Käytä julkaistavaa avainta (sl_pk_...). Älä koskaan syötä salaista avainta (sl_sk_...) - salaisten avainten on pysyttävä palvelimella."</string>
+Käytä julkaistavaa avainta (sl_pk_...). Älä koskaan syötä salaista avainta (sl_sk_...) - salaisten avainten on pysyttävä palvelimella"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: asiakasavain tallennettu</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: asiakasavain tyhjennetty</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: virheellinen asiakasavain - käytä julkaistavaa avainta, joka alkaa merkeillä sl_pk_</string>
@@ -1020,8 +1021,8 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_share_photo_failed">Valittua kuvaa ei voitu ladata</string>
   <string name="morphe_music_lyrics_share_card_cta">Jaa kortti</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopioi teksti</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Ladataan kuvaa...</string>
-  <string name="morphe_music_lyrics_share_preparing">Luodaan korttia...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Ladataan kuvaa…</string>
+  <string name="morphe_music_lyrics_share_preparing">Luodaan korttia…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Värinäyte %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Tuntematon kappale</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Kiina ja kantoni (UniDict, n. 8 Mt)</string>
@@ -1169,12 +1170,12 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimin on oltava 0 tai suurempi. Maksimin on oltava suurempi kuin 0 ja vähintään minimin suuruinen</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Rivin pituuden rajoitukset</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Lyriikkojen ja artistin rivirajat minimisoidulle soittimelle ja MediaSessionille sekä täyslevymerkkien painotus</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Lyriikkarivin rajoitus
-Jaa pidemmät lyriikat tasapainoiseksi puolikkaiksi. 0 poistaa jaon."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_artist">"Artistirivin rajat
-Jaa täytetty raidan muoto kiertäviin kehyksiin. 0 poistaa jaon."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_weight">"Täyslevyisten merkkien paino
-Koskee molempia rajoja. Arvolla 1,75 neljä täyslevyistä merkkiä lasketaan seitsemäksi (7)."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Sanoitusten riviraja
+Jaa pidemmät sanoitukset tasapainoisiin puolikkaisiin. 0 poistaa jaon"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_artist">"Artistin riviraja
+Jaa täytetty kappaleformaatti kiertäviin kehyksiin. 0 poistaa jaon"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_weight">"Täyslevymerkkien paino
+Koskee molempia rajoja. Arvolla 1,75 neljä täyslevymerkkiä lasketaan seitsemäksi"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">Syötä kokonaislukurajat väliltä 0–10000 ja merkkipaino, joka on suurempi kuin 0</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">Instrumentaalivälisoitto</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">Näytetään minisoittimessa ja MediaSessionissa instrumentaalivälisoiton aikana. Jokainen rivi on yksi animaatiokehys. {t} on otsikko, {a} on artisti ja {lrc} on viimeinen sanoitusrivi</string>
@@ -1269,9 +1270,9 @@ Napauta alapuolelle kahdesti tallentaaksesi SponsorBlock-segmentin"</string>
   <string name="morphe_music_lyrics_transcribe_no_text">Ei sanoituksia kohdistettavaksi - transkriptoidaan sen sijaan</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC ei pystynyt käsittelemään tätä kappaletta</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">QuickLRC-krediitit loppuivat tältä kappaleelta</string>
-  <string name="morphe_music_lyrics_about_summary">"Laulutekstit matchataan nimellä ja artistilla, epänormaali metadata saattaa löytää mitään tai väärän version. Käytä päivitettyä näppäintä vaihtaaksesi versioita. Tähti (*)-merkillä varustetut palveluntarjoajat vaativat tokenin. Kaikki aktiiviset palveluntarjoajat eivät aina pyydä järjestyksessäsi, vaan vastaavat nopeutensa mukaan.
+  <string name="morphe_music_lyrics_about_summary">"Sanoitukset yhdistetään nimen ja artistin perusteella; poikkeavat metatiedot voivat johtaa siihen, ettei mitään löydy tai löytyy väärä versio. Käytä päivitystä versioiden vaihtamiseen. Tähdellä * merkityt tarjoajat vaativat tunnisteen. Kaikkia käytössä olevia tarjoajia ei aina pyydetä valitsemassasi järjestyksessä, vaan ne vastaavat nopeutensa perusteella
 
-Laulutekstit tulevat kolmannen osapuolen palveluista, jotka eivät ole Morphen alaisia, sponsoroimia eivätkä hyväksymiä. Jokaisessa käytetään sellaisenaan: lauluteksti, niiden saatavuus ja lisenssi pysyvät näiden palveluiden ja heidän lisenssinhaltijoiden hallussa, ja niiden käyttö voi olla sidoksissa heidän palveluehdoihinsa. Mikä tahansa mahdollistaa palvelun vastaanottaa vain kysymyksesi - nimi, artisti, ja jos palvelu tarvitsee sen, videon tunniste. Vapaaehtoinen tekoälypääte ja QuickLRC-transkriptio toimivat vain kun olet määrittänyt ne, ja saavat laulun tekstiä tai kappaleen videon URL-osoitetta."</string>
+Sanoitukset tulevat kolmansien osapuolten palveluista, joilla ei ole yhteyttä Morpheen, eikä Morphe sponsioi tai suosittele niitä. Kukin palvelu käytetään sellaisenaan: sanoitukset, niiden saatavuus ja lisensiointi pysyvät kyseisillä palveluilla ja niiden lisenssinmyyjillä, ja niiden käyttö voi olla heidän käyttöehtojensa alaista. Käytössä olevalle palvelulle lähetetään vain pyytämäsi haku – nimi, artisti ja, jos palvelu sitä tarvitsee, videon tunnus. Valinnainen AI-päätepiste ja QuickLRC-transkriptio toimivat vain konfiguroinnin jälkeen ja vastaanottavat sanoitustekstin tai kappaleen video-URL-osoitteen"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Ota käyttöön vain käyttämäsi palveluntarjoajat tai jätä oletusarvo - jatkuvat pyynnöt voivat kuormittaa pienet yhteisön sanoitussivustot</string>
   <string name="morphe_music_lyrics_hide_info_title">Piilota tekijätietorivi</string>
   <string name="morphe_music_lyrics_hide_info_summary">Piilota lyriikoiden alla näkyvä tekijätietorivi</string>
@@ -1386,9 +1387,9 @@ Laulutekstit tulevat kolmannen osapuolen palveluista, jotka eivät ole Morphen a
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Tälle kappaleelle ei löytynyt %s-linkkiä</string>
   <string name="morphe_music_background_audio_video_search_title">Hae taustalla</string>
-  <string name="morphe_music_background_audio_video_search_summary">Etsii kappaleen toista versiota sen soittaessa, jotta vaihtaminen on nopeampaa ja kytkimen piste osoittaa, että musiikkivideo löytyi. Kuluttaa enemmän dataa ja akkua</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Hae vain Wi-Fi-verkossa</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">Taustahaku on keskeytetty mobiilidatan käytön aikana. Kytkimen napauttaminen hakee silti</string>
+  <string name="morphe_music_audio_video_search_summary">Etsii kunkin kappaleen toista versiota sen toistaessa, jolloin vaihtaminen on nopeampaa ja vaihtimen piste osoittaa, että musiikkivideo löytyi. Kuluttaa enemmän dataa ja akkua</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Vain Wi-Fi-verkossa</string>
+  <string name="morphe_music_audio_video_search_entry_always">Aina</string>
   <string name="morphe_music_audio_video_switch_versions">Valitse versio</string>
   <string name="morphe_music_audio_video_switch_search_again">Hae uudelleen</string>
   <string name="morphe_music_audio_video_switch_current_picture">Näytä nykyinen video</string>
@@ -1673,9 +1674,19 @@ Laulutekstit tulevat kolmannen osapuolen palveluista, jotka eivät ole Morphen a
   <string name="morphe_music_smart_downloads_sync_other_account_message">"Tämän laitteen varmuuskopioitua soittolistaa ei löytynyt tältä tililtä. Se on muutettu tai poistettu, tai toinen tili on kirjautuneena sisään.
 
 Käytetäänkö tätä tiliä varmuuskopiointiin tästä lähtien?"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">Hei, olen takaisin suosikkiesi kanssa! Palautettiin %1$s kappaletta (%2$s jonossa ladattavaksi).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Hei, olen palannut Suosikeidesi kanssa! Palautettiin %1$s kappaletta (%2$s jonossa ladattavaksi)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">Hei, olen takaisin suosikkiesi kanssa!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Minäkin kaipasin sinua! Suosikkisi Älykkäistä latauksista ovat heti täällä.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Ikävöimme sinua myös! Suosikkilatauksesi ovat taas täällä</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">Kommenttien kääntämiseen käytetty kieli ja palvelu</string>
+  <string name="morphe_live_chat_translate_exclude_title">Poissuljetut kielet</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Näillä kielillä olevia kommentteja ei käännetä</string>
+  <string name="morphe_caption_language_search">Hae kieliä</string>
+  <string name="morphe_caption_language_no_matches">Ei vastaavia kieliä</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Käännöspalvelu</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API -avain</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">DeepL API -avaimesi. Google Kääntäjää käytetään, jos DeepL epäonnistuu, esimerkiksi kun avaimen kuukausittainen kiintiö on täyttynyt</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">esim. piilota päivityspainike, näytä sanoitukset, ohita sponsoroidut osiot</string>
   <string name="morphe_settings_assistant_offtopic_note">Löydän vain asetuksia YouTube Music -sovelluksen mukauttamiseen ja modifiointiin. Kokeile esimerkiksi \"piilota päivityspainike\" tai \"näytä sanoitukset\"</string>
@@ -1844,9 +1855,9 @@ Käytetäänkö tätä tiliä varmuuskopiointiin tästä lähtien?"</string>
   <string name="morphe_music_ask_music_replace_message">Korvaa %s toisella kappaleella</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogrammi</string>
-  <string name="morphe_music_spectrogram_summary">Lisää soittimen valikkoon Spektrogrammin, joka näyttää kappaleen spektrogrammin reaaliajassa</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">Spektrogrammipainike yläpalkissa</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">Siirtää Spektrogrammin soittimen valikosta soittimen yläpalkkiin</string>
+  <string name="morphe_music_spectrogram_button_summary">Näyttää kappaleen reaaliaikaisen spektrogrammin</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">Soittimen valikossa</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">Soittimen yläpalkissa</string>
   <string name="morphe_music_spectrogram_settings">Asetukset</string>
   <string name="morphe_music_spectrogram_now">nyt</string>
   <string name="morphe_music_spectrogram_waiting">Toista kappale nähdäksesi sen täällä</string>

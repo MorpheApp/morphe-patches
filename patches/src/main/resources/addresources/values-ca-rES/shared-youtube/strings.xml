@@ -126,7 +126,7 @@ Per canviar la icona a tot arreu, aplica el patch novament i canvia l'opció de 
 Si sou un usuari de YouTube Premium, potser aquest ajust no sigui necessari"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
   <string name="morphe_spoof_video_streams_unavailable_summary">Per utilitzar aquesta funció, desactiva \'Simulació de fluxos de Morphe MicroG\'</string>
-  <string name="morphe_spoof_video_streams_ai_hint">Soluciona els vídeos que no es reproduئين, que es queden carregant o amb buffering, o que mostren un error de reproducció o que el \"contenit no està disponible\"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Soluciona els vídeos que no es reprodueixen, que es queden carregant o amb buffering, o que mostren un error de reproducció o que el \"contingut no està disponible\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">No s\'ha pogut recuperar cap flux de client</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">El client per defecte no funciona</string>
@@ -139,14 +139,14 @@ Defineix %2$s com el client per defecte?"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView està desactivat o no està instal·lat.
 
-La reproducció de vídeo requereix Android System WebView. Activeu-lo i actualitzeu'l a la versió més recent.
+La reproducció de vídeo requereix Android System WebView. Activa'l i actualitza'l a l'última versió.
 
-Toqueu OK per obrir Android System WebView."</string>
+Toca OK per obrir Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView està desactualitzat (versió %s).
 
-És possible que la reproducció de vídeo falli fins que Android System WebView s'actualitzi a la versió més recent.
+La reproducció de vídeo pot fallar fins que Android System WebView s'actualitzi a l'última versió.
 
-Toqueu OK per obrir Android System WebView."</string>
+Toca OK per obrir Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView no està instal·lat. Instal·la\'l per solucionar la reproducció de vídeo</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -168,22 +168,22 @@ Un error pot aturar els fluxos de vídeo d'aquests clients"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// S'executa una vegada a cada pàgina, quan la pàgina comença a carregar, abans del reproductor de la pàgina
 // Es mostra un error en una notificació. Reinicia l'app després d'un canvi
 
-// Set a value before the player of the page reads it
+// Estableix un valor abans que el reproductor de la pàgina el llegeixi
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Wrap a function of the page, such as its network requests
+// Envolta una funció de la pàgina, com ara les seves sol·licituds de xarxa
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
 };
 
-// Change the data the page reads
+// Canvia les dades que llegeix la pàgina
 const parse = JSON.parse;
 JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Run code once the page is loaded. console.error is shown in the debug log
+// Executa codi quan la pàgina s'ha carregat. console.error es mostra al registre de depuració
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Controlat per MicroG
 
-Per utilitzar el flux d'inici de sessió antics, desactiva \"Inicia sessió a les aplicacions de Google\""</string>
+Per utilitzar el flux d'inici de sessió antic, desactiva \"Inicia sessió a les aplicacions de Google\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Inicia la sessió a \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Iniciar la sessió a \"Android VR\" pot solucionar problemes de reproducció per a alguns usuaris
 
@@ -210,7 +210,7 @@ Per iniciar la sessió, premeu continuar a continuació"</string>
 
 1. Toqueu 'Obre el lloc web' a sota per obrir el lloc web 'Connecta un dispositiu'
 2. Enganxeu des del portapapers (o escriviu) el codi d'activació indicat a dalt
-3. Inicia la sessió a Google si se n'hi sol·licita. Si teniu diversos comptes, trieu aquest compte de YouTube
+3. Inicieu la sessió a Google si se n'hi sol·licita. Si teniu diversos comptes, trieu aquest compte de YouTube
 4. Toqueu 'Permet l'accés a YouTube VR'
 5. Torneu a aquesta aplicació després de veure el missatge 'Dispositiu connectat'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">S\'ha produït un error en emetre el codi d\'activació</string>
@@ -232,7 +232,7 @@ Per iniciar la sessió, premeu continuar a continuació"</string>
 • Si heu iniciat sessió, es poden reproduir vídeos que requereixen un compte, com els vídeos amb restricció d'edat
 • La pàgina d'inici de sessió de Google s'obre en aquesta aplicació
 • L'inici de sessió s'utilitza només per obtenir els vídeos que reprodueu
-• L'inici de sessió s'altesta només en aquest dispositiu
+• L'inici de sessió es desa només en aquest dispositiu
 • Cada client web té el seu propi inici de sessió per al client per defecte seleccionat
 
 Per iniciar la sessió, premeu continuar a continuació"</string>
@@ -280,6 +280,10 @@ Per iniciar la sessió, premeu continuar a continuació"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Reprodueix l\'àudio original en lloc de la versió amb l\'interval dinàmic comprimit</string>
   <string name="morphe_disable_loudness_normalization_title">Desactiva la normalització del volum</string>
   <string name="morphe_disable_loudness_normalization_summary">Reprodueix l\'àudio fort al seu volum original en lloc de reduir-lo a un nivell estàndard</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignorar l\'enfocament d\'àudio</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Barreja el so amb música, jocs, podcasts o un flux d\'una altra aplicació sense que cap de les dues aturi l\'altra</string>
+  <string name="morphe_ignore_audio_focus_summary">S\'executa al mateix temps que altres aplicacions que reproduen o graven so. La reproducció tampoc s\'atura per trucades telefòniques o alarmes</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Forçar l\'idioma de l\'àudio original</string>
   <string name="morphe_force_original_audio_summary">Sempre reprodueix la pista d\'àudio original del vídeo en lloc d\'una versió doblada</string>
@@ -305,10 +309,10 @@ Per iniciar la sessió, premeu continuar a continuació"</string>
   <string name="morphe_video_effects_custom_error_message">"Els vídeos es mostren sense l'efecte fins que el codi es corregeixi. Passa aquest error a la IA que ha escrit el codi:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"El codi acaba dins d'una funció o comentari, per la qual cosa probablement s'ha tallat mentre es copiava o es col·locava. El text col·locat es pot tallar als %s caràcters.
+  <string name="morphe_video_effects_custom_cut_off_message">"El codi acaba dins d'una funció o comentari, per la qual cosa probablement s'ha tallat mentre es copiava o s'enganxava. El text enganxat es pot tallar als %s caràcters.
 
-Demana a la IA un codi més curt o col·loca el codi per parts."</string>
-  <string name="morphe_video_effects_custom_copy_error">Error de còpia</string>
+Demana a la IA un codi més curt o enganxa el codi per parts"</string>
+  <string name="morphe_video_effects_custom_copy_error">Copia l\'error</string>
   <string name="morphe_video_effects_custom_save_anyway">Desa de totes maneres</string>
   <string name="morphe_video_effects_custom_delete_title">Esborrar l\'efecte?</string>
   <string name="morphe_video_effects_custom_delete_message">%s s\'eliminarà</string>
@@ -343,7 +347,7 @@ Demana a la IA un codi més curt o col·loca el codi per parts."</string>
   <string name="morphe_replace_links_with_shortener_summary">Força els vídeos a utilitzar el format d\'URL curt \"youtu.be\"</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Recorda la qualitat del vídeo</string>
-  <string name="morphe_remember_video_quality_last_selected_ai_hint">Mantingues la resolució que has triat en lloc que l\'aplicació la canvi</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Mantén la resolució que has triat en lloc que l\'aplicació la canviï</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Aplica la teva selecció manual de qualitat a tots els vídeos futurs</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Notificacions de canvi de qualitat</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Mostra una notificació quan s\'ha desat una nova qualitat per defecte</string>
@@ -351,14 +355,14 @@ Demana a la IA un codi més curt o col·loca el codi per parts."</string>
   <string name="morphe_remember_video_quality_toast_wifi">S\'ha canviat la qualitat Wi-Fi per defecte a: %s</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_litho_title">Registres de Litho</string>
-  <string name="morphe_debug_litho_entry_disabled">Deshabilitat</string>
+  <string name="morphe_debug_litho_entry_disabled">Desactivat</string>
   <string name="morphe_debug_litho_entry_path">Ruta</string>
   <string name="morphe_debug_litho_entry_path_and_buffer">Ruta i memòria temporal</string>
-  <string name="morphe_debug_litho_user_dialog_message">"Registra els components de disposició de l'aplicació, incloent-hi el text a la pantalla de alguns components de la interfície d'usuari.
+  <string name="morphe_debug_litho_user_dialog_message">"Registra els components de disposició de l'aplicació, incloent-hi el text a la pantalla d'alguns components de la interfície d'usuari.
 
 Això pot ajudar a identificar components en crear filtres personalitzats.
 
-No obstant això, també registraràAlgunes dades d'usuari, com l'adreça IP"</string>
+No obstant això, també registrarà algunes dades d'usuari, com l'adreça IP"</string>
   <!-- Custom filter -->
   <string name="morphe_custom_filter_screen_title">Filtre personalitzat</string>
   <string name="morphe_custom_filter_screen_summary">Configureu filtres personalitzats per ocultar qualsevol component</string>
@@ -387,7 +391,7 @@ Activa 'Simula fluxos de vídeo' per solucionar la reproducció"</string>
   <string name="morphe_microg_stream_spoofing_dialog_turn_on">Activa</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Simular versió de l\'app</string>
-  <string name="morphe_spoof_app_version_ai_hint">Recupera una aspecte i un disseny més antics de l\'aplicació</string>
+  <string name="morphe_spoof_app_version_ai_hint">Recupera un aspecte i un disseny més antics de l\'aplicació</string>
   <string name="morphe_spoof_app_version_summary">Enganya el servidor fent-li creure que fas servir una versió d\'app més antiga per restaurar funcions de la interfície heretades</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"La versió de l'aplicació es falsejarà a una versió anterior.
 
@@ -414,11 +418,15 @@ Si es desactiva més tard, es recomana esborrar les dades de l'aplicació per ev
   <string name="morphe_custom_font_file_summary">Selecciona un arxiu de font TTF o OTF</string>
   <string name="morphe_custom_font_file_invalid">L\'arxiu seleccionat no és una font TTF o OTF</string>
   <string name="morphe_custom_font_failed_to_load">No s\'ha pogut carregar la tipografia personalitzada i s\'ha desactivat</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Estil de vidre</string>
+  <string name="morphe_glass_style_summary">El vidre esmerilat difumina el que hi ha darrere; el vidre líquid també el plega. L\'opció \"Desactivat\" desactiva el vidre a tot arreu, independentment del que s\'hagi triat a sota</string>
+  <string name="morphe_glass_style_entry_frosted">Esmerilat</string>
+  <string name="morphe_glass_style_entry_liquid">Líquid</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Menus de vidre</string>
-  <string name="morphe_glass_menus_screen_summary">Menus com a vidre esmerilat sobre el contingut desfoscat que hi ha darrere</string>
+  <string name="morphe_glass_menus_screen_title">Menús</string>
   <string name="morphe_glass_menus_title">Habilitar menus de vidre</string>
-  <string name="morphe_glass_menus_summary">Mostra els menus i els fulls inferiors com a vidre esmerilat, amb el contingut posterior desenfocat</string>
+  <string name="morphe_glass_menus_summary">Mostra els menus i els fulls inferiors com a vidre, amb el contingut posterior desenfocat</string>
   <string name="morphe_glass_menus_opacity_summary">Quant cobreix el menú el contingut desenfocat (0 és transparent, 100 és opac)</string>
   <string name="morphe_glass_menus_blur_title">Desenfocament</string>
   <string name="morphe_glass_menus_blur_summary">Quant de desenfocat està el contingut darrere del menú</string>
@@ -469,7 +477,7 @@ L'ID del vídeo que veus s'envia a l'API de Return YouTube Dislike, i els teus \
   <string name="morphe_settings_group_integrations_title">Integracions</string>
   <string name="morphe_settings_group_app_title">App</string>
   <string name="morphe_comments_screen_title">Comentaris</string>
-  <string name="morphe_feed_screen_title">Canal</string>
+  <string name="morphe_feed_screen_title">Fil</string>
   <string name="morphe_player_screen_title">Reproductor</string>
   <string name="morphe_video_screen_title">Vídeo</string>
   <string name="morphe_general_title">General</string>
@@ -505,6 +513,8 @@ L'ID del vídeo que veus s'envia a l'API de Return YouTube Dislike, i els teus \
   <string name="morphe_appearance_title">Aparença</string>
   <string name="morphe_buttons_category_title">Botons</string>
   <string name="morphe_glass_category_title">Vidre</string>
+  <string name="morphe_glass_places_category_title">On utilitzar-ho</string>
+  <string name="morphe_glass_screen_summary">Efecte de vidre de la barra de navegació, el miniplayer, els menus i altres parts de l\'aplicació</string>
   <string name="morphe_cancel">Cancel·lar</string>
   <string name="morphe_comments_screen_summary">Tria quins components apareixen a la secció de comentaris</string>
   <string name="morphe_comment_translate_title">Tradueix els comentaris</string>

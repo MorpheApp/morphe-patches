@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Сактоо</string>
   <string name="morphe_quick_button_entry_follow">Постту көзөмөлдөө</string>
   <string name="morphe_quick_button_entry_hide">Жашыруу</string>
-  <string name="morphe_quick_buttons_action_failed">Бул аракетти аткаруу мүмкүн болбоду. «Бөлүшүү» баскычын колдонуп көрүңүз.</string>
+  <string name="morphe_quick_buttons_action_failed">Бул аракетти аткаруу мүмкүн болгон жок. «Бөлүшүү» баскычын колдонуп көрүңүз</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Скриншоттун терезесин өчүрүү</string>
   <string name="morphe_disable_screenshot_popup_summary">Скриншот жасоодо пайда болгон терезени өчүрөт</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"Коомдоштук түзүү\" текчесин жашыруу</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Жакындажды ziyaret кылынган коомчулуктардын лимити</string>
-  <string name="morphe_recently_visited_limit_summary">Канча коомчулукту сактоону тандаңыз (%1$s–%2$s). Эгерде сиз лимитти төмөндөтсөңүз, кийинки жолу коомчулукка киргенде Reddit эски жазууларды өчүрөт</string>
+  <string name="morphe_recently_visited_limit_summary">Канча коомду сактоону тандаңыз (%1$s-%2$s). Эгерде сиз чектөөлөрдү төмөндөтсөңүз, кийинки жолу коомго киргенде Reddit эски жазууларды өчүрөт</string>
   <string name="morphe_recently_visited_limit_invalid">%1$s жана %2$s аралыгындагы бүтүн санды киргизиңиз</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe жөндөөлөрүн көрсөтүү</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Subreddit\'ке киргенде билдирүү сунушунун диалогин автоматтык түрдө жабат</string>
   <string name="morphe_permanently_disable_nsfw_title">NSFW мазмунун биротокою өчүрүү</string>
   <string name="morphe_permanently_disable_nsfw_summary">Бардык аккаунттар жана анонимдүү издөө үчүн NSFW мазмунун жана NSFW издөө натыйжаларын өчүрөт. Бул аракетти кайтарылбайт</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Бардык аккаунттар жана анонимдүү издөө үчүн NSFW мазмуну жана NSFW издөө натыйжалары өчүрүлөт.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Бардык аккаунттар жана анонимдүү көрүү үчүн NSFW контенти жана NSFW издөө жыйынтыктары өчүрүлөт.
 
-Муну тиркемеден кайра күйгүзүү мүмкүн эмес. Бул аракетти тиркеменин маалыматтарын тазалоо менен гана артка кайтарууга болот."</string>
+Муну тиркемеден өчүрүү мүмкүн эмес. Бул үчүн тиркеменин маалыматтарын тазалоо гана жардам берет"</string>
   <string name="morphe_nsfw_blocked_title">NSFW мазмуну биротокою өчүрүлгөн</string>
   <string name="morphe_nsfw_blocked_message">Бул мазмун жеткиликсиз, себеби NSFW мазмуну биротоло өчүрүлгөн</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW эскертүү диалогин алып салуу</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! Текстти окуу кыйын болушу мүмкүн (%s:1). Тиркеме ал жерде Reddit\'тин түсүн сактайт</string>
   <string name="morphe_theme_reset_all">Бардык түстөрдү кайтаруу</string>
   <string name="morphe_theme_reset_all_title">Бардык түстөрдү кайтаруу керекпи?</string>
-  <string name="morphe_theme_reset_all_message">Теманын ар бир түсү Reddit\'тин өз түстөрүнө кайтат. Логотип жана шрифт жөндөөлөрү сакталат.</string>
+  <string name="morphe_theme_reset_all_message">Ар бир теманын түсү Reddit\'тин өз түсүнө кайтып келет. Логотип жана шрифт жөндөөлөрү сакталат</string>
   <string name="morphe_theme_apply">Колдонуу</string>
   <string name="morphe_theme_apply_hint">Жаңы түстөрдү колдонуу үчүн Redditти кайра başlatыңыз</string>
   <string name="morphe_theme_advanced_colors_title">Кеңейтилген түстөр</string>
-  <string name="morphe_theme_advanced_colors_summary">Ар бир түс өзүнчө, Material You күчү жана жапогон баскычы.</string>
+  <string name="morphe_theme_advanced_colors_summary">Ар бир түс өзүнчө, Material You күчү жана обой кагаз баскычы</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Тренддеги текчелерди жашыруу</string>
   <string name="morphe_hide_trending_shelves_summary">Тренддеги текчелерди лентадан жана издөө сунуштарынан жашырат</string>
@@ -854,11 +854,11 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_post_cards_screen_summary">Карточканын стили, тегерек карточкалар, медианын өлчөмү жана планшеттик тор</string>
   <string name="morphe_appearance_section_theme_title">Тема</string>
   <string name="morphe_appearance_theme_screen_summary">Темалар, алдын ала көрүү жана түстөр</string>
-  <string name="morphe_app_downgrade_dialog_message">"Бул Reddit орнотуусу &lt;b&gt;%1$s&lt;/b&gt; версиясынан &lt;b&gt;%2$s&lt;/b&gt; версиясына чейин төмөндөтүлдү
+  <string name="morphe_app_downgrade_dialog_message">"Бул Reddit орнотуусу &lt;b&gt;%1$s&lt;/b&gt; версиясынан &lt;b&gt;%2$s&lt;/b&gt; версиясына төмөндөтүлдү
 &lt;br/&gt;&lt;br/&gt;
-Жаңыраак версиянын тиркеме маалыматтары эски версиялар менен иштебейт жана тиркеме туура эмес иштеши мүмкүн.
+Жаңыраак версиядагы тиркеменин маалыматтары эски версиялар менен иштебейт жана тиркеме туура эмес иштеши мүмкүн.
 &lt;br/&gt;&lt;br/&gt;
-Эски версияны колдонуу үчүн, сиз Redditти &lt;b&gt;өчүрүп&lt;/b&gt;, андан кийин эски версияны орнотушуңуз керек."</string>
+Эски версияны колдонуу үчүн, сиз Redditти &lt;b&gt;өчүрүп&lt;/b&gt;, андан кийин эски версиясын орнотушуңуз керек"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Тиркеменин маалыматын ачуу</string>
   <string name="morphe_app_downgrade_dialog_title">Версияны төмөндөтүү колдоого алынбайт</string>
   <string name="morphe_comments_screen_title">Пикирлер</string>

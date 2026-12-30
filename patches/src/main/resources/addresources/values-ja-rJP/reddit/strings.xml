@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">保存</string>
   <string name="morphe_quick_button_entry_follow">投稿をフォロー</string>
   <string name="morphe_quick_button_entry_hide">非表示</string>
-  <string name="morphe_quick_buttons_action_failed">このアクションを実行できませんでした。共有ボタンをお試しください。</string>
+  <string name="morphe_quick_buttons_action_failed">このアクションを実行できませんでした。共有ボタンを試してください</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">スクリーンショットポップアップを無効化</string>
   <string name="morphe_disable_screenshot_popup_summary">スクリーンショットを撮影したときに表示されるポップアップを無効にします</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"コミュニティを始める\"欄を非表示</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">最近訪問したコミュニティの制限</string>
-  <string name="morphe_recently_visited_limit_summary">保持するコミュニティの数を選択してください（%1$s～%2$s）。制限数を下げると、次にコミュニティを訪問した際に Reddit が古いエントリを削除します</string>
+  <string name="morphe_recently_visited_limit_summary">保持するコミュニティの数を選択してください (%1$s-%2$s)。制限を下げると、次にコミュニティを訪問した際にRedditが古いエントリを削除します</string>
   <string name="morphe_recently_visited_limit_invalid">%1$s から %2$s までの整数を入力してください</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe の設定を表示</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">subreddit を開いたときに表示される通知案内のポップアップを自動的に閉じます</string>
   <string name="morphe_permanently_disable_nsfw_title">NSFWコンテンツを完全に無効にする</string>
   <string name="morphe_permanently_disable_nsfw_summary">すべてのアカウントおよび匿名閲覧において、NSFWコンテンツとNSFW検索結果を無効にします。この操作は取り消せません</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"すべてのアカウントおよび匿名閲覧において、NSFWコンテンツとNSFW検索結果が無効になります。
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"すべてのアカウントおよび匿名ブラウジングで、NSFWコンテンツとNSFW検索結果が無効になります。
 
-この設定はアプリ内ではオフにできません。アプリデータを消去することでのみ取り消せます。"</string>
+これはアプリ内でオフにすることはできません。アプリデータを消去することでのみ元に戻せます"</string>
   <string name="morphe_nsfw_blocked_title">NSFWコンテンツは完全に無効になっています</string>
   <string name="morphe_nsfw_blocked_message">NSFWコンテンツが恒久的に無効になっているため、このコンテンツは利用できません</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW 警告ダイアログを削除</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! テキストが読みづらい可能性があります (%s:1)。この部分はRedditの配色が維持されます</string>
   <string name="morphe_theme_reset_all">すべての色を初期化</string>
   <string name="morphe_theme_reset_all_title">すべての色を初期化しますか？</string>
-  <string name="morphe_theme_reset_all_message">すべてのテーマカラーがRedditのデフォルトに戻ります。ロゴとフォントの設定は維持されます。</string>
+  <string name="morphe_theme_reset_all_message">すべてのテーマカラーがRedditのデフォルトに戻ります。ロゴとフォント設定は維持されます</string>
   <string name="morphe_theme_apply">適用</string>
   <string name="morphe_theme_apply_hint">新しい色を適用するにはRedditを再起動してください</string>
   <string name="morphe_theme_advanced_colors_title">高度な色設定</string>
-  <string name="morphe_theme_advanced_colors_summary">個別の色設定、Material Youの適用強度、および壁紙ボタンの設定です。</string>
+  <string name="morphe_theme_advanced_colors_summary">個別の色、Material Youの強度、および壁紙ボタン</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">トレンド欄を非表示</string>
   <string name="morphe_hide_trending_shelves_summary">フィードと検索候補からトレンド欄を非表示にします</string>
@@ -854,11 +854,11 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_post_cards_screen_summary">カードのスタイル、角丸のカード、メディアのサイズ、タブレットのグリッド</string>
   <string name="morphe_appearance_section_theme_title">テーマ</string>
   <string name="morphe_appearance_theme_screen_summary">テーマ、プレビュー、色</string>
-  <string name="morphe_app_downgrade_dialog_message">"この Reddit のインストールは、&lt;b&gt;%1$s&lt;/b&gt; から &lt;b&gt;%2$s&lt;/b&gt; にダウングレードされました
+  <string name="morphe_app_downgrade_dialog_message">"このRedditのインストールバージョンが &lt;b&gt;%1$s&lt;/b&gt; から &lt;b&gt;%2$s&lt;/b&gt; にダウングレードされました
 &lt;br/&gt;&lt;br/&gt;
 新しいバージョンのアプリデータは古いバージョンでは動作せず、アプリが正しく動作しない可能性があります。
 &lt;br/&gt;&lt;br/&gt;
-古いバージョンを使用するには、Reddit を&lt;b&gt;アンインストール&lt;/b&gt;してから、古いバージョンをインストールする必要があります。"</string>
+古いバージョンを使用するには、Redditを&lt;b&gt;アンインストール&lt;/b&gt;してから古いバージョンをインストールする必要があります"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">アプリ情報を開く</string>
   <string name="morphe_app_downgrade_dialog_title">ダウングレードはサポートされていません</string>
   <string name="morphe_comments_screen_title">コメント</string>

@@ -141,12 +141,12 @@ Gör %2$s till standardklient?"</string>
 
 Videouppspelning kräver Android System WebView. Slå på den och uppdatera den till den senaste versionen.
 
-Tryck OK för att öppna Android System WebView."</string>
+Tryck på OK för att öppna Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView är föråldrad (version %s).
 
-Videouppspelningen kan misslyckas tills Android System WebView har uppdaterats till den senaste versionen.
+Videouppspelning kan misslyckas tills Android System WebView har uppdaterats till den senaste versionen.
 
-Tryck OK för att öppna Android System WebView."</string>
+Tryck på OK för att öppna Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView är inte installerad. Installera den för att åtgärda videouppspelningen</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Tryck på fortsätt nedan för att logga in"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Spelar upp originaljudiet istället för versionen med komprimerat dynamiskt omfång</string>
   <string name="morphe_disable_loudness_normalization_title">Inaktivera volymnormalisering</string>
   <string name="morphe_disable_loudness_normalization_summary">Spelar upp högt ljud i dess originalvolym istället för att sänka det till en standardnivå</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignorera ljudfokus</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Mixa ljudet med musik, spel, podcaster eller en ström från en annan app utan att någon av dem pausar den andra</string>
+  <string name="morphe_ignore_audio_focus_summary">Spelar samtidigt som andra appar som spelar eller spelar in ljud. Uppspelningen pausas inte heller för telefonsamtal eller alarm</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Tvinga ursprungligt ljudspråk</string>
   <string name="morphe_force_original_audio_summary">Spelar alltid videons ursprungliga ljudspår istället för en dubbad version</string>
@@ -305,9 +309,9 @@ Tryck på fortsätt nedan för att logga in"</string>
   <string name="morphe_video_effects_custom_error_message">"Videor visas utan effekten tills koden är åtgärdad. Ge det här felet till AI:n som skrev koden:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Koden slutar inuti en funktion eller kommentar, så den klipptes förmodligen av när den kopierades eller klistrades in. Inklämd text kan klippas av vid %s tecken.
+  <string name="morphe_video_effects_custom_cut_off_message">"Koden slutar inuti en funktion eller kommentar, så den klipptes förmodligen av när den kopierades eller klistrades in. Inkopierad text kan klippas av vid %s tecken.
 
-Be AI:n om kortare kod, eller klistra in koden i delar."</string>
+Be AI:n om kortare kod, eller klistra in koden i delar"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopieringsfel</string>
   <string name="morphe_video_effects_custom_save_anyway">Spara ändå</string>
   <string name="morphe_video_effects_custom_delete_title">Ta bort effekt?</string>
@@ -414,11 +418,15 @@ Om funktionen stängs av senare rekommenderas det att rensa appdata för att fö
   <string name="morphe_custom_font_file_summary">Välj en TTF- eller OTF-teckensnittsfil</string>
   <string name="morphe_custom_font_file_invalid">Den valda filen är inte ett TTF- eller OTF-teckensnitt</string>
   <string name="morphe_custom_font_failed_to_load">Anpassat teckensnitt kunde inte laddas och är avstängt</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Glasstil</string>
+  <string name="morphe_glass_style_summary">Frostat glas suddar ut det som finns bakom, flytande glas böjer det också. Av stänger av glaset överallt, oavsett vad som valts nedan</string>
+  <string name="morphe_glass_style_entry_frosted">Frostat</string>
+  <string name="morphe_glass_style_entry_liquid">Flytande</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Glasmenyer</string>
-  <string name="morphe_glass_menus_screen_summary">Menyer som frostat glas över det suddiga innehållet bakom dem</string>
+  <string name="morphe_glass_menus_screen_title">Menyer</string>
   <string name="morphe_glass_menus_title">Aktivera glasmenyer</string>
-  <string name="morphe_glass_menus_summary">Visar menyer och bottenark som frostat glas, där innehållet bakom dem suddas ut</string>
+  <string name="morphe_glass_menus_summary">Visar menyer och bottenpaneler som glas, med innehållet bakom dem suddigt</string>
   <string name="morphe_glass_menus_opacity_summary">Hur mycket menyn täcker det suddiga innehållet (0 är genomskinligt, 100 är opakt)</string>
   <string name="morphe_glass_menus_blur_title">Oskärpa</string>
   <string name="morphe_glass_menus_blur_summary">Hur mycket innehållet bakom menyn ska suddas ut</string>
@@ -505,6 +513,8 @@ ID för videon du tittar på skickas till Return YouTube Dislike API, och dina g
   <string name="morphe_appearance_title">Utseende</string>
   <string name="morphe_buttons_category_title">Knappar</string>
   <string name="morphe_glass_category_title">Glas</string>
+  <string name="morphe_glass_places_category_title">Var det ska användas</string>
+  <string name="morphe_glass_screen_summary">Glaseffekt för navigeringsfältet, miniplayern, menyer och andra delar av appen</string>
   <string name="morphe_cancel">Avbryt</string>
   <string name="morphe_comments_screen_summary">Välj vilka komponenter som visas i kommentarsfältet</string>
   <string name="morphe_comment_translate_title">Översätt kommentarer</string>

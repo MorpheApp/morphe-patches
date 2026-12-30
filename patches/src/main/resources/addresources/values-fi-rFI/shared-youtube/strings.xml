@@ -137,16 +137,16 @@ Asetetaanko %2$s oletusasiakkaaksi?"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">Tämän asetuksen poistaminen käytöstä voi aiheuttaa toisto-ongelmia</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView on poistettu käytöstä tai sitä ei ole asennettu.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView on tai poistettu käytöstä tai sitä ei ole asennettu.
 
-Videon toistaminen vaatii Android System WebView -sovelluksen. Ota se käyttöön ja päivitä se uusimpaan versioon.
+Videon toistaminen vaatii Android System WebView'n. Ota se käyttöön ja päivitä se uusimpaan versioon.
 
-Napauta OK avataksesi Android System WebView."</string>
+Napauta OK avataksesi Android System WebView'n"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView on vanhentunut (versio %s).
 
-Videon toisto ei välttämättä onnistu, ennen kuin Android System WebView on päivitetty uusimpaan versioon.
+Videon toisto voi epäonnistua, kunnes Android System WebView päivitetään uusimpaan versioon.
 
-Napauta OK avataksesi Android System WebView."</string>
+Napauta OK avataksesi Android System WebView'n"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView ei ole asennettu. Asenna se korjataksesi videon toiston</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Kirjautuaksesi paina alla olevaa Jatka-painiketta"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Toistaa alkuperäinen ääni version sijaan, jossa on pakattu dynaaminen alue</string>
   <string name="morphe_disable_loudness_normalization_title">Poista voimakkuuden normalisointi käytöstä</string>
   <string name="morphe_disable_loudness_normalization_summary">Toistaa kovan äänen alkuperäisellä voimakkuudella sen sijaan, että se lasketaan standarditasolle</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Kuuntele muun äänen kanssa</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Sekoita ääni musiikin, pelien, podcastien tai toisen sovelluksen striimin kanssa niin, ettei kumpikaan taukoile toisen vuoksi</string>
+  <string name="morphe_ignore_audio_focus_summary">Toistaa samanaikaisesti muiden äänen toistavien tai tallentavien sovellusten kanssa. Toisto ei myöskään keskeydy puheluiden tai hälytysten vuoksi</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Pakota alkuperäinen äänen kieli</string>
   <string name="morphe_force_original_audio_summary">Toistaa aina videon alkuperäisen ääniraidan dubatun version sijaan</string>
@@ -305,9 +309,9 @@ Kirjautuaksesi paina alla olevaa Jatka-painiketta"</string>
   <string name="morphe_video_effects_custom_error_message">"Videot näytetään ilman efektiä, kunnes koodi on korjattu. Anna tämä virhe tekoälylle, joka kirjoitti koodin:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kood päättyy funktion tai kommentin sisällä, joten se on todennäköisesti katkennut kopioinnin tai liittämisen aikana. Liitetty teksti voi katketa %s merkin kohdalla.
+  <string name="morphe_video_effects_custom_cut_off_message">"Koodi päättyy funktion tai kommentin sisälle, joten se on todennäköisesti katkennut kopioinnin tai liittämisen aikana. Liitetty teksti voi katketa %s merkin kohdalla.
 
-Pyydä tekoälyä lyhyemmästä koodista tai liitä koodi osissa."</string>
+Pyydä tekoälyltä lyhyempää koodia tai liitä koodi osissa"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopiointivirhe</string>
   <string name="morphe_video_effects_custom_save_anyway">Tallenna silti</string>
   <string name="morphe_video_effects_custom_delete_title">Poistetaanko efekti?</string>
@@ -414,11 +418,15 @@ Jos ominaisuus myöhemmin kytketään pois päältä, suositellaan tyhjentämä�
   <string name="morphe_custom_font_file_summary">Valitse TTF- tai OTF-fonttitiedosto</string>
   <string name="morphe_custom_font_file_invalid">Valittu tiedosto ei ole TTF- eikä OTF-fontti</string>
   <string name="morphe_custom_font_failed_to_load">Mukautettua fonttia ei voitu ladata, ja se on poistettu käytöstä</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Lasityyli</string>
+  <string name="morphe_glass_style_summary">Huurtunut lasi sumentaa sen takana olevan, nestelasi taittaa sitä myös. Pois kytkee lasiefektin kaikkialta, riippumatta siitä, mikä on valittu alla</string>
+  <string name="morphe_glass_style_entry_frosted">Huurtunut</string>
+  <string name="morphe_glass_style_entry_liquid">Nestemäinen</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Lasivalikot</string>
-  <string name="morphe_glass_menus_screen_summary">Valikot himmeänä lasina niiden takana olevan sumennetun sisällön päällä</string>
+  <string name="morphe_glass_menus_screen_title">Valikot</string>
   <string name="morphe_glass_menus_title">Ota käyttöön lasivalikot</string>
-  <string name="morphe_glass_menus_summary">Näyttää valikot ja alareunan paneelit huurinaalisina, jolloin niiden takana oleva sisältö on sumennettu</string>
+  <string name="morphe_glass_menus_summary">Näyttää valikot ja alavalikot lasimaisina, jolloin niiden takana oleva sisältö on sumennettu</string>
   <string name="morphe_glass_menus_opacity_summary">Kuinka paljon valikko peittää sumennetun sisällön (0 on kirkas, 100 on peittävä)</string>
   <string name="morphe_glass_menus_blur_title">Sumennus</string>
   <string name="morphe_glass_menus_blur_summary">Kuinka paljon valikon takana oleva sisältö on sumennettu</string>
@@ -505,6 +513,8 @@ Katsomasi videon tunnus lähetetään Return YouTube Dislike -rajapintaan, ja ty
   <string name="morphe_appearance_title">Ulkoasu</string>
   <string name="morphe_buttons_category_title">Painikkeet</string>
   <string name="morphe_glass_category_title">Lasi</string>
+  <string name="morphe_glass_places_category_title">Missä sitä käytetään</string>
+  <string name="morphe_glass_screen_summary">Navigointipalkin, minisoittimen, valikoiden ja sovelluksen muiden osien lasiefekti</string>
   <string name="morphe_cancel">Peruuta</string>
   <string name="morphe_comments_screen_summary">Valitse, mitkä komponentit näkyvät kommenttiosiossa</string>
   <string name="morphe_comment_translate_title">Käännä kommentit</string>

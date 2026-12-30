@@ -553,6 +553,8 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Gör albumomslaget i glasminispelaren runt och roterar det som en skiva medan en låt spelas</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Dölj framstegsmätare</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Döljer framstegsmätaren längst ner i glasminispelaren</string>
+  <string name="morphe_music_liquid_glass_tint_title">Färgton</string>
+  <string name="morphe_music_liquid_glass_tint_summary">Lägger till ett mjukt lager så att ikoner och text förblir lätta att läsa över ljust innehåll</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Start</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Exempel</string>
@@ -702,9 +704,9 @@ Kräver inloggning med ditt Discord-konto"</string>
   <string name="morphe_music_soundproof_sheet_live_failed">Kunde inte nå SoundProof. Röster är från den dagliga databasen och röstning är inte tillgänglig</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof-röstning misslyckades</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"Artistdata kommer från SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), nedladdad en gång om dagen. Hoppning skickar ingenting om vad du spelar. Att öppna SoundProof-bladet skickar det aktuella artistnamnet till SoundProof-servern för att visa aktuella röster och för att rösta. Servern skiljer på väljare via IP-adress, så din röst kan visas annorlunda på ett annat nätverk.
+  <string name="morphe_music_soundproof_about_summary">"Artistdata kommer från SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), nedladdad en gång om dagen. Att hoppa över innebär att inget skickas om vad du spelar. Att öppna SoundProof-bladet skickar det aktuella artistnamnet till SoundProof-servern för att visa aktuella röster och för att rösta. Servern skiljer på väljare via IP-adress, så din röst kan visas annorlunda på ett annat nätverk.
 
-Databasen är licensierad under ODC Open Database License (ODbL). Poster från Soul Over AI av xoundbyte är licensierade under CC BY 4.0. Inte ansluten till eller godkänd av SoundProof eller Soul Over AI."</string>
+Databasen är licensierad under ODC Open Database License (ODbL). Poster från Soul Over AI av xoundbyte är licensierade under CC BY 4.0. Inte ansluten till eller godkänd av SoundProof eller Soul Over AI"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">Nya videor, album och singlar från artister och kanaler du prenumererar på visas här</string>
   <string name="morphe_music_subscriptions_loading">Läser in resten av dina prenumerationer</string>
@@ -730,7 +732,6 @@ Databasen är licensierad under ODC Open Database License (ODbL). Poster från S
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">Glasartade åtgärdsknappar</string>
   <string name="morphe_music_glass_action_buttons_summary">Visar spelarens åtgärdsknappar, som gilla och dela, med en glasstil så att de förblir läsbara över animerade bilder</string>
   <string name="morphe_music_sharp_album_art_corners_title">Skarpa hörn på albumomslaget</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Visar spelarens albumomslag med fyrkantiga hörn istället för rundade hörn</string>
@@ -760,14 +761,14 @@ Databasen är licensierad under ODC Open Database License (ODbL). Poster från S
   <string name="morphe_music_lyrics_source_all_disabled">Alla leverantörer inaktiverade - inbyggd text och inbäddad text</string>
   <string name="morphe_music_lyrics_source_reset_title">Återställ leverantörsordningen?</string>
   <string name="morphe_music_lyrics_source_reset_message">Återställ leverantörerna till standardprioriteringsordningen.</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist behöver också UniDict: i leverantören Offline Dictionary, markera \"Kinesiska och kantonesiska tecken (UniDict)\" och låt den slutföra nedladdningen först. Utan den ger en lista som läser tecken ingen läsning.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime-ordlistan behöver även UniDict: markera \"Kinesiska och kantonesiska tecken (UniDict)\" i leverantören för offline-ordbok och låt den slutföra nedladdningen först. Utan den ger en lista som läser tecken ingen utläsning
 
-Markera de listor som Rime Wordlist ska läsa in och tryck sedan på Spara för att ladda ner dem. En lista du har lagt till tas bort när du avmarkerar den.
+Markera de listor som Rime-ordlistan ska läsa, och tryck sedan på Spara för att ladda ner dem. En lista du har lagt till tas bort när du avmarkerar den
 
-Varje lista är din egen ordtill-läsning-tabell, en .dict.yaml med rader som:
+Varje lista är din egen tabell för ord-till-utläsning, en .dict.yaml med rader som:
 字 ham
 典 din2
-Tabbar separerar kolumnerna: ordet, dess läsning och eventuellt vikten för den läsningen. Rader som börjar med # ignoreras. Listor som rubriken importerar laddas också ner."</string>
+Tabbar separerar kolumnerna: ordet, dess utläsning och valfritt vikten av den utläsningen. Rader som börjar med # ignoreras. Listor som headern importerar laddas också ner"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Ingen Rime-ordlista är markerad för språket ovan. Tryck på detta namn för att markera en, eller välj ett språk som har en lista</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Lägg till en Rime-ordlista</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">En .dict.yaml-fil, eller en zip-fil som innehåller en, med rader som 字 ham och 典 din2. Tabbar separerar ordet, dess läsning och eventuellt vikten för den läsningen. Listor som rubriken importerar laddas också ner. Listan hämtas när du markerar den och trycker på Spara, och du ansvarar själv för att kontrollera dess licens</string>
@@ -829,8 +830,8 @@ Tabbar separerar kolumnerna: ordet, dess läsning och eventuellt vikten för den
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Hämta texter automatiskt vid nedladdning</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Spara texter separat för nedladdade låtar och spellistor, inklusive befintliga nedladdningar, ta bort dem när en nedladdning tas bort och lägg till dem i exporterade ljudfiler</string>
   <string name="morphe_music_lyrics_download_notif_title">Offline-texter</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Letar efter låtar för offline-texter...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Sparar offline-texter (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Letar efter låtar för offline-lyrik…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Sparar offline-lyrik (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Sparade offline-texter (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Hämta token</string>
   <string name="morphe_music_token_dialog_log_in">Logga in</string>
@@ -854,20 +855,20 @@ Steg för att klistra in cookien:
 2. Öppna DevTools $\rightarrow$ Application $\rightarrow$ Cookies $\rightarrow$ open.spotify.com
 3. Kopiera värdet för \"sp_dc\""</string>
   <string name="morphe_music_spotify_login_title">Logga in på Spotify</string>
-  <string name="morphe_music_spotify_login_confirm">"Spotifys inloggningssida öppnas i den här appen, och sp_dc-cookien sparas när du har loggat in.
+  <string name="morphe_music_spotify_login_confirm">"Spotifys inloggningssida öppnas i den här appen, och sp_dc-cookien sparas när du har loggat in
 
-Att använda ett Spotify-konto på det här sättet godkänns inte av Spotifys användarvillkor, och Spotify kan blockera eller inaktivera kontot.
+Att använda ett Spotify-konto på detta sätt godkänns inte av Spotifys användarvillkor, och Spotify kan blockera eller inaktivera kontot
 
-Logga in med e-post och lösenord eller en inloggningskod. Inloggning med Google, Facebook eller Apple kanske inte fungerar här."</string>
+Logga in med e-post och lösenord eller en inloggningskod. Inloggning med Google, Facebook eller Apple kanske inte fungerar här"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc har sparats.</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc rensades</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc fungerar inte längre. Klistra in en ny i inställningarna</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: ogiltigt sp_dc - vänligen kontrollera och försök igen</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music-token är valfritt. Utan det kommer Lyrically att användas som reserv.</string>
   <string name="morphe_music_spicylyrics_key_title">Klientnyckel för Spicy Lyrics</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Lägg till Morphe från Spicy Lyrics appkatalog, klistra sedan in klientnyckeln du får.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Lägg till Morphe från Spicy Lyrics-appkatalogen och klistra sedan in klientnyckeln du får
 
-Använd den publicerbara nyckeln (sl_pk_...). Ange aldrig en hemlig nyckel (sl_sk_...) - hemliga nycklar måste förvaras på en server."</string>
+Använd den publicerbara nyckeln (sl_pk_...). Ange aldrig en hemlig nyckel (sl_sk_...) - hemliga nycklar måste förvaras på en server"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: klientnyckel sparad</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: klientnyckel rensad</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: ogiltig klientnyckel - använd en publicerbar nyckel som börjar med sl_pk_</string>
@@ -1015,8 +1016,8 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_share_photo_failed">Kunde inte ladda vald bild</string>
   <string name="morphe_music_lyrics_share_card_cta">Dela kort</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopiera text</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Läser in foto...</string>
-  <string name="morphe_music_lyrics_share_preparing">Skapar kort...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Läser in foto…</string>
+  <string name="morphe_music_lyrics_share_preparing">Skapar kort…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Färgprov %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Okänd låt</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Kinesiska och kantonesiska tecken (UniDict, ~8 MB)</string>
@@ -1164,12 +1165,12 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimum måste vara 0 eller högre. Maximum måste vara större än 0 och minst lika med minimum</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Gränser för radlängd</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Radgränser för text och artist för miniplayer och MediaSession, samt vikt för tecken med full bredd</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Gräns för textrad
-Dela upp längre texter i balanserade halvor. 0 inaktiverar uppdelning."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Gräns för textrader
+Dela upp längre texter i balanserade halvor. 0 inaktiverar uppdelning"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"Gräns för artistrad
-Dela upp det ifyllda spårformatet i cykliska ramar. 0 inaktiverar uppdelning."</string>
+Dela upp det ifyllda spårformatet i cykliska ramar. 0 inaktiverar uppdelning"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"Vikt för helbreddstecken
-Gäller båda gränserna. Vid 1,75 räknas fyra helbreddstecken som 7."</string>
+Gäller båda gränserna. Vid 1,75 räknas fyra helbreddstecken som 7"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">Ange heltal för gränser från 0 till 10000 och en teckenvikt större än 0</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">Instrumentalt parti</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">Visas i miniplayer och MediaSession under ett instrumentalt parti. Varje rad är en animationsram. {t} är titeln, {a} är artisten och {lrc} är den sista textraden</string>
@@ -1264,9 +1265,9 @@ Tryck två gånger nedanför för att spela in ett SponsorBlock-segment"</string
   <string name="morphe_music_lyrics_transcribe_no_text">Inga texter att synkronisera - transkriberar istället</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC kunde inte bearbeta detta spår</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">QuickLRC-kreditpoäng är upbrukade för detta spår</string>
-  <string name="morphe_music_lyrics_about_summary">"Låttexter matchas via titel och artist; onormal metadata kan inte hitta något eller fel version. Använd Uppdatera för att växla mellan versioner. Leverantörer märkta med * kräver en token. Alla aktiva leverantörer begärs inte alltid i din ordning, utan svarar baserat på hastighet.
+  <string name="morphe_music_lyrics_about_summary">"Texter matchas efter titel och artist, ovanlig metadata kan göra att inget hittas eller att fel version visas. Använd uppdatera för att byta version. Leverantörer markerade med * kräver en token. Alla aktiverade leverantörer anropas inte alltid i din ordning, utan svarar baserat på sin hastighet.
 
-Låttexter kommer från tredjeparts tjänster som inte är anslutna till, sponsrade av eller rekommenderade av Morphe. Varje används precis som det är: texterna, deras tillgänglighet och deras licensiering stannar kvar hos dessa tjänster och deras licensgivare, och användningen kan vara föremål för deras användarvillkor. Det som når en aktiv tjänst är bara sökningen du begärde - titeln, artisten, och där det behövs, videoiden. Den valfria AI-slutpunkten och QuickLRC-transkriptionen körs endast efter att du konfigurerat dem, och tar emot texten eller videolänken till spåret."</string>
+Texter kommer från tredjepartstjänster som inte är anslutna till, sponsrade eller godkända av Morphe. Varje tjänst används som den är: texterna, deras tillgänglighet och deras licensiering tillhör dessa tjänster och deras licensgivare, och användningen av dem kan lyda under deras användarvillkor. Det som når en aktiverad tjänst är endast sökningen du bad om - titeln, artisten och, där tjänsten behöver det, video-ID. Den valfria AI-slutpunkten och QuickLRC-transkriberingen körs endast efter att du har konfigurerat dem, och tar emot texten till låten eller spårets videouRL"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Aktivera endast de leverantörer du använder, eller behåll standardinställningen - konstanta förfrågningar kan överbelasta små community-sidor för texter</string>
   <string name="morphe_music_lyrics_hide_info_title">Dölj kreditraden</string>
   <string name="morphe_music_lyrics_hide_info_summary">Dölj kreditraden som visas under texten.</string>
@@ -1381,9 +1382,9 @@ Låttexter kommer från tredjeparts tjänster som inte är anslutna till, sponsr
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Ingen %s-länk hittades för den här låten</string>
   <string name="morphe_music_background_audio_video_search_title">Sök i bakgrunden</string>
-  <string name="morphe_music_background_audio_video_search_summary">Letar efter den andra versionen av varje spår medan det spelas, så att bytet går snabbare och en prick på växlingen visar att en musikvideo hittades. Använder mer data och batteri</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Sök endast via Wi-Fi</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">Sökning i bakgrunden är pausad vid mobildata. Att trycka på växlingen utför fortfarande sökningen</string>
+  <string name="morphe_music_audio_video_search_summary">Letar efter den andra versionen av varje spår medan det spelas, så att bytet går snabbare och en prick på omkopplaren visar att en musikvideo hittades. Använder mer data och batteri</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Endast via Wi-Fi</string>
+  <string name="morphe_music_audio_video_search_entry_always">Alltid</string>
   <string name="morphe_music_audio_video_switch_versions">Välj en version</string>
   <string name="morphe_music_audio_video_switch_search_again">Sök igen</string>
   <string name="morphe_music_audio_video_switch_current_picture">Visa nuvarande video</string>
@@ -1668,9 +1669,19 @@ Låttexter kommer från tredjeparts tjänster som inte är anslutna till, sponsr
   <string name="morphe_music_smart_downloads_sync_other_account_message">"Säkerhetskopieringsspellistan för den här enheten hittades inte på det här kontot. Den har ändrats eller tagits bort, eller så är ett annat konto inloggat.
 
 Vill du använda det här kontot för säkerhetskopieringen från och med nu?"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">Hej, jag är tillbaka med dina favoriter! Återställde %1$s låtar (%2$s köade för nedladdning).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Hej, jag är tillbaka med dina favoriter! Återställde %1$s låtar (%2$s i nedladdningskön)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">Hej, jag är tillbaka med dina favoriter!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Jag saknade dig också! Dina favoritlåtar från Smart-nedladdningar är precis tillbaka här.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Saknat dig också! Dina favorit-smartnedladdningar är tillbaka här</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">Språk och tjänst som används för att översätta kommentarer</string>
+  <string name="morphe_live_chat_translate_exclude_title">Exkluderade språk</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Kommentarer på dessa språk översätts inte</string>
+  <string name="morphe_caption_language_search">Sök språk</string>
+  <string name="morphe_caption_language_no_matches">Inga matchande språk</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Översättningsleverantör</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API-nyckel</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">Din DeepL API-nyckel. Google Translate används om DeepL misslyckas, till exempel när nyckelns månadsgräns har uppnåtts</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">t.ex. dölj knappen för uppgradering, visa text, hoppa över sponsrade segment</string>
   <string name="morphe_settings_assistant_offtopic_note">Jag hittar bara inställningar för att anpassa och modda YouTube Music-appen. Prova något som \"dölj uppgraderingsknappen\" eller \"visa texter\"</string>
@@ -1839,9 +1850,9 @@ Vill du använda det här kontot för säkerhetskopieringen från och med nu?"</
   <string name="morphe_music_ask_music_replace_message">Ersätt %s med en annan låt</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogram</string>
-  <string name="morphe_music_spectrogram_summary">Lägger till Spektrogram i spelarmenyn, som visar ett levande spektrogram av låten</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">Spektrogramknapp i översta fältet</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">Flyttar Spektrogram från spelarmenyn till spelarens översta fält</string>
+  <string name="morphe_music_spectrogram_button_summary">Visar ett live-spektrogram av låten</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">I spelarmenyn</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">I spelarens toppfält</string>
   <string name="morphe_music_spectrogram_settings">Inställningar</string>
   <string name="morphe_music_spectrogram_now">nu</string>
   <string name="morphe_music_spectrogram_waiting">Spela upp en låt för att se den här</string>

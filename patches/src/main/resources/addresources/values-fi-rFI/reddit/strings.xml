@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Tallenna</string>
   <string name="morphe_quick_button_entry_follow">Seuraa julkaisua</string>
   <string name="morphe_quick_button_entry_hide">Piilota</string>
-  <string name="morphe_quick_buttons_action_failed">Toimintoa ei voitu suorittaa. Kokeile Jaa-painiketta.</string>
+  <string name="morphe_quick_buttons_action_failed">Tätä toimintoa ei voitu suorittaa. Kokeile Jaa-painiketta</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Poista näyttökuvapop-up käytöstä</string>
   <string name="morphe_disable_screenshot_popup_summary">Poistaa näyttökuvan ottamisen yhteydessä näkyvän pop-upin käytöstä</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Piilota \"Luo yhteisö\" -hylly</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Äskettäin vieraillujen yhteisöjen määrärajoitus</string>
-  <string name="morphe_recently_visited_limit_summary">Valitse, kuinka monta yhteisöä pidetään tallessa (%1$s–%2$s). Jos lasket rajaa, Reddit poistaa vanhimmat merkinnät seuraavan kerran, kun vierailet yhteisössä</string>
+  <string name="morphe_recently_visited_limit_summary">Valitse, kuinka monta yhteisöä pidetään tallennettuna (%1$s-%2$s). Jos lasket rajaa, Reddit poistaa vanhimmat merkinnät seuraavalla yhteisön vierailukerralla</string>
   <string name="morphe_recently_visited_limit_invalid">Syötä kokonaisluku väliltä %1$s–%2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Näytä Morphen asetukset</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Poistaa ilmoitusehdotusikkunan automaattisesti vieraillessa aliryhmässä</string>
   <string name="morphe_permanently_disable_nsfw_title">Poista NSFW-sisältö pysyvästi käytöstä</string>
   <string name="morphe_permanently_disable_nsfw_summary">Poistaa NSFW-sisällön ja NSFW-hakutulokset käytöstä kaikilta tileiltä ja nimettömältä selaukselta. Tätä ei voi peruuttaa</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW-sisältö ja NSFW-hakutulokset poistetaan käytöstä kaikilla tileillä ja nimettömällä selauksella.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW-sisältö ja NSFW-hakutulokset poistetaan käytöstä kaikilta tileiltä ja anonyymiltä selailulta.
 
-Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen tyhjentäminen peruuttaa tämän."</string>
+Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen tyhjentäminen peruuttaa tämän"</string>
   <string name="morphe_nsfw_blocked_title">NSFW-sisältö on poistettu pysyvästi käytöstä</string>
   <string name="morphe_nsfw_blocked_message">Tämä sisältö ei ole saatavilla, koska NSFW-sisältö on poistettu käytöstä pysyvästi</string>
   <string name="morphe_remove_nsfw_dialog_title">Poista NSFW-varoitusdialogi</string>
@@ -672,11 +672,11 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_theme_contrast_bad_boxes">! Tekstin lukeminen voi olla vaikeaa (%s:1). Sovellus säilyttää Redditin värin tässä</string>
   <string name="morphe_theme_reset_all">Nollaa kaikki värit</string>
   <string name="morphe_theme_reset_all_title">Nollataanko kaikki värit?</string>
-  <string name="morphe_theme_reset_all_message">Kaikki teeman värit palautuvat Redditin omiksi. Logon ja fontin asetukset säilyvät.</string>
+  <string name="morphe_theme_reset_all_message">Kaikki teeman värit palautetaan Redditin oletusväreiksi. Logon ja fonttiasetukset säilyvät</string>
   <string name="morphe_theme_apply">Käytä</string>
   <string name="morphe_theme_apply_hint">Käynnistä Reddit uudelleen käyttääksesi uusia värejä</string>
   <string name="morphe_theme_advanced_colors_title">Tarkennetut värit</string>
-  <string name="morphe_theme_advanced_colors_summary">Jokainen väri erikseen, Material You -voimakkuus ja taustakuvapainike.</string>
+  <string name="morphe_theme_advanced_colors_summary">Jokainen väri erikseen, Material You -voimakkuus ja taustakuvan painike</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Piilota suositut hyllyt</string>
   <string name="morphe_hide_trending_shelves_summary">Piilottaa suositut hyllyt syötteestä ja ehdotuksista</string>
@@ -854,11 +854,11 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_appearance_post_cards_screen_summary">Korttityyli, pyöristetyt kortit, median koko ja tablettiruudukko</string>
   <string name="morphe_appearance_section_theme_title">Teema</string>
   <string name="morphe_appearance_theme_screen_summary">Teemat, esikatselu ja värit</string>
-  <string name="morphe_app_downgrade_dialog_message">"Tämä Reddit-asennus on alennettu versiosta &lt;b&gt;%1$s&lt;/b&gt; versioon &lt;b&gt;%2$s&lt;/b&gt;
+  <string name="morphe_app_downgrade_dialog_message">"Tämä Reddit-asennus on päivitetty vanhempaan versioon &lt;b&gt;%1$s&lt;/b&gt; $\rightarrow$ &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Uudemman version sovellustiedot eivät toimi vanhempien versioiden kanssa, ja sovellus ei välttämättä toimi oikein.
 &lt;br/&gt;&lt;br/&gt;
-Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Reddit ja asennettava sen jälkeen vanhempi versio."</string>
+Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Reddit ja asennettava sen jälkeen vanhempi versio"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Avaa sovellustiedot</string>
   <string name="morphe_app_downgrade_dialog_title">Versionin alentamista ei tueta</string>
   <string name="morphe_comments_screen_title">Kommentit</string>

@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Сачувај</string>
   <string name="morphe_quick_button_entry_follow">Прати објаву</string>
   <string name="morphe_quick_button_entry_hide">Сакриј</string>
-  <string name="morphe_quick_buttons_action_failed">Ова акција није могла да се изврши. Пробајте дугме „Дели“.</string>
+  <string name="morphe_quick_buttons_action_failed">Није било могуће извршити ову радњу. Покушајте помоћу дугмета „Дели“</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Онемогући искачући прозор за снимак екрана</string>
   <string name="morphe_disable_screenshot_popup_summary">Онемогућава искачући прозор који се појављује при снимању екрана</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Сакриј полицу „Покрени заједницу“</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Лимит недавно посећених заједница</string>
-  <string name="morphe_recently_visited_limit_summary">Изаберите колико заједница желите да задржите (%1$s–%2$s). Ако смањите лимит, Reddit ће уклонити старије уносе следећи пут када посетите заједницу</string>
+  <string name="morphe_recently_visited_limit_summary">Изаберите колико заједница желите да задржите (%1$s-%2$s). Ако смањите лимит, Reddit ће уклонити старије уносе следећи пут када посетите заједницу</string>
   <string name="morphe_recently_visited_limit_invalid">Унесите цео број од %1$s до %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Прикажи подешавања Morphe-а</string>
@@ -555,7 +555,7 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">Онемогућава NSFW садржај и NSFW резултате претраге за све налоге и анонимно прегледање. Ово се не може поништити</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW садржај и NSFW резултати претраге ће бити онемогућени за све налоге и анонимно прегледање.
 
-Ово се не може искључити у апликацији. Само брисање података апликације то поништава."</string>
+Ово се не може искључити у апликацији. Само брисање података апликације поништава ову промену"</string>
   <string name="morphe_nsfw_blocked_title">NSFW садржај је трајно онемогућен</string>
   <string name="morphe_nsfw_blocked_message">Овај садржај није доступан јер је NSFW садржај трајно онемогућен</string>
   <string name="morphe_remove_nsfw_dialog_title">Уклони дијалог за упозорење NSFW</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! Текст може бити тежак за читање (%s:1). Апликација ту задржава Reddit-ове боје</string>
   <string name="morphe_theme_reset_all">Ресетуј све боје</string>
   <string name="morphe_theme_reset_all_title">Ресетуј све боје?</string>
-  <string name="morphe_theme_reset_all_message">Све боје теме се враћају на оригиналне Reddit-ове. Логотип и подешавања фонта остају.</string>
+  <string name="morphe_theme_reset_all_message">Све боје тема се враћају на оригиналне Reddit-ове. Логотип и подешавања фонта остају</string>
   <string name="morphe_theme_apply">Примени</string>
   <string name="morphe_theme_apply_hint">Поново покрени Reddit да би се користиле нове боје</string>
   <string name="morphe_theme_advanced_colors_title">Напредне боје</string>
-  <string name="morphe_theme_advanced_colors_summary">Свака боја појединачно, јачина Material You и дугме за позадину.</string>
+  <string name="morphe_theme_advanced_colors_summary">Свака боја појединачно, јачина Material You и дугме за позадину</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Сакриј трендовске полице</string>
   <string name="morphe_hide_trending_shelves_summary">Сакрива полице Trending из фида и предлога за претрагу</string>
@@ -858,7 +858,7 @@ Second \"item\" text"</string>
 &lt;br/&gt;&lt;br/&gt;
 Подаци апликације из новије верзије не раде са старијим верзијама и апликација можда неће радити исправно.
 &lt;br/&gt;&lt;br/&gt;
-Да бисте користили старију верзију, морате &lt;b&gt;деинсталирати&lt;/b&gt; Reddit, а затим инсталирати старију верзију."</string>
+Да бисте користили старију верзију, морате &lt;b&gt;деинсталирати&lt;/b&gt; Reddit, а затим инсталирати старију верзију"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Отвори информације о апликацији</string>
   <string name="morphe_app_downgrade_dialog_title">Повратак на старију верзију није подржан</string>
   <string name="morphe_comments_screen_title">Коментари</string>

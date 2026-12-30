@@ -67,22 +67,22 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_summary">Για να αποθηκεύσετε το ιστορικό αναζήτησης, πληκτρολογήστε ένα ερώτημα αναζήτησης και πατήστε Enter</string>
   <string name="morphe_settings_search_history_title">Εμφάνιση ιστορικού αναζήτησης ρυθμίσεων</string>
   <string name="morphe_settings_search_bar_title">Εμφάνιση γραμμής αναζήτησης στις ρυθμίσεις</string>
-  <string name="morphe_settings_search_bar_summary">Η οθόνη ρυθμίσεων εμφανίζει μια γραμμή αναζήτησης με κουμπιά Γλώσσα και เกี่ยวกับ, αντί για το όνομα των ρυθμίσεων και ένα κουμπί αναζήτησης</string>
+  <string name="morphe_settings_search_bar_summary">Η οθόνη ρυθμίσεων εμφανίζει μια γραμμή αναζήτησης με κουμπιά Γλώσσα και Πληροφορίες, αντί για το όνομα των ρυθμίσεων και ένα κουμπί αναζήτησης</string>
   <string name="morphe_settings_name_title">Όνομα ρυθμίσεων Morphe</string>
   <string name="morphe_settings_name_default_item">Προεπιλογή</string>
   <string name="morphe_settings_name_entry_2">Επιπλέον</string>
   <string name="morphe_settings_name_entry_3">Προσαρμογές</string>
-  <string name="morphe_settings_name_entry_4">Χρόνος μορφοποίησης</string>
+  <string name="morphe_settings_name_entry_4">Χρόνος μεταμόρφωσης</string>
   <string name="morphe_settings_name_custom_item">Προσαρμοσμένο</string>
   <string name="morphe_settings_name_custom_item_hint">Εισαγάγετε ένα όνομα</string>
   <string name="morphe_settings_name_empty_warning">Το όνομα δεν μπορεί να είναι κενό</string>
   <string name="morphe_settings_new_indicator_days_title">Επισήμανση νέων ρυθμίσεων</string>
   <string name="morphe_settings_new_indicator_days_summary">Αριθμός ημερών κατά τις οποίες εμφανίζεται μια τελεία δίπλα σε ρυθμίσεις και επιλογές που προστέθηκαν μέσω ενημέρωσης</string>
   <string name="morphe_settings_new_indicator_days_off">Ανενεργό</string>
-  <string name="morphe_settings_new_indicator_clear_title">Σήμανση όλων των ρυθμίσεων ως προβλεφθείσες</string>
+  <string name="morphe_settings_new_indicator_clear_title">Σήμανση όλων των ρυθμίσεων ως προβληθείσες</string>
   <string name="morphe_settings_new_indicator_clear_summary">Αφαίρεση της τελείας από όλες τις νέες ρυθμίσεις και επιλογές</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_title">Σήμανση όλων των ρυθμίσεων ως προβλεφθείσες;</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Η τελεία αφαιρείται από όλες τις νέες ρυθμίσεις και επιλογές. Οι ρυθμίσεις που προστίθενται από μελλοντικές ενημερώσεις θα εξακολουθούν να είναι επισημάνιζόμενες</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_title">Σήμανση όλων των ρυθμίσεων ως προβληθείσες;</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Η τελεία αφαιρείται από όλες τις νέες ρυθμίσεις και επιλογές. Οι ρυθμίσεις που προστίθενται από μελλοντικές ενημερώσεις θα εξακολουθούν να είναι επισημαινόμενες</string>
   <string name="morphe_show_menu_icons_title">Εμφάνιση εικονιδίων στις ρυθμίσεις του Morphe</string>
   <string name="morphe_settings_menu_copy_path">Αντιγράφηκε: %s</string>
   <string name="morphe_language_title">Γλώσσα ρυθμίσεων του Morphe</string>
@@ -105,7 +105,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_too_large_title">Οι ρυθμίσεις είναι πολύ μεγάλες για αντιγραφή</string>
   <string name="morphe_settings_copy_too_large_message">"Οι ρυθμίσεις σας είναι πολύ μεγάλες για να τις αντιγράψουν ορισμένα πληκτρολόγια και ενδέχεται να χαθεί μέρος των ρυθμίσεων.
 
-Εξαγάγετε τις ρυθμίσεις σε ένα αρχείο για να τις αποθηκεύσετε όλες, ή αντιγράψτε τις χωρίς τις μεγαλύτερες ρυθμίσεις."</string>
+Εξάγετε τις ρυθμίσεις σε ένα αρχείο για να τις αποθηκεύσετε όλες ή πραγματοποιήστε αντιγραφή χωρίς τις μεγαλύτερες ρυθμίσεις"</string>
   <string name="morphe_settings_copy_without_large">Αντιγραφή χωρίς τις μεγαλύτερες</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Οι ρυθμίσεις αντιγράφηκαν, εξαιρουμένων των: %s</string>
@@ -246,7 +246,7 @@ Second \"item\" text"</string>
   <string name="microg_dialog_old_microg_title">Απαιτείται νέο MicroG</string>
   <string name="microg_dialog_old_microg_message">"Αυτή η εφαρμογή χρειάζεται πλέον το νέο MicroG και δεν λειτουργεί πλέον με το παλιό MicroG που έχετε εγκαταστήσει.
 
-Το παλιό MicroG δεν μπορεί να ενημερωθεί στο νέο. Πατήστε για να ανοίξετε τον ιστότοπο, στη συνέχεια λημολογήστε και εγκαταστήστε το νέο MicroG.
+Το παλιό MicroG δεν μπορεί να ενημερωθεί στο νέο. Πατήστε για να ανοίξετε τον ιστότοπο, στη συνέχεια κατεβάστε και εγκαταστήστε το νέο MicroG.
 
 Μην απεγκαταστήσετε το παλιό MicroG πρώτα, ώστε να μπορούν να αντιγραφούν οι λογαριασμοί σας στο νέο MicroG"</string>
   <string name="microg_dialog_outdated_message">"Η έκδοση v%1$s του MicroG είναι παλιά και ενδέχεται να προκαλέσει προβλήματα.
@@ -348,7 +348,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_title">Περιγράψτε τι θέλετε</string>
   <string name="morphe_settings_assistant_summary_gemini">Το Gemini βρίσκει τις κατάλληλες ρυθμίσεις για εσάς</string>
   <string name="morphe_settings_assistant_summary_search">Βρείτε τις κατάλληλες ρυθμίσεις περιγράφοντάς τες</string>
-  <string name="morphe_settings_assistant_summary_local">Η αναζήτηση AI στο τηλéfono σας βρίσκει ρυθμίσεις βάσει αυτού που εννοείτε</string>
+  <string name="morphe_settings_assistant_summary_local">Η αναζήτηση AI στο τηλέφωνο σας βρίσκει ρυθμίσεις βάσει αυτού που εννοείτε</string>
   <string name="morphe_settings_assistant_suggestions">Προτάσεις AI</string>
   <string name="morphe_settings_assistant_best_matches">Καλύτερες αντιστοιχίσεις</string>
   <string name="morphe_settings_ai_search_type_title">Αναζήτηση AI</string>
@@ -374,14 +374,14 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_download_message">Η αναζήτηση AI βρίσκει ρυθμίσεις βάσει αυτού που εννοείτε, όχι μόνο βάσει των λέξεων που πληκτρολογείτε. Κατεβάζει το %s μία φορά και εκτελείται στο τηλέφωνό σας, επομένως ό,τι πληκτρολογείτε δεν φεύγει ποτέ από αυτό</string>
   <string name="morphe_settings_assistant_model_download_confirm">Λήψη</string>
   <string name="morphe_settings_assistant_model_cancel">Ακύρωση λήψης</string>
-  <string name="morphe_settings_assistant_model_downloading">Λήθηση αναζήτησης AI… %s%%</string>
+  <string name="morphe_settings_assistant_model_downloading">Λήψη αναζήτησης AI… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Έλεγχος της λήψης…</string>
   <string name="morphe_settings_assistant_model_loading">Έναρξη αναζήτησης AI…</string>
   <string name="morphe_settings_assistant_model_indexing">Προετοιμασία αναζήτησης AI… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Αποτυχία λήψης. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά</string>
   <string name="morphe_settings_assistant_model_no_space">Ανεπαρκής αποθηκευτικός χώρος. Η λήψη απαιτεί %s ελεύθερο</string>
   <string name="morphe_settings_assistant_no_match">Το Morphe δεν μπορεί να το κάνει αυτό ακόμα</string>
-  <string name="morphe_settings_assistant_reason_match">Συμβά upίτει με το “%s”</string>
+  <string name="morphe_settings_assistant_reason_match">Συμφωνεί με το \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Αναφέρθηκε από τον/την %s παραπάνω</string>
   <string name="morphe_settings_assistant_more">Άλλες ρυθμίσεις που ενδέχεται να βοηθήσουν</string>
   <string name="morphe_settings_assistant_builtin_header">Στις δικές τις ρυθμίσεις του/της %s</string>

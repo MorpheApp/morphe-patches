@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">저장하기</string>
   <string name="morphe_quick_button_entry_follow">게시물 팔로우</string>
   <string name="morphe_quick_button_entry_hide">숨기기</string>
-  <string name="morphe_quick_buttons_action_failed">이 작업을 실행할 수 없습니다. 공유 버튼을 이용해 보세요.</string>
+  <string name="morphe_quick_buttons_action_failed">이 작업을 실행할 수 없습니다. 공유 버튼을 사용해 보세요</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">스크린샷 팝업 비활성화하기</string>
   <string name="morphe_disable_screenshot_popup_summary">스크린샷 촬영 시 나타나는 팝업을 비활성화합니다</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">\'커뮤니티 시작\' 선반 숨기기</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">최근 방문한 커뮤니티 제한</string>
-  <string name="morphe_recently_visited_limit_summary">유지할 커뮤니티 수를 선택하세요 (%1$s–%2$s). 제한 수를 줄이면, 다음에 커뮤니티를 방문할 때 Reddit에서 오래된 항목을 삭제합니다</string>
+  <string name="morphe_recently_visited_limit_summary">유지할 커뮤니티 수를 선택하세요 (%1$s-%2$s). 제한 수를 낮추면, 다음에 커뮤니티를 방문할 때 Reddit에서 오래된 항목을 제거합니다</string>
   <string name="morphe_recently_visited_limit_invalid">%1$s에서 %2$s 사이의 정수를 입력하세요</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe 설정 표시하기</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">서브레딧 방문 시 나타나는 알림 제안 대화 상자를 자동으로 닫습니다</string>
   <string name="morphe_permanently_disable_nsfw_title">NSFW 콘텐츠 영구적으로 비활성화</string>
   <string name="morphe_permanently_disable_nsfw_summary">모든 계정 및 익명 브라우징에 대해 NSFW 콘텐츠와 NSFW 검색 결과를 비활성화합니다. 이 작업은 취소할 수 없습니다</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"모든 계정 및 익명 브라우징에 대해 NSFW 콘텐츠와 NSFW 검색 결과가 비활성화됩니다.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"모든 계정과 익명 브라우징에서 NSFW 콘텐츠 및 NSFW 검색 결과가 비활성화됩니다
 
-앱 내에서는 이 설정을 끌 수 없습니다. 앱 데이터를 삭제해야만 원래대로 되돌릴 수 있습니다."</string>
+이 설정은 앱 내에서 끌 수 없습니다. 앱 데이터를 삭제해야만 취소됩니다"</string>
   <string name="morphe_nsfw_blocked_title">NSFW 콘텐츠가 영구적으로 비활성화되었습니다</string>
   <string name="morphe_nsfw_blocked_message">NSFW 콘텐츠가 영구적으로 비활성화되어 이 콘텐츠를 사용할 수 없습니다</string>
   <string name="morphe_remove_nsfw_dialog_title">후방주의 경고 대화 상자 제거하기</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! 텍스트를 읽기 어려울 수 있습니다 (%s:1). 해당 영역에는 Reddit의 색상이 유지됩니다</string>
   <string name="morphe_theme_reset_all">모든 색상 초기화</string>
   <string name="morphe_theme_reset_all_title">모든 색상을 초기화하시겠습니까?</string>
-  <string name="morphe_theme_reset_all_message">모든 테마 색상이 Reddit 기본 색상으로 돌아갑니다. 로고 및 글꼴 설정은 유지됩니다.</string>
+  <string name="morphe_theme_reset_all_message">모든 테마 색상이 Reddit 기본 색상으로 돌아갑니다. 로고 및 글꼴 설정은 유지됩니다</string>
   <string name="morphe_theme_apply">적용하기</string>
   <string name="morphe_theme_apply_hint">새 색상을 적용하려면 Reddit을 다시 시작하세요</string>
   <string name="morphe_theme_advanced_colors_title">고급 색상</string>
-  <string name="morphe_theme_advanced_colors_summary">개별 색상 설정, Material You 강도 및 배경화면 버튼입니다.</string>
+  <string name="morphe_theme_advanced_colors_summary">개별 색상, Material You 강도 및 배경화면 버튼</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">\'인기 급상승 중\' 선반 숨기기</string>
   <string name="morphe_hide_trending_shelves_summary">피드 및 검색 추천에서 \'인기 급상승 중\' 선반을 숨깁니다</string>
@@ -854,7 +854,11 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_post_cards_screen_summary">카드 스타일, 둥근 카드, 미디어 크기 및 태블릿 그리드</string>
   <string name="morphe_appearance_section_theme_title">테마</string>
   <string name="morphe_appearance_theme_screen_summary">테마, 미리보기 및 색상</string>
-  <string name="morphe_app_downgrade_dialog_message">"이 Reddit 앱은 &lt;b&gt;%1$s&lt;/b&gt;에서 &lt;b&gt;%2$s&lt;/b&gt; 버전으로 다운그레이드되었습니다&lt;br/&gt;&lt;br/&gt;최신 버전의 앱 데이터는 이전 버전과 호환되지 않으며, 앱이 정상적으로 작동하지 않을 수 있습니다&lt;br/&gt;&lt;br/&gt;이전 버전을 사용하려면 Reddit 앱을 &lt;b&gt;제거&lt;/b&gt;한 후 이전 버전을 다시 설치해야 합니다"</string>
+  <string name="morphe_app_downgrade_dialog_message">"이 Reddit 앱은 &lt;b&gt;%1$s&lt;/b&gt;에서 &lt;b&gt;%2$s&lt;/b&gt; 버전으로 다운그레이드되었습니다
+&lt;br/&gt;&lt;br/&gt;
+최신 버전의 앱 데이터는 이전 버전과 호환되지 않으며, 앱이 정상적으로 작동하지 않을 수 있습니다
+&lt;br/&gt;&lt;br/&gt;
+이전 버전을 사용하려면 Reddit 앱을 &lt;b&gt;제거&lt;/b&gt;한 후 이전 버전을 다시 설치해야 합니다"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">앱 정보 열기</string>
   <string name="morphe_app_downgrade_dialog_title">다운그레이드는 지원되지 않음</string>
   <string name="morphe_comments_screen_title">댓글</string>

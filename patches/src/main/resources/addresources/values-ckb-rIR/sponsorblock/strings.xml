@@ -23,8 +23,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_title">SponsorBlock چالاک بکە</string>
   <string name="morphe_sb_enabled_ai_hint">بە شێوەیەکی ئۆتۆماتیکی سپۆنسەرەکان، پێشەکییەکان، کۆتایییەکان و بەشەکانی تری تێپەڕاندن</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock سیستەمێکی کۆمەڵ-بەشییە بۆ بازدان بەسەر بەشە بێزارکەرەکانی ڤیدیۆکانی یوتیوب</string>
-  <string name="morphe_sb_player_button_title">پشتڕێکردنی دوگمەی SponsorBlock</string>
-  <string name="morphe_sb_player_button_summary">دوگمەیەک زیاد دەکات بۆ د মৃদەدای ڤیدیۆکە بۆ دەنگدان لەسەر بەشەکانی SponsorBlock، یان ناردنی بەشێکی نوێ</string>
+  <string name="morphe_sb_player_button_title">نیشاندانی دوگمەی SponsorBlock</string>
+  <string name="morphe_sb_player_button_summary">دوگمەیەک زیاد دەکات بۆ پەخشکەری ڤیدیۆکە بۆ دەنگدان لەسەر بەشەکانی SponsorBlock، یان ناردنی بەشێکی نوێ</string>
   <string name="morphe_sb_square_layout_title">شێوازی چوارگۆشە بەکاربهێنە</string>
   <string name="morphe_sb_square_layout_summary">بەکارهێنانی گۆشە چوارگۆشەییەکان بۆ دووگمەکان و کۆنترۆڵەکانی SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">بەکارهێنانی دوگمەی Skipی بچووککراوە</string>
@@ -78,8 +78,8 @@ Second \"item\" text"</string>
 
 ئەمە ناسنامەی بەکارهێنەری تایبەتی تۆ لەخۆدەگرێت. دڵنیابە لەوەی ئەمە بە ژیری هاوبەش بکەیت"</string>
   <string name="morphe_sb_settings_import_successful">ڕێکخستنەکان بە سەرکەوتوویی هاوردەکران</string>
-  <string name="morphe_sb_settings_import_failed">هاواردنی %s سەرکەوتوو نەبوو</string>
-  <string name="morphe_sb_settings_import_partial">"هەندێک لە ڕێکخستنەکان نەتوانرا 가져بکڕدرێن:
+  <string name="morphe_sb_settings_import_failed">هاوردەکردنی %s سەرکەوتوو نەبوو</string>
+  <string name="morphe_sb_settings_import_partial">"هەندێک لە ڕێکخستنەکان نەتوانران هاوردە بکرێن:
 %s"</string>
   <string name="morphe_sb_settings_export_failed">هەناردەکردن سەرکەوتوو نەبوو: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"ڕێکخستنەکانت ناسنامەی بەکارهێنەری تایبەتی SponsorBlock تێدایە.
@@ -155,6 +155,9 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">ناتوانرێت دەنگ بدرێت بۆ بەشەکە (کاتی API بەسەرچوو)</string>
   <string name="morphe_sb_vote_failed_unknown_error">ناتوانرێت دەنگ بدرێت بۆ بەشەکە (دۆخ: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">ناتوانرێت دەنگ بدرێت بۆ بەشەکە: %s</string>
+  <string name="morphe_sb_vote_submitted">دەنگەکە نێردرا بۆ SponsorBlock</string>
+  <string name="morphe_sb_vote_downvote_submitted">دەنگی دژە نێردرا بۆ SponsorBlock</string>
+  <string name="morphe_sb_vote_undo_submitted">داواکاری لابدانی دەنگەکە نێردرا بۆ SponsorBlock</string>
   <string name="morphe_sb_vote_category">گۆڕینی پۆل</string>
   <string name="morphe_sb_vote_no_segments">هیچ بەشێک نییە دەنگی پێبدرێت</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -200,7 +203,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_stats_saved">تۆ خەڵکت ڕزگار کردووە لە &lt;b&gt;%s&lt;/b&gt; بەش</string>
   <string name="morphe_sb_stats_saved_summary_zero">کرتە بکە بۆ بینینی ئامارە جیهانییەکان و باشترین بەشداربووان</string>
   <string name="morphe_sb_stats_saved_summary">ئەمە &lt;b&gt;%s&lt;/b&gt; ە لە تەمەنیان.&lt;br&gt;کرتە بکە بۆ بینینی تەختەی پلەبەندی</string>
-  <string name="morphe_sb_stats_self_saved">تۆ بەشەکانی &lt;b&gt;%s&lt;/b&gt; بازداوە</string>
+  <string name="morphe_sb_stats_self_saved">تۆ &lt;b&gt;%s&lt;/b&gt; بەشت بازداوە</string>
   <string name="morphe_sb_stats_self_saved_summary">ئەمە &lt;b&gt;%s&lt;/b&gt;</string>
   <string name="morphe_sb_stats_self_saved_reset_title">ژمێرەری بەشە بازدراوەکان ڕیسێت بکە؟</string>
   <string name="morphe_sb_stats_saved_hour_format">%1$s کاتژمێر %2$s خولەک</string>

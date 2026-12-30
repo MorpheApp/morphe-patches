@@ -125,7 +125,7 @@ Second \"item\" text"</string>
 
 ئەگەر تۆ بەکارهێنەری YouTube Premium بیت، ڕەنگە ئەم ڕێکخستنە پێویست نەبێت"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_spoof_video_streams_unavailable_summary">بۆ بەکارهێنانی ئەم تایبەتمەندییە، \'Morphe MicroG stream spoofing\' بگەرێنه خوار</string>
+  <string name="morphe_spoof_video_streams_unavailable_summary">بۆ بەکارهێنانی ئەم تایبەتمەندییە، \'Morphe MicroG stream spoofing\' بکوژێنەوە</string>
   <string name="morphe_spoof_video_streams_ai_hint">چاککردنی ئەو ڤیدیۆیانەی کە لێنادرێن، یان بەردەوام لۆد دەکەن، یان هەڵەی لێدان دەدەن یان دەڵێت \'ناوەڕۆکەکە بەردەست نییە\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">نەتوانرا هیچ ڕەوتێکی کلاینت بهێنرێت</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -137,17 +137,17 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">کوژاندنەوەی ئەم ڕێکخستنە ڕەنگە ببێتە هۆی کێشە لە کاتی لێدانی ڤیدیۆکاندا</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView کوژاوەتەوە یان دامەزراندنی نەکراوە.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView کوژاوەتەوە یان دامەزراوە.
 
-دوایەکی ڤیدیۆیی پێویستی بە Android System WebView هەیە. دایبگیرانە و نوێی بکەرەوە بۆ نوێترین وەشان.
+لێدانی ڤیدیۆ پێویستی بە Android System WebView هەیە. چالاکی بکە و نوێی بکەرەوە بۆ نوێترین وەشان.
 
-کلیک لەسەر OK بکە بۆ کردنەوەی Android System WebView."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView کۆن بووە (وەشانی %s).
+کلیک لە سەر OK بکە بۆ کردنەوەی Android System WebView"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView کۆنە (وەشان %s).
 
-رەنگە دوایەکی ڤیدیۆیی سەرکەوتوو نەبێت تا Android System WebView نوێ نەکرێتەوە بۆ نوێترین وەشان.
+ڕەنگە لێدانی ڤیدیۆکە شکست بهێنێت تا Android System WebView نوێ بکرێتەوە بۆ نوێترین وەشان.
 
-کلیک لەسەر OK بکە بۆ کردنەوەی Android System WebView."</string>
-  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView دامەزراندنی نەکراوە. بۆ چاککردنی دوایەکی ڤیدیۆیی، دامەزراندنی بکە</string>
+کلیک لە سەر OK بکە بۆ کردنەوەی Android System WebView"</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView دامەزراندنی نەکراوە. بۆ چاککردنی کێشەی لێدانی ڤیدیۆ، دامەزراندنی بکە</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
   <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">هەوڵ بدە چالاکی بکە: چەواککردنی ڕەوتی ڤیدیۆ &gt; چوونەژوورەوە بۆ Android VR</string>
@@ -166,7 +166,7 @@ Second \"item\" text"</string>
 هەڵەیەک ڕەنگە بواتە هۆی ڕاوستانی ستریمەکانی ڤیدیۆی ئەم کلاینتانە"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// یەکجار لە هەر لاپەڕەیەکدا ڕێدەکرێت، کاتێک لاپەڕەکە دەست دەکات بە بارکردن، پێش پلەیەری لاپەڕەکە
-// هەڵەیەک لە ئاگادارکەرەوەیەکی کورت دەردەکەوێت. دوای هەر گۆڕانکارییەک ئەپەکە دووبارە پێداگێڕانەوە
+// هەڵەیەک لە ئاگادارکەرەوەیەکی کورت دەردەکەوێت. دوای هەر گۆڕانکارییەک ئەپەکە دووبارە دەستپێبکەرەوە
 
 // Set a value before the player of the page reads it
 Object.defineProperty(window, 'exampleFlag', { value: false });
@@ -222,24 +222,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 • ئەگەر ئەم ئەپە بۆ ٦ مانگ بەکار نەهێنرێت، گوگڵ ئەم پشتڕاستکردنە لا دەبات
 • ئەگەر وشەی نهێنی گوگڵەکەت بگۆڕیت یان ئەم ئامێرە لە ڕێکخستنەکانی گوگڵدا لاببەیت، پێویست دەبێت دووبارە بچیتە ژوورەوە"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">چوونەژوورەوەی وێب</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">ئارەزوومەندانە: بچۆ ژوورەوە بۆ ماڵپەڕی YouTube بۆ ئەوەی ڤیدیۆکان بە هەژمارەکەت لایبەن. لێرە کلیک بکە بۆ بەردەوامبوون</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">ئارەزوومەندانە: بچۆ ژوورەوە بۆ ماڵپەڕی YouTube بۆ ئەوەی ڤیدیۆکان بە هەژمارەکەت لێبدرێن. لێرە کلیک بکە بۆ بەردەوامبوون</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">لە ئێستادا چوونەژوورەوە لە ماڵپەڕی YouTube کراوە</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">بۆ بەکارهێنانی ئەم تایبەتمەندیە، \'کڕیاری بنەڕەت\' بگۆڕە بۆ کڕیاری وێب</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">چوونەژوورەوە لە ماڵپەڕی YouTube</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"کلایەنتەکانی وێب ڤیدیۆکان لای خۆیان دەلەکەن بەبێ چوونەژوور، یان بە چوونەژوور بۆ ماڵپەڕی YouTube
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"کلایەنتەکانی وێب ڤیدیۆکان لێدەدەن بەبێ چوونەژوور، یان بە چوونەژوور بۆ ماڵپەڕی YouTube
 
 • لە کاتی چوونەژووردا، ئەو ڤیدیۆیانەی پێویستیان بە ئەکاونتە دەکرێت لایبدرێن، وەک ئەو ڤیدیۆیانەی سنووردارکراون بە تەمەن
 • لاپەڕەی چوونەژووری گووگڵ لەم ئەپەدا دەکرێتەوە
-• چوونەژوور تەنها بۆ بەدەستهێنانی ئەو ڤیدیۆیانەیە کە لای دەدەن
+• چوونەژوور تەنها بۆ بەدەستهێنانی ئەو ڤیدیۆیانەیە کە لێدەدەن
 • زانیارییەکانی چوونەژوور تەنها لەم ئامێرەدا پاشکەوت دەکرێن
-• هەر کلایەنتێکی وێب چوونەژووری تایبەت بە خۆی هەیە، بۆ ئەو کلایەنتەی کە وەک کەسایەتی سەرەکی هەڵبژێردراوە
+• هەر کلایەنتێکی وێب چوونەژووری تایبەت بە خۆی هەیە، بۆ ئەو کلایەنتەی کە وەک بنەڕەت هەڵبژێردراوە
 
-بۆ چوونەژوور، لە خوارەوە پەستان بدە لە بەردەوامبە"</string>
+بۆ چوونەژوور، لە خوارەوە کلیک لەسەر بەردەوامبوون بکە"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"چوونەژوورەوە هەژمارکرا
 
 • ڕێکخستنەکانی Morphe ڕێگەی بە ئیمپۆرت/ئێکسپۆرت ناکات بۆ چوونەژوورەوەی ماڵپەڕی YouTube
-• ئەگەر Google چوونەژوورەوەکەی کۆتایی پێبکات، ڤیدیۆکان بەبێ چوونەژوورەوە دەلەکەن تاوەکو دووبارە بچیتە ژوورەوە
+• ئەگەر Google چوونەژوورەوەکەی کۆتایی پێبکات، ڤیدیۆکان بەبێ چوونەژوورەوە لێدەدرێن تاوەکو دووبارە بچیتە ژوورەوە
 • دەرچوون لە هەژمار، ئەم ئامێرەش لە ماڵپەڕی YouTube دەردەهێنێت"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">ماوەی چوونەژوورەوەی وێب بەسەرچووە، هەوڵ بدە دووبارە بچیتە ژوورەوە</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">دەرچوون لە ماڵپەڕی YouTube</string>
@@ -272,14 +272,18 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.quic.disableQUICProtocolPatch -->
   <string name="morphe_disable_quic_protocol_title">ناچالاککردنی پڕۆتۆکۆلی QUIC</string>
   <!-- video.quality.prioritizeVideoQualityPatch -->
-  <string name="morphe_prioritize_video_quality_title">به‌هۆی باوه‌ڕی به‌رهه‌می ڤیدۆ، خاڵه‌کان پێشێل بکه‌.</string>
+  <string name="morphe_prioritize_video_quality_title">کوالێتی ڤیدیۆ پێش بخە</string>
   <string name="morphe_prioritize_video_quality_summary">بەرزترین کوالێتی بەردەستی ڤیدیۆ لە پێش کارایی کۆدێکەوە دادەنێت</string>
   <string name="morphe_prioritize_video_quality_dialog">ئەگەر ئەم ڕێکخستنە کوژێندرا بێت، ئەوا ڤیدیۆ کۆنەکان ڕەنگە هیچ بژاردەیەکی کوالێتی ڤیدیۆیان نیشان نەدات</string>
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">ناچالاککردنی دەنگی DRC</string>
   <string name="morphe_disable_drc_audio_stream_summary">دەنگە ڕەسەنەکە لێدەدات لەجیاتی ئەو وەشانەی کە مەودای داینامیکی تێیدا پەستاندراوە</string>
   <string name="morphe_disable_loudness_normalization_title">ڕاگرتنی ئاساییکردنەوەی ڕادەی بەرزبوونی دەنگ</string>
-  <string name="morphe_disable_loudness_normalization_summary">دەنگە بەرزەکان بە هەولێکی ڕەسەن لێدەدات لەجیاتی ئەوەی دایبەزێنێت بۆ ئاستێکی ستاندارد</string>
+  <string name="morphe_disable_loudness_normalization_summary">دەنگە بەرزەکان بە ئاستی ڕەسەنی خۆی لێدەدات لەجیاتی ئەوەی دایبەزێنێت بۆ ئاستێکی ستاندارد</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">پشتگوکردنی فوکوسی دەنگ</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">دەنگەکە تێکەڵ بکە لەگەڵ مۆسیقا، یاری، پۆدکاست یان ستریم لە ئەپێکی ترەوە بەبێ ئەوەی هیچ کامیان ئەوی تری ڕاوەستێنێت</string>
+  <string name="morphe_ignore_audio_focus_summary">لە هەمان کاتدا لێدەدرێت لەگەڵ ئەپەکانی تر کە دەنگ لێدەدەن یان تۆماری دەکەن. هەروەها لێدانی دەنگەکە بۆ پەیوەندییە تەلەفۆنییەکان یان زەنگاوەکان ڕاناوەستێت</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">زۆرکردنی زمانی دەنگی ئەسڵی</string>
   <string name="morphe_force_original_audio_summary">هەمیشە تراکی دەنگی ڕەسەنی ڤیدیۆکە لێدەدات لەجیاتی وەشانی دۆبلاژکراو</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"ڤیدیۆکان بێ ئێفێکت پیشان دەدرێن تا ئەو کاتەی کۆدەکە چاک دەکرێت. ئەم هەڵەیە بدە بەو AIیەی کە کۆدەکەی نووسیوە:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"کۆدەکە لە ناو فەنکشنێک یان کۆمێنتێکدا کۆتایی دێت، بۆیە ئەگەریt هەیە لە کاتی کۆپی یان پەستکردندا بڕابێتەوە. دەقە پەستکراوەکان دەکرێت لە %s کارەکتەر بڕابرێنەوە.
+  <string name="morphe_video_effects_custom_cut_off_message">"کۆدیەکە لە ناو فانکشنێک یان کۆمێنتێکدا کۆتایی دێت، بۆیە پێدەچێت لە کاتی کۆپی کردن یان لکاندندا بڕاوەتەوە. دەقە لکاندراوەکە ڕەنگە لە %s کارەکتەر بڕاوەتەوە.
 
-داوای کۆدێکی کورتتر لە AI بکە، یان کۆدەکە بە بەش بەش پەست بکە."</string>
+داوای کۆدی کورتتر لە AI بکە، یان کۆدەکە بە بەشبەش لکاندە"</string>
   <string name="morphe_video_effects_custom_copy_error">هەڵەی کۆپیکردن</string>
   <string name="morphe_video_effects_custom_save_anyway">بە هەر حاڵ پاشکەوت بکە</string>
   <string name="morphe_video_effects_custom_delete_title">سڕینەوەی کاریگەرییەکە؟</string>
@@ -343,10 +347,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">ڤیدیۆکان ناچار دەکات بۆ بەکارهێنانی فۆرماتی کورتکراوەی \'youtu.be\' URL</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">بیرهێنانەوەی کوالیتی ڤیدیۆ</string>
-  <string name="morphe_remember_video_quality_last_selected_ai_hint">پاراستنی ئەو کوالێتییەی کە هەڵتبژاردووە لەجیاتی ئەوەی ئەپەکە بیگۆڕێت</string>
-  <string name="morphe_remember_video_quality_last_selected_summary">Applies your manual quality selection to all future videos</string>
-  <string name="morphe_remember_video_quality_last_selected_toast_title">Quality change notifications</string>
-  <string name="morphe_remember_video_quality_last_selected_toast_summary">کاتێک کوالێتییەکی بنەڕەتی نوێ پاشکەوت دەکرێت، ئاگادارکردنەوەک یەک دەردەکەوێت</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">پاراستنی ئەو کوالێتییەی کە هەڵبژاردووە لەجیاتی ئەوەی ئەپەکە بیگۆڕێت</string>
+  <string name="morphe_remember_video_quality_last_selected_summary">هەڵبژاردنی کوالێتییە دەستییەکەت بۆ هەموو ڤیدیۆکانی داهاتوو جێبەجێ دەکرێت</string>
+  <string name="morphe_remember_video_quality_last_selected_toast_title">ئاگادارکردنەوەکانی گۆڕینی کوالێتی</string>
+  <string name="morphe_remember_video_quality_last_selected_toast_summary">کاتێک کوالێتییەکی بنەڕەتی نوێ پاشکەوت دەکرێت، ئاگادارکردنەوەیەک دەردەکەوێت</string>
   <string name="morphe_remember_video_quality_toast_mobile">کوالێتییە بنەڕەتیی مۆبایلەکە گۆڕدرا بۆ: %s</string>
   <string name="morphe_remember_video_quality_toast_wifi">کوالێتییە بنەڕەتیی Wi-Fiـەکە گۆڕدرا بۆ: %s</string>
   <!-- misc.debugging.enableDebuggingPatch -->
@@ -414,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">فایلێکی فۆنتی TTF یان OTF هەڵبژێرە</string>
   <string name="morphe_custom_font_file_invalid">ئەو فایلەی هەڵبژێردراوە فۆنتی TTF یان OTF نییە</string>
   <string name="morphe_custom_font_failed_to_load">نەتوانرا فۆنتە تایبەتەکە بار بکرێت و کوژێنرایەوە</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">ستایلی شیش</string>
+  <string name="morphe_glass_style_summary">شیشی لێڵ ئەوەی پشتی لێڵ دەکات، شیشی شل هەروەها دەیچەمێنێت. Off شیشەکە لە هەموو شوێنێک دەکوژێنێتەوە، هەرچییەک لە خوارەوە هەڵبژێردرابێت</string>
+  <string name="morphe_glass_style_entry_frosted">لێڵ</string>
+  <string name="morphe_glass_style_entry_liquid">شل</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">مەنیووییەکانی شیش</string>
-  <string name="morphe_glass_menus_screen_summary">مەنیووەکان وەک شیشی لێڵ لەسەر ناوەڕۆکی لێڵکراوی پشتایان</string>
+  <string name="morphe_glass_menus_screen_title">مینوکان</string>
   <string name="morphe_glass_menus_title">چالاککردنی مێنووە شیشییەکان</string>
-  <string name="morphe_glass_menus_summary">مێنووەکان و پەڕەکانی خوارەوە وەک شیشی لێڵ پیشان دەدات، کە ناوەڕۆکی پشتەوەیان لێڵ دەبێت</string>
+  <string name="morphe_glass_menus_summary">مینوکان و شیتەکانی خوارەوە وەک شوشە پیشان دەدات، کە ناوەڕۆکی پشتەکانیان لێڵکراوە</string>
   <string name="morphe_glass_menus_opacity_summary">بڕی داپۆشینی ناوەڕۆکی لێڵکراو لەلایەن مێنوەکەوە (٠ ڕوونە، ١٠٠ لێڵە)</string>
   <string name="morphe_glass_menus_blur_title">لێڵکردن</string>
   <string name="morphe_glass_menus_blur_summary">بڕی لێڵبوونی ناوەڕۆکی پشت مێنوەکە</string>
@@ -465,7 +473,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_toolbar_screen_summary">دیاریکە کام پێکهاتەکان لە تولبارەکەدا دەردەکەون</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_group_content_title">ناوەڕۆک</string>
-  <string name="morphe_settings_group_playback_title">دووبارە لایەن</string>
+  <string name="morphe_settings_group_playback_title">لێدان</string>
   <string name="morphe_settings_group_integrations_title">تێکەڵکردنەکان</string>
   <string name="morphe_settings_group_app_title">ئەپ</string>
   <string name="morphe_comments_screen_title">کۆمێنتەکان</string>
@@ -487,7 +495,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_duration_5s">5 چرکە</string>
   <string name="morphe_duration_6s">6 چرکە</string>
   <string name="morphe_duration_7s">7 چرکە</string>
-  <string name="morphe_duration_8s">8 چرکه</string>
+  <string name="morphe_duration_8s">8 چرکە</string>
   <string name="morphe_duration_9s">9 چرکە</string>
   <string name="morphe_duration_10s">10 چرکە</string>
   <string name="morphe_change_start_page_entry_default">بنەڕەتی</string>
@@ -497,7 +505,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_playlists">لیستەکانی پەخشکردن</string>
   <string name="morphe_change_start_page_entry_search">گەڕان</string>
   <string name="morphe_change_start_page_entry_subscriptions">بەشداربوونەکان</string>
-  <string name="morphe_change_start_page_title">Start page</string>
+  <string name="morphe_change_start_page_title">پەڕەی دەستپێک</string>
   <string name="morphe_change_start_page_ai_hint">ئەو تاپ یان لاپەڕەیەی کە ئەپەکە لێی دەکرێتەوە، وەک بەشدارکێرییەکان، گەڕان یان کتێبخانە</string>
   <string name="morphe_action_buttons_screen_title">دووگمەکانی کردار</string>
   <string name="morphe_flyout_menu_screen_title">مەنیوی فلاین ئاوت</string>
@@ -505,8 +513,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_appearance_title">ڕووکار</string>
   <string name="morphe_buttons_category_title">دوگمەکان</string>
   <string name="morphe_glass_category_title">شوشە</string>
+  <string name="morphe_glass_places_category_title">لە کوێ بەکاری بهێنیت</string>
+  <string name="morphe_glass_screen_summary">کاریگەری شوشەی شریتی گەڕان، مینی پلەیەر، مینوکان و بەشەکانی تری ئەپەکە</string>
   <string name="morphe_cancel">پاشگەز</string>
-  <string name="morphe_comments_screen_summary">Choose which components appear in the comments section</string>
+  <string name="morphe_comments_screen_summary">هەڵبژێرە کام پێکهاتەکان لە بەشی کۆمێنتەکاندا دەردەکەون</string>
   <string name="morphe_comment_translate_title">وەرگێڕانی کۆمێنتەکان</string>
   <string name="morphe_comment_translate_summary">کۆمێنتەکان وەردەگێڕێت کاتێک لەسەر شاشە دەردەکەون</string>
   <string name="morphe_comment_translate_style_title">شێوازی وەرگێڕان</string>
@@ -531,12 +541,12 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_hide_horizontal_shelves_title">شاردنەوەی ڕەفە ئاسۆییەکان</string>
   <string name="morphe_hide_like_dislike_button_title">شاردنەوەی دوگمەی بەدڵخواز و نابەدڵخواز</string>
   <string name="morphe_hide_like_dislike_buttons_title">شاردنەوەی دوگمەکانی بەدڵخواز و نابەدڵخواز</string>
-  <string name="morphe_hide_navigation_bar_title">شاردنەوەی پەڕەکانی گەشتکردن</string>
+  <string name="morphe_hide_navigation_bar_title">شاردنەوەی شریتی گەشتکردن</string>
   <string name="morphe_hide_navigation_button_labels_title">شاردنەوەی ناوەکانی دوگمەی گەشتکردن</string>
   <string name="morphe_hide_previous_next_buttons_title">شاردنەوەی دوگمەکانی Previous و Next</string>
   <string name="morphe_hide_search_button_title">شاردنەوەی دوگمەی گەڕان</string>
   <string name="morphe_hide_translate_button_title">شاردنەوەی دوگمەی وەرگێڕان</string>
-  <string name="morphe_hide_video_ads_title">Hide video ads</string>
+  <string name="morphe_hide_video_ads_title">شاردنەوەی ڕیکلامی ڤیدیۆ</string>
   <string name="morphe_loading">بارکردن…</string>
   <string name="morphe_name">ناو</string>
   <string name="morphe_navigation_bar_glass_size_button_spacing">بۆشی دوگمەکان</string>

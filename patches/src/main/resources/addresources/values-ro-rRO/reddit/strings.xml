@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Salvează</string>
   <string name="morphe_quick_button_entry_follow">Urmărește postarea</string>
   <string name="morphe_quick_button_entry_hide">Ascunde</string>
-  <string name="morphe_quick_buttons_action_failed">Această acțiune nu a putut fi executată. Încearcă butonul Partajează.</string>
+  <string name="morphe_quick_buttons_action_failed">Această acțiune nu a putut fi executată. Încearcă butonul Partajează</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Dezactivează fereastra de notificare pentru capturi de ecran</string>
   <string name="morphe_disable_screenshot_popup_summary">Dezactivează fereastra care apare când faci o captură de ecran</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Ascunde raftul \"Începe o comunitate\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Limită comunități vizitate recent</string>
-  <string name="morphe_recently_visited_limit_summary">Alege câte comunități să păstrezi (%1$s–%2$s). Dacă micșorezi limita, Reddit elimină intrările mai vechi data viitoare când vizitezi o comunitate</string>
+  <string name="morphe_recently_visited_limit_summary">Alege câte comunități să păstrezi (%1$s-%2$s). Dacă micșorezi limita, Reddit va șterge intrările mai vechi data următoare când vizitezi o comunitate</string>
   <string name="morphe_recently_visited_limit_invalid">Introdu un număr întreg de la %1$s la %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Afișați setările Morphe</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Închide automat sugestia de notificare când vizitezi un subreddit</string>
   <string name="morphe_permanently_disable_nsfw_title">Dezactivează permanent conținutul NSFW</string>
   <string name="morphe_permanently_disable_nsfw_summary">Dezactivează conținutul NSFW și rezultatele căutării NSFW pentru toate conturile și navigarea anonimă. Această acțiune nu poate fi anulată</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Conținutul NSFW și rezultatele căutării NSFW vor fi dezactivate pentru toate conturile și navigarea anonimă.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Conținutul NSFW și rezultatele căutării NSFW vor fi dezactivate pentru toate conturile și pentru navigarea anonimă.
 
-Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor aplicației anulează această acțiune."</string>
+Această setare nu poate fi dezactivată din aplicație. Doar ștergerea datelor aplicației anulează această acțiune"</string>
   <string name="morphe_nsfw_blocked_title">Conținutul NSFW este dezactivat permanent</string>
   <string name="morphe_nsfw_blocked_message">Acest conținut nu este disponibil deoarece conținutul NSFW este dezactivat permanent</string>
   <string name="morphe_remove_nsfw_dialog_title">Elimină dialogul de avertisment NSFW</string>
@@ -672,11 +672,11 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_theme_contrast_bad_boxes">! Textul ar putea fi greu de citit (%s:1). Aplicația păstrează culoarea Reddit acolo</string>
   <string name="morphe_theme_reset_all">Resetează toate culorile</string>
   <string name="morphe_theme_reset_all_title">Resetezi toate culorile?</string>
-  <string name="morphe_theme_reset_all_message">Fiecare culoare a temei revine la cea originală a Reddit. Setările pentru logo și font rămân neschimbate.</string>
+  <string name="morphe_theme_reset_all_message">Toate culorile temei revin la cele originale ale Reddit. Logo-ul și setările fontului rămân</string>
   <string name="morphe_theme_apply">Aplică</string>
   <string name="morphe_theme_apply_hint">Repornește Reddit pentru a utiliza noile culori</string>
   <string name="morphe_theme_advanced_colors_title">Culori avansate</string>
-  <string name="morphe_theme_advanced_colors_summary">Fiecare culoare individual, intensitatea Material You și butonul pentru tapet.</string>
+  <string name="morphe_theme_advanced_colors_summary">Fiecare culoare separat, intensitatea Material You și butonul de tapet</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Ascunde rafturile în tendințe</string>
   <string name="morphe_hide_trending_shelves_summary">Ascunde rafturile \"În tendințe\" din flux și din sugestiile de căutare</string>
@@ -854,11 +854,11 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_appearance_post_cards_screen_summary">Stil carduri, carduri rotunjite, dimensiunea media și grila pentru tablete</string>
   <string name="morphe_appearance_section_theme_title">Temă</string>
   <string name="morphe_appearance_theme_screen_summary">Teme, previzualizare și culori</string>
-  <string name="morphe_app_downgrade_dialog_message">"Această instalare Reddit a fost degradată de la &lt;b&gt;%1$s&lt;/b&gt; la &lt;b&gt;%2$s&lt;/b&gt;
+  <string name="morphe_app_downgrade_dialog_message">"Această instalare de Reddit a fost retrogradată de la &lt;b&gt;%1$s&lt;/b&gt; la &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Datele aplicației dintr-o versiune mai nouă nu funcționează cu versiuni mai vechi și aplicația s-ar putea să nu funcționeze corect.
 &lt;br/&gt;&lt;br/&gt;
-Pentru a utiliza o versiune mai veche, trebuie să &lt;b&gt;dezinstalați&lt;/b&gt; Reddit și apoi să instalați versiunea mai veche."</string>
+Pentru a utiliza o versiune mai veche, trebuie să &lt;b&gt;dezinstalezi&lt;/b&gt; Reddit și apoi să instalezi versiunea mai veche"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Deschide info aplicație</string>
   <string name="morphe_app_downgrade_dialog_title">Downgradarea nu este suportată</string>
   <string name="morphe_comments_screen_title">Comentarii</string>

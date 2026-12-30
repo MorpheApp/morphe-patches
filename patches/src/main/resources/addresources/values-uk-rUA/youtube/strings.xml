@@ -67,7 +67,7 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 та AV1</string>
   <string name="morphe_cast_ad_free_failed">Не вдалося транслювати на %s</string>
   <string name="morphe_cast_ad_free_min_quality_title">Мінімальна якість трансляції</string>
-  <string name="morphe_cast_ad_free_min_quality_summary">Використовується ця якість або вища, якщо вона доступна. Вищі налаштування можуть призвести до буферизації</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Використовується ця якість або вища, якщо вона доступна. Вищі значення можуть призвести до буферизації</string>
   <string name="morphe_cast_ad_free_min_quality_entry_none">Без мінімуму</string>
   <string name="morphe_cast_ad_free_no_streams">Це відео неможливо транслювати без реклами. Прямі трансляції не підтримуються</string>
   <string name="morphe_cast_ad_free_notification_channel">Трансляція без реклами</string>
@@ -77,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">Якість відео</string>
   <string name="morphe_cast_ad_free_quality_summary">Найвища якість надсилається на пристрій Cast. За повільної мережі відтворюються нижчі якості</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Попередня буферизація під час трансляції</string>
-  <string name="morphe_cast_ad_free_read_ahead_summary">Завантажує до 20 секунд наперед, щоб зменшити падіння якості в мережах із високою затримкою. Перемотування може використовувати додаткові дані</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Завантажує до 20 секунд наперед, щоб зменшити зниження якості на з\'єднаннях із високою затримкою. Перемотування може використовувати додаткові дані</string>
   <string name="morphe_cast_ad_free_stop">Зупинити трансляцію</string>
   <string name="morphe_disable_tv_autoconnect_title">Вимкнути автоматичне підключення до ТВ</string>
   <string name="morphe_disable_tv_autoconnect_summary">Застосунок не підключатиметься автоматично до ТВ, на якому відтворюється відео з того самого облікового запису, і не відкриватиме пульт керування ТВ</string>
@@ -100,6 +100,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_relevance">Актуальність</string>
   <string name="morphe_channel_search_sort_shortest">Найкоротші</string>
   <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_other">Інші результати</string>
   <string name="morphe_search_results_show_more">Показати більше</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Пошук у коментарях</string>
@@ -246,8 +247,7 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Натискання для жесту ввімкнено</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Вимкнути натискання для жесту</string>
   <string name="morphe_hold_gesture_screen_unlock">Натисніть, щоб розблокувати</string>
-  <string name="morphe_hold_gesture_slide_to_seek_summary">Не використовується, коли ввімкнено переміщення повзунка</string>
-  <string name="morphe_hold_gesture_slide_to_seek_toast">Жест утримання не використовується, поки ввімкнено переміщення повзунка</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Не використовується, коли ввімкнено перемотування проведенням</string>
   <string name="morphe_hold_gesture_speed_max_title">Найбільша швидкість</string>
   <string name="morphe_hold_gesture_speed_max_summary">Найбільша швидкість, якої можна досягти перетягуванням (до 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Найменша швидкість</string>
@@ -407,6 +407,10 @@ Second \"item\" text"</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">У дорозі</string>
   <string name="morphe_on_the_go_video_mode">Перейти в режим відео</string>
+  <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
+  <string name="morphe_feed_menu_open_channel_title">Показувати \"Відкрити канал\" у меню відео у стрічці</string>
+  <string name="morphe_feed_menu_open_channel_summary">Додає пункт \"Відкрити канал\" до контекстного меню відео у стрічках</string>
+  <string name="morphe_feed_menu_open_channel_item">Відкрити канал</string>
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <string name="morphe_pip_actions_screen_title">Дії в режимі \"Картинка в картинці\"</string>
   <string name="morphe_pip_actions_screen_summary">Змінити кнопки, що показуються в режимі \"Картинка в картинці\"</string>
@@ -505,10 +509,10 @@ Second \"item\" text"</string>
   <string name="morphe_open_post_images_fullscreen_title">Відкривати зображення дописів у повноекранному режимі</string>
   <string name="morphe_open_post_images_fullscreen_summary">Натискання на зображення допису відкриває його на весь екран, замість стрічки дописів чи спільноти</string>
   <string name="morphe_open_post_images_fullscreen_failed">Не вдалося завантажити зображення</string>
-  <string name="morphe_show_full_feed_post_text_title">Показувати повний текст дописів у блоках спільнот</string>
-  <string name="morphe_show_full_feed_post_text_summary">Текст дописів у блоках спільнот у стрічці не обрізається</string>
-  <string name="morphe_expand_feed_post_text_title">Розгорнути текст дописів у блоках спільнот</string>
-  <string name="morphe_expand_feed_post_text_summary">Натискання на обрізаний текст допису в блоці спільноти розгортає або згортає його, а не відкриває спільноту</string>
+  <string name="morphe_feed_post_text_title">Текст дописів у блоках спільнот</string>
+  <string name="morphe_feed_post_text_entry_default">Типовий</string>
+  <string name="morphe_feed_post_text_entry_expand">Натискання розгортає або згортає текст замість відкриття спільноти</string>
+  <string name="morphe_feed_post_text_entry_full">Показати весь текст</string>
   <string name="morphe_disable_post_card_community_navigation_title">Вимкнути натискання на дописи блоків спільнот</string>
   <string name="morphe_disable_post_card_community_navigation_summary">Натискання на допис у блоці спільноти не відкриває спільноту. Натисніть назву блоку, щоб відкрити його</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
@@ -578,9 +582,9 @@ Second \"item\" text"</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Вимикає режим точного перемотування, що вмикається під час потягування смуги відтворення вгору</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Перемотуйте мініатюри для перегляду</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">Натисніть і утримуйте мініатюру відео у стрічці та проведіть убік, щоб переглянути відео і відкрити його на вибраному моменті. Проведіть вгору або вниз за межами мініатюри, щоб скасувати</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Перемотування відкриває відео</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Відкривати відео на вибраному моменті після завершення перемотування мініатюри. Вимкніть, щоб лише переглядати</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">Ненадовго утримуйте мініатюру відео у стрічці та проведіть убік, щоб переглянути відео. Якщо відпускання відкриває відео, проведіть вгору або вниз за межами мініатюри, щоб скасувати</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">Тільки попередній перегляд</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_open">Переглянути та відкрити відео з вибраного моменту</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Відпустіть, щоб скасувати</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Увімкнути перемотування жестом</string>
@@ -700,8 +704,39 @@ Second \"item\" text"</string>
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">Власний</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">Виберіть, які кнопки дій будуть показуватися у портретному та повноекранному режимах</string>
+  <string name="morphe_action_buttons_screen_summary">Налаштуйте кнопки портретного режиму та виберіть, які кнопки будуть показуватися у портретному та повноекранному режимах</string>
   <string name="morphe_portrait_buttons">Кнопки в портретному режимі</string>
+  <string name="morphe_customize_portrait_buttons_title">Налаштувати кнопки портретного режиму</string>
+  <string name="morphe_show_action_bar_subscribers_title">Показати кількість підписників</string>
+  <string name="morphe_show_action_bar_subscribers_summary">Показує кількість підписників каналу, яка завантажується з YouTube, якщо вона відсутня в додатку. Використовує класичний дворядковий макет панелі дій відео, якщо кнопки не розташовані в один ряд</string>
+  <!-- The placeholder is a short count, such as 1.25M. -->
+  <string name="morphe_action_button_subscribers">%s підписників</string>
+  <string name="morphe_action_button_subscribers_one">%s підписник</string>
+  <string name="morphe_portrait_subscribers_suffix_title">Показувати суфікс для підписників</string>
+  <string name="morphe_portrait_subscribers_suffix_summary">Додає слово «підписники» після кількості підписників, наприклад 1.25M підписників</string>
+  <string name="morphe_portrait_single_row_title">Зберігати кнопки для портретного режиму в одному рядку</string>
+  <string name="morphe_portrait_single_row_summary">Показує аватар каналу, кнопку «Підписатися» або дзвіночок і кнопки дій в одному рядку з прокруткою, використовуючи макет панелі дій відео Classic One-Row. Кількість підписників відображається під кнопкою «Підписатися» або дзвіночком</string>
+  <string name="morphe_compact_portrait_single_row_title">Зменшити інтервал в одному рядку</string>
+  <string name="morphe_compact_portrait_single_row_summary">Розміщує аватар каналу, кнопку «Підписатися» або дзвіночок і кнопки дій ближче одна до одної</string>
+  <string name="morphe_portrait_subscriber_count_position_title">Розташування кількості підписників (два рядки)</string>
+  <string name="morphe_portrait_subscriber_count_position_name">Поруч з назвою каналу</string>
+  <string name="morphe_portrait_subscriber_count_position_side">Поруч із кнопкою «Підписатися» або дзвіночком</string>
+  <string name="morphe_portrait_subscriber_count_position_under">Під кнопкою «Підписатися» або дзвіночком</string>
+  <string name="morphe_portrait_rating_shape_title">Форма контейнера «Подобається» і «Не подобається»</string>
+  <string name="morphe_portrait_subscribe_shape_title">Форма кнопки «Підписатися» і дзвіночка</string>
+  <string name="morphe_compact_portrait_bell_title">Компактний дзвіночок сповіщень</string>
+  <string name="morphe_compact_portrait_bell_summary">Робить дзвіночок сповіщень вужчим, з більшою іконкою дзвіночка над широкою стрілкою</string>
+  <string name="morphe_portrait_control_rounded">Прямокутник із закругленими кутами</string>
+  <string name="morphe_portrait_control_rectangle">Прямокутник</string>
+  <string name="morphe_compact_action_button_spacing_title">Зменшити інтервал між кнопками</string>
+  <string name="morphe_compact_action_button_spacing_summary">Зближує кнопки дій, включно з інтервалом після кнопок «Подобається» і «Не подобається»</string>
+  <string name="morphe_hide_action_button_labels_title">Приховати підписи кнопок дій</string>
+  <string name="morphe_hide_action_button_labels_summary">Показує лише іконки кнопок, таких як «Завантажити», «Зберегти» і «Поскаржитися». Кількість лайків і підписи в меню залишаються</string>
+  <string name="morphe_portrait_button_shape_title">Форма кнопок</string>
+  <string name="morphe_portrait_button_shape_entry_1">Оригінальний</string>
+  <string name="morphe_portrait_button_shape_entry_2">Коло</string>
+  <string name="morphe_portrait_button_shape_entry_3">Квадрат із закругленими кутами</string>
+  <string name="morphe_portrait_button_shape_entry_4">Квадрат</string>
   <string name="morphe_disable_like_subscribe_glow_title">Вимкнути блимання кнопок \"Подобається\" та \"Підписатися\"</string>
   <string name="morphe_disable_like_subscribe_glow_summary">Запобігає підсвічуванню кнопок \"Подобається\" та \"Підписатися\", коли автор згадує про них</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
@@ -852,10 +887,11 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_title">Фон верхніх кнопок</string>
   <string name="morphe_player_top_buttons_background_summary">Також показує фон кнопок керування за кнопками у верхній частині плеєра, щоб вони залишалися розбірливими на світлому відео</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_controls_screen_title">Елементи керування плеєром</string>
   <string name="morphe_glass_player_control_buttons_title">Скляний фон елементів керування плеєром</string>
-  <string name="morphe_glass_player_control_buttons_summary">Малює фон елементів керування плеєром як матове скло. Виберіть нижче, де саме його використовувати. Потрібен Android 12 або новіший</string>
+  <string name="morphe_glass_player_control_buttons_summary">Малює фон елементів керування плеєром як скло. Виберіть нижче, де саме його використовувати. Потрібен Android 12 або новіший</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Кнопки плеєра</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Відображає кнопки плеєра, час відео та тексти мініатюр повзунка перемотування у вигляді скла</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Малює кнопки плеєра, час відео та тексти на мініатюрах смуги відтворення у вигляді скла</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Кнопки міні плеєра</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Малює кнопки мінімалістичного міні плеєра як скло та дозволяє використовувати рідке скло для кнопок усіх міні плеєрів</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Швидкі дії в повноекранному режимі</string>
@@ -891,7 +927,7 @@ Second \"item\" text"</string>
   <string name="morphe_caption_known_audio_languages_title">Відомі мови</string>
   <string name="morphe_caption_known_audio_languages_summary">Приховати автоматичні субтитри для мов, якими ви володієте</string>
   <string name="morphe_caption_channel_memory_title">Запам\'ятовувати субтитри для каналу</string>
-  <string name="morphe_caption_channel_memory_summary">Запам\'ятовує ваш ручний вибір увімкнення або вимкнення субтитрів для кожного каналу у звичайних відео. Для каналів без збереженого вибору використовуються автоматичні налаштування.</string>
+  <string name="morphe_caption_channel_memory_summary">Запам\'ятовує ваш вибір щодо ввімкнення або вимкнення субтитрів для кожного каналу у звичайних відео. Для каналів без збереженого вибору використовується їхнє автоматичне налаштування</string>
   <string name="morphe_caption_channel_memory_reset_title">Скинути вибір субтитрів для каналів</string>
   <string name="morphe_caption_channel_memory_reset_summary">Забути збережені налаштування субтитрів для поточного каналу або для всіх каналів</string>
   <string name="morphe_caption_channel_memory_reset_message">Забути збережений вибір субтитрів для поточного каналу, щоб він знову відповідав автоматичним налаштуванням, або забути вибір для всіх каналів?</string>
@@ -947,53 +983,53 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_error">Не вдалося завантажити спільнотні субтитри. Поточні субтитри будуть збережені</string>
   <string name="morphe_community_captions_ready">Для цього відео встановлено спільнотні субтитри</string>
   <string name="morphe_captions_about_automatic_visibility_title">Видимість автоматичних субтитрів</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"За замовчуванням використовуються налаштування YouTube. Щоб вибрати інший режим для Shorts, відкрийте \"Автоматичні субтитри\" та вимкніть параметр \"Використовувати ті ж налаштування для Shorts\". Виберіть режим на кожній вкладці, а потім натисніть \"Зберегти\".
+  <string name="morphe_captions_about_automatic_visibility_summary">"Типовий режим відповідає YouTube. Щоб вибрати інший режим для Shorts, відкрийте \"Автоматичні субтитри\" та вимкніть параметр \"Використовувати ті самі налаштування для Shorts\". Виберіть режим на кожній вкладці, а потім натисніть \"Зберегти\".
 
-Кнопка CC змінює видимість для поточного відео. Якщо увімкнено параметр \"Запам'ятовувати субтитри за каналом\", вибір для звичайних відео зберігається для цього каналу і має пріоритет над автоматичним налаштуванням. Для каналів без збереженого вибору використовуються їхні автоматичні налаштування. Зміна режиму для звичайних відео або використання функції \"Скинути вибір субтитрів для каналу\" очищає збережені налаштування каналів."</string>
+Кнопка CC змінює видимість для поточного відео. Якщо ввімкнено \"Запам'ятовувати субтитри для каналу\", вибір для звичайних відео зберігається для цього каналу та має пріоритет над автоматичним налаштуванням. Канали без збереженого вибору використовують своє автоматичне налаштування. Зміна режиму для звичайних відео або використання параметра \"Скинути вибір субтитрів для каналів\" очищає збережені налаштування каналів"</string>
   <string name="morphe_captions_about_languages_title">Налаштування мови</string>
-  <string name="morphe_captions_about_languages_summary">"Розташуйте пріоритетні мови в порядку важливості. Використовується перший доступний варіант. Мова застосунку відповідає вашій поточній мові застосунку; мова оригіналу відео відповідає відео, а не фіксованій мові.
+  <string name="morphe_captions_about_languages_summary">"Розташуйте бажані мови за пріоритетом. Використовується перший доступний варіант. Мова застосунку відповідає поточній мові застосунку; оригінальна мова відео відповідає мові відео, а не фіксованій мові.
 
-Відомі мови автоматично приховують увімкнені субтитри, коли підтверджено, що поточна мова аудіо є зрозумілою для вас. Це стосується й підтримуваного дубльованого аудіо.
+Відомі мови автоматично приховують субтитри, якщо підтверджено, що поточна мова аудіо є зрозумілою для вас. Це включає підтримуване дубльоване аудіо.
 
-Використовуйте меню \"Автопереклад\", щоб розташувати обране та вибрати, чи показувати нещодавні або додаткові мови. Збережіть зміни мови перед виходом."</string>
+Використовуйте меню \"Автопереклад\", щоб розташувати обране та вибрати, чи показувати нещодавні або додаткові мови. Збережіть зміни мови перед виходом"</string>
   <string name="morphe_captions_about_bilingual_title">Двомовні субтитри</string>
   <string name="morphe_captions_about_bilingual_summary">"Виберіть додаткову мову. Якщо в меню плеєра вже увімкнено двомовні субтитри, це може активувати переклад після перезапуску.
 
 Завантажені доріжки зберігають свої таймінги та стилі. Якщо доріжка недоступна або повільно завантажується, будь-яка з мов може бути перекладена Google або Microsoft. Це надсилає текст субтитрів до сервісу.
 
-Якщо увімкнено опцію \"Запам'ятовувати двомовні субтитри за каналом\", перемикач двомовних субтитрів у меню плеєра зберігається лише для цього каналу, не змінюючи налаштування за замовчуванням для інших каналів. Для каналів без збереженого вибору діють налаштування за замовчуванням.
+Якщо увімкнено опцію \"Запам'ятовувати двомовні субтитри для кожного каналу\", перемикач двомовних субтитрів у меню плеєра зберігається лише для цього каналу, не змінюючи типові налаштування для інших каналів. Для каналів без збереженого вибору діють типові налаштування.
 
-Повідомлення про стан повідомляють вас, коли друга мова готується або недоступна"</string>
+Повідомлення про стан сповіщають вас, коли друга мова готується або недоступна"</string>
   <string name="morphe_captions_about_stable_title">Стабільні блоки субтитрів</string>
-  <string name="morphe_captions_about_stable_summary">"Увімкніть стабільні блоки субтитрів, щоб читати підтримувані автоматичні субтитри цілими блоками замість фрагментів, що часто змінюються. Блоки відповідають оригінальному таймінгу субтитрів, зокрема після перемотки.
+  <string name="morphe_captions_about_stable_summary">"Увімкніть стабільні блоки субтитрів, щоб читати підтримувані автоматичні субтитри цілими блоками замість фрагментів, що часто змінюються. Блоки відповідають оригінальному таймінгу субтитрів, зокрема після перемотування.
 
-Якщо таймінг дозволяє, блоки поміщаються у два рядки без видалення тексту або зменшення обраного вами розміру шрифту. Завантажені субтитри зберігають свій оригінальний макет."</string>
+Якщо таймінг дозволяє, блоки поміщаються у два рядки без видалення тексту або зменшення вибраного вами розміру шрифту. Завантажені субтитри зберігають свій оригінальний макет"</string>
   <string name="morphe_captions_about_appearance_title">Вигляд і макет</string>
-  <string name="morphe_captions_about_appearance_summary">"Відкрийте \"Налаштування субтитрів\" або \"Розмір і стиль\" у меню плеєра. Зміни зберігаються автоматично. Одномовні та двомовні профілі незалежні. У двомовному режимі використовуйте спільний стиль або налаштовуйте основну та допоміжну мови окремо; відступи та порядок показу залишаються спільними.
+  <string name="morphe_captions_about_appearance_summary">"Відкрийте \"Налаштувати субтитри\" або \"Розмір і стиль\" у меню плеєра. Зміни зберігаються автоматично. Одномовні та двомовні профілі є незалежними. У двомовному режимі використовуйте спільний стиль або налаштовуйте основну та другорядну мови окремо; інтервали та порядок показу залишаються спільними.
 
-Налаштуйте розмір, шрифт, кольори, непрозорість, краї тексту та фон. Автоматична ширина підбирає зручну ширину для підтримуваних стабільних блоків; ручна ширина встановлює максимальне значення. Автоматичне розташування зберігає розміщення плеєра. Ручне розташування переміщує звичайні субтитри в межах безпечної зони плеєра, включаючи чорні смуги у повноекранному режимі. Вимкнення автоматичного керування відновлює останнє вибране вручну значення.
+Налаштуйте розмір, шрифт, кольори, непрозорість, краї тексту та фон. Автоматична ширина підбирає зручну ширину для підтримуваних стабільних блоків; ручна ширина встановлює максимальну. Автоматичне розташування зберігає розміщення плеєра. Ручне розташування переміщує звичайні субтитри в межах безпечної зони плеєра, зокрема чорні смуги у повноекранному режимі. Вимкнення автоматичного керування відновлює останнє значення, встановлене вручну.
 
-Замість цього ви можете використовувати стиль субтитрів Android для обох мов. Ваші профілі Morphe залишаться збереженими. Розміщення від видавця може бути пріоритетним. Скидання дозволяє вибрати відповідну область застосування для вашого профілю"</string>
+Замість цього ви можете використовувати стиль субтитрів Android для обох мов. Ваші профілі Morphe залишаться збереженими. Розміщення видавця може бути пріоритетним. Скидання дозволяє вибрати відповідну область застосування для вашого профілю"</string>
   <string name="morphe_captions_about_publisher_title">Форматування видавця</string>
-  <string name="morphe_captions_about_publisher_summary">"Підтримувані завантажені субтитри зберігають свої шрифти, відносні розміри тексту, кольори, прозорість, фони, краї тексту та розміщення, зокрема відмінності в межах одного рядка. Для підтримуваних комбінацій зберігаються підписи руби, вертикальний текст, повернуті символи та ущільнений текст.
+  <string name="morphe_captions_about_publisher_summary">"Підтримувані завантажені субтитри зберігають свої шрифти, відносні розміри тексту, кольори, прозорість, фони, краї тексту та розміщення, зокрема відмінності в межах одного рядка. Для підтримуваних комбінацій зберігаються читання ruby, вертикальний текст, повернуті символи та ущільнений текст.
 
-Зміни караоке та анімації відповідають таймінгу, що надається разом із субтитрами. Непідтримувані комбінації використовують оригінальний рендеринг плеєра або зручний запасний варіант."</string>
+Зміни караоке та анімації відповідають таймінгу, що надається разом із субтитрами. Непідтримувані комбінації використовують оригінальний рендеринг плеєра або зручний запасний варіант"</string>
   <string name="morphe_captions_about_playback_title">Режими відтворення</string>
   <string name="morphe_captions_about_playback_summary">"Субтитри переміщуються разом із плеєром під час перемотування або переходу в повноекранний режим. Використовуйте \"Субтитри в режимі картинка в картинці\" та \"Субтитри в міні плеєрі\", щоб вони залишалися видимими в кожному компактному плеєрі. Мінімалістичні панелі приховують субтитри, доки ви не розгорнете плеєр.
 
 У компактному плеєрі може показуватися лише основна мова, якщо обидві не вміщаються"</string>
   <string name="morphe_captions_about_limitations_title">Обмеження</string>
-  <string name="morphe_captions_about_limitations_summary">"Доступність субтитрів і перекладу залежить від відео та обраного сервісу. Поява другої мови може зайняти певний час або вона може бути недоступною.
+  <string name="morphe_captions_about_limitations_summary">"Доступність субтитрів і перекладу залежить від відео та вибраного сервісу. Поява другої мови може зайняти певний час або вона може бути недоступною.
 
-Стабільні блоки можуть перевищувати два рядки або повертатися до оригінальних субтитрів плеєра, якщо таймінг, місце або ємність доріжки заважають безпечному групуванню.
+Стабільні блоки можуть перевищувати два рядки або повертатися до оригінальних субтитрів плеєра, якщо таймінг, місце або місткість доріжки заважають безпечному групуванню.
 
-Деякі шари, що перекриваються, ефекти країв, межі вікон і розширена типографіка підтримуються лише частково. Доступні функції також залежать від версії YouTube та режиму відтворення."</string>
+Деякі шари, що накладаються, ефекти країв, межі вікон і розширена типографіка підтримуються лише частково. Доступні функції також залежать від версії YouTube і режиму відтворення"</string>
   <string name="morphe_captions_about_community_title">Спільнотні субтитри</string>
-  <string name="morphe_captions_about_community_summary">"Увімкніть спільнотні субтитри, щоб шукати публічні доріжки на NekoCap за поточним ID відео. Коли доріжки знайдено, NekoCap з'являється в меню \"Субтитри\" відео. Перевірте мову та перекладача, після чого виберіть доріжку, щоб завантажити та відтворити її.
+  <string name="morphe_captions_about_community_summary">"Увімкніть субтитри спільноти, щоб знайти публічні доріжки на NekoCap за допомогою поточного ID відео. Якщо доріжки знайдено, NekoCap з'явиться в меню \"Субтитри\" відео. Перевірте мову та перекладача, після чого виберіть доріжку, щоб завантажити та відтворити її.
 
-Спільнотні субтитри відтворюються синхронно з відео навіть тоді, коли субтитри YouTube вимкнені або доступна доріжка субтитрів YouTube відсутня. Використовуйте \"Вимк.\" або \"Вимкнути NekoCap\", щоб зупинити їх.
+Субтитри спільноти відтворюються синхронно з відео, навіть якщо субтитри YouTube вимкнено або відповідна доріжка відсутня. Використовуйте \"Вимк.\" або \"Вимкнути NekoCap\", щоб зупинити їх.
 
-Пошук надсилає ID відео, а не файли cookie або облікові дані YouTube. Вміст субтитрів завантажується лише після того, як ви виберете доріжку. Ця експериментальна функція призначена для плеєра перегляду та залежить від доступності NekoCap."</string>
+Пошук надсилає ID відео, а не файли cookie YouTube або дані облікового запису. Вміст субтитрів завантажується лише після того, як ви виберете доріжку. Ця експериментальна функція призначена для плеєра перегляду та залежить від доступності NekoCap"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">Використовувати стиль субтитрів Android</string>
   <string name="morphe_caption_appearance_android_summary">Для обох мов використовується стиль субтитрів вашого пристрою</string>
@@ -1085,9 +1121,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_title">Приховувати субтитри під час перетягування на весь екран</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">Злегка потягніть вниз у повноекранному режимі, щоб приховати субтитри, доки не відпустите</string>
   <string name="morphe_captions_about_export_title">Експорт транскрипту</string>
-  <string name="morphe_captions_about_export_summary">"Увімкніть \"Копіювати транскрипт\" у розділі \"Розширені\", а потім відкрийте панель транскрипту відео. \"Копіювати\" поміщає текст у буфер обміну; \"Експорт\" зберігає TXT, SRT або WebVTT за допомогою засобу вибору документів Android.
+  <string name="morphe_captions_about_export_summary">"Увімкніть \"Копіювати транскрипт\" у розділі \"Розширені\", а потім відкрийте панель транскрипту відео. \"Копіювати\" копіює текст у буфер обміну; \"Експорт\" зберігає TXT, SRT або WebVTT за допомогою засобу вибору документів Android.
 
-Транскрипт має бути доступним. SRT і WebVTT використовують наявні мітки часу; експортовані файли не відтворюють усіх візуальних ефектів видавця."</string>
+Транскрипт має бути доступним. SRT і WebVTT використовують наявні мітки часу; експортовані файли не відтворюють усіх візуальних ефектів видавця"</string>
   <string name="morphe_copy_transcript_title">Копіювати транскрипт</string>
   <string name="morphe_copy_transcript_ai_hint">Копіювати повний текст усього сказаного у відео</string>
   <string name="morphe_copy_transcript_summary">Додає кнопку на панель транскрипту, яка копіює транскрипт мовою, якою відкривається панель. Натисніть і утримуйте кнопку, щоб змінити параметри та мову одного копіювання</string>
@@ -1157,13 +1193,13 @@ Second \"item\" text"</string>
   <string name="morphe_secondary_caption_language_title">Додаткова мова субтитрів</string>
   <string name="morphe_secondary_caption_language_summary">Вибір мови може активувати переклад, якщо увімкнено функцію \"Двомовні субтитри\". Завантажені доріжки зберігають свій таймінг і стилі. Для перекладу постачальником текст субтитрів надсилається компаніям Google або Microsoft</string>
   <string name="morphe_bilingual_caption_channel_memory_title">Запам\'ятовувати двомовні субтитри для кожного каналу</string>
-  <string name="morphe_bilingual_caption_channel_memory_summary">Запам\'ятовує стан перемикача двомовних субтитрів для кожного каналу у звичайних відео. Канали без збереженого вибору та Shorts використовують налаштування за замовчуванням.</string>
-  <string name="morphe_bilingual_caption_channel_memory_reset_title">Скинути двомовний вибір для каналів</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Запам\'ятовує перемикач двомовних субтитрів для кожного каналу у звичайних відео. Канали без збереженого вибору та Shorts використовують типовий перемикач</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Скинути вибір двомовних субтитрів для каналів</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_summary">Забути збережені налаштування двомовних субтитрів для поточного каналу або для всіх каналів</string>
-  <string name="morphe_bilingual_caption_channel_memory_reset_message">Забути збережений вибір двомовних субтитрів для поточного каналу, щоб він знову відповідав налаштуванням за замовчуванням, чи забути вибір для всіх каналів?</string>
-  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Двомовний вибір для поточного каналу очищено</string>
-  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Двомовний вибір каналу не збережено</string>
-  <string name="morphe_bilingual_caption_channel_memory_reset_done">Двомовний вибір каналу очищено</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Забути збережений вибір двомовних субтитрів для поточного каналу, щоб він знову відповідав типовому перемикачу, чи забути вибір для всіх каналів?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Вибір двомовних субтитрів для поточного каналу скинуто</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Вибір двомовних субтитрів для каналів не збережено</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Вибір двомовних субтитрів для каналів скинуто</string>
   <string name="morphe_stable_caption_blocks_title">Стабільні блоки субтитрів</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Групуйте автоматично створені субтитри в блоки, щоб зменшити кількість змін по одному слову</string>
   <string name="morphe_stable_caption_blocks_summary">Показувати автоматичні субтитри блоками, якщо дозволяють час і місце</string>
@@ -1207,7 +1243,7 @@ Second \"item\" text"</string>
 
 Якщо цей параметр увімкнено, кожен запит також запитує дані для багатьох інших відео, тому сам запит не розкриває, яке відео ви переглядаєте.
 
-Кожна відповідь тоді містить більше даних, тому заголовки та мініатюри можуть завантажуватися повільніше."</string>
+Кожна відповідь тоді містить більше даних, тому назви та мініатюри можуть завантажуватися повільніше"</string>
   <string name="morphe_dearrow_api_url_title">Кінцева точка API</string>
   <string name="morphe_dearrow_api_url_summary">URL-адреса кінцевої точки кешу мініатюр DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Звичайний режим</string>
@@ -1320,11 +1356,11 @@ Second \"item\" text"</string>
   <string name="morphe_feed_view_count_title">Показувати кількість переглядів на мініатюрах</string>
   <string name="morphe_feed_view_count_summary">Кількість переглядів відео в стрічці показується внизу ліворуч на їхніх мініатюрах, а не під назвою. Для деяких відео, наприклад на панелях, кількість переглядів може не показуватися</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">Скляні значки мініатюр</string>
-  <string name="morphe_feed_glass_badges_summary">Значки на мініатюрах відео у стрічці, як-от тривалість, кількість переглядів, кількість вподобань і кнопка \"Дивитися пізніше\", показуються як матове скло. Потрібно Android 12 або новіша версія</string>
+  <string name="morphe_feed_glass_badges_title">Значки мініатюр</string>
+  <string name="morphe_feed_glass_badges_summary">Значки на мініатюрах відео у стрічці, як-от тривалість, кількість переглядів, кількість вподобань і кнопка \"Дивитися пізніше\", показуються як скло. Потрібен Android 12 або новіший</string>
   <!-- layout.feedviews.shortsDurationPatch -->
   <string name="morphe_feed_shorts_duration_title">Показувати тривалість на мініатюрах Shorts</string>
-  <string name="morphe_feed_shorts_duration_summary">Тривалість Shorts відображається на їхніх мініатюрах у стрічках. Якщо YouTube не включає її в стрічку, вона завантажується для кожного Short, що відображається на екрані</string>
+  <string name="morphe_feed_shorts_duration_summary">Тривалість Shorts показується на їхніх мініатюрах у стрічках. Якщо YouTube не включає її в стрічку, вона завантажується для кожного Short, що показується на екрані</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Черга порожня</string>
   <string name="morphe_local_queue_empty_hint">Використовуйте \"Відтворити наступним у черзі\" на будь-якому відео</string>
@@ -1338,9 +1374,8 @@ Second \"item\" text"</string>
   <string name="morphe_native_queue_fetch_on_scroll_title">Завантажувати сторінки черги під час прокручування</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">Завантажує більше відео зі списку відтворення, коли ви прокручуєте чергу ближче до кінця</string>
   <string name="morphe_native_queue_thumbnail_button_title">Показувати кнопку черги на мініатюрах</string>
-  <string name="morphe_native_queue_thumbnail_button_summary">На мініатюрах відео в стрічці показується кнопка черги. Натискання на неї додає відео в кінець черги, а натискання й утримування відтворює відео наступним</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_title">Поміняти місцями дії черги на мініатюрах</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_summary">Натискання кнопки черги відтворює відео наступним, а натискання й утримування додає відео в кінець черги</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_last">Натискання додає відео в кінець черги, довге натискання відтворює його наступним</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_next">Натискання відтворює відео наступним, натискання й утримування додає його в кінець черги</string>
   <string name="morphe_queue_flyout_title">Додати до черги Morphe</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Тип черги \"Відтворити наступним\"</string>
@@ -1475,7 +1510,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_handle_summary">Приховує ідентифікатор вашого каналу на вкладці \"Ви\"</string>
   <string name="morphe_hide_help_feedback_menu_summary">Приховує меню \"Довідка й відгук\" під час використання кнопки з трьома крапками, наприклад у результатах пошуку</string>
   <string name="morphe_hide_history_shelf_title">Приховати панель \"Історія\"</string>
-  <string name="morphe_hide_horizontal_shelves_summary">Приховує горизонтальні панелі, зокрема Останні новини, Рекомендовані дописи спільноти, Продовжити перегляд, Перегляньте більше каналів, Перегляньте більше тем, Для вас, Останні відео, Найбільш релевантні, Дописи зі спільноти автора, Покупки та Переглянути знову</string>
+  <string name="morphe_hide_horizontal_shelves_summary">Приховує горизонтальні панелі, зокрема Останні новини, Рекомендовані дописи спільноти, Продовжити перегляд, Перегляньте більше каналів, Перегляньте більше тем, Для вас, Останні відео, Найбільш релевантні, Дописи зі спільноти автора, Покупки та Переглянути знову. Дописи на вкладці \"Підписки\" мають власне налаштування в пункті \"Приховати дописи спільноти\"</string>
   <string name="morphe_hide_image_shelf_title">Приховати панель із зображеннями</string>
   <string name="morphe_hide_image_shelf_summary">Приховує панелі із зображеннями в результатах пошуку</string>
   <string name="morphe_hide_in_this_video_button_title">Приховати кнопку \"У цьому відео\"</string>
@@ -1617,6 +1652,11 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Приховати розділ \"Відвідати спільноту\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Очищувати виділені пошукові посилання</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Очищує виділені пошукові посилання, залишаючи лише оригінальний звичайний текст</string>
+  <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_show_comments_menu_reply_title">Показувати «Відповісти» в меню коментаря</string>
+  <string name="morphe_show_comments_menu_reply_summary">Додає «Відповісти» до меню з трьома крапками для кожного коментаря</string>
+  <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_comments_menu_reply_label">Відповісти</string>
   <string name="morphe_explore_menu_screen_title">Меню \"Навігація\"</string>
   <string name="morphe_explore_menu_screen_summary">Виберіть, які компоненти будуть показуватися у меню \"Навігація\"</string>
   <string name="morphe_hide_courses_menu_title">Приховати меню \"Навчання\"</string>
@@ -1912,29 +1952,11 @@ Second \"item\" text"</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Приховати мітку часу відео</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
-  <string name="morphe_liquid_glass_settings_title">Рідке скло</string>
-  <string name="morphe_liquid_glass_settings_summary">Малює скляну панель навігації, мініплеєр, меню, значки мініатюр, snackbar, верхню панель, а також кнопки плеєра та мініплеєра у вигляді рідкого скла</string>
-  <string name="morphe_liquid_glass_badges_summary">Застосовує рідке скло до скляних значків мініатюр</string>
-  <string name="morphe_liquid_glass_badges_title">Значки мініатюр</string>
-  <string name="morphe_liquid_glass_menus_summary">Застосовує рідке скло до скляних панелей, меню та спливаючих вікон</string>
-  <string name="morphe_liquid_glass_menus_title">Меню та спливаючі вікна</string>
-  <string name="morphe_liquid_glass_miniplayer_summary">Застосовує ефект рідкого скла до скляного мінімалістичного міні плеєра</string>
-  <string name="morphe_liquid_glass_navigation_bar_summary">Застосовує ефект рідкого скла до скляної панелі навігації</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Застосовує ефект рідкого скла до кнопок плеєра, часу відео та текстів мініатюр повзунка перемотування</string>
-  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Застосовує рідке скло до кнопок міні плеєра</string>
-  <string name="morphe_liquid_glass_quick_actions_summary">Застосовує рідке скло до швидких дій у повноекранному режимі</string>
-  <string name="morphe_liquid_glass_skip_buttons_summary">Застосовує рідке скло до кнопок пропуску SponsorBlock</string>
-  <string name="morphe_liquid_glass_swipe_overlay_summary">Застосовує рідке скло до накладки керування жестами</string>
-  <string name="morphe_liquid_glass_heatmap_summary">Застосовує рідке скло до теплокарти, що показується під час перемотування</string>
-  <string name="morphe_liquid_glass_snackbar_summary">Застосовує рідке скло до скляних спливаючих повідомлень</string>
-  <string name="morphe_liquid_glass_top_bar_summary">Застосовує рідке скло до скляної верхньої панелі головної стрічки. Вона закінчується згином замість поступового зникнення</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Показує кнопку пошуку у власному скляному колі</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Від\'єднана кнопка пошуку</string>
-  <string name="morphe_liquid_glass_studio_enabled_summary">Вмикає або вимикає ефект рідкого скла всюди</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Утримуйте та перетягуйте по вкладках із піднятою скляною лінзою</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Утримуйте та ковзайте по вкладках</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Підписки</string>
-  <string name="morphe_liquid_glass_studio_section_where">Де використовувати</string>
   <string name="morphe_liquid_glass_studio_tint_summary">Додає м\'який шар, щоб значки та текст залишалися розбірливими на яскравому вмісті</string>
   <string name="morphe_liquid_glass_studio_tint_title">Відтінок</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
@@ -1980,8 +2002,9 @@ Second \"item\" text"</string>
   <string name="morphe_miniplayer_disable_rounded_corners_title">Вимкнути закруглені кути</string>
   <string name="morphe_miniplayer_docked_title">Закріплений міні плеєр</string>
   <string name="morphe_miniplayer_docked_summary">Закріплює міні плеєр до панелі навігації та країв екрана замість того, щоб він плавав над ними</string>
-  <string name="morphe_miniplayer_glass_title">Скляний міні плеєр</string>
   <string name="morphe_miniplayer_glass_summary">Показує міні плеєр як напівпрозоре скло із закругленими кутами, як скляна панель навігації. Потребує скляної панелі навігації</string>
+  <string name="morphe_miniplayer_tab_glass_title">Прихована вкладка мініплеєра</string>
+  <string name="morphe_miniplayer_tab_glass_summary">Вкладка, що відображається, коли мініплеєр прихований збоку екрана, виглядає як скло поверх сторінки. Потрібен Android 12 або новіша версія</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">Приховати кнопки міні плеєра</string>
   <string name="morphe_miniplayer_hide_title_title">Приховати назву та канал</string>
   <string name="morphe_miniplayer_not_available_title">Додаткові міні плеєри</string>
@@ -2056,9 +2079,9 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_separate_portrait_title">Окремі налаштування для портретної орієнтації</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">Використовувати інший розмір шрифту, тривалість руху та область відображення в портретній орієнтації. Після ввімкнення вони беруть початкові значення з поточних</string>
   <string name="morphe_niconico_comments_timed_comments_title">Показувати коментарі з позначками часу</string>
-  <string name="morphe_niconico_comments_timed_comments_summary">У відео без чату найпопулярніші коментарі, що містять час, наприклад 1:23, показуються в цей момент</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_title">Показувати коментарі з позначками часу разом із повтором чату</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Під час повторів прямих трансляцій і прем\'єр коментарі з позначками часу також показуються разом із чатом</string>
+  <string name="morphe_niconico_comments_timed_summary">Найпопулярніші коментарі, що містять час, наприклад 1:23, показуються в цей момент</string>
+  <string name="morphe_niconico_comments_timed_entry_without_chat">У відео без чату</string>
+  <string name="morphe_niconico_comments_timed_entry_replay">Також із повтором чату прямих трансляцій і прем\'єр</string>
   <string name="morphe_niconico_comments_translate_title">Перекладати коментарі</string>
   <string name="morphe_niconico_comments_translate_summary">Перекладає коментарі іноземною мовою перед показом на екрані</string>
   <string name="morphe_niconico_comments_translate_color_title">Колір перекладеного тексту</string>
@@ -2107,7 +2130,7 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Знизу</string>
   <string name="morphe_fullscreen_video_alignment_entry_automatic">Автоматично (уникати камери)</string>
   <string name="morphe_fullscreen_video_alignment_offset_title">Додаткове зміщення 16:9</string>
-  <string name="morphe_fullscreen_video_alignment_offset_summary">Залиште 0, якщо камера все ще перекриває відео. Переміщує відео 16:9 на вказану кількість пікселів у альбомній орієнтації, а відео з іншими співвідношеннями сторін — відповідно. Використовуйте від\'ємне число, щоб перемістити їх у протилежний бік. Не впливає на екрани, де Android повідомляє про виріз камери</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Залиште 0, якщо камера все ще перекриває відео. Переміщує відео 16:9 на вказану кількість пікселів в альбомній орієнтації, а відео з іншими співвідношеннями сторін - відповідно. Використовуйте від\'ємне число, щоб перемістити їх у протилежний бік. Не впливає на екрани, де Android повідомляє про виріз камери</string>
   <string name="morphe_fullscreen_video_alignment_offset_hint">Якщо камера перекриває відео, змініть \"Додаткове зміщення 16:9\" у розділі Відео → Зображення</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Показувати кнопку вирівнювання відео</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">Натисніть, щоб перемикати \"Зверху\", \"По центру\", \"Знизу\" та \"Автоматично\" в повноекранному режимі</string>
@@ -2117,9 +2140,7 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">Розтягнутий (заповнити екран)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Масштабований (обрізати для заповнення)</string>
   <string name="morphe_fullscreen_video_scale_button_title">Показувати кнопку масштабу відео</string>
-  <string name="morphe_fullscreen_video_scale_button_summary">Натисніть, щоб перемикати між \"Типовим\", \"Розтягнутим\" та \"Масштабованим\"</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_title">Показувати лише в повноекранному режимі</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Приховати кнопку масштабу відео в портретному плеєрі</string>
+  <string name="morphe_fullscreen_video_scale_button_mode_summary">Натисніть, щоб перемикати між \"Типовим\", \"Розтягнутим\" та \"Масштабованим\"</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Відкривати відео у повноекранному режимі</string>
   <string name="morphe_open_videos_fullscreen_ai_hint">Відтворювати кожне відео в повноекранному альбомному режимі</string>
@@ -2236,7 +2257,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Бічний простір</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Спливаючі повідомлення</string>
-  <string name="morphe_snackbar_screen_summary">Приховувати спливаючі повідомлення, малювати їх як скло або змінювати їхні кольори та форму</string>
+  <string name="morphe_snackbar_screen_summary">Приховувати спливаючі повідомлення або змінювати їхні кольори та форму</string>
   <string name="morphe_custom_snackbar_color_dark_title">Колір фону темної теми</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Колір фону спливаючих повідомлень у темній темі. Текст буде чорним або білим, залежно від того, що легше читати</string>
   <string name="morphe_custom_snackbar_color_light_title">Колір фону світлої теми</string>
@@ -2246,8 +2267,7 @@ Second \"item\" text"</string>
   <string name="morphe_custom_snackbar_stroke_color_summary">Колір рамки навколо спливаючих повідомлень. Прозорий колір означає відсутність рамки</string>
   <string name="morphe_custom_snackbar_theme_title">Власне спливаюче повідомлення</string>
   <string name="morphe_custom_snackbar_theme_summary">Спливаючі повідомлення використовують наведені нижче кольори та радіус кутів замість кольорів протилежної теми</string>
-  <string name="morphe_snackbar_glass_title">Скляні спливаючі повідомлення</string>
-  <string name="morphe_snackbar_glass_summary">Спливаючі повідомлення малюються як матове скло поверх сторінки. Індивідуальні кольори не використовуються</string>
+  <string name="morphe_snackbar_glass_summary">Спливаючі повідомлення малюються як скло поверх сторінки. Індивідуальні кольори не використовуються</string>
   <string name="morphe_hide_snackbar_title">Приховати спливаюче повідомлення</string>
   <string name="morphe_hide_snackbar_ai_hint">Маленька панель повідомлень, що з\'являється знизу, наприклад: \"Збережено в \"Дивитися пізніше\"\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2279,10 +2299,14 @@ Second \"item\" text"</string>
   <string name="morphe_hide_status_bar_mode_entry_always">Завжди</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Тримати плеєр нижче вирізу дисплея</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Переміщує портретний відеоплеєр нижче вирізу дисплея, коли рядок стану приховано, залишаючи вгорі порожню смугу. Вимкніть, щоб відео заповнювало екран за вирізом</string>
+  <!-- layout.refresh.glassRefreshIndicatorPatch -->
+  <string name="morphe_refresh_indicator_glass_title">Індикатор оновлення</string>
+  <string name="morphe_refresh_indicator_glass_summary">Коло, що з\'являється під час потягування стрічки вниз для її оновлення, виглядає як скло поверх стрічки. Потрібен Android 12 або новіша версія</string>
   <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_glass_top_bar_screen_title">Верхня панель</string>
   <string name="morphe_top_bar_glass_title">Скляна верхня панель</string>
-  <string name="morphe_top_bar_glass_summary">На головному екрані відео прокручуються під верхньою панеллю та панеллю стану, розмиваючись крізь них, як через скло. Потрібен Android 12 або новіша версія</string>
-  <string name="morphe_top_bar_glass_opacity_summary">Налаштовує рівень прозорості скляної верхньої панелі (0 — прозора, 100 — непрозора)</string>
+  <string name="morphe_top_bar_glass_summary">На \"Головній\" відео прокручуються під верхньою панеллю та панеллю стану, розмиваючись крізь них, як через скло. Потрібен Android 12 або новіший</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Налаштовує рівень прозорості скляної верхньої панелі (0 - прозора, 100 - непрозора)</string>
   <string name="morphe_top_bar_glass_fade_title">Плавне зникнення скляної верхньої панелі</string>
   <string name="morphe_top_bar_glass_fade_summary">Скляний ефект заходить трохи нижче верхньої панелі та плавно зникає, замість того щоб закінчуватися чітким краєм</string>
   <!-- layout.theme.themePatch -->
@@ -2432,7 +2456,7 @@ Second \"item\" text"</string>
 • Полиці вкладки \"Ви\", наприклад \"Історія\" та \"Списки відтворення\", іноді зникають
 • Компоненти, приховані лише в деяких вкладках, іноді показуються або приховуються не в тій вкладці
 
-Якщо ви помітили ці проблеми, вимкніть цей параметр."</string>
+Якщо ви помітили ці проблеми, вимкніть цей параметр"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Примусовий RenderNext</string>
   <string name="morphe_force_rendernext_summary">Компоненти макета відмальовуються за допомогою RenderNext, новішого рендерера застосунку. Компоненти, приховані за допомогою Morphe, все ще відмальовуються за допомогою Litho</string>
@@ -2722,9 +2746,9 @@ AVC (H.264)
   <string name="morphe_shorts_quality_default_wifi_title">Типова якість Shorts у мережі Wi-Fi</string>
   <!-- video.quality.videoQualityDialogButtonPatch -->
   <string name="morphe_video_quality_dialog_button_title">Показувати кнопку \"Якість\"</string>
-  <string name="morphe_video_quality_dialog_button_summary">Натисніть і утримуйте для скидання якості до типової</string>
-  <string name="morphe_video_quality_dialog_button_resolution_title">Показувати роздільну здатність на кнопці \"Якість\"</string>
-  <string name="morphe_video_quality_dialog_button_resolution_summary">Показувати роздільну здатність, наприклад 1080, замість позначки, наприклад FHD</string>
+  <string name="morphe_video_quality_button_summary">Натисніть і утримуйте, щоб скинути якість до типової</string>
+  <string name="morphe_video_quality_button_entry_label">Мітка, наприклад FHD</string>
+  <string name="morphe_video_quality_button_entry_resolution">Роздільна здатність, наприклад 1080</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">Відстеження серіалів</string>
   <string name="morphe_series_tracker_screen_summary">Стежте за списками відтворення як за серіалами та зберігайте місце перегляду</string>
@@ -2798,7 +2822,7 @@ AVC (H.264)
   <string name="morphe_series_tracker_playback_changed">Цей список відтворення змінився. Відкрийте серіал, щоб вибрати, звідки продовжити</string>
   <string name="morphe_series_tracker_playlist_failed">YouTube не зміг відкрити цей список відтворення</string>
   <string name="morphe_series_tracker_playlist_order">Порядок у списку відтворення</string>
-  <string name="morphe_series_tracker_record_consent">"Записувати прогрес лише для ваших збережених серіалів і відео із закладок
+  <string name="morphe_series_tracker_record_consent">"Записувати прогрес лише для ваших збережених серіалів і відео із закладок.
 
 Ця бібліотека зберігається на цьому пристрої та є спільною для всіх облікових записів YouTube. Елементи керування YouTube \"Призупинити історію\" та \"Очистити історію\" на неї не впливають. Щоб стерти її, скористайтеся Серіали → Більше → Очистити локальний прогрес
 
@@ -2873,8 +2897,6 @@ AVC (H.264)
   <string name="morphe_series_tracker_youtube_progress_title">Використовувати прогрес YouTube</string>
   <string name="morphe_series_tracker_youtube_progress_summary">Продовжуйте дивитися відстежувані серіали з того місця, де зупинилися на іншому пристрої</string>
   <!-- video.speed.button.playbackSpeedButtonPatch -->
-  <string name="morphe_playback_speed_button_cycle_title">Перемикати швидкості натисканням кнопки швидкості відтворення</string>
-  <string name="morphe_playback_speed_button_cycle_summary">Натискання перемикає на наступну швидкість у списку. Натисніть і утримуйте, щоб відкрити меню швидкості</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Швидкості кнопки швидкості відтворення</string>
   <string name="morphe_playback_speed_button_cycle_speeds_summary">Швидкості, між якими перемикається натискання. Після останньої швидкості натискання повертає до першої</string>
   <string name="morphe_playback_speed_button_cycle_speeds_picked">Швидкості кнопки</string>
@@ -2882,7 +2904,8 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_speeds_empty">Виберіть швидкості, між якими перемикається натискання</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Недійсний список швидкостей, скинуто до типового</string>
   <string name="morphe_playback_speed_dialog_button_title">Показувати кнопку \"Швидкість відтворення\"</string>
-  <string name="morphe_playback_speed_dialog_button_summary">Натисніть і утримуйте для скидання швидкості до типової</string>
+  <string name="morphe_playback_speed_button_entry_menu">Натискання відкриває меню швидкості, натискання та утримування скидає швидкість</string>
+  <string name="morphe_playback_speed_button_entry_cycle">Натискання перемикає на наступну швидкість у списку. Натисніть і утримуйте, щоб відкрити меню швидкості</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">Власні швидкості відтворення</string>
   <string name="morphe_custom_playback_speeds_summary">Введіть бажане значення швидкості відтворення</string>
@@ -2980,6 +3003,8 @@ AVC (H.264)
   <string name="morphe_vot_openrouter_not_configured_message">Введіть ваш ключ API OpenRouter у налаштуваннях перед вибором цього постачальника</string>
   <string name="morphe_vot_openrouter_open_website">Відкрити OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">Гучність оригінального звуку</string>
+  <!-- Language that is spoken in the video. -->
+  <string name="morphe_vot_source_language">Вихідна мова</string>
   <string name="morphe_vot_translation_service_title">Постачальник перекладу</string>
   <string name="morphe_vot_translation_volume_title">Гучність перекладу</string>
   <string name="morphe_vot_tts_sample">Час морфінгу!</string>
@@ -3032,6 +3057,10 @@ Yandex отримує посилання та назву кожного віде
   <string name="morphe_vot_yandex_sign_in">Увійти</string>
   <string name="morphe_vot_yandex_sign_in_again">Увійдіть до Yandex знову, щоб використовувати живу озвучку</string>
   <string name="morphe_vot_yandex_sign_in_failed">Не вдалося увійти в Yandex</string>
+  <string name="morphe_vot_yandex_source_language_title">Вихідна мова Yandex</string>
+  <string name="morphe_vot_yandex_source_language_summary">Мова, з якої здійснюється переклад, якщо у відео кілька мов. Автоматичний режим використовується для відео без субтитрів цією мовою</string>
+  <!-- The placeholder is the name of a language, such as English. -->
+  <string name="morphe_vot_yandex_source_language_missing">Це відео не має субтитрів вихідною мовою (%s), використовується автоматичний режим</string>
   <string name="morphe_vot_yandex_token_title">Введіть токен</string>
   <string name="morphe_vot_yandex_token_message">"Використовуйте це, якщо сторінка входу не працює. Вставте токен Yandex для Voice Over Translation, наприклад, з його розширення для браузера, або адресу сторінки, що містить токен
 

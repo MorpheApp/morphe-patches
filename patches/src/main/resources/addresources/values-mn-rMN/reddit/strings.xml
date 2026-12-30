@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Хадгалах</string>
   <string name="morphe_quick_button_entry_follow">Постыг дагах</string>
   <string name="morphe_quick_button_entry_hide">Нуух</string>
-  <string name="morphe_quick_buttons_action_failed">Энэ үйлдлийг гүйцэтгэж чадсангүй. Хуваалцах товчийг ашиглаж үзнэ үү.</string>
+  <string name="morphe_quick_buttons_action_failed">Энэ үйлдлийг гүйцэтгэж чадсангүй. Хуваалцах товчийг дараарай</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Скриншотны цонхыг идэвхгүй болгох</string>
   <string name="morphe_disable_screenshot_popup_summary">Скриншот авөх үед гарч ирэх цонхыг идэвхгүй болгоно</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">\'Коммюнити байгуулах\' талбайг нуух</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Сүүлд зочилсон нийгэмлэгийн хязгаар</string>
-  <string name="morphe_recently_visited_limit_summary">Хэдэн нийгэмлэг хадгалахыг сонгоно уу (%1$s–%2$s). Хэрэв та хязгаарыг бууруулбал, дараагийн удаа нийгэмлэгт зочлох үед Reddit хуучин бүртгэлүүдийг устгана</string>
+  <string name="morphe_recently_visited_limit_summary">Хэдий хэмжээний бүлгэмийг хадгалахыг сонгоно уу (%1$s-%2$s). Хэрэв та хязгаарыг бууруулбал, дараагийн удаа бүлгэмд зочилсон үед Reddit хуучин бичлэгүүдийг устгана</string>
   <string name="morphe_recently_visited_limit_invalid">%1$s-оос %2$s хүртэлх бүхэл тоо оруулна уу</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe тохиргоог харуулах</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Subreddit-д зочилөх үед мэдэгдлийн санал болгох цонхыг автоматаар хаах</string>
   <string name="morphe_permanently_disable_nsfw_title">NSFW контентыг бүрмөсөн идэвхгүй болгох</string>
   <string name="morphe_permanently_disable_nsfw_summary">Бүх бүртгэл болон нэрээ нууцлан үзэх горимд NSFW контент болон NSFW хайлтын үр дүнг идэвхгүй болгоно. Үүнийг буцаан сэргээх боломжгүй</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Бүх бүртгэл болон нэрээ нууцлан үзэх горимд NSFW контент болон NSFW хайлтын үр дүн идэвхгүй болно.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Бүх хаяг болон нэрээгүй гүйлгээн дээр NSFW контент болон NSFW хайлтын үр дүнг идэвхгүй болгоно.
 
-Үүнийг аппликейшн дотор унтраах боломжгүй. Зөвхөн апп-ын өгөгдлийг устгаснаар буцаан сэргээнэ."</string>
+Үүнийг аппликейшн дотроос унтраах боломжгүй. Зөвхөн апп-ын өгөгдлийг устгаснаар буцаан сэргээнэ"</string>
   <string name="morphe_nsfw_blocked_title">NSFW контентыг бүрмөсөн идэвхгүй болгосон</string>
   <string name="morphe_nsfw_blocked_message">NSFW контент бүрэн идэвхгүй болгосон тул энэ контентыг үзэх боломжгүй байна</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW анхааруулгын цонхыг устгах</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! Текст уншихад хэцүү байж магадгүй (%s:1). Аппликейшн энд Reddit-ийн өнгийг хэвээр үлдээжээ</string>
   <string name="morphe_theme_reset_all">Бүх өнгийг сэргээх</string>
   <string name="morphe_theme_reset_all_title">Бүх өнгийг сэргээх үү?</string>
-  <string name="morphe_theme_reset_all_message">Сэдэв өнгө бүр Reddit-ийн өөрийнх нь өнгө рүү шилжинэ. Лого болон фонтын тохиргоо хэвээр үлдэнэ.</string>
+  <string name="morphe_theme_reset_all_message">Өнгө бүр Reddit-ийн үндсэн өнгө рүү шилжинэ. Лого болон фонтын тохиргоо хэвээр үлдэнэ</string>
   <string name="morphe_theme_apply">Хэрэглэх</string>
   <string name="morphe_theme_apply_hint">Шинэ өнгөнүүдийг ашиглахын тулд Reddit-ийг дахин ачаална уу</string>
   <string name="morphe_theme_advanced_colors_title">Ахисан түвшний өнгөнүүд</string>
-  <string name="morphe_theme_advanced_colors_summary">Өнгө бүрийг тус бүрд нь, Material You-ийн эрчим болон дэлгэцийн зурагны товчлуур.</string>
+  <string name="morphe_theme_advanced_colors_summary">Өнгө бүрийг тус бүрээр нь, Material You-ийн хүчин чадал болон дэлгэцийн зурагны товчлуур</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Трэнд хэсгийг нуух</string>
   <string name="morphe_hide_trending_shelves_summary">Фийд болон хайлтын саналуудаас Трэнд хэсгийг нууна</string>
@@ -854,11 +854,11 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_post_cards_screen_summary">Картын загвар, дугуй булан, медиа хэмжээ ба таблет сүлжээ</string>
   <string name="morphe_appearance_section_theme_title">Загвар</string>
   <string name="morphe_appearance_theme_screen_summary">Загварууд, урьдчилан харах ба өнгөнүүд</string>
-  <string name="morphe_app_downgrade_dialog_message">"Энэхүү Reddit-ийн суулгалт &lt;b&gt;%1$s&lt;/b&gt;-оос &lt;b&gt;%2$s&lt;/b&gt; хувилбар руу буурууллаа
+  <string name="morphe_app_downgrade_dialog_message">"Reddit-ийн энэхүү суулгалт &lt;b&gt;%1$s&lt;/b&gt;-ээс &lt;b&gt;%2$s&lt;/b&gt; хувилбар руу буурсан байна
 &lt;br/&gt;&lt;br/&gt;
 Шинэ хувилбарын апп-ын өгөгдөл хуучин хувилбартай нийцэхгүй тул апп зөв ажиллахгүй байж болзошгүй.
 &lt;br/&gt;&lt;br/&gt;
-Хуучин хувилбарыг ашиглахын тулд та Reddit-ийг &lt;b&gt;устгаад&lt;/b&gt;, дараа нь хуучин хувилбарыг суулгах шаардлагатай."</string>
+Хуучин хувилбарыг ашиглахын тулд та Reddit-ийг &lt;b&gt;устгаад&lt;/b&gt;, дараа нь хуучин хувилбарыг суулгах ёстой"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Апп-ын мэдээллийг нээх</string>
   <string name="morphe_app_downgrade_dialog_title">Хуучин хувилбар руу шилжүүлэхийг дэмжихгүй</string>
   <string name="morphe_comments_screen_title">Сэтгэгдэл</string>

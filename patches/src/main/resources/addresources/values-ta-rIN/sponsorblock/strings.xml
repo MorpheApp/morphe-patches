@@ -41,6 +41,9 @@ Second \"item\" text"</string>
   <!-- Notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="morphe_sb_sponsorblock_connection_failure_status">SponsorBlock தற்காலிகமாக கிடைக்கவில்லை (நிலை %s)</string>
   <string name="morphe_sb_vote_failed_unknown_error">பகுதிக்கு வாக்களிக்க முடியவில்லை (நிலை: %1$s %2$s)</string>
+  <string name="morphe_sb_vote_submitted">வாக்கு SponsorBlock-க்கு சமர்ப்பிக்கப்பட்டது</string>
+  <string name="morphe_sb_vote_downvote_submitted">எதிர்ப்பு வாக்கு SponsorBlock-க்கு சமர்ப்பிக்கப்பட்டது</string>
+  <string name="morphe_sb_vote_undo_submitted">வாக்கு நீக்கம் SponsorBlock-க்கு சமர்ப்பிக்கப்பட்டது</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
   <string name="morphe_sb_vote_segment_votes">வாக்குகள் %s</string>

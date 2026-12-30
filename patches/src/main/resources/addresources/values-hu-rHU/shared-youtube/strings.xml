@@ -137,16 +137,16 @@ Legyen %2$s az alapértelmezett kliens?"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">Ennek a beállításnak a kikapcsolása lejátszási problémákat okozhat</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Az Android System WebView ki van kapcsolva vagy nincs telepítve.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Az Android System WebView kikapcsolva vagy nincs telepítve.
 
-A videólejátszáshoz szükség van az Android System WebView-re. Kapcsolja be és frissítse a legújabb verzióra.
+A videólejátszításhoz szükség van az Android System WebViewre. Kapcsolja be és frissítse a legújabb verzióra.
 
-Koppintson az OK gombra az Android System WebView megnyitásához."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Az Android System WebView verziója elavult (%s).
+Koppintson az OK gombra az Android System WebView megnyitásához"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Az Android System WebView elavult (%s verzió).
 
-A videólejátszás esetleg nem működik, amíg az Android System WebView nem frissül a legújabb verzióra.
+A videólejátszítás esetleg nem fog működni, amíg az Android System WebView nem được frissítve a legújabb verzióra.
 
-Koppintson az OK gombra az Android System WebView megnyitásához."</string>
+Koppintson az OK gombra az Android System WebView megnyitásához"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Az Android System WebView nincs telepítve. Telepítse a videólejátszás javításához</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ A bejelentkezéshez nyomja meg alul a folytatás gombot"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Az eredeti audiót játssza vissza a komprimált dinamikus tartományú verzió helyett</string>
   <string name="morphe_disable_loudness_normalization_title">Hangszint-normalizálás letiltása</string>
   <string name="morphe_disable_loudness_normalization_summary">A hangos audiót az eredeti hangerőben játssza vissza, ehelyez a standard szintre csökkentve</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Audiofókusz figyelmen kívül hagyása</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Keverje a hangot zenével, játékokkal, podcastekkel vagy egy másik alkalmazás streameivel úgy, hogy egyik sem állítaná meg a másikat</string>
+  <string name="morphe_ignore_audio_focus_summary">Ugyanlyen fut le, mint a hangot lejátsszó vagy rögzítő egyéb alkalmazások. A lejátszás nem áll meg telefonhívások vagy ébrendítők esetén sem</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Eredeti hang kikényszerítése</string>
   <string name="morphe_force_original_audio_summary">Mindig a videó eredeti hangsávját játssza le, nem a szinkronizált változatot</string>
@@ -305,9 +309,9 @@ A bejelentkezéshez nyomja meg alul a folytatás gombot"</string>
   <string name="morphe_video_effects_custom_error_message">"A videók effekt nélkül jelennek meg, amíg a kód nem javul. Add át ezt a hibát annak az AI-nak, amely írta a kódot:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"A kód egy függvényen vagy kommenten belül ér véget, így valószínűleg le lett vágva a másolás vagy a beillesztés során. A beillesztett szöveg %s karakternél le lehet vágva.
+  <string name="morphe_video_effects_custom_cut_off_message">"A kód egy függvényen vagy megjegyzésen belül ér véget, így valószínűleg le lett vágva a másolás vagy beillesztés során. A beillesztett szöveg %s karakter után le lehet vágva.
 
-Kérjen rövidebb kódot a MI-tól, vagy illessze be a kódot részletekben."</string>
+Kérjen rövidebb kódot az MI-től, vagy illessze be a kódot részletekben"</string>
   <string name="morphe_video_effects_custom_copy_error">Hiba másolása</string>
   <string name="morphe_video_effects_custom_save_anyway">Mégis mentés</string>
   <string name="morphe_video_effects_custom_delete_title">Törle lje az effektet?</string>
@@ -414,11 +418,15 @@ Ha később kikapcsolod, ajánlott törölni az alkalmazás adatait, hogy elker�
   <string name="morphe_custom_font_file_summary">Válasszon ki egy TTF vagy OTF betűtípusfájlt</string>
   <string name="morphe_custom_font_file_invalid">A kiválasztott fájl nem TTF vagy OTF betűtípus</string>
   <string name="morphe_custom_font_failed_to_load">Az egyéni betűtípus betöltése nem sikerült, ezért ki van kapcsolva</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Üvegstílus</string>
+  <string name="morphe_glass_style_summary">A matt üveg homályosítja azt, ami mögötte van, a folyékony üveg pedig meghajlítja azt. A Kikapcsolva opció mindenhol kikapcsolja az üvegэффектust, függetlenül attól, hogy mit választottal alul</string>
+  <string name="morphe_glass_style_entry_frosted">Matt</string>
+  <string name="morphe_glass_style_entry_liquid">Folyékony</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Üveges menük</string>
-  <string name="morphe_glass_menus_screen_summary">A menük matt üvegként jelennek meg a mögöttük lévő elmosódott tartalom felett</string>
+  <string name="morphe_glass_menus_screen_title">Menük</string>
   <string name="morphe_glass_menus_title">Üveges menük engedélyezése</string>
-  <string name="morphe_glass_menus_summary">A menük és a lapok alsó része matt üvegként jelenik meg, mögöttük lévő tartalom pedig elmosódik</string>
+  <string name="morphe_glass_menus_summary">Üveges megjelenítést alkalmaz a menükre és a lapátra, miközben a mögötte lévő tartalmat elmosja</string>
   <string name="morphe_glass_menus_opacity_summary">Mibennyeg takarja a menü az elmosódott tartalmat (0 az teljesen átlátszó, 100 az átfogó)</string>
   <string name="morphe_glass_menus_blur_title">Elmosódás</string>
   <string name="morphe_glass_menus_blur_summary">Mennyire mosódik el a menü mögött lévő tartalom</string>
@@ -505,6 +513,8 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
   <string name="morphe_appearance_title">Megjelenés</string>
   <string name="morphe_buttons_category_title">Gombok</string>
   <string name="morphe_glass_category_title">Üveg</string>
+  <string name="morphe_glass_places_category_title">Hol használható</string>
+  <string name="morphe_glass_screen_summary">Üveges effekt a navigációs sávon, a minilejárón, a menükön és az alkalmazás egyéb részein</string>
   <string name="morphe_cancel">Mégse</string>
   <string name="morphe_comments_screen_summary">Válaszd ki, mely elemek jelenjenek meg a megjegyzéseknél</string>
   <string name="morphe_comment_translate_title">Hozzászólások fordítása</string>

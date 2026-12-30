@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">ซ่อนชั้นวาง \'เริ่มสร้างชุมชน\'</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">ขีดจำกัดของชุมชนที่เข้าชมล่าสุด</string>
-  <string name="morphe_recently_visited_limit_summary">เลือกจำนวนชุมชนที่ต้องการเก็บไว้ (%1$s–%2$s) หากคุณลดขีดจำกัดลง Reddit จะลบรายการที่เก่ากว่าในครั้งต่อไปที่คุณเข้าชมชุมชน</string>
+  <string name="morphe_recently_visited_limit_summary">เลือกจำนวนคอมมูนิตี้ที่จะเก็บไว้ (%1$s-%2$s) หากคุณลดขีดจำกัดลง Reddit จะลบรายการเก่าออกในครั้งถัดไปที่คุณเข้าชมคอมมูนิตี้</string>
   <string name="morphe_recently_visited_limit_invalid">ป้อนจำนวนเต็มตั้งแต่ %1$s ถึง %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">แสดงการตั้งค่า Morphe</string>
@@ -555,7 +555,7 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">ปิดใช้งานเนื้อหา NSFW และผลการค้นหา NSFW สำหรับทุกบัญชีและการท่องเว็บแบบไม่ระบุตัวตน การดำเนินการนี้ไม่สามารถย้อนกลับได้</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"เนื้อหา NSFW และผลการค้นหา NSFW จะถูกปิดใช้งานสำหรับทุกบัญชีและการท่องเว็บแบบไม่ระบุตัวตน
 
-ไม่สามารถปิดการตั้งค่านี้ในแอปได้ การล้างข้อมูลแอปเท่านั้นที่จะย้อนกลับการดำเนินการนี้ได้"</string>
+ไม่สามารถปิดการตั้งค่านี้ได้ในแอป การล้างข้อมูลแอปเท่านั้นที่จะยกเลิกการตั้งค่านี้ได้"</string>
   <string name="morphe_nsfw_blocked_title">เนื้อหา NSFW ถูกปิดใช้งานอย่างถาวร</string>
   <string name="morphe_nsfw_blocked_message">เนื้อหานี้ไม่พร้อมใช้งานเนื่องจากเนื้อหา NSFW ถูกปิดใช้งานถาวร</string>
   <string name="morphe_remove_nsfw_dialog_title">นำกล่องโต้ตอบคำเตือน NSFW ออก</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! ข้อความอาจอ่านยาก (%s:1) แอปจะยังคงใช้สีของ Reddit ในส่วนนั้น</string>
   <string name="morphe_theme_reset_all">รีเซ็ตสีทั้งหมด</string>
   <string name="morphe_theme_reset_all_title">รีเซ็ตสีทั้งหมดหรือไม่?</string>
-  <string name="morphe_theme_reset_all_message">สีของธีมทั้งหมดจะกลับไปเป็นสีของ Reddit ส่วนการตั้งค่าโลโก้และแบบอักษรจะยังคงเดิม</string>
+  <string name="morphe_theme_reset_all_message">สีของธีมทั้งหมดจะกลับเป็นค่าเริ่มต้นของ Reddit โดยที่โลโก้และการตั้งค่าแบบอักษรจะยังคงเดิม</string>
   <string name="morphe_theme_apply">นำไปใช้</string>
   <string name="morphe_theme_apply_hint">รีสตาร์ท Reddit เพื่อใช้สีใหม่</string>
   <string name="morphe_theme_advanced_colors_title">สีขั้นสูง</string>
-  <string name="morphe_theme_advanced_colors_summary">การตั้งค่าสีแยกกัน ความเข้มของ Material You และปุ่มวอลเปเปอร์</string>
+  <string name="morphe_theme_advanced_colors_summary">สีแต่ละสีแยกกัน, ความเข้มของ Material You และปุ่มวอลเปเปอร์</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">ซ่อนชั้นวางกำลังเป็นที่นิยม</string>
   <string name="morphe_hide_trending_shelves_summary">ซ่อนชั้นวางที่กำลังมาแรงจากฟีดและคำแนะนำในการค้นหา</string>
@@ -854,11 +854,11 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_post_cards_screen_summary">รูปแบบการ์ด, การ์ดมุมโค้ง, ขนาดสื่อ และตารางบนแท็บเล็ต</string>
   <string name="morphe_appearance_section_theme_title">ธีม</string>
   <string name="morphe_appearance_theme_screen_summary">ธีม, การแสดงตัวอย่าง และสี</string>
-  <string name="morphe_app_downgrade_dialog_message">"แอป Reddit ที่ติดตั้งอยู่ถูกลดเวอร์ชันจาก &lt;b&gt;%1$s&lt;/b&gt; เป็น &lt;b&gt;%2$s&lt;/b&gt;
+  <string name="morphe_app_downgrade_dialog_message">"การติดตั้ง Reddit นี้ถูกลดเวอร์ชันจาก &lt;b&gt;%1$s&lt;/b&gt; เป็น &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-ข้อมูลแอปจากเวอร์ชันที่ใหม่กว่าไม่สามารถใช้งานกับเวอร์ชันที่เก่ากว่าได้ และอาจทำให้แอปทำงานไม่ถูกต้อง
+ข้อมูลแอปจากเวอร์ชันที่ใหม่กว่าจะไม่ทำงานกับเวอร์ชันที่เก่ากว่า และแอปอาจทำงานไม่ถูกต้อง
 &lt;br/&gt;&lt;br/&gt;
-หากต้องการใช้เวอร์ชันที่เก่ากว่า คุณต้อง &lt;b&gt;ถอนการติดตั้ง&lt;/b&gt; Reddit ก่อน แล้วจึงติดตั้งเวอร์ชันที่เก่ากว่า"</string>
+หากต้องการใช้เวอร์ชันที่เก่ากว่า คุณต้อง &lt;b&gt;ถอนการติดตั้ง&lt;/b&gt; Reddit แล้วจึงติดตั้งเวอร์ชันที่เก่ากว่า"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">เปิดข้อมูลแอป</string>
   <string name="morphe_app_downgrade_dialog_title">ไม่รองรับการลดเวอร์ชัน</string>
   <string name="morphe_comments_screen_title">ความคิดเห็น</string>

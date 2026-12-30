@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Hifadhi</string>
   <string name="morphe_quick_button_entry_follow">Fuata posta</string>
   <string name="morphe_quick_button_entry_hide">Ficha</string>
-  <string name="morphe_quick_buttons_action_failed">Imeshindwa kutekeleza kitendo hiki. Jaribu kitufe cha Shiriki.</string>
+  <string name="morphe_quick_buttons_action_failed">Hakuwezi kutekeleza kitendo hiki. Jaribu kitufe cha Shiriki</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Zima popup ya picha ya skrini</string>
   <string name="morphe_disable_screenshot_popup_summary">Huzima popup inayotokea wakati wa kupiga picha ya skrini</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Ficha rafu ya \"Anzisha jamii\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Kikomo cha jumuiya zilizotembelewa hivi karibuni</string>
-  <string name="morphe_recently_visited_limit_summary">Chagua idadi ya jumuiya za kubaki nazo (%1$s–%2$s). Ukipunguza kikomo, Reddit huondoa entries za zamani wakati utakapotembelea jumuiya inayofuata</string>
+  <string name="morphe_recently_visited_limit_summary">Chagua ni jamii ngapi za kubakiza (%1$s-%2$s). Ukipunguza kikomo, Reddit huondoa entries za zamani wakati ujao utakapotembelea jamii</string>
   <string name="morphe_recently_visited_limit_invalid">Ingiza namba nzima kuanzia %1$s hadi %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Onyesha mipangilio ya Morphe</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Hufunga kiotomatiki kidirisha cha pendekezo la taarifa unapotembelea subreddit</string>
   <string name="morphe_permanently_disable_nsfw_title">Zima maudhui ya NSFW moja kwa moja</string>
   <string name="morphe_permanently_disable_nsfw_summary">Huzima maudhui ya NSFW na matokeo ya utafutaji wa NSFW kwa akaunti zote na uvinjari wa siri. Hii haiwezi kubadilishwa</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Maudhui ya NSFW na matokeo ya utafutaji wa NSFW yatazimwa kwa akaunti zote na uvinjari wa siri.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Maudhui ya NSFW na matokeo ya utafutaji ya NSFW yatazimwa kwa akaunti zote na uvinjari wa bila jina.
 
-Hii haiwezi kuzimwa ndani ya programu. Kufuta data ya programu pekee ndiko kunakoweza kuirejesha."</string>
+Hii haiwezi kuzimwa kwenye programu. Kufuta data ya programu pekee ndiko kunafuta mpangilio huu"</string>
   <string name="morphe_nsfw_blocked_title">Maudhui ya NSFW yamezimwa moja kwa moja</string>
   <string name="morphe_nsfw_blocked_message">Maudhui haya hayapatikani kwa sababu maudhui ya NSFW yamezimwa moja kwa moja</string>
   <string name="morphe_remove_nsfw_dialog_title">Ondoa dialog ya onyo la NSFW</string>
@@ -672,11 +672,11 @@ Hii haiwezi kuzimwa ndani ya programu. Kufuta data ya programu pekee ndiko kunak
   <string name="morphe_theme_contrast_bad_boxes">! Maandishi yanaweza kuwa magumu kusomeka (%s:1). Programu inabaki na rangi ya Reddit hapo</string>
   <string name="morphe_theme_reset_all">Rudisha rangi zote</string>
   <string name="morphe_theme_reset_all_title">Rudisha rangi zote?</string>
-  <string name="morphe_theme_reset_all_message">Kila rangi ya mandhari inarudi kwenye rangi ya Reddit. Nembo na mipangilio ya fonti inabaki.</string>
+  <string name="morphe_theme_reset_all_message">Kila rangi ya mandhari inarudi kwenye rangi ya Reddit yenyewe. Nembo na mipangilio ya fonti inabaki</string>
   <string name="morphe_theme_apply">Tumia</string>
   <string name="morphe_theme_apply_hint">Anzisha upya Reddit ili kutumia rangi mpya</string>
   <string name="morphe_theme_advanced_colors_title">Rangi za juu</string>
-  <string name="morphe_theme_advanced_colors_summary">Kila rangi peke yake, nguvu ya Material You na kitufe cha wallpaper.</string>
+  <string name="morphe_theme_advanced_colors_summary">Kila rangi peke yake, nguvu ya Material You na kitufe cha picha ya ukuta</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Ficha rafu za Trending</string>
   <string name="morphe_hide_trending_shelves_summary">Ficha rafu za Trending kutoka kwenye feed na mapendekezo ya utafutaji</string>
@@ -856,9 +856,9 @@ Hii haiwezi kuzimwa ndani ya programu. Kufuta data ya programu pekee ndiko kunak
   <string name="morphe_appearance_theme_screen_summary">Mandhari, onyesho la kukagua na rangi</string>
   <string name="morphe_app_downgrade_dialog_message">"Usakinishaji huu wa Reddit ulishushwa toleo kutoka &lt;b&gt;%1$s&lt;/b&gt; hadi &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-Data ya programu kutoka kwa toleo jipya haifanyi kazi na matoleo ya zamani na programu inaweza isifanye kazi kwa usahihi.
+Data ya programu kutoka toleo jipya haifanyi kazi na matoleo ya zamani na programu inaweza isifanye kazi ipasavyo.
 &lt;br/&gt;&lt;br/&gt;
-Ili kutumia toleo la zamani, lazima &lt;b&gt;uondoe&lt;/b&gt; Reddit na kisha usakinishe toleo la zamani."</string>
+Ili kutumia toleo la zamani, lazima &lt;b&gt;uondoe&lt;/b&gt; Reddit na kisha usakinishe toleo la zamani"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Fungua info ya programu</string>
   <string name="morphe_app_downgrade_dialog_title">Kushusha toleo hakuungwi mkono</string>
   <string name="morphe_comments_screen_title">Maoni</string>

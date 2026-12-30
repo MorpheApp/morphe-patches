@@ -553,6 +553,8 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Membuat karya seni pada pemutar mini kaca menjadi bulat, dan memutarnya seperti piringan hitam saat lagu diputar</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Sembunyikan bilah kemajuan</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Menyembunyikan bilah kemajuan di bagian bawah pemutar mini kaca</string>
+  <string name="morphe_music_liquid_glass_tint_title">Rona</string>
+  <string name="morphe_music_liquid_glass_tint_summary">Menambahkan lapisan lembut sehingga ikon dan teks tetap mudah dibaca di atas konten yang cerah</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Beranda</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Sampel</string>
@@ -702,9 +704,9 @@ Memerlukan login dengan akun Discord Anda"</string>
   <string name="morphe_music_soundproof_sheet_live_failed">Tidak dapat terhubung ke SoundProof. Suara berasal dari database harian, dan pemungutan suara tidak tersedia</string>
   <string name="morphe_music_soundproof_vote_failed_toast">Pemungutan suara SoundProof gagal</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"Data artis berasal dari SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), yang diunduh sekali sehari. Melewati tidak mengirimkan apa pun tentang apa yang Anda mainkan. Membuka lembar SoundProof mengirimkan nama artis saat ini ke server SoundProof untuk menampilkan pemungutan suara terbaru dan untuk memberikan suara. Server membedakan pemilih berdasarkan alamat IP, sehingga suara Anda mungkin muncul secara berbeda di jaringan lain.
+  <string name="morphe_music_soundproof_about_summary">"Data artis berasal dari SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), diunduh sekali sehari. Melewatkan ini berarti tidak mengirim apa pun tentang apa yang Anda putar. Membuka lembar SoundProof akan mengirimkan nama artis saat ini ke server SoundProof untuk menampilkan voting terbaru dan untuk memberikan suara. Server membedakan pemilih berdasarkan alamat IP, jadi suara Anda mungkin terlihat berbeda di jaringan lain.
 
-Basis data ini dilisensikan di bawah ODC Open Database License (ODbL). Entri dari Soul Over AI oleh xoundbyte dilisensikan di bawah CC BY 4.0. Tidak terafiliasi dengan atau didukung oleh SoundProof atau Soul Over AI."</string>
+Database ini dilisensikan di bawah ODC Open Database License (ODbL). Entri dari Soul Over AI oleh xoundbyte dilisensikan di bawah CC BY 4.0. Tidak terafiliasi dengan atau didukung oleh SoundProof atau Soul Over AI"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">Video, album, dan single baru dari artis dan channel yang Anda langganan akan muncul di sini</string>
   <string name="morphe_music_subscriptions_loading">Memuat sisa langganan Anda</string>
@@ -730,7 +732,6 @@ Basis data ini dilisensikan di bawah ODC Open Database License (ODbL). Entri dar
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">Tombol aksi kaca</string>
   <string name="morphe_music_glass_action_buttons_summary">Menampilkan tombol aksi pemutar, seperti suka dan bagikan, dengan gaya kaca, sehingga tetap terbaca di atas karya seni yang bergerak</string>
   <string name="morphe_music_sharp_album_art_corners_title">Sudut sampul album tajam</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Menampilkan sampul album pemutar dengan sudut persegi, bukan sudut bulat</string>
@@ -760,14 +761,14 @@ Basis data ini dilisensikan di bawah ODC Open Database License (ODbL). Entri dar
   <string name="morphe_music_lyrics_source_all_disabled">Semua penyedia dinonaktifkan - lirik bawaan dan lirik tertanam</string>
   <string name="morphe_music_lyrics_source_reset_title">Setel ulang urutan penyedia?</string>
   <string name="morphe_music_lyrics_source_reset_message">Kembalikan penyedia ke urutan prioritas bawaan</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Daftar Kata Rime juga memerlukan UniDict: di penyedia Kamus Luring, centang \"Karakter Mandarin dan Kanton (UniDict)\" dan biarkan selesai diunduh terlebih dahulu. Tanpa itu, daftar yang membaca karakter tidak menghasilkan pelafalan.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Daftar Kata Rime juga memerlukan UniDict: di penyedia Kamus Luring, centang \"Karakter Mandarin dan Kanton (UniDict)\" dan biarkan proses pengunduhannya selesai terlebih dahulu. Tanpa itu, daftar yang membaca karakter tidak akan menghasilkan pembacaan.
 
-Centang daftar yang harus dibaca Daftar Kata Rime, lalu ketuk Simpan untuk mengunduhnya. Daftar yang Anda tambahkan akan dihapus saat centangnya dilepas.
+Centang daftar yang harus dibaca oleh Daftar Kata Rime, lalu ketuk Simpan untuk mengunduhnya. Daftar yang Anda tambahkan akan dihapus saat Anda menghapus centangnya.
 
-Setiap daftar adalah tabel kata-ke-pelafalan Anda sendiri, berupa .dict.yaml dengan baris seperti:
+Setiap daftar adalah tabel kata-ke-pembacaan Anda sendiri, sebuah .dict.yaml dengan baris seperti:
 字 ham
 典 din2
-Tab memisahkan kolom: kata, pelafalannya, dan opsional bobot pelafalan itu. Baris yang diawali # diabaikan. Daftar yang diimpor header juga akan diunduh."</string>
+Tab memisahkan kolom: kata, pembacaannya, dan opsional bobot dari pembacaan tersebut. Baris yang dimulai dengan # akan diabaikan. Daftar yang diimpor oleh header juga akan diunduh"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Tidak ada daftar kata Rime yang dicentang untuk bahasa di atas. Ketuk nama ini untuk mencentangnya, atau pilih bahasa yang memiliki daftar</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Tambah Daftar Kata Rime</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">Berkas .dict.yaml, atau zip yang berisi satu, dengan baris seperti 字 ham dan 典 din2. Tab memisahkan kata, pelafalannya, dan opsional bobot pelafalan itu. Daftar yang diimpor header juga akan diunduh. Daftar diambil saat Anda mencentangnya dan mengetuk Simpan, dan lisensinya menjadi tanggung jawab Anda untuk diperiksa</string>
@@ -829,8 +830,8 @@ Tab memisahkan kolom: kata, pelafalannya, dan opsional bobot pelafalan itu. Bari
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Ambil lirik otomatis saat mengunduh</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Simpan lirik secara terpisah untuk lagu dan daftar putar yang diunduh, termasuk unduhan yang sudah ada, hapus lirik saat unduhan dihapus, dan tambahkan ke file audio yang diekspor</string>
   <string name="morphe_music_lyrics_download_notif_title">Lirik offline</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Mencari lagu untuk lirik offline...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Menyimpan lirik offline (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Mencari lagu untuk lirik luring…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Menyimpan lirik luring (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Lirik offline disimpan (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Dapatkan token</string>
   <string name="morphe_music_token_dialog_log_in">Masuk</string>
@@ -854,11 +855,11 @@ Langkah-langkah untuk menempel cookie:
 2. Buka DevTools $\rightarrow$ Application $\rightarrow$ Cookies $\rightarrow$ open.spotify.com
 3. Salin nilai \"sp_dc\""</string>
   <string name="morphe_music_spotify_login_title">Masuk ke Spotify</string>
-  <string name="morphe_music_spotify_login_confirm">"Halaman masuk Spotify terbuka di aplikasi ini, dan cookie sp_dc akan disimpan setelah Anda masuk.
+  <string name="morphe_music_spotify_login_confirm">"Halaman login Spotify terbuka di aplikasi ini, dan cookie sp_dc akan disimpan setelah Anda masuk.
 
 Menggunakan akun Spotify dengan cara ini tidak didukung oleh ketentuan penggunaan Spotify, dan Spotify dapat memblokir atau menonaktifkan akun tersebut.
 
-Masuk dengan email dan kata sandi atau kode masuk. Masuk dengan Google, Facebook atau Apple mungkin tidak berhasil di sini."</string>
+Masuk dengan email dan kata sandi atau kode login. Masuk dengan Google, Facebook atau Apple mungkin tidak berhasil di sini"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc disimpan</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc dihapus</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc tidak lagi berfungsi. Tempelkan yang baru di pengaturan</string>
@@ -867,7 +868,7 @@ Masuk dengan email dan kata sandi atau kode masuk. Masuk dengan Google, Facebook
   <string name="morphe_music_spicylyrics_key_title">Kunci klien Spicy Lyrics</string>
   <string name="morphe_music_spicylyrics_key_dialog_instruction">"Tambahkan Morphe dari katalog aplikasi Spicy Lyrics, lalu tempelkan kunci klien yang Anda terima.
 
-Gunakan kunci yang dapat dipublikasikan (sl_pk_...). Jangan pernah memasukkan kunci rahasia (sl_sk_...) - kunci rahasia harus tetap berada di server."</string>
+Gunakan kunci publishable (sl_pk_...). Jangan pernah memasukkan kunci rahasia (sl_sk_...) - kunci rahasia harus tetap berada di server"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: kunci klien disimpan</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: kunci klien dihapus</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: kunci klien tidak valid - gunakan kunci publishable yang dimulai dengan sl_pk_</string>
@@ -1020,8 +1021,8 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_share_photo_failed">Tidak dapat memuat gambar yang dipilih</string>
   <string name="morphe_music_lyrics_share_card_cta">Bagikan kartu</string>
   <string name="morphe_music_lyrics_copy_text_cta">Salin teks</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Memuat foto...</string>
-  <string name="morphe_music_lyrics_share_preparing">Membuat kartu...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Memuat foto…</string>
+  <string name="morphe_music_lyrics_share_preparing">Membuat kartu…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Sampel warna %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Trek tidak dikenal</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Karakter Tionghoa dan Kantonis (UniDict, ~8 MB)</string>
@@ -1170,11 +1171,11 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_mini_line_limits_title">Batas panjang baris</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Batas baris lirik dan artis untuk miniplayer dan MediaSession, serta bobot karakter lebar penuh</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Batas baris lirik
-Pecah lirik yang lebih panjang menjadi dua bagian yang seimbang. 0 menonaktifkan pemisahan."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_artist">"Batas baris Artis
-Bagi format trek yang terisi menjadi bingkai siklus. 0 menonaktifkan pembagian."</string>
+Pecah lirik yang lebih panjang menjadi dua bagian yang seimbang. 0 menonaktifkan pemecahan"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_artist">"Batas baris artis
+Pecah format trek yang terisi menjadi frame yang berputar. 0 menonaktifkan pemecahan"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"Bobot karakter lebar penuh
-Berlaku untuk kedua batas. Pada 1,75, empat karakter lebar penuh dihitung sebagai 7."</string>
+Berlaku untuk kedua batas. Pada 1,75, empat karakter lebar penuh dihitung sebagai 7"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">Masukkan batas bilangan bulat dari 0 hingga 10000 dan bobot karakter lebih dari 0</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">Jeda instrumental</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">Ditampilkan di miniplayer dan MediaSession selama jeda instrumental. Setiap baris adalah satu bingkai animasi. {t} adalah judul, {a} adalah artis dan {lrc} adalah baris lirik terakhir</string>
@@ -1269,9 +1270,9 @@ Ketuk dua kali di bawah untuk merekam segmen SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_no_text">1 lirik untuk diselaraskan - melainkan ditranskripsikan</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC tidak dapat memproses trek ini</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">Kredit QuickLRC telah habis untuk trek ini</string>
-  <string name="morphe_music_lyrics_about_summary">"Lirik dicocokkan berdasarkan judul dan artis, metadata yang tidak biasa mungkin tidak menemukan apa-apa atau versi yang salah. Gunakan refresh untuk beralih versi. Penyedia yang ditandai * memerlukan token. Tidak semua penyedia yang diaktifkan selalu diminta sesuai urutan Anda, tetapi merespons berdasarkan kecepatan mereka.
+  <string name="morphe_music_lyrics_about_summary">"Lirik dicocokkan berdasarkan judul dan artis, metadata yang tidak biasa mungkin tidak menemukan apa pun atau versi yang salah. Gunakan refresh untuk mengganti versi. Penyedia yang ditandai * memerlukan token. Semua penyedia yang diaktifkan tidak selalu diminta sesuai urutan Anda, tetapi merespons berdasarkan kecepatan mereka.
 
-Lirik berasal dari layanan pihak ketiga yang tidak berafiliasi, disponsori, atau didukung oleh Morphe. Masing-masing digunakan apa adanya: lirik, ketersediaan, dan lisensinya tetap berada di layanan tersebut dan pemberi lisensi, serta menggunakannya dapat tunduk pada syarat layanan mereka. Yang dikirim ke layanan yang diaktifkan hanyalah lookup yang Anda minta - yaitu judul, artis, dan, dimana layanan itu memerlukannya, ID video. Titik akhir AI opsional dan transkripsi QuickLRC hanya berjalan setelah Anda mengkonfigurasinya, dan menerima teks lirik atau URL video trek."</string>
+Lirik berasal dari layanan pihak ketiga yang tidak terafiliasi, disponsori, atau didukung oleh Morphe. Masing-masing digunakan apa adanya: lirik, ketersediaannya, dan lisensinya tetap berada pada layanan tersebut dan pemberi lisensinya, dan penggunaannya dapat tunduk pada persyaratan layanan mereka. Apa yang sampai ke layanan yang diaktifkan hanyalah pencarian yang Anda minta - judul, artis, dan jika layanan tersebut memerlukannya, ID video. Endpoint AI opsional dan transkripsi QuickLRC hanya berjalan setelah Anda mengonfigurasinya, dan menerima teks lirik atau URL video trek tersebut"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Hanya aktifkan penyedia yang Anda gunakan, atau biarkan default - permintaan terus-menerus dapat membebani situs lirik komunitas kecil</string>
   <string name="morphe_music_lyrics_hide_info_title">Sembunyikan baris kredit</string>
   <string name="morphe_music_lyrics_hide_info_summary">Sembunyikan baris kredit yang ditampilkan di bawah lirik</string>
@@ -1386,9 +1387,9 @@ Lirik berasal dari layanan pihak ketiga yang tidak berafiliasi, disponsori, atau
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Tidak ada tautan %s yang ditemukan untuk lagu ini</string>
   <string name="morphe_music_background_audio_video_search_title">Cari di latar belakang</string>
-  <string name="morphe_music_background_audio_video_search_summary">Mencari versi lain dari setiap trek saat diputar, sehingga peralihan menjadi lebih cepat dan titik pada sakelar menunjukkan bahwa video musik telah ditemukan. Menggunakan lebih banyak data dan baterai</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Cari di Wi-Fi saja</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">Pencarian di latar belakang dijeda pada data seluler. Mengetuk sakelar tetap akan melakukan pencarian</string>
+  <string name="morphe_music_audio_video_search_summary">Mencari versi lain dari setiap trek saat diputar, sehingga peralihan menjadi lebih cepat dan titik pada sakelar menunjukkan bahwa video musik telah ditemukan. Menggunakan lebih banyak data dan baterai</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Wi-Fi saja</string>
+  <string name="morphe_music_audio_video_search_entry_always">Selalu</string>
   <string name="morphe_music_audio_video_switch_versions">Pilih versi</string>
   <string name="morphe_music_audio_video_switch_search_again">Cari lagi</string>
   <string name="morphe_music_audio_video_switch_current_picture">Tampilkan video saat ini</string>
@@ -1673,9 +1674,19 @@ Lirik berasal dari layanan pihak ketiga yang tidak berafiliasi, disponsori, atau
   <string name="morphe_music_smart_downloads_sync_other_account_message">"Daftar putar cadangan perangkat ini tidak ditemukan di akun ini. Daftar tersebut telah diubah atau dihapus, atau akun lain sedang masuk.
 
 Gunakan akun ini untuk pencadangan mulai sekarang?"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">Hai, saya kembali dengan Favorit Anda! Memulihkan %1$s lagu (%2$s dimasukkan ke antrean unduhan).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Hei, aku kembali dengan Favoritmu! Memulihkan %1$s lagu (%2$s antre untuk diunduh)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">Hai, saya kembali dengan Favorit Anda!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Saya juga merindukan Anda! Smart downloads favorit Anda sudah kembali di sini.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Aku juga merindukanmu! Unduhan Pintar favoritmu sudah kembali di sini</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">Bahasa dan layanan yang digunakan untuk menerjemahkan komentar</string>
+  <string name="morphe_live_chat_translate_exclude_title">Bahasa yang dikecualikan</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Komentar dalam bahasa ini tidak diterjemahkan</string>
+  <string name="morphe_caption_language_search">Cari bahasa</string>
+  <string name="morphe_caption_language_no_matches">Tidak ada bahasa yang cocok</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Penyedia terjemahan</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">Kunci API DeepL</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">Kunci API DeepL Anda. Google Translate digunakan jika DeepL gagal, seperti saat batas bulanan kunci tercapai</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">misalnya sembunyikan tombol upgrade, tampilkan lirik, lewati segmen sponsor</string>
   <string name="morphe_settings_assistant_offtopic_note">Saya hanya menemukan setelan untuk menyesuaikan dan memodifikasi aplikasi YouTube Music. Coba sesuatu seperti \"sembunyikan tombol upgrade\" atau \"tampilkan lirik\"</string>
@@ -1844,9 +1855,9 @@ Gunakan akun ini untuk pencadangan mulai sekarang?"</string>
   <string name="morphe_music_ask_music_replace_message">Ganti %s dengan lagu lain</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogram</string>
-  <string name="morphe_music_spectrogram_summary">Menambahkan Spektrogram ke menu pemutar, yang menampilkan spektrogram langsung dari lagu</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">Tombol spektrogram di bilah atas</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">Memindahkan Spektrogram dari menu pemutar ke bilah atas pemutar</string>
+  <string name="morphe_music_spectrogram_button_summary">Menampilkan spektrogram lagu secara langsung</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">Di menu pemutar</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">Di bilah atas pemutar</string>
   <string name="morphe_music_spectrogram_settings">Setelan</string>
   <string name="morphe_music_spectrogram_now">sekarang</string>
   <string name="morphe_music_spectrogram_waiting">Putar lagu untuk melihatnya di sini</string>

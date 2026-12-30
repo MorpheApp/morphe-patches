@@ -30,7 +30,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_android_auto_uploaded_albums">上傳的專輯</string>
   <string name="morphe_music_android_auto_uploaded_artists">上傳的藝人</string>
   <!-- app.morphe.patches.music.interaction.jam -->
-  <string name="morphe_music_jam_update_host_controls">更新主機的 Jam 修補程式以使用暫停與繼續</string>
+  <string name="morphe_music_jam_update_host_controls">更新主機端 Jam 補丁以使用暫停和恢復</string>
   <string name="morphe_music_jam_probe_title">Jam 佇列分享</string>
   <string name="morphe_music_jam_probe_summary">主持或加入附近的 Jam 並透過 Jam Layer 編輯其佇列</string>
   <string name="morphe_music_jam_enabled_title">啟用 Jam 佇列分享</string>
@@ -553,6 +553,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">將玻璃迷你播放器的封面設為圓形，並在歌曲播放時像唱片一樣旋轉</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">隱藏進度條</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">隱藏玻璃迷你播放器底部的進度條</string>
+  <string name="morphe_music_liquid_glass_tint_title">著色</string>
+  <string name="morphe_music_liquid_glass_tint_summary">添加一個柔和層，使圖標和文字在明亮內容上依然易於閱讀</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">首頁</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">樣本</string>
@@ -702,9 +704,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_sheet_live_failed">無法連接到 SoundProof。投票數據來自每日資料庫，目前無法投票</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof 投票失敗</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"藝人數據來自 SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps)，每天下載一次。跳過不會發送任何關於您播放內容的資訊。開啟 SoundProof 表格會將目前的藝人名稱發送到 SoundProof 伺服器，以顯示最新投票並進行投票。伺服器透過 IP 地址區分投票者，因此您的投票在另一個網路上的顯示方式可能會有所不同。
+  <string name="morphe_music_soundproof_about_summary">"藝人數據來自 SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps)，每天下載一次。跳過則不會發送任何關於您播放內容的信息。打開 SoundProof 表格會將當前藝人名稱發送到 SoundProof 服務器，以顯示最新投票並進行投票。服務器通過 IP 地址區分投票者，因此您的投票在另一個網絡上可能會顯示不同。
 
-該資料庫採用 ODC 開放資料庫許可證 (ODbL) 授權。來自 xoundbyte 的 Soul Over AI 條目採用 CC BY 4.0 授權。與 SoundProof 或 Soul Over AI 無關且未獲得其認可。"</string>
+該數據庫根據 ODC 開放數據庫許可證 (ODbL) 授權。來自 xoundbyte 的 Soul Over AI 條目根據 CC BY 4.0 授權。不隸屬於或由 SoundProof 或 Soul Over AI 背書"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">您訂閱的藝人和頻道的新影片、專輯和單曲會顯示在這裡</string>
   <string name="morphe_music_subscriptions_loading">正在載入其餘訂閱內容</string>
@@ -730,7 +732,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">玻璃質感操作按鈕</string>
   <string name="morphe_music_glass_action_buttons_summary">以玻璃質感顯示播放器的操作按鈕，例如喜歡和分享，使其在動畫封面圖上仍清晰可見</string>
   <string name="morphe_music_sharp_album_art_corners_title">銳角專輯封面</string>
   <string name="morphe_music_sharp_album_art_corners_summary">將播放器的專輯封面顯示為直角而非圓角</string>
@@ -760,14 +761,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_source_all_disabled">所有提供者已停用 - 內建歌詞和嵌入式歌詞</string>
   <string name="morphe_music_lyrics_source_reset_title">重設提供者順序？</string>
   <string name="morphe_music_lyrics_source_reset_message">將提供者還原為預設優先順序</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime 詞表還需要 UniDict：在離線字典提供者中勾選「中文和粵語字元 (UniDict)」並先等它下載完成。沒有它，讀取字元的清單就不會產生讀音。
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime 詞庫還需要 UniDict：在離線字典提供者中，勾選 \"中文與粵語字元 (UniDict)\" 並等待其下載完成。否則，讀取字元的列表將無法產生讀音
 
-勾選 Rime 詞表要讀取的清單，然後點選「儲存」以下載。取消勾選你新增的清單會將其移除。
+勾選 Rime 詞庫應讀取的列表，然後點擊儲存以下載。取消勾選您添加的列表時，該列表將被移除
 
-每個清單都是你自己的詞到讀音對照表，為 .dict.yaml 檔案，內容類似：
+每個列表都是您自己的詞對讀音表，是一個包含如下內容的 .dict.yaml 檔案：
 字 ham
 典 din2
-以 Tab 鍵分隔欄位：詞、讀音，以及（可選）該讀音的權重。以 # 開頭的行會被忽略。標頭匯入的清單也會一併下載。"</string>
+使用 Tab 鍵分隔列：單字、其讀音，以及可選的該讀音權重。以 # 開頭的行將被忽略。標頭匯入的列表也會被下載"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">以上語言尚未勾選任何 Rime 詞表。點擊此名稱以勾選一個詞表，或選擇擁有詞表的語言</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">新增 Rime 詞表</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">一個 .dict.yaml 檔案，或包含一個此類檔案的 zip 壓縮檔，內容類似 字 ham 和 典 din2。以 Tab 鍵分隔詞、讀音，以及（可選）該讀音的權重。標頭匯入的清單也會一併下載。清單會在你勾選並點選「儲存」時擷取，其授權須由你自行確認</string>
@@ -854,20 +855,20 @@ Second \"item\" text"</string>
 2. 開啟開發者工具 (DevTools) → Application → Cookies → open.spotify.com
 3. 複製 \"sp_dc\" 的值"</string>
   <string name="morphe_music_spotify_login_title">登入 Spotify</string>
-  <string name="morphe_music_spotify_login_confirm">"Spotify 登入頁面將在本應用程式中開啟，登入後將儲存 sp_dc cookie。
+  <string name="morphe_music_spotify_login_confirm">"Spotify 登入頁面將在此應用程式中開啟，登入後將儲存 sp_dc cookie
 
-以這種方式使用 Spotify 帳號並不符合 Spotify 的使用條款，Spotify 可能會封鎖或停用該帳號。
+以這種方式使用 Spotify 帳號並不符合 Spotify 的使用條款，Spotify 可能會封鎖或停用該帳號
 
-請使用電子郵件和密碼或登入碼登入。使用 Google、Facebook 或 Apple 登入可能無法在此運作。"</string>
+請使用電子郵件和密碼或登入碼登入。使用 Google、Facebook 或 Apple 登入在此可能無法運作"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify：sp_dc 已儲存</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify：sp_dc 已清除</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify：sp_dc 已失效。請在設定中貼上新的權杖</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify：sp_dc 無效 — 請檢查並重試</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music Token是可選的。若沒有Token，將會用Lyrically作為備用方案。</string>
   <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics 用戶端金鑰</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"從 Spicy Lyrics 應用程式目錄中新增 Morphe，然後貼上您收到的用戶端金鑰。
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"從 Spicy Lyrics 應用程式目錄中新增 Morphe，然後貼上您收到的客戶端金鑰。
 
-請使用可公開金鑰 (sl_pk_...)。切勿輸入秘密金鑰 (sl_sk_...) — 秘密金鑰必須保留在伺服器上。"</string>
+請使用可發佈金鑰 (sl_pk_...)。切勿輸入秘密金鑰 (sl_sk_...) - 秘密金鑰必須保留在伺服器上"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics：用戶端金鑰已儲存</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics：用戶端金鑰已清除</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics：無效的用戶端金鑰 - 請使用以 sl_pk_ 開頭的可發佈金鑰</string>
@@ -1020,7 +1021,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_photo_failed">無法載入所選圖片</string>
   <string name="morphe_music_lyrics_share_card_cta">分享卡片</string>
   <string name="morphe_music_lyrics_copy_text_cta">複製文字</string>
-  <string name="morphe_music_lyrics_share_loading_photo">正在載入相片……</string>
+  <string name="morphe_music_lyrics_share_loading_photo">正在載入照片……</string>
   <string name="morphe_music_lyrics_share_preparing">正在建立卡片……</string>
   <string name="morphe_music_lyrics_share_color_swatch">顏色樣本 %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">未知曲目</string>
@@ -1169,12 +1170,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">最小值必須為 0 或更大。最大值必須大於 0 且至少等於最小值</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">行長度限制</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">迷你播放器和 MediaSession 的歌詞與藝人行數限制，以及全形字元的權重</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"歌詞行限制
-將較長的歌詞拆分為平衡的兩半。0 表示停用拆分。"</string>
-  <string name="morphe_music_lyrics_mini_line_limits_artist">"歌手行數限制
-將已填充的軌道格式分割為循環幀。0 表示禁用分割。"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"歌詞行數限制
+將較長的歌詞分成平衡的兩半。0 表示停用分割"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_artist">"藝人行數限制
+將填充的曲目格式分成循環框架。0 表示停用分割"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"全形字元權重
-適用於兩種限制。若設為 1.75，四個全形字元將計為 7 個。"</string>
+適用於兩種限制。設定為 1.75 時，四個全形字元計為 7"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">請輸入 0 到 10000 之間的整數限制，以及大於 0 的字元權重</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">器樂間奏</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">在器樂間奏期間顯示在迷你播放器和 MediaSession 中。每一行即為一個動畫幀。{t} 是標題，{a} 是歌手，{lrc} 是最後一行歌詞</string>
@@ -1269,9 +1270,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_no_text">無歌詞可對齊 - 改為進行轉錄</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC 無法處理此曲目</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">此曲目的 QuickLRC 積分已用完</string>
-  <string name="morphe_music_lyrics_about_summary">"歌詞是根據標題和藝人進行配對，不尋常的中繼資料可能導致找不到內容或找到錯誤的版本。請使用重新整理按鈕來切換版本。標記 * 的服務提供者需要權杖。並非所有啟用的服務提供者都會按照您的設定順序請求回應，而是根據其速度回應。
+  <string name="morphe_music_lyrics_about_summary">"歌詞是根據標題和藝人進行匹配的，不尋常的元數據可能會導致找不到結果或版本錯誤。請使用重新整理來切換版本。標有 * 的提供商需要權杖。所有已啟用的提供商並不總是按照您的順序請求，而是根據其回應速度進行回應。
 
-歌詞來自第三方服務，這些服務與 Morphe 無關，也未獲得 Morphe 贊助或認可。各項服務皆按其原始狀態使用：歌詞內容、可用性及其授權權利仍歸屬於該服務及其授權方，使用這些服務可能受其服務條款約束。傳送至已啟用服務的資訊只有你查詢所需的數據——即標題、藝人名稱，以及該服務需要時所包含的影片 ID。可選的人工智慧端點和 QuickLRC 轉錄功能僅在你設定後才會執行，且僅接收歌詞文字或歌曲的影片 URL。"</string>
+歌詞來自與 Morphe 無關、不受其贊助或認可的第三方服務。每項服務均按原樣使用：歌詞、其可用性和其許可權仍歸這些服務及其許可方所有，使用這些服務可能受其服務條款的約束。傳送到已啟用服務的僅是您請求的查詢內容 —— 標題、藝人，以及在該服務需要時提供影片 ID。選用的 AI 端點和 QuickLRC 轉錄僅在您配置後運行，並接收歌詞文本或曲目的影片 URL"</string>
   <string name="morphe_music_lyrics_source_advice_summary">僅啟用您使用的提供者，或保持預設值 - 不斷請求可能會使小型社群歌詞網站不堪負荷</string>
   <string name="morphe_music_lyrics_hide_info_title">隱藏來源標示</string>
   <string name="morphe_music_lyrics_hide_info_summary">在歌詞畫面中隱藏來源標示</string>
@@ -1386,9 +1387,9 @@ Second \"item\" text"</string>
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">找不到此歌曲的 %s 連結</string>
   <string name="morphe_music_background_audio_video_search_title">背景搜尋</string>
-  <string name="morphe_music_background_audio_video_search_summary">在播放每首曲目時搜尋其另一個版本，使切換速度更快，且切換開關上的小點會顯示已找到音樂影片。會消耗更多數據和電量</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">僅在 Wi-Fi 時搜尋</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">使用行動數據時會暫停背景搜尋。點擊開關仍可進行搜尋</string>
+  <string name="morphe_music_audio_video_search_summary">在播放每首曲目時搜尋其另一個版本，以便更快切換，且切換按鈕上的圓點表示已找到音樂影片。會消耗更多數據和電池電量</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">僅限 Wi-Fi</string>
+  <string name="morphe_music_audio_video_search_entry_always">總是</string>
   <string name="morphe_music_audio_video_switch_versions">選擇版本</string>
   <string name="morphe_music_audio_video_switch_search_again">再次搜尋</string>
   <string name="morphe_music_audio_video_switch_current_picture">顯示目前影片</string>
@@ -1673,9 +1674,19 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_sync_other_account_message">"在此帳戶中找不到此裝置的備份播放清單。該清單已被變更或刪除，或是另一個帳戶已登入。
 
 是否要從現在起使用此帳戶進行備份？"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">嗨，我帶著您的最愛回來了！已還原 %1$s 首歌曲（%2$s 首已加入下載佇列）。</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">嘿，我帶著您的收藏回來了！已恢復 %1$s 首歌曲 (%2$s 首已加入下載隊列)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">嗨，我帶著您的最愛回來了！</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">我也想你！你喜愛的 Smart 下載歌曲都回來了。</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">我也想你！你喜愛的 Smart 下載歌曲都回來了</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">用於翻譯評論的語言和服務</string>
+  <string name="morphe_live_chat_translate_exclude_title">排除的語言</string>
+  <string name="morphe_live_chat_translate_exclude_summary">這些語言的評論不會被翻譯</string>
+  <string name="morphe_caption_language_search">搜尋語言</string>
+  <string name="morphe_caption_language_no_matches">沒有相符的語言</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">翻譯來源</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API 金鑰</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">您的 DeepL API 金鑰。如果 DeepL 失敗，例如達到金鑰的每月限制時，將使用 Google 翻譯</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">例如：隱藏升級按鈕、顯示歌詞、跳過贊助片段</string>
   <string name="morphe_settings_assistant_offtopic_note">我只能找到自訂和修改 YouTube Music 應用程式的設定。請嘗試輸入例如 \"隱藏更新按鈕\" 或 \"顯示歌詞\"</string>
@@ -1844,9 +1855,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">將 %s 替換為另一首歌曲</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">頻譜圖</string>
-  <string name="morphe_music_spectrogram_summary">在播放器選單中新增頻譜圖，可即時顯示歌曲的頻譜圖</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">頂部列中的頻譜圖按鈕</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">將頻譜圖從播放器選單移至播放器頂部列</string>
+  <string name="morphe_music_spectrogram_button_summary">顯示歌曲的即時頻譜圖</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">在播放器選單中</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">在播放器的頂端列中</string>
   <string name="morphe_music_spectrogram_settings">設定</string>
   <string name="morphe_music_spectrogram_now">現在</string>
   <string name="morphe_music_spectrogram_waiting">播放歌曲即可在此查看</string>

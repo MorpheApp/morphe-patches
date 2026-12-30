@@ -553,6 +553,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">הופך את העטיפה של מיני-פלייר הזכוכית לעגולה, ומסובב אותה כמו תקליט בזמן ששיר מתנגן.</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">הסתר סרגל התקדמות</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">מסתיר את סרגל ההתקדמות בתחתית מיני-פלייר הזכוכית.</string>
+  <string name="morphe_music_liquid_glass_tint_title">גוון</string>
+  <string name="morphe_music_liquid_glass_tint_summary">מוסיף שכבה רכה כך שסמלים וטקסט נשארים קריאים בקלות על גבי תוכן בהיר</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">בית</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">דגימות</string>
@@ -702,9 +704,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_sheet_live_failed">לא ניתן היה ליצור קשר עם SoundProof. ההצבעות הן מתוך מסד הנתונים היומי, וההצבעה אינה זמינה</string>
   <string name="morphe_music_soundproof_vote_failed_toast">ההצבעה ל-SoundProof נכשלה</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"נתוני האמנים מגיעים מ-SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), ומוורדים פעם ביום. דילוג אינו שולח מידע על מה שאתה משמיע. פתיחת גיליון ה-SoundProof שולחת את שם האמן הנוכחי לשרת של SoundProof כדי להציג הצבעות עדכניות ולאפשר הצבעה. השרת מבדיל בין מצביעים לפי כתובת IP, לכן ההצבעה שלך עשויה להופיע באופן שונה ברשת אחרת.
+  <string name="morphe_music_soundproof_about_summary">"נתוני האמן מגיעים מ-SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), המורדים פעם ביום. דילוג לא שולח דבר לגבי מה שאתה משמיע. פתיחת גיליון ה-SoundProof שולחת את שם האמן הנוכחי לשרת ה-SoundProof כדי להציג הצבעות עדכניות ולהצביע. השרת מבדיל בין מצביעים לפי כתובת IP, כך שההצבעה שלך עשויה להופיע באופן שונה ברשת אחרת.
 
-מסד הנתונים מוגן תחת רישיון ODC Open Database License (ODbL). רשומות מ-Soul Over AI מאת xoundbyte מוגנות תחת רישיון CC BY 4.0. לא קשור ל-SoundProof או ל-Soul Over AI ולא נתמך על ידיהם."</string>
+מסד הנתונים מורשה תחת רישיון ODC Open Database License (ODbL). רשומות מ-Soul Over AI מאת xoundbyte מורשות תחת CC BY 4.0. לא קשור ל-SoundProof או ל-Soul Over AI ולא נתמך על ידם"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
   <string name="morphe_music_subscriptions_empty">סרטונים, אלבומים וסינגלים חדשים של האמנים והערוצים שאליהם אתה רשום מופיעים כאן</string>
   <string name="morphe_music_subscriptions_loading">טוען את שאר המנויים שלך</string>
@@ -730,7 +732,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">לחצני פעולה בסגנון זכוכית</string>
   <string name="morphe_music_glass_action_buttons_summary">מציג את לחצני הפעולה של הנגן, כגון \'אהב\' ושיתוף, בסגנון זכוכית, כך שהם יישארו קריאים על גבי עטיפות אנימציה</string>
   <string name="morphe_music_sharp_album_art_corners_title">פינות חדות לעטיפת האלבום</string>
   <string name="morphe_music_sharp_album_art_corners_summary">מציג את עטיפת האלבום של הנגן עם פינות ריבועיות במקום פינות מעוגלות</string>
@@ -760,14 +761,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_source_all_disabled">כל הספקים מבוטלים - שירים מובנים ושירים מוטבעים</string>
   <string name="morphe_music_lyrics_source_reset_title">לאפס את סדר הספקים?</string>
   <string name="morphe_music_lyrics_source_reset_message">שחזר את הספקים לסדר העדיפות המוגדר כברירת מחדל</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"גם Rime Wordlist דורש את UniDict: בספק המילונים הלא מקוון, סמנו את \"סינית וקנטונזית (UniDict)\" והמתינו לסיום ההורדה תחילה. ללא זה, רשימה שקוראת תווים לא תניב קריאה.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist דורשת גם את UniDict: בספק מילון לא מקוון, סמן את \"Chinese and Cantonese characters (UniDict)\" והמתן לסיום ההורדה. בלעדיו, רשימה שקוראת תווים לא תניב קריאה
 
-סמנו את הרשימות ש-Rime Wordlist אמור לקרוא, ואז הקישו על שמירה כדי להוריד אותן. רשימה שהוספתם נמחקת כשתבטלו את סימונה.
+סמן את הרשימות ש-Rime Wordlist צריכה לקרוא, ואז הקש על שמירה כדי להוריד אותן. רשימה שהוספת תוסר כאשר תבטל את סימונה
 
-כל רשימה היא טבלת מילה-לקריאה משלכם, קובץ .dict.yaml עם שורות כגון:
+כל רשימה היא טבלת מילה-לקריאה משלך, קובץ .dict.yaml עם שורות כגון:
 字 ham
 典 din2
-תווי טאב מפרידים בין העמודות: המילה, הקריאה שלה, ואופציונלית המשקל של אותה קריאה. שורות שמתחילות ב-# מתעלמות. רשימות שהכותרת מייבאת מורדות גם הן."</string>
+טאבים מפרידים בין העמודות: המילה, הקריאה שלה, ובמידת הצורך המשקל של אותה קריאה. שורות המתחילות ב-# יזכו להתעלמות. רשימות שהכותרת מייבאת יורדו גם הן"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">לא מסומנת אף רשימת מילים של Rime לשפה למעלה. הקש על השם כדי לסמן אחת, או בחר שפה שיש לה רשימה</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">הוסף רשימת מילים של Rime</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">קובץ .dict.yaml, או קובץ zip שמכיל אחד, עם שורות כגון 字 ham ו-典 din2. תווי טאב מפרידים בין המילה, הקריאה שלה, ואופציונלית המשקל של אותה קריאה. רשימות שהכותרת מייבאת מורדות גם הן. הרשימה נמשכת כשמסמנים אותה ומקישים על שמירה, ואת הרישיון שלה עליכם לבדוק</string>
@@ -829,8 +830,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">שליפה אוטומטית של מילים בהורדה</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">שמור מילים בנפרד עבור שירים ופלייליסטים שהורדו, כולל הורדות קיימות, הסר אותן כאשר הורדה נמחקת, והוסף אותן לקבצי אודיו שיוצאו</string>
   <string name="morphe_music_lyrics_download_notif_title">מילות שירים במצב לא מקוון</string>
-  <string name="morphe_music_lyrics_download_notif_finding">מחפש שירים עבור מילות שירים במצב לא מקוון...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">שומר מילות שירים במצב לא מקוון (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">מחפש שירים עבור מילים במצב לא מקוון...</string>
+  <string name="morphe_music_lyrics_download_notif_progress">שומר מילים במצב לא מקוון (%1$s/%2$s)...</string>
   <string name="morphe_music_lyrics_download_notif_done">מילות שירים במצב לא מקוון נשמרו (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">קבל טוקן</string>
   <string name="morphe_music_token_dialog_log_in">התחברות</string>
@@ -854,20 +855,20 @@ Second \"item\" text"</string>
 2. פתח את DevTools ← Application ← Cookies ← open.spotify.com
 3. העתק את הערך של \"sp_dc\""</string>
   <string name="morphe_music_spotify_login_title">התחבר ל-Spotify</string>
-  <string name="morphe_music_spotify_login_confirm">"דף ההתחברות של Spotify נפתח באפליקציה זו, ועוגיית ה-sp_dc נשמרת לאחר ההתחברות.
+  <string name="morphe_music_spotify_login_confirm">"דף ההתחברות של Spotify נפתח באפליקציה זו, ועוגיית ה-sp_dc נשמרת ברגע שביצעת התחברות.
 
-שימוש בחשבון Spotify בדרך זו אינו נתמך על ידי תנאי השימוש של Spotify, ו-Spotify עלולה לחסום או להשבית את החשבון.
+שימוש בחשבון Spotify באופן זה אינו נתמך על ידי תנאי השימוש של Spotify, ו-Spotify עשויה לחסום או להשבית את החשבון.
 
-התחבר עם דוא\"ל וסיסמה או קוד התחברות. התחברות באמצעות Google, Facebook או Apple עשויה שלא לעבוד כאן."</string>
+התחבר עם אימייל וסיסמה או קוד התחברות. התחברות באמצעות Google, Facebook או Apple עשויה שלא לעבוד כאן"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc נשמר</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc נוקה</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc כבר לא עובד. הדבק אסימון חדש בהגדרות</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: sp_dc לא תקין - אנא בדוק ונסה שוב</string>
   <string name="morphe_music_apple_token_optional_hint">טוקן Apple Music הוא אופציונלי. בלעדיו, Lyrically ישמש כגיבוי</string>
   <string name="morphe_music_spicylyrics_key_title">מפתח לקוח של Spicy Lyrics</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"הוסיפו את Morphe מקטלוג האפליקציות של Spicy Lyrics, ולאחר מכן הדביקו את מפתח הלקוח שקיבלתם.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"הוסף את Morphe מקטלוג אפליקציית Spicy Lyrics, ואז הדבק את מפתח הלקוח שקיבלת.
 
-השתמשו במפתח הניתן לפרסום (sl_pk_...). לעולם אל תזינו מפתח סודי (sl_sk_...) - מפתחות סודיים חייבים להישאר בשרת."</string>
+השתמש במפתח הניתן לפרסום (sl_pk_...). לעולם אל תזין מפתח סודי (sl_sk_...) - מפתחות סודיים חייבים להישאר בשרת"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: מפתח לקוח נשמר</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: מפתח לקוח נמחק</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: מפתח לקוח לא תקין - השתמש במפתח לפרסום שמתחיל ב-sl_pk_</string>
@@ -1020,8 +1021,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_photo_failed">לא ניתן לטעון את התמונה שנבחרה</string>
   <string name="morphe_music_lyrics_share_card_cta">שתף כרטיס</string>
   <string name="morphe_music_lyrics_copy_text_cta">העתק טקסט</string>
-  <string name="morphe_music_lyrics_share_loading_photo">טוען תמונה...</string>
-  <string name="morphe_music_lyrics_share_preparing">יוצר כרטיס...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">טוען תמונה…</string>
+  <string name="morphe_music_lyrics_share_preparing">יוצר כרטיס…</string>
   <string name="morphe_music_lyrics_share_color_swatch">דגימת צבע %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">רצועה לא ידועה</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">תווים סיניים וקנטונזיים (UniDict, ~8 MB)</string>
@@ -1169,12 +1170,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">המינימום חייב להיות 0 או יותר. המקסימום חייב להיות גדול מ-0 ולפחות כמו המינימום</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">מגבלות אורך שורה</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">מגבלות שורות למילות שיר ולאמן עבור הנגן הממוזער ו-MediaSession, ומשקל תווים ברוחב מלא</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"מגבלת שורת מילים
-פצל מילים ארוכות לחצאים מאוזנים. 0 מבטל את הפיצול."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"מגבלת שורות למילים
+פיצול מילים ארוכות למחצית מאוזנת. 0 מבטל את הפיצול"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"מגבלת שורות לאמן
-פיצול פורמט הרצועה המאוכלס למסגרות מחזוריות. 0 מבטל את הפיצול."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_weight">"משקל תווים ברוחב מלא
-חל על שתי המגבלות. ב-1.75, ארבעה תווים ברוחב מלא נספרים כ-7."</string>
+פיצול פורמט הרצועה המאוכלס למסגרות מחזוריות. 0 מבטל את הפיצול"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_weight">"משקל תו ברוחב מלא
+חל על שתי המגבלות. ב-1.75, ארבעה תווים ברוחב מלא נספרים כ-7"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">הזן מגבלות כמספרים שלמים מ-0 עד 10000 ומשקל תווים הגדול מ-0</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">קטע אינסטרומנטלי</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">מוצג בנגן הממוזער וב-MediaSession במהלך קטע אינסטרומנטלי. כל שורה היא מסגרת אנימציה אחת. {t} הוא הכותרת, {a} הוא האמן ו-{lrc} היא שורת המילים האחרונה</string>
@@ -1269,9 +1270,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_no_text">אין מילים ליישור - מתמלל במקום</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC לא הצליח לעבד את השיר הזה</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">קרדיטים של QuickLRC אזלו עבור השיר הזה</string>
-  <string name="morphe_music_lyrics_about_summary">"שירים מתאימים לפי כותרת ואמן; מטא-נתונים חריגים עשויים לא להציג כלום או להציג גרסה שגויה. השתמש ברענון כדי להתחלף בין גרסאות. ספקים המסומנים ב-* דורשים אסימון. לא כל הספקים המופעלים נתבקשים לפי הסדר שלך, אלא מגיבים לפי מהירותם.
+  <string name="morphe_music_lyrics_about_summary">"מילות השירים מושווים לפי כותרת ואמן, מטא-נתונים חריגים עלולים לגרום לכך שלא יימצא דבר או תימצא הגרסה השגויה. השתמשו ברענון כדי להחליף גרסאות. ספקים המסומנים ב-* דורשים אסימון (token). לא תמיד נשלחות בקשות לכל הספקים המופעלים לפי הסדר שלכם, אלא הם מגיבים בהתאם למהירותם.
 
-שירים מגיעים משירותים של צד שלישי שאינם שייכים, ממומנים או מאושרים על ידי Morphe. כל אחד מהם משמש כפי שהוא: השירים, זמינותם ורישיונם נשארים בידי השירותים הללו והמעניקים את הרישיון, והשימוש בהם עשוי להיות כפוף לתנאי השימוש שלהם. מה שמגיע לשירות מופעל הוא רק ביקשת החיפוש שביקשת - הכותרת, האמן, וכאשר שירות זה זקוק לכך, מזהה הווידאו. נקודת הקצה האופציונלית של הבינה המלאכותית ותמלול QuickLRC פועלים רק לאחר שתכניס אותם לתצורה, ומקבלים את טקסט השיר או כתובת ה-URL של וידאו הרצועה."</string>
+מילות השירים מגיעות משירותי צד שלישי שאינם קשורים, נסמכים או מאושרים על ידי Morphe. כל אחד מהם משמש כפי שהוא: מילות השירים, זמינותם והרישיונות שלהם נשארים בידי שירותים אלו ומעניקי הרישיונות שלהם, והשימוש בהם עשוי להיות כפוף לתנאי השירות שלהם. מה שמגיע לשירות מופעל הוא רק החיפוש שביקשתם - הכותרת, האמן, ובמקום שבו השירות זקוק לכך, מזהה הווידאו. נקודת הקצה האופציונלית של ה-AI ותמלול QuickLRC רצים רק לאחר שהגדרתם אותם, ומקבלים את טקסט מילות השירים או את כתובת ה-URL של הווידאו של הרצועה."</string>
   <string name="morphe_music_lyrics_source_advice_summary">הפעל רק את הספקים שבהם אתה משתמש, או שמור על ברירת המחדל - בקשות מתמשכות יכולות להעמיס על אתרי מילים קהילתיים קטנים</string>
   <string name="morphe_music_lyrics_hide_info_title">הסתר שורת קרדיט</string>
   <string name="morphe_music_lyrics_hide_info_summary">הסתר את שורת הקרדיט המוצגת מתחת למילות השיר</string>
@@ -1386,9 +1387,9 @@ Second \"item\" text"</string>
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">לא נמצא קישור של %s לשיר זה</string>
   <string name="morphe_music_background_audio_video_search_title">חיפוש ברקע</string>
-  <string name="morphe_music_background_audio_video_search_summary">מחפש את הגרסה השנייה של כל רצועה בזמן שהיא מתנגנת, כדי שהמעבר יהיה מהיר יותר ונקודה על המתג תראה ש נמצא וידאו מוזיקלי. צורך יותר נתונים וסוללה</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">חיפוש ב-Wi-Fi בלבד</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">החיפוש ברקע מושהה בנתוני גלישה. לחיצה על המתג עדיין תבצע חיפוש</string>
+  <string name="morphe_music_audio_video_search_summary">מחפש את הגרסה השנייה של כל רצועה בזמן שהיא מתנגנת, כך שהמעבר יהיה מהיר יותר ונקודה על כפתור ההחלפה תראה שנמצא וידאו מוזיקלי. משתמש ביותר נתונים וסוללה</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">ב-Wi-Fi בלבד</string>
+  <string name="morphe_music_audio_video_search_entry_always">תמיד</string>
   <string name="morphe_music_audio_video_switch_versions">בחר גרסה</string>
   <string name="morphe_music_audio_video_switch_search_again">חפש שוב</string>
   <string name="morphe_music_audio_video_switch_current_picture">הצג סרטון נוכחי</string>
@@ -1673,9 +1674,19 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_sync_other_account_message">"לא נמצאה רשימת הגיבוי של מכשיר זה בחשבון זה. היא שונתה או נמחקה, או שחשבון אחר מחובר.
 
 להשתמש בחשבון זה לגיבוי מעתה ואילך?"</string>
-  <string name="morphe_music_smart_downloads_sync_welcome_message">היי, חזרתי עם המועדפים שלך! שוחזרו %1$s שירים (%2$s בתור להורדה).</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">היי, חזרתי עם המועדפים שלכם! שוחזרו %1$s שירים (%2$s ממתינים להורדה)</string>
   <string name="morphe_music_smart_downloads_sync_banner_title">היי, חזרתי עם המועדפים שלך!</string>
-  <string name="morphe_music_smart_downloads_sync_banner_subtitle">גם אני התגעגעתי! ההורדות החכמות האהובות עליך חזרו לכאן.</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">גם אנחנו התגעגענו! ההורדות החכמות המועדפות עליך חזרו בדיוק לכאן</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">השפה והשירות המשמשים לתרגום תגובות</string>
+  <string name="morphe_live_chat_translate_exclude_title">שפות מוחרגות</string>
+  <string name="morphe_live_chat_translate_exclude_summary">תגובות בשפות אלו אינן מתורגמות</string>
+  <string name="morphe_caption_language_search">חיפוש שפות</string>
+  <string name="morphe_caption_language_no_matches">לא נמצאו שפות תואמות</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">ספק תרגום</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">מפתח DeepL API</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">מפתח ה-API של DeepL שלך. Google Translate משמש אם DeepL נכשל, למשל כאשר הגעת למכסה החודשית של המפתח</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">לדוגמה: הסתר את כפתור השדרוג, הצג מילים, דלג על קטעים ממומנים</string>
   <string name="morphe_settings_assistant_offtopic_note">אני מוצא רק הגדרות להתאמה אישית ומודים לאפליקציית YouTube Music. נסה משהו כמו \"הסתר את כפתור השדרוג\" או \"הצג מילים\"</string>
@@ -1844,9 +1855,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">החלף את %s בשיר אחר</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">ספקטרוגרמה</string>
-  <string name="morphe_music_spectrogram_summary">מוסיף ספקטרוגרמה לתפריט הנגן, שמציגה ספקטרוגרמה חיה של השיר</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">לחצן ספקטרוגרמה בסרגל העליון</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">מעביר את הספקטרוגרמה מתפריט הנגן לסרגל העליון של הנגן</string>
+  <string name="morphe_music_spectrogram_button_summary">מציג ספקטרוגרמה חיה של השיר</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">בתפריט הנגן</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">בסרגל העליון של הנגן</string>
   <string name="morphe_music_spectrogram_settings">הגדרות</string>
   <string name="morphe_music_spectrogram_now">עכשיו</string>
   <string name="morphe_music_spectrogram_waiting">הפעל שיר כדי לראות אותו כאן</string>

@@ -105,7 +105,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_too_large_title">การตั้งค่ามีขนาดใหญ่เกินกว่าจะคัดลอกได้</string>
   <string name="morphe_settings_copy_too_large_message">"การตั้งค่าของคุณมีขนาดใหญ่เกินกว่าที่คีย์บอร์ดบางรุ่นจะคัดลอกได้ และการตั้งค่าบางส่วนอาจสูญหาย
 
-ส่งออกการตั้งค่าไปยังไฟล์เพื่อบันทึกทั้งหมด หรือคัดลอกโดยไม่มีการตั้งค่าที่มีขนาดใหญ่ที่สุด"</string>
+ส่งออกการตั้งค่าไปยังไฟล์เพื่อบันทึกการตั้งค่าทั้งหมด หรือคัดลอกโดยไม่รวมการตั้งค่าที่มีขนาดใหญ่ที่สุด"</string>
   <string name="morphe_settings_copy_without_large">คัดลอกโดยไม่มีส่วนที่ใหญ่ที่สุด</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">คัดลอกการตั้งค่าแล้ว ยกเว้น: %s</string>
@@ -381,7 +381,7 @@ MicroG เวอร์ชันเก่าไม่สามารถอัป�
   <string name="morphe_settings_assistant_model_download_failed">ดาวน์โหลดล้มเหลว โปรดตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</string>
   <string name="morphe_settings_assistant_model_no_space">พื้นที่จัดเก็บไม่เพียงพอ การดาวน์โหลดต้องการพื้นที่ว่าง %s</string>
   <string name="morphe_settings_assistant_no_match">Morphe ยังไม่สามารถทำสิ่งนี้ได้ในขณะนี้</string>
-  <string name="morphe_settings_assistant_reason_match">ตรงกับ “%s”</string>
+  <string name="morphe_settings_assistant_reason_match">ตรงกับ \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">ถูกกล่าวถึงโดย %s ด้านบน</string>
   <string name="morphe_settings_assistant_more">การตั้งค่าอื่นๆ ที่อาจช่วยได้</string>
   <string name="morphe_settings_assistant_builtin_header">ในการตั้งค่าของ %s เอง</string>

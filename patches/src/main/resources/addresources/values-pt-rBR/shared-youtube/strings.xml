@@ -137,16 +137,16 @@ Definir %2$s como cliente padrão?"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">Desativar esta configuração pode causar problemas de reprodução</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"O Android System WebView está desligado ou não instalado. 
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"O Android System WebView está desativado ou não está instalado.
 
-A reprodução de vídeos necessita do Android System WebView. Ative-o e atualize-o para a última versão. 
+A reprodução de vídeo precisa do Android System WebView. Ative-o e atualize-o para a versão mais recente.
 
-Toque em OK para abrir o Android System WebView. "</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView está desatualizado (versão %s)
+Toque em OK para abrir o Android System WebView"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"O Android System WebView está desatualizado (versão %s).
 
-Reprodução de vídeos pode falhar até que o Android System WebView esteja atualizado na última versão. 
+A reprodução de vídeo pode falhar até que o Android System WebView seja atualizado para a versão mais recente.
 
-Toque em OK para abrir o Android System WebView. "</string>
+Toque em OK para abrir o Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView não está instalado. Instale-o para corrigir a reprodução de vídeos </string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -278,6 +278,10 @@ Para fazer login, pressione continuar abaixo"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Reproduz o áudio original em vez da versão com faixa dinâmica comprimida</string>
   <string name="morphe_disable_loudness_normalization_title">Desativar normalização de volume</string>
   <string name="morphe_disable_loudness_normalization_summary">Reproduz áudios altos em seu volume original em vez de reduzi-los a um nível padrão</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignorar foco de áudio</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Misture o som com música, jogos, podcasts ou a transmissão de outro aplicativo sem que um pause o outro</string>
+  <string name="morphe_ignore_audio_focus_summary">Reproduz ao mesmo tempo que outros aplicativos que reproduzem ou gravam som. A reprodução também não é pausada para chamadas telefônicas ou alarmes</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Forçar idioma do áudio original</string>
   <string name="morphe_force_original_audio_summary">Sempre reproduz a faixa de áudio original do vídeo, em vez de uma versão dublada</string>
@@ -303,9 +307,9 @@ Para fazer login, pressione continuar abaixo"</string>
   <string name="morphe_video_effects_custom_error_message">"Os vídeos são exibidos sem o efeito até que o código seja corrigido. Forneça este erro para a IA que escreveu o código:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"O código termina dentro de uma função ou comentário, então provavelmente foi cortado ao ser copiado ou colado. O texto colado pode ser cortado em %s caracteres.
+  <string name="morphe_video_effects_custom_cut_off_message">"O código termina dentro de uma função ou comentário, portanto provavelmente foi cortado ao copiar ou colar. Textos colados podem ser cortados em %s caracteres.
 
-Peça à IA um código mais curto ou cole o código em partes."</string>
+Peça à IA um código mais curto ou cole o código em partes"</string>
   <string name="morphe_video_effects_custom_copy_error">Erro ao copiar</string>
   <string name="morphe_video_effects_custom_save_anyway">Salvar assim mesmo</string>
   <string name="morphe_video_effects_custom_delete_title">Excluir efeito?</string>
@@ -412,11 +416,15 @@ Se desativado posteriormente, recomenda-se limpar os dados do aplicativo para ev
   <string name="morphe_custom_font_file_summary">Escolha um arquivo de fonte TTF ou OTF</string>
   <string name="morphe_custom_font_file_invalid">O arquivo escolhido não é uma fonte TTF ou OTF</string>
   <string name="morphe_custom_font_failed_to_load">A fonte personalizada não pôde ser carregada e está desativada</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Estilo de vidro</string>
+  <string name="morphe_glass_style_summary">O vidro fosco desfoca o que está atrás; o vidro líquido também distorce. Desativado desliga o vidro em todo lugar, independentemente do que estiver escolhido abaixo</string>
+  <string name="morphe_glass_style_entry_frosted">Fosco</string>
+  <string name="morphe_glass_style_entry_liquid">Líquido</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Menus de vidro</string>
-  <string name="morphe_glass_menus_screen_summary">Menus como vidro fosco sobre o conteúdo desfocado atrás deles</string>
+  <string name="morphe_glass_menus_screen_title">Menus</string>
   <string name="morphe_glass_menus_title">Habilitar menus de vidro</string>
-  <string name="morphe_glass_menus_summary">Exibe menus e painéis inferiores como vidro fosco, com o conteúdo atrás deles desfocados</string>
+  <string name="morphe_glass_menus_summary">Mostra menus e painéis inferiores como vidro, com o conteúdo atrás desfocado</string>
   <string name="morphe_glass_menus_opacity_summary">O quanto do menu cobre o conteúdo desfocado (0 é transparente, 100 é opaco)</string>
   <string name="morphe_glass_menus_blur_title">Desfoque</string>
   <string name="morphe_glass_menus_blur_summary">O quanto do conteúdo atrás do menu é desfocado</string>
@@ -503,6 +511,8 @@ O ID do vídeo que você assiste é enviado para a API do Return YouTube Dislike
   <string name="morphe_appearance_title">Aparência</string>
   <string name="morphe_buttons_category_title">Botões</string>
   <string name="morphe_glass_category_title">Vidro</string>
+  <string name="morphe_glass_places_category_title">Onde usar</string>
+  <string name="morphe_glass_screen_summary">Efeito de vidro da barra de navegação, do miniplayer, dos menus e de outras partes do app</string>
   <string name="morphe_cancel">Cancelar</string>
   <string name="morphe_comments_screen_summary">Escolher quais componentes aparecem na seção de comentários</string>
   <string name="morphe_comment_translate_title">Traduzir comentários</string>

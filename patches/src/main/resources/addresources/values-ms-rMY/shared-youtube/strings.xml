@@ -139,14 +139,14 @@ Jadikan %2$s sebagai klien lalai?"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView dimatikan atau tidak dipasang.
 
-Mainan video memerlukan Android System WebView. Hidupkan dan kemaskinikannya ke versi terkini.
+Mainan semula video memerlukan Android System WebView. Hidupkan dan kemaskinikannya ke versi terkini.
 
-Ketik OK untuk membuka Android System WebView."</string>
+Ketik OK untuk membuka Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView sudah lapuk (versi %s).
 
-Mainan video mungkin gagal sehingga Android System WebView dikemas kini ke versi terkini.
+Mainan semula video mungkin gagal sehingga Android System WebView dikemas kini ke versi terkini.
 
-Ketik OK untuk membuka Android System WebView."</string>
+Ketik OK untuk membuka Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView tidak dipasang. Pasang aplikasi ini untuk membetulkan mainan video</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Untuk log masuk, tekan teruskan di bawah"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Memainkan audio asal berbanding versi dengan julat dinamik yang dimampatkan</string>
   <string name="morphe_disable_loudness_normalization_title">Nyahaktifkan penormalan kelantangan</string>
   <string name="morphe_disable_loudness_normalization_summary">Memainkan audio yang kuat pada volum asalnya berbanding merendahkannya ke tahap standard</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Abaikan fokus audio</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Campurkan bunyi dengan muzik, permainan, podcast atau penstriman daripada aplikasi lain tanpa salah satu daripadanya menjeda yang lain</string>
+  <string name="morphe_ignore_audio_focus_summary">Main pada masa yang sama dengan aplikasi lain yang memainkan atau merakam bunyi. Main balik juga tidak dijeda untuk panggilan telefon atau penggera</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Paksa bahasa audio asal</string>
   <string name="morphe_force_original_audio_summary">Sentiasa mainkan trek audio asal video berbanding versi alih suara</string>
@@ -307,7 +311,7 @@ Untuk log masuk, tekan teruskan di bawah"</string>
 %s"</string>
   <string name="morphe_video_effects_custom_cut_off_message">"Kod berakhir di dalam fungsi atau komen, jadi ia mungkin terpotong semasa disalin atau ditampal. Teks yang ditampal boleh terpotong pada %s aksara.
 
-Minta kod yang lebih pendek daripada AI, atau tampal kod dalam beberapa bahagian."</string>
+Minta kod yang lebih pendek daripada AI, atau tampal kod dalam beberapa bahagian"</string>
   <string name="morphe_video_effects_custom_copy_error"> Salin ralat</string>
   <string name="morphe_video_effects_custom_save_anyway">Simpan juga</string>
   <string name="morphe_video_effects_custom_delete_title">Padam kesan?</string>
@@ -414,11 +418,15 @@ Jika dimatikan kemudian, disyorkan untuk mengosongkan data aplikasi bagi mengela
   <string name="morphe_custom_font_file_summary">Pilih fail fon TTF atau OTF</string>
   <string name="morphe_custom_font_file_invalid">Fail yang dipilih bukan fon TTF atau OTF</string>
   <string name="morphe_custom_font_failed_to_load">Fon tersuai tidak dapat dimuatkan dan telah dimatikan</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Gaya kaca</string>
+  <string name="morphe_glass_style_summary">Kaca fros mengaburkan apa yang ada di belakangnya, kaca cecair juga membengkokkannya. Tutup akan mematikan kesan kaca di mana-mana sahaja, tidak kira apa yang dipilih di bawah</string>
+  <string name="morphe_glass_style_entry_frosted">Fros</string>
+  <string name="morphe_glass_style_entry_liquid">Cecair</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Menu kaca</string>
-  <string name="morphe_glass_menus_screen_summary">Menu sebagai kaca beku di atas kandungan kabur di belakangnya</string>
+  <string name="morphe_glass_menus_screen_title">Menu</string>
   <string name="morphe_glass_menus_title">Dayakan menu kaca</string>
-  <string name="morphe_glass_menus_summary">Memaparkan menu dan helaian bawah sebagai kaca beku, dengan kandungan di belakangnya dikaburkan</string>
+  <string name="morphe_glass_menus_summary">Memaparkan menu dan helaian bawah sebagai kaca, dengan kandungan di belakangnya dikaburkan</string>
   <string name="morphe_glass_menus_opacity_summary">Sejauh mana menu menutup kandungan yang dikaburkan (0 adalah jernih, 100 adalah legap)</string>
   <string name="morphe_glass_menus_blur_title">Kabur</string>
   <string name="morphe_glass_menus_blur_summary">Sejauh mana kandungan di belakang menu dikaburkan</string>
@@ -505,6 +513,8 @@ ID video yang anda tonton dihantar ke API Return YouTube Dislike, dan suka serta
   <string name="morphe_appearance_title">Penampilan</string>
   <string name="morphe_buttons_category_title">Butang</string>
   <string name="morphe_glass_category_title">Kaca</string>
+  <string name="morphe_glass_places_category_title">Di mana hendak menggunakannya</string>
+  <string name="morphe_glass_screen_summary">Kesan kaca pada bar navigasi, miniplayer, menu dan bahagian lain apl</string>
   <string name="morphe_cancel">Batal</string>
   <string name="morphe_comments_screen_summary">Pilih komponen yang akan muncul dalam bahagian komen</string>
   <string name="morphe_comment_translate_title">Terjemah ulasan</string>

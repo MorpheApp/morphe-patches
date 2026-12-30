@@ -93,10 +93,10 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_style_entry_match">Підбір кольору</string>
   <string name="morphe_post_card_style_entry_full">Повне зображення</string>
   <string name="morphe_post_card_buttons_title">Кнопки картки</string>
-  <string name="morphe_post_card_buttons_summary">Ефект скла для кнопок, що плавають над зображенням. Матове та кольорове розмиття того, що знаходиться за ними, в Android 14 і новіших версіях</string>
-  <string name="morphe_post_card_buttons_entry_frosted">Матове скло</string>
-  <string name="morphe_post_card_buttons_entry_clear">Прозорий</string>
-  <string name="morphe_post_card_buttons_entry_color">Кольоровий</string>
+  <string name="morphe_post_card_buttons_summary">Скляний ефект для кнопок, що плавають над зображенням. \"Матові\" та \"Кольорові\" розмивають те, що за ними, на Android 14 і новіших</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Матові</string>
+  <string name="morphe_post_card_buttons_entry_clear">Прозорі</string>
+  <string name="morphe_post_card_buttons_entry_color">Кольорові</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари високої якості</string>
   <string name="morphe_high_quality_avatars_summary">Показує аватари користувачів у повній роздільній здатності</string>
@@ -112,15 +112,15 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_custom_feed">Власна стрічка…</string>
   <!-- layout.blockedcomments.showBlockedCommentsPatch -->
   <string name="morphe_show_blocked_comments_title">Показувати коментарі від користувачів, які вас заблокували</string>
-  <string name="morphe_show_blocked_comments_summary">Коментарі, що виглядають видаленими, завантажуються з reddit.com без вашого входу в систему. Ви все одно не можете відповідати користувачам, які вас заблокували</string>
+  <string name="morphe_show_blocked_comments_summary">Коментарі, що виглядають видаленими, завантажуються з reddit.com без входу у ваш обліковий запис. Ви все одно не можете відповідати користувачам, які вас заблокували</string>
   <string name="morphe_show_blocked_comments_on_tap_title">Завантажувати приховані коментарі лише після натискання</string>
-  <string name="morphe_show_blocked_comments_on_tap_summary">Дописи відкриваються швидше. Замість кожного коментаря, який може бути прихованим, відображається кнопка</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Дописи відкриваються швидше. Замість кожного коментаря, який може бути прихованим, показується кнопка</string>
   <string name="morphe_show_blocked_comments_label">u/%s - заблокував вас</string>
   <string name="morphe_show_blocked_comments_button">Показати прихований коментар</string>
   <string name="morphe_show_blocked_comments_loading">Завантаження прихованого коментаря</string>
   <string name="morphe_show_blocked_comments_dialog_title">Прихований коментар</string>
   <string name="morphe_show_blocked_comments_refresh">Оновіть допис, щоб побачити його на місці</string>
-  <string name="morphe_show_blocked_comments_not_found">Без вашого логіна також не знайдено. Коментар було видалено або його не вдалося знайти</string>
+  <string name="morphe_show_blocked_comments_not_found">Без входу у ваш обліковий запис теж не знайдено. Коментар видалено або його не вдалося зіставити</string>
   <string name="morphe_show_blocked_comments_failed">Не вдалося завантажити коментар. Спробуйте пізніше</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Залишати панель видимою під час прокручування</string>
@@ -193,8 +193,8 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_title">Зберігати позицію в стрічці</string>
   <string name="morphe_keep_feed_position_summary">Зберігає стрічку в тій самій позиції після закриття допису, зображення чи відео, замість переміщення відкритого допису вгору</string>
   <!-- layout.feedscroll.feedFollowSwipePatch -->
-  <string name="morphe_feed_follows_swipe_title">Стрічка слідує за постами, які перегорнуто</string>
-  <string name="morphe_feed_follows_swipe_summary">Після перегортання між постами стрічка опиняється на останньому переглянутому пості замість того, що був відкритий першим</string>
+  <string name="morphe_feed_follows_swipe_title">Стрічка рухається за переглянутими дописами</string>
+  <string name="morphe_feed_follows_swipe_summary">Після гортання між дописами стрічка опиняється на останньому переглянутому дописі, а не на тому, що був відкритий першим</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Фільтри флейрів</string>
   <string name="morphe_flair_filters_ai_hint">Блокуйте або приглушуйте дописи з певними тегами теми в сабреддиті</string>
@@ -465,7 +465,7 @@ Second \"item\" text"</string>
   <string name="morphe_search_hidden_profiles_summary">Змушує пошук профілів знаходити дописи профілів, які приховують свої дописи або коментарі</string>
   <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
   <string name="morphe_show_hidden_profile_activity_title">Показувати приховану активність профілю</string>
-  <string name="morphe_show_hidden_profile_activity_summary">Показує дописи та коментарі профілів, які їх приховують, за допомогою пошуку Reddit. Деякі можуть бути відсутні</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Показує дописи та коментарі профілів, які їх приховують, за допомогою пошуку Reddit. Деякі можуть бути відсутніми</string>
   <string name="morphe_show_hidden_profile_notice_title">Показувати повідомлення про прихований профіль</string>
   <string name="morphe_show_hidden_profile_notice_summary">Залишає повідомлення Reddit над дописами та коментарями прихованого профілю</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Зберегти</string>
   <string name="morphe_quick_button_entry_follow">Стежити за дописом</string>
   <string name="morphe_quick_button_entry_hide">Приховати</string>
-  <string name="morphe_quick_buttons_action_failed">Не вдалося виконати цю дію. Спробуйте кнопку «Поділитися».</string>
+  <string name="morphe_quick_buttons_action_failed">Не вдалося виконати цю дію. Спробуйте кнопку \"Поділитися\"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Вимкнути спливаюче вікно знімка екрана</string>
   <string name="morphe_disable_screenshot_popup_summary">Вимикає спливаюче вікно, яке з\'являється під час створення знімка екрана</string>
@@ -555,7 +555,7 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">Вимикає контент NSFW та результати пошуку NSFW для всіх облікових записів і анонімного перегляду. Цю дію неможливо скасувати</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Контент NSFW та результати пошуку NSFW будуть вимкнені для всіх облікових записів і анонімного перегляду.
 
-Це не можна вимкнути в застосунку. Скасувати це можна лише очищенням даних застосунку."</string>
+Це не можна вимкнути в застосунку. Скасувати це можна лише очищенням даних застосунку"</string>
   <string name="morphe_nsfw_blocked_title">Контент NSFW вимкнено назавжди</string>
   <string name="morphe_nsfw_blocked_message">Цей контент недоступний, оскільки контент NSFW вимкнено назавжди</string>
   <string name="morphe_remove_nsfw_dialog_title">Видалити діалог попередження NSFW</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! Текст може бути складно читати (%s:1). Застосунок залишає тут колір Reddit</string>
   <string name="morphe_theme_reset_all">Скинути всі кольори</string>
   <string name="morphe_theme_reset_all_title">Скинути всі кольори?</string>
-  <string name="morphe_theme_reset_all_message">Усі кольори теми повертаються до власних кольорів Reddit. Налаштування логотипа та шрифту зберігаються.</string>
+  <string name="morphe_theme_reset_all_message">Усі кольори теми повертаються до власних кольорів Reddit. Налаштування логотипа та шрифту зберігаються</string>
   <string name="morphe_theme_apply">Застосувати</string>
   <string name="morphe_theme_apply_hint">Перезапустіть Reddit, щоб використовувати нові кольори</string>
   <string name="morphe_theme_advanced_colors_title">Розширені кольори</string>
-  <string name="morphe_theme_advanced_colors_summary">Кожен колір окремо, інтенсивність Material You та кнопка шпалер.</string>
+  <string name="morphe_theme_advanced_colors_summary">Кожен колір окремо, інтенсивність Material You та кнопка шпалер</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Приховати панелі \"Популярне\"</string>
   <string name="morphe_hide_trending_shelves_summary">Приховує панелі \"Популярне\" зі стрічки та пошукових підказок</string>
@@ -858,7 +858,7 @@ Second \"item\" text"</string>
 &lt;br/&gt;&lt;br/&gt;
 Дані застосунку з новішої версії не працюють зі старішими версіями, тому застосунок може працювати неправильно.
 &lt;br/&gt;&lt;br/&gt;
-Щоб використовувати старішу версію, потрібно &lt;b&gt;видалити&lt;/b&gt; Reddit, а потім встановити старішу версію."</string>
+Щоб використовувати старішу версію, потрібно &lt;b&gt;видалити&lt;/b&gt; Reddit, а потім встановити старішу версію"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Відкрити інформацію про застосунок</string>
   <string name="morphe_app_downgrade_dialog_title">Пониження версії не підтримується</string>
   <string name="morphe_comments_screen_title">Коментарі</string>
@@ -867,7 +867,7 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">Відображення</string>
   <string name="morphe_comments_section_replying_title">Відповіді</string>
   <string name="morphe_feed_screen_title">Стрічка</string>
-  <string name="morphe_feed_screen_summary">Вкладки головної, оновлення, прокрутка, секції та пошук</string>
+  <string name="morphe_feed_screen_summary">Вкладки головної, оновлення, прокручування, секції та пошук</string>
   <string name="morphe_feed_section_refresh_title">Оновлення та прокрутка</string>
   <string name="morphe_feed_section_search_title">Пошук</string>
   <string name="morphe_feed_section_shelves_title">Полиці та виділене</string>
@@ -898,7 +898,7 @@ Second \"item\" text"</string>
   <string name="morphe_posts_section_buttons_title">Кнопки</string>
   <string name="morphe_posts_buttons_screen_summary">Приховування, заміна та переміщення кнопок дописів</string>
   <string name="morphe_posts_section_details_title">Деталі дописів</string>
-  <string name="morphe_posts_details_screen_summary">Імена користувачів, аватари, мітки, кількість переглядів і текст дописів</string>
+  <string name="morphe_posts_details_screen_summary">Імена користувачів, аватари, флейри, кількість переглядів і текст дописів</string>
   <string name="morphe_posts_section_gestures_title">Жести та елементи керування</string>
   <string name="morphe_posts_section_reading_title">Відкриття та читання</string>
   <string name="reddit_privacy_policy">Політика конфіденційності Reddit</string>

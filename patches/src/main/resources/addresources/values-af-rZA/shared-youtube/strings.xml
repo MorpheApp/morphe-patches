@@ -86,7 +86,7 @@ Verifieer dat die pakketnaam korrek is en die app geïnstalleer is"</string>
   <string name="morphe_export_download_folder_change">Verander gids</string>
   <string name="morphe_export_download_folder_changed">Uitvoergids verander</string>
   <string name="morphe_export_download_folder_reset">Uitvoergids teruggestel</string>
-  <string name="morphe_export_download_folder_missing">Kon nie uitvoer-houer %s vind nie</string>
+  <string name="morphe_export_download_folder_missing">Kon nie uitvoergids %s vind nie</string>
   <string name="morphe_export_download_flyout_title">Voer uit na toestel</string>
   <string name="morphe_export_download_canceled">Uitvoer gekanselleer</string>
   <string name="morphe_offline_video_quality_1440p">Quad HD (1440p)</string>
@@ -139,14 +139,14 @@ Maak %2$s die verstekkliënt?"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView is afgeskakel of nie geïnstalleer nie.
 
-Videowiedergawing benodig Android System WebView. Skakel dit aan en dateer dit op na die nuutste weergawe.
+Videospeler benodig Android System WebView. Skakel dit aan en dateer dit op na die nuutste weergawe.
 
-Tik OK om Android System WebView oop te maak."</string>
+Tik OK om Android System WebView oop te maak"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView is verouderd (weergawe %s).
 
-Videowiedergawing mag misluk totdat Android System WebView na die nuutste weergawe opgedateer is.
+Videospeler mag misluk totdat Android System WebView opgedateer is na die nuutste weergawe.
 
-Tik OK om Android System WebView oop te maak."</string>
+Tik OK om Android System WebView oop te maak"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView is nie geïnstalleer nie. Installeer dit om videowiedergawing reg te stel</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -168,22 +168,22 @@ Die enjin deobfuskateer slegs die videostrome van kliënte wat dit vereis"</stri
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Loop een keer in elke blad, wanneer die blad begin laai, voor die speler van die blad
 // 'n Fout word in 'n kennisgewing gewys. Herstart die toepassing na 'n verandering
 
-// Set a value before the player of the page reads it
+// Stel 'n waarde voordat die speler van die blad dit lees
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Wrap a function of the page, such as its network requests
+// Omhul 'n funksie van die blad, soos sy netwerkversoeke
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
 };
 
-// Change the data the page reads
+// Verander die data wat die blad lees
 const parse = JSON.parse;
 JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Run code once the page is loaded. console.error is shown in the debug log
+// Voer kode uit sodra die blad gelaai is. console.error word in die ontfoutingslog gewys
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
@@ -219,11 +219,11 @@ Om aan te meld, tik hieronder op Gaan voort"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Verifikasie is gestoor
 
 • U Morphe-instellings sal nie Android VR-verifikasie invoer/uitvoer nie.
-• Indien hierdie app vir 6 maande nie gebruik word nie, sal Google hierdie verifikasie verwyder nie.
+• Indien hierdie app vir 6 maande nie gebruik word nie, sal Google hierdie verifikasie verwyder.
 • U moet weer aanteken indien u u Google-wagwoord verander of hierdie toestel van u Google-instellings deregistreer."</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web-intekening</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Opsioneel: teken in op die YouTube-webwerf om video\'s met jou rekening te speel. Tik hier om voort te gaan</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Kringtans tekengesteel by die YouTube-webwerf</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Tans aangeteken by die YouTube-webwerf</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Om hierdie funksie te gebruik, verander \'Standaard kliënt\' na \'n Web-kliënt</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">Teken in by die YouTube-webwerf</string>
@@ -278,8 +278,12 @@ Om in te teken, druk voortgaan hieronder"</string>
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">Deaktiveer DRC-oudio</string>
   <string name="morphe_disable_drc_audio_stream_summary">Speel die oorspronklike oudio in plaas van die weergawe met gekomprimeerde dinamiese omvang</string>
-  <string name="morphe_disable_loudness_normalization_title">Deaktiveer hardheidsnormalisering</string>
+  <string name="morphe_disable_loudness_normalization_title">Deaktiveer luidheidsnormalisering</string>
   <string name="morphe_disable_loudness_normalization_summary">Speel harde oudio teen sy oorspronklike volume in plaas daarvan om dit na \'n standaardvlak te verlaag</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignoreer oudio-fokus</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Meng die klank met musiek, speletjies, podcasts of \'n stroom vanaf \'n ander toepassing sonder dat enigeen die ander onderbreek</string>
+  <string name="morphe_ignore_audio_focus_summary">Speel terselfdertyd met ander toepassings wat klank speel of opneem. Terugspeel word ook nie gestop vir telefoonoproepe of alarms nie</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Dwing oorspronklike oudiotaal af</string>
   <string name="morphe_force_original_audio_summary">Speel altyd die oorspronklike klanksspoor van die video in plaas van \'n dubbingweergawe</string>
@@ -305,13 +309,13 @@ Om in te teken, druk voortgaan hieronder"</string>
   <string name="morphe_video_effects_custom_error_message">"Video's word sonder die effek gewys totdat die kode reggestel is. Gee hierdie fout aan die KI wat die kode geskryf het:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Die kode eindig binne 'n funksie of kommentaar, so dit is waarskynlik afgesny toe dit gekopieer of geplak is. Geplakte teks kan by %s karakters afgesny word.
+  <string name="morphe_video_effects_custom_cut_off_message">"Die kode eindig binne 'n funksie of kommentaar, so dit is waarskynlik afgesny terwyl dit gekopieer of geplak is. Geplakte teks kan by %s karakters afgesny word.
 
-Vra die KI vir korter kode, of plak die kode in dele."</string>
+Vra die KI vir korter kode, of plak die kode in dele"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopieer fout</string>
   <string name="morphe_video_effects_custom_save_anyway">Stoor tog</string>
   <string name="morphe_video_effects_custom_delete_title">Vee effek uit?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s sal geskrop word</string>
+  <string name="morphe_video_effects_custom_delete_message">%s sal uitgevee word</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Netwerkproxy</string>
   <string name="morphe_proxy_screen_summary">Lei ondersteunde netwerkversoeke deur \'n proxy</string>
@@ -414,11 +418,15 @@ As dit later afgeskakel word, word dit aanbeveel om die app-data uit te vee om U
   <string name="morphe_custom_font_file_summary">Kies \'n TTF- of OTF-fontlêer</string>
   <string name="morphe_custom_font_file_invalid">Die gekose lêer is nie \'n TTF- of OTF-font nie</string>
   <string name="morphe_custom_font_failed_to_load">Die pasgemaakte lettertipe kon nie gelaai word nie en is afgeskakel</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Glasstyl</string>
+  <string name="morphe_glass_style_summary">Matglas vervaag dit wat agter dit is, vloeibare glas buig dit ook. Af skakel die glas oral af, ongeag wat hieronder gekies is</string>
+  <string name="morphe_glass_style_entry_frosted">Matglas</string>
+  <string name="morphe_glass_style_entry_liquid">Vloeibaar</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Glasmenu\'s</string>
-  <string name="morphe_glass_menus_screen_summary">Kiesmenu\'s as matglas oor die vervaagde inhoud agter hulle</string>
+  <string name="morphe_glass_menus_screen_title">Kieslyste</string>
   <string name="morphe_glass_menus_title">Aktiveer glas-spyskaarte</string>
-  <string name="morphe_glass_menus_summary">Wys spyskaarte en onderste blaaie as gematteerde glas, met die inhoud agter hulle vervaag</string>
+  <string name="morphe_glass_menus_summary">Wys kieslyste en onderste blaaie as glas, met die inhoud agter hulle vervaag</string>
   <string name="morphe_glass_menus_opacity_summary">Hoeveel die spyskaart die vervaagde inhoud bedek (0 is helder, 100 is ondoorsigtig)</string>
   <string name="morphe_glass_menus_blur_title">Vervaag</string>
   <string name="morphe_glass_menus_blur_summary">Hoeveel die inhoud agter die spyskaart vervaag is</string>
@@ -505,6 +513,8 @@ Die ID van die video wat jy kyk, word na die Return YouTube Dislike API gestuur,
   <string name="morphe_appearance_title">Voorkoms</string>
   <string name="morphe_buttons_category_title">Knoppies</string>
   <string name="morphe_glass_category_title">Glas</string>
+  <string name="morphe_glass_places_category_title">Waar om dit te gebruik</string>
+  <string name="morphe_glass_screen_summary">Glaseffek van die navigasiebalk, die miniplayer, kieslyste en ander dele van die toepassing</string>
   <string name="morphe_cancel">Kanselleer</string>
   <string name="morphe_comments_screen_summary">Kies watter komponente in die kommentaarafdeling verskyn</string>
   <string name="morphe_comment_translate_title">Vertaal kommentaar</string>
@@ -515,7 +525,7 @@ Die ID van die video wat jy kyk, word na die Return YouTube Dislike API gestuur,
   <string name="morphe_corner_radius_title">Hoekradius</string>
   <string name="morphe_do_not_show_again">Moet nie weer wys nie</string>
   <string name="morphe_download_force_4k_title">Dwing 4K-aflaai beskikbaarheid</string>
-  <string name="morphe_glass_opacity_title">Glas-opeksiteit</string>
+  <string name="morphe_glass_opacity_title">Glas-opaciteit</string>
   <string name="morphe_header_logo_title">Kopstuk-logo</string>
   <string name="morphe_header_logo_ai_hint">Die logo in die boonste linkerhoek van die tuisskerm</string>
   <string name="morphe_hide_action_bar_title">Verberg aksiebalk</string>

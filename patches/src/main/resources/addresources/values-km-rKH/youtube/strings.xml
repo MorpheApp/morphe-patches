@@ -56,6 +56,7 @@ Second \"item\" text"</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
+  <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <!-- interaction.pictureinpicture.pictureinPictureButtonPatch -->
   <!-- interaction.playall.playAllButtonPatch -->
@@ -86,6 +87,7 @@ Second \"item\" text"</string>
   <!-- layout.branding.header.changeHeaderPatch -->
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
+  <!-- The placeholder is a short count, such as 1.25M. -->
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears if the user IP is from a specific region such as the USA or EU. -->
   <!-- 'Clip' should be translated using the same localized wording YouTube displays for the button. -->
@@ -182,6 +184,8 @@ Second \"item\" text"</string>
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
   <!-- 'Store' should be translated using the same localized wording YouTube displays for the button. -->
+  <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
   <!-- Translations must use a localized example. For languages that do not use spaces between words (Chinese, Japanese, etc.) the English AI example should be used since no localized examples exist. Or if using machine translations, or if nobody wants to think of a localized example, then the English 'ai' example should be left as-is. -->
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="morphe_unwatched_videos_home_title">ទំព័រដើម</string>
@@ -254,6 +258,7 @@ Second \"item\" text"</string>
   <!-- layout.snackbar.snackbarPatch -->
   <!-- layout.startpage.changeStartPagePatch -->
   <!-- layout.statusbar.hideStatusBarPatch -->
+  <!-- layout.refresh.glassRefreshIndicatorPatch -->
   <!-- layout.topbar.glassTopBarPatch -->
   <!-- layout.theme.themePatch -->
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
@@ -303,8 +308,10 @@ Second \"item\" text"</string>
   <!-- video.speed.shorts.shortsSpeedLockPatch -->
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
+  <!-- Language that is spoken in the video. -->
   <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
   <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <!-- The placeholder is the name of a language, such as English. -->
   <!-- Shared YouTube strings -->
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <!-- misc.assistant.settingsAssistantPatch -->

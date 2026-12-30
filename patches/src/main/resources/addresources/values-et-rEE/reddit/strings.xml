@@ -87,11 +87,11 @@ Second \"item\" text"</string>
   <!-- layout.postcardstyle.postCardStylePatch -->
   <string name="morphe_post_card_style_preview">Postkaardi eelvaade</string>
   <string name="morphe_post_card_style_title">Postkaardi stiil</string>
-  <string name="morphe_post_card_style_summary">Kuidas postitused pildiga, galeriiga või videoga vogus näevad</string>
+  <string name="morphe_post_card_style_summary">Kuidas postitused pildiga, galeriiga või videoga voogus näevad välja</string>
   <string name="morphe_post_card_style_entry_reddit">Reddit vaikeväärtus</string>
   <string name="morphe_post_card_style_entry_fade">Pehme hajumine</string>
   <string name="morphe_post_card_style_entry_match">Värvi sobitamine</string>
-  <string name="morphe_post_card_style_entry_full">Täisulatus pilt</string>
+  <string name="morphe_post_card_style_entry_full">Täisulatuspilt</string>
   <string name="morphe_post_card_buttons_title">Kaardi nupud</string>
   <string name="morphe_post_card_buttons_summary">Klaas pildil hõlluvatele nuppudele. Android 14 ja uuema versioonide puhul on taustas olev sisu matt või värviga hägus</string>
   <string name="morphe_post_card_buttons_entry_frosted">Matt</string>
@@ -112,14 +112,14 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_custom_feed">Kohandatud voog…</string>
   <!-- layout.blockedcomments.showBlockedCommentsPatch -->
   <string name="morphe_show_blocked_comments_title">Kuva kasutajate kommentaarid, kes on sind blokeerinud</string>
-  <string name="morphe_show_blocked_comments_summary">Kommentaarid, mis näivad olevat kustutatud, otsitakse üles reddit.comíst ilma sisselogimine</string>
+  <string name="morphe_show_blocked_comments_summary">Kommentaarid, mis näivad olevat kustutatud, otsitakse üles reddit.comist ilma sisselogimiseta. Sa ei saa ikka veel vastata kasutajatele, kes sind blokeerisid</string>
   <string name="morphe_show_blocked_comments_on_tap_title">Laadi peidetud kommentaarid ainult puudutamisel</string>
   <string name="morphe_show_blocked_comments_on_tap_summary">Postitused avanevad kiiremini. Iga peidetud kommentaari asemel kuvatakse nupp</string>
   <string name="morphe_show_blocked_comments_label">u/%s - Blokeeris sind</string>
   <string name="morphe_show_blocked_comments_button">Kuva peidetud kommentaar</string>
   <string name="morphe_show_blocked_comments_loading">Laaditakse peidetud kommentaari</string>
   <string name="morphe_show_blocked_comments_dialog_title">Peidetud kommentaar</string>
-  <string name="morphe_show_blocked_comments_refresh">Värskenda postitus, et näha seda kohal</string>
+  <string name="morphe_show_blocked_comments_refresh">Värskenda postitus, et näha seda õigel kohal</string>
   <string name="morphe_show_blocked_comments_not_found">Seda ei leitud ka ilma sisselogimiseta. Kommentaar on kustutatud või seda ei õnnestunud sobitada</string>
   <string name="morphe_show_blocked_comments_failed">Kommentaari ei õnnestunud laadida. Proovi hiljem uuesti</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
@@ -465,7 +465,7 @@ Second \"item\" text"</string>
   <string name="morphe_search_hidden_profiles_summary">Võimaldab profiiliotsingul leida postitused neilt profiilidelt, kes peidavad oma postitusi või kommentaare</string>
   <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
   <string name="morphe_show_hidden_profile_activity_title">Kuva peidetud profiili tegevus</string>
-  <string name="morphe_show_hidden_profile_activity_summary">Kuvab profiilide postitused ja kommentaarid, kes neid peidavad, kasutades Reddit\'i otsingut. Mõned võivad puududa</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Kuvab profiilide, kes neid peidavad, postitused ja kommentaarid, kasutades Reddit\'i otsingut. Mõned võivad puududa</string>
   <string name="morphe_show_hidden_profile_notice_title">Kuva peidetud profiili teavitus</string>
   <string name="morphe_show_hidden_profile_notice_summary">Hoiab Reddit\'i teavituse peidetud profiili postituste ja kommentaaride kohal</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Salvesta</string>
   <string name="morphe_quick_button_entry_follow">Jälgi postitust</string>
   <string name="morphe_quick_button_entry_hide">Peida</string>
-  <string name="morphe_quick_buttons_action_failed">Selle toimingut ei õnnestunud käivitada. Proovige nuppu Jagada.</string>
+  <string name="morphe_quick_buttons_action_failed">Seda tegevust ei õnnestunud käivitada. Proovige nuppu Jagada</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Keela ekranipildi hüpikaken</string>
   <string name="morphe_disable_screenshot_popup_summary">Keelab hüpikaken, mis ilmub ekranipildi tegemisel</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Peida jaotis \"Loo kogukond\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Viimaselt külastatud kogukondade piirang</string>
-  <string name="morphe_recently_visited_limit_summary">Valige, kui palju kogukondi soovite säilitada (%1$s–%2$s). Kui vähendate piirangut, eemaldab Reddit vanemad kirjad järgmisel korral, kui külastate kogukonda</string>
+  <string name="morphe_recently_visited_limit_summary">Valige, kui palju kogukondi säilitada (%1$s-%2$s). Kui vähendate piirangut, eemaldab Reddit järgmisel kogukonna külastamisel vanemaid kirjeid</string>
   <string name="morphe_recently_visited_limit_invalid">Sisestage täisarv vahemikus %1$s kuni %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Kuva Morphe seaded</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Sulgeb automaatselt teavituste soovitusdialoogi subredditis külastamisel</string>
   <string name="morphe_permanently_disable_nsfw_title">Püsivalt NSFW-sisu keelamine</string>
   <string name="morphe_permanently_disable_nsfw_summary">Keelab NSFW-sisu ja NSFW otsingutulemused kõigi kontade ja anonüümse sirvimise jaoks. Seda ei saa tagasi pöördata</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW-sisu ja NSFW otsingutulemused on keelatud kõigi kontade ja anonüümse sirvimise jaoks.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW sisu ja NSFW otsingutulemused lülitatakse kõigi kontode ja anonüümse sirvimise puhul välja.
 
-Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse andmete puhastamisega."</string>
+Seda ei saa rakenduses pöörata. See taastub ainult rakenduse andmete tühistamisega"</string>
   <string name="morphe_nsfw_blocked_title">NSFW-sisu on püsivalt keelatud</string>
   <string name="morphe_nsfw_blocked_message">See sisu pole saadaval, kuna NSFW sisu on jäädavalt keelatud</string>
   <string name="morphe_remove_nsfw_dialog_title">Eemaldage NSFW hoiatuse dialoog</string>
@@ -672,11 +672,11 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_theme_contrast_bad_boxes">! Teksti võib olla raske lugeda (%s:1). Rakendus jätab sinna Redditi värvi</string>
   <string name="morphe_theme_reset_all">Lähtesta kõik värvid</string>
   <string name="morphe_theme_reset_all_title">Kas lähtestada kõik värvid?</string>
-  <string name="morphe_theme_reset_all_message">Kõik teema värvid taastatakse Reddit\'i algseks. Logo ja fonti seaded jäävad alles.</string>
+  <string name="morphe_theme_reset_all_message">Kõik teemavärvid taastatakse Reddit\'i algseks. Logo ja fonti seaded jäävad alles</string>
   <string name="morphe_theme_apply">Rakenda</string>
   <string name="morphe_theme_apply_hint">Uute värvide kasutamiseks taaskäivita Reddit</string>
   <string name="morphe_theme_advanced_colors_title">Täpsemad värvid</string>
-  <string name="morphe_theme_advanced_colors_summary">Iga värv eraldi, Material You intensiivsus ja taustapildi nupp.</string>
+  <string name="morphe_theme_advanced_colors_summary">Iga värv eraldi, Material You tugevus ja taustapildi nupp</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Peida Populaarsed sektsioonid</string>
   <string name="morphe_hide_trending_shelves_summary">Peidab Populaarsed sektsioonid voost ja otsingupakkumistest</string>
@@ -858,7 +858,7 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
 &lt;br/&gt;&lt;br/&gt;
 Uuemast versioonist pärit rakenduse andmed ei tööta vanema versiooniga ja rakendus ei pruugi õigesti toimida.
 &lt;br/&gt;&lt;br/&gt;
-Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt; ja seejärel installima vanema versiooni."</string>
+Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt; ja seejärel installima vanema versiooni"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Ava rakenduse info</string>
   <string name="morphe_app_downgrade_dialog_title">Versiooni alumine ei ole toetatud</string>
   <string name="morphe_comments_screen_title">Kommentaarid</string>

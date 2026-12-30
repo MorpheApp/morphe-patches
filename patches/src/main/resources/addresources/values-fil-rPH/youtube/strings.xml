@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Hindi mabuksan ang Ask para sa video na ito</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Idagdag ang Ask item sa flyout menu</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Idinadagdag ang video summarize item sa feed flyout menu</string>
-  <string name="morphe_ask_summarize_loading">Sinu-summarize ang video...</string>
+  <string name="morphe_ask_summarize_loading">Sinu-summarize ang video…</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Hindi available ang Ask para sa iyong account o kasalukuyang bansa</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
@@ -100,6 +100,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_relevance">Kaugnayan</string>
   <string name="morphe_channel_search_sort_shortest">Pinakamaikli</string>
   <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_other">Iba pang resulta</string>
   <string name="morphe_search_results_show_more">Magpakita pa</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Maghanap sa mga komento</string>
@@ -247,7 +248,6 @@ Folder ng export: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">I-off ang press to swipe</string>
   <string name="morphe_hold_gesture_screen_unlock">Pindutin para i-unlock</string>
   <string name="morphe_hold_gesture_slide_to_seek_summary">Hindi ginagamit habang naka-on ang slide to seek</string>
-  <string name="morphe_hold_gesture_slide_to_seek_toast">Hindi ginagamit ang hold gesture habang naka-on ang slide to seek</string>
   <string name="morphe_hold_gesture_speed_max_title">Pinakamabilis na bilis</string>
   <string name="morphe_hold_gesture_speed_max_summary">Ang pinakamabilis na bilis na maaaring maabot ng drag (hanggang 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Pinakamabagal na bilis</string>
@@ -407,6 +407,10 @@ Folder ng export: %s"</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Habang nasa biyahe</string>
   <string name="morphe_on_the_go_video_mode">Lumipat sa video mode</string>
+  <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
+  <string name="morphe_feed_menu_open_channel_title">Ipakita ang Open channel sa video menu ng feed</string>
+  <string name="morphe_feed_menu_open_channel_summary">Nagdaragdag ng item na Open channel sa video flyout menu sa mga feed</string>
+  <string name="morphe_feed_menu_open_channel_item">Buksan ang channel</string>
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <string name="morphe_pip_actions_screen_title">Mga aksyon sa picture-in-picture</string>
   <string name="morphe_pip_actions_screen_summary">Baguhin ang mga button na ipinapakita sa picture-in-picture</string>
@@ -505,10 +509,10 @@ Impormasyon: Maaaring hindi gumana sa mga live stream"</string>
   <string name="morphe_open_post_images_fullscreen_title">Buksan ang mga imahe ng post sa fullscreen</string>
   <string name="morphe_open_post_images_fullscreen_summary">Ang pag-tap sa larawan ng post ay magbubukas nito sa fullscreen, sa halip na sa feed ng mga post o sa komunidad</string>
   <string name="morphe_open_post_images_fullscreen_failed">Hindi na-load ang larawan</string>
-  <string name="morphe_show_full_feed_post_text_title">Ipakita ang buong teksto ng mga post sa community shelf</string>
-  <string name="morphe_show_full_feed_post_text_summary">Hindi pinuputol ang teksto ng mga post sa community shelf ng feed</string>
-  <string name="morphe_expand_feed_post_text_title">I-expand ang teksto ng mga post sa community shelf</string>
-  <string name="morphe_expand_feed_post_text_summary">Ang pag-tap sa putol na teksto ng post sa community shelf ay nagpapalawak o nagpapaliit dito, sa halip na buksan ang komunidad</string>
+  <string name="morphe_feed_post_text_title">Teksto ng mga post sa community shelf</string>
+  <string name="morphe_feed_post_text_entry_default">Default</string>
+  <string name="morphe_feed_post_text_entry_expand">I-tap para i-expand o i-collapse ang teksto, sa halip na buksan ang community</string>
+  <string name="morphe_feed_post_text_entry_full">Ipakita ang buong teksto</string>
   <string name="morphe_disable_post_card_community_navigation_title">I-disable ang pag-tap sa mga post sa community shelf</string>
   <string name="morphe_disable_post_card_community_navigation_summary">Ang pag-tap sa post sa community shelf ay hindi magbubukas ng komunidad. I-tap ang pamagat ng shelf para buksan ito</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
@@ -578,9 +582,9 @@ Impormasyon: Maaaring hindi gumana sa mga live stream"</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Hindi pinapagana ang precise seeking mode na nag-a-activate kapag hinihila pataas ang seekbar</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">I-scrub ang mga thumbnail para sa preview</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">Sandaling pindutin ang thumbnail ng video sa feed at i-drag nang pabalagbag para i-preview ang video at buksan ito sa piniling oras. I-slide pataas o pababa sa labas ng thumbnail para ikansela</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Binubuksan ng scrubbing ang video</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Buksan ang video sa piniling oras kapag binitawan ang thumbnail scrub. I-off para sa preview lamang</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">Sandaling i-hold ang thumbnail ng video sa feed at i-drag nang patagilid para i-preview ang video. Kung ang pagbitaw ay magbubukas ng video, i-slide pataas o pababa sa labas ng thumbnail para ikansela</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">Preview lang</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_open">I-preview, at buksan ang video sa piniling oras</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Bitawan para ikansela</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Paganahin ang slide to seek</string>
@@ -700,8 +704,39 @@ Para ayusin ito, i-on ang 'I-spoof ang mga video stream' at baguhin ang 'Default
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">Pasadya</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">Pumili kung aling mga action button ang lalabas sa portrait at fullscreen mode</string>
+  <string name="morphe_action_buttons_screen_summary">I-customize ang mga portrait button at piliin kung aling mga button ang lilitaw sa portrait at fullscreen mode</string>
   <string name="morphe_portrait_buttons">Mga button ng portrait</string>
+  <string name="morphe_customize_portrait_buttons_title">I-customize ang mga portrait button</string>
+  <string name="morphe_show_action_bar_subscribers_title">Ipakita ang bilang ng subscriber</string>
+  <string name="morphe_show_action_bar_subscribers_summary">Ipinapakita ang bilang ng subscriber ng channel, na kinukuha mula sa YouTube kung wala ito sa app. Ginagamit ang Classic Two-Rows video action bar layout, maliban kung ang mga button ay pinapanatili sa isang row</string>
+  <!-- The placeholder is a short count, such as 1.25M. -->
+  <string name="morphe_action_button_subscribers">%s na subscriber</string>
+  <string name="morphe_action_button_subscribers_one">%s na subscriber</string>
+  <string name="morphe_portrait_subscribers_suffix_title">Ipakita ang suffix ng mga subscriber</string>
+  <string name="morphe_portrait_subscribers_suffix_summary">Idinaragdag ang salitang \'subscriber\' pagkatapos ng bilang ng subscriber, gaya ng 1.25M na subscriber</string>
+  <string name="morphe_portrait_single_row_title">Panatilihin ang mga button sa portrait sa isang row</string>
+  <string name="morphe_portrait_single_row_summary">Ipinapakita ang avatar ng channel, ang button na Mag-subscribe o kampana, at ang mga action button sa isang scrolling row, gamit ang Classic One-Row video action bar layout. Ang bilang ng subscriber ay ipinapakita sa ilalim ng button na Mag-subscribe o kampana</string>
+  <string name="morphe_compact_portrait_single_row_title">Bawasan ang spacing ng single-row</string>
+  <string name="morphe_compact_portrait_single_row_summary">Inilalapit ang avatar ng channel, ang button na Mag-subscribe o kampana, at ang mga action button sa isa\'t isa</string>
+  <string name="morphe_portrait_subscriber_count_position_title">Posisyon ng bilang ng subscriber (dalawang row)</string>
+  <string name="morphe_portrait_subscriber_count_position_name">Sa tabi ng pangalan ng channel</string>
+  <string name="morphe_portrait_subscriber_count_position_side">Sa tabi ng Mag-subscribe o kampana</string>
+  <string name="morphe_portrait_subscriber_count_position_under">Sa ilalim ng Mag-subscribe o kampana</string>
+  <string name="morphe_portrait_rating_shape_title">Hugis ng container ng Like at Dislike</string>
+  <string name="morphe_portrait_subscribe_shape_title">Hugis ng button ng Mag-subscribe at kampana</string>
+  <string name="morphe_compact_portrait_bell_title">Compact na kampana ng notification</string>
+  <string name="morphe_compact_portrait_bell_summary">Ginagawang mas makitid ang kampana ng notification, na may mas malaking icon ng kampana sa itaas ng isang malapad na arrow</string>
+  <string name="morphe_portrait_control_rounded">Rounded na rectangle</string>
+  <string name="morphe_portrait_control_rectangle">Rectangle</string>
+  <string name="morphe_compact_action_button_spacing_title">Bawasan ang spacing ng button</string>
+  <string name="morphe_compact_action_button_spacing_summary">Pinaglalapit ang mga action button, kabilang ang puwang pagkatapos ng Like at Dislike</string>
+  <string name="morphe_hide_action_button_labels_title">Itago ang mga label ng action button</string>
+  <string name="morphe_hide_action_button_labels_summary">Ipinapakita lang ang mga icon ng mga button tulad ng Download, Save at Report. Mananatili ang bilang ng like at ang mga label sa mga menu</string>
+  <string name="morphe_portrait_button_shape_title">Hugis ng button</string>
+  <string name="morphe_portrait_button_shape_entry_1">Orihinal</string>
+  <string name="morphe_portrait_button_shape_entry_2">Bilog</string>
+  <string name="morphe_portrait_button_shape_entry_3">Rounded na square</string>
+  <string name="morphe_portrait_button_shape_entry_4">Square</string>
   <string name="morphe_disable_like_subscribe_glow_title">I-disable ang glow ng Like at Subscribe</string>
   <string name="morphe_disable_like_subscribe_glow_summary">Pinipigilan ang Like at Subscribe buttons na kumislap kapag binanggit ng isang creator ang mga ito</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
@@ -852,8 +887,9 @@ Para ma-access ang Settings, i-enable ang Settings button via:
   <string name="morphe_player_top_buttons_background_title">Background ng mga top button</string>
   <string name="morphe_player_top_buttons_background_summary">Ipinapakita rin ang background ng mga control button sa likod ng mga button sa itaas ng player, para manatili itong nababasa sa ibabaw ng maliwanag na video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_controls_screen_title">Mga kontrol ng player</string>
   <string name="morphe_glass_player_control_buttons_title">Background ng glass player controls</string>
-  <string name="morphe_glass_player_control_buttons_summary">Iginuguhit ang background ng mga player control bilang frosted glass. Pumili sa ibaba kung saan ito gagamitin. Kinakailangan ang Android 12 o mas bago</string>
+  <string name="morphe_glass_player_control_buttons_summary">Iguguhit ang background ng mga kontrol ng player bilang glass. Pumili sa ibaba kung saan ito gagamitin. Kinakailangan ang Android 12 o mas bago</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Mga button ng player</string>
   <string name="morphe_glass_player_controls_player_buttons_summary">Iginuguhit ang mga button ng player, ang oras ng video at ang mga teksto ng seekbar thumbnails bilang glass</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Mga button ng miniplayer</string>
@@ -891,7 +927,7 @@ Para ma-access ang Settings, i-enable ang Settings button via:
   <string name="morphe_caption_known_audio_languages_title">Mga kilalang wika</string>
   <string name="morphe_caption_known_audio_languages_summary">Itago ang mga automatic caption para sa mga wikang nauunawaan mo</string>
   <string name="morphe_caption_channel_memory_title">Tandaan ang mga caption ayon sa channel</string>
-  <string name="morphe_caption_channel_memory_summary">Tinatandaan ang iyong piniling manual na caption na naka-on o off para sa bawat channel sa mga regular na video. Ang mga channel na walang nakasave na pinili ay gagamit ng kanilang automatic na setting.</string>
+  <string name="morphe_caption_channel_memory_summary">Naaalala ang iyong piniling manual captions kung naka-on o off para sa bawat channel sa mga regular na video. Ang mga channel na walang nakasave na pinili ay gagamit ng kanilang automatic setting</string>
   <string name="morphe_caption_channel_memory_reset_title">I-reset ang mga piniling caption ng channel</string>
   <string name="morphe_caption_channel_memory_reset_summary">Kalimutan ang mga nakasave na piniling caption para sa kasalukuyang channel o sa lahat ng channel</string>
   <string name="morphe_caption_channel_memory_reset_message">Kalimutan ang nakasave na piniling caption para sa kasalukuyang channel para sumunod itong muli sa mga automatic na setting, o kalimutan ang mga pinili para sa lahat ng channel?</string>
@@ -947,15 +983,15 @@ Dapat ibigay ang 'Caption cookies'"</string>
   <string name="morphe_community_captions_error">Hindi ma-load ang mga community subtitle. Pananatilihin ang mga kasalukuyang subtitle</string>
   <string name="morphe_community_captions_ready">Naitakda na ang community subtitles para sa videong ito</string>
   <string name="morphe_captions_about_automatic_visibility_title">Awtomatikong visibility</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Sumusunod ang default sa YouTube. Para pumili ng ibang mode para sa Shorts, buksan ang Automatic captions at i-off ang \"Gamitin ang parehong setting para sa Shorts\". Pumili ng mode sa bawat tab, pagkatapos ay i-tap ang Save.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Ang Default ay sumusunod sa YouTube. Para pumili ng ibang mode para sa Shorts, buksan ang Automatic captions at i-off ang \"Gamitin ang parehong setting para sa Shorts\". Pumili ng mode sa bawat tab, pagkatapos ay i-tap ang Save.
 
-Binabago ng button na CC ang visibility para sa kasalukuyang video. Kapag naka-on ang Remember captions by channel, na-se-save ang mga pinili sa regular na video para sa channel na iyon at o-override nito ang automatic setting nito. Ang mga channel na walang na-save na pinili ay gagamit ng kanilang automatic setting. Ang pagbabago sa regular video mode o paggamit ng Reset channel caption choices ay naglilinis ng mga na-save na pinili sa channel."</string>
+Binabago ng button na CC ang visibility para sa kasalukuyang video. Kapag naka-on ang Remember captions by channel, ang mga pinili sa regular na video ay ise-save para sa channel na iyon at o-override ang automatic setting nito. Ang mga channel na walang nakasave na pinili ay gagamit ng kanilang automatic setting. Ang pagbabago sa regular video mode o paggamit ng Reset channel caption choices ay bubura sa mga nakasave na pinili sa channel"</string>
   <string name="morphe_captions_about_languages_title">Mga kagustuhan sa wika</string>
-  <string name="morphe_captions_about_languages_summary">"Ayusin ang mga Mas gustong wika ayon sa prayoridad. Ang unang available na pagpipilian ang gagamitin. Ang wika ng App ay sumusunod sa iyong kasalukuyang wika ng app; ang Orihinal na wika ng video ay sumusunod sa video sa halip na sa isang nakapirming wika.
+  <string name="morphe_captions_about_languages_summary">"Ayusin ang mga Ninanais na wika ayon sa pagkakasunod-sunod ng priyoridad. Ang unang available na pagpipilian ang gagamitin. Ang wika ng App ay sumusunod sa iyong kasalukuyang wika ng app; ang Orihinal na wika ng video ay sumusunod sa video sa halip na sa isang nakapirming wika.
 
-Itinatago ng mga Kilalang wika ang mga awtomatikong enabled na caption kapag nakumpirma na ang kasalukuyang wika ng audio ay isa sa mga nauunawaan mo. Kasama rito ang mga suportadong dubbed audio.
+Itinatago ng mga Kilalang wika ang awtomatikong enabled na mga caption kapag ang kasalukuyang wika ng audio ay nakumpirmang isa sa mga naiintindihan mo. Kasama rito ang mga suportadong dubbed audio.
 
-Gamitin ang menu ng Auto-translate para ayusin ang mga paborito at piliin kung lalabas ang mga kamakailan o karagdagang wika. I-save ang iyong mga pagbabago sa wika bago umalis."</string>
+Gamitin ang menu ng Auto-translate upang ayusin ang mga paborito at piliin kung lilitaw ang mga kamakailan o karagdagang wika. I-save ang iyong mga pagbabago sa wika bago umalis"</string>
   <string name="morphe_captions_about_bilingual_title">Bilingual na mga caption</string>
   <string name="morphe_captions_about_bilingual_summary">"Pumili ng Secondary na wika. Kung naka-on na ang Bilingual captions sa menu ng player, maaari nitong i-activate ang pagsasalin pagkatapos mag-restart
 
@@ -965,38 +1001,38 @@ Kapag naka-on ang Remember bilingual captions by channel, ang switch ng Bilingua
 
 Ipinapaalam sa iyo ng mga mensahe ng status kung inihahanda pa ang pangalawang wika o kung hindi ito available"</string>
   <string name="morphe_captions_about_stable_title">Stable na mga caption block</string>
-  <string name="morphe_captions_about_stable_summary">"I-enable ang Stable na mga caption block para mabasa ang mga suportadong awtomatikong caption sa kumpletong mga block sa halip na sa mga fragment na madalas magbago. Sumusunod ang mga block sa orihinal na timing ng caption, kabilang na pagkatapos ng isang seek.
+  <string name="morphe_captions_about_stable_summary">"I-enable ang Stable caption blocks upang mabasa ang mga suportadong awtomatikong caption sa mga kumpletong block sa halip na sa mga fragment na madalas magbago. Ang mga block ay sumusunod sa orihinal na timing ng caption, kabilang ang pagkatapos ng isang seek.
 
-Kung papayagan ng timing, ang mga block ay magkakasya sa loob ng dalawang linya nang hindi nag-aalis ng text o binabawasan ang iyong piniling laki ng font. Pinapanatili ng mga uploaded na caption ang kanilang orihinal na layout."</string>
+Kung saan pinahihintulutan ng timing, ang mga block ay kasya sa loob ng dalawang linya nang hindi nag-aalis ng teksto o binabawasan ang piniling laki ng font. Pinapanatili ng mga uploaded caption ang kanilang orihinal na layout"</string>
   <string name="morphe_captions_about_appearance_title">Itsura at layout</string>
-  <string name="morphe_captions_about_appearance_summary">"Buksan ang I-customize ang mga caption, o Laki at estilo sa menu ng player. Awtomatikong naka-save ang mga pagbabago. Ang mga profile na Single at Bilingual ay independent. Sa Bilingual, gumamit ng shared style o i-customize ang Primary at Secondary nang hiwalay; ang spacing at pagkakasunod-sunod ng display ay mananatiling shared.
+  <string name="morphe_captions_about_appearance_summary">"Buksan ang I-customize ang mga caption, o Laki at istilo sa menu ng player. Awtomatikong nase-save ang mga pagbabago. Ang mga profile na Single at Bilingual ay magkahiwalay. Sa Bilingual, gumamit ng shared style o i-customize ang Primary at Secondary nang magkahiwalay; ang spacing at pagkakasunod-sunod ng display ay mananatiling shared.
 
-I-adjust ang laki, font, mga kulay, opacity, mga gilid ng teksto at mga background. Ang Automatic width ay pumipili ng readable na lapad para sa mga suportadong Stable block; ang manual width ay nagtatakda ng maximum. Pinapanatili ng Automatic position ang placement ng player. Inililipat ng Manual position ang mga ordinaryong caption sa loob ng safe player area, kabilang ang mga fullscreen black bar. Ang pag-off sa isang automatic control ay ibinabalik ang huling manual value nito.
+I-adjust ang laki, font, mga kulay, opacity, mga gilid ng teksto at background. Ang Automatic width ay pumipili ng nababasang lapad para sa mga suportadong Stable block; ang manual width ay nagtatakda ng maximum. Pinapanatili ng Automatic position ang placement ng player. Inililipat ng Manual position ang mga ordinaryong caption sa loob ng safe player area, kabilang ang mga black bar ng fullscreen. Ang pag-off ng isang automatic control ay ibinabalik ang huling manual value nito.
 
-Maaari mong gamitin ang Android caption style para sa parehong wika sa halip. Mananatiling naka-save ang iyong mga profile sa Morphe. Maaaring mas may priority ang placement ng publisher. Hinahayaan ka ng Reset na piliin ang naaangkop na scope para sa iyong profile"</string>
+Maaari mong gamitin ang Android caption style para sa parehong wika sa halip. Mananatiling naka-save ang iyong mga profile sa Morphe. Maaaring mas may priyoridad ang placement ng Publisher. Hinahayaan ka ng Reset na piliin ang naaangkop na scope para sa iyong profile"</string>
   <string name="morphe_captions_about_publisher_title">Pag-format ng publisher</string>
-  <string name="morphe_captions_about_publisher_summary">"Pinapanatili ng mga supported na uploaded caption ang kanilang mga font, relative na laki ng teksto, kulay, transparency, background, mga gilid ng teksto at paglalagay, kabilang ang mga pagkakaiba sa loob ng isang linya. Ang mga Ruby reading, vertical text, rotated characters at packed text ay pinapanatili para sa mga supported na kombinasyon.
+  <string name="morphe_captions_about_publisher_summary">"Pinananatili ng mga suportadong uploaded caption ang kanilang mga font, relative text size, kulay, transparency, background, text edge at placement, kabilang ang mga pagkakaiba sa loob ng isang linya. Ang mga Ruby reading, vertical text, rotated character at packed text ay pinananatili para sa mga suportadong kombinasyon.
 
-Ang mga pagbabago sa Karaoke at animation ay sumusunod sa timing na kasama ng mga caption. Ang mga unsupported na kombinasyon ay gumagamit ng orihinal na rendering ng player o isang readable fallback."</string>
+Ang mga pagbabago sa Karaoke at animation ay sumusunod sa timing na ibinigay kasama ng mga caption. Ang mga hindi suportadong kombinasyon ay gumagamit ng original rendering ng player o isang readable fallback"</string>
   <string name="morphe_captions_about_playback_title">Mga mode ng playback</string>
   <string name="morphe_captions_about_playback_summary">"Sumusunod ang mga Caption sa player kapag nag-seek ka o lumipat sa fullscreen. Gamitin ang Caption sa picture-in-picture at Caption sa miniplayer para manatiling visible ang mga caption sa bawat compact player. Itinatago ng mga minimal bar ang mga caption hanggang sa i-expand mo ang player.
 
 Maaaring ipakita lamang ng compact player ang primaryang wika kung hindi kasya ang parehong wika"</string>
   <string name="morphe_captions_about_limitations_title">Mga Limitasyon</string>
-  <string name="morphe_captions_about_limitations_summary">"Ang availability ng caption at pagsasalin ay depende sa video at sa piniling serbisyo. Maaaring tumagal ang paglitaw ng pangalawang wika o maaaring hindi ito available.
+  <string name="morphe_captions_about_limitations_summary">"Ang availability ng caption at translation ay depende sa video at sa piniling serbisyo. Maaaring tumagal bago lumitaw ang pangalawang wika o maaaring hindi ito available.
 
-Ang mga stable block ay maaaring lumampas sa dalawang linya o bumalik sa mga orihinal na caption ng player kapag ang timing, espasyo o track capacity ay pumipigil sa ligtas na pagpapangkat.
+Ang mga stable block ay maaaring lumampas sa dalawang linya o bumalik sa original caption ng player kapag ang timing, espasyo o track capacity ay humahadlang sa ligtas na grouping.
 
-Ang ilang overlapping layer, edge effect, window border at advanced typography ay bahagya lamang suportado. Ang mga available na feature ay depende rin sa bersyon ng YouTube at playback mode."</string>
+Ang ilang overlapping layer, edge effect, window border at advanced typography ay bahagya lamang suportado. Ang mga available na feature ay depende rin sa bersyon ng YouTube at playback mode"</string>
   <string name="morphe_captions_about_community_title">Mga caption ng community</string>
-  <string name="morphe_captions_about_community_summary">"I-enable ang mga caption ng community upang makahanap ng mga pampublikong track sa NekoCap gamit ang kasalukuyang video ID. Kapag may nahanap na mga track, lilitaw ang NekoCap sa menu ng Captions ng video. Suriin ang wika at tagasalin, pagkatapos ay pumili ng track para i-download at i-play ito.
+  <string name="morphe_captions_about_community_summary">"I-enable ang community captions upang mahanap ang mga public track sa NekoCap gamit ang kasalukuyang video ID. Kapag may nahanap na mga track, lilitaw ang NekoCap sa Captions menu ng video. Suriin ang wika at translator, pagkatapos ay pumili ng track para i-download at i-play ito.
 
-Ang mga caption ng community ay tumutugma sa oras ng video kahit naka-off ang YouTube CC o walang available na YouTube caption track. Gamitin ang Off o Turn off NekoCap upang itigil ang mga ito.
+Ang community captions ay nagpe-play kasabay ng video kahit naka-off ang YouTube CC o walang available na YouTube caption track. Gamitin ang Off o Turn off NekoCap para itigil ang mga ito.
 
-Ang Discovery ay nagpapadala ng video ID, hindi mga YouTube cookie o account credentials. Ang nilalaman ng caption ay dina-download lamang pagkatapos mong pumili ng track. Ang experimental feature na ito ay inilaan para sa Watch player at nakadepende sa availability ng NekoCap."</string>
+Ang Discovery ay nagpapadala ng video ID, hindi ng mga YouTube cookie o account credentials. Ang content ng caption ay dina-download lamang pagkatapos mong pumili ng track. Ang experimental feature na ito ay nilayon para sa Watch player at depende sa availability ng NekoCap"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">Gamitin ang Android caption style</string>
-  <string name="morphe_caption_appearance_android_summary">Parehong gumagamit ang mga wika ng caption style ng iyong device</string>
+  <string name="morphe_caption_appearance_android_summary">Parehong gumagamit ng caption style ng iyong device ang dalawang wika</string>
   <string name="morphe_caption_appearance_android_settings">Mga setting ng caption ng Android</string>
   <string name="morphe_caption_appearance_android_unavailable">Hindi mabuksan ang mga setting ng caption ng Android</string>
   <string name="morphe_caption_appearance_editor_title">I-customize ang mga caption</string>
@@ -1016,7 +1052,7 @@ Ang Discovery ay nagpapadala ng video ID, hindi mga YouTube cookie o account cre
   <string name="morphe_caption_appearance_independent">I-customize ang bawat wika</string>
   <string name="morphe_caption_appearance_match_primary">Itugma sa mga pangunahing caption</string>
   <string name="morphe_caption_appearance_override_publisher_styles">I-override ang mga style ng publisher</string>
-  <string name="morphe_caption_appearance_override_publisher_styles_summary">Gamitin ang iyong mga piniling laki at style para sa mga single at bilingual na caption. Panatilihin ang placement ng creator at anumang mga style na naiwan sa Default</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">Gamitin ang iyong mga piniling laki at estilo para sa mga single at bilingual na caption. Panatilihin ang pagkakapwesto ng creator at anumang mga estilong naiwan sa Default</string>
   <string name="morphe_caption_appearance_automatic_width">Awtomatikong lapad</string>
   <string name="morphe_caption_appearance_automatic_position">Awtomatikong posisyon</string>
   <string name="morphe_caption_appearance_gap">Espasyo sa pagitan ng mga wika (dp)</string>
@@ -1085,9 +1121,9 @@ Ang Discovery ay nagpapadala ng video ID, hindi mga YouTube cookie o account cre
   <string name="morphe_hide_captions_on_fullscreen_drag_title">Itago ang mga caption sa fullscreen drag</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">Hilahin nang bahagya pababa sa fullscreen upang itago ang mga caption hanggang sa bitawan mo ito</string>
   <string name="morphe_captions_about_export_title">Export ng transcript</string>
-  <string name="morphe_captions_about_export_summary">"I-enable ang Kopyahin ang transcript sa ilalim ng Advanced, pagkatapos ay buksan ang transcript panel ng video. Ilalagay ng Kopyahin ang teksto sa clipboard; Ise-save ng Export ang TXT, SRT o WebVTT gamit ang Android document picker.
+  <string name="morphe_captions_about_export_summary">"I-enable ang Kopyahin ang transcript sa ilalim ng Advanced, pagkatapos ay buksan ang transcript panel ng video. Ang Kopyahin ay naglalagay ng teksto sa clipboard; ang I-export ay nag-save ng TXT, SRT o WebVTT gamit ang Android document picker.
 
-Dapat may available na transcript. Ginagamit ng SRT at WebVTT ang available na timestamps nito; hindi nirereproduce ng mga exported na file ang lahat ng visual publisher effects."</string>
+Dapat mayroong available na transcript. Ginagamit ng SRT at WebVTT ang mga available na timestamp nito; ang mga in-export na file ay hindi muling gumagawa ng lahat ng visual publisher effects"</string>
   <string name="morphe_copy_transcript_title">Kopyahin ang transcript</string>
   <string name="morphe_copy_transcript_ai_hint">Kopyahin ang buong text ng lahat ng sinabi sa video</string>
   <string name="morphe_copy_transcript_summary">Nagdaragdag ng button sa transcript panel na kumokopya ng transcript sa wikang ginamit sa pagbubukas ng panel. Long press ang button para baguhin ang mga option at wika ng isang kopya</string>
@@ -1157,7 +1193,7 @@ Dapat may available na transcript. Ginagamit ng SRT at WebVTT ang available na t
   <string name="morphe_secondary_caption_language_title">Pangalawang wika</string>
   <string name="morphe_secondary_caption_language_summary">Ang pagpili ng wika ay maaaring mag-activate ng translation kung naka-on ang Bilingual captions. Pinapanatili ng mga uploaded track ang kanilang timing at mga style. Para sa provider translation, ang text ng caption ay ipinapadala sa Google o Microsoft</string>
   <string name="morphe_bilingual_caption_channel_memory_title">Tandaan ang bilingual captions ayon sa channel</string>
-  <string name="morphe_bilingual_caption_channel_memory_summary">Tinatandaan ang switch ng Bilingual captions para sa bawat channel sa mga regular na video. Ang mga channel na walang naka-save na pagpipilian, at ang Shorts, ay gumagamit ng default na switch.</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Naaalala ang switch ng Bilingual captions para sa bawat channel sa mga regular na video. Ang mga channel na walang na-save na pinili, at ang Shorts, ay gumagamit ng default na switch</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_title">I-reset ang mga bilingual choice ng channel</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_summary">Kalimutan ang mga naka-save na pagpipilian ng bilingual caption para sa kasalukuyang channel o sa lahat ng channel</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_message">Kalimutan ang nakasave na bilingual caption choice para sa kasalukuyang channel para sumunod itong muli sa default switch, o kalimutan ang mga choice para sa lahat ng channel?</string>
@@ -1203,11 +1239,11 @@ Kung ang isang video ay walang DeArrow thumbnail, ipapakita ang orihinal o isang
   <string name="morphe_dearrow_account_username_change">I-tap dito upang baguhin ang iyong username. Ang username ay katulad din ng sa SponsorBlock</string>
   <string name="morphe_dearrow_anonymize_title">Gawing anonymous ang paggamit ng DeArrow</string>
   <string name="morphe_dearrow_anonymize_summary">Kasama sa mga request ang iba pang mga video, kaya hindi malalaman ng server ng DeArrow kung aling video ang iyong pinapanood. Maaaring mas mabagal mag-load ang mga pamagat at thumbnail</string>
-  <string name="morphe_dearrow_anonymize_user_dialog_message">"Private na ang DeArrow. Hindi ito gumagamit ng tracking, cookies o mga account para kumuha ng mga pamagat at thumbnail.
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"Ang DeArrow ay private na. Hindi ito gumagamit ng tracking, cookies o mga account upang kumuha ng mga pamagat at thumbnail.
 
-Kapag naka-on ang setting na ito, humihiling din ang bawat request ng marami pang ibang mga video, kaya ang request mismo ay hindi nagsasabi kung aling video ang iyong pinapanood.
+Kapag naka-on ang setting na ito, ang bawat request ay humihiling din ng maraming iba pang video, kaya ang request mismo ay hindi nagbubunyag kung aling video ang iyong pinapanood.
 
-Ang bawat tugon ay may mas maraming data, kaya maaaring mas mabagal mag-load ang mga pamagat at thumbnail."</string>
+Ang bawat response ay naglalaman pagkatapos ng mas maraming data, kaya maaaring mas mabagal mag-load ang mga pamagat at thumbnail"</string>
   <string name="morphe_dearrow_api_url_title">Endpoint ng API</string>
   <string name="morphe_dearrow_api_url_summary">Ang URL ng DeArrow thumbnail cache endpoint</string>
   <string name="morphe_dearrow_casual_mode_title">Kaswal na mode</string>
@@ -1320,8 +1356,8 @@ Kasama sa mga pagbabago ang:
   <string name="morphe_feed_view_count_title">Ipakita ang bilang ng panonood sa mga thumbnail</string>
   <string name="morphe_feed_view_count_summary">Ipinapakita ang bilang ng panonood ng mga video sa feed sa kaliwang ibaba ng kanilang mga thumbnail sa halip na sa ilalim ng pamagat. Maaaring hindi ipakita ang bilang ng panonood sa ilang video, tulad ng nasa mga shelf</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">Mga glass thumbnail badge</string>
-  <string name="morphe_feed_glass_badges_summary">Ang mga badge sa mga thumbnail ng mga video sa feed, tulad ng tagal, bilang ng view, bilang ng like at ang button na Panoorin mamaya, ay iginuhit bilang frosted glass. Nangangailangan ng Android 12 o mas bago</string>
+  <string name="morphe_feed_glass_badges_title">Mga badge ng thumbnail</string>
+  <string name="morphe_feed_glass_badges_summary">Ang mga badge sa mga thumbnail ng mga feed video, gaya ng tagal, bilang ng view, bilang ng like at ang button na Panoorin nang huli, ay nakaguhit bilang glass. Kinakailangan ang Android 12 o mas bago</string>
   <!-- layout.feedviews.shortsDurationPatch -->
   <string name="morphe_feed_shorts_duration_title">Ipakita ang tagal sa mga thumbnail ng Shorts</string>
   <string name="morphe_feed_shorts_duration_summary">Ang tagal ng mga Shorts ay ipinapakita sa kanilang mga thumbnail sa mga feed. Kung hindi ito isinama ng YouTube sa feed, kinukuha ito para sa bawat Short na ipinapakita sa screen</string>
@@ -1338,9 +1374,8 @@ Kasama sa mga pagbabago ang:
   <string name="morphe_native_queue_fetch_on_scroll_title">I-load ang mga page ng queue kapag nag-i-scroll</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">Naglo-load ng higit pang mga video ng playlist kapag nag-i-scroll malapit sa dulo ng queue</string>
   <string name="morphe_native_queue_thumbnail_button_title">Ipakita ang button ng queue sa mga thumbnail</string>
-  <string name="morphe_native_queue_thumbnail_button_summary">May ipapakitang button ng queue sa mga thumbnail ng mga video sa feed. Kapag tinap ito, idaragdag ang video sa dulo ng queue, at kapag tinap at pinindot nang matagal, ipe-play ang video susunod</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_title">Pagpalitin ang mga action ng thumbnail queue</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_summary">Kapag tinap ang button ng queue, ipe-play ang video susunod, at kapag tinap at pinindot nang matagal, idaragdag ang video sa dulo ng queue</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_last">I-tap para idagdag ang video sa dulo ng queue, i-tap at i-hold para i-play ito susunod</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_next">I-tap para i-play ang video susunod, i-tap at i-hold para idagdag ito sa dulo ng queue</string>
   <string name="morphe_queue_flyout_title">Idagdag sa Morphe queue</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">I-play susunod sa pila</string>
@@ -1475,7 +1510,7 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_handle_summary">Itinatago ang iyong channel handle sa tab na \'Ikaw\'</string>
   <string name="morphe_hide_help_feedback_menu_summary">Itinatago ang menu na \'Help &amp; feedback\' kapag ginagamit ang button na may tatlong tuldok, tulad ng sa mga resulta ng paghahanap</string>
   <string name="morphe_hide_history_shelf_title">Itago ang History shelf</string>
-  <string name="morphe_hide_horizontal_shelves_summary">Itinatago ang mga pahalang na shelf tulad ng Breaking news, Mga post sa Komunidad na maaaring magustuhan mo, Ipagpatuloy ang panonood, Galugarin ang higit pang mga channel, Galugarin ang higit pang mga paksa, Para sa Iyo, Pinakabagong mga video, Pinaka-nauugnay, Mga post mula sa Komunidad ng Creator, Shopping, at Panoorin itong muli</string>
+  <string name="morphe_hide_horizontal_shelves_summary">Itinatago ang mga horizontal shelf gaya ng Breaking news, Community posts you may like, Continue watching, Explore more channels, Explore more topics, For You, Latest videos, Most relevant, Posts from Creator\'s Community, Shopping, at Watch it again. Ang mga post sa tab ng Subscriptions ay may sariling setting sa \'Hide community posts\'</string>
   <string name="morphe_hide_image_shelf_title">Itago ang image shelf</string>
   <string name="morphe_hide_image_shelf_summary">Itinatago ang mga image shelf sa mga resulta ng paghahanap</string>
   <string name="morphe_hide_in_this_video_button_title">Itago ang button na \'Sa videong ito\'</string>
@@ -1617,6 +1652,11 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_comments_visit_the_community_section_title">Itago ang seksyong \'Bisitahin ang Community\'</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Linisin ang mga naka-highlight na link sa paghahanap</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Nililinis ang mga naka-highlight na link sa paghahanap, at iniiwan lamang ang orihinal na simpleng teksto</string>
+  <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_show_comments_menu_reply_title">Ipakita ang Tumugon sa menu ng komento</string>
+  <string name="morphe_show_comments_menu_reply_summary">Nagdaragdag ng Tumugon sa 3-dot menu ng bawat komento</string>
+  <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_comments_menu_reply_label">Tumugon</string>
   <string name="morphe_explore_menu_screen_title">Galugarin ang menu</string>
   <string name="morphe_explore_menu_screen_summary">Piliin kung aling mga bahagi ang lilitaw sa menu ng paggalugad</string>
   <string name="morphe_hide_courses_menu_title">Itago ang menu ng Mga Kurso</string>
@@ -1912,29 +1952,11 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Itago ang timestamp ng video</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
-  <string name="morphe_liquid_glass_settings_title">Liquid glass</string>
-  <string name="morphe_liquid_glass_settings_summary">Ginagawang liquid glass ang glass navigation bar, miniplayer, mga menu, thumbnail badge, snackbar, top bar, at mga button ng player at miniplayer</string>
-  <string name="morphe_liquid_glass_badges_summary">Naglalapat ng liquid glass sa mga glass thumbnail badge</string>
-  <string name="morphe_liquid_glass_badges_title">Mga thumbnail badge</string>
-  <string name="morphe_liquid_glass_menus_summary">Naglalapat ng liquid glass sa mga glass sheet, menu at popup</string>
-  <string name="morphe_liquid_glass_menus_title">Mga menu at popup</string>
-  <string name="morphe_liquid_glass_miniplayer_summary">Naglalapat ng liquid glass sa glass minimalistic na miniplayer</string>
-  <string name="morphe_liquid_glass_navigation_bar_summary">Naglalapat ng liquid glass sa glass navigation bar</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Naglalapat ng liquid glass sa mga button ng player, sa oras ng video at sa mga teksto ng seekbar thumbnails</string>
-  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Naglalapat ng liquid glass sa mga button ng miniplayer</string>
-  <string name="morphe_liquid_glass_quick_actions_summary">Naglalapat ng liquid glass sa mga fullscreen quick action</string>
-  <string name="morphe_liquid_glass_skip_buttons_summary">Naglalapat ng liquid glass sa mga skip button ng SponsorBlock</string>
-  <string name="morphe_liquid_glass_swipe_overlay_summary">Naglalapat ng liquid glass sa swipe controls overlay</string>
-  <string name="morphe_liquid_glass_heatmap_summary">Naglalapat ng liquid glass sa heatmap na ipinapakita habang naghahanap</string>
-  <string name="morphe_liquid_glass_snackbar_summary">Ipinapatupad ang liquid glass sa glass snackbar</string>
-  <string name="morphe_liquid_glass_top_bar_summary">Ina-apply ang liquid glass sa glass top bar ng Home feed. Nagtatapos ito sa baluktot na gilid sa halip na unti-unting mawala</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Nagpapakita ng button sa paghahanap sa sarili nitong glass circle</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Hiwalay na search button</string>
-  <string name="morphe_liquid_glass_studio_enabled_summary">Binubuksan o pinapatay ang liquid glass effect kahit saan</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">I-hold at i-drag sa mga tab gamit ang nakataas na glass lens</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">I-hold at i-slide ang mga tab</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Mga Subs</string>
-  <string name="morphe_liquid_glass_studio_section_where">Saan ito gagamitin</string>
   <string name="morphe_liquid_glass_studio_tint_summary">Nagdaragdag ng malambot na layer para manatiling madaling basahin ang mga icon at text sa ibabaw ng maliwanag na content</string>
   <string name="morphe_liquid_glass_studio_tint_title">Tint</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
@@ -1980,8 +2002,9 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_miniplayer_disable_rounded_corners_title">I-disable ang bilog na sulok</string>
   <string name="morphe_miniplayer_docked_title">Docked na miniplayer</string>
   <string name="morphe_miniplayer_docked_summary">Ikinakabit ang miniplayer sa navigation bar at sa mga gilid ng screen, sa halip na lumutang sa ibabaw ng mga ito</string>
-  <string name="morphe_miniplayer_glass_title">Glass miniplayer</string>
   <string name="morphe_miniplayer_glass_summary">Ipinapakita ang miniplayer bilang translucent glass na may rounded corners, gaya ng glass navigation bar. Nangangailangan ng glass navigation bar</string>
+  <string name="morphe_miniplayer_tab_glass_title">Nakatagong tab ng miniplayer</string>
+  <string name="morphe_miniplayer_tab_glass_summary">Ang tab na ipinapakita habang nakatago ang miniplayer sa gilid ng screen ay iginuhit bilang glass sa ibabaw ng page. Nangangailangan ng Android 12 o mas bago</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">Itago ang mga overlay button</string>
   <string name="morphe_miniplayer_hide_title_title">Itago ang pamagat at channel</string>
   <string name="morphe_miniplayer_not_available_title">Karagdagang mga miniplayer</string>
@@ -2056,9 +2079,9 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_niconico_comments_separate_portrait_title">Hiwalay na mga setting para sa portrait</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">Gumamit ng ibang laki ng font, tagal ng pagbiyahe at display area sa portrait. Kapag naka-on, magsisimula ang mga ito mula sa kasalukuyang mga value</string>
   <string name="morphe_niconico_comments_timed_comments_title">Ipakita ang mga timed comment</string>
-  <string name="morphe_niconico_comments_timed_comments_summary">Sa mga video na walang chat, ang mga top comment na may oras gaya ng 1:23 ay ipapakita sa oras na iyon</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_title">Ipakita ang mga timed comment kasama ang chat replay</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Sa mga replay ng live stream at Premiere, ang mga timed comment ay ipinapakita rin kasama ng chat</string>
+  <string name="morphe_niconico_comments_timed_summary">Ang mga nangungunang comment na may oras gaya ng 1:23 ay ipinapakita sa oras na iyon</string>
+  <string name="morphe_niconico_comments_timed_entry_without_chat">Sa mga video na walang chat</string>
+  <string name="morphe_niconico_comments_timed_entry_replay">Pati na rin sa chat replay ng mga live stream at Premiere</string>
   <string name="morphe_niconico_comments_translate_title">Isalin ang mga komento</string>
   <string name="morphe_niconico_comments_translate_summary">Isinasalin ang mga komento sa dayuhang wika bago ipakita ang mga ito sa screen</string>
   <string name="morphe_niconico_comments_translate_color_title">Kulay ng isinaling teksto</string>
@@ -2117,9 +2140,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_fullscreen_video_scale_entry_stretch">Iunat (punan ang screen)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Mag-zoom (i-crop upang punan)</string>
   <string name="morphe_fullscreen_video_scale_button_title">Ipakita ang button ng sukat ng video</string>
-  <string name="morphe_fullscreen_video_scale_button_summary">I-tap upang magpalit sa Default, Stretch, at Zoom</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_title">Ipakita lamang sa fullscreen</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Itago ang video scale button sa portrait player</string>
+  <string name="morphe_fullscreen_video_scale_button_mode_summary">I-tap para magpalit-palit sa Default, Stretch, at Zoom</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Buksan ang mga video sa fullscreen mode</string>
   <string name="morphe_open_videos_fullscreen_ai_hint">Simulan ang bawat video sa fullscreen landscape</string>
@@ -2236,7 +2257,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Space sa gilid</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
-  <string name="morphe_snackbar_screen_summary">Itago ang snackbar, ipakita ang mga ito bilang glass, o baguhin ang kulay at hugis nito</string>
+  <string name="morphe_snackbar_screen_summary">Itago ang mga snackbar, o baguhin ang kanilang mga kulay at hugis</string>
   <string name="morphe_custom_snackbar_color_dark_title">Kulay ng likuran sa madilim na tema</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Kulay ng background ng mga snackbar sa dark theme. Ang teksto ay itim o puti, alinman ang mas madaling basahin</string>
   <string name="morphe_custom_snackbar_color_light_title">Kulay ng likuran sa maliwanag na tema</string>
@@ -2246,8 +2267,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_custom_snackbar_stroke_color_summary">Kulay ng border sa paligid ng mga snackbar. Ang transparent na kulay ay nagpapakita ng walang border</string>
   <string name="morphe_custom_snackbar_theme_title">Pasadyang snackbar</string>
   <string name="morphe_custom_snackbar_theme_summary">Gumagamit ang mga Snackbar ng mga kulay at corner radius sa ibaba sa halip na ang mga kulay ng kabaligtarang theme</string>
-  <string name="morphe_snackbar_glass_title">Glass snackbar</string>
-  <string name="morphe_snackbar_glass_summary">Ipinapakita ang snackbar bilang frosted glass sa ibabaw ng pahina. Hindi ginagamit ang mga custom na kulay</string>
+  <string name="morphe_snackbar_glass_summary">Ang mga snackbar ay iginuguhit bilang glass sa ibabaw ng pahina. Hindi ginagamit ang mga custom na kulay</string>
   <string name="morphe_hide_snackbar_title">Itago ang snackbar</string>
   <string name="morphe_hide_snackbar_ai_hint">Ang maliit na message bar na lumalabas sa ibaba, gaya ng \'Saved to Watch later\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2279,7 +2299,11 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_hide_status_bar_mode_entry_always">Palagi</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Panatilihin ang player sa ibaba ng display cutout</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Inililipat ang portrait video player sa ibaba ng display cutout kapag nakatago ang status bar, na nag-iiwan ng bakanteng bar sa itaas. I-off ito upang hayaang punan ng video ang screen sa likod ng cutout</string>
+  <!-- layout.refresh.glassRefreshIndicatorPatch -->
+  <string name="morphe_refresh_indicator_glass_title">Indicator ng refresh</string>
+  <string name="morphe_refresh_indicator_glass_summary">Ang bilog na ipinapakita kapag hinila pababa ang feed para i-refresh ito ay iginuhit bilang glass sa ibabaw ng feed. Nangangailangan ng Android 12 o mas bago</string>
   <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_glass_top_bar_screen_title">Nasa itaas na bar</string>
   <string name="morphe_top_bar_glass_title">Glass top bar</string>
   <string name="morphe_top_bar_glass_summary">Sa Home, ang mga video ay nag-i-scroll sa likod ng top bar at ng status bar, at malabo ang hitsura sa mga ito gaya ng glass. Kinakailangan ang Android 12 o mas bago</string>
   <string name="morphe_top_bar_glass_opacity_summary">I-adjust ang level ng transparency ng glass top bar (0 ay transparent, 100 ay opaque)</string>
@@ -2426,13 +2450,13 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <!-- misc.litho.filter.lithoThreadLimitPatch -->
   <string name="morphe_disable_litho_thread_limit_title">I-disable ang Litho thread limit</string>
   <string name="morphe_disable_litho_thread_limit_summary">Hinahayaan ang app na maghanda ng ilang layout component nang sabay-sabay sa halip na isa-isa, na maaaring magpabilis sa pag-load ng mga pahina</string>
-  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Nilimitahan ng Morphe ang Litho, ang layout renderer ng app, sa 1 thread para maiwasan ang mga problema sa layout.
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Nililimitahan ng Morphe ang Litho, ang layout renderer ng app, sa 1 thread upang maiwasan ang mga isyu sa layout.
 
-Maaaring magdulot ng sumusunod ang pag-disable ng limitasyon:
-• Minsang nawawala ang mga shelf ng You tab, gaya ng History at Playlists
-• Minsang ipinapakita ang mga component na nakatago lang sa ilang tab, o nakatago sa maling tab
+Ang pag-disable sa limitasyon ay maaaring magsanhi ng:
+• Minsan ay nawawala ang mga shelf ng You tab, gaya ng History at Playlists
+• Ang mga component na dapat ay nakatago lamang sa ilang tab ay minsan naipapakita, o nakatago sa maling tab
 
-Kung mapapansin mo ang mga problemang ito, i-off ang setting na ito."</string>
+Kung mapapansin ang mga isyung ito, i-off ang setting na ito"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Ipuwersa ang RenderNext</string>
   <string name="morphe_force_rendernext_summary">Iguguhit ang mga layout component gamit ang RenderNext, ang mas bagong renderer ng app. Ang mga component na itinago ng Morphe ay iguguhit pa rin gamit ang Litho</string>
@@ -2722,9 +2746,9 @@ AVC (H.264)
   <string name="morphe_shorts_quality_default_wifi_title">Default na kalidad ng Shorts sa Wi-Fi network</string>
   <!-- video.quality.videoQualityDialogButtonPatch -->
   <string name="morphe_video_quality_dialog_button_title">Ipakita ang Quality button</string>
-  <string name="morphe_video_quality_dialog_button_summary">I-tap at pindutin upang i-reset ang kalidad sa default</string>
-  <string name="morphe_video_quality_dialog_button_resolution_title">Ipakita ang resolution sa Quality button</string>
-  <string name="morphe_video_quality_dialog_button_resolution_summary">Ipakita ang resolution, tulad ng 1080, sa halip na isang label tulad ng FHD</string>
+  <string name="morphe_video_quality_button_summary">I-tap at pindutin nang matagal upang i-reset ang kalidad sa default</string>
+  <string name="morphe_video_quality_button_entry_label">Label, gaya ng FHD</string>
+  <string name="morphe_video_quality_button_entry_resolution">Resolusyon, gaya ng 1080</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">Series Tracker</string>
   <string name="morphe_series_tracker_screen_summary">Sumunod sa mga playlist bilang series at panatilihin ang iyong posisyon</string>
@@ -2873,8 +2897,6 @@ Humihinto ang automatic recording sa incognito, kapag hindi available ang identi
   <string name="morphe_series_tracker_youtube_progress_title">Gamitin ang YouTube progress</string>
   <string name="morphe_series_tracker_youtube_progress_summary">Ituloy ang sinusundang serye pagkatapos manood sa ibang device</string>
   <!-- video.speed.button.playbackSpeedButtonPatch -->
-  <string name="morphe_playback_speed_button_cycle_title">I-tap ang button ng Playback speed para magpalit-palit ng mga speed</string>
-  <string name="morphe_playback_speed_button_cycle_summary">Ang pag-tap ay pupunta sa susunod na speed sa listahan. Ang pag-tap at pag-hold ay magbubukas ng menu ng speed</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Mga speed ng button ng Playback speed</string>
   <string name="morphe_playback_speed_button_cycle_speeds_summary">Mga bilis na pinapalitan sa bawat tap. Pagkatapos ng huling bilis, babalik ang tap sa una</string>
   <string name="morphe_playback_speed_button_cycle_speeds_picked">Mga bilis ng button</string>
@@ -2882,7 +2904,8 @@ Humihinto ang automatic recording sa incognito, kapag hindi available ang identi
   <string name="morphe_playback_speed_button_cycle_speeds_empty">Pumili ng mga bilis na pinapalitan sa bawat tap</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Invalid na listahan ng speed cycle, ibinalik sa default</string>
   <string name="morphe_playback_speed_dialog_button_title">Ipakita ang Playback speed button</string>
-  <string name="morphe_playback_speed_dialog_button_summary">I-tap at pindutin upang i-reset ang bilis sa default</string>
+  <string name="morphe_playback_speed_button_entry_menu">I-tap para buksan ang speed menu, i-tap at i-hold para i-reset ang speed</string>
+  <string name="morphe_playback_speed_button_entry_cycle">I-tap para pumunta sa susunod na bilis sa listahan, i-tap at i-hold para buksan ang menu ng bilis</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">Pasadyang bilis ng playback</string>
   <string name="morphe_custom_playback_speeds_summary">Ilagay ang iyong ginustong opsyon sa bilis ng playback</string>
@@ -2980,6 +3003,8 @@ I-tap dito upang buksan ang OpenRouter.ai"</string>
   <string name="morphe_vot_openrouter_not_configured_message">Ipasok ang iyong API key ng OpenRouter sa mga setting bago piliin ang tagapagbigay na ito</string>
   <string name="morphe_vot_openrouter_open_website">Buksan ang OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">Dami ng orihinal na audio</string>
+  <!-- Language that is spoken in the video. -->
+  <string name="morphe_vot_source_language">Pinagmumulang wika</string>
   <string name="morphe_vot_translation_service_title">Tagapagbigay ng pagsasalin</string>
   <string name="morphe_vot_translation_volume_title">Dami ng pagsasalin</string>
   <string name="morphe_vot_tts_sample">Panahon na para magbago!</string>
@@ -3032,6 +3057,10 @@ Gumagana lang ang live voice nang direkta o kasama ang custom na server, na tuma
   <string name="morphe_vot_yandex_sign_in">Mag-sign in</string>
   <string name="morphe_vot_yandex_sign_in_again">Mag-sign in ulit sa Yandex para magamit ang live voice</string>
   <string name="morphe_vot_yandex_sign_in_failed">Hindi maka-sign in sa Yandex</string>
+  <string name="morphe_vot_yandex_source_language_title">Yandex na pinagmumulang wika</string>
+  <string name="morphe_vot_yandex_source_language_summary">Wika na isasalin mula rito kung ang video ay may ilang wika. Ginagamit ang Auto para sa mga video na walang caption sa wikang ito</string>
+  <!-- The placeholder is the name of a language, such as English. -->
+  <string name="morphe_vot_yandex_source_language_missing">Ang video na ito ay walang mga caption sa pinagmumulang wika (%s), ginagamit ang Auto</string>
   <string name="morphe_vot_yandex_token_title">Maglagay ng token</string>
   <string name="morphe_vot_yandex_token_message">"Gamitin ito kung hindi gumagana ang pahina ng pag-sign in. I-paste ang Yandex token ng Voice Over Translation, gaya ng mula sa browser extension nito, o ang address ng pahinang naglalaman ng token
 

@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Išsaugoti</string>
   <string name="morphe_quick_button_entry_follow">Sekti įrašą</string>
   <string name="morphe_quick_button_entry_hide">Slėpti</string>
-  <string name="morphe_quick_buttons_action_failed">Nepavyko atlikti šios veiksmo. Pabandykite naudoti bendrinimo mygtuką.</string>
+  <string name="morphe_quick_buttons_action_failed">Nepavyko atlikti šios veiksmo. Pabandykite naudoti mygtuką „Bendrinti“</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Išjungti ekrano nuotraukos išokantį langą</string>
   <string name="morphe_disable_screenshot_popup_summary">Išjungia išokanį langą kuris pasirodo kai padarai ekrano nuotrauką</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Paslepti lentyną „Sukurti bendruomenę“</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Neseniai lankytų bendruomenių limitas</string>
-  <string name="morphe_recently_visited_limit_summary">Pasirinkite, kiek bendruomenių išsaugoti (%1$s–%2$s). Jei sumažinsite limitą, Reddit pašalins senesnius įrašus kitą kartą lankantis bendruomenėje</string>
+  <string name="morphe_recently_visited_limit_summary">Pasirinkite, kiek bendruomenių išsaugoti (%1$s-%2$s). Jei sumažinsite limitą, kitą kartą lankantis bendruomenėje „Reddit“ ištrins seniausius įrašus</string>
   <string name="morphe_recently_visited_limit_invalid">Įveskite sveikąjį skaičių nuo %1$s iki %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Rodyti \"Morphe\" nustatymus</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Automatiškai uždaro pranešimo pasiūlymo dialogo langą, kai aplankyta subredditas</string>
   <string name="morphe_permanently_disable_nsfw_title">Visam laikui išjungti NSFW turinį</string>
   <string name="morphe_permanently_disable_nsfw_summary">Išjungia NSFW turinį ir NSFW paieškos rezultatus visoms paskyroms ir anoniminiam naršymui. Šio veiksmo atšaukti neįmanoma</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW turinys ir NSFW paieškos rezultatai bus išjungti visoms paskyroms ir anoniminiam naršymui.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW turinys ir NSFW paieškos rezultatai bus išjungti visoms paskyroms ir anonyminiam naršymui.
 
-Programėlėje šios funkcijos įjungti nebebus galima. Galima atkurti tik išvalius programėlės duomenis."</string>
+To programėlėje išjungti neįmanoma. Tai galima panaikinti tik išvalius programėlės duomenis"</string>
   <string name="morphe_nsfw_blocked_title">NSFW turinys išjungtas visiems laikui</string>
   <string name="morphe_nsfw_blocked_message">Šis turinys neprieinamas, nes NSFW turinys yra visiškai išjungtas</string>
   <string name="morphe_remove_nsfw_dialog_title">Paslėpti NSFW ispėjimą</string>
@@ -672,11 +672,11 @@ Programėlėje šios funkcijos įjungti nebebus galima. Galima atkurti tik išva
   <string name="morphe_theme_contrast_bad_boxes">! Tekstą gali būti sunku skaityti (%s:1). Programėlė ten paliko „Reddit“ spalvą</string>
   <string name="morphe_theme_reset_all">Atstatyti visas spalvas</string>
   <string name="morphe_theme_reset_all_title">Atstatyti visas spalvas?</string>
-  <string name="morphe_theme_reset_all_message">Kiekviena temos spalva grįžta į originalią „Reddit“ spalvą. Logotipas ir šrifto nustatymai išlieka.</string>
+  <string name="morphe_theme_reset_all_message">Visos temos spalvos grįžta į originalias „Reddit“ spalvas. Logotipas ir šrifto nustatymai išlieka</string>
   <string name="morphe_theme_apply">Taikyti</string>
   <string name="morphe_theme_apply_hint">Perkūrkite „Reddit“, kad naudotumėte naujas spalvas</string>
   <string name="morphe_theme_advanced_colors_title">Išplėstinės spalvos</string>
-  <string name="morphe_theme_advanced_colors_summary">Kiekviena spalva atskirai, „Material You“ intensyvumas ir fono nuotraukos mygtukas.</string>
+  <string name="morphe_theme_advanced_colors_summary">Kiekviena spalva atskirai, „Material You“ intensyvumas ir fono nuotraukos mygtukas</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Slėpti Populiariausių skyrių</string>
   <string name="morphe_hide_trending_shelves_summary">Paslepia Populiariausių skyrių naujienų ir paieškos pasiūlymuose</string>
@@ -858,7 +858,7 @@ Programėlėje šios funkcijos įjungti nebebus galima. Galima atkurti tik išva
 &lt;br/&gt;&lt;br/&gt;
 Programėlės duomenys iš naujesnės versijos neveikia su senesnėmis versijomis, todėl programėlė gali veikti netinkamai.
 &lt;br/&gt;&lt;br/&gt;
-Norėdami naudoti senesnę versiją, turite &lt;b&gt;pašalinti&lt;/b&gt; „Reddit“ ir tada įdiegti senesnę versiją."</string>
+Norėdami naudoti senesnę versiją, turite &lt;b&gt;pašalinti&lt;/b&gt; „Reddit“ ir tada įdiegti senesnę versiją"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Atidaryti programėlės informaciją</string>
   <string name="morphe_app_downgrade_dialog_title">Žema versija nepalaikoma</string>
   <string name="morphe_comments_screen_title">Komentarai</string>

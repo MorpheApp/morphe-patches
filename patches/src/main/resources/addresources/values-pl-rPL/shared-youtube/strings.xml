@@ -141,12 +141,12 @@ Ustawić %2$s jako domyślnego klienta?"</string>
 
 ​Odtwarzanie wymaga Android System WebView. Włącz go i zaktualizuj do najnowszej wersji.
 
-​Dotknij OK, aby otworzyć Android System WebView."</string>
+​Dotknij OK, aby otworzyć Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView jest nieaktualny (wersja %s).
 
 ​Odtwarzanie może nie działać, dopóki Android System WebView nie zostanie zaktualizowany do najnowszej wersji.
 
-​Dotknij OK, aby otworzyć Android System WebView."</string>
+​Dotknij OK, aby otworzyć Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView nie jest zainstalowany. Zainstaluj go, aby naprawić odtwarzanie</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Aby się zalogować, naciśnij \"Kontynuuj\" poniżej"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Odtwarza oryginalny dźwięk zamiast wersji ze skompresowanym zakresem dynamiki</string>
   <string name="morphe_disable_loudness_normalization_title">Wyłącz normalizację głośności</string>
   <string name="morphe_disable_loudness_normalization_summary">Odtwarza głośny dźwięk z jego oryginalną głośnością, zamiast obniżać go do standardowego poziomu</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignoruj priorytet dźwięku</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Miksuj dźwięk z muzyką, grami, podcastami lub transmisją z innej aplikacji bez wzajemnego wstrzymywania odtwarzania</string>
+  <string name="morphe_ignore_audio_focus_summary">Odtwarza jednocześnie z innymi aplikacjami odtwarzającymi lub nagrywającymi dźwięk. Odtwarzanie nie zatrzymuje się również podczas połączeń telefonicznych ani alarmów</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Wymuś oryginalny język dźwięku</string>
   <string name="morphe_force_original_audio_summary">Zawsze odtwarza oryginalną ścieżkę dźwiękową filmu zamiast wersji z dubbingiem</string>
@@ -307,7 +311,7 @@ Aby się zalogować, naciśnij \"Kontynuuj\" poniżej"</string>
 ​%s"</string>
   <string name="morphe_video_effects_custom_cut_off_message">"Kod kończy się wewnątrz funkcji lub komentarza, więc prawdopodobnie został ucięty podczas kopiowania lub wklejania. Wklejany tekst może zostać ucięty po %s znakach.
 
-Poproś AI o krótszy kod lub wklej go w częściach."</string>
+Poproś AI o krótszy kod lub wklej go w częściach"</string>
   <string name="morphe_video_effects_custom_copy_error">Skopiuj błąd</string>
   <string name="morphe_video_effects_custom_save_anyway">Zapisz mimo to</string>
   <string name="morphe_video_effects_custom_delete_title">Usunąć efekt?</string>
@@ -414,11 +418,15 @@ Jednakże spowoduje to również zapisywanie niektórych danych użytkownika, ta
   <string name="morphe_custom_font_file_summary">Wybierz plik czcionki TTF lub OTF</string>
   <string name="morphe_custom_font_file_invalid">Wybrany plik nie jest czcionką TTF ani OTF</string>
   <string name="morphe_custom_font_failed_to_load">Nie udało się wczytać własnej czcionki i została ona wyłączona</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Styl szkła</string>
+  <string name="morphe_glass_style_summary">Matowe szkło rozmywa to, co znajduje się za nim, a płynne szkło dodatkowo to załamuje. Opcja Wyłączone wyłącza szkło wszędzie, niezależnie od tego, co wybrano poniżej</string>
+  <string name="morphe_glass_style_entry_frosted">Matowe</string>
+  <string name="morphe_glass_style_entry_liquid">Płynne</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Szklane menu</string>
-  <string name="morphe_glass_menus_screen_summary">Menu w stylu matowego szkła nad rozmytą zawartością w tle</string>
+  <string name="morphe_glass_menus_screen_title">Menu</string>
   <string name="morphe_glass_menus_title">Włącz szklane menu</string>
-  <string name="morphe_glass_menus_summary">Wyświetla menu i dolne arkusze w stylu matowego szkła z rozmytą zawartością w tle</string>
+  <string name="morphe_glass_menus_summary">Wyświetla menu i dolne arkusze w stylu szkła z rozmytą zawartością w tle</string>
   <string name="morphe_glass_menus_opacity_summary">Stopień, w jakim menu zakrywa rozmytą zawartość (0 to przezroczyste, 100 to nieprzezroczyste)</string>
   <string name="morphe_glass_menus_blur_title">Rozmycie</string>
   <string name="morphe_glass_menus_blur_summary">Stopień rozmycia zawartości za menu</string>
@@ -505,6 +513,8 @@ Identyfikator oglądanego filmu jest wysyłany do API Return YouTube Dislike, a 
   <string name="morphe_appearance_title">Wygląd</string>
   <string name="morphe_buttons_category_title">Przyciski</string>
   <string name="morphe_glass_category_title">Szkło</string>
+  <string name="morphe_glass_places_category_title">Gdzie używać</string>
+  <string name="morphe_glass_screen_summary">Efekt szkła paska nawigacji, miniodtwarzacza, menu i innych elementów aplikacji</string>
   <string name="morphe_cancel">Anuluj</string>
   <string name="morphe_comments_screen_summary">Zdecyduj, które elementy będą wyświetlane w sekcji komentarzy</string>
   <string name="morphe_comment_translate_title">Tłumacz komentarze</string>

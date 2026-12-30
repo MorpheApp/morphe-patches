@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Энэ видео дээр Асуух функцийг нээж чадсангүй</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Дэлгэрэнгүй цэсэнд Асуух хэсгийг нэмэх</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Фидийн дэлгэрэнгүй цэсэнд видеог нэгтгэн дүгнэх хэсгийг нэмнэ</string>
-  <string name="morphe_ask_summarize_loading">Видеог хураангуйлж байна...</string>
+  <string name="morphe_ask_summarize_loading">Видеог хураангуйлж байна…</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Асуух функц нь таны хаяг эсвэл одоогийн улсад боломжгүй байна</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
@@ -100,6 +100,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_relevance">Холбогдох байдал</string>
   <string name="morphe_channel_search_sort_shortest">Хамгийн богино</string>
   <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_other">Бусад үр дүн</string>
   <string name="morphe_search_results_show_more">Дэлгэрүүлж харах</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Сэтгэгдлээс хайх</string>
@@ -247,7 +248,6 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">\"Дарлаад гүйлгэх\"-ийг унтраах</string>
   <string name="morphe_hold_gesture_screen_unlock">Түгжээг тайлахын тулд товшино уу</string>
   <string name="morphe_hold_gesture_slide_to_seek_summary">Гүйлгэж хайх тохиргоо асаалттай үед ашиглагддаггүй</string>
-  <string name="morphe_hold_gesture_slide_to_seek_toast">Гүйлгэж хайх тохиргоо асаалттай үед дарах дохиог ашиглах боломжгүй</string>
   <string name="morphe_hold_gesture_speed_max_title">Хамгийн их хурд</string>
   <string name="morphe_hold_gesture_speed_max_summary">Чирэх үед хүрч болох хамгийн их хурд (8 хүртэл)</string>
   <string name="morphe_hold_gesture_speed_min_title">Хамгийн удаан хурд</string>
@@ -407,6 +407,10 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Явдал бүрд</string>
   <string name="morphe_on_the_go_video_mode">Видео горим руу шилжих</string>
+  <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
+  <string name="morphe_feed_menu_open_channel_title">Feed-ийн видео цэсэнд \"Сувгийг нээх\" гэсэн сонголтыг харуулах</string>
+  <string name="morphe_feed_menu_open_channel_summary">Feed-ийн видео цэсэнд \"Сувгийг нээх\" гэсэн зүйл нэмнэ</string>
+  <string name="morphe_feed_menu_open_channel_item">Сувгийг нээх</string>
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <string name="morphe_pip_actions_screen_title">Дүрсийг дүрсийн дотор харах үйлдлүүд</string>
   <string name="morphe_pip_actions_screen_summary">Дүрсийг дүрсийн дотор харах үед харагдах товчнуудыг өөрчлөх</string>
@@ -505,10 +509,10 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_open_post_images_fullscreen_title">Постын зургуудыг бүтэн дэлгэцээр нээх</string>
   <string name="morphe_open_post_images_fullscreen_summary">Постын зургийг дарахад фийд эсвэл коммьюнити руу орохын оронд бүтэн дэлгэцээр нээгдэнэ</string>
   <string name="morphe_open_post_images_fullscreen_failed">Зургийг ачаалж чадсангүй</string>
-  <string name="morphe_show_full_feed_post_text_title">Коммьюнити шелфийн постуудын бүтэн текстийг харуулах</string>
-  <string name="morphe_show_full_feed_post_text_summary">Фийдийн коммьюнити шелфийн постуудын текст тасрахгүй харагдана</string>
-  <string name="morphe_expand_feed_post_text_title">Коммьюнити шелфийн постуудын текстийг дэлгэх</string>
-  <string name="morphe_expand_feed_post_text_summary">Коммьюнити шелфийн постын тасарсан текстийг дарахад коммьюнити руу орохын оронд дэлгэгдэх эсвэл хумигдана</string>
+  <string name="morphe_feed_post_text_title">Олон нийтийн талбайнโพстуудын текст</string>
+  <string name="morphe_feed_post_text_entry_default">Үндсэн</string>
+  <string name="morphe_feed_post_text_entry_expand">Товших нь олон нийтийн талбарыг нээхгүйгээр текстийг дэлгэх эсвэл хумийна</string>
+  <string name="morphe_feed_post_text_entry_full">Бүрэн эхийг харах</string>
   <string name="morphe_disable_post_card_community_navigation_title">Коммьюнити шелфийн постуудыг дарахыг идэвхгүйжүүлэх</string>
   <string name="morphe_disable_post_card_community_navigation_summary">Коммьюнити шелфийн постыг дарахад коммьюнити руу орохгүй. Үүнийг нээхийн тулд шелфийн гарчгийг дарна уу</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
@@ -578,9 +582,9 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_disable_precise_seeking_gesture_summary">Хайлтын горимыг дээш татах үед идэвхждэг нарийвчилсан хайлтын горимыг идэвхгүй болгоно</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Урьдчилан үзэхийн тулд miniature зураг дээр гүйлгээрэй</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">Фийдийн видео miniature зураг дээр богино хугацаанд дараад, хажуу тийш чирж видеог урьдчилан үзэж, сонгосон цаг дээр нь нээнэ. Цуцлахын тулд miniature-ээс гадуур дээшээ эсвэл доошоо гүйлгээрэй</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Гүйлгэхэд видео нээгдэнэ</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Thumbnail-ыг гүйлгээд тавихад сонгосон хугацаан дээр видеог нээнэ. Зөвхөн урьдчилан харахын тулд унтраагаарай</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">Фийдийн видеоны miniature дээр түр удаан дарж, хажуу тийш чирж видеог урьдчилан харуулна. Хэрэв тавьж авсан үед видео нээгдэж байвал, цуцлахын тулд miniature-ээс гадуур дээш эсвэл доош гүйлгэнэ</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">Зөвхөн урьдчилан харах</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_open">Урьдчилан харах, мөн сонгосон хугацаанаас видеог нээх</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Цуцлахын тулд тавиарай</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Гүйлгэж хайхыг идэвхтэй болгох</string>
@@ -700,8 +704,39 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">Захиалгат</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">Босоо болон бүтэн дэлгэц горимд аль үйлдэл товчнууд харагдахыг сонгох</string>
+  <string name="morphe_action_buttons_screen_summary">Босоо дэлгэцийн товчнуудыг тохируулах ба босоо болон бүтэн дэлгэцийн горимд аль товчнууд харагдахыг сонгох</string>
   <string name="morphe_portrait_buttons">Босоо дэлгэцийн товчнууд</string>
+  <string name="morphe_customize_portrait_buttons_title">Босоо дэлгэцийн товчнуудыг тохируулах</string>
+  <string name="morphe_show_action_bar_subscribers_title">Бүртгэлтэй хэрэглэгчийн тоог харуулах</string>
+  <string name="morphe_show_action_bar_subscribers_summary">Сувгийн бүртгэлтэй хэрэглэгчийн тоог харуулна. Хэрэв аппликейшнд байхгүй бол YouTube-ээс татаж авна. Товчнуудыг нэг мөрөнд байлгаагүй тохиолдолд Видео үйлдлийн мөрийн Сонгодог хоёр мөртэй бүтцийг ашиглана</string>
+  <!-- The placeholder is a short count, such as 1.25M. -->
+  <string name="morphe_action_button_subscribers">%s бүртгүүлэгч</string>
+  <string name="morphe_action_button_subscribers_one">%s бүртгүүлэгч</string>
+  <string name="morphe_portrait_subscribers_suffix_title">Бүртгүүлэгчийн нэмэлт тэмдэглэгээг харуулах</string>
+  <string name="morphe_portrait_subscribers_suffix_summary">Бүртгүүлэгчийн тооны ард \'бүртгүүлэгч\' гэх үгийг нэмнэ, жишээ нь 1.25M бүртгүүлэгч</string>
+  <string name="morphe_portrait_single_row_title">Босоо дэлгэцийн товчлууруудыг нэг мөрөнд байлгах</string>
+  <string name="morphe_portrait_single_row_summary">Сувгийн зураг, \'Бүртгүүлэх\' товчлуур эсвэл хонх, мөн үйлдлийн товчлууруудыг Classic One-Row видео үйлдлийн мөрийн бүтцийг ашиглан нэг гүйлгэдэг мөрөнд харуулна. Бүртгүүлэгчийн тоог \'Бүртгүүлэх\' товчлуур эсвэл хонхны доор харуулна</string>
+  <string name="morphe_compact_portrait_single_row_title">Нэг мөрний зайг багасгах</string>
+  <string name="morphe_compact_portrait_single_row_summary">Сувгийн зураг, \'Бүртгүүлэх\' товчлуур эсвэл хонх, мөн үйлдлийн товчлууруудыг хооронд нь ойртуулна</string>
+  <string name="morphe_portrait_subscriber_count_position_title">Бүртгүүлэгчийн тооны байршил (хоёр мөр)</string>
+  <string name="morphe_portrait_subscriber_count_position_name">Сувгийн нэрний хажууд</string>
+  <string name="morphe_portrait_subscriber_count_position_side">Бүртгүүлэх эсвэл хонхны хажууд</string>
+  <string name="morphe_portrait_subscriber_count_position_under">Бүртгүүлэх эсвэл хонхны доор</string>
+  <string name="morphe_portrait_rating_shape_title">Тандалдаг болон тааламжгүй гэсэн товчлууруудын хэлбэр</string>
+  <string name="morphe_portrait_subscribe_shape_title">Бүртгүүлэх болон хонхны товчлуурын хэлбэр</string>
+  <string name="morphe_compact_portrait_bell_title">Мэдэгдлийн авсаархан хонх</string>
+  <string name="morphe_compact_portrait_bell_summary">Мэдэгдлийн хонхыг нарийсгаж, өргөн сумны дээр том хонхны дүрслэлтэй болгоно</string>
+  <string name="morphe_portrait_control_rounded">Булангуй тэгвэр дөрвөлжин</string>
+  <string name="morphe_portrait_control_rectangle">Тэгвэр дөрвөлжин</string>
+  <string name="morphe_compact_action_button_spacing_title">Товчлууруудын зайг багасгах</string>
+  <string name="morphe_compact_action_button_spacing_summary">Like бо Dislike товчнуудын ардхын зайг оролцуулан, үйлдэл хийх товчнуудыг хооронд нь ойртуулна</string>
+  <string name="morphe_hide_action_button_labels_title">Үйлдэл хийх товчны шовгог нуух</string>
+  <string name="morphe_hide_action_button_labels_summary">Татаж авах, Хадгалах болон Мэдээлэх зэрэг товчнуудын зөвхөн дүрс тэмдгийг харуулна. Like-ийн тоо болон цэснүүдийн шовгонууд хэвээр үлдэнэ</string>
+  <string name="morphe_portrait_button_shape_title">Товчны хэлбэр</string>
+  <string name="morphe_portrait_button_shape_entry_1">Эх хувиар</string>
+  <string name="morphe_portrait_button_shape_entry_2">Дугуй</string>
+  <string name="morphe_portrait_button_shape_entry_3">Булангуй дөрвөлжин</string>
+  <string name="morphe_portrait_button_shape_entry_4">Дөрвөлжин</string>
   <string name="morphe_disable_like_subscribe_glow_title">\"Like\" болон \"Subscribe\" товчлуурын гэрлийг идэвхгүй болгох</string>
   <string name="morphe_disable_like_subscribe_glow_summary">Үйл бүтээгч дурдах үед \"Like\" болон \"Subscribe\" товчнууд гэрэлтэхээс сэргийлнэ</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
@@ -852,8 +887,9 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_player_top_buttons_background_title">Дээд товчнуудын арын дэвсгэр</string>
   <string name="morphe_player_top_buttons_background_summary">Тоглуулагчийн дээд хэсэгт байрлах удирдлагын товчнуудын арын дэвсгэрийг харуулснаар гэрэлтэй видео дээр товчнууд уншигдахуйц хэвээр байна</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_controls_screen_title">Тоглуулагчийн хяналтууд</string>
   <string name="morphe_glass_player_control_buttons_title">Тоглуулах хяналтын шилэн дэвсгэр</string>
-  <string name="morphe_glass_player_control_buttons_summary">Тоглуулагчийн удирдлагын арын дэвсгэрийг бүрсийгээр зурна. Хаана ашиглахыг доороос сонгоно уу. Android 12 эсвэл түүнээс хойшхий хувилбар шаардлагатай</string>
+  <string name="morphe_glass_player_control_buttons_summary">Тоглуулагчийн удирдлагын арын дэвсгэлийг шилэн эффекттэйгээр зурна. Үүнийг хаана ашиглахаа доороос сонгоно уу. Android 12 эсвэл түүнээс хойшхий хувилбар шаардлагатай</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Тоглуулагчийн товчнууд</string>
   <string name="morphe_glass_player_controls_player_buttons_summary">Тоглогчийн товчлуур, видеоны хугацаа болон хайх хэсгийн миниатүрүүдийн текстийг шилэн эффекттэйгээр зурна</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Багасагдсан тоглуулагчийн товчнууд</string>
@@ -891,7 +927,7 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_caption_known_audio_languages_title">Мэдэх хэлнүүд</string>
   <string name="morphe_caption_known_audio_languages_summary">Таны мэддэг хэлнүүдийн автоматаар үүсгэсэн хадмал хуудсыг нуух</string>
   <string name="morphe_caption_channel_memory_title">Суультыг суваг тус бүрээр санах</string>
-  <string name="morphe_caption_channel_memory_summary">Энгийн видеонуудын суваг бүрт суультыг асаах эсвэл унтраах гэсэн таны сонголтыг санана. Сонголт хадгалаагүй сувгууд автоматаар тохируулгааг ашиглана.</string>
+  <string name="morphe_caption_channel_memory_summary">Ердийн видеонуудын суваг бүрийн хадмал орчуулгыг гараар асаах эсвэл унтраах сонголтыг санана. Сонголт хадгалаагүй сувгууд автоматаар тохиргоогоо ашиглана</string>
   <string name="morphe_caption_channel_memory_reset_title">Сувгийн суультын сонголтыг шинэчлэх</string>
   <string name="morphe_caption_channel_memory_reset_summary">Одоогийн суваг эсвэл бүх сувгийн хадгалагдсан суультын сонголтыг устгах</string>
   <string name="morphe_caption_channel_memory_reset_message">Одоогийн сувгийн хадгалагдсан суультын сонголтыг устгаж, дахин автомат тохиргоог дагах уу, эсвэл бүх сувгийн сонголтыг устгах уу?</string>
@@ -947,15 +983,15 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_community_captions_error">Нитийн хартулгааг ачаалж чадсангүй. Одоогийн хартулгаа хэвээр үлдэнэ</string>
   <string name="morphe_community_captions_ready">Энэхүү видеод олон нийтийн хадмал орчуулга тохируулав</string>
   <string name="morphe_captions_about_automatic_visibility_title">Автомат харагдах байдал</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Анхны тохиргоо нь YouTube-ийг дагана. Shorts-д өөр горим сонгохын тулд Автомат хадмал орчуулгыг нээж \"Shorts-д ижил тохиргоог ашиглах\" гэснийг унтраана уу. Таб бүрээс горимыг сонгоод, Хадгалах товчийг дарна уу.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Анхны тохиргоо нь YouTube-ийг дагана. Shorts-д өөр горим сонгохын тулд \"Автомат хадмал орчуулга\" хэсгийг нээгээд \"Shorts-д ижил тохиргоог ашиглах\" сонголтыг унтраана уу. Таб бүр дээр горимоо сонгоод \"Хадгалах\" дээр дарна уу.
 
-CC товчлуур нь одоогийн видеоны харагдах байдлыг өөрчилнө. \"Суваг бүрээр хадмал орчуулгыг санаж байх\" тохиргоог идэвхжүүлснээр ердийн видеоны сонголтууд тухайн сувагт хадгалагдаж, автоматаар тохируулагдсан тохиргоог дагатална. Хадгалагдсан сонголтгүй сувгууд нь өөрийн автомат тохиргоогоо ашиглана. Ердийн видеоны горимыг өөрчлөх эсвэл \"Сувгийн хадмал орчуулгын сонголтыг шинэчлэх\" функцийг ашигласнаар хадгалагдсан сувгийн сонголтууд цуцлагдана."</string>
+CC товчлуур нь одоогийн видеоны харагдах байдлыг өөрчилнө. \"Суваг бүрээр хадмал орчуулгыг санахаар\" тохируулсан бол ердийн видеоны сонголтууд тухайн сувагт хадгалагдах бөгөөд автоматаар тохируулагдсан тохиргоог орлоно. Сонголт хадгалаагүй сувгууд автоматаар тохиргоогоо ашиглана. Ердийн видеоны горимыг өөрчлөх эсвэл \"Сувгийн хадмал орчуулгын сонголтыг шинэчлэх\" товчийг ашиглавал хадгалагдсан сувгийн сонголтууд устана"</string>
   <string name="morphe_captions_about_languages_title">Хэлний сонголт</string>
-  <string name="morphe_captions_about_languages_summary">"Гол хэлнүүдийг тэргүүлэх дарааллаар нь эрэмбэлнэ. Боломжтой эхний сонголтыг ашиглана. Аппликейшний хэл нь таны одоогийн аппликейшний хэлийг дагана; Видеоны эх хэл нь тогтмол хэлээс илүү видеог дагаж тохируулагддаг.
+  <string name="morphe_captions_about_languages_summary">"Гол хэлнүүдийг тэргүүлэх дарааллаар нь эрэмбэлнэ. Боломжтой эхний сонголтыг ашиглана. Аппликейшны хэл нь таны одоогийн аппликейшны хэлийг дагана; Видеоны эх хэл нь тогтмол хэлнээс илүү видеог дагана.
 
-Одоогийн аудио хэл нь таны ойлгох хэл гэдгийг баталгаажуулсан тохиолдолд \"Мэдсэн хэлнүүд\" нь автоматаар идэвхжүүлсэн хадмал орчуулгыг нуух болно. Үүнд дэмжигдсэн дуу оруулалт орно.
+Одоогийн аудио хэл нь таны ойлгодог хэл гэж баталгаажсан тохиолдолд \"Мэдэх хэлнүүд\" нь автоматаар идэвхжүүлсэн хадмал орчуулгыг нуух болно. Үүнд дэмжигдсэн дууорчуулга орно.
 
-Дуртай хэлнүүдээ эрэмбэлэхийн тулд болон сүүлийн үеийн эсвэл нэмэлт хэлнүүдийг харуулах эсэхээ сонгохын тулд \"Автоматаар орчуулах\" цэсийг ашиглана. Гарахын өмнө хэлний өөрчлөлтөө хадгалаарай."</string>
+Дуртай хэлнүүдээ эрэмбэлэх, сүүлийн үеийн эсвэл нэмэлт хэлнүүдийг харуулах эсэхийг сонгохдоо \"Автоматаар орчуулах\" цэсийг ашиглана. Хэлний өөрчлөлтөө хадгалаж гараарай"</string>
   <string name="morphe_captions_about_bilingual_title">Хоёр хэлтэй хадмал орчуулга</string>
   <string name="morphe_captions_about_bilingual_summary">"Туслах хэл сонгоно уу. Хэрэв тоглуулагчийн цэсэнд Хоёр хэлтэй хадмал орчуулга аль хэдийн идэвхжсэн бол, дахин ачаалсны дараа орчуулгыг идэвхжүүлж болно.
 
@@ -965,38 +1001,38 @@ CC товчлуур нь одоогийн видеоны харагдах бай
 
 Төлөв байдлын мэдээллүүд нь хоёр дахь хэлийг бэлдэж байгаа эсвэл боломжгүй байгааг мэдэгдэнэ"</string>
   <string name="morphe_captions_about_stable_title">Тогтвортой хадмал орчуулгын блокууд</string>
-  <string name="morphe_captions_about_stable_summary">"Дэмжигдсэн автомат хадмал орчуулгыг байнга өөрчлөгддөг хэсгүүдийн оронд бүрэн блокуудаар уншихын тулд Тогтвортой хадмал орчуулгын блокуудыг идэвхжүүлнэ. Блокууд нь хайлт хийсний дараа ч эх хадмал орчуулгын цаг хугацааг дагана.
+  <string name="morphe_captions_about_stable_summary">"Дэмжигдсэн автоматаар үүсгэсэн хадмал орчуулгыг байнга өөрчлөгдөх хэсгүүдээр биш, бүрэн блок хэлбэрээр уншихын тулд \"Тогтвортой хадмал орчуулгын блокуудыг\" идэвхжүүлнэ. Блокууд нь хайлт хийсний дараа ч эх хувийн хадмал орчуулгын цаг хугацааг дагаж гарна
 
-Цаг хугацаа нь боломжтой тохиолдолд блокууд нь текстийг устгахгүй эсвэл сонгосон фонтын хэмжээг багасгахгүйгээр хоёр мөрэнд багтана. Хуулсан хадмал орчуулгууд нь өөрийн эх бүтцийг хадгална."</string>
+Цаг хугацаа нь боломжтой бол блокууд нь текстийг устгах эсвэл таны сонгосон фонтын хэмжээг багасгахгүйгээр хоёр мөрэнд багтана. Хуулагдсан хадмал орчуулга нь эх хувийн бүтцийг хадгална"</string>
   <string name="morphe_captions_about_appearance_title">Гадаргаа ба бүтэц</string>
-  <string name="morphe_captions_about_appearance_summary">"Тоглуулагчийн цэснээс Хадмалтыг тохируулах, эсвэл Хэмжээ ба загварыг нээнэ үү. Өөрчлөлтүүд автоматаар хадгалагдана. Ганц хэлтэй болон Хоёр хэлтэй профилууд нь бие даасан байдаг. Хоёр хэлтэй горимд дундын загвар ашиглах эсвэл Үндсэн болон Туслах загварыг тус бүрт нь тохируулах боломжтой; зай болон харуулах дараалал нь дундын хэвээр байна.
+  <string name="morphe_captions_about_appearance_summary">"Тоглуулагчийн цэснээс \"Хадмал орчуулгыг тохируулах\" эсвэл \"Хэмжээ болон загвар\" хэсгийг нээнэ. Өөрчлөлтүүд автоматаар хадгалагдана. Нэг хэлтэй болон Хоёр хэлтэй профайлүүд нь бие даасан байдаг. Хоёр хэлтэй тохиргоонд нийтлэг загвар ашиглах эсвэл Үндсэн болон Туслах хэлийг тус тусад нь тохируулж болно; зай болон харагдах дараалал нь нийтлэг хэвээр байна.
 
-Хэмжээ, фонт, өнгө, тунгалаг байдал, текстийн ирмэг болон арын дэвсгэрийг тохируулна уу. Автомат өргөн нь дэмжигдсэн Тогтвортой блокуудад уншигдахуйц өргөнийг сонгох бөгөөд гараар тохируулах өргөн нь дээд хэмжээг тогтооно. Автомат байршил нь тоглуулагчийн байршлыг хэвээр хадгална. Гараар тохируулах байршил нь энгийн хадмалтыг дэлгэц дүүрэн харуулах үеийн хар хэсгүүдийг оролцуулаад тоглуулагчийн аюулгүй хэсэгт шилжүүлнэ. Автомат хяналтыг унтрааснаар түүний сүүлийн гараар тохируулсан утга сэргээнэ.
+Хэмжээ, фонт, өнгө, тунгалаг байдал, текстийн ирмэг болон арын дэвсгэрийг тохируулна. \"Автомат өргөн\" нь дэмжигдсэн Тогтвортой блокуудад уншихад хялбар өргөнийг сонгох бөгөөд \"Гарын өргөн\" нь дээд хязгаарыг тогтооно. \"Автомат байрлал\" нь тоглуулагчийн байршлыг хадгална. \"Гарын байрлал\" нь энгийн хадмал орчуулгыг бүтэн дэлгэцийн хар хэсгүүдийг оролцуулаад тоглуулагчийн аюулгүй хэсэгт шилжүүлнэ. Автомат удирдлагыг унтраавал түүний сүүлийн гарын утга сэргээнэ.
 
-Үүний оронд хоёр хэлний хувьд Android-ийн хадмалтын загварыг ашиглаж болно. Таны Morphe профилууд хадгалагдана. Нийлүүлэгчийн байршил тэргүүлэх эрхтэй байж болно. Сэргээх товчлуур нь таны профилд тохирох хүрээг сонгох боломжийг олгоно"</string>
+Үүний оронд Android-ын хадмал орчуулгын загварыг хоёр хэлний аль алинд нь ашиглаж болно. Таны Morphe профайлүүд хадгалагдах болно. Нийлүүлэгчийн байршил илүү тэргүүлэх магадлалтай. \"Сэргээх\" товчлуур нь таны профайл дээр тохиромжтой хүрээг сонгох боломжийг олгоно."</string>
   <string name="morphe_captions_about_publisher_title">Нийтлэгчийн формат</string>
-  <string name="morphe_captions_about_publisher_summary">"Дэмжигдсэн хуулагдсан хадмал орчуулгууд нь фонт, текстийн харьцангуй хэмжээ, өнгө, тунгалаг байдал, арын дэвсгэр, текстийн ирмэг болон байршил, тэр дундаа нэг мөр доторх ялгааг хадгалах болно. Дэмжигдсэн хослолуудын хувьд Ruby уншилт, босоо текст, эргэсэн тэмдэгтүүд болон нягтруулсан текстүүдийг хэвээр үлдээх болно.
+  <string name="morphe_captions_about_publisher_summary">"Дэмжигдсэн хуулга нь фонт, текстийн харьцангуй хэмжээ, өнгө, тунгалаг байдал, арын дэвсгэр, текстийн ирмэг болон байршлыг, тэр дундаа нэг мөр доторх зөрүүг хэвээр хадгална. Дэмжигдсэн хослолуудын хувьд Ruby уншилт, босоо текст, эргэсэн тэмдэгт болон шахагдсан текстүүд хадгалагдана
 
-Караоке болон хөдөлгөөний өөрчлөлтүүд нь хадмал орчуулгын хамт supplied болсон цаг хугацааг дагана. Дэмжигдээгүй хослолууд нь тоглуулагчийн анхны дүрслэл эсвэл уншигдахуйц сэлгэц ашиглана."</string>
+Караоке болон хөдөлгөөний өөрчлөлтүүд нь хуулгатайအတူу ирсэн цаг хугацааг дагана. Дэмжигдэхгүй хослолууд нь тоглуулагчийн үндсэн дүрслэл эсвэл уншигдахуйц нөөц хувилбарыг ашиглана"</string>
   <string name="morphe_captions_about_playback_title">Тоглуулах горимууд</string>
   <string name="morphe_captions_about_playback_summary">"Тагтгэлийг ухаруулсан эсвэл бүтэн дэлгэц рүү шилжүүлсэн үед хадмал гарчиг тоглуулагчийг дагаж гарна. Бага хэмжээний тоглуулагч бүрт хадмал гарчгийг харуулахын тулд \"Дүрсэн доторх дүрс\" болон \"Мини-тоглуулагч\"-ийн хадмал гарчгийг ашиглана. Минималист хэрэглээнүүд нь тоглуулагчийг өргөтгөх хүртэл хадмал гарчгийг нууна
 
 Хоёр хэл хамт багтахгүй бол бага хэмжээний тоглуулагч нь зөвхөн үндсэн хэлийг харуулж болно"</string>
   <string name="morphe_captions_about_limitations_title">Хязгаарлалт</string>
-  <string name="morphe_captions_about_limitations_summary">"Хадмал хуулбар болон орчуулгын боломж нь видео болон сонгосон үйлчилгээнээс хамаарна. Хоёр дахь хэл гарч ирэхэд хугацаа шаардлагатай байж болно, эсвэл боломжгүй байж болно.
+  <string name="morphe_captions_about_limitations_summary">"Хуулга болон орчуулгын боломж нь видео болон сонгосон үйлчилгээнээс хамаарна. Хоёр дахь хэл гарч ирэхэд хугацаа шаардлагатай байж болно, эсвэл боломжгүй байж болно.
 
-Цаг хугацаа, зай эсвэл трекийн багтаамж нь найдвартай бүлэглэхэд саад болсон тохиолдолд тогтвортой блокууд нь хоёр мөрөөс давж эсвэл тоглогчийн анхны хадмал хуулбар руу буцаж болно.
+Цаг хугацаа, зай эсвэл трекийн багтаамжаас шалтгаалж аюулгүй бүлэглэх боломжгүй үед тогтвортой блокууд нь хоёр мөрөөс хэтрэх эсвэл тоглуулагчийн үндсэн хуулга руу буцна.
 
-Зарим давхарласан давхарга, ирмэгийн эффект, цонхны хүрээ болон дэвшилтэт типографик нь зөвхөн хэсэгчлэн дэмжигдэнэ. Боломжит функцууд нь мөн YouTube-ийн хувилбар болон тоглолтын горимоос хамаарна."</string>
+Зарим давхарласан давхаргууд, ирмэгийн эффектүүд, цонхны хүрээ болон дэвшилтэт типографи зэрэг нь зөвхөн хэсэгчлэн дэмжигдэнэ. Боломжит функцууд нь мөн YouTube-ийн хувилбар болон тоглуулах горимоос хамаарна"</string>
   <string name="morphe_captions_about_community_title">Олон нийтийн хадмал орчуулга</string>
-  <string name="morphe_captions_about_community_summary">"Одоогийн видео ID-г ашиглан NekoCap-аас нийтийн трекүүдийг хайхын тулд олон нийтийн хадмал орчуулгыг идэвхжүүлнэ. Трек олдсон тохиолдолд NekoCap нь видеоны Хадмал орчуулга цэсэнд гарч ирнэ. Хэл болон орчуулагчийг шалгаад, татаж аваад тоглуулах трекийг сонгоно уу.
+  <string name="morphe_captions_about_community_summary">"Одоогийн видео ID-г ашиглан NekoCap-аас нийтийн трекүүдийг хайхын тулд олон нийтийн хадмалыг идэвхжүүлнэ. Трекүүд олдсон тохиолдолд NekoCap нь видеоны Хадмал цэсэнд гарч ирнэ. Хэл болон орчуулагчийг шалгаад, татаж аваад тоглуулах трекийг сонгоно уу
 
-YouTube CC унтраасан эсвэл YouTube-ийн хадмал орчуулга байхгүй байсан ч олон нийтийн хадмал орчуулга нь видеоны явцтай зэрэгцэж тоглогдоно. Тэдгээрийг зогсоохын тулд Унтраах эсвэл NekoCap-ийг унтраах сонголтыг ашиглана уу.
+Олон нийтийн хадмал нь YouTube CC унтарсан эсвэл YouTube-ийн хадмалын трек байхгүй байсан ч видеотой зэрэгцэн тоглогдоно. Тэдгээрийг зогсоохын тулд \"Унтраах\" эсвэл \"NekoCap-ийг унтраах\"-ыг ашиглана уу
 
-Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээллийг бус, зөвхөн видео ID-г илгээнэ. Хадмал орчуулгын агуулга нь зөвхөн та трек сонгосны дараа татагдана. Энэхүү туршилтын функц нь Watch тоглуулагчид зориулагдсан бөгөөд NekoCap-ийн боломжоос хамаарна."</string>
+Хайлт нь видео ID-г илгээх бөгөөд YouTube-ийн cookie эсвэл бүртгэлийн мэдээллийг илгээхгүй. Хадмалын агуулга нь та трек сонгосны дараа л татаж авна. Энэхүү туршилтын функц нь Watch тоглуулагчид зориулагдсан бөгөөд NekoCap-ийн боломжоос хамаарна"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">Android-ийн хадмалтын загварыг ашиглах</string>
-  <string name="morphe_caption_appearance_android_summary">Хоёр хэл 모두 таны төхөөрөмжийн хадмалтын загварыг ашиглана</string>
+  <string name="morphe_caption_appearance_android_summary">Хоёр хэл хоёулаа таны төхөөрөмжийн хуулгын загварыг ашиглана</string>
   <string name="morphe_caption_appearance_android_settings">Android-ийн хадмал орчуулгын тохиргоо</string>
   <string name="morphe_caption_appearance_android_unavailable">Android-ийн хадмал орчуулгын тохиргоог нээж чадсангүй</string>
   <string name="morphe_caption_appearance_editor_title">Хадмал орчуулгыг тохируулах</string>
@@ -1016,7 +1052,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_caption_appearance_independent">Хэл бүрийг тус бүрт нь тохируулах</string>
   <string name="morphe_caption_appearance_match_primary">Үндсэн хадмалтай тохируулах</string>
   <string name="morphe_caption_appearance_override_publisher_styles">Нийлүүлэгчийн загварыг даванбичих</string>
-  <string name="morphe_caption_appearance_override_publisher_styles_summary">Нэг хэлээр болон хоёр хэлээрх хадмалтайд өөрийн сонгосон хэмжээ болон загварыг ашиглана. Бүтээгчийн байршил болон \"Default\" гэж үлдээсэн бүх загварыг хэвээр үлдээх болно</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">Нэг хэллэг болон хоёр хэллэгт хадмалын хэмжээ, загварын сонголтоо ашиглана уу. Бүтээгчийн байршил болон Default дээр үлдсэн бүх загварыг хэвээр үлдээх болно</string>
   <string name="morphe_caption_appearance_automatic_width">Өргөнийг автоматаар тохируулах</string>
   <string name="morphe_caption_appearance_automatic_position">Байршлыг автоматаар тохируулах</string>
   <string name="morphe_caption_appearance_gap">Хэл хоорондын зай (dp)</string>
@@ -1085,9 +1121,9 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_captions_on_fullscreen_drag_title">Бүрэн дэлгэц дээр чирч хаягдлыг нуух</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">Бүрэн дэлгэц дээр хаягдлыг тавих хүртлэн нуухын тулд доошоо бага зэрэг татна уу</string>
   <string name="morphe_captions_about_export_title">Тэмдэглэлийг экспортлох</string>
-  <string name="morphe_captions_about_export_summary">"\"Advanced\" хэсгээс \"Copy transcript\"-ийг идэвхжүүлээд, видеоны тэмдэглэлийн хэсгийг нээнэ. \"Copy\" нь текстийг санах ой руу хуулна; \"Export\" нь Android-ын баримт сонгогчийг ашиглан TXT, SRT эсвэл WebVTT хэлбэрээр хадгална.
+  <string name="morphe_captions_about_export_summary">"Advanced хэсгээс Copy transcript-ийг идэвхжүүлээд видеоны транскриптын хэсгийг нээнэ үү. Copy товч нь текстийг санах ой руу хуулна; Export товч нь Android-ын баримт бичгийн сонгогчийг ашиглан TXT, SRT эсвэл WebVTT хэлбэрээр хадгална
 
-Тэмдэглэл бэлэн байх ёстой. SRT болон WebVTT нь бэлэн байгаа цаг хугацааны тэмдэглэгээг ашиглах бөгөөд экспорт хийсэн файлууд нь нийтлэгчийн бүх харааны эффектүүдийг дахин дүрслэхгүй."</string>
+Транскрипт бэлэн байх ёстой. SRT болон WebVTT нь бэлэн байгаа цаг хугацааны тэмдэглэгээг ашиглах бөгөөд экспорт хийсэн файлууд нь бүтээгчийн бүх визуал эффектийг дахин дүрслэхгүй"</string>
   <string name="morphe_copy_transcript_title">Тэмдэглэлийг хуулах</string>
   <string name="morphe_copy_transcript_ai_hint">Видеоны бүх яриаг текст хэлбэрээр хуулах</string>
   <string name="morphe_copy_transcript_summary">Тэмдэглэлийн хэсэг нээгдсэн хэлээр тэмдэглэлийг хуулдаг товчийг нэмнэ. Товчлуур дээр удаан дарж хуулбарын сонголт болон хэлийг өөрчилнө</string>
@@ -1157,7 +1193,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_secondary_caption_language_title">Туслах хэл</string>
   <string name="morphe_secondary_caption_language_summary">Хоёр хэлтэй хадмал орчуулга асаалттай бол хэл сонгох нь орчуулгыг идэвхжүүлж болно. Хуулагдсан замууд нь хугацаа болон хэв маягаа хадгална. Үйлчилгээ үзүүлэгчийн орчуулгын хувьд хадмал орчуулгын текст Google эсвэл Microsoft руу илгээгдэнэ</string>
   <string name="morphe_bilingual_caption_channel_memory_title">Сувгийн бүрээр хоёр хэлтэй хадмал орчуулгыг санахаар тохируулах</string>
-  <string name="morphe_bilingual_caption_channel_memory_summary">Энгийн видеонуудын суваг бүрийн Хоёр хэлтэй хадмал орчуулга шилжүүлэгчийг санана. Сонголт хадгалаагүй сувгууд болон Shorts-т үндсэн шилжүүлэгч ашиглагдана.</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Энгийн видеонуудын суваг бүр дээрх Хоёр хэллэгт хадмал гаргийн шилжүүлэгчийг санана. Сонголт хадгалаагүй сувгууд болон Shorts-ийн хувьд үндсэн шилжүүлэгчийг ашиглана</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_title">Сувгийн хоёр хэлтэй сонголтуудыг шинэчлэх</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_summary">Одоогийн суваг эсвэл бүх сувгуудын хадгалагдсан хоёр хэлтэй хадмал орчуулгын сонголтыг устгах</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_message">Одоогийн сувгийн хадгалсан хоёр хэлний хадмал сонголтыг устгаж, үндсэн тохиргоог дагах уу, эсвэл бүх сувгийн сонголтыг устгах уу?</string>
@@ -1203,11 +1239,11 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_dearrow_account_username_change">Хэрэглэгчийн нэрээ өөрчлөхөд энд дарна уу. Хэрэглэгчийн нэр нь SponsorBlock дээрхтэй ижил байна</string>
   <string name="morphe_dearrow_anonymize_title">DeArrow-ийн хэрэглээг нэрээ нууцлах</string>
   <string name="morphe_dearrow_anonymize_summary">Хүсэлтүүдэд бусад видеонууд багтдаг тул DeArrow сервер таны аль видеог үзэж байгааг мэдэх боломжгүй. Гарчиг болон нэвтэр зургууд удаан ачаалж магадгүй</string>
-  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow нь хэдийнээ хувийн нууцлалтай. Энэ нь гарчиг болон нэвтэр зургуудыг татахдаа хяналтын систем, cookies эсвэл бүртгэлийг ашигладаггүй.
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow хэдийнээ хувийн болсон байна. Энэ нь гарчиг болон эхлэл зургийг татахдаа хяналт, куки эсвэл бүртгэл ашигладаггүй
 
-Энэ тохиргоог идэвхжүүлснээр хүсэлт бүр олон бусад видеог мөн хүсэх тул хүсэлт өөрөө таны аль видеог үзэж байгааг илчилэхгүй.
+Энэ тохиргоог идэвхжүүлснээр хүсэлт бүр нь бусад олон видеог мөн хүсэх учраас та яг аль видеог үзэж байгааг хүсэлт өөрөө илчилдаггүй
 
-Үүний улмаас хариу бүр илүү их өгөгдөл агуулдаг тул гарчиг болон нэвтэр зургууд удаан ачаалж магадгүй."</string>
+Хариу бүр нь илүү их өгөгдөл агуулдаг тул гарчиг болон эхлэл зургууд удаан ачаалагдаж магадгүй"</string>
   <string name="morphe_dearrow_api_url_title">API төгсгөл</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow-ийн thumbnail кэшийн төгсгөлийн URL хаяг</string>
   <string name="morphe_dearrow_casual_mode_title">Чөлөөтэй горим</string>
@@ -1320,8 +1356,8 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_feed_view_count_title">Thumbnail дээр үзэлтийн тоог харуулах</string>
   <string name="morphe_feed_view_count_summary">Фийдийн видеонуудын үзэлтийн тоог гарчиг доор биш, харин thumbnail-ийн зүүн доод хэсэгт харуулна. Зарим видеонууд, жишээ нь талбайн видеонуудад үзэлтийн тоо харагдахгүй байж болно</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">Шилэн жижиг зурагт тэмдгүүд</string>
-  <string name="morphe_feed_glass_badges_summary">Фүүдийн видеонуудын жижиг зураг дээрх үргэлжлэх хугацаа, хандалтын тоо, лайкны тоо болон \"Дараа үзэх\" товчлуур зэрэг тэмдгүүдийг бүрсийгээр зурна. Android 12 эсвэл түүнээс хойшхи хувилбар шаардлагатай</string>
+  <string name="morphe_feed_glass_badges_title">Thumbnail-ийн тэмдэглэгээнүүд</string>
+  <string name="morphe_feed_glass_badges_summary">Фидийн видеонуудын эхлэл зургууд дээрх хугацаа, үзэлтийн тоо, лайкийн тоо болон \"Дараа үзэх\" товчлуур зэрэг тэмдэглэгээг шилэн эффекттэйгээр харуулна. Android 12 эсвэл түүнээс дээш хувилбар шаардлагатай</string>
   <!-- layout.feedviews.shortsDurationPatch -->
   <string name="morphe_feed_shorts_duration_title">Shorts-ын thumbnails дээр үргэлжлэх хугацааг харуулах</string>
   <string name="morphe_feed_shorts_duration_summary">Shorts-ын үргэлжлэх хугацааг feed-ийн thumbnails дээр харуулна. Хэрэв YouTube үүнийг feed-д багтаагаагүй бол дэлгэцэн дээр гарч ирэх Short бүрийн хугацааг тус бүрээр нь татаж авна</string>
@@ -1338,9 +1374,8 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_native_queue_fetch_on_scroll_title">Гүйлгэх үед дарааллын хуудсуудыг ачаалах</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">Дарааллын төгсгөлд дөхөх үед тоглолтын жагсаалтын илүү олон видеог ачаална</string>
   <string name="morphe_native_queue_thumbnail_button_title">Жижиг зургууд дээр дарааллын товчийг харуулах</string>
-  <string name="morphe_native_queue_thumbnail_button_summary">Фэйд видеонуудын жижиг зургууд дээр дарааллын товч харагддаг. Үүнийг товшиход видеог дарааллын төгсгөлд нэмж, удаан дарвал видеог дараа нь тоглуулах болно</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_title">Жижиг зургийн дарааллын үйлдлүүдийг солих</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_summary">Дарааллын товчийг товшиход видеог дараа нь тоглуулж, удаан дарвал видеог дарааллын төгсгөлд нэмнэ</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_last">Дээр дарвал видеог дарааллын төгсгөлд нэмж, удаан дарвал дараагийнх нь болгон тоглуулах болно</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_next">Дээр дарвал видеог дараагийнх нь болгон тоглуулж, удаан дарвал дарааллын төгсгөлд нэмнэ</string>
   <string name="morphe_queue_flyout_title">Morphe дараалалд нэмэх</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Дарааллын дараагийн төрөл</string>
@@ -1475,7 +1510,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_handle_summary">\'Та\' таб доторх таны сувгийн хандлагын нэрийг нууна</string>
   <string name="morphe_hide_help_feedback_menu_summary">Хайлтын үр дүн гэх мэт дээрх гурав цэгтэй товчлуурыг ашиглах үед \'Тусламж &amp; санал хүсэлт\' цэсийг нуух</string>
   <string name="morphe_hide_history_shelf_title">Түүхийн хэсгийг нуух</string>
-  <string name="morphe_hide_horizontal_shelves_summary">Сүүлийн үеийн мэдээ, Танд таалагдаж магадгүй олон нийтийн нийтлэл, Үргэлжлүүлэн үзэх, Бусад сувгийг судлах, Бусад сэдвүүдийг судлах, Танд зориулсан, Хамгийн сүүлийн видеонууд, Хамгийн холбоотой, Үйлдвэрлэгчийн нийтлэлүүд, Худалдан авалт болон Дахин үзэх гэх мэт хэвтээ жагсаалтуудыг нуух</string>
+  <string name="morphe_hide_horizontal_shelves_summary">Шуурхай мэдээ, Танд таалагдаж магадгүй олон нийтийн пост, Үргэлжлүүлэн үзэх, Илүү олон суваг хайх, Илүү олон сэдэв хайх, Танд зориулсан, Хамгийн сүүлийн бичлэгүүд, Хамгийн холбоотой, Бүтээгчийн олон нийтийн пост, Худалдан авалт болон Дахин үзэх зэрэг хэвтээ жагсаалтуудыг нуух. Бүртгэлийн таб дахь постууд нь \"Олон нийтийн пост нуух\" хэсэгт тусдаа тохиргоотой</string>
   <string name="morphe_hide_image_shelf_title">Зургийн жагсаалтыг нуух</string>
   <string name="morphe_hide_image_shelf_summary">Хайлтын үр дүнд гарч ирэх зургийн жагсаалтыг нууна</string>
   <string name="morphe_hide_in_this_video_button_title">\'Энэ видеонд\' товчийг нуух</string>
@@ -1617,6 +1652,11 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_comments_visit_the_community_section_title">\'Хамтအнлэгт зочилно уу\' хэсгийг нуух</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Хайлтын онцгой тэмдэглэгээтэй холбоосуудыг цэвэрлэх</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Хайлтын онцгой тэмдэглэгээтэй холбоосуудыг цэвэрлэж, зөвхөн эх хувийн энгийн текстийг үлдээнэ</string>
+  <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_show_comments_menu_reply_title">Сэтгэгдлийн цэсэнд \"Хариулах\"-ыг харуулах</string>
+  <string name="morphe_show_comments_menu_reply_summary">Сэтгэгдэл бүрийн 3 цэгтэй цэсэнд \"Хариулах\"-ыг нэмнэ</string>
+  <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_comments_menu_reply_label">Хариулах</string>
   <string name="morphe_explore_menu_screen_title">Хайгуул цэс</string>
   <string name="morphe_explore_menu_screen_summary">Хайгуул цэсэнд аль бүрэлдэхүүн хэсгүүдийг харуулахыг сонгоно уу</string>
   <string name="morphe_hide_courses_menu_title">Курсуудын цэсийг нуух</string>
@@ -1912,29 +1952,11 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Видеоны цаг хугацааг нуух</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
-  <string name="morphe_liquid_glass_settings_title">Шилэн шингэн</string>
-  <string name="morphe_liquid_glass_settings_summary">Шилэн навигацийн самбар, миниплеер, цэсүүд, жижиг зургийн тэмдэгүүд, snackbar, дээд самбар, плеер болон миниплеерийн товчлууруудыг шингэн шил хэлбэрээр зурна</string>
-  <string name="morphe_liquid_glass_badges_summary">Шилэн miniature-ын тэмдэглэгээнд шилэн шингэн эффект оруулна</string>
-  <string name="morphe_liquid_glass_badges_title">Miniature-ын тэмдэглэгээ</string>
-  <string name="morphe_liquid_glass_menus_summary">Шилэн хуудас, цэс болон гарч ирэх цонхнуудад шилэн шингэн эффект оруулна</string>
-  <string name="morphe_liquid_glass_menus_title">Цэс болон поп-ап цонхнууд</string>
-  <string name="morphe_liquid_glass_miniplayer_summary">Минималист шилэн мини-тоглуулагчид liquid glass эффект хэрэглэнэ</string>
-  <string name="morphe_liquid_glass_navigation_bar_summary">Шилэн навигацийн мөрийнд liquid glass эффект хэрэглэнэ</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Тоглогчийн товчлуур, видеоны хугацаа болон хайх хэсгийн миниатүрүүдэд шилэн эффект оруулна</string>
-  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Жижиг тоглуулагчийн товчлууруудад шилэн эффект нэмнэ</string>
-  <string name="morphe_liquid_glass_quick_actions_summary">Дүүрэн дэлгэцийн хурдан үйлдлүүдэд шилэн эффект нэмнэ</string>
-  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock-ийн алгасах товчлууруудад шилэн эффект нэмнэ</string>
-  <string name="morphe_liquid_glass_swipe_overlay_summary">Гүйлгэх удирдлагын давхаргад шилэн эффект нэмнэ</string>
-  <string name="morphe_liquid_glass_heatmap_summary">Хайх үед харагддаг халууны зураглалд шилэн эффект нэмнэ</string>
-  <string name="morphe_liquid_glass_snackbar_summary">Шилэн snackbar-д шингэн шил хэрэглэнэ</string>
-  <string name="morphe_liquid_glass_top_bar_summary">Нүүр хуудасны урсгалын шилэн дээд самбарт шингэн шил хэрэглэнэ. Энэ нь алга болохын оронд нугалсан ирмэгээр төгсдөг</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Хайлтын товчийг тусдаа шилэн тойрогт харуулах</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Тусдаа хайлтын товч</string>
-  <string name="morphe_liquid_glass_studio_enabled_summary">Liquid glass эффектийг бүх газарт асаах эсвэл унтраах</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Шилэн линзээр табуудыг даран чирэх</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Табуудыг даран гулсуулах</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Бүртгэлүүд</string>
-  <string name="morphe_liquid_glass_studio_section_where">Хаана ашиглах вэ</string>
   <string name="morphe_liquid_glass_studio_tint_summary">Гэрэлтэй агуулгын дээр дүрс болон текст уншихад хялбар байлгах зөөлөн давхарга нэмнэ</string>
   <string name="morphe_liquid_glass_studio_tint_title">Будах өнгө</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
@@ -1980,8 +2002,9 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_miniplayer_disable_rounded_corners_title">Дугуй булангуудыг идэвхгүй болгох</string>
   <string name="morphe_miniplayer_docked_title">Бэхлэгдсэн мини тоглуулагч</string>
   <string name="morphe_miniplayer_docked_summary">Мини тоглуулагчийг дэлгэцийн дээр хөвөхийн оронд навигацийн хэсэг болон дэлгэцийн хажуу талд бэхлэнэ</string>
-  <string name="morphe_miniplayer_glass_title">Шилэн мини-тоглуулагч</string>
   <string name="morphe_miniplayer_glass_summary">Мини-тоглуулагчийг шилэн навигацийн барын адил булан нь тойрогтой, хагас тунгалаг шилэн хэлбэрээр харуулна. Үүнд шилэн навигацийн бар шаардлагатай</string>
+  <string name="morphe_miniplayer_tab_glass_title">Нуугдсан мини-тоглуулагчийн таб</string>
+  <string name="morphe_miniplayer_tab_glass_summary">Мини-тоглуулагч дэлгэцийн хажууд нуугдсан үед харагддаг таб нь хуудасны дээр шилэн эффекттэйгээр зурагддаг. Android 12 эсвэл түүнээс хойшхи хувилбар шаардлагатай</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">Давхарлагдсан товчнуудыг нуух</string>
   <string name="morphe_miniplayer_hide_title_title">Гарчиг болон сувгийг нуух</string>
   <string name="morphe_miniplayer_not_available_title">Нэмэлт мини тоглуулагчууд</string>
@@ -2056,9 +2079,9 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_niconico_comments_separate_portrait_title">Босоо горимын тусдаа тохиргоо</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">Босоо горимд өөр фонтын хэмжээ, гүйлгэх хугацаа болон харуулах талбайг ашиглана. Идэвхжүүлсэн тохиолдолд тэдгээр нь одоогийн утгаас эхэлнэ</string>
   <string name="morphe_niconico_comments_timed_comments_title">Хугацаатай сэтгэгдлүүдийг харуулах</string>
-  <string name="morphe_niconico_comments_timed_comments_summary">Чатгүй видеонууд дээр 1:23 гэх мэт цаг хугацааг агуулсан шилдэг сэтгэгдлүүдийг тухайн хугацаанд нь харуулна</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_title">Чатны давталтын үеэр хугацаагаар тохируулсан сэтгэгдлийг харуулах</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Шууд дамжуулалт болон Нэвтрүүлгэтийн давталтын үеэр хугацаагаар тохируулсан сэтгэгдлүүд чаттай хамт харагдана</string>
+  <string name="morphe_niconico_comments_timed_summary">1:23 гэх мэт цаг хугацаа агуулсан шилдэг сэтгэгдэлүүд тухайн хугацаанд харагдана</string>
+  <string name="morphe_niconico_comments_timed_entry_without_chat">Чатгүй видеонуудын хувьд</string>
+  <string name="morphe_niconico_comments_timed_entry_replay">Мөн шууд дамжуулалт болон Премьер дэбютүүдийн чатын давталтын үед</string>
   <string name="morphe_niconico_comments_translate_title">Сэтгэгдлийг орчуулах</string>
   <string name="morphe_niconico_comments_translate_summary">Гадаад хэл дээрх сэтгэгдлүүдийг дэлгэцэнд харуулахаас өмнө орчуулна</string>
   <string name="morphe_niconico_comments_translate_color_title">Орчуулсан текстийн өнгө</string>
@@ -2117,9 +2140,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_fullscreen_video_scale_entry_stretch">Сунах (дэлгэцийг дүүргэх)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Томруулах (дүүргэж таслах)</string>
   <string name="morphe_fullscreen_video_scale_button_title">Видеоны хэмжээг өөрчлөх товчийг харуулах</string>
-  <string name="morphe_fullscreen_video_scale_button_summary">Үндсэн, Сунгах, Томруулах горимуудын хооронд шилжүүлэхээр дарна уу</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_title">Зөвхөн бүтэн дэлгэцээр харуулах</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Босоо тоглуулагч дээрх видеоны хэмжээг өөрчлөх товчийг нуух</string>
+  <string name="morphe_fullscreen_video_scale_button_mode_summary">Үндсэн, Сунгах, Томруулах горимуудын хооронд шилжүүлэхийн тулд дарна уу</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Видеог бүтэн дэлгэц горимоор нээх</string>
   <string name="morphe_open_videos_fullscreen_ai_hint">Видео бүрийг бүрэн дэлгэцийн хэвтээ горимоор эхлүүлэх</string>
@@ -2236,7 +2257,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Хажуугийн зай</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Снэкбар</string>
-  <string name="morphe_snackbar_screen_summary">Snackbar-уудыг нуух, шилэн байдлаар зурах, эсвэл өнгө болон хэлбэрийг нь өөрчлөх</string>
+  <string name="morphe_snackbar_screen_summary">Снэкбаруудыг нуух, эсвэл өнгө, хэлбэрийг нь өөрчлөх</string>
   <string name="morphe_custom_snackbar_color_dark_title">Харанхуй сэдвийн арын өнгө</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Харанхуй сэдэв дэх snackbar-ын арын өнгө. Текст нь уншихад хялбар хар эсвэл цагаан өнгөтэй байна</string>
   <string name="morphe_custom_snackbar_color_light_title">Гэрэлтэй сэдвийн арын өнгө</string>
@@ -2246,8 +2267,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_custom_snackbar_stroke_color_summary">Snackbar-ын хүрээний өнгө. Тунгалаг өнгө сонгосноор хүрээ харуулахгүй</string>
   <string name="morphe_custom_snackbar_theme_title">Захиалгат снэкбар</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbar-ууд эсрэг сэдвийн өнгийн оронд доорх өнгө болон булангийн радиусыг ашиглана</string>
-  <string name="morphe_snackbar_glass_title">Шилэн snackbar</string>
-  <string name="morphe_snackbar_glass_summary">Snackbar-ууд хуудасны дээгүүр хөлдсөн шилээр зурагдана. Захиалгат өнгийг ашиглахгүй</string>
+  <string name="morphe_snackbar_glass_summary">Снэкбаруудыг хуудасны дээр шилэн эффекттэйгээр дүрсэлнэ. Тусгай өнгөнүүдийг ашиглахгүй</string>
   <string name="morphe_hide_snackbar_title">Снэкбарыг нуух</string>
   <string name="morphe_hide_snackbar_ai_hint">\'Дараа үзэхэд хадгалалаа\' гэх мэт доод хэсэгт гардаг жижиг зурвас</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2279,7 +2299,11 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_status_bar_mode_entry_always">Үргэлж</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Тоглуулагчийг дэлгэцийн заагны доор байлгах</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Төлөвийн мэдэгдэх баарыг нуусан үед босоо видео тоглуулагчийг дэлгэцийн заагны доор шилжүүлж, дээр нь хоосон зай үлдээнэ. Видеог заагны ард дэлгэцийг бүхэлд нь дүүргэхийн тулд үүнийг унтраагаарай</string>
+  <!-- layout.refresh.glassRefreshIndicatorPatch -->
+  <string name="morphe_refresh_indicator_glass_title">Шинэчлэх заагч</string>
+  <string name="morphe_refresh_indicator_glass_summary">Фีด-ийг шинэчлэхийн тулд доош татах үед гарч ирэх тойрог нь фีด-ийн дээр шилэн эффекттэйгээр зурагддаг. Android 12 эсвэл түүнээс хойшхи хувилбар шаардлагатай</string>
   <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_glass_top_bar_screen_title">Дээд хэсгийн мөр</string>
   <string name="morphe_top_bar_glass_title">Шилэн дээд талбар</string>
   <string name="morphe_top_bar_glass_summary">Нүүр хуудсан дээр видеонууд дээд талбар болон төлөв байдлын муг бүсний ард гүйлжиж, шилэн мэт бүдгэрч харагдана. Android 12 эсвэл түүнээс хойшхи хувилбар шаардлагатай</string>
   <string name="morphe_top_bar_glass_opacity_summary">Шилэн дээд талбарын тунгалаг байдлыг тохируулна (0 нь тунгалаг, 100 нь бүрэн хаалттай)</string>
@@ -2426,13 +2450,13 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <!-- misc.litho.filter.lithoThreadLimitPatch -->
   <string name="morphe_disable_litho_thread_limit_title">Litho-ийн урсгалын хязгаарыг идэвхгүй болгох</string>
   <string name="morphe_disable_litho_thread_limit_summary">Аппыг нэг биш хэд хэдэн загварын бүрэлдэхүүн хэсгийг зэрэг бэлтгэхийг зөвшөөрнө. Энэ нь хуудсыг хурдан ачаалахад тусалж болно</string>
-  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe нь аппын загвар боловсруулагч Litho-г layout асуудлаас сэргийлэхийн тулд 1 урсгалаар хязгаарладаг.
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe апп-ын layout-ийн рендерер болох Litho-г layout-ийн алдаанаас сэргийлж 1 thread-ээр хязгаарладаг.
 
-Хязгаарыг унтраавал дараах зүйл гарч болзошгүй:
-• Түүх, Жагсаалт зэрэг You табын тавцангууд заримдаа алга болно
-• Зарим табт зориулж нуусан бүрэлдэхүүн хэсгүүд заримдаа харагдах эсвэл буруу табд нуугдана
+Хязгаарлалтыг идэвхгүй болгосноор:
+• \"Таны\" таб-ын Түүх, Жагсаалт зэрэг хэсгүүд заримдаа алга болно
+• Зөвхөн зарим таб-д нуугддаг бүрэлдэхүүн хэсгүүд заримдаа харагдах, эсвэл буруу таб-д нуугдах тохиолдол гарна
 
-Эдгээр асуудлыг анзаарвал энэ тохиргоог унтраана уу."</string>
+Хэрэв эдгээр асуудлууд гарвал энэ тохиргоог унтраана уу"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">RenderNext-ийг албадлагаатай ажиллуулах</string>
   <string name="morphe_force_rendernext_summary">Layout бүрэлдэхүүн хэсгүүдийг апп-ын шинэ RenderNext рендерер ашиглан зурна. Morphe-ээр нуугдсан бүрэлдэхүүн хэсгүүдийг Litho-оор зурсаар байх болно</string>
@@ -2722,9 +2746,9 @@ AVC (H.264)
   <string name="morphe_shorts_quality_default_wifi_title">Wi-Fi сүлжээний Shorts-ын үндсэн чанар</string>
   <!-- video.quality.videoQualityDialogButtonPatch -->
   <string name="morphe_video_quality_dialog_button_title">Чанарын товчийг харуулах</string>
-  <string name="morphe_video_quality_dialog_button_summary">Чанарыг анхны утгаар нь сэргээхийн тулд даран удаан барина уу</string>
-  <string name="morphe_video_quality_dialog_button_resolution_title">Чанарын товчлууран дээр нарийвчлалыг харуулах</string>
-  <string name="morphe_video_quality_dialog_button_resolution_summary">FHD гэх мэт шошгоны оронд 1080 гэх мэт нарийвчлалыг харуулна</string>
+  <string name="morphe_video_quality_button_summary">Чанарыг анхны тохиргоо руу буцаахын тулд удаан дарна уу</string>
+  <string name="morphe_video_quality_button_entry_label">Жишээ нь FHD гэх мэт шовх</string>
+  <string name="morphe_video_quality_button_entry_resolution">Нарийвчлал, жишээ нь 1080н</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">Цувралын хяналт</string>
   <string name="morphe_series_tracker_screen_summary">Цуврал хэлбэрээр дагаж, үзсэн байрлалаа хадгалаарай</string>
@@ -2798,9 +2822,9 @@ AVC (H.264)
   <string name="morphe_series_tracker_playback_changed">Энэхүү тоглолтын жагсаалт өөрчлөгдсөн байна. Хаанаас үргэлжлүүлэхээ сонгохын тулд цувралыг нээнэ үү</string>
   <string name="morphe_series_tracker_playlist_failed">YouTube энэ тоглолтын жагсаалтыг нээж чадсангүй</string>
   <string name="morphe_series_tracker_playlist_order">Тоглолтын жагсаалтын дараалал</string>
-  <string name="morphe_series_tracker_record_consent">"Зөвхөн хадгалсан цуврал болон тэмдэглэсэн видеонуудынхаа явцыг бүртгэнэ
+  <string name="morphe_series_tracker_record_consent">"Зөвхөн хадгалсан цуврал болон тэмдэглэсэн видеонуудынхаа үзэлтийн явцыг бүртгэнэ
 
-Энэхүү сан нь энэ төхөөрөмж дээр хадгалагдах бөгөөд YouTube-ийн бүх бүртгэлүүдээр хуваалцана. YouTube-ийн түүхийг түр зогсоох болон устгах тохиргоо үүнд нөлөөлөхгүй. Үүнийг устгахын тулд Цуврал → Илүү → Орон нутгийн явцыг устгах цэсийг ашиглана уу
+Энэхүү сан нь энэ төхөөрөмж дээр хадгалагдах бөгөөд YouTube бүртгэлүүдийн дунд хуваалддаг. YouTube-ийн түүхийг зогсоох болон устгах хяналтууд үүнд нөлөөлөхгүй. Үүнийг устгахын тулд Цуврал → Илүү → Орон нутгийн явцыг устгах гэсэн цэсийг ашиглана уу
 
 Нууц горимд, бүртгэлийн мэдээлэл олдохгүй үед эсвэл өөр бүртгэл рүү шилжсэн үед автоматаар бүртгэх функц зогсоно. Тухайн бүртгэлээр ашиглахын тулд хяналтыг дахин идэвхжүүлнэ үү"</string>
   <string name="morphe_series_tracker_record_followed_progress_title">Дагаж буй цувралын явцыг тэмдэглэх</string>
@@ -2873,8 +2897,6 @@ AVC (H.264)
   <string name="morphe_series_tracker_youtube_progress_title">YouTube-ийн явцыг ашиглах</string>
   <string name="morphe_series_tracker_youtube_progress_summary">Өөр төхөөрөмж дээр үзсэн цувралынхаа явцыг үргэлжлүүлэн үзэх</string>
   <!-- video.speed.button.playbackSpeedButtonPatch -->
-  <string name="morphe_playback_speed_button_cycle_title">Хурдыг өөрчлөхийн тулд Тоглуулах хурдны товчлуурыг дарна уу</string>
-  <string name="morphe_playback_speed_button_cycle_summary">Дарвал жагсаалтын дараагийн хурд руу шилжинэ. Удаан дарвал хурдны цэс нээгдэнэ</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Тоглуулах хурдны товчлуурын хурднууд</string>
   <string name="morphe_playback_speed_button_cycle_speeds_summary">Товшилт бүрээр солигдох хурднууд. Сүүлчийн хурдны дараа товшилтыг хийвэл эхний хурд руу шилжинэ</string>
   <string name="morphe_playback_speed_button_cycle_speeds_picked">Товчлуурын хурднууд</string>
@@ -2882,7 +2904,8 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_speeds_empty">Товшиж шилжих хурднуудаа сонгоно уу</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Хурдны циклийн жагсаалт буруу байна, үндсэн утга руу шилжүүлэв</string>
   <string name="morphe_playback_speed_dialog_button_title">Тоглуулах хурдны товчийг харуулах</string>
-  <string name="morphe_playback_speed_dialog_button_summary">Хурдыг анхны утгаар нь сэргээхийн тулд даран удаан барина уу</string>
+  <string name="morphe_playback_speed_button_entry_menu">Товшигор хурдны цэс нээгдэх бөгөөд удаан дарвал хурдыг анхны байдалд нь оруулна</string>
+  <string name="morphe_playback_speed_button_entry_cycle">Товшигор жагсаалтын дараагийн хурд руу шилжинэ, удаан дарвал хурдны цэс нээгдэнэ</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">Тоглолтын хурдны тохиргоо</string>
   <string name="morphe_custom_playback_speeds_summary">Өөрийн хүссэн тоглуулах хурдыг оруулна уу</string>
@@ -2980,6 +3003,8 @@ OpenRouter.ai сайтыг нээхээр энд дарна уу"</string>
   <string name="morphe_vot_openrouter_not_configured_message">Энэхүү үйлчилгээг сонгохын өмнө тохиргоо хэсэгт OpenRouter API түлхүүрээ оруулна уу</string>
   <string name="morphe_vot_openrouter_open_website">OpenRouter.ai руу орох</string>
   <string name="morphe_vot_original_audio_volume_title">Эх дууны чангаяа</string>
+  <!-- Language that is spoken in the video. -->
+  <string name="morphe_vot_source_language">Эх хэл</string>
   <string name="morphe_vot_translation_service_title">Орчуулгын үйлчилгээ үзүүлэгч</string>
   <string name="morphe_vot_translation_volume_title">Орчуулгын дууны хэмжээ</string>
   <string name="morphe_vot_tts_sample">Морфинг хийх цаг боллоо!</string>
@@ -3032,6 +3057,10 @@ Yandex таны орчуулсан видео бүрийн холбоос, га�
   <string name="morphe_vot_yandex_sign_in">Нэвтрэх</string>
   <string name="morphe_vot_yandex_sign_in_again">Шууд дуу хоолойг ашиглахын тулд Yandex-д дахин нэвтэрнэ үү</string>
   <string name="morphe_vot_yandex_sign_in_failed">Yandex-д нэвтэрч чадсангүй</string>
+  <string name="morphe_vot_yandex_source_language_title">Yandex эх хэл</string>
+  <string name="morphe_vot_yandex_source_language_summary">Видео олон хэлтэй тохиолдолд орчуулах эх хэл. Энэ хэл дээрх хадмалгүй видеонуудад Авто тохиргоог ашиглана</string>
+  <!-- The placeholder is the name of a language, such as English. -->
+  <string name="morphe_vot_yandex_source_language_missing">Энэ видео эх хэл (%s) дээр хадмалгүй байна, Авто тохиргоог ашиглана</string>
   <string name="morphe_vot_yandex_token_title">Токен оруулах</string>
   <string name="morphe_vot_yandex_token_message">"Нэвтрэх хуудас ажиллахгүй байвал үүнийг ашиглана уу. Voice Over Translation-ий Yandex токеныг, жишээлбэл түүний хөтчийн өргөтгөлөөс, эсвэл токеныг агуулсан хуудасны хаягийг буулгана уу
 

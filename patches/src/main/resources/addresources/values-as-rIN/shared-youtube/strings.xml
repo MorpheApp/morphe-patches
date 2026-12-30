@@ -137,16 +137,16 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">এই ছেটিংটো বন্ধ কৰিলে প্লেবেকত সমস্যা হ\'ব পাৰে</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView বন্ধ হৈ আছে বা সংস্থাপন কৰা হোৱা নাই।
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView বন্ধ হৈছে বা সংস্থাপন কৰা হোৱা নাই।
 
-ভিডিঅ’ প্লেবেকৰ বাবে Android System WebView প্ৰয়োজন। ইয়াক অন কৰক আৰু শেৰিত সংস্কৰণলৈ আপডেট কৰক।
+ভিডিঅ’ প্লেবেকে Android System WebView প্রয়োজন। ইয়াক অন কৰক আৰু শেহতীয়া সংস্কৰণলৈ আপডেট কৰক।
 
-Android System WebView খুলিবলৈ OK টিপক।"</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView ৰ সংস্কৰণটো পুৰণি (সংস্কৰণ %s)।
+Android System WebView খুলিবলৈ OK টেপ কৰক"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView পুৰণি সংস্কৰণৰ (সংস্কৰণ %s)।
 
-Android System WebView শেৰিত সংস্কৰণলৈ আপডেট নকৰা পৰ্যন্ত ভিডিঅ’ প্লেবেক বিফল হ’ব পাৰে।
+Android System WebView শেহতীয়া সংস্কৰণলৈ আপডেট নকৰা পৰ্যন্ত ভিডিঅ’ প্লেবেক ব্যৰ্থ হ’ব পাৰে।
 
-Android System WebView খুলিবলৈ OK টিপক।"</string>
+Android System WebView খুলিবলৈ OK টেপ কৰক"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView সংস্থাপন কৰা হোৱা নাই। ভিডিঅ’ প্লেবেক ঠিক কৰিবলৈ ইয়াক সংস্থাপন কৰক</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"ৱেব ক্লাইয়ন্টেছবোৰে ছাইন আউট হৈ অথবা YouTube ৱেবছাইটত ছাইন ইন কৰি ভিডিঅ'বোৰ প্লে কৰে
 
 • ছাইন ইন কৰিলে, একাউণ্টৰ প্ৰয়োজনীয় ভিডিঅ'বোৰ প্লে কৰিব পৰা যাব, যেনে বয়স-নিৰ্ধাৰিত ভিডিঅ'
-• এই এপটোত গুগল ছাইন-ইন পৃষ্ঠাখন খোল খাব
+• এই এপটোত গুগল ছাইন-ইন পৃষ্ঠাখন খোলা হ'ব
 • ছাইন-ইনটো কেৱল আপুনি প্লে কৰা ভিডিঅ'বোৰ পাবলৈ ব্যৱহাৰ কৰা হয়
 • ছাইন-ইনটো কেৱল এই ডিভাইচটোত সংৰক্ষণ কৰা হয়
 • নিৰ্বাচিত ডিফল্ট ক্লাইয়নটৰ বাবে প্ৰতিটো ৱেব ক্লাইয়নটৰ নিজাকৈ ছাইন-ইন থাকে
@@ -238,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 ছাইন ইন কৰিবলৈ, তলত কন্টিনিউত ক্লিক কৰক"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"ছাইন-ইন সংৰক্ষিত হৈছে
 
-• আপোনাৰ Morphe ছেটিংসে YouTube ৱেবচাইট ছাইন-ইন আমদানি/ৰপ্তন নকৰিব
+• আপোনাৰ Morphe ছেটিংসে YouTube ৱেবচাইট ছাইন-ইন আমদানি/ৰপ্তানি নকৰিব
 • যদি Google-এ ছাইন-ইন বন্ধ কৰে, তেন্তে আপুনি পুনৰ ছাইন-ইন নকৰা পৰ্যন্ত ভিডিঅ'বোৰ ছাইন-আউট অৱস্থাত চলিব
 • ছাইন-আউট কৰিলে এই ডিভাইচটো YouTube ৱেবচাইটৰ পৰাও ছাইন-আউট হৈ যাব"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">ৱেব ছাইন-ইনৰ মেয়াদ শেষ হৈছে, অনুগ্ৰহ কৰি পুনৰ ছাইন-ইন কৰক</string>
@@ -274,6 +274,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">কম্প্ৰেছড ডায়নামিক ৰেঞ্জৰ সংস্কৰণৰ পৰিৱৰ্তে মূল অডিঅ\'টো প্লে কৰে</string>
   <string name="morphe_disable_loudness_normalization_title">লাউডনেছ নৰ্মালাইজেশ্বন নিষ্ক্ৰীয় কৰক</string>
   <string name="morphe_disable_loudness_normalization_summary">উচ্চ শব্দৰ অডিঅ\'ক এটা মানক স্তৰলৈ নমোৱাৰ পৰিৱৰ্তে ইয়াৰ মূল ভলিউমত প্লে কৰে</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">অডিঅ’ ফকাচ অৱহেল কৰক</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">সংগীত, গেম, পডকাষ্ট বা অন্য কোনো এপৰ ষ্ট্ৰীমৰ সৈতে শব্দটো মিলাই শুনক যাতে কোনো এটাই আনটো বন্ধ নকৰে</string>
+  <string name="morphe_ignore_audio_focus_summary">শব্দ বজোৱা বা ৰেকৰ্ডিং কৰা অন্যান্য এপৰ সৈতে একে সময়তে চলে। ফোন কল বা এলাৰ্মৰ বাবে প্লেবেক বন্ধ নহয়</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">মূল অডিঅ\' ভাষা প্ৰয়োগ কৰক</string>
   <string name="morphe_force_original_audio_summary">ডাব কৰা সংস্কৰণৰ পৰিৱৰ্তে সদায় ভিডিঅ\'ৰ মূল অডিঅ\' ট্ৰেকটো প্লে কৰে</string>
@@ -299,9 +303,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"কোডটো ঠিক নোহোৱালৈকে ভিডিঅ'সমূহ ইফেক্ট অবিহনে দেখুৱাব। এই ত্ৰুটিটো সেই AI-ক দিয়ক যাৰ দ্বাৰা কোডটো লিখা হৈছিল:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"কোডটো এটা ফাংচন বা কমেন্টৰ ভিতৰত শেষ হৈছে, গতিকে ই কপি বা পেষ্ট কৰাৰ সময়ত সম্ভৱত কাটি যোৱা হৈছে। পেষ্ট কৰা পাঠটো %s চৰিত্ৰত কাটি যাব পাৰে।
+  <string name="morphe_video_effects_custom_cut_off_message">"কোডটো এটা ফাংচন বা কমেন্টৰ ভিতৰত শেষ হৈছে, গতিকে কপি বা পেষ্ট কৰাৰ সময়ত সম্ভৱত ই কাটি যোৱা হৈছে। পেষ্ট কৰা পাঠটো %s চৰিত্ৰত কাটি যাব পাৰে।
 
-AI-ক চুটি কোডৰ বাবে অনুৰোধ কৰক, অথবা কোডটো অংশত অংশত পেষ্ট কৰক।"</string>
+AI-ক চুটি কোডৰ বাবে কওক, অথবা কোডটো খণ্ড খণ্ডকৈ পেষ্ট কৰক"</string>
   <string name="morphe_video_effects_custom_copy_error">ত্ৰুটি কপি কৰক</string>
   <string name="morphe_video_effects_custom_save_anyway">তথাপি সংৰক্ষণ কৰক</string>
   <string name="morphe_video_effects_custom_delete_title">ইফেক্টটো মচি পেলাবনে?</string>
@@ -350,7 +354,7 @@ AI-ক চুটি কোডৰ বাবে অনুৰোধ কৰক, অ�
   <string name="morphe_debug_litho_entry_path_and_buffer">পথ আৰু বাফৰ</string>
   <string name="morphe_debug_litho_user_dialog_message">"এপ্লিকেচনটোৰ লেআউট কম্পোনেন্টসমূহ লগ কৰে, যাৰ ভিতৰত কিছুমান UI কম্পোনেন্টৰ বাবে অন-স্ক্ৰীণ টেক্সট অন্তৰ্ভুক্ত থাকে।
 
- custom ফিল্টাৰ সৃষ্টি কৰোঁতে এইটোৱে কম্পোনেন্টসমূহ চিনাক্ত কৰাত সহায় কৰিব পাৰে।
+ কাষ্টম ফিল্টাৰ সৃষ্টি কৰোঁতে এইটোৱে কম্পোনেন্টসমূহ চিনাক্ত কৰাত সহায় কৰিব পাৰে।
 
 অৱশ্যে, ই আপোনাৰ IP ঠিকনাৰ দৰে কিছুমান ব্যৱহাৰকাৰীৰ ডাটাও লগ কৰিব"</string>
   <!-- Custom filter -->
@@ -401,12 +405,16 @@ AI-ক চুটি কোডৰ বাবে অনুৰোধ কৰক, অ�
   <string name="morphe_custom_font_file_summary">এটা TTF বা OTF ফণ্ট ফাইল বাছনি কৰক</string>
   <string name="morphe_custom_font_file_invalid">পছন্দ কৰা ফাইলটো TTF বা OTF ফন্ট নহয়</string>
   <string name="morphe_custom_font_failed_to_load">কাষ্টম ফন্টটো লোড কৰিব পৰা নগ’ল আৰু ই বন্ধ হৈ আছে</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">গ্লাছ শৈলী</string>
+  <string name="morphe_glass_style_summary">ফ্ৰোষ্টেড গ্লাছে ইয়াৰ পিছৰ অংশটোক অস্পষ্ট কৰে, লিকুইড গ্লাছে ইয়াক বেঁক কৰি দিয়ে। Off-এ সকলো ঠাইতে গ্লাছ বন্ধ কৰে, তলত যিটোৱেই বাছনি কৰা হওক</string>
+  <string name="morphe_glass_style_entry_frosted">ফ্ৰোষ্টেড</string>
+  <string name="morphe_glass_style_entry_liquid">লিকুইড</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">গ্লাছ মেনুসমূহ</string>
-  <string name="morphe_glass_menus_screen_summary">পিছলৈ থকা ব্লাৰ্ড কন্টেন্টৰ ওপৰত ফ্ৰোষ্টেড গ্লাছৰ দৰে মেনু</string>
+  <string name="morphe_glass_menus_screen_title">মেনুসমূহ</string>
   <string name="morphe_glass_menus_title">গ্লাছ মেনুসমূহ সক্ৰিয় কৰক</string>
-  <string name="morphe_glass_menus_summary">মেনু আৰু বটম শ্বিটসমূহক ফ্ৰষ্টেড গ্লাছৰ দৰে দেখুৱায়, যাৰ পিছৰ সমগ্ৰ বিষয়বস্তু ব্লাৰ হৈ থাকে</string>
-  <string name="morphe_glass_menus_opacity_summary">মেনুৱে ব্লাৰ হোৱা বিষয়বস্তুটোক কিমান ঢাকিব (০ মানে স্বচ্ছ, ১০০ মানে অপেক)</string>
+  <string name="morphe_glass_menus_summary">মেনু আৰু বটম শ্বীটসমূহক গ্লাছৰ দৰে দেখুৱায়, য\'ত সিহঁতৰ পিছৰ সমলবোৰ ধুঁৱা বা ব্লাৰ হৈ থাকে</string>
+  <string name="morphe_glass_menus_opacity_summary">মেনুৱে ব্লাৰ হোৱা বিষয়বস্তুটোক কিমান ঢাকিব (০ মানে স্বচ্ছ, ১০০ মানে অস্বচ্ছ)</string>
   <string name="morphe_glass_menus_blur_title">ব্লাৰ</string>
   <string name="morphe_glass_menus_blur_summary">মেনুৰ পিছৰ বিষয়বস্তুটো কিমান ব্লাৰ হ\'ব</string>
   <string name="morphe_glass_menus_dim_title">ডিম</string>
@@ -452,8 +460,8 @@ AI-ক চুটি কোডৰ বাবে অনুৰোধ কৰক, অ�
   <string name="morphe_toolbar_screen_summary">টুলবাৰত কোনবোৰ উপাদান দেখা যাব বাছনি কৰক</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_group_content_title">বিষয়বস্তু</string>
-  <string name="morphe_settings_group_playback_title">প্লেবে এক্স</string>
-  <string name="morphe_settings_group_integrations_title">সংীকৰণ</string>
+  <string name="morphe_settings_group_playback_title">প্লেবেক</string>
+  <string name="morphe_settings_group_integrations_title">সংহতিসমূহ</string>
   <string name="morphe_settings_group_app_title">এপ</string>
   <string name="morphe_comments_screen_title">মন্তব্যসমূহ</string>
   <string name="morphe_feed_screen_title">ফীড</string>
@@ -485,13 +493,15 @@ AI-ক চুটি কোডৰ বাবে অনুৰোধ কৰক, অ�
   <string name="morphe_change_start_page_entry_search">সন্ধান কৰক</string>
   <string name="morphe_change_start_page_entry_subscriptions">সদস্যতাসমূহ</string>
   <string name="morphe_change_start_page_title">আৰম্ভণিৰ পৃষ্ঠা</string>
-  <string name="morphe_change_start_page_ai_hint">এপটো কোন টেব বা পৃষ্ঠাৰ পৰা খোল খাব, যেনে Subscriptions, Explore বা Library</string>
+  <string name="morphe_change_start_page_ai_hint">এপটো কোন টেব বা পৃষ্ঠাৰ পৰা খোলিব, যেনে Subscriptions, Explore বা Library</string>
   <string name="morphe_action_buttons_screen_title">একচন বুটামবোৰ</string>
   <string name="morphe_flyout_menu_screen_title">ফ্লাইআউট মেনু</string>
   <string name="morphe_miniplayer_screen_title">মিনিপ্লেয়াৰ</string>
   <string name="morphe_appearance_title">ৰূপ</string>
   <string name="morphe_buttons_category_title">বাটনসমূহ</string>
   <string name="morphe_glass_category_title">কাঁচ</string>
+  <string name="morphe_glass_places_category_title">ইয়াক ক’ত ব্যৱহাৰ কৰিব</string>
+  <string name="morphe_glass_screen_summary">নেভিগেচন বাৰ, মিনিপ্লেয়াৰ, মেনু আৰু এপৰ অন্যান্য অংশৰ গ্লাছ ইফেক্ট</string>
   <string name="morphe_cancel">বাতিল কৰক</string>
   <string name="morphe_comments_screen_summary">মন্তব্য অংশত কোনবোৰ উপাদান দেখা যাব বাছনি কৰক</string>
   <string name="morphe_copy_code">কোড কপি কৰক</string>
@@ -500,7 +510,7 @@ AI-ক চুটি কোডৰ বাবে অনুৰোধ কৰক, অ�
   <string name="morphe_download_force_4k_title">4K ডাউনলোড উপলব্ধতা বলবৎ কৰক</string>
   <string name="morphe_glass_opacity_title">গ্লাছ অপাসিটি</string>
   <string name="morphe_header_logo_title">হেডাৰ ল\'গ\'</string>
-  <string name="morphe_header_logo_ai_hint">হোম স্ক্ৰীৰ ওপৰৰ বাওঁ কোণত থকা ল’গ’টো</string>
+  <string name="morphe_header_logo_ai_hint">হোম স্ক্ৰীনৰ ওপৰৰ বাওঁ কোণত থকা ল’গ’টো</string>
   <string name="morphe_hide_action_bar_title">কাৰ্য বাৰ লুকুৱাওক</string>
   <string name="morphe_hide_cast_button_title">Cast বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_comments_button_title">Comments বুটামটো লুকুৱাওক</string>

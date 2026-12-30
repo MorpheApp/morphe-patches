@@ -137,14 +137,14 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">การปิดการตั้งค่านี้อาจทำให้เกิดปัญหาในการเล่น</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView ถูกปิดอยู่หรือไม่ได้ติดตั้ง
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView ถูกปิดใช้งานหรือไม่ได้ติดตั้ง
 
-การเล่นวิดีโอจำเป็นต้องใช้ Android System WebView โปรดเปิดใช้งานและอัปเดตให้เป็นเวอร์ชันล่าสุด
+การเล่นวิดีโอจำเป็นต้องใช้ Android System WebView โปรดเปิดใช้งานและอัปเดตเป็นเวอร์ชันล่าสุด
 
 แตะ ตกลง เพื่อเปิด Android System WebView"</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView ล้าสมัย (เวอร์ชัน %s)
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView เป็นเวอร์ชันเก่า (เวอร์ชัน %s)
 
-การเล่นวิดีโออาจล้มเหลวจนกว่า Android System WebView จะได้รับการอัปเดตเป็นเวอร์ชันล่าสุด
+การเล่นวิดีโออาจล้มเหลว จนกว่า Android System WebView จะได้รับการอัปเดตเป็นเวอร์ชันล่าสุด
 
 แตะ ตกลง เพื่อเปิด Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">ไม่ได้ติดตั้ง Android System WebView โปรดติดตั้งเพื่อแก้ไขการเล่นวิดีโอ</string>
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">เล่นเสียงต้นฉบับแทนเวอร์ชันที่มีช่วงไดนามิกถูกบีบอัด</string>
   <string name="morphe_disable_loudness_normalization_title">ปิดการปรับระดับความดังให้เท่ากัน</string>
   <string name="morphe_disable_loudness_normalization_summary">เล่นเสียงที่ดังด้วยระดับเสียงเดิม แทนที่จะลดลงให้เป็นระดับมาตรฐาน</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">ละเว้นโฟกัสเสียง</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">ผสมเสียงเข้ากับเพลง เกม พอดแคสต์ หรือสตรีมจากแอปอื่นโดยที่ไม่มีแอปใดหยุดทำงาน</string>
+  <string name="morphe_ignore_audio_focus_summary">เล่นพร้อมกับแอปอื่นที่เล่นหรือบันทึกเสียง นอกจากนี้การเล่นจะไม่หยุดเมื่อมีการโทรศัพท์หรือมีการแจ้งเตือนนาฬิกาปลุก</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">บังคับใช้ภาษาเสียงต้นฉบับ</string>
   <string name="morphe_force_original_audio_summary">เล่นแทร็กเสียงต้นฉบับของวิดีโอเสมอแทนที่จะเป็นฉบับพากย์</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"วิดีโอจะแสดงโดยไม่มีเอฟเฟกต์จนกว่าโค้ดจะได้รับการแก้ไข โปรดส่งข้อผิดพลาดนี้ให้กับ AI ที่เขียนโค้ด:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"โค้ดสิ้นสุดภายในฟังก์ชันหรือคอมเมนต์ ดังนั้นจึงอาจถูกตัดออกในขณะที่คัดลอกหรือวาง ข้อความที่วางอาจถูกตัดออกที่ %s ตัวอักษร
+  <string name="morphe_video_effects_custom_cut_off_message">"โค้ดสิ้นสุดภายในฟังก์ชันหรือคำอธิบาย ซึ่งอาจถูกตัดออกในขณะที่คัดลอกหรือวาง ข้อความที่วางอาจถูกตัดที่ %s ตัวอักษร
 
-ขอให้ AI เขียนโค้ดให้สั้นลง หรือวางโค้ดแยกเป็นส่วนๆ"</string>
+ขอให้ AI เขียนโค้ดให้สั้นลง หรือวางโค้ดเป็นส่วนๆ"</string>
   <string name="morphe_video_effects_custom_copy_error">คัดลอกข้อผิดพลาด</string>
   <string name="morphe_video_effects_custom_save_anyway">บันทึกต่อไป</string>
   <string name="morphe_video_effects_custom_delete_title">ลบเอฟเฟกต์หรือไม่?</string>
@@ -414,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">เลือกไฟล์แบบอักษร TTF หรือ OTF</string>
   <string name="morphe_custom_font_file_invalid">ไฟล์ที่เลือกไม่ใช่แบบอักษร TTF หรือ OTF</string>
   <string name="morphe_custom_font_failed_to_load">ไม่สามารถโหลดแบบอักษรที่กำหนดเองได้ และถูกปิดใช้งาน</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">สไตล์กระจก</string>
+  <string name="morphe_glass_style_summary">กระจกฝ้าจะทำให้สิ่งที่อยู่ด้านหลังเบลอ ส่วนกระจกเหลวจะทำให้เกิดการหักเหด้วย การเลือก ปิด จะปิดการใช้งานกระจกในทุกที่ ไม่ว่าจะเลือกตัวเลือกใดด้านล่างก็ตาม</string>
+  <string name="morphe_glass_style_entry_frosted">กระจกฝ้า</string>
+  <string name="morphe_glass_style_entry_liquid">กระจกเหลว</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">เมนูแบบกระจก</string>
-  <string name="morphe_glass_menus_screen_summary">เมนูแบบกระจกฝ้าทับบนเนื้อหาที่เบลออยู่ด้านหลัง</string>
+  <string name="morphe_glass_menus_screen_title">เมนู</string>
   <string name="morphe_glass_menus_title">เปิดใช้งานเมนูกระจก</string>
-  <string name="morphe_glass_menus_summary">แสดงเมนูและแผ่นด้านล่างเป็นกระจกฝ้า โดยจะทำให้เนื้อหาด้านหลังเบลอ</string>
+  <string name="morphe_glass_menus_summary">แสดงเมนูและแผ่นด้านล่างเป็นแบบกระจก โดยจะทำให้เนื้อหาที่อยู่ด้านหลังเบลอ</string>
   <string name="morphe_glass_menus_opacity_summary">ระดับที่เมนูจะปกคลุมเนื้อหาที่เบลอ (0 คือใส, 100 คือทึบแสง)</string>
   <string name="morphe_glass_menus_blur_title">เบลอ</string>
   <string name="morphe_glass_menus_blur_summary">ระดับความเบลอของเนื้อหาที่อยู่ด้านหลังเมนู</string>
@@ -505,6 +513,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_appearance_title">หน้าตา</string>
   <string name="morphe_buttons_category_title">ปุ่ม</string>
   <string name="morphe_glass_category_title">กระจก</string>
+  <string name="morphe_glass_places_category_title">ตำแหน่งที่ใช้งาน</string>
+  <string name="morphe_glass_screen_summary">เอฟเฟกต์กระจกของแถบนำทาง, miniplayer, เมนู และส่วนอื่นๆ ของแอป</string>
   <string name="morphe_cancel">ยกเลิก</string>
   <string name="morphe_comments_screen_summary">เลือกส่วนประกอบที่จะปรากฏในส่วนความคิดเห็น</string>
   <string name="morphe_comment_translate_title">แปลความคิดเห็น</string>

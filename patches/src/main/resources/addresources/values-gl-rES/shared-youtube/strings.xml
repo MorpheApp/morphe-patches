@@ -141,12 +141,12 @@ Establecer %2$s como o cliente predefinido?"</string>
 
 A reprodución de vídeo require Android System WebView. Actívao e actualizao á última versión.
 
-Toca en OK para abrir Android System WebView."</string>
+Toca en OK para abrir Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView está desactualizado (versión %s).
 
 A reprodución de vídeo pode fallar ata que Android System WebView se actualice á última versión.
 
-Toca en OK para abrir Android System WebView."</string>
+Toca en OK para abrir Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView non está instalado. Instalao para solucionar a reprodución de vídeo</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Para iniciar sesión, preme continuar a continuación"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Reproduce o audio orixinal en lugar da versión con rango dinámico comprimido</string>
   <string name="morphe_disable_loudness_normalization_title">Desactivar a normalización da sonoridade</string>
   <string name="morphe_disable_loudness_normalization_summary">Reproduce o audio alto ao seu volume orixinal en lugar de baixalo a un nivel estándar</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignorar o foco de audio</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Mestura o soar coa música, xogos, podcasts ou unha transmisión doutra aplicación sen que ningunha pause a outra</string>
+  <string name="morphe_ignore_audio_focus_summary">Reprodúcese ao mesmo tempo que outras aplicacións que reproducen ou graban soar. A reprodución tamén non se pausa polos chamadas telefónicas ou alarmas</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Forzar o idioma orixinal do audio</string>
   <string name="morphe_force_original_audio_summary">Reproduce sempre a pista de audio orixinal do vídeo en lugar dunha versión doblada</string>
@@ -307,7 +311,7 @@ Para iniciar sesión, preme continuar a continuación"</string>
 %s"</string>
   <string name="morphe_video_effects_custom_cut_off_message">"O código remata dentro dunha función ou comentario, polo que probablemente foi cortado ao copialo ou pegalo. O texto pegado pode cortarse aos %s caracteres.
 
-Pídalle á IA un código máis curto ou pegue o código por partes."</string>
+Pide á IA un código máis curto ou pega o código por partes"</string>
   <string name="morphe_video_effects_custom_copy_error">Erro ao copiar</string>
   <string name="morphe_video_effects_custom_save_anyway">Gardar de todos modos</string>
   <string name="morphe_video_effects_custom_delete_title">Eliminar efecto?</string>
@@ -414,11 +418,15 @@ Se se desactiva máis tarde, recoméndase borrar os datos da aplicación para ev
   <string name="morphe_custom_font_file_summary">Escolle un ficheiro de fonte TTF ou OTF</string>
   <string name="morphe_custom_font_file_invalid">O ficheiro seleccionado non é unha fonte TTF ou OTF</string>
   <string name="morphe_custom_font_failed_to_load">Non se puido cargar a fonte personalizada e desactivouse</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Estilo de vidro</string>
+  <string name="morphe_glass_style_summary">O vidro fosco desenfoca o que hai detrás, o vidro líquido tamén o dobra. Desactiva o vidro en todas as partes, independentemente do que se escolla a continuación</string>
+  <string name="morphe_glass_style_entry_frosted">Fosco</string>
+  <string name="morphe_glass_style_entry_liquid">Líquido</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Menús de vidro</string>
-  <string name="morphe_glass_menus_screen_summary">Menús como vidro fosco sobre o contido borroso que hai detrás</string>
+  <string name="morphe_glass_menus_screen_title">Menús</string>
   <string name="morphe_glass_menus_title">Activar menus de vidro</string>
-  <string name="morphe_glass_menus_summary">Mostra os menus e as follas inferiores como vidro esmerilado, co contido detrás deles desenfocado</string>
+  <string name="morphe_glass_menus_summary">Mostra os menús e as follas inferiores como vidro, co contido detrás deles desenfocado</string>
   <string name="morphe_glass_menus_opacity_summary">Quanto cobre o menú o contido desenfocado (0 é transparente, 100 é opaco)</string>
   <string name="morphe_glass_menus_blur_title">Desenfoque</string>
   <string name="morphe_glass_menus_blur_summary">Quanto se desenfoca o contido detrás do menú</string>
@@ -505,6 +513,8 @@ O ID do vídeo que ves envíase á API de Return YouTube Dislike, e os teus \"g�
   <string name="morphe_appearance_title">Apariencia</string>
   <string name="morphe_buttons_category_title">Botóns</string>
   <string name="morphe_glass_category_title">Vidro</string>
+  <string name="morphe_glass_places_category_title">Onde usalo</string>
+  <string name="morphe_glass_screen_summary">Efecto de vidro da barra de navegación, o miniplayer, os menús e outras partes da aplicación</string>
   <string name="morphe_cancel">Cancelar</string>
   <string name="morphe_comments_screen_summary">Escolle que compoñentes aparecen na sección de comentarios</string>
   <string name="morphe_comment_translate_title">Traducir comentarios</string>

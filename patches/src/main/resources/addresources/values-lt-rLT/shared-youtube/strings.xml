@@ -139,14 +139,14 @@ Padaryti %2$s numatytuoju klientu?"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"\"Android System WebView\" išjungta arba neįdiegta.
 
-Vaizdo įrašų atkūrimui reikia \"Android System WebView\". Įjunkite ją ir atnaujinkite iki naujausios versijos.
+Vaizgo atkūrimui reikia \"Android System WebView\". Įjunkite ją ir atnaujinkite iki naujausios versijos.
 
-Bakstelėkite „OK“, kad atidarytumėte \"Android System WebView\"."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"\"Android System WebView\" versija (%s) yra pasenusi.
+Bakstelėkite \"OK\", kad atidarytumėte \"Android System WebView\""</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"\"Android System WebView\" versija yra senos (%s).
 
-Vaizdo įrašų atkūrimas gali neveikti, kol \"Android System WebView\" nebus atnaujinta iki naujausios versijos.
+Vaizgo atkūrimas gali neveikti, kol \"Android System WebView\" nebus atnaujinta iki naujausios versijos.
 
-Bakstelėkite „OK“, kad atidarytumėte \"Android System WebView\"."</string>
+Bakstelėkite \"OK\", kad atidarytumėte \"Android System WebView\""</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">\"Android System WebView\" neįdiegta. Įdiegkite ją, kad sutvarkytumėte vaizdo įrašų atkūrimą</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Norėdami prisijungti, žemiau spauskite „Tęsti“"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Garsas grojamas originalia versija, o ne versija su suspaustu dinaminiu diapazonu</string>
   <string name="morphe_disable_loudness_normalization_title">Išjungti garsumo normalizavimą</string>
   <string name="morphe_disable_loudness_normalization_summary">Garsus garsas grojamas originaliu garsumu, o ne mažinant jį iki standartinio lygio</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignoruoti garso fokusą</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Sumaišykite garsą su muzika, žaidimais, podkastais ar srautu iš kitos programėlės, kad nė viena jų neturėtų sustabdyti kitos</string>
+  <string name="morphe_ignore_audio_focus_summary">Garsas groja kartu su kitomis programėlėmis, kurios groja arba įrašo garsą. Atgrojimas taip pat nesustabdomas skambučių metu ar įgirdus žadintuvą</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Priverstinai naudoti originalią garso kalbą</string>
   <string name="morphe_force_original_audio_summary">Visada leidžia originalų vaizdo įrašo garso takelį vietoj dubliuoto</string>
@@ -305,9 +309,9 @@ Norėdami prisijungti, žemiau spauskite „Tęsti“"</string>
   <string name="morphe_video_effects_custom_error_message">"Vaizgo įrašai rodomi be efekto, kol kodas nebus pataisytas. Perduokite šią klaidą DI, kuri parašė kodą:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kodas baigiasi funkcijos arba komentaro viduryje, tad kopijuojant arba įklijuojant jis tikriausiai buvo nukirptas. Įklijuotas tekstas gali būti nukirptas prie %s simbolių.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kodas baigiasi funkcijos arba komentaro viduryje, todėl jis tikriausiai buvo apkirptas kopijuojant arba įklijuojant. Įklijuotas tekstas gali būti apkirptas iki %s simbolių.
 
-Papraskaite DI trumpesnį kodą arba įklijuokite kodą dalimis."</string>
+Papraskaite dirbtinį intelektą, kad pateiktų trumpesnį kodą, arba įklijuokite kodą dalimis"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopijavimo klaida</string>
   <string name="morphe_video_effects_custom_save_anyway">Vis tiek išsaugoti</string>
   <string name="morphe_video_effects_custom_delete_title">Ištrinti efektą?</string>
@@ -414,11 +418,15 @@ Jei vėliau ši funkcija išjungiama, rekomenduojama išvalyti programėlės duo
   <string name="morphe_custom_font_file_summary">Pasirinkite TTF arba OTF šrifto failą</string>
   <string name="morphe_custom_font_file_invalid">Pasirinktas failas nėra TTF arba OTF šriftas</string>
   <string name="morphe_custom_font_failed_to_load">Nepavyko įkelti pasirinktinio šrifto, todėl jis išjungtas</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Stiklo stilius</string>
+  <string name="morphe_glass_style_summary">Matuminis stiklas blurina tai, kas yra už jo, o skystas stiklas dar ir išlanksto. Parinktis \"Išjungti\" išjungia stiklą visur, nevarbu, kas pasirinkta žemiau</string>
+  <string name="morphe_glass_style_entry_frosted">Matuminis</string>
+  <string name="morphe_glass_style_entry_liquid">Skystas</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Stikliniai meniu</string>
-  <string name="morphe_glass_menus_screen_summary">Meniu kaip matuminis stiklas virš išblaškyto už jų esančio turinio</string>
+  <string name="morphe_glass_menus_screen_title">Meniu</string>
   <string name="morphe_glass_menus_title">Įjungti stiklo meniu</string>
-  <string name="morphe_glass_menus_summary">Rodo meniu ir apatines skydeles kaip matminį stiklą, o turinys už jų yra aptumptas</string>
+  <string name="morphe_glass_menus_summary">Rodo meniu ir apatinius skiltis kaip stiklą, blurred turinį už jų</string>
   <string name="morphe_glass_menus_opacity_summary">Kiek meniu uždengia aptumptą turinį (0 – skaidru, 100 – neperžiūru)</string>
   <string name="morphe_glass_menus_blur_title">Aptumpimas</string>
   <string name="morphe_glass_menus_blur_summary">Kiek yra aptumptas turinys už meniu</string>
@@ -505,6 +513,8 @@ Jei vėliau ši funkcija išjungiama, rekomenduojama išvalyti programėlės duo
   <string name="morphe_appearance_title">Išvaizda</string>
   <string name="morphe_buttons_category_title">Mygtukai</string>
   <string name="morphe_glass_category_title">Stiklas</string>
+  <string name="morphe_glass_places_category_title">Kur naudoti</string>
+  <string name="morphe_glass_screen_summary">Navigacijos juostos, miniplayerio, meniu ir kitų programėlės dalių stiklo efektas</string>
   <string name="morphe_cancel">Atšaukti</string>
   <string name="morphe_comments_screen_summary">Pasirinkite, kurie komponentai turėtų būti rodomi komentarų skiltyje</string>
   <string name="morphe_comment_translate_title">Išversti komentarus</string>

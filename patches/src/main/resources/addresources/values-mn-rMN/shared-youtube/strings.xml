@@ -138,16 +138,16 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">Энэ тохиргоог унтраах нь тоглуулалтын алдаа үүсгэж болзошгүй</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView унтраагдсан эсвэл суuriгдсангүй.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView унтраагдсан эсвэл суурилуулаагүй байна.
 
-Видеог тоглуулахын тулд Android System WebView шаардлагатай. Үүнийг асааж, хамгийн сүүлийн хувилбар руу шинэчлээрэй.
+Видео тоглуулахын тулд Android System WebView шаардлагатай. Үүнийг асааж, хамгийн сүүлийн хувилбар руу шинэчлэнэ үү.
 
-Android System WebView-ийг нээхийн тулд OK дээр дарна уу."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView-ийн хувилбар хуучирсан байна (%s).
+Android System WebView-ийг нээхийн тулд OK дээр дарна уу"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView-ийн хувилбар хуучирсан байна (%s хувилбар).
 
 Android System WebView-ийг хамгийн сүүлийн хувилбар руу шинэчлэх хүртэл видео тоглуулалт амжилтгүй болж магадгүй.
 
-Android System WebView-ийг нээхийн тулд OK дээр дарна уу."</string>
+Android System WebView-ийг нээхийн тулд OK дээр дарна уу"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView суулгаагүй байна. Видеог тоглуулахын тулд суулгаарай</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -281,6 +281,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">Динамик мужийг шахаж сэргээсэн хувилбарын оронд эх аудиог тоглуулахна</string>
   <string name="morphe_disable_loudness_normalization_title">Дууны түвшин тэнцвэржүүлэлтийг идэвхгүй болгох</string>
   <string name="morphe_disable_loudness_normalization_summary">Чанга дууг стандарт түвшинд бууруулахгүйгээр анхны хэмжээгээр нь тоглуулахна</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Аудио фокусыг үл тоомсорох</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Дууг хөгжим, тоглоом, подкаст эсвэл өөр аппликейшний урсгалтай хольж, аль нэг нь нөгөөгөө зогсоохгүйгээр сонсох</string>
+  <string name="morphe_ignore_audio_focus_summary">Дуу тоглуулах эсвэл бичих бусад аппликейшнүүдтэй зэрэгцэн ажиллана. Мөн утасны дуудлага эсвэл сэрүүлэг үеэр тоглолт зогсохгүй</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Эх хэлний аудиог албадан ашиглах</string>
   <string name="morphe_force_original_audio_summary">Дууршуулалтын хувилбарын оронд видеоны эх аудио замыг үргэлж тоглуулах</string>
@@ -306,9 +310,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Кодыг засах хүртлээ видеонуудыг эффектгүйгээр харуулах болно. Энэхүү алдааг кодыг бичсэн AI-д илгээнэ үү:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Код нь функц эсвэл тайлбарын дунд дуусгасан байгаа тул хуулж тавих явцад тасарсан байх магадлалтай. Хуулж тавьсан текст %s тэмдэгтээр тасрах боломжтой.
+  <string name="morphe_video_effects_custom_cut_off_message">"Код нь функц эсвэл тайлбар дотор дуусгасан тул хуулж буулгах явцад тасарсан байх магадлалтай. Буулгасан текст %s тэмдэгтээр тасарсан байж болно.
 
-AI-аас илүү богино код хүсэх эсвэл кодыг хэсэг хэсгээр нь хуулж тавина уу."</string>
+AI-аас илүү богино код хүсэх эсвэл кодыг хэсэг хэсгээр нь буулгана уу"</string>
   <string name="morphe_video_effects_custom_copy_error">Хуулах үед алдаа гарлаа</string>
   <string name="morphe_video_effects_custom_save_anyway">Ямартай ч хамаагүй хадгалах</string>
   <string name="morphe_video_effects_custom_delete_title">Эффектийг устгах уу?</string>
@@ -415,11 +419,15 @@ AI-аас илүү богино код хүсэх эсвэл кодыг хэсэ
   <string name="morphe_custom_font_file_summary">TTF эсвэл OTF фонт файл сонгоно уу</string>
   <string name="morphe_custom_font_file_invalid">Сонгосон файл нь TTF эсвэл OTF фонт биш байна</string>
   <string name="morphe_custom_font_failed_to_load">Загвар фонтыг ачаалж чадсангүй тул унтраалаа</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Шилний загвар</string>
+  <string name="morphe_glass_style_summary">Массажлагдсан шил нь ард талын зүйлийг бүдгэрүүлдэг, харин шингэн шил нь түүнийг нь наамайлгадаг. Унтраавал доор юуг сонгосноос үлмагээр бүх шилний эффект унтрах болно</string>
+  <string name="morphe_glass_style_entry_frosted">Массажлагдсан</string>
+  <string name="morphe_glass_style_entry_liquid">Шингэн</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Шилэн цэснүүд</string>
-  <string name="morphe_glass_menus_screen_summary">Цэснүүдийг ард нь бүдгэрсэн агуулга дээрх бүрсийгээр харуулах</string>
+  <string name="morphe_glass_menus_screen_title">Цэсүүд</string>
   <string name="morphe_glass_menus_title">Шилэн цэснүүдийг идэвхжүүлэх</string>
-  <string name="morphe_glass_menus_summary">Цэс болон доод хуудсыг бүрсийгээр бүдгэрүүлсэн шилэн харагдуулна</string>
+  <string name="morphe_glass_menus_summary">Цэс болон доод хэсгийн самбаруудыг шилэн эффекттэйгээр харуулж, тэдгээрийн ард байгаа агуулгыг бүдгэрүүлнэ</string>
   <string name="morphe_glass_menus_opacity_summary">Цэс нь бүдгэрүүлсэн агуулгыг хэр зэрэг бүрхэх (0 нь тунгалаг, 100 нь тунгалаг бус)</string>
   <string name="morphe_glass_menus_blur_title">Бүдгэрүүлэлт</string>
   <string name="morphe_glass_menus_blur_summary">Цэсний ард байгаа агуулгыг хэр зэрэг бүдгэрүүлэх</string>
@@ -506,6 +514,8 @@ AI-аас илүү богино код хүсэх эсвэл кодыг хэсэ
   <string name="morphe_appearance_title">Гадаад төрх</string>
   <string name="morphe_buttons_category_title">Товчнууд</string>
   <string name="morphe_glass_category_title">Шил</string>
+  <string name="morphe_glass_places_category_title">Хаана ашиглах вэ</string>
+  <string name="morphe_glass_screen_summary">Навигацийн тող, мини-тоглуулагч, цэсүүд болон аппликейшний бусад хэсгүүдийн шилэн эффект</string>
   <string name="morphe_cancel">Цуцлах</string>
   <string name="morphe_comments_screen_summary">Сэтгэгдлийн хэсэгт аль бүрэлдэхүүн хэсгүүдийг харуулахыг сонгоно уу</string>
   <string name="morphe_comment_translate_title">Сэтгэгдлийг орчуулах</string>

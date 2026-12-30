@@ -139,14 +139,14 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView выключаны або не ўсталяваны.
 
-Для працягу відэа патрабуецца Android System WebView. Уключыце яго і абнавіце да найсвежа tsy версіі.
+Для праццягвання відтварэння відэа патрабуецца Android System WebView. Уключыце яго і абнавіце да апошняй версіі.
 
-Націсніце OK, каб адкрыць Android System WebView."</string>
+Націсніце OK, каб адкрыць Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Версія Android System WebView састарэла (%s).
 
-Відэа можа не працуяць, пакуль Android System WebView не будзе абноўлены да найсвежа tsy версіі.
+Відтварэнне відэа можа працаваць няправільна, пакуль Android System WebView не будзе абнавілены да апошняй версіі.
 
-Націсніце OK, каб адкрыць Android System WebView."</string>
+Націсніце OK, каб адкрыць Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView не ўсталяваны. Усталюйце яго, каб выправіць працяг відэа</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">Праграіравае арыгінальнае аўдыё замест версіі са сціснутым дынамічным дыяпазоном</string>
   <string name="morphe_disable_loudness_normalization_title">Адмноўць нармалізацыю гучнасці</string>
   <string name="morphe_disable_loudness_normalization_summary">Праграіравае гучнае аўдыё на яго арыгінальным узроўні замест яго зніжэння да стандартнага ўзроўня</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ігнараваць аўдыяфокус</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Змяшайце гук з музыкай, гульнямі, падкастамі або стрымам з іншай праграмы, каб яны не прыпынялі адзін аднаго</string>
+  <string name="morphe_ignore_audio_focus_summary">Працуе адначасова з іншымі праграмамі, якія прайграваюць або запісваюць гук. Прайграванне таксама не прыпыняецца падчас тэлефанічных званкоў або сігналаў будзільніка</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Прымусіць арыгінальную мову аўдыя</string>
   <string name="morphe_force_original_audio_summary">Заўсёды прайграе арыгінальную аўдыядарожку відэа замест дубляванай версіі</string>
@@ -305,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Відэа паказваюцца без эфекту, пакуль код не будзе выпраўлены. Перадайце гэтую памылку ШІ, які напісаў код:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Код заканчваецца ўнутры функцыі або каментарыя, таму ён, верагодна, быў абрэзаны пры капіяванні або ўстаўцы. Устаўлены тэкст можа быць абрэзаны на %s сімвалах.
+  <string name="morphe_video_effects_custom_cut_off_message">"Код заканчваецца ўнутры функцыі або каментарыя, таму ён, верагодна, быў абрэзаны пры капіраванні або ўстаўцы. Устаўлены тэкст можа быць абрэзаны на ўзначы %s сімвалаў.
 
-Папрасіце ШІ прадаставіць больш кароткі код або ўстаўце код часткамі."</string>
+Папрасіце ШІ даць больш кароткі код або ўстаўце код часткамі"</string>
   <string name="morphe_video_effects_custom_copy_error">Капіяваць памылку</string>
   <string name="morphe_video_effects_custom_save_anyway">Усё роўна захаваць</string>
   <string name="morphe_video_effects_custom_delete_title">Выдаліць эфект?</string>
@@ -414,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">Выберыце файл шрыфта TTF або OTF</string>
   <string name="morphe_custom_font_file_invalid">Выбраны файл не з\'яўляецца шрыфтом TTF або OTF</string>
   <string name="morphe_custom_font_failed_to_load">Не ўдалося загрузіць уласны шрыфт, ён выключаны</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Стыль шкла</string>
+  <string name="morphe_glass_style_summary">Матавае шкло размывае тое, што знаходзіцца за ім, жыдкое шкло таксама выгінае яго. Варыянт «Выклічыць» выключае шкло ўсюды, незалежна ад выбранага ніжэй</string>
+  <string name="morphe_glass_style_entry_frosted">Матавае</string>
+  <string name="morphe_glass_style_entry_liquid">Жыдкое</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Шкляныя меню</string>
-  <string name="morphe_glass_menus_screen_summary">Меню ў выглядзе матавага шкла над размытым зместам за імі</string>
+  <string name="morphe_glass_menus_screen_title">Меню</string>
   <string name="morphe_glass_menus_title">Уключаць шклоўныя меню</string>
-  <string name="morphe_glass_menus_summary">Паказвае меню і ніжнія панэлі як матавае шкло, прычым змесціва за імі размываецца</string>
+  <string name="morphe_glass_menus_summary">Паказвае меню і ніжнія панэлі як шкло, пры гэтым змесціва за імі размываецца</string>
   <string name="morphe_glass_menus_opacity_summary">Насколько меню перакрывае размытае змесціва (0 — празрыста, 100 — непрозрачна)</string>
   <string name="morphe_glass_menus_blur_title">Размыццё</string>
   <string name="morphe_glass_menus_blur_summary">Сцяпінь размыцця змесціва за меню</string>
@@ -505,6 +513,8 @@ ID відэа, якое вы глядзіце, адпраўляецца ў API R
   <string name="morphe_appearance_title">Выгляд</string>
   <string name="morphe_buttons_category_title">Кнопкі</string>
   <string name="morphe_glass_category_title">Шкло</string>
+  <string name="morphe_glass_places_category_title">Дзе выкарыстоўваць</string>
+  <string name="morphe_glass_screen_summary">Эфект шкла для панэлі навігацыі, мініплэера, меню і іншых частак праграмы</string>
   <string name="morphe_cancel">Адмяніць</string>
   <string name="morphe_comments_screen_summary">Выберыце, якія кампаненты будуць адлюстроўвацца ў раздзеле каментараў</string>
   <string name="morphe_comment_translate_title">Перакладаць каментарыі</string>

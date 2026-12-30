@@ -137,16 +137,16 @@ Heke hûn bikarhênerê YouTube Premium bin, dibe ku ev mîheng ne hewce be"</st
   <string name="morphe_spoof_video_streams_user_dialog_message">Girtina vê mîhengê dibe ku bibe sedema pirsgirêkan di lîstina vîdyoyan de</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView hati veşartin an nehati sazkirin.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView hatiyê veguherand yan jî nehatî sazkirin.
 
-Ji bo lîstkirina vîdyoyê Android System WebView pêwîst e. Wê veke û nû bikeye vêersiyona herî dawî.
+Ji bo lîstana vîdyoyan Android System WebView pêwîst e. Wê veke û nû bikeye versiyona herî dawî.
 
-Ji bo vekirina Android System WebView li OK bitikîne."</string>
+Li OK bitikîne da ku Android System WebView veke"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView kevn e (versiyona %s).
 
-Heta Android System WebView neyê nûkirin, dibe ku lîstkirina vîdyoyê bi ser nekeve.
+Heta ku Android System WebView neyê nûkirin, dibe ku lîstana vîdyoyan biseke.
 
-Ji bo vekirina Android System WebView li OK bitikîne."</string>
+Li OK bitikîne da ku Android System WebView veke"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView nehati sazkirin. Ji bo çareserkirina lîstkirina vîdyoyê wê sazkirin</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -280,6 +280,10 @@ Ji bo têketinê, li jêr li ser berdewam bikin"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Li şûna versiyona bi remedyên dînamîk ên sivikkirî, dengê orîjînal lê dide</string>
   <string name="morphe_disable_loudness_normalization_title">Normalîzekirina dengê bilind ravegire</string>
   <string name="morphe_disable_loudness_normalization_summary">Li şûna wê ku dengê bilind bikişîne xwarê ber bi asteke standard, dengê bilind bi qenciya wê ya orîjînal lê dide</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Focusa dengê paşguh kirin</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Deng bi muzîk, lîban, podcastan an jî streamek ji aplikasyoneke din re tevlî bike bêyî ku yek ji wan ya din rawestîne</string>
+  <string name="morphe_ignore_audio_focus_summary">Di heman demê de bi aplikasyonên din ên ku deng lê dixebitin an tomar dikin re dixebite. Playback ji bo wanên telefonê yan jî alarman nayê rawestandin</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Zimanê dengê orjînal bi zorê bike</string>
   <string name="morphe_force_original_audio_summary">Her dem şopa dengê orjînal ya vîdyoyê dilîze, ne guhertoya dublajkirî</string>
@@ -305,9 +309,9 @@ Ji bo têketinê, li jêr li ser berdewam bikin"</string>
   <string name="morphe_video_effects_custom_error_message">"Heta ku kod bê rastkirin, vîdyoyên bêyî efektê tên nîşandan. Vê xeletiyê bide AIyê ku kod nivîsandiye:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Koda di nav fonksiyoneke an şîroveyekê bi dawî dibe, lewma dibe ku gava hat kopîkirin an pastingkirin hatî birîn. Nivîsên hatine pastingkirin dikarin li %s karakteran birîn bibin.
+  <string name="morphe_video_effects_custom_cut_off_message">"Koda di hundura fonêkê yan şîroveyekê de diqede, lewma dibe ku di dema kopîkirinê yan pastingê de hatibe birîn. Teksta hatî pastkirin dikare li %s karakteran were birîn.
 
-Ji AI'yê kodeke kurttir bixwaze, an kod bi parçan pasting bike."</string>
+Ji AI'yê kodeke kurttir bixwaze, yan kodê bi parçan paste bike"</string>
   <string name="morphe_video_effects_custom_copy_error">Xeletiyê kopî bike</string>
   <string name="morphe_video_effects_custom_save_anyway">Her weha save bike</string>
   <string name="morphe_video_effects_custom_delete_title">Efektê jêbire?</string>
@@ -414,11 +418,15 @@ Heke paşê were girtin, pêşniyar tê kirin ku daneyên sepanê paqij bikin da
   <string name="morphe_custom_font_file_summary">Dosyaye fonteke TTF an OTF hilbijêre</string>
   <string name="morphe_custom_font_file_invalid">Dosyaya hatî hilbijartin fonteke TTF an OTF nîne</string>
   <string name="morphe_custom_font_failed_to_load">Fonta taybet nehat barkirin û hat guhertinye girtî</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Stîla şûşeya</string>
+  <string name="morphe_glass_style_summary">Şûşeya xîlkandî tiştên li pişt xwe xîlk dike, şûşeya şil jî wan dijire. \'Off\' şûşeyê li her derê radike, çi be çi li jêr hatibe hilbijartin</string>
+  <string name="morphe_glass_style_entry_frosted">Xîlkandî</string>
+  <string name="morphe_glass_style_entry_liquid">Şil</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Menuyên camê</string>
-  <string name="morphe_glass_menus_screen_summary">Menuyên wekî camê şişeyî li ser naveroka blurkirî ya li pişt wan</string>
+  <string name="morphe_glass_menus_screen_title">Menuyan</string>
   <string name="morphe_glass_menus_title">Menuyên şeffaf çalak bike</string>
-  <string name="morphe_glass_menus_summary">Menuyan û rûpelên binî wek şûşeya xav nîşan dide, ku naveroka li pişt wan blur dibe</string>
+  <string name="morphe_glass_menus_summary">Menuyan û rûpelên jêrîn wekî şûşeyê nîşan dide, bi naverineke blurkirî li pişt wan</string>
   <string name="morphe_glass_menus_opacity_summary">Çiqas menu naveroka blur kirî weşandine (0 şeffaf e, 100 tîr e)</string>
   <string name="morphe_glass_menus_blur_title">Blur</string>
   <string name="morphe_glass_menus_blur_summary">Çiqas naveroka li pişt menu blur dibe</string>
@@ -505,6 +513,8 @@ ID'ya vîdyoya ku hûn temaşe dikin ji bo Return YouTube Dislike API tê şandi
   <string name="morphe_appearance_title">Xuyanî</string>
   <string name="morphe_buttons_category_title">Bişkokan</string>
   <string name="morphe_glass_category_title">Şûşe</string>
+  <string name="morphe_glass_places_category_title">Li ku dê were bikaranîn</string>
+  <string name="morphe_glass_screen_summary">Bandora şûşeyê ya şirîta navberîyê, miniplayer, menuyan û beşên din ên sepanê</string>
   <string name="morphe_cancel">Betalkirin</string>
   <string name="morphe_comments_screen_summary">Hilbijêre kîjan pêkhate di beşa şîroveyan de xuya bibin</string>
   <string name="morphe_comment_translate_title">Şîroveyan wergerîne</string>

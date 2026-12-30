@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">تعذر فتح اسأل لهذا الفيديو</string>
   <string name="morphe_ask_summarize_flyout_menu_title">إضافة عنصر اسأل إلى القائمة المنبثقة</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">إضافة عنصر تلخيص الفيديو إلى قائمة الخلاصة المنبثقة</string>
-  <string name="morphe_ask_summarize_loading">جارٍ تلخيص الفيديو...</string>
+  <string name="morphe_ask_summarize_loading">جارٍ تلخيص الفيديو…</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">اسأل غير متوفر لحسابك أو للبلد الحالي</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
@@ -77,7 +77,7 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_title">جودة الفيديو</string>
   <string name="morphe_cast_ad_free_quality_summary">يتم إرسال أعلى جودة إلى جهاز البث. ويتم تشغيل جودات أقل عندما تكون الشبكة بطيئة</string>
   <string name="morphe_cast_ad_free_read_ahead_title">التخزين المؤقت المسبق أثناء البث</string>
-  <string name="morphe_cast_ad_free_read_ahead_summary">يتم تحميل ما يصل إلى 20 ثانية مسبقاً، لتقليل انخفاض الجودة في الاتصالات ذات زمن الانتقال العالي. قد يستهلك التنقل بين المقاطع بيانات إضافية</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">يتم تحميل ما يصل إلى 20 ثانية مسبقًا، لتقليل انخفاض الجودة في الاتصالات ذات زمن الانتقال العالي. قد يستهلك التنقل بين المقاطع بيانات إضافية</string>
   <string name="morphe_cast_ad_free_stop">إيقاف البث</string>
   <string name="morphe_disable_tv_autoconnect_title">تعطيل الاتصال التلقائي بالتلفاز</string>
   <string name="morphe_disable_tv_autoconnect_summary">لن يتصل التطبيق تلقائيًا بالتلفاز الذي يشغل مقطع فيديو بنفس الحساب، ولن يفتح جهاز التحكم عن بُعد الخاص بالتلفاز</string>
@@ -100,6 +100,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_relevance">مدى الصلة</string>
   <string name="morphe_channel_search_sort_shortest">الأقصَّر</string>
   <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_other">نتائج أخرى</string>
   <string name="morphe_search_results_show_more">عرض المزيد</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">البحث في التعليقات</string>
@@ -246,8 +247,7 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">الضغط للتمرير قيد التشغيل</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">إيقاف تشغيل الضغط للتمرير</string>
   <string name="morphe_hold_gesture_screen_unlock">انقر لإلغاء القفل</string>
-  <string name="morphe_hold_gesture_slide_to_seek_summary">لا تُستخدم أثناء تفعيل ميزة السحب للبحث</string>
-  <string name="morphe_hold_gesture_slide_to_seek_toast">لا تُستخدم إيماءة الضغط المطوّل أثناء تفعيل ميزة السحب للبحث</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">لا تُستخدم أثناء تفعيل ميزة التمرير للتنقل</string>
   <string name="morphe_hold_gesture_speed_max_title">أسرع سرعة</string>
   <string name="morphe_hold_gesture_speed_max_summary">أقصى سرعة يمكن أن يصل إليها السحب (حتى 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">أبطأ سرعة</string>
@@ -407,6 +407,10 @@ Second \"item\" text"</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">أثناء التنقل</string>
   <string name="morphe_on_the_go_video_mode">التبديل إلى وضع الفيديو</string>
+  <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
+  <string name="morphe_feed_menu_open_channel_title">عرض الانتقال إلى القناة في قائمة فيديو الخلاصة</string>
+  <string name="morphe_feed_menu_open_channel_summary">يضيف عنصر فتح القناة إلى قائمة الفيديو المنبثقة في الخلاصات</string>
+  <string name="morphe_feed_menu_open_channel_item">الانتقال إلى القناة</string>
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <string name="morphe_pip_actions_screen_title">إجراءات صورة داخل صورة</string>
   <string name="morphe_pip_actions_screen_summary">تغيير الأزرار التي تظهر في صورة داخل صورة</string>
@@ -506,10 +510,10 @@ Second \"item\" text"</string>
   <string name="morphe_open_post_images_fullscreen_title">فتح صور المنشور في وضع ملء الشاشة</string>
   <string name="morphe_open_post_images_fullscreen_summary">النقر على صورة منشور يفتحها في ملء الشاشة بدلًا من خلاصة المنشورات أو المنتدى</string>
   <string name="morphe_open_post_images_fullscreen_failed">تعذر تحميل الصورة</string>
-  <string name="morphe_show_full_feed_post_text_title">عرض النص الكامل لمنشورات رفوف المنتدى</string>
-  <string name="morphe_show_full_feed_post_text_summary">نص المنشورات في رفوف المنتدى ضمن الخلاصة غير مقتطع</string>
-  <string name="morphe_expand_feed_post_text_title">توسيع نص منشورات رفوف المنتدى</string>
-  <string name="morphe_expand_feed_post_text_summary">النقر على نص منشور مقتطع في رف المنتدى يوسعه أو يطويه بدلًا من فتح المنتدى</string>
+  <string name="morphe_feed_post_text_title">نص منشورات رف المنتدى</string>
+  <string name="morphe_feed_post_text_entry_default">الوضع الافتراضي</string>
+  <string name="morphe_feed_post_text_entry_expand">يؤدي النقر إلى توسيع النص أو طيه، بدلًا من فتح المنتدى</string>
+  <string name="morphe_feed_post_text_entry_full">عرض النص الكامل</string>
   <string name="morphe_disable_post_card_community_navigation_title">تعطيل النقر على منشورات رفوف المنتدى</string>
   <string name="morphe_disable_post_card_community_navigation_summary">النقر على منشور في رف المنتدى لا يفتح المنتدى. انقر على عنوان الرف لفتحه</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
@@ -579,9 +583,9 @@ Second \"item\" text"</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">يعطّل وضع التنقل بدقّة الذي يتم تنشيطه عند سحب شريط التقدم لأعلى</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">مرر عبر الصور المصغرة للمعاينة</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">اضغط لفترة وجيزة على الصورة المصغرة لفيديو في الخلاصة واسحب جانبيًا لمعاينة الفيديو وفتحه في الوقت المحدد. اسحب لأعلى أو لأسفل خارج الصورة المصغرة للإلغاء</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">فتح الفيديو عند التمرير</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">فتح الفيديو عند الوقت المحدد عند ترك التمرير السريع للصورة المصغرة. قم بإيقاف التشغيل للمعاينة فقط</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">اضغط لفترة وجيزة على الصورة المصغرة لفيديو في الخلاصة واسحب جانبيًا لمعاينة الفيديو. إذا كان الإفلات يؤدي إلى فتح الفيديو، فاسحب لأعلى أو لأسفل خارج الصورة المصغرة للإلغاء</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">معاينة فقط</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_open">المعاينة، وفتح الفيديو في الوقت المحدد</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">اترك للإلغاء</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">تفعيل التمرير للتقديم أو الترجيع</string>
@@ -701,8 +705,39 @@ Second \"item\" text"</string>
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">مخصص</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">اختر أزرار الإجراءات التي تظهر في الوضع الطولي ووضع ملء الشاشة</string>
+  <string name="morphe_action_buttons_screen_summary">تخصيص أزرار الوضع الطولي واختيار الأزرار التي تظهر في الوضع الطولي ووضع ملء الشاشة</string>
   <string name="morphe_portrait_buttons">أزرار الوضع الطولي</string>
+  <string name="morphe_customize_portrait_buttons_title">تخصيص أزرار الوضع الطولي</string>
+  <string name="morphe_show_action_bar_subscribers_title">عرض عدد المشتركين</string>
+  <string name="morphe_show_action_bar_subscribers_summary">يعرض عدد المشتركين في القناة، والذي يتم تحميله من YouTube إذا لم يكن متاحًا في التطبيق. يستخدم تخطيط شريط إجراءات الفيديو الكلاسيكي المكون من صفين، ما لم يتم الإبقاء على الأزرار في صف واحد</string>
+  <!-- The placeholder is a short count, such as 1.25M. -->
+  <string name="morphe_action_button_subscribers">%s مشترك</string>
+  <string name="morphe_action_button_subscribers_one">%s مشترك</string>
+  <string name="morphe_portrait_subscribers_suffix_title">إظهار لاحقة المشتركين</string>
+  <string name="morphe_portrait_subscribers_suffix_summary">إضافة كلمة \"مشتركين\" بعد عدد المشتركين، مثل 1.25 مليون مشترك</string>
+  <string name="morphe_portrait_single_row_title">إبقاء أزرار الوضع العمودي في صف واحد</string>
+  <string name="morphe_portrait_single_row_summary">إظهار صورة القناة الرمزية، وزر الاشتراك أو الجرس، وأزرار الإجراءات في صف واحد قابل للتمرير، باستخدام تخطيط شريط إجراءات الفيديو الكلاسيكي ذو الصف الواحد. يظهر عدد المشتركين أسفل زر الاشتراك أو الجرس</string>
+  <string name="morphe_compact_portrait_single_row_title">تقليل التباعد في الصف الواحد</string>
+  <string name="morphe_compact_portrait_single_row_summary">تقريب صورة القناة الرمزية، وزر الاشتراك أو الجرس، وأزرار الإجراءات من بعضها البعض</string>
+  <string name="morphe_portrait_subscriber_count_position_title">موضع عدد المشتركين (صفان)</string>
+  <string name="morphe_portrait_subscriber_count_position_name">بجانب اسم القناة</string>
+  <string name="morphe_portrait_subscriber_count_position_side">بجانب زر الاشتراك أو الجرس</string>
+  <string name="morphe_portrait_subscriber_count_position_under">أسفل زر الاشتراك أو الجرس</string>
+  <string name="morphe_portrait_rating_shape_title">شكل حاوية أعجبني ولم يعجبني</string>
+  <string name="morphe_portrait_subscribe_shape_title">شكل زر الاشتراك والجرس</string>
+  <string name="morphe_compact_portrait_bell_title">جرس إشعارات مدمج</string>
+  <string name="morphe_compact_portrait_bell_summary">يجعل جرس الإشعارات أضيق، مع أيقونة جرس أكبر فوق سهم عريض</string>
+  <string name="morphe_portrait_control_rounded">مستطيل مستدير</string>
+  <string name="morphe_portrait_control_rectangle">مستطيل</string>
+  <string name="morphe_compact_action_button_spacing_title">تقليل تباعد الأزرار</string>
+  <string name="morphe_compact_action_button_spacing_summary">تقريب أزرار الإجراءات من بعضها البعض، بما في ذلك الفجوة التي تلي زر الإعجاب وعدم الإعجاب</string>
+  <string name="morphe_hide_action_button_labels_title">إخفاء تسميات زر الإجراء</string>
+  <string name="morphe_hide_action_button_labels_summary">إظهار أيقونات الأزرار فقط مثل التنزيل والحفظ والإبلاغ. مع الاحتفاظ بعدد الإعجابات والتسميات في القوائم</string>
+  <string name="morphe_portrait_button_shape_title">شكل الزر</string>
+  <string name="morphe_portrait_button_shape_entry_1">الأصلية</string>
+  <string name="morphe_portrait_button_shape_entry_2">دائرة</string>
+  <string name="morphe_portrait_button_shape_entry_3">مربع مستدير</string>
+  <string name="morphe_portrait_button_shape_entry_4">مربع</string>
   <string name="morphe_disable_like_subscribe_glow_title">تعطيل توهج الإعجاب واشتراك</string>
   <string name="morphe_disable_like_subscribe_glow_summary">يمنع أزرار الإعجاب والاشتراك من التوهج عندما يذكرها منشئ المحتوى</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
@@ -853,8 +888,9 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_title">خلفية الأزرار العلوية</string>
   <string name="morphe_player_top_buttons_background_summary">يعرض خلفية أزرار التحكم خلف الأزرار الموجودة في الجزء العلوي من المشغل أيضًا، بحيث تظل مقروءة فوق الفيديو الساطع</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_controls_screen_title">عناصر التحكم في المشغل</string>
   <string name="morphe_glass_player_control_buttons_title">خلفية زجاجية لعناصر التحكم بالمشغل</string>
-  <string name="morphe_glass_player_control_buttons_summary">يرسم خلفية عناصر تحكم المشغل كزجاج متجمد. اختر أدناه مكان استخدامها. يتطلب نظام Android 12 أو إصدارًا أحدث</string>
+  <string name="morphe_glass_player_control_buttons_summary">يرسم خلفية عناصر تحكم المشغل كزجاج. اختر أدناه مكان استخدامها. يتطلب نظام Android 12 أو إصدارًا أحدث</string>
   <string name="morphe_glass_player_controls_player_buttons_title">أزرار المشغل</string>
   <string name="morphe_glass_player_controls_player_buttons_summary">يرسم أزرار المشغل، وقت الفيديو ونصوص الصور المصغرة لشريط التقدم كزجاج</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">أزرار المشغل المصغر</string>
@@ -892,7 +928,7 @@ Second \"item\" text"</string>
   <string name="morphe_caption_known_audio_languages_title">اللغات المعروفة</string>
   <string name="morphe_caption_known_audio_languages_summary">إخفاء الترجمات التلقائية للغات التي تتقنها</string>
   <string name="morphe_caption_channel_memory_title">تذكر الترجمات حسب القناة</string>
-  <string name="morphe_caption_channel_memory_summary">يتذكر خيارك بتفعيل الترجمات اليدوية أو إيقافها لكل قناة في الفيديوهات العادية. أما القنوات التي ليس لها خيار محفوظ فستستخدم إعداداتها التلقائية.</string>
+  <string name="morphe_caption_channel_memory_summary">يتذكر خيارك بتفعيل الترجمات اليدوية أو إيقافها لكل قناة في الفيديوهات العادية. أما القنوات التي ليس لها خيار محفوظ فستستخدم إعداداتها التلقائية</string>
   <string name="morphe_caption_channel_memory_reset_title">إعادة تعيين خيارات ترجمات القناة</string>
   <string name="morphe_caption_channel_memory_reset_summary">نسيان خيارات الترجمة المحفوظة للقناة الحالية أو لجميع القنوات</string>
   <string name="morphe_caption_channel_memory_reset_message">هل تريد نسيان خيار الترجمة المحفوظ للقناة الحالية لكي تتبع الإعدادات التلقائية مجددًا، أم نسيان الخيارات لجميع القنوات؟</string>
@@ -948,15 +984,15 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_error">تعذر تحميل ترجمات المجتمع. سيتم الاحتفاظ بالترجمات الحالية</string>
   <string name="morphe_community_captions_ready">تم تعيين ترجمات المجتمع لهذا الفيديو</string>
   <string name="morphe_captions_about_automatic_visibility_title">إمكانية الظهور التلقائي</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"يتبع الإعداد الافتراضي YouTube. لاختيار وضع مختلف لـ Shorts، افتح الترجمة التلقائية وأوقف تفعيل \"استخدام الإعداد نفسه لـ Shorts\". اختر وضعًا في كل علامة تبويب، ثم اضغط على حفظ.
+  <string name="morphe_captions_about_automatic_visibility_summary">"يتبع الإعداد الافتراضي YouTube. لاختيار وضع مختلف لفيديوهات Shorts، افتح الترجمات التوضيحية التلقائية وأوقف تفعيل استخدام الإعداد نفسه لفيديوهات Shorts. اختر وضعًا في كل علامة تبويب، ثم اضغط على حفظ.
 
-يغير زر CC مستوى الرؤية للفيديو الحالي. عند تفعيل تذكر الترجمات حسب القناة، يتم حفظ خيارات الفيديو العادي لتلك القناة وتتجاوز إعدادها التلقائي. أما القنوات التي ليس لها خيار محفوظ فتستخدم إعدادها التلقائي. يؤدي تغيير وضع الفيديو العادي أو استخدام إعادة تعيين خيارات ترجمة القناة إلى مسح خيارات القناة المحفوظة."</string>
+يغير زر CC مستوى الرؤية للفيديو الحالي. عند تفعيل تذكر الترجمات التوضيحية حسب القناة، يتم حفظ خيارات الفيديو العادية لتلك القناة وتتجاوز إعدادها التلقائي. أما القنوات التي ليس لها خيار محفوظ فتستخدم إعدادها التلقائي. يؤدي تغيير وضع الفيديو العادي أو استخدام إعادة تعيين خيارات الترجمات التوضيحية للقناة إلى مسح خيارات القناة المحفوظة"</string>
   <string name="morphe_captions_about_languages_title">تفضيلات اللغة</string>
-  <string name="morphe_captions_about_languages_summary">"رتب اللغات المفضلة حسب ترتيب الأولوية. سيتم استخدام الخيار الأول المتاح. تتبع لغة التطبيق لغة تطبيقك الحالية؛ وتتبع لغة الفيديو الأصلية الفيديو بدلًا من لغة ثابتة.
+  <string name="morphe_captions_about_languages_summary">"قم بترتيب اللغات المفضلة حسب ترتيب الأولوية. سيتم استخدام الخيار الأول المتاح. تتبع لغة التطبيق لغة تطبيقك الحالية؛ وتتبع لغة الفيديو الأصلية الفيديو بدلًا من لغة ثابتة.
 
-تخفي اللغات المعروفة الترجمات التوضيحية المفعلة تلقائيًا عندما يتم التأكد من أن لغة الصوت الحالية هي لغة تفهمها. يتضمن ذلك الصوت المدبلج المدعوم.
+تقوم اللغات المعروفة بإخفاء الترجمات المفعلة تلقائيًا عندما يتم التأكد من أن لغة الصوت الحالية هي لغة تفهمها. يتضمن ذلك الصوت المدبلج المدعوم.
 
-استخدم قائمة الترجمة التلقائية لترتيب العناصر المفضلة واختيار ما إذا كانت اللغات الأخيرة أو الإضافية ستظهر. احفظ تغييرات اللغة قبل المغادرة."</string>
+استخدم قائمة الترجمة التلقائية لترتيب المفضلات واختيار ما إذا كانت اللغات الأخيرة أو الإضافية ستظهر. احفظ تغييرات اللغة قبل المغادرة"</string>
   <string name="morphe_captions_about_bilingual_title">ترجمات ثنائية اللغة</string>
   <string name="morphe_captions_about_bilingual_summary">"اختر لغة ثانوية. إذا كانت الترجمات ثنائية اللغة مفعلة بالفعل في قائمة المشغل، فقد يؤدي هذا إلى تفعيل الترجمة بعد إعادة التشغيل.
 
@@ -968,33 +1004,33 @@ Second \"item\" text"</string>
   <string name="morphe_captions_about_stable_title">تنسيق الترجمة الآلية</string>
   <string name="morphe_captions_about_stable_summary">"قم بتفعيل كتل الترجمات التوضيحية الثابتة لقراءة الترجمات التوضيحية التلقائية المدعومة في كتل كاملة بدلًا من أجزاء تتغير بشكل متكرر. تتبع الكتل توقيت الترجمة التوضيحية الأصلي، بما في ذلك بعد التقديم أو التأخير.
 
-عندما يسمح التوقيت، تتناسب الكتل ضمن سطرين دون إزالة نص أو تقليل حجم الخط الذي اخترته. تحافظ الترجمات التوضيحية المرفوعة على تخطيطها الأصلي."</string>
+عندما يسمح التوقيت، تتناسب الكتل ضمن سطرين دون إزالة نص أو تقليل حجم الخط الذي اخترته. تحافظ الترجمات التوضيحية المرفوعة على تخطيطها الأصلي"</string>
   <string name="morphe_captions_about_appearance_title">المظهر والتخطيط</string>
-  <string name="morphe_captions_about_appearance_summary">"افتح تخصيص الترجمات أو الحجم والنمط في قائمة المشغل. يتم حفظ التغييرات تلقائيًا. الملفات الشخصية الأحادية وثنائية اللغة مستقلة. في الوضع ثنائي اللغة، استخدم نمطًا مشتركًا أو خصص الأساسي والثانوي بشكل منفصل؛ يظل التباعد وترتيب العرض مشتركين.
+  <string name="morphe_captions_about_appearance_summary">"افتح تخصيص الترجمة أو الحجم والنمط في قائمة المشغل. تُحفظ التغييرات تلقائيًا. الملفات الشخصية الأحادية وثنائية اللغة مستقلة. في الوضع ثنائي اللغة، استخدم نمطًا مشتركًا أو خصص الأساسي والثانوي بشكل منفصل؛ يظل التباعد وترتيب العرض مشتركين.
 
-اضبط الحجم، الخط، الألوان، العتامة، حواف النص والخلفيات. يختار العرض التلقائي عرضًا قابلًا للقراءة للمجموعات المستقرة المدعومة؛ بينما يحدد العرض اليدوي الحد الأقصى. يحافظ الموضع التلقائي على وضع المشغل. ينقل الموضع اليدوي الترجمات العادية ضمن المنطقة الآمنة للمشغل، بما في ذلك الأشرطة السوداء في وضع ملء الشاشة. يؤدي إيقاف تشغيل أي تحكم تلقائي إلى استعادة آخر قيمة يدوية له.
+اضبط الحجم، الخط، الألوان، العتامة، وحواف النص والخلفيات. يختار العرض التلقائي عرضًا سهل القراءة لمجموعات Stable المدعومة؛ بينما يحدد العرض اليدوي الحد الأقصى. يحافظ الموضع التلقائي على وضعية المشغل. يقوم الموضع اليدوي بنقل الترجمات العادية ضمن المنطقة الآمنة للمشغل، بما في ذلك الأشرطة السوداء في وضع ملء الشاشة. يؤدي إيقاف تشغيل التحكم التلقائي إلى استعادة آخر قيمة يدوية.
 
-يمكنك استخدام نمط ترجمات Android لكلتا اللغتين بدلًا من ذلك. تظل ملفات Morphe الشخصية محفوظة. قد تكون الأولوية لوضع الناشر. تتيح لك ميزة إعادة الضبط اختيار النطاق المناسب لملفك الشخصي"</string>
+يمكنك استخدام نمط الترجمة الخاص بـ Android لكلتا اللغتين بدلًا من ذلك. تظل ملفات Morphe الشخصية محفوظة. قد تكون الأولوية لموضع الناشر. يتيح لك إعادة الضبط اختيار النطاق المناسب لملفك الشخصي"</string>
   <string name="morphe_captions_about_publisher_title">تنسيق الناشر</string>
-  <string name="morphe_captions_about_publisher_summary">"تحافظ الترجمات التوضيحية المرفوعة المدعومة على الخطوط وأحجام النصوص النسبية والألوان والشفافية والخلفيات وحواف النص والموضع، بما في ذلك الاختلافات داخل السطر الواحد. يتم الحفاظ على قراءات روبي والنصوص العمودية والأحرف المدوّرة والنصوص المكدسة للمجموعات المدعومة.
+  <string name="morphe_captions_about_publisher_summary">"تحافظ الترجمات التوضيحية المرفوعة المدعومة على الخطوط، أحجام النصوص النسبية، الألوان، الشفافية، الخلفيات، حواف النص والموضع، بما في ذلك الاختلافات داخل السطر الواحد. يتم الحفاظ على قراءات روبي والنصوص العمودية والأحرف المدوّرة والنصوص المكدسة للمجموعات المدعومة
 
-تتبع تغييرات الكاريوكي والرسوم المتحركة التوقيت المقدم مع الترجمات التوضيحية. تستخدم المجموعات غير المدعومة عرض المشغل الأصلي أو بديلًا سهل القراءة."</string>
+تتبع تغييرات الكاريوكي والرسوم المتحركة التوقيت المقدم مع الترجمات التوضيحية. تستخدم المجموعات غير المدعومة عرض المشغل الأصلي أو بديلًا سهل القراءة"</string>
   <string name="morphe_captions_about_playback_title">أوضاع التشغيل</string>
   <string name="morphe_captions_about_playback_summary">"تتبع الترجمة أسفل المشغل عند التقديم والتأخير أو التبديل إلى ملء الشاشة. استخدم الترجمة في وضع صورة داخل صورة و الترجمة في المشغل المصغر لإبقاء الترجمة مرئية في كل مشغل مدمج. تخفي الأشرطة البسيطة الترجمة حتى تقوم بتوسيع المشغل
 
 قد يعرض المشغل المدمج اللغة الأساسية فقط إذا لم تتسع المساحة لكلتا اللغتين"</string>
   <string name="morphe_captions_about_limitations_title">القيود</string>
-  <string name="morphe_captions_about_limitations_summary">"يعتمد توفر الشرح والترجمة على الفيديو والخدمة المختارة. قد يستغرق ظهور اللغة الثانية بعض الوقت أو قد تكون غير متوفرة.
+  <string name="morphe_captions_about_limitations_summary">"يعتمد توفر الشرح والترجمة على الفيديو والخدمة المحددة. قد يستغرق ظهور اللغة الثانية بعض الوقت أو قد تكون غير متوفرة.
 
-قد تتجاوز الكتل الثابتة سطرين أو تعود إلى الترجمات الأصلية للمشغل عندما يمنع التوقيت أو المساحة أو سعة المسار التجميع الآمن.
+قد تتجاوز الكتل الثابتة سطرين أو تعود إلى شروحات المشغل الأصلية عندما يمنع التوقيت أو المساحة أو سعة المسار التجميع الآمن.
 
-بعض الطبقات المتداخلة وتأثيرات الحواف وحدود النوافذ والطباعة المتقدمة مدعومة جزئيًا فقط. تعتمد الميزات المتاحة أيضًا على إصدار YouTube ووضع التشغيل."</string>
+بعض الطبقات المتداخلة وتأثيرات الحواف وحدود النوافذ والتنسيقات الطباعية المتقدمة مدعومة جزئيًا فقط. كما تعتمد الميزات المتاحة على إصدار YouTube ووضع التشغيل"</string>
   <string name="morphe_captions_about_community_title">ترجمات توضيحية مجتمعية</string>
-  <string name="morphe_captions_about_community_summary">"قم بتفعيل الترجمات التوضيحية المجتمعية للعثور على مسارات عامة على NekoCap باستخدام معرف الفيديو الحالي. عند العثور على مسارات، يظهر NekoCap في قائمة الترجمات التوضيحية للفيديو. تحقق من اللغة والمترجم، ثم اختر مساًرا لتنزيله وتشغيله.
+  <string name="morphe_captions_about_community_summary">"قم بتمكين ترجمات المجتمع للعثور على مسارات عامة على NekoCap باستخدام معرف الفيديو الحالي. عند العثور على مسارات، يظهر NekoCap في قائمة الترجمات التوضيحية الخاصة بالفيديو. تحقق من اللغة والمترجم، ثم اختر مسارًا لتنزيله وتشغيله.
 
-تعمل الترجمات التوضيحية المجتمعية بالتزامن مع الفيديو حتى عندما تكون خاصية CC في YouTube متوقفة أو عند عدم توفر مسار ترجمات توضيحية من YouTube. استخدم إيقاف أو إيقاف تشغيل NekoCap لإيقافها.
+تعمل ترجمات المجتمع بالتزامن مع الفيديو حتى عندما تكون ميزة YouTube CC متوقفة أو عند عدم توفر مسار ترجمات توضيحية من YouTube. استخدم إيقاف أو إيقاف تشغيل NekoCap لإيقافها.
 
-تقوم عملية الاكتشاف بإرسال معرف الفيديو، وليس ملفات تعريف ارتباط YouTube أو بيانات اعتماد الحساب. يتم تنزيل محتوى الترجمات التوضيحية فقط بعد اختيار المسار. هذه الميزة التجريبية مخصصة لمشغل المشاهدة وتعتمد على توفر NekoCap."</string>
+ترسل ميزة الاكتشاف معرف الفيديو، وليس ملفات تعريف ارتباط YouTube أو بيانات اعتماد الحساب. يتم تنزيل محتوى الترجمات التوضيحية فقط بعد اختيار المسار. هذه الميزة التجريبية مخصصة لمشغل المشاهدة وتعتمد على توفر NekoCap"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">استخدام نمط ترجمات Android</string>
   <string name="morphe_caption_appearance_android_summary">تستخدم كلتا اللغتين نمط الترجمة الخاص بجهازك</string>
@@ -1086,9 +1122,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_title">إخفاء الترجمات عند السحب في وضع ملء الشاشة</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">اسحب لأسفل قليلًا في وضع ملء الشاشة لإخفاء الترجمات حتى تترك الشاشة</string>
   <string name="morphe_captions_about_export_title">تصدير النص المكتوب</string>
-  <string name="morphe_captions_about_export_summary">"قم بتفعيل نسخ النص المكتوب ضمن إعدادات متقدمة، ثم افتح لوحة النص المكتوب للفيديو. تقوم عملية النسخ بوضع النص في الحافظة؛ أما تصدير فيحفظ الملف بصيغة TXT أو SRT أو WebVTT باستخدام أداة اختيار المستندات في Android.
+  <string name="morphe_captions_about_export_summary">"قم بتفعيل نسخ النص المكتوب ضمن إعدادات متقدمة، ثم افتح لوحة النص المكتوب للفيديو. تقوم عملية النسخ بوضع النص في الحافظة؛ أما تصدير فيحفظ الملف بصيغة TXT أو SRT أو WebVTT باستخدام أداة اختيار المستندات في Android
 
-يجب أن يكون النص المكتوب متاحًا. وتستخدم صيغتا SRT وWebVTT الطوابع الزمنية المتاحة؛ ولا تعيد الملفات المُصدّرة إنتاج جميع تأثيرات الناشر المرئية."</string>
+يجب أن يكون النص المكتوب متاحًا. وتستخدم صيغتا SRT وWebVTT الطوابع الزمنية المتاحة؛ ولا تعيد الملفات المُصدّرة إنتاج جميع تأثيرات الناشر المرئية"</string>
   <string name="morphe_copy_transcript_title">نسخ النص المكتوب</string>
   <string name="morphe_copy_transcript_ai_hint">نسخ النص الكامل لكل ما قيل في الفيديو</string>
   <string name="morphe_copy_transcript_summary">يضيف زرًا إلى لوحة النص المكتوب يقوم بنسخ النص باللغة التي تفتح بها اللوحة. اضغط مطولاً على الزر لتغيير الخيارات ولغة النسخة الواحدة</string>
@@ -1158,7 +1194,7 @@ Second \"item\" text"</string>
   <string name="morphe_secondary_caption_language_title">اللغة الثانوية</string>
   <string name="morphe_secondary_caption_language_summary">يمكن أن يؤدي اختيار لغة إلى تفعيل الترجمة إذا كانت الترجمات التوضيحية ثنائية اللغة مفعلة. تحتفظ المسارات التي تم تحميلها بتوقيتاتها وأنماطها. وبالنسبة لترجمة المزود، يتم إرسال نص التسميات التوضيحية إلى Google أو Microsoft</string>
   <string name="morphe_bilingual_caption_channel_memory_title">تذكر الترجمات ثنائية اللغة حسب القناة</string>
-  <string name="morphe_bilingual_caption_channel_memory_summary">يتذكر مفتاح تبديل الترجمات ثنائية اللغة لكل قناة في الفيديوهات العادية. أما القنوات التي ليس لها خيار محفوظ، وفيديوهات Shorts، فتستخدم مفتاح التبديل الافتراضي.</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">يتذكر مفتاح تبديل الترجمات ثنائية اللغة لكل قناة في الفيديوهات العادية. أما القنوات التي ليس لها خيار محفوظ، وفيديوهات Shorts، فتستخدم مفتاح التبديل الافتراضي</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_title">إعادة تعيين خيارات ترجمات القناة الثنائية</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_summary">نسيان خيارات الترجمات ثنائية اللغة المحفوظة للقناة الحالية أو لجميع القنوات</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_message">هل تريد نسيان خيار الترجمة الثنائي المحفوظ للقناة الحالية بحيث يتبع مفتاح التبديل الافتراضي مرة أخرى، أو نسيان الخيارات لجميع القنوات؟</string>
@@ -1208,7 +1244,7 @@ Second \"item\" text"</string>
 
 عند تفعيل هذا الإعداد، يطلب كل طلب بيانات العديد من الفيديوهات الأخرى أيضًا، بحيث لا يكشف الطلب نفسه عن الفيديو الذي تشاهده.
 
-وبالتالي، تحتوي كل استجابة على بيانات أكثر، لذا قد يتم تحميل العناوين والصور المصغرة بشكل أبطأ."</string>
+وبالتالي، تحتوي كل استجابة على بيانات أكثر، لذا قد يتم تحميل العناوين والصور المصغرة بشكل أبطأ"</string>
   <string name="morphe_dearrow_api_url_title">نقطة نهاية API</string>
   <string name="morphe_dearrow_api_url_summary">عنوان URL لنقطة نهاية ذاكرة التخزين المؤقت لمصغرات DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">الوضع العادي</string>
@@ -1321,10 +1357,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_view_count_title">عرض عدد المشاهدات على الصور المصغرة</string>
   <string name="morphe_feed_view_count_summary">يتم عرض عدد مشاهدات فيديوهات الخلاصة في أسفل يسار الصورة المصغرة بدلًا من أسفل العنوان. بعض الفيديوهات، مثل تلك الموجودة في الرفوف، قد لا تعرض عدد المشاهدات</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">شارات الصور المصغرة الزجاجية</string>
-  <string name="morphe_feed_glass_badges_summary">يتم رسم الشارات الموجودة على الصور المصغرة لفيديوهات الخلاصة، مثل المدة، عدد المشاهدات، عدد تسجيلات الإعجاب وزر المشاهدة لاحقًا، كزجاج متجمد. يتطلب نظام Android 12 أو إصدارًا أحدث</string>
+  <string name="morphe_feed_glass_badges_title">شارات الصور المصغرة</string>
+  <string name="morphe_feed_glass_badges_summary">يتم رسم الشارات الموجودة على الصور المصغرة لفيديوهات الخلاصة، مثل المدة، عدد المشاهدات، عدد تسجيلات الإعجاب وزر المشاهدة لاحقًا، كزجاج. يتطلب نظام Android 12 أو إصدارًا أحدث</string>
   <!-- layout.feedviews.shortsDurationPatch -->
-  <string name="morphe_feed_shorts_duration_title">إظهار المدة على الصور المصغرة لـ Shorts</string>
+  <string name="morphe_feed_shorts_duration_title">عرض المدة على الصور المصغرة لـ Shorts</string>
   <string name="morphe_feed_shorts_duration_summary">يتم عرض مدة Shorts على صورها المصغرة في الخلاصات. إذا لم يقم YouTube بتضمينها في الخلاصة، فسيتم جلبها لكل Short معروض على الشاشة</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">لا يوجد شيء في قائمة المحتوى التالي</string>
@@ -1339,9 +1375,8 @@ Second \"item\" text"</string>
   <string name="morphe_native_queue_fetch_on_scroll_title">تحميل صفحات قائمة المحتوى التالي عند التمرير</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">يقوم بتحميل المزيد من الفيديوهات في القائمة عند الاقتراب من نهاية المحتوى التالي</string>
   <string name="morphe_native_queue_thumbnail_button_title">عرض زر قائمة المحتوى التالي على الصور المصغرة</string>
-  <string name="morphe_native_queue_thumbnail_button_summary">يظهر زر قائمة الانتظار على مصغرات فيديوهات الخلاصة. يؤدي النقر عليه إلى إضافة الفيديو إلى نهاية قائمة المحتوى التالي، ويؤدي الضغط مع الاستمرار إلى تشغيل الفيديو التالي</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_title">تبديل إجراءات قائمة المحتوى التالي بالصور المصغرة</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_summary">يؤدي النقر على زر قائمة المحتوى التالي إلى تشغيل الفيديو التالي، ويؤدي الضغط مع الاستمرار إلى إضافة الفيديو إلى نهاية قائمة المحتوى التالي</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_last">النقر يضيف الفيديو إلى نهاية قائمة الانتظار، والضغط مع الاستمرار يشغله التالي</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_next">يؤدي النقر إلى تشغيل الفيديو التالي، ويؤدي الضغط مع الاستمرار إلى إضافته إلى نهاية قائمة المحتوى التالي</string>
   <string name="morphe_queue_flyout_title">إضافة الى قائمة المحتوى التالي الخاصة بـ Morphe</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">نوع تشغيل التالي في قائمة المحتوى التالي</string>
@@ -1476,7 +1511,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_handle_summary">يخفي معرّف قناتك في تبويب \'أنت\'</string>
   <string name="morphe_hide_help_feedback_menu_summary">يخفي قائمة \'المساعدة &amp; الملاحظات\' عند استخدام زر النقاط الثلاث، مثل نتائج البحث</string>
   <string name="morphe_hide_history_shelf_title">إخفاء شريط السجلّ</string>
-  <string name="morphe_hide_horizontal_shelves_summary">يخفي الرفوف الأفقية مثل أخبار عاجلة، منشورات المجتمع التي قد تعجبك، متابعة المشاهدة، استكشاف المزيد من القنوات، استكشاف المزيد من المواضيع، من أجلك، أحدث الفيديوهات، الأكثر صلة، منشورات من مجتمع صنّاع المحتوى، التسوّق وشاهدها مرة أخرى</string>
+  <string name="morphe_hide_horizontal_shelves_summary">يخفي الرفوف الأفقية مثل أخبار عاجلة، منشورات المجتمع التي قد تعجبك، متابعة المشاهدة، استكشاف المزيد من القنوات، واستكشاف المزيد من المواضيع، من أجلك، أحدث الفيديوهات، الأكثر صلة، منشورات من مجتمع صنّاع المحتوى، التسوّق، وشاهدها مرة أخرى. أما المنشورات في علامة تبويب الاشتراكات فلها إعداد خاص بها في \'إخفاء منشورات المجتمع\'</string>
   <string name="morphe_hide_image_shelf_title">إخفاء رف الصور</string>
   <string name="morphe_hide_image_shelf_summary">يخفي رفوف الصور في نتائج البحث</string>
   <string name="morphe_hide_in_this_video_button_title">إخفاء زر \'في هذا الفيديو\'</string>
@@ -1618,6 +1653,11 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">إخفاء قسم \'زيارة المجتمع\'</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">تنظيف روابط البحث المميزة</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">ينظف روابط البحث المميزة، ويترك فقط النص الأصلي العادي</string>
+  <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_show_comments_menu_reply_title">إظهار الرد في قائمة التعليق</string>
+  <string name="morphe_show_comments_menu_reply_summary">يضيف خيار الرد إلى القائمة ذات النقاط الثلاث لكل تعليق</string>
+  <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_comments_menu_reply_label">رد</string>
   <string name="morphe_explore_menu_screen_title">قائمة استكشاف</string>
   <string name="morphe_explore_menu_screen_summary">اختر المكونات التي تظهر في قائمة استكشاف</string>
   <string name="morphe_hide_courses_menu_title">إخفاء قائمة الدورات التدريبية</string>
@@ -1913,29 +1953,11 @@ Second \"item\" text"</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">إخفاء الطابع الزمني للفيديو</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
-  <string name="morphe_liquid_glass_settings_title">الزجاج السائل</string>
-  <string name="morphe_liquid_glass_settings_summary">يرسم شريط التنقل الزجاجي والمشغل المصغر والقوائم وشارات الصور المصغرة وشريط الإشعارات المؤقتة وشريط العنوان العلوي وأزرار المشغل والمشغل المصغر كزجاج سائل</string>
-  <string name="morphe_liquid_glass_badges_summary">يطبق الزجاج السائل على شارات الصور المصغرة الزجاجية</string>
-  <string name="morphe_liquid_glass_badges_title">شارات الصور المصغرة</string>
-  <string name="morphe_liquid_glass_menus_summary">يطبق الزجاج السائل على الصفحات الزجاجية، القوائم والنوافذ المنبثقة</string>
-  <string name="morphe_liquid_glass_menus_title">القوائم والنوافذ المنبثقة</string>
-  <string name="morphe_liquid_glass_miniplayer_summary">يطبق الزجاج السائل على مشغل الوسائط المصغر البسيط الزجاجي</string>
-  <string name="morphe_liquid_glass_navigation_bar_summary">يطبق الزجاج السائل على شريط التنقل الزجاجي</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">يطبق الزجاج السائل على أزرار المشغل، وقت الفيديو ونصوص الصور المصغرة لشريط التقدم</string>
-  <string name="morphe_liquid_glass_miniplayer_buttons_summary">يطبق الزجاج السائل على أزرار المشغل المصغر</string>
-  <string name="morphe_liquid_glass_quick_actions_summary">يطبق الزجاج السائل على الإجراءات السريعة في وضع ملء الشاشة</string>
-  <string name="morphe_liquid_glass_skip_buttons_summary">يطبق الزجاج السائل على أزرار تخطي SponsorBlock</string>
-  <string name="morphe_liquid_glass_swipe_overlay_summary">يطبق الزجاج السائل على تراكب عناصر التحكم بالتمرير</string>
-  <string name="morphe_liquid_glass_heatmap_summary">يطبق الزجاج السائل على الخريطة الحرارية التي تظهر أثناء التمرير</string>
-  <string name="morphe_liquid_glass_snackbar_summary">يطبق الزجاج السائل على شريط التنبيه السريع</string>
-  <string name="morphe_liquid_glass_top_bar_summary">يطبّق الزجاج السائل على شريط الزجاج العلوي لخلاصة الصفحة الرئيسية. ينتهي بحافة منحنية بدلاً من التلاشي التدريجي</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">عرض زر البحث في دائرة زجاجية خاصة به</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">زر البحث المنفصل</string>
-  <string name="morphe_liquid_glass_studio_enabled_summary">تشغيل أو إيقاف تأثير الزجاج السائل في كل مكان</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">اضغط مع السحب عبر علامات التبويب باستخدام عدسة زجاجية مرفوعة</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">الضغط وسحب علامات التبويب</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">الاشتراكات</string>
-  <string name="morphe_liquid_glass_studio_section_where">أين يتم استخدامه</string>
   <string name="morphe_liquid_glass_studio_tint_summary">يضيف طبقة ناعمة بحيث تظل الأيقونات والنصوص سهلة القراءة فوق المحتوى الساطع</string>
   <string name="morphe_liquid_glass_studio_tint_title">تظليل</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
@@ -1981,8 +2003,9 @@ Second \"item\" text"</string>
   <string name="morphe_miniplayer_disable_rounded_corners_title">تعطيل الزوايا الدائرية</string>
   <string name="morphe_miniplayer_docked_title">المشغل المصغر المثبت</string>
   <string name="morphe_miniplayer_docked_summary">يربط المشغل المصغر بشريط التنقل وجوانب الشاشة، بدلًا من جعله يطفو فوقهما</string>
-  <string name="morphe_miniplayer_glass_title">مشغل مصغر زجاجي</string>
   <string name="morphe_miniplayer_glass_summary">يظهر المشغل المصغر كزجاج شبه شفاف بزوايا مستديرة، مثل شريط التنقل الزجاجي. يتطلب تفعيل شريط التنقل الزجاجي</string>
+  <string name="morphe_miniplayer_tab_glass_title">علامة تبويب المشغل المصغر المخفية</string>
+  <string name="morphe_miniplayer_tab_glass_summary">تظهر علامة التبويب التي يتم عرضها عندما يكون المشغل المصغر مخفياً بجانب الشاشة على شكل زجاج فوق الصفحة. تتطلب نظام Android 12 أو إصداراً أحدث</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">إخفاء أزرار الواجهة</string>
   <string name="morphe_miniplayer_hide_title_title">إخفاء العنوان والقناة</string>
   <string name="morphe_miniplayer_not_available_title">مشغلات مصغرة إضافية</string>
@@ -2057,9 +2080,9 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_separate_portrait_title">إعدادات منفصلة لوضع بالطول</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">استخدام حجم خط ومدة انتقال ومنطقة عرض مختلفة في الوضع بالطول. عند التشغيل، تبدأ من القيم الحالية</string>
   <string name="morphe_niconico_comments_timed_comments_title">عرض التعليقات الموقوتة</string>
-  <string name="morphe_niconico_comments_timed_comments_summary">في الفيديوهات التي لا تحتوي على محادثة، يتم عرض التعليقات العلوية التي تحتوي على وقت مثل 1:23 في ذلك الوقت</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_title">إظهار التعليقات الموقوتة مع إعادة تشغيل الدردشة</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_summary">في عمليات إعادة تشغيل البث المباشر والعروض الأولى، تظهر التعليقات المحددة بوقت أيضًا مع الدردشة</string>
+  <string name="morphe_niconico_comments_timed_summary">تُعرض أفضل التعليقات التي تحتوي على وقت مثل 1:23 في ذلك الوقت</string>
+  <string name="morphe_niconico_comments_timed_entry_without_chat">في الفيديوهات التي لا تحتوي على محادثة</string>
+  <string name="morphe_niconico_comments_timed_entry_replay">وأيضًا مع إعادة تشغيل المحادثة للبث المباشر والعروض الأولى</string>
   <string name="morphe_niconico_comments_translate_title">ترجمة التعليقات</string>
   <string name="morphe_niconico_comments_translate_summary">يترجم التعليقات باللغات الأجنبية قبل عرضها على الشاشة</string>
   <string name="morphe_niconico_comments_translate_color_title">لون النص المترجم</string>
@@ -2118,9 +2141,7 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">تمديد (ملء الشاشة)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">تكبير (قص لملء الفراغ)</string>
   <string name="morphe_fullscreen_video_scale_button_title">عرض زر مقياس الفيديو</string>
-  <string name="morphe_fullscreen_video_scale_button_summary">انقر للتنقل بين الوضع الافتراضي، التمديد، والتكبير</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_title">العرض في وضع ملء الشاشة فقط</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">إخفاء زر ضبط مقياس الفيديو في مشغل الوضع الرأسي</string>
+  <string name="morphe_fullscreen_video_scale_button_mode_summary">انقر للتنقل بين الوضع الافتراضي، التمديد، والتكبير</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">فتح الفيديوهات بوضع ملء الشاشة</string>
   <string name="morphe_open_videos_fullscreen_ai_hint">بدء كل فيديو في وضع ملء الشاشة الأفقي</string>
@@ -2237,7 +2258,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">المساحة الجانبية</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">شريط التنبيه السريع</string>
-  <string name="morphe_snackbar_screen_summary">إخفاء أشرطة التنبيه السريع، عرضها كالزجاج، أو تغيير ألوانها وشكلها</string>
+  <string name="morphe_snackbar_screen_summary">إخفاء أشرطة التنبيه السريعة، أو تغيير ألوانها وشكلها</string>
   <string name="morphe_custom_snackbar_color_dark_title">لون خلفية المظهر الداكن</string>
   <string name="morphe_custom_snackbar_color_dark_summary">لون خلفية أشرطة التنبيه السريعة في الوضع الداكن. يكون النص أسود أو أبيض، أيهما أسهل للقراءة</string>
   <string name="morphe_custom_snackbar_color_light_title">لون خلفية المظهر الفاتح</string>
@@ -2247,8 +2268,7 @@ Second \"item\" text"</string>
   <string name="morphe_custom_snackbar_stroke_color_summary">لون الإطار حول أشرطة التنبيه السريعة. اللون الشفاف لا يظهر إطارًا</string>
   <string name="morphe_custom_snackbar_theme_title">شريط تنبيه سريع مخصص</string>
   <string name="morphe_custom_snackbar_theme_summary">تستخدم أشرطة التنبيه السريعة الألوان ونصف قطر الزوايا الموضحة أدناه بدلًا من ألوان المظهر المقابلة</string>
-  <string name="morphe_snackbar_glass_title">شريط التنبيه السريع الزجاجي</string>
-  <string name="morphe_snackbar_glass_summary">تُرسم أشرطة التنبيه السريع كزجاج مجمد على الصفحة. الألوان المخصصة غير مستخدمة</string>
+  <string name="morphe_snackbar_glass_summary">تُرسم أشرطة التنبيه السريعة كزجاج فوق الصفحة. الألوان المخصصة غير مستخدمة</string>
   <string name="morphe_hide_snackbar_title">إخفاء شريط التنبيه السريع</string>
   <string name="morphe_hide_snackbar_ai_hint">شريط الرسائل الصغير الذي يظهر في الأسفل، مثل \"تم الحفظ في مشاهدة لاحقًا\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2280,7 +2300,11 @@ Second \"item\" text"</string>
   <string name="morphe_hide_status_bar_mode_entry_always">دائمًا</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">إبقاء المشغل أسفل فتحة الكاميرا</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">ينقل مشغل الفيديو العمودي إلى أسفل فتحة الكاميرا عند إخفاء شريط الحالة، مما يترك شريطًا فارغًا في الأعلى. قم بإيقاف تشغيل هذا الخيار للسماح للفيديو بملء الشاشة خلف فتحة الكاميرا</string>
+  <!-- layout.refresh.glassRefreshIndicatorPatch -->
+  <string name="morphe_refresh_indicator_glass_title">مؤشر التحديث</string>
+  <string name="morphe_refresh_indicator_glass_summary">تظهر الدائرة التي يتم عرضها عند سحب الخلاصة لأسفل لتحديثها على شكل زجاج فوق الخلاصة. تتطلب نظام Android 12 أو إصداراً أحدث</string>
   <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_glass_top_bar_screen_title">الشريط العلوي</string>
   <string name="morphe_top_bar_glass_title">شريط علوي زجاجي</string>
   <string name="morphe_top_bar_glass_summary">في الصفحة الرئيسية، يتم تمرير مقاطع الفيديو خلف الشريط العلوي وشريط الحالة، وتظهر مموهة من خلالهما مثل الزجاج. يتطلب نظام Android 12 أو إصدارًا أحدث</string>
   <string name="morphe_top_bar_glass_opacity_summary">ضبط مستوى الشفافية للشريط العلوي الزجاجي (0 شفاف، 100 معتم)</string>
@@ -2433,7 +2457,7 @@ Second \"item\" text"</string>
 • اختفاء أقسام تبويب أنت، مثل السجلّ وقوائم التشغيل، أحيانًا 
 • ظهور مكونات مخفية في بعض التبويبات فقط، أو إخفاؤها في التبويب الخطأ
 
-إذا لاحظت هذه المشكلات، فأوقف تشغيل هذا الإعداد."</string>
+إذا لاحظت هذه المشكلات، فأوقف تشغيل هذا الإعداد"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">فرض RenderNext</string>
   <string name="morphe_force_rendernext_summary">يرسم مكونات التخطيط باستخدام RenderNext، وهو المُرسِم الأحدث للتطبيق. المكونات التي يخفيها Morphe لا تزال مرسومة باستخدام Litho</string>
@@ -2723,9 +2747,9 @@ AVC (H.264)
   <string name="morphe_shorts_quality_default_wifi_title">جودة Shorts الافتراضية على شبكة Wi-Fi</string>
   <!-- video.quality.videoQualityDialogButtonPatch -->
   <string name="morphe_video_quality_dialog_button_title">عرض زر الجودة</string>
-  <string name="morphe_video_quality_dialog_button_summary">اضغط مع الاستمرار لإعادة الجودة إلى الوضع الافتراضي</string>
-  <string name="morphe_video_quality_dialog_button_resolution_title">عرض الدقة على زر الجودة</string>
-  <string name="morphe_video_quality_dialog_button_resolution_summary">عرض الدقة، مثل 1080، بدلًا من تسمية مثل FHD</string>
+  <string name="morphe_video_quality_button_summary">اضغط مع الاستمرار لإعادة الجودة إلى الوضع الافتراضي</string>
+  <string name="morphe_video_quality_button_entry_label">تسمية، مثل FHD</string>
+  <string name="morphe_video_quality_button_entry_resolution">الدقة، مثل 1080</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">متتبع السلسلات</string>
   <string name="morphe_series_tracker_screen_summary">تابع قوائم التشغيل كسلسلة وكمّل من حيث توقفت</string>
@@ -2874,8 +2898,6 @@ AVC (H.264)
   <string name="morphe_series_tracker_youtube_progress_title">استخدم تقدم YouTube</string>
   <string name="morphe_series_tracker_youtube_progress_summary">تابع السلسلات التي تتم متابعتها بعد المشاهدة على جهاز آخر</string>
   <!-- video.speed.button.playbackSpeedButtonPatch -->
-  <string name="morphe_playback_speed_button_cycle_title">انقر على زر سرعة التشغيل للتنقل بين السرعات</string>
-  <string name="morphe_playback_speed_button_cycle_summary">ينقلك النقر إلى السرعة التالية في القائمة. يفتح الضغط مع الاستمرار قائمة السرعات</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">سرعات زر سرعة التشغيل</string>
   <string name="morphe_playback_speed_button_cycle_speeds_summary">السرعات التي يتم التنقل بينها عند النقر. بعد السرعة الأخيرة، يعود النقر إلى السرعة الأولى</string>
   <string name="morphe_playback_speed_button_cycle_speeds_picked">سرعات الزر</string>
@@ -2883,7 +2905,8 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_speeds_empty">اختر السرعات التي يتم التنقل بينها عند النقر</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">قائمة دورة السرعة غير صالحة، تم إعادة الضبط إلى الافتراضي</string>
   <string name="morphe_playback_speed_dialog_button_title">عرض زر سرعة التشغيل</string>
-  <string name="morphe_playback_speed_dialog_button_summary">اضغط مع الاستمرار لإعادة السرعة إلى الوضع الافتراضي</string>
+  <string name="morphe_playback_speed_button_entry_menu">ينقلك النقر إلى قائمة السرعة، والضغط مع الاستمرار يعيد تعيين السرعة</string>
+  <string name="morphe_playback_speed_button_entry_cycle">ينقلك النقر إلى السرعة التالية في القائمة، والضغط مع الاستمرار يفتح قائمة السرعات</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">سرعات التشغيل المخصصة</string>
   <string name="morphe_custom_playback_speeds_summary">أدخل خيار سرعة التشغيل المفضل لديك</string>
@@ -2984,6 +3007,8 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_vot_openrouter_not_configured_message">أدخل مفتاح OpenRouter API الخاص بك في الإعدادات قبل تحديد هذا المزود</string>
   <string name="morphe_vot_openrouter_open_website">فتح OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">مستوى الصوت الأصلي</string>
+  <!-- Language that is spoken in the video. -->
+  <string name="morphe_vot_source_language">لغة المصدر</string>
   <string name="morphe_vot_translation_service_title">مزوّد الترجمة</string>
   <string name="morphe_vot_translation_volume_title">مستوى صوت الترجمة</string>
   <string name="morphe_vot_tts_sample">حان وقت التحول!</string>
@@ -3036,6 +3061,10 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_vot_yandex_sign_in">تسجيل الدخول</string>
   <string name="morphe_vot_yandex_sign_in_again">سجّل الدخول إلى Yandex مرة أخرى لاستخدام الصوت المباشر</string>
   <string name="morphe_vot_yandex_sign_in_failed">تعذر تسجيل الدخول إلى Yandex</string>
+  <string name="morphe_vot_yandex_source_language_title">لغة مصدر Yandex</string>
+  <string name="morphe_vot_yandex_source_language_summary">اللغة المراد الترجمة منها إذا كان الفيديو يحتوي على عدة لغات. يتم استخدام \'تلقائي\' للفيديوهات التي لا تحتوي على ترجمات توضيحية بهذه اللغة</string>
+  <!-- The placeholder is the name of a language, such as English. -->
+  <string name="morphe_vot_yandex_source_language_missing">هذا الفيديو لا يحتوي على ترجمات توضيحية بلغة المصدر (%s)، يتم استخدام \'تلقائي\'</string>
   <string name="morphe_vot_yandex_token_title">أدخل الرمز المميز</string>
   <string name="morphe_vot_yandex_token_message">"استخدم هذا إذا لم تعمل صفحة تسجيل الدخول. الصق رمز Yandex المميز الخاص بترجمة الصوت التراكبية، مثل الرمز الموجود في إضافة المتصفح الخاصة بها، أو عنوان الصفحة التي تحتوي على الرمز المميز
 

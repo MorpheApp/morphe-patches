@@ -489,7 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">儲存</string>
   <string name="morphe_quick_button_entry_follow">追蹤貼文</string>
   <string name="morphe_quick_button_entry_hide">隱藏</string>
-  <string name="morphe_quick_buttons_action_failed">無法執行此操作。請嘗試使用「分享」按鈕。</string>
+  <string name="morphe_quick_buttons_action_failed">無法執行此操作。請嘗試使用「分享」按鈕</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">停用截圖彈出視窗</string>
   <string name="morphe_disable_screenshot_popup_summary">停用截圖彈出視窗</string>
@@ -513,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">隱藏「建立社群」區塊</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">最近造訪的社群限制</string>
-  <string name="morphe_recently_visited_limit_summary">選擇要保留多少個社群 (%1$s–%2$s)。如果您降低限制，Reddit 將在您下次造訪社群時刪除較舊的項目</string>
+  <string name="morphe_recently_visited_limit_summary">選擇要保留多少個社群 (%1$s-%2$s)。如果您降低限制，Reddit 將在您下次訪問社群時刪除較舊的項目</string>
   <string name="morphe_recently_visited_limit_invalid">請輸入 %1$s 到 %2$s 之間的整數</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">顯示 Morphe 設定</string>
@@ -553,9 +553,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">前往 subreddit 時自動解除通知建議對話方塊</string>
   <string name="morphe_permanently_disable_nsfw_title">永久停用 NSFW 內容</string>
   <string name="morphe_permanently_disable_nsfw_summary">為所有帳戶和匿名瀏覽停用 NSFW 內容及 NSFW 搜尋結果。此操作無法撤銷</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"所有帳戶和匿名瀏覽的 NSFW 內容及 NSFW 搜尋結果將被停用。
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"所有帳號和匿名瀏覽都將禁用 NSFW 內容和 NSFW 搜尋結果。
 
-此設定無法在應用程式中關閉。僅能透過清除應用程式資料來撤銷此操作。"</string>
+這無法在應用程式中關閉。只有清除應用程式數據才能還原"</string>
   <string name="morphe_nsfw_blocked_title">NSFW 內容已永久停用</string>
   <string name="morphe_nsfw_blocked_message">由於 NSFW 內容已被永久禁用，因此無法顯示此內容</string>
   <string name="morphe_remove_nsfw_dialog_title">移除 NSFW 警告對話框</string>
@@ -672,11 +672,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! 文字可能難以閱讀 (%s:1)。應用程式在此保留 Reddit 的顏色</string>
   <string name="morphe_theme_reset_all">重設所有顏色</string>
   <string name="morphe_theme_reset_all_title">重設所有顏色？</string>
-  <string name="morphe_theme_reset_all_message">每個主題顏色都將恢復為 Reddit 的預設值。標誌和字體設定將予以保留。</string>
+  <string name="morphe_theme_reset_all_message">每個主題顏色都將恢復為 Reddit 原有的顏色。標誌和字體設定將保持不變</string>
   <string name="morphe_theme_apply">套用</string>
   <string name="morphe_theme_apply_hint">請重新啟動 Reddit 以使用新顏色</string>
   <string name="morphe_theme_advanced_colors_title">進階顏色</string>
-  <string name="morphe_theme_advanced_colors_summary">獨立設定每種顏色、Material You 強度以及壁紙按鈕。</string>
+  <string name="morphe_theme_advanced_colors_summary">每個顏色單獨設定、Material You 強度以及桌布按鈕</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">隱藏熱門書架</string>
   <string name="morphe_hide_trending_shelves_summary">從動態消息和搜尋建議中隱藏熱門專區</string>
@@ -854,11 +854,11 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_post_cards_screen_summary">卡片樣式、圓角卡片、媒體大小和平板網格</string>
   <string name="morphe_appearance_section_theme_title">主題</string>
   <string name="morphe_appearance_theme_screen_summary">佈景主題、預覽和顏色</string>
-  <string name="morphe_app_downgrade_dialog_message">"此 Reddit 安裝已從 &lt;b&gt;%1$s&lt;/b&gt; 降級到 &lt;b&gt;%2$s&lt;/b&gt;；
+  <string name="morphe_app_downgrade_dialog_message">"此 Reddit 安裝已從 &lt;b&gt;%1$s&lt;/b&gt; 降級到 &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-新版本 App 的資料無法與舊版本共用，而且 App 可能無法正常運作。
+新版本 App 的資料無法與舊版本共用，而且 App 可能無法正常運作
 &lt;br/&gt;&lt;br/&gt;
-若要使用舊版本，你必須 &lt;b&gt;解除安裝&lt;/b&gt; Reddit，然後再安裝舊版本。"</string>
+若要使用舊版本，你必須 &lt;b&gt;解除安裝&lt;/b&gt; Reddit，然後再安裝舊版本"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">開啟應用程式資訊</string>
   <string name="morphe_app_downgrade_dialog_title">不支援降級</string>
   <string name="morphe_comments_screen_title">留言區</string>
