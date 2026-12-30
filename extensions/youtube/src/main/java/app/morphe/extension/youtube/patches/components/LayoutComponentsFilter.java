@@ -3118,6 +3118,12 @@ public final class LayoutComponentsFilter extends Filter {
         return true;
     }
 
+    /** Checks whether the feed filter is enabled and an item matches it. */
+    public static boolean shouldHideFeedFlyoutItem(String menuTitle) {
+        return isPatchIncluded() && Settings.HIDE_FEED_FLYOUT_MENU.get()
+                && isFlyoutMenuFiltered(menuTitle);
+    }
+
     /**
      * The download item shows a placeholder while the state of the download is loaded in the background,
      * and the app then replaces the placeholder with the items of that state, such as the download item

@@ -68,6 +68,7 @@ import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.youtube.patches.AddToQueuePatch;
 import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
+import app.morphe.extension.youtube.patches.FeedFlyoutOrderPatch;
 import app.morphe.extension.youtube.patches.LocalQueuePatch;
 import app.morphe.extension.youtube.patches.LoopCountPatch;
 import app.morphe.extension.youtube.patches.MarkAsWatchedPatch;
@@ -82,6 +83,7 @@ import app.morphe.extension.youtube.patches.VideoDelayPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.captions.CopyTranscriptPatch;
 import app.morphe.extension.youtube.patches.captions.TranscriptSearchPatch;
+import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter;
 import app.morphe.extension.youtube.patches.components.PlayerFlyoutMenuComponentsFilter;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowTitleIcon;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayPatch;
@@ -964,6 +966,17 @@ public final class FlyoutUtils {
             public void onViewAttachedToWindow(@NonNull View view) {
                 // After the current layout pass, that binds the items of the menu.
                 view.post(addElements);
+                if (FeedFlyoutOrderPatch.isPatchIncluded() && !Settings.FEED_FLYOUT_ORDER.get().isEmpty()
+                        && !getFlyoutVideoId().isEmpty()) {
+                    // The posted injection needs the initial layout, but the unmodified
+                    // menu must not be rendered before that callback runs.
+                    view.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+                        @Override public boolean onPreDraw() {
+                            view.getViewTreeObserver().removeOnPreDrawListener(this);
+                            return flyoutElementsPanelRef.get() == flyoutPanel;
+                        }
+                    });
+                }
             }
 
             @Override
@@ -1010,6 +1023,10 @@ public final class FlyoutUtils {
         PlayerFlyoutMenuComponentsFilter.resetTopFlyoutMenuVisible();
     }
 
+    private static final Map<View, String> feedOrderInjectedLabels = new java.util.WeakHashMap<>();
+    // Scope the feed filter to the primary video menu, not player/nested menus.
+    private static boolean addingFeedVideoButtons;
+
     private static void addFlyoutElements(Object flyoutPanel) {
         int nextButtonIndex = 0;
 
@@ -1021,7 +1038,13 @@ public final class FlyoutUtils {
         if (isShortsPlayerFlyout) {
             nextButtonIndex = addShortsPlayerFlyoutButtons(flyoutPanel, nextButtonIndex);
         } else {
-            nextButtonIndex = addVideoFlyoutButtons(flyoutPanel, nextButtonIndex);
+            addingFeedVideoButtons = !getFlyoutVideoId().isEmpty()
+                    && !PlayerFlyoutMenuComponentsFilter.getTopFlyoutMenuVisible();
+            try {
+                nextButtonIndex = addVideoFlyoutButtons(flyoutPanel, nextButtonIndex);
+            } finally {
+                addingFeedVideoButtons = false;
+            }
         }
         // Menus opened without an element, such as the player settings menu, do not set the sender.
         // Otherwise, they get the items of the post the previous menu was opened from.
@@ -1029,6 +1052,27 @@ public final class FlyoutUtils {
 
         if (nextButtonIndex > 0) {
             addFlyoutMenuItem(flyoutPanel, null, null, null, nextButtonIndex, true, null, null, true);
+        }
+
+        if (FeedFlyoutOrderPatch.isPatchIncluded() && !isShortsPlayerFlyout
+                && !getFlyoutVideoId().isEmpty() && !PlayerFlyoutMenuComponentsFilter.getTopFlyoutMenuVisible()) {
+            FlyoutMenuInfo info = getFlyoutMenuInfo(flyoutPanel);
+            if (info != null) {
+                LinearLayout menu = info.menuContainer();
+                ViewTreeObserver observer = menu.getViewTreeObserver();
+                observer.addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+                    @Override public boolean onPreDraw() {
+                        if (!menu.isAttachedToWindow() || flyoutElementsPanelRef.get() != flyoutPanel) {
+                            if (observer.isAlive()) observer.removeOnPreDrawListener(this);
+                            return true;
+                        }
+                        if (FeedFlyoutOrderPatch.hasOverlay(menu)) return true;
+                        applyFeedOrder(flyoutPanel);
+                        // A newly added overlay needs one layout pass before it can draw.
+                        return !FeedFlyoutOrderPatch.hasOverlay(menu);
+                    }
+                });
+            }
         }
 
         // Reset 'topFlyoutMenuVisible' field, once the buttons have been injected into the player's
@@ -1275,6 +1319,25 @@ public final class FlyoutUtils {
      * Idempotent, so it can run on every layout pass and reapply itself after the app
      * binds the list again.
      */
+    private static void applyFeedOrder(Object flyoutPanel) {
+        if (flyoutElementsPanelRef.get() != flyoutPanel) return;
+        FlyoutMenuInfo info = getFlyoutMenuInfo(flyoutPanel);
+        if (info == null) return;
+        LinearLayout menu = info.menuContainer();
+        if (menu.getChildCount() == 0) return;
+        View last = menu.getChildAt(menu.getChildCount() - 1);
+        InjectedItemsScrollView injected = null;
+        for (int i = 0; i < menu.getChildCount(); i++) {
+            if (menu.getChildAt(i) instanceof InjectedItemsScrollView scroll) injected = scroll;
+        }
+        if (injected != null && injected.appList != null) last = injected.appList;
+        if (!(last instanceof ViewGroup nativeList)) return;
+        FeedFlyoutOrderPatch.apply(menu, nativeList,
+                injected == null ? null : injected.itemsContainer,
+                injected == null ? null : injected.divider,
+                new HashMap<>(visibleFlyoutButtonTexts), feedOrderInjectedLabels);
+    }
+
     private static void onFlyoutListBound(Object flyoutPanel) {
         try {
             FlyoutMenuInfo menuInfo = getFlyoutMenuInfo(flyoutPanel);
@@ -1362,7 +1425,7 @@ public final class FlyoutUtils {
             boolean isDownload
     ) {
         final int nextIndex = addFlyoutButton(flyoutPanel, icon, text, clickListener, index);
-        if (nextIndex >= 0 && !customItemTextRefs.isEmpty()) {
+        if (nextIndex > index && !customItemTextRefs.isEmpty()) {
             WeakReference<View> injectedRef = new WeakReference<>(customItemTextRefs.get(customItemTextRefs.size() - 1).get());
             if (isDownload) {
                 injectedDownloadButtonRef = injectedRef;
@@ -1452,6 +1515,14 @@ public final class FlyoutUtils {
             boolean enabled
     ) {
         try {
+            // Use the same exact, case-insensitive label filter as the native menu.
+            // Skipping insertion avoids empty containers and orphaned dividers when all
+            // Morphe actions are hidden. The next insertion index must not advance.
+            if (!isDivider && addingFeedVideoButtons && text != null
+                    && LayoutComponentsFilter.shouldHideFeedFlyoutItem(text)) {
+                return index;
+            }
+
             FlyoutMenuInfo menuInfo = getFlyoutMenuInfo(flyoutPanel);
             if (menuInfo == null) {
                 return -1;
@@ -1487,18 +1558,12 @@ public final class FlyoutUtils {
                             context, menuInfo, getDragHandleHeight(menuContainer));
                 }
 
-                currentInjectedItems.itemsContainer.addView(
-                        addFlyoutButton(
-                                context,
-                                currentInjectedItems.itemsContainer,
-                                icon,
-                                text,
-                                clickListener,
-                                buttonResource,
-                                endView,
-                                enabled
-                        )
-                );
+                View item = addFlyoutButton(context, currentInjectedItems.itemsContainer, icon,
+                        text, clickListener, buttonResource, endView, enabled);
+                if (FeedFlyoutOrderPatch.isPatchIncluded() && text != null) {
+                    feedOrderInjectedLabels.put(item, text);
+                }
+                currentInjectedItems.itemsContainer.addView(item);
             }
 
             PopupWindow popupWindow = menuInfo.popupWindow();
