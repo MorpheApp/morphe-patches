@@ -292,6 +292,27 @@ public final class ShortsActionButtonsPatch {
     }
 
     /**
+     * Injection point.
+     * <p>
+     * YouTube saves some Shorts by itself, and shows one in place of the next Short if the Short playing stays
+     * loading, such as after the quality is changed. The saved Short has the offline action buttons, which are
+     * larger and do not open the comments, the description or the remixes.
+     *
+     * @return If the saved Short is not shown. It is still shown without a network connection,
+     *         as no other Short can be loaded.
+     */
+    public static boolean hideSavedShort() {
+        try {
+            final boolean hide = Utils.isNetworkConnected();
+            Logger.printDebug(() -> "Saved Short in place of the next Short: " + (hide ? "not shown" : "shown"));
+            return hide;
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideSavedShort failure", ex);
+            return false;
+        }
+    }
+
+    /**
      * Injection point. Called when the view of the Shorts fragment is created.
      */
     public static void onShortsViewCreated(View view) {
