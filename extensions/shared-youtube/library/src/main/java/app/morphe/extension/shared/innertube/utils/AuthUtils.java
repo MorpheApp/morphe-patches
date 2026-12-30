@@ -39,6 +39,12 @@ public class AuthUtils {
 
             if (Utils.isNotEmpty(newlyLoadedAuthorization) &&
                     Utils.isNotEmpty(newlyLoadedVisitorId)) {
+                if (!authorization.equals(newlyLoadedAuthorization)) {
+                    // Treat switching Google accounts or refreshing the signed-in credentials
+                    // as a new reporting session. Do not dispatch queued watch history from
+                    // the previous authentication context.
+                    accountEpoch = new Object();
+                }
                 authorization = newlyLoadedAuthorization;
                 visitorId = newlyLoadedVisitorId;
             }
