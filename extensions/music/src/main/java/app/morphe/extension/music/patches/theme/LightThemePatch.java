@@ -7,6 +7,7 @@
 
 package app.morphe.extension.music.patches.theme;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -253,12 +254,14 @@ public class LightThemePatch {
      *         or null if the drawable is not a header logo.
      */
     @Nullable
+    @SuppressLint("ThreadConstraint")
     private static Drawable getLightHeaderLogo(ImageView imageView, @Nullable Drawable drawable) {
         if (drawable == null) return null;
 
         Drawable lightLogo = lightHeaderLogos.get(drawable);
         if (lightLogo == null) {
             lightLogo = NOT_HEADER_LOGO;
+            // Compares pixels on the main thread, but only once for each drawable.
             Bitmap lightBitmap = findLightHeaderLogo(drawable);
             if (lightBitmap != null) {
                 lightLogo = new BitmapDrawable(imageView.getResources(), lightBitmap);
