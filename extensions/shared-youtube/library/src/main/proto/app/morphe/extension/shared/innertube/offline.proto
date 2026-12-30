@@ -133,8 +133,6 @@ message OfflineUpsellRenderer {
 // Player response of a video that is saved.
 message OfflinePlayerResponse {
     optional OfflineStreamingData streamingData = 4;
-    // Playback tracking URLs used to report exact watch history position.
-    optional bytes playbackTracking = 9;
     optional OfflineCaptions captions = 10;
     optional app.morphe.extension.shared.innertube.VideoDetails videoDetails = 11;
     optional app.morphe.extension.shared.innertube.OfflineState offlineState = 14;
@@ -276,4 +274,3 @@ message PlaylistDownloadStatusEntityId {
     optional string playlistId = 1;
     optional int32 type = 2;
 }
-
