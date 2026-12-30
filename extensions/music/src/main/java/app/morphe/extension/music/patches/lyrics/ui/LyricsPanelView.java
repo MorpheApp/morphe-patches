@@ -7133,7 +7133,8 @@ public final class LyricsPanelView extends FrameLayout
                 }
             });
         }
-        shareSelectionBar.requestFocus();
+        // Not the bar, because hiding it would drop the focus, and Back would not get here anymore.
+        requestFocus();
     }
 
     private void exitShareSelectionMode() {

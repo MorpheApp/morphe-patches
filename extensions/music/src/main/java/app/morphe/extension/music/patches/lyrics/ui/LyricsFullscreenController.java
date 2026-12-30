@@ -305,10 +305,13 @@ final class LyricsFullscreenController {
         content.addView(panel, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         panel.bringToFront();
-        panel.setFocusable(true);
-        panel.requestFocus();
         // Removing the panel from its old parent clears its keep-screen-on flag.
         LyricsPanelInstaller.updateKeepScreenOnAfterReparent(panel);
+        // The panel is hidden if the lyrics panel is closed, and a hidden view cannot take the
+        // focus that it needs to get the Back key.
+        panel.syncOverlay();
+        panel.setFocusable(true);
+        panel.requestFocus();
         panel.updateBackCallback();
         applyTextColorOverride();
         panel.applyTextSize();
