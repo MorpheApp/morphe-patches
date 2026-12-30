@@ -706,7 +706,8 @@ public class CommentsFilter extends Filter {
      * @param entityType Field number of the payload in its mutation, the type of the entity.
      */
     public static byte[] addReplyToMenu(int entityType, byte[] payload) {
-        if (entityType != COMMENT_SHARED_ENTITY_TYPE && entityType != COMMENT_TOOLBAR_ENTITY_TYPE) {
+        if ((entityType != COMMENT_SHARED_ENTITY_TYPE && entityType != COMMENT_TOOLBAR_ENTITY_TYPE)
+                || !Settings.SHOW_COMMENTS_MENU_REPLY.get()) {
             return payload;
         }
 
