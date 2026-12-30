@@ -80,6 +80,8 @@ public final class LyricsPanelInstaller {
     /** Collapses the many component callbacks of one panel opening into one attempt. */
     private static boolean installPending;
     private static WeakReference<LyricsPanelView> panelReference = new WeakReference<>(null);
+    /** The Lyrics button opened the panel, and fullscreen waits for the view and the lyrics. */
+    private static volatile boolean fullscreenPending;
     /** Panel the app currently has in the engagement panel container. */
     private static volatile WeakReference<Object> currentPanelReference = new WeakReference<>(null);
     /** Identifier of the current panel, or null when it has none, or it could not be read. */
@@ -403,6 +405,7 @@ public final class LyricsPanelInstaller {
     }
 
     private static void uninstallLyricsPanel() {
+        fullscreenPending = false;
         installPending = false;
         LyricsPanelView panelView = panelReference.get();
         if (panelView == null) {
@@ -459,6 +462,7 @@ public final class LyricsPanelInstaller {
     public static void onEngagementPanelChanged(@Nullable Object panel) {
         try {
             String identifier = panel == null ? null : getPanelIdentifier(panel);
+            final boolean panelChanged = panel != currentPanelReference.get();
             if (identifier != null) {
                 if (identifier.contains(LYRICS_PANEL_IDENTIFIER_PART)) {
                     markLyricsPanel(panel);
@@ -477,6 +481,9 @@ public final class LyricsPanelInstaller {
 
             if (!isLyricsPanel) {
                 installPending = false;
+                fullscreenPending = false;
+            } else if (panelChanged) {
+                requestFullscreen();
             }
             updateKeepScreenOn(isLyricsPanel);
 
@@ -494,6 +501,17 @@ public final class LyricsPanelInstaller {
         } catch (Exception ex) {
             Logger.printException(() -> "Could not track the engagement panel", ex);
         }
+    }
+
+    /**
+     * Called once when the lyrics panel opens, so that Back from fullscreen returns to the panel
+     * and the panel stays as it is when the song changes.
+     */
+    private static void requestFullscreen() {
+        Activity activity = Utils.getActivity();
+        fullscreenPending = Settings.LYRICS_OPEN_FULLSCREEN_LANDSCAPE.get()
+                && Settings.LYRICS_ENABLED.get()
+                && activity != null && isLandscape(activity);
     }
 
     private static void markLyricsPanel(Object panel) {
@@ -537,6 +555,7 @@ public final class LyricsPanelInstaller {
             }
             markOtherPanel(panel);
             installPending = false;
+            fullscreenPending = false;
             Logger.printDebug(() -> "Engagement panel is not the lyrics one: "
                     + panel.getClass().getName());
 
@@ -562,6 +581,7 @@ public final class LyricsPanelInstaller {
             // With nothing else to go by, whichever panel holds the container during the
             // lyrics build is the lyrics panel.
             markLyricsPanel(panel);
+            requestFullscreen();
         }
 
         updateKeepScreenOn(true);
@@ -639,6 +659,7 @@ public final class LyricsPanelInstaller {
 
         LyricsPanelView existing = panelReference.get();
         if (existing != null && existing.isFullscreen()) {
+            fullscreenPending = false;
             return true;
         }
 
@@ -659,6 +680,7 @@ public final class LyricsPanelInstaller {
             // reapplied rather than assumed still correct.
             existing.setKeepScreenOn(Settings.LYRICS_KEEP_SCREEN_ON.get());
             existing.syncOverlay();
+            openPendingFullscreen(existing);
             return true;
         }
 
@@ -668,7 +690,29 @@ public final class LyricsPanelInstaller {
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT));
         panelReference = new WeakReference<>(panelView);
+        openPendingFullscreen(panelView);
         return true;
+    }
+
+    private static void openPendingFullscreen(LyricsPanelView panelView) {
+        LyricsManager manager = LyricsManager.getInstance();
+        // Called again when a lookup that is still running has found lyrics.
+        if (!fullscreenPending || !manager.isLookupDone()) {
+            return;
+        }
+        fullscreenPending = false;
+        // The device can be rotated during the lookup.
+        if (manager.hasLyrics() && isLandscape(panelView.getContext())) {
+            panelView.openFullscreen();
+        }
+    }
+
+    /**
+     * Called when the lookup is done without lyrics. Lyrics searched by hand, or the ones of the
+     * next song, then stay in the panel instead of opening fullscreen on their own.
+     */
+    public static void onLyricsNotFound() {
+        fullscreenPending = false;
     }
 
     private static boolean isCurrentPanelLyrics() {

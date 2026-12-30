@@ -2880,6 +2880,8 @@ public final class LyricsManager {
             // open one is covered from here instead.
             LyricsPanelInstaller.onLyricsPanelDetected();
             detectSections(lyrics);
+        } else if (isLookupDone()) {
+            LyricsPanelInstaller.onLyricsNotFound();
         }
     }
 
