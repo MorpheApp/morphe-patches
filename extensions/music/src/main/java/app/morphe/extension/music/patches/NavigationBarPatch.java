@@ -538,6 +538,18 @@ public class NavigationBarPatch {
     //
 
     /**
+     * What back does on the first page of a tab.
+     */
+    public enum BackAction {
+        CLOSE_APP,
+        /**
+         * On the Home tab, back must be used twice to close the app.
+         */
+        OPEN_HOME_CLOSE_TWICE,
+        OPEN_HOME_CLOSE_ONCE
+    }
+
+    /**
      * Added to the class that has the back callback of the app.
      */
     public interface BackCallback {
@@ -552,9 +564,10 @@ public class NavigationBarPatch {
      */
     private static final long BACK_AGAIN_MILLISECONDS = 3_000;
 
-    private static final boolean BACK_OPENS_HOME = Settings.BACK_OPENS_HOME.get()
+    private static final boolean BACK_OPENS_HOME = Settings.BACK_ACTION.get() != BackAction.CLOSE_APP
             && !Settings.HIDE_NAVIGATION_BAR_HOME_BUTTON.get();
-    private static final boolean BACK_TWICE_TO_CLOSE = Settings.BACK_TWICE_TO_CLOSE.get();
+    private static final boolean BACK_TWICE_TO_CLOSE =
+            Settings.BACK_ACTION.get() == BackAction.OPEN_HOME_CLOSE_TWICE;
 
     private static WeakReference<BackCallback> backCallback = new WeakReference<>(null);
 

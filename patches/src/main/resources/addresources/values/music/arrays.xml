@@ -657,6 +657,18 @@
         <item>ALWAYS</item>
     </string-array>
 
+    <!-- layout.buttons.navigation.navigationBarPatch -->
+    <string-array name="morphe_music_back_action_entries">
+        <item>@string/morphe_music_back_action_entry_close_app</item>
+        <item>@string/morphe_music_back_action_entry_open_home_close_twice</item>
+        <item>@string/morphe_music_back_action_entry_open_home_close_once</item>
+    </string-array>
+    <string-array name="morphe_music_back_action_entry_values">
+        <item>CLOSE_APP</item>
+        <item>OPEN_HOME_CLOSE_TWICE</item>
+        <item>OPEN_HOME_CLOSE_ONCE</item>
+    </string-array>
+
     <!-- interaction.spectrogram.spectrogramPatch -->
     <string-array name="morphe_music_spectrogram_button_entries">
         <item>@string/morphe_settings_button_entry_off</item>
