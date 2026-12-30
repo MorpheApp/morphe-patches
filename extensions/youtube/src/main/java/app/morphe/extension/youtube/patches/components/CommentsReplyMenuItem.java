@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/7316
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -38,6 +38,11 @@ final class CommentsReplyMenuItem {
     private static final int DISMISS_BOTTOM_SHEET_COMMAND = 225399221;
     private static final int INNERTUBE_COMMAND = 169495254;
 
+    /**
+     * Start of the ids of the pages with the replies of a comment, such as 'FEcomment_watch_replies_panel'.
+     */
+    private static final String REPLIES_PAGE_BROWSE_ID_PREFIX = "FEcomment";
+
     private static final int SHEET_ITEM_FIELD = 3;
     private static final int SERIAL_COMMAND_ITEM_FIELD = 1;
     private static final int DIALOG_CONFIRM_COMMAND_FIELD = 5;
@@ -71,8 +76,8 @@ final class CommentsReplyMenuItem {
     static byte[] add(byte[] payload, String label) throws IOException {
         List<ProtoNode> entity = ProtoNode.parse(payload);
         ProtoNode replyButton = ProtoNode.field(entity, REPLY_COMMAND_FIELD);
-        // A comment that can not be replied to has no command that opens the composer.
-        if (replyButton == null || ProtoNode.field(replyButton.children, SHOW_COMPOSER_COMMAND) == null) {
+        // A comment that can not be replied to has no reply button, or its button has another command.
+        if (replyButton == null || !isReplyCommand(replyButton)) {
             return null;
         }
         byte[] replyCommand = replyButton.getPayload();
@@ -88,8 +93,27 @@ final class CommentsReplyMenuItem {
     }
 
     /**
-     * @return The command that asks to discard the comment that is being written and then opens the composer
-     *         of the reply, as Reply does in the menu of the replies.
+     * @return If the field has a command that opens the composer of a reply, or the replies page
+     *         with the composer, which older app versions use.
+     */
+    private static boolean isReplyCommand(ProtoNode field) {
+        if (field.children == null) {
+            return false;
+        }
+        if (!ProtoNode.findMessages(field.children, SHOW_COMPOSER_COMMAND).isEmpty()) {
+            return true;
+        }
+        for (String text : ProtoNode.texts(field.children)) {
+            if (text.startsWith(REPLIES_PAGE_BROWSE_ID_PREFIX)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @return The command that asks to discard the comment that is being written and then runs
+     *         the reply command, as Reply does in the menu of the replies.
      */
     @Nullable
     private static byte[] getDiscardAndReplyCommand(List<ProtoNode> entity, byte[] replyCommand) throws IOException {
@@ -124,8 +148,7 @@ final class CommentsReplyMenuItem {
         }
 
         for (ProtoNode item : sheet.children) {
-            if (item.getFieldNumber() == SHEET_ITEM_FIELD && item.children != null
-                    && !ProtoNode.findMessages(item.children, SHOW_COMPOSER_COMMAND).isEmpty()) {
+            if (item.getFieldNumber() == SHEET_ITEM_FIELD && isReplyCommand(item)) {
                 // The menu of a reply.
                 return false;
             }

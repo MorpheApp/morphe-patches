@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/7316
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -72,6 +72,11 @@ public class CommentsReplyMenuItemTest {
         return message(COMPOSER, text(1, "composer"));
     }
 
+    private static byte[] repliesPage() throws IOException {
+        return message(INNERTUBE, message(138681778, message(9, message(2,
+                text(1, "FEcomment_watch_replies_panel")))));
+    }
+
     private static byte[] entity(byte[] replyCommand, byte[]... items) throws IOException {
         byte[] sheet = message(SHEET, items);
         return ProtoNode.concat(
@@ -139,9 +144,23 @@ public class CommentsReplyMenuItemTest {
     }
 
     @Test
+    public void addsReplyThatOpensRepliesPage() throws IOException {
+        byte[] entity = CommentsReplyMenuItem.add(entity(repliesPage(),
+                listItem("Condividi", innertube("share"))), "Rispondi");
+        assertNotNull(entity);
+        for (int menuField : new int[]{10, 14}) {
+            List<String> texts = ProtoNode.texts(menuItems(entity, menuField).get(0).children);
+            assertEquals("Rispondi", texts.get(0));
+            assertTrue(texts.contains("FEcomment_watch_replies_panel"));
+        }
+    }
+
+    @Test
     public void keepsMenuThatHasReply() throws IOException {
         assertNull(CommentsReplyMenuItem.add(entity(composer(),
                 listItem("Rispondi", composer()), listItem("Condividi", innertube("share"))), "Rispondi"));
+        assertNull(CommentsReplyMenuItem.add(entity(repliesPage(),
+                listItem("Rispondi", repliesPage()), listItem("Condividi", innertube("share"))), "Rispondi"));
     }
 
     @Test
