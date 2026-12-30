@@ -789,6 +789,14 @@ public class DisableAutoFeedRefreshPatch {
                     transaction.patch_runOnCommit(searchQueryPage::patch_setSearchQuery);
                 }
                 PaneFragment paneFragment = (PaneFragment) pageShown;
+                // The app lowers the page that the Shorts player opens over, as the page is then removed. If it
+                // stays lowered, the inline player is drawn over the page and hides the badges of the thumbnails.
+                transaction.patch_runOnCommit(() -> {
+                    View pageView = paneFragment.patch_getView();
+                    if (pageView != null) {
+                        pageView.setTranslationZ(0f);
+                    }
+                });
                 TabsBarState tabsBarState = hiddenPageShown.tabsBarState;
                 if (tabsBarState != null) {
                     transaction.patch_runOnCommit(() -> tabsBarState.restore(paneFragment));
