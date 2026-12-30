@@ -27,6 +27,8 @@ message MediaCapabilities {
 message VideoFormatCapability {
     // Video codec, such as 2 for H.264 (AVC), 4 for VP9 and 8 for AV1.
     optional int32 codec = 1;
+    // If a video decoder of the device is used, and not a software decoder of the app.
+    optional bool deviceDecoder = 2;
     optional int32 maxHeight = 3;
     optional int32 maxWidth = 4;
 }

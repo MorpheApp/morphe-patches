@@ -15,6 +15,7 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
+import app.morphe.patches.youtube.video.quality.CLIENT_ABR_STATE_CLASS
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -70,6 +71,27 @@ internal object SoftwareAv1ConditionsFingerprint : Fingerprint(
         fieldAccess(opcode = Opcode.IGET_BOOLEAN),
         methodCall(returnType = "Z", parameters = listOf()) // Config of the video.
     )
+)
+
+internal const val MEDIA_CAPABILITIES_CLASS =
+    $$"Lcom/google/android/apps/youtube/proto/streaming/MediaCapabilitiesOuterClass$MediaCapabilities;"
+
+/**
+ * Sets the media capabilities of the client ABR state sent with the SABR requests.
+ * One method is used when the video starts, and another while the video plays.
+ */
+internal object ClientAbrStateMediaCapabilitiesFingerprint : Fingerprint(
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = CLIENT_ABR_STATE_CLASS,
+            type = MEDIA_CAPABILITIES_CLASS
+        )
+    ),
+    // The message itself also sets the field.
+    custom = { _, classDef ->
+        classDef.type != CLIENT_ABR_STATE_CLASS
+    }
 )
 
 /**

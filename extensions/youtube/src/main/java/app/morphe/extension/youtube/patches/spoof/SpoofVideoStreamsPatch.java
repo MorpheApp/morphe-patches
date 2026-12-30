@@ -10,10 +10,17 @@
 
 package app.morphe.extension.youtube.patches.spoof;
 
+import androidx.annotation.Nullable;
+
+import com.google.protobuf.MessageLite;
+
 import java.util.List;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.spoof.ClientType;
+import app.morphe.extension.youtube.innertube.ClientAbrStateOuterClass.MediaCapabilities;
+import app.morphe.extension.youtube.innertube.ClientAbrStateOuterClass.VideoFormatCapability;
 import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch;
 import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch.VideoCodec;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
@@ -77,6 +84,11 @@ public class SpoofVideoStreamsPatch {
     private static final int SOFTWARE_AV1_MAX_FRAME_RATE = 60;
 
     /**
+     * AV1 in the media capabilities.
+     */
+    private static final int VIDEO_CODEC_AV1 = 8;
+
+    /**
      * Injection point.
      */
     public static boolean useSoftwareAv1(boolean original) {
@@ -95,6 +107,37 @@ public class SpoofVideoStreamsPatch {
      */
     public static int getSoftwareAv1MaxFrameRate(int original) {
         return SoftwareAv1.ENABLED ? Math.max(original, SOFTWARE_AV1_MAX_FRAME_RATE) : original;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The server sends no video for the AV1 formats if the request says that AV1 is not decoded by a decoder of
+     * the device, and playback fails with 'sabr.no_video_selected'. Only the media capabilities sent
+     * to the server are changed, because the app uses the original value to choose its software decoder.
+     *
+     * @return The media capabilities to send, or null to keep the original.
+     */
+    @Nullable
+    public static byte[] overrideMediaCapabilities(@Nullable MessageLite mediaCapabilities) {
+        try {
+            if (mediaCapabilities == null || !SoftwareAv1.ENABLED) {
+                return null;
+            }
+
+            MediaCapabilities.Builder builder = MediaCapabilities.parseFrom(
+                    mediaCapabilities.toByteArray()).toBuilder();
+            for (int i = 0, count = builder.getVideoFormatCapabilitiesCount(); i < count; i++) {
+                VideoFormatCapability capability = builder.getVideoFormatCapabilities(i);
+                if (capability.getCodec() == VIDEO_CODEC_AV1 && !capability.getDeviceDecoder()) {
+                    builder.setVideoFormatCapabilities(i, capability.toBuilder().setDeviceDecoder(true));
+                    return builder.build().toByteArray();
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "overrideMediaCapabilities failure", ex);
+        }
+        return null;
     }
 
     /**
