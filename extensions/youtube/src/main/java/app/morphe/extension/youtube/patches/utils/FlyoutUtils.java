@@ -1519,7 +1519,7 @@ public final class FlyoutUtils {
             // Skipping insertion avoids empty containers and orphaned dividers when all
             // Morphe actions are hidden. The next insertion index must not advance.
             if (!isDivider && addingFeedVideoButtons && text != null
-                    && LayoutComponentsFilter.shouldHideFeedFlyoutItem(text)) {
+                    && LayoutComponentsFilter.shouldHideInjectedFeedFlyoutItem(text)) {
                 return index;
             }
 
