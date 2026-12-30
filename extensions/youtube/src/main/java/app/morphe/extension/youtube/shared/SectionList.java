@@ -21,7 +21,6 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.patches.UnwatchedChannelButton;
-import app.morphe.extension.youtube.patches.components.CommentsSearchFilter;
 
 /**
  * Section lists, such as the feeds, the channel tabs and the list of the comments panel.
@@ -67,7 +66,6 @@ public final class SectionList {
             if (listView != null) {
                 lists.put(listView, new WeakReference<>(sectionList));
                 UnwatchedChannelButton.onSectionListCreated(listView);
-                CommentsSearchFilter.onSectionListCreated(listView);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onCreated failure", ex);
@@ -99,16 +97,6 @@ public final class SectionList {
             Logger.printDebug(() -> "No section list found");
             return false;
         }
-        sectionList.patch_refresh();
-        return true;
-    }
-
-    /** Refreshes the specific list bound to a standalone page's shared toolbar. */
-    public static boolean refreshList(@Nullable View listView) {
-        if (listView == null || !listView.isShown()) return false;
-        WeakReference<Access> reference = lists.get(listView);
-        Access sectionList = reference == null ? null : reference.get();
-        if (sectionList == null) return false;
         sectionList.patch_refresh();
         return true;
     }
