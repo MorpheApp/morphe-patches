@@ -687,6 +687,34 @@ public final class HideStatusBarPatch {
     }
 
     /**
+     * Injection point.
+     * <p>
+     * Called before the dialog with the live chat input field is shown. On Android 16+ the app moves the field
+     * above the keyboard with the insets of the window. The window wraps its content, and Android measures such
+     * a window without the height of the status bar, also when the status bar is hidden. The window is then too
+     * short for the screen, and the field ends behind the keyboard by the height of the status bar
+     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/7320">issue 7320</a>).
+     * The content already fills the window, so the window can fill the screen. The window then also controls
+     * the status bar, so the status bar must be hidden in it.
+     */
+    public static void setLiveChatInputLayout(Dialog dialog) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.BAKLAVA
+                || (!HIDE_STATUS_BAR && getHiddenTabletopStatusBar() == null)) {
+            return;
+        }
+
+        try {
+            Window window = dialog.getWindow();
+            if (window != null) {
+                window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+                hideStatusBar(window);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setLiveChatInputLayout failure", ex);
+        }
+    }
+
+    /**
      * The app shows the status bar again after fullscreen and some dialogs,
      * so it is hidden again whenever the window is laid out with it visible.
      * A swipe from the top edge still shows it for a moment.
