@@ -100,6 +100,11 @@ final class LiquidGlassCapsule {
      */
     private boolean showsBackdrop;
     /**
+     * If the view was invalidated for an outdated page and the glass was not drawn since. A view that no longer shows
+     * the glass would otherwise be invalidated before each frame.
+     */
+    private boolean redrawRequested;
+    /**
      * Draws in place of the videos behind the glass, or null if they are left out.
      */
     @Nullable
@@ -160,8 +165,9 @@ final class LiquidGlassCapsule {
                 }
                 return;
             }
-            if (LiquidGlassEngine.SUPPORTED && backdrop != null && showsBackdrop && view.isShown()
-                    && view.getBackground() instanceof GlassCapsuleDrawable && backdrop.isOutdated(view, surfaces)) {
+            if (LiquidGlassEngine.SUPPORTED && backdrop != null && showsBackdrop && !redrawRequested
+                    && view.isShown() && backdrop.isOutdated(view, surfaces)) {
+                redrawRequested = true;
                 view.invalidate();
             }
         } catch (Exception ex) {
@@ -181,6 +187,7 @@ final class LiquidGlassCapsule {
      *               button, without their scale, as the buttons place their touch feedback in it.
      */
     void draw(GlassCapsuleDrawable drawable, GlassCapsuleDrawable.Host host, Canvas canvas, RectF bounds) {
+        redrawRequested = false;
         View view = drawable.getView();
         final float density = view.getResources().getDisplayMetrics().density;
         final boolean overDarkPlayer = host.isOverDarkPlayer();

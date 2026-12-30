@@ -16,8 +16,10 @@ import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.media.MediaMetadata;
 import android.media.session.PlaybackState;
+import android.os.Build;
 import android.os.SystemClock;
 import android.util.TypedValue;
 import android.view.View;
@@ -26,6 +28,7 @@ import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 
 import org.json.JSONException;
 
@@ -45,6 +48,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeFilterPatch;
+import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassStyle;
 import app.morphe.extension.shared.utils.Folders;
 import app.morphe.extension.shared.utils.HashUtils;
@@ -293,8 +297,38 @@ public final class AnimatedArtworkPatch {
      * @return If the player background video is on screen. False while it is still loading.
      */
     public static boolean isPlayerBackgroundShown() {
+        return getShownPlayerBackground() != null;
+    }
+
+    @Nullable
+    private static AnimatedArtworkView getShownPlayerBackground() {
         AnimatedArtworkView view = artworkViewRef.get();
-        return view != null && view.isShownAsPlayerBackground();
+        return view != null && view.isShownAsPlayerBackground() ? view : null;
+    }
+
+    /**
+     * Draws the player background video behind the glass of the player.
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    static final class PlayerBackgroundDrawer implements GlassBackdrop.SurfaceDrawer {
+        static final PlayerBackgroundDrawer INSTANCE = new PlayerBackgroundDrawer();
+
+        private PlayerBackgroundDrawer() {
+        }
+
+        @Override
+        public void drawSurface(Canvas canvas, View surfaceView) {
+            // The square artworks are never behind the glass.
+            if (surfaceView == getShownPlayerBackground()) {
+                surfaceView.draw(canvas);
+            }
+        }
+
+        @Override
+        public int stateHash() {
+            AnimatedArtworkView view = getShownPlayerBackground();
+            return view == null ? 0 : view.frameHash();
+        }
     }
 
     /**

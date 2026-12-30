@@ -223,6 +223,7 @@ final class AnimatedArtworkView extends TextureView
      * If the video shows its first frame. Until then the view is transparent.
      */
     private boolean rendering;
+    private int shownFrames;
     private int videoWidth;
     private int videoHeight;
 
@@ -917,6 +918,20 @@ final class AnimatedArtworkView extends TextureView
 
     @Override
     public void onSurfaceTextureUpdated(@NonNull SurfaceTexture surfaceTexture) {
+        shownFrames++;
+    }
+
+    /**
+     * @return A hash that changes with each frame of the video, and when the video moves or fades.
+     */
+    int frameHash() {
+        int hash = shownFrames;
+        hash = 31 * hash + getWidth();
+        hash = 31 * hash + getHeight();
+        hash = 31 * hash + Float.floatToIntBits(getTranslationX());
+        hash = 31 * hash + Float.floatToIntBits(getTranslationY());
+        hash = 31 * hash + Float.floatToIntBits(getAlpha());
+        return hash;
     }
 
     private void startPlayer(SurfaceTexture surfaceTexture) throws IOException {
