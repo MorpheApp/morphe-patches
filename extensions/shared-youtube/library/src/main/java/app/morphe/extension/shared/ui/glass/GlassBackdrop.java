@@ -307,7 +307,7 @@ public final class GlassBackdrop {
 
     /**
      * A hash of what {@link #drawLive(Canvas, View, SurfaceDrawer)} copies of a view: the groups that hold a surface
-     * view, with their place, transformation, alpha, background and scroll, and which children they draw.
+     * view, with their place, transformation, alpha, background, scroll and clip, and which children they draw.
      *
      * @return The hash, or 0 if nothing is copied.
      */
@@ -338,7 +338,28 @@ public final class GlassBackdrop {
         hash = 31 * hash + group.getHeight();
         hash = 31 * hash + Arrays.hashCode(MATRIX_VALUES);
         hash = 31 * hash + Float.floatToIntBits(group.getAlpha());
+        hash = 31 * hash + clipBoundsHash(group);
+        hash = 31 * hash + childrenClipHash(group);
         return hash == 0 ? 1 : hash;
+    }
+
+    private static int clipBoundsHash(View view) {
+        return view.getClipBounds(CLIP_BOUNDS) ? CLIP_BOUNDS.hashCode() : 0;
+    }
+
+    /**
+     * A hash of how a group clips its children. The padding can change without moving the group, such as the room
+     * for the navigation bar, which the app adds to the pages only while the Shorts player is open.
+     */
+    private static int childrenClipHash(ViewGroup group) {
+        int hash = Boolean.hashCode(group.getClipChildren());
+        if (group.getClipToPadding()) {
+            hash = 31 * hash + group.getPaddingLeft();
+            hash = 31 * hash + group.getPaddingTop();
+            hash = 31 * hash + group.getPaddingRight();
+            hash = 31 * hash + group.getPaddingBottom();
+        }
+        return hash;
     }
 
     /**
@@ -425,9 +446,9 @@ public final class GlassBackdrop {
     }
 
     /**
-     * A hash of what {@link #drawWithoutSurfaceViews(Canvas, View)} copies of a view: the backgrounds and scroll of
-     * the groups that hold a surface view, and which children they draw, with their place, size, transformation
-     * and alpha. A blurred copy is drawn again when the hash changes.
+     * A hash of what {@link #drawWithoutSurfaceViews(Canvas, View)} copies of a view: the backgrounds, scroll and
+     * clip of the groups that hold a surface view, and which children they draw, with their place, size, clip,
+     * transformation and alpha. A blurred copy is drawn again when the hash changes.
      */
     public static int copiedStateHash(View view) {
         if (!(view instanceof ViewGroup group) || !holdsSurfaceView(group)) return 0;
@@ -435,6 +456,7 @@ public final class GlassBackdrop {
         int hash = System.identityHashCode(group.getBackground());
         hash = 31 * hash + group.getScrollX();
         hash = 31 * hash + group.getScrollY();
+        hash = 31 * hash + childrenClipHash(group);
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             View child = group.getChildAt(i);
             if (!isDrawn(child)) continue;
@@ -447,6 +469,7 @@ public final class GlassBackdrop {
             hash = 31 * hash + child.getHeight();
             hash = 31 * hash + Arrays.hashCode(MATRIX_VALUES);
             hash = 31 * hash + Float.floatToIntBits(child.getAlpha());
+            hash = 31 * hash + clipBoundsHash(child);
             hash = 31 * hash + copiedStateHash(child);
         }
         return hash;
