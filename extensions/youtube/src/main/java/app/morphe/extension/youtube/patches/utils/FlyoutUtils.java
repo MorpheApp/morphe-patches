@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.patches.utils;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
@@ -67,8 +69,8 @@ import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.youtube.patches.AddToQueuePatch;
-import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
 import app.morphe.extension.youtube.patches.FeedFlyoutOrderPatch;
+import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
 import app.morphe.extension.youtube.patches.LocalQueuePatch;
 import app.morphe.extension.youtube.patches.LoopCountPatch;
 import app.morphe.extension.youtube.patches.MarkAsWatchedPatch;
@@ -146,6 +148,9 @@ public final class FlyoutUtils {
      * when they do not all fit. Its height is then limited by the space that the menu can use
      * in the window, which depends on the orientation and the window size, such as in split
      * screen, minus the space of the other items of the menu, so the whole menu fits.
+     * <p>
+     * If the user set an order for the items, the app list is hidden inside this view,
+     * and {@link FeedFlyoutOrderPatch} shows its rows between the injected items.
      */
     private static final class InjectedItemsScrollView extends ScrollView {
         /**
@@ -172,7 +177,11 @@ public final class FlyoutUtils {
          * App list that scrolls together with the injected items, or null if the injected items scroll on their own.
          */
         @Nullable
-        private final RecyclerView appList;
+        private final ViewGroup appList;
+        /**
+         * If the rows of the app list are shown between the injected items, instead of the list.
+         */
+        private final boolean hidesAppList;
         /**
          * Divider between the injected items and the app list, or null if it's not added yet.
          */
@@ -184,11 +193,13 @@ public final class FlyoutUtils {
         private boolean interceptingTouch;
 
         private InjectedItemsScrollView(Context context, ViewGroup menuContainer,
-                                        @Nullable PopupWindow popupWindow, @Nullable RecyclerView appList) {
+                                        @Nullable PopupWindow popupWindow, @Nullable ViewGroup appList,
+                                        boolean hidesAppList) {
             super(context);
             this.menuContainer = menuContainer;
             this.popupWindow = popupWindow;
             this.appList = appList;
+            this.hidesAppList = hidesAppList;
             appMenuWidth = menuContainer.getWidth();
 
             setVerticalScrollBarEnabled(false);
@@ -210,14 +221,23 @@ public final class FlyoutUtils {
 
             LinearLayout content = new LinearLayout(context);
             content.setOrientation(LinearLayout.VERTICAL);
+            if (hidesAppList) {
+                // Before the items, so the rows of the app are measured before the views that show them.
+                content.addView(new HiddenListLayout(context, appList), new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                ));
+            }
             content.addView(itemsContainer, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT
             ));
-            content.addView(appList, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-            ));
+            if (!hidesAppList) {
+                content.addView(appList, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                ));
+            }
             addView(content, new ScrollView.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT
@@ -357,24 +377,34 @@ public final class FlyoutUtils {
             final int index = menuInfo.adjustedIndex();
 
             if (menuContainer.getChildAt(index) instanceof RecyclerView appList) {
-                ViewGroup.LayoutParams appListParams = appList.getLayoutParams();
-                menuContainer.removeViewAt(index);
-
-                InjectedItemsScrollView injectedItems = new InjectedItemsScrollView(
-                        context, menuContainer, menuInfo.popupWindow(), appList);
-                ((MarginLayoutParams) injectedItems.itemsContainer.getLayoutParams()).topMargin = dragHandleHeight;
-                menuContainer.addView(injectedItems, index, appListParams);
-                return injectedItems;
+                return replaceAppList(context, menuInfo, appList, dragHandleHeight, false);
             }
 
             InjectedItemsScrollView injectedItems = new InjectedItemsScrollView(
-                    context, menuContainer, menuInfo.popupWindow(), null);
+                    context, menuContainer, menuInfo.popupWindow(), null, false);
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
             );
             params.topMargin = dragHandleHeight;
             menuContainer.addView(injectedItems, index, params);
+            return injectedItems;
+        }
+
+        /**
+         * Moves the app list, which is the item of the menu at the index, into a new view that takes its place.
+         */
+        static InjectedItemsScrollView replaceAppList(Context context, FlyoutMenuInfo menuInfo, ViewGroup appList,
+                                                      int dragHandleHeight, boolean hidesAppList) {
+            LinearLayout menuContainer = menuInfo.menuContainer();
+            final int index = menuInfo.adjustedIndex();
+            ViewGroup.LayoutParams appListParams = appList.getLayoutParams();
+            menuContainer.removeViewAt(index);
+
+            InjectedItemsScrollView injectedItems = new InjectedItemsScrollView(
+                    context, menuContainer, menuInfo.popupWindow(), appList, hidesAppList);
+            ((MarginLayoutParams) injectedItems.itemsContainer.getLayoutParams()).topMargin = dragHandleHeight;
+            menuContainer.addView(injectedItems, index, appListParams);
             return injectedItems;
         }
 
@@ -397,7 +427,7 @@ public final class FlyoutUtils {
                 view = parent;
             }
             Utils.hideViewByRemovingFromParentUnderCondition(true, view);
-            if (itemsContainer.getChildCount() > 0) {
+            if (hidesAppList || itemsContainer.getChildCount() > 0) {
                 return;
             }
 
@@ -590,6 +620,30 @@ public final class FlyoutUtils {
     }
 
     /**
+     * Holds the app list while its rows are shown elsewhere. The list has all its rows, also the rows
+     * that do not fit in the menu, but takes no space.
+     */
+    @SuppressLint("ViewConstructor")
+    private static final class HiddenListLayout extends FrameLayout {
+
+        private HiddenListLayout(Context context, ViewGroup appList) {
+            super(context);
+            setVisibility(INVISIBLE);
+            addView(appList, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+            ));
+        }
+
+        @Override
+        protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+            // A ListView only measures its first row if the height is not specified.
+            super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(Integer.MAX_VALUE >> 2, MeasureSpec.AT_MOST));
+            setMeasuredDimension(getMeasuredWidth(), 0);
+        }
+    }
+
+    /**
      * Playlist pages use the playlist id with this prefix as their browse id.
      */
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
@@ -662,6 +716,10 @@ public final class FlyoutUtils {
      * Text of the visible flyout buttons, by their name, to find the views of the buttons in the menu.
      */
     private static final Map<String, String> visibleFlyoutButtonTexts = new HashMap<>();
+    /**
+     * Name of the visible flyout buttons, by their text, to find the buttons of the views in the menu.
+     */
+    private static final Map<String, String> visibleFlyoutButtonNames = new HashMap<>();
     /**
      * If the app menu has a save item, also if the item is hidden by a Morphe setting.
      */
@@ -966,17 +1024,6 @@ public final class FlyoutUtils {
             public void onViewAttachedToWindow(@NonNull View view) {
                 // After the current layout pass, that binds the items of the menu.
                 view.post(addElements);
-                if (FeedFlyoutOrderPatch.isPatchIncluded() && !Settings.FEED_FLYOUT_ORDER.get().isEmpty()
-                        && !getFlyoutVideoId().isEmpty()) {
-                    // The posted injection needs the initial layout, but the unmodified
-                    // menu must not be rendered before that callback runs.
-                    view.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
-                        @Override public boolean onPreDraw() {
-                            view.getViewTreeObserver().removeOnPreDrawListener(this);
-                            return flyoutElementsPanelRef.get() == flyoutPanel;
-                        }
-                    });
-                }
             }
 
             @Override
@@ -1002,6 +1049,7 @@ public final class FlyoutUtils {
         flyoutElementsAdded = false;
         visibleFlyoutButtons.clear();
         visibleFlyoutButtonTexts.clear();
+        visibleFlyoutButtonNames.clear();
         flyoutHasAppSaveButton = false;
         injectedSaveButtonRef = new WeakReference<>(null);
         flyoutHasAppDownloadButton = false;
@@ -1023,9 +1071,14 @@ public final class FlyoutUtils {
         PlayerFlyoutMenuComponentsFilter.resetTopFlyoutMenuVisible();
     }
 
-    private static final Map<View, String> feedOrderInjectedLabels = new java.util.WeakHashMap<>();
-    // Scope the feed filter to the primary video menu, not player/nested menus.
-    private static boolean addingFeedVideoButtons;
+    /**
+     * @return If the open menu is of a video in a list, such as a feed, and not of the video player,
+     *         the Shorts player or a playlist.
+     */
+    private static boolean isFeedVideoFlyout() {
+        return !flyoutVideoId.isEmpty() && flyoutPlaylistId.isEmpty() && !isShortsPlayerFlyout
+                && !PlayerFlyoutMenuComponentsFilter.getTopFlyoutMenuVisible();
+    }
 
     private static void addFlyoutElements(Object flyoutPanel) {
         int nextButtonIndex = 0;
@@ -1035,49 +1088,56 @@ public final class FlyoutUtils {
         customItemTextRefs.clear();
 
         isShortsPlayerFlyout = isShortsPlayerMenu();
+
+        FlyoutMenuInfo sortableMenu = FeedFlyoutOrderPatch.isPatchIncluded() && isFeedVideoFlyout()
+                ? getFlyoutMenuInfo(flyoutPanel)
+                : null;
+        ViewGroup sortableList = sortableMenu == null ? null : getAppList(sortableMenu);
+        final boolean sortItems = sortableList != null && FeedFlyoutOrderPatch.isOrderSet();
+        if (sortItems) {
+            InjectedItemsScrollView.replaceAppList(sortableList.getContext(), sortableMenu, sortableList,
+                    getDragHandleHeight(sortableMenu.menuContainer()), true);
+        }
+
         if (isShortsPlayerFlyout) {
             nextButtonIndex = addShortsPlayerFlyoutButtons(flyoutPanel, nextButtonIndex);
         } else {
-            addingFeedVideoButtons = !getFlyoutVideoId().isEmpty()
-                    && !PlayerFlyoutMenuComponentsFilter.getTopFlyoutMenuVisible();
-            try {
-                nextButtonIndex = addVideoFlyoutButtons(flyoutPanel, nextButtonIndex);
-            } finally {
-                addingFeedVideoButtons = false;
-            }
+            nextButtonIndex = addVideoFlyoutButtons(flyoutPanel, nextButtonIndex);
         }
         // Menus opened without an element, such as the player settings menu, do not set the sender.
         // Otherwise, they get the items of the post the previous menu was opened from.
         senderViewRef = new WeakReference<>(null);
 
-        if (nextButtonIndex > 0) {
-            addFlyoutMenuItem(flyoutPanel, null, null, null, nextButtonIndex, true, null, null, true);
+        if (nextButtonIndex > 0 && !sortItems) {
+            addFlyoutMenuItem(flyoutPanel, null, null, null, null, nextButtonIndex, true, null, null, true);
         }
 
-        if (FeedFlyoutOrderPatch.isPatchIncluded() && !isShortsPlayerFlyout
-                && !getFlyoutVideoId().isEmpty() && !PlayerFlyoutMenuComponentsFilter.getTopFlyoutMenuVisible()) {
-            FlyoutMenuInfo info = getFlyoutMenuInfo(flyoutPanel);
-            if (info != null) {
-                LinearLayout menu = info.menuContainer();
-                ViewTreeObserver observer = menu.getViewTreeObserver();
-                observer.addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
-                    @Override public boolean onPreDraw() {
-                        if (!menu.isAttachedToWindow() || flyoutElementsPanelRef.get() != flyoutPanel) {
-                            if (observer.isAlive()) observer.removeOnPreDrawListener(this);
-                            return true;
-                        }
-                        if (FeedFlyoutOrderPatch.hasOverlay(menu)) return true;
-                        applyFeedOrder(flyoutPanel);
-                        // A newly added overlay needs one layout pass before it can draw.
-                        return !FeedFlyoutOrderPatch.hasOverlay(menu);
-                    }
-                });
+        if (sortableList != null) {
+            InjectedItemsScrollView injectedItems = getInjectedItems(sortableMenu.menuContainer());
+            LinearLayout itemsContainer = injectedItems == null ? null : injectedItems.itemsContainer;
+            if (sortItems) {
+                FeedFlyoutOrderPatch.showInOrder(itemsContainer, sortableList);
+            } else {
+                FeedFlyoutOrderPatch.discover(itemsContainer, sortableList);
             }
         }
 
         // Reset 'topFlyoutMenuVisible' field, once the buttons have been injected into the player's
         // overlay settings, to prevent them from also being added into nested menus.
         PlayerFlyoutMenuComponentsFilter.resetTopFlyoutMenuVisible();
+    }
+
+    /**
+     * @return The list with the items of the app, before any item is added, or null if the menu has no list.
+     */
+    @Nullable
+    private static ViewGroup getAppList(FlyoutMenuInfo menuInfo) {
+        View view = menuInfo.menuContainer().getChildAt(menuInfo.adjustedIndex());
+        if (view instanceof RecyclerView || view instanceof AbsListView) {
+            return (ViewGroup) view;
+        }
+        Logger.printDebug(() -> "Menu has no list: " + view);
+        return null;
     }
 
     /**
@@ -1096,7 +1156,7 @@ public final class FlyoutUtils {
         }
 
         if (nextButtonIndex > 0) {
-            addFlyoutMenuItem(flyoutPanel, null, null, null, nextButtonIndex, true, null, null, true);
+            addFlyoutMenuItem(flyoutPanel, null, null, null, null, nextButtonIndex, true, null, null, true);
         }
     }
 
@@ -1319,25 +1379,6 @@ public final class FlyoutUtils {
      * Idempotent, so it can run on every layout pass and reapply itself after the app
      * binds the list again.
      */
-    private static void applyFeedOrder(Object flyoutPanel) {
-        if (flyoutElementsPanelRef.get() != flyoutPanel) return;
-        FlyoutMenuInfo info = getFlyoutMenuInfo(flyoutPanel);
-        if (info == null) return;
-        LinearLayout menu = info.menuContainer();
-        if (menu.getChildCount() == 0) return;
-        View last = menu.getChildAt(menu.getChildCount() - 1);
-        InjectedItemsScrollView injected = null;
-        for (int i = 0; i < menu.getChildCount(); i++) {
-            if (menu.getChildAt(i) instanceof InjectedItemsScrollView scroll) injected = scroll;
-        }
-        if (injected != null && injected.appList != null) last = injected.appList;
-        if (!(last instanceof ViewGroup nativeList)) return;
-        FeedFlyoutOrderPatch.apply(menu, nativeList,
-                injected == null ? null : injected.itemsContainer,
-                injected == null ? null : injected.divider,
-                new HashMap<>(visibleFlyoutButtonTexts), feedOrderInjectedLabels);
-    }
-
     private static void onFlyoutListBound(Object flyoutPanel) {
         try {
             FlyoutMenuInfo menuInfo = getFlyoutMenuInfo(flyoutPanel);
@@ -1408,7 +1449,24 @@ public final class FlyoutUtils {
             View.OnClickListener clickListener,
             int index
     ) {
-        return addFlyoutMenuItem(flyoutPanel, icon, text, clickListener, index, false, null, null, true);
+        return addFlyoutMenuItem(flyoutPanel, icon, null, text, clickListener, index, false, null, null, true);
+    }
+
+    /**
+     * Adds an item that the menus of feed videos can have, which the user can sort and hide.
+     *
+     * @param id Identifies the item in the settings, also after the language or the text changes: the name of
+     *           the string with the name of the item, or the name of the button of the app that the item replaces.
+     */
+    public static int addFlyoutButton(
+            Object flyoutPanel,
+            Drawable icon,
+            String id,
+            String text,
+            View.OnClickListener clickListener,
+            int index
+    ) {
+        return addFlyoutMenuItem(flyoutPanel, icon, id, text, clickListener, index, false, null, null, true);
     }
 
     /**
@@ -1419,12 +1477,14 @@ public final class FlyoutUtils {
     public static int addFlyoutSaveButton(
             Object flyoutPanel,
             Drawable icon,
+            String id,
             String text,
             View.OnClickListener clickListener,
             int index,
             boolean isDownload
     ) {
-        final int nextIndex = addFlyoutButton(flyoutPanel, icon, text, clickListener, index);
+        final int nextIndex = addFlyoutButton(flyoutPanel, icon, id, text, clickListener, index);
+        // The index stays the same if the item is hidden.
         if (nextIndex > index && !customItemTextRefs.isEmpty()) {
             WeakReference<View> injectedRef = new WeakReference<>(customItemTextRefs.get(customItemTextRefs.size() - 1).get());
             if (isDownload) {
@@ -1476,12 +1536,13 @@ public final class FlyoutUtils {
     public static int addFlyoutButton(
             Object flyoutPanel,
             Drawable icon,
+            String id,
             String text,
             View.OnClickListener clickListener,
             int index,
             FlyoutButtonResource buttonResource
     ) {
-        return addFlyoutMenuItem(flyoutPanel, icon, text, clickListener, index, false, buttonResource, null, true);
+        return addFlyoutMenuItem(flyoutPanel, icon, id, text, clickListener, index, false, buttonResource, null, true);
     }
 
     /**
@@ -1500,12 +1561,13 @@ public final class FlyoutUtils {
             View endView,
             boolean enabled
     ) {
-        return addFlyoutMenuItem(flyoutPanel, icon, text, clickListener, index, false, null, endView, enabled);
+        return addFlyoutMenuItem(flyoutPanel, icon, null, text, clickListener, index, false, null, endView, enabled);
     }
 
     private static int addFlyoutMenuItem(
             Object flyoutPanel,
             @Nullable Drawable icon,
+            @Nullable String id,
             @Nullable String text,
             @Nullable View.OnClickListener clickListener,
             int index,
@@ -1515,11 +1577,8 @@ public final class FlyoutUtils {
             boolean enabled
     ) {
         try {
-            // Use the same exact, case-insensitive label filter as the native menu.
-            // Skipping insertion avoids empty containers and orphaned dividers when all
-            // Morphe actions are hidden. The next insertion index must not advance.
-            if (!isDivider && addingFeedVideoButtons && text != null
-                    && LayoutComponentsFilter.shouldHideInjectedFeedFlyoutItem(text)) {
+            if (id != null && isFeedVideoFlyout()
+                    && LayoutComponentsFilter.shouldHideInjectedFeedFlyoutItem(getFlyoutItemName(id, text))) {
                 return index;
             }
 
@@ -1534,16 +1593,7 @@ public final class FlyoutUtils {
             }
 
             LinearLayout menuContainer = menuInfo.menuContainer();
-            InjectedItemsScrollView currentInjectedItems = null;
-
-            for (int i = 0,
-                 injectedItemsCount = menuContainer.getChildCount();
-                 i < injectedItemsCount; i++
-            ) {
-                if (menuContainer.getChildAt(i) instanceof InjectedItemsScrollView injectedItems) {
-                    currentInjectedItems = injectedItems;
-                }
-            }
+            InjectedItemsScrollView currentInjectedItems = getInjectedItems(menuContainer);
 
             if (isDivider) {
                 if (currentInjectedItems == null) {
@@ -1558,11 +1608,17 @@ public final class FlyoutUtils {
                             context, menuInfo, getDragHandleHeight(menuContainer));
                 }
 
-                View item = addFlyoutButton(context, currentInjectedItems.itemsContainer, icon,
-                        text, clickListener, buttonResource, endView, enabled);
-                if (FeedFlyoutOrderPatch.isPatchIncluded() && text != null) {
-                    feedOrderInjectedLabels.put(item, text);
-                }
+                View item = addFlyoutButton(
+                        context,
+                        currentInjectedItems.itemsContainer,
+                        icon,
+                        text,
+                        clickListener,
+                        buttonResource,
+                        endView,
+                        enabled
+                );
+                item.setTag(id);
                 currentInjectedItems.itemsContainer.addView(item);
             }
 
@@ -1577,6 +1633,28 @@ public final class FlyoutUtils {
         }
 
         return -1;
+    }
+
+    /**
+     * @return The view with the injected items, or null if no item was added to the menu.
+     */
+    @Nullable
+    private static InjectedItemsScrollView getInjectedItems(LinearLayout menuContainer) {
+        for (int i = 0, count = menuContainer.getChildCount(); i < count; i++) {
+            if (menuContainer.getChildAt(i) instanceof InjectedItemsScrollView injectedItems) {
+                return injectedItems;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * @param id   The id of an item of the menus of feed videos.
+     * @param text The text of the item in the menu.
+     * @return The name of the item in the settings, without a changing part such as the size of the queue.
+     */
+    public static String getFlyoutItemName(String id, String text) {
+        return id.startsWith("morphe_") ? str(id) : text;
     }
 
     /**
@@ -1630,7 +1708,7 @@ public final class FlyoutUtils {
                 flyoutHasAppSaveButton = true;
                 removeInjectedItem(injectedSaveButtonRef.get());
                 injectedSaveButtonRef = new WeakReference<>(null);
-            } else if (!flyoutHasAppDownloadButton && name.startsWith(APP_DOWNLOAD_BUTTON_PREFIX)) {
+            } else if (!flyoutHasAppDownloadButton && isAppDownloadButton(name)) {
                 flyoutHasAppDownloadButton = true;
                 removeInjectedItem(injectedDownloadButtonRef.get());
                 injectedDownloadButtonRef = new WeakReference<>(null);
@@ -1664,6 +1742,7 @@ public final class FlyoutUtils {
         visibleFlyoutButtons.add(new Pair<>(currentButtonName, currentButtonIndex));
         if (Utils.isNotEmpty(buttonText)) {
             visibleFlyoutButtonTexts.putIfAbsent(currentButtonName, buttonText.toString());
+            visibleFlyoutButtonNames.putIfAbsent(buttonText.toString(), currentButtonName);
         }
     }
 
@@ -1673,6 +1752,21 @@ public final class FlyoutUtils {
     @Nullable
     public static String getVisibleFlyoutButtonText(String buttonName) {
         return visibleFlyoutButtonTexts.get(buttonName);
+    }
+
+    /**
+     * @return The name of the visible flyout button, or null if it's not known.
+     */
+    @Nullable
+    public static String getVisibleFlyoutButtonName(String buttonText) {
+        return visibleFlyoutButtonNames.get(buttonText);
+    }
+
+    /**
+     * @return If the button is a download item of the app, which has a different name for each state of the download.
+     */
+    public static boolean isAppDownloadButton(String buttonName) {
+        return buttonName.startsWith(APP_DOWNLOAD_BUTTON_PREFIX);
     }
 
     public static List<Pair<String, Integer>> getVisibleFlyoutButtons() {

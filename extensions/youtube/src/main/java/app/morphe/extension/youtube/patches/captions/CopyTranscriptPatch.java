@@ -219,6 +219,7 @@ public final class CopyTranscriptPatch {
         nextButtonIndex = FlyoutUtils.addFlyoutButton(
                 flyoutPanel,
                 ResourceUtils.getDrawable(CopyVideoLinkButton.COPY_ICON),
+                "morphe_copy_transcript_title",
                 str("morphe_copy_transcript_title"),
                 v -> {
                     FlyoutUtils.dismissFlyout();
@@ -228,7 +229,7 @@ public final class CopyTranscriptPatch {
                 nextButtonIndex,
                 resource
         );
-        return FlyoutUtils.addFlyoutButton(flyoutPanel, exportIcon(), str(EXPORT_TITLE), view -> {
+        return FlyoutUtils.addFlyoutButton(flyoutPanel, exportIcon(), EXPORT_TITLE, str(EXPORT_TITLE), view -> {
             FlyoutUtils.dismissFlyout();
             if (account == AuthUtils.getAccountEpoch() && playback == VideoInformation.captionPlaybackEpoch()
                     && videoId.equals(VideoInformation.getVideoId())) startExport(view.getContext(), videoId);

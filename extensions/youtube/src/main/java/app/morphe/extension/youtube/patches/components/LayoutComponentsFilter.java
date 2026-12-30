@@ -3118,19 +3118,17 @@ public final class LayoutComponentsFilter extends Filter {
         return true;
     }
 
-    /** Discover Morphe-added feed actions in the same checklist as native items. */
+    /**
+     * The filter also has the items Morphe adds to the menus of feed videos.
+     *
+     * @param menuTitle Name of the item, without a changing part such as the size of the queue.
+     */
     public static boolean shouldHideInjectedFeedFlyoutItem(String menuTitle) {
         if (!isPatchIncluded() || !Settings.HIDE_FEED_FLYOUT_MENU.get()) {
             return false;
         }
         flyoutMenuNames.add(menuTitle);
         return isFlyoutMenuFiltered(menuTitle);
-    }
-
-    /** Checks whether the feed filter is enabled and an item matches it. */
-    public static boolean shouldHideFeedFlyoutItem(String menuTitle) {
-        return isPatchIncluded() && Settings.HIDE_FEED_FLYOUT_MENU.get()
-                && isFlyoutMenuFiltered(menuTitle);
     }
 
     /**

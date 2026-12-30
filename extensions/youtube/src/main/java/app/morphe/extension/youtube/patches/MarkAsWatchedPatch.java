@@ -58,6 +58,7 @@ public final class MarkAsWatchedPatch {
             return FlyoutUtils.addFlyoutButton(
                     flyoutPanel,
                     icon,
+                    "morphe_mark_as_watched_flyout_action",
                     str("morphe_mark_as_watched_flyout_action"),
                     v -> {
                         FlyoutUtils.dismissFlyout();

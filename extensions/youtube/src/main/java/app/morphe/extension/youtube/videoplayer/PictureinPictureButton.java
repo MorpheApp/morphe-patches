@@ -51,6 +51,7 @@ public class PictureinPictureButton {
             nextButtonIndex = FlyoutUtils.addFlyoutButton(
                     flyoutPanel,
                     icon,
+                    "morphe_pip_button_flyout_name",
                     pipButtonName,
                     v -> PictureinPictureButtonPatch.enterPictureInPicture(),
                     nextButtonIndex
