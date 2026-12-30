@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/7343
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -16,15 +16,20 @@ import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.hide.general.HideTimeBarChapterTitleFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.fix.videoactionbar.LandscapeFullscreenPivotFeatureFlagFingerprint
+import app.morphe.patches.youtube.misc.fix.videoactionbar.PortraitFullscreenPivotFeatureFlagFingerprint
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/MoveChapterTitlePatch;"
-private const val ANCHOR_TAG = "morphe_chapter_title_above_anchor"
+private const val ANCHOR_ID = "@+id/morphe_chapter_title_anchor"
 
 @Suppress("unused")
 val moveChapterTitlePatch = patch(
@@ -34,6 +39,7 @@ val moveChapterTitlePatch = patch(
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
+        versionCheckPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -67,7 +73,6 @@ val moveChapterTitlePatch = patch(
                     // Skip alternate layouts where timestamps_container is nested inside another container
                     // (e.g. aligned at the bottom-right next to the fullscreen button).
                     if (parent !== timestampsContainer.parent) return@use
-                    if (layout.elementByAttributeOrNull("android:tag", ANCHOR_TAG) != null) return@use
 
                     val constraintAttr = chapterContainer.attributeNames.firstOrNull {
                         it.endsWith(":layout_constraintLeft_toLeftOf") ||
@@ -86,8 +91,9 @@ val moveChapterTitlePatch = patch(
 
                     // Keep a hidden Space carrying native ConstraintLayout.LayoutParams compiled by
                     // the app so runtime toggling swaps constraints without obfuscated field reflection.
+                    // The app requires that all views of the layout have an id.
                     parent.insertChild(chapterContainer.index + 1, "Space") {
-                        setAttribute("android:tag", ANCHOR_TAG)
+                        setAttribute("android:id", ANCHOR_ID)
                         setAttribute("android:layout_width", "0dp")
                         setAttribute("android:layout_height", "wrap_content")
                         setAttribute("android:visibility", "gone")
@@ -121,6 +127,18 @@ val moveChapterTitlePatch = patch(
                 addInstruction(
                     index + 1,
                     "invoke-static { v$register }, $EXTENSION_CLASS->moveChapterTitle(Landroid/view/View;)V"
+                )
+            }
+        }
+
+        if (is_21_49_or_greater) {
+            listOf(
+                PortraitFullscreenPivotFeatureFlagFingerprint,
+                LandscapeFullscreenPivotFeatureFlagFingerprint
+            ).forEach {
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    "$EXTENSION_CLASS->useFullscreenPivot(Z)Z"
                 )
             }
         }

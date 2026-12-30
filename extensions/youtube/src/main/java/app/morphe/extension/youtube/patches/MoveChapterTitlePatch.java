@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/7343
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -95,19 +95,22 @@ public final class MoveChapterTitlePatch {
         }
     }
 
-    static final String ANCHOR_TAG = "morphe_chapter_title_above_anchor";
     private static final int MAX_PARENT_DEPTH = 4;
 
+    private static int anchorId;
     private static int chapterContainerId;
     private static int tapContainerId;
     private static int timestampsContainerId;
     private static int actionsId;
+    private static int fullscreenButtonId;
+    private static int captionLineId;
     private static boolean idsResolved;
 
     private static void resolveIdsIfNeeded() {
         if (idsResolved) {
             return;
         }
+        anchorId = ResourceUtils.getIdentifier(ResourceType.ID, "morphe_chapter_title_anchor");
         chapterContainerId = ResourceUtils.getIdentifier(
                 ResourceType.ID, "time_bar_chapter_title_container");
         tapContainerId = ResourceUtils.getIdentifier(
@@ -115,6 +118,8 @@ public final class MoveChapterTitlePatch {
         timestampsContainerId = ResourceUtils.getIdentifier(
                 ResourceType.ID, "timestamps_container");
         actionsId = ResourceUtils.getIdentifier(ResourceType.ID, "quick_actions_element_container");
+        fullscreenButtonId = ResourceUtils.getIdentifier(ResourceType.ID, "fullscreen_button");
+        captionLineId = ResourceUtils.getIdentifier(ResourceType.ID, "subtitle_window_identifier");
         idsResolved = true;
     }
 
@@ -166,7 +171,7 @@ public final class MoveChapterTitlePatch {
 
         try {
             resolveIdsIfNeeded();
-            if (chapterContainerId == 0 || timestampsContainerId == 0) {
+            if (anchorId == 0 || chapterContainerId == 0 || timestampsContainerId == 0) {
                 return;
             }
 
@@ -189,7 +194,7 @@ public final class MoveChapterTitlePatch {
                 return;
             }
 
-            View anchor = bottomUiContainer.findViewWithTag(ANCHOR_TAG);
+            View anchor = bottomUiContainer.findViewById(anchorId);
             View timestampsContainer = bottomUiContainer.findViewById(timestampsContainerId);
             if (anchor == null
                     || timestampsContainer == null
@@ -214,6 +219,15 @@ public final class MoveChapterTitlePatch {
         }
     }
 
+    /**
+     * Injection point.
+     * With these flags the app lays out the bottom of the player again after it is created,
+     * which puts the moved title back into the time row and on top of the time.
+     */
+    public static boolean useFullscreenPivot(boolean original) {
+        return original && !Settings.MOVE_CHAPTER_TITLE_ABOVE_TIMESTAMP.get();
+    }
+
     /** Apply overlay reservations to the native row even while its constraints are parked. */
     public static ViewGroup.LayoutParams timeRowParams(View container) {
         if (chapterContainerId != 0 && container.getTag(chapterContainerId) instanceof Controller controller) {
@@ -233,6 +247,10 @@ public final class MoveChapterTitlePatch {
         final int originalMinHeight;
         final ViewGroup.MarginLayoutParams aboveMargins;
         final List<Runnable> restore = new ArrayList<>();
+        @Nullable
+        View raisedCaptions;
+        final int[] titleLocation = new int[2];
+        final int[] captionsLocation = new int[2];
         ActionSlot slot;
         ActionSwap swap;
 
@@ -263,64 +281,109 @@ public final class MoveChapterTitlePatch {
         @Override
         public void onGlobalLayout() {
             try {
-                boolean landscape = bottom.getResources().getConfiguration().orientation
-                        == Configuration.ORIENTATION_LANDSCAPE;
-                Placement target = placement(Settings.MOVE_CHAPTER_TITLE_ABOVE_TIMESTAMP.get(),
-                        landscape, Settings.CHAPTER_TITLE_LANDSCAPE_POSITION.get(),
-                        Settings.SWAP_CHAPTER_TITLE_QUICK_ACTIONS.get());
-                if (swap != null) {
-                    if (target == Placement.SWAP && swap.isActive()) {
-                        swap.updateTimestampInset(timestampsContainer);
-                        return;
-                    }
-                    clearSlot();
-                }
-                View actions = null;
-                if ((target == Placement.ACTIONS || target == Placement.SWAP)
-                        && actionsId != 0 && chapterContainer.isShown()) {
-                    actions = slot != null && slot.actions.isAttachedToWindow()
-                            ? slot.actions : bottom.getRootView().findViewById(actionsId);
-                }
-                if (actions != null && (!actions.isShown() || actions.getHeight() == 0)) actions = null;
-                if (slot != null && (target != Placement.ACTIONS || slot.actions != actions
-                        || slot.actions.getLayoutParams() != slot.margins)) {
-                    clearSlot();
-                }
-
-                if (target == Placement.ORIGINAL) {
-                    if (!restore.isEmpty()) {
-                        restore.forEach(Runnable::run);
-                        restore.clear();
-                        chapterContainer.setLayoutParams(original);
-                    }
-                    return;
-                }
-                if (restore.isEmpty()) moveAbove();
-                View chip = tapContainer != null ? tapContainer : chapterTitleView;
-                if (actions != null && target == Placement.SWAP) {
-                    // Include any intermediate wrapper YouTube uses for the title.
-                    while (chip.getParent() instanceof ViewGroup wrapper && wrapper != chapterContainer) {
-                        chip = wrapper;
-                    }
-                    if (chapterContainer instanceof ViewGroup row && chip.getParent() == row
-                            && actions.getParent() instanceof ViewGroup parent && chip.isShown()
-                            && parent != row && !isAncestor(actions, bottom)) {
-                        swap = new ActionSwap(actions, parent, chip, row);
-                        chapterContainer.setMinimumHeight(originalMinHeight);
-                        chapterContainer.setLayoutParams(original);
-                        swap.install();
-                    }
-                } else if (actions != null) {
-                    if (slot == null) {
-                        slot = ActionSlot.create(actions, chip, chapterTitleView);
-                    }
-                    if (slot != null) slot.update();
-                }
+                placeTitle();
+                raiseCaptions();
             } catch (Exception ex) {
                 bottom.getViewTreeObserver().removeOnGlobalLayoutListener(this);
                 clearSlot();
                 Logger.printException(() -> "Could not position chapter title", ex);
             }
+        }
+
+        private void placeTitle() {
+            boolean landscape = bottom.getResources().getConfiguration().orientation
+                    == Configuration.ORIENTATION_LANDSCAPE;
+            Placement target = placement(Settings.MOVE_CHAPTER_TITLE_ABOVE_TIMESTAMP.get(),
+                    landscape, Settings.CHAPTER_TITLE_LANDSCAPE_POSITION.get(),
+                    Settings.SWAP_CHAPTER_TITLE_QUICK_ACTIONS.get());
+            if (swap != null) {
+                if (target == Placement.SWAP && swap.isActive(timestampsContainer)
+                        && fitsTimeRow(swap.actionsWidth)) {
+                    swap.update(timestampsContainer, layoutConfig().horizontalMargin);
+                    return;
+                }
+                clearSlot();
+            }
+            View actions = null;
+            if ((target == Placement.ACTIONS || target == Placement.SWAP)
+                    && actionsId != 0 && chapterContainer.isShown()) {
+                actions = slot != null && slot.actions.isAttachedToWindow()
+                        ? slot.actions : bottom.getRootView().findViewById(actionsId);
+            }
+            if (actions != null && (!actions.isShown() || actions.getHeight() == 0)) actions = null;
+            if (slot != null && (target != Placement.ACTIONS || slot.actions != actions
+                    || slot.actions.getLayoutParams() != slot.margins)) {
+                clearSlot();
+            }
+
+            if (target == Placement.ORIGINAL) {
+                if (!restore.isEmpty()) {
+                    restore.forEach(Runnable::run);
+                    restore.clear();
+                    chapterContainer.setLayoutParams(original);
+                }
+                return;
+            }
+            if (restore.isEmpty()) moveAbove();
+            updateAboveMargin();
+            View chip = tapContainer != null ? tapContainer : chapterTitleView;
+            if (actions != null && target == Placement.SWAP) {
+                // Include any intermediate wrapper YouTube uses for the title.
+                while (chip.getParent() instanceof ViewGroup wrapper && wrapper != chapterContainer) {
+                    chip = wrapper;
+                }
+                if (chapterContainer instanceof ViewGroup row && chip.getParent() == row
+                        && actions.getParent() instanceof ViewGroup parent && chip.isShown()
+                        && parent != row && !isAncestor(actions, bottom)) {
+                    final int actionsWidth = ActionBounds.occupiedWidth(actions);
+                    if (actionsWidth > 0 && fitsTimeRow(actionsWidth)) {
+                        swap = new ActionSwap(actions, parent, chip, row, actionsWidth);
+                        useTimeRow(true);
+                        swap.install(layoutConfig().horizontalMargin);
+                    }
+                }
+            } else if (actions != null) {
+                if (slot == null) {
+                    slot = ActionSlot.create(actions, chip, chapterTitleView);
+                }
+                if (slot != null) {
+                    slot.update();
+                    // Without the title the row stays where other views expect it.
+                    useTimeRow(slot.isPlaced());
+                }
+            }
+        }
+
+        /** The app shows the captions directly above the time, which is where the title is. */
+        private void raiseCaptions() {
+            final boolean titleAbove = chapterContainer.getLayoutParams() == aboveMargins
+                    && chapterTitleView.isShown() && chapterContainer.getHeight() > 0;
+            if (!titleAbove) {
+                if (raisedCaptions != null) {
+                    raisedCaptions.setTranslationY(0);
+                    raisedCaptions = null;
+                }
+                return;
+            }
+
+            View line = captionLineId == 0 ? null : bottom.getRootView().findViewById(captionLineId);
+            if (line == null || !(line.getParent() instanceof View window)
+                    || !(window.getParent() instanceof ViewGroup captions)) return;
+
+            chapterContainer.getLocationInWindow(titleLocation);
+            captions.getLocationInWindow(captionsLocation);
+            final int titleTop = titleLocation[1] - captionsLocation[1] + Math.round(captions.getTranslationY());
+            int offset = 0;
+            for (int i = 0, count = captions.getChildCount(); i < count; i++) {
+                View caption = captions.getChildAt(i);
+                if (caption.getVisibility() != View.VISIBLE) continue;
+                final int top = caption.getTop() + Math.round(caption.getTranslationY());
+                offset = Math.min(offset, captionOffset(top, top + caption.getHeight(),
+                        titleTop, titleTop + chapterContainer.getHeight()));
+            }
+            // Move the parent of the captions, because the position of a caption can be changed by its style.
+            if (captions.getTranslationY() != offset) captions.setTranslationY(offset);
+            raisedCaptions = captions;
         }
 
         private static boolean isAncestor(View ancestor, View view) {
@@ -331,15 +394,58 @@ public final class MoveChapterTitlePatch {
         }
 
         private void clearSlot() {
+            if (swap == null && slot == null) return;
             if (swap != null) {
                 swap.remove();
                 swap = null;
-                chapterContainer.setMinimumHeight(0);
-                chapterContainer.setLayoutParams(aboveMargins);
             }
             if (slot != null) {
                 slot.remove();
                 slot = null;
+            }
+            useTimeRow(false);
+        }
+
+        /** Put the row next to the time, or above the time if the title is in the row. */
+        private void useTimeRow(boolean timeRow) {
+            ViewGroup.LayoutParams params = timeRow ? original : aboveMargins;
+            if (chapterContainer.getLayoutParams() != params) {
+                chapterContainer.setMinimumHeight(timeRow ? originalMinHeight : 0);
+                chapterContainer.setLayoutParams(params);
+            }
+        }
+
+        /** If the quick actions fit between the time and the buttons at the end of the time row. */
+        private boolean fitsTimeRow(int actionsWidth) {
+            View fullscreenButton = fullscreenButtonId == 0 ? null : bottom.findViewById(fullscreenButtonId);
+            final int end = fullscreenButton != null && fullscreenButton.getVisibility() == View.VISIBLE
+                    && fullscreenButton.getWidth() > 0 ? fullscreenButton.getLeft() : bottom.getWidth();
+            final int reserved = original instanceof ViewGroup.MarginLayoutParams params
+                    ? params.getMarginEnd() : 0;
+            return fitsActions(end - reserved - timestampsContainer.getRight(), actionsWidth);
+        }
+
+        private LayoutConfig layoutConfig() {
+            int leftMargin = 0;
+            int marginStart = 0;
+            if (timestampsContainer.getLayoutParams() instanceof ViewGroup.MarginLayoutParams margins) {
+                leftMargin = margins.leftMargin;
+                marginStart = margins.getMarginStart();
+            }
+            return computeLayoutConfig(tapContainer != null, leftMargin, marginStart,
+                    timestampsContainer.getPaddingStart(), Dim.dp16, Dim.dp2, Dim.dp2);
+        }
+
+        /** The app uses a different margin for the time in portrait and in landscape. */
+        private void updateAboveMargin() {
+            final int margin = layoutConfig().horizontalMargin;
+            if (aboveMargins.leftMargin == margin && aboveMargins.rightMargin == margin) return;
+            aboveMargins.setMarginStart(margin);
+            aboveMargins.setMarginEnd(margin);
+            aboveMargins.leftMargin = margin;
+            aboveMargins.rightMargin = margin;
+            if (chapterContainer.getLayoutParams() == aboveMargins) {
+                chapterContainer.setLayoutParams(aboveMargins);
             }
         }
 
@@ -352,33 +458,13 @@ public final class MoveChapterTitlePatch {
         }
 
         private void moveAbove() {
-            int tsLeftMargin = 0;
-            int tsMarginStart = 0;
-            if (timestampsContainer.getLayoutParams() instanceof ViewGroup.MarginLayoutParams tsMargins) {
-                tsLeftMargin = tsMargins.leftMargin;
-                tsMarginStart = tsMargins.getMarginStart();
-            }
-
-            final boolean isModernLayout = tapContainer != null;
-            LayoutConfig config = computeLayoutConfig(
-                    isModernLayout,
-                    tsLeftMargin,
-                    tsMarginStart,
-                    timestampsContainer.getPaddingStart(),
-                    Dim.dp16,
-                    Dim.dp2,
-                    Dim.dp2
-            );
+            LayoutConfig config = layoutConfig();
 
             // Span the full row width minus horizontal margins and hug the chip height.
             restore.add(() -> chapterContainer.setMinimumHeight(originalMinHeight));
             chapterContainer.setMinimumHeight(0);
             aboveMargins.width = 0;
             aboveMargins.height = ViewGroup.LayoutParams.WRAP_CONTENT;
-            aboveMargins.setMarginStart(config.horizontalMargin);
-            aboveMargins.setMarginEnd(config.horizontalMargin);
-            aboveMargins.leftMargin = config.horizontalMargin;
-            aboveMargins.rightMargin = config.horizontalMargin;
             aboveMargins.bottomMargin = config.bottomMargin;
 
             if (tapContainer != null) {
@@ -463,16 +549,18 @@ public final class MoveChapterTitlePatch {
         final View chip;
         final ViewGroup row;
         final FrameLayout titleHost;
+        final int actionsWidth;
         final int actionIndex;
         final int chipIndex;
         final ViewGroup.LayoutParams actionParams;
         final ViewGroup.LayoutParams chipParams;
 
-        ActionSwap(View actions, ViewGroup parent, View chip, ViewGroup row) {
+        ActionSwap(View actions, ViewGroup parent, View chip, ViewGroup row, int actionsWidth) {
             this.actions = actions;
             this.parent = parent;
             this.chip = chip;
             this.row = row;
+            this.actionsWidth = actionsWidth;
             titleHost = new FrameLayout(parent.getContext());
             titleHost.setId(View.generateViewId());
             actionIndex = parent.indexOfChild(actions);
@@ -481,17 +569,30 @@ public final class MoveChapterTitlePatch {
             chipParams = chip.getLayoutParams();
         }
 
-        void install() {
+        void install(int titleMargin) {
             parent.removeView(actions);
             parent.addView(titleHost, actionIndex, actionParams);
             row.removeView(chip);
-            titleHost.addView(chip, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.START | Gravity.CENTER_VERTICAL));
+            FrameLayout.LayoutParams titleParams = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.START | Gravity.CENTER_VERTICAL);
+            titleParams.setMarginStart(titleMargin);
+            titleHost.addView(chip, titleParams);
             row.addView(actions, chipIndex, new ViewGroup.MarginLayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         }
 
-        void updateTimestampInset(View timestamps) {
+        void update(View timestamps, int titleMargin) {
+            // The app hides the time while seeking and shows the preview of the seekbar in its place.
+            final float alpha = timestamps.getVisibility() == View.INVISIBLE ? 0 : 1;
+            if (actions.getAlpha() != alpha) actions.setAlpha(alpha);
+
+            // Start the title where the time starts.
+            if (chip.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params
+                    && params.getMarginStart() != titleMargin) {
+                params.setMarginStart(titleMargin);
+                chip.setLayoutParams(params);
+            }
+
             // The native chapter anchor overlaps the timestamp. Both layouts use physical
             // left/right constraints. Keep the entire timestamp hit area clear as it resizes.
             if (actions.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params) {
@@ -504,12 +605,18 @@ public final class MoveChapterTitlePatch {
             }
         }
 
-        boolean isActive() {
+        /**
+         * The title is hidden if the video has no chapters, but also while seeking and while the
+         * player controls are hidden. The time is hidden as well then, and the seekbar must not move.
+         */
+        boolean isActive(View timestamps) {
             return actions.getParent() == row && chip.getParent() == titleHost
-                    && titleHost.getParent() == parent && actions.isShown() && chip.isShown();
+                    && titleHost.getParent() == parent
+                    && ((actions.isShown() && chip.isShown()) || !timestamps.isShown());
         }
 
         void remove() {
+            actions.setAlpha(1);
             if (actions.getParent() == row) row.removeView(actions);
             if (chip.getParent() == titleHost) titleHost.removeView(chip);
             if (titleHost.getParent() == parent) parent.removeView(titleHost);
@@ -520,6 +627,19 @@ public final class MoveChapterTitlePatch {
                 parent.addView(actions, Math.min(actionIndex, parent.getChildCount()), actionParams);
             }
         }
+    }
+
+    /** Distance to move a caption so it ends where the title starts, or zero if they do not overlap. */
+    static int captionOffset(int captionTop, int captionBottom, int titleTop, int titleBottom) {
+        return captionTop < titleBottom && captionBottom > titleTop ? titleTop - captionBottom : 0;
+    }
+
+    /**
+     * The quick actions shrink if the row is too narrow. With less than 3/4 of their width
+     * the buttons are too close to each other to tap the right one.
+     */
+    static boolean fitsActions(int available, int actionsWidth) {
+        return available * 4 >= actionsWidth * 3;
     }
 
     static int timestampInset(int timeRight, int rowLeft) {
@@ -596,6 +716,15 @@ public final class MoveChapterTitlePatch {
             rtl = row.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
         }
 
+        /** Width of all controls of the row, or zero if it is not known. */
+        static int occupiedWidth(View row) {
+            ActionBounds bounds = new ActionBounds(row);
+            if (!bounds.collect(row)) return 0;
+            int width = 0;
+            for (ActionSpan span : bounds.spans) width += span.end() - span.start();
+            return width;
+        }
+
         void add(Rect bounds) {
             int left = Math.max(0, bounds.left - rowScreen[0]);
             int right = Math.min(row.getWidth(), bounds.right - rowScreen[0]);
@@ -653,8 +782,9 @@ public final class MoveChapterTitlePatch {
                     info.setQueryFromAppProcessEnabled(view, true);
                     if (collectNode(info) && spans.size() > before) return true;
                 }
-            } catch (RuntimeException ignored) {
+            } catch (RuntimeException ex) {
                 // Some hosts do not support direct queries.
+                Logger.printInfo(() -> "Could not query the quick actions", ex);
             }
             spans.subList(before, spans.size()).clear();
             verticalSpans.subList(before, verticalSpans.size()).clear();
@@ -875,6 +1005,10 @@ public final class MoveChapterTitlePatch {
             chipParams = chip.getLayoutParams();
             slot = new FrameLayout(host.getContext());
             gap = Dim.dp8;
+        }
+
+        boolean isPlaced() {
+            return slot.getParent() != null;
         }
 
         void update() {

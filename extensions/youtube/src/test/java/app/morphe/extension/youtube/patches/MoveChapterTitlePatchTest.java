@@ -99,6 +99,22 @@ public class MoveChapterTitlePatchTest {
     }
 
     @Test
+    public void swapRequiresThreeQuartersOfTheActionsWidth() {
+        assertTrue(MoveChapterTitlePatch.fitsActions(1412, 1412));
+        assertTrue(MoveChapterTitlePatch.fitsActions(1059, 1412));
+        assertFalse(MoveChapterTitlePatch.fitsActions(1058, 1412));
+        assertFalse(MoveChapterTitlePatch.fitsActions(-20, 1412));
+    }
+
+    @Test
+    public void captionIsRaisedOnlyIfItOverlapsTheTitle() {
+        assertEquals(-78, MoveChapterTitlePatch.captionOffset(675, 767, 689, 759));
+        assertEquals(0, MoveChapterTitlePatch.captionOffset(597, 689, 689, 759));
+        assertEquals(0, MoveChapterTitlePatch.captionOffset(907, 999, 689, 759));
+        assertEquals(0, MoveChapterTitlePatch.captionOffset(20, 112, 689, 759));
+    }
+
+    @Test
     public void adaptiveSizeChoosesLargestFittingSize() {
         assertEquals(28, MoveChapterTitlePatch.largestFittingTextSize(14, 50, size -> size <= 28));
         assertEquals(50, MoveChapterTitlePatch.largestFittingTextSize(14, 50, size -> true));
