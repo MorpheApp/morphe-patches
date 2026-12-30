@@ -82,8 +82,8 @@ public final class MarkWatchedRequest {
     private static void markWatched(String videoId, long positionMillis,
                                     @Nullable Consumer<Boolean> onResult, boolean notifySignedOut) {
         Objects.requireNonNull(videoId);
-        if (AuthUtils.isNotLoggedIn()) {
-            Logger.printDebug(() -> "Not logged in, not marking as watched: " + videoId);
+        if (AuthUtils.isNotLoggedIn() || (notifySignedOut && AuthUtils.isIncognito())) {
+            Logger.printDebug(() -> "Not signed in or incognito, not marking as watched: " + videoId);
             if (notifySignedOut && onResult != null) {
                 Utils.runOnMainThread(() -> onResult.accept(false));
             }
@@ -91,8 +91,13 @@ public final class MarkWatchedRequest {
         }
         // The headers of the account that is signed in now, not when the request runs.
         Map<String, String> authHeaders = AuthUtils.getRequestHeader();
+        Object requestAccountEpoch = AuthUtils.getAccountEpoch();
         Utils.runOnBackgroundThread(() -> {
-            final boolean marked = sendRequest(videoId, positionMillis, authHeaders);
+            // A queued offline report must never be sent after changing account or
+            // entering incognito, even if it was accepted before the transition.
+            final boolean marked = notifySignedOut
+                    && (AuthUtils.isIncognito() || requestAccountEpoch != AuthUtils.getAccountEpoch())
+                    ? false : sendRequest(videoId, positionMillis, authHeaders);
             if (onResult != null) {
                 Utils.runOnMainThread(() -> onResult.accept(marked));
             }
