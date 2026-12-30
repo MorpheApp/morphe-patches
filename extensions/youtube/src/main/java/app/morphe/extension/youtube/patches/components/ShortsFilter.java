@@ -129,10 +129,15 @@ public final class ShortsFilter extends Filter {
      */
     private static final String REEL_PLAYER_OVERLAY_PATH = "reel_player_overlay.e";
     /**
+     * The same overlay with another template, which the server sends to some accounts.
+     */
+    private static final String REEL_PLAYER_OVERLAY_CSS_PATH = "reel_player_overlay_css.e";
+    /**
      * Templates of the Shorts player overlay, and of its parts if the server sends them as elements of their own.
      */
     private static final String[] PLAYER_OVERLAY_TEMPLATES = {
-            REEL_PLAYER_OVERLAY_PATH, REEL_METAPANEL_PATH, REEL_CHANNEL_BAR_PATH, "reel_action_bar.e"
+            REEL_PLAYER_OVERLAY_PATH, REEL_PLAYER_OVERLAY_CSS_PATH,
+            REEL_METAPANEL_PATH, REEL_CHANNEL_BAR_PATH, "reel_action_bar.e"
     };
     /**
      * Path from an element to its view model, which has the model of the Shorts player overlay or of a part of it.
@@ -601,6 +606,7 @@ public final class ShortsFilter extends Filter {
         useButtons = new StringFilterGroup(
                 null,
                 REEL_PLAYER_OVERLAY_PATH,
+                REEL_PLAYER_OVERLAY_CSS_PATH,
                 REEL_METAPANEL_PATH,
                 "floating_action_button.e"
         );
@@ -706,7 +712,8 @@ public final class ShortsFilter extends Filter {
             if (matchedGroup == autoDubbedLabel || matchedGroup == joinButton || matchedGroup == subscribeButton) {
                 // Selectively filter to avoid false positive filtering of other subscribe/join buttons.
                 return Utils.startsWith(path, REEL_CHANNEL_BAR_PATH) || Utils.startsWith(path, REEL_METAPANEL_PATH)
-                        || Utils.startsWith(path, REEL_PLAYER_OVERLAY_PATH);
+                        || Utils.startsWith(path, REEL_PLAYER_OVERLAY_PATH)
+                        || Utils.startsWith(path, REEL_PLAYER_OVERLAY_CSS_PATH);
             }
 
             if (matchedGroup == reelCarousel) {

@@ -205,6 +205,7 @@ public final class GhostPlayPatch {
      * Template of the buttons and texts over a Short of the Shorts player.
      */
     private static final String REEL_PLAYER_OVERLAY_TEMPLATE = "reel_player_overlay.e";
+    private static final String REEL_PLAYER_OVERLAY_CSS_TEMPLATE = "reel_player_overlay_css.e";
 
     /**
      * Standalone Shorts templates used on older YouTube versions instead of {@link #REEL_PLAYER_OVERLAY_TEMPLATE}.
@@ -1087,6 +1088,7 @@ public final class GhostPlayPatch {
                 || elementText.contains(COMPACT_CHANNEL_BAR_TEMPLATE)
                 || elementText.contains(QUICK_ACTIONS_TEMPLATE)
                 || elementText.contains(REEL_PLAYER_OVERLAY_TEMPLATE)
+                || elementText.contains(REEL_PLAYER_OVERLAY_CSS_TEMPLATE)
                 || elementText.contains(SHORTS_ACTION_BAR_TEMPLATE)
                 || elementText.contains(REEL_ACTION_BAR_TEMPLATE)
                 || elementText.contains(REEL_METAPANEL_TEMPLATE);
