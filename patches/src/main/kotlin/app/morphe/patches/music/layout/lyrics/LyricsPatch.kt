@@ -355,6 +355,7 @@ val lyricsPatch = patch(
                         summary = true,
                         tag = "app.morphe.extension.music.settings.preference.LyricsAiPromptPreference"
                     ),
+                    SwitchPreference("morphe_music_lyrics_open_fullscreen_landscape", summary = true),
                     SwitchPreference("morphe_music_lyrics_fullscreen_landscape_cover", summary = true),
                     NonInteractivePreference(
                         key = "morphe_music_lyrics_cover_style_params",
