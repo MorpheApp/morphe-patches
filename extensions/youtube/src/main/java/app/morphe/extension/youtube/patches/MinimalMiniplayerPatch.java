@@ -84,7 +84,6 @@ import app.morphe.extension.youtube.patches.playback.PlaybackSessionPatch;
 import app.morphe.extension.youtube.patches.playback.RestoredMiniplayerLabel;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
-import app.morphe.extension.youtube.shared.ShortsPlayerState;
 import app.morphe.extension.youtube.videoplayer.PlayPauseIcons;
 import app.morphe.extension.youtube.videoplayer.PlayerIcons;
 
@@ -203,8 +202,11 @@ public final class MinimalMiniplayerPatch {
     private static int videoWidthFor(int height) {
         return Math.round(height * 16f / 9f);
     }
-    private static int videoFormatWidth = 0;
-    private static int videoFormatHeight = 0;
+    private static final MiniplayerVideoAspectRatio videoAspectRatios = new MiniplayerVideoAspectRatio();
+
+    private static float regularVideoAspectRatio() {
+        return videoAspectRatios.get(VideoInformation.getRegularPlayerVideoId());
+    }
 
     private static final long TICK_MILLIS = 500;
 
@@ -442,9 +444,7 @@ public final class MinimalMiniplayerPatch {
      * The whole video above the footer, also if it is square or in portrait.
      */
     private static void fitVideoAboveFooter(Rect player, Rect video) {
-        final float ratio = videoFormatWidth > 0 && videoFormatHeight > 0
-                ? (float) videoFormatWidth / videoFormatHeight
-                : 16f / 9;
+        final float ratio = regularVideoAspectRatio();
         final int availableHeight = Math.max(0, player.height() - BAR_HEIGHT);
         final int width = Math.min(player.width(), Math.round(availableHeight * ratio));
         final int height = Math.min(availableHeight, Math.round(width / ratio));
@@ -1381,9 +1381,7 @@ public final class MinimalMiniplayerPatch {
                 // Type 2 spans the bar with the video. YouTube fits anything that is not 16:9
                 // inside the bar instead, and the miniplayer has no background of its own, so
                 // the feed shows through beside it. The overflow is clipped away again.
-                final float currentVideoRatio = (videoFormatWidth > 0 && videoFormatHeight > 0)
-                        ? (float) videoFormatWidth / videoFormatHeight
-                        : 16f / 9f;
+                final float currentVideoRatio = regularVideoAspectRatio();
 
                 final float barWidth = currentBounds.width();
                 final float barHeight = currentBounds.height();
@@ -2864,16 +2862,15 @@ public final class MinimalMiniplayerPatch {
      * Records the encoded video size.
      */
     public static List<VideoFormat.FormatInterface> setVideoAspectRatio(String videoId, List<VideoFormat.FormatInterface> adaptiveFormats) {
-        if (ShortsPlayerState.isOpen()) {
-            Logger.printDebug(() -> "Ignoring shorts video aspect ratio, videoId: " + videoId);
-            return adaptiveFormats;
-        }
-
         for (VideoFormat.FormatInterface format : adaptiveFormats) {
             String mimeType = format.patch_getMimeType();
             if (mimeType != null && mimeType.contains("video")) {
-                videoFormatWidth = format.patch_getWidth();
-                videoFormatHeight = format.patch_getHeight();
+                final int width = format.patch_getWidth();
+                final int height = format.patch_getHeight();
+                if (width > 16 && height > 16 && width <= 8192 && height <= 8192) {
+                    videoAspectRatios.put(videoId, width, height);
+                    break;
+                }
             }
         }
         return adaptiveFormats;
