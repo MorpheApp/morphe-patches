@@ -121,8 +121,10 @@ final class Modern3MiniplayerControls implements ViewTreeObserver.OnPreDrawListe
     private static void show(View button, int visibility) {
         if (button.getVisibility() != visibility) {
             button.setVisibility(visibility);
+            // Reset alpha only when restoring visibility. Reapplying it on every pre-draw
+            // overrides YouTube's fade animation for the rewind and forward buttons.
+            button.setAlpha(1f);
         }
-        button.setAlpha(1f);
     }
 
     /**
