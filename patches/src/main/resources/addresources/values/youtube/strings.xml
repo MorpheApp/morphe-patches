@@ -2844,13 +2844,12 @@ If you notice these issues, turn this setting off"</string>
 Video playback with AV1 may stutter or drop frames"</string>
     <string name="morphe_allow_software_av1_decoding_title">Allow software AV1 decoding</string>
     <string name="morphe_allow_software_av1_decoding_summary">Uses the processor to decode AV1 if the device has no hardware AV1 decoder. Battery life may be very bad. Requires \'Video codec\' set to \'Default\'</string>
-    <string name="morphe_allow_software_av1_decoding_user_dialog_message">"WARNING: Battery life may be very bad!
+    <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Warning: Battery life may be much worse
 
 Software AV1 decoding uses the processor for the whole video:
-
-• The battery can drain much faster
-• The device can overheat and slow down
-• Playback can stutter, drop frames or freeze, mostly at high resolutions and 60 fps
+• Your battery will drain faster
+• Device can overheat and slow down
+• Playback can stutter, drop frames or freeze
 
 Only turn this on if you accept these problems. If you notice them, turn this setting off"</string>
     <string name="morphe_spoof_video_streams_player_js_variant_title">Player JavaScript variant</string>
