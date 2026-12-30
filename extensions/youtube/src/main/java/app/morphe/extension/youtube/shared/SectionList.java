@@ -88,17 +88,12 @@ public final class SectionList {
         return sectionList.patch_reload();
     }
 
-    /**
-     * Refreshes the shown list closest to the view, which is the list of the page or panel of the view.
-     *
-     * @return If a list is refreshed.
-     */
-    public static boolean refreshClosest(View view) {
-        Access sectionList = findClosest(view);
-        if (sectionList == null) {
-            Logger.printDebug(() -> "No section list found");
-            return false;
-        }
+    /** Refreshes the specific list bound to a standalone page's shared toolbar. */
+    public static boolean refreshList(@Nullable View listView) {
+        if (listView == null || !listView.isShown()) return false;
+        WeakReference<Access> reference = lists.get(listView);
+        Access sectionList = reference == null ? null : reference.get();
+        if (sectionList == null) return false;
         sectionList.patch_refresh();
         return true;
     }

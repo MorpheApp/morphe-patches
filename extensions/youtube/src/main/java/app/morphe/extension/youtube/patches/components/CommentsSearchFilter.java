@@ -14,6 +14,8 @@ import android.graphics.drawable.Drawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -828,8 +830,7 @@ public final class CommentsSearchFilter extends Filter {
 
     // A comment notification can also open a full browse page without a panel header.
     private static final String PAGE_BUTTON_TAG = "morphe_comment_page_search";
-    private static final View.OnLayoutChangeListener PAGE_LAYOUT =
-            (view, l, t, r, b, ol, ot, or, ob) -> updatePageButton((ViewGroup) view);
+    private static WeakReference<View> pageList = new WeakReference<>(null);
 
     private static final View.OnAttachStateChangeListener SEARCH_LIFECYCLE =
             new View.OnAttachStateChangeListener() {
@@ -852,56 +853,114 @@ public final class CommentsSearchFilter extends Filter {
     public static void onSectionListCreated(View list) {
         if (!Settings.COMMENT_SEARCH.get()) return;
         list.post(() -> {
-            try {
-                int browseId = ResourceUtils.getIdentifier(ResourceType.ID, "browse_fragment_layout_coordinator_layout");
-                if (browseId == 0) return;
-                for (android.view.ViewParent parent = list.getParent(); parent instanceof View page;
-                     parent = page.getParent()) {
-                    if (page.getId() != browseId) continue;
-                    ViewGroup toolbar = Utils.getChildViewByResourceName(page, "toolbar");
-                    if (toolbar == null) return;
-                    toolbar.removeOnLayoutChangeListener(PAGE_LAYOUT);
-                    toolbar.addOnLayoutChangeListener(PAGE_LAYOUT);
-                    updatePageButton(toolbar);
-                    return;
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "Comment page setup failure", ex);
-            }
+            PageBinding binding = new PageBinding();
+            list.addOnAttachStateChangeListener(binding);
+            if (list.isAttachedToWindow()) binding.onViewAttachedToWindow(list);
         });
     }
 
-    private static void updatePageButton(ViewGroup toolbar) {
-        try {
-            boolean comments = false;
-            for (int i = 0; i < toolbar.getChildCount(); i++) {
-                if (toolbar.getChildAt(i) instanceof android.widget.TextView title
-                        && title.getVisibility() == View.VISIBLE
-                        && str("morphe_comments_screen_title").contentEquals(title.getText())) {
-                    comments = true;
-                    break;
-                }
-            }
-            View button = toolbar.findViewWithTag(PAGE_BUTTON_TAG);
-            if (!comments || !Settings.COMMENT_SEARCH.get()) {
-                if (button != null) toolbar.removeView(button);
-                return;
-            }
-            if (button != null) return;
-            Drawable icon = ResourceUtils.getDrawable("morphe_comment_search_button");
-            if (icon == null) return;
-            FrameLayout search = makeButton(toolbar.getContext(), icon);
-            search.setTag(PAGE_BUTTON_TAG);
-            toolbar.addView(search, Dim.dp48, Dim.dp48);
-            updateSearchButtonIcon(search);
-        } catch (Exception ex) {
-            Logger.printException(() -> "Comment page button failure", ex);
+    /**
+     * Older notification pages share the activity toolbar outside the browse fragment.
+     * Bind it to the actual section list, and observe the title even when the toolbar
+     * retains the same size as the previous page.
+     */
+    private static final class PageBinding implements View.OnAttachStateChangeListener,
+            ViewTreeObserver.OnGlobalLayoutListener {
+        private View list;
+        private ViewGroup toolbar;
+        private ViewTreeObserver observer;
+
+        @Override
+        public void onViewAttachedToWindow(View view) {
+            if (observer != null) return;
+            list = view;
+            observer = view.getViewTreeObserver();
+            observer.addOnGlobalLayoutListener(this);
         }
+
+        @Override
+        public void onViewDetachedFromWindow(View view) {
+            if (observer != null && observer.isAlive()) {
+                observer.removeOnGlobalLayoutListener(this);
+            }
+            removeButton();
+            observer = null;
+            toolbar = null;
+            list = null;
+        }
+
+        private void removeButton() {
+            if (toolbar == null || pageList.get() != list) return;
+            View button = toolbar.findViewWithTag(PAGE_BUTTON_TAG);
+            if (button != null) toolbar.removeView(button);
+            pageList = new WeakReference<>(null);
+        }
+
+        @Override
+        public void onGlobalLayout() {
+            try {
+                if (list == null || !list.isShown() || !Settings.COMMENT_SEARCH.get()) {
+                    removeButton();
+                    return;
+                }
+                if (toolbar == null || !toolbar.isAttachedToWindow()) {
+                    removeButton();
+                    toolbar = findPageToolbar(list);
+                }
+                if (toolbar == null) return;
+                if (!hasCommentsTitle(toolbar)) {
+                    removeButton();
+                    return;
+                }
+                View owner = pageList.get();
+                if (owner != null && owner != list && owner.isAttachedToWindow() && owner.isShown()) return;
+                View button = toolbar.findViewWithTag(PAGE_BUTTON_TAG);
+                if (button != null && owner == list) return;
+                if (button != null) toolbar.removeView(button);
+                Drawable icon = ResourceUtils.getDrawable("morphe_comment_search_button");
+                if (icon == null) return;
+                FrameLayout search = makeButton(toolbar.getContext(), icon);
+                search.setTag(PAGE_BUTTON_TAG);
+                pageList = new WeakReference<>(list);
+                toolbar.addView(search, Dim.dp48, Dim.dp48);
+                updateSearchButtonIcon(search);
+            } catch (Exception ex) {
+                Logger.printException(() -> "Comment page button failure", ex);
+            }
+        }
+    }
+
+    @Nullable
+    private static ViewGroup findPageToolbar(View list) {
+        int browseId = ResourceUtils.getIdentifier(ResourceType.ID, "browse_fragment_layout_coordinator_layout");
+        int paneId = ResourceUtils.getIdentifier(ResourceType.ID, "pane_fragment_container");
+        boolean inBrowsePage = false;
+        for (ViewParent parent = list.getParent(); parent instanceof View page; parent = page.getParent()) {
+            int id = page.getId();
+            if ((browseId != 0 && id == browseId) || (paneId != 0 && id == paneId)) inBrowsePage = true;
+            if (!inBrowsePage) continue;
+            ViewGroup toolbar = Utils.getChildViewByResourceName(page, "toolbar");
+            if (toolbar != null) return toolbar;
+        }
+        return null;
+    }
+
+    private static boolean hasCommentsTitle(View view) {
+        if (view.getVisibility() != View.VISIBLE) return false;
+        if (view instanceof android.widget.TextView title) {
+            return str("morphe_comments_screen_title").contentEquals(title.getText());
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                if (hasCommentsTitle(group.getChildAt(i))) return true;
+            }
+        }
+        return false;
     }
 
     private static boolean reloadComments(View button) {
         return PAGE_BUTTON_TAG.equals(button.getTag())
-                ? SectionList.refreshClosest(button)
+                ? SectionList.refreshList(pageList.get())
                 : SectionList.reloadClosest(button);
     }
 
