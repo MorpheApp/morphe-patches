@@ -110,9 +110,11 @@ public final class ShortsFilter extends Filter {
     private static final String MODERN_FEED_LOCKUP_PATH = "lockup.e";
     /**
      * Shorts of a channel, on its Home and Shorts tabs, whose Shorts lockup is also a match of
-     * {@link #MODERN_FEED_LOCKUP_PATH}. The Shorts of the search results can use it too.
+     * {@link #MODERN_FEED_LOCKUP_PATH}. The Shorts of the search results and of playlists,
+     * such as Saved Shorts, can use it too.
      */
     private static final String CHANNEL_SHORTS_IDENTIFIER = "shorts_pivot_item";
+    private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
     /**
      * Path from the ReelWatchEndpoint to the command that only promotions of YouTube itself have,
      * such as the 'Get Premium' page of the YouTube channel. The Shorts player runs the command
@@ -278,6 +280,10 @@ public final class ShortsFilter extends Filter {
      * If the Short whose page is created shows the bar below it, such as the comment bar.
      */
     private static volatile boolean shortShowsBottomActionBar;
+    /**
+     * If the last browse page shown is a playlist, such as Saved Shorts.
+     */
+    private static volatile boolean playlistPageShown;
     private static final FrameLayout.LayoutParams zeroLayoutParams = new FrameLayout.LayoutParams(0, 0);
 
     /**
@@ -677,7 +683,7 @@ public final class ShortsFilter extends Filter {
                               int contentIndex) {
         if (contentType == FilterContentType.IDENTIFIER) {
             if (matchedGroup == channelProfile) {
-                return !NavigationBar.isSearchBarActive();
+                return !playlistPageShown && !NavigationBar.isSearchBarActive();
             } else if (matchedGroup == horizontalShelfIdentifier) {
                 // The Shorts of the shelf are hidden one by one as videos of the modern home feed layout,
                 // and the header of the shelf stays. A shelf with only Shorts is hidden as a whole,
@@ -942,6 +948,13 @@ public final class ShortsFilter extends Filter {
             return message;
         });
         return hide;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void setBrowseId(@Nullable String browseId) {
+        playlistPageShown = browseId != null && browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX);
     }
 
     /**
