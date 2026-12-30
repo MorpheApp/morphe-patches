@@ -306,13 +306,15 @@ public class RememberVideoQualityPatch {
      * does not play, while a lower quality has formats that fit, such as the 608x1080 formats of 720p.
      * The formats of a quality are the formats whose short side is above the next lower quality.
      * A format fits only a video decoder of its codec, so a codec without a video decoder, such as AV1
-     * on a device without an AV1 decoder, has no format that fits.
+     * on a device without an AV1 decoder, has no format that fits. The player cannot play such a codec with
+     * the streams of any client, including the streams of the app itself, so this is always checked.
      *
-     * @param sizes Width, height and video codec of the video formats of the video, or null if not known.
+     * @param sizes    Width, height and video codec of the video formats of the video, or null if not known.
+     * @param fitSizes If the formats must also fit the largest size of the video decoder of their codec.
      * @return The resolution, or if no video format of its quality fits a video decoder,
      *         the highest lower resolution with a video format that fits.
      */
-    private static int getDecodableResolution(@Nullable List<int[]> sizes, int resolution) {
+    private static int getDecodableResolution(@Nullable List<int[]> sizes, int resolution, boolean fitSizes) {
         List<int[]> decoderSizes = videoDecoderMaxSizes;
         if (sizes == null || decoderSizes.isEmpty()) {
             return resolution;
@@ -332,7 +334,8 @@ public class RememberVideoQualityPatch {
                         return qualityResolution;
                     }
                     for (int[] decoderSize : decoderSizes) {
-                        if (size[2] == decoderSize[0] && size[0] <= decoderSize[1] && size[1] <= decoderSize[2]) {
+                        if (size[2] == decoderSize[0]
+                                && (!fitSizes || size[0] <= decoderSize[1] && size[1] <= decoderSize[2])) {
                             return qualityResolution;
                         }
                     }
@@ -415,10 +418,8 @@ public class RememberVideoQualityPatch {
                 }
             }
 
-            if (!StreamingDataRequest.playerClientFitsFormatsToDecoders(videoId)) {
-                return -1;
-            }
-            final int decodableResolution = getDecodableResolution(sizes, resolution);
+            final int decodableResolution = getDecodableResolution(sizes, resolution,
+                    StreamingDataRequest.playerClientFitsFormatsToDecoders(videoId));
             if (decodableResolution == resolution) {
                 return -1;
             }
@@ -767,9 +768,9 @@ public class RememberVideoQualityPatch {
             // The qualities and the formats of another video are not known.
             final boolean isOtherVideo = cpn != null && !cpn.equals(playingVideoCpn);
             String videoId = VideoInformation.getStartingOrPlayingVideoId();
-            final int preferredQuality = getDecodableResolution(isOtherVideo
-                    || !StreamingDataRequest.playerClientFitsFormatsToDecoders(videoId)
-                    ? null : videoFormatSizes.get(videoId), defaultQuality);
+            final int preferredQuality = getDecodableResolution(
+                    isOtherVideo ? null : videoFormatSizes.get(videoId), defaultQuality,
+                    StreamingDataRequest.playerClientFitsFormatsToDecoders(videoId));
             if (preferredQuality != defaultQuality) {
                 logQualityDecision(() -> "Default quality " + defaultQuality + " has no video format that fits"
                         + " the video decoders, using: " + preferredQuality);
