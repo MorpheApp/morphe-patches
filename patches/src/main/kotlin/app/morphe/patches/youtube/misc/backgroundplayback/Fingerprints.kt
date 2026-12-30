@@ -21,6 +21,9 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.youtube.layout.hide.shorts.ReelWatchFragmentClassFingerprint
+import app.morphe.patches.youtube.layout.shortsautoplay.ReelEnumConstructorFingerprint
+import app.morphe.patches.youtube.misc.fix.mediasession.BackgroundPlaybackStopFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -391,4 +394,189 @@ internal object MediaSessionArtworkStateFingerprint : Fingerprint(
     custom = { _, classDef ->
         classDef.interfaces.isNotEmpty()
     }
+)
+
+/**
+ * If the Shorts player keeps its listeners in the picture in picture window.
+ */
+internal const val SHORTS_KEEP_LISTENERS_FEATURE_FLAG = 45621798L
+
+/**
+ * onPause of the Shorts watch fragment. Removes the listeners of the Shorts player,
+ * except in the picture in picture window.
+ */
+internal object ReelWatchFragmentOnPauseFingerprint : Fingerprint(
+    classFingerprint = ReelWatchFragmentClassFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        literal(SHORTS_KEEP_LISTENERS_FEATURE_FLAG),
+        // Picture in picture window.
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = "this", type = "Z"),
+        // Removes the listeners.
+        methodCall(opcode = Opcode.INVOKE_DIRECT, definingClass = "this", parameters = listOf(), returnType = "V"),
+        // If the listeners are added again when the picture in picture window opens.
+        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, definingClass = "this", type = "Z")
+    )
+)
+
+/**
+ * onStop of the Shorts watch fragment. Always pauses the Short.
+ */
+internal object ReelWatchFragmentOnStopFingerprint : Fingerprint(
+    classFingerprint = ReelWatchFragmentClassFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        literal(SHORTS_KEEP_LISTENERS_FEATURE_FLAG),
+        // Removes the listeners.
+        methodCall(opcode = Opcode.INVOKE_DIRECT, definingClass = "this", parameters = listOf(), returnType = "V"),
+        // Pauses the player.
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf("Z", "I"), returnType = "V"),
+        methodCall(smali = "Landroid/app/Activity;->isFinishing()Z"),
+        // Detaches the player from the activity.
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf("Z"), returnType = "V")
+    )
+)
+
+/**
+ * onResume of the Shorts watch fragment.
+ */
+internal object ReelWatchFragmentOnResumeFingerprint : Fingerprint(
+    classFingerprint = ReelWatchFragmentClassFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        string("r_fr")
+    )
+)
+
+/**
+ * Sets if the player repeats the Short.
+ */
+internal object ReelWatchFragmentUpdateRepeatFingerprint : Fingerprint(
+    classFingerprint = ReelWatchFragmentClassFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(
+            definingClass = "this",
+            parameters = listOf("L", "L"),
+            returnType = { ReelEnumConstructorFingerprint.originalClassDef.type }
+        ),
+        methodCall(opcode = Opcode.INVOKE_INTERFACE, parameters = listOf("Z"), returnType = "V")
+    )
+)
+
+/**
+ * Starts the transition of the playback to the background, if the video can play in the background.
+ */
+internal object BackgroundTransitionFingerprint : Fingerprint(
+    classFingerprint = BackgroundPlaybackStopFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL, AccessFlags.DECLARED_SYNCHRONIZED),
+    returnType = "L",
+    parameters = listOf()
+)
+
+/**
+ * If the Shorts player uses the background player service and the media notification.
+ */
+internal object ShortsBackgroundServiceFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf(),
+    filters = listOf(
+        literal(45840961L),
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "Z")
+    )
+)
+
+/**
+ * If the controls of the media session work for Shorts. They do nothing if the flag is off.
+ */
+internal object ShortsMediaSessionControlsFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45728291L)
+    )
+)
+
+/**
+ * If the object that updates the information of a media session uses the events of its own player.
+ * If the flag is off it uses the event bus of the app, that does not have the events of the Shorts player.
+ */
+internal object MediaSessionUpdaterPlayerEventsFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45673165L)
+    )
+)
+
+/**
+ * If the changes of the media session information are collected, and then sent together to the media session
+ * and to the media notification. If the flag is off they get each change from the information itself.
+ */
+internal object MediaSessionUpdateBatchingFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45737166L)
+    )
+)
+
+/**
+ * If the media session gets the collected changes of [MediaSessionUpdateBatchingFeatureFlagFingerprint].
+ * It only gets them from the watch player, also if another player is the owner of the session.
+ */
+internal object MediaSessionUpdateBatchingListenerFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45740757L)
+    )
+)
+
+/**
+ * Called with the image of the media session and of the media notification, or null while they are loaded.
+ * Sets them for the watch player.
+ */
+internal object MediaSessionImagesLoadedFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Bitmap;", "Landroid/graphics/Bitmap;"),
+    filters = listOf(
+        // Object that updates the information of the media session.
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = listOf("Landroid/graphics/Bitmap;", "Landroid/graphics/Bitmap;"),
+            returnType = "V"
+        ),
+        // Information of the media session.
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Landroid/graphics/Bitmap;", "Landroid/graphics/Bitmap;"),
+            returnType = "I"
+        )
+    )
+)
+
+/**
+ * Sets the title and the subtitle of the media session.
+ */
+internal object MediaSessionInformationSetTitleFingerprint : Fingerprint(
+    definingClass = { MediaSessionImagesLoadedFingerprint.instructionMatches.last().methodReference.definingClass },
+    returnType = "V",
+    parameters = listOf("Ljava/lang/CharSequence;", "Ljava/lang/CharSequence;")
+)
+
+/**
+ * Method of the player that calls [BackgroundTransitionFingerprint].
+ */
+internal object PlayerMoveToBackgroundFingerprint : Fingerprint(
+    definingClass = { ReelWatchFragmentOnStopFingerprint.instructionMatches[2].methodReference.definingClass },
+    returnType = "L",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = { BackgroundTransitionFingerprint.originalClassDef.type }
+        ),
+        methodCall(reference = { BackgroundTransitionFingerprint.originalMethod })
+    )
 )

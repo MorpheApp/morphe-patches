@@ -206,6 +206,14 @@ internal val fixMediaSessionStopPatch = patch {
             )
             addPatchInterface(
                 EXTENSION_BACKGROUND_PLAYBACK_INTERFACE,
+                "patch_setPlaying",
+                """
+                    iput-boolean p1, p0, ${BackgroundPlaybackToForegroundFingerprint.instructionMatches[1].getFieldAccessed()}
+                    return-void
+                """
+            )
+            addPatchInterface(
+                EXTENSION_BACKGROUND_PLAYBACK_INTERFACE,
                 "patch_isIdle",
                 """
                     iget v0, p0, $transitionStateField

@@ -138,8 +138,9 @@ public class ShortsAutoplayPatch {
     public static Enum<?> changeShortsRepeatBehavior(Enum<?> original) {
         try {
             Activity activity = Utils.getActivity();
-            final boolean inBackgroundPiP = activity != null && activity.isInPictureInPictureMode();
-            boolean autoplay = inBackgroundPiP
+            final boolean inBackground = BackgroundPlaybackPatch.isShortPlayingInBackground()
+                    || (activity != null && activity.isInPictureInPictureMode());
+            boolean autoplay = inBackground
                     ? Settings.SHORTS_AUTOPLAY_BACKGROUND.get()
                     : Settings.SHORTS_AUTOPLAY.get();
             autoplay = autoplay && !PlaybackSessionPatch.isShortAwaitingPlay();
@@ -147,7 +148,7 @@ public class ShortsAutoplayPatch {
             // Like the app's own auto advance, a Short with a panel open, such as the comments,
             // is repeated. Otherwise, the Short behind the panel keeps the layout of the open panel,
             // and its overlay is out of place when going back to it.
-            if (autoplay && !inBackgroundPiP) {
+            if (autoplay && !inBackground) {
                 String panelId = EngagementPanel.getLastOpenedShortsPanelId();
                 if (panelId != null) {
                     Logger.printDebug(() -> "Not advancing, panel is open: " + panelId);
