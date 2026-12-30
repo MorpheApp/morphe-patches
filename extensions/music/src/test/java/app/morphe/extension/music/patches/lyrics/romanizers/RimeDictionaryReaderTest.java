@@ -128,7 +128,7 @@ public class RimeDictionaryReaderTest {
                 """ + lines).reading("字"));
         assertEquals("ci4", read("columns: [weight,\n  code, text]\n" + lines).reading("字"));
         // A list has to say where its words are.
-        assertEquals(0, read("columns: [weight, code]\n" + lines).size());
+        assertNull(read("columns: [weight, code]\n" + lines));
     }
 
     @Test

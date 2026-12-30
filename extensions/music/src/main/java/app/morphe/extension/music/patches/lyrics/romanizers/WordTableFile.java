@@ -62,9 +62,6 @@ final class WordTableFile {
         if (file == null || !file.isFile()) return null;
 
         open = WordReadingTable.open(file.toPath(), magic);
-        // Earlier versions kept an empty table for a list that only imports others.
-        if (open == null || open.size() == 0) return null;
-
         table = open;
         return open;
     }

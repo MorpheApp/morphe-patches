@@ -72,7 +72,7 @@ public final class WordReadingTable {
         this.weighted = buffer.getInt(WEIGHTED_OFFSET) != 0;
     }
 
-    /** Null when the file is missing, oversized, or is not a table this build can read. */
+    /** Null when the file is missing, oversized, empty, or is not a table this build can read. */
     public static WordReadingTable open(Path file, byte[] magic) {
         if (file == null || !Files.isRegularFile(file)) {
             return null;
@@ -86,19 +86,25 @@ public final class WordReadingTable {
 
             try (RandomAccessFile handle = new RandomAccessFile(file.toFile(), "r");
                  FileChannel channel = handle.getChannel()) {
-                MappedByteBuffer mapped = channel.map(FileChannel.MapMode.READ_ONLY, 0, size);
-                mapped.order(ByteOrder.LITTLE_ENDIAN);
+                // Checked before the file is mapped, as Windows cannot replace a mapped file.
+                ByteBuffer header = ByteBuffer.allocate(HEADER_BYTES).order(ByteOrder.LITTLE_ENDIAN);
+                handle.readFully(header.array());
                 for (int i = 0; i < magic.length; i++) {
-                    if (mapped.get(MAGIC_OFFSET + i) != magic[i]) {
+                    if (header.get(MAGIC_OFFSET + i) != magic[i]) {
                         Logger.printDebug(() -> "Reading table has invalid magic: " + file);
                         return null;
                     }
                 }
-                int slots = mapped.getInt(SLOT_COUNT_OFFSET);
+                int slots = header.getInt(SLOT_COUNT_OFFSET);
                 if (slots <= 0 || slots > MAX_SLOT_COUNT || Integer.bitCount(slots) != 1) {
                     Logger.printDebug(() -> "Reading table has invalid slot count " + slots + ": " + file);
                     return null;
                 }
+                // Earlier versions kept an empty table for a list that only imports others.
+                if (header.getInt(ENTRY_COUNT_OFFSET) == 0) return null;
+
+                MappedByteBuffer mapped = channel.map(FileChannel.MapMode.READ_ONLY, 0, size);
+                mapped.order(ByteOrder.LITTLE_ENDIAN);
                 return new WordReadingTable(mapped, slots);
             }
         } catch (IOException ex) {
