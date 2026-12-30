@@ -86,7 +86,7 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
             PreferenceScreenPreference(
                 key = "morphe_spoof_video_streams_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                preferences = setOf(
+                preferences = setOfNotNull(
                     noTitleUnsortedPreferenceCategory(microGStreamSpoofingPreferences),
                     SwitchPreference(
                         key = "morphe_spoof_video_streams",
@@ -112,6 +112,9 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
                         selectable = true,
                     ),
                     SwitchPreference("morphe_spoof_video_streams_av1", summary = true),
+                    if (is_21_35_or_greater) {
+                        SwitchPreference("morphe_allow_software_av1_decoding", summary = true)
+                    } else null,
                     SwitchPreference("morphe_spoof_video_streams_player_js_quack", summary = true),
                     ListPreference("morphe_spoof_video_streams_player_js_variant"),
                     TextPreference(

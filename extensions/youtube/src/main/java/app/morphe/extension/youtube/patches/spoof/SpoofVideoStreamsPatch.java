@@ -26,15 +26,24 @@ public class SpoofVideoStreamsPatch {
         @Override
         public boolean isAvailable() {
             ClientType client = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
-            final boolean isSpoofing = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.isAvailable();
-            // The software decoder is used only with SABR streams, which the app has without spoofing
-            // and with Morphe MicroG.
-            if (SoftwareAv1.SUPPORTED && (!isSpoofing || client.requireSABR)) {
-                return true;
-            }
-            return isSpoofing
+            return Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.isAvailable()
                     && (client == ClientType.ANDROID_VR_DASH || client == ClientType.ANDROID_VR_SABR
                     || client == ClientType.ANDROID_VR_EXPERIMENTAL);
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE);
+        }
+    }
+
+    public static final class SoftwareAv1Availability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            // The software decoder is used only with SABR streams, which the app has without spoofing
+            // and with Morphe MicroG.
+            return SoftwareAv1.SUPPORTED && (!Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.isAvailable()
+                    || Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get().requireSABR);
         }
 
         @Override
@@ -53,7 +62,7 @@ public class SpoofVideoStreamsPatch {
         static final boolean SUPPORTED = VersionCheckPatch.IS_21_35_OR_GREATER
                 && !DisableVideoCodecsPatch.hasHardwareAv1Decoder();
 
-        static final boolean ENABLED = SUPPORTED && Settings.SPOOF_VIDEO_STREAMS_AV1.get()
+        static final boolean ENABLED = SUPPORTED && Settings.ALLOW_SOFTWARE_AV1_DECODING.get()
                 && DisableVideoCodecsPatch.getVideoCodec() == VideoCodec.DEFAULT;
     }
 
