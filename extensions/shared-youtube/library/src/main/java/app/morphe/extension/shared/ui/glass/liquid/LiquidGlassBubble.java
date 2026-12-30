@@ -81,6 +81,18 @@ final class LiquidGlassBubble {
         return moving;
     }
 
+    /**
+     * Puts the bubble down where something else was dragged to, from where it moves on.
+     */
+    void startAt(float left, float right) {
+        this.left = left;
+        this.right = right;
+        leftSpeed = 0;
+        rightSpeed = 0;
+        lastStep = SystemClock.uptimeMillis();
+        placed = true;
+    }
+
     private static float acceleration(float distance, float speed, boolean front) {
         return front
                 ? distance * FRONT_STIFFNESS - speed * FRONT_DAMPING

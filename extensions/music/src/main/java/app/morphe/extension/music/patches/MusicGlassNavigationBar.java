@@ -1097,7 +1097,7 @@ public final class MusicGlassNavigationBar {
         for (View button : buttons) {
             Drawable background = button.getBackground();
             if (background instanceof GlassCapsuleDrawable.ButtonRipple ripple) {
-                if (ripple.dark == dark && !capsuleChanged) continue;
+                if (ripple.hasStyle(dark) && !capsuleChanged) continue;
             } else {
                 appButtonBackgrounds.put(button, background);
             }

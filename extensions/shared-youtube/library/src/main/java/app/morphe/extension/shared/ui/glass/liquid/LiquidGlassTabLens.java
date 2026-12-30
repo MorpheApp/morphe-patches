@@ -140,6 +140,14 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
         return dragging;
     }
 
+    /**
+     * @return The button under the lens while the lens is let down, or null.
+     */
+    @Nullable
+    View getOpenedButton() {
+        return root != null && !dragging ? hovered : null;
+    }
+
     float getTouchX() {
         return touchX;
     }
@@ -340,6 +348,8 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
             touchedBar.removeCallbacks(holdRunnable);
             touchedBar.invalidate();
         }
+        // The lens was moved there in place of the bubble, which is shown again.
+        if (dragging && lensPlaced) glass.bubble.startAt(lensLeft, lensRight);
         searchTouched = false;
         pressed = false;
         dragging = false;
@@ -377,6 +387,8 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
         }
         buttons.clear();
         hovered = null;
+        // The bubble moves on to the selected button, if the button under the lens was not opened.
+        if (bar != null) bar.invalidate();
         // The bar can be touched again while the lens is let down.
         if (!pressed) bar = null;
     }

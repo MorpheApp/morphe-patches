@@ -87,7 +87,7 @@ final class LiquidGlassCapsule {
     private final LiquidGlassPlace place;
     private final Surface surface = new Surface();
     private final Surface searchSurface = new Surface();
-    private final LiquidGlassBubble bubble = new LiquidGlassBubble();
+    final LiquidGlassBubble bubble = new LiquidGlassBubble();
     private final RectF bubbleBounds = new RectF();
     private final RectF labelBounds = new RectF();
     /**
@@ -396,7 +396,12 @@ final class LiquidGlassCapsule {
      * @return If the bubble is shown.
      */
     private boolean placeBubble(GlassCapsuleDrawable drawable, GlassCapsuleDrawable.Host host, float density) {
-        View button = place.kind().tabs ? host.getSelectedTabView() : null;
+        View button = null;
+        if (place.kind().tabs) {
+            // The button that was let go under the lens is selected only after its click.
+            button = lens.getOpenedButton();
+            if (button == null) button = host.getSelectedTabView();
+        }
         if (lens.isLifted() || button == null
                 || button.getVisibility() != View.VISIBLE || button.getWidth() <= 0) {
             return false;
