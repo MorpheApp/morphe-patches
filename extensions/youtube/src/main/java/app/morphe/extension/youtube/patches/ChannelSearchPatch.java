@@ -459,13 +459,20 @@ public final class ChannelSearchPatch {
 
             // Each video needs a request of its own, so these are only made for the search
             // results whose description is searched, and whose exact view count or length is not known.
-            final boolean searchesDescriptions = uploadsComplete && titleMatches().isEmpty();
-            List<String> videoIds = new ArrayList<>();
-            for (ChannelSearchResult result : searchesDescriptions ? lastResponse.results : allResults()) {
+            Set<String> videoIds = new HashSet<>();
+            if (uploadsComplete) {
+                for (ChannelSearchResult result : lastResponse.results) {
+                    if (!ChannelUploadsRequest.matches(result.title, query)) {
+                        videoIds.add(result.videoId);
+                    }
+                }
+            }
+            List<ChannelSearchResult> allResults = matchingResults();
+            allResults.addAll(lastResponse.results);
+            for (ChannelSearchResult result : allResults) {
                 // The view count sorts need the exact view count of every result,
                 // and the length sorts the length of every result.
-                if (searchesDescriptions
-                        || ((activeSort == SortOption.MOST_VIEWED || activeSort == SortOption.LEAST_VIEWED)
+                if (((activeSort == SortOption.MOST_VIEWED || activeSort == SortOption.LEAST_VIEWED)
                                 && result.viewCount < 0)
                         || ((activeSort == SortOption.SHORTEST || activeSort == SortOption.LONGEST)
                                 && result.lengthSeconds <= 0)) {
@@ -487,25 +494,28 @@ public final class ChannelSearchPatch {
 
         /**
          * The search finds a different part of the matching videos every time, and pads them
-         * with other videos of the channel. So sorts other than relevance show the uploads whose
-         * title has the search, and only fall back to the search results whose description
-         * or tags have it if no title does.
+         * with other videos of the channel. So sorts other than relevance show first the uploads whose
+         * title has the search, and the search results whose description or tags have it.
+         * The rest of the search results are shown after them.
          *
-         * @return The results to sort.
+         * @return The results to sort that are shown first.
          */
-        private List<ChannelSearchResult> allResults() {
+        private List<ChannelSearchResult> matchingResults() {
+            assert lastResponse != null;
             if (activeSort == SortOption.RELEVANCE) {
-                assert lastResponse != null;
                 return new ArrayList<>(lastResponse.results);
             }
 
             List<ChannelSearchResult> results = titleMatches();
-            if (results.isEmpty() && uploadsComplete) {
-                assert lastResponse != null;
-                for (ChannelSearchResult result : lastResponse.results) {
-                    if (descriptionMatches(result)) {
-                        results.add(result);
-                    }
+            Set<String> videoIds = new HashSet<>(2 * results.size());
+            for (ChannelSearchResult result : results) {
+                videoIds.add(result.videoId);
+            }
+            for (ChannelSearchResult result : lastResponse.results) {
+                VideoDetailsRequest.VideoDetails details = VideoDetailsRequest.get(result.videoId);
+                if (details != null && ChannelUploadsRequest.matches(details.text, query)
+                        && videoIds.add(result.videoId)) {
+                    results.add(result);
                 }
             }
             return results;
@@ -525,15 +535,6 @@ public final class ChannelSearchPatch {
                 }
             }
             return results;
-        }
-
-        private boolean descriptionMatches(ChannelSearchResult result) {
-            VideoDetailsRequest.VideoDetails details = VideoDetailsRequest.get(result.videoId);
-            if (details == null) {
-                // Kept until the details tell, unless they could not be fetched.
-                return pendingDetailFetches > 0;
-            }
-            return ChannelUploadsRequest.matches(details.text, query);
         }
 
         /**
@@ -563,13 +564,21 @@ public final class ChannelSearchPatch {
             sortLoadingView.setVisibility(loading && activeSort != SortOption.RELEVANCE
                     ? View.VISIBLE : View.INVISIBLE);
 
-            List<ChannelSearchResult> sorted = activeSort.sort(allResults(), uploads);
-            if (sorted.isEmpty()) {
-                sheet.showState(loading ? null : str("morphe_channel_search_no_results"));
-                return;
+            List<ChannelSearchResult> results = activeSort.sort(matchingResults(), uploads);
+            Set<String> videoIds = new HashSet<>(2 * results.size());
+            for (ChannelSearchResult result : results) {
+                videoIds.add(result.videoId);
+            }
+            List<ChannelSearchResult> otherResults = new ArrayList<>();
+            for (ChannelSearchResult result : lastResponse.results) {
+                if (!videoIds.contains(result.videoId)) {
+                    otherResults.add(result);
+                }
             }
 
-            sheet.showVideos(sorted, null, false);
+            final int matchCount = results.size();
+            results.addAll(activeSort.sort(otherResults, uploads));
+            sheet.showVideos(results, matchCount, null, false);
         }
 
         private void setResultMode(ResultMode mode) {
