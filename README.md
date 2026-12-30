@@ -35,9 +35,9 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.9.0-dev.6](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;346 patches total
+> **[v2.9.0-dev.7](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;351 patches total
 <details>
-<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;81 patches</summary>
+<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;83 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -78,13 +78,15 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Force original audio](#force-original-audio) | Adds an option to always use the original audio track. |  |
 | [Force portrait orientation](#force-portrait-orientation) | Adds an option to keep the app in portrait orientation when the device is rotated. |  |
 | [Gemini support for Android Auto](#gemini-support-for-android-auto) | Adds support for Gemini voice requests in Android Auto, such as "Hey Google, play ... on Morphe Music". |  |
-| [Glass menus](#glass-menus) | Adds an option to show the menus as frosted glass, with the content behind the menu blurred. This patch works on Android 12 and newer. |  |
+| [Glass menus](#glass-menus) | Adds an option to show the menus as glass, with the content behind the menu blurred. This patch works on Android 12 and newer. |  |
 | [Gradient effects](#gradient-effects) | Adds options to disable gradient background effects in the player, Home tab, and playlist or album headers. |  |
 | [Hide ads](#hide-ads) | Adds options to hide fullscreen ads, Premium promotions and video ads. |  |
 | [Hide flyout menu components](#hide-flyout-menu-components) | Adds options to hide individual items from the player and queue flyout menus. |  |
 | [Hide layout components](#hide-layout-components) | Adds options to hide general layout components. |  |
 | [Hide music action buttons](#hide-music-action-buttons) | Adds options to hide action buttons under the player. |  |
+| [Ignore audio focus](#ignore-audio-focus) | Adds an option to play at the same time as other apps that play or record sound. |  |
 | [Jam queue sharing](#jam-queue-sharing) | Shares the host queue and playback controls through an authenticated Jam bridge. Root installation is not supported. |  |
+| [Liquid glass](#liquid-glass) | Adds an option to draw the glass navigation bar and the glass miniplayer as liquid glass, or to turn off the glass everywhere. Before Android 13 a simpler glass is drawn. |  |
 | [Manual song replacement](#manual-song-replacement) | Adds an option to replace songs of playlists with another song or video, using a YouTube or YouTube Music link. |  |
 | [Media notification controls](#media-notification-controls) | Adds options to disable the seekbar and previous/next buttons in the media notification and headphone controls. |  |
 | [MicroG support](#microg-support) | Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services. |  |
@@ -132,7 +134,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;152 patches</summary>
+<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;155 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -200,9 +202,10 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Fullscreen playlist panel](#fullscreen-playlist-panel) | Adds an option to show the playlist panel over the fullscreen player on tablets, instead of exiting fullscreen. |  |
 | [Fullscreen video scale](#fullscreen-video-scale) | Adds options to stretch or zoom videos to fill the screen in fullscreen mode, or to align videos to the top or bottom of the screen or away from the camera cutout. |  |
 | [Ghost mode](#ghost-mode) | Adds a ghost mode to watch videos without affecting YouTube watch history or recommendations. |  |
-| [Glass menus](#glass-menus) | Adds an option to show the menus as frosted glass, with the content behind the menu blurred. This patch works on Android 12 and newer. |  |
-| [Glass player control buttons](#glass-player-control-buttons) | Adds an option to draw the background of the player control buttons, of the video time, of the fullscreen quick actions, of the SponsorBlock skip buttons and of the swipe controls overlay, and the heatmap shown while seeking, as frosted glass. |  |
-| [Glass thumbnail badges](#glass-thumbnail-badges) | Adds an option to draw the badges on the thumbnails of feed videos as frosted glass. |  |
+| [Glass menus](#glass-menus) | Adds an option to show the menus as glass, with the content behind the menu blurred. This patch works on Android 12 and newer. |  |
+| [Glass player control buttons](#glass-player-control-buttons) | Adds an option to draw the background of the player control buttons, of the video time, of the fullscreen quick actions, of the SponsorBlock skip buttons and of the swipe controls overlay, and the heatmap shown while seeking, as glass. |  |
+| [Glass refresh indicator](#glass-refresh-indicator) | Adds an option to show the circle of pull to refresh as glass, with the feed blurred behind it. |  |
+| [Glass thumbnail badges](#glass-thumbnail-badges) | Adds an option to draw the badges on the thumbnails of feed videos as glass. |  |
 | [Glass top bar](#glass-top-bar) | Adds options to show the top bar of the Home feed as glass, with the feed blurred behind it. This patch works with YouTube 21.49 and newer. |  |
 | [Hide Shorts components](#hide-shorts-components) | Adds options to hide components related to Shorts. | • Hide Shorts app shortcut<br>• Hide Shorts widget |
 | [Hide ads](#hide-ads) | Adds options to hide general ads, Premium promotions and video ads. |  |
@@ -218,10 +221,11 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hide related videos](#hide-related-videos) | Adds options to hide related videos. |  |
 | [Hide status bar](#hide-status-bar) | Adds options to hide the system status bar, always or only in the tabletop mode of foldable devices. Swipe down from the top edge to show it for a moment. |  |
 | [Hide timestamp](#hide-timestamp) | Adds an option to hide the timestamp in the bottom left of the video player. |  |
-| [Hide video action buttons](#hide-video-action-buttons) | Adds options to hide video action buttons in fullscreen and portrait modes. |  |
+| [Hide video action buttons](#hide-video-action-buttons) | Adds options to customize portrait action buttons and hide buttons in portrait and fullscreen modes. |  |
 | [Hold gesture](#hold-gesture) | Adds options to change the playback speed, to keep it and to run actions by dragging after tapping and holding the video player. |  |
+| [Ignore audio focus](#ignore-audio-focus) | Adds an option to play at the same time as other apps that play or record sound. |  |
 | [Keyboard shortcuts](#keyboard-shortcuts) | Adds options to control the player from a hardware keyboard, using the same keys the website does. |  |
-| [Liquid glass](#liquid-glass) | Adds an option to draw the glass navigation bar, glass miniplayer, glass menus, glass thumbnail badges, glass snackbar, glass top bar and glass player controls as liquid glass. Before Android 13 a simpler glass is drawn. |  |
+| [Liquid glass](#liquid-glass) | Adds an option to draw the glass navigation bar, glass miniplayer, glass hidden miniplayer tab, glass menus, glass thumbnail badges, glass snackbar, glass refresh indicator, glass top bar and glass player controls as liquid glass, or to turn off the glass everywhere. Before Android 13 a simpler glass is drawn. |  |
 | [Live stream calendar](#live-stream-calendar) | Adds an option to add an upcoming live stream to the calendar of the device when 'Notify me' is tapped, and to remove it when the reminder is turned off. |  |
 | [Loop count](#loop-count) | Adds a player settings menu item to choose how many times the app loops a video, before it plays the next video. In a playlist, the loop count is remembered for each video. |  |
 | [Loop video](#loop-video) | Adds an option to loop videos and display loop video button in the video player. |  |
@@ -235,6 +239,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Niconico comments](#niconico-comments) | Adds an option to show live chat and chat replay as comments that scroll across the video. |  |
 | [On-the-go player](#on-the-go-player) | Adds an option to open a panel with large playback controls from the On-the-go item of the video player menu. While the panel is open, the lock screen media controls have seek buttons. |  |
 | [Open Shorts in regular player](#open-shorts-in-regular-player) | Adds options to open Shorts in the regular video player. |  |
+| [Open channel from feed menu](#open-channel-from-feed-menu) | Adds an Open channel item to the menu of a video in the feed. |  |
 | [Open channel of live avatar](#open-channel-of-live-avatar) | Adds an option to prevent a channel's current live video from opening when tapping its avatar. |  |
 | [Open links externally](#open-links-externally) | Adds an option to always open links in your browser instead of with the in-app browser. |  |
 | [Open post images in fullscreen](#open-post-images-in-fullscreen) | Adds options to open the images of posts in fullscreen, to show the full text of the posts of community shelves, and to disable opening the community by tapping these posts. |  |
