@@ -576,11 +576,8 @@ private fun originalColors(colorNames: List<String>): Map<String, String> {
     val originalColors = LinkedHashMap<String, String>()
 
     resourceXml("res/values/colors.xml").use { colors ->
-        colors.root.children.forEach { color ->
-            val name = color.attribute("name")
-            if (name in colorNames) {
-                originalColors[name!!] = color.text
-            }
+        colorNames.forEach { name ->
+            colors.resourceOrNull(name)?.let { originalColors[name] = it.text }
         }
     }
 
@@ -784,20 +781,18 @@ private fun transformThemeColors(
 ) {
     colorFiles.forEach { path ->
         resourceXml(path).use { colors ->
-            colors.transformColors { name, value ->
-                when (name) {
-                    in darkColorNames -> replacement(true, value)
-                    // Has no names if the light theme does not have its own color.
-                    in lightColorNames -> replacement(false, value)
-                    else -> null
-                }
-            }
+            colors.transformColors(darkColorNames) { replacement(true, it) }
+            // Has no names if the light theme does not have its own color.
+            colors.transformColors(lightColorNames - darkColorNames.toSet()) { replacement(false, it) }
         }
     }
 
+    val styleNames = styleColorNamesDark.keys + if (includeLightColor) styleColorNamesLight.keys else emptySet()
+    if (styleNames.isEmpty()) return
+
     styleFiles.forEach { path ->
         resourceXml(path).use { styles ->
-            styles.transformStyleItems { styleName, itemName, value ->
+            styles.transformStyleItems(styleNames) { styleName, itemName, value ->
                 when {
                     itemName in styleColorNamesDark[styleName].orEmpty() -> replacement(true, value)
                     includeLightColor && itemName in styleColorNamesLight[styleName].orEmpty() ->
@@ -1062,9 +1057,10 @@ private fun addTextColors(
     textColors.darkColors.forEach { name ->
         declaredColors[name]?.let { darkAlphas[name] = textAlpha(resolveColorValue(it, declaredColors), true) }
     }
+    val styleNames = textColors.darkStyleItems.keys + textColors.lightStyleItems.keys
     styleFiles.forEach { path ->
         resourceXml(path).use { styles ->
-            styles.transformStyleItems { styleName, itemName, value ->
+            styles.transformStyleItems(styleNames) { styleName, itemName, value ->
                 val dark = itemName in textColors.darkStyleItems[styleName].orEmpty()
                 if (!dark && itemName !in textColors.lightStyleItems[styleName].orEmpty()) {
                     return@transformStyleItems null
@@ -1126,28 +1122,29 @@ private fun textAlpha(color: String, dark: Boolean): Int {
 }
 
 /**
- * Transforms the value of the colors of a colors file.
- *
- * @param transform Returns the new value of a color, or null to keep it.
+ * Transforms the value of the colors of a colors file that have one of the names. The colors are
+ * looked up by name, which is a lot faster than reading every color of the app.
  */
-private fun ResourceXml.transformColors(transform: (name: String, value: String) -> String?) {
-    root.children.forEach { color ->
-        val name = color.attribute("name") ?: return@forEach
-        val value = transform(name, color.text) ?: return@forEach
+private fun ResourceXml.transformColors(names: Collection<String>, transform: (value: String) -> String) {
+    names.forEach { name ->
+        val color = resourceOrNull(name) ?: return@forEach
+        val value = transform(color.text)
         if (value != color.text) color.text = value
     }
 }
 
 /**
- * Transforms the value of the items of the styles.
+ * Transforms the value of the items of the styles of a styles file that have one of the names. The styles
+ * are looked up by name, which is a lot faster than reading every style of the app.
  *
  * @param transform Returns the new value of an item, or null to keep it.
  */
 private fun ResourceXml.transformStyleItems(
+    styleNames: Set<String>,
     transform: (styleName: String, itemName: String, value: String) -> String?
 ) {
-    root.children("style").forEach { style ->
-        val styleName = style.attribute("name") ?: return@forEach
+    styleNames.forEach { styleName ->
+        val style = resourceOrNull(styleName) ?: return@forEach
         style.children("item").forEach { item ->
             val itemName = item.attribute("name") ?: return@forEach
             val value = transform(styleName, itemName, item.text) ?: return@forEach
