@@ -25,6 +25,8 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.util.findFreeRegister
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.parseProtoWithRegistry
@@ -67,6 +69,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 internal val hideShortsAppShortcutOption = booleanOption(
     key = "hideShortsAppShortcut",
@@ -633,6 +636,29 @@ val hideShortsComponentsPatch = patch(
                 nop
             """
         )
+
+        // The notification library of Google shows most of the notifications, without calling the method above.
+        // It does not show a notification that has no notification channel.
+        val payloadField = NotificationThreadToStringFingerprint.instructionMatches.last()
+            .instruction.getReference<FieldReference>()!!
+
+        NotificationThreadChannelFingerprint.let {
+            it.method.apply {
+                val channelIndex = it.instructionMatches[1].index
+                val channelRegister = getInstruction<OneRegisterInstruction>(channelIndex).registerA
+                val threadRegister = getInstruction<FiveRegisterInstruction>(channelIndex - 1).registerD
+                val payloadRegister = findFreeRegister(channelIndex + 1, channelRegister, threadRegister)
+
+                addInstructions(
+                    channelIndex + 1,
+                    """
+                        iget-object v$payloadRegister, v$threadRegister, $payloadField
+                        invoke-static { v$channelRegister, v$payloadRegister }, $EXTENSION_FILTER->hideShortsNotificationThread(Ljava/lang/String;Lcom/google/protobuf/MessageLite;)Ljava/lang/String;
+                        move-result-object v$channelRegister
+                    """
+                )
+            }
+        }
 
         // endregion
 

@@ -16,3 +16,13 @@ message AndroidPushNotificationRenderer {
     // Opened when the notification is tapped.
     NavigationEndpoint navigationEndpoint = 2;
 }
+
+// Payload of a push notification the notification library of Google shows (google.protobuf.Any).
+message NotificationThreadPayload {
+    NotificationThreadContent content = 2;
+}
+
+message NotificationThreadContent {
+    // Opened when the notification is tapped.
+    NavigationEndpoint navigationEndpoint = 1;
+}

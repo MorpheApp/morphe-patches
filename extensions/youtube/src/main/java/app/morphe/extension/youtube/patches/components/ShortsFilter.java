@@ -32,6 +32,7 @@ import com.google.protobuf.MessageLite;
 
 import java.io.IOException;
 import java.lang.ref.WeakReference;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -54,6 +55,7 @@ import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.patches.components.StringFilterGroupList;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.NavigationEndpoint;
+import app.morphe.extension.shared.innertube.PushNotification.NotificationThreadPayload;
 import app.morphe.extension.shared.innertube.PushNotification.PushNotificationSupportedRenderers;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.ui.WindowListeners;
@@ -1451,15 +1453,54 @@ public final class ShortsFilter extends Filter {
             NavigationEndpoint endpoint = PushNotificationSupportedRenderers.parseFrom(renderers.toByteArray())
                     .getAndroidPushNotificationRenderer()
                     .getNavigationEndpoint();
-            if (endpoint.hasReelWatchEndpoint()) {
-                Logger.printDebug(() -> "Hiding Shorts push notification");
-                return true;
-            }
+            return opensShort(endpoint);
         } catch (Exception ex) {
             Logger.printException(() -> "hideShortsNotification failure", ex);
         }
 
         return false;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The notification library of Google can show the push notifications instead of the app,
+     * which then does not call {@link #hideShortsNotification(MessageLite)}.
+     *
+     * @param channelId ID of the notification channel. The library does not show a notification without one.
+     * @param payload   Payload of the notification (google.protobuf.Any).
+     * @return The channel ID, or an empty string if the notification opens a Short and is not shown.
+     */
+    @Nullable
+    public static String hideShortsNotificationThread(@Nullable String channelId, @Nullable MessageLite payload) {
+        if (!Settings.HIDE_SHORTS_NOTIFICATIONS.get() || payload == null) {
+            return channelId;
+        }
+
+        try {
+            if (opensShort(NotificationThreadPayload.parseFrom(payload.toByteArray())
+                    .getContent()
+                    .getNavigationEndpoint())) {
+                return "";
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideShortsNotificationThread failure", ex);
+        }
+
+        return channelId;
+    }
+
+    /**
+     * @param endpoint Opened when a push notification is tapped.
+     */
+    private static boolean opensShort(NavigationEndpoint endpoint) {
+        final boolean opensShort = endpoint.hasReelWatchEndpoint()
+                // The link of a Short that is opened with another endpoint.
+                || new String(endpoint.toByteArray(), StandardCharsets.ISO_8859_1).contains("/shorts/");
+        Logger.printDebug(() -> opensShort
+                ? "Hiding Shorts push notification"
+                : "Push notification does not open a Short");
+        return opensShort;
     }
 
     public static boolean isHideShortsActionButtonLabelsEnabled() {
