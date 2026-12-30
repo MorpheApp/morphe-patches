@@ -769,9 +769,40 @@ To fix this, turn on \'Spoof video streams\' and change the \'Default client\' t
     <string name="morphe_header_logo_entry_5">Custom</string>
 
     <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-    <string name="morphe_action_buttons_screen_summary">Choose which action buttons appear in portrait and fullscreen modes</string>
+    <string name="morphe_action_buttons_screen_summary">Customize portrait buttons and choose which buttons appear in portrait and fullscreen modes</string>
 
     <string name="morphe_portrait_buttons">Portrait buttons</string>
+    <string name="morphe_customize_portrait_buttons_title">Customize portrait buttons</string>
+    <string name="morphe_show_action_bar_subscribers_title">Show subscriber count</string>
+    <string name="morphe_show_action_bar_subscribers_summary">Shows the subscriber count of the channel, which is loaded from YouTube if the app does not have it. Uses the Classic Two-Rows video action bar layout, unless the buttons are kept in one row</string>
+    <!-- The placeholder is a short count, such as 1.25M. -->
+    <string name="morphe_action_button_subscribers">%s subscribers</string>
+    <string name="morphe_action_button_subscribers_one">%s subscriber</string>
+    <string name="morphe_portrait_subscribers_suffix_title">Show subscribers suffix</string>
+    <string name="morphe_portrait_subscribers_suffix_summary">Adds the word \'subscribers\' after the subscriber count, such as 1.25M subscribers</string>
+    <string name="morphe_portrait_single_row_title">Keep portrait buttons in one row</string>
+    <string name="morphe_portrait_single_row_summary">Shows the channel avatar, the Subscribe button or bell, and the action buttons in one scrolling row, using the Classic One-Row video action bar layout. The subscriber count is shown under the Subscribe button or bell</string>
+    <string name="morphe_compact_portrait_single_row_title">Reduce single-row spacing</string>
+    <string name="morphe_compact_portrait_single_row_summary">Moves the channel avatar, the Subscribe button or bell, and the action buttons closer together</string>
+    <string name="morphe_portrait_subscriber_count_position_title">Subscriber count position (two rows)</string>
+    <string name="morphe_portrait_subscriber_count_position_name">Beside channel name</string>
+    <string name="morphe_portrait_subscriber_count_position_side">Beside Subscribe or bell</string>
+    <string name="morphe_portrait_subscriber_count_position_under">Under Subscribe or bell</string>
+    <string name="morphe_portrait_rating_shape_title">Like and Dislike container shape</string>
+    <string name="morphe_portrait_subscribe_shape_title">Subscribe and bell button shape</string>
+    <string name="morphe_compact_portrait_bell_title">Compact notification bell</string>
+    <string name="morphe_compact_portrait_bell_summary">Makes the notification bell narrower, with a larger bell icon above a wide arrow</string>
+    <string name="morphe_portrait_control_rounded">Rounded rectangle</string>
+    <string name="morphe_portrait_control_rectangle">Rectangle</string>
+    <string name="morphe_compact_action_button_spacing_title">Reduce button spacing</string>
+    <string name="morphe_compact_action_button_spacing_summary">Moves action buttons closer together, including the gap after Like and Dislike</string>
+    <string name="morphe_hide_action_button_labels_title">Hide action button labels</string>
+    <string name="morphe_hide_action_button_labels_summary">Shows only the icons of buttons such as Download, Save and Report. The like count and the labels in menus are kept</string>
+    <string name="morphe_portrait_button_shape_title">Button shape</string>
+    <string name="morphe_portrait_button_shape_entry_1">Original</string>
+    <string name="morphe_portrait_button_shape_entry_2">Circle</string>
+    <string name="morphe_portrait_button_shape_entry_3">Rounded square</string>
+    <string name="morphe_portrait_button_shape_entry_4">Square</string>
     <string name="morphe_disable_like_subscribe_glow_title">Disable Like and Subscribe glow</string>
     <string name="morphe_disable_like_subscribe_glow_summary">Prevents the Like and Subscribe buttons from glowing when a creator mentions them</string>
     <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.

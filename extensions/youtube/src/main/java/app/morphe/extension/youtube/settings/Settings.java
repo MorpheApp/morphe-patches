@@ -72,12 +72,14 @@ import app.morphe.extension.youtube.patches.AddToQueuePatch.QueueType;
 import app.morphe.extension.youtube.patches.AmbientModePatch.DisableAmbientMode;
 import app.morphe.extension.youtube.patches.AutoplayRule;
 import app.morphe.extension.youtube.patches.BackgroundPlaybackPatch.AutoPauseOnLockMode;
+import app.morphe.extension.youtube.patches.ButtonShape;
 import app.morphe.extension.youtube.patches.ChangeFormFactorPatch.FormFactor;
 import app.morphe.extension.youtube.patches.ChangeHeaderPatch.HeaderLogo;
 import app.morphe.extension.youtube.patches.ChangePipActionsPatch.PipAction;
 import app.morphe.extension.youtube.patches.ChangeStartPagePatch.StartPage;
 import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
 import app.morphe.extension.youtube.patches.CommunityShelfPostsPatch.PostTextMode;
+import app.morphe.extension.youtube.patches.ControlShape;
 import app.morphe.extension.youtube.patches.CustomSeekbarThumbPatch.ThumbScaleType;
 import app.morphe.extension.youtube.patches.DisableContinueWatchingPromptPatch.ContinueWatchingPromptMode;
 import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch.HdrVideo;
@@ -125,6 +127,7 @@ import app.morphe.extension.youtube.patches.PlaybackBufferPatch.PlaybackBufferSi
 import app.morphe.extension.youtube.patches.PlaybackInFeedsPatch;
 import app.morphe.extension.youtube.patches.RestoreOldVideoActionBarPatch.VideoActionBarLayout;
 import app.morphe.extension.youtube.patches.ShortsActionButtonsPatch.DownloadActionButtonAvailability;
+import app.morphe.extension.youtube.patches.SubscriberCountPosition;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.WideSearchBarPatch.SearchbarType;
 import app.morphe.extension.youtube.patches.YouTubeGlassNavigationBar.GlassAvailability;
@@ -669,6 +672,26 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_ASK_BUTTON = new BooleanSetting("morphe_hide_ask_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
     public static final BooleanSetting HIDE_CHANNEL_PROFILE_BUTTON = new BooleanSetting("morphe_hide_channel_profile_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
     public static final BooleanSetting HIDE_CHANNEL_PROFILE_SUBSCRIBE_BUTTON = new BooleanSetting("morphe_hide_channel_profile_subscribe_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
+    public static final BooleanSetting CUSTOMIZE_PORTRAIT_BUTTONS = new BooleanSetting("morphe_customize_portrait_buttons", FALSE, true, parentNot(HIDE_ACTION_BAR));
+    public static final BooleanSetting SHOW_ACTION_BAR_SUBSCRIBERS = new BooleanSetting("morphe_show_action_bar_subscribers", FALSE, true,
+            parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parentNot(HIDE_CHANNEL_PROFILE_BUTTON), parentNot(HIDE_CHANNEL_PROFILE_SUBSCRIBE_BUTTON), parentNot(HIDE_CHANNEL_BAR)));
+    public static final BooleanSetting PORTRAIT_SUBSCRIBERS_SUFFIX = new BooleanSetting("morphe_portrait_subscribers_suffix", FALSE, true,
+            parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parent(SHOW_ACTION_BAR_SUBSCRIBERS)));
+    public static final BooleanSetting PORTRAIT_SINGLE_ROW = new BooleanSetting("morphe_portrait_single_row", FALSE, true, parent(CUSTOMIZE_PORTRAIT_BUTTONS));
+    public static final BooleanSetting COMPACT_PORTRAIT_SINGLE_ROW = new BooleanSetting("morphe_compact_portrait_single_row", FALSE, true,
+            parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parent(PORTRAIT_SINGLE_ROW)));
+    public static final EnumSetting<SubscriberCountPosition> PORTRAIT_SUBSCRIBER_COUNT_POSITION = new EnumSetting<>("morphe_portrait_subscriber_count_position",
+            SubscriberCountPosition.UNDER_SUBSCRIBE, true, parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parent(SHOW_ACTION_BAR_SUBSCRIBERS), parentNot(PORTRAIT_SINGLE_ROW)));
+    public static final EnumSetting<ControlShape> PORTRAIT_RATING_SHAPE = new EnumSetting<>("morphe_portrait_rating_shape",
+            ControlShape.ORIGINAL, true, parent(CUSTOMIZE_PORTRAIT_BUTTONS));
+    public static final BooleanSetting COMPACT_PORTRAIT_BELL = new BooleanSetting("morphe_compact_portrait_bell", FALSE, true,
+            parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parentNot(HIDE_CHANNEL_PROFILE_BUTTON), parentNot(HIDE_CHANNEL_PROFILE_SUBSCRIBE_BUTTON), parentNot(HIDE_CHANNEL_BAR)));
+    public static final EnumSetting<ControlShape> PORTRAIT_SUBSCRIBE_SHAPE = new EnumSetting<>("morphe_portrait_subscribe_shape",
+            ControlShape.ORIGINAL, true, parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parentNot(HIDE_CHANNEL_PROFILE_BUTTON), parentNot(HIDE_CHANNEL_PROFILE_SUBSCRIBE_BUTTON), parentNot(HIDE_CHANNEL_BAR)));
+    public static final BooleanSetting COMPACT_ACTION_BUTTON_SPACING = new BooleanSetting("morphe_compact_action_button_spacing", FALSE, true, parent(CUSTOMIZE_PORTRAIT_BUTTONS));
+    public static final BooleanSetting HIDE_ACTION_BUTTON_LABELS = new BooleanSetting("morphe_hide_action_button_labels", FALSE, true, parent(CUSTOMIZE_PORTRAIT_BUTTONS));
+    public static final EnumSetting<ButtonShape> PORTRAIT_BUTTON_SHAPE = new EnumSetting<>("morphe_portrait_button_shape", ButtonShape.ORIGINAL, true,
+            parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parent(HIDE_ACTION_BUTTON_LABELS)));
     public static final BooleanSetting HIDE_CLIP_BUTTON = new BooleanSetting("morphe_hide_clip_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
     public static final BooleanSetting HIDE_COMMENTS_BUTTON = new BooleanSetting("morphe_hide_comments_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
     public static final BooleanSetting HIDE_CONNECT_BUTTON = new BooleanSetting("morphe_hide_connect_button", FALSE, true, parentNot(HIDE_ACTION_BAR));

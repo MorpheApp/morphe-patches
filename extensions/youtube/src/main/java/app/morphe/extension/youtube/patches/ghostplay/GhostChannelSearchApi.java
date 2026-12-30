@@ -319,6 +319,51 @@ public final class GhostChannelSearchApi {
         );
     }
 
+    /**
+     * Only the public channel header is needed for the watch page. Called off the main thread.
+     *
+     * @return The count in English, such as 1.25M, an empty string if the channel hides it,
+     *         or null if the request failed.
+     */
+    @Nullable
+    public static String fetchSubscriberCount(String channelId) throws IOException, JSONException {
+        JSONObject context = createWebContext();
+        // A hidden subscriber count must not be confused with the video count in the same row.
+        context.getJSONObject("client").put("hl", "en");
+        JSONObject body = new JSONObject().put("context", context).put("browseId", channelId);
+        JSONObject response = postJson("browse?prettyPrint=false&fields=header", body);
+        return response == null ? null : subscriberCount(response.optJSONObject("header"));
+    }
+
+    private static final Pattern SUBSCRIBERS = Pattern.compile("([0-9][0-9,.]*[KMB]?) subscribers?");
+
+    static String subscriberCount(@Nullable JSONObject header) {
+        if (header == null) return "";
+        JSONObject c4 = header.optJSONObject("c4TabbedHeaderRenderer");
+        String value = c4 == null ? "" : InnertubeText.of(c4.optJSONObject("subscriberCountText"));
+        Matcher count = SUBSCRIBERS.matcher(value.trim());
+        if (count.matches()) return count.group(1);
+        // Page headers may put view/video counts before the subscriber metadata.
+        JSONObject page = header.optJSONObject("pageHeaderRenderer");
+        JSONObject content = page == null ? null : page.optJSONObject("content");
+        JSONObject viewModel = content == null ? null : content.optJSONObject("pageHeaderViewModel");
+        JSONObject metadata = viewModel == null ? null : viewModel.optJSONObject("metadata");
+        JSONObject rows = metadata == null ? null : metadata.optJSONObject("contentMetadataViewModel");
+        JSONArray metadataRows = rows == null ? null : rows.optJSONArray("metadataRows");
+        if (metadataRows == null) return "";
+        for (JSONObject row : JsonUtils.objects(metadataRows)) {
+            JSONArray parts = row.optJSONArray("metadataParts");
+            if (parts == null) continue;
+            for (JSONObject part : JsonUtils.objects(parts)) {
+                JSONObject text = part.optJSONObject("text");
+                if (text == null) continue;
+                count = SUBSCRIBERS.matcher(text.optString("content", "").trim());
+                if (count.matches()) return count.group(1);
+            }
+        }
+        return "";
+    }
+
     private static void extractFromPageHeader(JSONObject header, String[] outHandleSubs) {
         JSONObject p = header.optJSONObject("pageHeaderRenderer");
         if (p == null) return;

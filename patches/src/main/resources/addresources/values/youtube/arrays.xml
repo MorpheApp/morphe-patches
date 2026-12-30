@@ -620,6 +620,51 @@
         <item>TOP_LEFT</item>
     </string-array>
 
+    <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
+    <string-array name="morphe_portrait_button_shape_entries">
+        <item>@string/morphe_portrait_button_shape_entry_1</item>
+        <item>@string/morphe_portrait_button_shape_entry_2</item>
+        <item>@string/morphe_portrait_button_shape_entry_3</item>
+        <item>@string/morphe_portrait_button_shape_entry_4</item>
+    </string-array>
+    <string-array name="morphe_portrait_button_shape_entry_values">
+        <item>ORIGINAL</item>
+        <item>CIRCLE</item>
+        <item>ROUNDED_SQUARE</item>
+        <item>SQUARE</item>
+    </string-array>
+
+    <string-array name="morphe_portrait_subscriber_count_position_entries">
+        <item>@string/morphe_portrait_subscriber_count_position_name</item>
+        <item>@string/morphe_portrait_subscriber_count_position_side</item>
+        <item>@string/morphe_portrait_subscriber_count_position_under</item>
+    </string-array>
+    <string-array name="morphe_portrait_subscriber_count_position_entry_values">
+        <item>BESIDE_CHANNEL_NAME</item>
+        <item>BESIDE_SUBSCRIBE</item>
+        <item>UNDER_SUBSCRIBE</item>
+    </string-array>
+    <string-array name="morphe_portrait_rating_shape_entries">
+        <item>@string/morphe_portrait_button_shape_entry_1</item>
+        <item>@string/morphe_portrait_control_rounded</item>
+        <item>@string/morphe_portrait_control_rectangle</item>
+    </string-array>
+    <string-array name="morphe_portrait_rating_shape_entry_values">
+        <item>ORIGINAL</item>
+        <item>ROUNDED_RECTANGLE</item>
+        <item>RECTANGLE</item>
+    </string-array>
+    <string-array name="morphe_portrait_subscribe_shape_entries">
+        <item>@string/morphe_portrait_button_shape_entry_1</item>
+        <item>@string/morphe_portrait_control_rounded</item>
+        <item>@string/morphe_portrait_control_rectangle</item>
+    </string-array>
+    <string-array name="morphe_portrait_subscribe_shape_entry_values">
+        <item>ORIGINAL</item>
+        <item>ROUNDED_RECTANGLE</item>
+        <item>RECTANGLE</item>
+    </string-array>
+
     <!-- layout.feedcards.feedCardLayoutPatch -->
     <string-array name="morphe_feed_card_layout_entries">
         <item>@string/morphe_video_action_bar_layout_entry_1</item>
