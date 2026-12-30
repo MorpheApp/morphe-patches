@@ -114,6 +114,11 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
      * sideways the touch is left to the app, and up or down it is taken from the app.
      */
     private boolean sharesTouch;
+    /**
+     * If pressing alone does not change the speed of the gesture, because slide to seek is used instead of
+     * playing faster. The tap and hold speed is then only played while a drag down is about to lock it.
+     */
+    private boolean pressKeepsSpeed;
     @Nullable
     private HoldGesture gesture;
     private boolean lockArmed;
@@ -434,6 +439,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
 
         ownsTouch = !slideToSeek;
         sharesTouch = slideToSeek;
+        pressKeepsSpeed = slideToSeek;
         lockArmed = false;
         flashUntil = 0;
         pressX = fingerX / density;
@@ -497,19 +503,32 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
     }
 
     @Override
-    public void onStateChanged(State previous, State current) {
+    public void onStateChanged(State previous, State state) {
         HoldGestureOverlayView overlay = overlayRef.get();
         if (overlay == null) return;
 
-        switch (current) {
-            case HOLD_SPEED -> overlay.hideLockTarget();
+        switch (state) {
+            case HOLD_SPEED -> {
+                overlay.hideLockTarget();
+                if (pressKeepsSpeed && previous == State.LOCK_TARGET) {
+                    overlay.hidePill();
+                    applySpeed(speedBeforeHold);
+                }
+            }
             case SPEED_ADJUST -> {
                 overlay.showRuler();
                 overlay.hideLockTarget();
                 overlay.removeCallbacks(tickGesture);
                 overlay.postOnAnimation(tickGesture);
             }
-            case LOCK_TARGET -> overlay.showLockTarget();
+            case LOCK_TARGET -> {
+                overlay.showLockTarget();
+                HoldGesture current = gesture;
+                if (pressKeepsSpeed && current != null) {
+                    overlay.showPill(current.speed());
+                    applySpeed(current.speed());
+                }
+            }
             case LAUNCHER -> {
                 // The launcher is for the video as it plays without the hold.
                 overlay.hidePill();
@@ -559,6 +578,10 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
 
     @Override
     public void onSpeedChanged(float speed, boolean stepped) {
+        if (pressKeepsSpeed) {
+            haptic(HapticFeedbackConstants.LONG_PRESS);
+            return;
+        }
         applySpeed(speed);
         HoldGestureOverlayView overlay = overlayRef.get();
         if (overlay != null) {
