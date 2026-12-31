@@ -20,6 +20,7 @@ import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemFingerprint
 import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemIconFingerprint
+import app.morphe.patches.music.misc.playservice.is_9_37_or_greater
 import app.morphe.patches.shared.TextComponentLookupFingerprint
 import app.morphe.patches.shared.misc.fix.proto.addSerializedCommandResolver
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -70,10 +71,14 @@ internal fun hookInAppDownloadState() {
             "patch_readTrackState",
             it.instructionMatches[1].methodReference
         )
+
+        val completedNotificationFingerprint =
+            if (is_9_37_or_greater) MusicDownloadCompletedNotificationFingerprint
+            else MusicDownloadCompletedNotificationLegacyFingerprint
         trackStoreClass.addPatchInterface(
             TRACK_STORE,
             "patch_isDownloadComplete",
-            MusicDownloadCompletedNotificationFingerprint.instructionMatches[1].methodReference
+            completedNotificationFingerprint.instructionMatches[1].methodReference
         )
     }
 
