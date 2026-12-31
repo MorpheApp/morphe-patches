@@ -104,6 +104,8 @@ val musicVideoInformationPatch = patch(
         // the playback position, so resolve the position from this method's own parameter list.
         val videoTimeMethod = PlayerControllerSetTimeReferenceFingerprint.method
         videoTimeMethodRef = WeakReference(videoTimeMethod)
+        // Not reset by itself if several apps are patched in one process.
+        videoTimeInsertIndex = 0
         run {
             // The method takes (state, sentinel:long=-1, positionMs:long, ...). Use the range form
             // since the long pair may sit above v15, beyond a plain invoke-static's reach.
