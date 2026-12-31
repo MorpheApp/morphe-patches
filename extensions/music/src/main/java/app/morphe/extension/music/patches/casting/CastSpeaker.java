@@ -217,9 +217,13 @@ final class CastSpeaker implements Speaker {
         try {
             CastConnection castConnection = connection;
             if (castConnection == null || castConnection.isClosed()) {
-                castConnection = new CastConnection(device.host(), device.port());
-                castConnection.launch();
+                castConnection = launch();
                 connection = castConnection;
+                if (stopped) {
+                    // Stopped during the launch, when there was no connection to stop yet.
+                    closeReceiverApp();
+                    return;
+                }
             }
 
             CastConnection.Listener listener = createListener();
@@ -254,10 +258,21 @@ final class CastSpeaker implements Speaker {
         }
     }
 
+    private CastConnection launch() throws IOException, JSONException {
+        CastConnection castConnection = new CastConnection(device.host(), device.port());
+        try {
+            castConnection.launch();
+            return castConnection;
+        } catch (IOException | JSONException ex) {
+            castConnection.close();
+            throw ex;
+        }
+    }
+
     private void onFailed() {
-        closeConnection();
         Utils.showToastLong(str("morphe_music_casting_connection_failed", name()));
         SpeakerManager.onSpeakerLost(this, false);
+        closeReceiverApp();
     }
 
     private static CastConnection.Media media(@Nullable TrackInfo track) {
@@ -294,6 +309,21 @@ final class CastSpeaker implements Speaker {
                 // Handled by the worker once the reader returns.
             }
         };
+    }
+
+    /**
+     * Closes the receiver app, which otherwise stays open on the device. Only used on the worker.
+     */
+    private void closeReceiverApp() {
+        CastConnection castConnection = connection;
+        if (castConnection != null && !castConnection.isClosed()) {
+            try {
+                castConnection.stopReceiverAppAndWait();
+            } catch (IOException | JSONException ex) {
+                Logger.printInfo(() -> "Could not stop the receiver app of " + this, ex);
+            }
+        }
+        closeConnection();
     }
 
     private void closeConnection() {

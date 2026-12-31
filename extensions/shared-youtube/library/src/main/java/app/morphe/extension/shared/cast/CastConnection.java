@@ -121,6 +121,7 @@ public final class CastConnection implements Closeable {
     private static final int READ_TIMEOUT_MILLISECONDS = 500;
     private static final int AVAILABILITY_TIMEOUT_MILLISECONDS = 5_000;
     private static final int LAUNCH_TIMEOUT_MILLISECONDS = 20_000;
+    private static final int STOP_TIMEOUT_MILLISECONDS = 2_000;
     /**
      * Time for the receiver to start playing after a load, including its first buffering.
      */
@@ -479,6 +480,24 @@ public final class CastConnection implements Closeable {
                 .put("type", "STOP")
                 .put("sessionId", sessionId)
                 .put("requestId", requestId.getAndIncrement()));
+    }
+
+    /**
+     * Closes the receiver app and waits until it closed, for when no other thread reads the messages of the
+     * device. Closing the connection with unread messages can drop the command before the device gets it.
+     */
+    public void stopReceiverAppAndWait() throws IOException, JSONException {
+        if (sessionId == null) {
+            return;
+        }
+        stopReceiverApp();
+        final long deadline = System.currentTimeMillis() + STOP_TIMEOUT_MILLISECONDS;
+        while (System.currentTimeMillis() < deadline) {
+            @Nullable CastMessage message = read();
+            if (message != null && !readApp(new JSONObject(message.getPayloadUtf8()))) {
+                return;
+            }
+        }
     }
 
     /**
