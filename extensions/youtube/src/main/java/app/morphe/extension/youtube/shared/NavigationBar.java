@@ -931,9 +931,9 @@ public final class NavigationBar {
          */
         NOTIFICATIONS("TAB_ACTIVITY", "TAB_ACTIVITY_CAIRO"),
         /**
-         * Messages tab of an A/B test. Has the icon of the Chat button of the toolbar.
+         * Messages tab of an A/B test. Has the 'CHAT' icon, or the icon of the Chat button of the toolbar.
          */
-        MESSAGES("MESSAGE_BUBBLE_OVERLAP"),
+        MESSAGES("CHAT", "MESSAGE_BUBBLE_OVERLAP"),
         /**
          * Library tab, including if the user is in incognito mode or when logged out.
          */
