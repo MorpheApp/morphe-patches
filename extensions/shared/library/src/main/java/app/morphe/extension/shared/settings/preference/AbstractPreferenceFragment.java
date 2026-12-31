@@ -348,6 +348,10 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
      */
     private static boolean restartNeeded;
 
+    // closing the dialog restarts the app, so while it runs the dialog is still open there or the system closed its activity
+    @Nullable
+    private static WeakReference<Context> restartDialogContext;
+
     /**
      * Confirm and restart dialog button text and title.
      * Set by subclasses if Strings cannot be added as a resource.
@@ -509,6 +513,15 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         return true;
     }
 
+    // settings left without the restart a changed setting needs, like with home, call when the app shows again
+    public static void showRestartDialogIfStillNeeded(Activity activity) {
+        if (restartDialogContext == null) {
+            showRestartDialogIfNeeded(activity);
+        } else if (restartDialogContext.get() != activity) {
+            showRestartDialog(activity);
+        }
+    }
+
     /**
      * Shows a dialog that restarts the app when it is closed in any way,
      * including the back button.
@@ -534,6 +547,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         Dialog dialog = customDialog.getDialog();
         dialog.setOnDismissListener(d -> Utils.restartApp(context));
         dialog.show();
+        restartDialogContext = new WeakReference<>(context);
     }
 
     /**
