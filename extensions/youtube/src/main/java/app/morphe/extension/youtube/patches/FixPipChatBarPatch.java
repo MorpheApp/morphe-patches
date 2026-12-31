@@ -2,6 +2,7 @@ package app.morphe.extension.youtube.patches;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.os.Bundle;
 import android.view.View;
 
 import androidx.annotation.Nullable;
@@ -21,9 +22,23 @@ public class FixPipChatBarPatch {
     }
 
     /**
+     * Interface to use obfuscated methods.
+     */
+    public interface PaneInterface {
+        // Method is added during patching.
+        Bundle patch_getArguments();
+    }
+
+    /**
      * Extra of the intent of a notification, with the command that opens its page or video.
+     * The arguments of a pane hold the command of its page under the same name.
      */
     private static final String NAVIGATION_ENDPOINT_EXTRA = "navigation_endpoint";
+
+    /**
+     * Extra of the intent of a download notification, with the page to open instead of a command.
+     */
+    private static final String PANE_EXTRA = "pane";
 
     /**
      * Intent of the notification tapped in picture-in-picture, until the window is expanded.
@@ -42,6 +57,16 @@ public class FixPipChatBarPatch {
         try {
             // A newer intent replaces the one that is waiting.
             postponedIntent = null;
+
+            // The app opens a pane without minimizing the player, which then covers the page.
+            // The command of the same page also minimizes the player.
+            if (intent.getParcelableExtra(PANE_EXTRA) instanceof PaneInterface pane) {
+                byte[] command = pane.patch_getArguments().getByteArray(NAVIGATION_ENDPOINT_EXTRA);
+                if (command != null) {
+                    intent.removeExtra(PANE_EXTRA);
+                    intent.putExtra(NAVIGATION_ENDPOINT_EXTRA, command);
+                }
+            }
 
             if (intent.hasExtra(NAVIGATION_ENDPOINT_EXTRA) && activity.isInPictureInPictureMode()) {
                 Logger.printDebug(() -> "Opening the notification after picture-in-picture ends");
