@@ -205,6 +205,7 @@ public final class PostCardStylePreview extends View {
     private final RectF imageRect = new RectF();
     private final RectF pillRect = new RectF();
     private final RectF rimRect = new RectF();
+    private final RectF avatarRect = new RectF();
 
     private final PostCardStyleDraw.Pill[] pills = new PostCardStyleDraw.Pill[PILL_COUNT];
 
@@ -219,7 +220,8 @@ public final class PostCardStylePreview extends View {
     private boolean darkMode;
     private boolean fullWidthMedia;
     private boolean cardsEnabled;
-    private int cardCornerDp;
+    private float cardCornerDp;
+    private float imageCornerPx;
     private int cardSpacingDp;
     private boolean stacked;
     private int stackCount;
@@ -250,6 +252,7 @@ public final class PostCardStylePreview extends View {
     private float cachedCardW = -1f;
     private float cachedCardH = -1f;
     private float cachedCornerPx = -1f;
+    private float cachedImageCornerPx = -1f;
     private boolean cachedRoundImage;
     private PostCardStyle cachedStyle;
     private float contentScale = 1f;
@@ -328,9 +331,10 @@ public final class PostCardStylePreview extends View {
             fullWidthMedia = FullWidthFeedMediaPatch.isPatchIncluded()
                     && Settings.FULL_WIDTH_FEED_MEDIA.get();
 
+            imageCornerPx = CornerStylePatch.getPreviewCornerSize(IMAGE_CORNER_DP) * density;
             cardsEnabled = RoundedPostCardsPatch.isPatchIncluded() && Settings.FEED_CARDS.get();
             if (cardsEnabled) {
-                cardCornerDp = getValue(Settings.FEED_CARDS_CORNER);
+                cardCornerDp = CornerStylePatch.getPreviewCornerSize(getValue(Settings.FEED_CARDS_CORNER));
                 cardSpacingDp = getValue(Settings.FEED_CARDS_SPACING);
                 cardColor = RoundedPostCardsPatch.getCardColor(backgroundColor);
                 cardDark = RoundedPostCardsPatch.isDarkCardColor(backgroundColor);
@@ -544,7 +548,8 @@ public final class PostCardStylePreview extends View {
         final float avatarCy = 5f * density + avatarR;
         final float avatarCx = rtl ? cardW - pad - avatarR : pad + avatarR;
         fillPaint.setColor(avatarColor);
-        canvas.drawCircle(avatarCx, avatarCy, avatarR, fillPaint);
+        avatarRect.set(avatarCx - avatarR, avatarCy - avatarR, avatarCx + avatarR, avatarCy + avatarR);
+        AvatarShapePatch.drawPreviewAvatar(canvas, avatarRect, fillPaint);
 
         final float line1W = Math.min(82f * density, Math.max(0f, cardW - 2f * pad - 2f * avatarR - 12f * density));
         final float line1Left = rtl ? avatarCx - avatarR - 8f * density - line1W : avatarCx + avatarR + 8f * density;
@@ -617,6 +622,7 @@ public final class PostCardStylePreview extends View {
         imageRect.set(imageSide, mediaTop, w - imageSide, imageBottom);
 
         if (cachedCardW != w || cachedCardH != h || cachedCornerPx != cardCorner
+                || cachedImageCornerPx != imageCornerPx
                 || cachedStyle != style || cachedRoundImage != roundImage) {
             cardClipPath.rewind();
             cardClipPath.addRoundRect(cardRect, cardCorner, cardCorner, Path.Direction.CW);
@@ -624,6 +630,7 @@ public final class PostCardStylePreview extends View {
             cachedCardW = w;
             cachedCardH = h;
             cachedCornerPx = cardCorner;
+            cachedImageCornerPx = imageCornerPx;
             cachedStyle = style;
             cachedRoundImage = roundImage;
         }
@@ -652,7 +659,8 @@ public final class PostCardStylePreview extends View {
         final float avatarCx = rtl ? w - pad - avatarR : pad + avatarR;
         final float avatarCy = pad + avatarR;
         fillPaint.setColor(AVATAR_COLOR);
-        canvas.drawCircle(avatarCx, avatarCy, avatarR, fillPaint);
+        avatarRect.set(avatarCx - avatarR, avatarCy - avatarR, avatarCx + avatarR, avatarCy + avatarR);
+        AvatarShapePatch.drawPreviewAvatar(canvas, avatarRect, fillPaint);
 
         final float line1W = 86f * density;
         final float line2W = 52f * density;
@@ -817,8 +825,7 @@ public final class PostCardStylePreview extends View {
 
         imageClipPath.rewind();
         if (rounded) {
-            final float corner = IMAGE_CORNER_DP * density;
-            imageClipPath.addRoundRect(rect, corner, corner, Path.Direction.CW);
+            imageClipPath.addRoundRect(rect, imageCornerPx, imageCornerPx, Path.Direction.CW);
         } else {
             imageClipPath.addRect(rect, Path.Direction.CW);
         }

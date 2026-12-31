@@ -116,6 +116,7 @@ public final class RoundedPostCardsPatch {
     private static final String POST_DETAIL_FEED_TYPE = "PDP";
 
     private static final float DENSITY = Resources.getSystem().getDisplayMetrics().density;
+    private static final float CORNER_RADIUS = CornerStylePatch.getCornerSize(CORNER_DP) * DENSITY;
 
     static final float CARD_ELEVATION_DP = 6;
     /**
@@ -738,9 +739,8 @@ public final class RoundedPostCardsPatch {
                     final float depth = getFloat(card.depthState);
                     if (depth > 0) {
                         final int dimColor = getStackDimColor(isDarkTheme, STACK_DIM, depth);
-                        final float radius = CORNER_DP * DENSITY;
                         scope.patch_drawRoundRect(toComposeColor(dimColor), 0,
-                                scope.patch_getSize(), ComposeUtils.pack(radius, radius));
+                                scope.patch_getSize(), ComposeUtils.pack(CORNER_RADIUS, CORNER_RADIUS));
                     }
                 }
             } catch (Exception ex) {
@@ -760,7 +760,7 @@ public final class RoundedPostCardsPatch {
         }
 
         Canvas canvas = scope.patch_getCanvas().patch_getNativeCanvas();
-        final float radius = CORNER_DP * DENSITY;
+        final float radius = CORNER_RADIUS;
         final float blur = SHADOW_BLUR_DP * DENSITY;
         final float offset = SHADOW_OFFSET_DP * DENSITY;
         SHADOW_PAINT.setAlpha(isDarkTheme ? SHADOW_ALPHA_DARK : SHADOW_ALPHA_LIGHT);

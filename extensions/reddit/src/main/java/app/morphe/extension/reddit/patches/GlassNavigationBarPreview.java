@@ -871,7 +871,7 @@ public final class GlassNavigationBarPreview extends View {
             // The middle line has the other color, so the glass is seen over light and dark content.
             fillPaint.setColor((i < SHAPES_PER_CARD) == (shape != 2) ? CARD_SHAPE_LIGHT : CARD_SHAPE_DARK);
             if (shape == 0) {
-                canvas.drawOval(cardShapes[i], fillPaint);
+                AvatarShapePatch.drawPreviewAvatar(canvas, cardShapes[i], fillPaint);
             } else {
                 canvas.drawRoundRect(cardShapes[i], lineRadius, lineRadius, fillPaint);
             }

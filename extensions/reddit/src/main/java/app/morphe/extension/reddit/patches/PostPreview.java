@@ -529,7 +529,7 @@ public final class PostPreview extends LivePreview {
 
     private void drawButtonsScene(Canvas canvas) {
         fillPaint.setColor(SNOO_COLOR);
-        canvas.drawOval(headerIconRect, fillPaint);
+        AvatarShapePatch.drawPreviewAvatar(canvas, headerIconRect, fillPaint);
 
         drawNameAndAge(canvas, homeTextStartX, homeHeaderBaseline, SUBREDDIT_TEXT);
 
@@ -710,7 +710,7 @@ public final class PostPreview extends LivePreview {
 
         if (!hideSubredditIcon) {
             fillPaint.setColor(SNOO_COLOR);
-            canvas.drawOval(headerIconRect, fillPaint);
+            AvatarShapePatch.drawPreviewAvatar(canvas, headerIconRect, fillPaint);
         }
         drawNameAndAge(canvas, homeTextStartX, homeHeaderBaseline, SUBREDDIT_TEXT);
         drawVerticalDots(canvas, dotsRect.centerX(), dotsRect.centerY(), mutedColor);
@@ -728,7 +728,7 @@ public final class PostPreview extends LivePreview {
             drawCenteredText(canvas, flairLabel, flairRect);
         }
 
-        final float picR = PICTURE_CORNER_DP * density;
+        final float picR = CornerStylePatch.getPreviewCornerSize(PICTURE_CORNER_DP) * density;
         canvas.drawRoundRect(pictureRect, picR, picR, imagePaint);
 
         if (postTextLines > 0) {
@@ -750,7 +750,7 @@ public final class PostPreview extends LivePreview {
         if (!hideAuthorHeader) {
             if (!hideUserAvatar) {
                 fillPaint.setColor(AUTHOR_AVATAR_COLOR);
-                canvas.drawOval(authorAvatarRect, fillPaint);
+                AvatarShapePatch.drawPreviewAvatar(canvas, authorAvatarRect, fillPaint);
             }
             drawAuthorHeaderText(canvas);
             drawVerticalDots(canvas, authorDotsRect.centerX(), authorDotsRect.centerY(), mutedColor);

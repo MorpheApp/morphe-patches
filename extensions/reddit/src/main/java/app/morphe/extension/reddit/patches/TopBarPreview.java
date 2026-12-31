@@ -433,7 +433,7 @@ public final class TopBarPreview extends LivePreview {
             final float avatarSize = 32f * density;
             avatarRect.set(virtualWidth - pad - avatarSize, statusH + 8f * density,
                     virtualWidth - pad, statusH + 40f * density);
-            final float ring = 2f * density;
+            final float ring = AvatarShapePatch.getPreviewRingInset(avatarSize, 2f * density);
             avatarInnerRect.set(avatarRect.left + ring, avatarRect.top + ring,
                     avatarRect.right - ring, avatarRect.bottom - ring);
 
@@ -746,9 +746,10 @@ public final class TopBarPreview extends LivePreview {
         fillPaint.setColor(accentContentColor);
         canvas.drawOval(avatarInnerRect, fillPaint);
         workRect.set(avatarInnerRect);
-        workRect.inset(3f * density, 3f * density);
+        final float inset = AvatarShapePatch.getPreviewRingInset(avatarInnerRect.width(), 3f * density);
+        workRect.inset(inset, inset);
         fillPaint.setColor(boxesColor);
-        canvas.drawOval(workRect, fillPaint);
+        AvatarShapePatch.drawPreviewAvatar(canvas, workRect, fillPaint);
 
         if (topTabsInBar) {
             if (tabCount == 0) {
@@ -830,7 +831,7 @@ public final class TopBarPreview extends LivePreview {
         fillPaint.setColor(accentContentColor);
         canvas.drawOval(avatarRect, fillPaint);
         fillPaint.setColor(boxesColor);
-        canvas.drawOval(avatarInnerRect, fillPaint);
+        AvatarShapePatch.drawPreviewAvatar(canvas, avatarInnerRect, fillPaint);
 
         if (tabCount > 0) {
             drawPlainTabs(canvas);
@@ -914,7 +915,7 @@ public final class TopBarPreview extends LivePreview {
 
         if (collapsedHeader) {
             fillPaint.setColor(SNOO_COLOR);
-            canvas.drawOval(commAvatarRect, fillPaint);
+            AvatarShapePatch.drawPreviewAvatar(canvas, commAvatarRect, fillPaint);
 
             textPaint.setTypeface(Typeface.DEFAULT_BOLD);
             textPaint.setTextSize(15f * density);
@@ -932,9 +933,9 @@ public final class TopBarPreview extends LivePreview {
             canvas.drawRect(0f, bannerBottom, virtualWidth, bannerBottom + 36f * density, fillPaint);
 
             fillPaint.setColor(backgroundColor);
-            canvas.drawOval(commAvatarRingRect, fillPaint);
+            AvatarShapePatch.drawPreviewAvatar(canvas, commAvatarRingRect, fillPaint);
             fillPaint.setColor(SNOO_COLOR);
-            canvas.drawOval(commAvatarRect, fillPaint);
+            AvatarShapePatch.drawPreviewAvatar(canvas, commAvatarRect, fillPaint);
 
             final float textX = layoutRtl
                     ? commAvatarRect.left - 10f * density

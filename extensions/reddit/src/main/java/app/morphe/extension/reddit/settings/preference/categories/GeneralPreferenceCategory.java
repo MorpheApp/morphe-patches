@@ -13,6 +13,8 @@ import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
 import app.morphe.extension.reddit.patches.AppIconPatch;
+import app.morphe.extension.reddit.patches.AvatarShapePatch;
+import app.morphe.extension.reddit.patches.CornerStylePatch;
 import app.morphe.extension.reddit.patches.CustomFontPatch;
 import app.morphe.extension.reddit.patches.DisableScreenshotPopupPatch;
 import app.morphe.extension.reddit.patches.FeedMediaMaxHeightPatch;
@@ -29,10 +31,12 @@ import app.morphe.extension.reddit.patches.PostCardStylePreview;
 import app.morphe.extension.reddit.patches.RemoveSubRedditDialogPatch;
 import app.morphe.extension.reddit.patches.RoundedPostCardsPatch;
 import app.morphe.extension.reddit.patches.SeeThroughStatusBarPatch;
+import app.morphe.extension.reddit.patches.ShapesPreview;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeColorRole;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
+import app.morphe.extension.reddit.patches.TitleStylePatch;
 import app.morphe.extension.reddit.patches.TopBarPreview;
 import app.morphe.extension.reddit.patches.TopBarPreview.Scene;
 import app.morphe.extension.reddit.settings.Settings;
@@ -64,6 +68,9 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
         return ThemePatch.isPatchIncluded() ||
                 PostCardStylePatch.isPatchIncluded() ||
                 RoundedPostCardsPatch.isPatchIncluded() ||
+                CornerStylePatch.isPatchIncluded() ||
+                AvatarShapePatch.isPatchIncluded() ||
+                TitleStylePatch.isPatchIncluded() ||
                 FullWidthFeedMediaPatch.isPatchIncluded() ||
                 FeedMediaMaxHeightPatch.isPatchIncluded() ||
                 TabletGridFeedPatch.isPatchIncluded() ||
@@ -89,6 +96,9 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
         addSubPage(context, "morphe_appearance_post_cards_screen",
                 "morphe_appearance_section_post_cards_title", "morphe_appearance_post_cards_screen_summary",
                 group -> addPostCardsPreferences(context, group));
+        addSubPage(context, "morphe_appearance_shapes_screen",
+                "morphe_appearance_section_shapes_title", "morphe_appearance_shapes_screen_summary",
+                group -> addShapesPreferences(context, group));
         addSection(context, "morphe_appearance_section_fonts_title",
                 group -> addFontsPreferences(context, group));
         addSection(context, "morphe_appearance_section_icons_title",
@@ -201,6 +211,25 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
         if (TabletGridFeedPatch.isPatchIncluded()) {
             addSwitches(group, Settings.TABLET_GRID_FEED);
             addIndentedList(group, Settings.TABLET_GRID_COLUMNS);
+        }
+    }
+
+    private void addShapesPreferences(Context context, PreferenceGroup group) {
+        if (ShapesPreview.isSupported()) {
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_shapes_preview", ShapesPreview::new));
+        }
+
+        if (CornerStylePatch.isPatchIncluded()) {
+            addList(group, Settings.CORNER_STYLE);
+        }
+
+        if (AvatarShapePatch.isPatchIncluded()) {
+            addList(group, Settings.AVATAR_SHAPE);
+        }
+
+        if (TitleStylePatch.isPatchIncluded()) {
+            addList(group, Settings.TITLE_STYLE);
         }
     }
 

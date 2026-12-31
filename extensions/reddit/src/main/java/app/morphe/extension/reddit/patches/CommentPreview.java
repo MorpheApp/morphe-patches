@@ -190,7 +190,7 @@ public final class CommentPreview extends LivePreview {
         for (int i = 0; i < COMMENT_COUNT; i++) {
             if (!hideAvatars) {
                 fillPaint.setColor(AVATAR_COLORS[i]);
-                canvas.drawOval(avatarRects[i], fillPaint);
+                AvatarShapePatch.drawPreviewAvatar(canvas, avatarRects[i], fillPaint);
             }
 
             textPaint.setTextAlign(layoutRtl ? Paint.Align.RIGHT : Paint.Align.LEFT);

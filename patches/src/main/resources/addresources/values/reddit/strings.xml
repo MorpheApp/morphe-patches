@@ -107,6 +107,28 @@ Second \"item\" text"</string>
     <string name="morphe_post_card_buttons_entry_clear">Clear</string>
     <string name="morphe_post_card_buttons_entry_color">Color</string>
 
+    <!-- layout.cornerstyle.cornerStylePatch -->
+    <string name="morphe_shapes_preview">Preview of the shapes and titles</string>
+    <string name="morphe_corner_style_title">Corner style</string>
+    <string name="morphe_corner_style_summary">How round boxes, pictures, sheets and menus are. Circles and pill buttons stay the same</string>
+    <string name="morphe_corner_style_entry_reddit">Reddit default</string>
+    <string name="morphe_corner_style_entry_rounder">Rounder</string>
+    <string name="morphe_corner_style_entry_expressive">Expressive</string>
+
+    <!-- layout.avatarshape.avatarShapePatch -->
+    <string name="morphe_avatar_shape_title">Avatar shape</string>
+    <string name="morphe_avatar_shape_summary">Shape of round user and community pictures</string>
+    <string name="morphe_avatar_shape_entry_reddit">Reddit default</string>
+    <string name="morphe_avatar_shape_entry_soft_square">Soft square</string>
+    <string name="morphe_avatar_shape_entry_square">Square</string>
+
+    <!-- layout.titlestyle.titleStylePatch -->
+    <string name="morphe_title_style_title">Title style</string>
+    <string name="morphe_title_style_summary">Size and weight of page titles and headings. Post titles stay the same</string>
+    <string name="morphe_title_style_entry_reddit">Reddit default</string>
+    <string name="morphe_title_style_entry_larger">Larger</string>
+    <string name="morphe_title_style_entry_expressive">Expressive</string>
+
     <!-- layout.avatars.highQualityAvatarsPatch -->
     <string name="morphe_high_quality_avatars_title">High quality avatars</string>
     <string name="morphe_high_quality_avatars_summary">Shows user avatars in full resolution</string>
@@ -968,6 +990,8 @@ This cannot be turned off in the app. Only clearing the app data undoes it"</str
     <string name="morphe_appearance_section_icons_title">Icons and avatars</string>
     <string name="morphe_appearance_section_post_cards_title">Feed and post cards</string>
     <string name="morphe_appearance_post_cards_screen_summary">Card style, rounded cards, media size and tablet grid</string>
+    <string name="morphe_appearance_section_shapes_title">Shapes and text</string>
+    <string name="morphe_appearance_shapes_screen_summary">Corners, avatars and titles</string>
     <string name="morphe_appearance_section_theme_title">Theme</string>
     <string name="morphe_appearance_theme_screen_summary">Themes, preview and colors</string>
     <string name="morphe_app_downgrade_dialog_message">"This Reddit installation was downgraded from &lt;b>%1$s&lt;/b> to &lt;b>%2$s&lt;/b>
