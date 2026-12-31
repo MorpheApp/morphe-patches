@@ -598,6 +598,7 @@ public final class PageAmbientColors {
                 // The added buttons open the same lit pages as the 'You' tab.
                 final boolean away = !feed && button != NavigationBar.NavigationButton.LIBRARY
                         && button != NavigationBar.NavigationButton.NOTIFICATIONS
+                        && button != NavigationBar.NavigationButton.MESSAGES
                         && button != NavigationBar.NavigationButton.WATCH_LATER
                         && button != NavigationBar.NavigationButton.DOWNLOADS
                         && button != NavigationBar.NavigationButton.HISTORY;
