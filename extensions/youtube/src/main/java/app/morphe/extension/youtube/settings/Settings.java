@@ -528,7 +528,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting YOU_BUTTON_ACCOUNT_SWITCHER = new BooleanSetting("morphe_you_button_account_switcher", FALSE, true, new YouButtonAccountSwitcherAvailability());
     public static final StringSetting NAVIGATION_BUTTONS_ORDER = new StringSetting("morphe_navigation_buttons_order", "", true, parentNot(HIDE_NAVIGATION_BAR));
     public static final StringSetting NAVIGATION_BUTTONS_DISCOVERED = new StringSetting("morphe_navigation_buttons_discovered", "", false, ImportExport.EXCLUDE);
-    public static final EnumSetting<YouTabIcon> YOU_TAB_ICON = new EnumSetting<>("morphe_you_tab_icon", YouTabIcon.ACCOUNT_PICTURE, true, parentsAll(parentNot(HIDE_NAVIGATION_BAR), parentNot(HIDE_YOU_BUTTON), parentNot(MOVE_YOU_BUTTON_TO_TOOLBAR)));
+    public static final EnumSetting<YouTabIcon> YOU_TAB_ICON = new EnumSetting<>("morphe_you_tab_icon", YouTabIcon.ACCOUNT_PICTURE, true, new YouButtonAccountSwitcherAvailability());
     public static final BooleanSetting HIDE_NAVIGATION_BUTTON_LABELS = new BooleanSetting("morphe_hide_navigation_button_labels", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final BooleanSetting DISABLE_TOOLBAR_NAVIGATION_TABS = new BooleanSetting("morphe_disable_toolbar_navigation_tabs", TRUE, true);
     public static final BooleanSetting HIDE_NAVIGATION_NEW_CONTENT_DOT = new BooleanSetting("morphe_hide_navigation_new_content_dot", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));

@@ -306,6 +306,10 @@ public final class NavigationBarPatch {
             hideAccountPicture(tabView);
         }
 
+        if (MOVE_YOU_BUTTON_TO_TOOLBAR && button == NavigationBar.NavigationButton.LIBRARY) {
+            YouToolbarButtonIcon.setYouTab(tabView);
+        }
+
         if (button == NavigationBar.NavigationButton.NOTIFICATIONS) {
             notificationsTabCreated = true;
         }
@@ -3028,12 +3032,14 @@ public final class NavigationBarPatch {
      * Injection point.
      */
     public static void setToolbarSettingsOnClickListener(String enumName, View parentView, ImageView imageView) {
-        if (MOVE_YOU_BUTTON_TO_TOOLBAR && YOU_BUTTON_ACCOUNT_SWITCHER && imageView != null
-                && YTIconType.ACCOUNT_CIRCLE.name().equals(enumName)) {
-            Utils.runOnMainThread(() -> imageView.setOnLongClickListener(button -> {
-                openAccountSwitcher(button);
-                return true;
-            }));
+        if (MOVE_YOU_BUTTON_TO_TOOLBAR && imageView != null && YTIconType.ACCOUNT_CIRCLE.name().equals(enumName)) {
+            YouToolbarButtonIcon.setIcon(imageView);
+            if (YOU_BUTTON_ACCOUNT_SWITCHER) {
+                Utils.runOnMainThread(() -> imageView.setOnLongClickListener(button -> {
+                    openAccountSwitcher(button);
+                    return true;
+                }));
+            }
         }
         if (SHOW_TOOLBAR_SETTINGS_BUTTON && SETTING_BUTTON_ENUM_NAME.equals(enumName)) {
             if (imageView != null) {
