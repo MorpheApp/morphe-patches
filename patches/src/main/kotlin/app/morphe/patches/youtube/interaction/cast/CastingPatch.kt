@@ -35,6 +35,7 @@ import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -92,6 +93,7 @@ val castingPatch = patch(
         // The streams are fetched like the streams of in-app downloads.
         authHookPatch,
         fixProtoLibraryPatch,
+        videoInformationPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -108,6 +110,7 @@ val castingPatch = patch(
                     add(SwitchPreference("morphe_disable_tv_autoconnect", summary = true))
                     if (castWithoutAds) {
                         add(SwitchPreference("morphe_cast_ad_free_cast_menu", summary = true))
+                        add(SwitchPreference("morphe_cast_ad_free_speakers", summary = true))
                         add(ListPreference("morphe_cast_ad_free_quality", tag = EXPLAINED_LIST_PREFERENCE))
                         add(ListPreference("morphe_cast_ad_free_min_quality", tag = EXPLAINED_LIST_PREFERENCE))
                         add(ListPreference("morphe_cast_ad_free_codecs", tag = EXPLAINED_LIST_PREFERENCE))

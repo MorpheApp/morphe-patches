@@ -858,6 +858,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<CastMinimumQuality> CAST_AD_FREE_MIN_QUALITY = new EnumSetting<>("morphe_cast_ad_free_min_quality", CastMinimumQuality.P480, parent(CAST_AD_FREE_CAST_MENU));
     public static final EnumSetting<CastQuality> CAST_AD_FREE_QUALITY = new EnumSetting<>("morphe_cast_ad_free_quality", CastQuality.P1080, parent(CAST_AD_FREE_CAST_MENU));
     public static final BooleanSetting CAST_AD_FREE_READ_AHEAD = new BooleanSetting("morphe_cast_ad_free_read_ahead", TRUE, parent(CAST_AD_FREE_CAST_MENU));
+    public static final BooleanSetting CAST_AD_FREE_SPEAKERS = new BooleanSetting("morphe_cast_ad_free_speakers", FALSE, parent(CAST_AD_FREE_CAST_MENU));
 
     // Comments (Player)
     public static final BooleanSetting DISABLE_COMMENT_REPLIES_COLLAPSE = new BooleanSetting("morphe_disable_comment_replies_collapse", FALSE, true);

@@ -20,17 +20,24 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.AudioTrack;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.CaptionTrack;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.Format;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.PlayerResponse;
+import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.VideoDetails;
 import app.morphe.extension.shared.patches.AudioTrackTags;
 import app.morphe.extension.shared.patches.BaseInAppDownloadsPatch;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
 
 /**
@@ -136,6 +143,7 @@ final class CastStreams {
      * Highest H.264 stream YouTube offers, and what every Cast device decodes.
      */
     static final int MAX_H264_HEIGHT = 1080;
+    private static final int TITLE_TIMEOUT_MILLISECONDS = 1_000;
 
     final String videoId;
     final String title;
@@ -203,7 +211,7 @@ final class CastStreams {
                 .thenComparing(Comparator.comparingInt((Stream stream) -> stream.quality).reversed())
                 .thenComparing(Comparator.comparingInt((Stream stream) -> stream.bitrate).reversed()));
 
-        String title = response.getVideoDetails().getTitle();
+        String title = title(videoId, response.getVideoDetails(), data.client());
         List<Captions> captions = new ArrayList<>();
         for (CaptionTrack track : response.getCaptions().getPlayerCaptionsTracklistRenderer().getCaptionTracksList()) {
             if (!track.getBaseUrl().isEmpty()) {
@@ -213,6 +221,26 @@ final class CastStreams {
         return new CastStreams(videoId, title.isEmpty() ? videoId : title, duration,
                 data.client().getUserAgent(), Collections.unmodifiableList(streams),
                 Collections.unmodifiableList(captions));
+    }
+
+    /**
+     * The TV client answers without a title, so another client is asked, which must not delay the cast for long.
+     * The app still has the title of the previous video when it casts the next one.
+     */
+    private static String title(String videoId, VideoDetails details, ClientType streamsClient) {
+        if (!details.getTitle().isEmpty()) {
+            return details.getTitle();
+        }
+        Future<String> title = Utils.submitOnBackgroundThread(
+                () -> BaseInAppDownloadsPatch.detailsWithTitle(videoId, details, streamsClient).getTitle());
+        try {
+            return title.get(TITLE_TIMEOUT_MILLISECONDS, TimeUnit.MILLISECONDS);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+        } catch (ExecutionException | TimeoutException ex) {
+            Logger.printInfo(() -> "No title for: " + videoId, ex);
+        }
+        return "";
     }
 
     /**
@@ -304,14 +332,25 @@ final class CastStreams {
      * between qualities by bandwidth. Stream urls are relative to the manifest.
      */
     String dashManifest(int maxHeight, CastCodecs codecs, int minHeight) {
+        List<Stream> videos = dashVideos(maxHeight, codecs, minHeight);
+        Logger.printDebug(() -> "Cast DASH video streams: " + videos);
+        return dashManifest(videos);
+    }
+
+    /**
+     * MPEG-DASH manifest with only the audio streams, for devices without a screen.
+     */
+    String audioManifest() {
+        return dashManifest(Collections.emptyList());
+    }
+
+    private String dashManifest(List<Stream> videos) {
         StringBuilder mpd = new StringBuilder()
                 .append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
                 .append("<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" profiles=\"urn:mpeg:dash:profile:isoff-on-demand:2011\"")
                 .append(" type=\"static\" minBufferTime=\"PT2S\" mediaPresentationDuration=\"")
                 .append(String.format(Locale.US, "PT%.3fS", durationSeconds)).append("\">\n<Period>\n");
         int adaptationSet = 0;
-        List<Stream> videos = dashVideos(maxHeight, codecs, minHeight);
-        Logger.printDebug(() -> "Cast DASH video streams: " + videos);
         // One adaptation set per media type, container and codec family, as players do not switch between them.
         for (String type : new String[]{"video", "audio"}) {
             List<Stream> candidates = type.equals("video") ? videos : streams;

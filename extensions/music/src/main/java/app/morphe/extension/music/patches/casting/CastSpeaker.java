@@ -91,7 +91,7 @@ final class CastSpeaker implements Speaker {
      */
     static void onFound(CastDeviceFinder.CastDevice device, Runnable onUpdated) {
         Utils.runOnBackgroundThread(() -> {
-            @Nullable Boolean canPlay = canPlay(device);
+            @Nullable Boolean canPlay = device.canPlay();
             Utils.runOnMainThread(() -> {
                 update(device, canPlay);
                 onUpdated.run();
@@ -115,24 +115,6 @@ final class CastSpeaker implements Speaker {
                     speaker != null && speaker.device.equals(device) ? speaker : new CastSpeaker(device));
         } else {
             found.remove(device.id());
-        }
-    }
-
-    /**
-     * @return False if the device answers that it cannot play, such as a speaker of a stereo pair.
-     *         Null if it does not answer.
-     */
-    @Nullable
-    private static Boolean canPlay(CastDeviceFinder.CastDevice device) {
-        try (CastConnection castConnection = new CastConnection(device.host(), device.port())) {
-            final boolean canLaunch = castConnection.canLaunch();
-            if (!canLaunch) {
-                Logger.printDebug(() -> "Cast device cannot play: " + device);
-            }
-            return canLaunch;
-        } catch (IOException | JSONException ex) {
-            Logger.printInfo(() -> "Could not ask if the Cast device can play: " + device, ex);
-            return null;
         }
     }
 

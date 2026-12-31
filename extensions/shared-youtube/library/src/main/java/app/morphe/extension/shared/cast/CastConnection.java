@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.SocketTimeoutException;
+import java.nio.ByteBuffer;
 import java.security.GeneralSecurityException;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
@@ -71,12 +72,25 @@ public final class CastConnection implements Closeable {
     }
 
     public static final int NO_TRACK = -1;
+    /**
+     * The receiver refuses other playback rates.
+     */
+    public static final double MIN_PLAYBACK_RATE = 0.5;
+    public static final double MAX_PLAYBACK_RATE = 2;
 
     public interface Listener {
         /**
          * Called on the reader thread with each media status.
          */
         void onMediaStatus(JSONObject status);
+
+        /**
+         * Called on the reader thread when the volume of the device changed.
+         *
+         * @param level From 0 to 1.
+         */
+        default void onVolumeChanged(double level) {
+        }
 
         /**
          * Called on the reader thread if the receiver could not play the media.
@@ -139,9 +153,9 @@ public final class CastConnection implements Closeable {
     private final AtomicInteger requestId = new AtomicInteger(1);
 
     @Nullable
-    private String transportId;
+    private volatile String transportId;
     @Nullable
-    private String sessionId;
+    private volatile String sessionId;
     private final AtomicInteger mediaSessionId = new AtomicInteger();
     /**
      * Item of the receiver queue that plays, or 0 if unknown.
@@ -155,6 +169,7 @@ public final class CastConnection implements Closeable {
     private volatile QueueRequest queueRequest;
     private volatile double volumeLevel = 1;
     private volatile boolean closed;
+    private volatile boolean receiverAppClosed;
     /**
      * If {@link #readUntilClosed} or {@link #loadAndWait} returns, to load another video.
      */
@@ -175,6 +190,7 @@ public final class CastConnection implements Closeable {
             socket = (SSLSocket) context.getSocketFactory().createSocket();
             socket.connect(new InetSocketAddress(host, port), CONNECT_TIMEOUT_MILLISECONDS);
             socket.setSoTimeout(READ_TIMEOUT_MILLISECONDS);
+            socket.setTcpNoDelay(true);
             socket.startHandshake();
         } catch (GeneralSecurityException ex) {
             throw new IOException(ex);
@@ -308,7 +324,7 @@ public final class CastConnection implements Closeable {
                     }
                 }
                 case "RECEIVER_STATUS" -> {
-                    if (!readApp(payload)) {
+                    if (!readApp(payload, listener)) {
                         throw new IOException("Receiver app closed");
                     }
                 }
@@ -430,20 +446,41 @@ public final class CastConnection implements Closeable {
         stopReading = true;
     }
 
+    /**
+     * Forgets a {@link #stopReading} that no reader returned for.
+     */
+    public void clearStopReading() {
+        stopReading = false;
+    }
+
+    /**
+     * @return If {@link #launch} finished, so the receiver app can be stopped.
+     */
+    public boolean isLaunched() {
+        return sessionId != null;
+    }
+
     public boolean isClosed() {
         return closed;
     }
 
     public void play() throws IOException, JSONException {
-        sendMediaCommand("PLAY", null);
+        sendMediaCommand("PLAY", null, null);
     }
 
     public void pause() throws IOException, JSONException {
-        sendMediaCommand("PAUSE", null);
+        sendMediaCommand("PAUSE", null, null);
     }
 
     public void seek(double seconds) throws IOException, JSONException {
-        sendMediaCommand("SEEK", seconds);
+        sendMediaCommand("SEEK", "currentTime", seconds);
+    }
+
+    /**
+     * @param rate From {@link #MIN_PLAYBACK_RATE} to {@link #MAX_PLAYBACK_RATE}. A load resets it to 1.
+     */
+    public void setPlaybackRate(double rate) throws IOException, JSONException {
+        sendMediaCommand("SET_PLAYBACK_RATE", "playbackRate", rate);
     }
 
     /**
@@ -483,8 +520,8 @@ public final class CastConnection implements Closeable {
     }
 
     /**
-     * Closes the receiver app and waits until it closed, for when no other thread reads the messages of the
-     * device. Closing the connection with unread messages can drop the command before the device gets it.
+     * Closes the receiver app and waits until it closed. Closing the connection with unread messages can drop
+     * the command before the device gets it. Another thread can read the messages at the same time.
      */
     public void stopReceiverAppAndWait() throws IOException, JSONException {
         if (sessionId == null) {
@@ -492,10 +529,10 @@ public final class CastConnection implements Closeable {
         }
         stopReceiverApp();
         final long deadline = System.currentTimeMillis() + STOP_TIMEOUT_MILLISECONDS;
-        while (System.currentTimeMillis() < deadline) {
+        while (!receiverAppClosed && System.currentTimeMillis() < deadline) {
             @Nullable CastMessage message = read();
-            if (message != null && !readApp(new JSONObject(message.getPayloadUtf8()))) {
-                return;
+            if (message != null) {
+                readApp(new JSONObject(message.getPayloadUtf8()));
             }
         }
     }
@@ -533,7 +570,7 @@ public final class CastConnection implements Closeable {
                     }
                     case "RECEIVER_STATUS" -> {
                         // Another sender or the remote of the device can close the receiver app.
-                        if (!readApp(payload)) {
+                        if (!readApp(payload, listener)) {
                             return;
                         }
                     }
@@ -566,6 +603,18 @@ public final class CastConnection implements Closeable {
     /**
      * @return If the Default Media Receiver is running.
      */
+    private boolean readApp(JSONObject receiverStatus, Listener listener) throws JSONException {
+        final double previousLevel = volumeLevel;
+        final boolean running = readApp(receiverStatus);
+        if (volumeLevel != previousLevel) {
+            listener.onVolumeChanged(volumeLevel);
+        }
+        return running;
+    }
+
+    /**
+     * @return If the Default Media Receiver is running.
+     */
     private boolean readApp(JSONObject receiverStatus) throws JSONException {
         if (!"RECEIVER_STATUS".equals(receiverStatus.optString("type"))) {
             return true;
@@ -590,10 +639,12 @@ public final class CastConnection implements Closeable {
                 }
             }
         }
-        return transportId == null;
+        receiverAppClosed = transportId != null;
+        return !receiverAppClosed;
     }
 
-    private void sendMediaCommand(String type, @Nullable Double currentTime) throws IOException, JSONException {
+    private void sendMediaCommand(String type, @Nullable String parameter, @Nullable Double value)
+            throws IOException, JSONException {
         final int sessionId = mediaSessionId.get();
         if (transportId == null || sessionId == 0) {
             return;
@@ -602,8 +653,8 @@ public final class CastConnection implements Closeable {
                 .put("type", type)
                 .put("mediaSessionId", sessionId)
                 .put("requestId", requestId.getAndIncrement());
-        if (currentTime != null) {
-            command.put("currentTime", currentTime);
+        if (parameter != null) {
+            command.put(parameter, value);
         }
         send(transportId, NAMESPACE_MEDIA, command);
     }
@@ -641,9 +692,10 @@ public final class CastConnection implements Closeable {
                 .setPayloadUtf8(payload.toString())
                 .build()
                 .toByteArray();
+        // One write, so closing the connection right after cannot send only a part of the message.
+        ByteBuffer message = ByteBuffer.allocate(Integer.BYTES + bytes.length).putInt(bytes.length).put(bytes);
         synchronized (output) {
-            output.writeInt(bytes.length);
-            output.write(bytes);
+            output.write(message.array());
             output.flush();
         }
     }
@@ -653,7 +705,7 @@ public final class CastConnection implements Closeable {
      * Heartbeat messages are answered here and not returned.
      */
     @Nullable
-    private CastMessage read() throws IOException, JSONException {
+    private synchronized CastMessage read() throws IOException, JSONException {
         while (true) {
             final int length;
             try {

@@ -94,4 +94,10 @@ public class CastStreamsTest {
         CastStreams streams = streams(video(137, AVC, 1080));
         assertEquals(List.of(251, 140), itags(streams.dashManifest(720, CastCodecs.H264, 720)));
     }
+
+    @Test
+    public void speakersGetOnlyTheAudio() throws Exception {
+        CastStreams streams = streams(video(248, VP9, 1080), video(137, AVC, 1080), video(160, AVC, 144));
+        assertEquals(List.of(251, 140), itags(streams.audioManifest()));
+    }
 }

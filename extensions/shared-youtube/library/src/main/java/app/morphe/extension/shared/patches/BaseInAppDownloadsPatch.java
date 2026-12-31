@@ -908,7 +908,7 @@ public class BaseInAppDownloadsPatch {
      * @param streamsClient Client of {@link #fetchDownloadStreams(String)}.
      * @return The video details, without a title if no download client answers with one.
      */
-    static VideoDetails detailsWithTitle(String videoId, VideoDetails details, ClientType streamsClient) {
+    public static VideoDetails detailsWithTitle(String videoId, VideoDetails details, ClientType streamsClient) {
         if (!details.getTitle().isEmpty()) {
             return details;
         }
