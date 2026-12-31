@@ -334,7 +334,7 @@ val themePatch = patch(
                 it.method.addInstructions(
                     iconMatch.index,
                     """
-                        invoke-static/range { v$tintRegister .. v${tintRegister + 1} }, $EXTENSION_CLASS->getMenuIconTint(J)J
+                        invoke-static/range { v$tintRegister .. v${tintRegister + 1} }, $EXTENSION_CLASS->getAccentTint(J)J
                         move-result-wide v$tintRegister
                         invoke-static { v$defaultsRegister }, $EXTENSION_CLASS->getMenuIconDefaults(I)I
                         move-result v$defaultsRegister

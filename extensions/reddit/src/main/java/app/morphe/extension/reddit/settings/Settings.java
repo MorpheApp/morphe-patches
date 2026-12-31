@@ -27,6 +27,8 @@ import app.morphe.extension.reddit.patches.AutoModeratorCommentsPatch.AutoModera
 import app.morphe.extension.reddit.patches.CollapseAllCommentsPatch.CollapseAllScope;
 import app.morphe.extension.reddit.patches.ColorizeCommentIndentLinesPatch.CommentLinePalette;
 import app.morphe.extension.reddit.patches.ContentTypeFilterPatch.ContentType;
+import app.morphe.extension.reddit.patches.CustomizeSearchBarPatch.SearchBarHeight;
+import app.morphe.extension.reddit.patches.CustomizeSearchBarPatch.SearchBarOutline;
 import app.morphe.extension.reddit.patches.FeedAutoScrollPatch.ScrollSpeed;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.FrostedGlassAvailability;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassColor;
@@ -192,6 +194,8 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting REMOVE_MATURE_POST_DIALOG = new BooleanSetting("morphe_remove_mature_post_dialog", FALSE, true);
     public static final BooleanSetting REMOVE_NOTIFICATION_DIALOG = new BooleanSetting("morphe_remove_notification_dialog", FALSE, true);
     public static final BooleanSetting REMOVE_NSFW_DIALOG = new BooleanSetting("morphe_remove_nsfw_dialog", FALSE, true, NSFW_NOT_PERMANENTLY_DISABLED);
+    public static final EnumSetting<SearchBarHeight> SEARCH_BAR_HEIGHT = new EnumSetting<>("morphe_search_bar_height", SearchBarHeight.DEFAULT, true);
+    public static final EnumSetting<SearchBarOutline> SEARCH_BAR_OUTLINE = new EnumSetting<>("morphe_search_bar_outline", SearchBarOutline.ORIGINAL, true);
     public static final BooleanSetting SEARCH_HIDDEN_PROFILES = new BooleanSetting("morphe_search_hidden_profiles", FALSE);
     public static final BooleanSetting SHOW_HIDDEN_PROFILE_ACTIVITY = new BooleanSetting("morphe_show_hidden_profile_activity", FALSE);
     public static final BooleanSetting SHOW_HIDDEN_PROFILE_NOTICE = new BooleanSetting("morphe_show_hidden_profile_notice", TRUE, parent(SHOW_HIDDEN_PROFILE_ACTIVITY));
