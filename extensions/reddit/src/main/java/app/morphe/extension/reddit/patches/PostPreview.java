@@ -83,8 +83,7 @@ public final class PostPreview extends LivePreview {
     private static final int ITEM_COMMENT = 1;
     private static final int ITEM_FIRST = 2;
     private static final int ITEM_SECOND = 3;
-    private static final int ITEM_MOD = 4;
-    private static final int MAX_ACTION_ITEMS = 5;
+    private static final int MAX_ACTION_ITEMS = 4;
 
     private final Scene scene;
     private final String joinLabel;
@@ -97,8 +96,6 @@ public final class PostPreview extends LivePreview {
     private final Drawable downvoteIcon;
     @Nullable
     private final Drawable commentIcon;
-    @Nullable
-    private final Drawable modIcon;
     @Nullable
     private final Drawable modFillIcon;
     @Nullable
@@ -121,10 +118,10 @@ public final class PostPreview extends LivePreview {
     private final RectF authorTitleBar = new RectF();
     private final RectF modBadgeRect = new RectF();
 
-    private final int[] startItems = new int[3];
-    private final int[] endItems = new int[3];
+    private final int[] startItems = new int[2];
+    private final int[] endItems = new int[2];
     private final RectF[] actionRects = {
-            new RectF(), new RectF(), new RectF(), new RectF(), new RectF()
+            new RectF(), new RectF(), new RectF(), new RectF()
     };
     private int startCount;
     private int endCount;
@@ -148,7 +145,6 @@ public final class PostPreview extends LivePreview {
     private boolean hideComment;
     private boolean hideRepost;
     private boolean hideShare;
-    private boolean hideMod;
     private boolean hideVoteButtons;
     private boolean hideVoteCount;
     private boolean hideShareCount;
@@ -180,7 +176,6 @@ public final class PostPreview extends LivePreview {
         upvoteIcon = ThemePreview.loadIcon(context, "icon_upvote");
         downvoteIcon = ThemePreview.loadIcon(context, "icon_downvote");
         commentIcon = ThemePreview.loadIcon(context, "icon_comment");
-        modIcon = ThemePreview.loadIcon(context, "icon_mod");
         modFillIcon = ThemePreview.loadIcon(context, "icon_mod_fill");
         replyIcon = ThemePreview.loadIcon(context, "icon_reply");
         awardIcon = ThemePreview.loadIcon(context, "icon_award");
@@ -230,7 +225,6 @@ public final class PostPreview extends LivePreview {
             hideComment = hideButtonsIncluded && Settings.HIDE_POST_COMMENT_BUTTON.get();
             hideRepost = hideButtonsIncluded && Settings.HIDE_POST_REPOST_BUTTON.get();
             hideShare = hideButtonsIncluded && Settings.HIDE_POST_SHARE_BUTTON.get();
-            hideMod = hideButtonsIncluded && Settings.HIDE_POST_MOD_BUTTON.get();
             hideVoteButtons = actionBarIncluded && Settings.HIDE_POST_VOTE_BUTTONS.get();
             hideVoteCount = actionBarIncluded && Settings.HIDE_POST_VOTE_COUNT.get();
             hideShareCount = actionBarIncluded && Settings.HIDE_POST_SHARE_COUNT.get();
@@ -349,9 +343,6 @@ public final class PostPreview extends LivePreview {
         }
         if (showSecond) {
             other[otherCount++] = ITEM_SECOND;
-        }
-        if (!hideMod) {
-            other[otherCount++] = ITEM_MOD;
         }
 
         if (flipActionBar) {
@@ -642,14 +633,20 @@ public final class PostPreview extends LivePreview {
                 final float baseline = rect.centerY() - (fontMetrics.ascent + fontMetrics.descent) / 2f;
                 canvas.drawText(COMMENT_COUNT_TEXT, cursor, baseline, textPaint);
             }
-            case ITEM_FIRST -> drawCenteredIcon(canvas, quickIcons[quick1.ordinal()], rect, iconSize, foregroundColor);
+            case ITEM_FIRST -> drawCenteredIcon(canvas, quickIcons[quick1.ordinal()], rect, iconSize,
+                    foregroundColor, isDirectionalQuickButton(quick1));
             case ITEM_SECOND -> {
                 Drawable icon = quickIcons[quick2.ordinal()];
+                final boolean directional = isDirectionalQuickButton(quick2);
                 if (showShareCount) {
                     final float dir = layoutRtl ? -1f : 1f;
                     float cursor = layoutRtl ? rect.right - 8f * density : rect.left + 8f * density;
                     setHorizontalRect(workRect, cursor, iconTop, iconSize, iconSize, dir);
-                    drawTintedIcon(canvas, icon, workRect, foregroundColor);
+                    if (directional) {
+                        drawDirectionalIcon(canvas, icon, workRect, foregroundColor);
+                    } else {
+                        drawTintedIcon(canvas, icon, workRect, foregroundColor);
+                    }
                     cursor += dir * (iconSize + 4f * density);
 
                     textPaint.setTextSize(12f * density);
@@ -660,10 +657,9 @@ public final class PostPreview extends LivePreview {
                     final float baseline = rect.centerY() - (fontMetrics.ascent + fontMetrics.descent) / 2f;
                     canvas.drawText(SHARE_COUNT_TEXT, cursor, baseline, textPaint);
                 } else {
-                    drawCenteredIcon(canvas, icon, rect, iconSize, foregroundColor);
+                    drawCenteredIcon(canvas, icon, rect, iconSize, foregroundColor, directional);
                 }
             }
-            case ITEM_MOD -> drawCenteredIcon(canvas, modIcon, rect, iconSize, foregroundColor);
         }
     }
 
@@ -702,7 +698,7 @@ public final class PostPreview extends LivePreview {
         }
 
         setHorizontalRect(workRect, cursor, iconTop, iconSize, iconSize, dir);
-        drawTintedIcon(canvas, replyIcon, workRect, mutedColor);
+        drawDirectionalIcon(canvas, replyIcon, workRect, mutedColor);
         cursor += dir * (iconSize + gap);
 
         setHorizontalRect(workRect, cursor, iconTop, iconSize, iconSize, dir);
@@ -821,12 +817,20 @@ public final class PostPreview extends LivePreview {
         return cursor + dir * textPaint.measureText(text);
     }
 
+    private static boolean isDirectionalQuickButton(QuickButton button) {
+        return button == QuickButton.REPOST || button == QuickButton.SHARE;
+    }
+
     private void drawCenteredIcon(Canvas canvas, @Nullable Drawable icon, RectF container,
-                                  float size, @ColorInt int color) {
+                                  float size, @ColorInt int color, boolean directional) {
         final float half = size / 2f;
         workRect.set(container.centerX() - half, container.centerY() - half,
                 container.centerX() + half, container.centerY() + half);
-        drawTintedIcon(canvas, icon, workRect, color);
+        if (directional) {
+            drawDirectionalIcon(canvas, icon, workRect, color);
+        } else {
+            drawTintedIcon(canvas, icon, workRect, color);
+        }
     }
 
     private void drawVoteIcon(Canvas canvas, @Nullable Drawable icon, RectF rect,

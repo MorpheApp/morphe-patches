@@ -292,12 +292,27 @@ public abstract class LivePreview extends View {
         if (icon == null) {
             return false;
         }
-        icon.setLayoutDirection(layoutRtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         icon.setBounds(Math.round(rect.left), Math.round(rect.top),
                 Math.round(rect.right), Math.round(rect.bottom));
         icon.setTint(color);
         icon.draw(canvas);
         return true;
+    }
+
+    final boolean drawDirectionalIcon(Canvas canvas, @Nullable Drawable icon, RectF rect, @ColorInt int color) {
+        if (icon == null) {
+            return false;
+        }
+        if (!layoutRtl) {
+            return drawTintedIcon(canvas, icon, rect, color);
+        }
+        final int saveCount = canvas.save();
+        canvas.scale(-1f, 1f, rect.centerX(), rect.centerY());
+        try {
+            return drawTintedIcon(canvas, icon, rect, color);
+        } finally {
+            canvas.restoreToCount(saveCount);
+        }
     }
 
     final void drawRoundedBar(Canvas canvas, float left, float top, float right, float bottom,

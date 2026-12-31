@@ -14,6 +14,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
@@ -76,6 +77,8 @@ public final class TopBarPreview extends LivePreview {
 
     private static final String SUBREDDIT_TEXT = "r/android";
     private static final String TIME_TEXT = "12:30";
+    private static final String SEARCH_LOGO_NAME = "icon_global_search_snoo";
+    private static final String FALLBACK_LOGO_NAME = "icon_snoo_logo";
     private static final int MAX_TABS = 4;
     private static final int ICON_SEARCH = 0;
     private static final int ICON_ADD = 1;
@@ -96,8 +99,11 @@ public final class TopBarPreview extends LivePreview {
     private float plainTabTextSize;
     private CharSequence ellipsizedSearchLabel;
 
+    private final String baseLogoName;
     @Nullable
-    private final Drawable logoDrawable;
+    private String logoDrawableName;
+    @Nullable
+    private Drawable logoDrawable;
     @Nullable
     private final Drawable searchIcon;
     @Nullable
@@ -115,6 +121,7 @@ public final class TopBarPreview extends LivePreview {
     private final RectF avatarRect = new RectF();
     private final RectF avatarInnerRect = new RectF();
     private final RectF logoRect = new RectF();
+    private final Path logoClipPath = new Path();
     private final RectF searchFieldRect = new RectF();
     private final RectF askRect = new RectF();
     private final RectF capsuleRect = new RectF();
@@ -170,7 +177,15 @@ public final class TopBarPreview extends LivePreview {
         popularLabel = ThemePreview.redditString("popular_feed_label", "morphe_navigation_bar_shortcut_popular");
         savedLabel = str("morphe_navigation_bar_shortcut_saved");
 
-        logoDrawable = ThemePreview.loadIcon(context, "icon_snoo_logo");
+        Drawable initialLogo = ThemePreview.loadIcon(context, SEARCH_LOGO_NAME);
+        if (initialLogo != null) {
+            baseLogoName = SEARCH_LOGO_NAME;
+            logoDrawable = initialLogo;
+        } else {
+            baseLogoName = FALLBACK_LOGO_NAME;
+            logoDrawable = ThemePreview.loadIcon(context, FALLBACK_LOGO_NAME);
+        }
+        logoDrawableName = baseLogoName;
         searchIcon = ThemePreview.loadIcon(context, "icon_search");
         addIcon = ThemePreview.loadIcon(context, "icon_add");
 
@@ -223,7 +238,23 @@ public final class TopBarPreview extends LivePreview {
         hideAskButton = HideAskButtonPatch.isPatchIncluded()
                 && Settings.HIDE_ASK_BUTTON.get();
 
+        updateLogoDrawable();
         readHomeTabs();
+    }
+
+    private void updateLogoDrawable() {
+        final String wantedName = ThemePatch.isPatchIncluded() && ThemePatch.isLogoColored()
+                ? ThemePatch.getAccentLogoName(baseLogoName)
+                : baseLogoName;
+        if (wantedName.equals(logoDrawableName)) {
+            return;
+        }
+        logoDrawableName = wantedName;
+        Drawable drawable = ThemePreview.loadIcon(getContext(), wantedName);
+        if (drawable == null && !wantedName.equals(baseLogoName)) {
+            drawable = ThemePreview.loadIcon(getContext(), baseLogoName);
+        }
+        logoDrawable = drawable;
     }
 
     private void readHomeTabs() {
@@ -660,7 +691,15 @@ public final class TopBarPreview extends LivePreview {
             if (logoDrawable != null) {
                 logoDrawable.setBounds(Math.round(logoRect.left), Math.round(logoRect.top),
                         Math.round(logoRect.right), Math.round(logoRect.bottom));
-                logoDrawable.draw(canvas);
+                logoClipPath.rewind();
+                logoClipPath.addOval(logoRect, Path.Direction.CW);
+                final int saveCount = canvas.save();
+                try {
+                    canvas.clipPath(logoClipPath);
+                    logoDrawable.draw(canvas);
+                } finally {
+                    canvas.restoreToCount(saveCount);
+                }
             } else {
                 fillPaint.setColor(SNOO_COLOR);
                 canvas.drawOval(logoRect, fillPaint);
