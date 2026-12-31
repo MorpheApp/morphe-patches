@@ -11,17 +11,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.misc.compose.RoundedCornerShapeFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
-import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 
-@Suppress("unused")
-val cornerStylePatch = patch(
-    name = "Corner style",
-    description = "Adds an option to make corners of boxes, pictures, sheets and menus rounder " +
-        "while keeping circles and pill buttons unchanged."
-) {
-    compatibleWith(COMPATIBILITY_REDDIT)
-
+internal val cornerStylePatch = patch {
     dependsOn(settingsPatch)
 
     execute {

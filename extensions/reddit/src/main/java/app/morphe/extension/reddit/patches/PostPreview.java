@@ -30,7 +30,7 @@ import app.morphe.extension.reddit.settings.Settings;
  * Live preview of feed posts, action bar buttons and post detail elements for the settings.
  * Reads the current saved settings so restart-only options show their result immediately.
  */
-public final class PostPreview extends LivePreview {
+public final class PostPreview extends ScenePreview {
 
     public enum Scene {
         BUTTONS,
@@ -48,6 +48,10 @@ public final class PostPreview extends LivePreview {
     private static final float ACTION_PILL_H_DP = 32f;
     private static final float ACTION_PILL_GAP_DP = 6f;
     private static final float ACTION_ICON_DP = 20f;
+    private static final float COMMENT_PILL_PAD_DP = 9f;
+    private static final float SHARE_PILL_PAD_DP = 8f;
+    private static final float COUNT_TEXT_DP = 12f;
+    private static final float COUNT_GAP_DP = 4f;
     private static final float COMMENT_ROW_H_DP = 32f;
     private static final float COMMENT_ICON_GAP_DP = 14f;
     private static final float DIVIDER_H_DP = 1f;
@@ -74,7 +78,7 @@ public final class PostPreview extends LivePreview {
     private static final String SUBREDDIT_TEXT = "r/android";
     private static final String AUTHOR_TEXT = "u/reddit";
     private static final String AGE_TEXT = "5h";
-    private static final String SEPARATOR = " \u00B7 ";
+    private static final String SEPARATOR = " · ";
     private static final String VOTE_SCORE_TEXT = "42";
     private static final String COMMENT_COUNT_TEXT = "7";
     private static final String SHARE_COUNT_TEXT = "3";
@@ -83,7 +87,6 @@ public final class PostPreview extends LivePreview {
     private static final int ITEM_COMMENT = 1;
     private static final int ITEM_FIRST = 2;
     private static final int ITEM_SECOND = 3;
-    private static final int MAX_ACTION_ITEMS = 4;
 
     private final Scene scene;
     private final String joinLabel;
@@ -135,7 +138,6 @@ public final class PostPreview extends LivePreview {
     private float homeTextStartX;
     private float authorHeaderBaseline;
     private float authorTextStartX;
-    private float authorNameWidth;
     private float cachedPictureTop = -1f;
     private float cachedPictureBottom = -1f;
 
@@ -143,13 +145,11 @@ public final class PostPreview extends LivePreview {
     private boolean hideMenuButton;
     private boolean hideAward;
     private boolean hideComment;
-    private boolean hideRepost;
-    private boolean hideShare;
     private boolean hideVoteButtons;
     private boolean hideVoteCount;
     private boolean hideShareCount;
-    private QuickButton quick1 = QuickButton.REPOST;
-    private QuickButton quick2 = QuickButton.SHARE;
+    private QuickButton firstButton = QuickButton.REPOST;
+    private QuickButton secondButton = QuickButton.SHARE;
     private boolean flipActionBar;
     private boolean swapVoteComment;
 
@@ -219,21 +219,22 @@ public final class PostPreview extends LivePreview {
     protected void readSettings() {
         if (scene == Scene.BUTTONS) {
             final boolean hideButtonsIncluded = HidePostButtonsPatch.isPatchIncluded();
-            final boolean actionBarIncluded = hideButtonsIncluded && HidePostButtonsPatch.isActionBarIncluded();
             hideJoin = hideButtonsIncluded && Settings.HIDE_POST_JOIN_BUTTON.get();
             hideAward = hideButtonsIncluded && Settings.HIDE_POST_AWARD_BUTTON.get();
-            hideComment = hideButtonsIncluded && Settings.HIDE_POST_COMMENT_BUTTON.get();
-            hideRepost = hideButtonsIncluded && Settings.HIDE_POST_REPOST_BUTTON.get();
-            hideShare = hideButtonsIncluded && Settings.HIDE_POST_SHARE_BUTTON.get();
+
+            final boolean actionBarIncluded = hideButtonsIncluded && HidePostButtonsPatch.isActionBarIncluded();
+            hideComment = actionBarIncluded && Settings.HIDE_POST_COMMENT_BUTTON.get();
             hideVoteButtons = actionBarIncluded && Settings.HIDE_POST_VOTE_BUTTONS.get();
             hideVoteCount = actionBarIncluded && Settings.HIDE_POST_VOTE_COUNT.get();
             hideShareCount = actionBarIncluded && Settings.HIDE_POST_SHARE_COUNT.get();
+
+            final boolean hasRepost = !(actionBarIncluded && Settings.HIDE_POST_REPOST_BUTTON.get());
+            final boolean hasShare = !(actionBarIncluded && Settings.HIDE_POST_SHARE_BUTTON.get());
+            firstButton = QuickButtonsPatch.getShownFirstButton(hasRepost, hasShare);
+            secondButton = QuickButtonsPatch.getShownSecondButton(hasRepost, hasShare);
+
             hideMenuButton = HidePostMenuButtonPatch.isPatchIncluded()
                     && Settings.HIDE_FEED_POST_MENU_BUTTON.get();
-
-            final boolean quickIncluded = QuickButtonsPatch.isPatchIncluded();
-            quick1 = quickIncluded ? Settings.QUICK_BUTTON_1.get() : QuickButton.REPOST;
-            quick2 = quickIncluded ? Settings.QUICK_BUTTON_2.get() : QuickButton.SHARE;
 
             final boolean flipIncluded = FlipPostActionBarPatch.isPatchIncluded();
             flipActionBar = flipIncluded && Settings.FLIP_POST_ACTION_BAR.get();
@@ -273,18 +274,15 @@ public final class PostPreview extends LivePreview {
         headerIconRect.set(pad, top, pad + iconSize, top + iconSize);
 
         final float headerCy = top + iconSize / 2f;
-        textPaint.setTextSize(13f * density);
-        textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-        textPaint.getFontMetrics(fontMetrics);
-        homeHeaderBaseline = headerCy - (fontMetrics.ascent + fontMetrics.descent) / 2f;
+        setTextStyle(13f, Typeface.DEFAULT_BOLD);
+        homeHeaderBaseline = getTextBaseline(headerCy);
         homeTextStartX = headerIconRect.right + 8f * density;
 
         final float dotsSize = DOTS_SIZE_DP * density;
         dotsRect.set(virtualWidth - pad - dotsSize, headerCy - dotsSize / 2f,
                 virtualWidth - pad, headerCy + dotsSize / 2f);
 
-        textPaint.setTextSize(12f * density);
-        textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+        setTextStyle(12f, Typeface.DEFAULT_BOLD);
         final float joinW = Math.max(JOIN_W_DP * density, textPaint.measureText(joinLabel) + 20f * density);
         final float joinH = JOIN_H_DP * density;
         final float joinRight = hideMenuButton ? virtualWidth - pad : dotsRect.left - 8f * density;
@@ -311,119 +309,105 @@ public final class PostPreview extends LivePreview {
     }
 
     private void layoutActionRow(float pad) {
-        startCount = 0;
-        endCount = 0;
+        final int voteCommentCount = addShownItems(flipActionBar ? endItems : startItems,
+                swapVoteComment ? ITEM_COMMENT : ITEM_VOTE,
+                swapVoteComment ? ITEM_VOTE : ITEM_COMMENT);
+        final int otherCount = addShownItems(flipActionBar ? startItems : endItems, ITEM_FIRST, ITEM_SECOND);
+        startCount = flipActionBar ? otherCount : voteCommentCount;
+        endCount = flipActionBar ? voteCommentCount : otherCount;
 
-        final boolean showFirst = !hideRepost && quick1 != QuickButton.NONE;
-        final boolean showSecond = !hideShare && quick2 != QuickButton.NONE;
-        final boolean showShareCount = quick2 == QuickButton.SHARE && !hideShareCount;
-
-        int voteCommentCount = 0;
-        int[] voteComment = flipActionBar ? endItems : startItems;
-        if (swapVoteComment) {
-            if (!hideComment) {
-                voteComment[voteCommentCount++] = ITEM_COMMENT;
-            }
-            if (!hideVoteButtons) {
-                voteComment[voteCommentCount++] = ITEM_VOTE;
-            }
-        } else {
-            if (!hideVoteButtons) {
-                voteComment[voteCommentCount++] = ITEM_VOTE;
-            }
-            if (!hideComment) {
-                voteComment[voteCommentCount++] = ITEM_COMMENT;
-            }
-        }
-
-        int otherCount = 0;
-        int[] other = flipActionBar ? startItems : endItems;
-        if (showFirst) {
-            other[otherCount++] = ITEM_FIRST;
-        }
-        if (showSecond) {
-            other[otherCount++] = ITEM_SECOND;
-        }
-
-        if (flipActionBar) {
-            startCount = otherCount;
-            endCount = voteCommentCount;
-        } else {
-            startCount = voteCommentCount;
-            endCount = otherCount;
-        }
-
-        for (int i = 0; i < MAX_ACTION_ITEMS; i++) {
-            actionRects[i].setEmpty();
+        for (RectF rect : actionRects) {
+            rect.setEmpty();
         }
 
         final float gap = ACTION_PILL_GAP_DP * density;
         final float pillH = ACTION_PILL_H_DP * density;
-        final float availableW = Math.max(0f, virtualWidth - 2f * pad);
-
-        float startW = 0f;
-        for (int i = 0; i < startCount; i++) {
-            if (i > 0) {
-                startW += gap;
-            }
-            startW += measureActionPill(startItems[i], showShareCount);
-        }
-
-        float endW = 0f;
-        for (int i = 0; i < endCount; i++) {
-            if (i > 0) {
-                endW += gap;
-            }
-            endW += measureActionPill(endItems[i], showShareCount);
-        }
-
-        final float minTotal = startW + endW + (startCount > 0 && endCount > 0 ? gap : 0f);
-        actionRowScale = minTotal > availableW && minTotal > 0f ? availableW / minTotal : 1f;
+        final float availableW = virtualWidth - 2f * pad;
+        final float minTotal = measureItems(startItems, startCount, gap) + measureItems(endItems, endCount, gap)
+                + (startCount > 0 && endCount > 0 ? gap : 0f);
+        actionRowScale = minTotal > availableW ? availableW / minTotal : 1f;
         actionRowAnchorX = layoutRtl ? virtualWidth - pad : pad;
 
         float x = pad;
         for (int i = 0; i < startCount; i++) {
-            final int id = startItems[i];
-            final float w = measureActionPill(id, showShareCount);
-            actionRects[id].set(x, actionRowTop, x + w, actionRowTop + pillH);
+            final int item = startItems[i];
+            final float w = measureActionPill(item);
+            actionRects[item].set(x, actionRowTop, x + w, actionRowTop + pillH);
             x += w + gap;
         }
 
-        final float endRight = minTotal > availableW
-                ? pad + minTotal
-                : virtualWidth - pad;
-        float rx = endRight;
+        x = pad + Math.max(minTotal, availableW);
         for (int i = endCount - 1; i >= 0; i--) {
-            final int id = endItems[i];
-            final float w = measureActionPill(id, showShareCount);
-            actionRects[id].set(rx - w, actionRowTop, rx, actionRowTop + pillH);
-            rx -= w + gap;
+            final int item = endItems[i];
+            final float w = measureActionPill(item);
+            actionRects[item].set(x - w, actionRowTop, x, actionRowTop + pillH);
+            x -= w + gap;
         }
 
         if (layoutRtl) {
-            for (int i = 0; i < MAX_ACTION_ITEMS; i++) {
-                mirror(actionRects[i]);
+            for (RectF rect : actionRects) {
+                mirror(rect);
             }
         }
     }
 
-    private float measureActionPill(int item, boolean showShareCount) {
+    private boolean isShown(int item) {
+        return switch (item) {
+            case ITEM_VOTE -> !hideVoteButtons;
+            case ITEM_COMMENT -> !hideComment;
+            default -> getQuickButton(item) != QuickButton.NONE;
+        };
+    }
+
+    /**
+     * @return The number of items that are shown and were added.
+     */
+    private int addShownItems(int[] items, int first, int second) {
+        int count = 0;
+        if (isShown(first)) {
+            items[count++] = first;
+        }
+        if (isShown(second)) {
+            items[count++] = second;
+        }
+        return count;
+    }
+
+    private QuickButton getQuickButton(int item) {
+        return item == ITEM_FIRST ? firstButton : secondButton;
+    }
+
+    /**
+     * The count belongs to the Share button, in whichever position it is shown.
+     */
+    private boolean showShareCount(QuickButton button) {
+        return button == QuickButton.SHARE && !hideShareCount;
+    }
+
+    private float measureItems(int[] items, int count, float gap) {
+        float width = gap * Math.max(0, count - 1);
+        for (int i = 0; i < count; i++) {
+            width += measureActionPill(items[i]);
+        }
+        return width;
+    }
+
+    private float measureActionPill(int item) {
         final float icon = ACTION_ICON_DP * density;
-        textPaint.setTextSize(12f * density);
-        textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+        setTextStyle(COUNT_TEXT_DP, Typeface.DEFAULT_BOLD);
         return switch (item) {
             case ITEM_VOTE -> {
                 final float scorePart = hideVoteCount
                         ? 0f
-                        : 4f * density + textPaint.measureText(VOTE_SCORE_TEXT);
+                        : COUNT_GAP_DP * density + textPaint.measureText(VOTE_SCORE_TEXT);
                 yield 9f * density + icon + scorePart + 7f * density + density + 7f * density + icon + 9f * density;
             }
-            case ITEM_COMMENT -> 9f * density + icon + 4f * density
+            case ITEM_COMMENT -> COMMENT_PILL_PAD_DP * density + icon + COUNT_GAP_DP * density
                     + textPaint.measureText(COMMENT_COUNT_TEXT) + 10f * density;
-            case ITEM_SECOND -> showShareCount
-                    ? 8f * density + icon + 4f * density + textPaint.measureText(SHARE_COUNT_TEXT) + 10f * density
+            default -> showShareCount(getQuickButton(item))
+                    ? SHARE_PILL_PAD_DP * density + icon + COUNT_GAP_DP * density
+                            + textPaint.measureText(SHARE_COUNT_TEXT) + 10f * density
                     : 36f * density;
-            default -> 36f * density;
         };
     }
 
@@ -439,10 +423,8 @@ public final class PostPreview extends LivePreview {
         dotsRect.set(virtualWidth - pad - dotsSize, homeCy - dotsSize / 2f,
                 virtualWidth - pad, homeCy + dotsSize / 2f);
 
-        textPaint.setTextSize(13f * density);
-        textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-        textPaint.getFontMetrics(fontMetrics);
-        homeHeaderBaseline = homeCy - (fontMetrics.ascent + fontMetrics.descent) / 2f;
+        setTextStyle(13f, Typeface.DEFAULT_BOLD);
+        homeHeaderBaseline = getTextBaseline(homeCy);
 
         final float title1Top = headerIconRect.bottom + HEADER_GAP_DP * density;
         final float contentW = virtualWidth - 2f * pad;
@@ -453,8 +435,7 @@ public final class PostPreview extends LivePreview {
         float afterTitle = titleBar2.bottom;
         if (showFlair) {
             final float flairTop = afterTitle + FLAIR_GAP_DP * density;
-            textPaint.setTextSize(10f * density);
-            textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+            setTextStyle(10f, Typeface.DEFAULT_BOLD);
             final float flairW = textPaint.measureText(flairLabel) + 16f * density;
             flairRect.set(pad, flairTop, pad + flairW, flairTop + FLAIR_H_DP * density);
             afterTitle = flairRect.bottom;
@@ -486,14 +467,12 @@ public final class PostPreview extends LivePreview {
         authorDotsRect.set(virtualWidth - pad - dotsSize, authorCy - dotsSize / 2f,
                 virtualWidth - pad, authorCy + dotsSize / 2f);
 
-        textPaint.setTextSize(13f * density);
-        textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-        textPaint.getFontMetrics(fontMetrics);
-        authorHeaderBaseline = authorCy - (fontMetrics.ascent + fontMetrics.descent) / 2f;
-        authorNameWidth = textPaint.measureText(AUTHOR_TEXT);
+        setTextStyle(13f, Typeface.DEFAULT_BOLD);
+        authorHeaderBaseline = getTextBaseline(authorCy);
+        final float authorNameWidth = textPaint.measureText(AUTHOR_TEXT);
 
         final float badgeSize = 13f * density;
-        final float badgeLeft = authorTextStartX + authorNameWidth + 4f * density;
+        final float badgeLeft = authorTextStartX + (hideUsername ? 0f : authorNameWidth + 4f * density);
         modBadgeRect.set(badgeLeft, authorCy - badgeSize / 2f, badgeLeft + badgeSize, authorCy + badgeSize / 2f);
 
         final float authorTitleTop = hideAuthorHeader
@@ -534,11 +513,8 @@ public final class PostPreview extends LivePreview {
         drawNameAndAge(canvas, homeTextStartX, homeHeaderBaseline, SUBREDDIT_TEXT);
 
         if (!hideJoin) {
-            fillPaint.setColor(accentButtonColor);
-            final float r = joinRect.height() / 2f;
-            canvas.drawRoundRect(joinRect, r, r, fillPaint);
-            textPaint.setTextSize(12f * density);
-            textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+            drawRoundedBar(canvas, joinRect, accentButtonColor);
+            setTextStyle(12f, Typeface.DEFAULT_BOLD);
             textPaint.setColor(accentButtonTextColor);
             drawCenteredText(canvas, joinLabel, joinRect);
         }
@@ -546,7 +522,7 @@ public final class PostPreview extends LivePreview {
             drawVerticalDots(canvas, dotsRect.centerX(), dotsRect.centerY(), mutedColor);
         }
 
-        drawRoundedBar(canvas, titleBar1.left, titleBar1.top, titleBar1.right, titleBar1.bottom, foregroundColor);
+        drawRoundedBar(canvas, titleBar1, foregroundColor);
 
         drawActionRow(canvas);
 
@@ -557,28 +533,21 @@ public final class PostPreview extends LivePreview {
     }
 
     private void drawActionRow(Canvas canvas) {
-        if (startCount == 0 && endCount == 0) {
-            return;
-        }
-
-        final boolean showShareCount = quick2 == QuickButton.SHARE && !hideShareCount;
         final float rowCy = actionRowTop + ACTION_PILL_H_DP * density / 2f;
         final int saveCount = canvas.save();
-        if (actionRowScale < 1f) {
-            canvas.scale(actionRowScale, actionRowScale, actionRowAnchorX, rowCy);
-        }
+        canvas.scale(actionRowScale, actionRowScale, actionRowAnchorX, rowCy);
 
         for (int i = 0; i < startCount; i++) {
-            drawActionPill(canvas, startItems[i], showShareCount);
+            drawActionPill(canvas, startItems[i]);
         }
         for (int i = 0; i < endCount; i++) {
-            drawActionPill(canvas, endItems[i], showShareCount);
+            drawActionPill(canvas, endItems[i]);
         }
 
         canvas.restoreToCount(saveCount);
     }
 
-    private void drawActionPill(Canvas canvas, int item, boolean showShareCount) {
+    private void drawActionPill(Canvas canvas, int item) {
         RectF rect = actionRects[item];
         final float r = rect.height() / 2f;
         strokePaint.setColor(outlineColor);
@@ -586,26 +555,19 @@ public final class PostPreview extends LivePreview {
         canvas.drawRoundRect(rect, r, r, strokePaint);
 
         final float iconSize = ACTION_ICON_DP * density;
-        final float iconTop = rect.centerY() - iconSize / 2f;
+        final float dir = layoutRtl ? -1f : 1f;
+        final float startX = layoutRtl ? rect.right : rect.left;
 
         switch (item) {
             case ITEM_VOTE -> {
-                final float dir = layoutRtl ? -1f : 1f;
-                float cursor = layoutRtl ? rect.right - 9f * density : rect.left + 9f * density;
-                setHorizontalRect(workRect, cursor, iconTop, iconSize, iconSize, dir);
-                drawVoteIcon(canvas, upvoteIcon, workRect, foregroundColor, true);
+                float cursor = startX + dir * 9f * density;
+                setIconRect(cursor, rect.centerY(), dir);
+                drawTintedIcon(canvas, upvoteIcon, workRect, foregroundColor);
                 cursor += dir * iconSize;
 
                 if (!hideVoteCount) {
-                    cursor += dir * 4f * density;
-                    textPaint.setTextSize(12f * density);
-                    textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-                    textPaint.setColor(foregroundColor);
-                    textPaint.setTextAlign(layoutRtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
-                    textPaint.getFontMetrics(fontMetrics);
-                    final float baseline = rect.centerY() - (fontMetrics.ascent + fontMetrics.descent) / 2f;
-                    canvas.drawText(VOTE_SCORE_TEXT, cursor, baseline, textPaint);
-                    cursor += dir * textPaint.measureText(VOTE_SCORE_TEXT);
+                    cursor += dir * COUNT_GAP_DP * density;
+                    cursor += dir * drawCount(canvas, VOTE_SCORE_TEXT, cursor, rect.centerY(), dir, foregroundColor);
                 }
 
                 cursor += dir * 7f * density;
@@ -615,49 +577,32 @@ public final class PostPreview extends LivePreview {
                         cursor + divHalf, rect.bottom - 8f * density, fillPaint);
                 cursor += dir * (density + 7f * density);
 
-                setHorizontalRect(workRect, cursor, iconTop, iconSize, iconSize, dir);
-                drawVoteIcon(canvas, downvoteIcon, workRect, foregroundColor, false);
+                setIconRect(cursor, rect.centerY(), dir);
+                drawTintedIcon(canvas, downvoteIcon, workRect, foregroundColor);
             }
             case ITEM_COMMENT -> {
-                final float dir = layoutRtl ? -1f : 1f;
-                float cursor = layoutRtl ? rect.right - 9f * density : rect.left + 9f * density;
-                setHorizontalRect(workRect, cursor, iconTop, iconSize, iconSize, dir);
+                final float iconX = startX + dir * COMMENT_PILL_PAD_DP * density;
+                setIconRect(iconX, rect.centerY(), dir);
                 drawTintedIcon(canvas, commentIcon, workRect, foregroundColor);
-                cursor += dir * (iconSize + 4f * density);
-
-                textPaint.setTextSize(12f * density);
-                textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-                textPaint.setColor(foregroundColor);
-                textPaint.setTextAlign(layoutRtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
-                textPaint.getFontMetrics(fontMetrics);
-                final float baseline = rect.centerY() - (fontMetrics.ascent + fontMetrics.descent) / 2f;
-                canvas.drawText(COMMENT_COUNT_TEXT, cursor, baseline, textPaint);
+                drawCount(canvas, COMMENT_COUNT_TEXT, iconX + dir * (iconSize + COUNT_GAP_DP * density),
+                        rect.centerY(), dir, foregroundColor);
             }
-            case ITEM_FIRST -> drawCenteredIcon(canvas, quickIcons[quick1.ordinal()], rect, iconSize,
-                    foregroundColor, isDirectionalQuickButton(quick1));
-            case ITEM_SECOND -> {
-                Drawable icon = quickIcons[quick2.ordinal()];
-                final boolean directional = isDirectionalQuickButton(quick2);
-                if (showShareCount) {
-                    final float dir = layoutRtl ? -1f : 1f;
-                    float cursor = layoutRtl ? rect.right - 8f * density : rect.left + 8f * density;
-                    setHorizontalRect(workRect, cursor, iconTop, iconSize, iconSize, dir);
-                    if (directional) {
-                        drawDirectionalIcon(canvas, icon, workRect, foregroundColor);
-                    } else {
-                        drawTintedIcon(canvas, icon, workRect, foregroundColor);
-                    }
-                    cursor += dir * (iconSize + 4f * density);
-
-                    textPaint.setTextSize(12f * density);
-                    textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-                    textPaint.setColor(foregroundColor);
-                    textPaint.setTextAlign(layoutRtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
-                    textPaint.getFontMetrics(fontMetrics);
-                    final float baseline = rect.centerY() - (fontMetrics.ascent + fontMetrics.descent) / 2f;
-                    canvas.drawText(SHARE_COUNT_TEXT, cursor, baseline, textPaint);
+            default -> {
+                QuickButton button = getQuickButton(item);
+                if (showShareCount(button)) {
+                    final float iconX = startX + dir * SHARE_PILL_PAD_DP * density;
+                    setIconRect(iconX, rect.centerY(), dir);
+                    drawCount(canvas, SHARE_COUNT_TEXT, iconX + dir * (iconSize + COUNT_GAP_DP * density),
+                            rect.centerY(), dir, foregroundColor);
                 } else {
-                    drawCenteredIcon(canvas, icon, rect, iconSize, foregroundColor, directional);
+                    setIconRect(rect.centerX() - dir * iconSize / 2f, rect.centerY(), dir);
+                }
+
+                Drawable icon = quickIcons[button.ordinal()];
+                if (button == QuickButton.REPOST || button == QuickButton.SHARE) {
+                    drawDirectionalIcon(canvas, icon, workRect, foregroundColor);
+                } else {
+                    drawTintedIcon(canvas, icon, workRect, foregroundColor);
                 }
             }
         }
@@ -666,43 +611,62 @@ public final class PostPreview extends LivePreview {
     private void drawCommentActionRow(Canvas canvas) {
         final float pad = PADDING_DP * density;
         final float iconSize = ACTION_ICON_DP * density;
-        final float iconTop = commentRowCenterY - iconSize / 2f;
         final float gap = COMMENT_ICON_GAP_DP * density;
         // Drawn from the end edge backwards so it stays end-aligned regardless of Award/score visibility.
         final float dir = layoutRtl ? 1f : -1f;
         float cursor = layoutRtl ? pad : virtualWidth - pad;
 
-        setHorizontalRect(workRect, cursor, iconTop, iconSize, iconSize, dir);
-        drawVoteIcon(canvas, downvoteIcon, workRect, mutedColor, false);
-        cursor += dir * (iconSize + 4f * density);
+        setIconRect(cursor, commentRowCenterY, dir);
+        drawTintedIcon(canvas, downvoteIcon, workRect, mutedColor);
+        cursor += dir * (iconSize + COUNT_GAP_DP * density);
 
         if (!hideVoteCount) {
-            textPaint.setTextSize(12f * density);
-            textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-            textPaint.setColor(mutedColor);
-            textPaint.setTextAlign(layoutRtl ? Paint.Align.LEFT : Paint.Align.RIGHT);
-            textPaint.getFontMetrics(fontMetrics);
-            final float baseline = commentRowCenterY - (fontMetrics.ascent + fontMetrics.descent) / 2f;
-            canvas.drawText(VOTE_SCORE_TEXT, cursor, baseline, textPaint);
-            cursor += dir * (textPaint.measureText(VOTE_SCORE_TEXT) + 4f * density);
+            cursor += dir * drawCount(canvas, VOTE_SCORE_TEXT, cursor, commentRowCenterY, dir, mutedColor);
+            cursor += dir * COUNT_GAP_DP * density;
         }
 
-        setHorizontalRect(workRect, cursor, iconTop, iconSize, iconSize, dir);
-        drawVoteIcon(canvas, upvoteIcon, workRect, mutedColor, true);
+        setIconRect(cursor, commentRowCenterY, dir);
+        drawTintedIcon(canvas, upvoteIcon, workRect, mutedColor);
         cursor += dir * (iconSize + gap);
 
         if (!hideAward) {
-            setHorizontalRect(workRect, cursor, iconTop, iconSize, iconSize, dir);
+            setIconRect(cursor, commentRowCenterY, dir);
             drawTintedIcon(canvas, awardIcon, workRect, mutedColor);
             cursor += dir * (iconSize + gap);
         }
 
-        setHorizontalRect(workRect, cursor, iconTop, iconSize, iconSize, dir);
+        setIconRect(cursor, commentRowCenterY, dir);
         drawDirectionalIcon(canvas, replyIcon, workRect, mutedColor);
         cursor += dir * (iconSize + gap);
 
-        setHorizontalRect(workRect, cursor, iconTop, iconSize, iconSize, dir);
-        drawVerticalDots(canvas, workRect.centerX(), commentRowCenterY, mutedColor);
+        drawVerticalDots(canvas, cursor + dir * iconSize / 2f, commentRowCenterY, mutedColor);
+    }
+
+    /**
+     * Sets {@link #workRect} to the bounds of an action icon.
+     *
+     * @param edgeX Edge the icon starts at.
+     * @param dir   1 if the icon is on the right of the edge, or -1 if it is on the left.
+     */
+    private void setIconRect(float edgeX, float centerY, float dir) {
+        final float size = ACTION_ICON_DP * density;
+        final float left = dir > 0f ? edgeX : edgeX - size;
+        workRect.set(left, centerY - size / 2f, left + size, centerY + size / 2f);
+    }
+
+    /**
+     * Draws the count of a button.
+     *
+     * @param edgeX Edge the text starts at.
+     * @param dir   1 if the text is on the right of the edge, or -1 if it is on the left.
+     * @return The width of the text.
+     */
+    private float drawCount(Canvas canvas, String text, float edgeX, float centerY, float dir, @ColorInt int color) {
+        setTextStyle(COUNT_TEXT_DP, Typeface.DEFAULT_BOLD);
+        textPaint.setColor(color);
+        textPaint.setTextAlign(dir > 0f ? Paint.Align.LEFT : Paint.Align.RIGHT);
+        canvas.drawText(text, edgeX, getTextBaseline(centerY), textPaint);
+        return textPaint.measureText(text);
     }
 
     private void drawDetailsScene(Canvas canvas) {
@@ -715,15 +679,12 @@ public final class PostPreview extends LivePreview {
         drawNameAndAge(canvas, homeTextStartX, homeHeaderBaseline, SUBREDDIT_TEXT);
         drawVerticalDots(canvas, dotsRect.centerX(), dotsRect.centerY(), mutedColor);
 
-        drawRoundedBar(canvas, titleBar1.left, titleBar1.top, titleBar1.right, titleBar1.bottom, foregroundColor);
-        drawRoundedBar(canvas, titleBar2.left, titleBar2.top, titleBar2.right, titleBar2.bottom, foregroundColor);
+        drawRoundedBar(canvas, titleBar1, foregroundColor);
+        drawRoundedBar(canvas, titleBar2, foregroundColor);
 
         if (showFlair) {
-            fillPaint.setColor(FLAIR_BG_COLOR);
-            final float r = flairRect.height() / 2f;
-            canvas.drawRoundRect(flairRect, r, r, fillPaint);
-            textPaint.setTextSize(10f * density);
-            textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+            drawRoundedBar(canvas, flairRect, FLAIR_BG_COLOR);
+            setTextStyle(10f, Typeface.DEFAULT_BOLD);
             textPaint.setColor(Color.WHITE);
             drawCenteredText(canvas, flairLabel, flairRect);
         }
@@ -756,98 +717,55 @@ public final class PostPreview extends LivePreview {
             drawVerticalDots(canvas, authorDotsRect.centerX(), authorDotsRect.centerY(), mutedColor);
         }
 
-        drawRoundedBar(canvas, authorTitleBar.left, authorTitleBar.top,
-                authorTitleBar.right, authorTitleBar.bottom, foregroundColor);
+        drawRoundedBar(canvas, authorTitleBar, foregroundColor);
     }
 
     private void drawAuthorHeaderText(Canvas canvas) {
         final float dir = layoutRtl ? -1f : 1f;
-        textPaint.setTextSize(13f * density);
-        textPaint.setTextAlign(layoutRtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
+        float cursor = authorTextStartX;
+        if (!hideUsername) {
+            cursor = drawHeaderText(canvas, AUTHOR_TEXT, cursor, authorHeaderBaseline, true);
+        }
+
+        // The app hides the post age together with the username, but still shows the badge.
+        if (!hideModBadge) {
+            drawTintedIcon(canvas, modFillIcon, modBadgeRect, MOD_BADGE_COLOR);
+            cursor = layoutRtl ? modBadgeRect.left : modBadgeRect.right;
+        }
 
         if (hideUsername) {
+            if (!hideModBadge) {
+                cursor += dir * 4f * density;
+            }
+        } else {
+            cursor = drawHeaderText(canvas, SEPARATOR, cursor, authorHeaderBaseline, false);
+            cursor = drawHeaderText(canvas, AGE_TEXT, cursor, authorHeaderBaseline, false);
             if (showViewCount) {
-                textPaint.setTypeface(Typeface.DEFAULT);
-                textPaint.setColor(mutedColor);
-                canvas.drawText(viewsLabel, authorTextStartX, authorHeaderBaseline, textPaint);
+                cursor = drawHeaderText(canvas, SEPARATOR, cursor, authorHeaderBaseline, false);
             }
-            return;
         }
-
-        float cursor = authorTextStartX;
-        textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-        textPaint.setColor(foregroundColor);
-        cursor = drawTextAdvance(canvas, AUTHOR_TEXT, cursor, authorHeaderBaseline, dir);
-
-        if (!hideModBadge) {
-            if (!drawTintedIcon(canvas, modFillIcon, modBadgeRect, MOD_BADGE_COLOR)) {
-                fillPaint.setColor(MOD_BADGE_COLOR);
-                canvas.drawOval(modBadgeRect, fillPaint);
-            }
-            cursor += dir * (modBadgeRect.width() + 4f * density);
-        }
-
-        textPaint.setTypeface(Typeface.DEFAULT);
-        textPaint.setColor(mutedColor);
-        cursor = drawTextAdvance(canvas, SEPARATOR, cursor, authorHeaderBaseline, dir);
-        cursor = drawTextAdvance(canvas, AGE_TEXT, cursor, authorHeaderBaseline, dir);
         if (showViewCount) {
-            cursor = drawTextAdvance(canvas, SEPARATOR, cursor, authorHeaderBaseline, dir);
-            canvas.drawText(viewsLabel, cursor, authorHeaderBaseline, textPaint);
+            drawHeaderText(canvas, viewsLabel, cursor, authorHeaderBaseline, false);
         }
     }
 
     private void drawNameAndAge(Canvas canvas, float startX, float baseline, String name) {
-        final float dir = layoutRtl ? -1f : 1f;
-        textPaint.setTextSize(13f * density);
-        textPaint.setTextAlign(layoutRtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
-
-        textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-        textPaint.setColor(foregroundColor);
-        float cursor = drawTextAdvance(canvas, name, startX, baseline, dir);
-
-        textPaint.setTypeface(Typeface.DEFAULT);
-        textPaint.setColor(mutedColor);
-        cursor = drawTextAdvance(canvas, SEPARATOR, cursor, baseline, dir);
-        canvas.drawText(AGE_TEXT, cursor, baseline, textPaint);
+        float cursor = drawHeaderText(canvas, name, startX, baseline, true);
+        cursor = drawHeaderText(canvas, SEPARATOR, cursor, baseline, false);
+        drawHeaderText(canvas, AGE_TEXT, cursor, baseline, false);
     }
 
-    private float drawTextAdvance(Canvas canvas, String text, float cursor, float baseline, float dir) {
-        canvas.drawText(text, cursor, baseline, textPaint);
-        return cursor + dir * textPaint.measureText(text);
-    }
-
-    private static boolean isDirectionalQuickButton(QuickButton button) {
-        return button == QuickButton.REPOST || button == QuickButton.SHARE;
-    }
-
-    private void drawCenteredIcon(Canvas canvas, @Nullable Drawable icon, RectF container,
-                                  float size, @ColorInt int color, boolean directional) {
-        final float half = size / 2f;
-        workRect.set(container.centerX() - half, container.centerY() - half,
-                container.centerX() + half, container.centerY() + half);
-        if (directional) {
-            drawDirectionalIcon(canvas, icon, workRect, color);
-        } else {
-            drawTintedIcon(canvas, icon, workRect, color);
-        }
-    }
-
-    private void drawVoteIcon(Canvas canvas, @Nullable Drawable icon, RectF rect,
-                              @ColorInt int color, boolean up) {
-        if (drawTintedIcon(canvas, icon, rect, color)) {
-            return;
-        }
-        final float cx = rect.centerX();
-        final float cy = rect.centerY();
-        final float dir = up ? -1f : 1f;
-        strokePaint.setColor(color);
-        strokePaint.setStrokeWidth(1.6f * density);
-        iconPath.rewind();
-        iconPath.moveTo(cx - 5f * density, cy - dir * 1f * density);
-        iconPath.lineTo(cx, cy + dir * 5.5f * density);
-        iconPath.lineTo(cx + 5f * density, cy - dir * 1f * density);
-        canvas.drawPath(iconPath, strokePaint);
+    /**
+     * @param isName If the text is the name of the header, otherwise it is a detail after the name.
+     * @return Where the next text starts.
+     */
+    private float drawHeaderText(Canvas canvas, String text, float startX, float baseline, boolean isName) {
+        setTextStyle(13f, isName ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+        textPaint.setColor(isName ? foregroundColor : mutedColor);
+        textPaint.setTextAlign(getStartAlign());
+        canvas.drawText(text, startX, baseline, textPaint);
+        final float width = textPaint.measureText(text);
+        return layoutRtl ? startX - width : startX + width;
     }
 
     private void drawVerticalDots(Canvas canvas, float cx, float cy, @ColorInt int color) {
@@ -857,14 +775,5 @@ public final class PostPreview extends LivePreview {
         canvas.drawCircle(cx, cy - step, r, fillPaint);
         canvas.drawCircle(cx, cy, r, fillPaint);
         canvas.drawCircle(cx, cy + step, r, fillPaint);
-    }
-
-    private static void setHorizontalRect(RectF out, float edgeX, float top,
-                                          float width, float height, float dir) {
-        if (dir >= 0f) {
-            out.set(edgeX, top, edgeX + width, top + height);
-        } else {
-            out.set(edgeX - width, top, edgeX, top + height);
-        }
     }
 }

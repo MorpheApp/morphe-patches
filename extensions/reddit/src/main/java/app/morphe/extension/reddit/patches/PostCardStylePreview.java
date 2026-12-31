@@ -20,7 +20,6 @@ import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
 import android.graphics.Shader;
 import android.os.Build;
-import android.view.View;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
@@ -29,20 +28,17 @@ import androidx.annotation.RequiresApi;
 
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardButtons;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardStyle;
-import app.morphe.extension.reddit.patches.ThemePatch.PreviewColors;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.IntegerSetting;
-import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.ui.ViewDirection;
 
 /**
  * Live preview of a feed post card for the post cards settings.
  * The card style, colours and stack rules are shared with the feed patches.
  */
-public final class PostCardStylePreview extends View {
+public final class PostCardStylePreview extends LivePreview {
 
     private static final float PREVIEW_HEIGHT_DP = 256f;
     private static final float SECOND_CARD_PEEK_DP = 44f;
@@ -61,19 +57,10 @@ public final class PostCardStylePreview extends View {
     private static final float SMALL_PILL_WIDTH_DP = 48f;
     private static final float STRIP_EXTRA_HEIGHT_DP = 24f;
     private static final float STRIP_AVATAR_RADIUS_DP = 8f;
-    private static final float MUTED_BLEND = 0.38f;
     private static final int PILL_COUNT = 4;
 
-    private static final int CARD_LIGHT = Color.WHITE;
-    private static final int CARD_DARK = 0xFF14181E;
-    private static final int CANVAS_LIGHT = 0xFFEEF1F3;
-    private static final int CANVAS_DARK = 0xFF181C1F;
     private static final int BORDER_LIGHT = 0x1F000000;
     private static final int BORDER_DARK = 0x29FFFFFF;
-    private static final int FG_LIGHT = 0xFF181C1F;
-    private static final int FG_DARK = 0xFFEEF1F3;
-    private static final int MUTED_LIGHT = 0xFF5C6C74;
-    private static final int MUTED_DARK = 0xFF8BA2AD;
     private static final int AVATAR_COLOR = 0xFFFF4500;
     private static final int SECOND_AVATAR_COLOR = 0xFF2563EB;
 
@@ -209,15 +196,10 @@ public final class PostCardStylePreview extends View {
 
     private final PostCardStyleDraw.Pill[] pills = new PostCardStyleDraw.Pill[PILL_COUNT];
 
-    @Nullable
-    private IntegerSetting pendingSetting;
-    private int pendingValue;
-
     private PostCardStyle style = PostCardStyle.REDDIT;
     private PostCardButtons buttons = PostCardButtons.FROSTED;
     @Nullable
     private PostCardStyleDraw draw;
-    private boolean darkMode;
     private boolean fullWidthMedia;
     private boolean cardsEnabled;
     private float cardCornerDp;
@@ -229,15 +211,7 @@ public final class PostCardStylePreview extends View {
     private int stackBlurDp;
 
     @ColorInt
-    private int backgroundColor = CARD_LIGHT;
-    @ColorInt
-    private int canvasColor = CANVAS_LIGHT;
-    @ColorInt
-    private int cardColor = CARD_LIGHT;
-    @ColorInt
-    private int foregroundColor = FG_LIGHT;
-    @ColorInt
-    private int mutedColor = MUTED_LIGHT;
+    private int cardColor;
     private boolean cardDark;
 
     @Nullable
@@ -284,19 +258,7 @@ public final class PostCardStylePreview extends View {
                 || FullWidthFeedMediaPatch.isPatchIncluded();
     }
 
-    /**
-     * Shows the value of a slider that is not saved yet.
-     */
-    public void setPendingValue(IntegerSetting setting, int value) {
-        pendingSetting = setting;
-        pendingValue = value;
-        refresh();
-    }
-
-    private int getValue(IntegerSetting setting) {
-        return SeekBarPreference.clampToRange(setting, setting == pendingSetting ? pendingValue : setting.get());
-    }
-
+    @Override
     public void refresh() {
         try {
             PostCardStyle newStyle = PostCardStylePatch.isPatchIncluded()
@@ -314,19 +276,7 @@ public final class PostCardStylePreview extends View {
                 }
             }
 
-            darkMode = Utils.isDarkModeEnabled();
-            if (ThemePatch.isPatchIncluded()) {
-                PreviewColors colors = ThemePatch.getPreviewColors(darkMode, false);
-                backgroundColor = colors.background();
-                canvasColor = colors.canvas();
-                foregroundColor = colors.foreground();
-                mutedColor = ThemePatch.blendOpaque(foregroundColor, backgroundColor, MUTED_BLEND);
-            } else {
-                backgroundColor = darkMode ? CARD_DARK : CARD_LIGHT;
-                canvasColor = darkMode ? CANVAS_DARK : CANVAS_LIGHT;
-                foregroundColor = darkMode ? FG_DARK : FG_LIGHT;
-                mutedColor = darkMode ? MUTED_DARK : MUTED_LIGHT;
-            }
+            readThemeColors();
 
             fullWidthMedia = FullWidthFeedMediaPatch.isPatchIncluded()
                     && Settings.FULL_WIDTH_FEED_MEDIA.get();

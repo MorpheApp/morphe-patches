@@ -14,7 +14,6 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
-import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
@@ -25,14 +24,7 @@ private const val TEXT_STYLE_INTERFACE =
 // headingBold18, headingBold24, headingBold32.
 private val HEADING_FIELD_MATCH_INDEXES = listOf(1, 3, 5, 6, 9, 11, 12, 15, 17, 18)
 
-@Suppress("unused")
-val titleStylePatch = patch(
-    name = "Title style",
-    description = "Adds an option to make page titles and headings larger and bolder " +
-        "while keeping post titles unchanged."
-) {
-    compatibleWith(COMPATIBILITY_REDDIT)
-
+internal val titleStylePatch = patch {
     dependsOn(settingsPatch, versionCheckPatch)
 
     execute {
@@ -113,16 +105,14 @@ val titleStylePatch = patch(
         TypographyConstructorFingerprint.let { match ->
             val putIndex = match.instructionMatches[0].index
             val returnIndex = match.instructionMatches[1].index
-            val putInstruction = match.method.getInstruction<TwoRegisterInstruction>(putIndex)
-            val scratchRegister = putInstruction.registerA
-            val thisRegister = putInstruction.registerB
+            val thisRegister = match.method.getInstruction<TwoRegisterInstruction>(putIndex).registerB
             val instructions = headingFields.joinToString("\n") { field ->
                 """
-                    iget-object v$scratchRegister, v$thisRegister, $field
-                    invoke-static { v$scratchRegister }, $EXTENSION_CLASS->getTitleStyle(Ljava/lang/Object;)Ljava/lang/Object;
-                    move-result-object v$scratchRegister
-                    check-cast v$scratchRegister, $textStyleType
-                    iput-object v$scratchRegister, v$thisRegister, $field
+                    iget-object t0, v$thisRegister, $field
+                    invoke-static { t0 }, $EXTENSION_CLASS->getTitleStyle(Ljava/lang/Object;)Ljava/lang/Object;
+                    move-result-object t0
+                    check-cast t0, $textStyleType
+                    iput-object t0, v$thisRegister, $field
                 """
             }
             match.method.addInstructions(returnIndex, instructions)

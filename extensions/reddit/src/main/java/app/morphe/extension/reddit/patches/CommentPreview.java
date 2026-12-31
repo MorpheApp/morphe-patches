@@ -11,12 +11,10 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 
-import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.reddit.settings.Settings;
@@ -25,7 +23,7 @@ import app.morphe.extension.reddit.settings.Settings;
  * Live preview of nested comments, flairs, community badges and indent lines for the settings.
  * Reads the current saved settings so restart-only options show their result immediately.
  */
-public final class CommentPreview extends LivePreview {
+public final class CommentPreview extends ScenePreview {
 
     private static final float HEIGHT_DP = 170f;
     private static final float TOP_PAD_DP = 10f;
@@ -122,18 +120,15 @@ public final class CommentPreview extends LivePreview {
             avatarRects[i].set(startX, y, startX + avatarSize, y + avatarSize);
 
             final float cy = y + avatarSize / 2f;
-            textPaint.setTextSize(12f * density);
-            textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-            textPaint.getFontMetrics(fontMetrics);
-            headerBaselines[i] = cy - (fontMetrics.ascent + fontMetrics.descent) / 2f;
+            setTextStyle(12f, Typeface.DEFAULT_BOLD);
+            headerBaselines[i] = getTextBaseline(cy);
 
             float cursor = hideAvatars ? startX : avatarRects[i].right + 6f * density;
             textStartXs[i] = cursor;
             cursor += textPaint.measureText(NAMES[i]) + 5f * density;
 
             if (i == 0) {
-                textPaint.setTextSize(9.5f * density);
-                textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+                setTextStyle(9.5f, Typeface.DEFAULT_BOLD);
                 final float flairW = textPaint.measureText(flairLabel) + 12f * density;
                 final float flairH = FLAIR_H_DP * density;
                 flairRect.set(cursor, cy - flairH / 2f, cursor + flairW, cy + flairH / 2f);
@@ -193,29 +188,24 @@ public final class CommentPreview extends LivePreview {
                 AvatarShapePatch.drawPreviewAvatar(canvas, avatarRects[i], fillPaint);
             }
 
-            textPaint.setTextAlign(layoutRtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
-            textPaint.setTextSize(12f * density);
-            textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+            textPaint.setTextAlign(getStartAlign());
+            setTextStyle(12f, Typeface.DEFAULT_BOLD);
             textPaint.setColor(mutedColor);
             canvas.drawText(NAMES[i], textStartXs[i], headerBaselines[i], textPaint);
 
             if (i == 0 && !hideUserFlairs) {
-                fillPaint.setColor(boxesColor);
-                final float r = flairRect.height() / 2f;
-                canvas.drawRoundRect(flairRect, r, r, fillPaint);
-                textPaint.setTextSize(9.5f * density);
-                textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+                drawRoundedBar(canvas, flairRect, boxesColor);
+                setTextStyle(9.5f, Typeface.DEFAULT_BOLD);
                 textPaint.setColor(foregroundColor);
                 drawCenteredText(canvas, flairLabel, flairRect);
             }
 
             if ((i == 0 || i == 1) && !hideCommunityBadges) {
-                drawBadge(canvas, badgeRects[i], BADGE_COLOR);
+                drawTintedIcon(canvas, badgeIcon, badgeRects[i], BADGE_COLOR);
             }
 
-            textPaint.setTextAlign(layoutRtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
-            textPaint.setTextSize(11f * density);
-            textPaint.setTypeface(Typeface.DEFAULT);
+            textPaint.setTextAlign(getStartAlign());
+            setTextStyle(11f, Typeface.DEFAULT);
             textPaint.setColor(mutedColor);
             canvas.drawText(AGE_TEXT, ageStartXs[i], headerBaselines[i], textPaint);
 
@@ -231,13 +221,5 @@ public final class CommentPreview extends LivePreview {
                 drawRoundedBar(canvas, left, top, left + w, top + TEXT_BAR_H_DP * density, mutedColor);
             }
         }
-    }
-
-    private void drawBadge(Canvas canvas, RectF rect, @ColorInt int color) {
-        if (drawTintedIcon(canvas, badgeIcon, rect, color)) {
-            return;
-        }
-        fillPaint.setColor(color);
-        canvas.drawOval(rect, fillPaint);
     }
 }

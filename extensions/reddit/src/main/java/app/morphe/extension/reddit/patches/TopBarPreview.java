@@ -32,7 +32,7 @@ import app.morphe.extension.shared.Utils;
  * Live preview of the top bar, search bar, status bar and community header for the settings.
  * Reads the current saved settings so restart-only options show their result immediately.
  */
-public final class TopBarPreview extends LivePreview {
+public final class TopBarPreview extends ScenePreview {
 
     public enum Scene {
         HOME,
@@ -80,8 +80,6 @@ public final class TopBarPreview extends LivePreview {
     private static final String SEARCH_LOGO_NAME = "icon_global_search_snoo";
     private static final String FALLBACK_LOGO_NAME = "icon_snoo_logo";
     private static final int MAX_TABS = 4;
-    private static final int ICON_SEARCH = 0;
-    private static final int ICON_ADD = 1;
 
     private final Scene scene;
     private final String searchLabel;
@@ -113,6 +111,7 @@ public final class TopBarPreview extends LivePreview {
     private final Paint fadePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint bannerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
+    private final Path iconPath = new Path();
     private final RectF statusTimeRect = new RectF();
     private final RectF signalRect = new RectF();
     private final RectF batteryRect = new RectF();
@@ -220,7 +219,7 @@ public final class TopBarPreview extends LivePreview {
         topTabsHeightPercent = glassTopTabs ? getValue(Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT) : 100;
         topTabsWidthPercent = getValue(Settings.GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH);
         glassDark = GlassNavigationBarPatch.isGlassDark(Settings.GLASS_NAVIGATION_BAR_COLOR.get(), darkMode);
-        glassLook = GlassNavigationBarPreview.readGlassLook(false, pendingSetting, pendingValue);
+        glassLook = GlassNavigationBarPreview.readGlassLook(this, false);
 
         seeThrough = !immersive
                 && SeeThroughStatusBarPatch.isPatchIncluded()
@@ -480,8 +479,7 @@ public final class TopBarPreview extends LivePreview {
         final float askInset = ASK_PILL_INSET_DP * density;
         final float askH = ASK_PILL_H_DP * density;
         final float askTop = searchFieldRect.centerY() - askH / 2f;
-        textPaint.setTextSize(12f * density);
-        textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+        setTextStyle(12f, Typeface.DEFAULT_BOLD);
         final float askW = Math.max(46f * density, textPaint.measureText(askLabel) + 20f * density);
         askRect.set(searchFieldRect.right - askInset - askW, askTop,
                 searchFieldRect.right - askInset, askTop + askH);
@@ -513,8 +511,7 @@ public final class TopBarPreview extends LivePreview {
                 : searchFieldRect.right - pad;
         final float center = searchFieldRect.centerX();
         final float maxHalfW = Math.max(0f, Math.min(center - leftLimit, rightLimit - center));
-        textPaint.setTextSize(14f * density);
-        textPaint.setTypeface(Typeface.DEFAULT);
+        setTextStyle(14f, Typeface.DEFAULT);
         ellipsizedSearchLabel = TextUtils.ellipsize(
                 searchLabel, textPaint, maxHalfW * 2f, TextUtils.TruncateAt.END);
     }
@@ -605,8 +602,7 @@ public final class TopBarPreview extends LivePreview {
             commAvatarRingRect.set(commAvatarRect);
             commAvatarRingRect.inset(-2.5f * density, -2.5f * density);
 
-            textPaint.setTextSize(12f * density);
-            textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+            setTextStyle(12f, Typeface.DEFAULT_BOLD);
             final float joinW = Math.max(54f * density, textPaint.measureText(joinLabel) + 22f * density);
             final float joinH = 26f * density;
             final float joinTop = bannerBottom + 8f * density;
@@ -707,21 +703,16 @@ public final class TopBarPreview extends LivePreview {
         }
 
         if (withAskPill) {
-            fillPaint.setColor(boxesColor);
-            final float askR = askRect.height() / 2f;
-            canvas.drawRoundRect(askRect, askR, askR, fillPaint);
-            textPaint.setTextSize(12f * density);
-            textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+            drawRoundedBar(canvas, askRect, boxesColor);
+            setTextStyle(12f, Typeface.DEFAULT_BOLD);
             textPaint.setColor(foregroundColor);
             drawCenteredText(canvas, askLabel, askRect);
         }
 
-        textPaint.setTextSize(14f * density);
-        textPaint.setTypeface(Typeface.DEFAULT);
+        setTextStyle(14f, Typeface.DEFAULT);
         textPaint.setColor(mutedColor);
         textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.getFontMetrics(fontMetrics);
-        final float baseline = searchFieldRect.centerY() - (fontMetrics.ascent + fontMetrics.descent) / 2f;
+        final float baseline = getTextBaseline(searchFieldRect.centerY());
         canvas.drawText(ellipsizedSearchLabel, 0, ellipsizedSearchLabel.length(),
                 searchFieldRect.centerX(), baseline, textPaint);
     }
@@ -769,8 +760,7 @@ public final class TopBarPreview extends LivePreview {
 
             textPaint.setTextSize(fittedTabTextSize);
             textPaint.setTextAlign(Paint.Align.CENTER);
-            textPaint.getFontMetrics(fontMetrics);
-            final float baseline = capsuleRect.centerY() - (fontMetrics.ascent + fontMetrics.descent) / 2f;
+            final float baseline = getTextBaseline(capsuleRect.centerY());
             final int selectedColor = glassTopTabs ? glassAccentColor : accentContentColor;
             final int unselectedColor = glassTopTabs ? Utils.withAlpha(glassIconColor, 0xB8) : mutedColor;
 
@@ -838,11 +828,19 @@ public final class TopBarPreview extends LivePreview {
         }
     }
 
+    private void drawMenuLines(Canvas canvas, float cx, float cy, @ColorInt int color) {
+        final float halfW = 8.5f * density;
+        final float halfH = density;
+        for (int i = -1; i <= 1; i++) {
+            final float lineCy = cy + i * 5.5f * density;
+            drawRoundedBar(canvas, cx - halfW, lineCy - halfH, cx + halfW, lineCy + halfH, color);
+        }
+    }
+
     private void drawPlainTabs(Canvas canvas) {
         textPaint.setTextSize(plainTabTextSize);
         textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.getFontMetrics(fontMetrics);
-        final float baseline = tabRects[0].centerY() - (fontMetrics.ascent + fontMetrics.descent) / 2f;
+        final float baseline = getTextBaseline(tabRects[0].centerY());
 
         for (int i = 0; i < tabCount; i++) {
             textPaint.setTypeface(i == 0 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
@@ -908,22 +906,19 @@ public final class TopBarPreview extends LivePreview {
         canvas.drawRect(0f, statusH, virtualWidth, bannerBottom, bannerPaint);
 
         drawBackArrow(canvas, backRect, Color.WHITE);
-        drawIconWithFallback(canvas, searchIcon, commSearchRect, Color.WHITE, ICON_SEARCH);
+        drawTintedIcon(canvas, searchIcon, commSearchRect, Color.WHITE);
         if (showCreateButton) {
-            drawIconWithFallback(canvas, addIcon, commCreateRect, Color.WHITE, ICON_ADD);
+            drawTintedIcon(canvas, addIcon, commCreateRect, Color.WHITE);
         }
 
         if (collapsedHeader) {
             fillPaint.setColor(SNOO_COLOR);
             AvatarShapePatch.drawPreviewAvatar(canvas, commAvatarRect, fillPaint);
 
-            textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-            textPaint.setTextSize(15f * density);
+            setTextStyle(15f, Typeface.DEFAULT_BOLD);
             textPaint.setColor(Color.WHITE);
-            textPaint.setTextAlign(layoutRtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
-            textPaint.getFontMetrics(fontMetrics);
-            final float cy = statusH + bannerH / 2f;
-            final float baseline = cy - (fontMetrics.ascent + fontMetrics.descent) / 2f;
+            textPaint.setTextAlign(getStartAlign());
+            final float baseline = getTextBaseline(statusH + bannerH / 2f);
             final float titleX = layoutRtl
                     ? commAvatarRect.left - 8f * density
                     : commAvatarRect.right + 8f * density;
@@ -940,9 +935,8 @@ public final class TopBarPreview extends LivePreview {
             final float textX = layoutRtl
                     ? commAvatarRect.left - 10f * density
                     : commAvatarRect.right + 10f * density;
-            textPaint.setTextAlign(layoutRtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
-            textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-            textPaint.setTextSize(15f * density);
+            textPaint.setTextAlign(getStartAlign());
+            setTextStyle(15f, Typeface.DEFAULT_BOLD);
             textPaint.setColor(foregroundColor);
             canvas.drawText(SUBREDDIT_TEXT, textX, bannerBottom + 16f * density, textPaint);
 
@@ -951,9 +945,7 @@ public final class TopBarPreview extends LivePreview {
             drawRoundedBar(canvas, membersLeft, bannerBottom + 23f * density,
                     membersLeft + membersW, bannerBottom + 29f * density, mutedColor);
 
-            fillPaint.setColor(accentButtonColor);
-            final float joinR = joinRect.height() / 2f;
-            canvas.drawRoundRect(joinRect, joinR, joinR, fillPaint);
+            drawRoundedBar(canvas, joinRect, accentButtonColor);
             textPaint.setTextSize(12f * density);
             textPaint.setColor(accentButtonTextColor);
             drawCenteredText(canvas, joinLabel, joinRect);
@@ -998,10 +990,11 @@ public final class TopBarPreview extends LivePreview {
     }
 
     private void drawStatusBarContent(Canvas canvas, @ColorInt int color) {
-        textPaint.setTextSize(11f * density);
-        textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+        setTextStyle(11f, Typeface.DEFAULT_BOLD);
         textPaint.setColor(color);
-        drawAlignedText(canvas, TIME_TEXT, statusTimeRect);
+        textPaint.setTextAlign(getStartAlign());
+        canvas.drawText(TIME_TEXT, layoutRtl ? statusTimeRect.right : statusTimeRect.left,
+                getTextBaseline(statusTimeRect.centerY()), textPaint);
 
         fillPaint.setColor(color);
         final float barW = 2.6f * density;
@@ -1038,28 +1031,5 @@ public final class TopBarPreview extends LivePreview {
         iconPath.lineTo(cx - dir * 6.5f * density, cy);
         iconPath.lineTo(cx - dir * 1f * density, cy + 5.5f * density);
         canvas.drawPath(iconPath, strokePaint);
-    }
-
-    private void drawIconWithFallback(Canvas canvas, @Nullable Drawable icon, RectF rect,
-                                      @ColorInt int color, int fallbackType) {
-        if (drawTintedIcon(canvas, icon, rect, color)) {
-            return;
-        }
-        strokePaint.setColor(color);
-        strokePaint.setStrokeWidth(1.8f * density);
-        if (fallbackType == ICON_SEARCH) {
-            final float r = rect.width() * 0.28f;
-            final float cx = rect.left + rect.width() * 0.42f;
-            final float cy = rect.top + rect.height() * 0.42f;
-            canvas.drawCircle(cx, cy, r, strokePaint);
-            canvas.drawLine(cx + r * 0.7f, cy + r * 0.7f,
-                    rect.right - 3f * density, rect.bottom - 3f * density, strokePaint);
-        } else {
-            final float cx = rect.centerX();
-            final float cy = rect.centerY();
-            final float arm = rect.width() * 0.3f;
-            canvas.drawLine(cx - arm, cy, cx + arm, cy, strokePaint);
-            canvas.drawLine(cx, cy - arm, cx, cy + arm, strokePaint);
-        }
     }
 }

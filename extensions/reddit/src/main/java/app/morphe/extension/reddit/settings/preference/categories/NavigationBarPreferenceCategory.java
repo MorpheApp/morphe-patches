@@ -43,9 +43,9 @@ import app.morphe.extension.reddit.settings.preference.NavigationBarSeekBarPrefe
 import app.morphe.extension.reddit.settings.preference.NavigationBarTabsPreference;
 import app.morphe.extension.reddit.settings.preference.NavigationProfileButtonPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
+import app.morphe.extension.reddit.settings.preference.PreviewSeekBarPreference;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.StartPagePreference;
-import app.morphe.extension.reddit.settings.preference.TopBarSeekBarPreference;
 import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("deprecation")
@@ -200,13 +200,15 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 addSwitches(searchAndTabs,
                         Settings.GLASS_NAVIGATION_BAR_TOP_TABS,
                         Settings.GLASS_NAVIGATION_BAR_TOP_TABS_GLASS);
-                searchAndTabs.addPreference(new TopBarSeekBarPreference(
+                searchAndTabs.addPreference(new PreviewSeekBarPreference(
                         context,
-                        Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT
+                        Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT,
+                        ctx -> new TopBarPreview(ctx, Scene.HOME)
                 ));
-                searchAndTabs.addPreference(new TopBarSeekBarPreference(
+                searchAndTabs.addPreference(new PreviewSeekBarPreference(
                         context,
-                        Settings.GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH
+                        Settings.GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH,
+                        ctx -> new TopBarPreview(ctx, Scene.HOME)
                 ));
             });
         }

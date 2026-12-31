@@ -13,18 +13,10 @@ import app.morphe.patches.reddit.misc.compose.RoundedCornerShapePercentFingerpri
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
-import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import java.util.logging.Logger
 
-@Suppress("unused")
-val avatarShapePatch = patch(
-    name = "Avatar shape",
-    description = "Adds an option to show round user and community pictures as soft squares or squares. " +
-        "This patch works with Reddit 2026.24.0 and newer."
-) {
-    compatibleWith(COMPATIBILITY_REDDIT)
-
+internal val avatarShapePatch = patch {
     dependsOn(settingsPatch, versionCheckPatch)
 
     execute {

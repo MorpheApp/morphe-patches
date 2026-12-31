@@ -118,7 +118,7 @@ public final class RoundedPostCardsPatch {
     private static final float DENSITY = Resources.getSystem().getDisplayMetrics().density;
     private static final float CORNER_RADIUS = CornerStylePatch.getCornerSize(CORNER_DP) * DENSITY;
 
-    static final float CARD_ELEVATION_DP = 6;
+    private static final float CARD_ELEVATION_DP = 6;
     /**
      * Light cards are darkened by this factor.
      */

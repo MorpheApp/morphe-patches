@@ -12,35 +12,37 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.reddit.patches.LivePreview;
+import app.morphe.extension.reddit.settings.preference.LivePreviewPreference.PreviewFactory;
 import app.morphe.extension.shared.settings.IntegerSetting;
 
 /**
- * Base slider preference that previews changes live inside the dialog header.
+ * Slider with a {@link LivePreview} in its dialog, which shows the value that is not saved yet.
  */
 @SuppressWarnings("deprecation")
-abstract class PreviewSeekBarPreference<V extends View> extends SeekBarSettingPreference {
+public class PreviewSeekBarPreference extends SeekBarSettingPreference {
 
     private final IntegerSetting setting;
+    @Nullable
+    private final PreviewFactory factory;
 
-    PreviewSeekBarPreference(Context context, IntegerSetting setting) {
+    /**
+     * @param factory Creates the preview, or null to show no preview.
+     */
+    public PreviewSeekBarPreference(Context context, IntegerSetting setting, @Nullable PreviewFactory factory) {
         super(context, setting);
         this.setting = setting;
+        this.factory = factory;
     }
-
-    @Nullable
-    protected abstract V createPreview(Context context);
-
-    protected abstract void setPendingValue(V preview, IntegerSetting setting, int value);
 
     @Nullable
     @Override
     protected final View createDialogHeader(Context context) {
-        return createPreview(context);
+        return factory == null ? null : factory.create(context);
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     protected final void updateDialogHeader(View header, int value) {
-        setPendingValue((V) header, setting, value);
+        ((LivePreview) header).setPendingValue(setting, value);
     }
 }

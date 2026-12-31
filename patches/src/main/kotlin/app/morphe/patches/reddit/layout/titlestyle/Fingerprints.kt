@@ -19,12 +19,6 @@ import com.android.tools.smali.dexlib2.Opcode
 internal const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/TitleStylePatch;"
 
-private fun thisObjectField(within: Int = 2) = fieldAccess(
-    opcode = Opcode.IGET_OBJECT,
-    definingClass = "this",
-    location = MatchAfterWithin(within)
-)
-
 /**
  * Typography.toString reads the text style fields in the same order across versions.
  * Indexes 8 (headingReg16) and 14 (headingBold16) are feed post titles and are not modified.
@@ -36,30 +30,30 @@ internal object TypographyToStringFingerprint : Fingerprint(
     filters = listOf(
         // [0], [1] display
         string("Typography(display="),
-        thisObjectField(),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(2)),
         // [2], [3] title1
         string(", title1="),
-        thisObjectField(),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(2)),
         // [4], [5] title2, [6] title3
         string(", headline="),
-        thisObjectField(),
-        thisObjectField(),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(2)),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(2)),
         // [7], [8] headingReg16 (skip), [9] headingReg18
         string(", headingReg24="),
-        thisObjectField(),
-        thisObjectField(),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(2)),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(2)),
         // [10], [11] headingReg24, [12] headingReg32
         string(", headingBold12="),
-        thisObjectField(),
-        thisObjectField(),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(2)),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(2)),
         // [13], [14] headingBold16 (skip), [15] headingBold18
         string(", headingBold24="),
-        thisObjectField(),
-        thisObjectField(),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(2)),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(2)),
         // [16], [17] headingBold24, [18] headingBold32
         string(", bodyReg10="),
-        thisObjectField(),
-        thisObjectField()
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(2)),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(2))
     )
 )
 
@@ -87,7 +81,7 @@ internal object TextStyleToStringFingerprint : Fingerprint(
         // [0], [1], [2] SpanStyle field on this
         string("TextStyle(color="),
         string(", alpha="),
-        thisObjectField(within = 8),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(8)),
         // [3], [4] fontSize field (J) on SpanStyle
         string(", fontSize="),
         fieldAccess(opcode = Opcode.IGET_WIDE, type = "J", location = MatchAfterWithin(8))

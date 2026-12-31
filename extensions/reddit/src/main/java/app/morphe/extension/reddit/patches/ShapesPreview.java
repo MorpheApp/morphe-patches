@@ -20,6 +20,7 @@ import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 import android.text.TextUtils;
 
+import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.reddit.patches.TitleStylePatch.TitleStyle;
@@ -28,7 +29,7 @@ import app.morphe.extension.reddit.patches.TitleStylePatch.TitleStyle;
  * Live preview of corner style, avatar shape and title style for the settings.
  * Reads the current saved settings so restart-only options show their result immediately.
  */
-public final class ShapesPreview extends LivePreview {
+public final class ShapesPreview extends ScenePreview {
 
     private static final float TITLE_BASE_SP = 24f;
     private static final float TOP_PAD_DP = 14f;
@@ -53,7 +54,6 @@ public final class ShapesPreview extends LivePreview {
     private static final float PILL_H_DP = 28f;
     private static final float PILL_BOTTOM_PAD_DP = 10f;
     private static final float PILL_TEXT_SP = 12f;
-    private static final float FALLBACK_ICON_STROKE_DP = 1.6f;
 
     private static final int MENU_ROW_COUNT = 3;
     private static final float[] MENU_BAR_WIDTH_RATIOS = {1f, 0.72f, 0.86f};
@@ -266,47 +266,27 @@ public final class ShapesPreview extends LivePreview {
         canvas.drawRect(sceneRect, fillPaint);
 
         titlePaint.setColor(foregroundColor);
-        titlePaint.setTextAlign(layoutRtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
+        titlePaint.setTextAlign(getStartAlign());
         final float titleX = layoutRtl ? titleRect.right : titleRect.left;
         final float titleBaseline = titleRect.centerY() - (titleMetrics.ascent + titleMetrics.descent) / 2f;
         canvas.drawText(ellipsizedTitle, 0, ellipsizedTitle.length(), titleX, titleBaseline, titlePaint);
 
-        drawAvatar(canvas, userAvatarRect, userIconRect, userIcon, SNOO_COLOR, true);
-        drawAvatar(canvas, communityAvatarRect, communityIconRect, communityIcon, COMMUNITY_AVATAR_COLOR, false);
+        drawAvatar(canvas, userAvatarRect, userIconRect, userIcon, SNOO_COLOR);
+        drawAvatar(canvas, communityAvatarRect, communityIconRect, communityIcon, COMMUNITY_AVATAR_COLOR);
 
-        drawRoundedBar(canvas, headerBar1Rect.left, headerBar1Rect.top,
-                headerBar1Rect.right, headerBar1Rect.bottom, foregroundColor);
-        drawRoundedBar(canvas, headerBar2Rect.left, headerBar2Rect.top,
-                headerBar2Rect.right, headerBar2Rect.bottom, mutedColor);
+        drawRoundedBar(canvas, headerBar1Rect, foregroundColor);
+        drawRoundedBar(canvas, headerBar2Rect, mutedColor);
 
         drawPicture(canvas);
         drawMenuBox(canvas);
     }
 
     private void drawAvatar(Canvas canvas, RectF bounds, RectF iconBounds,
-                            @Nullable Drawable icon, int color, boolean userFallback) {
+                            @Nullable Drawable icon, @ColorInt int color) {
         fillPaint.setColor(color);
         AvatarShapePatch.drawPreviewAvatar(canvas, bounds, fillPaint);
 
-        if (!drawTintedIcon(canvas, icon, iconBounds, Color.WHITE)) {
-            drawFallbackAvatarGlyph(canvas, iconBounds, userFallback);
-        }
-    }
-
-    private void drawFallbackAvatarGlyph(Canvas canvas, RectF bounds, boolean user) {
-        final float cx = bounds.centerX();
-        final float cy = bounds.centerY();
-        final float r = Math.min(bounds.width(), bounds.height()) / 2f;
-        strokePaint.setColor(Color.WHITE);
-        strokePaint.setStrokeWidth(FALLBACK_ICON_STROKE_DP * density);
-        if (user) {
-            canvas.drawCircle(cx, cy - r * 0.25f, r * 0.34f, strokePaint);
-            workRect.set(cx - r * 0.65f, cy + r * 0.18f, cx + r * 0.65f, cy + r * 1.15f);
-            canvas.drawArc(workRect, 195f, 150f, false, strokePaint);
-        } else {
-            canvas.drawCircle(cx, cy, r * 0.7f, strokePaint);
-            canvas.drawCircle(cx, cy, r * 0.26f, strokePaint);
-        }
+        drawTintedIcon(canvas, icon, iconBounds, Color.WHITE);
     }
 
     private void drawPicture(Canvas canvas) {
@@ -333,18 +313,13 @@ public final class ShapesPreview extends LivePreview {
         for (int i = 0; i < MENU_ROW_COUNT; i++) {
             fillPaint.setColor(i == 0 ? accentContentColor : mutedColor);
             canvas.drawOval(menuDotRects[i], fillPaint);
-            drawRoundedBar(canvas, menuBarRects[i].left, menuBarRects[i].top,
-                    menuBarRects[i].right, menuBarRects[i].bottom,
-                    i == 0 ? foregroundColor : mutedColor);
+            drawRoundedBar(canvas, menuBarRects[i], i == 0 ? foregroundColor : mutedColor);
         }
 
         // Pill buttons stay fully rounded regardless of corner style.
-        fillPaint.setColor(accentButtonColor);
-        final float pillRadius = pillRect.height() / 2f;
-        canvas.drawRoundRect(pillRect, pillRadius, pillRadius, fillPaint);
+        drawRoundedBar(canvas, pillRect, accentButtonColor);
 
-        textPaint.setTextSize(PILL_TEXT_SP * density);
-        textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+        setTextStyle(PILL_TEXT_SP, Typeface.DEFAULT_BOLD);
         textPaint.setColor(accentButtonTextColor);
         drawCenteredText(canvas, joinLabel, pillRect);
     }

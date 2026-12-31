@@ -31,8 +31,8 @@ import app.morphe.extension.reddit.patches.SwipePostsPatch;
 import app.morphe.extension.reddit.patches.VolumeKeyNavigationPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.LivePreviewPreference;
-import app.morphe.extension.reddit.settings.preference.PostPreviewSeekBarPreference;
 import app.morphe.extension.reddit.settings.preference.PostSidePanelWidthPreference;
+import app.morphe.extension.reddit.settings.preference.PreviewSeekBarPreference;
 
 @SuppressWarnings("deprecation")
 public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
@@ -149,9 +149,10 @@ public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (ShowPostTextInFeedPatch.isPatchIncluded()) {
             addSwitches(group, Settings.SHOW_POST_TEXT_IN_FEED);
-            addIndentedPreference(group, new PostPreviewSeekBarPreference(
+            addIndentedPreference(group, new PreviewSeekBarPreference(
                     context,
-                    Settings.POST_TEXT_IN_FEED_MAX_LINES
+                    Settings.POST_TEXT_IN_FEED_MAX_LINES,
+                    ctx -> new PostPreview(ctx, Scene.DETAILS)
             ));
         }
     }

@@ -45,8 +45,7 @@ import app.morphe.extension.reddit.settings.preference.CustomFontTogglePreferenc
 import app.morphe.extension.reddit.settings.preference.ForceSystemFontPreference;
 import app.morphe.extension.reddit.settings.preference.LivePreviewPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
-import app.morphe.extension.reddit.settings.preference.PostCardSeekBarPreference;
-import app.morphe.extension.reddit.settings.preference.PostCardStylePreviewPreference;
+import app.morphe.extension.reddit.settings.preference.PreviewSeekBarPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeAccentPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeCardsPreference;
 import app.morphe.extension.reddit.settings.preference.ThemePresetPreference;
@@ -162,7 +161,8 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
 
     private void addPostCardsPreferences(Context context, PreferenceGroup group) {
         if (PostCardStylePreview.isSupported()) {
-            group.addPreference(new PostCardStylePreviewPreference(context));
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_post_card_style_preview", PostCardStylePreview::new));
         }
 
         if (PostCardStylePatch.isPatchIncluded()) {
@@ -172,27 +172,32 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (RoundedPostCardsPatch.isPatchIncluded()) {
             addSwitches(group, Settings.FEED_CARDS);
-            addIndentedPreference(group, new PostCardSeekBarPreference(
+            addIndentedPreference(group, new PreviewSeekBarPreference(
                     context,
-                    Settings.FEED_CARDS_CORNER
+                    Settings.FEED_CARDS_CORNER,
+                    PostCardStylePreview::new
             ));
-            addIndentedPreference(group, new PostCardSeekBarPreference(
+            addIndentedPreference(group, new PreviewSeekBarPreference(
                     context,
-                    Settings.FEED_CARDS_SPACING
+                    Settings.FEED_CARDS_SPACING,
+                    PostCardStylePreview::new
             ));
             addIndentedSwitch(group, Settings.FEED_CARDS_STACKED);
-            addIndentedPreference(group, new PostCardSeekBarPreference(
+            addIndentedPreference(group, new PreviewSeekBarPreference(
                     context,
-                    Settings.FEED_CARDS_STACK_COUNT
+                    Settings.FEED_CARDS_STACK_COUNT,
+                    PostCardStylePreview::new
             ));
-            addIndentedPreference(group, new PostCardSeekBarPreference(
+            addIndentedPreference(group, new PreviewSeekBarPreference(
                     context,
-                    Settings.FEED_CARDS_STACK_DIM_AMOUNT
+                    Settings.FEED_CARDS_STACK_DIM_AMOUNT,
+                    PostCardStylePreview::new
             ));
             if (RoundedPostCardsPatch.isStackBlurSupported()) {
-                addIndentedPreference(group, new PostCardSeekBarPreference(
+                addIndentedPreference(group, new PreviewSeekBarPreference(
                         context,
-                        Settings.FEED_CARDS_STACK_BLUR_AMOUNT
+                        Settings.FEED_CARDS_STACK_BLUR_AMOUNT,
+                        PostCardStylePreview::new
                 ));
             }
         }
