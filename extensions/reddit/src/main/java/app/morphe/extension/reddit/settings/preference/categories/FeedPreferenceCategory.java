@@ -22,6 +22,7 @@ import app.morphe.extension.reddit.patches.HideAnswersPreviewPatch;
 import app.morphe.extension.reddit.patches.HideAskButtonPatch;
 import app.morphe.extension.reddit.patches.HideCommunitiesShelfPatch;
 import app.morphe.extension.reddit.patches.HideCommunityHighlightsPatch;
+import app.morphe.extension.reddit.patches.HideForYouSearchSuggestionsPatch;
 import app.morphe.extension.reddit.patches.HideHomeTabsPatch;
 import app.morphe.extension.reddit.patches.HidePeopleAlsoSearchForSectionPatch;
 import app.morphe.extension.reddit.patches.HidePinnedPostsPatch;
@@ -63,6 +64,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 HideSearchBarLogoPatch.isPatchIncluded() ||
                 CustomizeSearchBarPatch.isPatchIncluded() ||
                 HidePeopleAlsoSearchForSectionPatch.isPatchIncluded() ||
+                HideForYouSearchSuggestionsPatch.isPatchIncluded() ||
                 HideAnswersPreviewPatch.isPatchIncluded();
     }
 
@@ -168,6 +170,10 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (HidePeopleAlsoSearchForSectionPatch.isPatchIncluded()) {
             addSwitches(group, Settings.HIDE_PEOPLE_ALSO_SEARCH_FOR_SECTION);
+        }
+
+        if (HideForYouSearchSuggestionsPatch.isPatchIncluded()) {
+            addSwitches(group, Settings.HIDE_FOR_YOU_SEARCH_SUGGESTIONS);
         }
 
         if (HideAnswersPreviewPatch.isPatchIncluded()) {
