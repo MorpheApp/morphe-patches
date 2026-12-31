@@ -15,36 +15,41 @@ import app.morphe.extension.shared.ResourceUtils;
 
 @SuppressWarnings("unused")
 public final class HideForYouSearchSuggestionsPatch {
-    // Resolve the key only when needed. The translated title can change with the app language.
-    private static final class ForYouTitle {
-        // Reddit 2026.10.0 uses the home tab label instead of a dedicated "For You" string.
-        private static final String KEY = ResourceUtils.getStringIdentifier("for_you") != 0
-                ? "for_you" : "home_revamp_tab_home";
-    }
+    /**
+     * Title if Reddit does not translate it, or if the app string is not found.
+     */
+    private static final String FOR_YOU_TITLE = "For You";
 
-    @SuppressWarnings("SameReturnValue")
-    public static boolean isPatchIncluded() {
-        return false;  // Modified during patching.
+    /**
+     * App string with the translated title, or zero if not found.
+     */
+    private static final int FOR_YOU_TITLE_ID = getForYouTitleId();
+
+    private static int getForYouTitleId() {
+        final int id = ResourceUtils.getStringIdentifier("for_you");
+        // 2026.10.0 only has the string of the home tab.
+        return id != 0 ? id : ResourceUtils.getStringIdentifier("home_revamp_tab_home");
     }
 
     /**
-     * Injection point. Reddit skips empty suggestion groups, including their headers.
+     * Injection point.
+     * Reddit does not show a group without suggestions, which also hides the group title.
      *
-     * @param title The group title supplied by Reddit.
-     * @param suggestions The mutable list of suggestions belonging to this group.
+     * @param title Title of the suggestion group.
+     * @param suggestions Suggestions of the group, which can be modified.
      */
-    public static void filterSuggestions(String title, List<?> suggestions) {
+    public static void hideForYouSuggestions(String title, List<?> suggestions) {
         try {
-            if (!Settings.HIDE_FOR_YOU_SEARCH_SUGGESTIONS.get()) {
-                return;
-            }
-
-            if ("For You".equalsIgnoreCase(title)
-                    || ResourceUtils.getString(ForYouTitle.KEY).equalsIgnoreCase(title)) {
+            if (Settings.HIDE_FOR_YOU_SEARCH_SUGGESTIONS.get() && isForYouTitle(title)) {
                 suggestions.clear();
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "filterSuggestions failure", ex);
+            Logger.printException(() -> "hideForYouSuggestions failure", ex);
         }
+    }
+
+    private static boolean isForYouTitle(String title) {
+        return FOR_YOU_TITLE.equalsIgnoreCase(title) || (FOR_YOU_TITLE_ID != 0
+                && ResourceUtils.getString(FOR_YOU_TITLE_ID).equalsIgnoreCase(title));
     }
 }
