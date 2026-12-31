@@ -24,7 +24,7 @@ import app.morphe.extension.music.crossfade.output.OutputMixer;
 import app.morphe.extension.music.patches.SoundFxEngine;
 
 /** the track media3 plays to, a stream of the SingleOutput */
-final class VirtualTrack extends AudioTrack implements AudioTap.FrameCount {
+final class VirtualTrack extends AudioTrack {
     private static final int CHUNK = 2048;
     // played faster the track holds up to this much more song in the same time
     private static final int MOST_ROOM = 3;
@@ -186,26 +186,24 @@ final class VirtualTrack extends AudioTrack implements AudioTap.FrameCount {
         return true;
     }
 
-    @Override
-    public long framesWritten() {
+    /** @return Frames it got since start or flush, -1 if there is no stream */
+    long framesWritten() {
         OutputMixer.Stream s = stream;
         SongFeed f = feed;
         return s == null ? -1 : s.written() + (ownSpeed && f != null ? f.frames() : 0);
     }
 
-    @Override
-    public long songHead() {
+    /** in the song's own frames, whatever speed the user plays at */
+    long songHead() {
         if (stream == null) return 0;
         return played || stream.state() == OutputMixer.STOPPED ? Math.max(0, stream.takenAt(output.playing()) - origin) : 0;
     }
 
-    @Override
-    public boolean songTimestamp(AudioTimestamp timestamp) {
+    boolean songTimestamp(AudioTimestamp timestamp) {
         return stream != null && songAt(timestamp);
     }
 
-    @Override
-    public double songSpeed() {
+    double songSpeed() {
         return output == null ? 1 : output.stage.speed();
     }
 

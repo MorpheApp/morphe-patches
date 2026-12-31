@@ -19,6 +19,7 @@ import android.os.SystemClock;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Locale;
 
@@ -44,6 +45,7 @@ public final class SingleOutput {
     static boolean failed() {
         return failed;
     }
+
     private static Output current;
     private static float level = 1f;
 
@@ -235,7 +237,7 @@ public final class SingleOutput {
         private float meanStep;
         private int jumps;
         private String streamsLogged = "";
-        private final java.util.IdentityHashMap<VirtualTrack, Float> gains = new java.util.IdentityHashMap<>();
+        private final IdentityHashMap<VirtualTrack, Float> gains = new IdentityHashMap<>();
 
         Output(int rate, int session, int mode, AudioAttributes attributes) {
             this.session = session;
@@ -281,7 +283,7 @@ public final class SingleOutput {
         synchronized void detach(VirtualTrack v) {
             if (!streams.remove(v)) return;
             if (!v.voice && !mixer.active()) flushPending = true;
-            if (streams.isEmpty()) emptySince = android.os.SystemClock.uptimeMillis();
+            if (streams.isEmpty()) emptySince = SystemClock.uptimeMillis();
             notifyAll();
         }
 
@@ -289,7 +291,7 @@ public final class SingleOutput {
             synchronized (SingleOutput.class) {
                 synchronized (this) {
                     if (!streams.isEmpty() || emptySince < 0
-                            || android.os.SystemClock.uptimeMillis() - emptySince < GRACE_MS) {
+                            || SystemClock.uptimeMillis() - emptySince < GRACE_MS) {
                         return false;
                     }
                     closed = true;
@@ -702,7 +704,7 @@ public final class SingleOutput {
                             }
                             if (playing) break;
                             if (streams.isEmpty()) {
-                                long left = emptySince + GRACE_MS - android.os.SystemClock.uptimeMillis();
+                                long left = emptySince + GRACE_MS - SystemClock.uptimeMillis();
                                 if (left <= 0) {
                                     idle = true;
                                     break;

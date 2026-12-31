@@ -21,12 +21,14 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 
 import java.lang.ref.WeakReference;
+import java.util.Locale;
 
+import app.morphe.extension.music.shared.ParentClipping;
 import app.morphe.extension.music.shared.VideoInformation;
 
 /**
- * marks on the player seek bar
- * line where the transition starts and the furthest a seek keeps it, a marquee over the bar end while it is worked on
+ * Marks on the player seek bar: a line where the transition starts, which is also the furthest
+ * a seek keeps it, and a marquee over the end of the bar while the transition is worked on.
  */
 public final class SeekBarMarks {
     private static final float MARQUEE_FROM = 0.75f, MARQUEE_FADE = 0.4f;
@@ -50,6 +52,10 @@ public final class SeekBarMarks {
     private static final long SAME_LENGTH_MS = 500;
     // a ride that never saw the overlay hold gives up this long after its swap was due
     private static final long RIDE_SLACK_MS = 5_000;
+    // with more of the song left than this, the marquee only shows while something is computed
+    private static final long SHOW_WORK_MS = 30_000;
+    // a line gone for a seek shows again without the marquee if it is back at its place this soon
+    private static final long COMES_BACK_MS = 3_000;
 
     private static final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private static final Paint stripes = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -66,7 +72,6 @@ public final class SeekBarMarks {
     private static String forId;
     private static long workSince = -1, marqueeSince = -1;
     private static long busySince = -1, busyAt;
-    private static final long SHOW_WORK_MS = 30_000;
     private static boolean showMarquee, showLine;
     private static boolean lineSmart, flashSmart;
     private static float lineAt;
@@ -76,7 +81,6 @@ public final class SeekBarMarks {
     private static boolean passed;
     private static long lineLimit = -1;
     private static long soughtAtMs = -1;
-    private static final long COMES_BACK_MS = 3_000;
     private static long flashSince = -1, flashLimit;
     private static float flashAt;
     private static String flashId;
@@ -92,6 +96,8 @@ public final class SeekBarMarks {
     private static long rideEndSince = -1;
     private static boolean rideEndSwap;
     private static long barPosition = -1, barLength = -1, barAt, barPrevious = -1;
+    /** Bar with the clipping of its parents turned off, so the sparkle above it is not cut off. */
+    private static WeakReference<View> liftedFor = new WeakReference<>(null);
 
     static {
         line.setStrokeCap(Paint.Cap.ROUND);
@@ -102,7 +108,7 @@ public final class SeekBarMarks {
     private SeekBarMarks() {
     }
 
-    // adapt off leaves the bar to the app
+    /** Updates what the marks show, from the position of the player. */
     static void update() {
         if (failed || !Engine.ENABLED) return;
         try {
@@ -199,7 +205,7 @@ public final class SeekBarMarks {
             long swap = smart ? GaplessTransition.swapMs(id) : -1;
             if (CrossfadeLog.enabled()) {
                 // inputs too, a song that never shows a line says what held it back
-                String state = String.format(java.util.Locale.US,
+                String state = String.format(Locale.US,
                         "seek bar marks: %s%s for %s | active %b, overlay %b, limit %s, next %s, working %b, passed %b",
                         shown ? "line at " + TrackLibrary.clock(at * length / 1000.0) : marquee ? "marquee" : "nothing",
                         smart ? " (smart)" : "", id, GaplessTransition.active(), PlayerOverlay.current() != null,
@@ -235,6 +241,11 @@ public final class SeekBarMarks {
         return limit == lineLimit && soughtAtMs >= 0 && now - soughtAtMs < COMES_BACK_MS;
     }
 
+    /**
+     * Injection point.
+     *
+     * @param rect The bar, inside the view.
+     */
     public static void draw(View view, Rect rect, Canvas canvas) {
         if (!Engine.ENABLED || failed || rect == null || rect.width() <= 0) return;
         try {
@@ -342,10 +353,10 @@ public final class SeekBarMarks {
     private static float sparkleY(View view, Rect rect, float density) {
         float r = SPARKLE_DP * density / 2f;
         float cy = rect.exactCenterY() - rect.height() / 2f - LINE_OVER_DP * density - SPARKLE_GAP_DP * density - r;
-        return cy - r < 0f && !lift(view, cy - r, density) ? Float.NaN : cy;
+        return cy - r < 0f && !lift(view, cy - r) ? Float.NaN : cy;
     }
 
-    /** Injection point. */
+    /** Takes the position and the length a bar shows, more often than {@link #update()} runs. */
     static void times(Object view, long position, long length) {
         try {
             // every bar gets the same times, only a change counts
@@ -428,72 +439,32 @@ public final class SeekBarMarks {
         return t >= 1f ? 1f : 1f - (float) Math.pow(2, -10 * t);
     }
 
-    private static final class Lift {
-        final WeakReference<ViewGroup> group;
-        final boolean clipChildren, clipToPadding;
-
-        Lift(ViewGroup g) {
-            group = new WeakReference<>(g);
-            clipChildren = g.getClipChildren();
-            clipToPadding = g.getClipToPadding();
-        }
-    }
-
-    private static final java.util.List<Lift> lifts = new java.util.ArrayList<>();
-    private static WeakReference<View> liftedFor = new WeakReference<>(null);
-    private static boolean noRoom;
-
-    private static boolean lift(View view, float top, float density) {
+    /**
+     * Turns off the clipping of the parents of the bar, up to the first one with room.
+     *
+     * @param top Where the sparkle starts, in the bar.
+     * @return If there is room for the sparkle.
+     */
+    private static boolean lift(View view, float top) {
         if (liftedFor.get() == view) return true;
-        if (noRoom) return false;
         unlift();
         View child = view;
-        ViewParent p = view.getParent();
         float y = top;
-        ViewGroup host = null;
-        java.util.List<ViewGroup> between = new java.util.ArrayList<>();
-        while (p instanceof ViewGroup) {
-            ViewGroup g = (ViewGroup) p;
-            y += child.getTop() + child.getTranslationY() - g.getScrollY();
-            boolean padded = g.getClipToPadding() && (g.getPaddingLeft() | g.getPaddingTop()
-                    | g.getPaddingRight() | g.getPaddingBottom()) != 0;
-            if (y >= (padded ? g.getPaddingTop() : 0)) {
-                host = g;
-                break;
+        for (ViewParent parent = view.getParent(); parent instanceof ViewGroup group; parent = group.getParent()) {
+            y += child.getTop() + child.getTranslationY() - group.getScrollY();
+            if (y >= (group.getClipToPadding() ? group.getPaddingTop() : 0)) {
+                ParentClipping.disable(SeekBarMarks.class, view, group);
+                liftedFor = new WeakReference<>(view);
+                return true;
             }
-            between.add(g);
-            child = g;
-            p = g.getParent();
+            child = group;
         }
-        if (host == null) {
-            noRoom = true;
-            return false;
-        }
-        // the host clips its child to that child's bounds
-        for (ViewGroup g : between) {
-            boolean padded = (g.getPaddingLeft() | g.getPaddingTop() | g.getPaddingRight() | g.getPaddingBottom()) != 0;
-            if (!g.getClipChildren() && !(padded && g.getClipToPadding())) continue;
-            lifts.add(new Lift(g));
-            g.setClipChildren(false);
-            if (padded) g.setClipToPadding(false);
-        }
-        if (host.getClipChildren()) {
-            lifts.add(new Lift(host));
-            host.setClipChildren(false);
-        }
-        liftedFor = new WeakReference<>(view);
-        return true;
+        return false;
     }
 
     private static void unlift() {
-        for (Lift l : lifts) {
-            ViewGroup g = l.group.get();
-            if (g == null) continue;
-            g.setClipChildren(l.clipChildren);
-            g.setClipToPadding(l.clipToPadding);
-        }
-        lifts.clear();
-        liftedFor = new WeakReference<>(null);
+        ParentClipping.restore(SeekBarMarks.class);
+        liftedFor.clear();
     }
 
     private static void flash(String id, long limit, long now) {
@@ -544,7 +515,7 @@ public final class SeekBarMarks {
         rideHeld = false;
         rideAngle = 0f;
         CrossfadeLog.info("seek bar marks: the sparkle of " + id + " rides to its bass swap at "
-                + TrackLibrary.clock(swap / 1000.0) + String.format(java.util.Locale.US, ", the bar at %s of %s",
+                + TrackLibrary.clock(swap / 1000.0) + String.format(Locale.US, ", the bar at %s of %s",
                 TrackLibrary.clock(barPosition / 1000.0), TrackLibrary.clock(barLength / 1000.0)));
     }
 

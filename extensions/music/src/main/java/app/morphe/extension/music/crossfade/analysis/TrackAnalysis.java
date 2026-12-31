@@ -7,17 +7,20 @@
 
 package app.morphe.extension.music.crossfade.analysis;
 
+import static app.morphe.extension.music.crossfade.analysis.AnalysisMath.clamp01;
+import static app.morphe.extension.music.crossfade.analysis.AnalysisMath.toArray;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/** what the planner knows about a track, beat grid, loudness, silence, fade out, sections */
+/** What the planner knows about a track: beats, loudness, silence, fade out, sections, key and lead. */
 public final class TrackAnalysis {
 
     public static final double CURVE_RATE = 10.0;
-    public static final double SILENCE_FLOOR_DB = -55.0;
-    public static final double SILENCE_RELATIVE_DB = 40.0;
+    private static final double SILENCE_FLOOR_DB = -55.0;
+    private static final double SILENCE_RELATIVE_DB = 40.0;
     private static final double MIN_FADE_OUT_SECONDS = 3.0;
     private static final double MIN_FADE_OUT_DEPTH_DB = 9.0;
     private static final double QUIET_SECTION_DB = 3.0;
@@ -43,7 +46,7 @@ public final class TrackAnalysis {
     private static final double LEAD_BALANCE_DB = 1.0;
     private static final double LEAD_RISE_DB = 4.0;
     private static final double MAX_BALANCE_DB = 30.0;
-    // bed this centered is mono, no lead from audio
+    // a song this centered is mono, its lead cannot be told apart
     private static final double MONO_BALANCE_DB = 20.0;
     private static final double BED_BALANCE_PERCENTILE = 0.3;
 
@@ -74,19 +77,19 @@ public final class TrackAnalysis {
     public final double trackedFrom;
     public final double trackedTo;
 
-    public final float[] loudnessDb;
-    public final float[] lowDb;
+    private final float[] loudnessDb;
+    private final float[] lowDb;
     public final float[] highDb;
     public final double bodyLoudnessDb;
     // kick onset strength over a few beats, about 0 in beatless parts
     public final float[] drive;
     public final double bodyDrive;
 
-    public final float[] centerTonalDb;
-    public final float[] sideTonalDb;
-    public final double bodyTonalDb;
+    private final float[] centerTonalDb;
+    private final float[] sideTonalDb;
+    private final double bodyTonalDb;
     // lead in front 0 to 1, tonal, centered above the usual balance and not much quieter than the tonal body
-    public final float[] lead;
+    private final float[] lead;
     private final float[] tonalChroma;
     private final double[] keyProfile;
     public final int key;
@@ -97,10 +100,11 @@ public final class TrackAnalysis {
     public final List<Section> sections;
     public final double outroStart;
     public final double introEnd;
+    // downbeats that a sweep leads into
     public final double[] lifts;
-    // last hit of the part (often pushed an eighth early), music drops after
+    // where the music drops out for the sweep before each lift, after the last hit of the part (often an eighth early)
     public final double[] pushes;
-    // hard hit plus sub boom dying over a couple secs, what a sweep resolves into
+    // hard hits with a sub boom that dies away over a couple of seconds, what a sweep leads into
     public final double[] impacts;
 
     private TrackAnalysis(Builder b) {
@@ -178,7 +182,7 @@ public final class TrackAnalysis {
         float[] drive;
         double bodyDrive;
         float[] centerTonalDb, sideTonalDb, lead, tonalChroma;
-        double bodyCenterTonalDb, bodyTonalDb, typicalBalanceDb;
+        double bodyTonalDb;
         int key = -1;
         double[] keyProfile = new double[12];
         double leadingSilenceEnd, trailingSilenceStart = Double.NaN;
@@ -201,12 +205,7 @@ public final class TrackAnalysis {
     }
 
     public double driveBetween(double from, double to) {
-        int lo = Math.max(0, (int) Math.floor(from * CURVE_RATE));
-        int hi = Math.min(drive.length, (int) Math.ceil(to * CURVE_RATE));
-        if (hi <= lo) return 0.0;
-        double sum = 0.0;
-        for (int i = lo; i < hi; i++) sum += drive[i];
-        return sum / (hi - lo);
+        return mean(drive, from, to);
     }
 
     public double lowDbAt(double seconds) {
@@ -224,9 +223,8 @@ public final class TrackAnalysis {
         return clamp01((tonalDbAt(seconds) - (bodyTonalDb - 15.0)) / 15.0);
     }
 
-    public double tonalDbAt(double seconds) {
-        return toDb(Math.pow(10.0, sample(centerTonalDb, seconds) / 10.0)
-                + Math.pow(10.0, sample(sideTonalDb, seconds) / 10.0));
+    private double tonalDbAt(double seconds) {
+        return toDb(fromDb(sample(centerTonalDb, seconds)) + fromDb(sample(sideTonalDb, seconds)));
     }
 
     public double[] keyProfile() {
@@ -327,40 +325,29 @@ public final class TrackAnalysis {
         b.keyProfile = total;
         b.key = Harmony.key(total);
 
-        b.bodyCenterTonalDb = bodyLevel(b.centerTonalDb);
+        double bodyCenterDb = bodyLevel(b.centerTonalDb);
         float[] tonalDb = new float[length];
         for (int i = 0; i < length; i++) {
-            tonalDb[i] = (float) toDb(Math.pow(10.0, b.centerTonalDb[i] / 10.0)
-                    + Math.pow(10.0, b.sideTonalDb[i] / 10.0));
+            tonalDb[i] = (float) toDb(fromDb(b.centerTonalDb[i]) + fromDb(b.sideTonalDb[i]));
         }
         b.bodyTonalDb = bodyLevel(tonalDb);
-        float[] balance = new float[length];
+        // how much louder the center is than the sides, all along and typically where there is something to hear
+        float[] balance = new float[length], activeBalance = new float[length];
         int active = 0;
         for (int i = 0; i < length; i++) {
-            balance[i] = b.centerTonalDb[i] - b.sideTonalDb[i];
-            if (b.centerTonalDb[i] > b.bodyCenterTonalDb - 12.0) active++;
+            balance[i] = (float) Math.min(MAX_BALANCE_DB, b.centerTonalDb[i] - b.sideTonalDb[i]);
+            if (b.centerTonalDb[i] > bodyCenterDb - 12.0) activeBalance[active++] = balance[i];
         }
-        float[] activeBalance = new float[active];
-        for (int i = 0, j = 0; i < length; i++) {
-            if (b.centerTonalDb[i] > b.bodyCenterTonalDb - 12.0) {
-                activeBalance[j++] = (float) Math.min(MAX_BALANCE_DB, balance[i]);
-            }
-        }
-        b.typicalBalanceDb = percentile(activeBalance, BED_BALANCE_PERCENTILE);
+        double typicalBalance = percentile(Arrays.copyOf(activeBalance, active), BED_BALANCE_PERCENTILE);
 
         b.lead = new float[length];
-        if (b.typicalBalanceDb >= MONO_BALANCE_DB) return;
+        if (typicalBalance >= MONO_BALANCE_DB) return;
         for (int i = 0; i < length; i++) {
-            double below = b.bodyCenterTonalDb - b.centerTonalDb[i];
+            double below = bodyCenterDb - b.centerTonalDb[i];
             double level = clamp01(1.0 - below / LEAD_LEVEL_RANGE_DB);
-            double width = clamp01((Math.min(MAX_BALANCE_DB, balance[i]) - b.typicalBalanceDb + LEAD_BALANCE_DB)
-                    / LEAD_RISE_DB);
+            double width = clamp01((balance[i] - typicalBalance + LEAD_BALANCE_DB) / LEAD_RISE_DB);
             b.lead[i] = (float) (level * width);
         }
-    }
-
-    private static double clamp01(double v) {
-        return Math.max(0.0, Math.min(1.0, v));
     }
 
     private static float[] driveCurve(TrackFeatures f) {
@@ -384,16 +371,17 @@ public final class TrackAnalysis {
         return sorted[(int) Math.floor(q * (sorted.length - 1))];
     }
 
-    static double toDb(double power) {
+    private static double toDb(double power) {
         return 10.0 * Math.log10(Math.max(power, 1e-12));
+    }
+
+    private static double fromDb(double db) {
+        return Math.pow(10.0, db / 10.0);
     }
 
     // high percentile so quiet intros dont pull it down
     private static double bodyLevel(float[] loudness) {
-        if (loudness.length == 0) return SILENCE_FLOOR_DB;
-        float[] sorted = loudness.clone();
-        Arrays.sort(sorted);
-        return sorted[(int) Math.floor(0.75 * (sorted.length - 1))];
+        return loudness.length == 0 ? SILENCE_FLOOR_DB : percentile(loudness, 0.75);
     }
 
     private static double leadingSilenceEnd(float[] loudness, double threshold) {
@@ -417,7 +405,7 @@ public final class TrackAnalysis {
             int count = 0;
             for (int k = i - radius; k <= i + radius; k++) {
                 if (k >= 0 && k < x.length) {
-                    powerSum += Math.pow(10.0, x[k] / 10.0);
+                    powerSum += fromDb(x[k]);
                     count++;
                 }
             }
@@ -552,8 +540,6 @@ public final class TrackAnalysis {
 
     private static void lifts(TrackFeatures f, Builder b) {
         List<Double> out = new ArrayList<>(), starts = new ArrayList<>();
-        b.lifts = new double[0];
-        b.pushes = new double[0];
         if (b.beat.confidence < GRID_CONFIDENCE) return;
         for (double one : b.downbeats) {
             if (one > b.analyzedSeconds) break;
@@ -589,7 +575,7 @@ public final class TrackAnalysis {
         List<Double> out = new ArrayList<>();
         if (f.frameCount < 3) return new double[0];
         float[] sorted = f.flux.clone();
-        java.util.Arrays.sort(sorted);
+        Arrays.sort(sorted);
         double median = sorted[sorted.length / 2];
         double last = Double.NEGATIVE_INFINITY;
         for (int i = 1; i < f.frameCount - 1; i++) {
@@ -618,18 +604,12 @@ public final class TrackAnalysis {
         int lo = Math.max(0, f.frameAt(from)), hi = Math.min(f.frameCount, Math.max(lo + 1, f.frameAt(to)));
         double sum = 0.0;
         for (int i = lo; i < hi; i++) sum += power[i];
-        return 10.0 * Math.log10(Math.max(hi > lo ? sum / (hi - lo) : 0.0, 1e-12));
+        return toDb(hi > lo ? sum / (hi - lo) : 0.0);
     }
 
     private static double barNear(double[] downbeats, double t) {
         for (int i = 1; i < downbeats.length; i++) if (downbeats[i] >= t) return downbeats[i] - downbeats[i - 1];
         return downbeats.length >= 2 ? downbeats[downbeats.length - 1] - downbeats[downbeats.length - 2] : 2.0;
-    }
-
-    private static double[] toArray(List<Double> list) {
-        double[] a = new double[list.size()];
-        for (int i = 0; i < a.length; i++) a[i] = list.get(i);
-        return a;
     }
 
     public boolean impactAt(double t, double tolerance) {
@@ -649,14 +629,14 @@ public final class TrackAnalysis {
 
     private static void snapFallsToPhrases(List<Integer> peaks, double[][] feat, double[] novelty, int units) {
         double[] votes = new double[4];
-        for (int u : peaks) if (rise(feat, u, units) > 0) votes[u % 4] += novelty[u];
+        for (int u : peaks) if (rise(feat, u) > 0) votes[u % 4] += novelty[u];
         int phase = 0;
         for (int p = 1; p < 4; p++) if (votes[p] > votes[phase]) phase = p;
         for (int p = 0; p < 4; p++) if (p != phase && votes[p] * PHRASE_VOTE_MARGIN > votes[phase]) return;
         if (votes[phase] < MIN_PHRASE_VOTES) return;
         for (int i = 0; i < peaks.size(); i++) {
             int u = peaks.get(i);
-            if ((u + 1) % 4 != phase || u + 1 >= units - 1 || rise(feat, u, units) >= 0) continue;
+            if ((u + 1) % 4 != phase || u + 1 >= units - 1 || rise(feat, u) >= 0) continue;
             if (i + 1 < peaks.size() && peaks.get(i + 1) <= u + 2) continue;
             peaks.set(i, u + 1);
         }
@@ -665,25 +645,22 @@ public final class TrackAnalysis {
     private static void liftRisesPastPickups(List<Integer> peaks, double[][] feat, int units) {
         for (int i = 0; i < peaks.size(); i++) {
             int u = peaks.get(i);
-            if (u + 2 >= units || rise(feat, u, units) <= 0) continue;
+            if (u + 2 >= units || rise(feat, u) <= 0) continue;
             if (i + 1 < peaks.size() && peaks.get(i + 1) <= u + 2) continue;
-            double before = 0.0, after = 0.0;
-            int nb = 0, na = 0;
-            for (int k = Math.max(0, u - 4); k < u; k++, nb++) before += feat[k][0];
-            for (int k = u + 1; k < Math.min(units, u + 5); k++, na++) after += feat[k][0];
-            if (nb == 0) continue;
-            before /= nb;
-            after /= na;
+            double before = meanLoudness(feat, u - 4, u), after = meanLoudness(feat, u + 1, u + 5);
             if (Math.abs(feat[u][0] - before) < Math.abs(feat[u][0] - after)) peaks.set(i, u + 1);
         }
     }
 
-    private static double rise(double[][] feat, int u, int units) {
-        double before = 0.0, after = 0.0;
-        int nb = 0, na = 0;
-        for (int k = Math.max(0, u - 4); k < u; k++, nb++) before += feat[k][0];
-        for (int k = u; k < Math.min(units, u + 4); k++, na++) after += feat[k][0];
-        return nb == 0 || na == 0 ? 0.0 : after / na - before / nb;
+    private static double rise(double[][] feat, int u) {
+        return u == 0 ? 0.0 : meanLoudness(feat, u, u + 4) - meanLoudness(feat, u - 4, u);
+    }
+
+    private static double meanLoudness(double[][] feat, int from, int to) {
+        double sum = 0.0;
+        int count = 0;
+        for (int k = Math.max(0, from); k < Math.min(feat.length, to); k++, count++) sum += feat[k][0];
+        return sum / count;
     }
 
     private static void extendGrid(Builder b) {
@@ -718,10 +695,8 @@ public final class TrackAnalysis {
         for (int k = 0; k < all.length; k++) {
             if (Math.floorMod(index[k], BeatTracker.BEATS_PER_BAR) == phase) downbeats.add(all[k]);
         }
-        double[] downbeatArray = new double[downbeats.size()];
-        for (int k = 0; k < downbeatArray.length; k++) downbeatArray[k] = downbeats.get(k);
         b.beats = all;
-        b.downbeats = downbeatArray;
+        b.downbeats = toArray(downbeats);
     }
 
     // fit over 32 edge beats if within 1% of the global tempo, else global
@@ -781,12 +756,12 @@ public final class TrackAnalysis {
         return s / (hi - lo);
     }
 
-    static double meanDb(float[] curve, double from, double to) {
+    private static double meanDb(float[] curve, double from, double to) {
         int lo = Math.max(0, (int) Math.floor(from * CURVE_RATE));
         int hi = Math.min(curve.length, (int) Math.ceil(to * CURVE_RATE));
         if (hi <= lo) return lo < curve.length && lo >= 0 ? curve[lo] : SILENCE_FLOOR_DB - 20.0;
         double power = 0.0;
-        for (int i = lo; i < hi; i++) power += Math.pow(10.0, curve[i] / 10.0);
+        for (int i = lo; i < hi; i++) power += fromDb(curve[i]);
         return toDb(power / (hi - lo));
     }
 

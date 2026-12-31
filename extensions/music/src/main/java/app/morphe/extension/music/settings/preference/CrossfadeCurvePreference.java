@@ -27,11 +27,15 @@ import java.util.Locale;
 import app.morphe.extension.music.crossfade.plan.TransitionSettings;
 import app.morphe.extension.music.patches.crossfade.Engine;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SelfUpdatingPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 
-/** fade curve over the fade duration, current song going out and next coming in */
+/**
+ * Preview of the fade curve over the fade duration, with the current song that fades out
+ * and the next song that fades in.
+ */
 @SuppressWarnings({"unused", "deprecation"})
 public final class CrossfadeCurvePreference extends SelfUpdatingPreference {
 
@@ -64,6 +68,7 @@ public final class CrossfadeCurvePreference extends SelfUpdatingPreference {
         layout.setPadding(Dim.dp16, Dim.dp8, Dim.dp16, Dim.dp8);
 
         curveView = new CurveView(getContext());
+        curveView.setContentDescription(str("morphe_music_crossfade_curve_title"));
         layout.addView(curveView, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(160)));
         return layout;
@@ -96,13 +101,12 @@ public final class CrossfadeCurvePreference extends SelfUpdatingPreference {
 
         CurveView(Context context) {
             super(context);
-            outPaint = CrossfadeCurveEditor.stroke(context, 2.5f, CrossfadeCurveEditor.OUTGOING_COLOR, true);
-            inPaint = CrossfadeCurveEditor.stroke(context, 2.5f, CrossfadeCurveEditor.INCOMING_COLOR, true);
-            // screen foreground so the graph reads in light and dark
+            outPaint = CrossfadeCurveEditor.stroke(2.5f, CrossfadeCurveEditor.OUTGOING_COLOR, true);
+            inPaint = CrossfadeCurveEditor.stroke(2.5f, CrossfadeCurveEditor.INCOMING_COLOR, true);
             final int foreground = ThemeUtils.getAppForegroundColor();
-            gridPaint = CrossfadeCurveEditor.stroke(context, 0.5f, CrossfadeCurveEditor.withAlpha(foreground, 0x33), false);
-            textPaint.setTextSize(dp(10f));
-            textPaint.setColor(CrossfadeCurveEditor.withAlpha(foreground, 0x99));
+            gridPaint = CrossfadeCurveEditor.stroke(0.5f, Utils.withAlpha(foreground, 0x33), false);
+            textPaint.setTextSize(Dim.dp10);
+            textPaint.setColor(Utils.withAlpha(foreground, 0x99));
         }
 
         @Override
@@ -111,10 +115,10 @@ public final class CrossfadeCurvePreference extends SelfUpdatingPreference {
 
             float w = getWidth();
             float h = getHeight();
-            float padL = dp(36);
-            float padR = dp(12);
-            float padT = dp(24);
-            float padB = dp(24);
+            float padL = Dim.dp36;
+            float padR = Dim.dp12;
+            float padT = Dim.dp24;
+            float padB = Dim.dp24;
             float gW = w - padL - padR;
             float gH = h - padT - padB;
 
@@ -123,7 +127,7 @@ public final class CrossfadeCurvePreference extends SelfUpdatingPreference {
                 float y = padT + (gH * i / GRID_LINES);
                 canvas.drawLine(padL, y, w - padR, y, gridPaint);
                 int percent = 100 - 100 * i / GRID_LINES;
-                canvas.drawText(percent + "%", padL - dp(4), y + dp(3f), textPaint);
+                canvas.drawText(percent + "%", padL - Dim.dp4, y + Dim.dp(3f), textPaint);
             }
 
             final int durationMs = Settings.CROSSFADE_DURATION.get().milliseconds;
@@ -132,7 +136,7 @@ public final class CrossfadeCurvePreference extends SelfUpdatingPreference {
                 float x = padL + (gW * i / GRID_LINES);
                 int ms = Math.round(durationMs * i / (float) GRID_LINES);
                 String label = ms >= 1000 && ms % 1000 == 0 ? (ms / 1000) + "s" : ms + "ms";
-                canvas.drawText(label, x, h - dp(4), textPaint);
+                canvas.drawText(label, x, h - Dim.dp4, textPaint);
             }
 
             TransitionSettings fade = Engine.plainFade();
@@ -140,31 +144,27 @@ public final class CrossfadeCurvePreference extends SelfUpdatingPreference {
             canvas.drawPath(outPath, outPaint);
             canvas.drawPath(inPath, inPaint);
 
-            float legendY = dp(12);
-            float textY = legendY + dp(3.5f);
-            float x = padL + dp(4);
+            float legendY = Dim.dp12;
+            float textY = legendY + Dim.dp(3.5f);
+            float x = padL + Dim.dp4;
             textPaint.setTextAlign(Paint.Align.LEFT);
-            x = drawLegend(canvas, outPaint, outgoingLabel, x, legendY, textY) + dp(16);
+            x = drawLegend(canvas, outPaint, outgoingLabel, x, legendY, textY) + Dim.dp16;
             drawLegend(canvas, inPaint, incomingLabel, x, legendY, textY);
 
             String curveName = str("morphe_music_crossfade_curve_entry_"
                     + fade.curve.name().toLowerCase(Locale.ROOT));
-            if (fade.curve == TransitionSettings.FadeCurve.CUSTOM) curveName += " · " + editHint;
+            if (fade.curve == TransitionSettings.FadeCurve.CUSTOM) curveName += " • " + editHint;
             textPaint.setTextAlign(Paint.Align.RIGHT);
             canvas.drawText(curveName, w - padR, textY, textPaint);
         }
 
         private float drawLegend(Canvas canvas, Paint line, String label, float x, float dotY, float textY) {
             line.setStyle(Paint.Style.FILL);
-            canvas.drawCircle(x, dotY, dp(4), line);
+            canvas.drawCircle(x, dotY, Dim.dp4, line);
             line.setStyle(Paint.Style.STROKE);
-            float textX = x + dp(8);
+            float textX = x + Dim.dp8;
             canvas.drawText(label, textX, textY, textPaint);
             return textX + textPaint.measureText(label);
-        }
-
-        private float dp(float dp) {
-            return CrossfadeCurveEditor.dp(getContext(), dp);
         }
     }
 }

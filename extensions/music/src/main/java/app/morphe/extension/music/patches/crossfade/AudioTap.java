@@ -9,20 +9,25 @@ package app.morphe.extension.music.patches.crossfade;
 
 import android.media.AudioTimestamp;
 import android.media.AudioTrack;
+import android.os.SystemClock;
 
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
-import java.util.function.Function;
 
 import app.morphe.extension.music.crossfade.DeckProcessor;
 import app.morphe.extension.music.crossfade.plan.DeckAutomation;
+import app.morphe.extension.music.crossfade.plan.Envelope;
+import app.morphe.extension.music.crossfade.plan.Shape;
 import app.morphe.extension.shared.Logger;
 
 /** taps every DefaultAudioSink of the app ahead of its processors, so ahead of sonic */
@@ -73,7 +78,7 @@ public final class AudioTap {
     static final class SkipIn {
         final Deck from;
         final int fromEpoch, fromStreams, fromPlaybacks;
-        final app.morphe.extension.music.crossfade.plan.Envelope fadeIn;
+        final Envelope fadeIn;
         final long armedNanos = System.nanoTime();
         volatile long heardAtNanos;
         volatile boolean taken;
@@ -134,23 +139,22 @@ public final class AudioTap {
             if (end < over) hurry = new double[]{from, (fade - from * pace) / (end - from)};
         }
 
-        app.morphe.extension.music.crossfade.plan.Envelope shape() {
+        Envelope shape() {
             if (hurry == null && pace == 1) return fadeIn;
             double end = when(fadeIn.endTime());
-            app.morphe.extension.music.crossfade.plan.Envelope.Builder b =
-                    app.morphe.extension.music.crossfade.plan.Envelope.startingAt(0, fadeIn.valueAt(0));
+            Envelope.Builder b = Envelope.startingAt(0, fadeIn.valueAt(0));
             for (int i = 1; i <= SHAPE_POINTS; i++) {
                 double t = end * i / SHAPE_POINTS;
-                b.to(t, fadeIn.valueAt(along(t)), app.morphe.extension.music.crossfade.plan.Shape.LINEAR);
+                b.to(t, fadeIn.valueAt(along(t)), Shape.LINEAR);
             }
             return b.build();
         }
 
-        SkipIn(Deck from, app.morphe.extension.music.crossfade.plan.Envelope fadeIn) {
+        SkipIn(Deck from, Envelope fadeIn) {
             this(from, fadeIn, false);
         }
 
-        SkipIn(Deck from, app.morphe.extension.music.crossfade.plan.Envelope fadeIn, boolean seek) {
+        SkipIn(Deck from, Envelope fadeIn, boolean seek) {
             this.seek = seek;
             this.from = from;
             this.fromEpoch = from == null ? 0 : from.trackEpoch;
@@ -168,18 +172,6 @@ public final class AudioTap {
     private static final int SHAPE_POINTS = 64;
     private static final double LEAST_FADE_SECONDS = 0.25;
 
-    /** track that says how many frames it got since start or flush, -1 when it cant */
-    interface FrameCount {
-        long framesWritten();
-
-        // in the song's own frames, whatever speed the user plays at
-        long songHead();
-
-        boolean songTimestamp(AudioTimestamp timestamp);
-
-        double songSpeed();
-    }
-
     /** extension access to PlaybackParameters */
     public interface ParametersAccess {
         float patch_getSpeed();
@@ -187,20 +179,23 @@ public final class AudioTap {
         float patch_getPitch();
     }
 
+    // positions are in the song's own frames, whatever speed the user plays at
+
     private static long headOf(AudioTrack track) {
-        return track instanceof FrameCount ? ((FrameCount) track).songHead() : track.getPlaybackHeadPosition() & 0xffffffffL;
+        return track instanceof VirtualTrack ? ((VirtualTrack) track).songHead() : track.getPlaybackHeadPosition() & 0xffffffffL;
     }
 
     private static boolean timestampOf(AudioTrack track, AudioTimestamp ts) {
-        return track instanceof FrameCount ? ((FrameCount) track).songTimestamp(ts) : track.getTimestamp(ts);
+        return track instanceof VirtualTrack ? ((VirtualTrack) track).songTimestamp(ts) : track.getTimestamp(ts);
     }
 
     private static double speedOf(AudioTrack track) {
-        return track instanceof FrameCount ? ((FrameCount) track).songSpeed() : 1;
+        return track instanceof VirtualTrack ? ((VirtualTrack) track).songSpeed() : 1;
     }
 
     private static final ThreadLocal<Deck> writing = new ThreadLocal<>();
 
+    @Nullable
     static SongFeed songFeed() {
         Deck deck = writing.get();
         return deck == null ? null : deck.feed;
@@ -235,7 +230,6 @@ public final class AudioTap {
         private volatile double handOffAt = Double.NaN;
         private double handOffSeconds, handOffUntil;
         private int handOffEpoch;
-        public volatile double gateFromSeconds = Double.NEGATIVE_INFINITY;
         public volatile double inputSeconds = Double.NaN;
         public volatile long lastBufferUptimeMs;
         public volatile boolean configured;
@@ -262,13 +256,13 @@ public final class AudioTap {
         // set on the audio thread, measured on the controller's
         private volatile boolean cueMeasuring;
         private volatile long cueWriteNanos;
-        private volatile double cueFirstContent, cueTarget, cueSetDelay;
+        private volatile double cueTarget, cueSetDelay;
         private volatile long cueTargetNanos;
         private volatile double cueMeasureSpeed;
         private AudioTrack cueTrack;
         // media second at frame 0 of the current track, as if the deck played at one speed since
         private volatile double trackContent0 = Double.NaN;
-        private final java.util.ArrayDeque<double[]> contentShifts = new java.util.ArrayDeque<>();
+        private final ArrayDeque<double[]> contentShifts = new ArrayDeque<>();
         private volatile boolean offSpeed;
         private final SongFeed feed = new SongFeed();
         private float sinkSpeed = 1f, sinkPitch = 1f;
@@ -278,9 +272,9 @@ public final class AudioTap {
         private volatile int playbacks;
         private DeckAutomation skipAutomation;
         private SkipIn skipped;
-        private app.morphe.extension.music.crossfade.plan.Envelope seekIn;
+        private Envelope seekIn;
         private double seekInFrom;
-        private volatile app.morphe.extension.music.crossfade.plan.Envelope joinIn;
+        private volatile Envelope joinIn;
         private volatile double joinFrom;
         private volatile DeckAutomation endIncoming;
         private volatile double endIncomingEntry;
@@ -303,7 +297,7 @@ public final class AudioTap {
 
         public void hold() {
             cueContent = Double.NaN;
-            heldSinceMs = android.os.SystemClock.uptimeMillis();
+            heldSinceMs = SystemClock.uptimeMillis();
             muted = true;
             held = true;
         }
@@ -313,7 +307,7 @@ public final class AudioTap {
             muted = false;
         }
 
-        void join(double at, long atNanos, double speed, app.morphe.extension.music.crossfade.plan.Envelope fadeIn) {
+        void join(double at, long atNanos, double speed, Envelope fadeIn) {
             joinFrom = at;
             joinIn = fadeIn;
             cue(at, atNanos, speed);
@@ -355,13 +349,10 @@ public final class AudioTap {
             }
         }
 
+        @Nullable
         AudioTrack sinkTrack() {
             Object s = sink == null ? null : sink.get();
-            return s == null ? null : tracks.apply(s);
-        }
-
-        private double gate() {
-            return Math.max(gateFromSeconds, endGate);
+            return s == null ? null : trackOf(s);
         }
 
         private void dropEndIncoming() {
@@ -428,7 +419,7 @@ public final class AudioTap {
             double error = trackContent0 - cueTarget + (cueTargetNanos - firstNanos) / 1e9 * cueMeasureSpeed;
             // ahead by the error so delay that much more from this buffer on
             double set = cueSetDelay + error;
-            boolean silent = bufferOutStart - error + (double) frames / sampleRate < gate() - 0.02;
+            boolean silent = bufferOutStart - error + (double) frames / sampleRate < endGate - 0.02;
             boolean corrected = silent && set >= 0 && set <= MAX_DELAY_SECONDS;
             if (corrected) {
                 int ringFrames = (int) Math.ceil(MAX_DELAY_SECONDS * sampleRate) + 1;
@@ -439,7 +430,7 @@ public final class AudioTap {
                 delayFrames = (int) Math.round(set * sampleRate);
                 trackContent0 -= error;
             }
-            CrossfadeLog.info(() -> String.format(java.util.Locale.US, "AudioTap: deck %d cue %.0f ms off%s, %s", id,
+            CrossfadeLog.info(() -> String.format(Locale.US, "AudioTap: deck %d cue %.0f ms off%s, %s", id,
                     error * 1000, placed != 0 ? " (placed by the mixer)" : "",
                     corrected ? "delay now " + Math.round(set * 1000) + " ms" : "too late to correct"));
         }
@@ -459,7 +450,7 @@ public final class AudioTap {
 
         double heardDraining() {
             AudioTrack track = sinkTrack();
-            if (!(track instanceof FrameCount) || track.getPlayState() != AudioTrack.PLAYSTATE_STOPPED) return Double.NaN;
+            if (!(track instanceof VirtualTrack) || track.getPlayState() != AudioTrack.PLAYSTATE_STOPPED) return Double.NaN;
             return heardOn(track);
         }
 
@@ -502,7 +493,7 @@ public final class AudioTap {
 
         private void checkStarted() {
             SkipIn k = starting;
-            if (k == null || !heardOnceTaken(outputState())) return;
+            if (k == null || outputState() != AudioTrack.PLAYSTATE_PLAYING) return;
             starting = null;
             k.heardAtNanos = System.nanoTime() + Math.round(outputLatencySeconds * 1e9);
         }
@@ -578,7 +569,7 @@ public final class AudioTap {
                     && clip >= 0 && offsetUs != Long.MIN_VALUE
                     && presentationUs - offsetUs >= clip * 1000 - DISCONTINUITY_US) {
                 long early = pending - presentationUs;
-                CrossfadeLog.info(() -> String.format(java.util.Locale.US,
+                CrossfadeLog.info(() -> String.format(Locale.US,
                         "AudioTap: deck %d new stream at the clip, %.3f s before its offset: counted from here", id, early / 1e6));
                 pending = presentationUs;
             }
@@ -601,7 +592,7 @@ public final class AudioTap {
                 offsetUs = presentationUs;
                 mediaUs = 0;
             }
-            long now = android.os.SystemClock.uptimeMillis();
+            long now = SystemClock.uptimeMillis();
             if (!startChecked && expectedUs == Long.MIN_VALUE) {
                 startChecked = true;
                 if (now < startMuteUntilMs) {
@@ -646,7 +637,7 @@ public final class AudioTap {
                         outputFilled = 0;
                     }
                     delayFrames = 0;
-                    java.util.Arrays.fill(ring, 0f);
+                    Arrays.fill(ring, 0f);
                     long before = from == Long.MIN_VALUE ? sinkFrames : 0;
                     boolean unknown = offSpeed && before > 0;
                     offSpeed = unknown;
@@ -666,14 +657,14 @@ public final class AudioTap {
                     automation = endAutomation = lanes;
                     double entry = endIncomingEntry;
                     endGate = entry > 0 ? entry : Double.NEGATIVE_INFINITY;
-                    CrossfadeLog.info(() -> String.format(java.util.Locale.US,
+                    CrossfadeLog.info(() -> String.format(Locale.US,
                             "AudioTap: deck %d plays the plan's incoming from %.2f s, enters at %.2f s", id, at, entry));
                 } else {
-                    CrossfadeLog.info(() -> String.format(java.util.Locale.US,
+                    CrossfadeLog.info(() -> String.format(Locale.US,
                             "AudioTap: deck %d starts at %.2f s, not its start: the plan's incoming lanes are not taken", id, at));
                 }
             }
-            app.morphe.extension.music.crossfade.plan.Envelope join = joinIn;
+            Envelope join = joinIn;
             if (join != null) {
                 joinIn = null;
                 seekIn = join;
@@ -693,11 +684,7 @@ public final class AudioTap {
             float[] pcm = scratch;
             ByteBuffer in = buffer.duplicate().order(ByteOrder.nativeOrder());
             int base = in.position();
-            if (encoding == ENCODING_PCM_FLOAT) {
-                for (int i = 0; i < samples; i++) pcm[i] = in.getFloat(base + i * 4);
-            } else {
-                for (int i = 0; i < samples; i++) pcm[i] = in.getShort(base + i * 2) / 32768f;
-            }
+            TailRender.toFloats(in, base, encoding == ENCODING_PCM_FLOAT, pcm, samples);
 
             SkipIn k = skipIn;
             if (k != null && (k.cut || k.from != this || streams != k.fromStreams
@@ -708,12 +695,12 @@ public final class AudioTap {
                     seekIn = k.fadeIn;
                     seekInFrom = at;
                     taken(k);
-                    CrossfadeLog.info(() -> String.format(java.util.Locale.US,
+                    CrossfadeLog.info(() -> String.format(Locale.US,
                             "AudioTap: deck %d: the seek fades in from %.2f s", id, at));
                 } else if (System.nanoTime() - k.armedNanos < SKIP_IN_EXPIRY_NS && at >= SWITCH_START_SECONDS) {
                     k.switched = true;
                     taken(k);
-                    CrossfadeLog.info(() -> String.format(java.util.Locale.US,
+                    CrossfadeLog.info(() -> String.format(Locale.US,
                             "AudioTap: deck %d: the skip's incoming goes on from %.2f s, a switch between song and video, not faded",
                             id, at));
                 } else if (System.nanoTime() - k.armedNanos < SKIP_IN_EXPIRY_NS) {
@@ -724,9 +711,9 @@ public final class AudioTap {
                     k.startedAt = at;
                     skipped = k;
                     taken(k);
-                    CrossfadeLog.info(() -> String.format(java.util.Locale.US,
+                    CrossfadeLog.info(() -> String.format(Locale.US,
                             "AudioTap: deck %d: the skip's incoming fades in from %.2f s%s", id, at, k.pace == 1 ? ""
-                                    : String.format(java.util.Locale.US, " over %.2f s, all the outgoing has left", k.when(k.seconds))));
+                                    : String.format(Locale.US, " over %.2f s, all the outgoing has left", k.when(k.seconds))));
                 }
             }
             SkipIn s = skipped;
@@ -736,7 +723,7 @@ public final class AudioTap {
                     s.hurry(s.seconds, s.songSeconds, mediaUs / 1e6 - s.startedAt);
                     if (s.hurried()) {
                         automation = skipAutomation = DeckAutomation.builder().master(s.shape().shifted(s.startedAt)).build();
-                        CrossfadeLog.info(() -> String.format(java.util.Locale.US,
+                        CrossfadeLog.info(() -> String.format(Locale.US,
                                 "AudioTap: deck %d: a song of %.1f s, faded in by %.1f s, not %.1f s", id, s.songSeconds,
                                 s.when(s.seconds), s.seconds));
                     }
@@ -756,7 +743,7 @@ public final class AudioTap {
 
             // gate and mute act on the output, which trails the input by the processor latency
             double outStart = (mediaUs / 1e6) - (double) (latencyFrames + delayFrames) / sampleRate;
-            double gateFrom = gate();
+            double gateFrom = endGate;
             boolean mute = muted;
             float g = gain;
             float step = 1f / GATE_RAMP_FRAMES;
@@ -768,7 +755,7 @@ public final class AudioTap {
                 }
             }
             gain = g;
-            app.morphe.extension.music.crossfade.plan.Envelope si = seekIn;
+            Envelope si = seekIn;
             if (si != null) {
                 double into = outStart - seekInFrom;
                 for (int f = 0; f < frames; f++) {
@@ -846,6 +833,7 @@ public final class AudioTap {
             }
         }
 
+        @Nullable
         Output lastOutput() {
             synchronized (outputLock) {
                 if (outputFilled == 0 || channels == 0) return null;
@@ -898,8 +886,8 @@ public final class AudioTap {
 
         private void syncCount() {
             if (offSpeed) trackContent0 = Double.NaN;
-            if (!(countedTrack instanceof FrameCount)) return;
-            long has = ((FrameCount) countedTrack).framesWritten();
+            if (!(countedTrack instanceof VirtualTrack)) return;
+            long has = ((VirtualTrack) countedTrack).framesWritten();
             if (has < 0 || has == sinkFrames) return;
             double shift = (double) (sinkFrames - has) / sampleRate;
             synchronized (contentShifts) {
@@ -914,17 +902,13 @@ public final class AudioTap {
         void playedOffSpeed() {
             // no track like for a moment at every seek, nothing played yet
             AudioTrack track = countedTrack;
-            if (track != null && !(track instanceof FrameCount)) offSpeed = true;
-        }
-
-        private String hex(Object o) {
-            return o == null ? "none" : Integer.toHexString(System.identityHashCode(o));
+            if (track != null && !(track instanceof VirtualTrack)) offSpeed = true;
         }
 
         private int setVolume(AudioTrack track, float volume) {
             volumeTrack = track;
             trackVolume = volume;
-            CrossfadeLog.info(() -> String.format(java.util.Locale.US, "AudioTap: deck %d volume %.3f", id, volume));
+            CrossfadeLog.info(() -> String.format(Locale.US, "AudioTap: deck %d volume %.3f", id, volume));
             return track.setVolume(volume);
         }
 
@@ -952,12 +936,11 @@ public final class AudioTap {
             double set = Math.max(0.0, Math.min(MAX_DELAY_SECONDS, delay));
             int ringFrames = (int) Math.ceil(MAX_DELAY_SECONDS * sampleRate) + 1;
             if (set > 0 && ring.length < ringFrames * channels) ring = new float[ringFrames * channels];
-            java.util.Arrays.fill(ring, 0f);
+            Arrays.fill(ring, 0f);
             ringPos = 0;
             delayFrames = (int) Math.round(set * sampleRate);
             cueWriteNanos = now;
-            cueFirstContent = first - (double) delayFrames / sampleRate;
-            startContent(cueFirstContent);
+            startContent(first - (double) delayFrames / sampleRate);
             cueTarget = content;
             cueTargetNanos = cueAtNanos;
             cueMeasureSpeed = speed;
@@ -989,9 +972,6 @@ public final class AudioTap {
         return null; // Modified during patching.
     }
 
-    // other than trackOf only in tests, whose sinks arent the app's
-    static Function<Object, AudioTrack> tracks = AudioTap::trackOf;
-
     // so a cut short transition doesnt click
     private static final double LEAVE_SECONDS = 0.06;
 
@@ -1000,14 +980,14 @@ public final class AudioTap {
     private AudioTap() {
     }
 
-    static app.morphe.extension.music.crossfade.plan.Envelope leave(app.morphe.extension.music.crossfade.plan.Envelope lane, double at) {
-        return app.morphe.extension.music.crossfade.plan.Envelope.startingAt(at, lane.valueAt(at))
-                .to(at + LEAVE_SECONDS, 1.0, app.morphe.extension.music.crossfade.plan.Shape.LINEAR).build();
+    static Envelope leave(Envelope lane, double at) {
+        return Envelope.startingAt(at, lane.valueAt(at))
+                .to(at + LEAVE_SECONDS, 1.0, Shape.LINEAR).build();
     }
 
     public static void muteNewStreams() {
         startMuteTracks = false;
-        startMuteUntilMs = android.os.SystemClock.uptimeMillis() + START_MUTE_MS;
+        startMuteUntilMs = SystemClock.uptimeMillis() + START_MUTE_MS;
     }
 
     public static void muteNewTracks(long moreMs) {
@@ -1016,6 +996,7 @@ public final class AudioTap {
         startMuteTracks = true;
     }
 
+    @Nullable
     static Deck heldIncoming() {
         synchronized (startMuted) {
             for (int i = startMuted.size() - 1; i >= 0; i--) {
@@ -1037,7 +1018,7 @@ public final class AudioTap {
 
     static String decksNow() {
         StringBuilder b = new StringBuilder();
-        long now = android.os.SystemClock.uptimeMillis();
+        long now = SystemClock.uptimeMillis();
         synchronized (decks) {
             for (Deck d : decks.values()) {
                 b.append(" [").append(d.id).append(" cfg=").append(d.configured).append(' ').append(d.sampleRate).append(" Hz x").append(d.channels)
@@ -1048,6 +1029,7 @@ public final class AudioTap {
         return b.toString();
     }
 
+    @Nullable
     public static Deck latestDeck() {
         synchronized (decks) {
             Deck best = null;
@@ -1058,6 +1040,7 @@ public final class AudioTap {
         }
     }
 
+    @Nullable
     public static Deck playingDeck() {
         synchronized (decks) {
             Deck best = null;
@@ -1069,11 +1052,11 @@ public final class AudioTap {
         }
     }
 
-    static SkipIn fadeInNext(double fadeSeconds, app.morphe.extension.music.crossfade.plan.Envelope fadeIn) {
+    static SkipIn fadeInNext(double fadeSeconds, Envelope fadeIn) {
         return fadeInNext(fadeSeconds, fadeIn, false);
     }
 
-    static SkipIn fadeInNext(double fadeSeconds, app.morphe.extension.music.crossfade.plan.Envelope fadeIn,
+    static SkipIn fadeInNext(double fadeSeconds, Envelope fadeIn,
                              boolean newStreamOnly) {
         SkipIn k = new SkipIn(latestDeck(), fadeIn);
         k.newStreamOnly = newStreamOnly;
@@ -1089,15 +1072,11 @@ public final class AudioTap {
         k.songSeconds = songSeconds;
     }
 
-    static SkipIn fadeInSeek(double fadeSeconds, app.morphe.extension.music.crossfade.plan.Envelope fadeIn, boolean cut) {
+    static SkipIn fadeInSeek(Envelope fadeIn, boolean cut) {
         SkipIn k = new SkipIn(latestDeck(), fadeIn, true);
         k.cut = cut;
         skipIn = k;
         return k;
-    }
-
-    static boolean heardOnceTaken(int state) {
-        return state == AudioTrack.PLAYSTATE_PLAYING;
     }
 
     static double outputLatency() {
@@ -1112,6 +1091,7 @@ public final class AudioTap {
         if (!k.taken) skipIn = k;
     }
 
+    /** Injection point. */
     public static void onSinkCreated(Object sink) {
         if (!Engine.ENABLED) return;
         try {
@@ -1143,7 +1123,7 @@ public final class AudioTap {
             deck.configure(sampleRate, channels, pcmEncoding);
         } catch (Throwable e) {
             deck.configured = false;
-            CrossfadeLog.info(() -> "AudioTap: unreadable format " + format + ": " + e);
+            CrossfadeLog.warn("AudioTap: unreadable format " + format, e);
         }
     }
 
@@ -1159,6 +1139,7 @@ public final class AudioTap {
         }
     }
 
+    /** Injection point. */
     public static void onSinkStreamOffset(Object sink, long offsetUs) {
         Deck deck = deckOf(sink);
         if (deck == null) return;
@@ -1166,7 +1147,9 @@ public final class AudioTap {
         deck.playbacks++;
     }
 
-    public static ByteBuffer writable(Object sink, ByteBuffer buffer, long presentationTimeUs) {
+    /** Injection point. */
+    @Nullable
+    public static ByteBuffer writable(Object sink, @Nullable ByteBuffer buffer, long presentationTimeUs) {
         if (buffer == null) return null;
         Deck deck = deckOf(sink);
         if (deck == null) return buffer;
@@ -1192,6 +1175,7 @@ public final class AudioTap {
         }
     }
 
+    /** Injection point. */
     public static void onSinkParameters(Object sink, Object parameters) {
         Deck deck = deckOf(sink);
         if (deck == null || !(parameters instanceof ParametersAccess)) return;
@@ -1200,6 +1184,7 @@ public final class AudioTap {
         deck.sinkPitch = p.patch_getPitch();
     }
 
+    /** Injection point. */
     public static boolean onHandleBuffer(Object sink, ByteBuffer buffer, long presentationTimeUs) {
         Deck deck = deckOf(sink);
         if (deck == null) return false;
@@ -1216,19 +1201,23 @@ public final class AudioTap {
     }
 
     // the sink's own method has no register left for itself
+    @Nullable
     private static Deck deckOfTrack(AudioTrack track) {
+        if (!Engine.ENABLED) return null;
         synchronized (decks) {
             for (Deck d : decks.values()) {
                 if (d.volumeTrack == track) return d;
             }
-            for (java.util.Map.Entry<Object, Deck> e : decks.entrySet()) {
-                if (e.getKey() != null && tracks.apply(e.getKey()) == track) return e.getValue();
+            for (Map.Entry<Object, Deck> e : decks.entrySet()) {
+                if (trackOf(e.getKey()) == track) return e.getValue();
             }
         }
         return null;
     }
 
+    @Nullable
     private static Deck deckOf(Object sink) {
+        if (!Engine.ENABLED) return null;
         synchronized (decks) {
             return decks.get(sink);
         }

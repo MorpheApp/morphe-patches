@@ -50,7 +50,12 @@ import java.util.stream.Stream;
 
 import app.morphe.extension.music.crossfade.plan.TransitionSettings;
 import app.morphe.extension.music.patches.casting.CastingPatch;
+import app.morphe.extension.music.patches.crossfade.CrossfadeLog;
 import app.morphe.extension.music.patches.crossfade.Engine;
+import app.morphe.extension.music.patches.crossfade.GaplessTransition;
+import app.morphe.extension.music.patches.crossfade.SingleOutput;
+import app.morphe.extension.music.patches.crossfade.SkipBridge;
+import app.morphe.extension.music.patches.crossfade.TrackLibrary;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.AudioVideoModeAccess;
 import app.morphe.extension.shared.Logger;
@@ -209,7 +214,12 @@ public class CrossfadePatch {
     }
 
     private static void logDebug(Logger.LogMessage msg) {
-        Logger.printDebug(msg);
+        // The adaptive engine keeps a log of its own.
+        if (ADAPTIVE && CrossfadeLog.enabled()) {
+            CrossfadeLog.info(msg);
+        } else {
+            Logger.printDebug(msg);
+        }
     }
 
     private static void logInfo(Logger.LogMessage msg) {
@@ -270,7 +280,7 @@ public class CrossfadePatch {
                 + "]";
     }
 
-    private static volatile boolean isCrossfadePaused = false;
+    static volatile boolean isCrossfadePaused = false;
     private static volatile boolean inVideoMode = false;
     private static volatile long manualToggleSuppressionUntil = 0;
     private static volatile boolean crossfadeInProgress = false;
@@ -347,9 +357,20 @@ public class CrossfadePatch {
     // Not final, so unit tests can turn crossfade on. Nothing else assigns it.
     @SuppressWarnings("FieldMayBeFinal")
     private static boolean CROSSFADE_ENABLED = Settings.CROSSFADE_ENABLED.get() && !Engine.CHOSEN;
-    // AdaptiveCrossfadePatch crossfades instead and fades pauses and resumes
+    /**
+     * {@link AdaptiveCrossfadePatch} crossfades instead. Only one of the two engines runs, so it
+     * uses the state and the code here that does not depend on the engine: the pause and resume
+     * fade, the session pause, the cast disclaimer, and the cast, repeat and sleep timer state.
+     */
     @SuppressWarnings("FieldMayBeFinal")
     private static boolean ADAPTIVE = Engine.CHOSEN;
+
+    /**
+     * If songs are crossfaded, by either of the two engines.
+     */
+    private static boolean isCrossfadeEnabled() {
+        return CROSSFADE_ENABLED || Engine.ENABLED;
+    }
 
     /**
      * The internal second stopVideo(5) arrives about 1 ms after the first, a real double skip 200 ms+.
@@ -370,7 +391,7 @@ public class CrossfadePatch {
     private static final int STATE_IDLE = 1;
     private static final int STATE_ENDED = 4;
     private static final int STATE_READY = 3;
-    private static final int REASON_DIRECTOR_RESET = 5;
+    static final int REASON_DIRECTOR_RESET = 5;
 
     /**
      * A pending player idle this long with no load on its way means the queue was dismissed (#1671).
@@ -382,7 +403,7 @@ public class CrossfadePatch {
      * A dismissal stops playback with the same stopVideo(5) as a skip, and on 9.x it arrives
      * asynchronously. A dismissal empties the queue, so a real skip cannot follow this quickly.
      */
-    private static final long DISMISS_WINDOW_MS = 1500;
+    static final long DISMISS_WINDOW_MS = 1500;
     private static volatile long dismissWindowUntilMs = 0;
     private static final long AUTO_ADVANCE_THRESHOLD_MS = 5000;
 
@@ -393,7 +414,7 @@ public class CrossfadePatch {
     private static boolean isAtTrackEnd(long positionMs, long durationMs) {
         return durationMs > 0 && durationMs - positionMs < AUTO_ADVANCE_THRESHOLD_MS;
     }
-    private static final long MONITOR_POLL_MS = 100;
+    static final long MONITOR_POLL_MS = 100;
     /**
      * Covers poll granularity and the new player's time to READY, so the fade-out ends before the old track does.
      */
@@ -500,11 +521,11 @@ public class CrossfadePatch {
      */
     @SuppressWarnings("UnusedReturnValue")
     public static boolean onBeforeStopVideo(Object atadInstance, int reason) {
-        cancelPauseFadeOnMain("stopVideo(" + reason + ")");
-        // A skip stops the track with a director reset, but playback goes on.
-        if (reason != REASON_DIRECTOR_RESET) {
-            pauseFadeTrackPlaying = false;
+        if (ADAPTIVE) {
+            AdaptiveCrossfadePatch.onBeforeStopVideo(atadInstance, reason);
+            return false;
         }
+        onStopVideoPauseFade(reason);
 
         if (!CROSSFADE_ENABLED) return false;
 
@@ -1005,6 +1026,10 @@ public class CrossfadePatch {
      * internally so the next track loads onto the new player.
      */
     public static boolean onBeforePlayNext(Object coordinatorInstance) {
+        if (ADAPTIVE) {
+            AdaptiveCrossfadePatch.onBeforePlayNext();
+            return false;
+        }
         cancelPauseFadeOnMain("playNext");
 
         if (!CROSSFADE_ENABLED) return false;
@@ -1112,7 +1137,7 @@ public class CrossfadePatch {
         }
     }
 
-    private static volatile boolean sleepTimerEndOfTrack = false;
+    static volatile boolean sleepTimerEndOfTrack = false;
 
     /**
      * Injection point.
@@ -1125,7 +1150,8 @@ public class CrossfadePatch {
         }
     }
 
-    private static volatile boolean repeatSingleActive = false;
+    static volatile boolean repeatSingleActive = false;
+    static volatile boolean repeatQueueActive = false;
     private static volatile Object lastLoadDescriptor = null;
 
     /**
@@ -1137,16 +1163,19 @@ public class CrossfadePatch {
             // repeat state only for recognized loop states, identified by enum name.
             if (!(loopState instanceof Enum<?> state)) return;
 
-            final boolean single;
+            final boolean single, queue;
             switch (state.name()) {
-                case "LOOP_ONE" -> single = true;
-                case "LOOP_OFF", "LOOP_ALL", "LOOP_DISABLED" -> single = false;
+                case "LOOP_ONE" -> { single = true; queue = false; }
+                case "LOOP_ALL" -> { single = false; queue = true; }
+                case "LOOP_OFF", "LOOP_DISABLED" -> { single = false; queue = false; }
                 default -> { return; }
             }
-            if (single != repeatSingleActive) {
+            if (single != repeatSingleActive || queue != repeatQueueActive) {
                 repeatSingleActive = single;
+                repeatQueueActive = queue;
                 logInfo(() -> "onLoopStateChanged: repeatSingleActive=" + single
                         + " (loop state=" + state.name() + ")");
+                if (Engine.ENABLED) TrackLibrary.repeatChanged();
             }
         } catch (Exception e) {
             logWarn(() -> "onLoopStateChanged error: " + e.getMessage());
@@ -1157,21 +1186,14 @@ public class CrossfadePatch {
      * Injection point.
      */
     public static void onBeforeLoadVideo(Object newAtzqInstance, Object descriptor) {
-        if (ADAPTIVE) return;
+        if (ADAPTIVE) {
+            AdaptiveCrossfadePatch.onBeforeLoadVideo(newAtzqInstance);
+            return;
+        }
         if (newAtzqInstance != null) {
             lastAtadRef = new WeakReference<>(newAtzqInstance);
         }
-        if (!seekShadowLoading) {
-            pauseFadeLastLoadMs = SystemClock.uptimeMillis();
-        }
-        cancelPauseFadeOnMain("loadVideo");
-        if (pauseFadeFirstLoad) {
-            pauseFadeFirstLoad = false;
-            if (Settings.CROSSFADE_RESUME_FADE.get()) {
-                // Runs after the load, once the player has the track.
-                mainHandler.post(() -> startStartupResumeFade(newAtzqInstance));
-            }
-        }
+        onLoadVideoPauseFade(newAtzqInstance);
 
         if (descriptor != null) {
             lastLoadDescriptor = descriptor;
@@ -1206,14 +1228,14 @@ public class CrossfadePatch {
 
     private static long lastPauseEventMs = 0;
     private static long lastPlayEventMs = 0;
-    private static final long EVENT_DEDUP_WINDOW_MS = 100;
+    static final long EVENT_DEDUP_WINDOW_MS = 100;
     private static volatile long lastPauseVideoMs = System.currentTimeMillis();
     /**
      * A skip calls pauseVideo 10 to 50 ms before stopVideo, a user pause comes seconds earlier.
      */
     private static final long PAUSE_TO_STOP_INTERNAL_WINDOW_MS = 500;
 
-    // region Pause and resume fade
+    // region Pause and resume fade, of both engines
 
     // Stoppage reasons, named after the app's own STOPPAGE_* names. Only pauses a person asked
     // for, directly or through another app taking audio focus, fade. Seeks, player switches,
@@ -1233,20 +1255,39 @@ public class CrossfadePatch {
     /**
      * Set while the held-back pause is called, so the hook lets it through.
      */
-    private static boolean pauseFadeBypass = false;
-    private static ExoPlayerAccess pauseFadePlayer = null;
+    static boolean pauseFadeBypass = false;
+    /**
+     * Null while the fade is of a crossfade that plays without the player, see {@link #pauseFadeVoices}.
+     */
+    static ExoPlayerAccess pauseFadePlayer = null;
     private static PlayerCoordinatorAccess pauseFadeCoordinator = null;
     private static WeakReference<Object> pauseFadeAtadRef = new WeakReference<>(null);
-    private static int pauseFadeReason = 0;
-    private static boolean pauseFadeRunning = false;
-    private static boolean pauseFadingOut = false;
+    static int pauseFadeReason = 0;
+    // Volatile, the adaptive engine reads these on the playback thread.
+    static volatile boolean pauseFadeRunning = false;
+    static volatile boolean pauseFadingOut = false;
+    /**
+     * Only in the adaptive engine: the fade is of the songs its output plays between two songs,
+     * while the player is silent.
+     */
+    static volatile boolean pauseFadeVoices = false;
+    /**
+     * Only in the adaptive engine: the fade in is a fade out turned around, which goes back up
+     * the curve it came down.
+     */
+    private static boolean pauseFadeTurned = false;
+    /**
+     * If the player itself is turned down. The adaptive engine turns down its output instead
+     * once that plays.
+     */
+    private static boolean pauseFadePlayerFaded = false;
     private static long pauseFadeStartMs = 0;
     private static float pauseFadeStartLevel = 1.0f;
     /**
      * Length of the running fade. A fade out is as much shorter as its start is quieter, so a
      * pause early in a fade in is not held back by a slow fade of near silence.
      */
-    private static long pauseFadeDurationMs = 0;
+    static long pauseFadeDurationMs = 0;
     /**
      * Below this level a pause goes through at once: there is nothing audible to fade.
      */
@@ -1279,7 +1320,7 @@ public class CrossfadePatch {
     /**
      * The fraction of the app's volume the faded player plays at.
      */
-    private static float pauseFadeLevel = 1.0f;
+    static float pauseFadeLevel = 1.0f;
     /**
      * A resumed player takes a moment to produce audio, longer over Bluetooth, so the fade in
      * holds the volume at zero until the position moves. Otherwise, the ramp ends before it is heard.
@@ -1309,11 +1350,11 @@ public class CrossfadePatch {
      * Whether playback is running, so a repeated playVideo while playing does not fade in from
      * silence. Starts false, since nothing plays until the first playVideo.
      */
-    private static boolean pauseFadeTrackPlaying = false;
+    static boolean pauseFadeTrackPlaying = false;
     /**
      * A play right after a load starts a new track, or the same one over, which does not fade in.
      */
-    private static long pauseFadeLastLoadMs = 0;
+    static long pauseFadeLastLoadMs = 0;
     private static final long RESUME_AFTER_LOAD_WINDOW_MS = 1000;
     /**
      * A play this close to the start of the track starts it over, which does not fade in.
@@ -1348,7 +1389,7 @@ public class CrossfadePatch {
         }
     }
 
-    private static boolean isFadeablePauseReason(int reason) {
+    static boolean isFadeablePauseReason(int reason) {
         return reason == STOPPAGE_USER_INTENT
                 || reason == STOPPAGE_AUDIO_FOCUS
                 || reason == STOPPAGE_GENERIC_PAUSE
@@ -1374,12 +1415,15 @@ public class CrossfadePatch {
         return exoPlayer;
     }
 
-    private static void applyPauseFadeVolume(float level) {
+    static void applyPauseFadeVolume(float level) {
         pauseFadeLevel = level;
+        final boolean onOutput = ADAPTIVE && SingleOutput.setLevel(level);
         ExoPlayerAccess player = pauseFadePlayer;
         PlayerCoordinatorAccess coordinator = pauseFadeCoordinator;
         if (player == null || coordinator == null) return;
-        player.patch_setVolume(level * coordinator.patch_getVolume());
+        if (onOutput && !pauseFadePlayerFaded) return;
+        player.patch_setVolume((onOutput ? 1.0f : level) * coordinator.patch_getVolume());
+        pauseFadePlayerFaded = !onOutput && level < 1.0f;
     }
 
     /**
@@ -1395,8 +1439,10 @@ public class CrossfadePatch {
         pauseFadeWaitingForAudio = false;
         pauseFadeStartupResume = false;
         pauseFadeSilenceReached = false;
+        pauseFadeVoices = false;
         mainHandler.removeCallbacks(PAUSE_FADE_TICK);
         mainHandler.removeCallbacks(SILENT_PAUSE_WATCH);
+        if (ADAPTIVE) PlayerPause.sendAfterThis();
         try {
             applyPauseFadeVolume(1.0f);
         } catch (Exception e) {
@@ -1406,10 +1452,16 @@ public class CrossfadePatch {
         pauseFadeCoordinator = null;
     }
 
+    static void endPauseFadeTick() {
+        pauseFadeRunning = false;
+        pauseFadeSilenceReached = false;
+        mainHandler.removeCallbacks(PAUSE_FADE_TICK);
+    }
+
     /**
      * For a stop, a new track or a skip. ExoPlayer is used from the main thread.
      */
-    private static void cancelPauseFadeOnMain(String why) {
+    static void cancelPauseFadeOnMain(String why) {
         if (!pauseFadeRunning && pauseFadeLevel >= 1.0f) return;
         if (Looper.myLooper() == Looper.getMainLooper()) {
             cancelPauseFade(why);
@@ -1418,8 +1470,11 @@ public class CrossfadePatch {
         }
     }
 
-    private static void startPauseFade(ExoPlayerAccess player, PlayerCoordinatorAccess coordinator,
-                                       Object atadInstance, boolean fadeOut, int reason) {
+    /**
+     * @param player Null to fade what the adaptive engine plays without the player.
+     */
+    static void startPauseFade(@Nullable ExoPlayerAccess player, @Nullable PlayerCoordinatorAccess coordinator,
+                               @Nullable Object atadInstance, boolean fadeOut, int reason) {
         if (player != pauseFadePlayer) {
             // A different player starts from the full volume the app gave it.
             pauseFadeLevel = 1.0f;
@@ -1435,11 +1490,13 @@ public class CrossfadePatch {
                 : getPauseFadeDurationMs();
         pauseFadeStartMs = SystemClock.uptimeMillis();
         pauseFadeSilenceReached = false;
+        pauseFadeVoices = player == null;
+        pauseFadeTurned = false;
         mainHandler.removeCallbacks(SILENT_PAUSE_WATCH);
 
         // Reversing a fade out keeps going from the audible level, since audio is already playing.
         // A fade in that still waits for audio keeps waiting.
-        pauseFadeWaitingForAudio = !fadeOut && (!pauseFadeRunning || pauseFadeWaitingForAudio);
+        pauseFadeWaitingForAudio = !fadeOut && player != null && (!pauseFadeRunning || pauseFadeWaitingForAudio);
         if (pauseFadeWaitingForAudio) {
             // Silent before the player starts, so the first buffer does not play at full volume.
             applyPauseFadeVolume(0.0f);
@@ -1509,8 +1566,8 @@ public class CrossfadePatch {
                 // Out is equal power, the same shape as the default crossfade curve. In is
                 // quadratic, because equal power rises so steeply from silence that it sounds
                 // like no fade at all.
-                float level = pauseFadingOut
-                        ? start * (float) Math.cos(t * Math.PI / 2.0)
+                float level = pauseFadingOut ? start * (float) Math.cos(t * Math.PI / 2.0)
+                        : pauseFadeTurned ? (float) Math.cos(Math.acos(start) * (1.0f - t))
                         : start + (1.0f - start) * t * t;
                 applyPauseFadeVolume(level);
                 if (!pauseFadingOut) {
@@ -1533,6 +1590,7 @@ public class CrossfadePatch {
                     applyPauseFadeVolume(0.0f);
                     finishHeldPause();
                 } else {
+                    pauseFadeVoices = false;
                     applyPauseFadeVolume(1.0f);
                     pauseFadePlayer = null;
                     pauseFadeCoordinator = null;
@@ -1550,6 +1608,10 @@ public class CrossfadePatch {
      * Makes the pause the hook held back. The volume stays at zero until playback resumes.
      */
     private static void finishHeldPause() {
+        if (ADAPTIVE) {
+            AdaptiveCrossfadePatch.finishFadedPause("fade out complete");
+            return;
+        }
         Object atad = pauseFadeAtadRef.get();
         int reason = pauseFadeReason;
         if (!(atad instanceof MedialibPlayerAccess medialibPlayer)) {
@@ -1590,7 +1652,7 @@ public class CrossfadePatch {
     /**
      * Watches a player paused at zero volume until it plays again or the fade state is dropped.
      */
-    private static void watchSilentPause() {
+    static void watchSilentPause() {
         mainHandler.removeCallbacks(SILENT_PAUSE_WATCH);
         if (pauseFadePlayer == null) return;
         silentWatchStartMs = SystemClock.uptimeMillis();
@@ -1631,10 +1693,10 @@ public class CrossfadePatch {
         }
     };
 
-    private static void resumedWithoutPlayVideo(ExoPlayerAccess player) {
+    static void resumedWithoutPlayVideo(ExoPlayerAccess player) {
         pauseFadeTrackPlaying = true;
-        if (!Settings.CROSSFADE_RESUME_FADE.get() || crossfadeInProgress || isAudioRoutedToCast()) {
-            cancelPauseFade("resumed without playVideo");
+        if (!Settings.CROSSFADE_RESUME_FADE.get() || isCrossfadeOnOtherPlayer() || isAudioRoutedToCast()) {
+            endPauseFadeOnResume("resumed without playVideo");
             return;
         }
         logDebug(() -> "Pause fade: playback resumed without playVideo, fading in");
@@ -1642,6 +1704,29 @@ public class CrossfadePatch {
         // The audio is already playing, so the ramp starts now.
         pauseFadeWaitingForAudio = false;
         pauseFadeStartMs = SystemClock.uptimeMillis();
+    }
+
+    /**
+     * If a crossfade plays that a fade of the playing player does not reach.
+     */
+    private static boolean isCrossfadeOnOtherPlayer() {
+        return ADAPTIVE ? !SingleOutput.plays() && SkipBridge.audible() : crossfadeInProgress;
+    }
+
+    /**
+     * Puts the volume back for a resume that does not fade in. The adaptive engine turns a
+     * running fade out around instead, so the volume does not jump.
+     */
+    static void endPauseFadeOnResume(String why) {
+        final float level = pauseFadeLevel;
+        if (!ADAPTIVE || !pauseFadeRunning || !pauseFadingOut || level <= 0.0f || level >= 1.0f) {
+            cancelPauseFade(why);
+            return;
+        }
+        startPauseFade(pauseFadePlayer, pauseFadeCoordinator, pauseFadeAtadRef.get(), false, 0);
+        pauseFadeTurned = true;
+        pauseFadeDurationMs = Math.round(getPauseFadeDurationMs() * Math.acos(level) / (Math.PI / 2.0));
+        logDebug(() -> String.format(Locale.US, "Pause fade: turned around at %.2f (%s)", level, why));
     }
 
     /**
@@ -1661,10 +1746,11 @@ public class CrossfadePatch {
             pauseFadeReason = reason;
             return true;
         }
+        if (ADAPTIVE && SingleOutput.voicesAlone()) return AdaptiveCrossfadePatch.fadeVoicesOut(reason);
 
         PlayerCoordinatorAccess[] coordinator = new PlayerCoordinatorAccess[1];
         ExoPlayerAccess player = getPlayingExoPlayer(atadInstance, coordinator);
-        if (player == null) return false;
+        if (player == null || isCrossfadeOnOtherPlayer()) return false;
 
         if (player == pauseFadePlayer && pauseFadeRunning && !pauseFadingOut
                 && (pauseFadeWaitingForAudio || pauseFadeLevel < PAUSE_FADE_AUDIBLE_LEVEL)) {
@@ -1686,14 +1772,19 @@ public class CrossfadePatch {
         // Nothing to fade, for example a pause the app repeats after the faded one.
         if (player == pauseFadePlayer && pauseFadeLevel <= 0.0f && !pauseFadeRunning) return false;
         // The crossfade's skip to the next song is on its way, which would replace a held pause.
-        if (monitorTriggeredSkip) return false;
+        if (monitorTriggeredSkip || ADAPTIVE && AdaptiveCrossfadePatch.isEndSkipOnItsWay()) return false;
 
         // The fade ends before the song does. A song that ends during the fade goes on to the
         // next one, which drops the held pause and plays on.
         long maxFadeMs = Long.MAX_VALUE;
         long duration = player.patch_getDuration();
+        // The adaptive engine can end the song early.
+        if (ADAPTIVE) duration = GaplessTransition.endsAtMs(duration);
         if (duration > 0) {
-            long remaining = toPlaybackTimeMs(player, duration - player.patch_getCurrentPosition());
+            long mediaTime = duration - player.patch_getCurrentPosition();
+            long remaining = ADAPTIVE
+                    ? AdaptiveCrossfadePatch.toPlaybackTimeMs(player, mediaTime)
+                    : toPlaybackTimeMs(player, mediaTime);
             maxFadeMs = remaining - PAUSE_FADE_END_MARGIN_MS;
             if (maxFadeMs < MIN_PAUSE_FADE_MS) {
                 logDebug(() -> "Pause fade: only " + remaining + "ms of the song left, pausing at once");
@@ -1707,6 +1798,7 @@ public class CrossfadePatch {
             logDebug(() -> "Pause fade: shortened to " + shortened + "ms to end before the song");
             pauseFadeDurationMs = maxFadeMs;
         }
+        if (ADAPTIVE) SingleOutput.playsOn();
         return true;
     }
 
@@ -1714,14 +1806,31 @@ public class CrossfadePatch {
      * Injection point. Returns true to hold back the pause while the volume fades out.
      */
     public static boolean onBeforePauseVideo(Object atadInstance, int reason) {
-        if (ADAPTIVE) return false;
+        if (ADAPTIVE) {
+            AdaptiveCrossfadePatch.onBeforePauseVideo(atadInstance, reason);
+            return false;
+        }
+        if (fadesPause(atadInstance, reason)) return true;
+
+        onPauseVideo();
+        return false;
+    }
+
+    /**
+     * @return True if the pause waits until the volume faded out.
+     */
+    static boolean fadesPause(Object atadInstance, int reason) {
         if (!pauseFadeBypass) {
             try {
                 if (holdPauseForFade(atadInstance, reason)) return true;
             } catch (Exception e) {
                 logWarn(() -> "Pause fade: could not start, pausing now", e);
             }
-            if (pauseFadeRunning) {
+            if (ADAPTIVE && pauseFadeRunning && pauseFadingOut) {
+                // The app paused already, only the player plays on for the fade. Whatever comes
+                // now, such as a seek, must find it paused.
+                AdaptiveCrossfadePatch.finishFadedPause("unfaded pause, reason " + reason);
+            } else if (pauseFadeRunning) {
                 // A pause that does not fade, such as a seek, replaces a running fade.
                 cancelPauseFade("unfaded pause, reason " + reason);
             }
@@ -1731,16 +1840,36 @@ public class CrossfadePatch {
         if (isFadeablePauseReason(reason)) {
             pauseFadeTrackPlaying = false;
         }
-
-        onPauseVideo();
         return false;
+    }
+
+    static void onStopVideoPauseFade(int reason) {
+        if (!pauseFadeVoices) cancelPauseFadeOnMain("stopVideo(" + reason + ")");
+        // A skip stops the track with a director reset, but playback goes on.
+        if (reason != REASON_DIRECTOR_RESET) {
+            pauseFadeTrackPlaying = false;
+        }
+    }
+
+    static void onLoadVideoPauseFade(Object atadInstance) {
+        if (!seekShadowLoading) {
+            pauseFadeLastLoadMs = SystemClock.uptimeMillis();
+        }
+        if (!pauseFadeVoices) cancelPauseFadeOnMain("loadVideo");
+        if (pauseFadeFirstLoad) {
+            pauseFadeFirstLoad = false;
+            if (Settings.CROSSFADE_RESUME_FADE.get()) {
+                // Runs after the load, once the player has the track.
+                mainHandler.post(() -> startStartupResumeFade(atadInstance));
+            }
+        }
     }
 
     /**
      * Fades in on every resume, but not when a crossfade brings in the next track, a new track
      * starts, a track starts over, or playback is already running.
      */
-    private static void onPlayVideoPauseFade(Object atadInstance) {
+    static void onPlayVideoPauseFade(Object atadInstance) {
         if (Looper.myLooper() != Looper.getMainLooper()) return;
 
         boolean wasPlaying = pauseFadeTrackPlaying;
@@ -1748,7 +1877,7 @@ public class CrossfadePatch {
 
         if (!Settings.CROSSFADE_RESUME_FADE.get()) {
             // Puts the volume back after a faded pause.
-            cancelPauseFade("play");
+            endPauseFadeOnResume("play");
             return;
         }
         registerNoisyReceiver();
@@ -1768,7 +1897,7 @@ public class CrossfadePatch {
         String skipReason = null;
         if (player == null) {
             skipReason = "no ExoPlayer";
-        } else if (crossfadeInProgress) {
+        } else if (isCrossfadeOnOtherPlayer()) {
             skipReason = "crossfade in progress";
         } else if (isAudioRoutedToCast()) {
             skipReason = "casting";
@@ -1800,7 +1929,7 @@ public class CrossfadePatch {
      */
     private static void startStartupResumeFade(Object atadInstance) {
         try {
-            if (!Settings.CROSSFADE_RESUME_FADE.get() || crossfadeInProgress || isAudioRoutedToCast()) {
+            if (!Settings.CROSSFADE_RESUME_FADE.get() || isCrossfadeOnOtherPlayer() || isAudioRoutedToCast()) {
                 return;
             }
             PlayerCoordinatorAccess[] coordinator = new PlayerCoordinatorAccess[1];
@@ -1838,7 +1967,7 @@ public class CrossfadePatch {
         logDebug(() -> "Skip without crossfade requested");
     }
 
-    private static boolean isSkipWithoutCrossfadeRequested() {
+    static boolean isSkipWithoutCrossfadeRequested() {
         return SystemClock.uptimeMillis() < skipWithoutCrossfadeUntilMs;
     }
 
@@ -1868,7 +1997,7 @@ public class CrossfadePatch {
     public static boolean onCastButtonClick(View castButton) {
         if (castDisclaimerBypass) return false;
         try {
-            if (!CROSSFADE_ENABLED || isCrossfadePaused || !Settings.CROSSFADE_CAST_DISCLAIMER.get()) {
+            if (!isCrossfadeEnabled() || isCrossfadePaused || !Settings.CROSSFADE_CAST_DISCLAIMER.get()) {
                 return false;
             }
             // A running cast opens its controller, which needs no warning.
@@ -1953,7 +2082,7 @@ public class CrossfadePatch {
     /**
      * The app seeks on its own right after a load, to restore a position.
      */
-    private static final long SEEK_AFTER_LOAD_GUARD_MS = 1_500;
+    static final long SEEK_AFTER_LOAD_GUARD_MS = 1_500;
     /**
      * A shadow this far from the target has not applied the seek yet.
      */
@@ -2008,6 +2137,15 @@ public class CrossfadePatch {
 
     private static long getSeekCrossfadeDurationMs() {
         return Settings.CROSSFADE_SEEK_DURATION.get().milliseconds;
+    }
+
+    /**
+     * @param fromMs -1 if the position before the seek is not known.
+     */
+    static long getSeekCrossfadeDurationMs(long fromMs, long targetMs) {
+        final long duration = getSeekCrossfadeDurationMs();
+        final boolean smallJump = fromMs >= 0 && Math.abs(targetMs - fromMs) < SEEK_SMALL_JUMP_MS;
+        return smallJump ? Math.min(SEEK_SMALL_JUMP_FADE_MS, duration) : duration;
     }
 
     /**
@@ -2130,10 +2268,7 @@ public class CrossfadePatch {
         ExoPlayerAccess outgoing = getOutgoingPlayer();
         long from = outgoing == null ? -1 : outgoing.patch_getCurrentPosition();
 
-        boolean smallJump = from >= 0 && Math.abs(targetMs - from) < SEEK_SMALL_JUMP_MS;
-        seekCrossfadeDurationMs = smallJump
-                ? Math.min(SEEK_SMALL_JUMP_FADE_MS, getSeekCrossfadeDurationMs())
-                : getSeekCrossfadeDurationMs();
+        seekCrossfadeDurationMs = getSeekCrossfadeDurationMs(from, targetMs);
         seekTargetMs = targetMs;
         seekTargetReapplied = false;
         seekAwaitingRelease = false;
@@ -2380,7 +2515,10 @@ public class CrossfadePatch {
      * Injection point.
      */
     public static void onPlayVideo(Object atadInstance) {
-        if (ADAPTIVE) return;
+        if (ADAPTIVE) {
+            AdaptiveCrossfadePatch.onPlayVideo(atadInstance);
+            return;
+        }
         try {
             onPlayVideoPauseFade(atadInstance);
         } catch (Exception e) {
@@ -2624,6 +2762,10 @@ public class CrossfadePatch {
      * Injection point.
      */
     public static void onQueueDismissed() {
+        if (ADAPTIVE) {
+            AdaptiveCrossfadePatch.onQueueDismissed();
+            return;
+        }
         if (!CROSSFADE_ENABLED) return;
         dismissWindowUntilMs = SystemClock.uptimeMillis() + DISMISS_WINDOW_MS;
         logInfo(() -> "onQueueDismissed, crossfade suppressed for the dismiss stop " + dumpState());
@@ -3025,6 +3167,7 @@ public class CrossfadePatch {
 
         final long startTime = System.currentTimeMillis();
         final long duration = (durationOverrideMs > 0) ? durationOverrideMs : getCrossfadeDurationMs();
+        final TransitionSettings curve = Engine.plainFade();
 
         logDebug(() -> "Crossfade fade-in started for @" + System.identityHashCode(inPlayer)
                 + ", duration=" + duration + "ms"
@@ -3039,7 +3182,7 @@ public class CrossfadePatch {
                 long elapsed = System.currentTimeMillis() - startTime;
                 float t = Math.min(1.0f, (float) elapsed / duration);
 
-                float inVol = (float) Engine.plainFade().fadeInLevel(t);
+                float inVol = (float) curve.fadeInLevel(t);
                 currentFadeInVolume = inVol;
 
                 try {
@@ -3105,7 +3248,7 @@ public class CrossfadePatch {
         }
     }
 
-    private static boolean isFromTaskRemoval() {
+    static boolean isFromTaskRemoval() {
         for (StackTraceElement frame : Thread.currentThread().getStackTrace()) {
             if ("onTaskRemoved".equals(frame.getMethodName())) return true;
         }
@@ -3119,42 +3262,43 @@ public class CrossfadePatch {
     /**
      * @param log False for the monitor, which calls this on every poll.
      */
-    private static PlayerCoordinatorAccess getCoordinatorFromAtad(Object atadInstance, boolean log) {
+    static PlayerCoordinatorAccess getCoordinatorFromAtad(Object atadInstance, boolean log) {
         try {
-            Object chain = ((MedialibPlayerAccess) atadInstance).patch_getPlayerChain();
-            if (chain == null) {
+            Object player = getInnermostPlayer(atadInstance);
+            if (player == null) {
                 if (log) logError(() -> "atad player chain is null");
                 return null;
             }
 
-            int depth = 0;
-            while (chain instanceof DelegateAccess) {
-                Object delegate = ((DelegateAccess) chain).patch_getDelegate();
-                if (delegate == null || delegate == chain) break;
-                chain = delegate;
-                depth++;
-            }
-
-            if (chain instanceof PlayerCoordinatorAccess coordinator) {
-                if (log) {
-                    final int depthFinal = depth;
-                    logDebug(() -> "Traversed " + depthFinal + " delegates -> "
-                            + coordinator.getClass().getName());
-                }
+            if (player instanceof PlayerCoordinatorAccess coordinator) {
+                if (log) logDebug(() -> "Player coordinator: " + coordinator.getClass().getName());
                 return coordinator;
             }
             if (log) {
                 // Streams that ExoPlayer cannot play fall back to the Android framework
                 // MediaPlayer, which has no coordinator. Crossfade is skipped for that track (#5540).
-                Object chainFinal = chain;
                 logInfo(() -> "Innermost class is not a PlayerCoordinatorAccess, skipping crossfade: "
-                        + chainFinal.getClass().getName());
+                        + player.getClass().getName());
             }
             return null;
         } catch (Exception e) {
             if (log) logError(() -> "getCoordinatorFromAtad error", e);
             return null;
         }
+    }
+
+    /**
+     * Follows the delegates of a medialib player to the player that plays.
+     */
+    @Nullable
+    static Object getInnermostPlayer(Object atadInstance) {
+        Object player = ((MedialibPlayerAccess) atadInstance).patch_getPlayerChain();
+        while (player instanceof DelegateAccess decorator) {
+            Object delegate = decorator.patch_getDelegate();
+            if (delegate == null || delegate == player) break;
+            player = delegate;
+        }
+        return player;
     }
 
     private static void detachPlayerListeners(ExoPlayerAccess player) {
@@ -3377,6 +3521,7 @@ public class CrossfadePatch {
     public static void onActivityStop() {
         activityRunning = false;
         logInfo(() -> "onActivityStop");
+        if (ADAPTIVE) Engine.onActivityStop();
     }
 
     /**
@@ -3410,7 +3555,11 @@ public class CrossfadePatch {
      */
     public static void onActivityStart() {
         activityRunning = true;
-        logInfo(() -> "onActivityStart");
+        logInfo(() -> "onActivityStart, " + Engine.describe());
+        if (ADAPTIVE) {
+            AdaptiveCrossfadePatch.onActivityStart();
+            return;
+        }
 
         // Pausing is per session, and the process is not always killed on swipe.
         // A recreated Activity can still be playing the video the user switched to.
@@ -3437,7 +3586,7 @@ public class CrossfadePatch {
      * The player swap flickers the MediaSession state, which receivers get as pause and
      * play commands, and strict ones drop the connection (#1549).
      */
-    private static boolean isAudioRoutedToCast() {
+    static boolean isAudioRoutedToCast() {
         // The Casting patch streams the audio of one player to the speaker, not through a cast route.
         // A crossfade would cut the end of every song there, and the speaker ignores the player
         // volume, so no fade is heard either.
@@ -3459,7 +3608,12 @@ public class CrossfadePatch {
                 // A remote route decodes on the receiver, which is what breaks. Local decoding
                 // (speaker, Bluetooth, wired, USB) is fine. MediaRouter2 is not on the classpath.
                 MediaRouter mr = (MediaRouter) ctx.getSystemService(Context.MEDIA_ROUTER_SERVICE);
-                if (mr != null) {
+                // The adaptive engine mixes on the phone, so it also has to stop for the app's own
+                // Google Cast route, which is not one for live audio.
+                if (ADAPTIVE && CastFixesPatch.isCasting()) {
+                    probe.append("cast route ");
+                    casting = true;
+                } else if (mr != null) {
                     MediaRouter.RouteInfo selected = mr.getSelectedRoute(MediaRouter.ROUTE_TYPE_LIVE_AUDIO);
                     if (selected != null) {
                         int pt = selected.getPlaybackType();
@@ -3529,7 +3683,9 @@ public class CrossfadePatch {
                 + " [inVideo=" + isCurrentlyInVideoMode()
                 + " inProgress=" + crossfadeInProgress + "]");
 
-        if (isCrossfadePaused) {
+        if (ADAPTIVE) {
+            AdaptiveCrossfadePatch.onSessionPauseChanged();
+        } else if (isPaused) {
             // Skips the silent video restore in abortCrossfadeNow, the user switches back with the toggle.
             audioModeWasForced = false;
             abortCrossfadeNow();
@@ -3764,10 +3920,10 @@ public class CrossfadePatch {
     private static volatile boolean pendingLongPressAttach = false;
 
     private static boolean isSessionControlDisabled() {
-        return !CROSSFADE_ENABLED || !Settings.CROSSFADE_SESSION_CONTROL.get();
+        return !isCrossfadeEnabled() || !Settings.CROSSFADE_SESSION_CONTROL.get();
     }
 
-    private static void tryAttachLongPressHandler() {
+    static void tryAttachLongPressHandler() {
         if (isSessionControlDisabled()) return;
         if (pendingLongPressAttach) return;
         pendingLongPressAttach = true;

@@ -12,6 +12,8 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.util.Random;
+
 import app.morphe.extension.music.crossfade.testing.SyntheticTrack;
 
 public class StemSeparatorTest {
@@ -46,7 +48,7 @@ public class StemSeparatorTest {
         int sr = SyntheticTrack.SAMPLE_RATE, frames = sr * 6;
         // 60 Hz bass note held throughout and a broadband click every half second
         float[] audio = new float[frames * 2];
-        java.util.Random rnd = new java.util.Random(1);
+        Random rnd = new Random(1);
         for (int f = 0; f < frames; f++) {
             double t = (double) f / sr;
             double bass = 0.3 * Math.sin(2 * Math.PI * 60.0 * t);

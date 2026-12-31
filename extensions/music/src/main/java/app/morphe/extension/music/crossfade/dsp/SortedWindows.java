@@ -24,10 +24,6 @@ public final class SortedWindows {
         sizes = new int[sets];
     }
 
-    public void clear() {
-        Arrays.fill(sizes, 0);
-    }
-
     public void fillZero() {
         Arrays.fill(values, 0);
         Arrays.fill(sizes, capacity);
@@ -43,7 +39,7 @@ public final class SortedWindows {
         values[i] = v;
     }
 
-    public void remove(int set, float removed) {
+    private void remove(int set, float removed) {
         int base = set * capacity, end = base + --sizes[set];
         for (int i = indexOf(base, end, Float.floatToIntBits(removed)); i < end; i++) values[i] = values[i + 1];
     }
@@ -62,6 +58,21 @@ public final class SortedWindows {
         a[i] = v;
     }
 
+    /**
+     * Moves the set on to hold x from at - radius to at + radius, as far as there is any of its n values.
+     * Goes through x one by one from 0.
+     */
+    public void slide(int set, float[] x, int n, int radius, int at) {
+        if (at == 0) {
+            sizes[set] = 0;
+            for (int i = 0; i < Math.min(radius, n); i++) insert(set, x[i]);
+        }
+        int gone = at - radius - 1, come = at + radius;
+        if (gone >= 0 && come < n) replace(set, x[gone], x[come]);
+        else if (gone >= 0) remove(set, x[gone]);
+        else if (come < n) insert(set, x[come]);
+    }
+
     private int indexOf(int lo, int hi, int v) {
         while (lo <= hi) {
             int mid = (lo + hi) >>> 1, at = values[mid];
@@ -77,6 +88,7 @@ public final class SortedWindows {
         return (n & 1) == 1 ? middle(set) : 0.5f * (Float.intBitsToFloat(values[set * capacity + n / 2 - 1]) + middle(set));
     }
 
+    // the upper one of an even count
     public float middle(int set) {
         return Float.intBitsToFloat(values[set * capacity + (sizes[set] >> 1)]);
     }

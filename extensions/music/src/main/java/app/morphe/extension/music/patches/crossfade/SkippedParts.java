@@ -12,6 +12,7 @@ import android.graphics.Canvas;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
@@ -76,11 +77,16 @@ public final class SkippedParts {
     /** Injection point. */
     public static boolean drawHeld(Canvas canvas) {
         if (!Engine.ENABLED) return false;
-        PlayerOverlay.Hold hold = PlayerOverlay.current();
-        if (hold == null) return false;
-        SponsorSegment[] shown = hold.outId.equals(segmentsOf) ? segments : hold.outId.equals(lastSegmentsOf) ? lastSegments : null;
-        SegmentPlaybackController.drawSegmentTimeBars(canvas, shown, hold.outLengthMs);
-        return true;
+        try {
+            PlayerOverlay.Hold hold = PlayerOverlay.current();
+            if (hold == null) return false;
+            SponsorSegment[] shown = hold.outId.equals(segmentsOf) ? segments : hold.outId.equals(lastSegmentsOf) ? lastSegments : null;
+            SegmentPlaybackController.drawSegmentTimeBars(canvas, shown, hold.outLengthMs);
+            return true;
+        } catch (Exception e) {
+            CrossfadeLog.error("drawHeld failed", e);
+            return false;
+        }
     }
 
     static boolean update(String id) {
@@ -90,7 +96,7 @@ public final class SkippedParts {
             if (on() && now.id.equals(id) && !id.equals(SegmentPlaybackController.getCurrentVideoId())) return false;
             long[][] ms = read(id);
             Parts was = now;
-            if (was.id.equals(id) ? java.util.Arrays.deepEquals(was.ms, ms) : ms.length == 0 && was.ms.length == 0) {
+            if (was.id.equals(id) ? Arrays.deepEquals(was.ms, ms) : ms.length == 0 && was.ms.length == 0) {
                 return false;
             }
             now = new Parts(id, ms);
@@ -121,7 +127,7 @@ public final class SkippedParts {
             }
             // an undone skip counts for that play, not the next
             long[][] ms = parts(segments, false);
-            if (same && java.util.Arrays.deepEquals(was.ms, ms)) return false;
+            if (same && Arrays.deepEquals(was.ms, ms)) return false;
             next = new Parts(id, ms);
             if (ms.length > 0) CrossfadeLog.info("skipped of " + id + ", next: " + describe(ms));
             return ms.length > 0 || same;

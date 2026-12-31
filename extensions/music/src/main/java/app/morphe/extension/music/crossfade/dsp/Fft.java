@@ -14,8 +14,6 @@ public final class Fft {
 
     private final int size;
     private final int[] bitReverse;
-    private final double[] cos;
-    private final double[] sin;
     // twiddles per stage in butterfly order, stage len at offset len/2 minus 1
     private final double[] stageCos;
     private final double[] stageSin;
@@ -28,8 +26,7 @@ public final class Fft {
         for (int i = 0; i < size; i++) {
             bitReverse[i] = Integer.reverse(i) >>> (32 - bits);
         }
-        cos = new double[size / 2];
-        sin = new double[size / 2];
+        double[] cos = new double[size / 2], sin = new double[size / 2];
         for (int i = 0; i < size / 2; i++) {
             cos[i] = Math.cos(-2.0 * Math.PI * i / size);
             sin[i] = Math.sin(-2.0 * Math.PI * i / size);
@@ -43,6 +40,13 @@ public final class Fft {
                 stageSin[half - 1 + k] = sin[k * step];
             }
         }
+    }
+
+    /** Periodic Hann window. */
+    public static double[] hann(int size) {
+        double[] window = new double[size];
+        for (int i = 0; i < size; i++) window[i] = 0.5 - 0.5 * Math.cos(2.0 * Math.PI * i / size);
+        return window;
     }
 
     public void transform(double[] re, double[] im) {

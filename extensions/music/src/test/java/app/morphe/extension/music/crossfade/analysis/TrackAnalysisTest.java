@@ -14,6 +14,9 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import java.util.Arrays;
+import java.util.Random;
+
 import app.morphe.extension.music.crossfade.testing.ParallelTests;
 import app.morphe.extension.music.crossfade.testing.SyntheticTrack;
 
@@ -73,10 +76,10 @@ public class TrackAnalysisTest {
         SyntheticTrack t = new SyntheticTrack().bpm(124).quiet(4).full(8, false).sweep(1).quiet(8).impact().full(8, false);
         TrackAnalysis a = analyze(t);
         double one = t.partStarts.get(3);
-        assertEquals("lifts " + java.util.Arrays.toString(a.lifts), 1, a.lifts.length);
+        assertEquals("lifts " + Arrays.toString(a.lifts), 1, a.lifts.length);
         assertEquals("the sweep leads into the downbeat", one, a.lifts[0], 0.15);
         assertEquals("the music drops out where the sweep starts", one - t.barSeconds(), a.pushes[0], 0.15);
-        assertEquals("impacts " + java.util.Arrays.toString(a.impacts), 1, a.impacts.length);
+        assertEquals("impacts " + Arrays.toString(a.impacts), 1, a.impacts.length);
         assertEquals("the hit on the downbeat", one, a.impacts[0], 0.05);
     }
 
@@ -86,7 +89,7 @@ public class TrackAnalysisTest {
         SyntheticTrack t = new SyntheticTrack().bpm(150).quiet(4).full(8, false).downsweep(1).full(8, false).quiet(4);
         TrackAnalysis a = analyze(t);
         double one = t.partStarts.get(3);
-        assertEquals("lifts " + java.util.Arrays.toString(a.lifts), 1, a.lifts.length);
+        assertEquals("lifts " + Arrays.toString(a.lifts), 1, a.lifts.length);
         assertEquals("the sweep leads into the downbeat", one, a.lifts[0], 0.15);
         assertEquals("the beat drops out where the sweep starts", one - t.barSeconds(), a.pushes[0], 0.15);
     }
@@ -95,8 +98,8 @@ public class TrackAnalysisTest {
     public void plainSectionChangesAreNoGestures() {
         SyntheticTrack t = new SyntheticTrack().bpm(124).quiet(8).full(16, true).quiet(8).full(8, false).quiet(4);
         TrackAnalysis a = analyze(t);
-        assertEquals("lifts " + java.util.Arrays.toString(a.lifts), 0, a.lifts.length);
-        assertEquals("impacts " + java.util.Arrays.toString(a.impacts), 0, a.impacts.length);
+        assertEquals("lifts " + Arrays.toString(a.lifts), 0, a.lifts.length);
+        assertEquals("impacts " + Arrays.toString(a.impacts), 0, a.impacts.length);
     }
 
     @Test
@@ -115,7 +118,7 @@ public class TrackAnalysisTest {
         int sr = SyntheticTrack.SAMPLE_RATE;
         int frames = sr * 40;
         float[] audio = new float[frames * 2];
-        java.util.Random random = new java.util.Random(7);
+        Random random = new Random(7);
         double[] freqs = {110, 164.8, 220, 277.2, 329.6};
         double[] phases = new double[freqs.length];
         double[] amps = new double[freqs.length];

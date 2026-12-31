@@ -7,19 +7,27 @@
 
 package app.morphe.extension.music.crossfade.analysis;
 
+import static app.morphe.extension.music.crossfade.analysis.AnalysisMath.clamp01;
+import static app.morphe.extension.music.crossfade.analysis.AnalysisMath.median;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-// tempo by autocorrelation of onset envelope, then DP beat tracking (Ellis 2007), then downbeat phase from kick, harmony change and arrangement change (new parts start on the one)
+import app.morphe.extension.music.crossfade.analysis.AnalysisMath.Line;
+
+/**
+ * Tempo by autocorrelation of the onsets, then beats by dynamic programming (Ellis 2007), then which beat is the
+ * first of the bar from kicks, chord changes and changes of the arrangement (new parts start on the one).
+ */
 public final class BeatTracker {
 
-    public static final double MIN_BPM = 60.0;
-    public static final double MAX_BPM = 200.0;
+    private static final double MIN_BPM = 60.0;
+    private static final double MAX_BPM = 200.0;
     private static final double PRIOR_BPM = 120.0;
     private static final double PRIOR_OCTAVES = 1.0;
-    // below this a strong pulse at 2x tempo is the beat, see track
+    // below this a strong pulse at 2x tempo is the beat, see beatLag
     private static final double HALF_TIME_BPM = 80.0;
     private static final int[] REPEATS = {1, 2, 4, 8};
     private static final int STRUCTURE_WINDOW_BEATS = 4;
@@ -39,7 +47,7 @@ public final class BeatTracker {
     // beats that come this much of a beat early or late start on a new phase: under a sixteenth (a quarter)
     private static final double PHASE_JUMP = 0.125;
     private static final int JUMP_BEATS = 4;
-    public static final int BEATS_PER_BAR = 4;
+    static final int BEATS_PER_BAR = 4;
     // a beat's onset peak is clear above this x the median onset within REFINE_MEDIAN_SECONDS
     private static final double REFINE_PEAK_RATIO = 1.5;
     private static final double REFINE_MEDIAN_SECONDS = 1.0;
@@ -87,9 +95,10 @@ public final class BeatTracker {
         // which pulse is the beat: the one that the kick repeats on too, over 2 beats, the bar and 2 bars
         double[] kick = normalizedOnset(f.lowFlux, fr);
         double[] kickAcf = autocorrelation(kick, acf.length, n);
-        int beat = beatLag(onset, kick, acf, kickAcf, minLag, maxLag, n, fr);
+        double[] hits = hits(onset, kick);
+        int beat = beatLag(hits, acf, kickAcf, minLag, maxLag, fr);
         if (beat <= 0) return Result.NONE;
-        return trackAt(f, onset, acf, beat, minLag, maxLag);
+        return trackAt(f, onset, kick, hits, acf, beat, minLag, maxLag);
     }
 
     private static double[] autocorrelation(double[] x, int lags, int n) {
@@ -116,7 +125,8 @@ public final class BeatTracker {
         return sum / REPEATS.length;
     }
 
-    private static int beatLag(double[] onset, double[] kick, double[] acf, double[] kickAcf, int minLag, int maxLag, int n, double fr) {
+    private static int beatLag(double[] hits, double[] acf, double[] kickAcf, int minLag, int maxLag, double fr) {
+        int n = hits.length;
         double kickScale = kickAcf[0] > 0.0 ? acf[0] / kickAcf[0] : 0.0;
         int beat = -1;
         double[] all = new double[maxLag + 1];
@@ -132,10 +142,11 @@ public final class BeatTracker {
         double most = Double.NEGATIVE_INFINITY;
         int close = beat;
         for (int lag = minLag; lag <= maxLag && lag < n; lag++) {
-            if (all[lag] < CLOSE_TEMPO * top || lag > minLag && all[lag - 1] > all[lag] || lag < maxLag && all[lag + 1] >= all[lag]) continue;
-            double hits = gridHits(onset, kick, between(acf, lag)) * prior(60.0 * fr / lag);
-            if (hits > most) {
-                most = hits;
+            if (all[lag] < CLOSE_TEMPO * top || lag > minLag && all[lag - 1] > all[lag]
+                    || lag < maxLag && all[lag + 1] >= all[lag]) continue;
+            double hit = gridSearch(hits, between(acf, lag))[0] * prior(60.0 * fr / lag);
+            if (hit > most) {
+                most = hit;
                 close = lag;
             }
         }
@@ -145,8 +156,7 @@ public final class BeatTracker {
         int pick = beat;
         double level = Double.NEGATIVE_INFINITY;
         for (double r : new double[]{0.5, 1.0, 2.0}) {
-            int center = (int) Math.round(exact * r), l = -1;
-            for (int k = center - 1; k <= center + 1; k++) if (k >= minLag && k <= maxLag && (l < 0 || acf[k] > acf[l])) l = k;
+            int l = strongestNear(acf, (int) Math.round(exact * r), minLag, maxLag);
             if (l < 0) continue;
             double s = acf[l] * prior(60.0 * fr / l);
             if (s > level) {
@@ -155,14 +165,23 @@ public final class BeatTracker {
             }
         }
         if (60.0 * fr / pick < HALF_TIME_BPM) {
-            int center = (int) Math.round(pick / 2.0), doubled = -1;
-            for (int l = Math.max(minLag, center - 1); l <= center + 1; l++) if (doubled < 0 || acf[l] > acf[doubled]) doubled = l;
+            int doubled = strongestNear(acf, (int) Math.round(pick / 2.0), minLag, maxLag);
             if (doubled > 0 && acf[doubled] >= 0.5 * acf[pick]) pick = doubled;
         }
         return pick;
     }
 
-    private static Result trackAt(TrackFeatures f, double[] onset, double[] acf, int bestLag, int minLag, int maxLag) {
+    // -1 if none within a frame of center is allowed
+    private static int strongestNear(double[] acf, int center, int minLag, int maxLag) {
+        int best = -1;
+        for (int lag = Math.max(minLag, center - 1); lag <= Math.min(maxLag, center + 1); lag++) {
+            if (best < 0 || acf[lag] > acf[best]) best = lag;
+        }
+        return best;
+    }
+
+    private static Result trackAt(TrackFeatures f, double[] onset, double[] kickOnset, double[] hitLevel, double[] acf,
+                                  int bestLag, int minLag, int maxLag) {
         int n = f.frameCount;
         double fr = f.frameRate;
         double lag = bestLag;
@@ -174,18 +193,23 @@ public final class BeatTracker {
         double period = lag;
         double tempoClarity = acf[bestLag] / acf[0];
 
-        double[] kickOnset = normalizedOnset(f.lowFlux, fr);
         double[] guide = new double[n];
         for (int i = 0; i < n; i++) guide[i] = onset[i] + 0.5 * kickOnset[i];
         Marks marks = new Marks(f, kickOnset);
         int[] path = dynamicProgramming(guide, period);
-        int[] fixed = fixedGrid(path, guide, onset, kickOnset, period);
-        int[] beatFrames = trimOutlierEdges(trimWeakEdges(unifyPhase(path, guide, kickOnset, n, marks), onset, period), period);
-        int[] evidence = trimOutlierEdges(trimWeakEdges(unifyPhase(path, guide, null, n, marks), onset, period), period);
-        if (fixed != null) {
+        int[] grid = fixedGrid(path, guide, hitLevel, period);
+        boolean fixed = grid != null;
+        // evidence are the beats the tempo and the confidence are read from
+        int[] beatFrames, evidence;
+        if (fixed) {
             int[] heard = trimWeakEdges(path, onset, period);
-            double first = heard.length == 0 ? 0 : heard[0] - period / 2.0, last = heard.length == 0 ? n : heard[heard.length - 1] + period / 2.0;
-            beatFrames = evidence = shifted(Arrays.stream(fixed).filter(b -> b >= first && b <= last).toArray(), marks, period, n);
+            double first = heard.length == 0 ? 0 : heard[0] - period / 2.0;
+            double last = heard.length == 0 ? n : heard[heard.length - 1] + period / 2.0;
+            int[] within = Arrays.stream(grid).filter(b -> b >= first && b <= last).toArray();
+            beatFrames = evidence = shifted(within, marks, period, n);
+        } else {
+            beatFrames = trimEdges(unifyPhase(path, guide, kickOnset, n, marks), onset, period);
+            evidence = trimEdges(unifyPhase(path, guide, null, n, marks), onset, period);
         }
         if (beatFrames.length < 4 || evidence.length < 4) return Result.NONE;
 
@@ -193,7 +217,7 @@ public final class BeatTracker {
         double[] intervals = new double[evidence.length - 1];
         for (int i = 1; i < evidence.length; i++) intervals[i - 1] = evidence[i] - evidence[i - 1];
         double medianInterval = median(intervals);
-        double framesPerBeat = regressionSlope(evidence, 0, evidence.length);
+        double framesPerBeat = regressionSlope(Arrays.stream(evidence).asDoubleStream().toArray(), 0, evidence.length);
         if (!(framesPerBeat > 0) || Math.abs(framesPerBeat - medianInterval) > medianInterval * 0.1) {
             framesPerBeat = medianInterval;
         }
@@ -202,32 +226,25 @@ public final class BeatTracker {
         // tracker adapts to any peaks, even noise, so evidence = rigid grid fitted thru beats (music lines up, noise doesn't)
         double[] fitted = localGrid(evidence);
         double[] raw = detrendedFlux(f.flux, fr);
-        double onBeat = 0.0, offBeat = 0.0, residual = 0.0, rawOn = 0.0, rawOff = 0.0, kickOn = 0.0, kickOff = 0.0, snareOn = 0.0, snareOff = 0.0, between = 0.0;
-        double half = framesPerBeat / 2.0;
-        for (int i = 0; i < evidence.length; i++) {
-            onBeat += evidenceAt(onset, fitted[i], fixed != null);
-            offBeat += evidenceAt(onset, fitted[i] + half, fixed != null);
-            between += 0.5 * (evidenceAt(onset, fitted[i] + 0.5 * half, fixed != null) + evidenceAt(onset, fitted[i] + 1.5 * half, fixed != null));
-            kickOn += evidenceAt(kickOnset, fitted[i], fixed != null);
-            snareOn += evidenceAt(marks.snare, fitted[i], fixed != null);
-            kickOff += evidenceAt(kickOnset, fitted[i] + half, fixed != null);
-            snareOff += evidenceAt(marks.snare, fitted[i] + half, fixed != null);
-            rawOn += evidenceAt(raw, fitted[i], fixed != null);
-            rawOff += evidenceAt(raw, fitted[i] + half, fixed != null);
-            residual += (evidence[i] - fitted[i]) * (evidence[i] - fitted[i]);
-        }
-        onBeat /= evidence.length;
-        offBeat /= evidence.length;
-        between /= evidence.length;
+        double half = framesPerBeat / 2.0, residual = 0.0;
+        for (int i = 0; i < evidence.length; i++) residual += (evidence[i] - fitted[i]) * (evidence[i] - fitted[i]);
         residual = Math.sqrt(residual / evidence.length);
-        double salience = Math.max(rawOn, rawOff) / evidence.length;
-        // off-beat hats + bass make half beat as busy as beat in dance music, kick still marks it: low band accent counts too (else grid on off-beats)
-        double accent = Math.max(clamp01((snareOn - snareOff) / (snareOn + 1e-9) * 1.5), Math.max(clamp01((onBeat - offBeat) / (onBeat + 1e-9) * 1.5),
-                clamp01((kickOn - kickOff) / (kickOn + 1e-9) * 1.5)));
+        double onBeat = evidenceSum(onset, fitted, 0.0, fixed) / evidence.length;
+        double offBeat = evidenceSum(onset, fitted, half, fixed) / evidence.length;
+        double salience = Math.max(evidenceSum(raw, fitted, 0.0, fixed), evidenceSum(raw, fitted, half, fixed))
+                / evidence.length;
+        // off-beat hats and bass make the half beat as busy as the beat in dance music, but kick and snare still mark
+        // it: what stands out most counts
+        double accent = Math.max(standsOut(onBeat, offBeat), Math.max(
+                standsOut(evidenceSum(kickOnset, fitted, 0.0, fixed), evidenceSum(kickOnset, fitted, half, fixed)),
+                standsOut(evidenceSum(marks.snare, fitted, 0.0, fixed), evidenceSum(marks.snare, fitted, half, fixed))));
         // one fixed beat all along whose off-beats are as busy: the pulse is there if both stand out from what is between
-        if (fixed != null) {
-            double pulse = 0.5 * (onBeat + offBeat);
-            accent = Math.max(accent, 1.0 * clamp01((pulse - between) / (pulse + 1e-9) * 1.5));
+        if (fixed) {
+            double between = 0.0;
+            for (double beat : fitted) {
+                between += 0.5 * (evidenceAt(onset, beat + 0.5 * half, true) + evidenceAt(onset, beat + 1.5 * half, true));
+            }
+            accent = Math.max(accent, standsOut(0.5 * (onBeat + offBeat), between / evidence.length));
         }
         // ~1 frame of fit steady, several frames jitter not
         double steadiness = clamp01(1.0 - (residual - 0.8) / 2.0);
@@ -238,7 +255,7 @@ public final class BeatTracker {
 
         double[] beats = refinedBeats(beatFrames, guide, fr);
         // a fixed beat has no jitter of its own, what is left of it is the onsets'
-        if (fixed != null) beats = evened(beats);
+        if (fixed) beats = evened(beats);
         // the hit itself, a frame or two beside the grid: what is read right after a beat needs its start
         int[] hits = new int[beatFrames.length];
         for (int i = 0; i < hits.length; i++) {
@@ -278,14 +295,16 @@ public final class BeatTracker {
         for (int i = 0; i < beats.length; i++) {
             if (Math.floorMod(index[i], BEATS_PER_BAR) == bestPhase) downbeats.add(beats[i]);
         }
-        double[] downbeatArray = new double[downbeats.size()];
-        for (int i = 0; i < downbeatArray.length; i++) downbeatArray[i] = downbeats.get(i);
+        return new Result(bpm, beats, AnalysisMath.toArray(downbeats), confidence, downbeatConfidence);
+    }
 
-        return new Result(bpm, beats, downbeatArray, confidence, downbeatConfidence);
+    // 0 if on is no more than off, 1 from three times as much
+    private static double standsOut(double on, double off) {
+        return clamp01((on - off) / (on + 1e-9) * 1.5);
     }
 
     // beat times in s, finer than a frame (whole frames jitter ~11 ms, an audible flam between two kicks)
-    static double[] refinedBeats(int[] frames, double[] onset, double frameRate) {
+    private static double[] refinedBeats(int[] frames, double[] onset, double frameRate) {
         int n = frames.length;
         double[] pos = new double[n];
         boolean[] clear = new boolean[n];
@@ -318,54 +337,33 @@ public final class BeatTracker {
         return out;
     }
 
+    // each beat on the line through EVEN_BEATS either side
     private static double[] evened(double[] beats) {
         int n = beats.length;
-        double[] out = beats.clone();
-        for (int i = 0; i < n && n >= 2 * REFINE_FIT_BEATS; i++) {
-            int lo = Math.max(0, i - EVEN_BEATS), hi = Math.min(n, i + EVEN_BEATS + 1);
-            double meanX = 0, meanY = 0, sxy = 0, sxx = 0;
-            for (int k = lo; k < hi; k++) {
-                meanX += k;
-                meanY += beats[k];
-            }
-            meanX /= hi - lo;
-            meanY /= hi - lo;
-            for (int k = lo; k < hi; k++) {
-                sxy += (k - meanX) * (beats[k] - meanY);
-                sxx += (k - meanX) * (k - meanX);
-            }
-            out[i] = meanY + sxy / sxx * (i - meanX);
+        if (n < 2 * REFINE_FIT_BEATS) return beats;
+        double[] out = new double[n];
+        for (int i = 0; i < n; i++) {
+            out[i] = Line.through(Math.max(0, i - EVEN_BEATS), Math.min(n, i + EVEN_BEATS + 1), k -> beats[k]).at(i);
         }
         return out;
     }
 
     private static void straighten(double[] pos, boolean[] clear, int from, int to) {
         List<Integer> fit = new ArrayList<>();
-        for (int k = from - 1, got = 0; k >= 0 && got < REFINE_FIT_BEATS; k--) if (clear[k]) { fit.add(k); got++; }
+        for (int k = from - 1; k >= 0 && fit.size() < REFINE_FIT_BEATS; k--) if (clear[k]) fit.add(k);
         int before = fit.size();
-        for (int k = to, got = 0; k < pos.length && got < REFINE_FIT_BEATS; k++) if (clear[k]) { fit.add(k); got++; }
+        for (int k = to; k < pos.length && fit.size() < before + REFINE_FIT_BEATS; k++) if (clear[k]) fit.add(k);
         // a line needs a hold on both sides, else it would extrapolate
         if (before < 4 || fit.size() - before < 4) return;
-        double meanX = 0, meanY = 0;
-        for (int k : fit) {
-            meanX += k;
-            meanY += pos[k];
-        }
-        meanX /= fit.size();
-        meanY /= fit.size();
-        double sxy = 0, sxx = 0;
-        for (int k : fit) {
-            sxy += (k - meanX) * (pos[k] - meanY);
-            sxx += (k - meanX) * (k - meanX);
-        }
-        double slope = sxy / sxx;
+        Line line = Line.through(fit.size(), fit::get, i -> pos[fit.get(i)]);
         // tracker's own beats may skip a period in a breakdown: the line is only for a straight run
         for (int k = from; k < to; k++) {
-            double line = meanY + slope * (k - meanX);
-            if (Math.abs(line - pos[k]) < 0.25 * slope) pos[k] = line;
+            double at = line.at(k);
+            if (Math.abs(at - pos[k]) < 0.25 * line.slope()) pos[k] = at;
         }
     }
 
+    // where between the frames the peak at this lag is, the lag itself if it is no peak
     private static double between(double[] acf, int lag) {
         if (lag < 1 || lag + 1 >= acf.length) return lag;
         double a = acf[lag - 1], b = acf[lag], c = acf[lag + 1];
@@ -386,7 +384,8 @@ public final class BeatTracker {
         return w[w.length / 2];
     }
 
-    public static int[] beatIndices(double[] beats) {
+    // how many beats each is after the first, also where beats are missing in between
+    static int[] beatIndices(double[] beats) {
         int[] index = new int[beats.length];
         if (beats.length < 2) return index;
         double[] intervals = new double[beats.length - 1];
@@ -514,17 +513,13 @@ public final class BeatTracker {
             }
             if (count > 0) for (int c = 0; c < bins; c++) perBeat[i][c] /= count;
         }
-        double[] out = new double[beats.length];
+        double[] out = new double[beats.length], before = new double[bins], after = new double[bins];
         for (int i = 2; i + 2 < beats.length; i++) {
-            double dot = 0.0, na = 0.0, nb = 0.0;
             for (int c = 0; c < bins; c++) {
-                double a = perBeat[i - 2][c] + perBeat[i - 1][c];
-                double b = perBeat[i][c] + perBeat[i + 1][c];
-                dot += a * b;
-                na += a * a;
-                nb += b * b;
+                before[c] = perBeat[i - 2][c] + perBeat[i - 1][c];
+                after[c] = perBeat[i][c] + perBeat[i + 1][c];
             }
-            out[i] = na > 0 && nb > 0 ? 1.0 - dot / Math.sqrt(na * nb) : 0.0;
+            out[i] = AnalysisMath.cosineDistance(before, after);
         }
         return out;
     }
@@ -563,24 +558,7 @@ public final class BeatTracker {
     }
 
     private static double lineSlope(double[] values, int from, int to) {
-        int n = to - from;
-        if (n < 2) return Double.NaN;
-        double meanX = (n - 1) / 2.0, meanY = 0.0;
-        for (int i = from; i < to; i++) meanY += values[i];
-        meanY /= n;
-        double sxy = 0.0, sxx = 0.0;
-        for (int i = 0; i < n; i++) {
-            double dx = i - meanX;
-            sxy += dx * (values[from + i] - meanY);
-            sxx += dx * dx;
-        }
-        return sxy / sxx;
-    }
-
-    private static double regressionSlope(int[] values, int from, int to) {
-        double[] d = new double[to - from];
-        for (int i = from; i < to; i++) d[i - from] = values[i];
-        return regressionSlope(d, 0, d.length);
+        return Line.through(from, to, i -> values[i]).slope();
     }
 
     private static double[] detrendedFlux(float[] flux, double frameRate) {
@@ -596,29 +574,16 @@ public final class BeatTracker {
         return out;
     }
 
-    static double[] normalizedOnset(float[] flux, double frameRate) {
-        int n = flux.length;
-        int half = Math.max(1, (int) Math.round(frameRate * 0.5));
-        double[] prefix = new double[n + 1];
-        for (int i = 0; i < n; i++) prefix[i + 1] = prefix[i] + flux[i];
-        double[] out = new double[n];
+    private static double[] normalizedOnset(float[] flux, double frameRate) {
+        double[] out = detrendedFlux(flux, frameRate);
         double sumSq = 0.0;
-        for (int i = 0; i < n; i++) {
-            int lo = Math.max(0, i - half), hi = Math.min(n, i + half + 1);
-            double mean = (prefix[hi] - prefix[lo]) / (hi - lo);
-            double v = Math.max(0.0, flux[i] - mean);
-            out[i] = v;
-            sumSq += v * v;
-        }
-        double std = Math.sqrt(sumSq / Math.max(1, n));
-        if (std > 0) for (int i = 0; i < n; i++) out[i] /= std;
+        for (double v : out) sumSq += v * v;
+        double std = Math.sqrt(sumSq / Math.max(1, out.length));
+        if (std > 0) for (int i = 0; i < out.length; i++) out[i] /= std;
         return out;
     }
 
-    private static double gridHits(double[] onset, double[] kick, double period) {
-        return gridSearch(hits(onset, kick), period)[0];
-    }
-
+    // onset and kick at each frame or right beside it
     private static double[] hits(double[] onset, double[] kick) {
         int n = onset.length;
         double[] hit = new double[n];
@@ -626,6 +591,7 @@ public final class BeatTracker {
         return hit;
     }
 
+    // the evenly spaced line near this period with the most hits: hits per beat, its period, its start
     private static double[] gridSearch(double[] hit, double period) {
         int n = hit.length;
         double step = period / n;
@@ -642,10 +608,10 @@ public final class BeatTracker {
     }
 
     // produced music keeps one tempo and one phase from start to end: the line that hits the most onsets and kicks
-    private static int[] fixedGrid(int[] path, double[] guide, double[] onset, double[] kick, double period) {
-        int n = onset.length;
+    // null if the path of the tracker hits clearly more
+    private static int[] fixedGrid(int[] path, double[] guide, double[] hit, double period) {
+        int n = hit.length;
         if (path.length < 16) return null;
-        double[] hit = hits(onset, kick);
         double followed = 0.0;
         for (int b : path) followed += hit[b];
         followed /= path.length;
@@ -678,7 +644,7 @@ public final class BeatTracker {
         }
         List<Integer> out = new ArrayList<>();
         for (double t = start; Math.round(t) < n; t += p) if (Math.round(t) >= 0) out.add((int) Math.round(t));
-        return out.stream().mapToInt(Integer::intValue).toArray();
+        return AnalysisMath.toIntArray(out);
     }
 
     private static int[] dynamicProgramming(double[] onset, double period) {
@@ -687,13 +653,16 @@ public final class BeatTracker {
         int[] back = new int[n];
         int minBack = Math.max(1, (int) Math.round(period / 2.0));
         int maxBack = (int) Math.round(period * 2.0);
+        double[] penalty = new double[maxBack + 1];
+        for (int step = minBack; step <= maxBack; step++) {
+            double dev = Math.log(step / period);
+            penalty[step] = TIGHTNESS * dev * dev;
+        }
         for (int i = 0; i < n; i++) {
             double best = Double.NEGATIVE_INFINITY;
             int bestJ = -1;
-            for (int j = i - maxBack; j <= i - minBack; j++) {
-                if (j < 0) continue;
-                double dev = Math.log((i - j) / period);
-                double s = score[j] - TIGHTNESS * dev * dev;
+            for (int j = Math.max(0, i - maxBack); j <= i - minBack; j++) {
+                double s = score[j] - penalty[i - j];
                 if (s > best) {
                     best = s;
                     bestJ = j;
@@ -707,15 +676,12 @@ public final class BeatTracker {
         for (int i = start; i < n; i++) if (score[i] > score[last]) last = i;
 
         List<Integer> frames = new ArrayList<>();
-        for (int i = last; i >= 0; i = back[i]) {
-            frames.add(i);
-            if (back[i] < 0) break;
-        }
-        int[] out = new int[frames.size()];
-        for (int i = 0; i < out.length; i++) out[i] = frames.get(out.length - 1 - i);
-        return out;
+        for (int i = last; i >= 0; i = back[i]) frames.add(i);
+        Collections.reverse(frames);
+        return AnalysisMath.toIntArray(frames);
     }
 
+    // runs of beats that keep their phase, as [from, to)
     private static List<int[]> steadyStretches(int[] beats, double[] intervals) {
         List<int[]> out = new ArrayList<>();
         int start = 0, n = beats.length;
@@ -770,8 +736,10 @@ public final class BeatTracker {
             return out;
         }
 
-        double shift(List<Integer> beats, double period) {
-            double[] kicks = new double[4], snares = new double[4], chords = new double[4], loudKicks = new double[4], loudSnares = new double[4];
+        // how far to move the beats to where most of the marks are: a quarter beat back, not at all, a quarter or a half on
+        double shift(int[] beats, double period) {
+            double[] kicks = new double[4], snares = new double[4], chords = new double[4];
+            double[] loudKicks = new double[4], loudSnares = new double[4];
             for (int q = 0; q < 4; q++) {
                 double d = (q == 3 ? -1 : q) * period / 4.0;
                 for (int b : beats) {
@@ -786,7 +754,8 @@ public final class BeatTracker {
             int best = 0;
             double top = 0.0;
             for (int q = 0; q < 4; q++) {
-                double s = 0.5 * (share(kicks, q) + share(snares, q) + share(loudKicks, q) + share(loudSnares, q)) + CHORD_WEIGHT * share(chords, q);
+                double s = 0.5 * (share(kicks, q) + share(snares, q) + share(loudKicks, q) + share(loudSnares, q))
+                        + CHORD_WEIGHT * share(chords, q);
                 if (s > top) {
                     top = s;
                     best = q;
@@ -802,28 +771,23 @@ public final class BeatTracker {
 
         private double chordChange(int at, int frames) {
             int bins = TrackAnalyzer.CHROMA_BINS;
-            double dot = 0.0, na = 0.0, nb = 0.0;
+            double[] before = new double[bins], after = new double[bins];
             for (int c = 0; c < bins; c++) {
-                double a = 0.0, b = 0.0;
-                for (int k = Math.max(0, at - frames); k < Math.min(f.frameCount, at); k++) a += f.chroma[k * bins + c];
-                for (int k = Math.max(0, at); k < Math.min(f.frameCount, at + frames); k++) b += f.chroma[k * bins + c];
-                dot += a * b;
-                na += a * a;
-                nb += b * b;
+                for (int k = Math.max(0, at - frames); k < Math.min(f.frameCount, at); k++) before[c] += f.chroma[k * bins + c];
+                for (int k = Math.max(0, at); k < Math.min(f.frameCount, at + frames); k++) after[c] += f.chroma[k * bins + c];
             }
-            return na > 0 && nb > 0 ? 1.0 - dot / Math.sqrt(na * nb) : 0.0;
+            return AnalysisMath.cosineDistance(before, after);
         }
     }
 
     private static int[] shifted(int[] beats, Marks marks, double period, int frameCount) {
-        List<Integer> l = new ArrayList<>();
-        for (int b : beats) l.add(b);
-        double d = marks.shift(l, period);
+        double d = marks.shift(beats, period);
         if (d == 0.0) return beats;
         return Arrays.stream(beats).map(b -> (int) Math.round(b + d)).filter(b -> b >= 0 && b < frameCount).toArray();
     }
 
-    static int[] unifyPhase(int[] beats, double[] strength, double[] kick, int frameCount, Marks marks) {
+    // kick null: no stretch keeps its own beats for hitting it
+    private static int[] unifyPhase(int[] beats, double[] strength, double[] kick, int frameCount, Marks marks) {
         if (beats.length < 16) return beats;
         double[] intervals = new double[beats.length - 1];
         for (int i = 1; i < beats.length; i++) intervals[i - 1] = beats[i] - beats[i - 1];
@@ -856,18 +820,9 @@ public final class BeatTracker {
 
         List<Integer> out = new ArrayList<>();
         // walk out from anchor while neighbours keep its tempo
-        int left = anchor;
-        while (left > 0) {
-            int[] seg = segments.get(left - 1);
-            if (seg[1] - seg[0] >= REFINE_FIT_BEATS && Math.abs(segmentPeriod(beats, seg) / anchorPeriod - 1.0) > 0.03) break;
-            left--;
-        }
-        int right = anchor;
-        while (right < segments.size() - 1) {
-            int[] seg = segments.get(right + 1);
-            if (seg[1] - seg[0] >= REFINE_FIT_BEATS && Math.abs(segmentPeriod(beats, seg) / anchorPeriod - 1.0) > 0.03) break;
-            right++;
-        }
+        int left = anchor, right = anchor;
+        while (left > 0 && keepsTempo(beats, segments.get(left - 1), anchorPeriod)) left--;
+        while (right < segments.size() - 1 && keepsTempo(beats, segments.get(right + 1), anchorPeriod)) right++;
         for (int k = 0; k < left; k++) {
             int[] seg = segments.get(k);
             for (int i = seg[0]; i < seg[1]; i++) out.add(beats[i]);
@@ -889,7 +844,7 @@ public final class BeatTracker {
                 regrid.add(beat);
             }
         }
-        double move = marks.shift(regrid, anchorPeriod);
+        double move = marks.shift(AnalysisMath.toIntArray(regrid), anchorPeriod);
         if (move != 0.0) regrid.replaceAll(b -> (int) Math.round(b + move));
         if (kick != null) regrid = keepKickedSegments(beats, segments, left, right, regrid, kick, anchorPeriod);
         for (int frame : regrid) {
@@ -899,32 +854,41 @@ public final class BeatTracker {
             int[] seg = segments.get(k);
             for (int i = seg[0]; i < seg[1]; i++) if (beats[i] > out.get(out.size() - 1)) out.add(beats[i]);
         }
-        int[] result = new int[out.size()];
-        for (int i = 0; i < result.length; i++) result[i] = out.get(i);
-        return result;
+        return AnalysisMath.toIntArray(out);
+    }
+
+    // too short to tell counts as kept
+    private static boolean keepsTempo(int[] beats, int[] seg, double period) {
+        return seg[1] - seg[0] < REFINE_FIT_BEATS
+                || Math.abs((double) (beats[seg[1] - 1] - beats[seg[0]]) / (seg[1] - 1 - seg[0]) / period - 1.0) <= 0.03;
+    }
+
+    private static int[] trimEdges(int[] beats, double[] onset, double period) {
+        return trimOutlierEdges(trimWeakEdges(beats, onset, period), period);
     }
 
     // drop edge beats off the line thru their 16 neighbours (last beat snaps to nearby onset where drums stop, would skew outro)
-    static int[] trimOutlierEdges(int[] beats, double period) {
+    private static int[] trimOutlierEdges(int[] beats, double period) {
         int lo = 0, hi = beats.length;
         double tolerance = 0.06 * period;
         int n = beats.length;
         if (n >= 24) {
             int refFrom = Math.min(16, n / 3), refTo = Math.min(48, n);
-            lo = steadyFrom(beats, 0, 1, refFrom, refTo, tolerance);
-            hi = n - steadyFrom(reversed(beats), 0, 1, refFrom, refTo, tolerance);
+            lo = steadyFrom(beats, refFrom, refTo, tolerance);
+            hi = n - steadyFrom(reversed(beats), refFrom, refTo, tolerance);
         }
-        while (hi - lo > 17 && Math.abs(predicted(beats, lo + 1, lo + 17, lo) - beats[lo]) > tolerance) lo++;
-        while (hi - lo > 17 && Math.abs(predicted(beats, hi - 17, hi - 1, hi - 1) - beats[hi - 1]) > tolerance) hi--;
+        while (hi - lo > 17 && Math.abs(line(beats, lo + 1, lo + 17).at(lo) - beats[lo]) > tolerance) lo++;
+        while (hi - lo > 17 && Math.abs(line(beats, hi - 17, hi - 1).at(hi - 1) - beats[hi - 1]) > tolerance) hi--;
         return Arrays.copyOfRange(beats, lo, hi);
     }
 
     // first index below refFrom where 4 beats in a row lie on line thru [refFrom,refTo), else refFrom
-    private static int steadyFrom(int[] beats, int start, int step, int refFrom, int refTo, double tolerance) {
-        for (int k = start; k < refFrom; k += step) {
+    private static int steadyFrom(int[] beats, int refFrom, int refTo, double tolerance) {
+        Line reference = line(beats, refFrom, refTo);
+        for (int k = 0; k < refFrom; k++) {
             boolean steady = true;
             for (int j = k; j < k + 4 && steady; j++) {
-                steady = Math.abs(predicted(beats, refFrom, refTo, j) - beats[j]) <= tolerance;
+                steady = Math.abs(reference.at(j) - beats[j]) <= tolerance;
             }
             if (steady) return k;
         }
@@ -938,20 +902,8 @@ public final class BeatTracker {
         return r;
     }
 
-    private static double predicted(int[] beats, int from, int to, int index) {
-        double meanX = 0, meanY = 0;
-        for (int k = from; k < to; k++) {
-            meanX += k;
-            meanY += beats[k];
-        }
-        meanX /= to - from;
-        meanY /= to - from;
-        double sxy = 0, sxx = 0;
-        for (int k = from; k < to; k++) {
-            sxy += (k - meanX) * (beats[k] - meanY);
-            sxx += (k - meanX) * (k - meanX);
-        }
-        return meanY + sxy / sxx * (index - meanX);
+    private static Line line(int[] beats, int from, int to) {
+        return Line.through(from, to, k -> beats[k]);
     }
 
     private static List<Integer> keepKickedSegments(int[] beats, List<int[]> segments, int left, int right,
@@ -976,10 +928,6 @@ public final class BeatTracker {
         }
         Collections.sort(out);
         return out;
-    }
-
-    private static double segmentPeriod(int[] beats, int[] seg) {
-        return (double) (beats[seg[1] - 1] - beats[seg[0]]) / Math.max(1, seg[1] - 1 - seg[0]);
     }
 
     // drop beats in near-silent edges (tracker only extrapolates there)
@@ -1015,26 +963,20 @@ public final class BeatTracker {
         for (int i = 0; i < n; i++) {
             int lo = Math.max(0, Math.min(i - radius, n - 2 * radius - 1));
             int hi = Math.min(n, lo + 2 * radius + 1);
-            double meanX = 0, meanY = 0;
-            for (int k = lo; k < hi; k++) {
-                meanX += k;
-                meanY += beats[k];
-            }
-            meanX /= hi - lo;
-            meanY /= hi - lo;
-            double sxy = 0, sxx = 0;
-            for (int k = lo; k < hi; k++) {
-                sxy += (k - meanX) * (beats[k] - meanY);
-                sxx += (k - meanX) * (k - meanX);
-            }
-            double slope = sxx > 0 ? sxy / sxx : 0.0;
-            out[i] = meanY + slope * (i - meanX);
+            out[i] = line(beats, lo, hi).at(i);
         }
         return out;
     }
 
-    private static double evidenceAt(double[] x, double position, boolean line) {
-        return line ? peakAround(x, (int) Math.round(position), 1) : interpolatedPeak(x, position);
+    private static double evidenceSum(double[] x, double[] beats, double offset, boolean fixed) {
+        double sum = 0.0;
+        for (double beat : beats) sum += evidenceAt(x, beat + offset, fixed);
+        return sum;
+    }
+
+    // a fixed grid has no beats of its own to be off, so there a hit a frame beside it counts in full
+    private static double evidenceAt(double[] x, double position, boolean fixed) {
+        return fixed ? peakAround(x, (int) Math.round(position), 1) : interpolatedPeak(x, position);
     }
 
     private static double interpolatedPeak(double[] x, double position) {
@@ -1051,17 +993,5 @@ public final class BeatTracker {
             if (k >= 0 && k < x.length) best = Math.max(best, x[k]);
         }
         return best;
-    }
-
-    static double median(double[] values) {
-        if (values.length == 0) return 0.0;
-        double[] copy = values.clone();
-        Arrays.sort(copy);
-        int mid = copy.length / 2;
-        return copy.length % 2 == 1 ? copy[mid] : 0.5 * (copy[mid - 1] + copy[mid]);
-    }
-
-    static double clamp01(double v) {
-        return Math.max(0.0, Math.min(1.0, v));
     }
 }

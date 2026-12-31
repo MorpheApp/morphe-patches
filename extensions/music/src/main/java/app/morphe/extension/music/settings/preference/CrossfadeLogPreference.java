@@ -16,6 +16,9 @@ import app.morphe.extension.music.patches.crossfade.CrossfadeLog;
 import app.morphe.extension.shared.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.shared.ui.CustomDialog;
 
+/**
+ * Switch of the debug log. Turning it off deletes the saved log.
+ */
 @SuppressWarnings({"unused", "deprecation"})
 public final class CrossfadeLogPreference extends BooleanSettingPreference {
 

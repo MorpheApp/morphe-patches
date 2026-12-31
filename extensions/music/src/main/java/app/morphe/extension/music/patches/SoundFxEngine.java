@@ -277,7 +277,10 @@ public final class SoundFxEngine {
         }
     }
 
-    /** effects for a song crossfade plays on by itself after the player let go of it */
+    /**
+     * Effects for the end of a song that crossfade plays on a track of its own,
+     * after the player let go of the song.
+     */
     public static final class Voice {
         private final SoundFxProcessor processor;
         private ByteBuffer source = ByteBuffer.allocateDirect(0);
@@ -290,7 +293,13 @@ public final class SoundFxEngine {
             this.processor = processor;
         }
 
-        // runs the audio heard right before through the effects so they go on where the player's are
+        /**
+         * Runs the audio heard right before through the effects, so they continue like the
+         * effects of the player did.
+         *
+         * @param angle   8D angle of the player, in radians.
+         * @param seconds How long ago the player had the angle.
+         */
         public void warmUp(float[] pcm, int frames, double angle, double seconds) {
             warmUp(pcm, frames, angle, seconds, profile());
         }
@@ -327,6 +336,9 @@ public final class SoundFxEngine {
         }
     }
 
+    /**
+     * @return The effects the track used so far, or null if it has none. The track continues with new ones.
+     */
     @Nullable
     public static Voice takeOver(@Nullable AudioTrack track, int sampleRate) {
         if (track == null || !isAvailable()) return null;
@@ -338,6 +350,9 @@ public final class SoundFxEngine {
         }
     }
 
+    /**
+     * @return New effects, or null if the effects cannot be used.
+     */
     @Nullable
     public static Voice voice(int sampleRate, int channels) {
         return isAvailable() && channels == 2 ? new Voice(sampleRate) : null;

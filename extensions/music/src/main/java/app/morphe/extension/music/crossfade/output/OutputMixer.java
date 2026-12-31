@@ -98,7 +98,7 @@ public final class OutputMixer {
             this.sourceRate = sourceRate;
             this.sourceChannels = sourceChannels;
             this.capacity = capacity;
-            this.resampling = Resampler.needed(sourceRate, rate);
+            this.resampling = sourceRate != rate;
             this.resampler = resampling ? new Resampler(sourceRate, rate, channels, this::push) : null;
             ring = new float[(outFrames(capacity) + 4096 + 64) * channels];
         }

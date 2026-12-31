@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.patches.jam;
 
+import androidx.annotation.Nullable;
+
 import java.lang.ref.WeakReference;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Future;
@@ -170,7 +172,7 @@ public final class YouTubeMusicBridge {
     private static volatile WeakReference<QueueAccess> queue =
         new WeakReference<>(null);
 
-    // queue for readers outside jam, kept apart so jam stays without one while off
+    // For readers other than jam. Kept apart, so jam has no queue while it is off.
     private static volatile WeakReference<QueueAccess> readable =
         new WeakReference<>(null);
 
@@ -184,6 +186,7 @@ public final class YouTubeMusicBridge {
         return access;
     }
 
+    @Nullable
     public static QueueAccess current() {
         return readable.get();
     }

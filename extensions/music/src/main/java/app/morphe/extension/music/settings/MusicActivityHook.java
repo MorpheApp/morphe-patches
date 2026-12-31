@@ -73,7 +73,8 @@ public class MusicActivityHook extends BaseActivityHook {
     /**
      * Injection point.
      * <p>
-     * the system closes the settings without handleFinish if left with home and the app is opened from the launcher
+     * If the settings are left with the home button and the app is opened again from the launcher,
+     * the system closes the settings without {@code handleFinish}, which shows the restart dialog.
      */
     @SuppressWarnings("unused")
     public static void onMainActivityResume(Activity activity) {

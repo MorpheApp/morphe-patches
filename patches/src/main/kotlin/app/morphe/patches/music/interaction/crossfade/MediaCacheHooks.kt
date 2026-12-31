@@ -181,5 +181,4 @@ internal fun hookMediaCache() {
         addPatchInterface(APP_CACHE_SOURCE_INTERFACE, "patch_read", CacheSourceReadFingerprint.method)
         addPatchInterface(APP_CACHE_SOURCE_INTERFACE, "patch_close", CacheSourceCloseFingerprint.method)
     }
-
 }

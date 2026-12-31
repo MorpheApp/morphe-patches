@@ -7,6 +7,13 @@
 
 package app.morphe.extension.music.crossfade.plan;
 
+import static app.morphe.extension.music.crossfade.plan.Lanes.DRUM_CUT_LEAD;
+import static app.morphe.extension.music.crossfade.plan.Lanes.fade;
+import static app.morphe.extension.music.crossfade.plan.Lanes.filterSweep;
+import static app.morphe.extension.music.crossfade.plan.Lanes.goneBy;
+import static app.morphe.extension.music.crossfade.plan.Lanes.heldFrom;
+import static app.morphe.extension.music.crossfade.plan.Lanes.multiplied;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -65,8 +72,6 @@ public final class TransitionPlanner {
     private static final double MAX_RELEASE_SECONDS = 2.5;
     private static final double CUT_RELEASE_BEATS = 1.0;
     private static final double FILTER_SWEEP_BARS = 2.0;
-    // high-pass at swap, ~600 Hz
-    private static final double FILTER_AT_CUT = 0.43;
 
     private static final double SWEEP_RELEASE_BEATS = 2.0;
     // share of cut cost an outro keeps if incoming carries groove
@@ -119,9 +124,6 @@ public final class TransitionPlanner {
     // min diff (s) to list alternatives apart
     private static final double MIN_ALTERNATIVE_GAP = 1.5;
 
-    private static final double DRUM_CUT_SECONDS = 0.03;
-    private static final double DRUM_CUT_LEAD = 0.01;
-
     private static final double UNMATCHED_TONAL_OVERLAP = 0.6;
     private static final double LEAD_PRESENT = 0.35;
     private static final double LAYER_GAP_SECONDS = 1.0;
@@ -169,9 +171,6 @@ public final class TransitionPlanner {
     private static final double NATURAL_TAIL_MAX_SECONDS = 6.0;
     // falls this much over the tail (a held note isn't a decay)
     private static final double NATURAL_TAIL_FALL_DB = 12.0;
-    private static final double NATURAL_TAIL_CLOSE = 0.5;
-    // shortest lane fade so no click
-    private static final double MIN_RAMP_SECONDS = 0.25;
 
     private final TrackAnalysis out, in;
     private final TransitionSettings s;
@@ -313,8 +312,7 @@ public final class TransitionPlanner {
             }
         }
 
-        TransitionPlan.Kind kind;
-        kind = match ? TransitionPlan.Kind.BASS_SWAP : TransitionPlan.Kind.BLEND;
+        TransitionPlan.Kind kind = match ? TransitionPlan.Kind.BASS_SWAP : TransitionPlan.Kind.BLEND;
 
         note("Keys: outgoing %s, incoming %s", Harmony.name(out.key), Harmony.name(in.key));
 
@@ -435,11 +433,11 @@ public final class TransitionPlanner {
             }
             boolean wide = longBuild(start, inStart, h, barA);
             if (!wide) d = Math.max(d, Math.min(endA - start, swapAt + barA));
-            lanes = bassSwapLanes(d, swapAt, s.bassSwapBeats * beatA, s.drumStagger * 0.25, barA, wide);
+            lanes = Lanes.bassSwap(d, swapAt, s.bassSwapBeats * beatA, s.drumStagger * 0.25, barA, wide);
             if (wide) notes.add("Long build: the keys fit and the outgoing melody plays on, the incoming rises under it across the window");
             note("Bass swap at %s on the downbeat", clock(start + swapAt));
         } else if (under) {
-            lanes = bassSwapLanes(d, handoff, s.bassSwapBeats * beatA, s.drumStagger * 0.25, INTRO_OPEN_BARS * barA, false);
+            lanes = Lanes.bassSwap(d, handoff, s.bassSwapBeats * beatA, s.drumStagger * 0.25, INTRO_OPEN_BARS * barA, false);
             double quiet = underLevel(out, in, start, inStart, handoff, INTRO_OPEN_BARS * barA, barA,
                     lanes.in.mid, lanes.in.high, s.overlapHeadroomDb);
             if (quiet < 1.0) {
@@ -450,8 +448,8 @@ public final class TransitionPlanner {
                 note("Loud intro: it stays %.1f dB down until the outgoing stops", -20.0 * Math.log10(quiet));
             }
         } else {
-            lanes = blendLanes(d, s.drumStagger);
-            if (!Double.isNaN(handoff)) lanes = pivoted(lanes, d, handoff);
+            lanes = Lanes.blend(d, s.drumStagger);
+            if (!Double.isNaN(handoff)) lanes.pivotOn(d, handoff);
         }
         if (h != null) {
             double leadAt = h.leadAt;
@@ -463,19 +461,19 @@ public final class TransitionPlanner {
             // unmatched: outgoing attacks leave with the melody, swap holds incoming attacks too
             boolean clear = overlap < SEPARATE_LEAD_OVERLAP && Double.isNaN(release)
                     && mo.max(start + handoff, start + handoff + leadSwapSeconds(beatA)) > LEAD_PRESENT;
-            handoffLanes(lanes, d, handoff, leadAt, overlap, kind == TransitionPlan.Kind.BLEND,
-                    tonalSwapSeconds(beatA), leadSwapSeconds(beatA), outLead, inLead, outBeatless || !match && !under,
+            lanes.handOver(handoff, leadAt, overlap, kind == TransitionPlan.Kind.BLEND,
+                    tonalSwapSeconds(beatA), leadSwapSeconds(beatA), d, outLead, inLead, outBeatless || !match && !under,
                     inBeatless || !match && overlap < SEPARATE_LEAD_OVERLAP, clear, release, naturalTail && !tailCovered);
             // matched but clashing keys: all swap at handoff, drums too
             if (beatCut && !under || match && overlap < SEPARATE_LEAD_OVERLAP) {
                 drumsCut = true;
-                cutDrums(lanes, handoff, !outBeatless, !inBeatless);
+                lanes.cutDrums(handoff, !outBeatless, !inBeatless);
                 note("Drums cut at %s: %s", clock(start + handoff),
                         beatCut ? "the outgoing beat ends its bar, the incoming one starts on its downbeat"
                                 : "keys clash, so the beats swap instead of overlapping");
                 // matched: rest goes with drums, no tail over incoming beat
                 if (match) {
-                    cutAll(lanes, handoff, !Double.isNaN(release));
+                    lanes.cutAll(handoff, !Double.isNaN(release));
                     notes.add(Double.isNaN(release)
                             ? String.format(Locale.US, "Hard cut at %s: everything swaps with the drums",
                             clock(start + handoff))
@@ -483,7 +481,7 @@ public final class TransitionPlanner {
                             clock(start + handoff)));
                     // later swap layers incoming drums in before
                     if (handoff > IMPACT_TOLERANCE && !inBeatless) {
-                        layerDrums(lanes, handoff, overlap);
+                        lanes.layerDrums(handoff, overlap);
                         note("Layered: the incoming drums build from %s, its kick and the rest wait for the swap",
                                 clock(start));
                     }
@@ -519,7 +517,7 @@ public final class TransitionPlanner {
             boolean outDrums = out.driveBetween(start, start + d) >= BEATLESS_DRIVE * out.bodyDrive;
             boolean inDrums = in.driveBetween(inStart, inStart + ratio * d) >= BEATLESS_DRIVE * in.bodyDrive;
             if (outDrums && inDrums) {
-                swapDrums(lanes, under ? handoff : swapAt);
+                lanes.swapDrums(under ? handoff : swapAt);
                 note("Drums swap at %s with the bass", clock(start + (under ? handoff : swapAt)));
             }
         }
@@ -597,7 +595,7 @@ public final class TransitionPlanner {
             lanes.out.transients = beatGone;
             lanes.out.mid = lanes.out.high = lanes.out.sustain = lanes.out.lead = rings;
             lanes.out.vocals = null;
-            openIncoming(lanes);
+            lanes.openIncoming();
             d = Math.max(d, at + ring);
             outEnd = Math.max(outEnd, at + ring);
             filterOut = false;
@@ -617,7 +615,7 @@ public final class TransitionPlanner {
                     Shape.ONE_MINUS_COS);
             lanes.out.transients = lanes.out.sustain = lanes.out.lead = Envelope.UNITY;
             lanes.out.vocals = null;
-            openIncoming(lanes);
+            lanes.openIncoming();
             dropNotes(notes, "Bass swap at", "Drums cut at", "Hard cut at", "Vocal layer", "Release");
             boolean hit = hitsPush(inStart, inStart + ratio * handoff, start + handoff);
             note("%s at %s: its sweep rides on until %s, %s and its highs fade",
@@ -644,11 +642,11 @@ public final class TransitionPlanner {
                 candidates, s.tempoReturnBars * barB, beatA);
     }
 
-    // speed that keeps the two grids in phase thru the overlap, or NaN to keep the tempo-window one
     private void note(String format, Object... args) {
         notes.add(String.format(Locale.US, format, args));
     }
 
+    // speed that keeps the two grids in phase thru the overlap, or NaN to keep the tempo-window one
     private double overlapFit(double start, double d, double entry, double anchor, double beat, double maxStretchPercent) {
         if (Double.isNaN(out.trackedFrom) || Double.isNaN(in.trackedFrom)) return Double.NaN;
         double from = start, to = start + d;
@@ -1031,7 +1029,7 @@ public final class TransitionPlanner {
                     score += append(why, "quiet", quiet);
 
                     score += append(why, "entry skip", entryCost);
-                    // matched: the incoming opens a bar before the swap (bassSwapLanes), what it plays before goes unheard like a skip
+                    // matched: the incoming opens a bar before the swap (Lanes.bassSwap), what it plays before goes unheard like a skip
                     if (match && !layered && handoff != null && gridA && handoff.at > bar && !longBuild(start, inAt, handoff, bar)) {
                         double head = -W_CUT * loudSeconds(in, inAt, inAt + ratio * (handoff.at - bar), 0.05) / 10.0;
                         score += append(why, "unheard head", head);
@@ -1271,8 +1269,8 @@ public final class TransitionPlanner {
         return clamp(LEAD_SWAP_BEATS * beat, 0.25, 0.8);
     }
 
-    // voiceOver: the outgoing voice singing on over the incoming's notes in a clashing key costs picks moments in
-    // overlap where melody passes over
+    // picks the moment in the overlap where the melody passes over. voiceOver: the outgoing voice singing on over the
+    // incoming's notes in a clashing key costs
     private Handoff handoff(double start, double d, double entry, double only, double stop, boolean voiceOver) {
         // a bass swap: the outgoing leaves over the bar after the swap, whatever the window still holds
         boolean barExit = match;
@@ -1717,8 +1715,7 @@ public final class TransitionPlanner {
         return playsIntro(inAt, arrival) || arrivesAt(arrival);
     }
 
-    // incoming from inAt to t plays real opening music (not near-silent pre-roll like video ambience, leaves a hole
-    // under a sweep) where the first full part starts when the entry leads up to it with little beat, NaN if it doesn't
+    // where the first full part starts when the entry leads up to it with little beat, NaN if it doesn't
     static double dropAfterIntro(TrackAnalysis in, double entry, TransitionSettings s) {
         double min = s.minDurationMs / 1000.0, max = Math.max(min, s.maxDurationMs / 1000.0);
         for (TrackAnalysis.Section section : in.sections) {
@@ -1821,6 +1818,8 @@ public final class TransitionPlanner {
         return Math.signum(sure) * clamp((Math.abs(sure) - 2.0) / 2.0, 0.0, 1.0);
     }
 
+    // incoming from inAt to t plays real opening music (not near-silent pre-roll like video ambience, leaves a hole
+    // under a sweep)
     private boolean playsIntro(double inAt, double t) {
         return inAt <= in.leadingSilenceEnd + IMPACT_TOLERANCE
                 && in.loudnessBetween(inAt, t) >= in.bodyLoudnessDb - STOP_SILENT_DB;
@@ -1951,242 +1950,13 @@ public final class TransitionPlanner {
 
     // endregion
 
-    // region Lanes
-
-    // lanes in wall time relative to start. outgoing vocals alone, null = sustain/lead decide
-    private static final class Lanes {
-        DeckAutomation.Builder out = DeckAutomation.builder(), in = DeckAutomation.builder();
-    }
-
-    private static void openIncoming(Lanes l) {
-        l.in = DeckAutomation.builder();
-    }
-
-    // high-pass closing from `from` to FILTER_AT_CUT at `to`, even in pitch, then fully over `close` s
-    private static Envelope filterSweep(double from, double to, double hold, double close) {
-        if (to <= from) from = to - 1e-3;
-        return Envelope.startingAt(from, 1.0).to(to, FILTER_AT_CUT, Shape.LINEAR).hold(to + hold)
-                .to(to + hold + close, 0.0, Shape.SINE).build();
-    }
-
-    private static Envelope fade(double from, double to, double start, double end, Shape shape) {
-        if (end <= start) end = start + 1e-3;
-        return Envelope.startingAt(start, from).to(end, to, shape).build();
-    }
-
-    // silent just before a cut at `at`
-    private static Envelope goneBy(double at) {
-        return fade(1.0, 0.0, at - DRUM_CUT_LEAD - DRUM_CUT_SECONDS, at - DRUM_CUT_LEAD, Shape.LINEAR);
-    }
-
-    private static Envelope fullBy(double before, double at) {
-        return fade(before, 1.0, at - DRUM_CUT_LEAD - DRUM_CUT_SECONDS, at - DRUM_CUT_LEAD, Shape.LINEAR);
-    }
-
-    private static Envelope fadeOut(double d, double u0, double u1) {
-        return fade(1.0, 0.0, u0 * d, u1 * d, Shape.ONE_MINUS_COS);
-    }
-
-    private static Envelope fadeIn(double d, double u0, double u1) {
-        return fade(0.0, 1.0, u0 * d, u1 * d, Shape.SINE);
-    }
-
-    private static Lanes blendLanes(double d, double stagger) {
-        Lanes l = new Lanes();
-        l.in.high = fadeIn(d, 0.0, 0.55);
-        l.in.mid = fadeIn(d, 0.1, 0.65);
-        l.in.low = fadeIn(d, 0.4, 0.7);
-        l.out.low = fadeOut(d, 0.4, 0.7);
-        l.out.mid = fadeOut(d, 0.35, 1.0);
-        l.out.high = fadeOut(d, 0.45, 1.0);
-        drumLanes(l, stagger, 0.15 * d, 0.5 * d, 0.55 * d, 0.95 * d);
-        return l;
-    }
-
-    // ramps of a bar around the swap, not the whole window: the incoming opens over the bar before (highs first), the
-    // outgoing leaves over the bar after
+    // may the bass swap build across the whole window: the keys fit and the outgoing melody plays on to the swap
     private boolean longBuild(double start, double inAt, Handoff h, double bar) {
         if (h == null || h.at <= 0.0 || h.compatibility < LONG_BUILD_HARMONY) return false;
         if (mo.tonalSeconds(start, start + h.at) < LONG_BUILD_MELODY * h.at) return false;
         // incoming lead heard over the outgoing's music before the swap (leads pass early)
         double early = h.leadAt < h.at - bar ? mi.seconds(inAt + ratio * h.leadAt, inAt + ratio * h.at) : 0.0;
         return early < 0.5 * bar;
-    }
-
-    // `wide`: ramps across the whole window (longBuild), else over a bar each side of the swap
-    private static Lanes bassSwapLanes(double d, double swapAt, double swapSeconds, double stagger, double bar, boolean wide) {
-        Lanes l = new Lanes();
-        double half = Math.max(0.01, swapSeconds / 2.0);
-        double open = Math.max(0.0, swapAt - Math.min(swapAt, bar)), close = wide ? d : Math.min(d, swapAt + bar);
-        l.in.low = fade(0.0, 1.0, swapAt - half, swapAt + half, Shape.SINE);
-        l.out.low = fade(1.0, 0.0, swapAt - half, swapAt + half, Shape.ONE_MINUS_COS);
-        l.in.high = fade(0.0, 1.0, wide ? 0.0 : open, swapAt, Shape.SINE);
-        l.in.mid = wide ? fade(0.0, 1.0, 0.15 * d, Math.min(d, swapAt + 0.15 * d), Shape.SINE)
-                : fade(0.0, 1.0, open + 0.25 * (swapAt - open), swapAt, Shape.SINE);
-        l.out.mid = fade(1.0, 0.0, swapAt, close, Shape.ONE_MINUS_COS);
-        l.out.high = fade(1.0, 0.0, wide ? Math.max(0.0, swapAt - 0.1 * d) : swapAt, close, Shape.ONE_MINUS_COS);
-        if (wide) drumLanes(l, stagger, 0.15 * d, 0.5 * d, 0.55 * d, 0.95 * d);
-        else drumLanes(l, stagger, open, swapAt, swapAt, close);
-        return l;
-    }
-
-    // move blend middle to pivot, stretch halves onto [0,pivot] and [pivot,d]
-    private static Lanes pivoted(Lanes l, double d, double pivot) {
-        java.util.function.DoubleUnaryOperator map = t -> t <= d / 2.0 ? pivot * (t / (d / 2.0))
-                : pivot + (d - pivot) * ((t - d / 2.0) / (d / 2.0));
-        l.out.map(e -> e.timeMapped(map));
-        l.in.map(e -> e.timeMapped(map));
-        return l;
-    }
-
-    private static void handoffLanes(Lanes l, double d, double at, double leadAt, double overlap, boolean blend,
-                                     double tonalSwap,
-                                     double leadSwap, boolean outLead, boolean inLead, boolean outBeatless,
-                                     boolean inBeatless, boolean clear, double release, boolean naturalTail) {
-        double closed = clamp(overlap, 0.0, 1.0);
-        if (closed < 1.0) {
-            double inFrom = at - 0.25 * tonalSwap, inTo = at + 0.75 * tonalSwap;
-            // cleared outgoing / far-under tail hardly clashes with incoming at full: incoming chords come with downbeat so no gap
-            l.in.sustain = clear || !Double.isNaN(release)
-                    ? Envelope.startingAt(at, closed).to(at + DRUM_CUT_SECONDS, 1.0, Shape.LINEAR).build()
-                    : Envelope.startingAt(Math.max(0.0, Math.min(inFrom, d)), closed)
-                    .to(Math.max(0.0, inTo), 1.0, Shape.SINE).build();
-            l.out.sustain = clear
-                    ? Envelope.startingAt(at - 0.5 * leadSwap, 1.0).to(at, closed, Shape.ONE_MINUS_COS).build()
-                    : naturalTail
-                    // the tail fades on its own: held, closed only as it dies
-                    ? Envelope.startingAt(at + Math.max(0.0, release - NATURAL_TAIL_CLOSE), 1.0)
-                    .to(at + release, closed, Shape.ONE_MINUS_COS).build()
-                    : !Double.isNaN(release)
-                    ? Envelope.startingAt(at, 1.0).to(at + release, closed, Shape.INVERSE_SQUARE).build()
-                    : Envelope.startingAt(at, 1.0).to(at + tonalSwap, closed, Shape.ONE_MINUS_COS).build();
-            if (outBeatless) l.out.transients = multiplied(l.out.transients, l.out.sustain);
-            if (inBeatless) l.in.transients = multiplied(l.in.transients, l.in.sustain);
-            double open = at + 0.5 * tonalSwap;
-            l.in.mid = completedBy(l.in.mid, open, closed);
-            l.in.high = completedBy(l.in.high, open, closed);
-            if (blend) {
-                double half = 0.5 * tonalSwap;
-                l.in.low = squeezed(l.in.low, at, half, closed);
-                l.out.low = squeezed(l.out.low, at, half, closed);
-            }
-        }
-        if (outLead && Double.isNaN(release)) {
-            double end = clear ? Math.min(leadAt, at) : leadAt + leadSwap;
-            l.out.lead = Envelope.startingAt(end - (clear ? 0.5 : 1.0) * leadSwap, 1.0).to(end, 0.0, Shape.ONE_MINUS_COS).build();
-        }
-        if (inLead) l.in.lead = Envelope.startingAt(leadAt, 0.0).to(leadAt + leadSwap, 1.0, Shape.SINE).build();
-    }
-
-    private static Envelope multiplied(Envelope a, Envelope b) {
-        java.util.TreeSet<Double> times = new java.util.TreeSet<>();
-        for (Envelope e : new Envelope[]{a, b}) {
-            for (int i = 0; i < e.pointCount(); i++) {
-                times.add(e.timeAt(i));
-                if (i + 1 < e.pointCount() && e.valueAtPoint(i) != e.valueAtPoint(i + 1)) {
-                    for (double t = e.timeAt(i) + 0.02; t < e.timeAt(i + 1); t += 0.02) times.add(t);
-                }
-            }
-        }
-        Envelope.Builder out = null;
-        for (double t : times) {
-            double v = a.valueAt(t) * b.valueAt(t);
-            out = out == null ? Envelope.startingAt(t, v) : out.to(t, v, Shape.LINEAR);
-        }
-        return out.build();
-    }
-
-    private static Envelope completedBy(Envelope lane, double time, double closed) {
-        double end = lane.endTime(), start = lane.startTime();
-        if (end <= time) return lane;
-        double newEnd = closed * end + (1.0 - closed) * time;
-        // never a jump, start earlier instead
-        double newStart = Math.min(start, newEnd - MIN_RAMP_SECONDS);
-        double scale = (newEnd - newStart) / Math.max(1e-6, end - start);
-        return lane.timeMapped(t -> newStart + (t - start) * scale);
-    }
-
-    // lane pulled toward `at`, plays out within `half` s either side, scaled by closed overlap
-    private static Envelope squeezed(Envelope lane, double at, double half, double closed) {
-        double before = Math.max(1e-6, at - lane.startTime()), after = Math.max(1e-6, lane.endTime() - at);
-        double pre = closed + (1.0 - closed) * Math.min(1.0, half / before);
-        double post = closed + (1.0 - closed) * Math.min(1.0, half / after);
-        return lane.timeMapped(t -> t < at ? at - (at - t) * pre : at + (t - at) * post);
-    }
-
-    private static void drumLanes(Lanes l, double stagger, double outFrom, double outTo, double inFrom, double inTo) {
-        stagger = clamp(stagger, 0.0, 1.0);
-        l.out.transients = stagger <= 0.0 ? Envelope.UNITY : fade(1.0, 1.0 - stagger, outFrom, outTo, Shape.SMOOTHSTEP);
-        l.in.transients = stagger <= 0.0 ? Envelope.UNITY : fade(1.0 - stagger, 1.0, inFrom, inTo, Shape.SMOOTHSTEP);
-    }
-
-    // swap drums on downbeat `at`: outgoing gone just before (no kick there), incoming full from it
-    private static void cutDrums(Lanes l, double at, boolean out, boolean in) {
-        if (out) l.out.transients = multiplied(l.out.transients, goneBy(at));
-        if (in) {
-            l.in.transients = fullBy(0.0, at);
-            openBands(l, at);
-        }
-    }
-
-    private static void openBands(Lanes l, double at) {
-        l.in.low = fullFrom(l.in.low, at);
-        l.in.mid = fullFrom(l.in.mid, at);
-        l.in.high = fullFrom(l.in.high, at);
-    }
-
-    // swap everything on `at` like cutDrums. `release` = only outgoing bass goes, mids/highs left to the release
-    private static void cutAll(Lanes l, double at, boolean release) {
-        Envelope gone = goneBy(at);
-        l.out.low = multiplied(l.out.low, gone);
-        if (!release) {
-            l.out.mid = multiplied(l.out.mid, gone);
-            l.out.high = multiplied(l.out.high, gone);
-        }
-        openBands(l, at);
-        l.in.transients = fullFrom(l.in.transients, at);
-        l.in.sustain = fullFrom(l.in.sustain, at);
-        l.in.lead = fullFrom(l.in.lead, at);
-    }
-
-    // layered swap build before cut at `at`: incoming drums rise over first half via mids+highs only (kick low end would double). bass/tonal/lead stay till cut
-    private static void layerDrums(Lanes l, double at, double closed) {
-        Envelope rise = Envelope.startingAt(0.0, 0.0).to(0.5 * at, 1.0, Shape.SINE).build();
-        l.in.transients = rise;
-        l.in.mid = rise;
-        l.in.high = rise;
-        l.in.low = fullBy(0.0, at);
-        l.in.sustain = fullBy(clamp(closed, 0.0, 1.0), at);
-        l.in.lead = fullBy(0.0, at);
-    }
-
-    private static Envelope heldFrom(Envelope lane, double at) {
-        Envelope.Builder b = Envelope.startingAt(lane.startTime(), lane.valueAtPoint(0));
-        for (int i = 1; i < lane.pointCount() && lane.timeAt(i) < at; i++) {
-            b.to(lane.timeAt(i), lane.valueAtPoint(i), lane.shapeAt(i - 1));
-        }
-        return at > lane.startTime() ? b.to(at, lane.valueAt(at), Shape.LINEAR).build() : b.build();
-    }
-
-    private static Envelope fullFrom(Envelope lane, double at) {
-        double from = at - DRUM_CUT_LEAD - DRUM_CUT_SECONDS, to = at - DRUM_CUT_LEAD;
-        double first = Math.min(lane.startTime(), from);
-        Envelope.Builder b = Envelope.startingAt(first, lane.valueAt(first));
-        for (int i = 1; i < lane.pointCount() && lane.timeAt(i) < from; i++) {
-            if (lane.timeAt(i) > first) b.to(lane.timeAt(i), lane.valueAtPoint(i), lane.shapeAt(i - 1));
-        }
-        if (from > first) b.to(from, lane.valueAt(from), Shape.LINEAR);
-        return b.to(to, 1.0, Shape.LINEAR).build();
-    }
-
-    // like cutDrums but incoming drums keep playing before (kick held by bass lane), full on downbeat
-    private static void swapDrums(Lanes l, double at) {
-        double from = at - DRUM_CUT_LEAD - DRUM_CUT_SECONDS, to = at - DRUM_CUT_LEAD;
-        l.out.transients = multiplied(l.out.transients, goneBy(at));
-        Envelope in = l.in.transients;
-        Envelope.Builder b = Envelope.startingAt(in.startTime(), in.valueAtPoint(0));
-        for (int i = 1; i < in.pointCount() && in.timeAt(i) < from; i++) b.to(in.timeAt(i), in.valueAtPoint(i), in.shapeAt(i - 1));
-        l.in.transients = b.to(from, in.valueAt(from), Shape.LINEAR).to(to, 1.0, Shape.LINEAR).build();
     }
 
     private static TransitionPlan build(TransitionPlan.Kind kind, double start, double d, double inStart,
@@ -2211,8 +1981,6 @@ public final class TransitionPlanner {
         return new TransitionPlan(kind, start, d, inStart, ratio, match, swapAt, handoffAt, tonalOverlap,
                 outgoing, in.build(), notes, candidates);
     }
-
-    // endregion
 
     private static double append(StringBuilder sb, String name, double value) {
         if (Math.abs(value) < 0.005) return value;

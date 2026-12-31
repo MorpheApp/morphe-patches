@@ -15,16 +15,15 @@ import android.util.AttributeSet;
 
 import app.morphe.extension.shared.settings.preference.BooleanSettingPreference;
 
-/** crossfade option that says what it does on and off */
+/**
+ * Switch with a summary for each state, from the strings of its key that end with
+ * {@code _summary_on} and {@code _summary_off}.
+ */
 @SuppressWarnings({"unused", "deprecation"})
 public final class CrossfadeOptionPreference extends BooleanSettingPreference {
 
     public CrossfadeOptionPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public CrossfadeOptionPreference(Context context) {
-        super(context);
     }
 
     @Override

@@ -145,5 +145,4 @@ internal fun hookAudioOutput() {
         )
         it.method.addInstruction(0, "invoke-virtual { p0, p1 }, $configureTap")
     }
-
 }

@@ -16,7 +16,6 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
@@ -33,6 +32,7 @@ import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.shared.MdxMediaRouteButtonPerformClickFingerprint
 import app.morphe.patches.music.shared.MedialibPlayerSeekToFingerprint
+import app.morphe.patches.music.shared.addFileProvider
 import app.morphe.patches.music.video.mode.AudioVideoToggleFingerprint
 import app.morphe.patches.music.video.mode.audioVideoModePatch
 import app.morphe.patches.music.video.playerresponse.Hook
@@ -723,24 +723,6 @@ val crossfadePatch = patch(
 
     finalize {
         // after the package name changes, so the authority fits the patched app
-        resourceXml("AndroidManifest.xml").use { manifest ->
-            val packageName = manifest.root.attribute("package")
-                ?: "com.google.android.apps.youtube.music"
-            val providerName = "app.morphe.extension.music.patches.crossfade.CrossfadeLogProvider"
-            val application = manifest.elements("application").first()
-            val provider = application.elements("provider").firstOrNull {
-                it.attribute("android:name") == providerName
-            }
-            if (provider != null) {
-                provider.setAttribute("android:authorities", "$packageName.morphe.crossfadelog")
-            } else {
-                application.appendChild("provider") {
-                    setAttribute("android:name", providerName)
-                    setAttribute("android:authorities", "$packageName.morphe.crossfadelog")
-                    setAttribute("android:exported", "false")
-                    setAttribute("android:grantUriPermissions", "true")
-                }
-            }
-        }
+        addFileProvider("app.morphe.extension.music.patches.crossfade.CrossfadeLogProvider", "morphe.crossfadelog")
     }
 }

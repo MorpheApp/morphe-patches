@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.crossfade;
 
+import java.util.Arrays;
+
 import app.morphe.extension.music.crossfade.output.PeakLimiter;
 import app.morphe.extension.music.crossfade.dsp.BandSplitter;
 import app.morphe.extension.music.crossfade.dsp.Biquad;
@@ -136,7 +138,7 @@ public final class DeckProcessor {
             resetFilters();
             return;
         }
-        java.util.Arrays.fill(dryDelay, 0f);
+        Arrays.fill(dryDelay, 0f);
         dryPos = 0;
         separator.reset();
         separatorBase = positionFrames;

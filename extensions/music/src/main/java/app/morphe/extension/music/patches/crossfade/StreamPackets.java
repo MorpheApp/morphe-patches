@@ -285,7 +285,10 @@ abstract class StreamPackets {
                 part.delete();
                 return;
             }
-            if (!part.renameTo(file)) part.delete();
+            if (!part.renameTo(file)) {
+                CrossfadeLog.info(() -> "stream header " + key + " not saved, rename failed");
+                part.delete();
+            }
             if (++writes % 100 == 1) trim(dir);
         }
 

@@ -22,7 +22,6 @@ import android.os.SystemClock;
 import android.view.PixelCopy;
 import android.view.SurfaceView;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ImageView;
 
 import androidx.annotation.Nullable;
@@ -30,9 +29,9 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.music.crossfade.plan.TransitionPlan;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
-import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.ViewTree;
 
 import com.google.protobuf.MessageLite;
 
@@ -217,6 +216,8 @@ public final class PlayerOverlay {
     private static PlaybackState pendingState;
 
     private static final Runnable release = () -> release("handoff");
+    private static volatile long releaseAtMs;
+    private static long releaseLeftMs = -1;
 
     private PlayerOverlay() {
     }
@@ -303,9 +304,6 @@ public final class PlayerOverlay {
                     h.inId, handoffMs / 1000.0));
         });
     }
-
-    private static volatile long releaseAtMs;
-    private static long releaseLeftMs = -1;
 
     private static void releaseAt(long uptimeMs) {
         main.removeCallbacks(release);
@@ -403,20 +401,31 @@ public final class PlayerOverlay {
     }
 
     private static void keepLastFrame(Hold h) {
-        ImageView view = pictureView();
-        if (view == null || view.getVisibility() == View.VISIBLE || current() != h) return;
-        SurfaceView video = videoIn(view.getRootView());
-        if (video == null || view.getParent() == null || video.getWidth() <= 0 || !video.getHolder().getSurface().isValid()) return;
-        Bitmap frame = Bitmap.createBitmap(video.getWidth(), video.getHeight(), Bitmap.Config.ARGB_8888);
-        PixelCopy.request(video, frame, result -> {
-            if (result != PixelCopy.SUCCESS || current() != h || h.returning) return;
-            lastFrame = onPlayer(frame, video, view);
-            showHeld(h);
-        }, main);
+        try {
+            ImageView view = pictureView();
+            if (view == null || view.getVisibility() == View.VISIBLE || current() != h) return;
+            if (!(ViewTree.find(view.getRootView(), v -> v instanceof SurfaceView && v.isShown())
+                    instanceof SurfaceView video)) return;
+            if (view.getParent() == null || video.getWidth() <= 0 || !video.getHolder().getSurface().isValid()) return;
+            Bitmap frame = Bitmap.createBitmap(video.getWidth(), video.getHeight(), Bitmap.Config.ARGB_8888);
+            PixelCopy.request(video, frame, result -> {
+                try {
+                    if (result != PixelCopy.SUCCESS || current() != h || h.returning) return;
+                    lastFrame = onPlayer(frame, video, view);
+                    showHeld(h);
+                } catch (Exception e) {
+                    CrossfadeLog.error("overlay: last video frame not shown", e);
+                }
+            }, main);
+        } catch (Exception e) {
+            // the surface can be gone by now
+            CrossfadeLog.error("overlay: last video frame not kept", e);
+        }
     }
 
     private static Bitmap onPlayer(Bitmap frame, View video, View player) {
-        View box = (View) player.getParent();
+        // null once the player is gone from the window
+        if (!(player.getParent() instanceof View box)) return frame;
         int[] at = new int[2], from = new int[2];
         video.getLocationInWindow(at);
         box.getLocationInWindow(from);
@@ -431,19 +440,7 @@ public final class PlayerOverlay {
     @Nullable
     private static ImageView pictureView() {
         return picture.get() instanceof View v
-                ? v.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "player_thumbnail")) : null;
-    }
-
-    @Nullable
-    private static SurfaceView videoIn(View view) {
-        if (view instanceof SurfaceView s && s.isShown()) return s;
-        if (view instanceof ViewGroup group) {
-            for (int i = 0; i < group.getChildCount(); i++) {
-                SurfaceView s = videoIn(group.getChildAt(i));
-                if (s != null) return s;
-            }
-        }
-        return null;
+                ? v.findViewById(ResourceUtils.getIdIdentifier("player_thumbnail")) : null;
     }
 
     /**
@@ -452,33 +449,38 @@ public final class PlayerOverlay {
      * the player is already on the incoming so the app would switch that one, the tap means the song on screen
      */
     public static boolean onSwitchTapped(View view) {
-        Hold h = current();
-        if (h == null || !view.getClass().getName().endsWith("AudioVideoSwitcherToggleView")) return false;
-        Switch s = modeSwitch.get();
-        if (s == null) return true;
-        if (!s.patch_overlayCanSwitch() && !Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()) return false;
-        if (!switchActive()) {
-            Utils.showToastShort(str(switchVideo ? "av_switch_song_unavailable" : "av_switch_video_unavailable"));
-            return true;
-        }
-        h.video = !h.video;
-        h.switched = true;
-        // on the way back the app decides from this one
-        if (h.returning && backMode != null) backMode = userMode(h);
-        CrossfadeLog.info("overlay: " + h.outId + " switched to its " + (h.video ? "video" : "song"));
-        if (s instanceof Drawn d) {
-            Runnable draw = () -> d.patch_overlayDraw(null, null);
-            synchronized (lock) {
-                pendingDraws.put(s, draw);
+        try {
+            Hold h = current();
+            if (h == null || !view.getClass().getName().endsWith("AudioVideoSwitcherToggleView")) return false;
+            Switch s = modeSwitch.get();
+            if (s == null) return true;
+            if (!s.patch_overlayCanSwitch() && !Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()) return false;
+            if (!switchActive()) {
+                Utils.showToastShort(str(switchVideo ? "av_switch_song_unavailable" : "av_switch_video_unavailable"));
+                return true;
             }
-            replayAs(h.video, draw);
+            h.video = !h.video;
+            h.switched = true;
+            // on the way back the app decides from this one
+            if (h.returning && backMode != null) backMode = userMode(h);
+            CrossfadeLog.info("overlay: " + h.outId + " switched to its " + (h.video ? "video" : "song"));
+            if (s instanceof Drawn d) {
+                Runnable draw = () -> d.patch_overlayDraw(null, null);
+                synchronized (lock) {
+                    pendingDraws.put(s, draw);
+                }
+                replayAs(h.video, draw);
+            }
+            Layout page = layout.get();
+            if (page != null) replayAs(h.video, () -> page.patch_overlayMode(artworkMode(layoutMode)));
+            if (h.video && lastFrame != null) showHeld(h);
+            else loadHeld(h);
+            // back at the outgoing to join it, thats the song the app would switch
+            return !h.cameBack;
+        } catch (Exception e) {
+            CrossfadeLog.error("overlay: onSwitchTapped failed", e);
+            return false;
         }
-        Layout page = layout.get();
-        if (page != null) replayAs(h.video, () -> page.patch_overlayMode(artworkMode(layoutMode)));
-        if (h.video && lastFrame != null) showHeld(h);
-        else loadHeld(h);
-        // back at the outgoing to join it, thats the song the app would switch
-        return !h.cameBack;
     }
 
     private static Object userMode(Hold h) {
@@ -491,27 +493,38 @@ public final class PlayerOverlay {
      * a cancelled transition's incoming can have changed the mode though the user never left the outgoing, so decide from the old one
      */
     public static void onQueueSong(Object keeper, Object song) {
-        Object mode = backMode;
-        boolean back = mode != null && song == backSong;
-        backSong = backMode = null;
-        if (back && keeper instanceof ModeKeeper k) k.patch_overlayRemember(mode);
+        try {
+            Object mode = backMode;
+            boolean back = mode != null && song == backSong;
+            backSong = backMode = null;
+            if (back && keeper instanceof ModeKeeper k) k.patch_overlayRemember(mode);
+        } catch (Exception e) {
+            CrossfadeLog.error("overlay: onQueueSong failed", e);
+        }
     }
 
     /** Injection point. */
     public static Object holdMode(Object page, Object mode) {
-        if (page instanceof Layout l) layout = new WeakReference<>(l);
-        Hold h = current();
-        if (h == null || layoutMode == null) {
-            layoutMode = mode;
+        try {
+            if (!Engine.ENABLED) return mode;
+            if (page instanceof Layout l) layout = new WeakReference<>(l);
+            Hold h = current();
+            if (h == null || layoutMode == null) {
+                layoutMode = mode;
+                return mode;
+            }
+            heldMode = mode;
+            // as the user switched it since
+            return h.switched ? mode.getClass().getEnumConstants()[h.video ? 1 : 0] : layoutMode;
+        } catch (Exception e) {
+            CrossfadeLog.error("overlay: holdMode failed", e);
             return mode;
         }
-        heldMode = mode;
-        // as the user switched it since
-        return h.switched ? mode.getClass().getEnumConstants()[h.video ? 1 : 0] : layoutMode;
     }
 
     /** Injection point. */
     public static Object switchMode(Object mode) {
+        if (!Engine.ENABLED) return mode;
         Object drawn = artworkMode(mode);
         // OMV_PREFERRED and OMV_PREFERRED_USER_TRIGGERED
         if (drawn instanceof Enum<?> e) switchVideo = e.ordinal() == 1 || e.ordinal() == 4;
@@ -520,6 +533,7 @@ public final class PlayerOverlay {
 
     /** Injection point. */
     public static Object switchState(Object state) {
+        if (!Engine.ENABLED) return state;
         if (drawsVideo != null && switchState != null) return switchState;
         switchState = state;
         return state;
@@ -549,9 +563,14 @@ public final class PlayerOverlay {
 
     /** Injection point. */
     public static Object artworkMode(Object mode) {
-        Boolean video = drawsVideo;
-        // ATV_PREFERRED (song) is the first constant, OMV_PREFERRED (video) the second
-        return video == null || mode == null ? mode : mode.getClass().getEnumConstants()[video ? 1 : 0];
+        try {
+            Boolean video = drawsVideo;
+            // ATV_PREFERRED (song) is the first constant, OMV_PREFERRED (video) the second
+            return video == null || mode == null ? mode : mode.getClass().getEnumConstants()[video ? 1 : 0];
+        } catch (Exception e) {
+            CrossfadeLog.error("overlay: artworkMode failed", e);
+            return mode;
+        }
     }
 
     /**
@@ -606,26 +625,39 @@ public final class PlayerOverlay {
 
     /** Injection point. */
     public static void onArtworkTaken(Object player) {
-        Hold h = current();
-        if (h != null && player instanceof Artwork) setHeldPicture(heldPicture(h));
+        try {
+            Hold h = current();
+            if (h != null && player instanceof Artwork) setHeldPicture(heldPicture(h));
+        } catch (Exception e) {
+            CrossfadeLog.error("overlay: onArtworkTaken failed", e);
+        }
     }
 
     /** Injection point. */
     public static boolean holdVideo(Object player) {
-        if (!Engine.ENABLED || !(player instanceof Artwork p)) return false;
-        picture = new WeakReference<>(p);
-        Hold h = current();
-        if (h == null || isReplaying()) return false;
-        showHeld(h);
-        return true;
+        try {
+            if (!Engine.ENABLED || !(player instanceof Artwork p)) return false;
+            picture = new WeakReference<>(p);
+            Hold h = current();
+            if (h == null || isReplaying()) return false;
+            showHeld(h);
+            return true;
+        } catch (Exception e) {
+            CrossfadeLog.error("overlay: holdVideo failed", e);
+            return false;
+        }
     }
 
     /** Injection point. */
     public static void onArtworkShown(Object player) {
-        if (!Engine.ENABLED || !(player instanceof Artwork p)) return;
-        picture = new WeakReference<>(p);
-        Hold h = current();
-        if (h != null) setHeldPicture(heldPicture(h));
+        try {
+            if (!Engine.ENABLED || !(player instanceof Artwork p)) return;
+            picture = new WeakReference<>(p);
+            Hold h = current();
+            if (h != null) setHeldPicture(heldPicture(h));
+        } catch (Exception e) {
+            CrossfadeLog.error("overlay: onArtworkShown failed", e);
+        }
     }
 
     static void check(String playingId, long positionMs) {
@@ -661,6 +693,7 @@ public final class PlayerOverlay {
         if (h != null && h.returning && !h.released && h.outId.equals(outId)) release("back to " + outId, true);
     }
 
+    @Nullable
     static Hold current() {
         Hold h = hold;
         // the bridge starts the hold once the end is heard
@@ -679,6 +712,7 @@ public final class PlayerOverlay {
 
     // a transition's cue delays its audio till the next seek, which the player doesnt know
     private static long heard(long positionMs) {
+        if (!Engine.ENABLED) return positionMs;
         AudioTap.Deck deck = GaplessTransition.soughtNow() ? null : AudioTap.latestDeck();
         return deck == null || positionMs < 0 ? positionMs
                 : Math.max(0, positionMs - Math.round(deck.latencySeconds() * 1000));
@@ -697,7 +731,7 @@ public final class PlayerOverlay {
 
     /** hears what the media session gets told as a hold lets go, which skips the other patches' hooks */
     public interface ShownListener {
-        void onShown(MediaSession session, @Nullable MediaMetadata metadata, PlaybackState state);
+        void onShown(@Nullable MediaSession session, @Nullable MediaMetadata metadata, PlaybackState state);
     }
 
     private static final List<ShownListener> shownListeners = new CopyOnWriteArrayList<>();
@@ -706,7 +740,7 @@ public final class PlayerOverlay {
         shownListeners.add(listener);
     }
 
-    private static void tellShown(MediaSession s, @Nullable MediaMetadata metadata, @Nullable PlaybackState state,
+    private static void tellShown(@Nullable MediaSession s, @Nullable MediaMetadata metadata, @Nullable PlaybackState state,
                                   boolean sameSong) {
         if (state == null || metadata == null && !sameSong) return;
         // state can be as old as the hold, use where the player is now
@@ -732,43 +766,48 @@ public final class PlayerOverlay {
 
     /** Injection point. */
     public static boolean holdIndex(Object pager, int from, int to) {
-        if (isReplaying() || !(pager instanceof Pager)) return false;
-        Hold n = hold;
-        if (n != null && n.heard && !n.started && !n.released) start(n);
-        Hold h = current();
-        if (h == null) return false;
-        if (CrossfadeLog.enabled()) CrossfadeLog.info("overlay: pager index " + from + " -> " + to + (h.returning ? ", going back" : ""));
-        long item = QueueReader.currentItem();
-        synchronized (lock) {
-            if (h.joining && to == h.shownIndex) {
-                // screen stays till the outgoing is joined where it is heard
-                if (!h.cameBack) dropPending();
-                h.cameBack = true;
-                return true;
+        try {
+            if (isReplaying() || !(pager instanceof Pager)) return false;
+            Hold n = hold;
+            if (n != null && n.heard && !n.started && !n.released) start(n);
+            Hold h = current();
+            if (h == null) return false;
+            if (CrossfadeLog.enabled()) CrossfadeLog.info("overlay: pager index " + from + " -> " + to + (h.returning ? ", going back" : ""));
+            long item = QueueReader.currentItem();
+            synchronized (lock) {
+                if (h.joining && to == h.shownIndex) {
+                    // screen stays till the outgoing is joined where it is heard
+                    if (!h.cameBack) dropPending();
+                    h.cameBack = true;
+                    return true;
+                }
+                int[] pending = pendingIndex.get(pager);
+                if (pending == null) {
+                    pendingIndex.put((Pager) pager, new int[]{from, to});
+                    h.shownIndex = from;
+                    movedToItem = item;
+                    return true;
+                }
+                if (pending[1] == to) return true;
+                if (item != 0 && item == movedToItem) {
+                    // same song elsewhere in the queue, one was added or moved before it
+                    pending[1] = to;
+                    return true;
+                }
+                if (pending[0] == to && h.outId.equals(h.inId)) {
+                    // repeat turned on, back to the song the pagers still show
+                    pendingIndex.remove(pager);
+                    return true;
+                }
             }
-            int[] pending = pendingIndex.get(pager);
-            if (pending == null) {
-                pendingIndex.put((Pager) pager, new int[]{from, to});
-                h.shownIndex = from;
-                movedToItem = item;
-                return true;
-            }
-            if (pending[1] == to) return true;
-            if (item != 0 && item == movedToItem) {
-                // same song elsewhere in the queue, one was added or moved before it
-                pending[1] = to;
-                return true;
-            }
-            if (pending[0] == to && h.outId.equals(h.inId)) {
-                // repeat turned on, back to the song the pagers still show
-                pendingIndex.remove(pager);
-                return true;
-            }
+            // queue moved on again, a skip, or back to the outgoing, the screen follows it now
+            if (h.returning) release("the queue went back to " + h.outId, true);
+            else release("the queue moved on");
+            return false;
+        } catch (Exception e) {
+            CrossfadeLog.error("overlay: holdIndex failed", e);
+            return false;
         }
-        // queue moved on again, a skip, or back to the outgoing, the screen follows it now
-        if (h.returning) release("the queue went back to " + h.outId, true);
-        else release("the queue moved on");
-        return false;
     }
 
     /** Injection point. */
@@ -804,10 +843,15 @@ public final class PlayerOverlay {
 
     /** Injection point. */
     public static boolean holdShowPanel(Object handler, Object command, Object args) {
-        // from inside an open panel like replies it leads on in that panel
-        if (isReplaying() || current() == null || panelOpen() || !isComments(command)) return false;
-        Utils.showToastShort(str("morphe_music_crossfade_panels_held"));
-        return true;
+        try {
+            // from inside an open panel like replies it leads on in that panel
+            if (isReplaying() || current() == null || panelOpen() || !isComments(command)) return false;
+            Utils.showToastShort(str("morphe_music_crossfade_panels_held"));
+            return true;
+        } catch (Exception e) {
+            CrossfadeLog.error("overlay: holdShowPanel failed", e);
+            return false;
+        }
     }
 
     // comments are the player's song's, other panels come from the button or follow the song on screen
@@ -818,7 +862,7 @@ public final class PlayerOverlay {
     private static boolean panelOpen() {
         Activity activity = Utils.getActivity();
         View panel = activity == null ? null : activity.findViewById(
-                ResourceUtils.getIdentifier(ResourceType.ID, "watch_engagement_panel"));
+                ResourceUtils.getIdIdentifier("watch_engagement_panel"));
         return panel != null && panel.isShown();
     }
 
@@ -847,33 +891,39 @@ public final class PlayerOverlay {
 
     /** Injection point. */
     public static boolean holdTimes(Object bar, long position, long start, long duration, long buffered) {
-        if (!Engine.ENABLED || !(bar instanceof TimeBar)) return false;
-        if (isReplaying()) {
-            SeekBarMarks.times(bar, position, duration);
-            return false;
-        }
-        Hold h = current();
-        Hold ended = ended(position);
-        if (ended != null) {
-            replay(() -> ((TimeBar) bar).patch_overlayTimes(ended.outgoingAt(SystemClock.elapsedRealtime()), start,
-                    ended.outLengthMs, ended.outLengthMs));
+        try {
+            if (!Engine.ENABLED || !(bar instanceof TimeBar)) return false;
+            if (isReplaying()) {
+                SeekBarMarks.times(bar, position, duration);
+                return false;
+            }
+            Hold h = current();
+            Hold ended = ended(position);
+            if (ended != null) {
+                replay(() -> ((TimeBar) bar).patch_overlayTimes(ended.outgoingAt(SystemClock.elapsedRealtime()), start,
+                        ended.outLengthMs, ended.outLengthMs));
+                return true;
+            }
+            if (h == null) {
+                SeekBarMarks.times(bar, position, duration);
+                return false;
+            }
+            synchronized (lock) {
+                lastTimes.put((TimeBar) bar, new long[]{position, start, duration, buffered, SystemClock.uptimeMillis()});
+            }
+            if (!h.incoming(position)) {
+                SeekBarMarks.times(bar, position, duration);
+                return false;
+            }
+            replay(() -> ((TimeBar) bar).patch_overlayTimes(h.outgoing(), start, h.outLengthMs, h.outLengthMs));
             return true;
-        }
-        if (h == null) {
-            SeekBarMarks.times(bar, position, duration);
+        } catch (Exception e) {
+            CrossfadeLog.error("overlay: holdTimes failed", e);
             return false;
         }
-        synchronized (lock) {
-            lastTimes.put((TimeBar) bar, new long[]{position, start, duration, buffered, SystemClock.uptimeMillis()});
-        }
-        if (!h.incoming(position)) {
-            SeekBarMarks.times(bar, position, duration);
-            return false;
-        }
-        replay(() -> ((TimeBar) bar).patch_overlayTimes(h.outgoing(), start, h.outLengthMs, h.outLengthMs));
-        return true;
     }
 
+    @Nullable
     private static Hold ended(long positionMs) {
         Hold h = hold;
         if (h == null || !h.playerEnded(positionMs)) return null;
@@ -906,24 +956,29 @@ public final class PlayerOverlay {
 
     /** Injection point. */
     public static PlaybackState sessionState(MediaSession s, PlaybackState state) {
-        if (!Engine.ENABLED || isReplaying() || state == null) return state;
-        long position = state.getPosition();
-        Hold h = current();
-        Hold ended = ended(position);
-        if (h == null) h = ended;
-        if (h == null) return heard(state);
-        synchronized (lock) {
-            session = s;
-            // player's end is over by the release
-            if (ended == null) pendingState = state;
+        try {
+            if (!Engine.ENABLED || isReplaying() || state == null) return state;
+            long position = state.getPosition();
+            Hold h = current();
+            Hold ended = ended(position);
+            if (h == null) h = ended;
+            if (h == null) return heard(state);
+            synchronized (lock) {
+                session = s;
+                // player's end is over by the release
+                if (ended == null) pendingState = state;
+            }
+            if (ended == null && !h.incoming(position)) return state;
+            int playing = naturalState(state.getState(), h.frozen || SingleOutput.userHolds());
+            long now = SystemClock.elapsedRealtime();
+            return new PlaybackState.Builder(state)
+                    .setState(playing, h.outgoingAt(now), (float) h.clockRate, now)
+                    .setBufferedPosition(h.outLengthMs)
+                    .build();
+        } catch (Exception e) {
+            CrossfadeLog.error("overlay: sessionState failed", e);
+            return state;
         }
-        if (ended == null && !h.incoming(position)) return state;
-        int playing = naturalState(state.getState(), h.frozen || SingleOutput.userHolds());
-        long now = SystemClock.elapsedRealtime();
-        return new PlaybackState.Builder(state)
-                .setState(playing, h.outgoingAt(now), (float) h.clockRate, now)
-                .setBufferedPosition(h.outLengthMs)
-                .build();
     }
 
     private static void replay(Runnable call) {
@@ -956,6 +1011,8 @@ public final class PlayerOverlay {
         PlaybackState state;
         synchronized (lock) {
             h.released = true;
+            // its bridge keeps the rendered audio of the transition
+            hold = null;
             // pagers never left the outgoing, their move to the incoming is dropped and it loads and draws itself again
             if (back && !h.cameBack) dropPending();
             for (Map.Entry<Pager, int[]> e : pendingIndex.entrySet()) {
@@ -1033,7 +1090,7 @@ public final class PlayerOverlay {
         }
     }
 
-    private static String title(MediaMetadata metadata) {
+    private static String title(@Nullable MediaMetadata metadata) {
         if (metadata == null) return "no session metadata";
         if (!CrossfadeLog.TITLES) return "session metadata";
         CharSequence title = metadata.getText(MediaMetadata.METADATA_KEY_TITLE);

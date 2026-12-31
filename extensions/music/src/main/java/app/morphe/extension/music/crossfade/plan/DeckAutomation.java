@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.crossfade.plan;
 
+import java.util.function.UnaryOperator;
+
 /** everything one deck does in a transition, keyed on its own media time in s */
 public final class DeckAutomation {
 
@@ -89,7 +91,7 @@ public final class DeckAutomation {
         public Builder highPass(Envelope e) { highPass = e; return this; }
         public Builder speed(Envelope e) { speed = e; return this; }
 
-        Builder map(java.util.function.UnaryOperator<Envelope> f) {
+        Builder map(UnaryOperator<Envelope> f) {
             master = f.apply(master);
             low = f.apply(low);
             mid = f.apply(mid);

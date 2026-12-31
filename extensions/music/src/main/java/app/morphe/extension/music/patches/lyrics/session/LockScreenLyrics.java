@@ -414,7 +414,7 @@ public final class LockScreenLyrics {
         }
 
         String songId = PlayerOverlay.shownId();
-        if (songId == null || songId.isEmpty()) {
+        if (songId.isEmpty()) {
             songId = songName + " - " + artistName;
         }
         Context context = Utils.getContext();

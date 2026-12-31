@@ -36,7 +36,7 @@ public class SplitAnalysisTest {
         Random random = new Random(1);
         for (int rate : INPUT_RATES) {
             for (int to : new int[]{44100, 48000}) {
-                if (!Resampler.needed(rate, to)) continue;
+                if (rate == to) continue;
                 for (int channels = 1; channels <= 2; channels++) {
                     float[] audio = noise(random, rate * 2 + random.nextInt(999), channels);
                     float[] whole = resample(rate, to, channels, audio, 0, true, 4096);

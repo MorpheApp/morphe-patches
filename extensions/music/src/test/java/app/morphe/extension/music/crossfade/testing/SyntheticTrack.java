@@ -9,6 +9,7 @@ package app.morphe.extension.music.crossfade.testing;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Random;
 
 /** simple four on the floor tracks with known truth, tempo, downbeats, sections, silences, fade out, sung melody */
@@ -201,7 +202,7 @@ public final class SyntheticTrack {
     private static String lrcTime(double t) {
         int m = (int) (t / 60);
         double s = t - m * 60;
-        return String.format(java.util.Locale.US, "[%02d:%05.2f]", m, s);
+        return String.format(Locale.US, "[%02d:%05.2f]", m, s);
     }
 
     private static void addKick(float[] out, double t, double gain) {

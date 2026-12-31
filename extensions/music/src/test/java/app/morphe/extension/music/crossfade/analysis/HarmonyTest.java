@@ -12,6 +12,8 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.util.Arrays;
+
 public class HarmonyTest {
 
     // diatonic scale, tonic, fifth and third weighted up like real music
@@ -49,7 +51,7 @@ public class HarmonyTest {
     public void nothingTonalCannotClash() {
         assertEquals(1.0, Harmony.compatibility(new double[12], scale(0, false)), 1e-9);
         double[] flat = new double[12];
-        java.util.Arrays.fill(flat, 1.0);
+        Arrays.fill(flat, 1.0);
         assertEquals(1.0, Harmony.compatibility(flat, scale(1, false)), 1e-9);
     }
 }

@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -112,11 +113,15 @@ final class SplitDecode {
             }
             first = null;
         } finally {
-            if (first != null) first.release();
+            if (first != null) {
+                // the first part never ran to its end, the others would wait for it
+                shared.cancelled.set(true);
+                first.release();
+            }
             for (Future<?> f : running) {
                 try {
                     f.get();
-                } catch (java.util.concurrent.ExecutionException e) {
+                } catch (ExecutionException e) {
                     // the part that failed first says why, not the ones it stopped
                     if (failure == null || failure instanceof Refused && "another part failed".equals(failure.getMessage())) {
                         failure = e.getCause() instanceof Exception ? (Exception) e.getCause() : e;
@@ -292,9 +297,7 @@ final class SplitDecode {
                         throw new Refused("decodes to " + output.getInteger(MediaFormat.KEY_SAMPLE_RATE) + " Hz x"
                                 + output.getInteger(MediaFormat.KEY_CHANNEL_COUNT));
                     }
-                    if (output.containsKey(MediaFormat.KEY_PCM_ENCODING)) {
-                        encoding = output.getInteger(MediaFormat.KEY_PCM_ENCODING);
-                    }
+                    encoding = TailRender.pcmEncoding(output);
                     continue;
                 }
                 if (out < 0) continue;
@@ -302,9 +305,8 @@ final class SplitDecode {
                 if (info.size > 0) {
                     ByteBuffer buffer = codec.getOutputBuffer(out);
                     if (buffer != null) {
-                        int count = info.size / (encoding == AudioFormat.ENCODING_PCM_FLOAT ? 4 : 2);
                         samples = TailRender.toFloats(buffer, info, encoding, samples);
-                        int n = count / s.channels;
+                        int n = TailRender.sampleCount(info, encoding) / s.channels;
                         if (next == Long.MIN_VALUE) next = placeFirst(s, at, firstPacket, n);
                         done = take(s, samples, next, n);
                         next += n;

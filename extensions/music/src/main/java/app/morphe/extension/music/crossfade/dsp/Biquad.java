@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.crossfade.dsp;
 
+import java.util.Arrays;
+
 /** 2nd order iir (rbj cookbook), transposed df ii, state per channel */
 public final class Biquad {
 
@@ -66,7 +68,7 @@ public final class Biquad {
     }
 
     public void reset() {
-        java.util.Arrays.fill(z1, 0.0);
-        java.util.Arrays.fill(z2, 0.0);
+        Arrays.fill(z1, 0.0);
+        Arrays.fill(z2, 0.0);
     }
 }

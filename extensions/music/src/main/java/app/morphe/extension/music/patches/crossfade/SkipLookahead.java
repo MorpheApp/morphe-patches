@@ -12,6 +12,8 @@ import android.media.MediaCodec;
 import android.media.MediaFormat;
 import android.os.SystemClock;
 
+import androidx.annotation.Nullable;
+
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 import java.util.Locale;
@@ -59,6 +61,7 @@ final class SkipLookahead {
         }
     }
 
+    @Nullable
     static float[] since(String id, AudioTap.Deck deck, double from, double[] startOut) {
         Session s = session;
         if (s == null || !s.id.equals(id) || s.deck != deck || s.epoch != deck.epoch() || s.streams != deck.streamCount()) return null;
@@ -83,6 +86,7 @@ final class SkipLookahead {
                     woken = false;
                 }
             } catch (InterruptedException e) {
+                CrossfadeLog.warn("skip lookahead interrupted", e);
                 return;
             }
             wait = POLL_MS;
@@ -134,10 +138,13 @@ final class SkipLookahead {
                 s.filling = !s.decodeUntil(heard + AHEAD_SECONDS + BATCH_SECONDS);
                 if (s.filling) wait = BEHIND_POLL_MS;
             } catch (Throwable t) {
+                CrossfadeLog.warn("skip lookahead stopped", t);
+                // kept as failed, without it the retry would not wait
                 Session s = session;
-                if (s != null) s.failed = true;
-                CrossfadeLog.info("skip lookahead stopped: " + t);
-                close();
+                if (s != null) {
+                    s.failed = true;
+                    s.release();
+                }
                 retryAt = now + RETRY_MS;
             }
         }
@@ -329,7 +336,7 @@ final class SkipLookahead {
                     MediaFormat output = codec.getOutputFormat();
                     outRate = output.getInteger(MediaFormat.KEY_SAMPLE_RATE);
                     outChannels = output.getInteger(MediaFormat.KEY_CHANNEL_COUNT);
-                    if (output.containsKey(MediaFormat.KEY_PCM_ENCODING)) encoding = output.getInteger(MediaFormat.KEY_PCM_ENCODING);
+                    encoding = TailRender.pcmEncoding(output);
                     continue;
                 }
                 if (index < 0) continue;
@@ -353,9 +360,8 @@ final class SkipLookahead {
         }
 
         private void take(ByteBuffer buffer) {
-            int count = info.size / (encoding == AudioFormat.ENCODING_PCM_FLOAT ? 4 : 2);
             samples = TailRender.toFloats(buffer, info, encoding, samples);
-            int n = count / outChannels;
+            int n = TailRender.sampleCount(info, encoding) / outChannels;
             double t0 = info.presentationTimeUs / 1e6;
             synchronized (this) {
                 for (int f = 0; f < n; f++) {
@@ -378,19 +384,8 @@ final class SkipLookahead {
         }
 
         private void releaseCodec() {
-            if (codec != null) {
-                try {
-                    codec.stop();
-                } catch (Exception e) {
-                    CrossfadeLog.warn("lookahead: decoder not stopped", e);
-                }
-                try {
-                    codec.release();
-                } catch (Exception e) {
-                    CrossfadeLog.warn("lookahead: decoder not released", e);
-                }
-                codec = null;
-            }
+            TailRender.release(codec);
+            codec = null;
             if (packets != null) {
                 try {
                     packets.release();

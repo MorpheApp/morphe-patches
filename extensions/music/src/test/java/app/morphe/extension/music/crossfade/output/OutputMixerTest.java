@@ -14,6 +14,8 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.util.Arrays;
+
 public class OutputMixerTest {
     private static float[] ramp(int frames, int channels, int seed) {
         float[] pcm = new float[frames * channels];
@@ -71,7 +73,7 @@ public class OutputMixerTest {
         assertEquals(500, s.takenAt(1000));
         s.hold(false);
         assertTrue(m.active());
-        assertArrayEquals(java.util.Arrays.copyOfRange(pcm, 500 * 2, 2000 * 2), renderAll(m, 2, 1500, 250), 0f);
+        assertArrayEquals(Arrays.copyOfRange(pcm, 500 * 2, 2000 * 2), renderAll(m, 2, 1500, 250), 0f);
         assertFalse("nothing left", s.hold(true));
     }
 
@@ -227,7 +229,7 @@ public class OutputMixerTest {
         OutputMixer m = new OutputMixer(48000, 1);
         OutputMixer.Stream a = m.open(48000, 1, 1000), b = m.open(48000, 1, 1000);
         float[] ones = new float[1000];
-        java.util.Arrays.fill(ones, 0.25f);
+        Arrays.fill(ones, 0.25f);
         a.write(ones, 0, 1000);
         b.write(ones, 0, 1000);
         a.play();

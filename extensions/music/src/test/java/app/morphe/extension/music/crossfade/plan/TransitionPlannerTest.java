@@ -14,6 +14,11 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.Random;
+
 import app.morphe.extension.music.crossfade.analysis.TrackAnalysis;
 import app.morphe.extension.music.crossfade.analysis.TrackAnalyzer;
 import app.morphe.extension.music.crossfade.analysis.TrackFeatures;
@@ -212,8 +217,8 @@ public class TransitionPlannerTest {
     @Test
     public void copyKeepsEverySetting() throws IllegalAccessException {
         TransitionSettings s = new TransitionSettings();
-        for (java.lang.reflect.Field f : TransitionSettings.class.getFields()) {
-            if (java.lang.reflect.Modifier.isStatic(f.getModifiers()) || java.lang.reflect.Modifier.isFinal(f.getModifiers())) continue;
+        for (Field f : TransitionSettings.class.getFields()) {
+            if (Modifier.isStatic(f.getModifiers()) || Modifier.isFinal(f.getModifiers())) continue;
             Class<?> t = f.getType();
             if (t == boolean.class) f.setBoolean(s, !f.getBoolean(s));
             else if (t == int.class) f.setInt(s, f.getInt(s) + 1);
@@ -222,8 +227,8 @@ public class TransitionPlannerTest {
             else throw new AssertionError("no test value for " + f);
         }
         TransitionSettings c = s.copy();
-        for (java.lang.reflect.Field f : TransitionSettings.class.getFields()) {
-            if (!java.lang.reflect.Modifier.isStatic(f.getModifiers())) assertEquals(f.getName(), f.get(s), f.get(c));
+        for (Field f : TransitionSettings.class.getFields()) {
+            if (!Modifier.isStatic(f.getModifiers())) assertEquals(f.getName(), f.get(s), f.get(c));
         }
     }
 
@@ -234,11 +239,11 @@ public class TransitionPlannerTest {
         float[] audio = b.render();
         int hit = (int) Math.round(4 * b.barSeconds() * SyntheticTrack.SAMPLE_RATE);
         // cymbals fill the gaps between hits like a real recording
-        java.util.Random noise = new java.util.Random(1);
+        Random noise = new Random(1);
         for (int i = 2 * (hit - (int) (1.2 * SyntheticTrack.SAMPLE_RATE)); i < audio.length; i++) {
             audio[i] += (float) (0.05 * noise.nextGaussian());
         }
-        if (stop) java.util.Arrays.fill(audio, 2 * (hit - (int) (0.25 * SyntheticTrack.SAMPLE_RATE)), 2 * hit, 0f);
+        if (stop) Arrays.fill(audio, 2 * (hit - (int) (0.25 * SyntheticTrack.SAMPLE_RATE)), 2 * hit, 0f);
         TrackAnalyzer analyzer = new TrackAnalyzer(SyntheticTrack.SAMPLE_RATE, 2);
         analyzer.feed(audio, 0, audio.length / 2);
         return TrackAnalysis.compute(analyzer.snapshot(), audio.length / 2.0 / SyntheticTrack.SAMPLE_RATE);

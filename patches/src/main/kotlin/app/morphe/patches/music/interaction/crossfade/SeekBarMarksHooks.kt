@@ -7,24 +7,24 @@
 
 package app.morphe.patches.music.interaction.crossfade
 
-import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.fieldAccess
+import app.morphe.patches.music.shared.MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE
 import com.android.tools.smali.dexlib2.Opcode
 
-private const val MARKS_CLASS = "Lapp/morphe/extension/music/patches/crossfade/SeekBarMarks;"
-private const val TIME_BAR = "Lcom/google/android/apps/youtube/music/watchpage/MusicPlaybackControlsTimeBar;"
+private const val MARKS_CLASS = "$EXTENSION_PACKAGE/SeekBarMarks;"
 
 /** player page seek bar drawing itself */
 private object TimeBarDrawFingerprint : Fingerprint(
-    definingClass = TIME_BAR,
+    definingClass = MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE,
     name = "draw",
     returnType = "V"
 )
 
 /** seek bar measuring itself, sets the Rect it draws its bar in */
 private object TimeBarOnMeasureFingerprint : Fingerprint(
-    definingClass = TIME_BAR,
+    definingClass = MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE,
     name = "onMeasure",
     returnType = "V",
     filters = listOf(fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Landroid/graphics/Rect;"))

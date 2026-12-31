@@ -448,8 +448,11 @@ public final class SmartLoudnessPatch {
         return Math.min(1.0f, ceiling / sum);
     }
 
+    /** Volume the last changed track has, as a share of the volume the app gave it. */
     private static volatile float volumeScale = 1.0f;
+    private static volatile float sessionGain = 1.0f;
 
+    /** For crossfade, which plays the end of a song on a track of its own. */
     public static float volumeScale() {
         return volumeScale;
     }
@@ -458,9 +461,10 @@ public final class SmartLoudnessPatch {
         return nativeVolume > 0.0f && Float.isFinite(applied) ? applied / nativeVolume : 1.0f;
     }
 
-    private static volatile float sessionGain = 1.0f;
-
-    // gain applies to all audio of the session, also a song crossfade still plays after the gain changed to the next song's
+    /**
+     * Applies to all audio of the session. For crossfade, which still plays the end of a song
+     * after the gain changed to the one of the next song.
+     */
     public static float sessionGain() {
         return sessionGain;
     }

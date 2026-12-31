@@ -9,8 +9,6 @@ package app.morphe.extension.shared.sponsorblock;
 
 import androidx.annotation.Nullable;
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.Callable;
@@ -22,14 +20,17 @@ import app.morphe.extension.shared.sponsorblock.objects.SegmentCategory;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 import app.morphe.extension.shared.sponsorblock.requests.SBRequester;
 
-/** segments of a video that plays soon, asked for before it does */
+/**
+ * Fetches the segments of a video that is known to play next, before it plays.
+ * Only used by YouTube Music. In other apps nothing is ever fetched ahead.
+ */
 public final class SegmentsAhead {
     private static final int MAX_VIDEOS = 4;
     private static final long RETRY_NANOS = 3_000_000_000L;
     private static final int MAX_ATTEMPTS = 2;
 
-    static final class Lookup {
-        // with other categories the answer is useless
+    private static final class Lookup {
+        /** The result is not used if the enabled categories changed since. */
         final String categories;
         final int attempt;
         final FutureTask<SponsorSegment[]> task;
@@ -61,32 +62,24 @@ public final class SegmentsAhead {
         }
     }
 
-    private static final Map<String, Lookup> lookups = new LinkedHashMap<>();
+    private static final Map<String, Lookup> lookups = Utils.createSizeRestrictedMap(MAX_VIDEOS);
 
     private SegmentsAhead() {
     }
 
+    /**
+     * @return Segments of the video, or null if they are not known yet. The first call starts to fetch
+     *         them, and a later call tries once more if that failed.
+     */
     @Nullable
     public static SponsorSegment[] of(String videoId) {
-        if (!SponsorBlockApi.config().settings().sbEnabled().get()) return null;
+        if (!isEnabled()) return null;
         if (Objects.equals(videoId, SegmentPlaybackController.getCurrentVideoId())) {
             return SegmentPlaybackController.getSegments();
         }
         String categories = SegmentCategory.sponsorBlockAPIFetchCategories;
-        // none on or settings not read yet
-        if (categories.equals("[]")) return null;
-        return of(videoId, categories, () -> Utils.isNetworkConnected()
-                ? SBRequester.fetchSegments(videoId, null, true)
-                : SponsorBlockOfflineStorage.hasSavedSegments(videoId)
-                ? SponsorBlockOfflineStorage.loadSegments(videoId) : null, Utils::runOnBackgroundThread);
-    }
+        if (hasNoCategories(categories)) return null;
 
-    interface Runner {
-        void run(Runnable task);
-    }
-
-    @Nullable
-    static SponsorSegment[] of(String videoId, String categories, Callable<SponsorSegment[]> fetch, Runner runner) {
         Lookup lookup;
         synchronized (lookups) {
             int attempt = 1;
@@ -98,28 +91,34 @@ public final class SegmentsAhead {
                         || System.nanoTime() - lookup.endedNanos < RETRY_NANOS) return known;
                 attempt = lookup.attempt + 1;
             }
-            lookup = new Lookup(categories, attempt, fetch);
-            lookups.remove(videoId);
+            lookup = new Lookup(categories, attempt, () -> fetch(videoId));
             lookups.put(videoId, lookup);
-            for (Iterator<String> it = lookups.keySet().iterator(); lookups.size() > MAX_VIDEOS; ) {
-                it.next();
-                it.remove();
-            }
         }
-        runner.run(lookup.task);
+        Utils.runOnBackgroundThread(lookup.task);
         return null;
     }
 
+    @Nullable
+    private static SponsorSegment[] fetch(String videoId) {
+        if (Utils.isNetworkConnected()) {
+            return SBRequester.fetchSegments(videoId, null, true);
+        }
+        return SponsorBlockOfflineStorage.hasSavedSegments(videoId)
+                ? SponsorBlockOfflineStorage.loadSegments(videoId)
+                : null;
+    }
+
+    /**
+     * @return If {@link #of(String)} returns null now, but can still return the segments later.
+     */
     public static boolean pending(String videoId) {
-        if (!SponsorBlockApi.config().settings().sbEnabled().get()) return false;
+        if (!isEnabled()) return false;
         if (Objects.equals(videoId, SegmentPlaybackController.getCurrentVideoId())) {
             return SegmentPlaybackController.getSegments() == null;
         }
         String categories = SegmentCategory.sponsorBlockAPIFetchCategories;
-        return !categories.equals("[]") && pending(videoId, categories);
-    }
+        if (hasNoCategories(categories)) return false;
 
-    static boolean pending(String videoId, String categories) {
         Lookup lookup;
         synchronized (lookups) {
             lookup = lookups.get(videoId);
@@ -128,6 +127,11 @@ public final class SegmentsAhead {
         return lookup.attempt < MAX_ATTEMPTS && lookup.await() == null;
     }
 
+    /**
+     * Removes the segments once the video plays. Waits for them if they are still fetched.
+     *
+     * @return Null if they were not fetched ahead, or could not be fetched.
+     */
     @Nullable
     static SponsorSegment[] take(String videoId, String categories) {
         Lookup lookup;
@@ -135,5 +139,16 @@ public final class SegmentsAhead {
             lookup = lookups.remove(videoId);
         }
         return lookup == null || !lookup.categories.equals(categories) ? null : lookup.await();
+    }
+
+    private static boolean isEnabled() {
+        return SponsorBlockApi.config().settings().sbEnabled().get();
+    }
+
+    /**
+     * @return If no category is enabled, or the settings are not loaded yet.
+     */
+    private static boolean hasNoCategories(String categories) {
+        return categories.equals("[]");
     }
 }

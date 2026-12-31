@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.crossfade.dsp;
 
+import java.util.Arrays;
+
 /** streaming separation of stereo into 4 stems (vocals, drums, bass, other) with soft spectral masks */
 public final class StemSeparator {
 
@@ -40,7 +42,7 @@ public final class StemSeparator {
     private final int centerDelay;
     private final int latency;
     private final Fft fft = new Fft(FFT_SIZE);
-    private final double[] window = new double[FFT_SIZE];
+    private final double[] window = Fft.hann(FFT_SIZE);
 
     private final double[] inMid = new double[FFT_SIZE];
     private final double[] inSide = new double[FFT_SIZE];
@@ -87,9 +89,7 @@ public final class StemSeparator {
         binWindow = new SortedWindows(1, 2 * tuning.freqRadius + 1);
         timeWindows.fillZero();
         steadyWindows.fillZero();
-        for (int i = 0; i < FFT_SIZE; i++) {
-            window[i] = Math.sqrt(0.5 - 0.5 * Math.cos(2.0 * Math.PI * i / FFT_SIZE));
-        }
+        for (int i = 0; i < FFT_SIZE; i++) window[i] = Math.sqrt(window[i]);
         specMidRe = new double[history][bins];
         specMidIm = new double[history][bins];
         specSideRe = new double[history][bins];
@@ -120,9 +120,9 @@ public final class StemSeparator {
 
     public void reset() {
         for (double[][] all : new double[][][]{{inMid, inSide}, specMidRe, specMidIm, specSideRe, specSideIm, outMid, outSide}) {
-            for (double[] a : all) java.util.Arrays.fill(a, 0.0);
+            for (double[] a : all) Arrays.fill(a, 0.0);
         }
-        for (float[][] all : new float[][][]{mag, steadyMag}) for (float[] a : all) java.util.Arrays.fill(a, 0f);
+        for (float[][] all : new float[][][]{mag, steadyMag}) for (float[] a : all) Arrays.fill(a, 0f);
         timeWindows.fillZero();
         steadyWindows.fillZero();
         inPos = 0;
@@ -178,14 +178,8 @@ public final class StemSeparator {
         int slot = (int) (frame % history);
         float[] m = mag[slot];
         for (int k = 0; k < bins; k++) harmonic[k] = timeWindows.middle(k);
-        int fr = t.freqRadius;
-        binWindow.clear();
-        for (int j = 0; j < Math.min(fr, bins); j++) binWindow.insert(0, m[j]);
         for (int k = 0; k < bins; k++) {
-            int gone = k - fr - 1, come = k + fr;
-            if (gone >= 0 && come < bins) binWindow.replace(0, m[gone], m[come]);
-            else if (gone >= 0) binWindow.remove(0, m[gone]);
-            else if (come < bins) binWindow.insert(0, m[come]);
+            binWindow.slide(0, m, bins, t.freqRadius, k);
             percussive[k] = binWindow.middle(0);
         }
         float[] st = steadyMag[slot];

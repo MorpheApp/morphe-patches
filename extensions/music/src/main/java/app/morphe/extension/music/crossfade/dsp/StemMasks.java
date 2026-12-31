@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.crossfade.dsp;
 
+import java.util.Base64;
+
 /** fitted table, dont edit */
 public final class StemMasks {
 
@@ -17,7 +19,7 @@ public final class StemMasks {
 
     public static synchronized MaskTable table() {
         if (table == null) {
-            byte[] bytes = java.util.Base64.getDecoder().decode(DATA);
+            byte[] bytes = Base64.getDecoder().decode(DATA);
             float[] values = new float[bytes.length];
             for (int i = 0; i < bytes.length; i++) values[i] = (bytes[i] & 0xff) / 255f;
             table = MaskTable.normalized(values);

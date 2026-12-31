@@ -26,7 +26,6 @@ import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.dex.SdkDexVerifier
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
@@ -55,7 +54,7 @@ import kotlin.test.fail
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Assumptions.assumeTrue
 
-private const val TWO_PLAYER_CLASS = "Lapp/morphe/extension/music/patches/CrossfadePatch;"
+private const val EXTENSION = "Lapp/morphe/extension/music/patches/CrossfadePatch;"
 
 class CrossfadeApkTest {
 
@@ -69,39 +68,41 @@ class CrossfadeApkTest {
     private fun sdk(): File? = (System.getenv("ANDROID_HOME") ?: System.getenv("ANDROID_SDK_ROOT"))
         ?.let(::File)?.takeIf { it.resolve("build-tools").isDirectory }
 
-    // what the two player engine injects, the adaptive engine's hooks on the same methods must leave it as is
-    private val twoPlayerChecks: List<Pair<String, () -> Unit>> = listOf(
+    /**
+     * Each extension call the patch injects, by the method it hooks.
+     */
+    private val hookChecks: List<Pair<String, () -> Unit>> = listOf(
         "pauseVideo holds back the pause" to {
             val method = PauseVideoFingerprint.method
             assertEquals(listOf("I"), method.parameterTypes.map { it.toString() },
                 "pauseVideo takes the stoppage reason")
-            assertHook(method, "onBeforePauseVideo", "(Ljava/lang/Object;I)Z")
+            assertReturnEarlyHook(method, "onBeforePauseVideo", "(Ljava/lang/Object;I)Z")
         },
         "cast button shows the disclaimer" to {
             val method = MdxMediaRouteButtonPerformClickFingerprint.method
-            assertHook(method, "onCastButtonClick", "(Landroid/view/View;)Z")
+            assertReturnEarlyHook(method, "onCastButtonClick", "(Landroid/view/View;)Z")
         },
         "playVideo starts the resume fade" to {
-            assertHook(PlayVideoFingerprint.method, "onPlayVideo")
+            assertFirstCall(PlayVideoFingerprint.method, "onPlayVideo")
         },
         "loadVideo records the load" to {
-            assertHook(LoadVideoFingerprint.method, "onBeforeLoadVideo")
+            assertFirstCall(LoadVideoFingerprint.method, "onBeforeLoadVideo")
         },
         "stopVideo ends a running fade" to {
-            assertHook(StopVideoFingerprint.method, "onBeforeStopVideo", "(Ljava/lang/Object;I)Z")
+            assertReturnEarlyHook(StopVideoFingerprint.method, "onBeforeStopVideo", "(Ljava/lang/Object;I)Z")
         },
         "MedialibPlayer.seekTo starts the seek crossfade" to {
             val method = MedialibPlayerSeekToFingerprint.method
             assertEquals("J", method.parameterTypes.first().toString(), "seekTo takes the position first")
             assertEquals(StopVideoFingerprint.originalClassDef.type, method.definingClass,
                 "seekTo belongs to the medialib player")
-            assertHook(method, "onBeforeSeekTo")
+            assertFirstCall(method, "onBeforeSeekTo")
         },
         "time bar touches arm the shadow" to {
             val method = TimeBarTouchFingerprint.method
             assertEquals(classDefBy(MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE).superclass, method.definingClass,
                 "The time bar's own touch handler, in its superclass")
-            assertHook(method, "onTimeBarTouch")
+            assertFirstCall(method, "onTimeBarTouch")
         },
         "seekTo bridge restarts repeat-one" to {
             val seek = PlayerSeekToFingerprint.originalMethod
@@ -136,16 +137,8 @@ class CrossfadeApkTest {
         },
     )
 
-    // each extension call the adaptive engine injects, by the method it hooks
+    // what only the adaptive engine injects
     private val adaptiveChecks: List<Pair<String, () -> Unit>> = listOf(
-        "stopVideo tells of a skip" to { assertFirstCall(StopVideoFingerprint.method, "onBeforeStopVideo") },
-        "playNextInQueue tells of a skip" to { assertFirstCall(PlayNextInQueueFingerprint.method, "onBeforePlayNext") },
-        "pauseVideo tells of the pause and its reason" to {
-            val method = PauseVideoFingerprint.method
-            assertEquals(listOf("I"), method.parameterTypes.map { it.toString() },
-                "pauseVideo takes the stoppage reason")
-            assertFirstCall(method, "onBeforePauseVideo")
-        },
         "the player's pause can wait for the fade on its way to the playback thread" to {
             val method = SendPlayWhenReadyFingerprint.method
             val instructions = method.instructions.toList()
@@ -170,27 +163,9 @@ class CrossfadeApkTest {
                 it.calls("Landroid/os/Message;", "sendToTarget")
             }, "The field holds the message that is sent")
         },
-        "playVideo tells of the resume" to { assertFirstCall(PlayVideoFingerprint.method, "onPlayVideo") },
-        "loadVideo ends an account change" to { assertFirstCall(LoadVideoFingerprint.method, "onBeforeLoadVideo") },
-        "a dismissal is no skip" to {
-            assertFirstCall(HandleDismissWatchEventFingerprint.method, "onQueueDismissed")
-        },
-        "repeat-one is detected" to { assertFirstCall(LoopStateAdapterFingerprint.method, "onLoopStateChanged") },
-        "the sleep timer is detected" to {
-            assertFirstCall(SleepTimerStateSetterFingerprint.method, "onSleepTimerStateChanged")
-        },
         "the service's pause and play are hooked on the player check" to {
             assertCallAfterPlayerCheck(PlaybackServicePauseFingerprint, "onServicePause")
             assertCallAfterPlayerCheck(PlaybackServicePlayFingerprint, "onServicePlay")
-        },
-        "cast button shows the disclaimer" to {
-            val method = MdxMediaRouteButtonPerformClickFingerprint.method
-            assertReturnEarlyHook(method, ADAPTIVE_CLASS, "onCastButtonClick", "(Landroid/view/View;)Z")
-            // where performClick has more than 16 registers p0 needs the range form
-            assertEquals(
-                if (method.p0Register > 15) Opcode.INVOKE_STATIC_RANGE else Opcode.INVOKE_STATIC,
-                method.instructions.first().opcode
-            )
         },
         "the player's own getters are read" to {
             val impl = classDefBy(ExoPlayerImplFingerprint.originalClassDef.type)
@@ -207,7 +182,7 @@ class CrossfadeApkTest {
         },
         "the player shares one audio session" to {
             assertCalls(GenerateAudioSessionFingerprint.method, ADAPTIVE_CLASS, "audioSessionId")
-            assertReturnEarlyHook(CloseAudioEffectSessionFingerprint.method, ADAPTIVE_CLASS, "keepAudioSession", "(I)Z")
+            assertReturnEarlyHook(CloseAudioEffectSessionFingerprint.method, "keepAudioSession", "(I)Z", ADAPTIVE_CLASS)
         },
         "the player's track becomes the single output's" to {
             assertCalls(AudioTrackBuildFingerprint.method, "$EXTENSION_PACKAGE/SingleOutput;", "build")
@@ -284,30 +259,10 @@ class CrossfadeApkTest {
         assertMoveResultsFollowInvokes(fingerprint.method)
     }
 
-    // method starts with the hook, after at most the adaptive engine's own
-    // @param descriptor for a hook that returns early when the extension returns true
-    private fun assertHook(method: MutableMethod, extensionMethod: String, descriptor: String? = null) {
-        val instructions = method.instructions.toList()
-        val index = instructions.indexOfFirst {
-            it.getReference<MethodReference>()?.definingClass == TWO_PLAYER_CLASS
-        }
-        assertTrue(index in 0..6, "${method.name} does not start with the hook, which is at $index")
-        assertTrue(instructions.take(index).mapNotNull { it.getReference<MethodReference>() }
-            .all { it.definingClass == ADAPTIVE_CLASS }, "${method.name} calls something before the hook")
-        val call = instructions[index].getReference<MethodReference>()!!
-        assertEquals(extensionMethod, call.name)
-        if (descriptor != null) {
-            assertEquals(descriptor, "(" + call.parameterTypes.joinToString("") + ")" + call.returnType)
-            assertEquals(Opcode.MOVE_RESULT, instructions[index + 1].opcode, "The hook result is moved")
-            assertEquals(Opcode.IF_EQZ, instructions[index + 2].opcode, "The hook result is checked")
-        }
-        assertMoveResultsFollowInvokes(method)
-    }
-
     private fun assertFirstCall(method: MutableMethod, extensionMethod: String) {
         val call = method.instructions.first().getReference<MethodReference>()
             ?: fail("${method.name} does not start with a call")
-        assertEquals(ADAPTIVE_CLASS, call.definingClass)
+        assertEquals(EXTENSION, call.definingClass)
         assertEquals(extensionMethod, call.name)
         assertMoveResultsFollowInvokes(method)
     }
@@ -317,9 +272,9 @@ class CrossfadeApkTest {
      */
     private fun assertReturnEarlyHook(
         method: MutableMethod,
-        extensionClass: String,
         extensionMethod: String,
-        descriptor: String
+        descriptor: String,
+        extensionClass: String = EXTENSION
     ) {
         val instructions = method.instructions.toList()
         val call = instructions[0].getReference<MethodReference>()
@@ -355,7 +310,7 @@ class CrossfadeApkTest {
             val fixture = patch {
                 dependsOn(crossfadePatch)
                 execute {
-                    for ((name, check) in twoPlayerChecks + adaptiveChecks) {
+                    for ((name, check) in hookChecks + adaptiveChecks) {
                         try {
                             check()
                         } catch (e: Throwable) {

@@ -12,8 +12,12 @@ import android.media.MediaCodec;
 import android.media.MediaFormat;
 import android.os.SystemClock;
 
+import androidx.annotation.Nullable;
+
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.ShortBuffer;
+import java.util.Arrays;
 import java.util.Locale;
 
 import app.morphe.extension.music.crossfade.DeckProcessor;
@@ -147,7 +151,7 @@ final class TailRender {
             written += floats;
             if (n == 0) break;
         }
-        return java.util.Arrays.copyOf(out, written - written % channels);
+        return Arrays.copyOf(out, written - written % channels);
     }
 
     /** decodes to another format than asked, like for another deck */
@@ -234,9 +238,7 @@ final class TailRender {
                     MediaFormat output = codec.getOutputFormat();
                     rate = output.getInteger(MediaFormat.KEY_SAMPLE_RATE);
                     ch = output.getInteger(MediaFormat.KEY_CHANNEL_COUNT);
-                    if (output.containsKey(MediaFormat.KEY_PCM_ENCODING)) {
-                        encoding = output.getInteger(MediaFormat.KEY_PCM_ENCODING);
-                    }
+                    encoding = pcmEncoding(output);
                     continue;
                 }
                 if (index < 0) continue;
@@ -246,11 +248,10 @@ final class TailRender {
                 if (info.size > 0) {
                     ByteBuffer buffer = codec.getOutputBuffer(index);
                     if (buffer != null) {
-                        int count = info.size / (encoding == AudioFormat.ENCODING_PCM_FLOAT ? 4 : 2);
                         samples = toFloats(buffer, info, encoding, samples);
                         // placed by timestamp so the tail lines up with the player's media time
                         long at = Math.round((info.presentationTimeUs - fromUs) * sampleRate / 1e6);
-                        int n = count / ch;
+                        int n = sampleCount(info, encoding) / ch;
                         for (int f = 0; f < n; f++) {
                             long o = at + f;
                             if (o < 0) continue;
@@ -272,29 +273,51 @@ final class TailRender {
         }
     }
 
+    // 16 bit unless the decoder says otherwise
+    static int pcmEncoding(MediaFormat output) {
+        return output.containsKey(MediaFormat.KEY_PCM_ENCODING)
+                ? output.getInteger(MediaFormat.KEY_PCM_ENCODING) : AudioFormat.ENCODING_PCM_16BIT;
+    }
+
+    static int sampleCount(MediaCodec.BufferInfo info, int encoding) {
+        return info.size / (encoding == AudioFormat.ENCODING_PCM_FLOAT ? 4 : 2);
+    }
+
     static float[] toFloats(ByteBuffer buffer, MediaCodec.BufferInfo info, int encoding, float[] samples) {
         buffer.position(info.offset);
         buffer.limit(info.offset + info.size);
         buffer.order(ByteOrder.nativeOrder());
-        boolean floats = encoding == AudioFormat.ENCODING_PCM_FLOAT;
-        int count = info.size / (floats ? 4 : 2);
+        int count = sampleCount(info, encoding);
         if (samples.length < count) samples = new float[count];
-        if (floats) {
+        if (encoding == AudioFormat.ENCODING_PCM_FLOAT) {
             buffer.asFloatBuffer().get(samples, 0, count);
         } else {
-            java.nio.ShortBuffer shorts = buffer.asShortBuffer();
+            ShortBuffer shorts = buffer.asShortBuffer();
             for (int i = 0; i < count; i++) samples[i] = shorts.get(i) / 32768f;
         }
         return samples;
     }
 
-    static void release(MediaCodec codec) {
+    // float or 16 bit samples from this byte on, the buffer's position and limit stay
+    static void toFloats(ByteBuffer buffer, int from, boolean floats, float[] out, int count) {
+        if (floats) {
+            for (int i = 0; i < count; i++) out[i] = buffer.getFloat(from + i * 4);
+        } else {
+            for (int i = 0; i < count; i++) out[i] = buffer.getShort(from + i * 2) / 32768f;
+        }
+    }
+
+    static void release(@Nullable MediaCodec codec) {
         if (codec == null) return;
         try {
             codec.stop();
         } catch (Exception e) {
             CrossfadeLog.warn("decoder not stopped", e);
         }
-        codec.release();
+        try {
+            codec.release();
+        } catch (Exception e) {
+            CrossfadeLog.warn("decoder not released", e);
+        }
     }
 }

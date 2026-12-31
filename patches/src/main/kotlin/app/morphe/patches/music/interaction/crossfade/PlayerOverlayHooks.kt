@@ -34,15 +34,15 @@ import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-private const val OVERLAY_CLASS = "Lapp/morphe/extension/music/patches/crossfade/PlayerOverlay;"
+private const val OVERLAY_CLASS = "$EXTENSION_PACKAGE/PlayerOverlay;"
 private const val MUSIC_PLAYBACK_CONTROLS =
     "Lcom/google/android/apps/youtube/music/watchpage/MusicPlaybackControls;"
 
 private const val WATCH_WHILE_LAYOUT =
     "Lcom/google/android/apps/youtube/music/watchpage/ui/WatchWhileLayout;"
 
-private const val SWITCH = $$"Lapp/morphe/extension/music/patches/crossfade/PlayerOverlay$Switch;"
-private const val SWITCH_GATE = $$"Lapp/morphe/extension/music/patches/crossfade/PlayerOverlay$SwitchGate;"
+private const val SWITCH = $$"$$EXTENSION_PACKAGE/PlayerOverlay$Switch;"
+private const val SWITCH_GATE = $$"$$EXTENSION_PACKAGE/PlayerOverlay$SwitchGate;"
 
 private const val SWITCH_VIEW =
     "Lcom/google/android/apps/youtube/music/player/audiovideoswitcher/ui/AudioVideoSwitcherToggleView;"
@@ -278,7 +278,7 @@ private fun MutableClass.hold(method: MutableMethod, hook: String, type: String,
 }
 
 private fun MutableClass.replay(method: MutableMethod, type: String, call: String) = addPatchInterface(
-    "Lapp/morphe/extension/music/patches/crossfade/PlayerOverlay\$$type;",
+    "$EXTENSION_PACKAGE/PlayerOverlay\$$type;",
     call,
     method.parameterTypes.map(Any::toString).withIndex().filter { it.value.startsWith("L") }
         .joinToString("") { "check-cast p${it.index + 1}, ${it.value}\n" } +
@@ -370,7 +370,7 @@ internal fun hookPlayerOverlay() {
         )
     }
     PlayerArtworkFingerprint.classDef.addPatchInterface(
-        $$"Lapp/morphe/extension/music/patches/crossfade/PlayerOverlay$Artwork;",
+        $$"$$EXTENSION_PACKAGE/PlayerOverlay$Artwork;",
         "patch_overlayArtwork",
         """
             if-eqz p1, :video
@@ -403,7 +403,7 @@ internal fun hookPlayerOverlay() {
             """
         )
         layout.addPatchInterface(
-            $$"Lapp/morphe/extension/music/patches/crossfade/PlayerOverlay$Layout;",
+            $$"$$EXTENSION_PACKAGE/PlayerOverlay$Layout;",
             "patch_overlayMode",
             """
                 check-cast p1, $playbackModeStateType
@@ -440,7 +440,7 @@ internal fun hookPlayerOverlay() {
                     "$OVERLAY_CLASS->onQueueSong(Ljava/lang/Object;Ljava/lang/Object;)V"
         )
         keeper.addPatchInterface(
-            $$"Lapp/morphe/extension/music/patches/crossfade/PlayerOverlay$ModeKeeper;",
+            $$"$$EXTENSION_PACKAGE/PlayerOverlay$ModeKeeper;",
             "patch_overlayRemember",
             """
                 check-cast p1, $playbackModeStateType

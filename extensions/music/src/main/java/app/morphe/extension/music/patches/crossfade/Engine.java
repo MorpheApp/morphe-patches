@@ -7,6 +7,11 @@
 
 package app.morphe.extension.music.patches.crossfade;
 
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Build;
+
+import java.util.Locale;
 import java.util.Random;
 
 import app.morphe.extension.music.crossfade.DeckProcessor;
@@ -15,6 +20,7 @@ import app.morphe.extension.music.crossfade.plan.Envelope;
 import app.morphe.extension.music.crossfade.plan.CubicBezier;
 import app.morphe.extension.music.crossfade.plan.TransitionSettings;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Utils;
 
 /** engine settings on this phone, stems swap to bands when too slow */
 public final class Engine {
@@ -47,7 +53,7 @@ public final class Engine {
         double load = ENABLED ? storedStemLoad() : Double.NaN;
         return (ENABLED ? "adaptive engine, stems " + (Double.isNaN(load) ? "not checked yet" : load <= MAX_STEM_LOAD ? "on" : "off (bands)")
                 : "two player engine (Adapt to each song is off)")
-                + ", app " + app.morphe.extension.shared.Utils.getAppVersionName() + ", Android " + android.os.Build.VERSION.SDK_INT;
+                + ", app " + Utils.getAppVersionName() + ", Android " + Build.VERSION.SDK_INT;
     }
 
     public static void prewarm() {
@@ -88,7 +94,7 @@ public final class Engine {
         synchronized (Engine.class) {
             if (stemsTooSlow != null) return stemsTooSlow;
             try {
-                android.content.SharedPreferences prefs = prefs();
+                SharedPreferences prefs = prefs();
                 if (prefs.contains(STEMS_ON)) {
                     stemsTooSlow = !prefs.getBoolean(STEMS_ON, true);
                     return stemsTooSlow;
@@ -103,15 +109,15 @@ public final class Engine {
     }
 
     private static String stemBuild() throws Exception {
-        android.content.Context context = app.morphe.extension.shared.Utils.getContext();
-        return android.os.Build.FINGERPRINT + ":"
+        Context context = Utils.getContext();
+        return Build.FINGERPRINT + ":"
                 + context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName
                 + ":" + EngineDefaults.FEATURES + "/" + EngineDefaults.ANALYSIS;
     }
 
     private static boolean stemCheckDue() {
         try {
-            android.content.SharedPreferences prefs = prefs();
+            SharedPreferences prefs = prefs();
             String build = stemBuild();
             long now = System.currentTimeMillis();
             if (!build.equals(prefs.getString(STEM_BUILD, null))) {
@@ -138,7 +144,7 @@ public final class Engine {
             double load = stemLoad(s);
             if (load > MAX_STEM_LOAD && stops == stopsBefore) {
                 final double first = load;
-                CrossfadeLog.info(() -> String.format(java.util.Locale.US, "stem load %.0f%% of real time, measuring again", first * 100));
+                CrossfadeLog.info(() -> String.format(Locale.US, "stem load %.0f%% of real time, measuring again", first * 100));
                 load = Math.min(load, stemLoad(s));
             }
             if (stops != stopsBefore) {
@@ -151,14 +157,14 @@ public final class Engine {
             }
             boolean on = load <= MAX_STEM_LOAD;
             final double measured = load;
-            CrossfadeLog.info(() -> String.format(java.util.Locale.US, "stem load %.0f%% of real time, stems %s",
+            CrossfadeLog.info(() -> String.format(Locale.US, "stem load %.0f%% of real time, stems %s",
                     measured * 100, on ? "on" : "off (bands)"));
             Boolean was = null;
             boolean first = false;
             try {
-                android.content.SharedPreferences prefs = prefs();
+                SharedPreferences prefs = prefs();
                 if (prefs.contains(STEMS_ON)) was = prefs.getBoolean(STEMS_ON, true);
-                android.content.SharedPreferences.Editor edit = prefs.edit();
+                SharedPreferences.Editor edit = prefs.edit();
                 if (!byUser) {
                     int count = prefs.getInt(STEM_COUNT, 0);
                     first = count == 0;
@@ -185,9 +191,9 @@ public final class Engine {
         }
     }
 
-    private static android.content.SharedPreferences prefs() {
-        return app.morphe.extension.shared.Utils.getContext()
-                .getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE);
+    private static SharedPreferences prefs() {
+        return Utils.getContext()
+                .getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
     public static double stemSpeed(double load) {

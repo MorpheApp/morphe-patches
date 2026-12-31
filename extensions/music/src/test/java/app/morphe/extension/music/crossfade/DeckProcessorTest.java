@@ -13,6 +13,8 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.util.Random;
+
 import app.morphe.extension.music.crossfade.plan.DeckAutomation;
 import app.morphe.extension.music.crossfade.plan.Envelope;
 import app.morphe.extension.music.crossfade.plan.Shape;
@@ -256,7 +258,7 @@ public class DeckProcessorTest {
         int sr = SyntheticTrack.SAMPLE_RATE, frames = sr * 6;
         float[] audio = new float[frames * 2];
         float[] clicks = new float[frames];
-        java.util.Random rnd = new java.util.Random(3);
+        Random rnd = new Random(3);
         for (int f = 0; f < frames; f++) {
             double t = (double) f / sr;
             double since = t % 0.5;

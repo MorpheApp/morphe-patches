@@ -16,7 +16,9 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.IconListPreference;
 import app.morphe.extension.shared.ui.Dim;
 
-/** fade curve list with graphs, opens the curve editor whenever custom is picked */
+/**
+ * List of the fade curves with a graph of each one. Opens the curve editor each time custom is picked.
+ */
 @SuppressWarnings({"unused", "deprecation"})
 public final class CrossfadeCurveListPreference extends IconListPreference {
 

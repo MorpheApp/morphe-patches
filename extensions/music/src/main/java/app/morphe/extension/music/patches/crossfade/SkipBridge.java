@@ -15,17 +15,19 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 
+import androidx.annotation.Nullable;
+
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 
+import app.morphe.extension.music.crossfade.plan.TransitionPlan;
 import app.morphe.extension.music.patches.AdaptiveCrossfadePatch;
 import app.morphe.extension.music.crossfade.plan.DeckAutomation;
 import app.morphe.extension.music.crossfade.plan.Envelope;
 import app.morphe.extension.music.crossfade.plan.TransitionSettings;
 import app.morphe.extension.music.patches.SmartLoudnessPatch;
 import app.morphe.extension.music.patches.SoundFxEngine;
-import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
 
 /**
@@ -208,7 +210,7 @@ public final class SkipBridge {
         return ((Bridge) end).id;
     }
 
-    @androidx.annotation.Nullable
+    @Nullable
     static String plannedNext(Object end) {
         Bridge b = (Bridge) end;
         return b.smart == 1 ? b.tail.inId : null;
@@ -216,7 +218,7 @@ public final class SkipBridge {
 
     static boolean plannedSmart(Object end) {
         Bridge b = (Bridge) end;
-        return b.smart == 1 && b.tail.plan.kind != app.morphe.extension.music.crossfade.plan.TransitionPlan.Kind.SIMPLE;
+        return b.smart == 1 && b.tail.plan.kind != TransitionPlan.Kind.SIMPLE;
     }
 
     static long plannedSwapMs(Object end) {
@@ -540,7 +542,7 @@ public final class SkipBridge {
         private String id;
         private long at = -1;
 
-        boolean plays(boolean elsewhere, @androidx.annotation.Nullable String current, long positionMs) {
+        boolean plays(boolean elsewhere, @Nullable String current, long positionMs) {
             if (!elsewhere || current == null || current.isEmpty()) {
                 at = -1;
                 return false;
@@ -1126,7 +1128,7 @@ public final class SkipBridge {
         void seekAgain() {
             lastSkipMs = SystemClock.uptimeMillis();
             // where it went before may still be written unheard, thats not the new place
-            skipIn = AudioTap.fadeInSeek(fadeSeconds, fadeIn, playFrom >= 0 && !skipIn.taken);
+            skipIn = AudioTap.fadeInSeek(fadeIn, playFrom >= 0 && !skipIn.taken);
             CrossfadeLog.info("skip bridge: sought again, waits for that one");
         }
 
@@ -1151,7 +1153,7 @@ public final class SkipBridge {
         }
 
         private AudioTap.SkipIn awaitIncoming(boolean cut) {
-            return seek ? AudioTap.fadeInSeek(fadeSeconds, fadeIn, cut) : AudioTap.fadeInNext(fadeSeconds, fadeIn);
+            return seek ? AudioTap.fadeInSeek(fadeIn, cut) : AudioTap.fadeInNext(fadeSeconds, fadeIn);
         }
 
         boolean confirm() {
@@ -1514,7 +1516,11 @@ public final class SkipBridge {
                     streamOver = true;
                     complete = true;
                 }
-                CrossfadeLog.info(() -> "skip bridge: no stream to play on, " + t.getMessage());
+                if (t instanceof StreamPackets.NotDownloaded) {
+                    CrossfadeLog.info(() -> "skip bridge: no stream to play on, " + t.getMessage());
+                } else {
+                    CrossfadeLog.warn("skip bridge: no stream to play on", t);
+                }
             } finally {
                 if (packets != null) packets.release();
             }
@@ -1632,6 +1638,7 @@ public final class SkipBridge {
                 outcome = play(track, 0);
             } catch (Throwable t) {
                 outcome = "failed: " + t;
+                CrossfadeLog.error("skip bridge: " + id + " failed", t);
             } finally {
                 done = true;
                 if (playing == this) playing = null;

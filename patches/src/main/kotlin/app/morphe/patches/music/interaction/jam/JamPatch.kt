@@ -73,7 +73,7 @@ val jamQueueSharingPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        val baseQueue = sharedQueueAbi ?: resolveJamQueueAbi()
+        val baseQueue = sharedQueueAbi
         val ui = resolveJamUiAbi(baseQueue)
         val queue = baseQueue.copy(item = baseQueue.item.copy(menuPayload = ui.queueRow.menuPayload))
 

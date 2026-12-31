@@ -130,7 +130,12 @@ public final class VideoInformation extends BaseVideoInformation {
         return at >= 0 && SystemClock.uptimeMillis() - at < 2000L;
     }
 
-    // seeks the current song for a patch like past a segment, not for the user
+    /**
+     * Same as {@link #seekTo(long)}, for a seek the user did not ask for, such as past a segment.
+     * Does nothing during a crossfade, because it plays the current song together with the next one.
+     *
+     * @return true if the seek was dispatched, false if it can be tried again later
+     */
     public static boolean seekAutomatically(final long seekTime) {
         if (GaplessTransition.automaticSeekWaits()) {
             Logger.printDebug(() -> "seekAutomatically: a transition plays, not to " + seekTime + "ms now");
@@ -147,7 +152,7 @@ public final class VideoInformation extends BaseVideoInformation {
     public static boolean seekTo(final long seekTime) {
         Utils.verifyOnMainThread();
         try {
-            // during a transition the seek is in the song on screen
+            // During a crossfade the seek is in the song that is still on screen.
             final long len = PlayerOverlay.shownLength();
             final long time = getVideoTime();
             // Zero is a valid, ready position (especially right after seeking to the start).

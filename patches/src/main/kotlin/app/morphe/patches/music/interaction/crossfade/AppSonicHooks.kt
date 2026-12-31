@@ -7,19 +7,16 @@
 
 package app.morphe.patches.music.interaction.crossfade
 
-import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
-import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.util.addPatchInterface
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val APP_SONIC_CLASS = "$EXTENSION_PACKAGE/AppSonic;"
-
-private fun MethodReference.call() = "$definingClass->$name(${parameterTypes.joinToString("")})$returnType"
 
 // time stretches go through the app's own speed processor (media3 SonicAudioProcessor) like the player's
 // methods are found by what they do, not by name
@@ -69,55 +66,30 @@ internal fun hookAppSonic() {
     ).instructionMatches.let { (pending, speed) -> pending.methodReference to speed.fieldReference }
     val sonicField = processor.fields.single { it.type == sonicType }
 
-    processor.interfaces.add(APP_SONIC_CLASS)
     // float pcm, C.ENCODING_PCM_FLOAT = 4, configure() asks for a new sonic and flush() makes it
-    processor.addMethod(
-        name = "patch_sonicStart",
-        parameters = listOf("I", "I", "F"),
-        smali = """
+    processor.addPatchInterface(
+        APP_SONIC_CLASS,
+        "patch_sonicStart",
+        """
             iput p3, p0, $speedField
             new-instance v0, $formatType
             const/4 v1, 0x4
-            invoke-direct { v0, p1, p2, v1 }, ${makeFormat.call()}
-            invoke-virtual { p0, v0 }, ${configure.call()}
-            invoke-virtual { p0 }, ${flush.call()}
+            invoke-direct { v0, p1, p2, v1 }, $makeFormat
+            invoke-virtual { p0, v0 }, $configure
+            invoke-virtual { p0 }, $flush
             return-void
         """
     )
-    processor.addMethod(
-        name = "patch_sonicQueueInput",
-        parameters = listOf("Ljava/nio/ByteBuffer;"),
-        smali = """
-            invoke-virtual { p0, p1 }, ${queueInput.call()}
-            return-void
+    processor.addPatchInterface(APP_SONIC_CLASS, "patch_sonicQueueInput", queueInput)
+    processor.addPatchInterface(APP_SONIC_CLASS, "patch_sonicQueueEndOfStream", queueEndOfStream)
+    processor.addPatchInterface(APP_SONIC_CLASS, "patch_sonicGetOutput", getOutput)
+    processor.addPatchInterface(
+        APP_SONIC_CLASS,
+        "patch_sonicPendingInputBytes",
         """
-    )
-    processor.addMethod(
-        name = "patch_sonicQueueEndOfStream",
-        parameters = listOf(),
-        smali = """
-            invoke-virtual { p0 }, ${queueEndOfStream.call()}
-            return-void
-        """
-    )
-    processor.addMethod(
-        name = "patch_sonicGetOutput",
-        parameters = listOf(),
-        returnType = "Ljava/nio/ByteBuffer;",
-        smali = """
-            invoke-virtual { p0 }, ${getOutput.call()}
-            move-result-object v0
-            return-object v0
-        """
-    )
-    processor.addMethod(
-        name = "patch_sonicPendingInputBytes",
-        parameters = listOf(),
-        returnType = "I",
-        smali = """
-            iget-object v0, p0, ${sonicField.definingClass}->${sonicField.name}:${sonicField.type}
+            iget-object v0, p0, $sonicField
             if-eqz v0, :none
-            invoke-virtual { v0 }, ${pendingInputBytes.call()}
+            invoke-virtual { v0 }, $pendingInputBytes
             move-result v0
             return v0
             :none
@@ -129,7 +101,7 @@ internal fun hookAppSonic() {
         0,
         """
             new-instance v0, ${processor.type}
-            invoke-direct { v0 }, ${constructor.call()}
+            invoke-direct { v0 }, $constructor
             return-object v0
         """
     )

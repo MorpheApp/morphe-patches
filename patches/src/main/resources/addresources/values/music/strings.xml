@@ -253,7 +253,6 @@ Export folder: %s"</string>
     <string name="morphe_music_crossfade_curve_entry_custom">Custom</string>
     <string name="morphe_music_crossfade_curve_editor_title">Custom curve</string>
     <string name="morphe_music_crossfade_curve_editor_message">Drag the handles to shape the fade in. The fade out follows</string>
-    <string name="morphe_music_crossfade_curve_editor_reset">Reset</string>
     <string name="morphe_music_crossfade_curve_preview_edit_hint">Tap to edit</string>
     <!-- Empty string because custom preference handles the title itself -->
     <string name="morphe_music_crossfade_curve_preview_outgoing">Outgoing</string>
@@ -275,7 +274,7 @@ Export folder: %s"</string>
     <string name="morphe_music_crossfade_debug_log_delete_message">Turning this off deletes the saved log</string>
     <string name="morphe_music_crossfade_debug_log_delete_button">Turn off</string>
     <string name="morphe_music_crossfade_debug_log_share_title">Share debug log</string>
-    <string name="morphe_music_crossfade_debug_log_share_summary">Sends the saved log with another app. Contains title ids, audio device name and more</string>
+    <string name="morphe_music_crossfade_debug_log_share_summary">Shares the saved log with another app. Contains song IDs, the audio device name and more</string>
     <string name="morphe_music_crossfade_debug_log_share_empty">No debug log saved yet</string>
     <string name="morphe_music_crossfade_adapt_title">Adapt to each song</string>
     <string name="morphe_music_crossfade_adapt_summary">Matches beats and finds the right moment to mix. Off: plain fade, less battery</string>
@@ -291,34 +290,33 @@ Export folder: %s"</string>
     <string name="morphe_music_crossfade_cache_title">Song analysis</string>
     <string name="morphe_music_crossfade_cache_loading">Calculating…</string>
     <string name="morphe_music_crossfade_cache_empty">No songs analyzed yet</string>
-    <string name="morphe_music_crossfade_cache_summary">%1$s · %2$s songs</string>
-    <string name="morphe_music_crossfade_cache_summary_one">%s · 1 song</string>
+    <string name="morphe_music_crossfade_cache_summary">%1$s • %2$s songs</string>
+    <string name="morphe_music_crossfade_cache_summary_one">%s • 1 song</string>
     <string name="morphe_music_crossfade_cache_clear_title">Clear song analysis?</string>
     <string name="morphe_music_crossfade_cache_clear_message">Deletes the saved analysis (%s). Songs are analyzed again when played</string>
-    <string name="morphe_music_crossfade_cache_clear_button">Clear</string>
     <string name="morphe_music_crossfade_cache_cleared_toast">Song analysis cleared</string>
     <string name="morphe_music_crossfade_stems_slow_title">Simpler mixing for Adapt to each song</string>
     <string name="morphe_music_crossfade_stems_slow_message">This phone is too slow to fade vocals, drums, bass and melody separately, so songs are mixed by frequency instead. Transitions still work, and the phone is checked again on later launches</string>
-    <string name="morphe_music_crossfade_stems_slow_detail">Stem speed %s× · needs 1×</string>
+    <string name="morphe_music_crossfade_stems_slow_detail">Stem speed %s× • needs 1×</string>
     <string name="morphe_music_crossfade_stems_slow_hint">Measured on this phone, higher is faster</string>
-    <string name="morphe_music_crossfade_stems_slow_ok">Got it</string>
     <string name="morphe_music_crossfade_stems_slow_retry">Try again</string>
     <string name="morphe_music_crossfade_stems_slow_running">Adapt to each song: checking this phone\'s speed…</string>
-    <string name="morphe_music_crossfade_stems_still_on">Adapt to each song: separate fades on · stem speed %s×</string>
+    <string name="morphe_music_crossfade_stems_still_on">Adapt to each song: separate fades on • stem speed %s×</string>
     <string name="morphe_music_crossfade_stems_on_title">Adapt to each song: separate fades are back</string>
     <string name="morphe_music_crossfade_stems_on_message">This phone is fast enough again to fade vocals, drums, bass and melody separately</string>
-    <string name="morphe_music_crossfade_stems_on_ok">Done</string>
     <string name="morphe_music_crossfade_maintenance_category_title">Maintenance</string>
     <string name="morphe_music_crossfade_paused_toast">Crossfade paused for this session</string>
     <string name="morphe_music_crossfade_resumed_toast">Crossfade resumed</string>
     <string name="morphe_music_crossfade_video_mode_disabled_toast">Video mode is not available while crossfade is enabled</string>
     <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade is off while casting</string>
     <string name="morphe_music_crossfade_about_none_title">No crossfade</string>
-    <string name="morphe_music_crossfade_about_none_summary">"• After seeking past the mark on the seek bar
-• While casting or mirroring"</string>
+    <string name="morphe_music_crossfade_about_none_summary">"After seeking past the mark on the seek bar
+
+While casting or mirroring audio"</string>
     <string name="morphe_music_crossfade_about_video_title">Music videos</string>
-    <string name="morphe_music_crossfade_about_video_summary">"Without Adapt to each song they play as audio only
-With it the picture stops during a transition, the audio plays on"</string>
+    <string name="morphe_music_crossfade_about_video_summary">"Without Adapt to each song, they play as audio only
+
+With it, the picture stops during a transition and the audio plays on"</string>
     <string name="morphe_music_crossfade_about_problem_title">Something wrong?</string>
     <string name="morphe_music_crossfade_about_problem_summary">"Turn off Adapt to each song and restart
 

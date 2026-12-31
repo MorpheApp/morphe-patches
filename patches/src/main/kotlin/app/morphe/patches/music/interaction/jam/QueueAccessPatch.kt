@@ -10,8 +10,8 @@ package app.morphe.patches.music.interaction.jam
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 
-// queue abi the last queueAccessPatch resolved so dependents resolve it once
-internal var sharedQueueAbi: JamQueueAbi? = null
+// queue abi queueAccessPatch resolved so dependents resolve it once
+internal lateinit var sharedQueueAbi: JamQueueAbi
     private set
 
 // read only access to the app's own queue, current and next, via YouTubeMusicBridge
@@ -19,8 +19,7 @@ internal val queueAccessPatch = patch {
     dependsOn(sharedExtensionPatch)
 
     execute {
-        val queue = resolveJamQueueAbi()
-        sharedQueueAbi = queue
-        installJamQueueReadAccess(queue)
+        sharedQueueAbi = resolveJamQueueAbi()
+        installJamQueueReadAccess(sharedQueueAbi)
     }
 }

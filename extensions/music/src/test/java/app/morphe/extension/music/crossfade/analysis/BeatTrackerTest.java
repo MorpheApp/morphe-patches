@@ -13,6 +13,10 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 /** beats read from onsets put at known times */
 public class BeatTrackerTest {
     private static final double RATE = 44100.0 / 512.0;
@@ -44,8 +48,8 @@ public class BeatTrackerTest {
     private BeatTracker.Result track() {
         int n = flux.length;
         float[] flat = new float[n], chroma = new float[12 * n];
-        java.util.Arrays.fill(flat, 1f);
-        java.util.Arrays.fill(chroma, 1f);
+        Arrays.fill(flat, 1f);
+        Arrays.fill(chroma, 1f);
         return BeatTracker.track(new TrackFeatures(RATE, n, flat, flat, flat, flat, flux, low, chroma, flat, flat, chroma));
     }
 
@@ -75,8 +79,8 @@ public class BeatTrackerTest {
     @Test
     public void theTempoIsExactAtAnyBeatLength() {
         for (double bpm : new double[]{87.3, 118.7, 123.79, 126.0, 128.4, 140.9}) {
-            java.util.Arrays.fill(flux, 0f);
-            java.util.Arrays.fill(low, 0f);
+            Arrays.fill(flux, 0f);
+            Arrays.fill(low, 0f);
             double beat = 60.0 / bpm;
             for (int k = 0; k * beat / 2 < 180; k++) {
                 hit(flux, 0.3 + k * beat / 2, k % 2 == 0 ? 5 : 3);
@@ -91,7 +95,7 @@ public class BeatTrackerTest {
     @Test
     public void aTempoThatDriftsIsFollowed() {
         // played live, 116 to 124 over 3 minutes
-        java.util.List<Double> beats = new java.util.ArrayList<>();
+        List<Double> beats = new ArrayList<>();
         for (double t = 0.3; t < 180; t += 60.0 / (116 + 8 * t / 180)) beats.add(t);
         for (int i = 0; i + 1 < beats.size(); i++) {
             hit(flux, beats.get(i), 5);

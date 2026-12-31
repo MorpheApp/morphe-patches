@@ -9,7 +9,7 @@ package app.morphe.extension.music.crossfade.analysis;
 
 import app.morphe.extension.music.crossfade.dsp.Resampler;
 
-/** TrackAnalyzer at a fixed rate whatever the input rate, the same song at 48k would plan differently */
+/** Analyzes audio of any rate at one fixed rate, since the same song would plan differently at another. */
 public final class RateAnalyzer {
     private final TrackAnalyzer analyzer;
     private final Resampler resampler;
@@ -21,7 +21,7 @@ public final class RateAnalyzer {
         long sample = TrackAnalyzer.firstSample(from);
         analyzer = a;
         this.from = from;
-        if (Resampler.needed(inputRate, analysisRate)) {
+        if (inputRate != analysisRate) {
             resampler = new Resampler(inputRate, analysisRate, channels, sample, (pcm, frames) -> a.feed(pcm, 0, frames));
             firstInput = Resampler.firstInput(inputRate, analysisRate, sample);
         } else {

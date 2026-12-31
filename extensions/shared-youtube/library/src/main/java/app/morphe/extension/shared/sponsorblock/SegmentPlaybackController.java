@@ -172,10 +172,16 @@ public class SegmentPlaybackController {
     @Nullable
     private static Range<Long> undoAutoSkipRangeToast;
 
+    /**
+     * Range of the last skip that was undone, until playback is before it again.
+     */
     @Nullable
     private static volatile Range<Long> undoneRange;
 
-    // video time this far before undoneRange is before it, not its start reported early
+    /**
+     * How far before {@link #undoneRange} the video time must be to clear it. The time right after
+     * the seek of the undo can be a little before the range.
+     */
     private static final long BEFORE_UNDONE_MILLISECONDS = 2_000;
 
     /**
@@ -283,6 +289,9 @@ public class SegmentPlaybackController {
         return segments;
     }
 
+    /**
+     * @return If the user undid the skip of the segment, so it plays.
+     */
     public static boolean isSkipUndone(SponsorSegment segment) {
         Range<Long> undone = undoneRange;
         return undone != null && undone.contains(segment.start);
@@ -541,7 +550,7 @@ public class SegmentPlaybackController {
         SponsorSegment[] segments;
         List<SponsorChapter> chapters = settings().fetchChapters() ? new ArrayList<>() : null;
         if (Utils.isNetworkConnected()) {
-            // already asked for when the video was known to come next
+            // Can already be fetched, if it was known that this video plays next.
             SponsorSegment[] ahead = chapters != null ? null
                     : SegmentsAhead.take(videoId, SegmentCategory.sponsorBlockAPIFetchCategories);
             segments = ahead != null ? ahead : SBRequester.getSegments(videoId, chapters);
@@ -1334,9 +1343,13 @@ public class SegmentPlaybackController {
      * Injection point. Overload without posY - draws in the rect captured by {@link #setSeekbarRectangle(Rect)}.
      */
     public static void drawSegmentTimeBars(Canvas canvas) {
-        drawSegmentTimeBars(canvas, segments, video().getVideoLength());
+        SponsorSegment[] segs = segments;
+        if (segs != null) drawSegmentTimeBars(canvas, segs, video().getVideoLength());
     }
 
+    /**
+     * Draws the segments of any video in the rect captured by {@link #setSeekbarRectangle(Rect)}.
+     */
     public static void drawSegmentTimeBars(Canvas canvas, @Nullable SponsorSegment[] segs, long videoLength) {
         try {
             if (segs == null || segs.length == 0 || videoLength <= 0) return;

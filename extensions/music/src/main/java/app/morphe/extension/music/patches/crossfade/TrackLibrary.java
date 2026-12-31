@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches.crossfade;
 
 import android.media.AudioFormat;
 import android.media.MediaCodec;
+import android.media.MediaDataSource;
 import android.media.MediaExtractor;
 import android.media.MediaFormat;
 import android.os.Process;
@@ -16,9 +17,12 @@ import android.os.SystemClock;
 
 import androidx.annotation.Nullable;
 
+import java.io.IOException;
 import java.nio.ByteBuffer;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -281,7 +285,7 @@ public final class TrackLibrary {
         String current = queue != null && queue[0] != null ? queue[0] : playing;
         if (current == null || current.isEmpty()) return;
         String next = following(AdaptiveCrossfadePatch.repeatsSong() || QueueReader.wrapsOnto(current), current, queue == null ? null : queue[2]);
-        boolean moved = !current.equals(currentId) || !java.util.Objects.equals(next, nextId);
+        boolean moved = !current.equals(currentId) || !Objects.equals(next, nextId);
         if (moved) {
             CrossfadeLog.info("queue: " + describe(current, queue == null ? null : queue[1])
                     + " -> " + (next == null ? "nothing" : current.equals(next) ? "itself, repeated" : describe(next, queue[3])));
@@ -541,14 +545,12 @@ public final class TrackLibrary {
             skipped.put(videoId, Boolean.TRUE);
             states.put(videoId, "skipped, " + t.getMessage());
             CrossfadeLog.info("not analyzing " + describe(videoId, title) + ": " + t.getMessage());
-            return;
         } catch (Throwable t) {
             failedReadAt.put(videoId, readAt);
             failedAt.put(videoId, SystemClock.uptimeMillis());
             states.put(videoId, "failed (" + t.getMessage() + "), retry in " + RETRY_MS / 60_000
                     + " min or once more of it is downloaded");
             CrossfadeLog.warn("analysis of " + describe(videoId, title) + " failed", t);
-            return;
         }
     }
 
@@ -634,18 +636,14 @@ public final class TrackLibrary {
         return -1;
     }
 
-    private static long headerDurationUs(byte[] data) throws java.io.IOException {
+    private static long headerDurationUs(byte[] data) throws IOException {
         MediaExtractor extractor = new MediaExtractor();
         try {
             extractor.setDataSource(new MemorySource(data));
-            for (int i = 0; i < extractor.getTrackCount(); i++) {
-                MediaFormat f = extractor.getTrackFormat(i);
-                String mime = f.getString(MediaFormat.KEY_MIME);
-                if (mime != null && mime.startsWith("audio/") && f.containsKey(MediaFormat.KEY_DURATION)) {
-                    return f.getLong(MediaFormat.KEY_DURATION);
-                }
-            }
-            return 0;
+            int track = audioTrack(extractor);
+            if (track < 0) return 0;
+            MediaFormat format = extractor.getTrackFormat(track);
+            return format.containsKey(MediaFormat.KEY_DURATION) ? format.getLong(MediaFormat.KEY_DURATION) : 0;
         } finally {
             extractor.release();
         }
@@ -681,7 +679,7 @@ public final class TrackLibrary {
 
     private static long trailerAt(@Nullable MediaTap.Stream tapped, long length) {
         if (tapped == null) return 0;
-        java.util.List<long[]> missing = tapped.missing(length);
+        List<long[]> missing = tapped.missing(length);
         if (missing.size() != 1 || missing.get(0)[1] != length) return 0;
         long at = missing.get(0)[0];
         return at > 0 && length - at <= TRAILER_BYTES ? at : 0;
@@ -700,7 +698,7 @@ public final class TrackLibrary {
         Audio start = startOf(stream);
         MediaTap.Stream tapped = MediaTap.get(stream.videoId, stream.itag, stream.lastModified);
         if (tapped == null) return start;
-        java.util.List<long[]> missing = tapped.missing(stream.length);
+        List<long[]> missing = tapped.missing(stream.length);
         long held = missing.isEmpty() ? stream.length : missing.get(0)[0];
         if (held <= start.bytes.length) return start;
         Audio more = assemble(stream, held, false);
@@ -737,7 +735,7 @@ public final class TrackLibrary {
                 String.format(Locale.US, "itag %d, %s%d KB from the player", stream.itag, whole ? "" : "start ", upTo / 1024), false);
     }
 
-    private static long missingBytes(java.util.List<long[]> missing) {
+    private static long missingBytes(List<long[]> missing) {
         long n = 0;
         for (long[] gap : missing) n += gap[1] - gap[0];
         return n;
@@ -803,7 +801,7 @@ public final class TrackLibrary {
 
     static boolean onlyStartMissing(MediaTap.Stream tapped, long length) {
         if (length <= 0 || length == Long.MAX_VALUE) return false;
-        java.util.List<long[]> missing = tapped.missing(length);
+        List<long[]> missing = tapped.missing(length);
         int n = missing.size();
         // very end can be missing for good, see TRAILER_BYTES
         if (n > 0 && missing.get(n - 1)[1] == length && length - missing.get(n - 1)[0] <= TRAILER_BYTES) n--;
@@ -1051,6 +1049,7 @@ public final class TrackLibrary {
                         if (buffer != null) size = extractor.readSampleData(buffer, 0);
                     } catch (RuntimeException e) {
                         if (!partial && checkpoint == null) throw e;
+                        CrossfadeLog.info(() -> label + ": what was downloaded of it ends here, " + e);
                     }
                     if (size < 0) {
                         codec.queueInputBuffer(index, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM);
@@ -1148,7 +1147,7 @@ public final class TrackLibrary {
     }
 
     /** fetched audio for the extractor, read from memory */
-    static final class MemorySource extends android.media.MediaDataSource {
+    static final class MemorySource extends MediaDataSource {
         private final byte[] data;
 
         MemorySource(byte[] data) {

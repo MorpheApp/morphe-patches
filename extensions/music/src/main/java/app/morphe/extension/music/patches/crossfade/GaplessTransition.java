@@ -16,6 +16,8 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import androidx.annotation.Nullable;
 
@@ -81,7 +83,7 @@ public final class GaplessTransition {
     private static final long DEFERRED_SEEK_MS = 3_000;
     private static final long CLOCK_SLACK_MS = 2_500;
 
-    private static final java.util.concurrent.ExecutorService renderer = Threads.render("crossfade-tail");
+    private static final ExecutorService renderer = Threads.render("crossfade-tail");
 
     /** tail being rendered for a plan */
     static final class Render {
@@ -101,7 +103,7 @@ public final class GaplessTransition {
         }
     }
 
-    private static final java.util.concurrent.atomic.AtomicInteger rendering = new java.util.concurrent.atomic.AtomicInteger();
+    private static final AtomicInteger rendering = new AtomicInteger();
     private static volatile TailRender lastTail;
 
     /** going back into the outgoing after a seek during its tail */
@@ -191,15 +193,18 @@ public final class GaplessTransition {
 
     /** Injection point. */
     public static void onQueueNext(Object queuing, Object next, long endMs, long startMs) {
-        if (!Engine.ENABLED) return;
-        if (queuing == source.get()) appEndMs = endMs;
-        // queueing again like after a seek gives the current track the app's end back and drops the clip
-        String id = clippedId;
-        long at = clippedAtMs;
-        if (queuing == source.get() && id != null && at > 0 && (endMs < 0 || at < endMs)
-                && id.equals(VideoInformation.getVideoId())) {
-            CrossfadeLog.info("the player queued anew, " + id + " clipped again");
-            clip((GaplessSource) queuing, id, at);
+        if (!Engine.ENABLED || queuing != source.get()) return;
+        try {
+            appEndMs = endMs;
+            // queueing again like after a seek gives the current track the app's end back and drops the clip
+            String id = clippedId;
+            long at = clippedAtMs;
+            if (id != null && at > 0 && (endMs < 0 || at < endMs) && id.equals(VideoInformation.getVideoId())) {
+                CrossfadeLog.info("the player queued anew, " + id + " clipped again");
+                clip((GaplessSource) queuing, id, at);
+            }
+        } catch (Exception e) {
+            CrossfadeLog.error("onQueueNext failed", e);
         }
     }
 
@@ -311,7 +316,7 @@ public final class GaplessTransition {
         clockOff = false;
         CrossfadeLog.info(String.format(Locale.US, "deck %d counts %s %.1f s on from the last song, its stream went on into it: counts from its start",
                 deck.id, id, previous / 1000.0));
-        if (id.equals(clippedId)) unclip(source.get(), id, position, "the deck's clock was off", null);
+        if (id.equals(clippedId)) unclip(source.get(), id, position, "the deck's clock was off");
         deck.continueAsNewTrack(previous * 1000);
     }
 
@@ -336,7 +341,7 @@ public final class GaplessTransition {
         if (!active) return;
         active = false;
         String id = VideoInformation.getVideoId();
-        if (id != null && id.equals(clippedId)) unclip(source.get(), id, VideoInformation.getVideoTime(), why, null);
+        if (id != null && id.equals(clippedId)) unclip(source.get(), id, VideoInformation.getVideoTime(), why);
         NaturalEnd.idle(source.get(), id, why);
         Return r = returning;
         if (r != null) {
@@ -410,7 +415,7 @@ public final class GaplessTransition {
         DeckAutomation incoming = DeckAutomation.builder()
                 .master(plain.fadeIn(fade).shifted(entry))
                 .build();
-        java.util.List<String> notes = new java.util.ArrayList<>();
+        List<String> notes = new ArrayList<>();
         notes.add(String.format(Locale.US, "Simple %s crossfade, %.1f s from %s", curve, fade, TrackLibrary.clock(start)));
         return TransitionPlan.plain(start, fade, entry, outgoing, incoming, notes);
     }
@@ -511,13 +516,10 @@ public final class GaplessTransition {
         }
     }
 
-    static void unclip(GaplessSource s, String id, long position, String why, Runnable then) {
+    static void unclip(GaplessSource s, String id, long position, String why) {
         long at = clippedAtMs;
         Object h = s == null ? null : s.patch_handler();
-        if (!(h instanceof Handler) || at - position < UNCLIP_LEAD_MS) {
-            if (then != null) main.post(then);
-            return;
-        }
+        if (!(h instanceof Handler) || at - position < UNCLIP_LEAD_MS) return;
         clippedId = null;
         clippedAtMs = -1;
         long end = appEndMs;
@@ -528,7 +530,6 @@ public final class GaplessTransition {
             } catch (Throwable t) {
                 CrossfadeLog.error("unclip " + id + " failed", t);
             }
-            if (then != null) main.post(then);
         });
     }
 
@@ -559,22 +560,20 @@ public final class GaplessTransition {
     /** Injection point. */
     public static boolean onSeek(Object director, long positionMs, Object seekSource) {
         if (!Engine.ENABLED) return false;
-        long[] relative = relativeSeek.get();
-        relativeSeek.remove();
-        if (seekSource != null) GaplessTransition.seekSource = seekSource;
-        if (!reseeking) {
+        try {
+            long[] relative = relativeSeek.get();
+            relativeSeek.remove();
+            if (seekSource != null) GaplessTransition.seekSource = seekSource;
+            if (reseeking) return false;
             seekedDirector = new WeakReference<>(director);
             seekedDirectorAtMs = SystemClock.uptimeMillis();
-        }
-        if (!reseeking && userSeek(seekSource)) {
+            if (!userSeek(seekSource)) return false;
             AdaptiveCrossfadePatch.onUserSeek();
             SkipBridge.onUserSeek();
             EndSkip.onUserSeek();
             crossfadeSeek(relative == null ? positionMs : VideoInformation.getVideoTime() + relative[0]);
             SeekBarMarks.sought();
-        }
-        if (reseeking || !active || !userSeek(seekSource)) return false;
-        try {
+            if (!active) return false;
             String id = VideoInformation.getVideoId();
             long from = VideoInformation.getVideoTime();
             boolean clipped = id != null && id.equals(clippedId);
@@ -674,7 +673,7 @@ public final class GaplessTransition {
         }
         if (h != null) {
             // again while going back, to the new place in the outgoing time
-            if (delta != null && h.returning) positionMs = h.returnToMs + delta;
+            if (delta != null) positionMs = h.returnToMs + delta;
             Return r = returning;
             if (r != null) {
                 r.leave("a seek");
@@ -705,7 +704,7 @@ public final class GaplessTransition {
         }
         CrossfadeLog.info("seek to " + TrackLibrary.clock(target / 1000.0) + ", past the transition at "
                 + TrackLibrary.clock(clippedAtMs / 1000.0) + ": it gives way");
-        unclip(source.get(), id, position, "a seek past it", null);
+        unclip(source.get(), id, position, "a seek past it");
         reseek(director, target, seekSource);
         landing = new Landing(id, target, director, seekSource);
         return true;

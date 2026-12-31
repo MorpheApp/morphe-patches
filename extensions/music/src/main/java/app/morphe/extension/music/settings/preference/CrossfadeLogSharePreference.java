@@ -26,6 +26,9 @@ import app.morphe.extension.music.patches.crossfade.CrossfadeLogProvider;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
+/**
+ * Shares the saved debug log. Disabled while there is none.
+ */
 @SuppressWarnings({"unused", "deprecation"})
 public final class CrossfadeLogSharePreference extends Preference {
 

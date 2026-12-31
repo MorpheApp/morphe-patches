@@ -63,10 +63,6 @@ public final class Resampler {
         }
     }
 
-    public static boolean needed(int fromRate, int toRate) {
-        return fromRate != toRate;
-    }
-
     public static long firstInput(int fromRate, int toRate, long firstOutput) {
         int g = gcd(fromRate, toRate);
         return Math.max(0, reach(firstOutput, toRate / g, fromRate / g, half(fromRate, toRate)));

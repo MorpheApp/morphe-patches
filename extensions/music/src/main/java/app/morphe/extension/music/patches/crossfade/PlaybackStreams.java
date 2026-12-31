@@ -35,7 +35,7 @@ public final class PlaybackStreams {
             was = sabr.put(videoId, fromSabr);
         }
         if (was == null || was != fromSabr) {
-            CrossfadeLog.info("playback " + videoId + ": " + (fromSabr ? "SABR" : "non-SABR") + " stream");
+            CrossfadeLog.info(() -> "playback " + videoId + ": " + (fromSabr ? "SABR" : "non-SABR") + " stream");
         }
     }
 

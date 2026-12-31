@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.patches.crossfade;
 
+import androidx.annotation.Nullable;
+
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.List;
@@ -59,11 +61,16 @@ final class WebmReader {
         this.bytes = bytes;
     }
 
+    @Nullable
     static WebmReader open(Bytes bytes) {
         WebmReader r = new WebmReader(bytes);
         try {
             return r.readHeader() ? r : null;
+        } catch (Missing e) {
+            // not all of the header came
+            return null;
         } catch (RuntimeException e) {
+            CrossfadeLog.warn("webm header not read", e);
             return null;
         }
     }
@@ -77,12 +84,14 @@ final class WebmReader {
         WebmReader r = new WebmReader(bytes);
         try {
             r.enterSegment();
-        } catch (RuntimeException e) {
+        } catch (Missing e) {
+            // its start did not come, any length fits
             return Long.MAX_VALUE;
         }
         return r.segmentEnd;
     }
 
+    @Nullable
     static WebmReader openHeaderless(Bytes bytes, List<long[]> ranges) {
         WebmReader r = new WebmReader(bytes);
         for (long[] range : ranges) r.findClusters(range[0], range[1]);
@@ -169,6 +178,7 @@ final class WebmReader {
                 }
             }
         } catch (Missing e) {
+            // the range ends here, the clusters before it are enough
         }
     }
 

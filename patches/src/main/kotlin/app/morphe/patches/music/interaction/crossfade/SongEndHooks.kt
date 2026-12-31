@@ -7,9 +7,10 @@
 
 package app.morphe.patches.music.interaction.crossfade
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.registersUsed
@@ -62,13 +63,15 @@ internal fun hookSongEnds() {
 
     // which songs sabr feeds, the playback's one boolean parameter
     PlaybackConstructorFingerprint.method.apply {
-        val types = parameterTypes.map { it.toString() }
-        val sabrParameter = types.indexOf("Z")
-        check(sabrParameter >= 0 && types.lastIndexOf("Z") == sabrParameter) { "Playback has no single boolean parameter" }
-        val sabrRegister = p0Register + 1 +
-                types.take(sabrParameter).sumOf { if (it == "J" || it == "D") 2L else 1L }.toInt()
         val (_, sabr, streamingData, videoId) = PlaybackConstructorFingerprint.instructionMatches
-        check(sabr.instruction.registersUsed.first() == sabrRegister) { "Playback does not keep its boolean parameter" }
+        if (validate) {
+            val types = parameterTypes.map { it.toString() }
+            val sabrParameter = types.indexOf("Z")
+            check(sabrParameter >= 0 && types.lastIndexOf("Z") == sabrParameter) { "Playback has no single boolean parameter" }
+            val sabrRegister = p0Register + 1 +
+                    types.take(sabrParameter).sumOf { if (it == "J" || it == "D") 2L else 1L }.toInt()
+            check(sabr.instruction.registersUsed.first() == sabrRegister) { "Playback does not keep its boolean parameter" }
+        }
         addInstructionsBeforeReturns(
             """
                 iget-object v0, p0, ${streamingData.fieldReference}

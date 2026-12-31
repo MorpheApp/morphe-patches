@@ -15,15 +15,9 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
-import app.morphe.patcher.patch.classDefBy
-import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.string
-import app.morphe.patches.music.shared.MusicActivityOnCreateFingerprint
 import app.morphe.patches.music.video.audio.loudness.AudioSinkHandleBufferFingerprint
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.ClassDef
-import com.android.tools.smali.dexlib2.iface.Field
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 internal const val AUDIO_TRACK_TYPE = "Landroid/media/AudioTrack;"
@@ -92,8 +86,8 @@ private val playerCheck = listOf(
 /** pauses, with the reason */
 internal object PlaybackServicePauseFingerprint : Fingerprint(
     classFingerprint = PlaybackServiceFingerprint,
-    returnType = { "V" },
-    parameters = { listOf("Z", "I") },
+    returnType = "V",
+    parameters = listOf("Z", "I"),
     filters = playerCheck + fieldAccess(
         opcode = Opcode.SGET_OBJECT,
         type = { VideoStateFingerprint.originalClassDef.type }
@@ -191,8 +185,8 @@ internal val cipherType: String
 
 /** encrypting sink write */
 internal object CacheSinkWriteFingerprint : Fingerprint(
-    returnType = { "V" },
-    parameters = { listOf("[B", "I", "I") },
+    returnType = "V",
+    parameters = listOf("[B", "I", "I"),
     filters = listOf(
         fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = { cipherType })
     )
@@ -201,8 +195,8 @@ internal object CacheSinkWriteFingerprint : Fingerprint(
 /** encrypting sink open, makes the cipher for a DataSpec */
 internal object CacheSinkOpenFingerprint : Fingerprint(
     classFingerprint = CacheSinkWriteFingerprint,
-    returnType = { "V" },
-    parameters = { listOf("L") },
+    returnType = "V",
+    parameters = listOf("L"),
     filters = listOf(
         fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = { cipherType })
     )
@@ -210,8 +204,8 @@ internal object CacheSinkOpenFingerprint : Fingerprint(
 
 /** decrypting source read, decrypts in place */
 internal object CacheSourceReadFingerprint : Fingerprint(
-    returnType = { "I" },
-    parameters = { listOf("[B", "I", "I") },
+    returnType = "I",
+    parameters = listOf("[B", "I", "I"),
     filters = listOf(
         fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = { cipherType }),
         methodCall(definingClass = { cipherType }, returnType = "V")
@@ -221,7 +215,7 @@ internal object CacheSourceReadFingerprint : Fingerprint(
 /** decrypting source open, returns the length after making the cipher */
 internal object CacheSourceOpenFingerprint : Fingerprint(
     classFingerprint = CacheSourceReadFingerprint,
-    returnType = { "J" },
+    returnType = "J",
     parameters = { listOf(CacheSinkOpenFingerprint.originalMethod.parameterTypes.first()) }
 )
 
@@ -259,8 +253,8 @@ internal object SabrCacheReadFingerprint : Fingerprint(
 /** whether a cache that reader reads holds enough, names the cache interface */
 internal object SabrCacheCheckFingerprint : Fingerprint(
     definingClass = { SabrCacheReadFingerprint.instructionMatches.last().methodReference.definingClass },
-    returnType = { "Z" },
-    parameters = { listOf() },
+    returnType = "Z",
+    parameters = listOf(),
     filters = listOf(
         methodCall(smali = "Ljava/util/Iterator;->next()Ljava/lang/Object;"),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
@@ -326,7 +320,7 @@ internal fun Fingerprint.constructors() =
 
 /** media3 Sonic, periods between rate / 400 and rate / 65 */
 internal object SonicConstructorFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+    name = "<init>",
     parameters = listOf("I", "I", "F", "F", "I", "Z"),
     filters = listOf(
         literal(400),

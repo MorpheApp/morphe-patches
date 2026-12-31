@@ -10,6 +10,7 @@ package app.morphe.extension.music.patches.crossfade;
 import android.os.SystemClock;
 
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
 
 import app.morphe.extension.music.crossfade.plan.TransitionPlan;
 import app.morphe.extension.music.patches.AdaptiveCrossfadePatch;
@@ -34,7 +35,7 @@ final class NaturalEnd {
     // silence the decoder fills past the song's own end
     private static final double DECODE_TRAIL_SECONDS = 0.2;
 
-    private static final java.util.concurrent.ExecutorService decoder = Threads.render("crossfade-end");
+    private static final ExecutorService decoder = Threads.render("crossfade-end");
 
     private static final class End {
         final String id;
@@ -360,7 +361,7 @@ final class NaturalEnd {
 
     private static void takeBack(GaplessTransition.GaplessSource s, String id, long position, String why) {
         SkipBridge.dropNatural(id, why);
-        if (clipMs >= 0 && id.equals(GaplessTransition.clippedId)) GaplessTransition.unclip(s, id, position, why, null);
+        if (clipMs >= 0 && id.equals(GaplessTransition.clippedId)) GaplessTransition.unclip(s, id, position, why);
         if (clipMs >= 0 || !why.equals(lastWhy)) {
             CrossfadeLog.info("natural end: none for " + id + ", " + why);
         }

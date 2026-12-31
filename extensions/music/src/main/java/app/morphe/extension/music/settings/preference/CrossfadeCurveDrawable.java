@@ -19,7 +19,9 @@ import app.morphe.extension.music.patches.crossfade.Engine;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 
-/** small graph of a fade curve, current song going out and next coming in */
+/**
+ * Small graph of a fade curve, with the current song that fades out and the next song that fades in.
+ */
 final class CrossfadeCurveDrawable extends TranslucentDrawable {
     private static final int STEPS = 32;
 

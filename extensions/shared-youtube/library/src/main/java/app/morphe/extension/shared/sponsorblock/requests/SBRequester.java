@@ -108,7 +108,12 @@ public class SBRequester {
         return segments == null ? new SponsorSegment[0] : segments;
     }
 
-    // null when they couldnt be fetched, quiet doesnt tell the user about connection errors
+    /**
+     * Same as {@link #getSegments}, but tells a video without segments from a failed fetch.
+     *
+     * @param quiet If connection errors are only logged, and not shown to the user.
+     * @return Null if the segments could not be fetched.
+     */
     @Nullable
     public static SponsorSegment[] fetchSegments(String videoId, @Nullable List<SponsorChapter> chapters, boolean quiet) {
         Utils.verifyOffMainThread();
@@ -201,6 +206,7 @@ public class SBRequester {
             segments.add(new SponsorSegment(SegmentCategory.SPONSOR, "debug", 21000, 30000, false, 0));
             // Button should appear only once
             segments.add(new SponsorSegment(SegmentCategory.OUTRO, "debug", 24000, 27000, false, 0));
+
 
             // Test seekbar visibility:
             // All three segments should be viewable on the seekbar

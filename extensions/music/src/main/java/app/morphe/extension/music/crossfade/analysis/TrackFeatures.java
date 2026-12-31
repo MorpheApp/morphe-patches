@@ -7,7 +7,12 @@
 
 package app.morphe.extension.music.crossfade.analysis;
 
-/** frame level features of the audio heard so far, one entry per hop */
+import java.io.DataInput;
+import java.io.DataOutput;
+import java.io.IOException;
+import java.util.Arrays;
+
+/** Features of the audio analyzed so far, one entry per hop. */
 public final class TrackFeatures {
 
     public final double frameRate;
@@ -44,20 +49,65 @@ public final class TrackFeatures {
         this.tonalChroma = tonalChroma;
     }
 
+    private TrackFeatures(double frameRate, int frameCount, float[][] a) {
+        this(frameRate, frameCount, a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8], a[9]);
+    }
+
+    /** Frames from to to, as far as there are any. */
+    public TrackFeatures slice(int from, int to) {
+        int end = Math.max(0, Math.min(frameCount, to)), start = Math.max(0, Math.min(end, from));
+        float[][] arrays = arrays();
+        for (int a = 0; a < arrays.length; a++) {
+            arrays[a] = Arrays.copyOfRange(arrays[a], start * bins(a), end * bins(a));
+        }
+        return new TrackFeatures(frameRate, end - start, arrays);
+    }
+
+    /**
+     * Joins parts that were analyzed on their own. Part k was fed from TrackAnalyzer.firstSample(from[k]) on, the last
+     * one to the end, the others at least TAIL_FRAMES past from[k + 1].
+     */
+    static TrackFeatures join(TrackFeatures[] parts, int[] from) {
+        if (parts.length == 0 || parts.length != from.length || from[0] != 0) {
+            throw new IllegalArgumentException("parts must start at frame 0");
+        }
+        int last = parts.length - 1;
+        int total = from[last] + parts[last].frameCount - TrackAnalyzer.skipped(from[last]);
+        if (total < from[last]) throw new IllegalArgumentException("the last part ends before it starts");
+        float[][] out = new float[ARRAYS][];
+        for (int a = 0; a < ARRAYS; a++) out[a] = new float[total * bins(a)];
+        for (int k = 0; k <= last; k++) {
+            TrackFeatures part = parts[k];
+            int end = k == last ? total : from[k + 1];
+            int skip = TrackAnalyzer.skipped(from[k]);
+            int reached = from[k] + part.frameCount - skip;
+            if (end < from[k] || end > total || part.frameRate != parts[0].frameRate
+                    || (k < last && reached < end + TrackAnalyzer.TAIL_FRAMES && reached != total)) {
+                throw new IllegalArgumentException("part " + k + " does not reach past frame " + end);
+            }
+            float[][] in = part.arrays();
+            for (int a = 0; a < ARRAYS; a++) {
+                int bins = bins(a);
+                System.arraycopy(in[a], skip * bins, out[a], from[k] * bins, (end - from[k]) * bins);
+            }
+        }
+        return new TrackFeatures(parts[0].frameRate, total, out);
+    }
+
     public double durationSeconds() {
         return frameCount / frameRate;
     }
 
-    public double timeOf(int frame) {
+    double timeOf(int frame) {
         return frame / frameRate;
     }
 
-    public int frameAt(double seconds) {
+    int frameAt(double seconds) {
         return (int) Math.round(seconds * frameRate);
     }
 
     // kept to 16 bits (bfloat16, top 7 mantissa bits, about 0.4 %), rounded where the analyzer makes it
-    public static float round(float v) {
+    static float round(float v) {
         if (v != v) return Float.NaN; // one NaN, the jit varies NaN bits
         int bits = Float.floatToRawIntBits(v);
         bits += 0x7FFF + ((bits >>> 16) & 1); // to nearest, ties to even
@@ -69,6 +119,9 @@ public final class TrackFeatures {
     // more frames than any song (about 13 h) means damaged
     private static final int MAX_FRAMES = 1 << 22;
 
+    private static final int ARRAYS = 10;
+
+    // in the order they are stored
     private float[][] arrays() {
         return new float[][]{power, lowPower, midPower, highPower, flux, lowFlux, chroma, centerTonal, sideTonal, tonalChroma};
     }
@@ -77,7 +130,7 @@ public final class TrackFeatures {
         return array == 6 || array == 9 ? TrackAnalyzer.CHROMA_BINS : 1;
     }
 
-    public void write(java.io.DataOutput out) throws java.io.IOException {
+    public void write(DataOutput out) throws IOException {
         out.writeByte(FORMAT);
         out.writeDouble(frameRate);
         out.writeInt(frameCount);
@@ -103,14 +156,14 @@ public final class TrackFeatures {
         return Float.floatToRawIntBits(v != v ? Float.NaN : v) >>> 16;
     }
 
-    public static TrackFeatures read(java.io.DataInput in) throws java.io.IOException {
-        if (in.readByte() != FORMAT) throw new java.io.IOException("unknown features format");
+    public static TrackFeatures read(DataInput in) throws IOException {
+        if (in.readByte() != FORMAT) throw new IOException("unknown features format");
         double frameRate = in.readDouble();
         int frameCount = in.readInt();
-        if (!(frameRate > 0 && frameRate < 1e6)) throw new java.io.IOException("bad frame rate " + frameRate);
-        if (frameCount < 0 || frameCount > MAX_FRAMES) throw new java.io.IOException("bad frame count " + frameCount);
+        if (!(frameRate > 0 && frameRate < 1e6)) throw new IOException("bad frame rate " + frameRate);
+        if (frameCount < 0 || frameCount > MAX_FRAMES) throw new IOException("bad frame count " + frameCount);
         int nanCode = Float.floatToRawIntBits(Float.NaN) >>> 16;
-        float[][] arrays = new float[10][];
+        float[][] arrays = new float[ARRAYS][];
         for (int a = 0; a < arrays.length; a++) {
             int bins = bins(a);
             int n = frameCount * bins;
@@ -124,13 +177,11 @@ public final class TrackFeatures {
                 int code = (step + (i >= bins ? codes[i - bins] : 0)) & 0xFFFF;
                 codes[i] = code;
                 float v = Float.intBitsToFloat(code << 16);
-                if (v != v && code != nanCode) throw new java.io.IOException("bad feature value");
+                if (v != v && code != nanCode) throw new IOException("bad feature value");
                 x[i] = v;
             }
             arrays[a] = x;
         }
-        return new TrackFeatures(frameRate, frameCount, arrays[0], arrays[1], arrays[2], arrays[3], arrays[4],
-                arrays[5], arrays[6], arrays[7], arrays[8], arrays[9]);
+        return new TrackFeatures(frameRate, frameCount, arrays);
     }
-
 }

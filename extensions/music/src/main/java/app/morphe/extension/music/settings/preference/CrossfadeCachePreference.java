@@ -11,21 +11,28 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.text.format.Formatter;
+import android.preference.Preference;
 import android.util.AttributeSet;
 import android.view.View;
-import android.preference.Preference;
+
+import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.patches.crossfade.FeatureStore;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.CustomDialog;
 
-/** space the song analysis takes, tap to clear */
+/**
+ * Shows the space the song analysis takes, and clears it on tap.
+ */
 @SuppressWarnings({"unused", "deprecation"})
 public final class CrossfadeCachePreference extends Preference {
     private static final long WATCH_MS = 1000;
 
     private boolean loading;
+    /** {@link FeatureStore#changes()} of the shown size. */
     private int seen = -1;
+    /** Row that is on screen, which checks for changes until it is gone. */
+    @Nullable
     private View watched;
     private long songs = -1;
     private long bytes;
@@ -90,7 +97,7 @@ public final class CrossfadeCachePreference extends Preference {
         new CustomDialog.Builder(getContext())
                 .setTitle(str("morphe_music_crossfade_cache_clear_title"))
                 .setMessage(str("morphe_music_crossfade_cache_clear_message", summary()))
-                .setOkButton(str("morphe_music_crossfade_cache_clear_button"), () -> Utils.runOnBackgroundThread(() -> {
+                .setOkButton(str("morphe_settings_clear"), () -> Utils.runOnBackgroundThread(() -> {
                     FeatureStore.clear();
                     Utils.runOnMainThread(() -> {
                         Utils.showToastShort(str("morphe_music_crossfade_cache_cleared_toast"));
