@@ -11,6 +11,11 @@ import android.content.Context;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+
+import app.morphe.extension.reddit.patches.CustomizeSearchBarPatch;
+import app.morphe.extension.reddit.patches.CustomizeSearchBarPatch.SearchBarOutline;
 import app.morphe.extension.reddit.patches.DisableHomeFeedAutoRefreshPatch;
 import app.morphe.extension.reddit.patches.DisableModernHomePatch;
 import app.morphe.extension.reddit.patches.DisableRefreshOnBackPatch;
@@ -30,7 +35,9 @@ import app.morphe.extension.reddit.patches.HomeFeedTabsPatch;
 import app.morphe.extension.reddit.patches.KeepFeedPositionPatch;
 import app.morphe.extension.reddit.patches.SavedHomeTabPatch;
 import app.morphe.extension.reddit.patches.SnapFeedScrollPatch;
+import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
 public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
@@ -58,6 +65,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 HidePinnedPostsPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
                 HideSearchBarLogoPatch.isPatchIncluded() ||
+                CustomizeSearchBarPatch.isPatchIncluded() ||
                 HidePeopleAlsoSearchForSectionPatch.isPatchIncluded() ||
                 HideAnswersPreviewPatch.isPatchIncluded();
     }
@@ -142,6 +150,28 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
         }
     }
 
+    private CustomDialogListPreference createSearchBarOutlinePreference() {
+        CustomDialogListPreference outline = new CustomDialogListPreference(getContext(), Settings.SEARCH_BAR_OUTLINE);
+        if (ThemePatch.isAccentSupported()) {
+            return outline;
+        }
+
+        if (Settings.SEARCH_BAR_OUTLINE.get() == SearchBarOutline.THEME) {
+            Settings.SEARCH_BAR_OUTLINE.save(SearchBarOutline.GRAY);
+        }
+
+        final int themeIndex = outline.findIndexOfValue(SearchBarOutline.THEME.name());
+        if (themeIndex >= 0) {
+            ArrayList<CharSequence> entries = new ArrayList<>(Arrays.asList(outline.getEntries()));
+            ArrayList<CharSequence> values = new ArrayList<>(Arrays.asList(outline.getEntryValues()));
+            entries.remove(themeIndex);
+            values.remove(themeIndex);
+            outline.setEntries(entries.toArray(new CharSequence[0]));
+            outline.setEntryValues(values.toArray(new CharSequence[0]));
+        }
+        return outline;
+    }
+
     private void addSearchPreferences(PreferenceGroup group) {
         if (HideAskButtonPatch.isPatchIncluded()) {
             addSwitches(group, Settings.HIDE_ASK_BUTTON);
@@ -149,6 +179,11 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (HideSearchBarLogoPatch.isPatchIncluded()) {
             addSwitches(group, Settings.HIDE_SEARCH_BAR_LOGO);
+        }
+
+        if (CustomizeSearchBarPatch.isPatchIncluded()) {
+            addList(group, Settings.SEARCH_BAR_HEIGHT);
+            group.addPreference(createSearchBarOutlinePreference());
         }
 
         if (HidePeopleAlsoSearchForSectionPatch.isPatchIncluded()) {

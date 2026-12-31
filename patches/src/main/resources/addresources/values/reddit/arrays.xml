@@ -30,6 +30,30 @@
         <item>VERY_FAST</item>
     </string-array>
 
+    <!-- layout.search.customizeSearchBarPatch -->
+    <string-array name="morphe_search_bar_height_entries">
+        <item>@string/morphe_search_bar_height_entry_default</item>
+        <item>@string/morphe_search_bar_height_entry_compact</item>
+        <item>@string/morphe_search_bar_height_entry_small</item>
+        <item>@string/morphe_search_bar_height_entry_smallest</item>
+    </string-array>
+    <string-array name="morphe_search_bar_height_entry_values" translatable="false">
+        <item>DEFAULT</item>
+        <item>COMPACT</item>
+        <item>SMALL</item>
+        <item>SMALLEST</item>
+    </string-array>
+    <string-array name="morphe_search_bar_outline_entries">
+        <item>@string/morphe_search_bar_outline_entry_original</item>
+        <item>@string/morphe_search_bar_outline_entry_gray</item>
+        <item>@string/morphe_search_bar_outline_entry_theme</item>
+    </string-array>
+    <string-array name="morphe_search_bar_outline_entry_values" translatable="false">
+        <item>ORIGINAL</item>
+        <item>GRAY</item>
+        <item>THEME</item>
+    </string-array>
+
     <!-- layout.tabletgrid.tabletGridFeedPatch -->
     <string-array name="morphe_tablet_grid_columns_entries">
         <item>@string/morphe_tablet_grid_columns_entry_auto</item>

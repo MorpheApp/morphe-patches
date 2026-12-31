@@ -1336,16 +1336,16 @@ public final class ThemePatch {
 
     /**
      * Injection point.
-     * Tint of the navigation icon of the top app bar.
+     * Accent tint for top app bar content, falling back to the supplied color.
      */
-    public static long getMenuIconTint(long original) {
+    public static long getAccentTint(long original) {
         try {
             Long accent = getAccentContentColor();
             if (accent != null) {
                 return accent;
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "getMenuIconTint failure", ex);
+            Logger.printException(() -> "getAccentTint failure", ex);
         }
 
         return original;
@@ -1513,7 +1513,7 @@ public final class ThemePatch {
         return (int) (composeColor >>> 32);
     }
 
-    private static long toComposeColor(@ColorInt int color) {
+    static long toComposeColor(@ColorInt int color) {
         // Compose stores an sRGB color in the upper 32 bits.
         return (long) color << 32;
     }
