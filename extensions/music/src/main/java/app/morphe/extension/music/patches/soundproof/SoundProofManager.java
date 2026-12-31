@@ -23,6 +23,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
+import app.morphe.extension.music.patches.AdaptiveCrossfadePatch;
 import app.morphe.extension.music.patches.CrossfadePatch;
 import app.morphe.extension.music.patches.soundproof.data.SoundProofApi;
 import app.morphe.extension.music.patches.soundproof.data.SoundProofDatabaseLoader;
@@ -396,6 +397,7 @@ public final class SoundProofManager {
         }
         // A crossfade would play the skipped AI track for the whole fade.
         CrossfadePatch.skipNextWithoutCrossfade();
+        AdaptiveCrossfadePatch.skipNextWithoutCrossfade();
         // Going through the MediaSession is the only skip that advances the native queue on 9.x.
         controller.getTransportControls().skipToNext();
         if (Settings.SOUNDPROOF_TOAST_ON_SKIP.get()) {

@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.LongUnaryOperator;
 
+import app.morphe.extension.music.patches.crossfade.PlayerOverlay;
 import app.morphe.extension.music.patches.lyrics.LyricsDisplayState;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
@@ -30,7 +31,6 @@ import app.morphe.extension.music.patches.lyrics.model.MetadataCleaner;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.LocalMedia;
-import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -413,8 +413,8 @@ public final class LockScreenLyrics {
             artistName = "";
         }
 
-        String songId = VideoInformation.getVideoId();
-        if (songId.isEmpty()) {
+        String songId = PlayerOverlay.shownId();
+        if (songId == null || songId.isEmpty()) {
             songId = songName + " - " + artistName;
         }
         Context context = Utils.getContext();

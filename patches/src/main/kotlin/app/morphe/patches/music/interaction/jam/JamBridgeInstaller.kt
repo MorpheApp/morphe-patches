@@ -36,13 +36,20 @@ internal const val JAM_METADATA = "Lapp/morphe/extension/music/patches/jam/JamMe
 internal const val JAM_ARTWORK = "Lapp/morphe/extension/music/patches/jam/JamArtwork;"
 internal const val JAM_MENU = "Lapp/morphe/extension/music/patches/jam/JamMenu;"
 
+internal fun installJamQueueReadAccess(queue: JamQueueAbi) {
+    val manager = mutableClassDefBy(queue.managerType)
+    manager.addPatchInterface(ACCESS, "patch_jamExecutor", queue.executor)
+    installQueueSnapshots(manager, queue)
+    installQueueItemMetadata(manager, queue)
+    installQueueManagerCapture(queue)
+}
+
 /** Installs the queue-facing native bridges selected by [resolveJamQueueAbi]. */
 internal fun installJamQueueBridges(queue: JamQueueAbi) {
     installQueueAccess(queue)
     installQueueCallback(queue)
     installNativeQueueListAdapter(queue.storage)
     installQueueItemAccess(queue.item)
-    installQueueManagerCapture(queue)
 }
 
 /**
@@ -96,9 +103,6 @@ private fun installQueueAccess(queue: JamQueueAbi) {
         return-void
     """
     )
-    manager.addPatchInterface(ACCESS, "patch_jamExecutor", queue.executor)
-    installQueueSnapshots(manager, queue)
-    installQueueItemMetadata(manager, queue)
     installQueueCreation(manager, queue)
     installQueueDisplayAccess(manager, queue.displays, queue.storage)
     installQueueOperations(manager, queue)

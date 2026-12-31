@@ -107,12 +107,20 @@
         <item>@string/morphe_music_crossfade_curve_entry_ease_out_cubic</item>
         <item>@string/morphe_music_crossfade_curve_entry_ease_out_quad</item>
         <item>@string/morphe_music_crossfade_curve_entry_smoothstep</item>
+        <item>@string/morphe_music_crossfade_curve_entry_linear</item>
+        <item>@string/morphe_music_crossfade_curve_entry_late_handoff</item>
+        <item>@string/morphe_music_crossfade_curve_entry_dip</item>
+        <item>@string/morphe_music_crossfade_curve_entry_custom</item>
     </string-array>
     <string-array name="morphe_music_crossfade_curve_entry_values">
         <item>EQUAL_POWER</item>
         <item>EASE_OUT_CUBIC</item>
         <item>EASE_OUT_QUAD</item>
         <item>SMOOTHSTEP</item>
+        <item>LINEAR</item>
+        <item>LATE_HANDOFF</item>
+        <item>DIP</item>
+        <item>CUSTOM</item>
     </string-array>
 
     <string-array name="morphe_music_crossfade_duration_entries">
@@ -149,6 +157,7 @@
         <item>MILLISECONDS_11000</item>
         <item>MILLISECONDS_12000</item>
     </string-array>
+
 
     <!-- misc.spoof.microGStreamSpoofingPatch -->
     <string-array name="morphe_microg_stream_spoofing_entries">

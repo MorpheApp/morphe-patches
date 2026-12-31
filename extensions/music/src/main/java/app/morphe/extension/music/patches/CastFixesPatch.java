@@ -74,7 +74,7 @@ public final class CastFixesPatch {
      * androidx MediaRouter publishes its selected cast route to the framework router as a
      * remote user route. Screen mirroring and other system routes are not user routes.
      */
-    private static boolean isCasting() {
+    static boolean isCasting() {
         MediaRouter router = (MediaRouter) Utils.getContext().getSystemService(Context.MEDIA_ROUTER_SERVICE);
         MediaRouter.RouteInfo route = router.getSelectedRoute(MediaRouter.ROUTE_TYPE_USER);
         return route != null && route.getPlaybackType() == MediaRouter.RouteInfo.PLAYBACK_TYPE_REMOTE;

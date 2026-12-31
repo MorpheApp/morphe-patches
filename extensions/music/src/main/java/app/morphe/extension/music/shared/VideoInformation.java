@@ -16,6 +16,8 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import app.morphe.extension.music.patches.crossfade.GaplessTransition;
+import app.morphe.extension.music.patches.crossfade.PlayerOverlay;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.BaseVideoInformation;
@@ -128,6 +130,15 @@ public final class VideoInformation extends BaseVideoInformation {
         return at >= 0 && SystemClock.uptimeMillis() - at < 2000L;
     }
 
+    // seeks the current song for a patch like past a segment, not for the user
+    public static boolean seekAutomatically(final long seekTime) {
+        if (GaplessTransition.automaticSeekWaits()) {
+            Logger.printDebug(() -> "seekAutomatically: a transition plays, not to " + seekTime + "ms now");
+            return false;
+        }
+        return seekTo(seekTime);
+    }
+
     /**
      * Seeks the player to the given position in milliseconds.
      *
@@ -136,7 +147,8 @@ public final class VideoInformation extends BaseVideoInformation {
     public static boolean seekTo(final long seekTime) {
         Utils.verifyOnMainThread();
         try {
-            final long len = getVideoLength();
+            // during a transition the seek is in the song on screen
+            final long len = PlayerOverlay.shownLength();
             final long time = getVideoTime();
             // Zero is a valid, ready position (especially right after seeking to the start).
             // Only the uninitialized -1 means the player has not reported a time yet.

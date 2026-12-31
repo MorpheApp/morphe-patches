@@ -51,6 +51,23 @@ internal val audioSinkWriteHookPatch = patch {
     }
 }
 
+// replaces the AudioTrack volume change of the exoplayer audio sink
+internal val audioSinkVolumeHookPatch = patch {
+    dependsOn(sharedExtensionPatch, audioSinkWriteHookPatch)
+
+    execute {
+        AudioSinkSetVolumeFingerprint.match(AudioSinkWriteFingerprint.classDef).let {
+            val index = it.instructionMatches.first().index
+
+            it.method.replaceInstruction(
+                index,
+                "invoke-static { ${it.method.fiveRegisters(index)} }, " +
+                        "$EXTENSION_CLASS->setVolume(Landroid/media/AudioTrack;F)I"
+            )
+        }
+    }
+}
+
 @Suppress("unused")
 val castingPatch = patch(
     name = "Casting",
@@ -61,7 +78,8 @@ val castingPatch = patch(
         sharedExtensionPatch,
         settingsPatch,
         mediaSessionHookPatch,
-        audioSinkWriteHookPatch
+        audioSinkWriteHookPatch,
+        audioSinkVolumeHookPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -108,17 +126,6 @@ val castingPatch = patch(
                 nop
             """
         )
-
-        // Keep the phone muted while connected.
-        AudioSinkSetVolumeFingerprint.match(AudioSinkWriteFingerprint.classDef).let {
-            val index = it.instructionMatches.first().index
-
-            it.method.replaceInstruction(
-                index,
-                "invoke-static { ${it.method.fiveRegisters(index)} }, " +
-                        "$EXTENSION_CLASS->setVolume(Landroid/media/AudioTrack;F)I"
-            )
-        }
 
         // Keep playing on the speaker when another app plays on the phone.
         AudioFocusChangeFingerprint.method.addInstructions(

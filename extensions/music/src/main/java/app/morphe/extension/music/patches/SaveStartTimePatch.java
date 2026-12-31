@@ -148,7 +148,7 @@ public final class SaveStartTimePatch {
             // Seek only if playback starts before the start time, such as not when the
             // song is resumed after it, and not if the start time is past the end of the song.
             if (timeMs < startTimeMs && startTimeMs < videoLengthMs) {
-                if (!VideoInformation.seekTo(startTimeMs)) return;
+                if (!VideoInformation.seekAutomatically(startTimeMs)) return;
                 Logger.printDebug(() -> "Seeked to start time: " + startTimeMs + "ms");
             }
             pendingStartTimeMs = 0;

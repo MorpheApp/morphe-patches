@@ -34,6 +34,7 @@ private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/EnableS
 private const val WATCH_WHILE_LAYOUT_INTERFACE =
     $$"Lapp/morphe/extension/music/patches/EnableSwipeToDismissMiniplayerPatch$WatchWhileLayoutAccess;"
 private const val CROSSFADE_MANAGER_CLASS = "Lapp/morphe/extension/music/patches/CrossfadePatch;"
+private const val ADAPTIVE_CROSSFADE_CLASS = "Lapp/morphe/extension/music/patches/AdaptiveCrossfadePatch;"
 
 val enableSwipeToDismissMiniplayerPatch = patch(
     name = "Enable swipe to dismiss miniplayer",
@@ -109,6 +110,7 @@ val enableSwipeToDismissMiniplayerPatch = patch(
                         return-void
                         :dismiss
                         invoke-static { }, $CROSSFADE_MANAGER_CLASS->onQueueDismissed()V
+                        invoke-static { }, $ADAPTIVE_CROSSFADE_CLASS->onQueueDismissed()V
                         invoke-static { }, $EXTENSION_CLASS->onMiniplayerDismissed()V
                     """
                 )

@@ -60,6 +60,15 @@ public class SmartLoudnessTest {
     }
 
     @Test
+    public void crossfadePlaysASongAtTheVolumeItsTrackHad() {
+        assertEquals(0.5f, SmartLoudnessPatch.volumeScale(0.4f, 0.8f), EPSILON);
+        assertEquals(1.0f, SmartLoudnessPatch.volumeScale(0.8f, 0.8f), EPSILON);
+        // muted or no volume yet, nothing to tell it from
+        assertEquals(1.0f, SmartLoudnessPatch.volumeScale(0.0f, 0.0f), EPSILON);
+        assertEquals(1.0f, SmartLoudnessPatch.volumeScale(Float.NaN, 0.8f), EPSILON);
+    }
+
+    @Test
     public void clampsSavedSongBoost() {
         try {
             Settings.SMART_LOUDNESS_SONG_BOOST.save(-5);

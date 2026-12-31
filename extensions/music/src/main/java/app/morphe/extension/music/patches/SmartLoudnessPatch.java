@@ -448,6 +448,23 @@ public final class SmartLoudnessPatch {
         return Math.min(1.0f, ceiling / sum);
     }
 
+    private static volatile float volumeScale = 1.0f;
+
+    public static float volumeScale() {
+        return volumeScale;
+    }
+
+    static float volumeScale(float applied, float nativeVolume) {
+        return nativeVolume > 0.0f && Float.isFinite(applied) ? applied / nativeVolume : 1.0f;
+    }
+
+    private static volatile float sessionGain = 1.0f;
+
+    // gain applies to all audio of the session, also a song crossfade still plays after the gain changed to the next song's
+    public static float sessionGain() {
+        return sessionGain;
+    }
+
     private static final class Output {
         @Nullable
         Float loudness;
@@ -496,6 +513,7 @@ public final class SmartLoudnessPatch {
         boolean writeVolume() {
             if (CastingPatch.setVolume(track, pendingVolume) != AudioTrack.SUCCESS) return false;
             appliedVolume = pendingVolume;
+            SmartLoudnessPatch.volumeScale = volumeScale(appliedVolume, nativeVolume);
             return true;
         }
 
@@ -609,7 +627,7 @@ public final class SmartLoudnessPatch {
                     ((LoudnessEnhancer) effect).setTargetGain(gainMb);
                     if (effect.setEnabled(true) == AudioEffect.SUCCESS) {
                         effectGainMb = gainMb;
-                        effectMultiplier = dbToLinear(gainMb / 100.0f);
+                        sessionGain = effectMultiplier = dbToLinear(gainMb / 100.0f);
                         return true;
                     }
                 }
@@ -643,7 +661,7 @@ public final class SmartLoudnessPatch {
                     if ((!checkGain || hasExpectedPostGain(dynamics, gainDb))
                             && (dynamics.getEnabled() || dynamics.setEnabled(true) == AudioEffect.SUCCESS)) {
                         effectGainMb = gainMb;
-                        effectMultiplier = dbToLinear(gainDb);
+                        sessionGain = effectMultiplier = dbToLinear(gainDb);
                         return true;
                     }
                 }
@@ -684,7 +702,7 @@ public final class SmartLoudnessPatch {
             }
             effect = null;
             effectGainMb = 0;
-            effectMultiplier = 1.0f;
+            sessionGain = effectMultiplier = 1.0f;
             return true;
         }
     }

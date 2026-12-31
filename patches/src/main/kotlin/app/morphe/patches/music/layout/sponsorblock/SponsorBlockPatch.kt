@@ -31,6 +31,7 @@ import app.morphe.patches.shared.layout.sponsorblock.sponsorBlockSegmentsPrefere
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
+import app.morphe.util.setExtensionIsPatchIncluded
 
 private const val EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS =
     "Lapp/morphe/extension/music/sponsorblock/MusicSponsorBlockConfig;"
@@ -51,6 +52,8 @@ val musicSponsorBlockPatch = patch(
 
     execute {
         addAppResources("sponsorblock")
+
+        setExtensionIsPatchIncluded(EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS)
 
         // Configure the shared SponsorBlockApi and clear per-track state. Registered after the
         // VideoInformation initialize hook so player state is ready before SB initializes.

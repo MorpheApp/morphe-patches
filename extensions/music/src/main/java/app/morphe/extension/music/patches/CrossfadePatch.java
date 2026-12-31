@@ -48,7 +48,9 @@ import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.function.BooleanSupplier;
 import java.util.stream.Stream;
 
+import app.morphe.extension.music.crossfade.plan.TransitionSettings;
 import app.morphe.extension.music.patches.casting.CastingPatch;
+import app.morphe.extension.music.patches.crossfade.Engine;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.AudioVideoModeAccess;
 import app.morphe.extension.shared.Logger;
@@ -268,31 +270,6 @@ public class CrossfadePatch {
                 + "]";
     }
 
-    /**
-     * A switch instead of per-constant bodies, because EnumSetting cannot read the
-     * constants of anonymous enum subclasses.
-     */
-    public enum FadeCurve {
-        EQUAL_POWER,
-        EASE_OUT_CUBIC,
-        EASE_OUT_QUAD,
-        SMOOTHSTEP;
-
-        public float out(float t) {
-            return switch (this) {
-                case EASE_OUT_CUBIC -> 1.0f - t * t * t;
-                case EASE_OUT_QUAD -> (1.0f - t) * (1.0f - t);
-                case SMOOTHSTEP -> 1.0f - (3.0f * t * t - 2.0f * t * t * t);
-                default -> (float) Math.cos(t * Math.PI / 2.0);
-            };
-        }
-
-        public float in(float t) {
-            if (this == SMOOTHSTEP) return 3.0f * t * t - 2.0f * t * t * t;
-            return (float) Math.sin(t * Math.PI / 2.0);
-        }
-    }
-
     private static volatile boolean isCrossfadePaused = false;
     private static volatile boolean inVideoMode = false;
     private static volatile long manualToggleSuppressionUntil = 0;
@@ -369,7 +346,10 @@ public class CrossfadePatch {
      */
     // Not final, so unit tests can turn crossfade on. Nothing else assigns it.
     @SuppressWarnings("FieldMayBeFinal")
-    private static boolean CROSSFADE_ENABLED = Settings.CROSSFADE_ENABLED.get();
+    private static boolean CROSSFADE_ENABLED = Settings.CROSSFADE_ENABLED.get() && !Engine.CHOSEN;
+    // AdaptiveCrossfadePatch crossfades instead and fades pauses and resumes
+    @SuppressWarnings("FieldMayBeFinal")
+    private static boolean ADAPTIVE = Engine.CHOSEN;
 
     /**
      * The internal second stopVideo(5) arrives about 1 ms after the first, a real double skip 200 ms+.
@@ -476,9 +456,9 @@ public class CrossfadePatch {
         final float appVolume = outgoingAppVolume;
         final long startTimeMs;
         final long fadeDurationMs;
-        final FadeCurve curve;
+        final TransitionSettings curve;
 
-        FadingPlayer(ExoPlayerAccess player, long fadeDurationMs, FadeCurve curve) {
+        FadingPlayer(ExoPlayerAccess player, long fadeDurationMs, TransitionSettings curve) {
             this.player = player;
             this.startVolume = 1.0f;
             this.startTimeMs = System.currentTimeMillis();
@@ -501,7 +481,7 @@ public class CrossfadePatch {
             long elapsed = System.currentTimeMillis() - startTimeMs;
             float t = Math.min(1.0f, (float) elapsed / fadeDurationMs);
             if (curve != null) {
-                return appVolume * curve.out(t);
+                return appVolume * (float) curve.fadeOutLevel(t);
             }
             return appVolume * startVolume * (1.0f - t);
         }
@@ -906,7 +886,7 @@ public class CrossfadePatch {
      */
     private static void preStartOutgoingFadeOut(ExoPlayerAccess outgoing) {
         long duration = getCrossfadeDurationMs();
-        fadingOutPlayers.add(new FadingPlayer(outgoing, duration, Settings.CROSSFADE_CURVE.get()));
+        fadingOutPlayers.add(new FadingPlayer(outgoing, duration, Engine.plainFade()));
         outgoingFadePreStarted = true;
         ensureFadingLoopRunning();
         logDebug(() -> "pre-started outgoing fade-out @" + System.identityHashCode(outgoing)
@@ -1177,6 +1157,7 @@ public class CrossfadePatch {
      * Injection point.
      */
     public static void onBeforeLoadVideo(Object newAtzqInstance, Object descriptor) {
+        if (ADAPTIVE) return;
         if (newAtzqInstance != null) {
             lastAtadRef = new WeakReference<>(newAtzqInstance);
         }
@@ -1733,6 +1714,7 @@ public class CrossfadePatch {
      * Injection point. Returns true to hold back the pause while the volume fades out.
      */
     public static boolean onBeforePauseVideo(Object atadInstance, int reason) {
+        if (ADAPTIVE) return false;
         if (!pauseFadeBypass) {
             try {
                 if (holdPauseForFade(atadInstance, reason)) return true;
@@ -2398,6 +2380,7 @@ public class CrossfadePatch {
      * Injection point.
      */
     public static void onPlayVideo(Object atadInstance) {
+        if (ADAPTIVE) return;
         try {
             onPlayVideoPauseFade(atadInstance);
         } catch (Exception e) {
@@ -2652,7 +2635,7 @@ public class CrossfadePatch {
     }
 
     private static void onPendingPlayerReady(ExoPlayerAccess newPlayer) {
-        FadeCurve curve = Settings.CROSSFADE_CURVE.get();
+        TransitionSettings curve = Engine.plainFade();
         long seekFade = isSeekShadow(newPlayer) ? seekCrossfadeDurationMs : 0;
         long fadeDuration = seekFade > 0 ? seekFade : getCrossfadeDurationMs();
         seekFadeInRunning = seekFade > 0;
@@ -3056,8 +3039,7 @@ public class CrossfadePatch {
                 long elapsed = System.currentTimeMillis() - startTime;
                 float t = Math.min(1.0f, (float) elapsed / duration);
 
-                FadeCurve curve = Settings.CROSSFADE_CURVE.get();
-                float inVol = curve.in(t);
+                float inVol = (float) Engine.plainFade().fadeInLevel(t);
                 currentFadeInVolume = inVol;
 
                 try {

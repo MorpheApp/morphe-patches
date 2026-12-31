@@ -172,6 +172,12 @@ public class SegmentPlaybackController {
     @Nullable
     private static Range<Long> undoAutoSkipRangeToast;
 
+    @Nullable
+    private static volatile Range<Long> undoneRange;
+
+    // video time this far before undoneRange is before it, not its start reported early
+    private static final long BEFORE_UNDONE_MILLISECONDS = 2_000;
+
     /**
      * System time (in milliseconds) of when to hide the skip button of {@link #segmentCurrentlyPlaying}.
      * Value is zero if playback is not inside a segment ({@link #segmentCurrentlyPlaying} is null),
@@ -275,6 +281,11 @@ public class SegmentPlaybackController {
     @Nullable
     public static SponsorSegment[] getSegments() {
         return segments;
+    }
+
+    public static boolean isSkipUndone(SponsorSegment segment) {
+        Range<Long> undone = undoneRange;
+        return undone != null && undone.contains(segment.start);
     }
 
     /**
@@ -429,6 +440,7 @@ public class SegmentPlaybackController {
         toastNumberOfSegmentsSkipped = 0;
         undoAutoSkipRange = null;
         undoAutoSkipRangeToast = null;
+        undoneRange = null;
         hiddenSkipSegmentsForCurrentVideoTime.clear();
     }
 
@@ -529,7 +541,10 @@ public class SegmentPlaybackController {
         SponsorSegment[] segments;
         List<SponsorChapter> chapters = settings().fetchChapters() ? new ArrayList<>() : null;
         if (Utils.isNetworkConnected()) {
-            segments = SBRequester.getSegments(videoId, chapters);
+            // already asked for when the video was known to come next
+            SponsorSegment[] ahead = chapters != null ? null
+                    : SegmentsAhead.take(videoId, SegmentCategory.sponsorBlockAPIFetchCategories);
+            segments = ahead != null ? ahead : SBRequester.getSegments(videoId, chapters);
             // Keep the saved segments of downloaded videos up to date.
             if (segments.length > 0 && SponsorBlockOfflineStorage.hasSavedSegments(videoId)) {
                 SponsorBlockOfflineStorage.saveSegments(videoId, segments);
@@ -619,6 +634,9 @@ public class SegmentPlaybackController {
                 return;
             }
             Logger.printDebug(() -> "setVideoTime: " + millis);
+
+            Range<Long> undone = undoneRange;
+            if (undone != null && millis < undone.getLower() - BEFORE_UNDONE_MILLISECONDS) undoneRange = null;
 
             updateHiddenSegments(millis);
 
@@ -1129,6 +1147,7 @@ public class SegmentPlaybackController {
                 mainLayout.setOnClickListener(null); // Undo only once while the toast fades out.
                 Logger.printDebug(() -> "Undoing autoskip using range: " + rangeToUndo);
                 // Restore undo autoskip range since it's already cleared by now.
+                undoneRange = rangeToUndo;
                 seekWithoutAutoSkip(rangeToUndo);
 
                 mainLayout.startAnimation(fadeOut);
@@ -1315,12 +1334,12 @@ public class SegmentPlaybackController {
      * Injection point. Overload without posY - draws in the rect captured by {@link #setSeekbarRectangle(Rect)}.
      */
     public static void drawSegmentTimeBars(Canvas canvas) {
-        try {
-            SponsorSegment[] segs = segments;
-            if (segs == null || segs.length == 0) return;
+        drawSegmentTimeBars(canvas, segments, video().getVideoLength());
+    }
 
-            final long videoLength = video().getVideoLength();
-            if (videoLength <= 0) return;
+    public static void drawSegmentTimeBars(Canvas canvas, @Nullable SponsorSegment[] segs, long videoLength) {
+        try {
+            if (segs == null || segs.length == 0 || videoLength <= 0) return;
 
             final int barWidth = seekbarAbsoluteRight - seekbarAbsoluteLeft;
             if (barWidth <= 0) return;
