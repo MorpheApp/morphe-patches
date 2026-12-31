@@ -267,7 +267,7 @@ message MetadataBadge {
 }
 
 message BadgeViewModel {
-    int32 badgeStyle = 3; // 11: the "Premium" badge of the videos that only YouTube Premium can play.
+    int32 badgeStyle = 3; // 3: movies to pay for, 11: the "Premium" badge of the videos that only YouTube Premium can play.
 }
 
 message MetadataPart {

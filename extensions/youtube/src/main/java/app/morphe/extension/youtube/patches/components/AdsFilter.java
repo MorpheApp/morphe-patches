@@ -62,6 +62,11 @@ public final class AdsFilter extends Filter {
      * Style of the 'Premium' badge below the metadata of a video.
      */
     private static final int PREMIUM_BADGE_STYLE = 11;
+    /**
+     * Style of the badge of the movies to pay for, such as 'Buy or rent', and 'Try now' of the Primetime channels.
+     * The 'Members only' badge and the age rating next to this badge have other styles.
+     */
+    private static final int COMMERCE_BADGE_STYLE = 3;
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
     /**
      * Browse id of the Premium page, opened by the buttons of the Premium promotions.
@@ -91,6 +96,7 @@ public final class AdsFilter extends Filter {
     private final StringFilterGroup premiumShelf;
     private final ByteArrayFilterGroup premiumShelfBuffer;
     private final ByteArrayFilterGroup premiumShelfExceptionsBuffer;
+    private final StringFilterGroup paidMovie;
     private final StringFilterGroup premiumVideo;
     private final StringFilterGroup productCard;
     private final ByteArrayFilterGroup productCardBuffer;
@@ -216,6 +222,14 @@ public final class AdsFilter extends Filter {
                 "lockup.e" // Card layout.
         );
 
+        // The movies of the Primetime channels in the feed have no link to the movies page,
+        // and the text of their badge is localized, so they are found by the style of the badge.
+        paidMovie = new StringFilterGroup(
+                Settings.HIDE_MOVIES_SECTION,
+                "video_lockup_with_attachment.e",
+                "lockup.e" // Card layout.
+        );
+
         productCard = new StringFilterGroup(
                 Settings.HIDE_SHOPPING_LINKS,
                 "expandable_metadata.e",
@@ -268,6 +282,7 @@ public final class AdsFilter extends Filter {
                 movieAds,
                 paidPromotionLabel,
                 premiumShelf,
+                paidMovie,
                 premiumVideo,
                 productCard,
                 productSticker,
@@ -313,8 +328,12 @@ public final class AdsFilter extends Filter {
                     && !premiumShelfExceptionsBuffer.check(buffer).isFiltered();
         }
 
+        if (matchedGroup == paidMovie) {
+            return contentIndex == 0 && !isPlaylistPage() && isPaidMovie(buffer);
+        }
+
         if (matchedGroup == premiumVideo) {
-            return contentIndex == 0 && !isPlaylistPage() && isPremiumVideo(buffer);
+            return contentIndex == 0 && !isPlaylistPage() && hasBadge(buffer, PREMIUM_BADGE_STYLE);
         }
 
         if (matchedGroup == productCard) {
@@ -352,13 +371,20 @@ public final class AdsFilter extends Filter {
     }
 
     /**
+     * @param buffer Buffer of the root element of a video.
+     * @return If the video is a movie to buy or rent, or a movie of a Primetime channel.
+     */
+    public static boolean isPaidMovie(byte[] buffer) {
+        return hasBadge(buffer, COMMERCE_BADGE_STYLE);
+    }
+
+    /**
      * The text of the badge is localized, so the badge is found by its style.
      *
      * @param buffer Buffer of the root element of a video.
-     * @return If the video has the 'Premium' badge, such as the YouTube Premium exclusive movies,
-     *         which can only be played with YouTube Premium.
+     * @return If the video has a badge of the style below its metadata.
      */
-    private static boolean isPremiumVideo(byte[] buffer) {
+    private static boolean hasBadge(byte[] buffer, int badgeStyle) {
         try {
             ElementTexts.ElementModel model = KeywordContentFilter.findModel(ElementTexts.Element.parseFrom(buffer));
             if (model == null) {
@@ -373,14 +399,14 @@ public final class AdsFilter extends Filter {
 
             for (MetadataRow row : metadata.getMetadata().getContentMetadataViewModel().getMetadataRowsList()) {
                 for (MetadataBadge badge : row.getBadgesList()) {
-                    if (badge.getBadgeViewModel().getBadgeStyle() == PREMIUM_BADGE_STYLE) {
-                        Logger.printDebug(() -> "Hiding YouTube Premium video");
+                    if (badge.getBadgeViewModel().getBadgeStyle() == badgeStyle) {
+                        Logger.printDebug(() -> "Video has the badge style: " + badgeStyle);
                         return true;
                     }
                 }
             }
         } catch (InvalidProtocolBufferException ex) {
-            Logger.printException(() -> "isPremiumVideo failure", ex);
+            Logger.printException(() -> "hasBadge failure", ex);
         }
 
         return false;
