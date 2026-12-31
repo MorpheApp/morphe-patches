@@ -168,7 +168,9 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">Предпочитан език за изтегляне на аудио</string>
   <string name="morphe_download_audio_language_summary">Видеата без аудиописта на този език ще запазят пистата по подразбиране</string>
   <string name="morphe_download_audio_language_summary_default">При изтегляне се запазва аудиопистата по подразбиране на видеото</string>
+  <string name="morphe_download_audio_language_summary_original">Изтеглянията запазват оригиналната аудиотапа на видеото вместо дублирана версия</string>
   <string name="morphe_download_audio_language_entry_default">Аудиописта по подразбиране</string>
+  <string name="morphe_download_audio_language_entry_original">Оригинален език</string>
   <string name="morphe_download_quality_about_title">1080p не е налично</string>
   <string name="morphe_download_quality_about_summary">Ако изтеглянията в приложението не предлагат 1080p, включете \"Симулиране на размерите на устройството\" в Разширени настройки</string>
   <string name="morphe_export_video_download_load_failed">Форматите на видеото не можаха да бъдат заредени</string>
@@ -861,10 +863,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">Пряк път за смяна на профила</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Задръжте бутона \"Вие\", за да отворите менюто за смяна на профила</string>
-  <string name="morphe_you_tab_icon_title">Икона на раздела „Вие“</string>
+  <string name="morphe_you_tab_icon_title">Икона на бутона „Вие“</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Снимка на профила</string>
   <string name="morphe_you_tab_icon_entry_generic">Обща икона на профил</string>
-  <string name="morphe_you_tab_icon_entry_library">Икона на видеобиблиотеката; разделът се нарича „Библиотека“</string>
+  <string name="morphe_you_tab_icon_entry_library">Икона на видеобиблиотеката, а бутонът се нарича „Библиотека“</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Бутони върху екрана</string>
   <string name="morphe_overlay_buttons_screen_summary">Изберете кои бутони да се показват над видео плейъра</string>
@@ -1446,7 +1448,7 @@ Second \"item\" text"</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Колко време отнема светлината да последва видеото. При 0 тя следва видеото точно</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Интензитет на светлината</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Колко силна е светлината на страницата на часовника и черните ленти</string>
-  <string name="morphe_interface_ambient_colors_title">Ambientни цветове на интерфейса</string>
+  <string name="morphe_interface_ambient_colors_title">Амбиентни цветове на интерфейса</string>
   <string name="morphe_interface_ambient_colors_summary">Оцветява горната част на началната страница и страниците на каналите с меко сияние от техните thumbnails, банери или аватари</string>
   <string name="morphe_shorts_ambient_mode_title">Ambient режим за Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Запълва тъмните зони около Shorts с меко сияние в цветовете на видеоклипа</string>
@@ -2652,10 +2654,20 @@ Second \"item\" text"</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• Качеството може да бъде ограничено до 720p</string>
   <string name="morphe_spoof_video_streams_av1_title">Разрешаване на AV1 за \"Android VR\" / \"visionOS\"</string>
-  <string name="morphe_spoof_video_streams_av1_summary">Позволява софтуерно AV1 декодиране при използване на клиента \"Android VR\" / \"visionOS\"</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Позволява софтуерно AV1 декодиране при използване на клиент \"Android VR\" / \"visionOS\"</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Активирането на тази настройка може да използва софтуерно AV1 декодиране.
 
-Възпроизвеждането на видео с AV1 може да се прекъсва или да пропуска кадри"</string>
+Възпроизвеждането на видео с AV1 може да насича или да пропуска кадри"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Разрешаване на софтуерно AV1 декодиране</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Използва процесора за декодиране на AV1, ако устройството няма хардуерен AV1 декодер. Батерията може да се изтощава много бързо. Изисква \"Видео кодек\" да бъде настроен на \"По подразбиране\"</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Предупреждение: Батерията може да се изтощи много по-бързо
+
+Софтуерното AV1 декодиране използва процесора за цялото видео:
+• Батерията ви ще се изтощи по-бързо
+• Устройството може да прегрее и да се забави
+• Възпроизвеждането може да насича, да пропуска кадри или да замръзва
+
+Включете това само ако приемате тези проблеми. Ако ги забележите, изключете тази настройка"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Вариант на Player JavaScript</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Показване на имитирането в \'Stats for nerds\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

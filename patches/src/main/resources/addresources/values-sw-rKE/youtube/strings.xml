@@ -69,9 +69,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_min_quality_title">Ubora wa chini wa cast</string>
   <string name="morphe_cast_ad_free_min_quality_summary">Hutumia ubora huu au wa juu zaidi inapopatikana. Mipangilio ya juu inaweza kusababisha buffering</string>
   <string name="morphe_cast_ad_free_min_quality_entry_none">Hakuna kiwango cha chini</string>
-  <string name="morphe_cast_ad_free_no_streams">Video hii haiwezi kutumwa bila matangazo. Virutubisho vya moja kwa moja havijumuishwi</string>
+  <string name="morphe_cast_ad_free_no_streams">Video hii haiwezi kutumwa bila matangazo. Mitiririko ya moja kwa moja havijumuishwi</string>
   <string name="morphe_cast_ad_free_notification_channel">Tuma bila matangazo</string>
-  <string name="morphe_cast_ad_free_pause">Sitanisha</string>
+  <string name="morphe_cast_ad_free_pause">Sitisha</string>
   <string name="morphe_cast_ad_free_play">Cheza</string>
   <string name="morphe_cast_ad_free_preparing">Inaandaa video kwa ajili ya %s</string>
   <string name="morphe_cast_ad_free_quality_title">Ubora wa video</string>
@@ -97,7 +97,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_most_viewed">Zilizotazamwa zaidi</string>
   <string name="morphe_channel_search_sort_newest">Mpya zaidi</string>
   <string name="morphe_channel_search_sort_oldest">Za zamani zaidi</string>
-  <string name="morphe_channel_search_sort_relevance">Uhusiano</string>
+  <string name="morphe_channel_search_sort_relevance">Umuhimu</string>
   <string name="morphe_channel_search_sort_shortest">Fupi zaidi</string>
   <!-- Results sheet of channel search and playlist search. -->
   <string name="morphe_search_results_other">Matokeo mengine</string>
@@ -112,7 +112,7 @@ Second \"item\" text"</string>
   <string name="morphe_continue_watching_prompt_title">Ombi la \"Endelea kutazama\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">Kawaida</string>
   <string name="morphe_continue_watching_prompt_entry_2">Imezimwa</string>
-  <string name="morphe_continue_watching_prompt_entry_3">Imezimwa, onyesha wakati wote uhesabu wa kurudi nyuma wa kucheza kiotoma</string>
+  <string name="morphe_continue_watching_prompt_entry_3">Imezimwa, onyesha wakati wote uhesabu wa kurudi nyuma wa kucheza kiotomatiki</string>
   <!-- interaction.copytext.copyTextPatch -->
   <string name="morphe_copy_comments_title">Nakili maoni</string>
   <string name="morphe_copy_comments_summary">Gusa na ushikilie maoni ili uyanakili</string>
@@ -134,7 +134,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Hubadilisha vitendo vya kugusa na kugusa-na-kushikilia vya kitufe cha \'Nakili kiungo cha video\'</string>
   <string name="morphe_share_copy_link_button_success">Kiungo kimenakiliwa kwenye ubao wa kunakili</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Kiungo chenye alama ya muda kimenakiliwa kwenye ubao wa kunakili</string>
-  <string name="morphe_shorts_copy_link_flyout_title">Nakili kiunganishi</string>
+  <string name="morphe_shorts_copy_link_flyout_title">Nakili kiungo</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">Onyesha Nakili kiungo kwenye menyu ya Shorts</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">Huongeza kipengele cha Nakili kiungo kwenye menyu ya kidirisha cha Shorts. Kiungo kina alama ya muda ikiwa \'Nakili alama ya muda kama chaguo-msingi\' imewashwa</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
@@ -164,11 +164,13 @@ Inahitaji kuingia kwenye akaunti yako ya Discord"</string>
   <string name="morphe_disable_double_tap_seek_pill_summary">Huzima kidude chenye sekunde zilizorukwa kinachofuata mpini wa seekbar baada ya kugusa mara mbili</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_download_force_4k_summary">Inatoa upakuaji wa 1440p na 4K hata kama YouTube itahamua kuwa kifaa hiki hakiwezi kuzicheza</string>
+  <string name="morphe_download_force_4k_summary">Inatoa upakuaji wa 1440p na 4K hata kama YouTube itaamua kuwa kifaa hiki hakiwezi kuzicheza</string>
   <string name="morphe_download_audio_language_title">Lugha ya sauti inayopendelewa ya kupakua</string>
   <string name="morphe_download_audio_language_summary">Video zisizo na njia ya sauti katika lugha hii huhifadhi njia ya kawaida</string>
   <string name="morphe_download_audio_language_summary_default">Pakua huhifadhi njia ya kawaida ya sauti ya video</string>
+  <string name="morphe_download_audio_language_summary_original">Pakua hifadhi mdundo wa asili wa sauti ya video badala ya toleo lililotafsiriwa</string>
   <string name="morphe_download_audio_language_entry_default">Njia ya kawaida ya sauti</string>
+  <string name="morphe_download_audio_language_entry_original">Lugha asilia</string>
   <string name="morphe_download_quality_about_title">1080p haipatikani</string>
   <string name="morphe_download_quality_about_summary">Ikiwa pakua za ndani ya programu hazitoi 1080p, washa \'Igiza vipimo vya kifaa\' katika mipangilio ya Advanced</string>
   <string name="morphe_export_video_download_load_failed">Hakuweza kupakia miundo ya video</string>
@@ -179,7 +181,7 @@ Inahitaji kuingia kwenye akaunti yako ya Discord"</string>
   <string name="morphe_export_video_download_canceled">Upakuaji umeghairiwa</string>
   <string name="morphe_export_video_download_failed">Hakuweza kupakua video</string>
   <string name="morphe_export_download_failed">Hakuwezekana kusafirisha video</string>
-  <string name="morphe_export_download_folder_title">Export video zilizohifadhiwa</string>
+  <string name="morphe_export_download_folder_title">Safirisha video zilizohifadhiwa</string>
   <string name="morphe_export_download_folder_summary">"Hamisha video zilizohifadhiwa ndani ya programu kwenda kwenye hifadhi ya kifaa chako ukitumia menyu ya kupakua ya ndani ya programu. Gusa hapa ili kubadilisha folda ya uhamishaji
 
 Folda ya uhamishaji: %s"</string>
@@ -200,7 +202,7 @@ Folda ya uhamishaji: %s"</string>
   <string name="morphe_external_downloader_quick_video">Video</string>
   <string name="morphe_external_downloader_quick_video_quality">HD Kamili (1080p)</string>
   <string name="morphe_feed_download_flyout_button_title">Lazimisha kipengele cha menyu ya kupakua ya flyout</string>
-  <string name="morphe_feed_download_flyout_button_summary">Hongeza kipengele cha kupakua kwenye menyu za video za feed ambazo hazina</string>
+  <string name="morphe_feed_download_flyout_button_summary">Ongeza kipengele cha kupakua kwenye menyu za video za feed ambazo hazina</string>
   <string name="morphe_shorts_download_flyout_button_title">Onyesha pakua kwenye menyu ya Shorts</string>
   <string name="morphe_shorts_download_flyout_button_summary">Huongeza kipengele cha kupakua kwenye menyu ya mchezaji wa Shorts</string>
   <!-- interaction.feedactions.feedVideoActionsPatch -->
@@ -219,7 +221,7 @@ Folda ya uhamishaji: %s"</string>
   <string name="morphe_hold_gesture_screen_title">Ishara ya kushikilia</string>
   <string name="morphe_hold_gesture_screen_summary">Badilisha na kufunga kasi ya uchezaji, na utekeleze vitendo, kwa kuburuta baada ya kugusa na kushikilia</string>
   <string name="morphe_hold_gesture_title">Washa ishara ya kushikilia</string>
-  <string name="morphe_hold_gesture_summary">Kugusa na kushikilia video kunaweza kufuatwa na kuburudisha. Kasi wakati wa kushikilia ndiyo kasi ya uchezaji ya kugusa na kushikilia</string>
+  <string name="morphe_hold_gesture_summary">Kugusa na kushikilia video kunaweza kufuatwa na kuburuta. Kasi wakati wa kushikilia ndiyo kasi ya uchezaji ya kugusa na kushikilia</string>
   <string name="morphe_hold_gesture_dialog_title">Ishara ya kushikilia imewashwa</string>
   <string name="morphe_hold_gesture_dialog_turn_off">Zima ishara ya kushikilia</string>
   <string name="morphe_hold_gesture_frame_failed">Haiwezi kuhifadhi fremu</string>
@@ -232,9 +234,9 @@ Folda ya uhamishaji: %s"</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">Funga skrini</string>
   <string name="morphe_hold_gesture_launcher_action_screenshot">Hifadhi fremu</string>
   <string name="morphe_hold_gesture_launcher_action_timestamp_url">Nakili kiungo katika muda wa sasa</string>
-  <string name="morphe_hold_gesture_launcher_actions_title">Hatua za kidownloa</string>
+  <string name="morphe_hold_gesture_launcher_actions_title">Hatua za kizindulia</string>
   <string name="morphe_hold_gesture_launcher_actions_available">Hatua nyingine</string>
-  <string name="morphe_hold_gesture_launcher_actions_empty">Kidownloa hakionyeshwi bila hatua</string>
+  <string name="morphe_hold_gesture_launcher_actions_empty">Kizindulia hakionyeshwi bila hatua</string>
   <string name="morphe_hold_gesture_lock_title">Vuta chini ili kufunga kasi</string>
   <string name="morphe_hold_gesture_lock_summary">Baada ya kugusa na kushikilia, vuta chini ili kuendelea na kasi hiyo wakati kidole kinapoondolewa. Gusa alama au gusa na ushikilie tena ili kufungua</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">Onyesha alama ya kufuli kila wakati</string>
@@ -242,7 +244,7 @@ Folda ya uhamishaji: %s"</string>
   <string name="morphe_hold_gesture_lock_hint">Vuta chini ili kufunga</string>
   <string name="morphe_hold_gesture_lock_release">Achia ili kufunga %s</string>
   <string name="morphe_hold_gesture_press_to_swipe_summary">Haitumiki wakati \'bonyeza ili usogeze\' imewashwa. Gusa ili kubadilisha</string>
-  <string name="morphe_hold_gesture_press_to_swipe_dialog_message">Ishara ya kushikilia na ishara ya kubonyeza ili kupapasa za vidhibiti vya kupapasa zote zinaanza kwa kugusa na kushikilia, kwa hivyo moja tu kati ya hizo inaweza kuwashwa</string>
+  <string name="morphe_hold_gesture_press_to_swipe_dialog_message">Ishara ya kushikilia na ishara ya kubonyeza ili kutelezesha vidhibiti vya kutelezesha zote zinaanza kwa kugusa na kushikilia, kwa hivyo moja tu kati ya hizo inaweza kuwashwa</string>
   <string name="morphe_hold_gesture_press_to_swipe_toast">Ishara ya kushikilia haitumiki wakati \'bonyeza ili usogeze\' imewashwa</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Bonyeza ili usogeze imewashwa</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Zima bonyeza ili usogeze</string>
@@ -252,19 +254,19 @@ Folda ya uhamishaji: %s"</string>
   <string name="morphe_hold_gesture_speed_max_summary">Kasi ya haraka zaidi ambayo kuvuta kunaweza kufikia (hadi 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Kasi ya polepole zaidi</string>
   <string name="morphe_hold_gesture_speed_min_summary">Kasi ya polepole zaidi ambayo kuvuta kunaweza kufikia</string>
-  <string name="morphe_hold_gesture_speed_sensitivity_title">Usikivu wa kuburudisha</string>
+  <string name="morphe_hold_gesture_speed_sensitivity_title">Usikivu wa kuburuta</string>
   <string name="morphe_hold_gesture_speed_sensitivity_entry_1">Chini</string>
   <string name="morphe_hold_gesture_speed_sensitivity_entry_2">Kawaida</string>
   <string name="morphe_hold_gesture_speed_sensitivity_entry_3">Juu</string>
-  <string name="morphe_hold_gesture_speed_swipe_title">Burudisha pembeni ili kubadilisha kasi</string>
-  <string name="morphe_hold_gesture_speed_swipe_summary">Baada ya kugusa na kushikilia, burudisha kushoto ili kucheza polepole na kulia ili kucheza haraka. Kadiri unavyozidi kwenda mbali, kasi inaendelea kubadilika hadi kidole kirudi</string>
+  <string name="morphe_hold_gesture_speed_swipe_title">Buruta pembeni ili kubadilisha kasi</string>
+  <string name="morphe_hold_gesture_speed_swipe_summary">Baada ya kugusa na kushikilia, buruta kushoto ili kucheza polepole na kulia ili kucheza haraka. Kadiri unavyozidi kwenda mbali, kasi inaendelea kubadilika hadi kidole kirudi</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">Fungua wakati video inapobadilika</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">Kasi iliyofungwa inaishia wakati video nyingine inapoanza</string>
   <!-- interaction.keyboard.keyboardShortcutsPatch -->
   <string name="morphe_keyboard_shortcuts_screen_title">Njia za mkato za kibodi</string>
-  <string name="morphe_keyboard_shortcuts_screen_summary">Control kicheza kutoka kwenye kibodi ya vifaa</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">Dhibiti kicheza kutoka kwenye kibodi ya vifaa</string>
   <string name="morphe_keyboard_shortcuts_title">Njia za mkato za kibodi</string>
-  <string name="morphe_keyboard_shortcuts_summary">Huongeza njia za mkato ambazo tovuti inazo kwenye programu. Visima vinapuuzwa unapoandika</string>
+  <string name="morphe_keyboard_shortcuts_summary">Huongeza njia za mkato ambazo tovuti inazo kwenye programu. Vitufe vinapuuzwa unapoandika</string>
   <string name="morphe_keyboard_shortcut_play_pause_title">K inacheza na kusimamisha</string>
   <string name="morphe_keyboard_shortcut_hold_speed_title">Shikilia nafasi ili kuongeza kasi</string>
   <string name="morphe_keyboard_shortcut_hold_speed_summary">Kushikilia nafasi hucheza kwa kasi mara mbili hadi uachie, badala ya kucheza na kusimama mara kwa mara. Kubonyeza nafasi bado hucheza na kusimama</string>
@@ -320,7 +322,7 @@ Folda ya uhamishaji: %s"</string>
   <string name="morphe_live_stream_calendar_duplicate_title">Tayari kwenye kalenda hii</string>
   <string name="morphe_live_stream_calendar_edited_message">Tukio hili lilihaririwa baada ya kuongezwa kutoka YouTube. Angalia kama bado unalihitaji</string>
   <string name="morphe_live_stream_calendar_failed">Imeshindwa kubadilisha kalenda</string>
-  <string name="morphe_live_stream_calendar_linked_message">Tukio hili linaunganisha kwenye mtiririko, lakini huenda ni ulilotengeneza mwenyewe.Liangalie kabla ya kuliondoa</string>
+  <string name="morphe_live_stream_calendar_linked_message">Tukio hili linaunganisha kwenye mtiririko, lakini huenda ni ulilotengeneza mwenyewe. Liangalie kabla ya kuliondoa</string>
   <string name="morphe_live_stream_calendar_no_calendar">Hakuna kalenda ya kuongezea iliyopatikana</string>
   <string name="morphe_live_stream_calendar_no_start_time">Imeshindwa kupata muda wa kuanza kwa mtiririko</string>
   <string name="morphe_live_stream_calendar_open_app">Fungua programu ya kalenda</string>
@@ -353,7 +355,7 @@ Folda ya uhamishaji: %s"</string>
   <!-- interaction.loop.loopVideoButtonPatch -->
   <string name="morphe_loop_video_button_title">Onyesha kitufe cha kurudia video</string>
   <string name="morphe_loop_video_button_toast_on">Mzunguko wa video umewashwa</string>
-  <string name="morphe_loop_video_button_toast_off">Kujirudia kwa video kuzimwa</string>
+  <string name="morphe_loop_video_button_toast_off">Mzunguko wa video umezimwa</string>
   <string name="morphe_loop_video_range_toast_on">Inarudia %1$s - %2$s</string>
   <string name="morphe_loop_video_range_invalid_time">Kipindi cha muda kisicho sahihi</string>
   <string name="morphe_loop_video_range_dialog_title">Kipindi cha mzunguko</string>
@@ -400,7 +402,7 @@ Folda ya uhamishaji: %s"</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">Washa Morphe ukiwa njiani</string>
-  <string name="morphe_on_the_go_ai_hint">Ongeza njia mkato ya On-the-go kwenye menyu ya kicheza kwa ajili ya modi ya sauti na vidhibiti vya kulingana na mahitaji</string>
+  <string name="morphe_on_the_go_ai_hint">Ongeza njia mkato ya On-the-go kwenye menyu ya kicheza kwa ajili ya modi ya sauti na vidhibiti maalum</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_summary">Flyout ya kicheza video ya \'ukiwa njiani\' hufungua vidhibiti vya kicheza video vya Morphe</string>
   <string name="morphe_on_the_go_audio_mode">Badili kwenda mfumo wa sauti</string>
@@ -409,7 +411,7 @@ Folda ya uhamishaji: %s"</string>
   <string name="morphe_on_the_go_video_mode">Badili kwenda mfumo wa video</string>
   <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
   <string name="morphe_feed_menu_open_channel_title">Onyesha Fungua chaneli katika menyu ya video ya feed</string>
-  <string name="morphe_feed_menu_open_channel_summary">Hutafuta kipengele cha Fungua chaneli kwenye menyu ya video inayotokea katika feed</string>
+  <string name="morphe_feed_menu_open_channel_summary">Huongeza kipengele cha Fungua chaneli kwenye menyu ya video inayotokea katika feed</string>
   <string name="morphe_feed_menu_open_channel_item">Fungua chaneli</string>
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <string name="morphe_pip_actions_screen_title">Hatua za picha-ndani-ya-picha</string>
@@ -432,7 +434,7 @@ Folda ya uhamishaji: %s"</string>
   <string name="morphe_play_all_button_title">Onyesha kitufe cha Cheza zote</string>
   <string name="morphe_play_all_button_summary">"Gusa ili kutengeneza orodha ya nyimbo ya video zote kutoka kwenye chaneli, gusa na ushikilie ili kubatilisha
 
-Info: Inaweza isifanye kazi kwenye mirutubisho ya moja kwa moja"</string>
+Info: Inaweza isifanye kazi kwenye mitiririko ya moja kwa moja"</string>
   <string name="morphe_play_all_button_not_available_toast">Hatuwezi kutengeneza orodha ya kucheza kwa sababu ya kutofautiana kwa ID ya chaneli</string>
   <string name="morphe_play_all_button_reverse_title">Geuza mpangilio</string>
   <string name="morphe_play_all_button_reverse_summary">Orodha ya nyimbo iliyoundwa inacheza kiotomatiki kuanzia video ya mwisho hadi ya kwanza</string>
@@ -452,7 +454,7 @@ Info: Inaweza isifanye kazi kwenye mirutubisho ya moja kwa moja"</string>
   <string name="morphe_play_all_button_type_entry_12">Kurusha moja kwa moja kwa wanachama pekee</string>
   <!-- interaction.playlist.playlistPatch -->
   <string name="morphe_keep_playlist_panel_position_title">Weka nafasi ya paneli ya orodha ya nyimbo</string>
-  <string name="morphe_keep_playlist_panel_position_summary">Orodha ya nyimbo chini ya kinchezaji haisogei unapogusa video ndani yake</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Orodha ya nyimbo chini ya kicheza haisogei unapogusa video ndani yake</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Ficha snackbar ya kuondoa orodha ya nyimbo</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Uthibitisho hauonyeshwi baada ya video kuondolewa kwenye orodha ya nyimbo</string>
   <string name="morphe_playlist_long_press_drag_title">Bonyeza na ushikilie ili kupanga upya video za orodha ya uchaguzi</string>
@@ -489,7 +491,7 @@ Info: Inaweza isifanye kazi kwenye mirutubisho ya moja kwa moja"</string>
   <string name="morphe_playlist_cleanup_confirm">Ondoa video %1$s kati ya %2$s kutoka %3$s? Hii haiwezi kurudishwa</string>
   <string name="morphe_playlist_cleanup_progress">Video %1$s kati ya %2$s zimeondolewa</string>
   <string name="morphe_playlist_cleanup_stop">Simamisha</string>
-  <string name="morphe_playlist_cleanup_done">Video %s vimeondolewa. Refresh playlist ili kuona mabadiliko</string>
+  <string name="morphe_playlist_cleanup_done">Video %s vimeondolewa. Onyesha upya orodha ya nyimbo ili kuona mabadiliko</string>
   <string name="morphe_playlist_cleanup_loading">Inapakia playlist…</string>
   <string name="morphe_playlist_cleanup_load_failed">Imeshindwa kupakia playlist nzima</string>
   <string name="morphe_playlist_cleanup_empty">Playlist hii haina video</string>
@@ -573,16 +575,16 @@ Info: Inaweza isifanye kazi kwenye mirutubisho ya moja kwa moja"</string>
   <string name="morphe_custom_seekbar_thumb_file_title">Picha ya kishale</string>
   <string name="morphe_custom_seekbar_thumb_file_summary">Chagua picha au GIF inayocheza kutoka kwenye hifadhi ya kifaa</string>
   <string name="morphe_custom_seekbar_thumb_file_invalid">Faili iliyochaguliwa si picha inayokubalika</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">Picha ya kishale cha seekbar cha kistaili hajakutana</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">Picha ya kishale cha seekbar cha kistaili haikupatikana</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Ukubwa wa kishale</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Vikaa kwenye seekbar</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Inafaa kwenye seekbar</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Ukubwa wa asili</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Zima ishara ya utafutaji sahihi</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Huondoa hali ya utafutaji sahihi inayowashwa unapovuta juu ya bar ya utafutaji</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
-  <string name="morphe_feed_thumbnail_scrub_title">Sukuma picha ndogo ili kuona maoni</string>
-  <string name="morphe_feed_thumbnail_scrub_mode_summary">Shikilia kidogo picha ndogo ya video ya feed na uvute kuelekea pembeni ili kuona utangulizi wa video. Ikiwa kuachia kunafungua video, slide juu au chini nje ya picha ndogo ili kufuta</string>
+  <string name="morphe_feed_thumbnail_scrub_title">Buruta picha ndogo ili kuona hakikisho</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">Shikilia kidogo picha ndogo ya video ya feed na uvute kuelekea pembeni ili kuona utangulizi wa video. Ikiwa kuachia kunafungua video, telezesha juu au chini nje ya picha ndogo ili kufuta</string>
   <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">Utangulizi pekee</string>
   <string name="morphe_feed_thumbnail_scrub_mode_entry_open">Utangulizi, na fungua video katika muda ulioteuliwa</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Achia ili kufuta</string>
@@ -647,7 +649,7 @@ Ili kurekebisha hili, washa 'Ghushi mkondo wa video' na ubadilishe 'Mteja chaguo
   <string name="morphe_swipe_overlay_style_entry_2">Tabaka la mlalo (minimal - juu)</string>
   <string name="morphe_swipe_overlay_style_entry_3">Tabaka la mlalo (minimal - katikati)</string>
   <string name="morphe_swipe_overlay_style_entry_4">Tabaka la duara</string>
-  <string name="morphe_swipe_overlay_style_entry_5">Tabaka ya duara (minimalistiki)</string>
+  <string name="morphe_swipe_overlay_style_entry_5">Tabaka la duara (minimalistiki)</string>
   <string name="morphe_swipe_overlay_style_entry_6">Tabaka la wima</string>
   <string name="morphe_swipe_overlay_style_entry_7">Tabaka la wima (minimal)</string>
   <string name="morphe_swipe_overlay_timeout_title">Muda wa mwisho wa tabaka la kutelezesha</string>
@@ -680,11 +682,11 @@ Ili kurekebisha hili, washa 'Ghushi mkondo wa video' na ubadilishe 'Mteja chaguo
   <string name="morphe_swipe_zone_label_speed">Kasi</string>
   <string name="morphe_swipe_zone_label_volume">Sauti</string>
   <string name="morphe_swipe_zone_width_title">Upana wa eneo la kushoto/kulia</string>
-  <string name="morphe_swipe_zone_width_summary">Asilimia ya kila ukingo wa skrini iliyotengwa kwa ishara za kupapasa kushoto na kulia (5-50)</string>
+  <string name="morphe_swipe_zone_width_summary">Asilimia ya kila ukingo wa skrini iliyotengwa kwa ishara za kutelezesha kushoto na kulia (5-50)</string>
   <string name="morphe_volume_boost_title">Kuongeza sauti</string>
-  <string name="morphe_volume_boost_summary">Kupapasa juu kupita sauti ya juu zaidi huiongeza, jambo ambalo linaweza kuharibu sauti kubwa</string>
+  <string name="morphe_volume_boost_summary">Kutelezesha juu kupita sauti ya juu zaidi huiongeza, jambo ambalo linaweza kuharibu sauti kubwa</string>
   <!-- layout.animations.forceAnimationsPatch -->
-  <string name="morphe_animate_search_cursor_title">Huisha kishale cha upau wa utafutaji</string>
+  <string name="morphe_animate_search_cursor_title">Huhuisha kishale cha upau wa utafutaji</string>
   <string name="morphe_animate_search_cursor_summary">Kishale husogea kwa ulaini unapoandika na hufifia badala ya kuwaka</string>
   <string name="morphe_force_animations_title">Lazimisha uhuishaji</string>
   <string name="morphe_force_animations_entry_default">Kawaida</string>
@@ -805,9 +807,9 @@ Ili kurekebisha hili, washa 'Ghushi mkondo wa video' na ubadilishe 'Mteja chaguo
 Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
 • Urambazaji → Upau wa urambazaji → Onyesha kitufe cha Mipangilio
 • Urambazaji → Zana za juu → Onyesha kitufe cha Mipangilio"</string>
-  <string name="morphe_hide_navigation_bar_user_dialog_message">"Hii huficha kabisa chapa ya urambazaji, ikiwa ni pamoja na tabo ya 'Wewe'.
+  <string name="morphe_hide_navigation_bar_user_dialog_message">"Hii huficha kabisa baa ya urambazaji, ikiwa ni pamoja na tabo ya 'Wewe'.
 
-Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Choombo cha zana → Onyesha kitufe cha Mipangilio"</string>
+Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Chombo cha zana → Onyesha kitufe cha Mipangilio"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Ficha nukta ya maudhui mapya</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Ficha kitufe cha Arifa</string>
@@ -828,7 +830,7 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
   <string name="morphe_narrow_navigation_buttons_title">Washa vitufe vya urambazaji vyembamba</string>
   <string name="morphe_narrow_navigation_buttons_summary">Hupunguza nafasi ya mlalo kati ya vitufe. Haipatikani kwenye baa ya urambazaji ya kioo, ambayo ina nafasi yake ya vitufe</string>
   <string name="morphe_navigation_bar_animations_title">Washa uhuishaji wa baa ya urambazaji</string>
-  <string name="morphe_navigation_bar_animations_summary">Huonyesha uhamisho wa michoro unapo badilisha kati ya tabo</string>
+  <string name="morphe_navigation_bar_animations_summary">Huhuisha mipito unapobadilisha kati ya tabo</string>
   <string name="morphe_navigation_bar_glass_summary">Inaonyesha bar ya urambazaji kama kapsuli inayoelea, yenye pembe zilizoviringishwa na inayopitisha mwanga. Haipatikani ikiwa mtindo wa bar ya urambazaji isiyopitisha mwanga umetumiwa</string>
   <string name="morphe_navigation_bar_glass_bottom_margin_title">Nafasi ya chini ya baa ya kioo ya urambazaji</string>
   <string name="morphe_navigation_bar_glass_bottom_margin_summary">Rekebisha nafasi kati ya baa ya urambazaji ya kioo na sehemu ya chini ya skrini au urambazaji wa mfumo</string>
@@ -841,7 +843,7 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
   <string name="morphe_navigation_bar_glass_round_summary">Hutoa upau wa urambazaji wa kioo ncha za duara, badala ya pembe kama kicheza kidogo cha kioo</string>
   <string name="morphe_navigation_bar_glass_size_title">Ukubwa wa baa ya urambazaji ya kioo</string>
   <string name="morphe_navigation_bar_glass_size_summary">Rekebisha urefu, upana na nafasi ya vitufe ya baa ya urambazaji ya kioo, pamoja na onyesho la kukagua. Vitufe visivyoendana na upana wa skrini hufichwa</string>
-  <string name="morphe_navigation_downloads">Pakua</string>
+  <string name="morphe_navigation_downloads">Vipakuliwa</string>
   <string name="morphe_navigation_history">Historia</string>
   <string name="morphe_navigation_bar_style_title">Mtindo wa baa ya urambazaji</string>
   <string name="morphe_navigation_bar_style_entry_1">Chaguo-msingi</string>
@@ -861,10 +863,10 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
   <string name="morphe_you_button_account_switcher_title">Njia ya mkato ya kubadilisha akaunti</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Bonyeza na ushikilie kitufe cha \'Wewe\' ili kufungua sehemu ya kubadilisha akaunti</string>
-  <string name="morphe_you_tab_icon_title">Aikoni ya kichupo cha \'You\'</string>
+  <string name="morphe_you_tab_icon_title">Aikoni ya kitufe cha Wewe</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Picha ya akaunti</string>
   <string name="morphe_you_tab_icon_entry_generic">Aikoni ya kawaida ya akaunti</string>
-  <string name="morphe_you_tab_icon_entry_library">Aikoni ya maktaba ya video, na kichupo kinaitwa Maktaba</string>
+  <string name="morphe_you_tab_icon_entry_library">Aikoni ya maktaba ya video, na kitufe hicho kinaitwa Maktaba</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Vitufe vya overlay</string>
   <string name="morphe_overlay_buttons_screen_summary">Chagua vitufe gani vionekane juu ya kicheza video</string>
@@ -883,9 +885,9 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
   <string name="morphe_hide_player_control_buttons_background_summary">Huficha kivuli cheusi kinachozunguka vidhibiti vya kicheza video</string>
   <string name="morphe_hide_settings_button_title">Ficha kitufe cha Mipangilio</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Uwazi wa mandhari ya vitufe vya udhibiti</string>
-  <string name="morphe_player_control_buttons_background_opacity_summary">Rekebisha uwazi wa mandharinyuma ya vitufe vya udhibiti wa kicheza na baa ya muda (0 haionekani, 100 ni nzito)</string>
-  <string name="morphe_player_top_buttons_background_title">Mandhario ya vitufe vya juu</string>
-  <string name="morphe_player_top_buttons_background_summary">Inaonyesha mandhario ya vitufe vya udhibiti nyuma ya vitufe vya juu vya kivinjari, ili viendelee kusomeka kwenye video yenye mwanga mkali</string>
+  <string name="morphe_player_control_buttons_background_opacity_summary">Rekebisha uwazi wa mandharinyuma ya vitufe vya udhibiti wa kicheza na baa ya muda (0 haionekani, 100 ni imara)</string>
+  <string name="morphe_player_top_buttons_background_title">Mandhari ya vitufe vya juu</string>
+  <string name="morphe_player_top_buttons_background_summary">Inaonyesha mandhari ya vitufe vya udhibiti nyuma ya vitufe vya juu vya kicheza, ili viendelee kusomeka kwenye video yenye mwanga mkali</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_controls_screen_title">Vidhibiti vya mchezaji</string>
   <string name="morphe_glass_player_control_buttons_title">Mandhario ya vidhibiti vya kioo vya kinawiri</string>
@@ -914,11 +916,11 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
   <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Siani</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">Maalum</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Mazingira (rangi za video)</string>
-  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Rangi ya tint ya vidhibiti vya kioo vya kivinjari</string>
-  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Kiwango cha tint ya vidhibiti vya kioo vya kivinjari</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Rangi ya tint ya vidhibiti vya kioo vya kicheza</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">Kiwango cha tint ya vidhibiti vya kioo vya kicheza</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Kiasi cha ukali wa rangi ya kioo cha vidhibiti vya mchezaji</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Maelezo ya automatic</string>
+  <string name="morphe_auto_captions_style_title">Maelezo ya kiotomatiki</string>
   <string name="morphe_auto_captions_style_entry_default">Kawaida</string>
   <string name="morphe_auto_captions_style_entry_1">Onyesha kila wakati</string>
   <string name="morphe_auto_captions_style_entry_2">Usionyeshe kamwe</string>
@@ -941,19 +943,19 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
   <string name="morphe_caption_link_shorts">Tumia mpangilio huo huo kwa Shorts</string>
   <string name="morphe_caption_known_picker_hint">Ficha manukuu ya kiotomatiki wakati sauti ikiwa katika lugha unayochagua hapa</string>
   <!-- layout.captions.captionCookiesPatch -->
-  <string name="morphe_caption_cookies_title">Kuki za maelezo</string>
+  <string name="morphe_caption_cookies_title">Kuki za manukuu</string>
   <string name="morphe_caption_cookies_summary">Kuki za kuwekwa katika maombi ya Timed Text API (Caption Data API)</string>
-  <string name="morphe_get_caption_cookies_title">Pata kuki za maelezo</string>
+  <string name="morphe_get_caption_cookies_title">Pata kuki za manukuu</string>
   <string name="morphe_get_caption_cookies_summary">Bonyeza hapa ili kupata kuki</string>
   <string name="morphe_get_caption_cookies_duplicate">Kuki tayari zipo</string>
   <string name="morphe_get_caption_cookies_failed">Imeshindikana kupata kuki</string>
   <string name="morphe_get_caption_cookies_success">Kuki zimesasishwa kikamilifu</string>
-  <string name="morphe_set_caption_cookies_title">Weka kuki za maelezo ya chini</string>
+  <string name="morphe_set_caption_cookies_title">Weka kuki za manukuu</string>
   <string name="morphe_set_caption_cookies_summary">"Hurekebisha hitilafu ya stock ya YouTube ambapo manukuu ya kutafsiri kiotomatiki yanaweza yasipatikane kwa sababu ya kukosekana kwa kuki
 
 'Kuki za manukuu' lazima zitolewe"</string>
   <!-- layout.captions.captionsPatch -->
-  <string name="morphe_captions_screen_title">Maelezo</string>
+  <string name="morphe_captions_screen_title">Manukuu</string>
   <string name="morphe_captions_enabled_title">Washa vipengele vya maelezo ya Morphe</string>
   <string name="morphe_captions_enabled_summary">Zima ili kuzuia vipengele vyote vya maelezo vilivyoongezwa na Morphe</string>
   <string name="morphe_captions_advanced_title">Ya kina</string>
@@ -962,7 +964,7 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
   <string name="morphe_captions_presentation_title">Mwonekano na tabia</string>
   <string name="morphe_caption_visibility_group_title">Uonekano</string>
   <string name="morphe_community_captions_title">Washa maelezo ya jamii</string>
-  <string name="morphe_community_captions_summary">Tuma ID ya sasa ya video ya YouTube kwenda NekoCap ili kupata vibalo vya umma. Maudhui ya vibalo huchukuliwa tu unapochagua nyjia</string>
+  <string name="morphe_community_captions_summary">Tuma ID ya sasa ya video ya YouTube kwenda NekoCap ili kupata vibalo vya umma. Maudhui ya vibalo huchukuliwa tu unapochagua njia</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
   <string name="morphe_community_captions_track">"%1$s · %2$s
 %3$s · inapendwa %4$s"</string>
@@ -979,11 +981,11 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
   <string name="morphe_community_captions_unsupported">Maelezo ya NekoCap yanahitaji muundo ambao haupatikani</string>
   <string name="morphe_community_captions_off">Zima NekoCap</string>
   <string name="morphe_community_captions_loading">Inapakia subtitles za jamii…</string>
-  <string name="morphe_community_captions_raw_format">Nyjia hii ya NekoCap inatumia muundo wa faili ya vibalo usioungwa mkono. Vibalo vya sasa vitabaki</string>
+  <string name="morphe_community_captions_raw_format">Njia hii ya NekoCap inatumia muundo wa faili ya vibalo usioungwa mkono. Vibalo vya sasa vitabaki</string>
   <string name="morphe_community_captions_error">Imeshindwa kupakia vibalo vya jamii. Vibalo vya sasa vitabaki</string>
   <string name="morphe_community_captions_ready">Maelezo ya chini ya jamii yamewekwa kwa video hii</string>
   <string name="morphe_captions_about_automatic_visibility_title">Uonekano wa kiotomatiki</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Chaguo la kawaida hufuata YouTube. Ili kuchagua hali tofauti kwa Shorts, fungua Maelezo ya maandishi ya kiotomatiki na uzime \"Tumia mpangilio ule ule kwa Shorts\". Chagua hali katika kila tab, kisha gusa Hifadhi.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Chaguo la kawaida hufuata YouTube. Ili kuchagua hali tofauti kwa Shorts, fungua Maelezo ya maandishi ya kiotomatiki na uzime \"Tumia mpangilio ule ule kwa Shorts\". Chagua hali katika kila kichupo, kisha gusa Hifadhi.
 
 Kitufe cha CC hubadilisha uonekano kwa video ya sasa. Ikiwa Kumbuka maelezo ya maandishi kwa chaneli imewashwa, chaguo za video za kawaida huhifadhiwa kwa chaneli hiyo na kubatilisha mpangilio wake wa kiotomatiki. Chaneli zisizo na chaguo lililohifadhiwa hutumia mpangilio wao wa kiotomatiki. Kubadilisha hali ya video ya kawaida au kutumia Weka upya chaguo za maelezo ya maandishi ya chaneli husafisha chaguo za chaneli zilizohifadhiwa"</string>
   <string name="morphe_captions_about_languages_title">Mapendeleo ya lugha</string>
@@ -993,11 +995,11 @@ Lugha zinazojulikana huficha maelezo ya maandishi yaliyowashwa kiotomatiki wakat
 
 Tumia menyu ya Tafsiri ya Kiotomatiki kupanga vipendwa na kuchagua ikiwa lugha za hivi karibuni au za ziada zionekane. Hifadhi mabadiliko yako ya lugha kabla ya kuondoka"</string>
   <string name="morphe_captions_about_bilingual_title">Maelezo ya maandishi ya lugha mbili</string>
-  <string name="morphe_captions_about_bilingual_summary">"Chagua lugha ya Pili. Ikiwa maelezo ya lugha mbili tayari yamewashwa kwenye menyu ya kivinjari, hii inaweza kuwasha tafsiri baada ya kuanza upya.
+  <string name="morphe_captions_about_bilingual_summary">"Chagua lugha ya Pili. Ikiwa maelezo ya lugha mbili tayari yamewashwa kwenye menyu ya kicheza, hii inaweza kuwasha tafsiri baada ya kuanza upya.
 
 Nyimbo zilizopakwa huhifadhi muda na mitindo yake. Ikiwa nyimbo hazipatikani au zinachelewa kupakiwa, lugha yoyote inaweza kutafsiriwa na Google au Microsoft. Hii hutuma maandishi ya maelezo kwenye huduma hiyo.
 
-Ukiwa umewasha Kumbuka maelezo ya lugha mbili kwa chaneli, swichi ya Maelezo ya lugha mbili kwenye menyu ya kivinjari huhifadhiwa kwa ajili ya chaneli hiyo pekee bila kubadilisha chaguo la kawaida kwa chaneli nyingine. Chaneli zisizo na chaguo lililohifadhiwa hutumia chaguo la kawaida.
+Ukiwa umewasha Kumbuka maelezo ya lugha mbili kwa chaneli, swichi ya Maelezo ya lugha mbili kwenye menyu ya kicheza huhifadhiwa kwa ajili ya chaneli hiyo pekee bila kubadilisha chaguo la kawaida kwa chaneli nyingine. Chaneli zisizo na chaguo lililohifadhiwa hutumia chaguo la kawaida.
 
 Ujumbe wa hali unakujulisha wakati lugha ya pili inapojiandaa au isipopatikana"</string>
   <string name="morphe_captions_about_stable_title">Vizuizi thabiti vya maelezo</string>
@@ -1005,31 +1007,31 @@ Ujumbe wa hali unakujulisha wakati lugha ya pili inapojiandaa au isipopatikana"<
 
 Pale muda unaporuhusu, vizuizi hutoshea ndani ya mistari miwili bila kuondoa maandishi au kupunguza ukubwa wa fonti uliyochagua. Maelezo ya maandishi yaliyopakwa hupata mpangilio wao wa asili"</string>
   <string name="morphe_captions_about_appearance_title">Muonekano na mpangilio</string>
-  <string name="morphe_captions_about_appearance_summary">"Fungua Badilisha maelezo ya maandishi, au Ukubwa na mtindo katika menyu ya kivinjari. Mabadiliko huhifadhiwa kiotomatiki. Wasifu wa Lugha Moja na Lugha Mbili ni huru. Katika Lugha Mbili, tumia mtindo wa pamoja au badilisha ya Msingi na ya Sekondari kando; nafasi na mpangilio wa onyesho vinabaki kuwa vya pamoja.
+  <string name="morphe_captions_about_appearance_summary">"Fungua Badilisha maelezo ya maandishi, au Ukubwa na mtindo katika menyu ya kicheza. Mabadiliko huhifadhiwa kiotomatiki. Wasifu wa Lugha Moja na Lugha Mbili ni huru. Katika Lugha Mbili, tumia mtindo wa pamoja au badilisha ya Msingi na ya Sekondari kando; nafasi na mpangilio wa onyesho vinabaki kuwa vya pamoja.
 
-Rekebisha ukubwa, fonti, rangi, uwingi, kingo za maandishi na mandhari. Upana wa kiotomatiki huchagua upana unaosomika kwa vizuizi thabiti vinavyoungwa mkono; upana wa mwongozo huweka kiwango cha juu. Nafasi ya kiotomatiki huweka mpangilio wa kivinjari. Nafasi ya mwongozo huhamisha maelezo ya kawaida ya maandishi ndani ya eneo salama la kivinjari, ikiwa ni pamoja na baa nyeusi za skrini nzima. Kuzima udhibiti wa kiotomatiki hurudisha thamani yake ya mwisho ya mwongozo.
+Rekebisha ukubwa, fonti, rangi, uwazi, kingo za maandishi na mandhari. Upana wa kiotomatiki huchagua upana unaosomika kwa vizuizi thabiti vinavyoungwa mkono; upana wa mwongozo huweka kiwango cha juu. Nafasi ya kiotomatiki huweka mpangilio wa kicheza. Nafasi ya mwongozo huhamisha maelezo ya kawaida ya maandishi ndani ya eneo salama la kicheza, ikiwa ni pamoja na baa nyeusi za skrini nzima. Kuzima udhibiti wa kiotomatiki hurudisha thamani yake ya mwisho ya mwongozo.
 
 Unaweza kutumia mtindo wa maelezo ya Android kwa lugha zote mbili badala yake. Wasifu wako wa Morphe unabaki kuhifadhiwa. Mpangilio wa mchapishaji unaweza kuwa na kipaumbele. Kuzirudisha awali kunakuwezesha kuchagua wigo unaofaa kwa wasifu wako"</string>
   <string name="morphe_captions_about_publisher_title">Ufinyanzi wa mchapishaji</string>
-  <string name="morphe_captions_about_publisher_summary">"Maelezo ya chini yaliyopakwa yanayoungwa mkono yanahifadhi fonti zake, ukubwa wa maandishi wa kulinganisha, rangi, uwazi, mandhari, kingo za maandishi na mpangilio, ikiwa ni pamoja na tofauti ndani ya mstari. Masomo ya Ruby, maandishi ya wima, herufi zilizogeuzwa na maandishi yaliyokusanywa yanahifadhiwa kwa mchanganyiko unaoungwa mkono.
+  <string name="morphe_captions_about_publisher_summary">"Maelezo ya chini yaliyopakwa yanayoungwa mkono yanahifadhi fonti zake, ukubwa wa maandishi wa kulinganisha, rangi, uwazi, mandhari, kingo za maandishi na mpangilio, ikiwa ni pamoja na tofauti ndani ya mstari. Usomaji wa Ruby, maandishi ya wima, herufi zilizogeuzwa na maandishi yaliyokusanywa yanahifadhiwa kwa mchanganyiko unaoungwa mkono.
 
 Mabadiliko ya Karaoke na uhuishaji yanafuata muda uliotolewa pamoja na maelezo ya chini. Mchanganyiko usiozungwa mkono hutumia uonyeshaji wa asili wa kicheza au mbadala unaosomika"</string>
   <string name="morphe_captions_about_playback_title">Njia za uchezaji</string>
-  <string name="morphe_captions_about_playback_summary">"Maelezo ya maandishi hufuata kivinjari unapotafuta au kubadilisha kuwa skrini kamili. Tumia Maelezo katika picha-ndani-ya-picha na Maelezo katika miniplayer ili kuyaweka maelezo ya maandishi yakionekana katika kila kivinjari kidogo. Mistari ya k minimalistic huficha maelezo ya maandishi hadi unapopanua kivinjari.
+  <string name="morphe_captions_about_playback_summary">"Maelezo ya maandishi hufuata kicheza unapotafuta au kubadilisha kuwa skrini kamili. Tumia Maelezo katika picha-ndani-ya-picha na Maelezo katika miniplayer ili kuyaweka maelezo ya maandishi yakionekana katika kila kicheza kidogo. Mistari midogo huficha maelezo ya maandishi hadi unapopanua kicheza.
 
-Kivinjari kidogo kinaweza kuonyesha lugha kuu pekee ikiwa lugha zote mbili hazitoshi"</string>
+Kicheza kidogo kinaweza kuonyesha lugha kuu pekee ikiwa lugha zote mbili hazitoshi"</string>
   <string name="morphe_captions_about_limitations_title">Vikomo</string>
   <string name="morphe_captions_about_limitations_summary">"Upatikanaji wa maelezo ya chini na tafsiri unategemea video na huduma iliyochaguliwa. Lugha ya pili inaweza kuchukua muda kuonekana au inaweza kutopatikana.
 
-Bloku thabiti zinaweza kuzidi mistari miwili au kurudi kwenye maelezo ya chini ya asili ya kicheza wakati muda, nafasi au uwezo wa nyjia unazuia ukundi salama.
+Bloku thabiti zinaweza kuzidi mistari miwili au kurudi kwenye maelezo ya chini ya asili ya kicheza wakati muda, nafasi au uwezo wa nyimbo unazuia ukundi salama.
 
-Baadhi ya tabaka zinazopishana, athari za kingo, mipaka ya dirisha na tTypography ya juu zinaungwa mkono kwa sehemu tu. Vipengele vinavyopatikana pia vinategemea toleo la YouTube na hali ya uchezaji"</string>
+Baadhi ya tabaka zinazopishana, athari za kingo, mipaka ya dirisha na tipografia ya juu zinaungwa mkono kwa sehemu tu. Vipengele vinavyopatikana pia vinategemea toleo la YouTube na hali ya uchezaji"</string>
   <string name="morphe_captions_about_community_title">Maelezo ya jumuiya</string>
-  <string name="morphe_captions_about_community_summary">"Washa maelezo ya chini ya jamii ili kupata nyjia za umma kwenye NekoCap ukitumia ID ya sasa ya video. Nyjia zinapopatikana, NekoCap huonekana kwenye menyu ya Maelezo ya Chini ya video. Angalia lugha na mtafsiri, kisha chagua nyjia ya kupakua na kuicheza.
+  <string name="morphe_captions_about_community_summary">"Washa maelezo ya chini ya jamii ili kupata nyimbo za umma kwenye NekoCap ukitumia ID ya sasa ya video. Nyimbo zinapopatikana, NekoCap huonekana kwenye menyu ya Maelezo ya Chini ya video. Angalia lugha na mtafsiri, kisha chagua wimbo wa kupakua na kuicheza.
 
-Maelezo ya chini ya jamii hucheza kwa wakati pamoja na video hata kama CC ya YouTube imezimwa au hakuna nyjia ya maelezo ya chini ya YouTube inayopatikana. Tumia Zima au Zima NekoCap ili kuzisimamisha.
+Maelezo ya chini ya jamii hucheza kwa wakati pamoja na video hata kama CC ya YouTube imezimwa au hakuna wimbo wa maelezo ya chini ya YouTube unaopatikana. Tumia Zima au Zima NekoCap ili kuzisimamisha.
 
-Uvumbuzi hutuma ID ya video, si kuki za YouTube au sifa za akaunti. Maudhui ya maelezo ya chini yanapakuliwa tu baada ya kuchagua nyjia. Kipengele hiki cha majaribio kimekusudiwa kwa kicheza cha Watch na kinategemea upatikanaji wa NekoCap"</string>
+Uvumbuzi hutuma ID ya video, si kuki za YouTube au sifa za akaunti. Maudhui ya maelezo ya chini yanapakuliwa tu baada ya kuchagua wimbo. Kipengele hiki cha majaribio kimekusudiwa kwa kicheza cha Watch na kinategemea upatikanaji wa NekoCap"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">Tumia mtindo wa maelezo wa Android</string>
   <string name="morphe_caption_appearance_android_summary">Lugha zote mbili zinatumia mtindo wa maelezo ya chini ya kifaa chako</string>
@@ -1042,7 +1044,7 @@ Uvumbuzi hutuma ID ya video, si kuki za YouTube au sifa za akaunti. Maudhui ya m
   <string name="morphe_caption_position_automatic">YouTube (kiotomatiki)</string>
   <string name="morphe_caption_appearance_back">Nyuma</string>
   <string name="morphe_caption_appearance_layout">Mpangilio</string>
-  <string name="morphe_caption_appearance_background">Mandharau</string>
+  <string name="morphe_caption_appearance_background">Mandhari</string>
   <string name="morphe_caption_appearance_edge">Ukingo</string>
   <string name="morphe_caption_appearance_profile_single">Moja</string>
   <string name="morphe_caption_appearance_profile_bilingual">Lugha mbili</string>
@@ -1117,7 +1119,7 @@ Uvumbuzi hutuma ID ya video, si kuki za YouTube au sifa za akaunti. Maudhui ya m
   <!-- These companion samples intentionally differ from the language of the editor. -->
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Maelezo mafupi katika picha-ndani-ya-picha</string>
-  <string name="morphe_captions_in_miniplayer_title">Maelezo katika kidchezisminiplayer</string>
+  <string name="morphe_captions_in_miniplayer_title">Maelezo katika miniplayer</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_title">Ficha maelezo ya video wakati wa kuvuta kwenye skrini kamili</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">Vuta chini kidogo katika skrini kamili ili kuficha maelezo ya video hadi utakapoleta kidole juu</string>
   <string name="morphe_captions_about_export_title">Uhamishaji wa nakala ya maandishi</string>
@@ -1135,7 +1137,7 @@ Nakala lazima ipatikane. SRT na WebVTT hutumia alama za muda zilizopo; faili zil
   <string name="morphe_copy_transcript_timestamps_title">Jumuisha alama za muda</string>
   <string name="morphe_copy_transcript_timestamps_summary">Kila mstari wa nakala ya maandishi iliyonakiliwa huanza na muda wake</string>
   <string name="morphe_copy_transcript_chapters_title">Jumuisha sura</string>
-  <string name="morphe_copy_transcript_chapters_summary">Nakala ya maandishi iliyanakiliwa ina kichwa cha kila sura kabla ya mistari yake</string>
+  <string name="morphe_copy_transcript_chapters_summary">Nakala ya maandishi iliyonakiliwa ina kichwa cha kila sura kabla ya mistari yake</string>
   <string name="morphe_copy_transcript_chapter_number">Sura ya %s</string>
   <!-- layout.captions.transcriptSearchPatch -->
   <string name="morphe_transcript_search_category_title">Tafuta kwenye nakala</string>
@@ -1184,14 +1186,14 @@ Nakala lazima ipatikane. SRT na WebVTT hutumia alama za muda zilizopo; faili zil
   <string name="morphe_caption_language_priority_hint">Nyuzi za maelezo zinazopatikana, ikiwa ni pamoja na maelezo ya kiotomatiki, hukaguliwa kwa utaratibu kabla ya tafsiri</string>
   <string name="morphe_caption_language_available">Lugha zinazopatikana</string>
   <string name="morphe_caption_language_limit">Hadi lugha %s. Ondoa moja ili kuongeza nyingine</string>
-  <string name="morphe_caption_menu_favorites_summary">Upendelezi: %s</string>
+  <string name="morphe_caption_menu_favorites_summary">Vipendwa: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Lugha za hivi karibuni zimewashwa</string>
   <string name="morphe_caption_menu_additional_enabled">Lugha zaidi zimewashwa</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Baadhi ya tafsiri za maelezo hayaonekani. Inaonyesha maelezo yanayopatikana</string>
-  <string name="morphe_dual_captions_enabled_title">Maelezo ya lugha mbili</string>
+  <string name="morphe_dual_captions_enabled_title">Manukuu ya lugha mbili</string>
   <string name="morphe_secondary_caption_language_title">Lugha ya pili</string>
-  <string name="morphe_secondary_caption_language_summary">Kuchagua lugha kunaweza kuwasha tafsiri ikiwa Maelezo ya Lugha Mbili yamewashwa. Nyuzi zilizopakia hubaki na muda na mitindo yake. Kwa tafsiri ya mtoa huduma, maandishi ya maelezo hutumwa kwa Google au Microsoft</string>
+  <string name="morphe_secondary_caption_language_summary">Kuchagua lugha kunaweza kuwasha tafsiri ikiwa Maelezo ya Lugha Mbili yamewashwa. Nyimbo zilizopakia hubaki na muda na mitindo yake. Kwa tafsiri ya mtoa huduma, maandishi ya maelezo hutumwa kwa Google au Microsoft</string>
   <string name="morphe_bilingual_caption_channel_memory_title">Kumbuka maelezo ya lugha mbili kwa chaneli</string>
   <string name="morphe_bilingual_caption_channel_memory_summary">Hukumbuka swichi ya Maelezo mafupi ya lugha mbili kwa kila chaneli katika video za kawaida. Chaneli zisizo na chaguo lililohifadhiwa, na Shorts, hutumia swichi ya chaguo-msingi</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_title">Rudisha chaguzi za lugha mbili za chaneli</string>
@@ -1200,8 +1202,8 @@ Nakala lazima ipatikane. SRT na WebVTT hutumia alama za muda zilizopo; faili zil
   <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Chaguo la lugha mbili la chaneli ya sasa limefutwa</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_empty">Hakuna chaguo la lugha mbili la chaneli lililohifadhiwa</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_done">Chaguo za lugha mbili za chaneli zimefutwa</string>
-  <string name="morphe_stable_caption_blocks_title">Vizuizi thabiti vya maelezo</string>
-  <string name="morphe_stable_caption_blocks_ai_hint">Kundi subtitles zilizozalishwa kiotomatiki katika vizuizi ili kupunguza mabadiliko ya neno kwa neno</string>
+  <string name="morphe_stable_caption_blocks_title">Vizuizi thabiti vya manukuu</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">Panga maelezo ya kiotomatiki katika vizuizi ili kupunguza mabadiliko ya neno kwa neno</string>
   <string name="morphe_stable_caption_blocks_summary">Onyesha maelezo ya kiotomatiki katika vizuizi wakati muda na nafasi vinaporuhusu</string>
   <string name="morphe_caption_primary_rendition">Kuu · %s</string>
   <string name="morphe_caption_showing_original">Inaonyesha maelezo ya asili kwa sababu tafsiri haipatikani</string>
@@ -1222,15 +1224,15 @@ Nakala lazima ipatikane. SRT na WebVTT hutumia alama za muda zilizopo; faili zil
   <string name="morphe_caption_secondary_status_unavailable">Lugha ya pili haipatikani</string>
   <string name="morphe_caption_secondary_status_retry">Tafsiri haipatikani kwa muda</string>
   <string name="morphe_caption_secondary_choose">Chagua lugha kwa ajili ya maelezo ya lugha mbili</string>
-  <string name="morphe_caption_secondary_menu_on">Maelezo ya lugha mbili yako wazi. Mabadiliko yataanza baada ya kuanzisha upya</string>
+  <string name="morphe_caption_secondary_menu_on">Maelezo ya lugha mbili yamewashwa. Mabadiliko yataanza baada ya kuanzisha upya</string>
   <string name="morphe_caption_secondary_menu_hint">Washa Maelezo ya Lugha Mbili katika menyu ya kicheza</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Rekebisha nakala ya maandishi</string>
   <string name="morphe_fix_transcript_summary">Hutatua hitilafu ya ukaguzi wa sharti ambalo linaweza kuzuia nakala ya maandishi isipakie</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow inabadilisha vichwa vya habari na picha za utangulizi za clickbait kuwa vile vilivyokusanywa kutoka kwa jamii ambavyo ni sahihi zaidi na havina msisimko wa kupitiliza. Vichwa vya habari huandikwa na kupigiwa kura na jamii, na picha za utangulizi ni fremu zilizotolewa kutoka kwenye video
+  <string name="morphe_dearrow_about_summary">"DeArrow inabadilisha vichwa vya habari na picha ndogo za clickbait kuwa vile vilivyokusanywa kutoka kwa jamii ambavyo ni sahihi zaidi na havina msisimko wa kupitiliza. Vichwa vya habari huandikwa na kupigiwa kura na jamii, na picha ndogo ni fremu zilizotolewa kutoka kwenye video
 
-Ikiwa video haina picha ya utangulizi ya DeArrow, picha ya awali au picha tulivu huonyeshwa"</string>
+Ikiwa video haina picha ndogo ya DeArrow, picha ya awali au picha tulivu huonyeshwa"</string>
   <string name="morphe_dearrow_account_connection_failure">Maelezo ya akaunti hayapatikani kwa muda</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Gusa hapa ili kuona picha zako ndogo</string>
   <string name="morphe_dearrow_account_thumbnails">Umetuma picha ndogo &lt;b&gt;%s&lt;/b&gt;</string>
@@ -1238,14 +1240,14 @@ Ikiwa video haina picha ya utangulizi ya DeArrow, picha ya awali au picha tulivu
   <string name="morphe_dearrow_account_titles">Umetuma vichwa vya habari &lt;b&gt;%s&lt;/b&gt;</string>
   <string name="morphe_dearrow_account_username_change">Gusa hapa ili kubadilisha jina lako la mtumiaji. Jina la mtumiaji ni lile lile kama kwenye SponsorBlock</string>
   <string name="morphe_dearrow_anonymize_title">Fanya matumizi ya DeArrow kuwa ya siri</string>
-  <string name="morphe_dearrow_anonymize_summary">Maombi yanajumuisha video nyingine, hivyo seva ya DeArrow haiwezi kujua ni video gani unayotazama. Vichwa vya habari na picha za utangulizi zinaweza kuchukua muda mrefu kupakiwa</string>
+  <string name="morphe_dearrow_anonymize_summary">Maombi yanajumuisha video nyingine, hivyo seva ya DeArrow haiwezi kujua ni video gani unayotazama. Vichwa vya habari na picha ndogo zinaweza kuchukua muda mrefu kupakiwa</string>
   <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow tayari ni ya faragha. Haitumii ufuatiliaji, kuki au akaunti ili kupata vichwa vya habari na picha ndogo.
 
 Ukiwa na mpangilio huu umewashwa, kila ombi pia huomba video nyingine nyingi, hivyo ombi lenyewe halifichui ni video gani unayotazama.
 
 Kila jibu kisha linashikilia data nyingi zaidi, hivyo vichwa vya habari na picha ndogo zinaweza kupakia polepole"</string>
   <string name="morphe_dearrow_api_url_title">Anwani ya API</string>
-  <string name="morphe_dearrow_api_url_summary">URL ya kidokezo cha cache ya DeArrow thumbnail</string>
+  <string name="morphe_dearrow_api_url_summary">URL ya huduma ya cache ya DeArrow thumbnail</string>
   <string name="morphe_dearrow_casual_mode_title">Hali ya kawaida</string>
   <string name="morphe_dearrow_casual_mode_summary">Inaonyesha kichwa asilia badala ya kichwa cha DeArrow ikiwa watumiaji wa DeArrow walipiga kura kwamba wanapenda kichwa asilia</string>
   <string name="morphe_dearrow_casual_mode_min_votes_title">Kura za chini za kawaida ili kuonyesha kichwa asilia</string>
@@ -1269,12 +1271,12 @@ Kila jibu kisha linashikilia data nyingi zaidi, hivyo vichwa vya habari na picha
   <string name="morphe_dearrow_icon_entry_titles">Vichwa vya habari vya jamii</string>
   <string name="morphe_dearrow_icon_entry_thumbnails">Picha ndogo zilizobadilishwa</string>
   <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Vichwa vya habari vya jamii &amp; picha ndogo zilizobadilishwa</string>
-  <string name="morphe_dearrow_thumbnail_options_entry_1">Vichogo asilia</string>
-  <string name="morphe_dearrow_thumbnail_options_entry_2">Vichogo vya DeArrow &amp; asilia</string>
+  <string name="morphe_dearrow_thumbnail_options_entry_1">Picha ndogo asilia</string>
+  <string name="morphe_dearrow_thumbnail_options_entry_2">Picha ndogo za DeArrow &amp; asilia</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; picha tuli</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Picha tulivu</string>
   <string name="morphe_dearrow_thumbnail_home_ai_hint">Badilisha picha za jalada za video za clickbait na chaguzi za jamii au fremu tuli za video</string>
-  <string name="morphe_dearrow_thumbnail_stills_about_title">Nakala tulivu za video</string>
+  <string name="morphe_dearrow_thumbnail_stills_about_title">Picha tulivu za video</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Picha tulivu bado zinachukuliwa kutoka mwanzo / katikati / mwisho wa kila video. Picha hizi zimejengwa ndani ya YouTube na hakuna API ya nje inayotumika</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Toa fremu ya video kutoka</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_1">Mwanzo</string>
@@ -1321,7 +1323,7 @@ Kila jibu kisha linashikilia data nyingi zaidi, hivyo vichwa vya habari na picha
   <!-- %s is a time of the video, such as 10:14.19 -->
   <string name="morphe_dearrow_vote_thumbnail_time">Furemu katika %s</string>
   <string name="morphe_dearrow_vote_thumbnails">Picha ndogo</string>
-  <string name="morphe_dearrow_vote_time_step_summary">Kiasi cha muda cha vitufe vya marekebisho madogo ya muda wakati wa kutuma picha ya thumbnail (kwa milisekunde)</string>
+  <string name="morphe_dearrow_vote_time_step_summary">Kiasi cha muda cha vitufe vya marekebisho madogo ya muda wakati wa kutuma picha ndogo (kwa milisekunde)</string>
   <string name="morphe_dearrow_vote_titles">Vichwa vya habari</string>
   <!-- Shown instead of the score of a title submitted by a user who is not yet verified. -->
   <string name="morphe_dearrow_vote_unverified">Haijathibitishwa</string>
@@ -1344,9 +1346,9 @@ Mabadiliko ni pamoja na:
   <string name="morphe_feed_card_layout_title">Mpangilio wa kadi ya feed</string>
   <string name="morphe_feed_card_layout_entry_1">Kawaida</string>
   <string name="morphe_feed_card_layout_entry_2">Kadi</string>
-  <string name="morphe_feed_card_layout_entry_3">Kadi zenye vitufe vya kupenda, kusherehesha na kuhifadhi</string>
+  <string name="morphe_feed_card_layout_entry_3">Kadi zenye vitufe vya kupenda, maoni na kuhifadhi</string>
   <string name="morphe_feed_card_layout_entry_4">Kadi zenye mwanga wa picha ya wasifu</string>
-  <string name="morphe_feed_card_layout_entry_5">Kadi zenye vitufe vya kupenda, kusherehesha na kuhifadhi na mwanga wa picha ya wasifu</string>
+  <string name="morphe_feed_card_layout_entry_5">Kadi zenye vitufe vya kupenda, maoni na kuhifadhi na mwanga wa picha ya wasifu</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Zima urejesho wa feed kiotomatiki</string>
   <string name="morphe_disable_auto_feed_refresh_summary">Huzuia feed za Nyumbani na za Usajili pamoja na playlists zisijisasishe kiotomatiki baada ya kupitwa na wakati</string>
@@ -1400,7 +1402,7 @@ Mpangilio wa tablet
 • Kitufe cha Remix na kitufe cha Sauti havipatikani katika Shorts
 • Tabaka la 'Video zaidi' linaweza lisipatikane
 • Upau wa vitendo wa video ya zamani usiofupishwa unaonyeshwa
-• Vitu vya menyu ya flyout vinaweza visiwork kwa usahihi
+• Vitu vya menyu ya flyout vinaweza visifanye kazi ipasavyo
 
 Mpangilio wa Automotive
 • Feed imepangwa kwa mada na chaneli
@@ -1430,8 +1432,8 @@ Mpangilio wa Automotive
   <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Zima</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Kiasi</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Kiwango cha juu</string>
-  <string name="morphe_enhanced_ambient_mode_blur_title">Utizama wa mwanga</string>
-  <string name="morphe_enhanced_ambient_mode_blur_summary">Kiasi cha mwanga ulioko kando ya video ambao umetizama. Ukiwa 0, unahifadhi maumbo ya video</string>
+  <string name="morphe_enhanced_ambient_mode_blur_title">Ukungu wa mwanga</string>
+  <string name="morphe_enhanced_ambient_mode_blur_summary">Kiasi cha mwanga ulioko kando ya video ambao umetiwa ukungu. Ukiwa 0, unahifadhi maumbo ya video</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Muda wa kufifisha</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Muda ambao mwanga unabaki kufifishwa baada ya kusogeza kukoma. Ukiwa 0, kusogeza pekee kunafifisha mwanga, na unarudi mara moja baada ya kusogeza kukoma</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Fifisha wakati wa kusogeza</string>
@@ -1451,10 +1453,10 @@ Mpangilio wa Automotive
   <string name="morphe_shorts_ambient_mode_title">Hali ya mazingira ya Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Inajaza maeneo ya giza yanayozunguka Shorts kwa mwanga laini wa rangi za video</string>
   <string name="morphe_watch_page_ambient_colors_title">Rangi za mazingira za ukurasa wa kutazama</string>
-  <string name="morphe_watch_page_ambient_colors_summary">Inapaka rangi ukurasa wa kutazama chini ya kiduara cha video kwa mwanga laini kutoka kwenye picha ya awali ya video wakati hali ya Mazingira imezimwa kwenye menyu ya kiduara. Inazimisha hali ya Mazingira Iliyoboreshwa</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Inapaka rangi ukurasa wa kutazama chini ya kicheza video kwa mwanga laini kutoka kwenye picha ya awali ya video wakati hali ya Mazingira imezimwa kwenye menyu ya kicheza. Inazimisha hali ya Mazingira Iliyoboreshwa</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
-  <string name="morphe_hide_autoplay_preview_title">Ficha onyo la kucheza kiotomatiki</string>
-  <string name="morphe_hide_autoplay_preview_summary">Huficha onyo la video inayokuja katika skrini nzima kabla ya autoplay kuanza</string>
+  <string name="morphe_hide_autoplay_preview_title">Ficha onyesho la kuchungulia la kucheza kiotomatiki</string>
+  <string name="morphe_hide_autoplay_preview_summary">Huficha onyesho la kuchungulia la video inayokuja katika skrini nzima kabla ya autoplay kuanza</string>
   <!-- layout.hide.endscreencards.hideEndScreenCardsPatch -->
   <string name="morphe_hide_end_screen_cards_title">Ficha kadi za skrini ya mwisho</string>
   <!-- layout.hide.endscreensuggestedvideo.hideEndScreenSuggestedVideoPatch -->
@@ -1491,7 +1493,7 @@ Settings → Playback (au Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_chapters_button_title">Ficha kitufe cha Sura</string>
   <string name="morphe_hide_community_posts_title">Ficha machapisho ya jumuiya</string>
   <string name="morphe_hide_compact_banner_title">Ficha bango fupi</string>
-  <string name="morphe_hide_compact_banner_summary">Huficha mabana madogo na nafasi kati ya baadhi ya vipengele</string>
+  <string name="morphe_hide_compact_banner_summary">Huficha mabango madogo na nafasi kati ya baadhi ya vipengele</string>
   <string name="morphe_hide_crowdfunding_box_title">Ficha kisanduku cha ufadhili wa umma</string>
   <string name="morphe_hide_emergency_box_title">Ficha visanduku vya dharura</string>
   <string name="morphe_hide_emergency_box_ai_hint">Ondoa mabango ya msaada wa dharura na rasilimali za dharura juu ya utafutaji au video</string>
@@ -1510,7 +1512,7 @@ Settings → Playback (au Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_handle_summary">Huficha jina la utambulisho wa chaneli yako kwenye tabo ya \'Wewe\'</string>
   <string name="morphe_hide_help_feedback_menu_summary">Huficha menyu ya \'Msaada &amp; maoni\' unapotumia kitufe cha nukta tatu, kama vile kwenye matokeo ya utafutaji</string>
   <string name="morphe_hide_history_shelf_title">Ficha rafu ya Historia</string>
-  <string name="morphe_hide_horizontal_shelves_summary">Huficha rafu za mlalo kama vile Habari za hivi punde, Chapisho la jamii unaloweza kupenda, Endelea kutazama, Gundua chaneli zaidi, Gundua mada zaidi, Kwa Ajili Yako, Video za hivi punde, Zinazohusika zaidi, Machapisho kutoka kwa Jamii ya Muundaji, Ununuzi, na Tazama tena. Machapisho katika tabu ya Usajili yana mpangilio wake katika \'Ficha machapisho ya jamii\'</string>
+  <string name="morphe_hide_horizontal_shelves_summary">Huficha rafu za mlalo kama vile Habari za hivi punde, Chapisho la jamii unaloweza kupenda, Endelea kutazama, Gundua chaneli zaidi, Gundua mada zaidi, Kwa Ajili Yako, Video za hivi punde, Zinazohusika zaidi, Machapisho kutoka kwa Jamii ya Muundaji, Ununuzi, na Tazama tena. Machapisho katika kichupo cha Usajili yana mpangilio wake katika \'Ficha machapisho ya jamii\'</string>
   <string name="morphe_hide_image_shelf_title">Ficha rafu ya picha</string>
   <string name="morphe_hide_image_shelf_summary">Huficha rafu za picha katika matokeo ya utafutaji</string>
   <string name="morphe_hide_in_this_video_button_title">Ficha kitufe cha \"Katika video hii\"</string>
@@ -1529,7 +1531,7 @@ Settings → Playback (au Autoplay) → Autoplay next video"</string>
           This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
   <string name="morphe_hide_live_chat_replay_button_title">Ficha kitufe cha \'Rudia soga ya moja kwa moja\'</string>
   <string name="morphe_hide_live_chat_replay_button_summary">Huficha kitufe cha kurudia soga katika hali ya skrini nzima</string>
-  <string name="morphe_hide_live_streams_title">Ficha mirutubisho ya moja kwa moja</string>
+  <string name="morphe_hide_live_streams_title">Ficha mitiririko ya moja kwa moja</string>
   <string name="morphe_hide_live_streams_summary">Huficha video ambazo zinafanya utiririshaji wa moja kwa moja sasa kwenye feed ya nyumbani na matokeo ya utafutaji</string>
   <string name="morphe_hide_medical_panels_title">Ficha paneli za matibabu</string>
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
@@ -1549,10 +1551,10 @@ Settings → Playback (au Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_notify_me_button_summary">Huficha kitufe cha kikumbusho kwa utiririshaji wa moja kwa moja uliopangwa na Premieres</string>
   <string name="morphe_hide_playables_title">Ficha Playables</string>
   <string name="morphe_hide_playables_summary">Huficha kipengele kinachokuruhusu kucheza michezo</string>
-  <string name="morphe_hide_player_gesture_hints_title">Ficha vidokezo vya ishara za kivinjari</string>
+  <string name="morphe_hide_player_gesture_hints_title">Ficha vidokezo vya ishara za kicheza</string>
   <!-- 'Pull up for precise seeking', 'Release to cancel' and '2x' should be translated using the same localized wording YouTube displays for the hints.
           These hints appear in the video player while dragging the seekbar or holding to speed up playback. -->
-  <string name="morphe_hide_player_gesture_hints_summary">Huficha vidokezo vinavyoonyeshwa wakati wa ishara za kivinjari, kama vile \'Vuta juu ili kutafuta kwa usahihi\', \'Achilia ili ghairi\' na \'2x\'</string>
+  <string name="morphe_hide_player_gesture_hints_summary">Huficha vidokezo vinavyoonyeshwa wakati wa ishara za kicheza, kama vile \'Vuta juu ili kutafuta kwa usahihi\', \'Achilia ili ghairi\' na \'2x\'</string>
   <string name="morphe_hide_search_term_thumbnails_title">Ficha picha ndogo za maneno ya utafutaji</string>
   <string name="morphe_hide_search_term_thumbnails_summary">Huficha vionjo vya picha ndogo katika orodha ya utafutaji inayojikamilisha</string>
   <!-- 'Show more' should be translated using the same localized wording YouTube displays for the button.
@@ -1696,13 +1698,13 @@ Settings → Playback (au Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_explore_podcast_section_title">Ficha sehemu ya \'Explore the podcast\'</string>
   <string name="morphe_hide_explore_section_title">Ficha sehemu ya Explore</string>
   <string name="morphe_hide_explore_section_summary">Huficha sehemu za Explore this course na Explore the podcast</string>
-  <string name="morphe_hide_featured_channels_section_title">Ficha sehemu ya chaneli zinazofaa</string>
+  <string name="morphe_hide_featured_channels_section_title">Ficha sehemu ya chaneli zilizochaguliwa</string>
   <string name="morphe_hide_featured_links_section_title">Ficha sehemu ya Viungo vilivyochaguliwa</string>
-  <string name="morphe_hide_featured_playlists_section_title">Ficha sehemu ya Orodha za nyimbo zinazozingatia</string>
+  <string name="morphe_hide_featured_playlists_section_title">Ficha sehemu ya Orodha za nyimbo zilizochaguliwa</string>
   <string name="morphe_hide_featured_videos_section_title">Ficha sehemu ya Video zilizochaguliwa</string>
   <string name="morphe_hide_hashtag_section_title">Ficha sehemu ya Hashtag</string>
   <string name="morphe_hide_how_this_was_made_section_title">Ficha sehemu ya \'Hii ilivyotengenezwa\'</string>
-  <string name="morphe_hide_how_this_was_made_section_ai_hint">Ondoa utangazaji wa maudhui ya AI yaliyobadilishwa au ya bandia ndani ya maelezo</string>
+  <string name="morphe_hide_how_this_was_made_section_ai_hint">Ondoa tamko la maudhui ya AI yaliyobadilishwa au ya bandia ndani ya maelezo</string>
   <string name="morphe_hide_hype_points_title">Ficha pointi za Hype</string>
   <string name="morphe_hide_info_cards_section_title">Ficha sehemu ya Kadi za taarifa</string>
   <string name="morphe_hide_key_concepts_section_title">Ficha sehemu ya \'Dhana Muhimu\'</string>
@@ -1797,7 +1799,7 @@ Vikwazo:
 
 Vikomo:
 • YouTube huzungusha idadi ya utazamaji, hivyo utazamaji wa 1.2K huhesabiwa kama utazamaji 1200
-• Matiririko ya moja kwa moja hayafichwi
+• Mitiririko ya moja kwa moja hayafichwi
 • Short iliyofichwa inaweza kuacha nafasi tupu kwenye rafu ya Shorts"</string>
   <string name="morphe_hide_videos_by_views_home_title">Ficha video za Nyumbani kulingana na watazamaji</string>
   <string name="morphe_hide_videos_by_views_maximum_title">Idadi ya juu ya utazamaji</string>
@@ -1832,7 +1834,7 @@ Vikomo:
   <string name="morphe_post_like_dislike_buttons_entry_show">Onyesha</string>
   <string name="morphe_post_like_dislike_buttons_entry_hide_dislike">Ficha Kutopenda</string>
   <string name="morphe_post_like_dislike_buttons_entry_hide">Ficha vyote viwili</string>
-  <string name="morphe_hide_post_share_button_summary">Kitufe cha kupakua picha za chapisho kinachora kando ya kitufe cha Shiriki, hivyo pia kinafichwa</string>
+  <string name="morphe_hide_post_share_button_summary">Kitufe cha kupakua picha za chapisho kinachorwa kando ya kitufe cha Shiriki, hivyo pia kinafichwa</string>
   <string name="morphe_post_buttons_layout_title">Mpangilio wa vitufe vya chapisho</string>
   <string name="morphe_post_buttons_layout_entry_1">Seva</string>
   <string name="morphe_post_buttons_layout_entry_2">Iliyolazimishwa</string>
@@ -1898,12 +1900,12 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_disable_player_popup_panels_summary">Huzima paneli za orodha ya kucheza na soga ya moja kwa moja zisifunguke kiotomatiki</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">Ficha tabaka la \'Video zaidi\'</string>
-  <string name="morphe_hide_player_related_videos_overlay_summary">Huficha kielezo cha \'Video zaidi\' kinachoonekana unapoteleza juu katika hali ya kioo kizima</string>
+  <string name="morphe_hide_player_related_videos_overlay_summary">Huficha tabaka la \'Video zaidi\' kinachoonekana unapoteleza juu katika hali ya skrini nzima</string>
   <!-- layout.hide.relatedvideos.hideRelatedVideosPatch -->
   <string name="morphe_hide_player_related_videos_title">Ficha video zinazohusiana</string>
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <string name="morphe_disable_rolling_number_animations_title">Zima uhuishaji wa namba zinazozunguka</string>
-  <string name="morphe_disable_rolling_number_animations_ai_hint">Uhamishaji wa animation ya kaunta wakati idadi ya like au mitazamo inapobadilika</string>
+  <string name="morphe_disable_rolling_number_animations_ai_hint">Uhuishaji wa kaunta inayozunguka wakati idadi ya like au mitazamo inapobadilika</string>
   <string name="morphe_disable_rolling_number_animations_summary">Inasimamisha uhuishaji wa kuhesabu kwenye idadi ya vipendasho na idadi ya utazamaji</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Zima kugusa mara mbili ili kupenda</string>
@@ -1921,7 +1923,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_hide_shorts_gesture_hints_title">Ficha vidokezo vya ishara</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Ficha kitufe cha \'Skrini ya kijani\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Ficha kitufe cha Hashtag</string>
-  <string name="morphe_hide_shorts_header_title">Ficha kichwa chenye kichwa</string>
+  <string name="morphe_hide_shorts_header_title">Ficha kichwa</string>
   <string name="morphe_hide_shorts_header_summary">Huficha kitufe cha kurudi nyuma, kichwa, utafutaji na vitufe vya menyu juu ya kicheza Shorts. Utafutaji na menyu basi havipatikani katika Shorts, na ishara au kitufe cha mfumo cha kurudi nyuma pekee ndicho kinachorudisha nyuma</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Ficha kwenye feed ya Nyumbani &amp; video zinazohusiana</string>
@@ -1950,7 +1952,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_disable_connect_your_devices_popup_title">Zima popup ya \'Unganisha vifaa vyako\'</string>
   <string name="morphe_disable_sign_in_to_tv_popup_title">Zima popup ya \'Ingia kwenye TV\'</string>
   <!-- layout.hide.time.hideTimestampPatch -->
-  <string name="morphe_hide_timestamp_title">Ficha muhula wa video</string>
+  <string name="morphe_hide_timestamp_title">Ficha muhuri wa wakati wa video</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_studio_detached_search_summary">Inaonyesha kitufe cha utafutaji katika duara lake la kioo</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Kitufe cha utafutaji kilichojitegemea</string>
@@ -1990,9 +1992,9 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_miniplayer_disable_auto_move_on_scroll_title">Zima kusogeza kwa miniplayer wakati wa kusogeza chini na juu</string>
   <string name="morphe_miniplayer_disable_auto_move_on_scroll_summary">Inaifanya miniplayer ibaki katika nafasi yake ya sasa wakati wa kusogeza chini na juu</string>
   <string name="morphe_miniplayer_disable_drag_and_drop_title">Zima buruta na uachilie</string>
-  <string name="morphe_miniplayer_disable_drag_and_drop_summary">Huzuia kuburuta kivinjari kilichopunguzwa kwenda kwenye pembe tofauti za skrini</string>
+  <string name="morphe_miniplayer_disable_drag_and_drop_summary">Huzuia kuburuta kicheza kilichopunguzwa kwenda kwenye pembe tofauti za skrini</string>
   <string name="morphe_miniplayer_disable_horizontal_drag_title">Zima ishara ya kuburuta kwa mlalo</string>
-  <string name="morphe_miniplayer_disable_horizontal_drag_summary">Huzuia kufunga miniplayer kwa kuipunguzia kwa mlalo nje ya skrini</string>
+  <string name="morphe_miniplayer_disable_horizontal_drag_summary">Huzuia kufunga miniplayer kwa kuitelezesha kwa mlalo nje ya skrini</string>
   <string name="morphe_miniplayer_disable_horizontal_drag_playback_title">Sitisha uchezaji kwa kuvuta kwa mlalo</string>
   <string name="morphe_miniplayer_disable_horizontal_drag_playback_summary">Uchezaji utasimama wakati miniplayer inapoivutwa nje ya skrini</string>
   <string name="morphe_miniplayer_disable_horizontal_reposition_title">Kumbuka nafasi ya hali ya kuvuta</string>
@@ -2000,11 +2002,11 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_miniplayer_disable_resuming_title">Zima kurejea kwa miniplayer</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Huondoa miniplayer ya \'Endelea kutazama\', kipengele cha YouTube Premium kinachotokea wakati programu inaanza</string>
   <string name="morphe_miniplayer_disable_rounded_corners_title">Zima pembe zilizozungushwa</string>
-  <string name="morphe_miniplayer_docked_title">Kicheza kidogo kilichoshikiliwa</string>
+  <string name="morphe_miniplayer_docked_title">Kicheza kidogo kilichobandikwa</string>
   <string name="morphe_miniplayer_docked_summary">Hukiunganisha kicheza kidogo kwenye baa ya urambazaji na pande za skrini, badala ya kuelea juu yake</string>
   <string name="morphe_miniplayer_glass_summary">Huonyesha kicheza kidogo kama kioo kinachopitisha mwanga chenye pembe za duara, kama upau wa urambazaji wa kioo. Inahitaji upau wa urambazaji wa kioo</string>
-  <string name="morphe_miniplayer_tab_glass_title">Tabu ya miniplayer iliyofichwa</string>
-  <string name="morphe_miniplayer_tab_glass_summary">Tabu inayoonekana wakati miniplayer imefichwa upande wa skrini inachorwa kama kioo juu ya ukurasa. Inahitaji Android 12 au baadaye</string>
+  <string name="morphe_miniplayer_tab_glass_title">Kichupo cha miniplayer kilichofichwa</string>
+  <string name="morphe_miniplayer_tab_glass_summary">Kichupo kinachoonekana wakati miniplayer imefichwa upande wa skrini inachorwa kama kioo juu ya ukurasa. Inahitaji Android 12 au baadaye</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">Ficha vitufe vya overlay</string>
   <string name="morphe_miniplayer_hide_title_title">Ficha kichwa na chaneli</string>
   <string name="morphe_miniplayer_not_available_title">Vicheza video vidogo vya ziada</string>
@@ -2012,12 +2014,12 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_miniplayer_opacity_title">Uwazi wa overlay</string>
   <string name="morphe_miniplayer_restore_session_title">Endelea kutazama wakati wa kuanza</string>
   <string name="morphe_miniplayer_restore_session_summary">Hifadhi uchezaji na foleni yako kwenye kifaa hiki na ifungue ikiwa imesitishwa wakati YouTube inapoanza</string>
-  <string name="morphe_miniplayer_snap_to_sides_title">Nataa kwenye upande wa karibu</string>
-  <string name="morphe_miniplayer_snap_to_sides_summary">Inaifanya miniplayer ibaki katika kimo ambacho iliachwa na nataa tu kwenye ukingo wa kushoto au kulia, badala ya kona ya karibu</string>
-  <string name="morphe_miniplayer_swipe_up_expand_title">Panua kwa kupapasa juu</string>
-  <string name="morphe_miniplayer_swipe_up_expand_summary">Kupapasa kicheza kidogo juu kunapanua kicheza, badala ya kusogeza kicheza kidogo juu ya skrini</string>
+  <string name="morphe_miniplayer_snap_to_sides_title">Shikamana na upande wa karibu</string>
+  <string name="morphe_miniplayer_snap_to_sides_summary">Inaifanya miniplayer ibaki katika kimo ambacho iliachwa na kushikamana tu kwenye ukingo wa kushoto au kulia, badala ya kona ya karibu</string>
+  <string name="morphe_miniplayer_swipe_up_expand_title">Panua kwa kutelezesha juu</string>
+  <string name="morphe_miniplayer_swipe_up_expand_summary">Kutelezesha kicheza kidogo juu kunapanua kicheza, badala ya kusogeza kicheza kidogo juu ya skrini</string>
   <string name="morphe_miniplayer_type_title">Aina ya kicheza kidogo</string>
-  <string name="morphe_miniplayer_type_ai_hint">Kicheza video kidogo kinachoelea kinachotokea unaponda au unapovuta mbali na video</string>
+  <string name="morphe_miniplayer_type_ai_hint">Kicheza video kidogo kinachoelea kinachotokea unapoondoka au unapovuta mbali na video</string>
   <string name="morphe_miniplayer_type_entry_0">Imezimwa</string>
   <string name="morphe_miniplayer_type_entry_1">Chaguo-msingi</string>
   <string name="morphe_miniplayer_type_entry_2">Kiwize</string>
@@ -2081,7 +2083,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_niconico_comments_timed_comments_title">Onyesha maoni yenye muda</string>
   <string name="morphe_niconico_comments_timed_summary">Maoni ya juu yenye muda kama 1:23 huonyeshwa katika muda huo</string>
   <string name="morphe_niconico_comments_timed_entry_without_chat">Kwenye video zisizo na soga</string>
-  <string name="morphe_niconico_comments_timed_entry_replay">Pia ikiwa ni pamoja na marudio ya soga ya matiririko ya moja kwa moja na Premieres</string>
+  <string name="morphe_niconico_comments_timed_entry_replay">Pia ikiwa ni pamoja na marudio ya soga ya mitiririko ya moja kwa moja na Premieres</string>
   <string name="morphe_niconico_comments_translate_title">Tafsiri maoni</string>
   <string name="morphe_niconico_comments_translate_summary">Hutafsiri maoni ya lugha za kigeni kabla ya kuyaonyesha kwenye skrini</string>
   <string name="morphe_niconico_comments_translate_color_title">Rangi ya maandishi yaliyotafsiriwa</string>
@@ -2109,9 +2111,9 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">Zima ishara ya kutelezesha chini katika hali ya mlalo</string>
   <string name="morphe_disable_fullscreen_gestures_title">Ishara za skrini nzima</string>
-  <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Zima ishara ya kupapasa juu katika hali ya wima</string>
+  <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Zima ishara ya kutelezesha juu katika hali ya wima</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Kuvuta juu katika skrini kamili hufungua orodha ya video nyingine</string>
-  <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Zima ishara ya kupapasa chini katika hali ya wima</string>
+  <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Zima ishara ya kutelezesha chini katika hali ya wima</string>
   <string name="morphe_disable_fullscreen_zoom_gesture_title">Zima ishara ya kubana ili kukuza</string>
   <string name="morphe_restore_pinch_to_zoom_title">Rudisha kubana ili kukuza</string>
   <!-- layout.player.fullscreen.exitFullscreenPatch -->
@@ -2152,7 +2154,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_player_icon_style_entry_default">Kawaida</string>
   <string name="morphe_player_icon_style_entry_regular">Nyembamba</string>
   <string name="morphe_player_icon_style_entry_bold">Kukoleza</string>
-  <string name="morphe_player_icon_style_entry_custom">Kibinafsi</string>
+  <string name="morphe_player_icon_style_entry_custom">Maalum</string>
   <string name="morphe_tint_player_icons_title">Tumia rangi ya mandhari kwa aikoni za kicheza</string>
   <string name="morphe_tint_player_icons_summary">Vitufe vya kicheza hutumia rangi ya maandishi na aikoni ya mandhari badala ya nyeupe. Rangi ambazo ni nyeusi mno kuonekana juu ya video hazitumiki</string>
   <!-- layout.player.overlay.customPlayerOverlayOpacityPatch -->
@@ -2168,7 +2170,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_reverse_playlist_autoplay_summary">Orodha za nyimbo zinacheza kiotomatiki kuanzia video ya mwisho hadi ya kwanza. Michanganyiko haigeuzwi</string>
   <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
   <string name="morphe_restore_home_feed_title">Rejesha feed ya Nyumbani</string>
-  <string name="morphe_restore_home_feed_summary">Baada ya Nyumbani kupata ujifishaji, kitufe cha kubatilisha kwenye chuo cha zana hurudisha feed iliyobadilishwa, hadi pale ilipokuwa imeskroliwa</string>
+  <string name="morphe_restore_home_feed_summary">Baada ya Nyumbani kuonyeshwa upya, kitufe cha kubatilisha kwenye upau wa zana hurudisha feed iliyobadilishwa, hadi pale ilipokuwa imeskroliwa</string>
   <string name="morphe_restore_home_feed_redo_title">Onyesha kitufe cha kurudia</string>
   <string name="morphe_restore_home_feed_redo_summary">Huweka kitufe baada ya kubatilisha, ili feed uliyotoka iweze kurudishwa. Zima hii ili kitufe kisifanye chochote isipokuwa kubatilisha</string>
   <string name="morphe_restore_home_feed_undo_description">Rudisha nyuma upya wa feed ya Nyumbani</string>
@@ -2210,10 +2212,10 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_shorts_autoplay_background_summary">Huwendelea kwenye Short inayofuata kiotomatiki wakati wa uchezaji wa nyuma</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Cheza Shorts kiotomatiki kimewashwa</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Cheza Shorts kiotomatiki kimezimwa</string>
-  <string name="morphe_shorts_autoplay_flyout_button_title">Cheza kiotoma katika menyu ya Shorts</string>
-  <string name="morphe_shorts_autoplay_flyout_button_summary">Inaonyesha kipengele katika menyu ya kidchezaji cha Shorts kinachowasha au kuzima Cheza Shorts kiotoma</string>
-  <string name="morphe_shorts_autoplay_flyout_title_off">Cheza Shorts kiotoma · Imezimwa</string>
-  <string name="morphe_shorts_autoplay_flyout_title_on">Cheza Shorts kiotoma · Imewashwa</string>
+  <string name="morphe_shorts_autoplay_flyout_button_title">Cheza kiotomatiki katika menyu ya Shorts</string>
+  <string name="morphe_shorts_autoplay_flyout_button_summary">Inaonyesha kipengele katika menyu ya kicheza cha Shorts kinachowasha au kuzima Cheza Shorts kiotomatiki</string>
+  <string name="morphe_shorts_autoplay_flyout_title_off">Cheza Shorts kiotomatiki · Imezimwa</string>
+  <string name="morphe_shorts_autoplay_flyout_title_on">Cheza Shorts kiotomatiki · Imewashwa</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Mtindo wa aikoni ya Shorts</string>
   <string name="morphe_shorts_like_photo_title">Moyo wa kupenda wa Shorts</string>
@@ -2235,9 +2237,9 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_shorts_like_photo_studio_size_summary">Picha kubwa zaidi inafunika kingo nyekundu kabisa</string>
   <string name="morphe_shorts_like_photo_studio_size_title">Ukubwa wa picha</string>
   <string name="morphe_shorts_like_photo_toast_invalid">Hakuweza kupakia picha hiyo</string>
-  <string name="morphe_shorts_like_photo_toast_updated">Moyo wa kupenda Shorts umehuishwa</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Moyo wa kupenda Shorts umesasishwa</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
-  <string name="morphe_enable_shorts_incognito_scrolling_title">Washa usukizaji katika hali ya incognito</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Washa kusogeza katika hali ya incognito</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Tazama Shorts bila kuziongeza kwenye historia yako ya utazamaji</string>
   <string name="morphe_enable_shorts_incognito_scrolling_summary">Inaonyesha Shorts zinazopendekezwa ukiwa katika hali ya incognito, bila kutumia historia yako ya kutazama</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
@@ -2300,8 +2302,8 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_hide_status_bar_avoid_cutout_title">Weka kinchezaji chini ya kata ya kioo</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Husogeza kinchezaji cha video cha wima chini ya kata ya kioo wakati mwambaa wa hali ukiwa umejificha, na kuacha mwambaa mtupu juu. Zima hii ili kuruhusu video ijaze skrini nyuma ya kata</string>
   <!-- layout.refresh.glassRefreshIndicatorPatch -->
-  <string name="morphe_refresh_indicator_glass_title">Kionyeshi cha kuboresha</string>
-  <string name="morphe_refresh_indicator_glass_summary">Duara linaloonekana wakati feed inapovutwa chini ili kuiboresha linachorwa kama kioo juu ya feed. Inahitaji Android 12 au baadaye</string>
+  <string name="morphe_refresh_indicator_glass_title">Kionyeshi cha kuonyesha upya</string>
+  <string name="morphe_refresh_indicator_glass_summary">Duara linaloonekana wakati feed inapovutwa chini ili kuionyesha upya linachorwa kama kioo juu ya feed. Inahitaji Android 12 au baadaye</string>
   <!-- layout.topbar.glassTopBarPatch -->
   <string name="morphe_glass_top_bar_screen_title">Upau wa juu</string>
   <string name="morphe_top_bar_glass_title">Upau wa juu wa kioo</string>
@@ -2418,8 +2420,8 @@ Orodha hii hupakuliwa kutoka GitHub na video huchujwa kwenye kifaa chako"</strin
   <string name="morphe_debug_render_next_user_dialog_message">"Hurekodi maandishi yaliyochorwa kwenye skrini, ambayo yanaweza kujumuisha data ya mtumiaji kama vile jina la chaneli yako na maoni"</string>
   <string name="morphe_debug_save_push_notifications_title">Hifadhi arifa za push</string>
   <string name="morphe_debug_save_push_notifications_summary">Hifadhi arifa za push zilizopokelewa kwenye faili katika data ya programu. Faili hiyo inaweza kujumuisha taarifa binafsi, kama vile maandishi ya arifa na majina ya chaneli</string>
-  <string name="morphe_debug_saved_push_notifications_title">Export arifa za push zilizohifadhiwa</string>
-  <string name="morphe_debug_saved_push_notifications_summary">Export au futa arifa za push zilizohifadhiwa</string>
+  <string name="morphe_debug_saved_push_notifications_title">Hamisha arifa za push zilizohifadhiwa</string>
+  <string name="morphe_debug_saved_push_notifications_summary">Hamisha au futa arifa za push zilizohifadhiwa</string>
   <string name="morphe_debug_saved_push_notifications_cleared">Arifa za push zilizohifadhiwa zimefutwa</string>
   <string name="morphe_debug_saved_push_notifications_count">Arifa za push zilizohifadhiwa: %s</string>
   <string name="morphe_debug_saved_push_notifications_export_failed">Imeshindwa kuhamisha arifa za push</string>
@@ -2436,7 +2438,7 @@ Orodha hii hupakuliwa kutoka GitHub na video huchujwa kwenye kifaa chako"</strin
   <string name="morphe_video_action_bar_layout_entry_4">Klassiki ya Safu Mbili</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Ukomo: Mpangilio wa klassiki hurudi katika mtindo wa zamani wa \'Video zaidi\'</string>
   <string name="morphe_show_full_video_title_title">Onyesha kichwa kamili cha video</string>
-  <string name="morphe_show_full_video_title_summary">Inaonyesha vichwa vya video virefu chini ya kidchezia kwenye mistari mingi kadiri inavyohitajika</string>
+  <string name="morphe_show_full_video_title_summary">Inaonyesha vichwa vya video virefu chini ya kicheza kwenye mistari mingi kadiri inavyohitajika</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Ikiwa hivi karibuni umebadilisha maelezo ya kuingia kwenye akaunti yako, basi ondoa na usakinishe tena MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -2453,8 +2455,8 @@ Orodha hii hupakuliwa kutoka GitHub na video huchujwa kwenye kifaa chako"</strin
   <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe inawekea kikomo Litho, kidhibiti mpangilio wa programu, kuwa uzi 1 ili kuzuia matatizo ya mpangilio.
 
 Kuzima kikomo hicho kunaweza kusababisha:
-• Rafu za tabu ya Wewe, kama vile Historia na Orodha za Nyimbo, wakati mwingine zinatoweka
-• Vipengele vilivyofichwa katika baadhi ya tabu tu wakati mwingine vinaonekana, au vinafichwa katika tabu isiyo sahihi
+• Rafu za kichupo cha Wewe, kama vile Historia na Orodha za Nyimbo, wakati mwingine zinatoweka
+• Vipengele vilivyofichwa katika baadhi ya vichupo tu wakati mwingine vinaonekana, au vinafichwa katika kichupo kisicho sahihi
 
 Ikiwa utaona matatizo haya, zima mpangilio huu"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
@@ -2476,7 +2478,7 @@ Ikiwa utaona matatizo haya, zima mpangilio huu"</string>
   <string name="morphe_ghost_play_auto_search_title">Video za Ghost kiotomatiki kutoka kwenye Utafutaji</string>
   <string name="morphe_ghost_play_auto_search_summary">Hutazama video zilizofunguliwa kutoka kwenye matokeo ya utafutaji kiotomatiki katika hali ya Ghost</string>
   <string name="morphe_ghost_play_auto_shorts_title">Shorts za auto-ghost</string>
-  <string name="morphe_ghost_play_auto_shorts_summary">Hutazama Shorts kiotomatiki katika hali ya Ghost ili zisizoathiri feed yako ya nyumbani</string>
+  <string name="morphe_ghost_play_auto_shorts_summary">Hutazama Shorts kiotomatiki katika hali ya Ghost ili zisiathiri feed yako ya nyumbani</string>
   <string name="morphe_ghost_play_cat_advanced_title">Faragha ya juu</string>
   <string name="morphe_ghost_play_cat_history_title">Historia ya ndani</string>
   <string name="morphe_ghost_play_cat_rules_title">Sheria za auto-ghost</string>
@@ -2490,7 +2492,7 @@ Ikiwa utaona matatizo haya, zima mpangilio huu"</string>
   <string name="morphe_ghost_play_channels_loading_details">Inapakia video za hivi karibuni…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Hakuna video za hivi karibuni zilizopatikana (gusa ili ujaribu tena)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Video za hivi karibuni</string>
-  <string name="morphe_ghost_play_channels_search_count">Chaneli %s zimepatikana. Gusa Ongeza ili wezesha auto-ghost</string>
+  <string name="morphe_ghost_play_channels_search_count">Chaneli %s zimepatikana. Gusa Ongeza ili kuwasha auto-ghost</string>
   <string name="morphe_ghost_play_channels_search_error">Utafutaji umefeli. Angalia muunganisho wako na ujaribu tena</string>
   <string name="morphe_ghost_play_channels_search_guide">Ingiza jina la chaneli, @handle, au URL ya chaneli ya YouTube kisha gusa Tafuta</string>
   <string name="morphe_ghost_play_channels_search_hint">Jina la chaneli, @handle, au URL…</string>
@@ -2539,14 +2541,14 @@ Ikiwa utaona matatizo haya, zima mpangilio huu"</string>
   <string name="morphe_ghost_play_manage_channels_summary">Tafuta, ongeza, kagua, na simamia chaneli zinazocheza kila wakati katika hali ya Ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">Chaneli %s zimekonfiguriwa. Gusa ili utafute, ukague, au uondoe</string>
   <string name="morphe_ghost_play_mode_active_title">Hali ya Ghost imewashwa</string>
-  <string name="morphe_ghost_play_mode_active_summary">Inapokuwa IMEWASHWA, kila video unayofungua kawaida kutoka kwenye feed, video zinazohusiana, au utafutaji hucheza katika hali ya Ghost bila kutumia menyu ya nukta tatu, na utafutaji huhifadhiwi kwenye historia ya utafutaji</string>
+  <string name="morphe_ghost_play_mode_active_summary">Inapokuwa IMEWASHWA, kila video unayofungua kawaida kutoka kwenye feed, video zinazohusiana, au utafutaji hucheza katika hali ya Ghost bila kutumia menyu ya nukta tatu, na utafutaji hauhifadhiwi kwenye historia ya utafutaji</string>
   <string name="morphe_ghost_play_persist_mode_title">Kumbuka hali ya Ghost baada ya kuanzisha upya</string>
   <string name="morphe_ghost_play_persist_mode_summary">Inaweka hali ya Ghost IMEWASHWA hata baada ya kufunga na kufungua tena YouTube</string>
   <string name="morphe_ghost_play_player_button_action_title">Kitendo cha kitufe cha kicheza</string>
   <string name="morphe_ghost_play_player_button_action_entry_toggle">Washa/Zima hali ya Ghost</string>
   <string name="morphe_ghost_play_player_button_action_entry_save">Hifadhi kwenye historia ya kutazama</string>
   <string name="morphe_ghost_play_player_button_title">Onyesha kitufe cha hali ya Ghost</string>
-  <string name="morphe_ghost_play_player_button_summary">Inaonyesha kitufe cha hali ya Ghost kwenye kivinjari cha video (bonyeza kwa muda mrefu kwa ajili ya vidhibiti vya haraka)</string>
+  <string name="morphe_ghost_play_player_button_summary">Inaonyesha kitufe cha hali ya Ghost kwenye kicheza video (bonyeza kwa muda mrefu kwa ajili ya vidhibiti vya haraka)</string>
   <string name="morphe_ghost_play_quick_channel_count">Chaneli %s zimeyandikishwa</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Orodha (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost IMEZIMWA kwa chaneli hii</string>
@@ -2571,7 +2573,7 @@ Ikiwa utaona matatizo haya, zima mpangilio huu"</string>
   <string name="morphe_ghost_play_session_on_toast">Hali ya Ghost imewashwa</string>
   <string name="morphe_ghost_play_state_off">Zima</string>
   <string name="morphe_ghost_play_state_on">Washa</string>
-  <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Kipima muda kimefutwa, Hali ya Ghost inabaki kuwa wazi</string>
+  <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Kipima muda kimefutwa, Hali ya Ghost inabaki imewashwa</string>
   <string name="morphe_ghost_play_timer_custom_hint">Dakika maalum (1-720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Ingiza muda kati ya dakika 1 na 720</string>
   <string name="morphe_ghost_play_timer_set_toast">Hali ya Ghost inafanya kazi kwa dakika %s</string>
@@ -2589,7 +2591,7 @@ Ikiwa utaona matatizo haya, zima mpangilio huu"</string>
   <string name="morphe_native_snackbar_summary">Ujumbe wa Morphe, kama vile uthibitisho wa kitufe cha mchezaji, huonyeshwa kwenye snackbar ya YouTube badala ya popup</string>
   <string name="morphe_restore_old_settings_menus_title">Rejesha skrini ya zamani ya mipangilio ya YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Seekbar</string>
-  <string name="morphe_seekbar_screen_summary">Badilisha mwonekano na utendaji wa chapa ya maendeleo ya video</string>
+  <string name="morphe_seekbar_screen_summary">Badilisha mwonekano na utendaji wa baa ya maendeleo ya video</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Vidhibiti vya kutelezesha</string>
   <string name="morphe_swipe_controls_screen_summary">Telezesha kwenye kicheza video ili kubadilisha mwangaza, sauti na kasi, au kutafuta</string>
   <string name="morphe_gestures_screen_title">Ishara</string>
@@ -2598,15 +2600,15 @@ Ikiwa utaona matatizo haya, zima mpangilio huu"</string>
   <string name="morphe_player_autoplay_category_title">Cheza kiotomatiki na rudia</string>
   <string name="morphe_player_background_category_title">Uchezaji wa nyuma</string>
   <string name="morphe_player_end_screen_category_title">Kioo cha mwisho</string>
-  <string name="morphe_player_components_category_title">Vipengele vya kivinjari</string>
+  <string name="morphe_player_components_category_title">Vipengele vya kicheza</string>
   <string name="morphe_player_panels_category_title">Paneli na maboksi</string>
   <string name="morphe_hold_gesture_lock_category_title">Funga</string>
   <string name="morphe_hold_gesture_launcher_category_title">Kizindulia</string>
-  <string name="morphe_miniplayer_dragging_category_title">Kuburudisha</string>
+  <string name="morphe_miniplayer_dragging_category_title">Kuburuta</string>
   <string name="morphe_general_popups_category_title">Popups</string>
   <string name="morphe_hide_description_featured_category_title">Zilizochaguliwa</string>
   <string name="morphe_hide_description_learning_category_title">Kujifunza</string>
-  <string name="morphe_hide_player_flyout_headers_footers_category_title">Vichwa na vichomo</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">Vichwa na vijachini</string>
   <string name="morphe_explore_menu_sections_category_title">Sehemu</string>
   <string name="morphe_explore_menu_apps_category_title">Zaidi kutoka YouTube</string>
   <string name="morphe_comments_section_category_title">Sehemu ya maoni</string>
@@ -2616,8 +2618,8 @@ Ikiwa utaona matatizo haya, zima mpangilio huu"</string>
   <string name="morphe_shorts_player_video_details_category_title">Maelezo ya video</string>
   <string name="morphe_feed_shelves_category_title">Rafu na sehemu</string>
   <string name="morphe_feed_channels_category_title">Chaneli</string>
-  <string name="morphe_feed_banners_category_title">Bana na prompts</string>
-  <string name="morphe_feed_thumbnails_category_title">Vipicha</string>
+  <string name="morphe_feed_banners_category_title">Mabango na vikumbusho</string>
+  <string name="morphe_feed_thumbnails_category_title">Picha ndogo</string>
   <string name="morphe_feed_video_menu_category_title">Menyu ya video</string>
   <string name="morphe_feed_posts_category_title">Posti</string>
   <string name="morphe_feed_playlists_category_title">Orodha za nyimbo</string>
@@ -2651,11 +2653,21 @@ Ikiwa utaona matatizo haya, zima mpangilio huu"</string>
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Kuingia kwenye Android VR kunahitajika</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• Ubora unaweza kuwa na kikomo cha 720p</string>
-  <string name="morphe_spoof_video_streams_av1_title">Ruhusu AV1 ya \'Android VR\' / \'visionOS\'</string>
-  <string name="morphe_spoof_video_streams_av1_summary">Inaruhusu udekodishaji wa programu ya AV1 wakati unapotumia mteja wa \'Android VR\' / \'visionOS\'</string>
-  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Kuwezesha mpangilio huu kunaweza kutumia udekodi wa programu ya AV1.
+  <string name="morphe_spoof_video_streams_av1_title">Ruhusu \'Android VR\' / \'visionOS\' AV1</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Inaruhusu udekodishaji wa programu ya AV1 wakati unatumia mteja wa \'Android VR\' / \'visionOS\'</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Kuwasha mpangilio huu kunaweza kutumia udekodishaji wa programu ya AV1.
 
-Uchezaji wa video kwa AV1 unaweza kukwama au kupoteza fremu"</string>
+Uchezaji wa video kwa AV1 unaweza kukatika au kupoteza fremu"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Ruhusu udekodishaji wa programu ya AV1</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Hutumia kichakataji kudekodi AV1 ikiwa kifaa hakina udekoda wa AV1 wa vifaa. Maisha ya betri yanaweza kuwa mabaya sana. Inahitaji \'Video codec\' kuwekwa kuwa \'Default\'</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Onyo: Maisha ya betri yanaweza kuwa mabaya zaidi
+
+Udekodi wa programu ya AV1 hutumia kichakataji kwa video nzima:
+• Betri yako itaisha haraka zaidi
+• Kifaa kinaweza kupata joto kupita kiasi na kupunguza kasi
+• Uchezaji unaweza kukwama, kupoteza fremu au kuganda
+
+Washa hili tu ikiwa unakubali matatizo haya. Ukigundua matatizo haya, zima mpangilio huu"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Tofauti ya JavaScript ya kicheza</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Onyesha uigizaji katika \'Stats for nerds\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2702,7 +2714,7 @@ Lazimisha
 • Rangi zinaweza kuonekana si sahihi ikiwa onyesho haliwezi kuonyesha HDR kweli
 • Uchezaji unaweza kushindwa ikiwa kisimbuaji hakiwezi kushughulikia HDR
 • HDR bado inategemea mteja wa mitiririko ya video inayoiga"</string>
-  <string name="morphe_video_codec_title">Kodi ya video</string>
+  <string name="morphe_video_codec_title">Kodeki ya video</string>
   <string name="morphe_video_codec_ai_hint">Chagua muundo wa video mwepesi zaidi ili kuokoa betri na kupunguza joto</string>
   <string name="morphe_video_codec_entry_default">Ya kawaida</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
@@ -2736,7 +2748,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">Ruka menyu ya uteuzi wa ubora na ufungue menyu ya Ubora wa Juu moja kwa moja</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">Ficha chaguzi za ubora wa Premium</string>
-  <string name="morphe_hide_premium_video_quality_ai_hint">Ondoa entries za bitrate ya 1080p Enhanced zinazohitaji kifurushi cha kulipia</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">Ondoa ingizo za bitrate ya 1080p Enhanced zinazohitaji kifurushi cha kulipia</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">Kumbuka ubora wa Shorts</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">Hutumia uchaguzi wako wa ubora wa mwongozo kwa Shorts zote zijazo</string>
@@ -2824,7 +2836,7 @@ Kurekodi kiotomatiki ni hiari. Inasimama katika hali ya siri au wakati akaunti i
   <string name="morphe_series_tracker_playlist_order">Mpangilio wa orodha ya nyimbo</string>
   <string name="morphe_series_tracker_record_consent">"Rekodi maendeleo ya mfululizo wako uliohifadhiwa na video ulizoweka alama tu.
 
-Maktaba hii huhifadhiwa kwenye kifaa hiki na kushirikiwa katika akaunti za YouTube. Vidhibiti vya YouTube vya kusitisha na kufuta historia havibadilishi jambo hili. Tumia Mfululizo $\rightarrow$ Zaidi $\rightarrow$ Futa maendeleo ya ndani ili kuifuta.
+Maktaba hii huhifadhiwa kwenye kifaa hiki na kushirikiwa katika akaunti za YouTube. Vidhibiti vya YouTube vya kusitisha na kufuta historia havibadilishi jambo hili. Tumia Mfululizo → Zaidi → Futa maendeleo ya ndani ili kuifuta.
 
 Kurekodi kiotomatiki kunasimama katika hali ya siri, wakati utambulisho wa akaunti haupatikani, au unapohamia akaunti tofauti. Wezesha ufuatiliaji tena ili kuitumia na akaunti hiyo"</string>
   <string name="morphe_series_tracker_record_followed_progress_title">Rekodi maendeleo ya mfululizo unaofuatiliwa</string>
@@ -2883,7 +2895,7 @@ Kurekodi kiotomatiki kunasimama katika hali ya siri, wakati utambulisho wa akaun
   <string name="morphe_series_tracker_ui_use_automatic_status">Tumia hali ya kiotomatiki</string>
   <string name="morphe_series_tracker_ui_watch_history">Historia ya utazamaji</string>
   <string name="morphe_series_tracker_unavailable_episode">Kipindi kisichopatikana</string>
-  <string name="morphe_series_tracker_undo">Ondoa</string>
+  <string name="morphe_series_tracker_undo">Tendua</string>
   <string name="morphe_series_tracker_untitled_episode">Kipindi kisicho na kichwa</string>
   <string name="morphe_series_tracker_video_not_in_playlist">Video hii haimo katika orodha hii ya nyimbo</string>
   <string name="morphe_series_tracker_view_count">mitazamo %s</string>
@@ -2948,7 +2960,7 @@ Kurekodi kiotomatiki kunasimama katika hali ya siri, wakati utambulisho wa akaun
   <string name="morphe_replay_video_swipe_title">Telezesha kushoto ili kurudia kwa mwendo wa polepole</string>
   <string name="morphe_replay_video_swipe_summary">Telezesha kushoto kwenye video ili kurudisha nyuma sekunde 1-10, kulingana na urefu wa telezesho. Vidhibiti vya telezesho vinatafuta na telezesho za eneo la juu zina kipaumbele</string>
   <string name="morphe_replay_video_swipe_preview">Rudia sekunde %s</string>
-  <string name="morphe_replay_video_unavailable">Kurudia kwa polepole hakupatikanika kwa video hii</string>
+  <string name="morphe_replay_video_unavailable">Kurudia kwa polepole hakupatikani kwa video hii</string>
   <!-- video.speed.shorts.shortsPlaybackSpeedFlyoutPatch -->
   <string name="morphe_shorts_playback_speed_flyout_title">Kasi ya uchezaji · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">Onyesha Kasi ya uchezaji kwenye menyu ya Shorts</string>
@@ -2965,13 +2977,13 @@ Kurekodi kiotomatiki kunasimama katika hali ya siri, wakati utambulisho wa akaun
   <string name="morphe_shorts_speed_lock_release_for_normal">Achilia kwa kasi ya kawaida</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Tafsiri ya sauti</string>
-  <string name="morphe_vot_enabled_ai_hint">Dubu video za kigeni kwa kusoma subtitili zilizotafsiriwa kwa sauti kwa kutumia TTS</string>
-  <string name="morphe_vot_screen_summary">Soma maelezo ya video kwa sauti kwa kutumia ubadilishaji wa maandishi kuwa sauti kwenye kifaa, ikiwa imesawazishwa na uchezaji</string>
+  <string name="morphe_vot_enabled_ai_hint">Dubisha video za kigeni kwa kusoma subtitili zilizotafsiriwa kwa sauti kwa kutumia TTS</string>
+  <string name="morphe_vot_screen_summary">Soma manukuu ya video kwa sauti kwa kutumia ubadilishaji wa maandishi kuwa sauti kwenye kifaa, ikiwa imesawazishwa na uchezaji</string>
   <string name="morphe_vot_caption_language_title">Lugha</string>
   <string name="morphe_vot_cost_free">Bure</string>
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_cost_per_hour">%s kwa kila saa 100 za video</string>
-  <string name="morphe_vot_enabled_summary">Inaonyesha kitufe cha jalada kwenye kichezaji cha video. Gusa ili kubadilisha tafsiri, gusa na ushikilie kwa mipangilio ya haraka</string>
+  <string name="morphe_vot_enabled_summary">Inaonyesha kitufe cha tabaka kwenye kichezaji cha video. Gusa ili kubadilisha tafsiri, gusa na ushikilie kwa mipangilio ya haraka</string>
   <string name="morphe_vot_http_error_title">Tafsiri haipatikani</string>
   <string name="morphe_vot_http_error_message">"Huduma ya tafsiri imerudisha hitilafu ya HTTP %s. Inaonekana anwani yako ya IP imezuiwa kwa muda wa hadi saa 24.
 
@@ -2998,7 +3010,7 @@ Gusa hapa ili kufungua MyMemory.translated.net"</string>
 
 Gusa hapa kufungua OpenRouter.ai"</string>
   <string name="morphe_vot_openrouter_model_title">Muundo wa OpenRouter</string>
-  <string name="morphe_vot_openrouter_model_custom">Kibinafsi</string>
+  <string name="morphe_vot_openrouter_model_custom">Maalum</string>
   <string name="morphe_vot_openrouter_not_configured_title">OpenRouter haijasanidiwa</string>
   <string name="morphe_vot_openrouter_not_configured_message">Ingiza ufunguo wako wa OpenRouter API kwenye mipangilio kabla ya kuchagua mtoa huduma huyu</string>
   <string name="morphe_vot_openrouter_open_website">Fungua OpenRouter.ai</string>
@@ -3108,10 +3120,10 @@ Usiwahi kushiriki tokeni, kwani inatoa ufikiaji wa akaunti yako ya Yandex"</stri
   <string name="morphe_export_transcript_saved">Unukuzi umehifadhiwa</string>
   <string name="morphe_export_transcript_retry">Jaribu tena</string>
   <string name="morphe_export_transcript_source_error">Hakuweza kusoma nakala ya maandishi. Je, upakie tena vyanzo vinavyopatikana?</string>
-  <string name="morphe_export_transcript_prepare_error">Hakuweza kuandaa nakala hii ya maandishi kwa ajili ya nje. Hakuna data ya nakala iliyoandikwa</string>
+  <string name="morphe_export_transcript_prepare_error">Hakuweza kuandaa nakala hii ya maandishi kwa ajili ya kuhamisha. Hakuna data ya nakala iliyoandikwa</string>
   <string name="morphe_export_transcript_destination_error">Hati inaweza kuwa haijakamilika. Chagua mahali pa kuhifadhi na ujaribu tena?</string>
   <string name="morphe_export_transcript_error">Hakuweza kuhifadhi unukuzi</string>
-  <string name="morphe_captions_about_community_ass_summary">Nyimbo za jamii za ASS/SSA hutumia libass kwa mitindo na uhuishaji ulioundwa. Mpangilio wao hufuata hati badala ya vidhibiti vya mwonekano wa kawaida. Fonti zinazokosekana zinaweza kubadilisha matokeo. Ikiwa maktaba asilia haziwezi kupakiwa, kama vile kwenye baadhi ya installs za root, nyimbo hizi haziorodheshwi</string>
+  <string name="morphe_captions_about_community_ass_summary">Nyimbo za jamii za ASS/SSA hutumia libass kwa mitindo na uhuishaji ulioundwa. Mpangilio wao hufuata hati badala ya vidhibiti vya mwonekano wa kawaida. Fonti zinazokosekana zinaweza kubadilisha matokeo. Ikiwa maktaba asilia haziwezi kupakiwa, kama vile kwenye baadhi ya vifaa vya root, nyimbo hizi haziorodheshwi</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">k.m. ficha Shorts, ruka sehemu za udhamini, zuia video kujiendesha zenyewe</string>
   <string name="morphe_settings_assistant_offtopic_note">Ninapata mipangilio tu ya kubinafsisha na kubadilisha programu ya YouTube. Jaribu kitu kama \"ficha Shorts\" au \"ruka sehemu zilizodhaminiwa\"</string>
@@ -3122,7 +3134,7 @@ Usiwahi kushiriki tokeni, kwani inatoa ufikiaji wa akaunti yako ya Yandex"</stri
   <string name="morphe_youtube_builtin_playback_in_feeds_path">Mipangilio &gt; Jumla &gt; Uchezaji katika feed</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_does">Huchagua kama video zipigwe unaposogeza kwenye feed</string>
   <string name="morphe_youtube_builtin_rotate_shorts_title">Zungusha Shorts</string>
-  <string name="morphe_youtube_builtin_rotate_shorts_path">Mipangilio &gt; Jumla &gt; Rotate Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_path">Mipangilio &gt; Jumla &gt; Zungusha Shorts</string>
   <string name="morphe_youtube_builtin_rotate_shorts_does">Huonyesha Shorts katika hali ya mlalo unapoigeuza simu yako</string>
   <string name="morphe_youtube_builtin_location_title">Mahali</string>
   <string name="morphe_youtube_builtin_location_path">Mipangilio &gt; Jumla &gt; Mahali</string>
@@ -3132,10 +3144,10 @@ Usiwahi kushiriki tokeni, kwani inatoa ufikiaji wa akaunti yako ya Yandex"</stri
   <string name="morphe_youtube_builtin_restricted_mode_does">Huficha video zinazoweza kuwa za watu wazima kwenye kifaa hiki</string>
   <string name="morphe_youtube_builtin_stats_for_nerds_title">Washa takwimu kwa ajili ya wataalamu</string>
   <string name="morphe_youtube_builtin_stats_for_nerds_path">Mipangilio &gt; Jumla &gt; Washa takwimu kwa ajili ya wataalamu</string>
-  <string name="morphe_youtube_builtin_stats_for_nerds_does">Huongeza takwimu za kiufundi za video kwenye menyu ya kivinjari</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">Huongeza takwimu za kiufundi za video kwenye menyu ya kicheza</string>
   <string name="morphe_youtube_builtin_autoplay_next_title">Cheza video inayofuata kiotomatiki</string>
   <string name="morphe_youtube_builtin_autoplay_next_path">Mipangilio &gt; Uchezaji &gt; Cheza video inayofuata kiotomatiki</string>
-  <string name="morphe_youtube_builtin_autoplay_next_does">Hucheza video inayopendekezwa wakati ya sasa inapomalizika</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">Hucheza video inayopendekezwa wakati video ya sasa inapomalizika</string>
   <string name="morphe_youtube_builtin_double_tap_seek_title">Gusa mara mbili ili kutafuta</string>
   <string name="morphe_youtube_builtin_double_tap_seek_path">Mipangilio &gt; Uchezaji &gt; Gusa mara mbili ili kutafuta</string>
   <string name="morphe_youtube_builtin_double_tap_seek_does">Huweka idadi ya sekunde zinazorukwa kwa kugusa mara mbili</string>

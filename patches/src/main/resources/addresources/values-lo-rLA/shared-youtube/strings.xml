@@ -97,7 +97,7 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_icon_entry_3">Morphe ສີເຂັ້ມ</string>
   <string name="morphe_custom_branding_icon_entry_4">Morphe ສີອ່ອນ</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe ຫຼິ້ນໄຟ</string>
+  <string name="morphe_custom_branding_icon_entry_5">Morphe play ສີອ່ອນ</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
   <string name="morphe_custom_branding_icon_entry_6">Morphe play ສີດຳ</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
@@ -168,22 +168,22 @@ Engine ຈະຖອດລະຫັດພຽງແຕ່ສະຕີມວິດ�
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// ເຮັດວຽກຄັ້ງດຽວໃນແຕ່ລະໜ້າ, ເມື່ອໜ້າເວັບເລີ່ມໂຫຼດ, ກ່ອນເຄື່ອງຫຼິ້ນຂອງໜ້າເວັບ
 // ຂໍ້ຜິດພາດຈະຖືກສະແດງໃນການແຈ້ງເຕືອນແບບ toast. ໃຫ້ເລີ່ມແອັບໃໝ່ຫຼັງຈາກການປ່ຽນແປງ
 
-// Set a value before the player of the page reads it
+// ຕັ້ງຄ່າກ່ອນທີ່ເຄື່ອງຫຼິ້ນຂອງໜ້າເວັບຈະອ່ານມັນ
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Wrap a function of the page, such as its network requests
+// ຫຸ້ມຟັງຊັນຂອງໜ້າເວັບ ເຊັ່ນ: ຄຳຮ້ອງຂໍເຄືອຂ່າຍຂອງມັນ
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
 };
 
-// Change the data the page reads
+// ປ່ຽນຂໍ້ມູນທີ່ໜ້າເວັບອ່ານ
 const parse = JSON.parse;
 JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Run code once the page is loaded. console.error is shown in the debug log
+// ແລ່ນໂຄ້ດເມື່ອໜ້າເວັບໂຫຼດແລ້ວ. console.error ຈະສະແດງໃນບັນທຶກດີບັກ
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
@@ -278,12 +278,12 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">ປິດການໃຊ້ງານ DRC audio</string>
   <string name="morphe_disable_drc_audio_stream_summary">ຫຼິ້ນສຽງຕົ້ນສະບັບ ແທນທີ່ຈະເປັນເວີຊັນທີ່ມີການບີບອັດ dynamic range</string>
-  <string name="morphe_disable_loudness_normalization_title">ປິດການປັບລະດັບຄວາມັງດັງໃຫ້ສະໝ່ຳສະເໝີ</string>
+  <string name="morphe_disable_loudness_normalization_title">ປິດການປັບລະດັບຄວາມດັງໃຫ້ສະໝ່ຳສະເໝີ</string>
   <string name="morphe_disable_loudness_normalization_summary">ຫຼິ້ນສຽງທີ່ດັງດ້ວຍລະດັບສຽງຕົ້ນສະບັບ ແທນທີ່ຈະຫຼຸດມັນລົງມາຢູ່ໃນລະດັບມາດຕະຖານ</string>
   <!-- misc.audio.focus.ignoreAudioFocusPatch -->
   <string name="morphe_ignore_audio_focus_title">ບໍ່ສົນໃຈຈຸດສຸມຂອງສຽງ</string>
   <string name="morphe_ignore_audio_focus_ai_hint">ປະສົມສຽງກັບເພງ, ເກມ, ພອດແຄສ ຫຼື ສະຕຣີມຈາກແອັບອື່ນ ໂດຍທີ່ບໍ່ມີຝ່າຍໃດຝ່າຍໜຶ່ງຢຸດອີກຝ່າຍໜຶ່ງ</string>
-  <string name="morphe_ignore_audio_focus_summary">ຫຼິ້ນພ້ອມກັບແອັບອື່ນທີ່ຫຼິ້ນ ຫຼື ບັນທຶກສຽງ. ການຫຼິ້ນສຽງຈະບໍ່ຢຸດຊົ່ວຄາວສຳລັບການໂທລະສັບ ຫຼື ການປລຸກ</string>
+  <string name="morphe_ignore_audio_focus_summary">ຫຼິ້ນພ້ອມກັບແອັບອື່ນທີ່ຫຼິ້ນ ຫຼື ບັນທຶກສຽງ. ການຫຼິ້ນສຽງຈະບໍ່ຢຸດຊົ່ວຄາວສຳລັບການໂທລະສັບ ຫຼື ການປຸກ</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">ບັງຄັບໃຊ້ພາສາສຽງດັ້ງເດີມ</string>
   <string name="morphe_force_original_audio_summary">ຫຼິ້ນແທຣັກສຽງດັ້ງເດີມຂອງວິດີໂອສະເໝີ ແທນທີ່ເວີຊັນພາກສຽງ</string>
@@ -313,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 
 ຂໍໃຫ້ AI ສ້າງໂຄ້ດທີ່ສັ້ນລົງ, ຫຼື ວາງໂຄ້ດເປັນສ່ວນໆ"</string>
   <string name="morphe_video_effects_custom_copy_error">ຂໍ້ຜິດພາດໃນການຄັດລອກ</string>
-  <string name="morphe_video_effects_custom_save_anyway">ບັນທຶກທັງໝົດ</string>
+  <string name="morphe_video_effects_custom_save_anyway">ບັນທຶກຢ່າງໃດກໍ່ຕາມ</string>
   <string name="morphe_video_effects_custom_delete_title">ລຶບເອັບເຟັກບໍ?</string>
   <string name="morphe_video_effects_custom_delete_message">%s ຈະຖືກລຶບອອກ</string>
   <!-- misc.proxy.networkProxyPatch -->

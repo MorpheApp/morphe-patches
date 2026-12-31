@@ -258,6 +258,12 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_hide_notification_media_prev_next_summary">মিডিয়া নটিফিকেচন, লক স্ক্ৰীন আৰু হেডফোন নিয়ন্ত্ৰকত পূৰ্বৰ আৰু পৰৱৰ্তী বুটামসমূহ লুকুৱাই ৰাখে</string>
   <string name="morphe_disable_notification_media_seekbar_title">ছিকবাৰটো নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_disable_notification_media_seekbar_summary">লক স্ক্ৰীন আৰু নটিফিকেচন পেনেলত ছিকবাৰটো টানাত বাধা দিয়ে</string>
+  <string name="morphe_notification_media_prev_next_title">পূৰ্বৱৰ্তী &amp; পৰৱৰ্তী বুটাম</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">জাননী আৰু লক স্ক্ৰীনৰ বুটামে ট্ৰেক সলনি কৰাৰ পৰিৱৰ্তে আগলৈ আৰু পিছলৈ স্কিপ কৰক</string>
+  <string name="morphe_notification_media_prev_next_summary">মিডিয়া জাননী, লক স্ক্ৰীন আৰু হেডফোন নিয়ন্ত্ৰণৰ বাবে</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">ভিডিঅ\' সলনি কৰক</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">পিছুৱাওক আৰু আগুৱাওক</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">লুকুৱাওক</string>
   <string name="morphe_seek_notification_media_rewind_length_title">ৰিৱাইণ্ডৰ দৈৰ্ঘ্য</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">পূৰ্বৰ বুটামেৰে পিছলৈ নিবলগীয়া ছেকেণ্ড</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">ফাষ্ট ফৰৱাৰ্ডৰ দৈৰ্ঘ্য</string>
@@ -387,6 +393,13 @@ AI-ক চুটি কোডৰ বাবে কওক, অথবা কোড�
   <string name="morphe_spoof_app_version_title">এপৰ সংস্কৰণৰ নকল কৰক</string>
   <string name="morphe_spoof_app_version_ai_hint">এপটোৰ পুৰণি লুক আৰু লেআউট ঘূৰাই আনক</string>
   <string name="morphe_spoof_app_version_summary">পুৰণি UI বৈশিষ্ট্যসমূহ পুনৰুদ্ধাৰ কৰিবলৈ আপুনি এটা পুৰণি এপ সংস্কৰণ ব্যৱহাৰ কৰিছে বুলি চাৰ্ভাৰক ঠগাত হয়</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"এপৰ সংস্কৰণ এটা পুৰণি সংস্কৰণলৈ স্পুফ কৰা হ'ব।
+
+ইয়ে এপৰ ৰূপ আৰু সুবিধাসমূহ সলনি কৰিব, কিন্তু আপুনি বাগ আৰু অন্যান্য এপ ত্ৰুটি পাব পাৰে।
+
+এই সুবিধাটো ব্যৱহাৰৰ সলনি Morphe Manager ৰ বিশেষজ্ঞ মোড ব্যৱহাৰ কৰি এই এপৰ এটা পুৰণি সমৰ্থিত সংস্কৰণ প্যাচ কৰাটো বেছি উপযুক্ত।
+
+পিছত অফ কৰিলে, UI বাগ এৰাবলৈ এপ ডেটা মচি পেলোৱাটো পৰামৰ্শ দিয়া হয়"</string>
   <string name="morphe_spoof_app_version_target_title">এপ সংস্কৰণৰ নকলৰ লক্ষ্য</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">এপ ৰিফ্ৰেছ ৰেট</string>
@@ -504,6 +517,10 @@ AI-ক চুটি কোডৰ বাবে কওক, অথবা কোড�
   <string name="morphe_glass_screen_summary">নেভিগেচন বাৰ, মিনিপ্লেয়াৰ, মেনু আৰু এপৰ অন্যান্য অংশৰ গ্লাছ ইফেক্ট</string>
   <string name="morphe_cancel">বাতিল কৰক</string>
   <string name="morphe_comments_screen_summary">মন্তব্য অংশত কোনবোৰ উপাদান দেখা যাব বাছনি কৰক</string>
+  <string name="morphe_comment_translate_title">মন্তব্য অনুবাদ কৰক</string>
+  <string name="morphe_comment_translate_summary">মন্তব্যসমূহ স্ক্ৰীনত দেখা পোৱাৰ লগে লগে অনুবাদ কৰে</string>
+  <string name="morphe_comment_translate_style_title">অনুবাদ শৈলী</string>
+  <string name="morphe_comment_translate_style_original_and_translated">মূল (অনুবাদিত)</string>
   <string name="morphe_copy_code">কোড কপি কৰক</string>
   <string name="morphe_corner_radius_title">ক\'নৰ ৰেডিয়াছ</string>
   <string name="morphe_do_not_show_again">পুনৰ দেখুৱাব নালাগে</string>
@@ -544,9 +561,12 @@ AI-ক চুটি কোডৰ বাবে কওক, অথবা কোড�
   <string name="morphe_private_user_id_title">আপোনাৰ ব্যক্তিগত ব্যৱহাৰকাৰী ID</string>
   <string name="morphe_rename">নাম সলনি কৰক</string>
   <string name="morphe_show_settings_button_title">ছেটিংছ বুটামটো দেখুৱাওক</string>
+  <string name="morphe_settings_button_entry_off">বন্ধ</string>
+  <string name="morphe_settings_button_entry_morphe">টিপিলে Morphe ছেটিংছ খোলে, দীৰ্ঘ সময় টিপিলে এপ ছেটিংছ খোলে</string>
+  <string name="morphe_settings_button_entry_app">টিপিলে এপ ছেটিংছ খোলে, দীৰ্ঘ সময় টিপিলে Morphe ছেটিংছ খোলে</string>
   <string name="morphe_show_video_effect_menu_title">ভিডিঅ’ এফেক্ট মেনু দেখুৱাওক</string>
   <string name="morphe_submit">দাখিল কৰক</string>
-  <string name="morphe_time_adjustment_step_title">সময় समायোজন পদক্ষেপ</string>
+  <string name="morphe_time_adjustment_step_title">সময় সামঞ্জস্য পদক্ষেপ</string>
   <string name="morphe_toast_on_connection_error_title">সংযোগৰ ত্ৰুটিৰ সতৰ্কবাণী দেখুৱাওক</string>
   <string name="morphe_toast_on_skip_title">স্কিপ নোটিফিকেচন দেখুৱাওক</string>
   <string name="morphe_translated_only">কেৱল অনুবাদিত</string>

@@ -65,7 +65,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_title">Shintsha i-API URL</string>
   <string name="morphe_sb_api_url_summary">Ikheli iSponsorBlock elisebenzisa ukwenza izingcingo ku-server</string>
   <string name="morphe_sb_channel_whitelist_title">Uhlu lwamachannel avunyelwe</string>
-  <string name="morphe_sb_channel_whitelist_summary">iSponsorBlock idisabelwe ama-channel akuhlu lwemishini evunyelwe</string>
+  <string name="morphe_sb_channel_whitelist_summary">iSponsorBlock idisabelwe ama-channel avunyelwe</string>
   <string name="morphe_sb_toast_on_whitelisted_channel_title">Yazi ngezaziso ku-channel evunyelwe</string>
   <string name="morphe_sb_toast_on_whitelisted_channel_summary">Ikhombisa isaziso lapho iSponsorBlock idisabelwe ku-channel evunyelwe</string>
   <string name="morphe_sb_channel_whitelisted_toast">iSponsorBlock idisabelwe kule-channel</string>
@@ -78,7 +78,7 @@ Second \"item\" text"</string>
 
 Lokhu kufaka i-user ID yakho eyimfihlo. Qiniseka ukuthi uyihlanganyela ngokuhlakanipha"</string>
   <string name="morphe_sb_settings_import_successful">Izilungiselelo zenziwe ngempumelelo</string>
-  <string name="morphe_sb_settings_import_failed">Kuhleleke ukungenisa: %s</string>
+  <string name="morphe_sb_settings_import_failed">Kuhlulekile ukungenisa: %s</string>
   <string name="morphe_sb_settings_import_partial">"Izinto ezithile zezilungiselelo azikwazanga ukungeniswa:
 %s"</string>
   <string name="morphe_sb_settings_export_failed">Sihlulekile ukukhipha: %s</string>
@@ -89,10 +89,10 @@ I-user ID yakho ifana nephasiwedi, futhi akufanele yabelwane nanoma ubani"</stri
   <string name="morphe_sb_segments_sponsor">Isifofolo</string>
   <string name="morphe_sb_segments_sponsor_summary">Ukukhutshekisa okukhokhelwa, ukurefera okukhokhelwa nokukhangisa okuqondile. Akukona ukuzikhangisa noma ukukhipha mahhala izinto / abadali / amawebhusayithi / imikhiqizo abayithanda</string>
   <string name="morphe_sb_segments_selfpromo">Ukuzikhangisa okungakhokhelwa</string>
-  <string name="morphe_sb_segments_selfpromo_summary">Kufana neSifofolo ngaphandle kokuzikhangisa okungakhokhelwa. Ihlanganisa izigaba ezimayelana nemikhiqizo, iminikelo, noma ulwazi ngokuthi babashiseka nobani</string>
+  <string name="morphe_sb_segments_selfpromo_summary">Kufana neSifofolo ngaphandle kokuzikhangisa okungakhokhelwa. Ihlanganisa izigaba ezimayelana nemikhiqizo, iminikelo, noma ulwazi ngokuthi basebenzisane nobani</string>
   <string name="morphe_sb_segments_interaction">Isikhumbuzo Sokuxhumana (Bhalisa)</string>
   <string name="morphe_sb_segments_interaction_summary">Isikhumbuzi esifushane sokulike, ubububhayibe noma ukubalandela phakathi okuqukethwe. Uma kuyinde noma imayelana nento ethile, kufanele kube ngaphansi kokuzikhangisa</string>
-  <string name="morphe_sb_segments_highlight">Veza</string>
+  <string name="morphe_sb_segments_highlight">Gqamisa</string>
   <string name="morphe_sb_segments_highlight_summary">Ingxenye yevidiyo abantu abaningi abayifunayo</string>
   <string name="morphe_sb_segments_intro">Isikhala / I-animation yesingeniso</string>
   <string name="morphe_sb_segments_intro_summary">Isikhala esingenalo okuqukethwe kwangempela. Kungaba ukumisa, ifreyimu engashintshi, noma i-animation ephindaphindayo. Akufaki izinguquko ezinezululwane</string>
@@ -112,7 +112,7 @@ I-user ID yakho ifana nephasiwedi, futhi akufanele yabelwane nanoma ubani"</stri
   <string name="morphe_sb_skip_button_selfpromo">Skip-a promo</string>
   <string name="morphe_sb_skip_button_interaction">Dlula ukuxhumana</string>
   <string name="morphe_sb_skip_button_highlight">Giya kwi-highlight</string>
-  <string name="morphe_sb_skip_button_intro_beginning">Giya ku-highlight</string>
+  <string name="morphe_sb_skip_button_intro_beginning">Giya kwisingeniso</string>
   <string name="morphe_sb_skip_button_intro_middle">Skipha isikhala saphakathi</string>
   <string name="morphe_sb_skip_button_outro">Skipha isiphetho</string>
   <string name="morphe_sb_skip_button_hook">Skipha i-hook</string>
@@ -129,7 +129,7 @@ I-user ID yakho ifana nephasiwedi, futhi akufanele yabelwane nanoma ubani"</stri
   <string name="morphe_sb_skipped_intro_middle">Kudlulwe isikhala phakathi</string>
   <string name="morphe_sb_skipped_outro">Kudlulwe isiphetho</string>
   <string name="morphe_sb_skipped_hook">Kudlulwe i-hook</string>
-  <string name="morphe_sb_skipped_preview_beginning">Kudliwe isibonelo</string>
+  <string name="morphe_sb_skipped_preview_beginning">Kudlulwe isiboniso</string>
   <string name="morphe_sb_skipped_preview_end">Kudlulwe kwingxenye efingqiweyo</string>
   <string name="morphe_sb_skipped_filler">Kudlulwe kwingxenye engabalulekanga</string>
   <string name="morphe_sb_skipped_nomusic">Kudlulwe kwingxenye engenalo iculo</string>
@@ -200,8 +200,8 @@ Uma ungathumeli ukugqamisa, thinta ukukhansela bese umarkha indawo yesibili"</st
   <string name="morphe_sb_stats_submissions">Udale iziqeshana ezi-&lt;b&gt;%s&lt;/b&gt;</string>
   <string name="morphe_sb_stats_submissions_summary">Thinta lapha ukuze ubone izigaba zakho</string>
   <string name="morphe_sb_stats_saved_zero">I-leaderboard ye-SponsorBlock</string>
-  <string name="morphe_sb_stats_saved">Usondile abantu ezigabeni ezingu-&lt;b&gt;%s&lt;/b&gt;</string>
-  <string name="morphe_sb_stats_saved_summary_zero">Thinta lapha ukuze ubone izibalo zomhlaba nabashayela abakhulu</string>
+  <string name="morphe_sb_stats_saved">Usindisile abantu ezigabeni ezingu-&lt;b&gt;%s&lt;/b&gt;</string>
+  <string name="morphe_sb_stats_saved_summary_zero">Thinta lapha ukuze ubone izibalo zomhlaba nabasizi abakhulu</string>
   <string name="morphe_sb_stats_saved_summary">Lokho kuwukuthi i-&lt;b&gt;%s&lt;/b&gt; yezinsuku zabo.&lt;br&gt;Thinta lapha ukuze ubone i-leaderboard</string>
   <string name="morphe_sb_stats_self_saved">Usigashile izigaba ezingu-&lt;b&gt;%s&lt;/b&gt;</string>
   <string name="morphe_sb_stats_self_saved_summary">Lokho kuwukuthi i-&lt;b&gt;%s&lt;/b&gt;</string>

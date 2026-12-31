@@ -493,8 +493,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Дозволяє закрити міні плеєр, провівши по ньому вниз</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Кнопка \"Назад\" відкриває \"Головну\" перед закриттям застосунку</string>
-  <string name="morphe_music_back_opens_home_summary">Повернення з іншої вкладки відкриває вкладку \"Головна\". Якщо на вкладці \"Головна\" повернутися двічі, застосунок закриється</string>
+  <string name="morphe_music_back_action_title">Повернення з вкладки</string>
+  <string name="morphe_music_back_action_entry_close_app">Закрити застосунок</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Відкрити \"Головну\", а для закриття повернутися двічі</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Відкрити \"Головну\", а для закриття повернутися один раз</string>
   <string name="morphe_music_back_opens_home_toast">Натисніть \"Назад\" ще раз, щоб закрити застосунок</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Приховати кнопку \"Головна\"</string>
@@ -726,6 +728,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_yandex_music_video_shot_title">Відеокадри Yandex Music</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Показує відеокадр Yandex Music як фон плеєра, якщо він є. Доступно не в усіх країнах</string>
   <string name="morphe_music_artwork_background_brightness_title">Яскравість фонового відео</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Приховати нижній градієнт</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Показує фонове відео до самого низу плеєра, без градієнта, що приховує його нижню частину</string>
   <string name="morphe_music_apple_music_artwork_title">Анімована обкладинка Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">Показує анімовану обкладинку альбому Apple Music у плеєрі, якщо альбом її має</string>
   <string name="morphe_music_animated_artwork_priority_title">Пріоритетна обкладинка</string>
@@ -926,6 +930,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_current_button_summary">Під час ручного прокручування тексту пісні показує кнопку, що повертає до рядка, який зараз виконується</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Показувати кнопку повноекранного режиму</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Під час ручного прокручування тексту пісні показує кнопку, що розгортає текст на весь екран</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Тексти пісень на весь екран в альбомній орієнтації</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">На планшетах в альбомній орієнтації кнопка \"Тексти\" відкриває тексти пісень на весь екран</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Обкладинка в альбомному повноекранному режимі</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Показує обкладинку альбому поруч із текстом пісні в альбомній орієнтації; вимкніть, щоб текст займав повну ширину. Обкладинка також слугує простими елементами керування відтворенням: проведіть ліворуч або праворуч, щоб перемикати треки, проведіть вгору або вниз, щоб показати чи приховати назву та виконавця, натисніть, щоб відтворити або призупинити, а натисніть і утримуйте, щоб перемикати стилі обкладинки</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Текст пісні на весь екран</string>

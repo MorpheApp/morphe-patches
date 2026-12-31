@@ -168,7 +168,9 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">পছন্দসই অডিও ডাউনলোড ভাষা</string>
   <string name="morphe_download_audio_language_summary">এই ভাষায় অডিও ট্র্যাক নেই এমন ভিডিওগুলোর জন্য ডিফল্ট ট্র্যাক সেভ করা হবে</string>
   <string name="morphe_download_audio_language_summary_default">ডাউনলোডগুলো ভিডিওর ডিফল্ট অডিও ট্র্যাক সেভ করে</string>
+  <string name="morphe_download_audio_language_summary_original">ডাউনলোডগুলো ডাব করা ভার্সনের পরিবর্তে ভিডিওর অরিজিনাল অডিও ট্র্যাক সেভ করে</string>
   <string name="morphe_download_audio_language_entry_default">ডিফল্ট অডিও ট্র্যাক</string>
+  <string name="morphe_download_audio_language_entry_original">অরিজিনাল ভাষা</string>
   <string name="morphe_download_quality_about_title">1080p উপলব্ধ নেই</string>
   <string name="morphe_download_quality_about_summary">ইন-অ্যাপ ডাউনলোড যদি 1080p অফার না করে, তবে অ্যাডভান্সড সেটিংসে \'Spoof device dimensions\' চালু করুন</string>
   <string name="morphe_export_video_download_load_failed">ভিডিও ফরম্যাটগুলো লোড করা সম্ভব হয়নি</string>
@@ -861,10 +863,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">অ্যাকাউন্ট পরিবর্তনকারী শর্টকাট</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">অ্যাকাউন্ট পরিবর্তনকারী খুলতে \'আপনি\' বোতামটি দীর্ঘক্ষণ চেপে ধরুন</string>
-  <string name="morphe_you_tab_icon_title">‘You’ ট্যাব আইকন</string>
+  <string name="morphe_you_tab_icon_title">আপনার বোতাম আইকন</string>
   <string name="morphe_you_tab_icon_entry_account_picture">অ্যাকাউন্টের ছবি</string>
   <string name="morphe_you_tab_icon_entry_generic">সাধারণ অ্যাকাউন্ট আইকন</string>
-  <string name="morphe_you_tab_icon_entry_library">ভিডিও লাইব্রেরি আইকন, ট্যাবটির নাম Library</string>
+  <string name="morphe_you_tab_icon_entry_library">ভিডিও লাইব্রেরি আইকন, এবং বোতামটির নাম লাইব্রেরি</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">ওভারলে বোতাম</string>
   <string name="morphe_overlay_buttons_screen_summary">ভিডিও প্লেয়ারের উপরে কোন বোতামগুলি প্রদর্শিত হবে তা নির্বাচন করুন</string>
@@ -2652,10 +2654,20 @@ YouTube CC বন্ধ থাকলেও বা কোনো YouTube ক্য
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• গুণমান 720p পর্যন্ত সীমিত হতে পারে</string>
   <string name="morphe_spoof_video_streams_av1_title">\'Android VR\' / \'visionOS\' AV1 অনুমতি দিন</string>
-  <string name="morphe_spoof_video_streams_av1_summary">\'Android VR\' / \'visionOS\' ক্লায়েন্ট ব্যবহার করার সময় সফটওয়্যার AV1 ডিকোডিং করার অনুমতি দেয়</string>
+  <string name="morphe_spoof_video_streams_av1_summary">\'Android VR\' / \'visionOS\' ক্লায়েন্ট ব্যবহার করার সময় সফটওয়্যার AV1 ডিকোডিং অনুমতি দেয়</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"এই সেটিংটি চালু করলে সফটওয়্যার AV1 ডিকোডিং ব্যবহার হতে পারে।
 
 AV1 দিয়ে ভিডিও প্লেব্যাকে ঝাঁকুনি বা ফ্রেম বাদ দেওয়া হতে পারে"</string>
+  <string name="morphe_allow_software_av1_decoding_title">সফটওয়্যার AV1 ডিকোডিং অনুমতি দিন</string>
+  <string name="morphe_allow_software_av1_decoding_summary">ডিভাইসে কোনো হার্ডওয়্যার AV1 ডিকোডার না থাকলে AV1 ডিকোড করতে প্রসেসর ব্যবহার করে। ব্যাটারি লাইফ খুব খারাপ হতে পারে। এর জন্য \'Video codec\' \'Default\'-এ সেট করা প্রয়োজন</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"সতর্কতা: ব্যাটারির স্থায়িত্ব অনেক কমে যেতে পারে
+
+সফটওয়্যার AV1 ডিকোডিং পুরো ভিডিওর জন্য প্রসেসর ব্যবহার করে:
+• আপনার ব্যাটারি দ্রুত শেষ হবে
+• ডিভাইসটি অতিরিক্ত গরম হতে পারে এবং ধীর হয়ে যেতে পারে
+• প্লেব্যাক আটকে যেতে পারে, ফ্রেম ড্রপ হতে পারে বা ফ্রিজ হয়ে যেতে পারে
+
+আপনি যদি এই সমস্যাগুলি মেনে নেন তবেই এটি চালু করুন। আপনি যদি এগুলি লক্ষ্য করেন, তবে এই সেটিংটি বন্ধ করুন"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">প্লেয়ার জাভাস্ক্রিপ্ট ভেরিয়েন্ট</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">\'Stats for nerds\' এ স্পুফিং দেখান</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

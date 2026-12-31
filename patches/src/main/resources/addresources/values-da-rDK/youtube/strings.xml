@@ -168,7 +168,9 @@ Kræver at du logger ind med din Discord-konto"</string>
   <string name="morphe_download_audio_language_title">Foretrukket sprog til download af lyd</string>
   <string name="morphe_download_audio_language_summary">Videoer uden et lydspor på dette sprog gemmer standardsporet</string>
   <string name="morphe_download_audio_language_summary_default">Downloads gemmer videoens standardlydspor</string>
+  <string name="morphe_download_audio_language_summary_original">Downloads gemmer videoens originale lydspor i stedet for en dubbet version</string>
   <string name="morphe_download_audio_language_entry_default">Standardlydspor</string>
+  <string name="morphe_download_audio_language_entry_original">Originalt sprog</string>
   <string name="morphe_download_quality_about_title">1080p er ikke tilgængelig</string>
   <string name="morphe_download_quality_about_summary">Hvis downloads i appen ikke tilbyder 1080p, skal du aktivere \'Efterlign enhedens dimensioner\' i Avancerede indstillinger</string>
   <string name="morphe_export_video_download_load_failed">Kunne ikke indlæse videoformaterne</string>
@@ -575,13 +577,13 @@ Info: Virker muligvis ikke på live streams"</string>
   <string name="morphe_custom_seekbar_thumb_file_invalid">Den valgte fil er ikke et understøttet billede</string>
   <string name="morphe_custom_seekbar_thumb_file_not_found">Brugerdefineret seekbar-thumb-billede blev ikke fundet</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Thumb-størrelse</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Pas til seekbar</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Pas til søgelinjen</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Oprindelig størrelse</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Deaktivér præcis søgebevægelse</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Deaktiverer den præcise søgetilstand, der aktiveres, når du trækker i søgelinjen op</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
-  <string name="morphe_feed_thumbnail_scrub_title">Gennemse miniaturebilleder for at få et forhåndsvisning</string>
+  <string name="morphe_feed_thumbnail_scrub_title">Gennemse miniaturebilleder for at få en forhåndsvisning</string>
   <string name="morphe_feed_thumbnail_scrub_mode_summary">Hold kortvarigt på et miniaturebillede af en video i feedet og træk sidelæns for at få en forhåndsvisning af videoen. Hvis det at slippe åbner videoen, skal du stryge op eller ned uden for miniaturebilledet for at annullere</string>
   <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">Kun forhåndsvisning</string>
   <string name="morphe_feed_thumbnail_scrub_mode_entry_open">Forhåndsvisning og åbn videoen på det valgte tidspunkt</string>
@@ -803,8 +805,8 @@ For at løse dette skal du slå 'Spoof video streams' til og ændre 'Standardkli
   <string name="morphe_hide_you_button_user_dialog_message">"Dette skjuler knappen \"Dig\", som bruges til at få adgang til Indstillinger.
 
 For at få adgang til Indstillinger skal du aktivere knappen Indstillinger via:
-• Navigation $\rightarrow$ Navigationslinje $\rightarrow$ Vis knap til Indstillinger
-• Navigation $\rightarrow$ Værktøjslinje $\rightarrow$ Vis knap til Indstillinger"</string>
+• Navigation → Navigationslinje → Vis knap til Indstillinger
+• Navigation → Værktøjslinje → Vis knap til Indstillinger"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Dette skjuler navigationslinjen fuldstændigt, inklusive fanen 'Dig'.
 
 For at få adgang til Indstillinger skal du aktivere Indstillinger-knappen via Navigation → Værktøjslinje → Vis Indstillinger-knap"</string>
@@ -861,10 +863,10 @@ For at få adgang til Indstillinger skal du aktivere Indstillinger-knappen via:
   <string name="morphe_you_button_account_switcher_title">Genvej til kontoskifter</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Hold knappen \"Dig\" nede for at åbne kontoskifteren</string>
-  <string name="morphe_you_tab_icon_title">\'Du\'-faneikon</string>
+  <string name="morphe_you_tab_icon_title">Ikon til knappen \"Dig\"</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Kontobillede</string>
   <string name="morphe_you_tab_icon_entry_generic">Generisk kontoikon</string>
-  <string name="morphe_you_tab_icon_entry_library">Ikon for videobibliotek, og fanen hedder Bibliotek</string>
+  <string name="morphe_you_tab_icon_entry_library">Ikon til videobibliotek, og knappen kaldes Bibliotek</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Overlay-knapper</string>
   <string name="morphe_overlay_buttons_screen_summary">Vælg, hvilke knapper der vises over videospilleren</string>
@@ -1687,7 +1689,7 @@ Indstillinger → Afspilning (eller Automatisk afspilning) → Afspil næste vid
   <string name="morphe_hide_ai_generated_video_summary_section_title">Skjul sektionen \"AI-genereret videooversigt\"</string>
   <string name="morphe_hide_ask_section_title">Skjul Ask sektionen</string>
   <string name="morphe_hide_attributes_section_title">Skjul Attributes sektionen</string>
-  <string name="morphe_hide_attributes_section_summary">Skjuler Fremhævede steder, Spil, Musik og Personer, der nævnes, sektioner</string>
+  <string name="morphe_hide_attributes_section_summary">Skjuler sektionerne Fremhævede steder, Spil, Musik og Personer, der nævnes</string>
   <string name="morphe_hide_channel_links_section_title">Skjul sektionen med kanallinks</string>
   <string name="morphe_hide_chapters_section_title">Skjul Chapters sektionen</string>
   <string name="morphe_hide_corrections_section_title">Skjul Corrections sektionen</string>
@@ -2028,7 +2030,7 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_miniplayer_type_entry_8">Moderne 4</string>
   <string name="morphe_miniplayer_width_dip_title">Standardstørrelse</string>
   <string name="morphe_miniplayer_width_dip_summary">Indstil den indledende størrelse på skærmen i pixels</string>
-  <string name="morphe_miniplayer_width_dip_invalid_toast">Pixel størrelse skal være mellem %1$s og %2$s</string>
+  <string name="morphe_miniplayer_width_dip_invalid_toast">Pixelstørrelse skal være mellem %1$s og %2$s</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
   <string name="morphe_custom_music_package_name_title">Musikapp</string>
   <string name="morphe_custom_music_package_name_entry_default">Morphe Music</string>
@@ -2040,7 +2042,7 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_niconico_comments_screen_title">Niconico-kommentarer</string>
   <string name="morphe_niconico_comments_ai_hint">Vis danmaku eller bullet-style rullende chatbeskeder, der flyver hen over videoen</string>
   <string name="morphe_niconico_comments_screen_summary">Vis live-chat og chat-genafspilning som kommentarer, der ruller hen over videoen</string>
-  <string name="morphe_niconico_comments_summary">Viser en overlay-knap i videofafspilleren. Tryk for at vise eller skjule kommentarerne, tryk og hold for hurtige indstillinger</string>
+  <string name="morphe_niconico_comments_summary">Viser en overlay-knap i videoafspilleren. Tryk for at vise eller skjule kommentarerne, tryk og hold for hurtige indstillinger</string>
   <string name="morphe_niconico_comments_display_area_title">Visningsområde</string>
   <string name="morphe_niconico_comments_display_area_summary">Hvor meget af afspilleren, fra toppen, kommentarerne bruger. Lavere værdier holder den nederste del af videoen fri</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Vis ved afsluttede premierer</string>
@@ -2058,7 +2060,7 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_niconico_comments_live_premieres_title">Vis ved premierer</string>
   <string name="morphe_niconico_comments_live_premieres_summary">Premierer mens de afspilles</string>
   <string name="morphe_niconico_comments_live_streams_title">Vis på live-streams</string>
-  <string name="morphe_niconico_comments_live_streams_summary">Live-streams og deres gengivelser</string>
+  <string name="morphe_niconico_comments_live_streams_summary">Live-streams og deres genudsendelser</string>
   <string name="morphe_niconico_comments_max_length_title">Maksimal kommentarlængde</string>
   <string name="morphe_niconico_comments_max_length_summary">Skjuler kommentarer med flere tegn end dette. Hver emoji tæller som ét tegn</string>
   <string name="morphe_niconico_comments_max_refresh_rate_title">Maksimal opdateringshastighed</string>
@@ -2077,7 +2079,7 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_niconico_comments_portrait_travel_duration_summary">Hvor mange sekunder det tager for kommentarer at krydse skærmen i portrætvisning</string>
   <string name="morphe_niconico_comments_reset_title">Nulstil disse indstillinger?</string>
   <string name="morphe_niconico_comments_separate_portrait_title">Separate indstillinger for portræt</string>
-  <string name="morphe_niconico_comments_separate_portrait_summary">Brug en anden skrifttypeoversize, rejsevarighed og visningsområde i portræt. Når dette er slået til, starter de fra de nuværende værdier</string>
+  <string name="morphe_niconico_comments_separate_portrait_summary">Brug en anden skrifttypestørrelse, rejsevarighed og visningsområde i portræt. Når dette er slået til, starter de fra de nuværende værdier</string>
   <string name="morphe_niconico_comments_timed_comments_title">Vis tidsbestemte kommentarer</string>
   <string name="morphe_niconico_comments_timed_summary">Topkommentarer, der indeholder et tidspunkt som 1:23, vises på det tidspunkt</string>
   <string name="morphe_niconico_comments_timed_entry_without_chat">På videoer uden chat</string>
@@ -2131,9 +2133,9 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_fullscreen_video_alignment_entry_automatic">Automatisk (undgå kamera)</string>
   <string name="morphe_fullscreen_video_alignment_offset_title">Valgfri 16:9-forskydning</string>
   <string name="morphe_fullscreen_video_alignment_offset_summary">Lad den være 0, medmindre kameraet stadig dækker videoen. Flytter 16:9-videoer med dette antal pixels i landskabstilstand, og videoer med andre billedforhold tilsvarende. Brug et negativt tal for at flytte dem den anden vej. Har ingen effekt på skærme, hvor Android rapporterer kameraudskæring</string>
-  <string name="morphe_fullscreen_video_alignment_offset_hint">Hvis kameraet dækker videoen, skal du ændre \"Valgfri 16:9-forskydning\" under Video $\rightarrow$ Billede</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Hvis kameraet dækker videoen, skal du ændre \"Valgfri 16:9-forskydning\" under Video → Billede</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Vis knap til videojustering</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Tryk for at skifte mellem Top, Center, Bund og Automatisk i fuldskærm</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Tryk for at skifte mellem Øverst, Midten, Bund og Automatisk i fuldskærm</string>
   <string name="morphe_fullscreen_video_scale_title">Skala for fuldskærmsvideo</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Zoom eller beskær for at fjerne de sorte bjælker og fylde hele skærmen</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Standard</string>
@@ -2143,7 +2145,7 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_fullscreen_video_scale_button_mode_summary">Tryk for at skifte mellem Standard, Stræk og Zoom</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Åbn videoer i fuldskærmstilstand</string>
-  <string name="morphe_open_videos_fullscreen_ai_hint">Start enhver video i fuldskærmslayout</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">Start enhver video i fuldskærm i liggende format</string>
   <string name="morphe_open_videos_fullscreen_entry_1">Deaktiveret</string>
   <string name="morphe_open_videos_fullscreen_entry_3">Landskab</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -2317,7 +2319,7 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_seekbar_custom_color_invalid">Ugyldig værdi for søgelinjens farve</string>
   <string name="morphe_seekbar_custom_color_accent_title">Søgelinje accentfarve</string>
   <string name="morphe_seekbar_custom_color_accent_summary">Indstil andenfarven på videofremdriftlinjen</string>
-  <string name="morphe_seekbar_custom_color_primary_title">Søgelinje farve</string>
+  <string name="morphe_seekbar_custom_color_primary_title">Søgelinjefarve</string>
   <string name="morphe_seekbar_custom_color_primary_summary">Indstil primærfarven på videofremdriftlinjen</string>
   <string name="morphe_splash_screen_duration_title">Varighed af startanimation</string>
   <string name="morphe_splash_screen_duration_summary">Hvor længe glødeanimationen afspilles. Tryk på animationen for at springe den over</string>
@@ -2463,7 +2465,7 @@ Hvis du oplever disse problemer, skal du slå denne indstilling fra"</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext er stadig eksperimentel i appen, og nogle komponenter kan blive tegnet forkert eller slet ikke</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Gendan knapstil fra den gamle afspiller</string>
-  <string name="morphe_restore_old_player_buttons_summary">Genskaber de fed videoafspillerkontroller til den ældre, tyndere visuelle stil</string>
+  <string name="morphe_restore_old_player_buttons_summary">Genskaber de fede videoafspillerkontroller til den ældre, tyndere visuelle stil</string>
   <!-- misc.privacy.disablePostHistoryPatch -->
   <string name="morphe_disable_post_history_title">Deaktivér indlægshistorik</string>
   <string name="morphe_disable_post_history_summary">Fællesskabsindlæg, du åbner eller scroller forbi, tilføjes ikke til din YouTube-historik</string>
@@ -2626,7 +2628,7 @@ Hvis du oplever disse problemer, skal du slå denne indstilling fra"</string>
   <string name="morphe_translation_screen_summary">Sprog og tjeneste, der bruges til at oversætte live-chat, kommentarer og indlæg</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Gendan den gamle opførsel for undertekster</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - gendan old save til spilleliste</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Gendan den gamle \'Gem til playliste\'</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Deaktiver fede ikoner</string>
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Gendan kanalnavn under videoafspilleren</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
@@ -2651,11 +2653,21 @@ Hvis du oplever disse problemer, skal du slå denne indstilling fra"</string>
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Log ind på Android VR er påkrævet</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• Kvaliteten kan være begrænset til 720p</string>
-  <string name="morphe_spoof_video_streams_av1_title">Tillad \"Android VR\" / \"visionOS\" AV1</string>
-  <string name="morphe_spoof_video_streams_av1_summary">Tillader software AV1-dekodning, når \"Android VR\" / \"visionOS\"-klienten bruges</string>
+  <string name="morphe_spoof_video_streams_av1_title">Tillad \'Android VR\' / \'visionOS\' AV1</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Tillader software-AV1-dekodning ved brug af \'Android VR\' / \'visionOS\'-klienten</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Aktivering af denne indstilling kan bruge software AV1-afkodning.
 
 Videoafspilning med AV1 kan hakke eller tabe billeder"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Tillad software-AV1-dekodning</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Bruger processoren til at dekode AV1, hvis enheden ikke har en hardware-AV1-dekoder. Batterilevetiden kan blive meget dårlig. Kræver at \'Videocodec\' er indstillet til \'Standard\'</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Advarsel: Batterilevetiden kan blive meget dårligere
+
+Software-AV1-dekodning bruger processoren til hele videoen:
+• Batteriet drænes hurtigere
+• Enheden kan overophede og blive langsommere
+• Afspilningen kan hakke, tabe frames eller fryse
+
+Slå kun dette til, hvis du accepterer disse problemer. Hvis du bemærker dem, skal du slå denne indstilling fra"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Afspiller JavaScript-variant</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Vis spoofing i \'Statistik for nørder\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2733,7 +2745,7 @@ AVC (H.264)
   <string name="morphe_remember_live_stream_position_user_dialog_message">Denne funktion virker ikke med 24/7 live-streams og andre streams, der er \'altid tændt\'</string>
   <!-- video.quality.advancedVideoQualityMenuPatch -->
   <string name="morphe_advanced_video_quality_menu_title">Åbn Avanceret kvalitetsmenu</string>
-  <string name="morphe_advanced_video_quality_menu_summary">Springer kvalitetsvalgsmenuen over og åbner menuen \'Avanceret\' kvalitet direkte</string>
+  <string name="morphe_advanced_video_quality_menu_summary">Springer kvalitetsvalgsmenuen over og åbner menuen \'Avanceret kvalitet\' direkte</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">Skjul Premium kvalitetsindstillinger</string>
   <string name="morphe_hide_premium_video_quality_ai_hint">Fjern 1080p Enhanced bitrate-indstillinger, der kræver et betalt abonnement</string>
@@ -2884,7 +2896,7 @@ Automatisk registrering stopper i inkognitotilstand, når kontoidentiteten ikke 
   <string name="morphe_series_tracker_ui_watch_history">Afspilningshistorik</string>
   <string name="morphe_series_tracker_unavailable_episode">Utilgængelig episode</string>
   <string name="morphe_series_tracker_undo">Fortryd</string>
-  <string name="morphe_series_tracker_untitled_episode">Serie uden titel</string>
+  <string name="morphe_series_tracker_untitled_episode">Episode uden titel</string>
   <string name="morphe_series_tracker_video_not_in_playlist">Denne video er ikke i denne playliste</string>
   <string name="morphe_series_tracker_view_count">%s visninger</string>
   <string name="morphe_series_tracker_view_count_one">%s visning</string>

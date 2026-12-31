@@ -168,7 +168,9 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">Бажана мова завантаження аудіо</string>
   <string name="morphe_download_audio_language_summary">Для відео без аудіодоріжки цією мовою буде збережено типову доріжку</string>
   <string name="morphe_download_audio_language_summary_default">Завантаження зберігають типову аудіодоріжку відео</string>
+  <string name="morphe_download_audio_language_summary_original">Під час завантаження зберігається оригінальна звукова доріжка відео замість дубльованої</string>
   <string name="morphe_download_audio_language_entry_default">Типова аудіодоріжка</string>
+  <string name="morphe_download_audio_language_entry_original">Мова оригіналу</string>
   <string name="morphe_download_quality_about_title">1080p недоступне</string>
   <string name="morphe_download_quality_about_summary">Якщо завантаження в застосунку не пропонують 1080p, увімкніть \"Підміна розмірів пристрою\" в розширених налаштуваннях</string>
   <string name="morphe_export_video_download_load_failed">Не вдалося завантажити формати відео</string>
@@ -707,31 +709,31 @@ Second \"item\" text"</string>
   <string name="morphe_action_buttons_screen_summary">Налаштуйте кнопки портретного режиму та виберіть, які кнопки будуть показуватися у портретному та повноекранному режимах</string>
   <string name="morphe_portrait_buttons">Кнопки в портретному режимі</string>
   <string name="morphe_customize_portrait_buttons_title">Налаштувати кнопки портретного режиму</string>
-  <string name="morphe_show_action_bar_subscribers_title">Показати кількість підписників</string>
-  <string name="morphe_show_action_bar_subscribers_summary">Показує кількість підписників каналу, яка завантажується з YouTube, якщо вона відсутня в додатку. Використовує класичний дворядковий макет панелі дій відео, якщо кнопки не розташовані в один ряд</string>
+  <string name="morphe_show_action_bar_subscribers_title">Показувати кількість підписників</string>
+  <string name="morphe_show_action_bar_subscribers_summary">Показує кількість підписників каналу, яка завантажується з YouTube, якщо вона відсутня у застосунку. Використовує класичний дворядковий макет панелі дій відео, якщо кнопки не розташовані в один ряд</string>
   <!-- The placeholder is a short count, such as 1.25M. -->
   <string name="morphe_action_button_subscribers">%s підписників</string>
   <string name="morphe_action_button_subscribers_one">%s підписник</string>
-  <string name="morphe_portrait_subscribers_suffix_title">Показувати суфікс для підписників</string>
-  <string name="morphe_portrait_subscribers_suffix_summary">Додає слово «підписники» після кількості підписників, наприклад 1.25M підписників</string>
-  <string name="morphe_portrait_single_row_title">Зберігати кнопки для портретного режиму в одному рядку</string>
-  <string name="morphe_portrait_single_row_summary">Показує аватар каналу, кнопку «Підписатися» або дзвіночок і кнопки дій в одному рядку з прокруткою, використовуючи макет панелі дій відео Classic One-Row. Кількість підписників відображається під кнопкою «Підписатися» або дзвіночком</string>
+  <string name="morphe_portrait_subscribers_suffix_title">Показувати суфікс кількості підписників</string>
+  <string name="morphe_portrait_subscribers_suffix_summary">Додає слово \"підписники\" після кількості підписників, наприклад 1.25M підписників</string>
+  <string name="morphe_portrait_single_row_title">Тримати кнопки портретного режиму в одному рядку</string>
+  <string name="morphe_portrait_single_row_summary">Показує аватар каналу, кнопку \"Підписатися\" або дзвіночок і кнопки дій в одному рядку з прокруткою, використовуючи макет панелі дій відео Classic One-Row. Кількість підписників показується під кнопкою \"Підписатися\" або дзвіночком</string>
   <string name="morphe_compact_portrait_single_row_title">Зменшити інтервал в одному рядку</string>
-  <string name="morphe_compact_portrait_single_row_summary">Розміщує аватар каналу, кнопку «Підписатися» або дзвіночок і кнопки дій ближче одна до одної</string>
+  <string name="morphe_compact_portrait_single_row_summary">Розміщує аватар каналу, кнопку \"Підписатися\" або дзвіночок і кнопки дій ближче одне до одного</string>
   <string name="morphe_portrait_subscriber_count_position_title">Розташування кількості підписників (два рядки)</string>
-  <string name="morphe_portrait_subscriber_count_position_name">Поруч з назвою каналу</string>
-  <string name="morphe_portrait_subscriber_count_position_side">Поруч із кнопкою «Підписатися» або дзвіночком</string>
-  <string name="morphe_portrait_subscriber_count_position_under">Під кнопкою «Підписатися» або дзвіночком</string>
-  <string name="morphe_portrait_rating_shape_title">Форма контейнера «Подобається» і «Не подобається»</string>
-  <string name="morphe_portrait_subscribe_shape_title">Форма кнопки «Підписатися» і дзвіночка</string>
+  <string name="morphe_portrait_subscriber_count_position_name">Поруч із назвою каналу</string>
+  <string name="morphe_portrait_subscriber_count_position_side">Поруч із кнопкою \"Підписатися\" або дзвіночком</string>
+  <string name="morphe_portrait_subscriber_count_position_under">Під кнопкою \"Підписатися\" або дзвіночком</string>
+  <string name="morphe_portrait_rating_shape_title">Форма контейнера \"Подобається\" і \"Не подобається\"</string>
+  <string name="morphe_portrait_subscribe_shape_title">Форма кнопки \"Підписатися\" і дзвіночка</string>
   <string name="morphe_compact_portrait_bell_title">Компактний дзвіночок сповіщень</string>
-  <string name="morphe_compact_portrait_bell_summary">Робить дзвіночок сповіщень вужчим, з більшою іконкою дзвіночка над широкою стрілкою</string>
+  <string name="morphe_compact_portrait_bell_summary">Робить дзвіночок сповіщень вужчим, з більшим значком дзвіночка над широкою стрілкою</string>
   <string name="morphe_portrait_control_rounded">Прямокутник із закругленими кутами</string>
   <string name="morphe_portrait_control_rectangle">Прямокутник</string>
   <string name="morphe_compact_action_button_spacing_title">Зменшити інтервал між кнопками</string>
-  <string name="morphe_compact_action_button_spacing_summary">Зближує кнопки дій, включно з інтервалом після кнопок «Подобається» і «Не подобається»</string>
+  <string name="morphe_compact_action_button_spacing_summary">Зближує кнопки дій, включно з інтервалом після кнопок \"Подобається\" і \"Не подобається\"</string>
   <string name="morphe_hide_action_button_labels_title">Приховати підписи кнопок дій</string>
-  <string name="morphe_hide_action_button_labels_summary">Показує лише іконки кнопок, таких як «Завантажити», «Зберегти» і «Поскаржитися». Кількість лайків і підписи в меню залишаються</string>
+  <string name="morphe_hide_action_button_labels_summary">Показує лише значки кнопок, таких як \"Завантажити\", \"Зберегти\" і \"Поскаржитися\". Кількість вподобань і підписи в меню залишаються</string>
   <string name="morphe_portrait_button_shape_title">Форма кнопок</string>
   <string name="morphe_portrait_button_shape_entry_1">Оригінальний</string>
   <string name="morphe_portrait_button_shape_entry_2">Коло</string>
@@ -861,10 +863,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">Ярлик перемикання облікових записів</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Натисніть і утримуйте кнопку \"Ви\", щоб відкрити перемикач облікових записів</string>
-  <string name="morphe_you_tab_icon_title">Значок вкладки \"Ви\"</string>
+  <string name="morphe_you_tab_icon_title">Значок кнопки \"Ви\"</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Зображення облікового запису</string>
   <string name="morphe_you_tab_icon_entry_generic">Загальний значок облікового запису</string>
-  <string name="morphe_you_tab_icon_entry_library">Значок відеотеки, вкладка називається \"Бібліотека\"</string>
+  <string name="morphe_you_tab_icon_entry_library">Значок відеотеки, а кнопка називається \"Бібліотека\"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Кнопки плеєра</string>
   <string name="morphe_overlay_buttons_screen_summary">Виберіть, які кнопки будуть показуватися поверх відеоплеєра</string>
@@ -1653,8 +1655,8 @@ Second \"item\" text"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Очищувати виділені пошукові посилання</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Очищує виділені пошукові посилання, залишаючи лише оригінальний звичайний текст</string>
   <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
-  <string name="morphe_show_comments_menu_reply_title">Показувати «Відповісти» в меню коментаря</string>
-  <string name="morphe_show_comments_menu_reply_summary">Додає «Відповісти» до меню з трьома крапками для кожного коментаря</string>
+  <string name="morphe_show_comments_menu_reply_title">Показувати \"Відповісти\" в меню коментаря</string>
+  <string name="morphe_show_comments_menu_reply_summary">Додає \"Відповісти\" до меню з трьома крапками для кожного коментаря</string>
   <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
   <string name="morphe_comments_menu_reply_label">Відповісти</string>
   <string name="morphe_explore_menu_screen_title">Меню \"Навігація\"</string>
@@ -2003,8 +2005,8 @@ Second \"item\" text"</string>
   <string name="morphe_miniplayer_docked_title">Закріплений міні плеєр</string>
   <string name="morphe_miniplayer_docked_summary">Закріплює міні плеєр до панелі навігації та країв екрана замість того, щоб він плавав над ними</string>
   <string name="morphe_miniplayer_glass_summary">Показує міні плеєр як напівпрозоре скло із закругленими кутами, як скляна панель навігації. Потребує скляної панелі навігації</string>
-  <string name="morphe_miniplayer_tab_glass_title">Прихована вкладка мініплеєра</string>
-  <string name="morphe_miniplayer_tab_glass_summary">Вкладка, що відображається, коли мініплеєр прихований збоку екрана, виглядає як скло поверх сторінки. Потрібен Android 12 або новіша версія</string>
+  <string name="morphe_miniplayer_tab_glass_title">Прихована вкладка міні плеєра</string>
+  <string name="morphe_miniplayer_tab_glass_summary">Вкладка, що показується, коли міні плеєр прихований збоку екрана, малюється як скло поверх сторінки. Потрібен Android 12 або новіший</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">Приховати кнопки міні плеєра</string>
   <string name="morphe_miniplayer_hide_title_title">Приховати назву та канал</string>
   <string name="morphe_miniplayer_not_available_title">Додаткові міні плеєри</string>
@@ -2301,7 +2303,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Переміщує портретний відеоплеєр нижче вирізу дисплея, коли рядок стану приховано, залишаючи вгорі порожню смугу. Вимкніть, щоб відео заповнювало екран за вирізом</string>
   <!-- layout.refresh.glassRefreshIndicatorPatch -->
   <string name="morphe_refresh_indicator_glass_title">Індикатор оновлення</string>
-  <string name="morphe_refresh_indicator_glass_summary">Коло, що з\'являється під час потягування стрічки вниз для її оновлення, виглядає як скло поверх стрічки. Потрібен Android 12 або новіша версія</string>
+  <string name="morphe_refresh_indicator_glass_summary">Коло, що з\'являється під час потягування стрічки вниз для її оновлення, малюється як скло поверх стрічки. Потрібен Android 12 або новіший</string>
   <!-- layout.topbar.glassTopBarPatch -->
   <string name="morphe_glass_top_bar_screen_title">Верхня панель</string>
   <string name="morphe_top_bar_glass_title">Скляна верхня панель</string>
@@ -2655,7 +2657,17 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_av1_summary">Дозволяє програмне декодування AV1 під час використання клієнта \"Android VR\" / \"visionOS\"</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Увімкнення цього налаштування може призвести до використання програмного декодування AV1.
 
-Відтворення відео з AV1 може заїкатися або мати пропуски кадрів"</string>
+Під час відтворення відео з AV1 можливі пригальмовування або пропуски кадрів"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Дозволити програмне декодування AV1</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Використовує процесор для декодування AV1, якщо пристрій не має апаратного декодера AV1. Акумулятор може розряджатися дуже швидко. Потрібно, щоб для параметра \"Відеокодек\" було вибрано \"Типовий\"</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Попередження: час роботи від батареї може бути значно меншим
+
+Програмне декодування AV1 використовує процесор для всього відео:
+• батарея розряджатиметься швидше
+• пристрій може перегрітися та працювати повільніше
+• відтворення може бути переривчастим, з пропусками кадрів або зависаннями
+
+Увімкніть цю функцію лише в тому випадку, якщо ви погоджуєтеся з цими проблемами. Якщо ви помітите їх, вимкніть це налаштування"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Варіант JavaScript плеєра</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Показувати підміну в \"Статистиці для сисадмінів\"</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

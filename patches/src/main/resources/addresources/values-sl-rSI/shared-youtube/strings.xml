@@ -65,7 +65,7 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_title">Način prenosa</string>
   <string name="morphe_download_mode_entry_default">Privzeto</string>
   <string name="morphe_download_mode_entry_in_app">Prenos v aplikaciji</string>
-  <string name="morphe_download_mode_entry_external">Zunanji prejemnik</string>
+  <string name="morphe_download_mode_entry_external">Zunanji program za prenos</string>
   <string name="morphe_download_mode_entry_export">Izvozi v dokumente</string>
   <string name="morphe_export_video_download_quality">Kakovost</string>
   <string name="morphe_export_video_download_format">Format</string>
@@ -126,7 +126,7 @@ Ta nastavitev ne bo spremenila ikone na nobenem od teh mest:
 Če ste uporabnik YouTube Premium morda te nastavitve ne potrebujete."</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
   <string name="morphe_spoof_video_streams_unavailable_summary">Če želite uporabiti to funkcijo, izklopite „Morphe MicroG lažno predstavljanje tokov“</string>
-  <string name="morphe_spoof_video_streams_ai_hint">Popravi videoposnetke, ki se ne predvajajo, se nenehno nalagajo ali puščajo, ali pa prikazujejo napako pri predvajanju ali sporočilo \"vsebina ni na voljo\"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Popravi videoposnetke, ki se ne predvajajo, se nenehno nalagajo ali zatikajo, ali pa prikazujejo napako pri predvajanju ali sporočilo \"vsebina ni na voljo\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Ni mogoče pridobiti nobenih pretočnih poti odjemalca</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Privzeti odjemalec ne deluje</string>
@@ -139,12 +139,12 @@ Ali naj %2$s postane privzeti odjemalec?"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView je izklopljen ali ni nameščen.
 
-Za predvajanje videov je potreben Android System WebView. Vklopite ga in posodobite na najnovejšo različijo.
+Za predvajanje videov je potreben Android System WebView. Vklopite ga in posodobite na najnovejšo različico.
 
 Tapnite V redu za odprtje Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView je zastarel (različica %s).
 
-Predvajanje videov morda ne bo delovalo, dokler Android System WebView ne posodobite na najnovejšo različijo.
+Predvajanje videov morda ne bo delovalo, dokler Android System WebView ne posodobite na najnovejšo različico.
 
 Tapnite V redu za odprtje Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView ni nameščen. Nameščite ga, da popravite predvajanje videoposnetkov</string>
@@ -157,7 +157,7 @@ Tapnite V redu za odprtje Android System WebView"</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Skriptleti pogonskega jezika JavaScript</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Koda JavaScript, ki se izvede v pogonskem jeziku WebView (V8), preden se naloži JavaScript predvajalnika
 
-Pogon razkodira video tokove le tistih naročnikov, ki to zahtevajo"</string>
+Pogon razkodira video tokove le tistih odjemalcev, ki to zahtevajo"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Skriptleti pogonskega jezika JavaScript niso uspeli: %s</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Skriptleti spletne strani</string>
@@ -183,7 +183,7 @@ JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Zaženite kodo, ko je stran naložena. console.error se prikaže v dnevniku za razhlabljanje
+// Zaženite kodo, ko je stran naložena. console.error se prikaže v dnevniku za razhroščevanje
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Upravlja MicroG
 
-Če želite uporabiti stari postopek prijave, onemkničite možnost \"Prijava v Googlove aplikacije\""</string>
+Če želite uporabiti stari postopek prijave, onemogočite možnost \"Prijava v Googlove aplikacije\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Prijava v \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Prijava v \"Android VR\" lahko odpravi težave pri predvajanju za nekatere uporabnike
 
@@ -227,13 +227,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Če želite uporabljati to funkcijo, spremenite \'Privzeti odjemalec\' v spletnega odjemalca</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">Prijavite se na spletno stran YouTube</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Spletni istemniki predvajajo videoposnetke brez prijave ali s prijavo na spletno stran YouTube
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Spletni odjemalci predvajajo videoposnetke brez prijave ali s prijavo na spletno stran YouTube
 
 • S prijavo je mogoče predvajati videoposnetke, ki zahtevajo račun, na primer videoposnetke z omejitvami glede starosti
 • Stran za prijavo v račun Google se odpre v tej aplikaciji
 • Prijava se uporabi samo za pridobitev videoposnetkov, ki jih predvajate
 • Prijava se shrani samo na tej napravi
-• Vsak spletni istemnik ima svojo prijavo za izbran privzeten istemnik
+• Vsak spletni odjemalec ima svojo prijavo za izbran privzeti odjemalec
 
 Za prijavo pritisnite spodnji gumb za nadaljevanje"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Prijava shranjena
@@ -282,7 +282,7 @@ Za prijavo pritisnite spodnji gumb za nadaljevanje"</string>
   <string name="morphe_disable_loudness_normalization_summary">Glasen zvok predvaja z izvirno glasnostjo namesto tega, da jo zniža na standardno raven</string>
   <!-- misc.audio.focus.ignoreAudioFocusPatch -->
   <string name="morphe_ignore_audio_focus_title">Ignoriraj audio fokus</string>
-  <string name="morphe_ignore_audio_focus_ai_hint">Zmešaj zvok z glasbo, igrami, podcasts ali potokom iz druge aplikacije, tako da eden drugega ne prekine</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Zmešaj zvok z glasbo, igrami, podkasti ali potokom iz druge aplikacije, tako da eden drugega ne prekine</string>
   <string name="morphe_ignore_audio_focus_summary">Predvaja hkrati z drugimi aplikacijami, ki predvajajo ali snemajo zvok. Predvajanje se prav tako ne prekine ob telefonskih klicih ali alarmih</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Vsili izvirni jezik zvoka</string>
@@ -297,8 +297,8 @@ Za prijavo pritisnite spodnji gumb za nadaljevanje"</string>
   <string name="morphe_video_effect_title">Video efekt</string>
   <string name="morphe_video_effect_entry_none">Izklopljeno</string>
   <string name="morphe_video_effects_custom_title">Uredi video efekte</string>
-  <string name="morphe_video_effects_custom_summary">Spreminjajte, preimenujte, brišite ali dodajajte video efekte. Efekti so koda senkovca, zato lahko nove napiše AI klepetalnik</string>
-  <string name="morphe_video_effects_custom_empty">Ni nobenih videonekihov. Zaplete lahko dodate z možnostjo Dodaj efekt</string>
+  <string name="morphe_video_effects_custom_summary">Spreminjajte, preimenujte, brišite ali dodajajte video efekte. Efekti so senčilniška koda, zato lahko nove napiše AI klepetalnik</string>
+  <string name="morphe_video_effects_custom_empty">Ni nobenih videoučinkov. Enega lahko dodate z možnostjo Dodaj efekt</string>
   <string name="morphe_video_effects_custom_add">Dodaj učinek</string>
   <string name="morphe_video_effects_custom_restore">Vrni privzete nastavitve</string>
   <string name="morphe_video_effects_custom_add_title">Nov učinek</string>
@@ -309,7 +309,7 @@ Za prijavo pritisnite spodnji gumb za nadaljevanje"</string>
   <string name="morphe_video_effects_custom_error_message">"Videi se prikazujejo brez učinka, dokler koda ni popravljena. To napako sporočite umetni inteligenci, ki je napisala kodo:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Koda se konča znotraj funkcije ali komentarja, zato je bila med kopiranjem ali prilepljanjem verjetno odrezana. Prilepljen besedilo je lahko odrezano pri %s znakih.
+  <string name="morphe_video_effects_custom_cut_off_message">"Koda se konča znotraj funkcije ali komentarja, zato je bila med kopiranjem ali prilepljanjem verjetno odrezana. Prilepljeno besedilo je lahko odrezano pri %s znakih.
 
 Prosite AI za krajšo kodo ali kodo prilepite v delih"</string>
   <string name="morphe_video_effects_custom_copy_error">Napaka pri kopiranju</string>
@@ -320,7 +320,7 @@ Prosite AI za krajšo kodo ali kodo prilepite v delih"</string>
   <string name="morphe_proxy_screen_title">Omrežni proxy</string>
   <string name="morphe_proxy_screen_summary">Usmerjanje podprtih omrežnih zahtev prek proxyja</string>
   <string name="morphe_proxy_enabled_title">Omogoči proxy</string>
-  <string name="morphe_proxy_enabled_summary">Usmerja podprane omrežne zahteve prek konfiguriranega HTTP ali HTTPS proxy strežnika</string>
+  <string name="morphe_proxy_enabled_summary">Usmerja podprte omrežne zahteve prek konfiguriranega HTTP ali HTTPS proxy strežnika</string>
   <string name="morphe_proxy_host_title">Gostitelj proxy strežnika</string>
   <string name="morphe_proxy_host_summary">Ime gostitelja ali IP naslov proxy strežnika</string>
   <string name="morphe_proxy_port_title">Vrata proxy strežnika</string>
@@ -348,7 +348,7 @@ Prosite AI za krajšo kodo ali kodo prilepite v delih"</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Zapomni si kvaliteto videa</string>
   <string name="morphe_remember_video_quality_last_selected_ai_hint">Ohrani izbrano ločljivost, namesto da jo aplikacija samodejno spremeni</string>
-  <string name="morphe_remember_video_quality_last_selected_summary">Vaše ročno izbrano nastavitv kvalitete se uporabi za vse prihodnje videe</string>
+  <string name="morphe_remember_video_quality_last_selected_summary">Vaše ročno izbrano nastavitev kvalitete se uporabi za vse prihodnje videe</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Obvestila o spremembi kvalitete</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Prikaže obvestilo, ko se shrani nova privzeta kvaliteta</string>
   <string name="morphe_remember_video_quality_toast_mobile">Privzeta mobilna kvaliteta spremenjena v: %s</string>
@@ -357,8 +357,8 @@ Prosite AI za krajšo kodo ali kodo prilepite v delih"</string>
   <string name="morphe_debug_litho_title">Litho zapisovanje</string>
   <string name="morphe_debug_litho_entry_disabled">Onemogočeno</string>
   <string name="morphe_debug_litho_entry_path">Pot</string>
-  <string name="morphe_debug_litho_entry_path_and_buffer">Pot in predrazrednik</string>
-  <string name="morphe_debug_litho_user_dialog_message">"Beleži komponente razmerja aplikacije, vključno z besedilom na zaslonu za nekatere UI komponente.
+  <string name="morphe_debug_litho_entry_path_and_buffer">Pot in predpomnilnik</string>
+  <string name="morphe_debug_litho_user_dialog_message">"Beleži komponente postavitve aplikacije, vključno z besedilom na zaslonu za nekatere UI komponente.
 
 To lahko pomaga pri prepoznavanju komponent pri ustvarjanju prilagojenih filtrov.
 
@@ -405,7 +405,7 @@ Namesto uporabe te funkcije priporočamo, da uporabite način strokovnjaka v Mor
   <string name="morphe_app_refresh_rate_title">Hitrost osveževanja aplikacije</string>
   <string name="morphe_app_refresh_rate_default">Privzeto</string>
   <string name="morphe_app_refresh_rate_fps">%s fps</string>
-  <string name="morphe_app_refresh_rate_type_title">Prepiči hitrost osveževanja</string>
+  <string name="morphe_app_refresh_rate_type_title">Preglasi hitrost osveževanja</string>
   <string name="morphe_app_refresh_rate_type_entry_1">Vedno</string>
   <string name="morphe_app_refresh_rate_type_entry_2">Predvajanje v pokončnem načinu</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Predvajanje čez cel zaslon</string>
@@ -506,7 +506,7 @@ ID videoposnetka, ki ga gledate, se pošlje API-ju Return YouTube Dislike, vaši
   <string name="morphe_change_start_page_entry_search">Iskanje</string>
   <string name="morphe_change_start_page_entry_subscriptions">Naročnine</string>
   <string name="morphe_change_start_page_title">Začetna stran</string>
-  <string name="morphe_change_start_page_ai_hint">Kateri zavihek ali stran se odpre ob zagonu aplikacije, na primer Naročnine, Raziskuj ali Knjiznica</string>
+  <string name="morphe_change_start_page_ai_hint">Kateri zavihek ali stran se odpre ob zagonu aplikacije, na primer Naročnine, Raziskuj ali Knjižnica</string>
   <string name="morphe_action_buttons_screen_title">Gumbi za ukrepe</string>
   <string name="morphe_flyout_menu_screen_title">Pojavni meni</string>
   <string name="morphe_miniplayer_screen_title">Mini predvajalnik</string>

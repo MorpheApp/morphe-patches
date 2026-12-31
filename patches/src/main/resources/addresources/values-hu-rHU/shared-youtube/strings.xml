@@ -144,7 +144,7 @@ A videólejátszításhoz szükség van az Android System WebViewre. Kapcsolja b
 Koppintson az OK gombra az Android System WebView megnyitásához"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Az Android System WebView elavult (%s verzió).
 
-A videólejátszítás esetleg nem fog működni, amíg az Android System WebView nem được frissítve a legújabb verzióra.
+A videólejátszás esetleg nem fog működni, amíg az Android System WebView nincs frissítve a legújabb verzióra.
 
 Koppintson az OK gombra az Android System WebView megnyitásához"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Az Android System WebView nincs telepítve. Telepítse a videólejátszás javításához</string>
@@ -157,7 +157,7 @@ Koppintson az OK gombra az Android System WebView megnyitásához"</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript-motor scriptlet-ek</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"A WebView (V8) JavaScript-motorában futtatott JavaScript-kód, a lejátszó JavaScript betöltése előtt
 
-A motor csak azon kliensek videóstreamjeit futtja vissza, amelyek ezt igényelik"</string>
+A motor csak azon kliensek videóstreamjeit visszafejti, amelyek ezt igényelik"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">A JavaScript-motor scriptlet-ek hibája: %s</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Weboldal oldal scriptletjei</string>
@@ -168,27 +168,27 @@ Egy hiba leállíthatja ezen kliensek videóstreamjeit"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Egyszer fut le minden oldalon, amint az oldal betöltése elkezdődik, az oldal lejátszója előtt
 // A hibát egy toast üzenetben jelenítjük meg. A módosítást követően indítsa újra az alkalmazást
 
-// Set a value before the player of the page reads it
+// Állítson be egy értéket, mielőtt az oldal lejátszója beolvasná
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Wrap a function of the page, such as its network requests
+// Az oldal egy függvényét csomagolja be, például a hálózati kéréseit
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
 };
 
-// Change the data the page reads
+// Az oldal által olvasott adatok módosítása
 const parse = JSON.parse;
 JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Run code once the page is loaded. console.error is shown in the debug log
+// Kód futtatása, amint az oldal betöltődött. A console.error a hibakeresési naplóban jelenik meg
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">A weboldal scriptletjei hibáztak: %s</string>
-  <string name="morphe_spoof_video_streams_website_unusual_traffic">A Google blokkolta a webклиens oldalt szokatlan forgalom miatt (google.com/sorry). Ez nem a YouTube bot-ellenőrzése. Egy másik kliens használata</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">A Google blokkolta a webkliens oldalt szokatlan forgalom miatt (google.com/sorry). Ez nem a YouTube bot-ellenőrzése. Egy másik kliens használata</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' bejelentkezés</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Az \'Android VR\' külön bejelentkezést igényel. Koppints ide a folytatáshoz</string>
@@ -229,9 +229,9 @@ A bejelentkezéshez nyomd meg lent a folytatást"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">Jelentkezzen be a YouTube weboldalra</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"A webkliensek kijelentkezett állapotban, vagy a YouTube weboldalra bejelentkezve játszítják le a videókat
 
-• Bejelentkezve lejtszathatók azok a videók is, amelyekhez fiók szükséges, például a korlátozott korhatárú videók
+• Bejelentkezve lejátszhatók azok a videók is, amelyekhez fiók szükséges, például a korlátozott korhatárú videók
 • A Google bejelentkezési oldala ebben az alkalmazásban nyílik meg
-• A bejelentkezést csak a lejátszott videók lekérézére használjuk
+• A bejelentkezést csak a lejátszott videók lekérésére használjuk
 • A bejelentkezési adatok csak ezen a készüléken lesznek mentve
 • Minden webkliens rendelkezik saját bejelentkezéssel a kiválasztott alapértelmezett klienshez
 
@@ -239,7 +239,7 @@ A bejelentkezéshez nyomja meg alul a folytatás gombot"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Bejelentkezés mentve
 
 • A Morphe beállításai nem importálják/exportálják a YouTube weboldal bejelentkezését
-• Ha a Google be tutupja a bejelentkezést, a videók kiemelvezett állapotban futnak, amíg újra be nem jelentkezesz
+• Ha a Google megszünteti a bejelentkezést, a videók kijelentkezett állapotban futnak, amíg újra be nem jelentkezesz
 • A kijelentkezés ezzel a készülékkel való kijelentkezést is eredményezi a YouTube weboldaláról"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">A webes bejelentkezés lejárt, próbáld meg újra bejelentkezni</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Kijelentkezve a YouTube weboldalról</string>
@@ -273,23 +273,23 @@ A bejelentkezéshez nyomja meg alul a folytatás gombot"</string>
   <string name="morphe_disable_quic_protocol_title">QUIC protokoll letiltása</string>
   <!-- video.quality.prioritizeVideoQualityPatch -->
   <string name="morphe_prioritize_video_quality_title">Priorizáld a videó minőségét</string>
-  <string name="morphe_prioritize_video_quality_summary">A rendelkezésre álló legmagasabb videóminőséget prioritásba helyezi a kódolási hatékonyságnak</string>
+  <string name="morphe_prioritize_video_quality_summary">A rendelkezésre álló legmagasabb videóminőséget a kódolási hatékonyság elé helyezi</string>
   <string name="morphe_prioritize_video_quality_dialog">Ha ez a beállítás ki van kapcsolva, a régebbi videóknál előfordulhat, hogy nem érhető el videóminőségi választás</string>
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">DRC audio letiltása</string>
   <string name="morphe_disable_drc_audio_stream_summary">Az eredeti audiót játssza vissza a komprimált dinamikus tartományú verzió helyett</string>
   <string name="morphe_disable_loudness_normalization_title">Hangszint-normalizálás letiltása</string>
-  <string name="morphe_disable_loudness_normalization_summary">A hangos audiót az eredeti hangerőben játssza vissza, ehelyez a standard szintre csökkentve</string>
+  <string name="morphe_disable_loudness_normalization_summary">A hangos audiót az eredeti hangerőben játssza vissza, ehelyett, a standard szintre csökkentve</string>
   <!-- misc.audio.focus.ignoreAudioFocusPatch -->
   <string name="morphe_ignore_audio_focus_title">Audiofókusz figyelmen kívül hagyása</string>
   <string name="morphe_ignore_audio_focus_ai_hint">Keverje a hangot zenével, játékokkal, podcastekkel vagy egy másik alkalmazás streameivel úgy, hogy egyik sem állítaná meg a másikat</string>
-  <string name="morphe_ignore_audio_focus_summary">Ugyanlyen fut le, mint a hangot lejátsszó vagy rögzítő egyéb alkalmazások. A lejátszás nem áll meg telefonhívások vagy ébrendítők esetén sem</string>
+  <string name="morphe_ignore_audio_focus_summary">Egyszerre fut le, mint a hangot lejátszó vagy rögzítő egyéb alkalmazások. A lejátszás nem áll meg telefonhívások vagy ébrendítők esetén sem</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Eredeti hang kikényszerítése</string>
   <string name="morphe_force_original_audio_summary">Mindig a videó eredeti hangsávját játssza le, nem a szinkronizált változatot</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Csend kihagyása</string>
-  <string name="morphe_skip_silence_ai_hint">Ugron át a hang nélküli, csendes részeken</string>
+  <string name="morphe_skip_silence_ai_hint">Átugorja a hang nélküli, csendes részeket</string>
   <string name="morphe_skip_silence_summary">Automatikusan kihagyja a néma szüneteket a videó hangjában</string>
   <string name="morphe_skip_silence_minimum_pause_title">Minimális szünet hossza</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Csak a legalább ilyen hosszú szünetek rövidülnek le. A következő videó indításakor lép érvénybe</string>
@@ -314,7 +314,7 @@ A bejelentkezéshez nyomja meg alul a folytatás gombot"</string>
 Kérjen rövidebb kódot az MI-től, vagy illessze be a kódot részletekben"</string>
   <string name="morphe_video_effects_custom_copy_error">Hiba másolása</string>
   <string name="morphe_video_effects_custom_save_anyway">Mégis mentés</string>
-  <string name="morphe_video_effects_custom_delete_title">Törle lje az effektet?</string>
+  <string name="morphe_video_effects_custom_delete_title">Törölje az effektet?</string>
   <string name="morphe_video_effects_custom_delete_message">A(z) %s törlésre kerül</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Hálózati proxy</string>
@@ -350,14 +350,14 @@ Kérjen rövidebb kódot az MI-től, vagy illessze be a kódot részletekben"</s
   <string name="morphe_remember_video_quality_last_selected_ai_hint">Tartsa meg a választott felbontást az alkalmazás automatikus változtatása helyett</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Az egyéni minőségválasztást alkalmazza minden jövőbeli videóra</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Minőségváltás értesítései</string>
-  <string name="morphe_remember_video_quality_last_selected_toast_summary">Értesítést mutat, amikor egy új alapértelmezett minőség được mentve</string>
+  <string name="morphe_remember_video_quality_last_selected_toast_summary">Értesítést mutat, amikor egy új alapértelmezett minőség mentésre kerül</string>
   <string name="morphe_remember_video_quality_toast_mobile">Alapértelmezett mobil minőség módosítva: %s</string>
   <string name="morphe_remember_video_quality_toast_wifi">Alapértelmezett Wi-Fi minőség módosítva: %s</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_litho_title">Litho naplózás</string>
   <string name="morphe_debug_litho_entry_disabled">Kikapcsolva</string>
   <string name="morphe_debug_litho_entry_path">Útvonal</string>
-  <string name="morphe_debug_litho_entry_path_and_buffer">Út és pütyör</string>
+  <string name="morphe_debug_litho_entry_path_and_buffer">Útvonal és puffer</string>
   <string name="morphe_debug_litho_user_dialog_message">"Naplózza az alkalmazás elrendezési összetevőit, beleértve egyes felületi elemek képernyőn megjelenő szövegeit is
 
 Ez segíthet az összetevők beazonosításában egyedi szűrők készítésekor
@@ -420,14 +420,14 @@ Ha később kikapcsolod, ajánlott törölni az alkalmazás adatait, hogy elker�
   <string name="morphe_custom_font_failed_to_load">Az egyéni betűtípus betöltése nem sikerült, ezért ki van kapcsolva</string>
   <!-- layout.liquidglass.baseLiquidGlassPatch -->
   <string name="morphe_glass_style_title">Üvegstílus</string>
-  <string name="morphe_glass_style_summary">A matt üveg homályosítja azt, ami mögötte van, a folyékony üveg pedig meghajlítja azt. A Kikapcsolva opció mindenhol kikapcsolja az üvegэффектust, függetlenül attól, hogy mit választottal alul</string>
+  <string name="morphe_glass_style_summary">A matt üveg homályosítja azt, ami mögötte van, a folyékony üveg pedig meghajlítja azt. A Kikapcsolva opció mindenhol kikapcsolja az üvegeffektust, függetlenül attól, hogy mit választottal alul</string>
   <string name="morphe_glass_style_entry_frosted">Matt</string>
   <string name="morphe_glass_style_entry_liquid">Folyékony</string>
   <!-- layout.glassmenus.glassMenusPatch -->
   <string name="morphe_glass_menus_screen_title">Menük</string>
   <string name="morphe_glass_menus_title">Üveges menük engedélyezése</string>
   <string name="morphe_glass_menus_summary">Üveges megjelenítést alkalmaz a menükre és a lapátra, miközben a mögötte lévő tartalmat elmosja</string>
-  <string name="morphe_glass_menus_opacity_summary">Mibennyeg takarja a menü az elmosódott tartalmat (0 az teljesen átlátszó, 100 az átfogó)</string>
+  <string name="morphe_glass_menus_opacity_summary">Mennyire takarja a menü az elmosódott tartalmat (0 a teljesen átlátszó, 100 az átlátszatlan)</string>
   <string name="morphe_glass_menus_blur_title">Elmosódás</string>
   <string name="morphe_glass_menus_blur_summary">Mennyire mosódik el a menü mögött lévő tartalom</string>
   <string name="morphe_glass_menus_dim_title">Sötétítés</string>
@@ -470,7 +470,7 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
   <string name="morphe_ryd_statistics_millisecond_text">%s ezredmásodperc</string>
   <string name="morphe_navigation_bar_screen_summary">Válassza ki, mely gombok jelenjenek meg az alsó navigációs sávban</string>
   <string name="morphe_toolbar_screen_title">Eszköztár</string>
-  <string name="morphe_toolbar_screen_summary">Válaszd ki, mely komponensek jelenjenek meg a eszközkötben</string>
+  <string name="morphe_toolbar_screen_summary">Válaszd ki, mely komponensek jelenjenek meg az eszköztárban</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_group_content_title">Tartalom</string>
   <string name="morphe_settings_group_playback_title">Lejátszás</string>
@@ -514,7 +514,7 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
   <string name="morphe_buttons_category_title">Gombok</string>
   <string name="morphe_glass_category_title">Üveg</string>
   <string name="morphe_glass_places_category_title">Hol használható</string>
-  <string name="morphe_glass_screen_summary">Üveges effekt a navigációs sávon, a minilejárón, a menükön és az alkalmazás egyéb részein</string>
+  <string name="morphe_glass_screen_summary">Üveges effekt a navigációs sávon, a minilejátszón, a menükön és az alkalmazás egyéb részein</string>
   <string name="morphe_cancel">Mégse</string>
   <string name="morphe_comments_screen_summary">Válaszd ki, mely elemek jelenjenek meg a megjegyzéseknél</string>
   <string name="morphe_comment_translate_title">Hozzászólások fordítása</string>
@@ -583,7 +583,7 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
   <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
   <string name="morphe_discord_rpc_enabled_title">Discord Rich Presence engedélyezése</string>
   <string name="morphe_discord_rpc_account_title">Discord-fiók</string>
-  <string name="morphe_discord_rpc_account_login_failed">Sikertetlen bejelentkezés a Discordba: %s</string>
+  <string name="morphe_discord_rpc_account_login_failed">Sikertelen bejelentkezés a Discordba: %s</string>
   <string name="morphe_discord_rpc_account_no_browser">Nem sikerült bejelentkezni a Discordba, mert nincs telepített webböngésző</string>
   <string name="morphe_discord_rpc_account_summary_discord_app">Nincs szükség rá, a készüléken lévő Discord alkalmazás mutatja az aktivitását. Koppintson a bejelentkezéshez</string>
   <string name="morphe_discord_rpc_account_summary_logged_in">Bejelentkezve mint %s</string>

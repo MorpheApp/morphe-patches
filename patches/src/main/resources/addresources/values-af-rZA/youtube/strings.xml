@@ -168,7 +168,9 @@ Vereis aanmelding met jou Discord-rekening"</string>
   <string name="morphe_download_audio_language_title">Voorkeur-laaftaal vir aflaai</string>
   <string name="morphe_download_audio_language_summary">Video\'s sonder \'n oudiotraak in hierdie taal stoor die standaardtraak</string>
   <string name="morphe_download_audio_language_summary_default">Aflaaiings stoor die standaard oudiotraak van die video</string>
+  <string name="morphe_download_audio_language_summary_original">Aflaaiings stoor die oorspronklike klankspoor van die video in plaas van \'n dubbingweergawe</string>
   <string name="morphe_download_audio_language_entry_default">Standaard oudiotraak</string>
+  <string name="morphe_download_audio_language_entry_original">Oorspronklike taal</string>
   <string name="morphe_download_quality_about_title">1080p nie beskikbaar nie</string>
   <string name="morphe_download_quality_about_summary">As in-app-aflaaie nie 1080p bied nie, skakel \'Spoof toestelafmetings\' in Gevorderde instellings aan</string>
   <string name="morphe_export_video_download_load_failed">Kon nie die videoformate laai nie</string>
@@ -861,10 +863,10 @@ Om Instellings te open, aktiveer die Instellings-knoppie via:
   <string name="morphe_you_button_account_switcher_title">Kortpad vir rekeningwisselaar</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Druk en hou die \"Jy\"-knoppie in om die rekeningwisselaar oop te maak</string>
-  <string name="morphe_you_tab_icon_title">\'Jy\'-oortjie-ikoon</string>
+  <string name="morphe_you_tab_icon_title">Jy-knoppie-ikoon</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Rekeningfoto</string>
   <string name="morphe_you_tab_icon_entry_generic">Generiese rekeningikoon</string>
-  <string name="morphe_you_tab_icon_entry_library">Videobiblioteekikoon, en die oortjie word Biblioteek genoem</string>
+  <string name="morphe_you_tab_icon_entry_library">Videobiblioteek-ikoon, en die knoppie word Biblioteek genoem</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Oorlegknoppies</string>
   <string name="morphe_overlay_buttons_screen_summary">Kies watter knoppies oor die videospeler verskyn</string>
@@ -2652,10 +2654,20 @@ As jy hierdie probleme opmerk, skakel hierdie instelling af"</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• Kwaliteit kan beperk wees tot 720p</string>
   <string name="morphe_spoof_video_streams_av1_title">Laat \'Android VR\' / \'visionOS\' AV1 toe</string>
-  <string name="morphe_spoof_video_streams_av1_summary">Laat sagteware AV1-dekodering toe wanneer die \'Android VR\' / \'visionOS\'-kliënt gebruik word</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Laat sagsware AV1-dekodering toe wanneer die \'Android VR\' / \'visionOS\'-kliënt gebruik word</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Aktivering van hierdie instelling mag sagteware-AV1-dekodering gebruik.
 
 Video-afspeeling met AV1 kan hakkel of rame laat val"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Laat sagsware AV1-dekodering toe</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Gebruik die verwerker om AV1 te dekodeer as die toestel geen hardeware AV1-dekodeerder het nie. Batteryvoortduring mag baie swak wees. Vereis dat \'Videokodek\' op \'Standaard\' gestel is</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Waarskuwing: Batterylewe kan baie swakker wees
+
+Sagteware AV1-dekodering gebruik die verwerker vir die hele video:
+• Jou battery sal vinniger opraak
+• Toestel kan oorverhit en stadiger word
+• Terugspeel kan hakkel, raampies verloor of vries
+
+Skakel dit slegs aan as jy hierdie probleme aanvaar. As jy dit opmerk, skakel hierdie instelling af"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Speler JavaScript variant</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Wys vervalsing in \'Statistieke vir nerds\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

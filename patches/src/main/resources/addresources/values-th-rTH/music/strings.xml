@@ -473,7 +473,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_light_theme_title">ธีมสว่าง</string>
   <string name="morphe_music_theme_colors_summary">ธีมสว่าง, พื้นหลัง, ข้อความ และสีเน้นของแอป</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_miniplayer_color_entry_default">ค่าเริ่มต้นThe</string>
+  <string name="morphe_music_miniplayer_color_entry_default">ค่าเริ่มต้น</string>
   <string name="morphe_music_miniplayer_color_entry_match_player">ให้ตรงกับเครื่องเล่นเต็มหน้าจอ</string>
   <string name="morphe_music_custom_miniplayer_color_title">สีแบบกำหนดเอง</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">สีของมินิเพลเยอร์</string>
@@ -493,8 +493,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">ช่วยให้สามารถปิดมินิเพลเยอร์ได้โดยการปัดลง</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">ปุ่มย้อนกลับเปิดหน้าหลักก่อนปิดแอป</string>
-  <string name="morphe_music_back_opens_home_summary">การย้อนกลับจากแท็บอื่นจะเปิดแท็บหน้าหลัก ในแท็บหน้าหลัก การย้อนกลับสองครั้งจะปิดแอป</string>
+  <string name="morphe_music_back_action_title">การย้อนกลับจากแท็บ</string>
+  <string name="morphe_music_back_action_entry_close_app">ปิดแอป</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">เปิดหน้าแรก ย้อนกลับสองครั้งเพื่อปิด</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">เปิดหน้าแรก ย้อนกลับหนึ่งครั้งเพื่อปิด</string>
   <string name="morphe_music_back_opens_home_toast">กดย้อนกลับอีกครั้งเพื่อปิดแอป</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">ซ่อนปุ่มหน้าแรก</string>
@@ -726,6 +728,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_yandex_music_video_shot_title">วิดีโอช็อตของ Yandex Music</string>
   <string name="morphe_music_yandex_music_video_shot_summary">แสดงวิดีโอช็อตของ Yandex Music เป็นพื้นหลังของเครื่องเล่น หากเพลงนั้นมีข้อมูลดังกล่าว ไม่สามารถใช้งานได้ในบางประเทศ</string>
   <string name="morphe_music_artwork_background_brightness_title">ความสว่างของวิดีโอพื้นหลัง</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">ซ่อนการไล่ระดับสีด้านล่าง</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">แสดงวิดีโอพื้นหลังลงไปจนถึงด้านล่างของเครื่องเล่น โดยไม่มีการไล่ระดับสีที่บดบังส่วนล่าง</string>
   <string name="morphe_music_apple_music_artwork_title">ภาพอาร์ตเวิร์กแบบเคลื่อนไหวของ Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">แสดงอาร์ตเวิร์กอัลบั้มแบบเคลื่อนไหวของ Apple Music ในเครื่องเล่น หากอัลบั้มนั้นมีข้อมูลดังกล่าว</string>
   <string name="morphe_music_animated_artwork_priority_title">อาร์ตเวิร์กที่ต้องการ</string>
@@ -926,6 +930,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_current_button_summary">แสดงปุ่มที่ใช้สำหรับกระโดดกลับไปยังบรรทัดที่กำลังร้องอยู่ ขณะเลื่อนเนื้อเพลงด้วยตนเอง</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">แสดงปุ่มเต็มหน้าจอ</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">แสดงปุ่มสำหรับขยายเนื้อเพลงให้เต็มหน้าจอขณะเลื่อนเนื้อเพลงด้วยตนเอง</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">เนื้อเพลงเต็มหน้าจอในแนวนอน</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">บนแท็บเล็ตในแนวนอน ปุ่มเนื้อเพลงจะเปิดเนื้อเพลงแบบเต็มหน้าจอ</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">หน้าปกในโหมดเต็มจอแนวนอน</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">แสดงภาพปกอัลบั้มข้างเนื้อเพลงในแนวนอน ปิดเพื่อให้เนื้อเพลงใช้ความกว้างเต็ม ภาพปกยังทำหน้าที่เป็นปุ่มควบคุมการเล่นแบบง่าย: ปัดซ้ายหรือขวาเพื่อข้ามเพลง ปัดขึ้นหรือลงเพื่อสลับแสดงชื่อเพลงและศิลปิน แตะเพื่อเล่นหรือหยุดชั่วคราว และกดค้างเพื่อสลับรูปแบบภาพปก</string>
   <string name="morphe_music_lyrics_fullscreen_enter">เนื้อเพลงเต็มหน้าจอ</string>
@@ -1189,11 +1195,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_filter_title">นิพจน์ทั่วไปสำหรับกรองเนื้อเพลง</string>
   <string name="morphe_music_lyrics_text_filter_summary">นิพจน์ทั่วไปที่ใช้กับเนื้อเพลงต้นฉบับเท่านั้น (ไม่รวมคำแปลหรือข้อความแบบโรมัน) เว้นว่างเพื่อปิดใช้งาน</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">เครื่องหมายบรรทัดข้อมูล</string>
-  <string name="morphe_music_lyrics_credit_line_regex_summary">หากเนื้อเพลงถูกกรองไปไว้ด้านล่างอย่างไม่ถูกต้อง ให้ปรับหรือล้างค่าตรงนี้ คำกำกับที่คั่นด้วยเครื่องหมายจุลภาค: บรรทัดที่มีคำกำกับตามด้วยเครื่องหมายทวิภาคจะแสดงเป็นข้อมูลเครดิตที่ด้านล่าง เว้นว่างเพื่อปิดใช้</string>
+  <string name="morphe_music_lyrics_credit_line_regex_summary">หากเนื้อเพลงถูกกรองไปไว้ด้านล่างอย่างไม่ถูกต้อง ให้ปรับหรือล้างค่าตรงนี้ คำกำกับที่คั่นด้วยเครื่องหมายจุลภาค: บรรทัดที่มีคำกำกับตามด้วยเครื่องหมายทวิภาคจะแสดงเป็นข้อมูลเครดิตที่ด้านล่าง เว้นว่างเพื่อปิดใช้งาน</string>
   <string name="morphe_music_lyrics_force_capitalize_title">การปรับรูปแบบข้อความให้เป็นมาตรฐาน</string>
   <string name="morphe_music_lyrics_force_capitalize_summary">ปรับการใช้ตัวอักษรพิมพ์ใหญ่ของเนื้อเพลงให้เป็นมาตรฐาน: ตัวอักษรแรกของแต่ละบรรทัด, สรรพนาม \"I\" และคำย่อภาษาละติน, ซีริลลิก และกรีกที่พบบ่อย ในขณะที่ยังคง i.e./e.g./т.д./π.χ. เป็นตัวพิมพ์เล็ก และไม่แตะต้องคำที่มีการผสมตัวพิมพ์ใหญ่-เล็กโดยตั้งใจ</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">ลบเครื่องหมายวรรคตอนท้ายประโยค</string>
-  <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">ลบจุดทศนิยม จุลภาค ทวิภาค และอัฒภาคที่ท้ายบรรทัดของเนื้อเพลง โดยจะยังคงเครื่องหมายคำถาม เครื่องหมายตกใจ จุดไข่ปลา อัญประกาศ และวงเล็บไว้</string>
+  <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">ลบจุด จุลภาค ทวิภาค และอัฒภาคที่ท้ายบรรทัดของเนื้อเพลง โดยจะยังคงเครื่องหมายคำถาม เครื่องหมายตกใจ จุดไข่ปลา อัญประกาศ และวงเล็บไว้</string>
   <string name="morphe_music_lyrics_han_form_title">การแปลงรูปแบบอักษรจีน</string>
   <string name="morphe_music_lyrics_han_form_summary">เมื่อเปิดใช้งาน จะทำตามภาษาเป้าหมายของการแปลเพื่อแปลงเนื้อเพลงระหว่างตัวย่อและตัวเต็ม</string>
   <string name="morphe_music_lyrics_text_size_title">รูปแบบตัวอักษร</string>
@@ -1245,7 +1251,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_refreshing">กำลังรีเฟรช</string>
   <string name="morphe_music_lyrics_refreshed">รีเฟรชแล้ว</string>
   <string name="morphe_music_lyrics_transcribe_key_title">คีย์ API ของ QuickLRC</string>
-  <string name="morphe_music_lyrics_transcribe_key_summary">QuickLRC เขียนตัวอักษรหรือจับคู่เวลากับเนื้อเพลงสำหรับแทร็กปัจจุบัน</string>
+  <string name="morphe_music_lyrics_transcribe_key_summary">QuickLRC ถอดเสียงหรือจับคู่เวลากับเนื้อเพลงสำหรับแทร็กปัจจุบัน</string>
   <string name="morphe_music_lyrics_transcribe_key_set_summary">รหัส QuickLRC ถูกบันทึกแล้ว ใช้ปุ่มจัดตำแหน่งในกล่องโต้ตอบค้นหาเนื้อเพลง หรือข้อความแจ้งเตือนบนแผงควบคุมเมื่อแทร็กไม่มีเนื้อเพลง</string>
   <string name="morphe_music_lyrics_transcribe_key_saved">บันทึกคีย์ API ของ QuickLRC เรียบร้อยแล้ว</string>
   <string name="morphe_music_lyrics_transcribe_key_rejected">QuickLRC ไม่ได้ยอมรับคีย์นั้น</string>
@@ -1306,7 +1312,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_config_story_prompt_label">พรอมต์เรื่องราว</string>
   <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">พรอมต์คำสำคัญ</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">URL จุดสิ้นสุด API (เช่น https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
-  <string name="morphe_music_lyrics_ai_prompt_dialog_hint">ตัวสำรอง: {task}, {language}, {title}, {artist}, {count}, {lines}. ส่วนที่ไม่รู้จักจะคงไว้ตามที่พิมพ์</string>
+  <string name="morphe_music_lyrics_ai_prompt_dialog_hint">ตัวยึดตำแหน่ง: {task}, {language}, {title}, {artist}, {count}, {lines}. ส่วนที่ไม่รู้จักจะคงไว้ตามที่พิมพ์</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">บันทึกการตั้งค่าแล้ว แต่ยังไม่สามารถใช้งาน AI endpoint ได้</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">บันทึกการตั้งค่าแล้ว</string>
   <string name="morphe_music_lyrics_ai_config_toast_slot_saved">บันทึกไปยังช่อง %s แล้ว</string>

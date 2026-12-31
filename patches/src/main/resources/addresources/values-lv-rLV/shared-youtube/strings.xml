@@ -35,7 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Restartējiet, lai pabeigtu konfigurēšanu</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Lietotnes nosaukums</string>
-  <string name="morphe_custom_branding_name_ai_hint">Nosaukums, kas tiek rādīts zem lietotnes ikonas palaiidējam</string>
+  <string name="morphe_custom_branding_name_ai_hint">Nosaukums, kas tiek rādīts zem lietotnes ikonas palaidējam</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_colors_title">Tēmas krāsas</string>
   <string name="morphe_theme_colors_summary">Lietotnes fona, teksta un akcentu krāsas</string>
@@ -82,13 +82,13 @@ Second \"item\" text"</string>
 
 Pārbaudiet, vai paketes nosaukums ir pareizs un vai lietotne ir instalēta"</string>
   <string name="morphe_external_downloader_empty_warning">Paketes nosaukums nevar būt tukšs</string>
-  <string name="morphe_export_download_folder_dialog_title">Eksporta mapē</string>
+  <string name="morphe_export_download_folder_dialog_title">Eksporta mape</string>
   <string name="morphe_export_download_folder_change">Mainīt mapi</string>
   <string name="morphe_export_download_folder_changed">Eksporta mape mainīta</string>
   <string name="morphe_export_download_folder_reset">Eksporta mape atstādīta</string>
-  <string name="morphe_export_download_folder_missing">Neizdevās atrast eksporta mapē %s</string>
+  <string name="morphe_export_download_folder_missing">Neizdevās atrast eksporta mapi %s</string>
   <string name="morphe_export_download_flyout_title">Eksportēt uz ierīci</string>
-  <string name="morphe_export_download_canceled">Eksports atcelta</string>
+  <string name="morphe_export_download_canceled">Eksports atcelts</string>
   <string name="morphe_offline_video_quality_1440p">Quad HD (1440p)</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Pielāgots</string>
@@ -126,10 +126,10 @@ Lai mainītu ikonu visur, veiciet lāpīšanu vēlreiz un mainiet 'Lietotnes iko
 Ja esat YouTube Premium lietotājs, šis iestatījums var nebūt nepieciešams"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
   <string name="morphe_spoof_video_streams_unavailable_summary">Lai izmantotu šo funkciju, izslēdziet \'Morphe MicroG straumju viltošana\'</string>
-  <string name="morphe_spoof_video_streams_ai_hint">Labo video, kas neatšķiras, nepārtraukti ielādējas vai buferē, vai rāda atskaītes kļūdu vai ziņojumu \"saturs nav pieejams\"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Labo video, kas neatskaņojas, nepārtraukti ielādējas vai buferē, vai rāda atskaņošanas kļūdu vai ziņojumu \"saturs nav pieejams\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Neizdevās iegūt nevienas klienta straumes</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Noklusējumalients nedarbojas</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Noklusējuma klients nedarbojas</string>
   <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s vairākas reizes pēc kārtas nedarbojās, bet %2$s darbojās.
 
 Izveidot %2$s par noklusējuma klientu?"</string>
@@ -155,23 +155,23 @@ Nospiediet OK, lai atvērtu Android System WebView"</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Izmantot QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Deobfuskācijai izmantot QuackJS vietā yt-dlp-ejs (WebView)</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript dzinēja skripti</string>
-  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript kods, kas tiek izdarīts WebView (V8) JavaScript dzinējā pirms spēlētāja JavaScript faila ielādes
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript kods, kas tiek izpildīts WebView (V8) JavaScript dzinējā pirms spēlētāja JavaScript faila ielādes
 
 Dzinējs atšifrē tikai to klientu video plūdes, kuriem tas ir nepieciešams"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript dzinēja skriptu kļūda: %s</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Tīmekļa lapas skripti</string>
-  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript kods, kas tiek izdarīts tīmekļa vietnes lapā, kuru Web un Mobile Web klienti atver, lai iegūtu straumēšanas sesiju, kad lapa sāk ielādēties
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript kods, kas tiek izpildīts tīmekļa vietnes lapā, kuru Web un Mobile Web klienti atver, lai iegūtu straumēšanas sesiju, kad lapa sāk ielādēties
 
 Kļūda var apturēt šo klientu video straumes"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
-  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Tiek izdarīts vienreiz katrā lapā, kad lapa sāk ielādēties, pirms lapas spēlēja
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Tiek izpildīts vienreiz katrā lapā, kad lapa sāk ielādēties, pirms lapas spēlētāja
 // Kļūda tiek rādīta paziņojumā. Pēc izmaiņām restartējiet lietotni
 
 // Iestatiet vērtību, pirms lapas spēlērs to nolasa
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Apsedziet lapas funkciju, piemēram, tās tīkla pieprasījumus
+// Ietiniet lapas funkciju, piemēram, tās tīkla pieprasījumus
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
@@ -183,15 +183,15 @@ JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Izdariet kodu, kad lapa ir ielādēta. console.error tiek rādīts atlabas žurnālā
+// Izpildiet kodu, kad lapa ir ielādēta. console.error tiek rādīts atkļūdošanas žurnālā
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Tīmekļa vietnes lapas skriptu kļūda: %s</string>
   <string name="morphe_spoof_video_streams_website_unusual_traffic">Google bloķēja tīmekļa klienta lapu neparastas trafika dēļ (google.com/sorry). Šī nav YouTube bota pārbaude. Tiek izmantots cits klients</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Piecelgšanās \'Android VR\'</string>
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' prasīta atsevišķa pierakstīšanās. Pieskarieties šeit, lai turpinātu</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Pieslēgšanās \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' prasa atsevišķu pierakstīšanos. Pieskarieties šeit, lai turpinātu</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Šobrīd pierakstīts \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Lai izmantotu šo funkciju, mainiet \'Noklusējuma klients\' uz \'Android VR\'</string>
@@ -222,20 +222,20 @@ Lai pieslēgtos, zemāk nospiediet pogu Turpināt"</string>
 • Ja šī lietotne netiek izmantota 6 mēnešus, Google izdzēs šo autentifikāciju
 • Jums būs jāpieslēdzas vēlreiz, ja mainīsiet savu Google paroli vai noņemiet šo ierīci no saviem Google iestatījumiem"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web pieslēgšanās</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Nekā Obligāti: pietiecieties YouTube tīmekļa vietnei, lai atskañotu video ar savu kontu. Pieskarieties šeit, lai turpinātu</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Neobligāti: pieslēdzieties YouTube tīmekļa vietnei, lai atskaņotu video ar savu kontu. Pieskarieties šeit, lai turpinātu</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Šobrīd pieslēgts pie YouTube tīmekļa vietnes</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Lai izmantotu šo funkciju, mainiet \'Noklusējuma klients\' uz tīmekļa klientu</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">Pieslēdzieties YouTube tīmekļa vietnei</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Tīmekļa klienti atskaņo video bez pierakstīšanās vai pēc pierakstīšanās YouTube tīmekļa vietnē
 
-• Būjot pierakstītam, var atskaņot video, kuriem nepieciešams konts, piemēram, video ar vecuma ierobežojumiem
+• Ja esat pierakstījies, var atskaņot video, kuriem nepieciešams konts, piemēram, video ar vecuma ierobežojumiem
 • Google pierakstīšanās lapa atveras šajā lietotnē
 • Pierakstīšanās tiek izmantota tikai tā, lai iegūtu video, kurus atskaņojat
 • Pierakstīšanās tiek saglabāta tikai šajā ierīcē
-• Katram tīmekļa klientam ir sava pierakstīšanās izvēlētajam noklūstam klientam
+• Katram tīmekļa klientam ir sava pierakstīšanās izvēlētajam noklusējuma klientam
 
-Lai pierakstītos, nospiediet turpmākālīgo pogu \"Turpināt\""</string>
+Lai pierakstītos, nospiediet zemāk esošo pogu \"Turpināt\""</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Pierakstīšanās saglabāta
 
 • Jūsu Morphe iestatījumos netiks importēta/eksportēta pierakstīšanās YouTube tīmekļa vietnē
@@ -273,13 +273,13 @@ Lai pierakstītos, nospiediet turpmākālīgo pogu \"Turpināt\""</string>
   <string name="morphe_disable_quic_protocol_title">Atslēgt QUIC protokolu</string>
   <!-- video.quality.prioritizeVideoQualityPatch -->
   <string name="morphe_prioritize_video_quality_title">Prioritizēt video kvalitāti</string>
-  <string name="morphe_prioritize_video_quality_summary">Prioritizē augstāko pieejamo video kvalitāti, nodalot to no kodeka efektivitātes</string>
-  <string name="morphe_prioritize_video_quality_dialog">Ja šī iestatījums ir izslēgts, vecākiem video var nebūt pieejamas video kvalitātes iespējas</string>
+  <string name="morphe_prioritize_video_quality_summary">Prioritizē augstāko pieejamo video kvalitāti, pār kodeka efektivitāti</string>
+  <string name="morphe_prioritize_video_quality_dialog">Ja šis iestatījums ir izslēgts, vecākiem video var nebūt pieejamas video kvalitātes iespējas</string>
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">Aizliegt DRC audio</string>
   <string name="morphe_disable_drc_audio_stream_summary">Atskaņo oriģinālo audio vietā versijai ar komprimētu dinamikas diapazonu</string>
   <string name="morphe_disable_loudness_normalization_title">Aizliegt skaļuma normalizāciju</string>
-  <string name="morphe_disable_loudness_normalization_summary">Atskaņo skaļu audio tās oriģinālajā skaļumā, nepiestādāmu to līdz standartlīmenim</string>
+  <string name="morphe_disable_loudness_normalization_summary">Atskaņo skaļu audio tās oriģinālajā skaļumā, nemazinot to līdz standarta līmenim</string>
   <!-- misc.audio.focus.ignoreAudioFocusPatch -->
   <string name="morphe_ignore_audio_focus_title">Ignorēt audio fokusu</string>
   <string name="morphe_ignore_audio_focus_ai_hint">Sajaucet skaņu ar mūziku, spēlēm, podkāstiem vai citas lietotnes straumei, lai neviena no tām nepārtrauktu otru</string>
@@ -297,7 +297,7 @@ Lai pierakstītos, nospiediet turpmākālīgo pogu \"Turpināt\""</string>
   <string name="morphe_video_effect_title">Video efekts</string>
   <string name="morphe_video_effect_entry_none">Izslēgts</string>
   <string name="morphe_video_effects_custom_title">Rediģēt video efektus</string>
-  <string name="morphe_video_effects_custom_summary">Mainīt, pāvērdēt, dzēst vai pievienot video efektus. Efekti ir shader koda, tāpēc AI tērzētājs var rakstīt jaunus</string>
+  <string name="morphe_video_effects_custom_summary">Mainīt, pārdēvēt, dzēst vai pievienot video efektus. Efekti ir shader koda, tāpēc AI tērzētājs var rakstīt jaunus</string>
   <string name="morphe_video_effects_custom_empty">Nav videoefektu. Pieskarieties pie Pievienot efektu, lai izveidotu jaunu</string>
   <string name="morphe_video_effects_custom_add">Pievienot efektu</string>
   <string name="morphe_video_effects_custom_restore">Atiestatīt uz noklusējumu</string>
@@ -309,9 +309,9 @@ Lai pierakstītos, nospiediet turpmākālīgo pogu \"Turpināt\""</string>
   <string name="morphe_video_effects_custom_error_message">"Video tiek rādīti bez efekta, līdz kods tiek labots. Nosūtiet šo kļūdu AI, kas rakstīja kodu:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kods beidzas funkcijas vai komentāra vidū, tāpēc tas, iespējams, tika nogriezts kopēšanas vai ielipīšanas laikā. Ielipīts teksts var tikt nogriezts pie %s rakstzīmēm.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kods beidzas funkcijas vai komentāra vidū, tāpēc tas, iespējams, tika nogriezts kopēšanas vai ielīmēšanas laikā. Ielīmēts teksts var tikt nogriezts pie %s rakstzīmēm.
 
-Lūdziet AI shorter kodu vai ielipiet kodu pa daļām"</string>
+Lūdziet AI īsāku kodu vai ielīmējiet kodu pa daļām"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopēšanas kļūda</string>
   <string name="morphe_video_effects_custom_save_anyway">Saglabāt jebkurā gadījumā</string>
   <string name="morphe_video_effects_custom_delete_title">Dzēst efektu?</string>
@@ -336,7 +336,7 @@ Lūdziet AI shorter kodu vai ielipiet kodu pa daļām"</string>
   <string name="morphe_proxy_allow_direct_fallback_title">Atļaut tiešu rezervu</string>
   <string name="morphe_proxy_allow_direct_fallback_summary">Savienoties tieši, ja proksi nedarbojas</string>
   <!-- ad.hideFullscreenAdsPatch -->
-  <string name="morphe_hide_fullscreen_ads_title">Slēpt pilnkrāna reklāmas</string>
+  <string name="morphe_hide_fullscreen_ads_title">Slēpt pilnekrāna reklāmas</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
           'Android Studio' and 'Android VR Downgraded' must be kept untranslated. -->
   <string name="morphe_force_original_audio_not_available">Lai izmantotu šo funkciju, mainiet \'Viltot video straumes\' uz jebkuru klientu, izņemot \'Android Studio\' un \'Android VR Downgraded\'</string>
@@ -362,14 +362,14 @@ Lūdziet AI shorter kodu vai ielipiet kodu pa daļām"</string>
 
 Tas var palīdzēt identificēt komponentes, izveidojot pielāgotus filtrus.
 
-Tomēr tiks reģistrēti arī 일부 lietotāja dati, piemēram, jūsu IP adrese"</string>
+Tomēr tiks reģistrēti arī daži lietotāja dati, piemēram, jūsu IP adrese"</string>
   <!-- Custom filter -->
   <string name="morphe_custom_filter_screen_title">Pielāgots filtrs</string>
   <string name="morphe_custom_filter_screen_summary">Konfigurējiet pielāgotus filtrus, lai slēptu jebkuru komponenti</string>
   <string name="morphe_custom_filter_title">Iespējot pielāgotu filtru</string>
   <!-- 'Component path builder strings' is the technical name for identifying the Litho UI layout items to hide. This is an advanced feature and most users will never use this. -->
   <string name="morphe_custom_filter_strings_summary">Filtrējamo komponentu ceļu virkņu saraksts, atdalīts ar jaunām rindām</string>
-  <string name="morphe_custom_filter_toast_invalid_syntax">Nederīgs pielagots filtrs: %s</string>
+  <string name="morphe_custom_filter_toast_invalid_syntax">Nederīgs pielāgots filtrs: %s</string>
   <!-- layout.hide.settingsmenu.hideSettingsMenuFilterPatch -->
   <string name="morphe_settings_menu_filter_screen_title">Iestatījumu izvēlnes filtrs</string>
   <string name="morphe_settings_menu_filter_screen_summary">Slēpt elementus standarta lietotnes iestatījumu ekrānā pēc to redzamā nosaukuma</string>
@@ -380,7 +380,7 @@ Tomēr tiks reģistrēti arī 일부 lietotāja dati, piemēram, jūsu IP adrese
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG straumju viltošana</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Atspējots</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG vietējais spoofing (iesakāts)</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG vietējais spoofing (ieteicams)</string>
   <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API spoofing</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Atjauniniet MicroG. Instalētā versija neatbalsta straumju viltošanu</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG straumju viltošana nedarbojas</string>
@@ -430,7 +430,7 @@ Ja vēlāk šo funkciju izslēdz, ieteicams notīrīt lietotnes datus, lai novē
   <string name="morphe_glass_menus_opacity_summary">Cik ļoti izvēlne pārklāj blurētu saturu (0 ir caurspīdīgs, 100 ir necaurspīdīgs)</string>
   <string name="morphe_glass_menus_blur_title">Blurēšana</string>
   <string name="morphe_glass_menus_blur_summary">Cik ļoti saturs aiz izvēlnes ir izblurēts</string>
-  <string name="morphe_glass_menus_dim_title">Pamākslēšana</string>
+  <string name="morphe_glass_menus_dim_title">Aptumšošana</string>
   <string name="morphe_glass_menus_dim_summary">Cik ļoti ekrāns ap apakšlapu ir aptumšināts</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <!-- Brief notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -472,8 +472,8 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <string name="morphe_toolbar_screen_title">Rīkjosla</string>
   <string name="morphe_toolbar_screen_summary">Izvēlieties, kuras komponentes parādās rīkjoslā</string>
   <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Satura</string>
-  <string name="morphe_settings_group_playback_title">Atgrozīšana</string>
+  <string name="morphe_settings_group_content_title">Saturs</string>
+  <string name="morphe_settings_group_playback_title">Atskaņošana</string>
   <string name="morphe_settings_group_integrations_title">Integrācijas</string>
   <string name="morphe_settings_group_app_title">Lietotne</string>
   <string name="morphe_comments_screen_title">Komentāri</string>
@@ -549,7 +549,7 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <string name="morphe_hide_video_ads_title">Slēpt video reklāmas</string>
   <string name="morphe_loading">Ielādē...</string>
   <string name="morphe_name">Vārds</string>
-  <string name="morphe_navigation_bar_glass_size_button_spacing">Pogru attālums</string>
+  <string name="morphe_navigation_bar_glass_size_button_spacing">Pogu attālums</string>
   <string name="morphe_navigation_bar_glass_size_buttons_shown">Rādītas pogas: %1$s no %2$s</string>
   <string name="morphe_navigation_bar_glass_size_height">Augstums</string>
   <string name="morphe_navigation_bar_glass_size_width">Maksimālais platums</string>
@@ -581,7 +581,7 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <!-- interaction.discordrpc.discordRpcPatch -->
   <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
   <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_discord_rpc_enabled_title">Ienablet Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Iespējot Discord Rich Presence</string>
   <string name="morphe_discord_rpc_account_title">Discord konts</string>
   <string name="morphe_discord_rpc_account_login_failed">Neizdevās pieslēgties Discord: %s</string>
   <string name="morphe_discord_rpc_account_no_browser">Neizdevās pieslēgties Discord, jo nav instalēts tīmekļa pārlūks</string>
@@ -593,12 +593,12 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <string name="morphe_discord_rpc_activity_name_title">Aktivitātes nosaukums</string>
   <string name="morphe_discord_rpc_activity_name_entry_custom">Pielāgots</string>
   <string name="morphe_discord_rpc_button_label_title">Pogas apraksts</string>
-  <string name="morphe_discord_rpc_custom_activity_name_title">Pielagots darbības nosaukums</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Pielāgots darbības nosaukums</string>
   <string name="morphe_discord_rpc_details_template_title">Pirmā rinda</string>
   <string name="morphe_discord_rpc_display_category_title">Rādīšana</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Slēpt, kad apturēts</string>
   <string name="morphe_discord_rpc_show_buttons_title">Rādīt pogu</string>
-  <string name="morphe_discord_rpc_show_timestamps_title">Rādīt laika zīmējumus</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Rādīt laika zīmogus</string>
   <string name="morphe_discord_rpc_state_template_title">Otrā rinda</string>
   <string name="morphe_discord_rpc_templates_category_title">Teksts</string>
 </resources>

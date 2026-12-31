@@ -113,7 +113,7 @@ Ova postavka neće promeniti ikonu na sledećim mestima:
 Da biste promenili ikonu svuda, ponovo izvršite patch i promenite opciju patch-a „App icon“."</string>
   <string name="morphe_custom_branding_notification_icon_title">Ikona obaveštenja</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Mala ikona u statusnoj traci i obaveštenjima</string>
-  <string name="morphe_custom_branding_notification_icon_entry_1">Uparite ikonu aplikacije</string>
+  <string name="morphe_custom_branding_notification_icon_entry_1">Uskladite ikonu aplikacije</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
   <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe obaveštenje</string>
@@ -168,22 +168,22 @@ Greška može zaustaviti video strimove ovih klijenata"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Pokreće se jednom na svakoj stranici, kada stranica počne da se učitava, pre plejera na stranici
 // Greška se prikazuje u obliku obaveštenja. Ponovo pokrenite aplikaciju nakon promene
 
-// Set a value before the player of the page reads it
+// Postavi vrednost pre nego što je plejer stranice pročitao
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Wrap a function of the page, such as its network requests
+// Omotaj funkciju stranice, na primer njene mrežne zahteve
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
 };
 
-// Change the data the page reads
+// Promeni podatke koje stranica čita
 const parse = JSON.parse;
 JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Run code once the page is loaded. console.error is shown in the debug log
+// Pokreni kod kada se stranica učita. console.error se prikazuje u debug logu
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
@@ -261,7 +261,7 @@ Da biste se prijavili, pritisnite „Nastavi“ ispod"</string>
   <string name="morphe_notification_media_prev_next_title">Dugmad Prethodno i Sledeće</string>
   <string name="morphe_notification_media_prev_next_ai_hint">Neka dugmad na obaveštenju i zaključanom ekranu preskaču unapred i unazad umesto da menjaju numere</string>
   <string name="morphe_notification_media_prev_next_summary">Za kontrole medija na obaveštenju, zaključanom ekranu i slušalicama</string>
-  <string name="morphe_notification_media_prev_next_entry_change_video">Promeni videe</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Promeni video snimke</string>
   <string name="morphe_notification_media_prev_next_entry_seek">Premotavanje unazad i unapred</string>
   <string name="morphe_notification_media_prev_next_entry_hide">Sakrij</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Dužina brzanja unazad</string>
@@ -281,7 +281,7 @@ Da biste se prijavili, pritisnite „Nastavi“ ispod"</string>
   <string name="morphe_disable_loudness_normalization_title">Onemogući normalizaciju glasnoće</string>
   <string name="morphe_disable_loudness_normalization_summary">Reprodukuje glasan audio na originalnoj jačini umesto da ga smanji na standardni nivo</string>
   <!-- misc.audio.focus.ignoreAudioFocusPatch -->
-  <string name="morphe_ignore_audio_focus_title">Ignoriši fokus audio zapisivanja</string>
+  <string name="morphe_ignore_audio_focus_title">Ignoriši audio fokus</string>
   <string name="morphe_ignore_audio_focus_ai_hint">Mešaj zvuk sa muzikom, igrama, podkastovima ili strimom iz druge aplikacije bez toga da jedna pauzira drugu</string>
   <string name="morphe_ignore_audio_focus_summary">Pušta zvuk istovremeno sa drugim aplikacijama koje puštaju ili snimaju zvuk. Reprodukcija se takođe ne pauzira prilikom telefonskih poziva ili alarma</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
@@ -309,7 +309,7 @@ Da biste se prijavili, pritisnite „Nastavi“ ispod"</string>
   <string name="morphe_video_effects_custom_error_message">"Video snimci se prikazuju bez efekta dok kod ne bude ispravljen. Prosledite ovu grešku veštačkoj inteligenciji koja je napisala kod:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kod se završava unutar funkcije ili komentara, tako da je verovatno odsečen prilikom kopiranja ili lepljenja. Zalijepljeni tekst može biti odsečen na %s karaktera.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kod se završava unutar funkcije ili komentara, tako da je verovatno odsečen prilikom kopiranja ili lepljenja. Zalepljeni tekst može biti odsečen na %s karaktera.
 
 Zatražite od AI-ja kraći kod ili zalepite kod u delovima"</string>
   <string name="morphe_video_effects_custom_copy_error">Greška pri kopiranju</string>

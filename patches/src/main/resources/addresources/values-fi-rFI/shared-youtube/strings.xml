@@ -137,7 +137,7 @@ Asetetaanko %2$s oletusasiakkaaksi?"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">Tämän asetuksen poistaminen käytöstä voi aiheuttaa toisto-ongelmia</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView on tai poistettu käytöstä tai sitä ei ole asennettu.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView on poistettu käytöstä tai sitä ei ole asennettu.
 
 Videon toistaminen vaatii Android System WebView'n. Ota se käyttöön ja päivitä se uusimpaan versioon.
 
@@ -168,22 +168,22 @@ Virhe voi pysäyttää näiden asiakasohjelmien videovirrat"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Suoritetaan kerran jokaisella sivulla, kun sivu alkaa latautua, ennen sivun soitinta
 // Virhe näytetään ilmoituksessa. Käynnistä sovellus uudelleen muutoksen jälkeen
 
-// Set a value before the player of the page reads it
+// Aseta arvo ennen kuin sivun soitin lukee sen
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Wrap a function of the page, such as its network requests
+// Kääri sivun funktio, kuten sen verkkopyynnöt
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
 };
 
-// Change the data the page reads
+// Muuta dataa, jonka sivu lukee
 const parse = JSON.parse;
 JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Run code once the page is loaded. console.error is shown in the debug log
+// Suorita koodi, kun sivu on latautunut. console.error näytetään virheenkorjauslokissa
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
@@ -277,7 +277,7 @@ Kirjautuaksesi paina alla olevaa Jatka-painiketta"</string>
   <string name="morphe_prioritize_video_quality_dialog">Jos tämä asetus on pois päältä, vanhemmissa videoissa ei välttämättä näy videon laatuasetuksia</string>
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">Poista DRC-ääni käytöstä</string>
-  <string name="morphe_disable_drc_audio_stream_summary">Toistaa alkuperäinen ääni version sijaan, jossa on pakattu dynaaminen alue</string>
+  <string name="morphe_disable_drc_audio_stream_summary">Toistaa alkuperäisen äänen version sijaan, jossa on pakattu dynaaminen alue</string>
   <string name="morphe_disable_loudness_normalization_title">Poista voimakkuuden normalisointi käytöstä</string>
   <string name="morphe_disable_loudness_normalization_summary">Toistaa kovan äänen alkuperäisellä voimakkuudella sen sijaan, että se lasketaan standarditasolle</string>
   <!-- misc.audio.focus.ignoreAudioFocusPatch -->
@@ -312,7 +312,7 @@ Kirjautuaksesi paina alla olevaa Jatka-painiketta"</string>
   <string name="morphe_video_effects_custom_cut_off_message">"Koodi päättyy funktion tai kommentin sisälle, joten se on todennäköisesti katkennut kopioinnin tai liittämisen aikana. Liitetty teksti voi katketa %s merkin kohdalla.
 
 Pyydä tekoälyltä lyhyempää koodia tai liitä koodi osissa"</string>
-  <string name="morphe_video_effects_custom_copy_error">Kopiointivirhe</string>
+  <string name="morphe_video_effects_custom_copy_error">Kopioi virhe</string>
   <string name="morphe_video_effects_custom_save_anyway">Tallenna silti</string>
   <string name="morphe_video_effects_custom_delete_title">Poistetaanko efekti?</string>
   <string name="morphe_video_effects_custom_delete_message">%s poistetaan</string>
@@ -458,7 +458,7 @@ Katsomasi videon tunnus lähetetään Return YouTube Dislike -rajapintaan, ja ty
   <string name="morphe_ryd_statistics_getFetchCallResponseTimeMax_title">API-vastausajan maksimi</string>
   <string name="morphe_ryd_statistics_getFetchCallResponseTimeLast_title">API-vastausaika, viimeisin media</string>
   <string name="morphe_ryd_statistics_getFetchCallResponseTimeLast_rate_limit_summary">Ei-tykkäykset eivät ole tilapäisesti käytettävissä – asiakkaan API-nopeusrajoitus on voimassa</string>
-  <string name="morphe_ryd_statistics_getFetchCallCount_title">API noutaa äänet, puhelujen määrä</string>
+  <string name="morphe_ryd_statistics_getFetchCallCount_title">API noutaa äänet, kutsujen määrä</string>
   <string name="morphe_ryd_statistics_getFetchCallCount_zero_summary">Verkkokutsuja ei ole tehty</string>
   <string name="morphe_ryd_statistics_getFetchCallCount_non_zero_summary">%s verkkokutsua tehty</string>
   <string name="morphe_ryd_statistics_getFetchCallNumberOfFailures_title">API noutaa äänet, aikakatkaisujen määrä</string>
@@ -466,7 +466,7 @@ Katsomasi videon tunnus lähetetään Return YouTube Dislike -rajapintaan, ja ty
   <string name="morphe_ryd_statistics_getFetchCallNumberOfFailures_non_zero_summary">%s verkkokutsua ajautui aikakatkaisuun</string>
   <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_title">Asiakkaan API-nopeusrajoitukset</string>
   <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_zero_summary">Asiakkaan nopeusrajoituksia ei havaittu</string>
-  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_non_zero_summary">Asiakkaan nopeusrajoitus kohtattu %s kertaa</string>
+  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_non_zero_summary">Asiakkaan nopeusrajoitus kohdattu %s kertaa</string>
   <string name="morphe_ryd_statistics_millisecond_text">%s millisekuntia</string>
   <string name="morphe_navigation_bar_screen_summary">Valitse, mitkä painikkeet näkyvät alanavigointipalkissa</string>
   <string name="morphe_toolbar_screen_title">Työkalupalkki</string>

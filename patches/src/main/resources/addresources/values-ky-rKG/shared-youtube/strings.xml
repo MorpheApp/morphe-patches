@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_colors_title">Теманын түстөрү</string>
   <string name="morphe_theme_colors_summary">Тиркеменин фонунун, текстинин жана акценттик түстөрү</string>
-  <string name="morphe_theme_colors_dark">Коңуру тема</string>
+  <string name="morphe_theme_colors_dark">Караңгы тема</string>
   <string name="morphe_theme_colors_light">Жарык тема</string>
   <string name="morphe_theme_colors_background">Фон</string>
   <string name="morphe_theme_colors_foreground">Текст жана белгилер</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_entry_7">Material You (Үчүнчү)</string>
   <string name="morphe_theme_color_custom_entry">Ыйыкталган</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Жүктүүлөр</string>
+  <string name="morphe_external_downloader_screen_title">Жүктөөлөр</string>
   <string name="morphe_download_mode_title">Жүктөө режими</string>
   <string name="morphe_download_mode_entry_default">Жалпы</string>
   <string name="morphe_download_mode_entry_in_app">Тиркеменин ичинде жүктөө</string>
@@ -126,7 +126,7 @@ Second \"item\" text"</string>
 Эгер сиз YouTube Premium колдонуучусу болсоңуз, бул жөндөө талап кылынбашы мүмкүн"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
   <string name="morphe_spoof_video_streams_unavailable_summary">Бул функцияны колдонуу үчүн \'Morphe MicroG стрим spoofing\' функциясын өчүрүңүз</string>
-  <string name="morphe_spoof_video_streams_ai_hint">Оynалбаган, жүктөлө берген же буферизацияланган, же ойнотуу катасын же \"мазмун жеткиликсиз\" деген билдирүүнү көрсөткөн видеолорду оңдойт</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Ойнобой турган, жүктөлө берген же буферизацияланган, же ойнотуу катасын же \"мазмун жеткиликсиз\" деген билдирүүнү көрсөткөн видеолорду оңдойт</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Клиенттик стримдерди алуу мүмкүн болгон жок</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Стандарттуу клиент иштебей жатат</string>
@@ -139,12 +139,12 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView өчүрүлгөн же орнотулган эмес.
 
-Видео playback үчүн Android System WebView керек. Аны күйгүзүңүз жана эң акыркы версиясына чейин жаңыртыңыз.
+Видеону ойнотуу үчүн Android System WebView керек. Аны күйгүзүңүз жана эң акыркы версиясына чейин жаңыртыңыз.
 
 Android System WebView'ди ачуу үчүн ОК баскычын басыңыз"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView эскирген (версиясы %s).
 
-Android System WebView эң акыркы версиясына чейин жаңыртылмайынча видео playback иштебей калышы мүмкүн.
+Android System WebView эң акыркы версиясына чейин жаңыртылмайынча видеону ойнотуу иштебей калышы мүмкүн.
 
 Android System WebView'ди ачуу үчүн ОК баскычын басыңыз"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView орнотулган эмес. Видеону ойнотууну оңдоо үчүн аны орнотуңуз</string>
@@ -188,9 +188,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Веб-сайт баракчасынын скриптлеттери иштеген жок: %s</string>
-  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google адаттан тыш трафик үчүн веб-клиент баракчасын бөгөттөд (google.com/sorry). Бул YouTube бот-текшериси эмес. Башка клиентти колдонуу</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google адаттан тыш трафик үчүн веб-клиент баракчасын бөгөттөдү (google.com/sorry). Бул YouTube бот-текшериси эмес. Башка клиентти колдонуу</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\" кирип кирүү</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\" каттоосунан кирүү</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' үчүн өзүнчө каттоосунан кирүү талап кылынат. Улантуу үчүн бул жерди басыңыз</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Учурда \'Android VR\' каттоосунан киргенсиз</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">Издөө тилкесин өчүрүү</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Бөгөттөөчү экранда жана билдирүүлөр панелинде издөө тилкесин сүйрөөнү болтурбайт</string>
   <string name="morphe_notification_media_prev_next_title">Алдыңкы &amp; Кийинки баскычтары</string>
-  <string name="morphe_notification_media_prev_next_ai_hint">Билдирме жана кулпуланган экрандагы баскычтар тректерди которбостон, алдыга жана артка өткөрүп жиберсин</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Билдирме жана кулпуланган экрандагы баскычтар тректерди өзгөртпөй, алдыга жана артка өткөрүп жиберсин</string>
   <string name="morphe_notification_media_prev_next_summary">Медиа билдирмеси, кулпуланган экран жана гарнитура башкаруу элементтери үчүн</string>
   <string name="morphe_notification_media_prev_next_entry_change_video">Видеолорду өзгөртүү</string>
   <string name="morphe_notification_media_prev_next_entry_seek">Артка жана алдыга оролтуу</string>
@@ -274,12 +274,12 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- video.quality.prioritizeVideoQualityPatch -->
   <string name="morphe_prioritize_video_quality_title">Видео сапасына артыкчылык берүү</string>
   <string name="morphe_prioritize_video_quality_summary">Кодектин натыйжалуулугуна караганда, жеткиликтүү эң жогорку видео сапатына артыкчылык берет</string>
-  <string name="morphe_prioritize_video_quality_dialog">Эгерде бул жөндөө өчүpүлгөн болсо, анда эски видеолордо видео сапатынын варианттары көрсөтүлбөй калышы мүмкүн</string>
+  <string name="morphe_prioritize_video_quality_dialog">Эгерде бул жөндөө өчүрүлгөн болсо, анда эски видеолордо видео сапатынын варианттары көрсөтүлбөй калышы мүмкүн</string>
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">DRC аудиосун өчүрүү</string>
-  <string name="morphe_disable_drc_audio_stream_summary">Динамикалык диапазона压缩 кылынган версиянын ордуна түп нусқадагы аудиону ойнотот</string>
+  <string name="morphe_disable_drc_audio_stream_summary">Динамикалык диапазону кысылган версиянын ордуна түп нусқадагы аудиону ойнотот</string>
   <string name="morphe_disable_loudness_normalization_title">Катуулукту нормализациялоону өчүрүү</string>
-  <string name="morphe_disable_loudness_normalization_summary">Катуу аудиону стандарттык деңгээлге чейин төмөндөтүүнүн ордуна, аны түп нусқадагы көлөмдө ойнотот</string>
+  <string name="morphe_disable_loudness_normalization_summary">Катуу аудиону стандарттык деңгээлге чейин төмөндөтүүнүн ордуна, аны түп нускадагы көлөмдө ойнотот</string>
   <!-- misc.audio.focus.ignoreAudioFocusPatch -->
   <string name="morphe_ignore_audio_focus_title">Аудио фокусту эске албоо</string>
   <string name="morphe_ignore_audio_focus_ai_hint">Үндү музыка, оюндар, подкасттар же башка колдонмонун стрими менен аралаштырыңыз, мында бири экинчисин токтотпойт</string>
@@ -297,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effect_title">Видео эффект</string>
   <string name="morphe_video_effect_entry_none">Өчүк</string>
   <string name="morphe_video_effects_custom_title">Видео эффекттерди түзөтүү</string>
-  <string name="morphe_video_effects_custom_summary">Видео эффекттерди өзгөртүү, кайра அதтоо, өчүрүү же кошуу. Эффекттер бул шейдер коду, ошондуктан AI чат-бот жаңыларын жаза алат</string>
+  <string name="morphe_video_effects_custom_summary">Видео эффекттерди өзгөртүү, кайра атоо, өчүрүү же кошуу. Эффекттер бул шейдер коду, ошондуктан AI чат-бот жаңыларын жаза алат</string>
   <string name="morphe_video_effects_custom_empty">Видео эффекттер жок. Эффект кошуу үчүн \"Эффект кошуу\" баскычын басыңыз</string>
   <string name="morphe_video_effects_custom_add">Эффектти кошуу</string>
   <string name="morphe_video_effects_custom_restore">Демейкиге кайтаруу</string>
@@ -309,7 +309,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Код оңдолгонго чейин видеолор эффектсиз көрсөтүлөт. Бул катаны кодду жазган AIга бериңиз:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Код функциянын же комментарийдин ичинде аяктайт, ошондуктан ал көчүрүлгөндө же чапталгандыр келгенде кесилген болушу мүмкүн. Чапталган текст %s белгиден кийин кесилиши мүмкүн.
+  <string name="morphe_video_effects_custom_cut_off_message">"Код функциянын же комментарийдин ичинде аяктайт, ошондуктан ал көчүрүлгөндө же чапталганда кесилген болушу мүмкүн. Чапталган текст %s белгиден кийин кесилиши мүмкүн.
 
 Жасалма интеллекттен кыскараак код сураңыз же кодду бөлүк-бөлүк кылып чаптаңыз"</string>
   <string name="morphe_video_effects_custom_copy_error">Катаны көчүрүү</string>
@@ -347,7 +347,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">Видеолорго кыскартылган \'youtu.be\' URL форматын колдонууга мажбурлайт</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Видео сапатын эстеп калуу</string>
-  <string name="morphe_remember_video_quality_last_selected_ai_hint">Тиркеме аны өзгөрткөнү вместо сиз тандаган резолюцияны сактаңыз</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Тиркеме аны өзгөрткөнү ордуна сиз тандаган резолюцияны сактаңыз</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Сиз тандаган сапаты бардык кийинки видеолорго колдонулат</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Сапаттын өзгөрүүсү жөнүндө билдирүүлөр</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Жаңы стандарттык сапат сакталгандыкта билдирүүнү көрсөтөт</string>
@@ -360,7 +360,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_debug_litho_entry_path_and_buffer">Жол жана буфер</string>
   <string name="morphe_debug_litho_user_dialog_message">"Тиркеменин лейаут компоненттерин, анын ичинде кээ бир UI компоненттеринин экрандагы текстин каттайт.
 
-Бул自定义 фильтрлерди түзүүдө компоненттерди аныктоого жардам берет.
+Булыңгайлаштырылган фильтрлерди түзүүдө компоненттерди аныктоого жардам берет.
 
 Бирок, бул сиздин IP дарегиңиз сыяктуу кээ бир колдонуучунун маалыматтарын да каттайт"</string>
   <!-- Custom filter -->
@@ -382,7 +382,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_microg_stream_spoofing_entry_1">Иштен чыгарылган</string>
   <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG жергиликтүү спуфинг (сунушталат)</string>
   <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API спуфинг</string>
-  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG версиясын жаңылаңыз. Орнотулган версия стрим spoofing функциясын колдобойт</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG версиясын жаңыртыңыз. Орнотулган версия стрим spoofing функциясын колдобойт</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG стрим spoofing иштебейт</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
   <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG видеолорду ойнотуу үчүн керектүү маалыматты ала алган жок
@@ -395,7 +395,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_app_version_summary">Эски UI функцияларын калыбына келтирүү үчүн серверди тиркеменин эски версиясын колдонуп жатканыңызга ишендирет</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Колдонмонун версиясы жасалма түрдө эски версия катары көрсөтүлөт.
 
-Бул колдонмонун көрүнүшүн жана функцияларын өзгөртөт, бирок ар кандай ката жана башка колдонмо ақаулары пайда болушу мүмкүн.
+Бул колдонмонун көрүнүшүн жана функцияларын өзгөртөт, бирок ар кандай ката жана башка колдонмо кемчиликтери пайда болушу мүмкүн.
 
 Бул функцияны колдонуунун ордуна, Morphe Manager эксперт режимин колдонуп, бул колдонмонун колдоого алынган эски версиясын патчтоо сунушталат.
 
@@ -560,7 +560,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_private_user_id_invalid">Колдонуучунун купуя ID\'си кеминде 30 белгиден турушу керек</string>
   <string name="morphe_private_user_id_title">Сиздин жеке колдонуучу ID\'ңыз</string>
   <string name="morphe_rename">Атын өзгөртүү</string>
-  <string name="morphe_show_settings_button_title">Оңдоолор баскычын көрсөтүү</string>
+  <string name="morphe_show_settings_button_title">Жөндөөлөр баскычын көрсөтүү</string>
   <string name="morphe_settings_button_entry_off">Өчүк</string>
   <string name="morphe_settings_button_entry_morphe">Басканда Morphe жөндөөлөрү ачылат, узак басканда колдонмонун жөндөөлөрү ачылат</string>
   <string name="morphe_settings_button_entry_app">Басканда колдонмонун жөндөөлөрү ачылат, узак басканда Morphe жөндөөлөрү ачылат</string>
@@ -593,7 +593,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_discord_rpc_activity_name_title">Активдүүлүктүн аталышы</string>
   <string name="morphe_discord_rpc_activity_name_entry_custom">Ыңгайлаштырылган</string>
   <string name="morphe_discord_rpc_button_label_title">Баскычтын белгиси</string>
-  <string name="morphe_discord_rpc_custom_activity_name_title">Активностинин自定义 аталышы</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Активдүүлүктүн ыңгайлаштырылган аталышы</string>
   <string name="morphe_discord_rpc_details_template_title">Биринчи сап</string>
   <string name="morphe_discord_rpc_display_category_title">Көрсөтүү</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Токтотулганда жашыруу</string>

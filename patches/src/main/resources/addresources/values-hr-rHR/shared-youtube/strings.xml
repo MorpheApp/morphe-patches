@@ -119,7 +119,7 @@ Da biste promijenili ikonu svugdje, ponovno primijenite zakrpu i promijenite opc
   <string name="morphe_check_watch_history_domain_name_dialog_title">Obavijest Morphea</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Povijest gledanja se ne sprema.&lt;br&gt;&lt;br&gt;Ovo je najvjerojatnije uzrokovano DNS blokerom reklama ili mrežnim proxyjem.&lt;br&gt;&lt;br&gt;Da biste ovo ispravili, dodajte &lt;b&gt;s.youtube.com&lt;/b&gt; na bijelu listu ili onemogućite sve DNS blokere i proxyje</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
-  <string name="morphe_spoof_video_streams_screen_title">Falsificiraj video toke</string>
+  <string name="morphe_spoof_video_streams_screen_title">Falsificiraj video tokove</string>
   <string name="morphe_spoof_video_streams_screen_summary">Konfigurirajte spoofing klijenta kako biste spriječili probleme s reprodukcijom</string>
   <string name="morphe_spoof_video_streams_summary">"Popravlja probleme s reprodukcijom za većinu korisnika zahtijevanjem kompatibilnog video stream-a
 
@@ -157,7 +157,7 @@ Dodirnite OK za otvaranje Android System WebViewa"</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptletovi JavaScript enginea</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript kod koji se izvršava u JavaScript engineu WebView-a (V8), prije učitavanja JavaScript-a playera
 
-Engine deobfuscirati samo video streamove klijenata kojima je to potrebno"</string>
+Engine deobfuscira samo video streamove klijenata kojima je to potrebno"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Scriptletovi JavaScript enginea su neuspjeli: %s</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Skriptleti web stranice</string>
@@ -168,22 +168,22 @@ Pogreška može zaustaviti video streamove ovih klijenata"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Izvršava se jednom na svakoj stranici, kada stranica počne s učitavanjem, prije playera na stranici
 // Pogreška se prikazuje u obavijesti. Ponovno pokrenite aplikaciju nakon promjene
 
-// Set a value before the player of the page reads it
+// Postavlja vrijednost prije nego što je player stranice pročita
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Wrap a function of the page, such as its network requests
+// Omotava funkciju stranice, poput njezinih mrežnih zahtjeva
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
 };
 
-// Change the data the page reads
+// Mijenja podatke koje stranica čita
 const parse = JSON.parse;
 JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Run code once the page is loaded. console.error is shown in the debug log
+// Pokreće kod nakon učitavanja stranice. console.error se prikazuje u zapisniku otklanjanja pogrešaka
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
@@ -194,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Za \'Android VR\' je potrebna zasebna prijava. Dodirnite ovdje za nastavak</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Trenutno ste prijavljeni u \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Da biste koristili ovu značajku, promijenite \'Zadan klijent\' u \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Da biste koristili ovu značajku, promijenite \'Zadani klijent\' u \'Android VR\'</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Kontrolira MicroG
 
@@ -218,7 +218,7 @@ Za prijavu pritisnite Nastavi ispod"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Uspješno prijavljeni</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autentikacija je spremljena
 
-• Vaši Morphe postavki neće uvoziti/izvoziti Android VR autentikaciju
+• Vaše Morphe postavke neće uvoziti/izvoziti Android VR autentikaciju
 • Ako se ova aplikacija ne koristi 6 mjeseci, Google će ukloniti ovu autentikaciju
 • Morat ćete se ponovno prijaviti ako promijenite svoju Google lozinku ili deregistrirate ovaj uređaj iz postavki Google"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Prijava putem weba</string>
@@ -235,7 +235,7 @@ Za prijavu pritisnite Nastavi ispod"</string>
 • Prijava se sprema samo na ovom uređaju
 • Svaki web klijent ima vlastitu prijavu za odabrani zadani klijent
 
-Za prijavu pritisnite nastavite u nastavku"</string>
+Za prijavu pritisnite Nastavi ispod"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Prijava je spremljena
 
 • Vaše Morphe postavke neće uvoziti/izvoziti prijavu na web stranicu YouTubea
@@ -298,7 +298,7 @@ Za prijavu pritisnite nastavite u nastavku"</string>
   <string name="morphe_video_effect_entry_none">Isključeno</string>
   <string name="morphe_video_effects_custom_title">Uredi video efekte</string>
   <string name="morphe_video_effects_custom_summary">Promijenite, preimenujte, izbrišite ili dodajte video efekte. Efekti su shader kod, stoga AI chatbot može napisati nove</string>
-  <string name="morphe_video_effects_custom_empty">Nema video efektov. Dodirnite Dodaj efekt kako biste kreirali jedan</string>
+  <string name="morphe_video_effects_custom_empty">Nema video efekata. Dodirnite Dodaj efekt kako biste kreirali jedan</string>
   <string name="morphe_video_effects_custom_add">Dodaj efekt</string>
   <string name="morphe_video_effects_custom_restore">Vrati na zadano</string>
   <string name="morphe_video_effects_custom_add_title">Novi efekt</string>
@@ -348,7 +348,7 @@ Zatražite kraći kod od AI-ja ili zalijepite kod u dijelovima"</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Zapamti kvalitetu videa</string>
   <string name="morphe_remember_video_quality_last_selected_ai_hint">Zadržite rezoluciju koju ste odabrali umjesto da je aplikacija mijenja</string>
-  <string name="morphe_remember_video_quality_last_selected_summary">Primjenjuje vaš ručni odabir kvalitete na sve buduće videoze</string>
+  <string name="morphe_remember_video_quality_last_selected_summary">Primjenjuje vaš ručni odabir kvalitete na sve buduće videozapise</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Obavijesti o promjeni kvalitete</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Prikazuje obavijest kada se spremi nova zadana kvaliteta</string>
   <string name="morphe_remember_video_quality_toast_mobile">Zadana kvaliteta za mobilnu mrežu promijenjena u: %s</string>
@@ -468,9 +468,9 @@ ID videozapisa koji gledate šalje se u Return YouTube Dislike API, a vaša svi�
   <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_zero_summary">Nije zabilježen nijedan limit klijentskog API-ja</string>
   <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_non_zero_summary">Limit rate klijenta zabilježen %s puta</string>
   <string name="morphe_ryd_statistics_millisecond_text">%s ms</string>
-  <string name="morphe_navigation_bar_screen_summary">Odaberite koje će tipke pojaviti u donjoj navigacijskoj traci</string>
-  <string name="morphe_toolbar_screen_title">Alatka</string>
-  <string name="morphe_toolbar_screen_summary">Odaberite koje komponente trebaju se pojaviti u alatki</string>
+  <string name="morphe_navigation_bar_screen_summary">Odaberite koje će se tipke pojaviti u donjoj navigacijskoj traci</string>
+  <string name="morphe_toolbar_screen_title">Alatna traka</string>
+  <string name="morphe_toolbar_screen_summary">Odaberite koje komponente trebaju se pojaviti u alatnoj traci</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_group_content_title">Sadržaj</string>
   <string name="morphe_settings_group_playback_title">Reprodukcija</string>
@@ -506,7 +506,7 @@ ID videozapisa koji gledate šalje se u Return YouTube Dislike API, a vaša svi�
   <string name="morphe_change_start_page_entry_search">Traži</string>
   <string name="morphe_change_start_page_entry_subscriptions">Pretplate</string>
   <string name="morphe_change_start_page_title">Početna stranica</string>
-  <string name="morphe_change_start_page_ai_hint">Koji kartica ili stranica se otvara pri pokretanju aplikacije, kao što su Preplate, Istražite ili Knjiznica</string>
+  <string name="morphe_change_start_page_ai_hint">Koji kartica ili stranica se otvara pri pokretanju aplikacije, kao što su Pretplate, Istražite ili Knjižnica</string>
   <string name="morphe_action_buttons_screen_title">Tipke za radnju</string>
   <string name="morphe_flyout_menu_screen_title">Izletni izbornik</string>
   <string name="morphe_miniplayer_screen_title">Mini reproduktor</string>
@@ -524,7 +524,7 @@ ID videozapisa koji gledate šalje se u Return YouTube Dislike API, a vaša svi�
   <string name="morphe_copy_code">Kopiraj kod</string>
   <string name="morphe_corner_radius_title">Radijus kuta</string>
   <string name="morphe_do_not_show_again">Ne prikazuj ponovno</string>
-  <string name="morphe_download_force_4k_title">Prisila dostupnost 4K preuzimanja</string>
+  <string name="morphe_download_force_4k_title">Prisilna dostupnost 4K preuzimanja</string>
   <string name="morphe_glass_opacity_title">Neprozirnost stakla</string>
   <string name="morphe_header_logo_title">Logotip zaglavlja</string>
   <string name="morphe_header_logo_ai_hint">Logotip u gornjem lijevom kutu početnog zaslona</string>

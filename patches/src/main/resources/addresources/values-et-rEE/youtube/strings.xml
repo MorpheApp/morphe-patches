@@ -168,7 +168,9 @@ Nõuab sisselogimist oma Discordi kontoga"</string>
   <string name="morphe_download_audio_language_title">Eelistatud allalaaditava heli keel</string>
   <string name="morphe_download_audio_language_summary">Selles keeles helirajata videote puhul säilitatakse vaikimisi helirada</string>
   <string name="morphe_download_audio_language_summary_default">Allalaadimised salvestavad video vaikimisi heliraja</string>
+  <string name="morphe_download_audio_language_summary_original">Allalaadmisel salvestatakse video algne helirada dubleeritud versiooni asemel</string>
   <string name="morphe_download_audio_language_entry_default">Vaikimisi heliraja</string>
+  <string name="morphe_download_audio_language_entry_original">Originaalkeel</string>
   <string name="morphe_download_quality_about_title">1080p pole saadaval</string>
   <string name="morphe_download_quality_about_summary">Kui rakenduse sisesed allalaadimised ei paku 1080p lahutust, lülitage Täpsemate seadete alt sisse \"Imiteeri seadme mõõtmeid\"</string>
   <string name="morphe_export_video_download_load_failed">Videoformaatide laadimine ebaõnnestus</string>
@@ -704,17 +706,17 @@ Selle parandamiseks luba \"Videovoogude imiteerimine\" ja muuda \"Vaikimiskliend
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">Kohandatud</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">Kohandage pürispaigutnuppe ja valige, millised nupud kuvatakse püris- ja täisekraanirežiimide</string>
+  <string name="morphe_action_buttons_screen_summary">Kohandage portreepildinupud ja valige, millised nupud kuvatakse portree ja täisekraanirežiimide</string>
   <string name="morphe_portrait_buttons">Portreepildi nupud</string>
-  <string name="morphe_customize_portrait_buttons_title">Kohandage pürispaigutnuppe</string>
+  <string name="morphe_customize_portrait_buttons_title">Kohandage portreepildinupud</string>
   <string name="morphe_show_action_bar_subscribers_title">Kuva tellijate arv</string>
-  <string name="morphe_show_action_bar_subscribers_summary">Kuvab kanali tellijate arvu, mille laaditakse YouTube\'ist, kui rakendusel seda pole. Kasutab klassikalist kahe rea videotegevusribade paigutust, välja arvatud juhul, kui nupud on ühe rea hulgas</string>
+  <string name="morphe_show_action_bar_subscribers_summary">Kuvab kanali tellijate arvu, mille laaditakse YouTube\'ist, kui rakendusel seda pole. Kasutab klassikalist kahe rea videotegevusriba maketti, välja arvatud juhul, kui nupud on ühe rea hulgas</string>
   <!-- The placeholder is a short count, such as 1.25M. -->
   <string name="morphe_action_button_subscribers">%s tellijat</string>
   <string name="morphe_action_button_subscribers_one">%s tellija</string>
   <string name="morphe_portrait_subscribers_suffix_title">Kuva tellijate lõppliide</string>
   <string name="morphe_portrait_subscribers_suffix_summary">Lisab tellijate arvu järel sõna \"tellijat\", näiteks 1,25 M tellijat</string>
-  <string name="morphe_portrait_single_row_title">Hoidi portreえnupud ühes reas</string>
+  <string name="morphe_portrait_single_row_title">Hoidi portreenupud ühes reas</string>
   <string name="morphe_portrait_single_row_summary">Kuvab kanali avatari, Tellija nupu või kella ja tegevusnupud ühes keritavas reas, kasutades klassikalist ühe rea videotegevusriba paigutust. Tellijate arv on näidatud Tellija nupu või kella all</string>
   <string name="morphe_compact_portrait_single_row_title">Vähenda ühe rea vahemaad</string>
   <string name="morphe_compact_portrait_single_row_summary">Liigutab kanali avatari, Tellija nupu või kella ja tegevusnuppe üksteisest lähemale</string>
@@ -734,7 +736,7 @@ Selle parandamiseks luba \"Videovoogude imiteerimine\" ja muuda \"Vaikimiskliend
   <string name="morphe_hide_action_button_labels_summary">Kuvab ainult selliste nuppude ikoonid nagu Alla laadimine, Salvesta ja Teata. Meeldivate arv ja sildid menüüs jäävad alles</string>
   <string name="morphe_portrait_button_shape_title">Nupu kuju</string>
   <string name="morphe_portrait_button_shape_entry_1">Algne</string>
-  <string name="morphe_portrait_button_shape_entry_2">Ring</string>
+  <string name="morphe_portrait_button_shape_entry_2">Sõõr</string>
   <string name="morphe_portrait_button_shape_entry_3">Ümarruut</string>
   <string name="morphe_portrait_button_shape_entry_4">Ruut</string>
   <string name="morphe_disable_like_subscribe_glow_title">Keela Meeldib ja Tellimise sära</string>
@@ -861,10 +863,10 @@ Seadetele pääsemiseks aktiveerige seadete nupp järgmiselt:
   <string name="morphe_you_button_account_switcher_title">Konto vahetamise otsetee</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Konto vahetamise avamiseks hoia nuppu \"Teie\" pikka</string>
-  <string name="morphe_you_tab_icon_title">\"Teie\" vahekaardi ikoon</string>
+  <string name="morphe_you_tab_icon_title">Nuunu nupu ikoon</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Konto pilt</string>
   <string name="morphe_you_tab_icon_entry_generic">Üldine kontoikoon</string>
-  <string name="morphe_you_tab_icon_entry_library">Videokoogu ikoon, vahekaardi nimi on Kogu</string>
+  <string name="morphe_you_tab_icon_entry_library">Videokoogu ikoon ja nupu nimi on Kogu</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Ülekattenupud</string>
   <string name="morphe_overlay_buttons_screen_summary">Valige, millised nupud kuvatakse üle videopleieri</string>
@@ -951,7 +953,7 @@ Seadetele pääsemiseks aktiveerige seadete nupp järgmiselt:
   <string name="morphe_set_caption_cookies_title">Määra subtiitlite küpsised</string>
   <string name="morphe_set_caption_cookies_summary">"Parandab YouTube'i algseadistuses esineva vea, mille tõttu ei pruugi automaatse tõlke subtiitrid puuduvate küpsiste tõttu saadaval olla
 
-'Subtiitrite küpsed' peavad olema edastatud."</string>
+'Subtiitrite küpsised' peavad olema edastatud."</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Altekstid</string>
   <string name="morphe_captions_enabled_title">Luba Morphe alumtekstide funktsioonid</string>
@@ -1654,7 +1656,7 @@ Seaded → Esitus (või Automaatne esitus) → Järgmise video automaatne esitus
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Puhastab esile tõstetud otsingulingid, jättes alles ainult algse lihtsa teksti</string>
   <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
   <string name="morphe_show_comments_menu_reply_title">Kuva vastus kommentaari menüüs</string>
-  <string name="morphe_show_comments_menu_reply_summary">Lisab vastuse valiku iga kommentaari kolme punktiga menüüsse</string>
+  <string name="morphe_show_comments_menu_reply_summary">Lisab vastuse valiku iga kommentaari 3-punktiga menüüsse</string>
   <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
   <string name="morphe_comments_menu_reply_label">Vasta</string>
   <string name="morphe_explore_menu_screen_title">Avastamismenüü</string>
@@ -2476,7 +2478,7 @@ Kui märkate neid probleeme, lülitage see seade välja"</string>
   <string name="morphe_ghost_play_auto_search_title">Otsingutulemuste videode automaatne Ghost-režiim</string>
   <string name="morphe_ghost_play_auto_search_summary">Vaatab otsingutulemustes avatud videoid automaatselt Ghost-režiimis</string>
   <string name="morphe_ghost_play_auto_shorts_title">Auto-Ghost Shorts</string>
-  <string name="morphe_ghost_play_auto_shorts_summary">Vaatab Shorts-videoid automaatselt Ghost-režiimis, et need ei mõjutaks teie avale voogu</string>
+  <string name="morphe_ghost_play_auto_shorts_summary">Vaatab Shorts-videoid automaatselt Ghost-režiimis, et need ei mõjutaks teie avalehe voogu</string>
   <string name="morphe_ghost_play_cat_advanced_title">Täpsem privaatsus</string>
   <string name="morphe_ghost_play_cat_history_title">Kohalik ajalugu</string>
   <string name="morphe_ghost_play_cat_rules_title">Automaatsed ghost-reeglid</string>
@@ -2656,6 +2658,16 @@ Kui märkate neid probleeme, lülitage see seade välja"</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Selle seade aktiveerimine võib kasutada tarkvaralist AV1 dekoodimist.
 
 AV1-i videote esitus võib tõrgata või raame kaotada"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Luba tarkvaraline AV1 dekodeerimine</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Kasutab protsessorit AV1 dekodeerimiseks, kui seadmel puudub riistvaraline AV1 dekodeerija. Aku kestus võib olla väga halb. Nõuab, et \"Videokoodek\" oleks määratud väärtusele \"Vaikimisi\"</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Hoiatus: Akukastuse aeg võib olla märgatavalt hullem
+
+Tarkvaraline AV1 dekodeerimine kasutab protsessori kogu video jaoks:
+• Aku tüheneb kiiremini
+• Seade võib ülekuumeneda ja aeglustuda
+• Taastoomine võib hakelda, kaadrid võivad puududa või kujutine jääda
+
+Häälita see sisse ainult juhul, kui aktsepteerid neid probleeme. Kui märkad neid, lülita see seade välja"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Pleieri JavaScripti variant</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Kuva imiteerimine jaotises \"Statistika nerdidele\"</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

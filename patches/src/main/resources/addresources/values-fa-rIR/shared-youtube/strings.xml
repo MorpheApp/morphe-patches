@@ -153,7 +153,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">سعی کنید فعال کنید: جعل جریان‌های ویدئویی &gt; ورود به Android VR</string>
   <string name="morphe_spoof_video_streams_client_type_title">کلاینت پیش‌فرض</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">استفاده از QuackJS</string>
-  <string name="morphe_spoof_video_streams_player_js_quack_summary">برای رفع کدگذاری، به‌جای yt-dlp-ejs (WebView) از QuackJS استفاده کنید</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">برای رفع مبهم‌سازی، به‌جای yt-dlp-ejs (WebView) از QuackJS استفاده کنید</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">اسکریپلت‌های موتور جاوااسکریپت</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"کدهای جاوااسکریپت که در موتور جاوااسکریپت WebView (V8)، پیش از بارگذاری جاوااسکریپت پلیر اجرا می‌شوند
 
@@ -166,7 +166,7 @@ Second \"item\" text"</string>
 یک خطا می‌تواند استریم‌های ویدئویی این کلاینت‌ها را متوقف کند"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// در هر صفحه یک‌بار، هنگام شروع بارگذاری صفحه و پیش از پلیر صفحه اجرا می‌شود
-// یک خطا در قالب یک نوتیفیکیشن نمایش داده می‌شود. پس از هر تغییر، اپلیکیشن را مجدداً راه‌اندازی کنید
+// یک خطا به صورت پیام کوتاه نمایش داده می‌شود. پس از هر تغییر، اپلیکیشن را مجدداً راه‌اندازی کنید
 
 // Set a value before the player of the page reads it
 Object.defineProperty(window, 'exampleFlag', { value: false });
@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effect_entry_none">خاموش</string>
   <string name="morphe_video_effects_custom_title">ویرایش افکت‌های ویدیو</string>
   <string name="morphe_video_effects_custom_summary">تغییر، تغییر نام، حذف یا افزودن افکت‌های ویدیو. افکت‌ها کدهای شیدر هستند، بنابراین یک چت‌بات هوش مصنوعی می‌تواند موارد جدیدی بنویسد</string>
-  <string name="morphe_video_effects_custom_empty">هیچ جلوه ویدئویی وجود ندارد. برای ساخت یکی، روی افزودن جلوه ضرب کنید</string>
+  <string name="morphe_video_effects_custom_empty">هیچ جلوه ویدئویی وجود ندارد. برای ساخت یکی، روی افزودن جلوه ضربه بزنید</string>
   <string name="morphe_video_effects_custom_add">افزودن افکت</string>
   <string name="morphe_video_effects_custom_restore">بازیابی پیش‌فرض‌ها</string>
   <string name="morphe_video_effects_custom_add_title">افکت جدید</string>

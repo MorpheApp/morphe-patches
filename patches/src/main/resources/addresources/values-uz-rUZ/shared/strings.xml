@@ -110,7 +110,7 @@ Barcha sozlamalarni saqlash uchun ularni faylga eksport qiling yoki eng katta so
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Sozlamalar nusxalandi, quyidagilar mustasno: %s</string>
   <string name="morphe_auto_export_title">Avtomatik eksport sozlamalari</string>
-  <string name="morphe_auto_export_summary_off">O\"chirilgan</string>
+  <string name="morphe_auto_export_summary_off">O\'chirilgan</string>
   <!-- %s is the path of the folder the settings file is saved to -->
   <string name="morphe_auto_export_summary_location">%s manziliga saqlanadi</string>
   <string name="morphe_auto_export_change_folder">Papkani o\'zgartirish</string>
@@ -184,7 +184,7 @@ Sizga hech qanday kutilmagan voqealar haqida xabar berilmaydi"</string>
   <string name="morphe_debug_logs_failed_to_export">Debug loglarini eksport qilishda xato yuz berdi: %s</string>
   <string name="morphe_debug_feature_flags_manager_title">Funksiyalar bayroqlari menejeri</string>
   <string name="morphe_debug_feature_flags_manager_summary">Boolean funksiya bayroqlarini boshqarish</string>
-  <string name="morphe_debug_feature_flags_manager_search_hint">Funksionalilik xususiyatlarini qidir…</string>
+  <string name="morphe_debug_feature_flags_manager_search_hint">Funksiya bayroqlarini qidirish…</string>
   <!-- Keep short, four of these are shown in one row. -->
   <string name="morphe_debug_feature_flags_manager_filter_inactive">Faol emas (%s)</string>
   <!-- Keep short, four of these are shown in one row. -->
@@ -196,7 +196,7 @@ Sizga hech qanday kutilmagan voqealar haqida xabar berilmaydi"</string>
   <string name="morphe_debug_feature_flags_manager_action_force_on">Majburiy yoqish</string>
   <string name="morphe_debug_feature_flags_manager_action_force_off">Bloklash</string>
   <string name="morphe_debug_feature_flags_manager_toast_saved">Funksiya bayroqlari saqlandi</string>
-  <string name="morphe_debug_feature_flags_manager_toast_reset">Funksiya bayroqlari taqimlandi</string>
+  <string name="morphe_debug_feature_flags_manager_toast_reset">Funksiya bayroqlari tiklandi</string>
   <string name="morphe_debug_feature_flags_manager_toast_copied">Funksiya bayroqlari nusxalab olindi</string>
   <string name="morphe_debug_feature_flags_manager_toast_no_flags">Ushbu sozlamadan foydalanish uchun ilovani qayta ishga tushiring</string>
   <string name="morphe_debug_feature_flags_manager_import_export_title">Eksport va import</string>
@@ -228,7 +228,7 @@ Ilovani qayta ishga tushiring, xatti-harakat mavjudligini tekshiring va quyida j
   <string name="morphe_debug_feature_flags_manager_bisect_canceled">Ikkilik qidiruv bekor qilindi</string>
   <string name="morphe_debug_feature_flags_manager_bisect_found">"%s funksiya bayrog'i xatti-harakatga sabab bo'lmoqda.
 
-u endi bloklangan"</string>
+U endi bloklangan"</string>
   <string name="morphe_debug_feature_flags_manager_bisect_exhausted">"Funksiya bayrog'ini topib bo'lmadi.
 
 Ilova xatti-harakati funksiya bayrog'i tomonidan boshqarilmayotganga o'xshaydi"</string>
@@ -260,17 +260,17 @@ Iltimos, MicroG-ni so'nggi v%2$s versiyasiga yangilang"</string>
 Uni o'chirish uchun bosing, so'ngra ushbu ilovani qayta oching va Morphe MicroG'ni o'rnating"</string>
   <string name="microg_dialog_uninstall_text">O\'chirish</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroGda fonda ishlash uchun ruxsat yo\"q.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroGda fonda ishlash uchun ruxsat yo'q.
 
-Telefoningiz uchun \"Don't kill my app\" qo\"llanmasiga amal qiling va ko\"rsatmalarni MicroG o\"rnatilishiga tatbiq eting.
+Telefoningiz uchun \"Don't kill my app\" qo'llanmasiga amal qiling va ko'rsatmalarni MicroG o'rnatilishiga tatbiq eting.
 
 Bu ilovaning ishlashi uchun zarur"</string>
   <string name="microg_dialog_open_website_text">Veb-saytni ochish</string>
-  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"Muammolarning oldini olish uchun MicroG batareya optimallashtiruvi o\"chirilgan bo\"lishi kerak.
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"Muammolarning oldini olish uchun MicroG batareya optimallashtiruvi o'chirilgan bo'lishi kerak.
 
-MicroG uchun batareya optimallashtiruvini o\"chirish batareya sarfiga salbiy ta\"sir ko\"rsatmaydi.
+MicroG uchun batareya optimallashtiruvini o'chirish batareya sarfiga salbiy ta'sir ko'rsatmaydi.
 
-Davom etish tugmasini bosing va optimallashtirish o\"zgarishlariga ruxsat bering"</string>
+Davom etish tugmasini bosing va optimallashtirish o'zgarishlariga ruxsat bering"</string>
   <string name="morphe_microg_battery_optimization_dialog_title">MicroG batareya optimallashtiruvi dialogini ko\'rsatish</string>
   <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Buni o'chirish MicroG batareya optimallashtiruvi haqidagi bildirishnomani yashiradi.
 
@@ -355,7 +355,7 @@ Agar siz eng muammosiz tajribani xohlasangiz, unda buni &lt;b&gt;o'chirib tashla
   <string name="morphe_settings_ai_search_type_entry_none">AI-siz qidiruv</string>
   <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
   <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
-  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Ushbu qurilmada Gemini Nano qo\"llab-quvvatlanmaydi</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Ushbu qurilmada Gemini Nano qo\'llab-quvvatlanmaydi</string>
   <string name="morphe_settings_ai_search_summary_gemini_nano">Sizga nima kerakligini tasvirlab, sozlamalarni toping. Qurilmada Gemini Nano ishlatiladi</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Sizga nima kerakligini tasvirlab, sozlamalarni toping. Qurilmada Gemma AI ishlatiladi</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI qidiruvi yangiroq telefonlarda mavjud</string>

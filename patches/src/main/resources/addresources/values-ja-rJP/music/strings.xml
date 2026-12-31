@@ -148,9 +148,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_sync_in_app_downloads_title">ダウンロード済みの曲を表示</string>
   <string name="morphe_music_sync_in_app_downloads_summary">曲メニューに、ダウンロード済み曲には「ダウンロード済み」と表示され、「ダウンロード」を選択するとダウンロード済み曲の削除が求められます</string>
   <string name="morphe_export_download_folder_title">ダウンロードをエクスポート</string>
-  <string name="morphe_export_download_folder_summary">"アプリ内ダウンロードのフライアウトメニューを使用して、アプリ内で保存した曲やビデオをデバイスのストレージに書き出します。タップして書き出し
+  <string name="morphe_export_download_folder_summary">"アプリ内ダウンロードのフライアウトメニューを使用して、アプリ内で保存した曲やビデオをデバイスのストレージに書き出します。タップして書き出し先を変更
 
-書き出しフォルダを変更してください: %s"</string>
+書き出しフォルダ: %s"</string>
   <string name="morphe_export_download_started">ダウンロードをエクスポート中</string>
   <string name="morphe_export_download_progress">ダウンロードをエクスポート中: %s%%</string>
   <string name="morphe_export_download_notification_channel">ダウンロードのエクスポート</string>
@@ -424,7 +424,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">横一列に並ぶ 3 つのボタンを非表示</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_ai_hint">曲のオプションメニューにある3つのボタンが並んだ上部行を削除します</string>
   <string name="morphe_music_hide_flyout_menu_taste_match_title">「テイストマッチ」を非表示</string>
-  <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">「後で視聴するエピソード でキューに追加」を非表示</string>
+  <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">「『後で視聴するエピソード』の再生リストに追加」を非表示</string>
   <string name="morphe_music_hide_flyout_menu_add_to_queue_title">「キューに追加」を非表示</string>
   <string name="morphe_music_hide_flyout_menu_captions_title">「字幕」を非表示</string>
   <string name="morphe_music_hide_flyout_menu_delete_playlist_title">「再生リストを削除」を非表示</string>
@@ -462,7 +462,7 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">後で視聴するエピソード</string>
   <string name="morphe_change_start_page_entry_liked_music">高く評価した音楽</string>
   <string name="morphe_change_start_page_entry_moods_and_genres">ムードとジャンル</string>
-  <string name="morphe_change_start_page_entry_new_releases">件の新規リリース</string>
+  <string name="morphe_change_start_page_entry_new_releases">新規リリース</string>
   <string name="morphe_change_start_page_entry_new_releases_albums">新リリース (アルバム)</string>
   <string name="morphe_change_start_page_entry_new_releases_videos">新リリース (ビデオ)</string>
   <string name="morphe_change_start_page_entry_uploads">アップロード</string>
@@ -493,8 +493,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">ミニプレーヤーを下にスワイプして閉じる機能を有効にします</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">前に戻るとアプリを閉じる前にホームを開く</string>
-  <string name="morphe_music_back_opens_home_summary">他のタブから戻るとホームタブを開きます。ホームタブで2回戻るとアプリを閉じます</string>
+  <string name="morphe_music_back_action_title">タブから戻る</string>
+  <string name="morphe_music_back_action_entry_close_app">アプリを閉じる</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">ホームを開き、2回戻って閉じる</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">ホームを開き、1回戻って閉じる</string>
   <string name="morphe_music_back_opens_home_toast">もう一度戻るとアプリを閉じます</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">ホームボタンを非表示</string>
@@ -726,6 +728,8 @@ Discord アカウントでのログインが必要です"</string>
   <string name="morphe_music_yandex_music_video_shot_title">Yandex Musicビデオショット</string>
   <string name="morphe_music_yandex_music_video_shot_summary">曲にYandex Musicのビデオショットがある場合、それをプレイヤーの背景として表示します。すべての国で利用できるわけではありません</string>
   <string name="morphe_music_artwork_background_brightness_title">背景ビデオの明るさ</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">ボトムグラデーションを非表示にする</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">下部を隠すグラデーションなしで、プレイヤーの最下部まで背景ビデオを表示します</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music アニメーションアートワーク</string>
   <string name="morphe_music_apple_music_artwork_summary">アルバムにアニメーション付きアルバムアートワークがある場合、Apple Musicのそれをプレイヤーに表示します</string>
   <string name="morphe_music_animated_artwork_priority_title">優先的に使用するアートワーク</string>
@@ -926,6 +930,8 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_show_current_button_summary">歌詞を手動でスクロールしている間、現在歌われている行に戻るボタンを表示します</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">全画面表示ボタンを表示</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">手動で歌詞をスクロールしている間、歌詞を全画面に展開するボタンを表示します</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">横向きでの歌詞のフルスクリーン表示</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">タブレットを横向きにした状態で「歌詞」ボタンをタップすると、歌詞がフルスクリーンで表示されます</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">全画面表示（横向き）でカバーを表示</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">横向きの際、歌詞の横にアルバムカバーを表示します。オフにすると、歌詞が全幅を使用します。カバーは簡単な再生コントロールとしても機能します: 左右にスワイプして曲をスキップし、上下にスワイプしてタイトルとアーティストを切り替え、タップで再生または一時停止、長押しでカバーのスタイルを切り替えます</string>
   <string name="morphe_music_lyrics_fullscreen_enter">歌詞を全画面表示</string>
@@ -1023,7 +1029,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_copy_text_cta">テキストをコピー</string>
   <string name="morphe_music_lyrics_share_loading_photo">写真を読み込み中…</string>
   <string name="morphe_music_lyrics_share_preparing">カードを作成中…</string>
-  <string name="morphe_music_lyrics_share_color_swatch">カラーースウォッチ %s</string>
+  <string name="morphe_music_lyrics_share_color_swatch">カラースウォッチ %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">不明なトラック</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">中国語・広東語文字 (UniDict、約 8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">中国語単語 (pinyin-pro、約 17 MB)</string>
@@ -1090,11 +1096,11 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_dynamic_background_animated_title">ダイナミック背景をアニメーション化</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">再生中に背景を移動させ、YouTube Musicにマイク権限がある場合は音楽に合わせてパルスさせます。バッテリー消費を抑えたい場合は、オフにして静止画背景にします</string>
   <string name="morphe_music_lyrics_panel_bg_title">歌詞の背景</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">デフォルトの背景、ダイナミック背景、アルバムカバー、単色、写真、またはアニメーション artwork を設定します</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">デフォルトの背景、ダイナミック背景、アルバムカバー、単色、写真、またはアニメーション アートワーク を設定します</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">背景スタイル</string>
   <string name="morphe_music_lyrics_panel_bg_default">デフォルト (アプリの背景)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">ダイナミック</string>
-  <string name="morphe_music_lyrics_panel_bg_animated_artwork">アニメーション artwork</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">アニメーション アートワーク</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">ダイナミック背景やカスタムオーバーレイなしで、YouTube Musicのシンプルなデフォルト背景を使用します</string>
   <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">「アニメーションアートワーク」がオンになっており、曲にアートワークがある場合は、そのアニメーションアートワークを再生します。そうでない場合は、ダイナミック背景を使用します</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">歌詞の背後に暗い可読性オーバーレイを配置し、アクティブなトラックのアルバムアートを使用します</string>

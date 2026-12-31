@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">የራስ-ሰር ማጫወት ቁጥጥር</string>
   <string name="morphe_autoplay_control_ai_hint">አንድ ቪዲዮ ሲያልቅ ቀጣዩ ቪዲዮ በራሱ እንዳይጀምር አቁም</string>
-  <string name="morphe_autoplay_control_summary">ለሚቀጥለው ቪዲዮ የማጫወቻ ቁልፍ እና ደንብ ይጨምራል። የቪዲዮ ዝርዝሮች እና ተረኛዎች ይቀጥላሉ፣ Mix ከተወሰነ የቪዲዮ ብዛት በኋላ ይቆማል፣ የሚመከሩ ቪዲዮዎች ግን በፍጹም አይጫወቱም። ለሚቀጥለው ሁነታ ቁልፉን ይጫኑ፣ ለዝርዝሩ ደግሞ ተጭነው ይያዙ</string>
+  <string name="morphe_autoplay_control_summary">ለሚቀጥለው ቪዲዮ የማጫወቻ ቁልፍ እና ደንብ ይጨምራል። የቪዲዮ ዝርዝሮች እና ተራ ይቀጥላሉ፣ Mix ከተወሰነ የቪዲዮ ብዛት በኋላ ይቆማል፣ የሚመከሩ ቪዲዮዎች ግን በፍጹም አይጫወቱም። ለሚቀጥለው ሁነታ ቁልፉን ይጫኑ፣ ለዝርዝሩ ደግሞ ተጭነው ይያዙ</string>
   <string name="morphe_autoplay_mix_length">ሚክስ፦ %s ቪዲዮዎች</string>
   <string name="morphe_autoplay_mix_no_limit">ድብልቅ፡ ገደብ የሌለው</string>
   <string name="morphe_autoplay_mix_stop_after_title">የሚክስ ርዝመት</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_cast_menu_summary">የዚህን ኔትወርክ የካስት መሳሪያዎች በካስት ሜኑ ውስጥ \"(ያለ ማስታወቂያ)\" በሚል በሁለተኛ ጊዜ ይዘረዝራል። አንዱን በመምረጥ ቪዲዮውን በዚህ ስልክ በኩል ያለ ማስታወቂያ ማጫወት ይቻላል</string>
   <string name="morphe_cast_ad_free_casting">ወደ %s እየተላከ ነው</string>
   <string name="morphe_cast_ad_free_codecs_title">የቪዲዮ ኮዴኮች</string>
-  <string name="morphe_cast_ad_free_codecs_summary">አዳዲስ ኮዴኮች የተሻለ ጥራት እና ከፍተኛ রেজሉሽን ይሰጣሉ፣ ነገር ግን የቆዩ የካስት መሳሪያዎች ላያጫውቷቸው ይችላሉ</string>
+  <string name="morphe_cast_ad_free_codecs_summary">አዳዲስ ኮዴኮች የተሻለ ጥራት እና ከፍተኛ ሬዞሉሽን ይሰጣሉ፣ ነገር ግን የቆዩ የካስት መሳሪያዎች ላያጫውቷቸው ይችላሉ</string>
   <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (ለሁሉም መሳሪያዎች፣ እስከ 1080p ድረስ)</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 እና VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 እና AV1</string>
@@ -168,19 +168,21 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">የሚመረጥ የድምጽ ማውረጃ ቋንቋ</string>
   <string name="morphe_download_audio_language_summary">በዚህ ቋንቋ የድምጽ ትራክ የሌላቸው ቪዲዮዎች ነባራዊውን ትራክ ያስቀጥላሉ</string>
   <string name="morphe_download_audio_language_summary_default">ማውረዶች የቪዲዮውን ነባራዊ የድምጽ ትራክ ያስቀጥላሉ</string>
+  <string name="morphe_download_audio_language_summary_original">የሚወርዱ ፋይሎች በተተረጎመ የድምፅ ስሪት ፋንታ የቪዲዮውን ዋና የድምፅ ትራክ ያስቀምጣሉ</string>
   <string name="morphe_download_audio_language_entry_default">ነባራዊ የድምጽ ትራክ</string>
+  <string name="morphe_download_audio_language_entry_original">ዋና ቋንቋ</string>
   <string name="morphe_download_quality_about_title">1080p አይገኝም</string>
   <string name="morphe_download_quality_about_summary">በመተግበሪያው ውስጥ የሚደረጉ ዳውንሎዶች 1080p ካልሰጡ፣ በAdvanced settings ውስጥ \'Spoof device dimensions\'ን ያብሩ</string>
   <string name="morphe_export_video_download_load_failed">የቪዲዮ ቅርጾችን መጫን አልተቻለም</string>
   <string name="morphe_export_video_download_in_progress">ቪዲዮው ቀድሞውኑ እየወረደ ነው</string>
   <string name="morphe_export_video_download_started">ቪዲዮ እየወረደ ነው</string>
-  <string name="morphe_export_video_download_playlist_unsupported">የመጫኛ ዝርዝሮች ወደ ሰነዶች ሊላኩ አይችሉም። በምትኩ እያንዳንዱን ቪዲዮ ያውርዱ</string>
+  <string name="morphe_export_video_download_playlist_unsupported">የአጫዋች ዝርዝሮች ወደ ሰነዶች ሊላኩ አይችሉም። በምትኩ እያንዳንዱን ቪዲዮ ያውርዱ</string>
   <string name="morphe_export_video_download_progress">ቪዲዮ እየወረደ ነው፦ %s%%</string>
   <string name="morphe_export_video_download_canceled">ማውረድ ተሰርዟል</string>
   <string name="morphe_export_video_download_failed">ቪዲዮውን ማውረድ አልተቻለም</string>
   <string name="morphe_export_download_failed">ቪዲዮውን መላክ አልተቻለም</string>
   <string name="morphe_export_download_folder_title">የተቀመጡ ቪዲዮዎችን ላክ</string>
-  <string name="morphe_export_download_folder_summary">"በመተግበሪያው ውስጥ ያሉትን የተቀመጡ ቪዲዮዎች በመተግበሪያው የውረيدات ዝርዝር ሜኑ በመጠቀም ወደ መሣሪያዎ ማከማቻ ይላኩ። የኤክስፖርት ፎልደሩን ለመለወጥ እዚህ ይጫኑ
+  <string name="morphe_export_download_folder_summary">"በመተግበሪያው ውስጥ ያሉትን የተቀመጡ ቪዲዮዎች በመተግበሪያው የማውረጃ ዝርዝር ሜኑ በመጠቀም ወደ መሣሪያዎ ማከማቻ ይላኩ። የኤክስፖርት ፎልደሩን ለመለወጥ እዚህ ይጫኑ
 
 የኤክስፖርት ፎልደር፡ %s"</string>
   <string name="morphe_export_download_notification_channel">የቪዲዮ መላኪያዎች</string>
@@ -217,16 +219,16 @@ Second \"item\" text"</string>
   <string name="morphe_disable_haptic_feedback_zoom_title">የዙም ሃፕቲክን አጥፋ</string>
   <!-- interaction.holdgesture.holdGesturePatch -->
   <string name="morphe_hold_gesture_screen_title">የመያዝ ምልክት</string>
-  <string name="morphe_hold_gesture_screen_summary">በመጫን እና በመያዝ తర్వాత በመጎተት የplayback ፍጥነትን ይቀይሩ እና ይቆልፉ፣ እንዲሁም ተግባራትን ያከናውኑ</string>
+  <string name="morphe_hold_gesture_screen_summary">በመጫን እና በመያዝ በኋላ በመጎተት የplayback ፍጥነትን ይቀይሩ እና ይቆልፉ፣ እንዲሁም ተግባራትን ያከናውኑ</string>
   <string name="morphe_hold_gesture_title">የመያዝ ምልክትን ያግብሩ</string>
-  <string name="morphe_hold_gesture_summary">ቪዲዮውን መጫን እና መያዝ በመጎተት ሊከተል ይችላል። በሚያዙበት ጊዜ ፍጥነቱ የመጫን እና የመያዝ ትየባ ፍጥነት ነው</string>
+  <string name="morphe_hold_gesture_summary">ቪዲዮውን መጫን እና መያዝ በመጎተት ሊከተል ይችላል። በሚያዙበት ጊዜ ፍጥነቱ የመጫን እና የመያዝ የመልሶ ማጫወት ፍጥነት ነው</string>
   <string name="morphe_hold_gesture_dialog_title">የመያዣ ምልክት በርቷል</string>
   <string name="morphe_hold_gesture_dialog_turn_off">የመያዣ ምልክትን ያጥፉ</string>
   <string name="morphe_hold_gesture_frame_failed">ፍሬሙን ማስቀመጥ አልተቻለም</string>
   <string name="morphe_hold_gesture_frame_saved">ፍሬሙ በ%s ተቀምጧል</string>
   <string name="morphe_hold_gesture_haptic_feedback_summary">ፍጥነቱ ሲቀየር እና ፍጥነቱ ሲቆለፍ ይርገበገባል</string>
   <string name="morphe_hold_gesture_launcher_title">ላውንቸሩን ለመክፈት ወደ ላይ ይጎትቱ</string>
-  <string name="morphe_hold_gesture_launcher_summary">በመጫን እና በመያዝ לאחר ወደ ላይ ይሳቡ እና በጣትዎ ዙሪያ ያሉ ተግባራትን ያሳዩ። ተግባሩን ለማከናወን ጣትዎንលើ ተግባሩ ላይ ያንሱ</string>
+  <string name="morphe_hold_gesture_launcher_summary">በመጫን እና በመያዝ በኋላ ወደ ላይ ይሳቡ እና በጣትዎ ዙሪያ ያሉ ተግባራትን ያሳዩ። ተግባሩን ለማከናወን ጣትዎን በተግባሩ ላይ ያንሱ</string>
   <string name="morphe_hold_gesture_launcher_action_loop">ቪዲዮውን ደጋግሞ አጫውት</string>
   <string name="morphe_hold_gesture_launcher_action_loop_off">መደጋገምን አቁም</string>
   <string name="morphe_hold_gesture_launcher_action_screen_lock">ስክሪን ብሎክ አድርግ</string>
@@ -242,7 +244,7 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_lock_hint">ለመቆለፍ ወደ ታች ይሳቡ</string>
   <string name="morphe_hold_gesture_lock_release">%s ለመቆለፍ ይልቀቁ</string>
   <string name="morphe_hold_gesture_press_to_swipe_summary">\"ለመጫንና ለማስለቀቅ\" በሚበራበት ጊዜ ጥቅም ላይ አይውልም። ለመለወጥ ይጫኑ</string>
-  <string name="morphe_hold_gesture_press_to_swipe_dialog_message">የመያዣ ምልክት እና የይለፍ ቁጥሮች የመጫን እና የማስረግረግ ምልክት ሁለቱም የሚጀምሩት በመጫን እና በመያዝ በመሆኑ አንደኛው ብቻ ነው ሊበራ የሚችለው</string>
+  <string name="morphe_hold_gesture_press_to_swipe_dialog_message">የመያዣ ምልክት እና የመጫን እና የማንሸራተት ምልክት ሁለቱም የሚጀምሩት በመጫን እና በመያዝ በመሆኑ አንደኛው ብቻ ነው ሊበራ የሚችለው</string>
   <string name="morphe_hold_gesture_press_to_swipe_toast">ለመጫንና ለማስለቀቅ በርቶ ሳለ የመያዣ ምልክት ጥቅም ላይ አይውልም</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">ለመጫንና ለማስለቀቅ በርቷል</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">ለመጫንና ለማስለቀቅ ያጥፉ</string>
@@ -262,21 +264,21 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">ሌላ ቪዲዮ ሲጀምር የተቆለፈው ፍጥነት ያበቃል</string>
   <!-- interaction.keyboard.keyboardShortcutsPatch -->
   <string name="morphe_keyboard_shortcuts_screen_title">የኪቦርድ አቋራጮች</string>
-  <string name="morphe_keyboard_shortcuts_screen_summary">ተጫዋቹን ከሃርድዌር ኪቦርድ ያሽከዳደዱ</string>
+  <string name="morphe_keyboard_shortcuts_screen_summary">ተጫዋቹን ከሃርድዌር ኪቦርድ ይቆጣጠሩ</string>
   <string name="morphe_keyboard_shortcuts_title">የኪቦርድ አቋራጮች</string>
   <string name="morphe_keyboard_shortcuts_summary">ድረ-ገጹ ያላቸውን አቋራጮች ወደ መተግበሪያው ይጨምራል። በሚጽፉበት ጊዜ ቁልፎቹ ችላ ይባላሉ</string>
   <string name="morphe_keyboard_shortcut_play_pause_title">K ያጫውታል እና ያቆማል</string>
   <string name="morphe_keyboard_shortcut_hold_speed_title">ለመፍጠን ስፔስን ተጭነው ይያዙ</string>
   <string name="morphe_keyboard_shortcut_hold_speed_summary">ስፔስን ተጭነው መያዝ ደጋግሞ ከማጫወት እና ከማቆም ይልቅ እስኪለቁ ድረስ በድርብ ፍጥነት ያጫውታል፤ ስፔስን መጫን አሁንም ያጫውታል እንዲሁም ያቆማል</string>
-  <string name="morphe_keyboard_shortcut_seek_title">J እና L ወደ ኋላ እና ወደ ፊት ያሽጋሉ</string>
-  <string name="morphe_keyboard_shortcut_seek_length_title">የወደ ኋላ እና የፊት አሽጋጋት ርዝመት</string>
+  <string name="morphe_keyboard_shortcut_seek_title">J እና L ወደ ኋላ ይመልሳሉ እና ወደ ፊት ያሳልፋሉ</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">ወደ ኋላ እና ወደ ፊት የመዝለል ርዝመት</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 ሰከንዶች</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 ሰከንዶች</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 ሰከንዶች</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 ሰከንዶች</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 ሰከንዶች</string>
   <string name="morphe_keyboard_shortcut_speed_title">Shift ከ , እና . ጋር ፍጥነቱን ይቀይራሉ</string>
-  <string name="morphe_keyboard_shortcut_speed_summary">እያንዳንዱ ጫንት የትጫወት ፍጥነቱን በአንድ አራተኛ ያንቀሳቅሰዋል</string>
+  <string name="morphe_keyboard_shortcut_speed_summary">እያንዳንዱ መጫን የማጫወቻውን ፍጥነት በአንድ አራተኛ ያንቀሳቅሰዋል</string>
   <string name="morphe_keyboard_shortcut_step_title">, እና . በቪዲዮው ውስጥ በደረጃዎች እንዲያልፉ ያደርጋሉ</string>
   <string name="morphe_keyboard_shortcut_step_summary">ያቆማል እንዲሁም ወደ አንድ ፍሬም ያንቀሳቅሳል። ፍለጋው የሚከናወነው በጊዜ እንጂ በፍሬም ስላልሆነ፣ አንድ ደረጃ በትክክል ወደሚቀጥለው ፍሬም ከመሄድ ይልቅ በአቅራቢያው ወደሚገኝ ፍሬም ያርፋል</string>
   <string name="morphe_keyboard_shortcut_start_end_title">Home እና End ወደ ጫፍያቸው ይዘልላሉ</string>
@@ -341,7 +343,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_count_dialog_message">ቀጣዩ ቪዲዮ ከመጀመሩ በፊት ቪዲዮው ስንት ጊዜ እንዲጫወት ይፈልጋሉ፣ ከ %1$s እስከ %2$s። ቪዲዮው ያለ ገደብ እንዲደጋገም ባዶ ይተዉት</string>
   <string name="morphe_loop_count_clear_title">የተቀመጡ የሉፕ ብዛቶችን አጽዳ</string>
   <string name="morphe_loop_count_clear_summary">በፕሌይሊስቶቻችሁ ውስጥ የተቀመጡ የሉፕ ብዛቶችን አጥፋ። የተቀመጡ ቪዲዮዎች፡ %s</string>
-  <string name="morphe_loop_count_clear_dialog_message">የፕሌይሊስቶቻችሁ ቪዲዮዎች የሉፕ ብዛታቸውን ይረሳሉ፣ እና ፕሌይሊስቱ ሲያጫወታቸው Loop video በ longer አይበራም</string>
+  <string name="morphe_loop_count_clear_dialog_message">የፕሌይሊስቶቻችሁ ቪዲዮዎች የሉፕ ብዛታቸውን ይረሳሉ፣ እና ፕሌይሊስቱ ሲያጫወታቸው Loop video ከእንግዲህ አይበራም</string>
   <string name="morphe_loop_count_clear_dialog_title">የተቀመጡ የሉፕ ብዛቶችን ላጽዳ?</string>
   <string name="morphe_loop_count_clear_done">የተቀመጡ የሉፕ ብዛቶች ተጽድተዋል</string>
   <string name="morphe_loop_count_clear_summary_none">ምንም የተቀመጡ የሉፕ ብዛቶች የሉም</string>
@@ -382,8 +384,8 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_search_hint">ቪዲዮዎችን እና መጠቆሚያዎችን ይፈልጉ</string>
   <string name="morphe_video_bookmarks_empty">እስካሁን ምንም ምልክቶች የሉም። አሁን ያለውን ጊዜ ለማስቀመጥ በቪዲዮ ማጫወቻው ውስጥ ያለውን የምልክት ቁልፍ ይጫኑ</string>
   <string name="morphe_video_bookmarks_no_results">ምንም ምልክቶች አልተገኙም</string>
-  <string name="morphe_video_bookmarks_added">%s ተመልክቷል</string>
-  <string name="morphe_video_bookmarks_already_added">ቀድሞውኑ በ %s ተመልክቷል</string>
+  <string name="morphe_video_bookmarks_added">%s ተጠቁሟል</string>
+  <string name="morphe_video_bookmarks_already_added">ቀድሞውኑ በ %s ተጠቁሟል</string>
   <string name="morphe_video_bookmarks_label_hint">የምልክት ስም</string>
   <string name="morphe_video_bookmarks_delete">ሰርዝ</string>
   <string name="morphe_video_bookmarks_delete_all_confirm">የዚህን ቪዲዮ (%s) ሁሉንም ምልክቶች ይሰርዙ?</string>
@@ -402,7 +404,7 @@ Second \"item\" text"</string>
   <string name="morphe_on_the_go_title">Morphe በጉዞ ላይ ያግብሩት</string>
   <string name="morphe_on_the_go_ai_hint">ለድምፅ ሁኔታ እና ለተበጁ ቁጥጥሮች በተጫዋቹ ሜኑ ውስጥ \'በጉዞ ላይ\' አቋራጭ አክል</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">የቪዲዮ ማጫወቻው \'በጉዞ ላይ\' የMorphe የ tùycustom ማጫወቻ ቁጥጥሮችን ይከፍታል</string>
+  <string name="morphe_on_the_go_summary">የቪዲዮ ማጫወቻው \'በጉዞ ላይ\' የMorphe ብጁ ማጫወቻ ቁጥጥሮችን ይከፍታል</string>
   <string name="morphe_on_the_go_audio_mode">ወደ ኦዲዮ ሞድ ይቀይሩ</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">በጉዞ ላይ</string>
@@ -435,7 +437,7 @@ Second \"item\" text"</string>
 መረጃ፦ በቀጥታ ስርጭቶች ላይ ላይሰራ ይችላል"</string>
   <string name="morphe_play_all_button_not_available_toast">የቻናል መለያ አለመጣጣም ምክንያት የplaylist ዝርዝር ማመንጨት አልተቻለም</string>
   <string name="morphe_play_all_button_reverse_title">ቅደም ተከተሉን ወደ ኋላ ቀይር</string>
-  <string name="morphe_play_all_button_reverse_summary">የተፈጠረው የቪዲዮ ዝርዝር ከሁለኛው ቪዲዮ ተጀምሮ ወደ መጀመሪያው በራሱ ይጫወታል</string>
+  <string name="morphe_play_all_button_reverse_summary">የተፈጠረው የቪዲዮ ዝርዝር ከመጨረሻው ቪዲዮ ተጀምሮ ወደ መጀመሪያው በራሱ ይጫወታል</string>
   <string name="morphe_play_all_button_type_title">የፕሌይሊስት ማመንጫ ሞድ</string>
   <string name="morphe_play_all_button_type_entry_0">ሁሉም ይዘቶች (በጊዜ ተራ፣ ከትንሽ ወደ ትልቅ)</string>
   <string name="morphe_play_all_button_type_entry_1">ሁሉም ይዘቶች (በጊዜ ተራ)</string>
@@ -453,11 +455,11 @@ Second \"item\" text"</string>
   <!-- interaction.playlist.playlistPatch -->
   <string name="morphe_keep_playlist_panel_position_title">የፕሌይሊስት ፓነል ቦታን ጠብቅ</string>
   <string name="morphe_keep_playlist_panel_position_summary">በተጫዋቹ በታች ያለው ፕሌይሊስት በውስጡ ያለን ቪዲዮ ሲነኩ አይንሸራተቱም</string>
-  <string name="morphe_playlist_hide_removal_snackbar_title">የየመጫወቻ ዝርዝር ማስወገጃ ስናክባርን ደብቅ</string>
+  <string name="morphe_playlist_hide_removal_snackbar_title">የመጫወቻ ዝርዝር ማስወገጃ ስናክባርን ደብቅ</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">ቪዲዮ ከመጫወቻ ዝርዝር ውስጥ ከተወገደ በኋላ ማረጋገጫ አይታይም</string>
-  <string name="morphe_playlist_long_press_drag_title">የዘረዘር ቪዲዮዎችን ቅደም ተከተል ለመቀየር ረዘም አድርገው ይጫኑ</string>
-  <string name="morphe_playlist_long_press_drag_summary">የዘረዘር ቪዲዮን ወደ አዲስ ቦታ ለመጎተት ይጫኑትና ይያዙት</string>
-  <string name="morphe_playlist_wide_drag_handles_title">የየመጫወቻ ዝርዝር መጎትቻዎችን አፍጥጥ</string>
+  <string name="morphe_playlist_long_press_drag_title">የዝርዝር ቪዲዮዎችን ቅደም ተከተል ለመቀየር ረዘም አድርገው ይጫኑ</string>
+  <string name="morphe_playlist_long_press_drag_summary">የዝርዝር ቪዲዮን ወደ አዲስ ቦታ ለመጎተት ይጫኑትና ይያዙት</string>
+  <string name="morphe_playlist_wide_drag_handles_title">የመጫወቻ ዝርዝር መጎትቻዎችን አስፋ</string>
   <string name="morphe_playlist_wide_drag_handles_summary">የየመጫወቻ ዝርዝር መጎትቻዎችን ለመያዝ ቀላል ነው</string>
   <string name="morphe_restore_old_playlist_button_title">የድሮውን የዘፈኖች ዝርዝር ቁልፍ መልስ</string>
   <string name="morphe_restore_old_playlist_button_summary">ከክብ ቁልፉ ይልቅ፣ ቀጣዩን ቪዲዮ የያዘው ባር ከተጫዋቹ በታች የዘፈኖች ዝርዝርን ይከፍታል</string>
@@ -465,10 +467,10 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_panel_button_title">የየመጫወቻ ዝርዝር ቁልፍን አሳይ</string>
   <string name="morphe_playlist_panel_button_summary">የመጫወቻ ዝርዝር ፓነሉን ለመክፈት ይንኩ። የሚታየው የመጫወቻ ዝርዝር በሚጫወትበት ጊዜ ብቻ ነው</string>
   <!-- interaction.playlistcleanup.playlistCleanupPatch -->
-  <string name="morphe_playlist_cleanup_title">የየዘርዝር ማፅዳትን አሳይ</string>
-  <string name="morphe_playlist_cleanup_summary">በአንድ ጊዜ ብዙ የቪዲዮ ዝርዝሮችን የሚያስወግድ አማራጭ ወደ የዘርዝር ሜኑዎችዎ ይጨምራል</string>
-  <string name="morphe_playlist_cleanup_menu_item">የዘርዝር ማፅጃ</string>
-  <string name="morphe_playlist_cleanup_open_title">የዘርዝር ማፅጃን ክፈት</string>
+  <string name="morphe_playlist_cleanup_title">የዝርዝር ማፅዳትን አሳይ</string>
+  <string name="morphe_playlist_cleanup_summary">በአንድ ጊዜ ብዙ የቪዲዮ ዝርዝሮችን የሚያስወግድ አማራጭ ወደ የዝርዝር ሜኑዎችዎ ይጨምራል</string>
+  <string name="morphe_playlist_cleanup_menu_item">የዝርዝር ማፅጃ</string>
+  <string name="morphe_playlist_cleanup_open_title">የዝርዝር ማፅጃን ክፈት</string>
   <string name="morphe_playlist_cleanup_open_summary">እንደ \"በኋላ እመለከታለሁ\" ካሉ የቪዲዮ ዝርዝሮችዎ አንዱን ይምረጡ እና ብዙ ቪዲዮዎችን በአንድ ጊዜ ያስወግዱ</string>
   <string name="morphe_playlist_cleanup_choose">የቪዲዮ ዝርዝር ይምረጡ</string>
   <string name="morphe_playlist_cleanup_loading_playlists">የቪዲዮ ዝርዝሮችዎ እየተጫኑ ነው…</string>
@@ -486,7 +488,7 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_cleanup_remove_all">ሁሉንም ቪዲዮዎች አስወግድ</string>
   <string name="morphe_playlist_cleanup_preview">ከ%2$s ቪዲዮዎች ውስጥ %1$s ያስወግዳል</string>
   <string name="morphe_playlist_cleanup_remove">አስወግድ</string>
-  <string name="morphe_playlist_cleanup_confirm">%2$s ቪዲዮዎች ውስጥ ያሉ %1$s ቪዲዮዎችን ከ %3$s ያስወግዱ? ይህ操作 ሊ 되 ተመልሶ ሊስተካከል አይችልም</string>
+  <string name="morphe_playlist_cleanup_confirm">%2$s ቪዲዮዎች ውስጥ ያሉ %1$s ቪዲዮዎችን ከ %3$s ያስወግዱ? ይህ ሊቀለበስ አይችልም</string>
   <string name="morphe_playlist_cleanup_progress">ከ%2$s ቪዲዮዎች ውስጥ %1$s ተወግደዋል</string>
   <string name="morphe_playlist_cleanup_stop">አቁም</string>
   <string name="morphe_playlist_cleanup_done">%s ቪዲዮዎች ተሰርዘዋል። ለውጡን ለማየት የቪዲዮ ዝርዝሩን ያድሱ</string>
@@ -581,7 +583,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_precise_seeking_gesture_title">ትክክለኛ የፍለጋ እንቅስቃሴን አጥፋ</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">የፍለጋ አሞሌውን ወደ ላይ ሲጎትቱ የሚነቃውን ትክክለኛ የፍለጋ ዘዴ ያጠፋል</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
-  <string name="morphe_feed_thumbnail_scrub_title">ለቅድመ እይታ ትምኒልሮችን ያሽቆልሽቆሉ</string>
+  <string name="morphe_feed_thumbnail_scrub_title">ለቅድመ እይታ ድንክዬዎችን ይቃኙ</string>
   <string name="morphe_feed_thumbnail_scrub_mode_summary">ቪዲዮውን አስቀድመው ለማየት በፊድ ቪዲዮ አሳሳዩ ላይ ለጥቂት ጊዜ ተጭነው በመያዝ ወደ ጎን ይጎትቱ። መልቀቅ ቪዲዮውን የሚከፍት ከሆነ፣ ለመሰረዝ ከአሳሳዩ ውጭ ወደ ላይ ወይም ወደ ታች ይንሸራተቱ</string>
   <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">ቅድመ እይታ ብቻ</string>
   <string name="morphe_feed_thumbnail_scrub_mode_entry_open">ቅድመ እይታ ያድርጉ እና ቪዲዮውን በተመረጠው ሰዓት ይክፈቱ</string>
@@ -616,7 +618,7 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_preview_title">የፍለጋ ባር ድንክዬዎችን አግብር</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">የፍለጋ ባሩን ሲጎትቱ የቪዲዮ ድንክዬ ያሳያል</string>
   <!-- interaction.sleeptimer.sleepTimerButtonPatch -->
-  <string name="morphe_sleep_timer_button_not_available_toast">የእንቅልፍ ሰዓት ለዚህ ቪዲዮ አይдоступም</string>
+  <string name="morphe_sleep_timer_button_not_available_toast">የእንቅልፍ ሰዓት ለዚህ ቪዲዮ አይገኝም</string>
   <string name="morphe_sleep_timer_button_title">የእንቅልፍ ሰዓት ቁልፍን አሳይ</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">ዞኖች</string>
@@ -627,7 +629,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">ከፍተኛ እሴቶች በእያንዳንዱ የብሩህነት ደረጃ ላይ ተጨማሪ ስዊፕ ይፈልጋሉ</string>
   <string name="morphe_swipe_change_video_title">ቪዲዮዎችን ለመቀየር ስዊፕን ያግብሩ</string>
   <string name="morphe_swipe_change_video_summary">ወደ ቀጣዩ ወይም የቀድሞው ቪዲዮ ለመዝለል በሙሉ ስክሪን ሞድ ውስጥ ያሳልጥዱ</string>
-  <string name="morphe_swipe_haptic_feedback_summary">የስላይድ ምልክት ሲጀመር ተጭኖ በመያዝ ወቅት ይርገጫል</string>
+  <string name="morphe_swipe_haptic_feedback_summary">የስላይድ ምልክት ሲጀመር ተጭኖ በመያዝ ወቅት ይርገበገባል</string>
   <string name="morphe_swipe_ignore_when_locked_title">ሲቆለፍ የመጥረግ ምልክቶችን ችላ በል</string>
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the player menu item. -->
   <string name="morphe_swipe_ignore_when_locked_summary">ተጫዋቹ በ\'ስክሪን ቆልፍ\' ተቆልፎ ሳለ የመጥረግ ምልክቶች ችላ ይባላሉ</string>
@@ -712,19 +714,19 @@ Second \"item\" text"</string>
   <!-- The placeholder is a short count, such as 1.25M. -->
   <string name="morphe_action_button_subscribers">%s ተመዝጋቢዎች</string>
   <string name="morphe_action_button_subscribers_one">%s ተመዝጋቢ</string>
-  <string name="morphe_portrait_subscribers_suffix_title">የተመዝጋቢዎች ተረካቢን አሳይ</string>
+  <string name="morphe_portrait_subscribers_suffix_title">የተመዝጋቢዎች ቅጥያን አሳይ</string>
   <string name="morphe_portrait_subscribers_suffix_summary">ከተመዝጋቢዎች ብዛት በኋላ \'ተመዝጋቢዎች\' የሚለውን ቃል ይጨምራል፣ ለምሳሌ 1.25M ተመዝጋቢዎች</string>
   <string name="morphe_portrait_single_row_title">የፖርትሬት አዝራሮችን በአንድ ረድፍ ውስጥ ያቆዩ</string>
   <string name="morphe_portrait_single_row_summary">የቻናሉን አቫታር፣ የሰብስክራይብ አዝራር ወይም የደውል ምልክት፣ እና የድርጊት አዝራሮችን በአንድ ተንሸራታች ረድፍ ውስጥ፣ ክላሲክ አንድ-ረድፍ የቪዲዮ የድርጊት አሞሌ አቀማመጥን በመጠቀም ያሳያል። የተመዝጋቢዎች ብዛት በሰብስክራይብ አዝራር ወይም በደውል ምልክት ስር ይታያል</string>
   <string name="morphe_compact_portrait_single_row_title">የአንድ-ረድፍ ክፍተትን ይቀንሱ</string>
-  <string name="morphe_compact_portrait_single_row_summary">የቻናሉን አቫታር፣ የሰብስክራይብ አዝራር ወይም የደውል ምልክት፣ እና የድርጊት አዝራሮችን ወደ አንድ another ያቀራርባል</string>
+  <string name="morphe_compact_portrait_single_row_summary">የቻናሉን አቫታር፣ የሰብስክራይብ አዝራር ወይም የደውል ምልክት፣ እና የድርጊት አዝራሮችን እርስ በርስ ያቀራርባል</string>
   <string name="morphe_portrait_subscriber_count_position_title">የተመዝጋቢዎች ብዛት ቦታ (ሁለት ረድፎች)</string>
   <string name="morphe_portrait_subscriber_count_position_name">ከቻናሉ ስም አጠገብ</string>
   <string name="morphe_portrait_subscriber_count_position_side">ከሰብስክራይብ ወይም ከደወል አጠገብ</string>
   <string name="morphe_portrait_subscriber_count_position_under">ከሰብስክራይብ ወይም ከደወል በታች</string>
   <string name="morphe_portrait_rating_shape_title">የላይክ እና የዲስላይክ ኮንቴይነር ቅርጽ</string>
   <string name="morphe_portrait_subscribe_shape_title">የሰብስክራይብ እና የደወል ቁልፍ ቅርጽ</string>
-  <string name="morphe_compact_portrait_bell_title">አጭር የ thông báo ደወል</string>
+  <string name="morphe_compact_portrait_bell_title">አጭር የማሳወቂያ ደወል</string>
   <string name="morphe_compact_portrait_bell_summary">የማሳወቂያ ደወሉን ጠባብ ያደርገዋል፣ እንዲሁም ከሰፊው ቀስት በላይ ትልቅ የደወል ምልክት ያደርጋል</string>
   <string name="morphe_portrait_control_rounded">ክብ አራት ማዕዘን</string>
   <string name="morphe_portrait_control_rectangle">አራት ማዕዘን</string>
@@ -752,8 +754,8 @@ Second \"item\" text"</string>
   <!-- 'Connect' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_connect_button_title">የ\"ተገናኝ\" ቁልፍን ደብቅ</string>
   <!-- 'Comments' should be translated using the same localized wording YouTube displays for the Comments button under a video. -->
-  <string name="morphe_hide_disabled_comments_button_title">የተሰረዘውን የትያቄዎች ቁልፍ ደብቅ</string>
-  <string name="morphe_hide_disabled_comments_button_summary">ምንም የማይሰራውን የትያቄዎች ቁልፍ ይደብቃል፣ ለምሳሌ ትያቄዎች የማይፈቀዱባቸውን ቪዲዮዎች</string>
+  <string name="morphe_hide_disabled_comments_button_title">የተሰናከለውን የአስተያየቶች ቁልፍ ደብቅ</string>
+  <string name="morphe_hide_disabled_comments_button_summary">ምንም የማይሰራውን የአስተያየቶች ቁልፍ ይደብቃል፣ ለምሳሌ አስተያየቶች የማይፈቀዱባቸውን ቪዲዮዎች</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_download_button_title">የዳውንሎድ ቁልፍን ደብቅ</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
@@ -797,7 +799,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_home_button_title">የመነሻ ገጽ ቁልፍን ደብቅ</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_you_button">እርስዎ</string>
-  <string name="morphe_move_you_button_to_toolbar_title">የእርስዎ ቁልፍን ወደ መሳሪያ አሞሌ ያግኙ</string>
+  <string name="morphe_move_you_button_to_toolbar_title">የእርስዎ ቁልፍን ወደ መሳሪያ አሞሌ ያንቀሳቅሱ</string>
   <string name="morphe_move_you_button_to_toolbar_summary">ከናቪጌሽን ባር ይልቅ የእርስዎ ቁልፍን በመሳሪያ አሞሌው ላይ ያሳያል</string>
   <string name="morphe_hide_you_button_title">\"እርስዎ\" ቁልፍን ደብቅ</string>
   <string name="morphe_hide_you_button_user_dialog_message">"ይህ ወደ ቅንብሮች ለመግባት የሚያገለግለውን የ'እርስዎ' ቁልፍ ይደብቃል።
@@ -829,7 +831,7 @@ Second \"item\" text"</string>
   <string name="morphe_narrow_navigation_buttons_summary">በቁልፎች መካከል ያለውን አግድም ክፍተት ይቀንሳል። የራሱ የቁልፍ ክፍተት ባለው የብርጭቆ የናቪጌሽን ባር ላይ አይሰራም</string>
   <string name="morphe_navigation_bar_animations_title">የናቪጌሽን ባር አኒሜሽኖችን ያግብሩ</string>
   <string name="morphe_navigation_bar_animations_summary">በታቦች መካከል ሲቀያየሩ ሽግግሮችን ያነቃቃል</string>
-  <string name="morphe_navigation_bar_glass_summary">የአሰሳ አሞሌውን እንደ ተንሳፋፊ፣ ክብ እና ግልጽ ካፕሱል ያሳያል። ከደመቀው የአሰሳ አሞሌ ስታይል ጋር አይሰራም</string>
+  <string name="morphe_navigation_bar_glass_summary">የአሰሳ አሞሌውን እንደ ተንሳፋፊ፣ ክብ እና ግልጽ ካፕሱል ያሳያል። ከድፍኑ የአሰሳ አሞሌ ስታይል ጋር አይሰራም</string>
   <string name="morphe_navigation_bar_glass_bottom_margin_title">የብርጭቆ ናቪጌሽን ባር የታችኛው ማርጂን</string>
   <string name="morphe_navigation_bar_glass_bottom_margin_summary">በብርጭቆው የናቪጌሽን ባር እና በስክሪኑ ግርጌ ወይም በሲስተም ናቪጌሽን መካከል ያለውን ክፍተት ያስተካክሉ</string>
   <string name="morphe_navigation_bar_glass_edge_title">የብርጭቆ ናቪጌሽን ባር ጠርዝ</string>
@@ -847,7 +849,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_1">መደበኛ</string>
   <string name="morphe_navigation_bar_style_entry_2">ከፊል ግልጽ</string>
   <string name="morphe_navigation_bar_style_entry_3">ግልጽ</string>
-  <string name="morphe_navigation_bar_style_entry_4">ደመቅ ያለ</string>
+  <string name="morphe_navigation_bar_style_entry_4">ድፍን</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">ይህ ስታይል በመሳሪያዎ ወይም በYouTube ስሪት ላይ ላይደገፍ ይችላል፣ እና የንድፍ ችግሮችን ወይም መቋረጥን ሊያስከትል ይችላል</string>
   <string name="morphe_show_downloads_button_title">የውርድ ቁልፍን አሳይ</string>
   <string name="morphe_show_history_button_title">የታሪክ ቁልፍን አሳይ</string>
@@ -855,16 +857,16 @@ Second \"item\" text"</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">\"በኋላ ይመልከቱ\" ቁልፍን አሳይ</string>
   <string name="morphe_swap_create_with_notifications_button_title">የመፍጠሪያውን ቁልፍ ከማሳወቂያዎች ቁልፍ ጋር ይቀያይሩ</string>
-  <string name="morphe_swap_create_with_notifications_button_summary">የማሳወቂያዎችን ቁልፍ ወደ መቃኘት አሞሌ እና የፍጠራ ቁልፍን ወደ መሣሪያ ስብስብ ያዘዋውራል። ለውጦቹ ውጤት ካላመጡ፣ ወደ Incognito ሁነታ ለመቀየር ይሞክሩ</string>
+  <string name="morphe_swap_create_with_notifications_button_summary">የማሳወቂያዎችን ቁልፍ ወደ አሰሳ አሞሌ እና የፍጠራ ቁልፍን ወደ መሣሪያ ስብስብ ያዘዋውራል። ለውጦቹ ውጤት ካላመጡ፣ ወደ Incognito ሁነታ ለመቀየር ይሞክሩ</string>
   <string name="morphe_toolbar_buttons_order_title">የመሳሪያ አሞሌ ቁልፎች ቅደም ተከተል</string>
   <string name="morphe_toolbar_buttons_order_summary">በመሳሪያ አሞሌው ውስጥ ያለውን ቅደም ተከተል ለመቀየር ቁልፎቹን ይጎትቱ</string>
   <string name="morphe_you_button_account_switcher_title">የአካውንት መቀያየሪያ አቋራጭ</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">የአካውንት መቀያየሪያውን ለመክፈት \"እርስዎ\" የሚለውን ቁልፍ ረዘም አድርገው ይጫኑ</string>
-  <string name="morphe_you_tab_icon_title">\'You\' ትር አዶ</string>
+  <string name="morphe_you_tab_icon_title">የእርስዎ ቁልፍ ምልክት</string>
   <string name="morphe_you_tab_icon_entry_account_picture">የመለያ ስዕል</string>
   <string name="morphe_you_tab_icon_entry_generic">አጠቃላይ የመለያ አዶ</string>
-  <string name="morphe_you_tab_icon_entry_library">የቪዲዮ ቤተ-መጽሐፍት አዶ፣ ትሩም ቤተ-መጽሐፍት ተብሎ ይጠራል</string>
+  <string name="morphe_you_tab_icon_entry_library">የቪዲዮ ቤተ-መጻሕፍት ምልክት፣ እና ቁልፉ ቤተ-መጻሕፍት ይባላል</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">የላይኛው ሽፋን ቁልፎች</string>
   <string name="morphe_overlay_buttons_screen_summary">በቪዲዮ ማጫወቻው ላይ የትኞቹ ቁልፎች እንዲታዩ እንደሚፈልጉ ይምረጡ</string>
@@ -885,10 +887,10 @@ Second \"item\" text"</string>
   <string name="morphe_player_control_buttons_background_opacity_title">የቁጥጥር ቁልፎች የጀርባ ግልጽነት</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">ከተጫዋች መቆጣጠሪያ ቁልፎች እና ከጊዜ ባር በስተጀርባ ያለውን የጀርባ ቀለም ግልጽነት ያስተካክሉ (0 የማይታይ ነው፣ 100 ሙሉ ነው)</string>
   <string name="morphe_player_top_buttons_background_title">የላይኛው አዝራሮች ዳራ</string>
-  <string name="morphe_player_top_buttons_background_summary">በተጫዋቹ የላይኛው ክፍል ላይ ያሉትን የአካ controllo አዝራሮች ዳራ ያሳያል፣ በዚህም ብሩህ በሆነ ቪዲዮ ላይ በግልጽ እንዲታዩ ያደርጋቸዋል</string>
+  <string name="morphe_player_top_buttons_background_summary">በተጫዋቹ የላይኛው ክፍል ላይ ያሉትን የመቆጣጠሪያ አዝራሮች ዳራ ያሳያል፣ በዚህም ብሩህ በሆነ ቪዲዮ ላይ በግልጽ እንዲታዩ ያደርጋቸዋል</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_controls_screen_title">የተጫዋች መቆጣጠሪያዎች</string>
-  <string name="morphe_glass_player_control_buttons_title">የ verre ተጫዋች መቆጣጠሪያዎች ዳራ</string>
+  <string name="morphe_glass_player_control_buttons_title">የብርጭቆ ተጫዋች መቆጣጠሪያዎች ዳራ</string>
   <string name="morphe_glass_player_control_buttons_summary">የተጫዋች መቆጣጠሪያዎችን ዳራ እንደ መስታወት ያደርገዋል። የት ላይ እንደሚጠቀሙበት ከታች ይምረጡ። Android 12 ወይም ከዚያ በላይ ይፈልጋል</string>
   <string name="morphe_glass_player_controls_player_buttons_title">የተጫዋች ቁልፎች</string>
   <string name="morphe_glass_player_controls_player_buttons_summary">የተጫዋች ቁልፎችን፣ የቪዲዮውን ጊዜ እና የseekbar thumbnails ጽሑፎችን እንደ ብርጭቆ ያደርጋል</string>
@@ -902,9 +904,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_controls_swipe_overlay_summary">የስላይድ መቆጣጠሪያዎች ኦቨርሌን እንደ ብርጭቆ ይስላል</string>
   <string name="morphe_glass_player_controls_heatmap_title">የፈላጊው ባር ሂትማፕ</string>
   <string name="morphe_glass_player_controls_heatmap_summary">በመፈለግ ወቅት የሚታየውን ሂትማፕ እንደ ብርጭቆ ይስላል</string>
-  <string name="morphe_glass_player_control_buttons_edge_title">የ verre ተጫዋች ቁጥጥሮች ጠርዝ</string>
-  <string name="morphe_glass_player_control_buttons_edge_summary">በተጫዋች ቁጥጥሮች verre ዙሪያ የብርሃን ጠርዝን ይስላል</string>
-  <string name="morphe_glass_player_control_buttons_tint_title">የ verre ተጫዋች መቆጣጠሪያዎች ቀለም</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">የብርጭቆ ተጫዋች ቁጥጥሮች ጠርዝ</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">በተጫዋች ቁጥጥሮች ብርጭቆ ዙሪያ የብርሃን ጠርዝን ይስላል</string>
+  <string name="morphe_glass_player_control_buttons_tint_title">የብርጭቆ ተጫዋች መቆጣጠሪያዎች ቀለም</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">ቀለም የሌለው</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">ሰማያዊ</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_green">አረንጓዴ</string>
@@ -914,8 +916,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_cyan">ሲያን</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">ብጁ</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">አምቢየንት (የቪዲዮው ቀለሞች)</string>
-  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">የብርጭቆው የልេង መቆጣጠሪያዎች ቀለም</string>
-  <string name="morphe_glass_player_control_buttons_tint_intensity_title">የብርጭቆው የልេង መቆጣጠሪያዎች የቀለም ጥንካሬ</string>
+  <string name="morphe_glass_player_control_buttons_tint_custom_color_title">የብርጭቆው ተጫዋች መቆጣጠሪያዎች ቀለም</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_title">የብርጭቆው ተጫዋች መቆጣጠሪያዎች የቀለም ጥንካሬ</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">የተጫዋች ቁጥጥሮች መስታወት ቀለም ምን ያህል ጠንካራ እንደሚሆን</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">ራስ-ሰር የግርጌ ጽሁፎች</string>
@@ -965,7 +967,7 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_summary">ሕዝባዊ የንዑስ ርዕስ ትርጉሞችን ለማግኘት አሁን ያለውን የ YouTube ቪዲዮ መታወቂያ ወደ NekoCap ይላኩ። የንዑስ ርዕስ ይዘቶች የሚገኙት ትራክ ሲመርጡ ብቻ ነው</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
   <string name="morphe_community_captions_track">"%1$s · %2$s
-%3$s · %4$s likes"</string>
+%3$s · %4$s ላይክ"</string>
   <string name="morphe_community_captions_unknown_author">ያልታወቀ ተርጓሚ</string>
   <string name="morphe_community_captions_verified">የተረጋገጠ</string>
   <string name="morphe_community_captions_unverified">ያልተረጋገጠ</string>
@@ -976,7 +978,7 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_checking">ለሰብታይትል NekoCap እየተፈተሸ ነው…</string>
   <string name="morphe_community_captions_short_end">የማህበረሰብ የግርጌ ጽሁፎች በአጭር የማብቂያ ምልክት ተጭነዋል። ዋናው ፋይል ያልተሟላ ሊሆን ይችላል</string>
   <string name="morphe_community_captions_retry">NekoCapን መፈተሽ አልተቻለም። ፍለጋውን እንደገና ይሞክሩ</string>
-  <string name="morphe_community_captions_unsupported">የNekoCap የግርጌ ጽሁፎች የማይገኝ ቅርጸግ ይፈልጋሉ</string>
+  <string name="morphe_community_captions_unsupported">የNekoCap የግርጌ ጽሁፎች የማይገኝ ቅርጸት ይፈልጋሉ</string>
   <string name="morphe_community_captions_off">NekoCapን ያጥፉ</string>
   <string name="morphe_community_captions_loading">የማህበረሰብ የግርጌ ጽሁፎች እየተጫኑ ነው…</string>
   <string name="morphe_community_captions_raw_format">ይህ የ NekoCap ትራክ የማይደገፍ የንዑስ ርዕስ ፋይል ቅርጸትን ይጠቀማል። አሁን ያሉት ንዑስ ርዕሶች እንደቀጠሉ ይቆያሉ</string>
@@ -987,7 +989,7 @@ Second \"item\" text"</string>
 
 የ CC ቁልፍ ለአሁኑ ቪዲዮ የሚታይነቱን ይቀይራል። \"የርዕሶችን ምርጫ በቻናል ያስታውስ\" ሲበራ፣ ለመደበኛ ቪዲዮዎች የተደረጉ ምርጫዎች ለዚያ ቻናል ይቀመጣሉ እና አውቶማቲክ ቅንብሩን ይተካሉ። የተቀመጠ ምርጫ የሌላቸው ቻናሎች አውቶማቲክ ቅንብራቸውን ይጠቀማሉ። መደበኛውን የቪዲዮ ሁነታ መቀየር ወይም የቻናል ርዕስ ምርጫዎችን Reset ማድረግ የተቀመጡ የቻናል ምርጫዎችን ያጠፋል።"</string>
   <string name="morphe_captions_about_languages_title">የቋንቋ ምርጫዎች</string>
-  <string name="morphe_captions_about_languages_summary">"የሚመረጡ ቋንቋዎችን በቅድሚያ በቅደም ተከተል ያደራጁ። የመጀመሪያው የሚገኝ ምርጫ ጥቅም ላይ ይውላል። የ应用程序 ቋንቋ አሁን ያለውን የ应用程序 ቋንቋ ይከተላል፤ ዋናው የቪዲዮ ቋንቋ ከቋሚ ቋንቋ ይልቅ ቪዲዮውን ይከተላል።
+  <string name="morphe_captions_about_languages_summary">"የሚመረጡ ቋንቋዎችን በቅድሚያ በቅደም ተከተል ያደራጁ። የመጀመሪያው የሚገኝ ምርጫ ጥቅም ላይ ይውላል። የመተግበሪያ ቋንቋ አሁን ያለውን የመተግበሪያ ቋንቋ ይከተላል፤ ዋናው የቪዲዮ ቋንቋ ከቋሚ ቋንቋ ይልቅ ቪዲዮውን ይከተላል።
 
 የአሁኑ የድምጽ ቋንቋ እንደሚረዱት ሲረጋገጥ የታወቁ ቋንቋዎች በራስ-ሰር የሚነቁ የጽሁፍ መግለጫዎችን (captions) ይደብቃሉ። ይህም የተደገፉ የተተረጎሙ ድምጾችን ያካትታል።
 
@@ -1015,24 +1017,24 @@ Second \"item\" text"</string>
 
 የካራኦኬ እና የአኒሜሽን ለውጦች ከግርጌ ጽሁፎቹ ጋር የቀረበውን የጊዜ ሰሌዳ ይከተላሉ። የማይደገፉ ጥምረቶች የተጫዋቹን የመጀመሪያ አቀራረብ ወይም ሊነበብ የሚችል አማራጭ ይጠቀማሉ"</string>
   <string name="morphe_captions_about_playback_title">የመልሶ ማጫወት ሁነታዎች</string>
-  <string name="morphe_captions_about_playback_summary">"ሲፈልጉ ወይም ወደ ሙሉ ስክሪን ሲቀይሩ የርዕስ መግለጫዎች ተጫዋቹን ይከተላሉ። በእያንዳንዱ አጥባቂ ተጫዋች ውስጥ የርዕስ መግለጫዎች እንዲታዩ በምስል-በምስል ውስጥ ያሉ የርዕስ መግለጫዎችን እና በሚኒ ተጫዋች ውስጥ ያሉ የርዕስ መግለጫዎችን ይጠቀሙ። አነስተኛ አሞሌዎች ተጫዋቹን እስኪያሰፋው ድረስ የርዕስ መግለጫዎችን ይደብቃሉ።
+  <string name="morphe_captions_about_playback_summary">"ሲፈልጉ ወይም ወደ ሙሉ ስክሪን ሲቀይሩ የርዕስ መግለጫዎች ተጫዋቹን ይከተላሉ። በእያንዳንዱ የታመቀ ተጫዋች ውስጥ የርዕስ መግለጫዎች እንዲታዩ በምስል-በምስል ውስጥ ያሉ የርዕስ መግለጫዎችን እና በሚኒ ተጫዋች ውስጥ ያሉ የርዕስ መግለጫዎችን ይጠቀሙ። አነስተኛ አሞሌዎች ተጫዋቹን እስኪያሰፋው ድረስ የርዕስ መግለጫዎችን ይደብቃሉ።
 
-ሁለቱም ቋንቋዎች ካልተካተቱ አጥባቂ ተጫዋች ዋናውን ቋንቋ ብቻ ሊያሳይ ይችላል"</string>
+ሁለቱም ቋንቋዎች ካልተካተቱ የታመቀ ተጫዋች ዋናውን ቋንቋ ብቻ ሊያሳይ ይችላል"</string>
   <string name="morphe_captions_about_limitations_title">ውስንነቶች</string>
-  <string name="morphe_captions_about_limitations_summary">"የግርጌ ጽሁፍ እና የትርጉም አቅርቦት በቪዲዮው እና በተመረጠው አገልግሎት ላይ ይขึ้นዳል። ሁለተኛው ቋንቋ ለመታየት ጊዜ ሊወስድ ይችላል ወይም ላያገኝ ይችላል።
+  <string name="morphe_captions_about_limitations_summary">"የግርጌ ጽሁፍ እና የትርጉም አቅርቦት በቪዲዮው እና በተመረጠው አገልግሎት ላይ ይወሰናል። ሁለተኛው ቋንቋ ለመታየት ጊዜ ሊወስድ ይችላል ወይም ላያገኝ ይችላል።
 
 የጊዜ ሰሌዳ፣ ቦታ ወይም የትራክ አቅም ደህንነቱ የተጠበቀ ስብስቦችን ሲያግድ፣ የተረጋጋ ብሎኮች ከሁለት መስመሮች በላይ ሊሆኑ ይችላሉ ወይም ወደ ተጫዋቹ የመጀመሪያ ግርጌ ጽሁፎች ሊመለሱ ይችላሉ።
 
-አንዳንድ ተደራራቢ ንብርብሮች፣ የጠርዝ ተፅእኖዎች፣ የዊንዶው ድንበሮች እና የላቀ ታይፖግራፊ በከፊል ብቻ ነው የሚደገፉት። የሚገኙ ባህሪያት በ YouTube ስሪት እና በplayback ሁኔታ ላይም ይขึ้นዳሉ"</string>
+አንዳንድ ተደራራቢ ንብርብሮች፣ የጠርዝ ተፅእኖዎች፣ የዊንዶው ድንበሮች እና የላቀ ታይፖግራፊ በከፊል ብቻ ነው የሚደገፉት። የሚገኙ ባህሪያት በ YouTube ስሪት እና በplayback ሁኔታ ላይም ይወሰናሉ"</string>
   <string name="morphe_captions_about_community_title">የማህበረሰብ ግርጌ ጽሁፎች</string>
   <string name="morphe_captions_about_community_summary">"የአሁኑን የቪዲዮ መታወቂያ (ID) በመጠቀም በ NekoCap ላይ የሕዝብ ትራኮችን ለማግኘት የኮሙኒቲ ግርጌ ጽሁፎችን ያብሩ። ትራኮች ሲገኙ NekoCap በቪዲዮው የግርጌ ጽሁፎች ዝርዝር ውስጥ ይታያል። ቋንቋውን እና ተርጉሚውን ያረጋግጡ፣ ከዚያም ለማውረድ እና ለማጫወት ትራክ ይምረጡ።
 
-የ YouTube CC ጠፍቶ በሚሆንበት ጊዜ ወይም ምንም የ YouTube ግርጌ ጽሁፍ ትራክ በማይኖርበት ጊዜም እንኳ የኮሙኒቲ ግርጌ ጽሁፎች ከቪዲዮው ጋር በተናረገ ጊዜ ይጫወታሉ። እነሱን ለማቆም 'Off' ወይም 'Turn off NekoCap' ይጠቀሙ።
+የ YouTube CC ጠፍቶ በሚሆንበት ጊዜ ወይም ምንም የ YouTube ግርጌ ጽሁፍ ትራክ በማይኖርበት ጊዜም እንኳ የኮሙኒቲ ግርጌ ጽሁፎች ከቪዲዮው ጋር በተመሳሰለ ሁኔታ ይጫወታሉ። እነሱን ለማቆም 'Off' ወይም 'Turn off NekoCap' ይጠቀሙ።
 
-Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን ወይም የሒሳብ መለያዎችን አይልክም። የግርጌ ጽሁፍ ይዘት የሚወርደው ትራክ ከመረጡ በኋላ ብቻ ነው። ይህ የሙከራ ባህሪ ለ Watch ተጫዋች የታሰበ ሲሆን በ NekoCap አቅርቦት ላይ ይขึ้นዳላል"</string>
+Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን ወይም የሒሳብ መለያዎችን አይልክም። የግርጌ ጽሁፍ ይዘት የሚወርደው ትራክ ከመረጡ በኋላ ብቻ ነው። ይህ የሙከራ ባህሪ ለ Watch ተጫዋች የታሰበ ሲሆን በ NekoCap አቅርቦት ላይ ይወሰናል"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">የአንድሮይድ የግርጌ ጽሁፍ ስታይልን ይጠቀሙ</string>
-  <string name="morphe_caption_appearance_android_summary">ሁለቱም ቋንቋዎች የYour መሳሪያ የግርጌ ጽሁፍ ስታይልን ይጠቀማሉ</string>
+  <string name="morphe_caption_appearance_android_summary">ሁለቱም ቋንቋዎች የመሳሪያዎን የግርጌ ጽሁፍ ስታይልን ይጠቀማሉ</string>
   <string name="morphe_caption_appearance_android_settings">የአንድሮይድ የፅሁፍ መግለጫ ቅንብሮች</string>
   <string name="morphe_caption_appearance_android_unavailable">የአንድሮይድ የፅሁፍ መግለጫ ቅንብሮችን መክፈት አልተቻለም</string>
   <string name="morphe_caption_appearance_editor_title">ግርጌ ጽሁፎችን ያስተካክሉ</string>
@@ -1052,7 +1054,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_caption_appearance_independent">እያንዳንዱን ቋንቋ በራስዎ ያስተካክሉ</string>
   <string name="morphe_caption_appearance_match_primary">ዋና ዋናዎቹን የጽሑፍ መግለጫዎች አዛምድ</string>
   <string name="morphe_caption_appearance_override_publisher_styles">የአታሚ ስታይሎችን በብልጫ ተጠቀም</string>
-  <string name="morphe_caption_appearance_override_publisher_styles_summary">ለነጠላ እና ለሁለት ቋንቋዎች የግርጌ ጽሁፍ ምርጫዎችዎን መጠን እና ስታይል ይጠቀሙ። የፈጣሪውን አቀማመጥ እና በDefault ላይ የቀሩ ማናቸውንም ስታይሎች እንዳሉ ያድርጉ</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">ለነጠላ እና ለሁለት ቋንቋዎች የግርጌ ጽሁፍ ምርጫዎችዎን መጠን እና ስታይል ይጠቀሙ። የፈጣሪውን አቀማመጥ እና በነባሪ ላይ የቀሩ ማናቸውንም ስታይሎች እንዳሉ ያድርጉ</string>
   <string name="morphe_caption_appearance_automatic_width">ራስ-ሰር ስፋት</string>
   <string name="morphe_caption_appearance_automatic_position">ራስ-ሰር ቦታ</string>
   <string name="morphe_caption_appearance_gap">በቋንቋዎች መካከል ያለ ክፍተት (dp)</string>
@@ -1205,7 +1207,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_stable_caption_blocks_summary">ጊዜ እና ቦታ በሚፈቅዱበት ጊዜ አውቶማቲክ ካፕሽኖችን በብሎኮች ያሳዩ</string>
   <string name="morphe_caption_primary_rendition">ዋና · %s</string>
   <string name="morphe_caption_showing_original">ትርጉሙ ስላልተገኘ ዋናዎቹን ካፕሽኖች እያሳየሁ ነው</string>
-  <string name="morphe_caption_resume_for_translation">ሁለተኛውን ቋንቋ ለመጫን ተጫወትን ይቀጥሉ</string>
+  <string name="morphe_caption_resume_for_translation">ሁለተኛውን ቋንቋ ለመጫን ማጫወቱን ይቀጥሉ</string>
   <string name="morphe_caption_companion_held">ትርጉሙ ለዚህ የግርጌ ጽሁፍ በጣም ዘግይቶ ደርሷል</string>
   <string name="morphe_caption_companion_hidden_for_space">ሁለቱንም ቋንቋዎች ለማየት ማጫወቻውን አሳድጉ</string>
   <string name="morphe_caption_companion_rendition">ተጓዳኝ · %s</string>
@@ -1228,9 +1230,9 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_fix_transcript_title">የንግግር ጽሁፉን አስተካክል</string>
   <string name="morphe_fix_transcript_summary">የንግግር ጽሁፉ እንዳይጫን ሊያደርግ የሚችልን ቅድመ ሁኔታ የፍተሻ ስህተት ይፈታዋል</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow የክሊክቤይት ርዕሶችን እና থামብናይሎችን ይበልጥ ትክክለኛ እና ብዙም አነጋጋሪ ባልሆኑ በህዝብ የተሰበሰቡ በሆነው ይተካቸዋል። ርዕሶች በህብይስኑ ይጻፋሉ እንዲሁም ድምጽ ይሰጣቸዋል፣ থামብናይሎች ደግሞ ከቪዲዮው ውስጥ የተወሰዱ ፍሬሞች ናቸው
+  <string name="morphe_dearrow_about_summary">"DeArrow የክሊክቤይት ርዕሶችን እና ድንክዬዎችን ይበልጥ ትክክለኛ እና ብዙም አነጋጋሪ ባልሆኑ በህዝብ የተሰበሰቡ በሆነው ይተካቸዋል። ርዕሶች በማህበረሰቡ ይጻፋሉ እንዲሁም ድምጽ ይሰጣቸዋል፣ ድንክዬዎች ደግሞ ከቪዲዮው ውስጥ የተወሰዱ ፍሬሞች ናቸው
 
-አንድ ቪዲዮ የ DeArrow থামብናይል ከሌለው፣ ዋናው ወይም የተቀረጸ ምስል ይታያል"</string>
+አንድ ቪዲዮ የ DeArrow ድንክዬ ከሌለው፣ ዋናው ወይም የተቀረጸ ምስል ይታያል"</string>
   <string name="morphe_dearrow_account_connection_failure">የአካውንት ዝርዝሮች ለጊዜው አይገኙም</string>
   <string name="morphe_dearrow_account_thumbnails_summary">ትምብኔዎችዎን ለማየት እዚህ ይጫኑ</string>
   <string name="morphe_dearrow_account_thumbnails">&lt;b&gt;%s&lt;/b&gt; ትምብኔዎችን አስገብተዋል</string>
@@ -1238,7 +1240,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_dearrow_account_titles">&lt;b&gt;%s&lt;/b&gt; ርዕሶችን አስገብተዋል</string>
   <string name="morphe_dearrow_account_username_change">የተጠቃሚ ስምዎን ለመቀየር እዚህ ይጫኑ። የተጠቃሚ ስሙ በ SponsorBlock ላይ እንዳለው ተመሳሳይ ነው</string>
   <string name="morphe_dearrow_anonymize_title">የ DeArrow አጠቃቀምን ስም አልባ አድርግ</string>
-  <string name="morphe_dearrow_anonymize_summary">ጥያቄዎች ሌሎች ቪዲዮዎችንም ያካትታሉ፣ ስለዚህ የ DeArrow ሰርቨር የትኛውን ቪዲዮ እያዩ እንደሆነ ሊያውቅ አይችልም። ርዕሶች እና থামብናይሎች በዝግታ ሊጫኑ ይችላሉ</string>
+  <string name="morphe_dearrow_anonymize_summary">ጥያቄዎች ሌሎች ቪዲዮዎችንም ያካትታሉ፣ ስለዚህ የ DeArrow ሰርቨር የትኛውን ቪዲዮ እያዩ እንደሆነ ሊያውቅ አይችልም። ርዕሶች እና ድንክዬዎች በዝግታ ሊጫኑ ይችላሉ</string>
   <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow ቀድሞውኑ የግል ነው። ርዕሶችን እና ምስሎችን ለማምጣት ትራኪንግን፣ ኩኪዎችን ወይም አካውንቶችን አይጠቀምም
 
 ይህ ቅንብር ሲበራ፣ እያንዳንዱ ጥያቄ ሌሎች ብዙ ቪዲዮዎችንም ይጠይቃል፣ ስለዚህ ጥያቄው ራሱ የትኛውን ቪዲዮ እያዩ እንደሆነ አይገልጽም
@@ -1251,7 +1253,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_dearrow_casual_mode_min_votes_title">ዋናውን ርዕስ ለማሳየት የሚያስፈልጉ ዝቅተኛ የቀለል ያሉ ድምጾች</string>
   <string name="morphe_dearrow_casual_mode_min_votes_summary">ዋናውን ርዕስ ለማሳየት በአንድ ምድብ ውስጥ ለምሳሌ አስቂኝ ወይም የፈጠራ የሚያስፈልጉ የቀለል ያሉ ድምጾች ብዛት</string>
   <string name="morphe_dearrow_clean_up_titles_title">ርዕሶችን አጽዳ</string>
-  <string name="morphe_dearrow_clean_up_titles_summary">የ DeArrow ርዕስ የሌላቸውን የቪዲዮዎች ርዕሶች ያጸዳል። በካፒታል የተጻፉ ቃላት ወደ መደበኛ ሁኔታ ይቀየራሉ፣ እንዲሁም ኢሞጂዎች፣ የተጋነኑ ጽሁፎች እና ተደጋጋሚ የቃላት ማሳረጊያ ምልክቶች ይወገዳሉ</string>
+  <string name="morphe_dearrow_clean_up_titles_summary">የ DeArrow ርዕስ የሌላቸውን የቪዲዮዎች ርዕሶች ያጸዳል። በካፒታል የተጻፉ ቃላት ወደ መደበኛ ሁኔታ ይቀየራሉ፣ እንዲሁም ኢሞጂዎች፣ የተጋነኑ ጽሁፎች እና ተደጋጋሚ የአጋኖ ምልክቶች ይወገዳሉ</string>
   <string name="morphe_dearrow_connection_toast_summary">የDeArrow ሰርቨር በማይገኝበት ጊዜ ማሳወቂያ ያሳያል</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="morphe_dearrow_error">DeArrow ለጊዜው አይገኝም (የሁኔታ ኮድ: %s)</string>
@@ -1260,7 +1262,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_dearrow_guidelines_summary">መመሪያዎቹ ርዕሶችን እና ምስሎችን ለማስገባት እና ለመምረጥ የሚረዱ ደንቦችን እና ምክሮችን ይያዛሉ</string>
   <string name="morphe_dearrow_guidelines_popup_title">መመሪያዎቹን ይከተሉ</string>
   <string name="morphe_dearrow_guidelines_popup_already_read">ቀድሞ ተነቧል</string>
-  <string name="morphe_dearrow_guidelines_popup_content">ርዕሶችን እና ምስሎችን ከማስገባት ወይም ಮತ ከመስጠትዎ በፊት የDeArrow መመሪያዎቹን ያንብቡ</string>
+  <string name="morphe_dearrow_guidelines_popup_content">ርዕሶችን እና ምስሎችን ከማስገባት ወይም ድምጽ ከመስጠትዎ በፊት የDeArrow መመሪያዎቹን ያንብቡ</string>
   <string name="morphe_dearrow_guidelines_popup_open">አሳየኝ</string>
   <string name="morphe_dearrow_private_user_id_summary">ልክ እንደ SponsorBlock ዓይነት የተጠቃሚ መታወቂያ ነው። ይህ በምስጢር መያዝ አለበት። ይህ እንደ የይለፍ ቃል ነው እና ለማንም መጋራት የለበትም። አንድ ሰው ይህንን ካገኘ፣ እርስዎን በመምሰል ሊሠራ ይችላል</string>
   <string name="morphe_dearrow_submitting_title">ርዕሶችን እና ምስሎችን በመላክ ላይ ነው</string>
@@ -1273,7 +1275,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; ዋና ዋና ትምኒል ምስሎች</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; የቋሚ ምስል ቀረጻዎች</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">የቋሚ ምስል ቀረጻዎች ብቻ</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">የቪዲዮ ስብስቦችን በማህበረሰቡ ምርጫዎች ወይም በቪዲዮው ትዕይንቶች ይተኩ</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">የቪዲዮ ድንክዬዎችን በማህበረሰቡ ምርጫዎች ወይም በቪዲዮው ትዕይንቶች ይተኩ</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">የቪዲዮ ቋሚ ምስል ቀረጻዎች</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">የማይንቀሳቀሱ ምስሎች ከእያንዳንዱ ቪዲዮ መጀመሪያ / መካከለኛ / መጨረሻ ይወሰዳሉ። እነዚህ ምስሎች በYouTube ውስጥ የተገነቡ ናቸው እና ምንም ዓይነት የውጭ API ጥቅም ላይ አልዋለም</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">የቪዲዮ ፍሬሙን ከዚህ ያውጡ</string>
@@ -1321,7 +1323,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <!-- %s is a time of the video, such as 10:14.19 -->
   <string name="morphe_dearrow_vote_thumbnail_time">ፍሬም በ %s</string>
   <string name="morphe_dearrow_vote_thumbnails">ምስሎች</string>
-  <string name="morphe_dearrow_vote_time_step_summary">አጭር ምስል በሚላክበት ጊዜ የቅንጣት ጊዜ ማስተካከያ ቁልፎች የሚንቀሳቀሱበት የጊዜ መጠን በሚሊሰከንድ</string>
+  <string name="morphe_dearrow_vote_time_step_summary">ምስል በሚላክበት ጊዜ የቅንጣት ጊዜ ማስተካከያ ቁልፎች የሚንቀሳቀሱበት የጊዜ መጠን በሚሊሰከንድ</string>
   <string name="morphe_dearrow_vote_titles">ርዕሶች</string>
   <!-- Shown instead of the score of a title submitted by a user who is not yet verified. -->
   <string name="morphe_dearrow_vote_unverified">ያልተረጋገጠ</string>
@@ -1359,8 +1361,8 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_feed_glass_badges_title">የምስል ምልክቶች</string>
   <string name="morphe_feed_glass_badges_summary">በፊድ ቪዲዮዎች የጥበብ ምስሎች ላይ ያሉ እንደ የቆይታ ጊዜ፣ የዕይታ ብዛት፣ የላይክ ብዛት እና \"ቆይቼ እመለከታለሁ\" ቁልፍ ያሉ ምልክቶች እንደ መስታወት ተደርገው ይሳላሉ። Android 12 ወይም ከዚያ በላይ ያስፈልጋል</string>
   <!-- layout.feedviews.shortsDurationPatch -->
-  <string name="morphe_feed_shorts_duration_title">የ Shorts ቆይታን በ থামብነል ምስሎች ላይ አሳይ</string>
-  <string name="morphe_feed_shorts_duration_summary">የ Shorts ቆይታ በፊዶቹ ውስጥ ባሉት থামብነል ምስሎች ላይ ይታያል። YouTube በፊዱ ውስጥ ካላካተተው፣ በስክሪኑ ላይ ለሚታየው ለእያንዳንዱ Short ተፈልጎ ይቀርባል</string>
+  <string name="morphe_feed_shorts_duration_title">የ Shorts ቆይታን በ thumbnail ምስሎች ላይ አሳይ</string>
+  <string name="morphe_feed_shorts_duration_summary">የ Shorts ቆይታ በፊዶቹ ውስጥ ባሉት thumbnail ምስሎች ላይ ይታያል። YouTube በፊዱ ውስጥ ካላካተተው፣ በስክሪኑ ላይ ለሚታየው ለእያንዳንዱ Short ተፈልጎ ይቀርባል</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">ምንም ተረኛ የለም</string>
   <string name="morphe_local_queue_empty_hint">በማንኛውም ቪዲዮ ላይ \'በተረኛው ቀጥሎ አጫውት\' የሚለውን ይጠቀሙ</string>
@@ -1371,8 +1373,8 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_local_queue_playlist_unsupported">የቪዲዮ ዝርዝሮች ወደ ተራው ሊጨመሩ አይችሉም</string>
   <string name="morphe_local_queue_reorder">ቅደም ተከተሉን ቀይር</string>
   <string name="morphe_local_queue_unavailable">ይህንን ቪዲዮ ወደ ተራው መጨመር አልተቻለም</string>
-  <string name="morphe_native_queue_fetch_on_scroll_title">ሲተሽከረከሩ የ очередь ገጾችን ያጫን</string>
-  <string name="morphe_native_queue_fetch_on_scroll_summary">የ очередь መጨረሻ አካባቢ ሲሽከረከሩ ተጨማሪ የplaylist ቪዲዮዎችን ያጫናል</string>
+  <string name="morphe_native_queue_fetch_on_scroll_title">ሲተሽከረከሩ የተራ ገጾችን ያጫን</string>
+  <string name="morphe_native_queue_fetch_on_scroll_summary">የተራው መጨረሻ አካባቢ ሲሽከረከሩ ተጨማሪ የplaylist ቪዲዮዎችን ያጫናል</string>
   <string name="morphe_native_queue_thumbnail_button_title">በጥቃቅን ምስሎች ላይ የተርታ ቁልፍ አሳይ</string>
   <string name="morphe_native_queue_thumbnail_entry_play_last">በመጫን ቪዲዮውን በተረኛው ዝርዝር መጨረሻ ላይ ይጨምራል፣ ተጭነው በመያዝ ግን ቀጥሎ እንዲጫወት ያደርጋል</string>
   <string name="morphe_native_queue_thumbnail_entry_play_next">በመጫን ቪዲዮውን ቀጥሎ እንዲጫወት ያደርጋል፣ ተጭነው በመያዝ ግን በተረኛው ዝርዝር መጨረሻ ላይ ይጨምራል</string>
@@ -1470,7 +1472,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_hide_account_menu_downloads_title">ውርዶችን ደብቅ</string>
   <string name="morphe_hide_account_menu_filter_strings_title">የላይብረሪ / የእርስዎ የታችኛው ሜኑ ማጣሪያ</string>
   <string name="morphe_filter_names_add_text_hint">የሚደበቅ የስም ክፍል</string>
-  <string name="morphe_filter_names_discovered_hint">ዝርዝሮቹ በ应用程序ው ውስጥ አንዴ ከተታዩ እዚህ ይዘረዘራሉ</string>
+  <string name="morphe_filter_names_discovered_hint">ዝርዝሮቹ በመተግበሪያው ውስጥ አንዴ ከተታዩ እዚህ ይዘረዘራሉ</string>
   <string name="morphe_hide_account_menu_filter_strings_summary">ሊደበቁ የሚገቡ የላይብረሪ / የእርስዎ የታችኛው ሜኑ ዝርዝሮች</string>
   <string name="morphe_hide_account_menu_liked_videos_title">\'የተወደዱ ቪዲዮዎችን\' ደብቅ</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">የ\'የግላዊነት ፖሊሲ\' \'የአገልግሎት ውሎች\' Footer ደብቅ</string>
@@ -1749,11 +1751,11 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_hide_stats_hidden_all_title">የተደበቁ ቪዲዮዎች፣ በሁሉም ጊዜ</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">የሁሉንም ጊዜ ቆጣሪ ዳግም ያስጀምሩ?</string>
   <string name="morphe_show_full_feed_titles_title">ሙሉ የቪዲዮ ርዕሶችን በፊዶች ላይ አሳይ</string>
-  <string name="morphe_show_full_feed_titles_summary">ረጅም የቪዲዮ ርዕሶችን በፊዶች፣ በቻናል ቪዲዮዎች፣ በቅንብሮች፣ በደንበኝነት ምዝገባዎች እና በዕይታ ታሪክ ውስጥ ያጥቀል</string>
+  <string name="morphe_show_full_feed_titles_summary">ረጅም የቪዲዮ ርዕሶችን በፊዶች፣ በቻናል ቪዲዮዎች፣ በቪዲዮ ዝርዝሮች፣ በደንበኝነት ምዝገባዎች እና በዕይታ ታሪክ ውስጥ ያጥቀል</string>
   <string name="morphe_unwatched_videos_screen_title">ያልተመለከቱ ቪዲዮዎች</string>
   <string name="morphe_unwatched_videos_screen_summary">የተመለከቱ ቪዲዮዎችን ያጣሩ እና የቱልባር መቀያየሪያው የት እንደሚታይ ይምረጡ</string>
   <string name="morphe_hide_watched_videos_title">የተመለከቱ ቪዲዮዎችን ደብቅ</string>
-  <string name="morphe_hide_watched_videos_summary">የመለከቻ ሂደታቸው የተመረጠውን በመቶኛ የደረሱ ቪዲዮዎችን ደብቅ</string>
+  <string name="morphe_hide_watched_videos_summary">የመመልከቻ ሂደታቸው የተመረጠውን በመቶኛ የደረሱ ቪዲዮዎችን ደብቅ</string>
   <string name="morphe_watched_video_percentage_title">የተመለከተ በመቶኛ</string>
   <string name="morphe_watched_video_percentage_ai_hint">የቪዲዮው ምን ያህሉ እንደታየ በትንሹ ምስል ላይ በባር መልክ የሚያሳይ</string>
   <string name="morphe_watched_video_percentage_summary">አንድ ቪዲዮ እንደታየ እንዲቆጠር የሚያስፈልገው አነስተኛ የዕይታ ሂደት</string>
@@ -1807,7 +1809,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_hide_videos_by_views_search_title">የፍለጋ ውጤቶችን በእይታ ብዛት ደብቅ</string>
   <string name="morphe_hide_videos_by_views_subscriptions_title">የደንበኝነት ምዝገባ ቪዲዮዎችን በእይታ ብዛት ደብቅ</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="morphe_hide_videos_by_views_toast_broad">የዕይታ ብዛት ማጣሪያ ሁሉምን ቪዲዮዎች ይደብቃል</string>
+  <string name="morphe_hide_videos_by_views_toast_broad">የዕይታ ብዛት ማጣሪያ ሁሉንም ቪዲዮዎች ይደብቃል</string>
   <string name="morphe_live_chat_screen_title">ቀጥታ የውይይት መስመር</string>
   <string name="morphe_live_chat_screen_summary">በቀጥታ የውይይት መስመር ውስጥ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>
   <string name="morphe_hide_live_chat_ai_chat_summary_title">የ AI ውይይት ማጠቃለያን ደብቅ</string>
@@ -2038,7 +2040,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_override_youtube_music_buttons_summary">ከስቶክ YouTube Music መተግበሪያ ይልቅ የሚመርጡትን የሙዚቃ መተግበሪያ ይከፍታል</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">የNiconico አስተያየቶች</string>
-  <string name="morphe_niconico_comments_ai_hint">በቪዲዮው ላይ የሚንሸራተቱ የdanmaku ወይም የብ bullets-style የውይይት መልዕክቶችን ያሳያል</string>
+  <string name="morphe_niconico_comments_ai_hint">በቪዲዮው ላይ የሚንሸራተቱ የdanmaku ወይም የቡሌት-ዘይቤ የውይይት መልዕክቶችን ያሳያል</string>
   <string name="morphe_niconico_comments_screen_summary">የቀጥታ ውይይት እና የውይይት መልሶ ማጫወቻዎችን በቪዲዮው ላይ ተንሸራታች አስተያየቶች አድርጎ ያሳያል</string>
   <string name="morphe_niconico_comments_summary">በቪዲዮ ማጫወቻው ላይ የተደራራቢ ቁልፍ ያሳያል። አስተያየቶቹን ለማሳየት ወይም ለመደበቅ ይጫኑ፣ ለፈጣን ቅንብሮች ደግሞ ተጭነው ይያዙ</string>
   <string name="morphe_niconico_comments_display_area_title">የማሳያ ቦታ</string>
@@ -2066,7 +2068,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_niconico_comments_opacity_title">የአስተያየት ግልጽነት</string>
   <string name="morphe_niconico_comments_opacity_summary">የአስተያየት ጽሑፎች እና የጀርባ ቀለሞች ግልጽነት</string>
   <string name="morphe_niconico_comments_pip_title">በስዕል በስዕል ውስጥ አሳይ</string>
-  <string name="morphe_niconico_comments_pip_summary">ትያቄዎች ከዊንዶው ጋር እንዲመጣጠኑ ተደርገው ይቀንሳሉ</string>
+  <string name="morphe_niconico_comments_pip_summary">አስተያየቶች ከዊንዶው ጋር እንዲመጣጠኑ ተደርገው ይቀንሳሉ</string>
   <string name="morphe_niconico_comments_portrait_title">በቁመት አቀማመጥ አሳይ</string>
   <string name="morphe_niconico_comments_portrait_summary">ስክሪኑ በቁመት አቀማመጥ ላይ ሲሆን አስተያየቶችን አሳይ። በጎን አቀማመጥ ላይ ብቻ ለማሳየት ያጥፉት</string>
   <string name="morphe_niconico_comments_portrait_display_area_title">በቁመታዊ አቀማመጥ የማሳያ ቦታ</string>
@@ -2075,7 +2077,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_niconico_comments_portrait_font_size_summary">በቁመት አቀማመጥ የአስተያየቶች የጽሁፍ መጠን (12-40 sp)</string>
   <string name="morphe_niconico_comments_portrait_travel_duration_title">በቁመት አቀማመጥ የጉዞ ቆይታ</string>
   <string name="morphe_niconico_comments_portrait_travel_duration_summary">አስተያየቶች በቁመታዊ አቀማመጥ ስክሪኑን ለማቋረጥ ስንት ሰከንዶች እንደሚወስዱ ይወስኑ</string>
-  <string name="morphe_niconico_comments_reset_title">እነዚህን ቅንብሮች እንደገና ማስተካከል ይፈልጋሉ?</string>
+  <string name="morphe_niconico_comments_reset_title">እነዚህን ቅንብሮች ወደ ነባሪ መመለስ ይፈልጋሉ?</string>
   <string name="morphe_niconico_comments_separate_portrait_title">ለቁመት አቀማመጥ የተለየ ቅንብር</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">በቁመት አቀማመጥ የተለየ የጽሁፍ መጠን፣ የጉዞ ቆይታ እና የማሳያ ቦታ ይጠቀሙ። ሲበራ፣ አሁን ካሉ እሴቶች ይጀምራሉ</string>
   <string name="morphe_niconico_comments_timed_comments_title">የተወሰኑ የጊዜ አስተያየቶችን አሳይ</string>
@@ -2091,7 +2093,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_niconico_comments_video_types_title">የቪዲዮ አይነቶች</string>
   <!-- layout.notifications.ungroupNotificationsPatch -->
   <string name="morphe_ungroup_notifications_title">ማሳወቂያዎችን ከቡድን አውጣ</string>
-  <string name="morphe_ungroup_notifications_summary">የቻናል የተ nhóm የተጫኑ ቪዲዮዎችን እያንዳንዱን እንደየራሱ ማሳወቂያ ያሳያል</string>
+  <string name="morphe_ungroup_notifications_summary">የቻናል በቡድን የተጫኑ ቪዲዮዎችን እያንዳንዱን እንደየራሱ ማሳወቂያ ያሳያል</string>
   <!-- layout.originaltitles.restoreOriginalTitlesPatch -->
   <string name="morphe_restore_original_titles_title">የመጀመሪያዎቹን ርዕሶች መልስ</string>
   <string name="morphe_restore_original_titles_summary">በራስ-ትርጉም ፋንታ ዋናዎቹን የቪዲዮ ርዕሶች፣ የቪዲዮ መግለጫዎች እና የቻናል መግለጫዎችን ያሳያል</string>
@@ -2129,11 +2131,11 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_fullscreen_video_alignment_entry_center">መሃል</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">በታች</string>
   <string name="morphe_fullscreen_video_alignment_entry_automatic">ራስ-ሰር (ካሜራውን ያስወግድ)</string>
-  <string name="morphe_fullscreen_video_alignment_offset_title">አማራጭ የ16:9 ስмещение</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">አማራጭ የ16:9 ማካካሻ</string>
   <string name="morphe_fullscreen_video_alignment_offset_summary">ካሜራው አሁንም ቪዲዮውን ካልሸፈነው በስተቀር በ 0 ላይ ይተውት። የ16:9 ቪዲዮዎችን በlandscape አቀማመጥ በዚህ የፒክሰል መጠን ያንቀሳቅሳል፣ እንዲሁም ሌሎች የቪዲዮ መጠን ያላቸውን ቪዲዮዎች ለማጣጣም ያደርጋል። ወደ ሌላ አቅጣጫ ለማንቀሳቀስ አሉታዊ ቁጥርን ይጠቀሙ። Android የካሜራ መቁረጫን በሚያሳውቅባቸው ስክሪኖች ላይ ምንም ተፅእኖ የለውም</string>
-  <string name="morphe_fullscreen_video_alignment_offset_hint">ካሜራው ቪዲዮውን የሚሸፍን ከሆነ፣ በቪዲዮ → ምስል ውስጥ \'አማራጭ የ16:9 ስмещениеን\' ይቀይሩ</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">ካሜራው ቪዲዮውን የሚሸፍን ከሆነ፣ በቪዲዮ → ምስል ውስጥ \'አማራጭ የ16:9 ማካካሻን\' ይቀይሩ</string>
   <string name="morphe_fullscreen_video_alignment_button_title">የቪዲዮ አሰላለፍ ቁልፍን አሳይ</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">በሙሉ ስክሪን ውስጥ ላይን፣ መሃል፣ ታች እና ራስ-ሰር የሚሉትን ለመቀያየር ይጫኑ</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">በሙሉ ስክሪን ውስጥ ላይ፣ መሃል፣ ታች እና ራስ-ሰር የሚሉትን ለመቀያየር ይጫኑ</string>
   <string name="morphe_fullscreen_video_scale_title">ሙሉ ስክሪን የቪዲዮ መጠን</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">ጥቁር መስመሮቹን ለማስወገድ እና ሙሉ ስክሪኑን ለመሙላት አሳድገው ያሳዩ ወይም ይቁረጡ</string>
   <string name="morphe_fullscreen_video_scale_entry_default">መደበኛ</string>
@@ -2168,7 +2170,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_reverse_playlist_autoplay_summary">የቪዲዮ ዝርዝሮች ከኋለኛው ቪዲዮ ወደ መጀመሪያው በራሳቸው ይጫወታሉ። የተቀላቀሉ ዝርዝሮች ወደ ኋላ አይቀየሩም</string>
   <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
   <string name="morphe_restore_home_feed_title">የመነሻ ገጽ ፊድን መልስ</string>
-  <string name="morphe_restore_home_feed_summary">መነሻ ገጽ ከተحدث በኋላ፣ በቱልባሩ ላይ ያለውን \'መልስ\' ቁልፍ በመጫን የተተካውን ፊድ እስከ ተንሸራተተበት ድረስ መልሶ ማምጣት ይቻላል</string>
+  <string name="morphe_restore_home_feed_summary">መነሻ ገጽ ከታደሰ በኋላ፣ በቱልባሩ ላይ ያለውን \'መልስ\' ቁልፍ በመጫን የተተካውን ፊድ እስከ ተንሸራተተበት ድረስ መልሶ ማምጣት ይቻላል</string>
   <string name="morphe_restore_home_feed_redo_title">የድጋሚ አፈጻጸም ቁልፉን አሳይ</string>
   <string name="morphe_restore_home_feed_redo_summary">ከመቀልበስ በኋላ ቁልፉ እንዳይጠፋ በማድረግ የመጣህበትን ፊድ መልሶ ማምጣት እንዲቻል ያደርጋል። ቁልፉ ምንም ነገር ሳይሰራ መቀልበስ ብቻ እንዲያደርግ ይህንን አጥፋው</string>
   <string name="morphe_restore_home_feed_undo_description">የመነሻ ገጽ ፊድ ማደስን አጥፋ</string>
@@ -2239,7 +2241,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">በማይታወቅ ሁኔታ ውስጥ ስክሮሊንግን ያብሩ</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Shorts ወደ ታየው ታሪክነት ሳይጨመሩ ይመልከቱ</string>
-  <string name="morphe_enable_shorts_incognito_scrolling_summary">የተመለከቱትን ታሪክ ሳይጠቀሙ፣ በማይታወቅ ሁኔታ ውስጥ being ሲሆኑ የሚመከሩ Shorts ያሳያል</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">የተመለከቱትን ታሪክ ሳይጠቀሙ፣ በማይታወቅ ሁኔታ ውስጥ ሲሆኑ የሚመከሩ Shorts ያሳያል</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">ሲጀመር መቀጠልን አግድ</string>
   <!-- layout.shortsplayer.openShortsInRegularPlayerPatch -->
@@ -2314,8 +2316,8 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_gradient_loading_screen_summary">በመጫኛ ስክሪኑ ላይ ከአንድ ወጥ ቀለም ይልቅ የቀለም ቅልቅል ዳራ ያሳያል</string>
   <string name="morphe_seekbar_custom_color_title">ብጁ የፈላጊ አሞሌ ቀለም አግብር</string>
   <string name="morphe_seekbar_custom_color_ai_hint">በመደበኛነት ቀይ የሆነው የቪዲዮ ሂደት አሞሌ ቀለም</string>
-  <string name="morphe_seekbar_custom_color_invalid">የተሳሳተ የseekbar ቀለም ዋጋ</string>
-  <string name="morphe_seekbar_custom_color_accent_title">የSeekbar የጎላ ቀለም</string>
+  <string name="morphe_seekbar_custom_color_invalid">የተሳሳተ የሲክባር ቀለም ዋጋ</string>
+  <string name="morphe_seekbar_custom_color_accent_title">የሲክባር የጎላ ቀለም</string>
   <string name="morphe_seekbar_custom_color_accent_summary">የቪዲዮው ሂደት አመልካች ሁለተኛ ቀለም ይወስኑ</string>
   <string name="morphe_seekbar_custom_color_primary_title">የሲክባር ቀለም</string>
   <string name="morphe_seekbar_custom_color_primary_summary">የቪዲዮው ሂደት አመልካች ዋና ቀለም ይወስኑ</string>
@@ -2346,7 +2348,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_searchbar_type_entry_extra_wide">በጣም ሰፊ</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">የAI ቻናል ማጣሪያ</string>
-  <string name="morphe_hide_aislist_blocklist_home_ai_hint">የAiSList ዳታቤዝን በመጠቀም ጥራት የሌላቸውን እና ሰው ሠራሽ የድምፅ ወይም የቪዥዋል ጭነቶችን ይብለጹ</string>
+  <string name="morphe_hide_aislist_blocklist_home_ai_hint">የAiSList ዳታቤዝን በመጠቀም ጥራት የሌላቸውን እና ሰው ሠራሽ የድምፅ ወይም የቪዥዋል ጭነቶችን ያግዱ</string>
   <string name="morphe_hide_aislist_screen_summary">በAiSList ማህበረሰብ ዝርዝር በAI የተፈጠረ ይዘት ተብለው ምልክት የተደረገባቸውን ቻናሎች ቪዲዮዎች ደብቅ</string>
   <string name="morphe_aislist_submit_title">የAI ቻናል ሪፖርት ያድርጉ</string>
   <string name="morphe_aislist_submit_dialog_message">"ይህንን ቪዲዮ እንደ ማስረጃ በመጠቀም %s ለAiSList ያቅርቡ?
@@ -2362,7 +2364,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_aislist_submit_already_blocklisted">ይህ ቻናል አስቀድሞ በAiSList የብሎክ ዝርዝር ውስጥ ይገኛል</string>
   <string name="morphe_aislist_submit_already_warnlisted">ይህ ቻናል ቀድሞውኑ በ AiSList ማስጠንቀቂያ ዝርዝር ውስጥ ይገኛል</string>
   <string name="morphe_aislist_submit_category_title">የAI ቻናሎችን ሪፖርት አድርግ</string>
-  <string name="morphe_aislist_submit_failed">AiSList አይдоступም፣ ቆይተው እንደገና ይሞክሩ</string>
+  <string name="morphe_aislist_submit_failed">AiSList አይገኝም፣ ቆይተው እንደገና ይሞክሩ</string>
   <string name="morphe_aislist_submit_failed_channel">የዚህን ቪዲዮ ቻናል ማግኘት አልተቻለም</string>
   <string name="morphe_aislist_submit_failed_conflict">AiSList ሪፖርቱን ማስቀመጥ አልቻለም፣ ቆይተው እንደገና ይሞክሩ</string>
   <string name="morphe_aislist_submit_failed_rate_limit">በጣም ብዙ ሪፖርቶች ተልከዋል፣ ቆይተው እንደገና ይሞክሩ</string>
@@ -2379,7 +2381,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
 ገደቦች፦
 • የተለዩ AI Shorts ባዶ ቦታ ሆኖ ሊታይ ይችላል
 • አንዳንድ የ AI ቪዲዮዎች አሁንም ሊታዩ ይችላሉ"</string>
-  <string name="morphe_hide_aislist_attribution_summary">"AiSList በፈቃደኞች የሚተዳደርና AI-የተፈጠረ ይዘትን የሚያትሙ የYouTube ቻናሎች ክፍት ምንጭ ዝርዝር ነው:: ቻናሎች በተጠቃሚዎች ሪፖርት ተደርገው ከመጨመራቸው በፊት ይገመገማሉ
+  <string name="morphe_hide_aislist_attribution_summary">"AiSList በፈቃደኞች የሚተዳደርና AI-የተፈጠረ ይዘትን የሚያትሙ የYouTube ቻናሎች ክፍት ምንጭ ዝርዝር ነው። ቻናሎች በተጠቃሚዎች ሪፖርት ተደርገው ከመጨመራቸው በፊት ይገመገማሉ
 
 ዝርዝሩ ከGitHub የሚወርድ ሲሆን ቪዲዮዎች በመሣሪያዎ ላይ ይጣራሉ"</string>
   <string name="morphe_hide_aislist_blocklist_category_title">የእገዳ ዝርዝር፡ ከፍተኛ እርግጠኝነት</string>
@@ -2417,7 +2419,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_debug_render_next_summary">RenderNext ለእያንዳንዱ የሌይአውት አካል የሚስላቸውን እይታዎች፣ ጽሑፎች እና ምስሎች ይመዘግባል። ይህ Litho logging የማይያሳያቸውን የአካላትን ውስጣዊ ክፍሎች ለማግኘት ይረዳል</string>
   <string name="morphe_debug_render_next_user_dialog_message">"በስክሪኑ ላይ የሚሳሉ ጽሑፎችን ይመዘግባል፣ ይህም እንደ የቻናል ስምዎ እና አስተያየቶች ያሉ የተጠቃሚ መረጃዎችን ሊያካትት ይችላል"</string>
   <string name="morphe_debug_save_push_notifications_title">የፑሽ ማሳወቂያዎችን አስቀምጥ</string>
-  <string name="morphe_debug_save_push_notifications_summary">የደረሱ የፑሽ ማሳወቂያዎችን በऐप ዳታ ውስጥ ወደ ፋይል ያስቀምጣል። ፋይሉ እንደ ማሳወቂያ ጽሁፎች እና የቻናል ስሞች ያሉ የግል መረጃዎችን ሊያካትት ይችላል</string>
+  <string name="morphe_debug_save_push_notifications_summary">የደረሱ የፑሽ ማሳወቂያዎችን በመተግበሪያው ዳታ ውስጥ ወደ ፋይል ያስቀምጣል። ፋይሉ እንደ ማሳወቂያ ጽሁፎች እና የቻናል ስሞች ያሉ የግል መረጃዎችን ሊያካትት ይችላል</string>
   <string name="morphe_debug_saved_push_notifications_title">የተቀመጡ የፑሽ ማሳወቂያዎችን ላክ</string>
   <string name="morphe_debug_saved_push_notifications_summary">የተቀመጡ የፑሽ ማሳወቂያዎችን ላክ ወይም አጽዳ</string>
   <string name="morphe_debug_saved_push_notifications_cleared">የተቀመጡ የፑሽ ማሳወቂያዎች ተሰርዘዋል</string>
@@ -2458,7 +2460,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
 
 እነዚህን ችግሮች ካስተዋሉ ይህንን ቅንብር ያጥፉ"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
-  <string name="morphe_force_rendernext_title">RenderNextን በግዳጅ ማስ çalışስ</string>
+  <string name="morphe_force_rendernext_title">RenderNextን በግዳጅ ተጠቀም</string>
   <string name="morphe_force_rendernext_summary">የመተግበሪያው አዲስ ረንደረር የሆነውን RenderNext በመጠቀም የሌይአውት ክፍሎችን ይስላል። በMorphe የተሰወሩ ክፍሎች አሁንም በLitho ይሳላሉ</string>
   <string name="morphe_force_rendernext_user_dialog_message">RenderNext በመተግበሪያው ውስጥ አሁንም በሙከራ ደረጃ ላይ ነው፣ እና አንዳንድ ክፍሎች በተሳሳተ መንገድ ወይም በጭራሽ ላይሳሉ ይችላሉ</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
@@ -2470,13 +2472,13 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">የጎስት ሁነታ</string>
   <string name="morphe_ghost_play_screen_summary">የተመለከቱትን ታሪክ ወይም ምክሮችን ሳይነኩ ቪዲዮዎችን ይመልከቱ</string>
-  <string name="morphe_ghost_play_already_saved_to_history_toast">ቀድሞውኑ በYouTube የትዕይንት ታሪክ ውስጥ ተቀምጧል</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">ቀድሞውኑ በYouTube የእይታ ታሪክ ውስጥ ተቀምጧል</string>
   <string name="morphe_ghost_play_anonymize_requests_title">የማጫወት ጥያቄዎችን ስም አልባ ያድርጉ</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">ለበለጠ መለያየት የghost playback እና የክስተት ጥያቄዎችን የአካውንት ራስጌዎች ያስወግዳል። ይህ በሚነቃበት ጊዜ የዕድሜ ገደብ ያለባቸው፣ ለአባላት ብቻ የተከፈቱ፣ የግል የሙዚቃ ዝርዝሮች እና የPremium ባህሪያት አይ доступны አይሆኑም</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">ለበለጠ መለያየት የghost playback እና የክስተት ጥያቄዎችን የአካውንት ራስጌዎች ያስወግዳል። ይህ በሚነቃበት ጊዜ የዕድሜ ገደብ ያለባቸው፣ ለአባላት ብቻ የተከፈቱ፣ የግል የሙዚቃ ዝርዝሮች እና የPremium ባህሪያት አይገኙም</string>
   <string name="morphe_ghost_play_auto_search_title">ከፍለጋ የሚገኙ ቪዲዮዎችን በራስ-ሰር በGhost ሞድ አጫውት</string>
   <string name="morphe_ghost_play_auto_search_summary">ከፍለጋ ውጤቶች የተከፈቱ ቪዲዮዎችን በራስ-ሰር በGhost ሞድ ይመለከታል</string>
   <string name="morphe_ghost_play_auto_shorts_title">Shorts በራስ-ሰር ወደ ghost ይቀይር</string>
-  <string name="morphe_ghost_play_auto_shorts_summary">የቤት ገጽ feedዎን እንዳያዩ Shortsን በራስ-ሰር በGhost mode ይመለከታል</string>
+  <string name="morphe_ghost_play_auto_shorts_summary">የቤት ገጽ feedዎን እንዳይነኩ Shortsን በራስ-ሰር በGhost mode ይመለከታል</string>
   <string name="morphe_ghost_play_cat_advanced_title">የላቀ ግላዊነት</string>
   <string name="morphe_ghost_play_cat_history_title">የአካባቢ ታሪክ</string>
   <string name="morphe_ghost_play_cat_rules_title">የራስ-ሰር Ghost ደንቦች</string>
@@ -2508,7 +2510,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_ghost_play_external_links_no_details">የቪዲዮው ዝርዝሮች መጫን አልቻለም</string>
   <string name="morphe_ghost_play_external_links_open_ghost">በGhost mode ክፈት</string>
   <string name="morphe_ghost_play_external_links_open_ghost_hint">የተመለከቱትን ታሪክ ወይም ምክሮችን አይነካም</string>
-  <string name="morphe_ghost_play_external_links_open_normally_hint">እንደተለመደው በናዳዎች ታሪክ ውስጥ ተቀምጧል</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">እንደተለመደው በእይታ ታሪክዎ ውስጥ ተቀምጧል</string>
   <string name="morphe_ghost_play_external_links_remember">ምርጫዬን አስታውሰው</string>
   <string name="morphe_ghost_play_external_links_remembered_toast">ተቀምጧል። ይህንን በGhost mode ቅንብሮች ውስጥ መቀየር ይችላሉ</string>
   <string name="morphe_ghost_play_flyout_action">በGhost ሁነታ ይጫወቱ</string>
@@ -2516,11 +2518,11 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_ghost_play_flyout_button_summary">በቪዲዮዎች የሶስት-ነጥብ ማውጫ ውስጥ \"በGhost mode ይጫወቱ\" የሚለውን ይጨምራል</string>
   <string name="morphe_ghost_play_history_title">የአካባቢ Ghost ታሪክ</string>
   <string name="morphe_ghost_play_history_clear_confirm_title">የአካባቢ Ghost ታሪክን ማጥፋት ይፈልጋሉ?</string>
-  <string name="morphe_ghost_play_history_clear_confirm_message">ይህ በስልኩ ላይ የተቀመጡ ሁሉንም የGhost mode መግቢያዎች ያስወግዳል እናም ሊ 되ገበብ አይችልም</string>
+  <string name="morphe_ghost_play_history_clear_confirm_message">ይህ በስልኩ ላይ የተቀመጡ ሁሉንም የGhost mode መግቢያዎች ያስወግዳል እናም ሊቀለበስ አይችልም</string>
   <string name="morphe_ghost_play_history_cleared_toast">የአካባቢ Ghost ታሪክ ተጠፍቷል</string>
   <string name="morphe_ghost_play_history_empty">እስካሁን ምንም የአካባቢ Ghost ታሪክ የለም</string>
   <string name="morphe_ghost_play_history_item_removed_toast">ከአካባቢያዊ የGhost ታሪክ ተወግዷል</string>
-  <string name="morphe_ghost_play_history_limit_title">የ localization Ghost ታሪክ ገደብ</string>
+  <string name="morphe_ghost_play_history_limit_title">የአካባቢ Ghost ታሪክ ገደብ</string>
   <string name="morphe_ghost_play_history_limit_summary">በመሳሪያው ላይ የሚቀመጡ ከፍተኛ የቪዲዮዎች ብዛት (አሮጌዎቹ በራስ-ሰር ይወገዳሉ)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s ቪዲዮዎች ተቀምጠዋል (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%s · የተቀመጡ ቪዲዮዎች የሉም</string>
@@ -2529,11 +2531,11 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_ghost_play_history_limit_2000">2,000 ቪዲዮዎች</string>
   <string name="morphe_ghost_play_history_limit_unlimited">ያልተገደበ</string>
   <string name="morphe_ghost_play_history_no_match">በአካባቢ Ghost ታሪክ ውስጥ የሚዛመዱ ቪዲዮዎች የሉም</string>
-  <string name="morphe_ghost_play_history_save_cd">በYouTube የትዕይንት ታሪክ ውስጥ ያስቀምጡ</string>
-  <string name="morphe_ghost_play_history_saved_cd">በYouTube የትዕይንት ታሪክ ውስጥ ተቀምጧል</string>
+  <string name="morphe_ghost_play_history_save_cd">በYouTube የእይታ ታሪክ ውስጥ ያስቀምጡ</string>
+  <string name="morphe_ghost_play_history_saved_cd">በYouTube የእይታ ታሪክ ውስጥ ተቀምጧል</string>
   <string name="morphe_ghost_play_history_search_hint">በቪዲዮ ርዕስ ወይም በቻናል ይፈልጉ…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s ቪዲዮዎች (%s) · በ Ghost mode ለመቀጠል ይጫኑ፣ ለማስወገድ ተጭነው ይያዙ</string>
-  <string name="morphe_ghost_play_local_history_title">የ localization Ghost ታሪክን ያቆዩ</string>
+  <string name="morphe_ghost_play_local_history_title">የአካባቢ Ghost ታሪክን ያቆዩ</string>
   <string name="morphe_ghost_play_local_history_summary">የGhost ሞድ ቪዲዮዎችን እና የplayback ቦታዎችን በዚህ መሳሪያ ላይ ብቻ ያስታውሳል (በጭራሽ ወደ YouTube አይላኩም)</string>
   <string name="morphe_ghost_play_manage_channels_title">በራስ-ሰር ወደ Ghost የሚቀየሩ ቻናሎች</string>
   <string name="morphe_ghost_play_manage_channels_summary">ሁልጊዜ በGhost ሞድ የሚጫወቱ ቻናሎችን ይፈልጉ፣ ይጨምሩ፣ ይመርምሩ እና ያስተዳድሩ</string>
@@ -2557,7 +2559,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_ghost_play_quick_save_btn">ያስቀምጡ</string>
   <string name="morphe_ghost_play_quick_save_history_title">በእይታ ታሪክ ውስጥ ያስቀምጡ</string>
   <string name="morphe_ghost_play_quick_saved_btn">ተቀምጧል ✓</string>
-  <string name="morphe_ghost_play_quick_saved_history_title">ወደ ታየ ታሪክ ተቀምጧል</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">ወደ የእይታ ታሪክ ተቀምጧል</string>
   <string name="morphe_ghost_play_quick_saving_btn">በማስቀመጥ ላይ…</string>
   <string name="morphe_ghost_play_quick_timer_title">የተወሰነ ጊዜ ያለው የGhost ሁነታ</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">ታይመሩን አጽዳ (በሥራ ላይ ይቆይ)</string>
@@ -2565,8 +2567,8 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_ghost_play_quick_timer_running">ታይመር ንቁ ነው · %s ደቂቃ ቀርቷል</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">ሲያልቅ በራሱ ወደ መደበኛ ሁነታ ይመለሳል</string>
   <string name="morphe_ghost_play_quick_timer_sub">የቆይታ ጊዜውን ለመምረጥ ይጫኑ</string>
-  <string name="morphe_ghost_play_save_to_history_failed_toast">ወደ YouTube ታየ ታሪክ ማስቀመጥ አልተቻለም</string>
-  <string name="morphe_ghost_play_saved_to_history_toast">ወደ YouTube ታየ ታሪክ ተቀምጧል</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">ወደ YouTube የእይታ ታሪክ ማስቀመጥ አልተቻለም</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">ወደ YouTube የእይታ ታሪክ ተቀምጧል</string>
   <string name="morphe_ghost_play_session_off_toast">የጎስት ሁነታ ጠፍቷል</string>
   <string name="morphe_ghost_play_session_on_toast">የጎስት ሁነታ በርቷል</string>
   <string name="morphe_ghost_play_state_off">ጠፍቷል</string>
@@ -2583,7 +2585,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_ghost_play_view_history_title">የአካባቢ Ghost ታሪክን ክፈት</string>
   <string name="morphe_ghost_play_view_history_summary">በGhost ሁነታ ይመልከቱ፣ ይፈልጉ፣ ይቀጥሉ ወይም በመሳሪያዎ ላይ ያለውን ታሪክ ያጽዱ</string>
   <string name="morphe_ghost_play_view_history_summary_empty">እስካሁን የተቀረጹ ቪዲዮዎች የሉም (በዚህ መሳሪያ ላይ ብቻ የተቀመጡ)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$s ቪዲዮዎች በ probabilities መሣሪያ ላይ ተቀምጠዋል (%2$s)። ለማየት ወይም ለመቀጠል ይንኩ</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s ቪዲዮዎች በመሣሪያ ላይ ተቀምጠዋል (%2$s)። ለማየት ወይም ለመቀጠል ይንኩ</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">መልእክቶችን በYouTube ስናክባር ላይ አሳይ</string>
   <string name="morphe_native_snackbar_summary">የተጫዋች ቁልፍ ማረጋገጫን የመሳሰሉ የMorphe መልእክቶች ከፖፕአፕ ይልቅ በYouTube ስናክባር ላይ ይታያሉ</string>
@@ -2631,9 +2633,9 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - የቻናል ስም ከቪዲዮ ማጫወቻ በታች መልስ</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">የመሣሪያ መጠንን አስመስል</string>
-  <string name="morphe_spoof_device_dimensions_ai_hint">YouTube 1440p ወይም 4K የማጫወቻ አማራጮችን እንዲያቀርብ ትልቅ የስክሪን resolution እንዳለዎት በማስመሰል ያድርጉ</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">YouTube 1440p ወይም 4K የማጫወቻ አማራጮችን እንዲያቀርብ ትልቅ የስክሪን ጥራት እንዳለዎት በማስመሰል ያድርጉ</string>
   <string name="morphe_spoof_device_dimensions_summary">ይህንን ማብራት ከፍተኛ የቪዲዮ ጥራቶችን ሊያገኙ ያስችላል</string>
-  <string name="morphe_spoof_device_dimensions_user_dialog_message">ይህንን ማብራት የቪዲዮ ንባብ መቆራረጥን፣ የባትሪ ዕድሜ መቀነስን እና ያልታወቁ የጎንዮሽ ተፅዕኖዎችን ሊያስከትል ይችላል</string>
+  <string name="morphe_spoof_device_dimensions_user_dialog_message">ይህንን ማብራት የቪዲዮ መልሶ ማጫወት መቆራረጥን፣ የባትሪ ዕድሜ መቀነስን እና ያልታወቁ የጎንዮሽ ተፅዕኖዎችን ሊያስከትል ይችላል</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_about_title">የማታለል የጎንዮሽ ተፅእኖዎች</string>
   <string name="morphe_spoof_video_streams_about_failure">• በ1 ደቂቃ ላይ መልሶ ማጫወት ሊቋረጥ ይችላል</string>
@@ -2644,18 +2646,28 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_spoof_video_streams_about_end_early">• መልሶ ማጫወት 1 ሰከንድ ቀድሞ ሊያበቃ ይችላል</string>
   <string name="morphe_spoof_video_streams_about_js">• deobfuscation ካልተሳካ፣ ማጫወት ሊቋረጥ ይችላል</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
-  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView ጠፍቷል ወይም አልተጫነም። አብሩትና ያዘምኑት፣ ካልሆነ ግን መልማመጃው ሊቋረጥ ይችላል</string>
-  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView ጊዜው አልፎበታል። ያዘምኑት፣ ካልሆነ ግን መልማመጃው ሊቋረጥ ይችላል</string>
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView ጠፍቷል ወይም አልተጫነም። አብሩትና ያዘምኑት፣ ካልሆነ ግን መልሶ ማጫወቱ ሊቋረጥ ይችላል</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView ጊዜው አልፎበታል። ያዘምኑት፣ ካልሆነ ግን መልሶ ማጫወቱ ሊቋረጥ ይችላል</string>
   <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
   <string name="morphe_spoof_video_streams_about_no_force_original_audio">• ኦሪጅናል ኦዲዮን አስገድድ አይገኝም</string>
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• ወደ Android VR መግባት ያስፈልጋል</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• ጥራቱ እስከ 720p ድረስ ሊገደብ ይችላል</string>
   <string name="morphe_spoof_video_streams_av1_title">\'Android VR\' / \'visionOS\' AV1ን ፍቀድ</string>
-  <string name="morphe_spoof_video_streams_av1_summary">\'Android VR\' / \'visionOS\' ደንበኛን በሚጠቀሙበት ጊዜ የሶፍትዌር AV1 decodingን ይፈቅዳል</string>
+  <string name="morphe_spoof_video_streams_av1_summary">\'Android VR\' / \'visionOS\' ደንበኛን በሚጠቀሙበት ጊዜ የሶፍትዌር AV1 ዲኮዲንግን ይፈቅዳል</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"ይህንን ቅንብር ማብራት የሶፍትዌር AV1 ዲኮዲንግን ሊጠቀም ይችላል።
 
-በAV1 የቪዲዮ ንባብ ሊቆራረጥ ወይም ፍሬሞች ሊጠፉ ይችላሉ"</string>
+በAV1 የቪዲዮ መልሶ ማጫወት ሊቆራረጥ ወይም ፍሬሞች ሊጠፉ ይችላሉ"</string>
+  <string name="morphe_allow_software_av1_decoding_title">የሶፍትዌር AV1 ዲኮዲንግን అనుమር</string>
+  <string name="morphe_allow_software_av1_decoding_summary">መሣሪያው የሃርድዌር AV1 ዲኮደር ከሌለው AV1ን ዲኮድ ለማድረግ ፕሮሰሰሩን ይጠቀማል። የባትሪ ዕድሜ በጣም ሊቀንስ ይችላል። \'Video codec\' ወደ \'Default\' እንዲሆን ይጠይቃል</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"ማስጠንቀቂያ፡ የባትሪ ዕድሜ በጣም ሊቀንስ ይችላል
+
+የሶፍትዌር AV1 ዲኮዲንግ ለመላው ቪዲዮ ፕሮሰሰሩን ይጠቀማል፡
+• ባትሪዎ በፍጥነት ያልቃል
+• መሣሪያው ከመጠን በላይ ሊሞቅና ሊዘገይ ይችላል
+• የማጫወት ሂደት ሊቆራረጥ፣ ፍሬሞች ሊጠፉ ወይም ሊዘግይ ይችላል
+
+እነዚህን ችግሮች የሚቀበሉ ከሆነ ብቻ ይህንን ያብሩ። እነዚህን ችግሮች ካስተዋሉ ይህንን ቅንብር ያጥፉ"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">የተጫዋች JavaScript ስሪት</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">በ \'Stats for nerds\' ውስጥ ማስመሰልን ያሳዩ</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2748,7 +2760,7 @@ AVC (H.264)
   <string name="morphe_video_quality_dialog_button_title">የጥራት ቁልፍን አሳይ</string>
   <string name="morphe_video_quality_button_summary">ጥራቱን ወደ መደበኛው ለመቀየር ተጭነው ይያዙ</string>
   <string name="morphe_video_quality_button_entry_label">እንደ FHD ያለ ሌብል</string>
-  <string name="morphe_video_quality_button_entry_resolution">እንደ 1080 ያለ ስ resolution</string>
+  <string name="morphe_video_quality_button_entry_resolution">እንደ 1080 ያለ ሬዞሉሽን</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">የተከታታይ ፕሮግራሞች መከታተያ</string>
   <string name="morphe_series_tracker_screen_summary">የመጫወቻ ዝርዝሮችን እንደ ተከታታይ ፕሮግራም ይከተሉ እና የደረሱበትን ቦታ ያስቀምጡ</string>
@@ -2763,7 +2775,7 @@ AVC (H.264)
   <string name="morphe_series_tracker_backup_save">ቅጂውን ያስቀምጡ</string>
   <string name="morphe_series_tracker_backup_saved">የተከታታዮች ቅጂ ተቀምጧል</string>
   <string name="morphe_series_tracker_catalog_unavailable">ክፍሎችን ለመጫን እንደገና ያድሱ። የግል የቪዲዮ ዝርዝሮች የአካውንት ፈቃድ ያስፈልጋቸዋል፤ ምልክታቸው አሁንም በYouTube ውስጥ ይከፈታል</string>
-  <string name="morphe_series_tracker_clear_progress_title">ሁሉንም የአካባቢ እድገቶች ላጥፋ?</string>
+  <string name="morphe_series_tracker_clear_progress_title">ሁሉንም የአካባቢ እድገቶች ላጽዳ?</string>
   <string name="morphe_series_tracker_clear_progress_message">ይህ ለእያንዳንዱ ቪዲዮ ያሉትን ቦታዎች፣ በእጅ የተደረጉ የተመለከቱ ምልክቶችን እና የመቀጠል ምርጫዎችን ያጠፋል። የተቀመጡ ተከታታይ ቪዲዮዎች እና ካታሎጎቻቸው ይቀራሉ። መዝገብ ማድረጊያ ከተበራ አዲስ የመልሶ ማጫወት መረጃ ይመዘገባል</string>
   <string name="morphe_series_tracker_clear_search">ፍለጋውን አጽዳ</string>
   <string name="morphe_series_tracker_completion_title">የተመለከቱትን ክፍሎች ምልክት ያድርጉ</string>
@@ -2822,7 +2834,7 @@ AVC (H.264)
   <string name="morphe_series_tracker_playback_changed">ይህ የመጫወቻ ዝርዝር ተለውጧል። የት እንደሚቀጥሉ ለመምረጥ ተከታታዩን ይክፈቱ</string>
   <string name="morphe_series_tracker_playlist_failed">YouTube ይህንን የመጫወቻ ዝርዝር መክፈት አልቻለም</string>
   <string name="morphe_series_tracker_playlist_order">የመጫወቻ ዝርዝር ቅደም ተከተል</string>
-  <string name="morphe_series_tracker_record_consent">"የሂደት መዝገብ የሚቀመጠው ለተረጋገጡ ተከታታይ ቪዲዮዎች እና ምልክት ላደረጉባቸው ቪዲዮዎች ብቻ ነው
+  <string name="morphe_series_tracker_record_consent">"የሂደት መዝገብ የሚቀመጠው ለተቀመጡ ተከታታይ ቪዲዮዎች እና ምልክት ላደረጉባቸው ቪዲዮዎች ብቻ ነው
 
 ይህ ላይብረሪ በዚህ መሳሪያ ላይ የሚቀመጥ እና በዩቲዩብ አካውንቶች መካከል የሚጋራ ነው። የዩቲዩብ የታሪክ ማቆሚያ እና ማጥፊያ ቁጥጥሮች ይህንን አይለውጡትም። ለማጥፋት Series → More → Clear local progress የሚለውን ይጠቀሙ
 
@@ -2853,8 +2865,8 @@ AVC (H.264)
   <string name="morphe_series_tracker_sync_partial">አንዳንድ የYouTube ሂደቶች ዝግጁ አይደሉም። የተቀመጡ ቦታዎች ተጠብቀዋል</string>
   <string name="morphe_series_tracker_tracking_paused">የሂደት መዝገብ ጠፍቷል</string>
   <string name="morphe_series_tracker_ui_all_series">ሁሉም ተከታታይ ትዕይንቶች</string>
-  <string name="morphe_series_tracker_ui_clear_all_local_progress">ሁሉንም የአካባቢ እድገቶች አጥፋ</string>
-  <string name="morphe_series_tracker_ui_clear_history">ታሪክን አጥፋ</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">ሁሉንም የአካባቢ እድገቶች አጽዳ</string>
+  <string name="morphe_series_tracker_ui_clear_history">ታሪክን አጽዳ</string>
   <string name="morphe_series_tracker_ui_library_options">የቤተ-መጻሕፍት አማራጮች</string>
   <string name="morphe_series_tracker_ui_loading_episodes">ክፍሎች እየተጫኑ ነው…</string>
   <string name="morphe_series_tracker_ui_loading_saved_series">የተቀመጡ ተከታታይ ቪዲዮዎች እየተጫኑ ነው…</string>
@@ -2875,7 +2887,7 @@ AVC (H.264)
   <string name="morphe_series_tracker_ui_remove_from_library">ከቤተ-መጻሕፍት አስወግድ</string>
   <string name="morphe_series_tracker_ui_restart_from_0_00">ከ 0:00 ጀምሮ እንደገና ጀምር</string>
   <string name="morphe_series_tracker_ui_retry_saving">መቀመጡን እንደገና ሞክር</string>
-  <string name="morphe_series_tracker_ui_save_bookmark">መለያውን አስቀምጥ</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">ምልክቱን አስቀምጥ</string>
   <string name="morphe_series_tracker_ui_series">ተከታታይ ቪዲዮዎች</string>
   <string name="morphe_series_tracker_ui_series_name">የተከታታይ ስም</string>
   <string name="morphe_series_tracker_ui_series_options">የተከታታይ አማራጮች</string>
@@ -2919,7 +2931,7 @@ AVC (H.264)
   <string name="morphe_playback_audio_time_stretching_summary">ፍጥነትን እና ፒችን ለብቻቸው ለማስተካከል ያስችላል፣ ይህም የኦዲዮ ጥራት መዛባትን ሊያስከትል ይችላል</string>
   <string name="morphe_restore_old_speed_menu_title">የድሮውን የማጫወቻ ፍጥነት ሜኑ መልስ</string>
   <string name="morphe_speed_tap_and_hold_title">የማጫወቻ ፍጥነትን ተጭነው ይያዙ</string>
-  <string name="morphe_speed_tap_and_hold_summary">ስክሪኑን ተጭነው በሚይዙበት ጊዜ እንዲሠራ የሚያደርገውን የፍጥነት መጠን ይወስኑ፤ ለማሰረዝ 0 ያድርጉ</string>
+  <string name="morphe_speed_tap_and_hold_summary">ስክሪኑን ተጭነው በሚይዙበት ጊዜ እንዲሠራ የሚያደርገውን የፍጥነት መጠን ይወስኑ፤ ለማጥፋት 0 ያድርጉ</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">ለሙዚቃ መደበኛ ፍጥነትን ይጠቀሙ</string>
   <string name="morphe_disable_playback_speed_music_summary">የሙዚቃ ቪዲዮዎችን ሁልጊዜ በ 1.0x ፍጥነት ያጫውቱ</string>
@@ -2948,7 +2960,7 @@ AVC (H.264)
   <string name="morphe_replay_video_swipe_title">ቀስ ብሎ መልሶ ለማጫወት ወደ ግራ ይሳቡ</string>
   <string name="morphe_replay_video_swipe_summary">እንደ ሳቢው ርዝመት ከ1-10 ሰከንድ ወደ ኋላ ለመመለስ በቪዲዮው ላይ ወደ ግራ ይሳቡ። የሳቢ ቁጥጥሮች ፍለጋን ይቆጣጠራሉ እና የላይኛው ዞን ሳቢዎች ቅድሚያ ይሰጣቸዋል</string>
   <string name="morphe_replay_video_swipe_preview">%s ሰከንድ መልሶ አጫወት</string>
-  <string name="morphe_replay_video_unavailable">ለዚህ ቪዲዮ የዘገየ ድጋሚ ማጫወቻ አይдоступም</string>
+  <string name="morphe_replay_video_unavailable">ለዚህ ቪዲዮ የዘገየ ድጋሚ ማጫወቻ አይገኝም</string>
   <!-- video.speed.shorts.shortsPlaybackSpeedFlyoutPatch -->
   <string name="morphe_shorts_playback_speed_flyout_title">የመልሶ ማጫወት ፍጥነት · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">በ Shorts ሜኑ ውስጥ የመልሶ ማጫወት ፍጥነትን አሳይ</string>
@@ -3083,7 +3095,7 @@ Yandex የሚተረጉሙትን እያንዳንዱን ቪዲዮ ማገናኛ እ
   <string name="morphe_hide_in_watch_history_title">በተመለከቱት ታሪክ ውስጥ ደብቅ</string>
   <string name="morphe_hide_like_button_title">የመውደድ ቁልፍን ደብቅ</string>
   <string name="morphe_no_limit">ገደብ የለም</string>
-  <string name="morphe_opacity_summary">የግልጽነት ደረጃን ያስተካክሉ (0 ግልጽ ነው፣ 100 ደግሞ የማይበራ ነው)</string>
+  <string name="morphe_opacity_summary">የግልጽነት ደረጃን ያስተካክሉ (0 ግልጽ ነው፣ 100 ደግሞ ድፍን ነው)</string>
   <string name="morphe_portrait">ቁም</string>
   <string name="morphe_queue_title">ተራ</string>
   <string name="morphe_queue_add_to_queue">ወደ ተራ ይጨምሩ</string>
@@ -3120,7 +3132,7 @@ Yandex የሚተረጉሙትን እያንዳንዱን ቪዲዮ ማገናኛ እ
   <string name="morphe_youtube_builtin_appearance_does">ቀለል ያለ ወይም ጥቁር ጭብጥ ይመርጣል፣ ወይም ስልክዎን ይከተላል</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_title">በፊዶች ውስጥ መልሶ ማጫወት</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_path">ቅንብሮች &gt; አጠቃላይ &gt; በፊዶች ውስጥ መልሶ ማጫወት</string>
-  <string name="morphe_youtube_builtin_playback_in_feeds_does">በፊዶች ውስጥ ሲሸሹ ቪዲዮዎች እንዲጫወቱ መሆን አለመሆኑን ይመርጣል</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">በፊዶች ውስጥ ሲያሸብልሉ ቪዲዮዎች እንዲጫወቱ መሆን አለመሆኑን ይመርጣል</string>
   <string name="morphe_youtube_builtin_rotate_shorts_title">Shortsን አሽከርክር</string>
   <string name="morphe_youtube_builtin_rotate_shorts_path">ቅንብሮች &gt; አጠቃላይ &gt; Shortsን አሽከርክር</string>
   <string name="morphe_youtube_builtin_rotate_shorts_does">ስልክዎን ሲያዞሩ Shortsን በlandscape ያሳያል</string>

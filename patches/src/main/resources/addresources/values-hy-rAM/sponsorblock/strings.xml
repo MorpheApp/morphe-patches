@@ -21,7 +21,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Միացնել SponsorBlock</string>
-  <string name="morphe_sb_enabled_ai_hint">Ավտոմատ բաց թողնել հովናվորներին, ներածությունները, եզրակացությունները և այլ հատվածներ</string>
+  <string name="morphe_sb_enabled_ai_hint">Ավտոմատ բաց թողնել հովանավորներին, ներածությունները, եզրակացությունները և այլ հատվածներ</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock-ը համայնքային համակարգ է YouTube տեսանյութերի ձանձրալի հատվածները բաց թողնելու համար</string>
   <string name="morphe_sb_player_button_title">Ցուցադրել SponsorBlock կոճակը</string>
   <string name="morphe_sb_player_button_summary">Ավելացնում է կոճակ տեսանյութերի նվագարկիչին՝ SponsorBlock հատվածներին քվեարկելու կամ նորերը ներկայացնելու համար</string>
@@ -59,7 +59,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_track_skip_count_title">Միացնել բաց թողնումների քանակի հետևումը</string>
   <string name="morphe_sb_track_skip_count_summary">Ուղարկում է բաց թողնումների քանակը SponsorBlock-ի առաջատարների ցուցակին՝ հետևելու համար, թե որքան ժամանակ է խնայվել</string>
   <string name="morphe_sb_min_segment_duration_title">Սեգմենտի նվազագույն տևողությունը</string>
-  <string name="morphe_sb_min_segment_duration_summary">Այս արժեքից (վայրկյաններով) կարճ սեգմենտները չեն ցուցադրվի և չեն բացվի</string>
+  <string name="morphe_sb_min_segment_duration_summary">Այս արժեքից (վայրկյաններով) կարճ սեգմենտները չեն ցուցադրվի և բաց չեն թողնվի</string>
   <string name="morphe_sb_min_segment_duration_invalid">Ժամանակի անվավեր տևողություն</string>
   <string name="morphe_sb_private_user_id_Do_Not_Share_summary">Սա պետք է մնա գաղտնի: Սա նման է գաղտնաբառի և չպետք է հաղորդվի ոչ մեկին: Եթե ինչ-որ մեկը ունենա սա, նա կարող է ներկայանալ որպես դուք</string>
   <string name="morphe_sb_api_url_title">Փոխել API URL-ը</string>
@@ -103,7 +103,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_segments_preview">Նախադիտում / Ամփոփում</string>
   <string name="morphe_sb_segments_preview_summary">Հոլովակների հավաքածու, որը ցույց է տալիս, թե ինչ է սպասվում կամ ինչ է տեղի ունեցել տվյալ տեսանյութում կամ շարքի այլ տեսանյութերում, որտեղ ողջ տեղեկատվությունը կրկնվում է այլ տեղ</string>
   <string name="morphe_sb_segments_filler">Շեղումներ / Կատակներ</string>
-  <string name="morphe_sb_segments_filler_summary">Չի ներառում համատեքստ կամ հիմնական մանրամասներ տրամադրող հատվածները</string>
+  <string name="morphe_sb_segments_filler_summary">Շեղող տեսարաններ կամ կատակներ, որոնք պարտադիր չեն տեսանյութի հիմնական բովանդակությունը հասկանալու համար: Չի ներառում համատեքստ կամ հիմնական մանրամասներ տրամադրող հատվածները</string>
   <string name="morphe_sb_segments_nomusic">Երաժշտություն. Առանց երաժշտության հատված</string>
   <string name="morphe_sb_segments_nomusic_summary">Միայն երաժշտական տեսահոլովակների համար: Երաժշտական տեսահոլովակների այն հատվածները, որոնք առանց երաժշտության են և արդեն չեն ընդգրկված մեկ այլ կատեգորիայում</string>
   <string name="morphe_sb_skip_button_compact">Բաց թողնել</string>
@@ -155,9 +155,9 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">Հնարավոր չէ քվեարկել հատվածի համար (API-ի ժամանակը սպառվել է)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Հնարավոր չէ քվեարկել հատվածի համար (կարգավիճակ՝ %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Հնարավոր չէ քվեարկել հատվածի համար՝ %s</string>
-  <string name="morphe_sb_vote_submitted">Ձագը ուղարկված է SponsorBlock-ին</string>
-  <string name="morphe_sb_vote_downvote_submitted">Բացասական ձագը ուղարկված է SponsorBlock-ին</string>
-  <string name="morphe_sb_vote_undo_submitted">Ձագի հեռացումը ուղարկված է SponsorBlock-ին</string>
+  <string name="morphe_sb_vote_submitted">Ձայնը ուղարկված է SponsorBlock-ին</string>
+  <string name="morphe_sb_vote_downvote_submitted">Բացասական ձայնը ուղարկված է SponsorBlock-ին</string>
+  <string name="morphe_sb_vote_undo_submitted">Ձայնի հեռացումը ուղարկված է SponsorBlock-ին</string>
   <string name="morphe_sb_vote_category">Փոխել կատեգորիան</string>
   <string name="morphe_sb_vote_no_segments">Չկան հատվածներ քվեարկելու համար</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

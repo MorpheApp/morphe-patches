@@ -289,7 +289,7 @@ Mettere in pausa il crossfade per guardare un video musicale può lasciare neri 
   <string name="morphe_music_casting_choose_speaker">Scegli un diffusore sulla tua rete Wi-Fi</string>
   <string name="morphe_music_casting_to">Trasmissione a %s</string>
   <string name="morphe_music_casting_connected">Connesso</string>
-  <string name="morphe_music_casting_disconnect">Sconnetti</string>
+  <string name="morphe_music_casting_disconnect">Disconnetti</string>
   <string name="morphe_music_casting_speakers_header">Diffusori su Wi-Fi</string>
   <string name="morphe_music_casting_active">Attivi</string>
   <string name="morphe_music_casting_google_cast">Google Cast</string>
@@ -493,8 +493,10 @@ Mettere in pausa il crossfade per guardare un video musicale può lasciare neri 
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Consente di chiudere il miniplayer scorrendo verso il basso su di esso</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Il tasto indietro apre Home prima di chiudere l\'app</string>
-  <string name="morphe_music_back_opens_home_summary">Tornando indietro da un\'altra scheda si apre la scheda Home. Nella scheda Home, tornando indietro due volte si chiude l\'app</string>
+  <string name="morphe_music_back_action_title">Ritorno da una scheda</string>
+  <string name="morphe_music_back_action_entry_close_app">Chiudi l\'app</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Apri Home, torna indietro due volte per chiudere</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Apri Home, torna indietro una volta per chiudere</string>
   <string name="morphe_music_back_opens_home_toast">Torna indietro ancora per chiudere l\'app</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Nascondi il pulsante Home</string>
@@ -726,6 +728,8 @@ Il database è rilasciato sotto la ODC Open Database License (ODbL). Le voci di 
   <string name="morphe_music_yandex_music_video_shot_title">Video shot di Yandex Music</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Mostra il video shot di Yandex Music come sfondo del player, se disponibile. Non disponibile in tutti i paesi</string>
   <string name="morphe_music_artwork_background_brightness_title">Luminosità video di sfondo</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Nascondi gradiente inferiore</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Mostra il video di sfondo fino al fondo del player, senza il gradiente che ne nasconde la parte inferiore</string>
   <string name="morphe_music_apple_music_artwork_title">Copertina animata di Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">Mostra l\'artwork animato dell\'album di Apple Music nel player, se disponibile</string>
   <string name="morphe_music_animated_artwork_priority_title">Artwork preferita</string>
@@ -921,7 +925,9 @@ Cookie richiesti: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_show_current_button_summary">Mentre si scorrono i testi manualmente, mostra un pulsante per tornare alla riga che viene cantata</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Mostra pulsante a schermo intero</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Mentre si scorrono i testi manualmente, mostra un pulsante che espande i testi a schermo intero</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Copertina in landscape a schermo intero</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Testi a schermo intero in modalità landscape</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">Sui tablet in modalità landscape, il pulsante Testi apre i testi a schermo intero</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Copertina in orizzontale a schermo intero</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Mostra la copertina dell\'album accanto ai testi in orizzontale; disattivala per far usare ai testi tutta la larghezza. La copertina funge anche da semplici controlli di riproduzione: scorri a sinistra o a destra per saltare i brani, scorri verso l\'alto o verso il basso per attivare o disattivare titolo e artista, tocca per riprodurre o mettere in pausa e tieni premuto per scorrere gli stili di copertina</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Testi a schermo intero</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Esci dallo schermo intero</string>
@@ -1154,7 +1160,7 @@ Cookie richiesti: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_player_live_gap_outro_3">Outro strumentale</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_4">Outro</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Formato titolo brano/artista</string>
-  <string name="morphe_music_lyrics_mini_track_format_summary">Formato della traccia mostrata con i testi nel miniplayer e nella MediaSession. {t} è il titolo, {a} è l\'artista e {v} è la versione, come ad esempio Acoustic, quando la sorgente dei testi ne fornisce una. Il testo tra due due punti viene mostrato solo quando ogni variabile al suo interno ha un valore; scrivi \\: per un semplice due punti. Ogni riga viene mostrata a turno, aggiornandosi ogni volta che il testo cambia</string>
+  <string name="morphe_music_lyrics_mini_track_format_summary">Formato della traccia mostrata con i testi nel miniplayer e nella MediaSession. {t} è il titolo, {a} è l\'artista e {v} è la versione, come ad esempio Acoustic, quando la sorgente dei testi ne fornisce una. Il testo tra due punti viene mostrato solo quando ogni variabile al suo interno ha un valore; scrivi \\: per un semplice due punti. Ogni riga viene mostrata a turno, aggiornandosi ogni volta che il testo cambia</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Formato riga del testo</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Formato della riga dei testi nel miniplayer e nella MediaSession. {lrc} è la riga e {n} è il numero di volte in cui viene cantata consecutivamente. Il testo tra i due punti viene mostrato solo quando la riga si ripete. Usa \\: per i due punti</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Il formato deve contenere {lrc}</string>
@@ -1346,7 +1352,7 @@ I testi provengono da servizi di terze parti che non sono affiliati, sponsorizza
   <string name="morphe_music_rim_brightness_title">Luminosità bordo</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <string name="morphe_music_tags">Tag</string>
-  <string name="morphe_crossfade_duration_1500ms">1.5 secondi</string>
+  <string name="morphe_crossfade_duration_1500ms">1,5 secondi</string>
   <string name="morphe_crossfade_duration_150ms">150 millisecondi</string>
   <string name="morphe_crossfade_duration_400ms">400 millisecondi</string>
   <string name="morphe_crossfade_duration_600ms">600 millisecondi</string>
@@ -1416,7 +1422,7 @@ I testi provengono da servizi di terze parti che non sono affiliati, sponsorizza
   <string name="morphe_music_sound_studio_percent">%s%%</string>
   <string name="morphe_music_sound_studio_speed_value">%sx</string>
   <string name="morphe_music_sound_studio_presets">Preset</string>
-  <string name="morphe_music_sound_studio_preset_flat">Flat</string>
+  <string name="morphe_music_sound_studio_preset_flat">Piatto</string>
   <string name="morphe_music_sound_studio_preset_custom">Personalizzato</string>
   <string name="morphe_music_sound_studio_preset_beat_blast">Beat blast</string>
   <string name="morphe_music_sound_studio_preset_panoramic_360">Panoramico 360°</string>
@@ -1457,7 +1463,7 @@ I testi provengono da servizi di terze parti che non sono affiliati, sponsorizza
   <string name="morphe_music_sound_studio_8d_height">Altezza</string>
   <string name="morphe_music_sound_studio_8d_room">Stanza</string>
   <string name="morphe_music_sound_studio_8d_bass_center">Mantieni i bassi al centro</string>
-  <string name="morphe_music_sound_studio_8d_reverse">Inverti la direzione albuminata</string>
+  <string name="morphe_music_sound_studio_8d_reverse">Inverti la direzione</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Download intelligenti</string>
   <string name="morphe_music_smart_downloads_screen_summary">Scarica automaticamente i brani che ascolti più spesso</string>

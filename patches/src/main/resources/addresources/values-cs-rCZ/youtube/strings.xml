@@ -168,7 +168,9 @@ Vyžaduje přihlášení pomocí vašeho účtu Discord"</string>
   <string name="morphe_download_audio_language_title">Preferovaný jazyk pro stahování audia</string>
   <string name="morphe_download_audio_language_summary">Videa bez audio stopy v tomto jazyce uloží stopu výchozí</string>
   <string name="morphe_download_audio_language_summary_default">Stahování uloží výchozí audio stopu videa</string>
+  <string name="morphe_download_audio_language_summary_original">Stahování uloží původní audio stopu videa namísto dabované verze</string>
   <string name="morphe_download_audio_language_entry_default">Výchozí audio stopa</string>
+  <string name="morphe_download_audio_language_entry_original">Původní jazyk</string>
   <string name="morphe_download_quality_about_title">1080p není k dispozici</string>
   <string name="morphe_download_quality_about_summary">Pokud stahování v aplikaci nenabízí 1080p, zapněte \"Simulovat rozměry zařízení\" v Pokročilém nastavení</string>
   <string name="morphe_export_video_download_load_failed">Nepodařilo se načíst formáty videa</string>
@@ -861,10 +863,10 @@ Chcete-li přistupovat do Nastavení, povolte tlačítko Nastavení pomocí:
   <string name="morphe_you_button_account_switcher_title">Zkratka pro přepínání účtů</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Dlouhým stisknutím tlačítka „Vy“ otevřete přepínač účtů</string>
-  <string name="morphe_you_tab_icon_title">Ikona karty ‚Vy‘</string>
+  <string name="morphe_you_tab_icon_title">Ikona tlačítka Vy</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Obrázek účtu</string>
   <string name="morphe_you_tab_icon_entry_generic">Obecná ikona účtu</string>
-  <string name="morphe_you_tab_icon_entry_library">Ikona videotéky, karta se jmenuje Knihovna</string>
+  <string name="morphe_you_tab_icon_entry_library">Ikona videoknihovny a tlačítko s názvem Knihovna</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Tlačítka překrytí</string>
   <string name="morphe_overlay_buttons_screen_summary">Vyberte, která tlačítka se mají zobrazovat nad přehrávačem videa</string>
@@ -2651,11 +2653,21 @@ Pokud si všimnete těchto problémů, vypněte toto nastavení"</string>
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Je vyžadováno přihlášení k Android VR</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• Kvalita může být omezena na 720p</string>
-  <string name="morphe_spoof_video_streams_av1_title">Povolit AV1 pro „Android VR“ / „visionOS“</string>
-  <string name="morphe_spoof_video_streams_av1_summary">Povolí softwarové AV1 dekódování při použití klienta „Android VR“ / „visionOS“</string>
+  <string name="morphe_spoof_video_streams_av1_title">Povolit AV1 pro \"Android VR\" / \"visionOS\"</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Umožňuje softwarové AV1 dekódování při použití klienta \"Android VR\" / \"visionOS\"</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Povolení tohoto nastavení může využívat softwarové dekódování AV1.
 
 Přehrávání videa s AV1 se může sekat nebo můžou vypadávat snímky"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Povolit softwarové AV1 dekódování</string>
+  <string name="morphe_allow_software_av1_decoding_summary">K dekódování AV1 využívá procesor, pokud zařízení nemá hardwarový AV1 dekodér. Výdrž baterie může být velmi nízká. Vyžaduje nastavení \"Video codec\" na \"Default\"</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Varování: Výdrž baterie může být výrazně horší
+
+Softwarové dekódování AV1 využívá procesor pro celé video:
+• Baterie se bude vybíjet rychleji
+• Zařízení se může přehřát a zpomalit
+• Přehrávání může škubat, vynechávat snímky nebo zamrzat
+
+Zapněte tuto možnost pouze v případě, že s těmito problémy souhlasíte. Pokud je zaznamenáte, tuto funkci vypněte"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Varianta JavaScript pro přehrávač</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Zobrazit spoofing v \'Statistiky pro nadšence\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

@@ -50,7 +50,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_idle_description">Пребарувај во поставките на Morphe</string>
   <string name="morphe_settings_screen_info_title">За апликацијата</string>
   <string name="morphe_settings_search_no_results_title">Не се пронајдени резултати за „%s“</string>
-  <string name="morphe_settings_search_no_results_summary">Обидете се со друг клуч</string>
+  <string name="morphe_settings_search_no_results_summary">Обидете се со друг клучен збор</string>
   <string name="morphe_settings_search_recent_searches">Неодамнешни пребарувања</string>
   <string name="morphe_settings_search_more_results">Повеќе резултати</string>
   <string name="morphe_settings_search_remove_message">Дали да се отстрани од историјата на пребарувања?</string>
@@ -60,10 +60,10 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_tips_title">Совети за пребарување</string>
   <string name="morphe_settings_search_tips_summary">"• Допрете патека за да навигирате до неа
 • Долго притиснете поставка за да навигирате до неа
-• Притиснете Enter за да ја зачувате пребарувачката во историјата
+• Притиснете Enter за да го зачувате барањето за пребарување во историјата
 • Пребарувањето ги игнорира големината на буквите и интерпункцијата
 • Родителските поставки се појавуваат над деактивираните подпоставки"</string>
-  <string name="morphe_settings_search_empty_history_title">Нема пронајдено историја на пребарување</string>
+  <string name="morphe_settings_search_empty_history_title">Нема историја на пребарување</string>
   <string name="morphe_settings_search_empty_history_summary">За да ја зачувате историјата на пребарување, внесете барање за пребарување и притиснете Enter</string>
   <string name="morphe_settings_search_history_title">Прикажи историја на пребарувања на поставки</string>
   <string name="morphe_settings_search_bar_title">Прикажи ја лентата за пребарување во поставките</string>
@@ -165,7 +165,7 @@ Second \"item\" text"</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_screen_title">Дебугирање</string>
   <string name="morphe_debug_screen_summary">Конфигурирајте ги напредните опции за програмери и дијагностичките дневници</string>
-  <string name="morphe_debug_level_title">Дебаг севирање</string>
+  <string name="morphe_debug_level_title">Дебаг логирање</string>
   <string name="morphe_debug_level_entry_disabled">Оневозможено</string>
   <string name="morphe_debug_level_entry_debug">Дебаг</string>
   <string name="morphe_debug_level_entry_verbose">Детално</string>
@@ -215,7 +215,7 @@ Second \"item\" text"</string>
   <string name="morphe_debug_feature_flags_manager_bisect_start_button">Започни</string>
   <string name="morphe_debug_feature_flags_manager_bisect_no_candidates">"Нема заставоци за функции за пребарување.
 
-Во бинарната пребарувачка можат да се користат само заставоци до кои апликацијата стигнала и кои моментално не се присилно вклучени"</string>
+Во бинарното пребарување можат да се користат само заставоци до кои апликацијата стигнала и кои моментално не се присилно вклучени"</string>
   <string name="morphe_debug_feature_flags_manager_bisect_status">"Чекор %1$s
 
 Остануваат %2$s заставоци, од кои %3$s се блокирани за овој чекор.
@@ -298,7 +298,7 @@ Second \"item\" text"</string>
 &lt;br/&gt;&lt;br/&gt;
 🔧 Очекувајте чудна работа на апликацијата или идентификувани грешки додека ги нагодуваме пачовите за оваа верзија на апликацијата.
 &lt;br/&gt;&lt;br/&gt;
-Ако сакате најбезбедно искуство, тогаш &lt;b&gt;деинсталирајте&lt;/b&gt; го ова и повторно закачете ја препорачаната верзија на апликацијата од ✅ &lt;b&gt;%2$s&lt;/b&gt;"</string>
+Ако сакате најбезпроблемно искуство, тогаш &lt;b&gt;деинсталирајте&lt;/b&gt; го ова и повторно патчирајте ја препорачаната верзија на апликацијата од ✅ &lt;b&gt;%2$s&lt;/b&gt;"</string>
   <string name="morphe_experimental_app_version_dialog_confirm">⚠️ Сакам експериментално</string>
   <string name="morphe_experimental_app_version_dialog_open_homepage">✅ Сакам стабилно</string>
   <!-- misc.announcements.patchesUpdateNoticePatch -->
@@ -381,7 +381,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_download_failed">Преземањето не успеа. Проверете ја вашата конекција и обидете се повторно</string>
   <string name="morphe_settings_assistant_model_no_space">Нема доволно простор за складирање. За преземањето е потребен слободен простор од %s</string>
   <string name="morphe_settings_assistant_no_match">Morphe сè уште не може да го направи тоа</string>
-  <string name="morphe_settings_assistant_reason_match">Посогласува се со \"%s\"</string>
+  <string name="morphe_settings_assistant_reason_match">Совпаѓа со \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Споменато од %s погоре</string>
   <string name="morphe_settings_assistant_more">Други поставки кои можеби ќе помогнат</string>
   <string name="morphe_settings_assistant_builtin_header">Во сопствените поставки на %s</string>

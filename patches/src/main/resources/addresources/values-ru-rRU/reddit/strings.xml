@@ -342,7 +342,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Смахивание вверх в просмотрщике медиа открывает комментарии вместо следующего поста. Для перехода к следующему посту смахивайте в сторону</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Отключить современный интерфейс главного экрана</string>
-  <string name="morphe_disable_modern_home_ai_hint">Восстановите классический макет ленты Home без вкладок \"Для вас\" и \"Подписки\"</string>
+  <string name="morphe_disable_modern_home_ai_hint">Восстановите классический макет ленты \"Главная\" без вкладок \"Для вас\" и \"Подписки\"</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Скрыть вкладку \"Подписки\"</string>
   <string name="morphe_hide_following_tab_summary">Скрывает вкладку \"Подписки\" в ленте главной страницы</string>
@@ -557,7 +557,7 @@ Second \"item\" text"</string>
 
 Эту настройку нельзя изменить в приложении. Отменить действие можно только очисткой данных приложения"</string>
   <string name="morphe_nsfw_blocked_title">NSFW-контент отключён навсегда</string>
-  <string name="morphe_nsfw_blocked_message">Этот контент недоступен, так как контент NSFW permanently отключен</string>
+  <string name="morphe_nsfw_blocked_message">Этот контент недоступен, так как контент NSFW отключен навсегда</string>
   <string name="morphe_remove_nsfw_dialog_title">Удалить диалоговое окно предупреждения о NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Автоматически принимает предупреждение о контенте для взрослых при посещении сабреддита</string>
   <!-- layout.toasts.hideInAppToastsPatch -->
@@ -802,7 +802,7 @@ Second \"item\" text"</string>
   <string name="morphe_download_location_folder_default_short">По умолчанию</string>
   <string name="morphe_download_location_folder_unavailable">Папка для загрузки больше недоступна. Сохранено в стандартную папку Reddit</string>
   <string name="morphe_download_location_invalid_folder">Эта папка не может использоваться для загрузок</string>
-  <string name="morphe_download_location_no_picker">На этом устройстве не доступен выбор папки</string>
+  <string name="morphe_download_location_no_picker">На этом устройстве недоступен выбор папки</string>
   <string name="morphe_download_location_own_title">Своё расположение</string>
   <string name="morphe_download_location_pattern_title">Имя файла</string>
   <string name="morphe_download_location_pattern_hint">Имя файла по умолчанию в Reddit</string>
@@ -862,7 +862,7 @@ Second \"item\" text"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Открыть сведения о приложении</string>
   <string name="morphe_app_downgrade_dialog_title">Понижение версии не поддерживается</string>
   <string name="morphe_comments_screen_title">Комментарии</string>
-  <string name="morphe_comments_screen_summary">Боты, флаеры, линии отступа, сворачивание и ответы</string>
+  <string name="morphe_comments_screen_summary">Боты, метки, линии отступа, сворачивание и ответы</string>
   <string name="morphe_comments_section_collapsing_title">Сворачивание</string>
   <string name="morphe_comments_section_display_title">Отображение</string>
   <string name="morphe_comments_section_replying_title">Ответы</string>
@@ -966,7 +966,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">Настройки &gt; Дополнительно &gt; Подсветка ключевых слов в комментариях</string>
   <string name="morphe_reddit_builtin_keyword_highlights_does">Выделяет ключевые слова в комментариях, при нажатии на которые можно выполнить поиск</string>
   <string name="morphe_reddit_builtin_image_attribution_title">Атрибуция сохраненных изображений</string>
-  <string name="morphe_reddit_builtin_image_attribution_path">Настройки &gt; Настройки аккаунта &gt; Атрибуция сохраненных изображений</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Настройки &gt; Дополнительно &gt; Атрибуция сохраненных изображений</string>
   <string name="morphe_reddit_builtin_image_attribution_does">Добавляет информацию об авторстве Reddit к изображениям, которые вы сохраняете или которыми делитесь</string>
   <string name="morphe_reddit_builtin_notifications_title">Уведомления</string>
   <string name="morphe_reddit_builtin_notifications_path">Настройки &gt; Настройки аккаунта &gt; Управление уведомлениями</string>

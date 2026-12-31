@@ -493,8 +493,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Kiçik səsləndirici üzərində aşağı sürüşdürərək onu ləğv etməyə imkan verir</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Geri düyməsi tətbiqi bağlamazdan əvvəl Ana səhifəni açır</string>
-  <string name="morphe_music_back_opens_home_summary">Başqa sekmədən geri qayıdarkən Ana səhifə sekmesi açılır. Ana səhifə sekmesində geri düyməsini iki dəfə basdıqda tətbiq bağlanır</string>
+  <string name="morphe_music_back_action_title">Tabdan geri qayıtmaq</string>
+  <string name="morphe_music_back_action_entry_close_app">Tətbiqi bağla</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Ana səhifəni aç, bağlamaq üçün iki dəfə geri qayıt</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Ana səhifəni aç, bağlamaq üçün bir dəfə geri qayıt</string>
   <string name="morphe_music_back_opens_home_toast">Tətbiqi bağlamaq üçün yenidən geri qayıdın</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Ev düyməsini gizlət</string>
@@ -726,6 +728,8 @@ Verilənlər bazası ODC Open Database License (ODbL) lisenziyası ilə təmin e
   <string name="morphe_music_yandex_music_video_shot_title">Yandex Music video kadrları</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Mahnının Yandex Music video kadru varsa, onu pleyerin fonunda göstərir. Bütün ölkələrdə mövcud deyil</string>
   <string name="morphe_music_artwork_background_brightness_title">Fon videosunun parlaqlığı</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Aşağıdakı qradiyenti gizlət</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Arxa fon videosunu pleyerin aşağı hissəsinə qədər, aşağı hissəni gizlədən qradiyent olmadan göstərir</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music animasiyalı cildi</string>
   <string name="morphe_music_apple_music_artwork_summary">Alboma aid varsa, Apple Music-in animasiyalı albom üz qabıqlarını pleyerdə göstərir</string>
   <string name="morphe_music_animated_artwork_priority_title">Üstünlük verilən sənət əsəri</string>
@@ -926,6 +930,8 @@ Paylaşıla bilən açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı 
   <string name="morphe_music_lyrics_show_current_button_summary">Mahnı sözlərini əl ilə sürüşdürərkən oxunan sətirə qayıdan düyməni göstərir</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Tam ekran düyməsini göstər</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Mahnı sözlərini əl ilə sürüşdürərkən sözləri tam ekrana genişləndirən düymə göstərir</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Albom rejimində tam ekran sözləri</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">Planşetlərdə albom rejimində \"Sözlər\" düyməsi sözləri tam ekranda açır</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Üfüqi tam ekranda örtük</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Landşaft rejimində mahnı örtüyünü mahnı sözlərinin yanında göstərir; mahnı sözlərinin tam eni istifadə etməsi üçün söndürün. Örtük sadə pleyer idarəetmələri kimi də işləyir: treklər keçmək üçün sola və ya sağa sürüşdürün, başlığı və ifaçını dəyişmək üçün yuxarı və ya aşağı sürüşdürün, oxutmaq və ya dayandırmaq üçün toxunun, örtük üslublarını dəyişmək üçün uzun basın</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Tam ekran mahnı sözləri</string>

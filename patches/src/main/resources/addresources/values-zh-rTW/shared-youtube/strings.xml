@@ -241,11 +241,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 • 您的 Morphe 設定不會匯入/匯出 YouTube 網站的登入資訊
 • 如果 Google 終止登入，在您再次登入前，影片將在未登入狀態下播放
 • 登出同時也會將此裝置從 YouTube 網站登出"</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">網頁登入已逾期，請嘗試再次登入</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">網頁登入已過期，請嘗試再次登入</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">已從 YouTube 網站登出</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">無法使用 \"Android System WebView\"。請安裝或啟用它以進行登入</string>
   <string name="morphe_oauth2_connection_failure_timeout">OAuth2 暫時不可用（API 已逾時）</string>
-  <string name="morphe_oauth2_connection_failure_status_400">\"Android VR\" 登入逾期，請再次登入 VR</string>
+  <string name="morphe_oauth2_connection_failure_status_400">\"Android VR\" 登入已過期，請再次登入 VR</string>
   <string name="morphe_oauth2_connection_failure_status">OAuth2 暫時無法使用（狀態 %s）</string>
   <string name="morphe_oauth2_connection_failure_generic">OAuth2 暫時不可用</string>
   <string name="morphe_oauth2_connection_failure_auth_not_approved">無法登入 VR，網站驗證未獲批准</string>
@@ -426,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- layout.glassmenus.glassMenusPatch -->
   <string name="morphe_glass_menus_screen_title">選單</string>
   <string name="morphe_glass_menus_title">啟用玻璃材質選單</string>
-  <string name="morphe_glass_menus_summary">將選單和底層工作表顯示為玻璃效果，並模糊其後方的內容</string>
+  <string name="morphe_glass_menus_summary">將選單和底部工作表顯示為玻璃效果，並模糊其後方的內容</string>
   <string name="morphe_glass_menus_opacity_summary">選單覆蓋模糊內容的程度（0 為透明，100 為不透明）</string>
   <string name="morphe_glass_menus_blur_title">模糊</string>
   <string name="morphe_glass_menus_blur_summary">選單後方內容的模糊程度</string>

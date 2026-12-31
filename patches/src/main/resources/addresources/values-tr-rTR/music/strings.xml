@@ -354,7 +354,7 @@ Müzik videosu izlemek için çapraz geçişi duraklatmak bazı videoların siya
   <string name="morphe_music_start_time_dialog_message">1:23 gibi m:ss veya h:mm:ss formatında bir zaman damgası girin</string>
   <string name="morphe_music_start_time_dialog_hint">1:23</string>
   <string name="morphe_music_start_time_save">Kaydet</string>
-  <string name="morphe_music_start_time_clear">Temiz</string>
+  <string name="morphe_music_start_time_clear">Temizle</string>
   <string name="morphe_music_start_time_saved">Başlangıç zamanı %s olarak ayarlandı</string>
   <string name="morphe_music_start_time_cleared">Başlangıç zamanı temizlendi</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
@@ -493,8 +493,10 @@ Müzik videosu izlemek için çapraz geçişi duraklatmak bazı videoların siya
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Mini oynatıcıyı kaydırarak kapatmanıza olanak tanır</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Geri tuşu uygulamayı kapatmadan önce Ana sayfayı açar</string>
-  <string name="morphe_music_back_opens_home_summary">Başka bir sekmeden geri gidildiğinde Ana sayfa sekmesi açılır. Ana sayfa sekmesinde geri tuşuna iki kez basılırsa uygulama kapanır</string>
+  <string name="morphe_music_back_action_title">Bir sekmeden geri gidiliyor</string>
+  <string name="morphe_music_back_action_entry_close_app">Uygulamayı kapat</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Ana Sayfa\'yı aç, kapatmak için iki kez geri git</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Ana Sayfa\'yı aç, kapatmak için bir kez geri git</string>
   <string name="morphe_music_back_opens_home_toast">Uygulamayı kapatmak için tekrar geri gidin</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Ana Sayfa düğmesini gizle</string>
@@ -524,7 +526,7 @@ Müzik videosu izlemek için çapraz geçişi duraklatmak bazı videoların siya
   <string name="morphe_music_navigation_bar_glass_round_title">Yuvarlak cam gezinme çubuğu</string>
   <string name="morphe_music_navigation_bar_glass_round_summary">Cam navigasyon çubuğuna, cam mini oynatıcıdaki köşeler yerine yuvarlak uçlar verir</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Cam bulanıklığı</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">Cam navigasyon çubuğunun arkasındaki sayfanın ne kadar bulanıklaştırılacağı (Android 12 ve sonrası). 0 değerinde sayfa net görünür, Android 12 öncesinde ise sayfa kapalıdır</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">Cam navigasyon çubuğunun arkasındaki sayfanın ne kadar bulanıklaştırılacağı (Android 12 ve sonrası). 0 değerinde sayfa net görünür, Android 12 öncesinde ise sayfa örtülür</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Açık renkli cam</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">Daha açık ve net bir cam için, cam gezinme çubuğunu koyu yerine beyaza boyar</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">Albüm kapağı rengi</string>
@@ -546,7 +548,7 @@ Müzik videosu izlemek için çapraz geçişi duraklatmak bazı videoların siya
   <string name="morphe_music_miniplayer_glass_style_title">Cam mini oynatıcı stili</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Cam mini oynatıcının köşe yarıçapını, kapak resmi boşluğunu, kenar parlaklığını ve opaklığını önizleme ile ayarlayın</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Kapak resmi boşluğu</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">Cam mini oynatıcının arkasındaki sayfanın ne kadar bulanıklaştırılacağı (Android 12 ve sonrası). 0 değerinde sayfa net görünür, Android 12 öncesinde ise sayfa kapalıdır</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">Cam mini oynatıcının arkasındaki sayfanın ne kadar bulanıklaştırılacağı (Android 12 ve sonrası). 0 değerinde sayfa net görünür, Android 12 öncesinde ise sayfa örtülür</string>
   <string name="morphe_music_miniplayer_glass_light_summary">Daha hafif ve daha net bir cam için, cam mini oynatıcıyı koyu renk yerine beyaza boyar</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">Cam mini oynatıcıyı, çalan şarkının albüm kapağı rengiyle renklendirir</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">Dönen kapak resmi</string>
@@ -726,6 +728,8 @@ Veritabanı ODC Açık Veritabanı Lisansı (ODbL) kapsamında lisanslanmıştı
   <string name="morphe_music_yandex_music_video_shot_title">Yandex Music video klipleri</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Şarkının varsa Yandex Music video klibini oynatıcının arka planı olarak gösterir. Tüm ülkelerde mevcut değildir</string>
   <string name="morphe_music_artwork_background_brightness_title">Arka plan videosu parlaklığı</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Alt gradyanı gizle</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Arka plan videosunu, alt kısmını gizleyen gradyan olmadan oynatıcının en altına kadar gösterir</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music hareketli kapak görseli</string>
   <string name="morphe_music_apple_music_artwork_summary">Albümün varsa Apple Music animasyonlu albüm kapağını oynatıcıda gösterir</string>
   <string name="morphe_music_animated_artwork_priority_title">Tercih edilen kapak görseli</string>
@@ -926,6 +930,8 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_show_current_button_summary">Şarkı sözleri elle kaydırılırken, söylenen satıra geri dönen bir düğme gösterir</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Tam ekran düğmesini göster</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Şarkı sözleri elle kaydırılırken, şarkı sözlerini tam ekrana genişleten bir düğme gösterir</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Yatay modda tam ekran şarkı sözleri</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">Yatay moddaki tabletlerde, Şarkı Sözleri düğmesi sözleri tam ekranda açar</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Yatay tam ekranda kapak</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Albüm kapağını yatay modda sözlerin yanında gösterir; kapatırsanız sözler tüm genişliği kullanır. Kapak basit oynatma denetimleri olarak da işlev görür: parçaları atlamak için sola veya sağa kaydırın, başlık ve sanatçıyı değiştirmek için yukarı veya aşağı kaydırın, çalmak veya duraklatmak için dokunun ve kapak stilleri arasında geçiş yapmak için uzun basın</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Tam ekran şarkı sözleri</string>
@@ -982,7 +988,7 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_share_time_literary_15_17">Geç Öğleden Sonra</string>
   <string name="morphe_music_lyrics_share_time_literary_17_18">Alacakaranlık</string>
   <string name="morphe_music_lyrics_share_time_literary_18_19">Akşam</string>
-  <string name="morphe_music_lyrics_share_time_literary_19_21">Gün Batımı</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">Hava kararması</string>
   <string name="morphe_music_lyrics_share_time_literary_21_00">Gecenin Karanlığı</string>
   <string name="morphe_music_lyrics_share_layer_weekday">Hafta İçi</string>
   <string name="morphe_music_lyrics_share_guess">Tahmin Et</string>
@@ -1064,9 +1070,9 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_animation_style_summary">Kelime vurgulama ve kaydırma animasyonu</string>
   <string name="morphe_music_lyrics_animation_word_sync_off_hint">Bir vurgulama stili seçmek için kelime kelime sözleri açın</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Kaydırma animasyonu</string>
-  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Basit</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
-  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Rahat</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Tüm satırları doğrudan kaydırarak hareket ettirir, daha yavaş cihazlarda pil tasarrufu sağlar</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Her satırı, üstündeki satırdan biraz sonra yumuşak bir yay eğrisiyle hareket ettirir</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Hafif bir dalgayla daha yavaş kaydırır ve etkin olmayan satırları tam boyutta tutar</string>
@@ -1601,7 +1607,7 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <string name="morphe_music_smart_downloads_recommendations_refresh">Önerileri yenile</string>
   <string name="morphe_music_smart_downloads_recommendations_reset">Önerileri sıfırla</string>
   <string name="morphe_music_smart_downloads_toast_recommendations_reset">Öneriler sıfırlandı</string>
-  <string name="morphe_music_smart_downloads_recommendation_match">%s% eşleşme</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% eşleşme</string>
   <string name="morphe_music_smart_downloads_recommendation_similar">%s şarkısına benzer</string>
   <string name="morphe_music_smart_downloads_recommendation_played">Son çalmalarınızdan</string>
   <string name="morphe_music_smart_downloads_activity_recommended">Sizin için önerilenler</string>
@@ -1770,7 +1776,7 @@ Bu andan itibaren yedekleme için bu hesap kullanılsın mı?"</string>
   <string name="morphe_music_ask_music_recent_chats">Son sohbetler</string>
   <string name="morphe_music_ask_music_recent_chats_empty">Henüz kaydedilmiş sohbet yok</string>
   <string name="morphe_music_ask_music_chat_info">%1$s mesaj • %2$s</string>
-  <string name="morphe_music_ask_music_clear">Temiz</string>
+  <string name="morphe_music_ask_music_clear">Temizle</string>
   <string name="morphe_music_ask_music_delete">Sil</string>
   <string name="morphe_music_ask_music_saved_playlists">Kaydedilen oynatma listeleri</string>
   <string name="morphe_music_ask_music_saved_playlists_empty">Henüz kaydedilmiş oynatma listesi yok. Sohbetin bir oynatma listesini buraya saklamak için kaydedin</string>

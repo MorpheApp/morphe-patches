@@ -169,7 +169,7 @@ Exporteer de instellingen naar een bestand om ze allemaal op te slaan, of kopiee
   <string name="morphe_debug_level_entry_disabled">Uitgeschakeld</string>
   <string name="morphe_debug_level_entry_debug">Debuggen</string>
   <string name="morphe_debug_level_entry_verbose">Uitgebreid</string>
-  <string name="morphe_debug_toast_on_error_title">Toon toastmelding bij Morphe error</string>
+  <string name="morphe_debug_toast_on_error_title">Toon toastmelding bij Morphe-fout</string>
   <string name="morphe_debug_toast_on_error_user_dialog_message">"Het uitschakelen van foutmeldingen verbergt alle Morphe-foutmeldingen.
 
 Je wordt niet op de hoogte gesteld van onverwachte gebeurtenissen"</string>
@@ -237,7 +237,7 @@ Het app-gedrag lijkt niet door een feature flag te worden bepaald"</string>
 Het gedrag verdween eerder in de zoektocht, dus er kan meer dan één flag bij betrokken zijn of één van de antwoorden was fout"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.microGSupportResourcePatch -->
-  <string name="morphe_microg_screen_summary">Configure MicroG-opties</string>
+  <string name="morphe_microg_screen_summary">Configureer MicroG-opties</string>
   <string name="microg_settings_ai_hint">Beheer Google-accountaanmelding, GmsCore en instellingen voor pushmeldingen op de achtergrond</string>
   <string name="microg_settings_summary">Open de MicroG-instellingen</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -280,7 +280,7 @@ Als batterijoptimalisaties niet worden gewijzigd, kun je het volgende ervaren:
 • Achtergrondafspelen werkt mogelijk niet"</string>
   <string name="morphe_microg_remote_auth_title">Aanmelden bij Google-apps</string>
   <string name="morphe_microg_remote_auth_summary">Maakt aanmelden bij andere Google-apps via MicroG mogelijk</string>
-  <string name="morphe_microg_remote_auth_not_available">Vereist bijwerking naar nieuwste MicroG</string>
+  <string name="morphe_microg_remote_auth_not_available">Vereist bijwerken naar nieuwste MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Systeemdeelblad openen</string>
   <string name="morphe_open_system_share_sheet_summary">Opent het systeemdeelblad i.p.v. het ingebouwde deelblad bij het delen van content</string>
@@ -382,7 +382,7 @@ Als je de meest probleemloze ervaring wilt, &lt;b&gt;verwijder&lt;/b&gt; dit dan
   <string name="morphe_settings_assistant_model_no_space">Onvoldoende opslagruimte. Voor de download is %s vrije ruimte nodig</string>
   <string name="morphe_settings_assistant_no_match">Morphe kan dat nog niet</string>
   <string name="morphe_settings_assistant_reason_match">Komt overeen met \"%s\"</string>
-  <string name="morphe_settings_assistant_linked_reason">Bovenින් genoemd door %s</string>
+  <string name="morphe_settings_assistant_linked_reason">Hierboven genoemd door %s</string>
   <string name="morphe_settings_assistant_more">Andere instellingen die kunnen helpen</string>
   <string name="morphe_settings_assistant_builtin_header">In de eigen instellingen van %s</string>
   <string name="morphe_settings_assistant_builtin_help">Tik om de instellingen van %s te openen en volg dan het pad</string>

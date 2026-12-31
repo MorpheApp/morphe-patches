@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Skjul</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Auto-rulling av feed</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feeder viser en avspillingsknapp som ruller feeden sakte. Med \"Skjul navigasjonsknapper\" viser telefoner knappen i navigasjonsfeltet. Ved å berøre feeden pauses rullingen</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feeder viser en avspillingsknapp som ruller feeden sakte. Med \"Skjul navigasjonsknapper\" viser telefoner knappen i navigasjonsfeltet. Ved å berøre feeden pauser rullingen</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feeds viser ikke en avspillingsknapp</string>
   <string name="morphe_feed_auto_scroll_speed_title">Hastighet for auto-rulling</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Sakte</string>
@@ -150,9 +150,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comment_avatars_title">Skjul brukeravatarer i kommentarer</string>
   <string name="morphe_hide_comment_avatars_summary">Skjuler avataren ved siden av navnene til kommentarforfatterne</string>
   <string name="morphe_hide_comment_community_badges_title">Skjul fellesskapsmerker i kommentarer</string>
-  <string name="morphe_hide_comment_community_badges_summary">Skjuler fellesskapets prestasjonsmerke ved siden av navnene til kommentarforkfatterne</string>
+  <string name="morphe_hide_comment_community_badges_summary">Skjuler fellesskapets prestasjonsmerke ved siden av navnene til kommentarforfatterne</string>
   <string name="morphe_hide_comment_user_flairs_title">Skjul bruker-flairs i kommentarer</string>
-  <string name="morphe_hide_comment_user_flairs_summary">Skjuler flairen ved siden av navnene til kommentarforkfatterne</string>
+  <string name="morphe_hide_comment_user_flairs_summary">Skjuler flairen ved siden av navnene til kommentarforfatterne</string>
   <!-- layout.commentlines.colorizeCommentIndentLinesPatch -->
   <string name="morphe_colorize_comment_indent_lines_title">Fargelegg innrykklinjer for kommentarer</string>
   <string name="morphe_colorize_comment_indent_lines_summary">Gir hvert svar-nivå sin egen linjefarge slik at lange tråder er lettere å følge</string>
@@ -328,7 +328,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_media_viewer_overlay_title">Skjul overlegg i medievisningen</string>
   <string name="morphe_hide_media_viewer_overlay_summary">Skjuler tittelen, knappene og videokontrollene når du åpner et bilde eller en video. Trykk på mediet for å vise dem</string>
   <!-- layout.mediaviewer.keepMediaViewerInSubredditPatch -->
-  <string name="morphe_keep_media_viewer_in_subreddit_title">Hold medievise i subreddit</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_title">Hold medieviseren i subreddit</string>
   <string name="morphe_keep_media_viewer_in_subreddit_summary_on">Sveiping i fullskjerm-mediviseren viser kun innlegg fra subredditen til innlegget du åpnet. I små subreddits slutter listen tidligere</string>
   <string name="morphe_keep_media_viewer_in_subreddit_summary_off">Sveiping i fullskjerm-mediviseren kan vise innlegg fra andre subreddits</string>
   <!-- layout.mediaviewer.mediaViewerBlackBackgroundPatch -->
@@ -520,7 +520,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_summary">Viser Morphe-innstillinger øverst i sidefeltet</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
   <string name="morphe_post_bottom_sheet_title">Innleggsark</string>
-  <string name="morphe_post_bottom_sheet_summary">På smalere skjermer åpnes innlegg i et ark over feeden. Svie ned øverst i et innlegg, eller trykk på feeden, for å lukke det</string>
+  <string name="morphe_post_bottom_sheet_summary">På smalere skjermer åpnes innlegg i et ark over feeden. Sveip ned øverst i et innlegg, eller trykk på feeden, for å lukke det</string>
   <string name="morphe_post_side_panel_title">Sidepanel for innlegg</string>
   <string name="morphe_post_side_panel_summary">På brede nettbrettskjermer åpnes innlegg i et panel ved siden av feeden</string>
   <string name="morphe_post_side_panel_dim_title">Dimming av feed</string>
@@ -555,7 +555,7 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">Deaktiverer NSFW-innhold og NSFW-søkeresultater for alle kontoer og anonym surfing. Dette kan ikke angres</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW-innhold og NSFW-søkeresultater vil bli deaktivert for alle kontoer og anonym surfing.
 
-Dette kan ikke slås av i appen. Kun sletting av appdata angår dette"</string>
+Dette kan ikke slås av i appen. Kun sletting av appdata ophever dette"</string>
   <string name="morphe_nsfw_blocked_title">NSFW-innhold er permanent deaktivert</string>
   <string name="morphe_nsfw_blocked_message">Dette innholdet er utilgjengelig fordi NSFW-innhold er permanent deaktivert</string>
   <string name="morphe_remove_nsfw_dialog_title">Fjern NSFW-varslingsdialog</string>
@@ -683,13 +683,13 @@ Dette kan ikke slås av i appen. Kun sletting av appdata angår dette"</string>
   <!-- layout.videopip.videoPipPatch -->
   <string name="morphe_video_pip_title">Bilde-i-bilde</string>
   <string name="morphe_video_pip_summary_on">Hvis du forlater appen mens en video i fullskjerm spilles av, åpnes den i et lite vindu</string>
-  <string name="morphe_video_pip_summary_off">Videoer i fullskjerm pauses når du forlater appen</string>
+  <string name="morphe_video_pip_summary_off">Videoer i fullskjerm pauser når du forlater appen</string>
   <string name="morphe_video_background_playback_title">Avspilling i bakgrunnen</string>
   <string name="morphe_video_background_playback_ai_hint">Fortsett avspilling av videolyd når skjermen er av eller etter bytte av apper</string>
   <string name="morphe_video_background_playback_summary_on">Når ingen små vinduer åpnes, beholder en video i fullskjerm lyden etter at du har forlatt appen. Pause den fra varslingen</string>
   <string name="morphe_video_background_playback_summary_off">Videoer i fullskjerm stopper når du forlater appen</string>
   <string name="morphe_video_pip_skip_nsfw_title">Hopp over NSFW-videoer</string>
-  <string name="morphe_video_pip_skip_nsfw_summary_on">NSFW-videoer pauses som vanlig: ingen små vinduer og ingen avspilling i bakgrunnen</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_on">NSFW-videoer pauser som vanlig: ingen små vinduer og ingen avspilling i bakgrunnen</string>
   <string name="morphe_video_pip_skip_nsfw_summary_off">NSFW-videoer bruker også bilde-i-bilde og avspilling i bakgrunnen</string>
   <string name="morphe_video_background_channel">Bakgrunnsvideo</string>
   <string name="morphe_video_background_title">Spilles i bakgrunnen</string>
@@ -717,7 +717,7 @@ Dette kan ikke slås av i appen. Kun sletting av appdata angår dette"</string>
   <string name="morphe_viewed_posts_clear_confirm">Fjerne alle innlegg fra denne listen? De kan dukke opp i feedene dine igjen</string>
   <!-- layout.swipeposts.swipePostsPatch -->
   <string name="morphe_swipe_posts_title">Sveip innlegg</string>
-  <string name="morphe_swipe_posts_summary">Sveip et innlegg i feeden til venstre eller høyre for å utføre en handling. Krever at \"Disable home feed swipe\" er på eller \"Home feed tabs\" er av. Innlegg du sveiper teller som viste for \"Hide viewed posts\"</string>
+  <string name="morphe_swipe_posts_summary">Sveip et innlegg i feeden til venstre eller høyre for å utføre en handling. Krever at \"Deaktiver sveiping i hjemfeeden\" er på eller \"Faner for hjem-feed\" er av. Innlegg du sveiper teller som viste for \"Skjul viste innlegg\"</string>
   <string name="morphe_swipe_posts_right_title">Sveip til høyre</string>
   <string name="morphe_swipe_posts_right_summary">Hva som skjer når du sveiper et innlegg til høyre</string>
   <string name="morphe_swipe_posts_left_title">Sveip til venstre</string>
@@ -765,7 +765,7 @@ Dette kan ikke slås av i appen. Kun sletting av appdata angår dette"</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Når du returnerer til appen etter en stund, lastes ikke hjem-feeden lenger på nytt og flyttes til toppen. Dra for å oppdatere fungerer fortsatt</string>
   <!-- misc.chatbubbles.chatBubblesPatch -->
   <string name="morphe_chat_bubbles_title">Åpne chatter som bobler</string>
-  <string name="morphe_chat_bubbles_summary">Hold inne en chat i Innboks $\rightarrow$ Chatter og trykk på Åpne som boble for å holde den i et flytende vindu over andre apper. Første gangen velger du Alle samtaler kan boble på Android-siden som åpnes</string>
+  <string name="morphe_chat_bubbles_summary">Hold inne en chat i Innboks → Chatter og trykk på Åpne som boble for å holde den i et flytende vindu over andre apper. Første gangen velger du Alle samtaler kan boble på Android-siden som åpnes</string>
   <string name="morphe_chat_bubbles_action">Åpne som boble</string>
   <string name="morphe_chat_bubbles_allow">Velg Alle samtaler kan boble, og trykk deretter på Åpne som boble igjen</string>
   <string name="morphe_chat_bubbles_notifications">Slå på Reddit-varsler for å bruke chatbobler</string>

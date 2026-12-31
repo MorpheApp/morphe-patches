@@ -168,7 +168,9 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">ภาษาเสียงที่ต้องการดาวน์โหลด</string>
   <string name="morphe_download_audio_language_summary">วิดีโอที่ไม่มีแทร็กเสียงในภาษานี้จะบันทึกแทร็กเริ่มต้นแทน</string>
   <string name="morphe_download_audio_language_summary_default">การดาวน์โหลดจะบันทึกแทร็กเสียงเริ่มต้นของวิดีโอ</string>
+  <string name="morphe_download_audio_language_summary_original">การดาวน์โหลดจะบันทึกแทร็กเสียงต้นฉบับของวิดีโอแทนเวอร์ชันพากย์เสียง</string>
   <string name="morphe_download_audio_language_entry_default">แทร็กเสียงเริ่มต้น</string>
+  <string name="morphe_download_audio_language_entry_original">ภาษาต้นฉบับ</string>
   <string name="morphe_download_quality_about_title">ไม่มีความละเอียด 1080p ให้ใช้งาน</string>
   <string name="morphe_download_quality_about_summary">หากการดาวน์โหลดในแอปไม่มีตัวเลือก 1080p ให้เปิด \'จำลองขนาดอุปกรณ์\' ในการตั้งค่าขั้นสูง</string>
   <string name="morphe_export_video_download_load_failed">ไม่สามารถโหลดรูปแบบวิดีโอได้</string>
@@ -814,7 +816,7 @@ Second \"item\" text"</string>
   <!-- 'Shorts' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_button_title">ซ่อนปุ่ม \'Shorts\'</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
-  <string name="morphe_hide_subscriptions_button_title">แสดงปุ่มการติดตาม</string>
+  <string name="morphe_hide_subscriptions_button_title">ซ่อนปุ่มการติดตาม</string>
   <string name="morphe_hide_toolbar_chat_button_title">ซ่อนปุ่มแชท</string>
   <string name="morphe_hide_toolbar_companion_button_title">ซ่อนปุ่ม Companion</string>
   <string name="morphe_hide_toolbar_microphone_button_title">ซ่อนปุ่มไมโครโฟน</string>
@@ -861,10 +863,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">ทางลัดสำหรับสลับบัญชี</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">กดปุ่ม \"คุณ\" ค้างไว้เพื่อเปิดตัวสลับบัญชี</string>
-  <string name="morphe_you_tab_icon_title">ไอคอนแท็บ \'คุณ\'</string>
+  <string name="morphe_you_tab_icon_title">ไอคอนปุ่มคุณ</string>
   <string name="morphe_you_tab_icon_entry_account_picture">รูปโปรไฟล์บัญชี</string>
   <string name="morphe_you_tab_icon_entry_generic">ไอคอนบัญชีทั่วไป</string>
-  <string name="morphe_you_tab_icon_entry_library">ไอคอนคลังวิดีโอ และแท็บมีชื่อว่าคลังวิดีโอ</string>
+  <string name="morphe_you_tab_icon_entry_library">ไอคอนคลังวิดีโอ และปุ่มนี้เรียกว่า คลังวิดีโอ</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">ปุ่มซ้อนทับ</string>
   <string name="morphe_overlay_buttons_screen_summary">เลือกปุ่มที่จะแสดงบนเครื่องเล่นวิดีโอ</string>
@@ -1264,7 +1266,7 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_guidelines_popup_open">แสดงให้ฉันดู</string>
   <string name="morphe_dearrow_private_user_id_summary">รหัสผู้ใช้เดียวกับ SponsorBlock สิ่งนี้ควรเก็บเป็นส่วนตัว เช่นเดียวกับรหัสผ่าน และไม่ควรให้คนอื่นมองเห็น หากเปิดเผยออกไปคนอื่นสามารถสวมรอยเป็นคุณได้</string>
   <string name="morphe_dearrow_submitting_title">กำลังส่งชื่อเรื่องและภาพหน้าปก</string>
-  <string name="morphe_dearrow_icon_title">ไอคอนเพื่อแสดงชื่อเรื่องและรูปภาพตัวอย่างเดิม &amp;</string>
+  <string name="morphe_dearrow_icon_title">ไอคอนเพื่อแสดงชื่อเรื่องและรูปภาพตัวอย่างเดิม</string>
   <string name="morphe_dearrow_icon_entry_none">ไม่เลย</string>
   <string name="morphe_dearrow_icon_entry_titles">ชื่อเรื่องจากการระดมความคิด</string>
   <string name="morphe_dearrow_icon_entry_thumbnails">รูปภาพตัวอย่างที่ถูกแทนที่</string>
@@ -1445,7 +1447,7 @@ Second \"item\" text"</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">ความนุ่มนวลของแสง</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">ระยะเวลาที่แสงใช้ในการปรับตามวิดีโอ หากตั้งค่าเป็น 0 แสงจะปรับตามวิดีโออย่างใกล้ชิด</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">ความแรงของแสง</string>
-  <string name="morphe_enhanced_ambient_mode_strength_summary">ความแรงของแสงบนหน้าปัดนาฬิกาและแถบสีดำ</string>
+  <string name="morphe_enhanced_ambient_mode_strength_summary">ความแรงของแสงบนหน้าการรับชมและแถบสีดำ</string>
   <string name="morphe_interface_ambient_colors_title">สีบรรยากาศของอินเทอร์เฟซ</string>
   <string name="morphe_interface_ambient_colors_summary">เติมสีส่วนบนของหน้าแรกและหน้าช่องด้วยแสงเรืองรองที่นุ่มนวลจากภาพขนาดย่อ แบนเนอร์ หรือรูปโปรไฟล์</string>
   <string name="morphe_shorts_ambient_mode_title">โหมดพักผ่อนของ Shorts</string>
@@ -2156,7 +2158,7 @@ Second \"item\" text"</string>
   <string name="morphe_tint_player_icons_title">ใช้สีธีมสำหรับไอคอนเครื่องเล่น</string>
   <string name="morphe_tint_player_icons_summary">ปุ่มเครื่องเล่นจะใช้สีข้อความและไอคอนของธีมแทนสีขาว สีที่เข้มเกินไปจนมองไม่เห็นบนวิดีโอจะไม่ถูกใช้</string>
   <!-- layout.player.overlay.customPlayerOverlayOpacityPatch -->
-  <string name="morphe_player_overlay_opacity_title">ความโปร่งใสของภาพซ้อนทับของเครื่องเล่น</string>
+  <string name="morphe_player_overlay_opacity_title">ความทึบแสงของภาพซ้อนทับของเครื่องเล่น</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">แสดงแผงเพลย์ลิสต์ในโหมดเต็มหน้าจอ</string>
   <string name="morphe_fullscreen_playlist_panel_summary">เปิดแผงรายการเล่นวิดีโอทับบนเครื่องเล่นแบบเต็มหน้าจอ เมื่อปิดการใช้งาน การเปิดแผงนี้จะทำให้หลุดจากโหมดเต็มหน้าจอบนแท็บเล็ต</string>
@@ -2652,10 +2654,20 @@ Second \"item\" text"</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• คุณภาพอาจจำกัดที่ 720p</string>
   <string name="morphe_spoof_video_streams_av1_title">อนุญาต AV1 สำหรับ \'Android VR\' / \'visionOS\'</string>
-  <string name="morphe_spoof_video_streams_av1_summary">อนุญาตการถอดรหัส AV1 ด้วยซอฟต์แวร์เมื่อใช้ไคลเอนต์ \'Android VR\' / \'visionOS\'</string>
+  <string name="morphe_spoof_video_streams_av1_summary">อนุญาตให้ใช้ซอฟต์แวร์ถอดรหัส AV1 เมื่อใช้ไคลเอนต์ \'Android VR\' / \'visionOS\'</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"การเปิดใช้งานการตั้งค่านี้อาจใช้ซอฟต์แวร์ถอดรหัส AV1
 
 การเล่นวิดีโอด้วย AV1 อาจกระตุกหรือเฟรมตก"</string>
+  <string name="morphe_allow_software_av1_decoding_title">อนุญาตให้ใช้ซอฟต์แวร์ถอดรหัส AV1</string>
+  <string name="morphe_allow_software_av1_decoding_summary">ใช้โปรเซสเซอร์เพื่อถอดรหัส AV1 หากอุปกรณ์ไม่มีตัวถอดรหัส AV1 แบบฮาร์ดแวร์ ซึ่งอาจทำให้ระยะเวลาการใช้งานแบตเตอรี่สั้นลงอย่างมาก จำเป็นต้องตั้งค่า \'ตัวแปลงสัญญาณวิดีโอ\' เป็น \'ค่าเริ่มต้น\'</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"คำเตือน: อายุการใช้งานแบตเตอรี่อาจแย่ลงมาก
+
+การถอดรหัส AV1 ด้วยซอฟต์แวร์จะใช้ตัวประมวลผลสำหรับวิดีโอทั้งหมด:
+• แบตเตอรี่ของคุณจะหมดเร็วขึ้น
+• อุปกรณ์อาจร้อนเกินไปและทำงานช้าลง
+• การเล่นวิดีโออาจกระตุก เฟรมตก หรือค้าง
+
+เปิดใช้งานสิ่งนี้เฉพาะเมื่อคุณยอมรับปัญหาเหล่านี้เท่านั้น หากคุณสังเกตเห็นปัญหาดังกล่าว ให้ปิดการตั้งค่านี้"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">รูปแบบ JavaScript ของเครื่องเล่น</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">แสดงการปลอมแปลงใน \'สถิติสำหรับพวกเนิร์ด\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2690,7 +2702,7 @@ Second \"item\" text"</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_hdr_video_title">วิดีโอ HDR</string>
   <string name="morphe_hdr_video_ai_hint">วิดีโอ HDR ดูสว่างเกินไป จืดจาง หรือสีดูผิดเพี้ยน</string>
-  <string name="morphe_hdr_video_entry_default">ค่าเริ่มต้นThe</string>
+  <string name="morphe_hdr_video_entry_default">ค่าเริ่มต้น</string>
   <string name="morphe_hdr_video_entry_disable">ปิดการใช้งาน</string>
   <string name="morphe_hdr_video_entry_force">บังคับ</string>
   <string name="morphe_hdr_video_user_dialog_message">"ปิดใช้งาน

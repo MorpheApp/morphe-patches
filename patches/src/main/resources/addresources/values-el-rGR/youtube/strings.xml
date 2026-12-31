@@ -168,7 +168,9 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">Προτιμώμενη γλώσσα λήψης ήχου</string>
   <string name="morphe_download_audio_language_summary">Τα βίντεο χωρίς κομμάτι ήχου σε αυτή τη γλώσσα αποθηκεύουν το προεπιλεγμένο κομμάτι</string>
   <string name="morphe_download_audio_language_summary_default">Οι λήψεις αποθηκεύουν το προεπιλεγμένο κομμάτι ήχου του βίντεο</string>
+  <string name="morphe_download_audio_language_summary_original">Τα λήψιμα αποθηκεύουν την αρχική ηχητική κορδέλα του βίντεο αντί για μια μεταφρασμένη έκδοση</string>
   <string name="morphe_download_audio_language_entry_default">Προεπιλεγμένο κομμάτι ήχου</string>
+  <string name="morphe_download_audio_language_entry_original">Αρχική γλώσσα</string>
   <string name="morphe_download_quality_about_title">Το 1080p δεν είναι διαθέσιμο</string>
   <string name="morphe_download_quality_about_summary">Εάν οι λήψεις εντός της εφαρμογής δεν προσφέρουν 1080p, ενεργοποιήστε την επιλογή \"Προσποίηση διαστάσεων συσκευής\" στις Προχωρημένες ρυθμίσεις</string>
   <string name="morphe_export_video_download_load_failed">Δεν ήταν δυνατή η φόρτωση των μορφών βίντεο</string>
@@ -512,7 +514,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_post_text_title">Κείμενο αναρτήσεων στο ράφι της κοινότητας</string>
   <string name="morphe_feed_post_text_entry_default">Προεπιλεγμένη</string>
   <string name="morphe_feed_post_text_entry_expand">Πατήστε για επέκταση ή συστολή του κειμένου, αντί για το άνοιγμα της κοινότητας</string>
-  <string name="morphe_feed_post_text_entry_full">Εμφάνιση всего κειμένου</string>
+  <string name="morphe_feed_post_text_entry_full">Εμφάνιση όλου του κειμένου</string>
   <string name="morphe_disable_post_card_community_navigation_title">Απενεργοποίηση πατήματος αναρτήσεων ενοτήτων κοινότητας</string>
   <string name="morphe_disable_post_card_community_navigation_summary">Το πάτημα μιας ανάρτησης σε ενότητα κοινότητας δεν ανοίγει την κοινότητα. Πατήστε τον τίτλο της ενότητας για να την ανοίξετε</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
@@ -711,7 +713,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_action_bar_subscribers_summary">Εμφανίζει τον αριθμό συνδρομητών του καναλιού, ο οποίος φορτώνει από το YouTube εάν η εφαρμογή δεν τον έχει. Χρησιμοποιεί τη διαδρομή της κλασικής γραμμής ενεργειών βίντεο δύο σειρών, εκτός εάν τα κουμπιά διατηρηθούν σε μία σειρά</string>
   <!-- The placeholder is a short count, such as 1.25M. -->
   <string name="morphe_action_button_subscribers">%s εγγραφές</string>
-  <string name="morphe_action_button_subscribers_one">%s εγγραφός</string>
+  <string name="morphe_action_button_subscribers_one">%s εγγραφή</string>
   <string name="morphe_portrait_subscribers_suffix_title">Εμφάνιση καταλήξου εγγραφών</string>
   <string name="morphe_portrait_subscribers_suffix_summary">Προσθέτει τη λέξη \"εγγραφές\" μετά τον αριθμό των εγγραφών, όπως 1,25 εκατ. εγγραφές</string>
   <string name="morphe_portrait_single_row_title">Διατήρηση των κουμπιών κάθετης προβολής σε μία σειρά</string>
@@ -861,10 +863,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">Σύντομος δρόμος για την εναλλαγή λογαριασμών</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Πατήστε παρατεταμένα το κουμπί \"Εσείς\" για να ανοίξετε την εναλλαγή λογαριασμών</string>
-  <string name="morphe_you_tab_icon_title">Εικονίδιο καρτέλας «Εσείς»</string>
+  <string name="morphe_you_tab_icon_title">Εικονίδιο κουμπιού \"Εσείς\"</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Εικόνα λογαριασμού</string>
   <string name="morphe_you_tab_icon_entry_generic">Γενικό εικονίδιο λογαριασμού</string>
-  <string name="morphe_you_tab_icon_entry_library">Εικονίδιο βιβλιοθήκης βίντεο, η καρτέλα ονομάζεται Βιβλιοθήκη</string>
+  <string name="morphe_you_tab_icon_entry_library">Εικονίδιο βιβλιοθήκης βίντεο και το κουμπί ονομάζεται \"Βιβλιοθήκη\"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Κουμπιά επικάλυψης</string>
   <string name="morphe_overlay_buttons_screen_summary">Επιλέξτε ποια κουμπιά εμφανίζονται πάνω από τον αναπαραγωγέα βίντεο</string>
@@ -1023,13 +1025,13 @@ Second \"item\" text"</string>
 
 Τα σταθερά τμήματα ενδέχεται να υπερβαίνουν τις δύο γραμμές ή να επιστρέφουν στους αρχικούς υπότιτλους του προγράμματος αναπαραγωγής όταν ο χρονισμός, ο χώρος ή η χωρητικότητα της διαδρομής εμποδίζουν την ασφαλή ομαδοποίηση.
 
-Κάποιες επικαλυπτόμενες στρώσεις, εφέ ακμών, περίθερα παραθύρων και προηγμένη τυπογραφία υποστηρίζονται μόνο εν μέρει. Τα διαθέσιμα χαρακτηριστικά εξαρτώνται επίσης από την έκδοση του YouTube και τη λειτουργία αναπαραγωγής"</string>
+Κάποιες επικαλυπτόμενες στρώσεις, εφέ ακμών, περιθώρια παραθύρων και προηγμένη τυπογραφία υποστηρίζονται μόνο εν μέρει. Τα διαθέσιμα χαρακτηριστικά εξαρτώνται επίσης από την έκδοση του YouTube και τη λειτουργία αναπαραγωγής"</string>
   <string name="morphe_captions_about_community_title">Υπότιτλοι κοινότητας</string>
-  <string name="morphe_captions_about_community_summary">"Ενεργοποιήστε τους υπότιτλους της κοινότητας για να βρείτε δημόσιες διαδρομές στο NekoCap χρησιμοποιώντας το τρέχον ID βίντεο. Όταν βρεθούν διαδρομές, το NekoCap εμφανίζεται στο μενού Υπότιτλοι του βίντεο. Ελέγξτε τη γλώσσα και τον μεταφραστή, στη συνέχεια επιλέξτε μια διαδρομή για να τη ληφθείτε και να την αναπαράγετε.
+  <string name="morphe_captions_about_community_summary">"Ενεργοποιήστε τους υπότιτλους της κοινότητας για να βρείτε δημόσιες διαδρομές στο NekoCap χρησιμοποιώντας το τρέχον ID βίντεο. Όταν βρεθούν διαδρομές, το NekoCap εμφανίζεται στο μενού Υπότιτλοι του βίντεο. Ελέγξτε τη γλώσσα και τον μεταφραστή, στη συνέχεια επιλέξτε μια διαδρομή για να τη λάβετε και να την αναπαράγετε.
 
 Οι υπότιτλοι της κοινότητας αναπαράγονται συγχρονισμένα με το βίντεο ακόμα και όταν οι υπότιτλοι CC του YouTube είναι απενεργοποιημένοι ή δεν υπάρχει διαθέσιμη διαδρομή υπότιτλων του YouTube. Χρησιμοποιήστε την επιλογή «Απενεργοποίηση» ή «Απενεργοποίηση NekoCap» για να τους σταματήσετε.
 
-Η αναζήτηση στέλνει το ID του βίντεο και όχι τα cookies ή τα στοιχεία ταυτότητας λογαριασμού του YouTube. Το περιεχόμενο των υπότιτλων ληφθείται μόνο αφού επιλέξετε μια διαδρομή. Αυτό το πειραματικό χαρακτηριστικό προορίζεται για τον προγράμματα αναπαραγωγής Watch και εξαρτάται από τη διαθεσιμότητα του NekoCap"</string>
+Η αναζήτηση στέλνει το ID του βίντεο και όχι τα cookies ή τα στοιχεία ταυτότητας λογαριασμού του YouTube. Το περιεχόμενο των υπότιτλων ληφθείται μόνο αφού επιλέξετε μια διαδρομή. Αυτό το πειραματικό χαρακτηριστικό προορίζεται για τα προγράμματα αναπαραγωγής Watch και εξαρτάται από τη διαθεσιμότητα του NekoCap"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">Χρήση στυλ υποτίτλων Android</string>
   <string name="morphe_caption_appearance_android_summary">Και οι δύο γλώσσες χρησιμοποιούν το στυλ υπότιτλων της συσκευής σας</string>
@@ -1273,7 +1275,7 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Αρχικές μικρογραφίες</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Ακίνητα καρέ</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Ακίνητα καρέ</string>
-  <string name="morphe_dearrow_thumbnail_home_ai_hint">Αντικαθιστά τις προκλητικές εικονίδες βίντεο clickbait με επιλογές της κοινότητας ή στατικές εικόνες από το βίντεο</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Αντικαθιστά τις προκλητικές εικόνες βίντεο clickbait με επιλογές της κοινότητας ή στατικές εικόνες από το βίντεο</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Λήψεις ακίνητων καρέ</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Τα ακίνητα καρέ λαμβάνονται από την αρχή/μέση/τέλος κάθε βίντεο. Αυτές οι εικόνες είναι ενσωματωμένες στο YouTube και δεν χρησιμοποιείται εξωτερικό API</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Εξαγωγή καρέ βίντεο από</string>
@@ -1357,7 +1359,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_view_count_summary">Ο αριθμός προβολών των βίντεο της ροής εμφανίζεται στο κάτω αριστερό μέρος της μικρογραφίας αντί για κάτω από τον τίτλο. Κάποια βίντεο, όπως σε ράφια, ενδέχεται να μην εμφανίζουν αριθμό προβολών</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Σημάδια μικρογραφιών</string>
-  <string name="morphe_feed_glass_badges_summary">Τα σήματα στα μικρογραφικά εικόνα των βίντεο του feed, όπως η διάρκεια, ο αριθμός προβολών, ο αριθμός like και το κουμπί \"Προσθήκη στην ομάδα προβολής αργότερα\", σχεδιάζονται ως γυάλινα. Απαιτείται Android 12 ή μεταγενέστερο</string>
+  <string name="morphe_feed_glass_badges_summary">Τα σήματα στις μικρογραφίες των βίντεο του feed, όπως η διάρκεια, ο αριθμός προβολών, ο αριθμός like και το κουμπί \"Προσθήκη στην ομάδα προβολής αργότερα\", σχεδιάζονται ως γυάλινα. Απαιτείται Android 12 ή μεταγενέστερο</string>
   <!-- layout.feedviews.shortsDurationPatch -->
   <string name="morphe_feed_shorts_duration_title">Εμφάνιση διάρκειας στις μικρογραφίες των Shorts</string>
   <string name="morphe_feed_shorts_duration_summary">Η διάρκεια των Shorts εμφανίζεται στις μικρογραφίες τους στα feeds. Εάν το YouTube δεν την περιλαμβάνει στο feed, τότε ανακτάται για κάθε Short που εμφανίζεται στην οθόνη</string>
@@ -1475,7 +1477,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_account_menu_liked_videos_title">Απόκρυψη της ενότητας \"Βίντεο που σας άρεσαν\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Απόκρυψη υποσέλιδου \"Πολιτική απορρήτου\" \"Όροι χρήσης\"</string>
   <string name="morphe_hide_account_menu_watch_later_title">Απόκρυψη της ενότητας \"Παρακολούθηση αργότερα\"</string>
-  <string name="morphe_hide_account_menu_your_videos_title">Απόκρυψη του «Τα βίντεό σας»</string>
+  <string name="morphe_hide_account_menu_your_videos_title">Απόκρυψη του «Τα βίντεο σας»</string>
   <string name="morphe_hide_album_cards_title">Απόκρυψη καρτών άλμπουμ</string>
   <string name="morphe_hide_album_cards_summary">Απόκρυψη των καρτών άλμπουμ κάτω από την περιγραφή του καλλιτέχνη</string>
   <string name="morphe_hide_artist_cards_title">Απόκρυψη καρτών καλλιτεχνών</string>
@@ -1510,7 +1512,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_handle_summary">Αποκρύπτει το handle του καναλιού σας στην καρτέλα «Εσείς»</string>
   <string name="morphe_hide_help_feedback_menu_summary">Αποκρύπτει το μενού «Βοήθεια και σχόλια» όταν χρησιμοποιείτε το κουμπί με τις τρεις τελείες, όπως στα αποτελέσματα αναζήτησης</string>
   <string name="morphe_hide_history_shelf_title">Απόκρυψη ραφιού Ιστορικού</string>
-  <string name="morphe_hide_horizontal_shelves_summary">Κρύβει οριζόντιες σχήλες όπως τα \"Καλυμμένα ειδήματα\", \"Αναρτήσεις της κοινότητας που μπορεί να σας αρέσουν\", \"Συνέχεια προβολής\", \"Περιελάχοντε περισσότερα κανάλια\", \"Περιελάχοντε περισσότερα θέματα\", \"Για εσάς\", \"Πρόσφατα βίντεο\", \"Πιο σχετικά\", \"Αναρτήσεις από την κοινότητα του δημιουργού\", \"Αγορές\" και \"Προβολή ξανά\". Οι αναρτήσεις στην καρτέλα \"Εγγραφές\" έχουν τη δική τους ρύθμιση στο \"Κρύψιμο αναρτήσεων κοινότητας\"</string>
+  <string name="morphe_hide_horizontal_shelves_summary">Κρύβει οριζόντιες σειρές όπως τα \"Έκτακτα νέα\", \"Αναρτήσεις της κοινότητας που μπορεί να σας αρέσουν\", \"Συνέχεια προβολής\", \"Εξερευνήστε περισσότερα κανάλια\", \"Εξερευνήστε περισσότερα θέματα\", \"Για εσάς\", \"Πρόσφατα βίντεο\", \"Πιο σχετικά\", \"Αναρτήσεις από την κοινότητα του δημιουργού\", \"Αγορές\" και \"Προβολή ξανά\". Οι αναρτήσεις στην καρτέλα \"Εγγραφές\" έχουν τη δική τους ρύθμιση στο \"Κρύψιμο αναρτήσεων κοινότητας\"</string>
   <string name="morphe_hide_image_shelf_title">Απόκρυψη ραφιού \"Εικόνες\" στα αποτελέσματα αναζήτησης</string>
   <string name="morphe_hide_image_shelf_summary">Απόκρυψη ραφιών εικόνων στα αποτελέσματα αναζήτησης</string>
   <string name="morphe_hide_in_this_video_button_title">Απόκρυψη κουμπιού \"Σε αυτό το βίντεο\"</string>
@@ -2305,7 +2307,7 @@ Second \"item\" text"</string>
   <!-- layout.topbar.glassTopBarPatch -->
   <string name="morphe_glass_top_bar_screen_title">Πάνω μπάρα</string>
   <string name="morphe_top_bar_glass_title">Γυάλινη επάνω γραμμή</string>
-  <string name="morphe_top_bar_glass_summary">Στην Αρχική, τα βίντεο κυλίσουν πίσω από την επάνω γραμμή και τη γραμμή κατάστασης και εμφανίζονται θολά μέσα από αυτές σαν γυαλί. Απαιτείται Android 12 ή μεταγενέστερη έκδοση</string>
+  <string name="morphe_top_bar_glass_summary">Στην Αρχική, τα βίντεο κυλούν πίσω από την επάνω γραμμή και τη γραμμή κατάστασης και εμφανίζονται θολά μέσα από αυτές σαν γυαλί. Απαιτείται Android 12 ή μεταγενέστερη έκδοση</string>
   <string name="morphe_top_bar_glass_opacity_summary">Ρυθμίστε το επίπεδο διαφάνειας της γυάλινης επάνω γραμμής (0 είναι διαφανές, 100 είναι αδιαφανές)</string>
   <string name="morphe_top_bar_glass_fade_title">Σταδιακή εξαφάνιση γυάλινης επάνω γραμμής</string>
   <string name="morphe_top_bar_glass_fade_summary">Το γυαλί τοποθετείται λίγο κάτω από την επάνω γραμμή και σβήνει εκεί, αντί να τελειώνει με μια ακμή</string>
@@ -2454,7 +2456,7 @@ Second \"item\" text"</string>
 
 Η απενεργοποίηση του ορίου μπορεί να προκαλέσει:
 • Τα ράφια της καρτέλας «Εσείς», όπως το Ιστορικό και οι Λίστες αναπαραγωγής, εξαφανίζονται μερικές φορές
-• Συστατικά που είναι κρυμμένα μόνο σε ορισμένες καρτέλες εμφανίζονται μερικές φορές ή είναι κρυμμένα στην ε হোমিওপ্যাথির καρτέλα
+• Συστατικά που είναι κρυμμένα μόνο σε ορισμένες καρτέλες εμφανίζονται μερικές φορές ή είναι κρυμμένα στην λάθος καρτέλα
 
 Εάν παρατηρήσετε αυτά τα προβλήματα, απενεργοποιήστε αυτή τη ρύθμιση"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
@@ -2651,11 +2653,21 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Απαιτείται είσοδος στο Android VR</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• Η ποιότητα ενδέχεται να περιορίζεται στα 720p</string>
-  <string name="morphe_spoof_video_streams_av1_title">Να επιτραπεί AV1 για \"Android VR\" / \"visionOS\"</string>
-  <string name="morphe_spoof_video_streams_av1_summary">Επιτρέπει την αποκωδικοποίηση AV1 μέσω λογισμικού κατά τη χρήση του πελάτη \"Android VR\" / \"visionOS\"</string>
+  <string name="morphe_spoof_video_streams_av1_title">Να επιτραπεί το AV1 για \'Android VR\' / \'visionOS\'</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Επιτρέπει την αποκωδικοποίηση AV1 μέσω λογισμικού όταν χρησιμοποιείται ο πελάτης \'Android VR\' / \'visionOS\'</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Η ενεργοποίηση αυτής της ρύθμισης ενδέχεται να χρησιμοποιήσει αποκωδικοποίηση λογισμικού AV1.
 
 Η αναπαραγωγή βίντεο μπορεί να κολλάει ή να χάνει καρέ"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Να επιτραπεί η αποκωδικοποίηση AV1 μέσω λογισμικού</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Χρησιμοποιεί τον επεξεργαστή για την αποκωδικοποίηση AV1 εάν η συσκευή δεν διαθέτει υλικοποημένο αποκωδικοποιητή AV1. Η διάρκεια ζωής της μπαταρίας ενδέχεται να είναι πολύ χαμηλή. Απαιτείται ο \'Κωδικοποιητής βίντεο\' να είναι ρυθμισμένος στο \'Προεπιλεγμένο\'</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Προειδοποίηση: Η διάρκεια ζωής της μπαταρίας μπορεί να είναι πολύ χειρότερη
+
+Η αποκωδικοποίηση AV1 μέσω λογισμικού χρησιμοποιεί τον επεξεργαστή για ολόκληρο το βίντεο:
+• Η μπαταρία σας θα εξαντληθεί ταχύτερα
+• Η συσκευή μπορεί να υπερθερμανθεί και να επιβραδυνθεί
+• Η αναπαραγωγή μπορεί να παρουσιάσει διακοπές, απώλεια καρέ ή να κολλήσει
+
+Ενεργοποιήστε το μόνο εάν αποδέχεστε αυτά τα προβλήματα. Εάν τα παρατηρήσετε, απενεργοποιήστε αυτή τη ρύθμιση"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Παραλλαγή πρόγραμμα αναπαραγωγής JavaScript</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Εμφάνιση παραποίησης στο \'Στατιστικά για σπασίκλες\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2904,7 +2916,7 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_speeds_empty">Επιλέξτε τις ταχύτητες στις οποίες εναλλάσσεται ένα πάτημα</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Μη έγκυρη λίστα εναλλαγής ταχύτητας, επαναφορά στις προεπιλογές</string>
   <string name="morphe_playback_speed_dialog_button_title">Εμφάνιση κουμπιού ταχύτητας αναπαραγωγής</string>
-  <string name="morphe_playback_speed_button_entry_menu">Η αφήγηση ανοίγει το μενού ταχύτητας, η παρατεταμένη αφήγηση επαναφέρει την ταχύτητα</string>
+  <string name="morphe_playback_speed_button_entry_menu">Το πάτημα ανοίγει το μενού ταχύτητας, το παρατεταμένο πάτημα επαναφέρει την ταχύτητα</string>
   <string name="morphe_playback_speed_button_entry_cycle">Πατήστε για μετάβαση στην επόμενη ταχύτητα της λίστας, πατήστε και κρατήστε για το μενού ταχύτητας</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">Προσαρμοσμένες ταχύτητες αναπαραγωγής</string>

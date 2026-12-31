@@ -31,7 +31,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_down">Jêr bibe</string>
   <string name="morphe_settings_color_invalid">Reng nebaş</string>
   <!-- %s is the name of the value -->
-  <string name="morphe_settings_number_invalid">Hejmarekî hejmarê nîn e: %s</string>
+  <string name="morphe_settings_number_invalid">Ne hejmar e: %s</string>
   <string name="morphe_settings_restart_title">Nûtin hewce ye</string>
   <string name="morphe_settings_restart_dialog_message">Ji bo ku ev guhertin bikeve kar, serlêdanê ji nû ve veke</string>
   <string name="morphe_settings_restart">Nûtinê bike</string>
@@ -66,7 +66,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">Dîroka lêgerînê vala ye</string>
   <string name="morphe_settings_search_empty_history_summary">Ji bo tomarkirina dîroka lêgerînê, lêgerînekê binivîse û Enter bitikîne</string>
   <string name="morphe_settings_search_history_title">Dîroka lêgerînên mîhengan nîşan bide</string>
-  <string name="morphe_settings_search_bar_title">Şirîta lêgeran di mîhengên de nîşan bide</string>
+  <string name="morphe_settings_search_bar_title">Şirîta lêgerînê di mîhengan de nîşan bide</string>
   <string name="morphe_settings_search_bar_summary">Ekranê mîhengên şirîteke lêgerînê bi butonên Ziman û Derbarê re nîşan dide, li şûna navê mîhengan û butoneke lêgerînê</string>
   <string name="morphe_settings_name_title">Navê mîhengên Morphe</string>
   <string name="morphe_settings_name_default_item">Bixweber</string>
@@ -102,11 +102,11 @@ Ji bo wergerandina zimanên nû an baştirkirina wergerandinên heyî, here morp
   <string name="morphe_settings_export_private_data_warning">"Mîhengên we daneyên taybet wekî kulîta API, kûkiyekê, an tokenekî hesabî dihewînin.
 
 Daneyên taybet mîna şîfreyekê ne, û divê tu carî parve nekin"</string>
-  <string name="morphe_settings_copy_too_large_title">Mîhengên pir me ne ji bo kopîkirinê</string>
+  <string name="morphe_settings_copy_too_large_title">Mîheng ji bo kopîkirinê pir mezin in</string>
   <string name="morphe_settings_copy_too_large_message">"Mîhengên we ji bo hinek klavyeyan pir mezin in ku kopî bikin, û dibe ku beşek ji mîhengên we winda bibe.
 
 Ji bo ku hûn hemûyê biparêzin, mîhengên xwe bo fayleyekî eksport bikin, an bêyî mîhengên herî mezin kopî bikin"</string>
-  <string name="morphe_settings_copy_without_large">Bêyî herî me kopî bike</string>
+  <string name="morphe_settings_copy_without_large">Bêyî ya herî mezin kopî bike</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Mîheng hatin kopîkirin, ji bilî: %s</string>
   <string name="morphe_auto_export_title">Mîhenganên eksportkirina otomatîk</string>
@@ -115,7 +115,7 @@ Ji bo ku hûn hemûyê biparêzin, mîhengên xwe bo fayleyekî eksport bikin, a
   <string name="morphe_auto_export_summary_location">Di %s de tên tomarkirin</string>
   <string name="morphe_auto_export_change_folder">Foldera biguherîne</string>
   <string name="morphe_auto_export_turn_off">Vegire</string>
-  <string name="morphe_auto_export_existing_title">Dosyaya mîhengên yekî jixwe li wir heye</string>
+  <string name="morphe_auto_export_existing_title">Dosyaya mîhengan jixwe li wir heye</string>
   <!-- %s is the name of the settings file -->
   <string name="morphe_auto_export_existing_message">Mîhengên di %s de bîne, an dosyeyê bi mîhengên niha biguherîne?</string>
   <!-- %s is the name of the settings file -->
@@ -137,8 +137,8 @@ Ji bo ku hûn hemûyê biparêzin, mîhengên xwe bo fayleyekî eksport bikin, a
   <string name="morphe_settings_about_contributors">Karsaz</string>
   <!-- Periods the contributors are listed for, picked from a menu in the header -->
   <string name="morphe_settings_about_contributors_all_time">Hemû demen</string>
-  <string name="morphe_settings_about_contributors_6_months">6 mehv</string>
-  <string name="morphe_settings_about_contributors_3_months">3 mehv</string>
+  <string name="morphe_settings_about_contributors_6_months">6 meh</string>
+  <string name="morphe_settings_about_contributors_3_months">3 meh</string>
   <!-- Spoken name of the button in the header that opens the menu of periods -->
   <string name="morphe_settings_about_contributors_period_menu">Demên wext</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
@@ -244,9 +244,9 @@ Tevger di destpêka lêgerînê de winda bû, ji ber vê yekê dibe ku ji yekê 
   <string name="microg_toast_not_installed_message">MicroG nehatiye sazkirin. Saz bike</string>
   <string name="microg_dialog_title">Çalakiyek pêwîst e</string>
   <string name="microg_dialog_old_microg_title">MicroG ya nû pêdivî ye</string>
-  <string name="microg_dialog_old_microg_message">"Ev app niha pêdiviya wê bi MicroG ya nû heye, û êdî bi MicroG ya kevin a ku welele kiriye naxebite.
+  <string name="microg_dialog_old_microg_message">"Ev app niha pêdiviya wê bi MicroG ya nû heye, û êdî bi MicroG ya kevin a ku sazkiriye naxebite.
 
-MicroG ya kevin nikare her weke ya nû bê nûkirin. Li ser bisekinin da ku malperê vekin, piştre MicroG ya nû danê ûlele bikin.
+MicroG ya kevin nikare her weke ya nû bê nûkirin. Li ser bitikînin da ku malperê vekin, piştre MicroG ya nû saz bikin.
 
 Berî vê yekê MicroG ya kevin jênekinin, da ku hesabên we bikarin werin kopîkirin bo MicroG ya nû"</string>
   <string name="microg_dialog_outdated_message">"MicroG v%1$s ya we kevn e û dibe ku pirsgirêkan çêke.
@@ -279,7 +279,7 @@ Heger optîmîzasyonên bataryayê neyên guhartin, dibe ku hûn ev tiştan bib�
 • Agahdarî nexebitin
 • Lêdana li paşperdeyê nexebite"</string>
   <string name="morphe_microg_remote_auth_title">Bi sepanên Google ve bikeve</string>
-  <string name="morphe_microg_remote_auth_summary">Rêwîyîyê dide ku bi rêya MicroG bi sepanên din ên Google ve bikeve</string>
+  <string name="morphe_microg_remote_auth_summary">Destûrê dide ku bi rêya MicroG bi sepanên din ên Google ve bikeve</string>
   <string name="morphe_microg_remote_auth_not_available">Pêdivye ku were nûkirin bo MicroG ya herî dawî</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Panela parvekirinê ya sîstemê veke</string>
@@ -366,9 +366,9 @@ Heke hûn ezmûna herî bêpirsgirêk dixwazin, vê yekê &lt;b&gt;rakin&lt;/b&g
   <string name="morphe_settings_assistant_downloading">Amadekirina Gemini... %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Amadekirina Gemini…</string>
   <string name="morphe_settings_assistant_looking">Li %s lê digere…</string>
-  <string name="morphe_settings_assistant_unavailable">Bersivên jîr hewceyî telefoneke bi Gemini Nano ne. Li şûma wê lêgerîn tê bikaranîn</string>
+  <string name="morphe_settings_assistant_unavailable">Bersivên jîr hewceyî telefoneke bi Gemini Nano ne. Li şûna wê lêgerîn tê bikaranîn</string>
   <string name="morphe_settings_assistant_unavailable_download">Ev telefon Gemini Nano tune ye. Lêgerîna AI daxbikişîne da ku rênivîşan bi wateya xwe bibîne, yan jî lêgerîna peyvan bikar bîne</string>
-  <string name="morphe_settings_assistant_model_failed">Lêgerîna AI li ser vê telefonê dest pê nekir. Li şûma wê lêgerîna peyvan tê bikaranîn</string>
+  <string name="morphe_settings_assistant_model_failed">Lêgerîna AI li ser vê telefonê dest pê nekir. Li şûna wê lêgerîna peyvan tê bikaranîn</string>
   <string name="morphe_settings_assistant_model_download">Lêgerîna AI daxistine</string>
   <string name="morphe_settings_assistant_model_download_title">Lêgerîna AI daxistine?</string>
   <string name="morphe_settings_assistant_model_download_message">Lêgerîna AI mîhengên li gorî wî tiştê ku hûn dixwazin dibîne, ne tenê li gorî peyvên ku hûn tîp dikin. Ew %s yek carê daxize û li ser telefona we dixebite, lewma tiştê ku hûn tîp dikin qet telefona we bernade</string>
@@ -381,9 +381,9 @@ Heke hûn ezmûna herî bêpirsgirêk dixwazin, vê yekê &lt;b&gt;rakin&lt;/b&g
   <string name="morphe_settings_assistant_model_download_failed">Daxistin bi ser neket. Girêdana xwe kontrol bike û dîsa biceribîne</string>
   <string name="morphe_settings_assistant_model_no_space">Hêj tune storage. Ji bo daxistinê %s cihê vala pêwîst e</string>
   <string name="morphe_settings_assistant_no_match">Morphe hîn nikare wê bikar bîne</string>
-  <string name="morphe_settings_assistant_reason_match">Li gel \"%s\" diguhere</string>
+  <string name="morphe_settings_assistant_reason_match">Dişibîne \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Li jor ji hêla %s ve hatî gotin</string>
-  <string name="morphe_settings_assistant_more">Mîsakên din ên mîhengên ku dibe ku alîkar bin</string>
+  <string name="morphe_settings_assistant_more">Mîhengên din ên ku dibe ku alîkar bin</string>
   <string name="morphe_settings_assistant_builtin_header">Di mîhengên %s de</string>
   <string name="morphe_settings_assistant_builtin_help">Ji bo vekirina mîhengên %s bitikîne, piştre rêyê şop bike</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, mîhengên %2$s veke</string>

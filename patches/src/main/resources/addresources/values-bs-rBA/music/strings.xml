@@ -493,8 +493,10 @@ Pauziranje crossfade-a radi gledanja muzičkog spota može ostaviti neke video z
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Omogućava zatvaranje mini-pleyera prevlačenjem prema dolje</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Nazad otvara Početnu prije zatvaranja aplikacije</string>
-  <string name="morphe_music_back_opens_home_summary">Vraćanje s drugog taba otvara karticu Početna. Na kartici Početna, dvostruki povratak zatvara aplikaciju</string>
+  <string name="morphe_music_back_action_title">Povratak sa kartice</string>
+  <string name="morphe_music_back_action_entry_close_app">Zatvori aplikaciju</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Otvori Početna, vrati se dva puta za zatvaranje</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Otvori Početna, vrati se jednom za zatvaranje</string>
   <string name="morphe_music_back_opens_home_toast">Vratite se ponovo da zatvorite aplikaciju</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Sakrij dugme Početna</string>
@@ -726,6 +728,8 @@ Baza podataka je licencirana pod ODC Open Database License (ODbL). Unosi iz Soul
   <string name="morphe_music_yandex_music_video_shot_title">Yandex Music video snimci</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Prikazuje video snimak Yandex Music-a kao pozadinu plejera, ako pjesma ima snimak. Nije dostupno u svim zemljama</string>
   <string name="morphe_music_artwork_background_brightness_title">Osvjetljenost pozadinskog videa</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Sakrij donji gradijent</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Prikazuje pozadinski video do dna plejera, bez gradijenta koji sakriva njegov donji dio</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music animirani omot</string>
   <string name="morphe_music_apple_music_artwork_summary">Prikazuje animirani omot albuma Apple Music-a u plejeru, ako album ima animirani omot</string>
   <string name="morphe_music_animated_artwork_priority_title">Preferirani omot</string>
@@ -926,6 +930,8 @@ Potrebni kolačići: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_show_current_button_summary">Dok ručno skrolujete tekst pjesme, prikazuje dugme koje vraća na liniju koja se trenutno pjeva</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Prikaži dugme za cijeli ekran</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Prilikom ručnog pomjeranja teksta pjesme, prikazuje dugme koje proširuje tekst na cijeli ekran</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Tekst pjesme u punom ekranu u pejzažnom načinu rada</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">Na tabletima u pejzažnom načinu rada, dugme Tekst pjesme otvara tekst u punom ekranu</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Omot u pejzažnom punom ekranu</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Prikazuje omot albuma pored teksta pjesme u pejzažnom režimu; isključite da bi tekst koristio punu širinu. Omot služi i kao jednostavne kontrole reprodukcije: prevucite lijevo ili desno za preskakanje numera, prevucite gore ili dolje za prikaz ili skrivanje naslova i izvođača, dodirnite za reprodukciju ili pauzu, a dugim pritiskom mijenjate stilove omota</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Tekst pjesme na cijelom ekranu</string>

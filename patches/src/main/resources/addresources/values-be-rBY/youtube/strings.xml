@@ -168,7 +168,9 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">Пераважная мова загрузкі аўдыя</string>
   <string name="morphe_download_audio_language_summary">Відэа без аўдыядарожкі гэтай мовай захаваюць дарожку па змаўчанні</string>
   <string name="morphe_download_audio_language_summary_default">Загрузкі захаваюць аўдыядарожку відэа па змаўчанні</string>
+  <string name="morphe_download_audio_language_summary_original">Загрузкі захаваюць арыгінальную аўдыядарожку відэа замест дубляванай версіі</string>
   <string name="morphe_download_audio_language_entry_default">Аўдыядарожка па змаўчанні</string>
+  <string name="morphe_download_audio_language_entry_original">Арыгінальная мова</string>
   <string name="morphe_download_quality_about_title">1080p недаступна</string>
   <string name="morphe_download_quality_about_summary">Калі ў загрузках у праграме няма 1080p, уключыце \"Імітацыю памераў прылады\" ў пашырэных наладках</string>
   <string name="morphe_export_video_download_load_failed">Не ўдалося загрузіць фарматы відэа</string>
@@ -861,10 +863,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">Гарылька для пераключэння ўлікаў</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Зацісніце кнопку \"Вы\", каб адкрыць пераключальнік улікаў</string>
-  <string name="morphe_you_tab_icon_title">Значок укладкі «Вы»</string>
+  <string name="morphe_you_tab_icon_title">Іконка кнопкі \"Вы\"</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Малюнак уліковага запісу</string>
   <string name="morphe_you_tab_icon_entry_generic">Універсальны значок уліковага запісу</string>
-  <string name="morphe_you_tab_icon_entry_library">Значок відэабібліятэкі, укладка называецца «Бібліятэка»</string>
+  <string name="morphe_you_tab_icon_entry_library">Іконка бібліятэкі відэа, а кнопка называецца \"Бібліятэка\"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Кнопкі накладання</string>
   <string name="morphe_overlay_buttons_screen_summary">Выберыце, якія кнопкі будуць адлюстроўвацца поверх відэапрайгравальніка</string>
@@ -2577,7 +2579,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_timer_set_toast">Рэжым-прывід актыўны на %s хвілін</string>
   <string name="morphe_ghost_play_toolbar_button_title">Паказваць пераключальнік рэжыму Ghost у верхняй панэлі</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Размяшчае кампактны пераключальнік рэжыму Ghost побач з іконкамі верхняй панэлі (націсніце, каб пераключыць, зацісніце для хуткага кіравання)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%sxв</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sхв</string>
   <string name="morphe_ghost_play_video_active_toast">Для гэтага відэа ўключаны рэжым-прывід</string>
   <string name="morphe_ghost_play_video_off_toast">Рэжым Ghost ВЫКЛУЧАН для гэтага відэа</string>
   <string name="morphe_ghost_play_view_history_title">Адкрыць мясцовую гісторыю Ghost</string>
@@ -2651,11 +2653,21 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Патрабуецца ўваход у Android VR</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• Якасць можа быць абмежавана да 720p</string>
-  <string name="morphe_spoof_video_streams_av1_title">Дазволіць AV1 для \"Android VR\" / \"visionOS\"</string>
+  <string name="morphe_spoof_video_streams_av1_title">Дазволіць AV1 для \'Android VR\' / \'visionOS\'</string>
   <string name="morphe_spoof_video_streams_av1_summary">Дазваляе праграмнае дэкадаванне AV1 пры выкарыстанні кліента \"Android VR\" / \"visionOS\"</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Уключанне гэтай налады можа выкарыстоўваць праграмнае дэкадаванне AV1.
 
 Прайграванне відэа з AV1 можа запінацца або прапускаць кадры"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Дазволіць праграмнае дэкадаванне AV1</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Выкарыстоўвае працэсар для дэкадавання AV1, калі прылада не мае apatнага дэкадара AV1. Час працы акумулятара можа быць вельмі нізкім. Патрабуецца, каб \"Відэакадэк\" быў усталяваны на \"Па deplтаваны\"</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Папярэджэнне: час працы акумулятара можа значна пагіршыцца
+
+Праграмнае дэкадаванне AV1 выкарыстоўвае працэсары для ўсяго відэа:
+• Акумулятар будзе разраджацца хутчэй
+• Прылада можа перагрэцца і павольніцца
+• Відэа можа завісаць, прапускаць кадры або дрыжаць
+
+Уключайце гэта, толькі калі вы згодныя з гэтымі праблемамі. Калі вы заўважыце іх, выключыце гэты параметр"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Варыянт JavaScript прайгравальніка</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Паказваць імітацыю ў \'Статыстыцы для гікаў\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

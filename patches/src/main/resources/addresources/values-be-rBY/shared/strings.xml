@@ -52,7 +52,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Па \'%s\' нічога не знойдзена</string>
   <string name="morphe_settings_search_no_results_summary">Спрабуйце іншае ключавое слова</string>
   <string name="morphe_settings_search_recent_searches">Нядаўнія запыты</string>
-  <string name="morphe_settings_search_more_results">Большэй вынікаў</string>
+  <string name="morphe_settings_search_more_results">Больш вынікаў</string>
   <string name="morphe_settings_search_remove_message">Выдаліць з гісторыі пошуку?</string>
   <string name="morphe_settings_search_remove">Выдаліць з гісторыі пошуку</string>
   <string name="morphe_settings_search_clear_history">Ачысціць гісторыю пошуку</string>
@@ -67,7 +67,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_summary">Каб захаваць гісторыю пошуку, увядзіце пошуковы запыт і націсніце Enter</string>
   <string name="morphe_settings_search_history_title">Паказваць гісторыю пошуку па настуроўках</string>
   <string name="morphe_settings_search_bar_title">Паказваць панэль пошуку ў наладках</string>
-  <string name="morphe_settings_search_bar_summary">Экран наладзілаў паказвае панэль пошуку з кнопкамі \"Мова\" і \"Пра праграму\" замест назвы наладзілаў і кнопкі пошуку</string>
+  <string name="morphe_settings_search_bar_summary">Экран налад паказвае панэль пошуку з кнопкамі \"Мова\" і \"Пра праграму\" замест назвы налад і кнопкі пошуку</string>
   <string name="morphe_settings_name_title">Назва налад Morphe</string>
   <string name="morphe_settings_name_default_item">Звычайны</string>
   <string name="morphe_settings_name_entry_2">Дадатковае</string>
@@ -83,7 +83,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Выдаліць крапку з усіх новых налад і опцый</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Пазначыць усе налады як праглядзеныя?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Кропка выдаляецца з усіх новых налад і опцый. Налады, даданыя будучымі абнаўленнямі, застануцца выдзяленымі</string>
-  <string name="morphe_show_menu_icons_title">Паказваць іконкі настуроўкаў Morphe</string>
+  <string name="morphe_show_menu_icons_title">Паказваць іконкі налад Morphe</string>
   <string name="morphe_settings_menu_copy_path">Скопіявана: %s</string>
   <string name="morphe_language_title">Мова Morphe</string>
   <string name="morphe_language_ai_hint">Выкарыстоўвайце праграму на іншай мове, чым на тэлефоне</string>
@@ -99,11 +99,11 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Экспартаваць у файл</string>
   <string name="morphe_settings_export_file_success">Налады паспяхова экспартаваны</string>
   <string name="morphe_settings_export_file_failed">Не ўдалося экспартаваць налады</string>
-  <string name="morphe_settings_export_private_data_warning">"Вашы налады змяшчаюць прыватныя даныя, такія як ключ API, cookie або токен уліхоўкага запісу.
+  <string name="morphe_settings_export_private_data_warning">"Вашы налады змяшчаюць прыватныя даныя, такія як ключ API, cookie або токен уліковага запісу.
 
 Прыватныя даныя падобныя да пароля, і імі ніколі не варта дзяліцца"</string>
   <string name="morphe_settings_copy_too_large_title">Налады занадта вялікія для капіявання</string>
-  <string name="morphe_settings_copy_too_large_message">"Вашы налады занадта вялікія, каб некаторыя клавіятуры магли іх скапіяваць, і частка налад можа быць страчана.
+  <string name="morphe_settings_copy_too_large_message">"Вашы налады занадта вялікія, каб некаторыя клавіятуры маглі іх скапіяваць, і частка налад можа быць страчана.
 
 Экспартуйце налады ў файл, каб захаваць іх усе, або скапіруйце без найбуйнейшых налад"</string>
   <string name="morphe_settings_copy_without_large">Скапіяваць без найбуйнейшых</string>
@@ -114,7 +114,7 @@ Second \"item\" text"</string>
   <!-- %s is the path of the folder the settings file is saved to -->
   <string name="morphe_auto_export_summary_location">Захаваць у %s</string>
   <string name="morphe_auto_export_change_folder">Змяніць папку</string>
-  <string name="morphe_auto_export_turn_off">Выключаць</string>
+  <string name="morphe_auto_export_turn_off">Выключыць</string>
   <string name="morphe_auto_export_existing_title">Файл налад ужо існуе</string>
   <!-- %s is the name of the settings file -->
   <string name="morphe_auto_export_existing_message">Імпартаваць налады з %s ці замяніць файл бягучымі наладамі?</string>
@@ -151,7 +151,7 @@ Second \"item\" text"</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Падтрымліваючыя</string>
   <string name="morphe_settings_about_supporters_summary">Спонсары ў Open Collective</string>
-  <string name="morphe_settings_about_supporters_become">Стаць патрымліваючым</string>
+  <string name="morphe_settings_about_supporters_become">Стаць падтрымліваючым</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
   <string name="morphe_settings_about_people_more">І яшчэ %s</string>
   <string name="morphe_settings_about_people_unavailable">Не ўдалося загрузіць спіс</string>
@@ -165,7 +165,7 @@ Second \"item\" text"</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_screen_title">Адладка</string>
   <string name="morphe_debug_screen_summary">Наладзьце пашыраныя параметры распрацоўшчыка і логі дыягностыкі</string>
-  <string name="morphe_debug_level_title">Адладчы лагінг</string>
+  <string name="morphe_debug_level_title">Запіс логаў адладкі</string>
   <string name="morphe_debug_level_entry_disabled">Адключана</string>
   <string name="morphe_debug_level_entry_debug">Адладка</string>
   <string name="morphe_debug_level_entry_verbose">Падрабязна</string>
@@ -237,8 +237,8 @@ Second \"item\" text"</string>
 Паводзіна знікла раней у пошуку, таму можа быць задзейнічана больш за адзін сцяг або адзін з адказаў быў няправільным"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.microGSupportResourcePatch -->
-  <string name="morphe_microg_screen_summary">Настройце параметры MicroG</string>
-  <string name="microg_settings_ai_hint">Кіруйце ўваходом у рахунак Google, GmsCore і наладамі фоновых push-апавешчаленняў</string>
+  <string name="morphe_microg_screen_summary">Наладзьце параметры MicroG</string>
+  <string name="microg_settings_ai_hint">Кіруйце ўваходом у рахунак Google, GmsCore і наладамі фоновых push-апавяшчэнняў</string>
   <string name="microg_settings_summary">Адкрыць налады MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="microg_toast_not_installed_message">MicroG не ўсталяваны. Усталюйце яго</string>
@@ -248,7 +248,7 @@ Second \"item\" text"</string>
 
 Стары MicroG не можа абнавіць да новага. Націсніце, каб адкрыць вебсайт, затым спампоўце і ўсталюйце новы MicroG.
 
-Не выдаляйце стары MicroG загаром, каб вашы ўліхоўкі было можна было перанесці ў новы MicroG"</string>
+Не выдаляйце стары MicroG загадзя, каб вашы ўліковыя запісы было можна было перанесці ў новы MicroG"</string>
   <string name="microg_dialog_outdated_message">"Ваша версія MicroG v%1$s састарэла і можа выклікаць праблемы.
 
 Калі ласка, абнавіце MicroG да апошняй версіі v%2$s"</string>
@@ -257,7 +257,7 @@ Second \"item\" text"</string>
 
 %s
 
-Націсніце, каб выдаліць яго, пасля чаго зноў адкрыйце гэта праграму і ўсталюйце Morphe MicroG"</string>
+Націсніце, каб выдаліць яго, пасля чаго зноў адкрыйце гэтую праграму і ўсталюйце Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Выдаліць</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG не мае дазволу працаваць у фоне.
@@ -280,10 +280,10 @@ Second \"item\" text"</string>
 • Прайграванне ў фоне можа не працаваць"</string>
   <string name="morphe_microg_remote_auth_title">Увайсці ў праграмы Google</string>
   <string name="morphe_microg_remote_auth_summary">Дазваляе ўваходзіць у іншыя праграмы Google праз MicroG</string>
-  <string name="morphe_microg_remote_auth_not_available">Патрабуецца абнаўленне да найсвежаешага MicroG</string>
+  <string name="morphe_microg_remote_auth_not_available">Патрабуецца абнаўленне да апошняй версіі MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Адкрыць сістэмнае акно «Паділіцца»</string>
-  <string name="morphe_open_system_share_sheet_summary">Адкрывае сістэмнае панэль падзелаricing замест убудаванага пры sharing кантэнту</string>
+  <string name="morphe_open_system_share_sheet_summary">Адкрывае сістэмнае акно «Паділіцца» замест убудаванага пры абагульванні змесціва</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">Апрацоўка спасылак праграмы</string>
   <string name="morphe_link_handling_summary">Наладзіць адкрыццё спасылак у гэтай праграме</string>
@@ -358,9 +358,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano не падтрымліваецца на гэтай прыладзе</string>
   <string name="morphe_settings_ai_search_summary_gemini_nano">Знайдзіце налады, апісаўшы тое, што вам патрэбна. Выкарыстоўвае Gemini Nano на прыладзе</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Знайдзіце налады, апісаўшы тое, што вам патрэбна. Выкарыстоўвае Gemma AI на прыладзе</string>
-  <string name="morphe_settings_ai_search_summary_unavailable">Пошук з ШІ даступны на новеешых тэлефонах</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Пошук з ШІ даступны на навейшых тэлефонах</string>
   <string name="morphe_settings_ai_search_delete_title">Выдаліць загрузку пошуку з ШІ?</string>
-  <string name="morphe_settings_ai_search_delete_message">Звызваляе %s. Калі вы зноў выбереце Gemma Embeddings, яны будуць паноўно спампоўвацца праз Wi-Fi</string>
+  <string name="morphe_settings_ai_search_delete_message">Вызваляе %s. Калі вы зноў выбереце Gemma Embeddings, яны будуць паўторна спампоўвацца праз Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Выдаліць</string>
   <string name="morphe_settings_ai_search_delete_keep">Захаваць</string>
   <string name="morphe_settings_assistant_downloading">Падрыхтоўка Gemini… %s%%</string>

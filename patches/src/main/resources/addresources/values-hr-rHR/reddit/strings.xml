@@ -36,7 +36,7 @@ Second \"item\" text"</string>
   <string name="morphe_custom_font_selected_font">Odabrani font - %s</string>
   <!-- font.finerTextSizePatch -->
   <string name="morphe_finer_text_size_title">Preciznija veličina teksta</string>
-  <string name="morphe_finer_text_size_summary">Postavke $\rightarrow$ Pristupačnost $\rightarrow$ Povećaj veličinu teksta ide od 85% do 200% u preciznijim koracima</string>
+  <string name="morphe_finer_text_size_summary">Postavke → Pristupačnost → Povećaj veličinu teksta ide od 85% do 200% u preciznijim koracima</string>
   <!-- font.forceSystemFontPatch -->
   <string name="morphe_force_system_font_title">Forsiraj sistemski font</string>
   <string name="morphe_force_system_font_summary">Koristi sistemski font uređaja umjesto Reddit Sans-a ili Roboto-a. Omogućavanjem ovoga također se isključuje Prilagođeni font</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Brzo</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Vrlo brzo</string>
   <string name="morphe_feed_auto_scroll_start">Pokreni automatsko pomicanje</string>
-  <string name="morphe_feed_auto_scroll_pause">Zauzmi automatsko pomicanje</string>
+  <string name="morphe_feed_auto_scroll_pause">Pauziraj automatsko pomicanje</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Snap pomicanje feeda</string>
   <string name="morphe_snap_feed_scroll_summary_on">Svaki brzi pomak klizi do vrha sljedeće ili prethodne objave. Spori povuci pomiču sadržaj kao i obično</string>
@@ -171,7 +171,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_community_menu_badge_summary">Sakriva crvenu točku na gumbu izbornika zajednice u gornjem lijevom kutu</string>
   <!-- layout.contenttypefilter.contentTypeFilterPatch -->
   <string name="morphe_content_type_filter_title">Filter vrste sadržaja</string>
-  <string name="morphe_content_type_filter_summary">Prikaži samo jednu vrstu objave u feedovima Početno i Popularno. Stranice bez odgovarajuće objave zadržavaju jednu objavu kako bi se feed nastavio učitavati. Objave u Klasičnom prikazu uvijek se prikazuju. GIF-ovi se računaju kao videozapisi. Povuci za osvježavanje kako bi primijenio</string>
+  <string name="morphe_content_type_filter_summary">Prikaži samo jednu vrstu objave u feedovima Početno i Popularno. Stranice bez odgovarajuće objave zadržavaju jednu objavu kako bi se feed nastavio učitavati. Objave u Klasičnom prikazu uvijek se prikazuju. GIF-ovi se računaju kao videozapisi. Povucite za osvježavanje kako biste primijenili</string>
   <string name="morphe_content_type_filter_entry_all">Sve objave</string>
   <string name="morphe_content_type_filter_entry_videos">Videozapisi</string>
   <string name="morphe_content_type_filter_entry_images">Slike</string>
@@ -186,14 +186,14 @@ Second \"item\" text"</string>
   <!-- layout.emojireply.commentEmojiReplyPatch -->
   <string name="morphe_comment_emoji_reply_title">Odgovor s emojijem na dugi pritisak</string>
   <string name="morphe_comment_emoji_reply_summary">Pritisnite i držite komentar kako biste odgovorili emojijem. Emoji se objavljuje odmah. Neke zajednice uklanjaju vrlo kratke odgovore</string>
-  <string name="morphe_comment_emoji_reply_failed">Odgovor nije bio moguć objaviti</string>
+  <string name="morphe_comment_emoji_reply_failed">Nije bilo moguće objaviti odgovor</string>
   <string name="morphe_comment_emoji_reply_more">Više emojija</string>
   <string name="morphe_comment_emoji_reply_sent">Odgovoreno %s</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Zadrži položaj u feedu</string>
   <string name="morphe_keep_feed_position_summary">Zadržava feed na istom položaju nakon zatvaranja objave, slike ili videozapisa, umjesto da otvorenu objavu pomakne na vrh</string>
   <!-- layout.feedscroll.feedFollowSwipePatch -->
-  <string name="morphe_feed_follows_swipe_title">Feed prati prevlake objave</string>
+  <string name="morphe_feed_follows_swipe_title">Feed prati prevučene objave</string>
   <string name="morphe_feed_follows_swipe_summary">Nakon prevlačenja između objava, feed se nalazi na zadnjoj pregledanoj objavi umjesto na onoj koja je prva otvorena</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Filtri za oznake</string>
@@ -215,7 +215,7 @@ Second \"item\" text"</string>
   <string name="morphe_full_width_feed_media_title">Medijski sadržaj pune širine u feedu</string>
   <string name="morphe_full_width_feed_media_summary">Prikazuje slike i videozapise od ruba do ruba u feedu i pojedinostima objave, bez bočnih razmaka i zaobljenih kutova</string>
   <!-- layout.collapsedheaders.collapsedHeadersPatch -->
-  <string name="morphe_collapsed_page_headers_title">Skupljeni zaglavlja stranica</string>
+  <string name="morphe_collapsed_page_headers_title">Skupljena zaglavlja stranica</string>
   <string name="morphe_collapsed_page_headers_summary">Zajednice, prilagođeni feedovi i profili otvaraju se sa zaglavljem skupljenim u gornju traku. Pomaknite se prema gore kako biste ga prikazali</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Uključeno</string>
@@ -237,16 +237,16 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_height_title">Visina</string>
   <string name="morphe_glass_navigation_bar_height_summary">Visina trake na telefonima</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Oznaka pored ikone</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_on">Odabrana gumba je šira, s oznakom pored ikone</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_off">Oznaka odabrane gumbe nalazi se ispod njezine ikone</string>
-  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Samo odabrana gumba</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_on">Odabrani gumb je širi, s oznakom pored ikone</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_off">Oznaka odabranog gumba nalazi se ispod njezine ikone</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Samo odabrani gumb</string>
   <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Samo odabrani gumb prikazuje svoju oznaku</string>
   <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Svi gumbi prikazuju svoje oznake</string>
   <string name="morphe_glass_navigation_bar_opacity_title">Prozirnost</string>
   <string name="morphe_glass_navigation_bar_opacity_summary">Niže vrijednosti prikazuju više stranice iza navigacijske trake</string>
   <string name="morphe_glass_navigation_bar_position_title">Udaljenost od dna</string>
   <string name="morphe_glass_navigation_bar_position_summary">Na telefonima podiže navigacijsku traku s dna zaslona</string>
-  <string name="morphe_glass_navigation_bar_preset_title">Preopterćenje</string>
+  <string name="morphe_glass_navigation_bar_preset_title">Unaprijed postavljeno</string>
   <string name="morphe_glass_navigation_bar_preset_entry_custom">Prilagođeno</string>
   <string name="morphe_glass_navigation_bar_preset_entry_reddit">Reddit zadano</string>
   <string name="morphe_glass_navigation_bar_preset_entry_ios">iOS Liquid Glass</string>
@@ -279,18 +279,18 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Gumbi prikazuju svoje oznake</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Gumbi prikazuju samo ikone</string>
   <string name="morphe_glass_navigation_bar_sliding_selection_title">Klizni odabir</string>
-  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Istaknuti dio klizi do odabrane gumbe</string>
-  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Istaknuti dio pomiče se na odabranu gumbu bez klizanja</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Istaknuti dio klizi do odabranog gumba</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Istaknuti dio pomiče se na odabrani gumb bez klizanja</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrast</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Izbriši</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Uravnoteženo</string>
   <string name="morphe_glass_navigation_bar_strength_entry_solid">Puna</string>
   <string name="morphe_glass_navigation_bar_style_title">Efekt</string>
-  <string name="morphe_glass_navigation_bar_style_entry_tinted">Zatamnjeno</string>
+  <string name="morphe_glass_navigation_bar_style_entry_tinted">Tonirano</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Zamagljenje</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Početne kartice u gornjoj traci</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Kartice početnog feeda nalaze se u kapsuli između izbornika i avatara</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Zabiljke početnog feeda nalaze se ispod gornje trake</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Kartice početnog feeda nalaze se ispod gornje trake</string>
   <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Staklene kartice</string>
   <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Početne kartice nalaze se na staklenoj kapsuli s pilulom na odabranoj kartici</string>
   <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Početne kartice su jednostavne, s linijom ispod odabrane kartice</string>
@@ -355,15 +355,15 @@ Second \"item\" text"</string>
   <string name="morphe_home_saved_tab_summary">Kada ste prijavljeni, u traci s karticama početnog feeda prikazuje se kartica Spremljeno koja otvara vaše spremljene objave</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">Onemogući prevlačenje početnog feeda</string>
-  <string name="morphe_disable_home_feed_swipe_summary">Mijenjajte kartice početnog feeda samo dodirivanjem, a ne prevlačenjem ustranu</string>
-  <string name="morphe_home_feed_tabs_title">Zrcalca feeda na početnoj stranici</string>
+  <string name="morphe_disable_home_feed_swipe_summary">Mijenjajte kartice početnog feeda samo dodirivanjem, a ne prevlačenjem u stranu</string>
+  <string name="morphe_home_feed_tabs_title">Kartice feeda na početnoj stranici</string>
   <string name="morphe_home_feed_tabs_summary">Prikazuje kartice Za vas, Praćenje i Popularno na početnom feedu i omogućuje prebacivanje između njih swipesom. Za Praćenje potreban je prijavljen račun</string>
   <!-- layout.navigation.hideNavigationButtonsPatch -->
   <string name="morphe_navigation_bar_profile_button_title">Gumb profila u gornjoj traci</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Stavka Vi je uklonjena iz navigacijske trake. Dodirnite ikonu profila u gornjoj traci kako biste je otvorili</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Uklanja stavku Vi iz navigacijske trake i prikazuje je kao ikonu u gornjoj traci</string>
   <string name="morphe_navigation_bar_shortcut_auto_scroll">Pomakni</string>
-  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Automatsko pomicanje feeda (pokreni/zauzmi)</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Automatsko pomicanje feeda (pokreni/pauziraj)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (prečac)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Ili zalijepite poveznicu na prilagođeni feed</string>
@@ -390,7 +390,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_create">Izrada</string>
   <string name="morphe_navigation_bar_tab_games">Igre</string>
   <string name="morphe_navigation_bar_tab_home">Početna</string>
-  <string name="morphe_navigation_bar_tab_inbox">Primljenik</string>
+  <string name="morphe_navigation_bar_tab_inbox">Pristigla pošta</string>
   <string name="morphe_navigation_bar_tab_profile">Profil</string>
   <string name="morphe_navigation_bar_tab_search">Traži</string>
   <string name="morphe_navigation_bar_tabs_title">Uredi navigacijsku traku</string>
@@ -467,7 +467,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_hidden_profile_activity_title">Prikaži skrivene aktivnosti profila</string>
   <string name="morphe_show_hidden_profile_activity_summary">Prikazuje objave i komentare profila koji ih skrivaju, koristeći Reddit pretraživanje. Neki možda nedostaju</string>
   <string name="morphe_show_hidden_profile_notice_title">Prikaži obavijest o skrivenom profilu</string>
-  <string name="morphe_show_hidden_profile_notice_summary">Zadržava Redditi-nu obavijest iznad objava i komentara skrivenog profila</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Zadržava Redditovu obavijest iznad objava i komentara skrivenog profila</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Sakrij odjeljak \'Povezani članci\'</string>
   <string name="morphe_hide_related_posts_section_summary">Sakriva odjeljak \'Povezani članci\' ispod komentara članka</string>
@@ -614,25 +614,25 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije poni
   <string name="morphe_theme_accent_color_summary">Boja poveznica, isticanja, narančaste boje za glasove podrške i ispunjenih gumba</string>
   <string name="morphe_theme_dark_title">Tamna tema: glavna pozadina</string>
   <string name="morphe_theme_dark_ai_hint">Promijenite boju stranice u tamnom načinu rada, uključujući čistu crnu AMOLED ili Catppuccin</string>
-  <string name="morphe_theme_dark_summary">Plast podloška, objave i komentari</string>
+  <string name="morphe_theme_dark_summary">Donji list objave, objave i komentari</string>
   <string name="morphe_theme_dark_color_title">Prilagođena tamna pozadina</string>
   <string name="morphe_theme_dark_color_summary">Boja pozadine tamne teme</string>
   <string name="morphe_theme_dark_canvas_title">Tamna tema: iza feeda</string>
-  <string name="morphe_theme_dark_canvas_summary">Gornja traka, kartice i područje oko plast podloške. Zadanost aplikacije prati glavnu pozadinu</string>
+  <string name="morphe_theme_dark_canvas_summary">Gornja traka, kartice i područje oko donjeg lista objave. Zadanost aplikacije prati glavnu pozadinu</string>
   <string name="morphe_theme_dark_canvas_color_title">Prilagođena tamna boja iza feeda</string>
-  <string name="morphe_theme_dark_canvas_color_summary">Gornja traka, kartice i područje oko obrasca objave tamne teme</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Gornja traka, kartice i područje oko donjeg lista objave tamne teme</string>
   <string name="morphe_theme_dark_secondary_title">Tamna tema: okviri i gumbi</string>
   <string name="morphe_theme_dark_secondary_summary">Polje za pretraživanje, gumbi, kartice i drugi izdignuti okviri</string>
   <string name="morphe_theme_dark_secondary_color_title">Prilagođena tamna sekundarna pozadina</string>
   <string name="morphe_theme_dark_secondary_color_summary">Polje za pretraživanje, gumbi i izdignuti okviri tamne teme</string>
   <string name="morphe_theme_light_title">Svijetla tema: glavna pozadina</string>
-  <string name="morphe_theme_light_summary">Obrazac objave, objave i komentari</string>
+  <string name="morphe_theme_light_summary">Donji list objave, objave i komentari</string>
   <string name="morphe_theme_light_color_title">Prilagođena svijetla pozadina</string>
   <string name="morphe_theme_light_color_summary">Boja pozadine svijetle teme</string>
   <string name="morphe_theme_light_canvas_title">Svijetla tema: iza feeda</string>
-  <string name="morphe_theme_light_canvas_summary">Gornja traka, kartice i područje oko obrasca objave. Zadana postavka aplikacije prati glavnu pozadinu</string>
+  <string name="morphe_theme_light_canvas_summary">Gornja traka, kartice i područje oko donjeg lista objave. Zadana postavka aplikacije prati glavnu pozadinu</string>
   <string name="morphe_theme_light_canvas_color_title">Prilagođena svijetla boja iza feeda</string>
-  <string name="morphe_theme_light_canvas_color_summary">Gornja traka, kartice i područje oko obrasca objave svijetle teme</string>
+  <string name="morphe_theme_light_canvas_color_summary">Gornja traka, kartice i područje oko donjeg lista objave svijetle teme</string>
   <string name="morphe_theme_light_secondary_title">Svijetla tema: okviri i gumbi</string>
   <string name="morphe_theme_light_secondary_summary">Polje za pretraživanje, gumbi, kartice i ostali izdignuti okviri</string>
   <string name="morphe_theme_light_secondary_color_title">Prilagođena svijetla sekundarna pozadina</string>
@@ -696,7 +696,7 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije poni
   <string name="morphe_video_background_text">Dodirnite za povratak na video</string>
   <string name="morphe_video_background_pause">Pauziraj</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Sakrij policu \"Videozapritebno\"</string>
+  <string name="morphe_hide_videos_for_you_shelf_title">Sakrij policu \"Videozapisi za tebe\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Sakrij pregledane objave</string>
   <string name="morphe_hide_viewed_posts_summary">Objave koje ste pregledali dok je ovo uključeno bit će izostavljene sljedeći put kada se učitaju feed Početna, Praćeni ili Popularno. Stranice bez novih objava zadržavaju jednu objavu kako bi se feed nastavio učitavati. Popis pregledanih objava ostaje na vašem uređaju, a odabirom Isključi on se briše</string>
@@ -717,7 +717,7 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije poni
   <string name="morphe_viewed_posts_clear_confirm">Ukloniti sve objave s ovog popisa? Mogu se ponovno pojaviti u vašim feedovima</string>
   <!-- layout.swipeposts.swipePostsPatch -->
   <string name="morphe_swipe_posts_title">Povlačenje objava</string>
-  <string name="morphe_swipe_posts_summary">Povucite objavu u feedu ulijevo ili udesno kako biste pokrenuli radnju. Potrebno je da opcija Disable home feed swipe bude uključena ili Home feed tabs isključena. Objave koje povučete računaju se kao pogledane za Hide viewed posts</string>
+  <string name="morphe_swipe_posts_summary">Povucite objavu u feedu ulijevo ili udesno kako biste pokrenuli radnju. Potrebno je da opcija Onemogući prevlačenje početnog feeda bude uključena ili opcija Kartice feeda na početnoj stranici isključena. Objave koje povučete računaju se kao pogledane za Sakrij pregledane objave</string>
   <string name="morphe_swipe_posts_right_title">Povuci udesno</string>
   <string name="morphe_swipe_posts_right_summary">Što se događa kada objavu povučete udesno</string>
   <string name="morphe_swipe_posts_left_title">Prevuci lijevo</string>
@@ -883,14 +883,14 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_media_section_video_title">Video</string>
   <string name="morphe_media_video_screen_summary">Brzina, kvaliteta, slika u slici i titlovi</string>
   <string name="morphe_misc_screen_summary">Postavke, primljena pošta, chat, poveznice, dijeljenje, privatnost i otklanjanje pogrešaka</string>
-  <string name="morphe_misc_section_inbox_chat_title">Primljenik i chat</string>
+  <string name="morphe_misc_section_inbox_chat_title">Pristigla pošta i chat</string>
   <string name="morphe_misc_section_links_title">Poveznice</string>
   <string name="morphe_misc_section_morphe_title">Morphe</string>
   <string name="morphe_misc_section_privacy_title">Privatnost</string>
   <string name="morphe_misc_section_sharing_title">Dijeljenje</string>
   <string name="morphe_navigation_screen_title">Navigacija</string>
   <string name="morphe_navigation_screen_summary">Traka navigacije, gornja traka i bočna traka</string>
-  <string name="morphe_navigation_bar_category_behavior">Kretanje</string>
+  <string name="morphe_navigation_bar_category_behavior">Ponašanje</string>
   <string name="morphe_navigation_bar_style_screen_title">Stil trake</string>
   <string name="morphe_navigation_section_top_bar_title">Gornja traka</string>
   <string name="morphe_posts_screen_title">Objave</string>
@@ -941,8 +941,8 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_reddit_builtin_text_size_title">Povećaj veličinu teksta</string>
   <string name="morphe_reddit_builtin_text_size_path">Postavke &gt; Pristupačnost &gt; Povećaj veličinu teksta</string>
   <string name="morphe_reddit_builtin_text_size_does">Čini Redditov tekst većim ili manjim</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_title">Automatsko reproduciranje previews videozapisa</string>
-  <string name="morphe_reddit_builtin_autoplay_videos_path">Postavke &gt; Pristupačnost &gt; Mediji i animacije &gt; Automatsko reproduciranje previews videozapisa</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Automatsko reproduciranje pregleda videozapisa</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Postavke &gt; Pristupačnost &gt; Mediji i animacije &gt; Automatsko reproduciranje pregleda videozapisa</string>
   <string name="morphe_reddit_builtin_autoplay_videos_does">Automatski reproducira videozapise uvijek, samo putem Wi-Fi mreže ili nikada</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_title">Automatsko reproduciranje animiranih slika</string>
   <string name="morphe_reddit_builtin_autoplay_gifs_path">Postavke &gt; Pristupačnost &gt; Mediji i animacije &gt; Automatsko reproduciranje animiranih slika</string>
@@ -955,7 +955,7 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_reddit_builtin_language_does">Postavlja jezik aplikacije, jezike na kojima čitate i prijevode</string>
   <string name="morphe_reddit_builtin_open_links_title">Otvaranje poveznica</string>
   <string name="morphe_reddit_builtin_open_links_path">Postavke &gt; Napredno &gt; Otvaranje poveznica</string>
-  <string name="morphe_reddit_builtin_open_links_does">Otvara web poveznice unutar Reddita ili u vašem zadanim pregledniku</string>
+  <string name="morphe_reddit_builtin_open_links_does">Otvara web poveznice unutar Reddita ili u vašem zadanom pregledniku</string>
   <string name="morphe_reddit_builtin_comment_sort_title">Zadano sortiranje komentara</string>
   <string name="morphe_reddit_builtin_comment_sort_path">Postavke &gt; Napredno &gt; Zadano sortiranje komentara</string>
   <string name="morphe_reddit_builtin_comment_sort_does">Zadano sortira komentare po Najboljim, Najpopularnijim, Novim, Najstarijim i ostalima</string>

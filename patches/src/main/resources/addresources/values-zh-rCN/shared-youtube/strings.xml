@@ -95,7 +95,7 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_icon_entry_1">原始</string>
   <string name="morphe_custom_branding_icon_entry_2">Morphe 黑色</string>
   <string name="morphe_custom_branding_icon_entry_3">Morphe 深色</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe 暗色调</string>
+  <string name="morphe_custom_branding_icon_entry_4">Morphe 浅色</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
   <string name="morphe_custom_branding_icon_entry_5">Morphe 玩转光影</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
@@ -141,7 +141,7 @@ Second \"item\" text"</string>
 
 视频播放需要 Android System WebView。请将其开启并更新至最新版本。
 
-点击“确定”以打开 Android System WebView expiring"</string>
+点击“确定”以打开 Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView 版本过旧（版本 %s）。
 
 在 Android System WebView 更新至最新版本之前，视频播放可能会失败。
@@ -426,12 +426,12 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- layout.glassmenus.glassMenusPatch -->
   <string name="morphe_glass_menus_screen_title">菜单</string>
   <string name="morphe_glass_menus_title">启用玻璃菜单</string>
-  <string name="morphe_glass_menus_summary">将菜单和底部工作表显示为玻璃效果，并使其背后的内容模糊处理</string>
+  <string name="morphe_glass_menus_summary">将菜单和底部面板显示为玻璃效果，并使其背后的内容模糊处理</string>
   <string name="morphe_glass_menus_opacity_summary">菜单覆盖模糊内容的程度（0 为透明，100 为不透明）</string>
   <string name="morphe_glass_menus_blur_title">模糊</string>
   <string name="morphe_glass_menus_blur_summary">菜单背后内容的模糊程度</string>
   <string name="morphe_glass_menus_dim_title">调暗</string>
-  <string name="morphe_glass_menus_dim_summary">底部工作表周围屏幕的变暗程度</string>
+  <string name="morphe_glass_menus_dim_summary">底部面板周围屏幕的变暗程度</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <!-- Brief notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="morphe_ryd_failure_connection_timeout">点踩数暂时不可用 (API 连接超时)</string>

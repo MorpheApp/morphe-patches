@@ -35,7 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_auto_hide_skip_button_duration_summary">Поставете ја времетраењето за кое копчето Skip ќе остане видливо</string>
   <string name="morphe_sb_toast_on_skip_summary">Прикажува известување кога сегментот е автоматски прескокнат</string>
   <string name="morphe_sb_toast_on_skip_duration_title">Времетраење на известувањето за прескокнување</string>
-  <string name="morphe_sb_toast_on_skip_duration_summary">Поставете го времетраењето за кое зачувувањето на известување ќе биде видливо</string>
+  <string name="morphe_sb_toast_on_skip_duration_summary">Поставете го времетраењето за кое известувањето за поништување ќе биде видливо</string>
   <string name="morphe_sb_video_length_without_segments_title">Прикажи ја должината на видеото без сегментите</string>
   <string name="morphe_sb_video_length_without_segments_summary">Одзема ги сите сегменти од вкупното време на видеото прикажано на лентата за премотување</string>
   <string name="morphe_sb_chapters_title">Прикажи SponsorBlock поглавја</string>
@@ -99,7 +99,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_segments_outro">Завршни шпички / Кредити</string>
   <string name="morphe_sb_segments_outro_summary">Кредити или кога се појавуваат YouTube картичките со крај. Не за заклучоци со информации</string>
   <string name="morphe_sb_segments_hook">Вовед / Поздрав</string>
-  <string name="morphe_sb_segments_hook_summary">Треелери за следните видеа, поздрави и поздравувања. Не вклучува реченици што додаваат дополнителни информации</string>
+  <string name="morphe_sb_segments_hook_summary">Трејлери за следните видеа, поздрави и поздравувања. Не вклучува реченици што додаваат дополнителни информации</string>
   <string name="morphe_sb_segments_preview">Преглед / Рекапитулација</string>
   <string name="morphe_sb_segments_preview_summary">Колекција од снимки што покажуваат што доаѓа или што се случило во видеото или во други видеа од серија, каде што сите информации се повторуваат на друго место</string>
   <string name="morphe_sb_segments_filler">Тангента / Шеги</string>
@@ -127,10 +127,10 @@ Second \"item\" text"</string>
   <string name="morphe_sb_skipped_highlight">Прескокнато до истакнување</string>
   <string name="morphe_sb_skipped_intro_beginning">Прескокнат вовед</string>
   <string name="morphe_sb_skipped_intro_middle">Прескокната пауза</string>
-  <string name="morphe_sb_skipped_outro">Пропуштен излез</string>
+  <string name="morphe_sb_skipped_outro">Пропуштен завршеток</string>
   <string name="morphe_sb_skipped_hook">Пропуштен вовед</string>
   <string name="morphe_sb_skipped_preview_beginning">Пропуштен преглед</string>
-  <string name="morphe_sb_skipped_preview_end">Пропуштен рекапитулација</string>
+  <string name="morphe_sb_skipped_preview_end">Пропуштена рекапитулација</string>
   <string name="morphe_sb_skipped_filler">Прескокната дигресија</string>
   <string name="morphe_sb_skipped_nomusic">Прескокнат дел без музика</string>
   <string name="morphe_sb_skipped_unsubmitted">Прескокнат непотврден сегмент</string>
@@ -157,7 +157,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_forbidden">Неуспешно гласање за сегментот: %s</string>
   <string name="morphe_sb_vote_submitted">Гласот е испратен до SponsorBlock</string>
   <string name="morphe_sb_vote_downvote_submitted">Негативниот глас е испратен до SponsorBlock</string>
-  <string name="morphe_sb_vote_undo_submitted">Забарушувањето на гласот е испратено до SponsorBlock</string>
+  <string name="morphe_sb_vote_undo_submitted">Отстранувањето на гласот е испратено до SponsorBlock</string>
   <string name="morphe_sb_vote_category">Промени категорија</string>
   <string name="morphe_sb_vote_no_segments">Нема сегменти за гласање</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -185,15 +185,15 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_mark_locations_first">Прво означете локација на лентата со време</string>
   <string name="morphe_sb_new_segment_preview_segment_first">Прегледајте го сегментот и проверете дали се прескокнува непречено</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Невалидно време</string>
-  <string name="morphe_sb_new_segment_highlight_title">Испрати осветлување</string>
-  <string name="morphe_sb_new_segment_highlight_content">"Дали времето на осветлувањето е точно?
+  <string name="morphe_sb_new_segment_highlight_title">Испрати истакнување</string>
+  <string name="morphe_sb_new_segment_highlight_content">"Дали времето на истакнувањето е точно?
 
 %s
 
-Ако не испраќате осветлување, допрете Откажи и означете ја втората локација"</string>
+Ако не испраќате истакнување, допрете Откажи и означете ја втората локација"</string>
   <string name="morphe_sb_stats_title">Статистики</string>
   <!-- Shown in the settings preferences, and translations can be any text length. -->
-  <string name="morphe_sb_stats_connection_failure">Статистиките се привремено недоступни (API е недолучен)</string>
+  <string name="morphe_sb_stats_connection_failure">Статистиките се привремено недоступни (API е недостапен)</string>
   <string name="morphe_sb_stats_sb_disabled">SponsorBlock е исклучен</string>
   <string name="morphe_sb_stats_username_change">Допрете овде за да го промените вашето корисничко име</string>
   <string name="morphe_sb_stats_reputation">Репутацијата е &lt;b&gt;%.2f&lt;/b&gt;</string>
@@ -202,7 +202,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_stats_saved_zero">Табела на рекорди на SponsorBlock</string>
   <string name="morphe_sb_stats_saved">Заштедивте луѓе од &lt;b&gt;%s&lt;/b&gt; сегменти</string>
   <string name="morphe_sb_stats_saved_summary_zero">Допрете тука за да ги видите глобалните статистики и најдобрите соработници</string>
-  <string name="morphe_sb_stats_saved_summary">Тоа се &lt;b&gt;%s&lt;/b&gt;.&lt;br&gt;Притиснете овде за да се прегледува лидербордот</string>
+  <string name="morphe_sb_stats_saved_summary">Тоа се &lt;b&gt;%s&lt;/b&gt; од нивните животи.&lt;br&gt;Притиснете овде за да се прегледува лидербордот</string>
   <string name="morphe_sb_stats_self_saved">Прескокнавте &lt;b&gt;%s&lt;/b&gt; сегменти</string>
   <string name="morphe_sb_stats_self_saved_summary">Тоа се &lt;b&gt;%s&lt;/b&gt;</string>
   <string name="morphe_sb_stats_self_saved_reset_title">Дали сакате да го ресетирате бројачот на прескокнати сегменти?</string>

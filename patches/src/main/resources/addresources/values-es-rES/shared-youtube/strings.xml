@@ -125,7 +125,7 @@ Para cambiar el icono en todas partes, vuelve a parchear y cambia la opción de 
 
 Si eres usuario de YouTube Premium, este ajuste puede no ser necesario"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_spoof_video_streams_unavailable_summary">Para usar esta función, desactiva «Falsificación de transmisión de Morphe MicroG»</string>
+  <string name="morphe_spoof_video_streams_unavailable_summary">Para usar esta función, desactiva \'Falsificación de transmisiones de Morphe MicroG\'</string>
   <string name="morphe_spoof_video_streams_ai_hint">Corrige videos que no se reproducen, que se quedan cargando o almacenando en búfer, o que muestran un error de reproducción o \"el contenido no está disponible\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">No se ha podido obtener ninguna transmisión del cliente</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -139,15 +139,15 @@ Si eres usuario de YouTube Premium, este ajuste puede no ser necesario"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView está desactivado o no está instalado.
 
-La reproducción de video requiere Android System WebView. Actívalo y actualízalo a la versión más reciente.
+La reproducción de vídeo requiere Android System WebView. Actívalo y actualízalo a la versión más reciente.
 
 Pulsa Aceptar para abrir Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView está desactualizado (versión %s).
 
-Es posible que la reproducción de video falle hasta que Android System WebView se actualice a la versión más reciente.
+Es posible que la reproducción de vídeo falle hasta que Android System WebView se actualice a la versión más reciente.
 
 Pulsa Aceptar para abrir Android System WebView"</string>
-  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView no está instalado. Instálalo para solucionar la reproducción de video</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView no está instalado. Instálalo para solucionar la reproducción de vídeo</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
   <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Prueba a activar: \'Falsificar transmisiones de vídeo\' &gt; \'Inicio de sesión de Android VR\'</string>
@@ -157,13 +157,13 @@ Pulsa Aceptar para abrir Android System WebView"</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlets del motor JavaScript</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Código JavaScript ejecutado en el motor JavaScript de WebView (V8), antes de que se cargue el JavaScript del reproductor
 
-El motor solo desofusca los flujos de vídeo de los clientes que lo requieran"</string>
+El motor solo desofusca las transmisiones de vídeo de los clientes que lo requieren"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Error en los scriptlets del motor JavaScript: %s</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Scriptlets de la página del sitio web</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Código JavaScript ejecutado en la página del sitio web que abren los clientes Web y Mobile Web para obtener la sesión de streaming, cuando la página comienza a cargar
 
-Un error puede detener los flujos de video de estos clientes"</string>
+Un error puede detener las transmisiones de vídeo de estos clientes"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Se ejecuta una vez en cada página, cuando la página empieza a cargar, antes del reproductor de la página
 // Un error se muestra en un aviso. Reinicia la aplicación tras un cambio
@@ -190,17 +190,17 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Error en los scriptlets de la página del sitio web: %s</string>
   <string name="morphe_spoof_video_streams_website_unusual_traffic">Google bloqueó la página del cliente web por tráfico inusual (google.com/sorry). Esta no es la comprobación de bot de YouTube. Usando otro cliente</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Inicio de sesión de \"Android VR\"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Inicio de sesión de \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' requiere un inicio de sesión independiente. Pulsa aquí para continuar</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Actualmente conectado a \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Para usar esta función, cambia \"Cliente predeterminado\" a \"Android VR\"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Para usar esta función, cambia \'Cliente predeterminado\' a \'Android VR\'</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Controlado por MicroG
 
-Para usar el flujo de inicio de sesión heredado, desactiva \"Iniciar sesión en las aplicaciones de Google\""</string>
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Iniciar sesión en \"Android VR\"</string>
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Iniciar sesión en \"Android VR\" puede solucionar problemas de reproducción para algunos usuarios
+Para usar el flujo de inicio de sesión heredado, desactiva 'Iniciar sesión en las aplicaciones de Google'"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Iniciar sesión en \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Iniciar sesión en 'Android VR' puede solucionar problemas de reproducción para algunos usuarios
 
 Para iniciar sesión, pulsa en continuar a continuación"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Cerrar sesión</string>
@@ -222,16 +222,16 @@ Para iniciar sesión, pulsa en continuar a continuación"</string>
 • Si esta aplicación no se utiliza durante 6 meses, Google eliminará esta autenticación
 • Tendrás que iniciar sesión de nuevo si cambias tu contraseña de Google o cancelas el registro de este dispositivo en tus ajustes de Google"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Inicio de sesión web</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Opcional: inicia sesión en el sitio web de YouTube para reproducir videos con tu cuenta. Pulsa aquí para continuar</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Opcional: inicia sesión en el sitio web de YouTube para reproducir vídeos con tu cuenta. Pulsa aquí para continuar</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Sesión iniciada actualmente en el sitio web de YouTube</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Para usar esta función, cambia \'Cliente predeterminado\' a un cliente web</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">Inicia sesión en el sitio web de YouTube</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Los clientes web reproducen videos sin iniciar sesión o habiendo iniciado sesión en el sitio web de YouTube
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Los clientes web reproducen vídeos sin iniciar sesión o habiendo iniciado sesión en el sitio web de YouTube
 
-• Al iniciar sesión, se pueden reproducir los videos que requieren una cuenta, como los videos con restricción de edad
+• Al iniciar sesión, se pueden reproducir los vídeos que requieren una cuenta, como los vídeos con restricción de edad
 • La página de inicio de sesión de Google se abre en esta aplicación
-• El inicio de sesión se utiliza únicamente para obtener los videos que reproduzcas
+• El inicio de sesión se utiliza únicamente para obtener los vídeos que reproduzcas
 • El inicio de sesión se guarda solo en este dispositivo
 • Cada cliente web tiene su propio inicio de sesión para el cliente predeterminado seleccionado
 
@@ -239,11 +239,11 @@ Para iniciar sesión, pulsa continuar a continuación"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Inicio de sesión guardado
 
 • Los ajustes de Morphe no importarán/exportarán el inicio de sesión del sitio web de YouTube
-• Si Google finaliza el inicio de sesión, los videos se reproducirán sin iniciar sesión hasta que vuelvas a iniciar sesión
+• Si Google finaliza el inicio de sesión, los vídeos se reproducirán sin iniciar sesión hasta que vuelvas a iniciar sesión
 • Cerrar la sesión también cierra la sesión de este dispositivo en el sitio web de YouTube"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">El inicio de sesión web ha expirado, intenta iniciar sesión de nuevo</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Sesión cerrada en el sitio web de YouTube</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\"Android System WebView\" no está disponible. Instálalo o actívalo para iniciar sesión</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' no está disponible. Instálalo o actívalo para iniciar sesión</string>
   <string name="morphe_oauth2_connection_failure_timeout">OAuth2 no está disponible temporalmente (la API no responde)</string>
   <string name="morphe_oauth2_connection_failure_status_400">El inicio de sesión de \"Android VR\" ha expirado, intenta iniciar sesión en VR de nuevo</string>
   <string name="morphe_oauth2_connection_failure_status">OAuth2 no está disponible temporalmente (estado %s)</string>
@@ -380,14 +380,14 @@ Sin embargo, esto también registrará algunos datos del usuario, como su direcc
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Falsificación de transmisión de Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Desactivado</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Suplantación local de Morphe MicroG (recomendado)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Suplantación de API de Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Falsificación local de Morphe MicroG (recomendado)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Falsificación por API de Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Actualiza MicroG. La versión instalada no admite la falsificación de transmisión</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">La falsificación de transmisión de Morphe MicroG no funciona</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG no pudo obtener lo necesario para reproducir videos
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG no pudo obtener lo necesario para reproducir vídeos
 
-Activa 'Simular flujos de video' para solucionar la reproducción"</string>
+Activa 'Falsificar transmisiones de vídeo' para corregir la reproducción"</string>
   <string name="morphe_microg_stream_spoofing_dialog_turn_on">Activar</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Falsificar versión de la aplicación</string>

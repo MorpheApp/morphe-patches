@@ -168,7 +168,9 @@ Discord アカウントでのログインが必要です"</string>
   <string name="morphe_download_audio_language_title">優先ダウンロード音声言語</string>
   <string name="morphe_download_audio_language_summary">この言語の音声トラックがないビデオは、デフォルトのトラックが保存されます</string>
   <string name="morphe_download_audio_language_summary_default">ビデオのデフォルト音声トラックが保存されます</string>
+  <string name="morphe_download_audio_language_summary_original">ダウンロード時に、吹き替え版ではなくビデオのオリジナルの音声トラックを保存します</string>
   <string name="morphe_download_audio_language_entry_default">デフォルト音声トラック</string>
+  <string name="morphe_download_audio_language_entry_original">オリジナル言語</string>
   <string name="morphe_download_quality_about_title">1080p が利用不可な場合</string>
   <string name="morphe_download_quality_about_summary">アプリ内ダウンロードで 1080p が提供されない場合は、「詳細」設定で「デバイスの画面サイズを偽装」を有効にしてください</string>
   <string name="morphe_export_video_download_load_failed">ビデオ形式を読み込めませんでした</string>
@@ -240,7 +242,7 @@ Discord アカウントでのログインが必要です"</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">常に固定バッジを表示</string>
   <string name="morphe_hold_gesture_lock_badge_always_summary">プレーヤー コントロールが表示されていない場合でも、ロックされた再生速度のバッジが表示されます。オフにすると、バッジはプレーヤー コントロールと併せて表示されます</string>
   <string name="morphe_hold_gesture_lock_hint">下に引いて固定</string>
-  <string name="morphe_hold_gesture_lock_release">%s をロック解除</string>
+  <string name="morphe_hold_gesture_lock_release">%s をロック</string>
   <string name="morphe_hold_gesture_press_to_swipe_summary">長押しスワイプがオンの間は使用できません。タップして変更してください</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_message">ホールド ジェスチャーとスワイプ コントロールの長押しスワイプ ジェスチャーは、いずれもタップして長押しすることから始まるため、同時に有効にできるのはどちらか一方のみです</string>
   <string name="morphe_hold_gesture_press_to_swipe_toast">「長押しスワイプ」が有効な間は、「ホールド ジェスチャー」は使用できません</string>
@@ -279,7 +281,7 @@ Discord アカウントでのログインが必要です"</string>
   <string name="morphe_keyboard_shortcut_speed_summary">ボタンを 1 回押すごとに、再生速度が 0.25 倍ずつ変動します</string>
   <string name="morphe_keyboard_shortcut_step_title">, および . でビデオをステップ移動します</string>
   <string name="morphe_keyboard_shortcut_step_summary">一時停止し、約 1 フレーム分移動します。シークはフレーム単位ではなく時間単位で行われるため、ステップは正確に次のフレームではなく、その付近のフレームで停止します</string>
-  <string name="morphe_keyboard_shortcut_start_end_title">Home で最初にジャンプ・End で最初と最後にジャンプ</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home で最初にジャンプ・End で最後にジャンプ</string>
   <string name="morphe_keyboard_shortcut_percentage_title">0 から 9 で動画内の各地点にジャンプします</string>
   <string name="morphe_keyboard_shortcut_percentage_summary">動画を 10 等分した地点にジャンプします。5 を選択した場合、ちょうど半分の地点にジャンプします</string>
   <string name="morphe_keyboard_shortcut_volume_title">↑ および ↓ キーで音量を変更します</string>
@@ -861,10 +863,10 @@ Discord アカウントでのログインが必要です"</string>
   <string name="morphe_you_button_account_switcher_title">アカウント切り替えショートカット</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">「マイページ」ボタンを長押しすると、アカウント切り替え画面が開きます</string>
-  <string name="morphe_you_tab_icon_title">「マイページ」タブのアイコン</string>
+  <string name="morphe_you_tab_icon_title">「あなた」ボタンのアイコン</string>
   <string name="morphe_you_tab_icon_entry_account_picture">アカウント写真</string>
   <string name="morphe_you_tab_icon_entry_generic">汎用アカウントアイコン</string>
-  <string name="morphe_you_tab_icon_entry_library">動画ライブラリアイコン（タブ名は「ライブラリ」）</string>
+  <string name="morphe_you_tab_icon_entry_library">ビデオライブラリのアイコン。ボタン名は「ライブラリ」です</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">オーバーレイ ボタン</string>
   <string name="morphe_overlay_buttons_screen_summary">動画プレーヤーの画面を覆うプレーヤー オーバーレイに表示するボタンを設定します</string>
@@ -1075,7 +1077,7 @@ CCボタンで現在のビデオの表示/非表示を切り替えます。「�
   <string name="morphe_caption_appearance_reset_single">単一プロファイルをリセット</string>
   <string name="morphe_caption_appearance_reset_primary_detail">メインテキスト、サイズ、行の背景、およびエッジのデフォルト設定を復元します。共有設定とセカンダリの外観はそのまま維持されます</string>
   <string name="morphe_caption_appearance_reset_secondary_detail">セカンダリテキスト、サイズ、行の背景、およびエッジのデフォルト設定を復元します。共有設定とメインの外観はそのまま維持されます</string>
-  <string name="morphe_caption_appearance_reset_profile_detail">このプロファイル的所有設定をすべてデフォルトに戻します</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">このプロファイルのすべての設定をデフォルトに戻します</string>
   <string name="morphe_caption_appearance_shared_window">ウィンドウの背景 (共有)</string>
   <string name="morphe_caption_appearance_matches_primary">メインに合わせる (%s)</string>
   <string name="morphe_caption_appearance_matches_primary_style">メインスタイルに合わせる</string>
@@ -1445,7 +1447,7 @@ Automotive レイアウト
   <string name="morphe_enhanced_ambient_mode_smoothing_title">ライトのスムージング</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">ライトがビデオに追従するまでの時間です。0に設定すると、ビデオに密接に追従します</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">光の強さ</string>
-  <string name="morphe_enhanced_ambient_mode_strength_summary">ウォッチフェイスと黒いバーの光の強さを設定します</string>
+  <string name="morphe_enhanced_ambient_mode_strength_summary">再生ページと黒いバーの光の強さを設定します</string>
   <string name="morphe_interface_ambient_colors_title">インターフェースのアンビエントカラー</string>
   <string name="morphe_interface_ambient_colors_summary">ホームおよびチャンネルページの最上部を、サムネイル、バナー、またはアバターからのソフトな光で彩ります</string>
   <string name="morphe_shorts_ambient_mode_title">ショートのアンビエント モード</string>
@@ -1751,7 +1753,7 @@ Automotive レイアウト
   <string name="morphe_show_full_feed_titles_title">フィードで動画タイトルを全文表示</string>
   <string name="morphe_show_full_feed_titles_summary">フィード、チャンネル動画、プレイリスト、登録チャンネル、視聴履歴内の長い動画タイトルを折り返して表示します</string>
   <string name="morphe_unwatched_videos_screen_title">動画の未視聴フィルタ</string>
-  <string name="morphe_unwatched_videos_screen_summary">視聴済み動画をフィルタリングし、ツールバーの切り替えスイッチを表示する場所を選択します</string>
+  <string name="morphe_unwatched_videos_screen_summary">視聴済みの動画を除外するフィルタのオン / オフを切り替えるボタンをツールバーに表示し、オンのときにフィルタを適用する場所 / 画面を設定します</string>
   <string name="morphe_hide_watched_videos_title">視聴済み動画を非表示</string>
   <string name="morphe_hide_watched_videos_summary">視聴進捗が選択した割合に達した動画を非表示にします</string>
   <string name="morphe_watched_video_percentage_title">視聴済み割合</string>
@@ -1759,21 +1761,21 @@ Automotive レイアウト
   <string name="morphe_watched_video_percentage_summary">ビデオを視聴済みとしてカウントするための最小視聴進捗率</string>
   <string name="morphe_unwatched_videos_button_title">ツールバーに切り替えボタンを表示</string>
   <string name="morphe_unwatched_videos_button_summary">未視聴の動画のみを表示するフィルタのオン / オフを切り替えるボタンをツールバーに表示します</string>
-  <string name="morphe_unwatched_videos_screens_title">切り替えボタンを表示 &amp; フィルタを適用</string>
+  <string name="morphe_unwatched_videos_screens_title">切り替えボタンを表示 &amp; フィルタを適用する場所 / 画面</string>
   <string name="morphe_unwatched_videos_home_title">ホーム</string>
   <string name="morphe_unwatched_videos_subscriptions_title">登録チャンネル</string>
   <string name="morphe_unwatched_videos_search_title">検索結果</string>
   <string name="morphe_unwatched_videos_channels_title">チャンネル ページ</string>
   <string name="morphe_unwatched_videos_related_title">関連動画</string>
   <string name="morphe_unwatched_videos_about_category_title">動画の未視聴フィルタについて</string>
-  <string name="morphe_unwatched_videos_about_summary">"動画はサムネイルの視聴進捗バーによって非表示になります
-進捗バーのない動画は常に表示されます。Shorts、再生リスト、ミックスは非表示になることはありません
-選択された画面はフィルタリングされ、ツールバーの切り替えが表示されます。関連動画はフィルタリングされますが、切り替えはありません
-ツールバーの切り替えはページを再読み込みします。ここでフィルターを変更した後は、ページを更新するか開き直すと再度フィルタリングされます"</string>
+  <string name="morphe_unwatched_videos_about_summary">"サムネイルに表示されるプログレスバーの進捗の割合によって視聴済みか未視聴かを判定し、視聴済みと判定した動画を除外します
+そのため、プログレスバーが表示されない動画は除外されません。また、ショート動画やプレイリスト、ミックスリストは除外の対象にはなりません
+有効に設定した場所 / 画面では、未視聴フィルタのオン / オフの切り替えボタンがツールバーに表示され、オンのときにはフィルタが適用されます。ただし、関連動画では、フィルタは適用されますが、切り替えボタンは表示されません
+ツールバーのボタンでオン / オフを切り替えた場合は、自動的にページが更新され、フィルタが適用 / 解除されます。設定メニューから切り替えた場合にフィルタを適用 / 解除するには、手動でページを更新または開き直してください"</string>
   <string name="morphe_unwatched_videos_show_all">すべての動画を表示する</string>
   <string name="morphe_unwatched_videos_chip">未視聴</string>
   <string name="morphe_unwatched_videos_show_unwatched">未視聴の動画のみを表示する</string>
-  <string name="morphe_unwatched_videos_refresh">未視聴フィルタを適用するには、このページを更新するか開き直してください</string>
+  <string name="morphe_unwatched_videos_refresh">このページに未視聴フィルタを適用するには、ページを更新または開き直してください</string>
   <string name="morphe_hide_videos_by_duration_screen_title">再生時間のフィルタ</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">フィードや検索結果で、短すぎる、または長すぎる動画を非表示にします</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"ホーム / 登録チャンネル / 検索において、再生時間に基づいて動画を非表示にするフィルタリングが行われます
@@ -2657,6 +2659,16 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"この設定を有効にすると、AV1 のソフトウェア デコードが使用される場合があります。
 
 AV1 での動画再生は、カクつきやコマ落ちが発生する可能性があります。"</string>
+  <string name="morphe_allow_software_av1_decoding_title">AV1のソフトウェアデコードを許可する</string>
+  <string name="morphe_allow_software_av1_decoding_summary">デバイスにAV1ハードウェアデコーダーがない場合、プロセッサを使用してAV1をデコードします。バッテリー寿命が著しく低下する可能性があります。「ビデオコーデック」を「デフォルト」に設定する必要があります</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"警告: バッテリー寿命が大幅に低下する可能性があります
+
+ソフトウェアAV1デコードは、ビデオ全体にプロセッサを使用します:
+• バッテリーの消耗が早くなります
+• デバイスが過熱し、速度が低下することがあります
+• 再生がカクついたり、フレームドロップやフリーズが発生したりすることがあります
+
+これらの問題に同意する場合のみ、これをオンにしてください。問題が発生した場合は、この設定をオフにしてください"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">JavaScript 版プレーヤー</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">統計情報にクライアントを表示</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2961,7 +2973,7 @@ AVC (H.264)
   <string name="morphe_shorts_speed_lock_locked_pill">%s の速度でロック中</string>
   <string name="morphe_shorts_speed_lock_normal_pill">通常の速度に戻る</string>
   <string name="morphe_shorts_speed_lock_slide_to_lock">下にスライドして %s をロック</string>
-  <string name="morphe_shorts_speed_lock_release_to_lock">%s をロック解除</string>
+  <string name="morphe_shorts_speed_lock_release_to_lock">離して %s をロック</string>
   <string name="morphe_shorts_speed_lock_slide_for_normal">下にスライドして通常の速度に</string>
   <string name="morphe_shorts_speed_lock_release_for_normal">指を離して通常の速度に</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->

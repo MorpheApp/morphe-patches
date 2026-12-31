@@ -36,7 +36,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">हा बदल लागू करण्यासाठी अॅप रीस्टार्ट करा</string>
   <string name="morphe_settings_restart">पुनरारंभ करा</string>
   <string name="morphe_settings_import">आयात करा</string>
-  <string name="morphe_settings_import_reset">Morphe सेटिंग्ज डीफॉल्टवर रीसेट करा</string>
+  <string name="morphe_settings_import_reset">Morphe सेटिंग्ज डीफॉल्टवर रीसेट केल्या</string>
   <string name="morphe_settings_import_success">%s सेटिंग्ज इंपोर्ट केल्या</string>
   <string name="morphe_settings_import_failure_parse">आयात अयशस्वी: %s</string>
   <string name="morphe_settings_navigate_up">वर नेव्हिगेट करा</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_tips_summary">"• ​​मार्गावर नेव्हिगेट करण्यासाठी त्यावर टॅप करा
 • ​​सेटिंगवर लाँग प्रेस करा
 • ​​शोध क्वेरी हिस्ट्रीमध्ये सेव्ह करण्यासाठी एंटर दाबा
-• ​​शोध केसिंग आणि विरामचिन्हे दुर्लक्षित करतो
+• ​​शोध अक्षरांचा आकार आणि विरामचिन्हे दुर्लक्षित करतो
 • ​​अक्षम चाइल्ड सेटिंग्जच्या वर पॅरेंट सेटिंग्ज दिसतात"</string>
   <string name="morphe_settings_search_empty_history_title">शोध इतिहास रिक्त आहे</string>
   <string name="morphe_settings_search_empty_history_summary">शोध इतिहास जतन करण्यासाठी, शोध क्वेरी टाइप करा आणि एंटर दाबा</string>
@@ -229,10 +229,10 @@ Second \"item\" text"</string>
   <string name="morphe_debug_feature_flags_manager_bisect_found">"Feature flag %s मुळे हे वर्तन होत आहे.
 
 ते आता ब्लॉक केले आहे"</string>
-  <string name="morphe_debug_feature_flags_manager_bisect_exhausted">"कोणताही feature flag सापडला नाही.
+  <string name="morphe_debug_feature_flags_manager_bisect_exhausted">"कोणताही फीचर फ्लॅग सापडला नाही.
 
-अॅपचे वर्तन feature flag द्वारे नियंत्रित केले जात असल्याचे दिसत नाही"</string>
-  <string name="morphe_debug_feature_flags_manager_bisect_exhausted_multiple">"एकही feature flag सापडला नाही.
+अॅपचे वर्तन फीचर फ्लॅग द्वारे नियंत्रित केले जात असल्याचे दिसत नाही"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_exhausted_multiple">"एकही फीचर फ्लॅग सापडला नाही.
 
 शोध प्रक्रियेत हे वर्तन आधीच नाहीसे झाले, त्यामुळे एकापेक्षा जास्त फ्लॅग संबंधित असू शकतात किंवा एखादे उत्तर चुकीचे असू शकते"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->

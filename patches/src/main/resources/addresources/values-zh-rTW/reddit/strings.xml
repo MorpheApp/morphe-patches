@@ -63,7 +63,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_start">開始自動捲動</string>
   <string name="morphe_feed_auto_scroll_pause">暫停自動捲動</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
-  <string name="morphe_snap_feed_scroll_title">快照動態快遞滾動</string>
+  <string name="morphe_snap_feed_scroll_title">貼齊式動態滾動</string>
   <string name="morphe_snap_feed_scroll_summary_on">每次快速撥動都會滑動到下一個或上一個貼文的頂部。慢速拖曳則照常滾動</string>
   <string name="morphe_snap_feed_scroll_summary_off">快速撥動可自由滾動動態</string>
   <!-- layout.feedcards.roundedPostCardsPatch -->
@@ -159,7 +159,7 @@ Second \"item\" text"</string>
   <string name="morphe_colorize_comment_indent_lines_palette_title">線條顏色</string>
   <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">彩虹 (明亮)</string>
   <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">柔和 (淡雅)</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">靜音 (與頁面融合)</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">低飽和 (與頁面融合)</string>
   <!-- layout.communities.hideCommunitiesShelfPatch -->
   <string name="morphe_hide_communities_shelf_title">隱藏社群專區</string>
   <string name="morphe_hide_communities_shelf_summary">隱藏 Reddit 上的相關或推薦社群專區</string>
@@ -704,8 +704,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_viewed_posts_entry_opened">我開啟過的貼文</string>
   <string name="morphe_hide_viewed_posts_entry_opened_or_seen">我開啟過或在動態消息中看過的貼文</string>
   <string name="morphe_viewed_posts_title">已閱貼文</string>
-  <string name="morphe_viewed_posts_summary">搜尋並重新開啟由「隱藏已閱貼文」儲存的貼文</string>
-  <string name="morphe_viewed_posts_empty">尚無已閱貼文。請開啟「隱藏已閱貼文」並瀏覽動態消息</string>
+  <string name="morphe_viewed_posts_summary">搜尋並重新開啟由「隱藏已觀看貼文」儲存的貼文</string>
+  <string name="morphe_viewed_posts_empty">尚無已閱貼文。請開啟「隱藏已觀看貼文」並瀏覽動態消息</string>
   <string name="morphe_viewed_posts_search_hint">搜尋標題或社群</string>
   <string name="morphe_viewed_posts_no_match">找不到貼文</string>
   <string name="morphe_viewed_posts_filter_all">全部</string>
@@ -717,7 +717,7 @@ Second \"item\" text"</string>
   <string name="morphe_viewed_posts_clear_confirm">要從此清單中移除所有貼文嗎？它們可能會再次出現在您的動態消息中</string>
   <!-- layout.swipeposts.swipePostsPatch -->
   <string name="morphe_swipe_posts_title">滑動貼文</string>
-  <string name="morphe_swipe_posts_summary">在動態消息中向左或向右滑動貼文以執行操作。需要開啟「停用首頁動態消息滑動」或關閉「首頁動態消息分頁」。您滑動的貼文將被視為已閱讀，適用於「隱藏已閱讀貼文」</string>
+  <string name="morphe_swipe_posts_summary">在動態消息中向左或向右滑動貼文以執行操作。需要開啟「停用首頁動態消息滑動」或關閉「首頁動態消息分頁」。您滑動的貼文將被視為已閱讀，適用於「隱藏已觀看貼文」</string>
   <string name="morphe_swipe_posts_right_title">向右滑動</string>
   <string name="morphe_swipe_posts_right_summary">向右滑動貼文時會發生什麼事</string>
   <string name="morphe_swipe_posts_left_title">向左滑動</string>
@@ -737,7 +737,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_posts_label_show_fewer">顯示較少</string>
   <string name="morphe_swipe_posts_label_report">舉報</string>
   <string name="morphe_swipe_posts_label_menu">更多</string>
-  <string name="morphe_swipe_posts_viewed_needs_hide">請開啟「隱藏已檢視貼文」以使用「標記為已檢視」</string>
+  <string name="morphe_swipe_posts_viewed_needs_hide">請開啟「隱藏已觀看貼文」以使用「標記為已檢視」</string>
   <string name="morphe_swipe_posts_action_unavailable">此貼文無法使用此操作</string>
   <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <string name="morphe_volume_key_navigation_title">音量鍵導覽</string>

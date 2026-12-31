@@ -21,7 +21,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Įjungti SponsorBlock</string>
-  <string name="morphe_sb_enabled_ai_hint">Automatiškai praleisti rėmėjų įstalas, įžagas, pabaigas ir kitus segmentus</string>
+  <string name="morphe_sb_enabled_ai_hint">Automatiškai praleisti reklamas, įžangas, pabaigas ir kitus segmentus</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock yra bendruomenės kuriama sistema, leidžianti praleisti erzinančias YouTube vaizdo įrašų dalis</string>
   <string name="morphe_sb_player_button_title">Rodyti SponsorBlock mygtuką</string>
   <string name="morphe_sb_player_button_summary">Prideda mygtuką į vaizdo įrašų grotuvą, kad būtų galima balsuoti už SponsorBlock segmentus arba pateikti naujus</string>
@@ -57,7 +57,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_offline_segments_summary">Leidžia praleisti atsisiųstų vaizdo įrašų segmentus būnant be interneto</string>
   <string name="morphe_sb_toast_on_connection_error_summary">Rodo pranešimą, kai SponsorBlock serveris nepasiekiamas</string>
   <string name="morphe_sb_track_skip_count_title">Įjungti praleidimų skaičiaus sekimą</string>
-  <string name="morphe_sb_track_skip_count_summary">Siunčia praleidimų skaičius į SponsorBlock lyderių lentelę, kad būtų stebima, kiek laiko sutaupoma</string>
+  <string name="morphe_sb_track_skip_count_summary">Siunčia praleidimų skaičių į SponsorBlock lyderių lentelę, kad būtų stebima, kiek laiko sutaupoma</string>
   <string name="morphe_sb_min_segment_duration_title">Minimali segmento trukmė</string>
   <string name="morphe_sb_min_segment_duration_summary">Segmentai, trumpesni už šią reikšmę (sekundėmis), nebus rodomi arba praleidžiami</string>
   <string name="morphe_sb_min_segment_duration_invalid">Neteisinga trukmė</string>
@@ -157,7 +157,7 @@ Jis jau egzistuoja"</string>
   <string name="morphe_sb_vote_failed_forbidden">Nepavyko balsuoti už segmentą: %s</string>
   <string name="morphe_sb_vote_submitted">Balsas išsiųstas į SponsorBlock</string>
   <string name="morphe_sb_vote_downvote_submitted">Neigiamas balsas išsiųstas į SponsorBlock</string>
-  <string name="morphe_sb_vote_undo_submitted">Balsas pašalinimas išsiųstas į SponsorBlock</string>
+  <string name="morphe_sb_vote_undo_submitted">Balso pašalinimas išsiųstas į SponsorBlock</string>
   <string name="morphe_sb_vote_category">Keisti kategoriją</string>
   <string name="morphe_sb_vote_no_segments">Nėra segmentų, už kuriuos balsuoti</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

@@ -42,7 +42,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_navigate_up">Navegar cara arriba</string>
   <string name="morphe_settings_search_hint">Buscar axustes</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
-  <string name="morphe_switches_dialog_summary">%1$s de %2$s activates</string>
+  <string name="morphe_switches_dialog_summary">%1$s de %2$s activados</string>
   <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
   <string name="morphe_settings_depends_on">Depende de: %s</string>
   <string name="morphe_settings_depends_on_title">Depende de</string>
@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Marcar todos os axustes como vistos</string>
   <string name="morphe_settings_new_indicator_clear_summary">Eliminar o punto de todos os axustes e opcións novos</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Marcar todos os axustes como vistos?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Elimínase o punto de todos os novos axustes e opcións. Os axustes engadidos por futuras actualizacións seguirán destacadas</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Elimínase o punto de todos os novos axustes e opcións. Os axustes engadidos por futuras actualizacións seguirán destacados</string>
   <string name="morphe_show_menu_icons_title">Amosar os icones de configuración de Morphe</string>
   <string name="morphe_settings_menu_copy_path">Copiado: %s</string>
   <string name="morphe_language_title">Idioma de Morphe</string>
@@ -99,7 +99,7 @@ Para traducir novas linguas ou mellorar as traducións existentes, visita morphe
   <string name="morphe_settings_export_file">Exportar a ficheiro</string>
   <string name="morphe_settings_export_file_success">Ajustes exportados con éxito</string>
   <string name="morphe_settings_export_file_failed">Fallo ao exportar os axustes</string>
-  <string name="morphe_settings_export_private_data_warning">"As súas configuracións contén datos privados como unha clave API, unha cookie ou un token de conta.
+  <string name="morphe_settings_export_private_data_warning">"As súas configuracións conteñen datos privados como unha clave API, unha cookie ou un token de conta.
 
 Os datos privados son como unha contrasinal e nunca deben compartirse"</string>
   <string name="morphe_settings_copy_too_large_title">A configuración é demasiado grande para copiala</string>
@@ -149,7 +149,7 @@ Exporte os axustes a un ficheiro para gardalos todos, ou copie sen os axustes m�
   <string name="morphe_settings_about_contributor_commits">+%s commits</string>
   <string name="morphe_settings_about_contributor_profile">Perfil de GitHub</string>
   <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Supports</string>
+  <string name="morphe_settings_about_supporters">Apoiadores</string>
   <string name="morphe_settings_about_supporters_summary">Apoiadores en Open Collective</string>
   <string name="morphe_settings_about_supporters_become">Converteute nun apoiador</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
@@ -183,7 +183,7 @@ Non se che notificará de ningún evento inesperado"</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Rexistros de depuración copiados</string>
   <string name="morphe_debug_logs_failed_to_export">Fallo ao exportar os rexistros de depuración: %s</string>
   <string name="morphe_debug_feature_flags_manager_title">Xestor de bandeiras de funcións</string>
-  <string name="morphe_debug_feature_flags_manager_summary">Xestorar as bandeiras de funcións booleanas</string>
+  <string name="morphe_debug_feature_flags_manager_summary">Xestionar as bandeiras de funcións booleanas</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Buscar sinalizadores de funcións…</string>
   <!-- Keep short, four of these are shown in one row. -->
   <string name="morphe_debug_feature_flags_manager_filter_inactive">Non activo (%s)</string>
@@ -243,7 +243,7 @@ O comportamento desapareceu anteriormente na busca, polo que poden estar implica
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="microg_toast_not_installed_message">MicroG non está instalado. Instálao</string>
   <string name="microg_dialog_title">Acción necesaria</string>
-  <string name="microg_dialog_old_microg_title">Réguese un novo MicroG</string>
+  <string name="microg_dialog_old_microg_title">Requírese un novo MicroG</string>
   <string name="microg_dialog_old_microg_message">"Esta aplicación agora precisa do novo MicroG e xa non funciona co MicroG antigo que ten instalado.
 
 O MicroG antigo non pode actualizarse ao novo. Toque para abrir a páxina web, e logo descargue e instale o novo MicroG.
@@ -327,7 +327,7 @@ Se queres a experiencia sen problemas, &lt;b&gt;desinstala&lt;/b&gt; esta e inst
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
   <string name="morphe_about_screen_title">Acerca de</string>
   <string name="morphe_ads_screen_title">Anuncios</string>
-  <string name="morphe_misc_screen_title">Miscelánes</string>
+  <string name="morphe_misc_screen_title">Miscelánea</string>
   <string name="morphe_navigation_bar_screen_title">Barra de navegación</string>
   <string name="morphe_post_buttons_screen_title">Botóns das publicacións</string>
   <string name="morphe_custom_branding_icon_title">Icona da aplicación</string>
@@ -335,7 +335,7 @@ Se queres a experiencia sen problemas, &lt;b&gt;desinstala&lt;/b&gt; esta e inst
   <string name="morphe_hide_create_button_title">Ocultar botón Crear</string>
   <string name="morphe_hide_post_comment_button_title">Ocultar o botón Comentar</string>
   <string name="morphe_sanitize_sharing_links_summary">Elimina os parámetros de consulta de seguimento dos ligazóns compartidas</string>
-  <string name="morphe_sanitize_sharing_links_title">Limpar enlaces compartidos</string>
+  <string name="morphe_sanitize_sharing_links_title">Limpar ligazóns compartidas</string>
   <string name="morphe_settings_add">Engadir</string>
   <string name="morphe_settings_clear">Limpar</string>
   <string name="morphe_settings_close">Pechar</string>
@@ -358,7 +358,7 @@ Se queres a experiencia sen problemas, &lt;b&gt;desinstala&lt;/b&gt; esta e inst
   <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano non é compatible con este dispositivo</string>
   <string name="morphe_settings_ai_search_summary_gemini_nano">Busca axustes describindo o que queres. Utiliza Gemini Nano no dispositivo</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Busca axustes describindo o que queres. Utiliza Gemma AI no dispositivo</string>
-  <string name="morphe_settings_ai_search_summary_unavailable">A busca por IA está dispoñible nos teléfonos máis recents</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">A busca por IA está dispoñible nos teléfonos máis recentes</string>
   <string name="morphe_settings_ai_search_delete_title">Eliminar a descarga da busca por IA?</string>
   <string name="morphe_settings_ai_search_delete_message">Libera %s. Se elixe de novo Gemma Embeddings, descárgase outra vez via Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Eliminar</string>
@@ -371,7 +371,7 @@ Se queres a experiencia sen problemas, &lt;b&gt;desinstala&lt;/b&gt; esta e inst
   <string name="morphe_settings_assistant_model_failed">A busca por IA non puido iniciarse neste teléfono. Usando a busca por palabras en seu lugar</string>
   <string name="morphe_settings_assistant_model_download">Descargar a busca por IA</string>
   <string name="morphe_settings_assistant_model_download_title">Descargar a busca por IA?</string>
-  <string name="morphe_settings_assistant_model_download_message">A busca por IA atopa axustes polo que quere dicir, non só polas palabras que escribe. Descarga %s unha vez e execútase no seu teléfono, polo que o que escribe nunca sae desel</string>
+  <string name="morphe_settings_assistant_model_download_message">A busca por IA atopa axustes polo que quere dicir, non só polas palabras que escribe. Descarga %s unha vez e execútase no seu teléfono, polo que o que escribe nunca sae dese teléfono</string>
   <string name="morphe_settings_assistant_model_download_confirm">Descargar</string>
   <string name="morphe_settings_assistant_model_cancel">Cancelar descarga</string>
   <string name="morphe_settings_assistant_model_downloading">Descargando a busca de IA… %s%%</string>

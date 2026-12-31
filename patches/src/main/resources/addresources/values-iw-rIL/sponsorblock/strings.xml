@@ -21,12 +21,12 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">הפעל את SponsorBlock</string>
-  <string name="morphe_sb_enabled_ai_hint">דלג על נספחים, פתיחים, סגירים ומקטעים אחרים באופן אוטומטי</string>
+  <string name="morphe_sb_enabled_ai_hint">דלג על חסויות, פתיחים, סיומים ומקטעים אחרים באופן אוטומטי</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock היא מערכת מבוססת המונים לדילוג על חלקים מעצבנים של סרטוני YouTube</string>
   <string name="morphe_sb_player_button_title">הצג כפתור SponsorBlock</string>
   <string name="morphe_sb_player_button_summary">מוסיף כפתור לנגן הווידאו להצבעה על מקטעי SponsorBlock, או להגשת מקטעים חדשים</string>
   <string name="morphe_sb_square_layout_title">השתמש בפריסה מרובעת</string>
-  <string name="morphe_sb_square_layout_summary">משתמש בפינות מרובעות עבור כפתורי ובקרות SponsorBlock</string>
+  <string name="morphe_sb_square_layout_summary">משתמש בפינות מרובעות עבור כפתורים ובקרות SponsorBlock</string>
   <string name="morphe_sb_compact_skip_button_title">השתמש בלחצן דילוג קומפקטי</string>
   <string name="morphe_sb_compact_skip_button_summary">מקטין את רוחב כפתור \'דילוג\' כדי לחסוך במקום</string>
   <string name="morphe_sb_auto_hide_skip_button_title">הסתר לחצן דילוג באופן אוטומטי</string>
@@ -37,7 +37,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_title">משך הודעת דילוג קופצת</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">קבע כמה זמן ההתראה לביטול תישאר גלויה</string>
   <string name="morphe_sb_video_length_without_segments_title">הצג אורך סרטון ללא מקטעים</string>
-  <string name="morphe_sb_video_length_without_segments_summary">מחסיר את כל הקטעים ממשך הסרטון הכולל המוצג בסרגל החיפוש</string>
+  <string name="morphe_sb_video_length_without_segments_summary">מחסיר את כל הקטעים ממשך הסרטון הכולל המוצג בסרגל ההתקדמות</string>
   <string name="morphe_sb_chapters_title">הצג פרקים של SponsorBlock</string>
   <string name="morphe_sb_chapters_entry_1">אף פעם</string>
   <string name="morphe_sb_chapters_entry_2">העדף פרקים מקוריים</string>
@@ -46,7 +46,7 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">פרקים</string>
   <string name="morphe_sb_create_segment_category_title">יצירת מקטעים חדשים</string>
-  <string name="morphe_sb_create_new_segment_step_summary">כמות החיפוש של כפתורי התאמת הזמן (במילישניות)</string>
+  <string name="morphe_sb_create_new_segment_step_summary">כמות הקפיצה של כפתורי התאמת הזמן (במילישניות)</string>
   <string name="morphe_sb_guidelines_title">הנחיות לשליחה</string>
   <string name="morphe_sb_guidelines_summary">הנחיות כוללות חוקים וטיפים ליצירת מקטעים חדשים</string>
   <string name="morphe_sb_guidelines_popup_title">עקוב אחר ההנחיות</string>
@@ -136,7 +136,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_skip_automatically">דלג באופן אוטומטי</string>
   <string name="morphe_sb_skip_automatically_once">דלג באופן אוטומטי פעם אחת</string>
   <string name="morphe_sb_skip_showbutton">הצג לחצן דילוג</string>
-  <string name="morphe_sb_skip_seekbaronly">הצג בסרגל דילוג</string>
+  <string name="morphe_sb_skip_seekbaronly">הצג בסרגל ההתקדמות</string>
   <string name="morphe_sb_skip_ignore">השבת</string>
   <string name="morphe_sb_submit_failed_invalid">לא ניתן לשלוח את המקטע: %s</string>
   <string name="morphe_sb_submit_failed_timeout">המערכת SponsorBlock מושבתת באופן זמני</string>

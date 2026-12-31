@@ -183,7 +183,7 @@ JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// รันโค้ดเมื่อหน้าเว็บโหลดเสร็จแล้ว console.error จะแสดงในบันทึกการดีบั็ก
+// รันโค้ดเมื่อหน้าเว็บโหลดเสร็จแล้ว console.error จะแสดงในบันทึกการดีบัก
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>

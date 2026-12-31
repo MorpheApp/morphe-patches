@@ -88,7 +88,7 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_folder_reset">Արտահանման թղթապանակը վերակայված է</string>
   <string name="morphe_export_download_folder_missing">Չհաջողվեց գտնել արտահանման թղթապանակը %s</string>
   <string name="morphe_export_download_flyout_title">Արտահանել սարքի մեջ</string>
-  <string name="morphe_export_download_canceled">Արտահանումը չեղիացվեց</string>
+  <string name="morphe_export_download_canceled">Արտահանումը չեղարկվեց</string>
   <string name="morphe_offline_video_quality_1440p">Quad HD (1440p)</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Անհատական</string>
@@ -139,7 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView-ն անջատված է կամ տեղադրված չէ:
 
-Տեսանյութի andարձակման համար անհրաժեշտ է Android System WebView-ն: Միացրեք այն և թարմացրեք մինչև վերջին տարբերակը:
+Տեսանյութի արձակման համար անհրաժեշտ է Android System WebView-ն: Միացրեք այն և թարմացրեք մինչև վերջին տարբերակը:
 
 Սեղմեք OK՝ Android System WebView-ն բացելու համար"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView-ն հնացած է (%s տարբերակ):
@@ -147,7 +147,7 @@ Second \"item\" text"</string>
 Տեսանյութի արձակումը կարող է ձախողվել, մինչև Android System WebView-ն թարմացվի մինչև վերջին տարբերակը:
 
 Սեղմեք OK՝ Android System WebView-ն բացելու համար"</string>
-  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView-ը տեղադրված չէ: Տեղադրեք այն՝ տեսանյութի հետևումը շտկելու համար</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView-ը տեղադրված չէ: Տեղադրեք այն՝ տեսանյութի վերարտադրումը շտկելու համար</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
   <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Փորձեք միացնել. Տեսանյութերի հոսքերի կեղծում &gt; Մուտք Android VR</string>
@@ -242,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 • Եթե Google-ը դադարեցնի մուտքը, տեսանյութերը կնվագեն առանց մուտքի, մինչև նորից մուտք գործելը
 • Մուտքից դուրս գալը նաև կդուրս գցի այս սարքը YouTube կայքից"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Վեբ մուտքի ժամկետն անցել է, փորձեք նորից մուտք գործել</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Դուրս եք գալել YouTube կայքից</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Դուրս եք եկել YouTube կայքից</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\'-ը հասանելի չէ: Տեղադրեք կամ միացրեք այն մուտք գործելու համար</string>
   <string name="morphe_oauth2_connection_failure_timeout">OAuth2-ը ժամանակավորապես հասանելի չէ (API-ի ժամանակը սպառվել է)</string>
   <string name="morphe_oauth2_connection_failure_status_400">\'Android VR\'-ի մուտքի ժամկետն անցել է, փորձեք նորից մուտք գործել VR</string>
@@ -277,13 +277,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_prioritize_video_quality_dialog">Եթե այս կարգավորումը անջատված է, ապա հին տեսանյութերի համար տեսանյութի որակի տարբերակները կարող են չցուցադրվել</string>
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">Անջատել DRC աուդիոն</string>
-  <string name="morphe_disable_drc_audio_stream_summary">Հնչեցնում է բնօրինակ աուդիոն՝ սեղմված դինամիկ տիրույքով տարբերակի փոխարեն</string>
+  <string name="morphe_disable_drc_audio_stream_summary">Հնչեցնում է բնօրինակ աուդիոն՝ սեղմված դինամիկ տիրույթով տարբերակի փոխարեն</string>
   <string name="morphe_disable_loudness_normalization_title">Անջատել բարձրության նորմալացումը</string>
-  <string name="morphe_disable_loudness_normalization_summary">Հնչեցնում է բարձր աուդիոն իր բնօրինակ ծավալով՝ այն ստանդարտ մակարդակիまで իջեցնելու փոխարեն</string>
+  <string name="morphe_disable_loudness_normalization_summary">Հնչեցնում է բարձր աուդիոն իր բնօրինակ ծավալով՝ այն ստանդարտ մակարդակի իջեցնելու փոխարեն</string>
   <!-- misc.audio.focus.ignoreAudioFocusPatch -->
   <string name="morphe_ignore_audio_focus_title">Անտեսել աուդիո ֆոկուսը</string>
-  <string name="morphe_ignore_audio_focus_ai_hint">Խառնեք ձայնը երաժշտության, խաղերի, փոդքասթների կամ մեկ այլ հավելվածի հոսքի հետ, առանց որ-មួយի կանգարեցնելու մյուսին</string>
-  <string name="morphe_ignore_audio_focus_summary">Հնչում է միաժամանակ այլ հավելվածների հետ, որոնք միացնում կամ ձայնագրում են ձայնը: Վերարտադրումը նաև չի կանգարեցվում հեռախոսազանգերի կամ զարթուցիչների ժամանակ</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Խառնեք ձայնը երաժշտության, խաղերի, փոդքասթների կամ մեկ այլ հավելվածի հոսքի հետ, առանց որևէ մեկի կանգնեցնելու մյուսին</string>
+  <string name="morphe_ignore_audio_focus_summary">Հնչում է միաժամանակ այլ հավելվածների հետ, որոնք միացնում կամ ձայնագրում են ձայնը: Վերարտադրումը նաև չի կանգնեցվում հեռախոսազանգերի կամ զարթուցիչների ժամանակ</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Հարկադիր բնօրինակ աուդիո լեզու</string>
   <string name="morphe_force_original_audio_summary">Միշտ միացնում է տեսանյութի բնօրինակ ձայնային գիծը՝ դուբլյաժված տարբերակի փոխարեն</string>
@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effect_entry_none">Անջատված</string>
   <string name="morphe_video_effects_custom_title">Խմբագրել տեսանյութի էֆեկտները</string>
   <string name="morphe_video_effects_custom_summary">Փոխել, վերանվանել, ջնջել կամ ավելացնել տեսանյութի էֆեկտներ: Էֆեկտները շեյդերային կոդ են, ուստի AI չատբոտը կարող է գրել նորերը</string>
-  <string name="morphe_video_effects_custom_empty">Տեսանյութերի էֆեկտներ չկան: Չափելու համար հպեք \"Ավելացնել էֆեկտ\" կոճակին</string>
+  <string name="morphe_video_effects_custom_empty">Տեսանյութերի էֆեկտներ չկան: Ստեղծելու համար հպեք \"Ավելացնել էֆեկտ\" կոճակին</string>
   <string name="morphe_video_effects_custom_add">Ավելացնել էֆեկտ</string>
   <string name="morphe_video_effects_custom_restore">Վերականգնել լռելյայն արժեքները</string>
   <string name="morphe_video_effects_custom_add_title">Նոր էֆեկտ</string>
@@ -347,12 +347,12 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">Ստիպում է տեսանյութերին օգտագործել \'youtu.be\' URL-ի կրճատված ձևաչափը</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Հիշել տեսանյութի որակը</string>
-  <string name="morphe_remember_video_quality_last_selected_ai_hint">Պահպանեք ձեր ընտրած կետայնությունը, փոխարենը որ հավելվածը փոխի այն</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Պահպանեք ձեր ընտրած լուծաչափը, փոխարենը որ հավելվածը փոխի այն</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Կիրառում է ձեր կողմից ընտրված որակը բոլոր հաջորդ տեսանյութերի համար</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Որակի փոփոխության ծանուցումներ</string>
-  <string name="morphe_remember_video_quality_last_selected_toast_summary">Ցուցադրում է ծանուցում, երբ պահպանվում է նոր լռlots-որակը</string>
-  <string name="morphe_remember_video_quality_toast_mobile">Բջջային կապի լռlots-որակը փոխվեց՝ %s</string>
-  <string name="morphe_remember_video_quality_toast_wifi">Wi-Fi-ի լռlots-որակը փոխվեց՝ %s</string>
+  <string name="morphe_remember_video_quality_last_selected_toast_summary">Ցուցադրում է ծանուցում, երբ պահպանվում է նոր լռելյայն որակը</string>
+  <string name="morphe_remember_video_quality_toast_mobile">Բջջային կապի լռելյայն որակը փոխվեց՝ %s</string>
+  <string name="morphe_remember_video_quality_toast_wifi">Wi-Fi-ի լռելյայն որակը փոխվեց՝ %s</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_litho_title">Litho լոգավորում</string>
   <string name="morphe_debug_litho_entry_disabled">Անջատված</string>
@@ -387,7 +387,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
   <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG-ը չկարողացավ ստանալ տեսանյութերը դիտելու համար անհրաժեշտ տվյալները
 
-Միացրեք \"Կեղծել տեսանյութերի հոսքերը\"-ն՝ ընկարումը ուղղելու համար"</string>
+Միացրեք \"Կեղծել տեսանյութերի հոսքերը\"-ն՝ վերարտադրումը ուղղելու համար"</string>
   <string name="morphe_microg_stream_spoofing_dialog_turn_on">Միացնել</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Կեղծել հավելվածի տարբերակը</string>
@@ -420,13 +420,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_failed_to_load">Անհատական տառատեսակը չհաջողվեց բեռնել և այն անջատվել է</string>
   <!-- layout.liquidglass.baseLiquidGlassPatch -->
   <string name="morphe_glass_style_title">Ապակու ոճը</string>
-  <string name="morphe_glass_style_summary">Մգնամուտ ապակին ঘোմնում է իր հետևում գտնվողը, լիքվիդ ապակին նաև ծռുകեցնում է այն: «Անջատված» տարբերակն անջատում է ապակին ամենուր, անկախ նրանից, թե ինչ է ընտրված ստորև</string>
+  <string name="morphe_glass_style_summary">Մգնամուտ ապակին մշուշում է իր հետևում գտնվողը, լիքվիդ ապակին նաև ծռեցնում է այն: «Անջատված» տարբերակն անջատում է ապակին ամենուր, անկախ նրանից, թե ինչ է ընտրված ստորև</string>
   <string name="morphe_glass_style_entry_frosted">Մգնամուտ</string>
   <string name="morphe_glass_style_entry_liquid">Լիքվիդ</string>
   <!-- layout.glassmenus.glassMenusPatch -->
   <string name="morphe_glass_menus_screen_title">Մենյուներ</string>
   <string name="morphe_glass_menus_title">Միացնել ապակյա մենյուները</string>
-  <string name="morphe_glass_menus_summary">Ցուցադրում է մենյուները և ներքևի վահանակները ապակե էֆեկտով, ընդ որում դրանց հետևի բովանդակությունը լինում է 흐ողված</string>
+  <string name="morphe_glass_menus_summary">Ցուցադրում է մենյուները և ներքևի վահանակները ապակե էֆեկտով, ընդ որում դրանց հետևի բովանդակությունը լինում է լղոզված</string>
   <string name="morphe_glass_menus_opacity_summary">Որքանով է մենյուն ծածկում լղոզված բովանդակությունը (0-ն թափանցիկ է, 100-ը՝ անթափանց)</string>
   <string name="morphe_glass_menus_blur_title">Մշուշում</string>
   <string name="morphe_glass_menus_blur_summary">Որքանով է լղոզված մենյուի հետևի բովանդակությունը</string>
@@ -506,7 +506,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_search">Որոնում</string>
   <string name="morphe_change_start_page_entry_subscriptions">Բաժանորդագրություններ</string>
   <string name="morphe_change_start_page_title">Մեկնարկային էջ</string>
-  <string name="morphe_change_start_page_ai_hint">Թե որ թեթևը կամ էջը բացվի հավելվածը, օրինակ՝ Բաժանորդագրություններ, Բացահայտումներ կամ Գրադարան</string>
+  <string name="morphe_change_start_page_ai_hint">Թե որ թերթը կամ էջը բացվի հավելվածը, օրինակ՝ Բաժանորդագրություններ, Բացահայտումներ կամ Գրադարան</string>
   <string name="morphe_action_buttons_screen_title">Գործողությունների կոճակներ</string>
   <string name="morphe_flyout_menu_screen_title">Ցուցակիչ մենյու</string>
   <string name="morphe_miniplayer_screen_title">Մինի-նվագիչ</string>

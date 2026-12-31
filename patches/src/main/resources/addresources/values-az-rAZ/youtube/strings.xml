@@ -168,7 +168,9 @@ Discord hesabınıza daxil olmağınızı tələb edir"</string>
   <string name="morphe_download_audio_language_title">Üstünlük verilmiş audio yükləmə dili</string>
   <string name="morphe_download_audio_language_summary">Bu dildə audio trek olmayan videolar standart treki saxlayır</string>
   <string name="morphe_download_audio_language_summary_default">Yükləmələr videonun standart audio trekini saxlayır</string>
+  <string name="morphe_download_audio_language_summary_original">Yükləmələr videonun dublyaj edilmiş versiyası əvəzinə orijinal audio trekini saxlayır</string>
   <string name="morphe_download_audio_language_entry_default">Standart audio trek</string>
+  <string name="morphe_download_audio_language_entry_original">Orijinal dil</string>
   <string name="morphe_download_quality_about_title">1080p mövcud deyil</string>
   <string name="morphe_download_quality_about_summary">Tətbiqdaxili yükləmələr 1080p təklif etmirsə, Qabaqcıl tənzimləmələrdə \"Cihaz ölçülərini saxtalaşdırı\" aktivləşdir</string>
   <string name="morphe_export_video_download_load_failed">Video formatlarını yükləmək olmadı</string>
@@ -861,10 +863,10 @@ Ayarlara daxil olmaq üçün Ayarlar düyməsini aşağıdakı vasitələrlə ak
   <string name="morphe_you_button_account_switcher_title">Hesab dəyişdirici qısayolu</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Hesab dəyişdiricisini açmaq üçün \"Siz\" düyməsini uzun basın</string>
-  <string name="morphe_you_tab_icon_title">\'Sən\' sekmə ikonu</string>
+  <string name="morphe_you_tab_icon_title">Siz düyməsinin ikonu</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Hesab şəkli</string>
   <string name="morphe_you_tab_icon_entry_generic">Ümumi hesab ikonu</string>
-  <string name="morphe_you_tab_icon_entry_library">Video kitabxana ikonu, sekme Kitabxana adlanır</string>
+  <string name="morphe_you_tab_icon_entry_library">Video kitabxanasının ikonu və düymə Kitabxana adlanır</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Örtük düymələri</string>
   <string name="morphe_overlay_buttons_screen_summary">Video oynadıcı üzərində hansı düymələr görünür seç</string>
@@ -2656,6 +2658,16 @@ Bu problemləri müşahidə etsəniz, bu tənzimləməni söndürün"</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Bu tənzimləməni aktivləşdirmək proqram təminatlı AV1 kodlayıcı istifadə edə bilər.
 
 Video oynatma AV1 ilə ilişə bilər və ya kadrlar buraxıla bilər"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Proqram təminatı vasitəsilə AV1 dekodlaşdırmasına icazə verin</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Cihazda aparat AV1 dekoderi yoxdursa, AV1-i dekodlaşdırmaq üçün prosessordan istifadə edir. Batareya ömrü çox zəif ola bilər. \'Video kodeki\' ayarının \'Defolt\' olaraq təyin edilməsi tələb olunur</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Xəbərdarlıq: Batareya ömrü xeyli pisləşə bilər
+
+Yazılım AV1 dekodlaşdırılması bütün video üçün prosessordan istifadə edir:
+• Batareyanız daha sürətlə tükənəcək
+• Cihaz həddindən artıq qıza və ləngiyə bilər
+• Oxutma kəsintili ola bilər, kadrlar itə və ya donma baş verə bilər
+
+Yalnız bu problemləri qəbul edirsinizsə, bunu aktivləşdirin. Onları müşahidə etdikdə bu parametrləri söndürün"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Oynadıcı JavaScript seçimi</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">\'İstək üçün Statistikada\' saxtalaşdırmanı göstər</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

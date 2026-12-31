@@ -86,7 +86,7 @@ Bi cih bike ku navê pakêtê rast e û serlêdan sazkirî ye"</string>
   <string name="morphe_export_download_folder_change">Foldera biguherîne</string>
   <string name="morphe_export_download_folder_changed">Foldera exportê hat guhertin</string>
   <string name="morphe_export_download_folder_reset">Foldera exportê hat resetkirin</string>
-  <string name="morphe_export_download_folder_missing">Foldsra exportê %s nehat dîtin</string>
+  <string name="morphe_export_download_folder_missing">Foldera exportê %s nehat dîtin</string>
   <string name="morphe_export_download_flyout_title">Export bike ber bi amûrê ve</string>
   <string name="morphe_export_download_canceled">Export hat betalkirin</string>
   <string name="morphe_offline_video_quality_1440p">Quad HD (1440p)</string>
@@ -117,7 +117,7 @@ Ji bo guhertina îkonê li her derê, dîsa patch bikin û vebijarka patch-a 'Ap
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
   <string name="morphe_check_watch_history_domain_name_dialog_title">Îlanê Morphe</string>
-  <string name="morphe_check_watch_history_domain_name_dialog_message">Dîroka lêdirîna we nayê paranormalkirin.&lt;br&gt;&lt;br&gt;Ev yek bi gelemperî ji ber blokerê DNS-ê yê reklamên yan proxyyên torê ye.&lt;br&gt;&lt;br&gt;Ji bo rastkirina vê, &lt;b&gt;s.youtube.com&lt;/b&gt; bike whitelists yan jî hemû blokerên DNS û proxyyan bigire</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_message">Dîroka lêdirîna we nayê tomarkirin.&lt;br&gt;&lt;br&gt;Ev yek bi gelemperî ji ber blokerê DNS-ê yê reklamên yan proxyyên torê ye.&lt;br&gt;&lt;br&gt;Ji bo rastkirina vê, &lt;b&gt;s.youtube.com&lt;/b&gt; bike whitelists yan jî hemû blokerên DNS û proxyyan bigire</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Sextekirina streamên vîdyoyê</string>
   <string name="morphe_spoof_video_streams_screen_summary">Sextekirina klyentê mîheng bike da ku pirsgirêkên lîstinê nebin</string>
@@ -137,14 +137,14 @@ Heke hûn bikarhênerê YouTube Premium bin, dibe ku ev mîheng ne hewce be"</st
   <string name="morphe_spoof_video_streams_user_dialog_message">Girtina vê mîhengê dibe ku bibe sedema pirsgirêkan di lîstina vîdyoyan de</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView hatiyê veguherand yan jî nehatî sazkirin.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView neçalak e yan jî nehatiye sazkirin.
 
 Ji bo lîstana vîdyoyan Android System WebView pêwîst e. Wê veke û nû bikeye versiyona herî dawî.
 
 Li OK bitikîne da ku Android System WebView veke"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView kevn e (versiyona %s).
 
-Heta ku Android System WebView neyê nûkirin, dibe ku lîstana vîdyoyan biseke.
+Heta ku Android System WebView neyê nûkirin, dibe ku lîstana vîdyoyan bi ser nakeve.
 
 Li OK bitikîne da ku Android System WebView veke"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView nehati sazkirin. Ji bo çareserkirina lîstkirina vîdyoyê wê sazkirin</string>
@@ -161,7 +161,7 @@ Motor tenê streamên vîdyoyê yên wan klîyentan deobfuscate dike ku hewcedar
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Skrîptletên motora JavaScript bi ser neketin: %s</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Skriptletên rûpela malperê</string>
-  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Koda JavaScript di rûpela websaytê de ku klîyentên Web û Mobile Web vedikin ji bo girtina şansê streaming, gava rûpel dest bi barkirinê dike, tê xebitandin
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Koda JavaScript di rûpela websaytê de ku klîyentên Web û Mobile Web vedikin ji bo wergirtina danişîna streamingê, gava rûpel dest bi barkirinê dike, tê xebitandin
 
 Xeletek dikare streamingên vîdyoyê yên van klîyentan rawestîne"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
@@ -248,8 +248,8 @@ Ji bo têketinê, li jêr li ser berdewam bikin"</string>
   <string name="morphe_oauth2_connection_failure_status_400">Têketina \'Android VR\' qediya, dîsa hewl bidin ku li VR-ê têkevin</string>
   <string name="morphe_oauth2_connection_failure_status">OAuth2 bi demî neyê gihîştin (statû %s)</string>
   <string name="morphe_oauth2_connection_failure_generic">OAuth2 niha bi demkî ne amade ye</string>
-  <string name="morphe_oauth2_connection_failure_auth_not_approved">Nikare li VR-ê bikeve: rastandina malperê nehat pejirandin</string>
-  <string name="morphe_oauth2_connection_failure_auth_error">Nikare li VR-ê bikeve: %s</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">Nikare li VR-ê têkeve: rastandina malperê nehat pejirandin</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">Nikare li VR-ê têkeve: %s</string>
   <string name="morphe_oauth2_toast_reset">Ji \'Android VR\' derketî</string>
   <string name="morphe_oauth2_toast_invalid">Tokena rastandina VR nederbasdar e, dîsa li VR-ê têkevin</string>
   <!-- misc.medianotification.mediaNotificationControlsPatch -->
@@ -277,13 +277,13 @@ Ji bo têketinê, li jêr li ser berdewam bikin"</string>
   <string name="morphe_prioritize_video_quality_dialog">Heke ev mîheng neçalak be, vîdyoyên kevn dibe ku tu vebijarkên kalîteyê nîşan nedin</string>
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">Dengê DRC neçalak bike</string>
-  <string name="morphe_disable_drc_audio_stream_summary">Li şûna versiyona bi remedyên dînamîk ên sivikkirî, dengê orîjînal lê dide</string>
+  <string name="morphe_disable_drc_audio_stream_summary">Li şûna versiyona bi pêçana dînamîk a sivikkirî, dengê orîjînal lê dide</string>
   <string name="morphe_disable_loudness_normalization_title">Normalîzekirina dengê bilind ravegire</string>
   <string name="morphe_disable_loudness_normalization_summary">Li şûna wê ku dengê bilind bikişîne xwarê ber bi asteke standard, dengê bilind bi qenciya wê ya orîjînal lê dide</string>
   <!-- misc.audio.focus.ignoreAudioFocusPatch -->
   <string name="morphe_ignore_audio_focus_title">Focusa dengê paşguh kirin</string>
-  <string name="morphe_ignore_audio_focus_ai_hint">Deng bi muzîk, lîban, podcastan an jî streamek ji aplikasyoneke din re tevlî bike bêyî ku yek ji wan ya din rawestîne</string>
-  <string name="morphe_ignore_audio_focus_summary">Di heman demê de bi aplikasyonên din ên ku deng lê dixebitin an tomar dikin re dixebite. Playback ji bo wanên telefonê yan jî alarman nayê rawestandin</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Deng bi muzîk, lîstikan, podcastan an jî streamek ji aplikasyoneke din re tevlî bike bêyî ku yek ji wan ya din rawestîne</string>
+  <string name="morphe_ignore_audio_focus_summary">Di heman demê de bi aplikasyonên din ên ku deng lê dixebitin an tomar dikin re dixebite. Playback ji bo bangên telefonê yan jî alarman nayê rawestandin</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Zimanê dengê orjînal bi zorê bike</string>
   <string name="morphe_force_original_audio_summary">Her dem şopa dengê orjînal ya vîdyoyê dilîze, ne guhertoya dublajkirî</string>
@@ -298,7 +298,7 @@ Ji bo têketinê, li jêr li ser berdewam bikin"</string>
   <string name="morphe_video_effect_entry_none">Girtî</string>
   <string name="morphe_video_effects_custom_title">Efektên vîdyoyê biguherîne</string>
   <string name="morphe_video_effects_custom_summary">Efektên vîdyoyê biguherîne, navê wan biguherîne, jê bibe an zêde bike. Efekt kodeyên shader in, lewma chatbotekî AI dikare yên nû binivîse</string>
-  <string name="morphe_video_effects_custom_empty">Tuje efektên vîdyoyê nînin. Ji bo çêkirina yekê li \"Efektê zêde bike\" bitikîne</string>
+  <string name="morphe_video_effects_custom_empty">Tu efektên vîdyoyê nînin. Ji bo çêkirina yekê li \"Efektê zêde bike\" bitikîne</string>
   <string name="morphe_video_effects_custom_add">Efektê zêde bike</string>
   <string name="morphe_video_effects_custom_restore">Vegerîne default</string>
   <string name="morphe_video_effects_custom_add_title">Efektê nû</string>
@@ -347,8 +347,8 @@ Ji AI'yê kodeke kurttir bixwaze, yan kodê bi parçan paste bike"</string>
   <string name="morphe_replace_links_with_shortener_summary">Vîdyoyan neçar dike ku forma URL-ya kurt a \'youtu.be\' bikar bînin</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Kêşiya vîdyoyê bi bîr bîne</string>
-  <string name="morphe_remember_video_quality_last_selected_ai_hint">Çareseriya ku we hilbijartî biparêze li şûma ku app wê biguherîne</string>
-  <string name="morphe_remember_video_quality_last_selected_summary">Hêlbijartina kêşiya we ya destan li hemû vîdyoyên pêşerojêyî biComposable dike</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Çareseriya ku we hilbijartî biparêze li şûna ku app wê biguherîne</string>
+  <string name="morphe_remember_video_quality_last_selected_summary">Hêlbijartina kêşiya we ya destan li hemû vîdyoyên pêşerojêyî bicîh dike</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Agahdariyên guherîna kêşiyê</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Dema kalîteya pêşdebir a nû tê tomarkirin agahdarî nîşan dide</string>
   <string name="morphe_remember_video_quality_toast_mobile">Kêşiya mobaylê ya pêşdebir hate guhertin bo: %s</string>
@@ -391,7 +391,7 @@ Ji bo rastkirina lêdanê 'Xapandina streamên vîdyoyê' veke"</string>
   <string name="morphe_microg_stream_spoofing_dialog_turn_on">Vekirin</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Sextekirina guhertoya serlêdanê</string>
-  <string name="morphe_spoof_app_version_ai_hint">Sînemayek û layoutekî kevin ê appê bîneve</string>
+  <string name="morphe_spoof_app_version_ai_hint">Xuyan û layouta kevin a appê vegerîne</string>
   <string name="morphe_spoof_app_version_summary">Serverê dixapîne ku hûn guhertoyek kevntir a serlêdanê bikar tînin da ku taybetmendiyên kevn vegerînin</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Guhertoya sepanê dê bo guhertoyeke kevntir were xapandin.
 
@@ -417,7 +417,7 @@ Heke paşê were girtin, pêşniyar tê kirin ku daneyên sepanê paqij bikin da
   <string name="morphe_custom_font_file_title">Dosyaya fonta taybet</string>
   <string name="morphe_custom_font_file_summary">Dosyaye fonteke TTF an OTF hilbijêre</string>
   <string name="morphe_custom_font_file_invalid">Dosyaya hatî hilbijartin fonteke TTF an OTF nîne</string>
-  <string name="morphe_custom_font_failed_to_load">Fonta taybet nehat barkirin û hat guhertinye girtî</string>
+  <string name="morphe_custom_font_failed_to_load">Fonta taybet nehat barkirin û hat neçalak kirin</string>
   <!-- layout.liquidglass.baseLiquidGlassPatch -->
   <string name="morphe_glass_style_title">Stîla şûşeya</string>
   <string name="morphe_glass_style_summary">Şûşeya xîlkandî tiştên li pişt xwe xîlk dike, şûşeya şil jî wan dijire. \'Off\' şûşeyê li her derê radike, çi be çi li jêr hatibe hilbijartin</string>
@@ -427,7 +427,7 @@ Heke paşê were girtin, pêşniyar tê kirin ku daneyên sepanê paqij bikin da
   <string name="morphe_glass_menus_screen_title">Menuyan</string>
   <string name="morphe_glass_menus_title">Menuyên şeffaf çalak bike</string>
   <string name="morphe_glass_menus_summary">Menuyan û rûpelên jêrîn wekî şûşeyê nîşan dide, bi naverineke blurkirî li pişt wan</string>
-  <string name="morphe_glass_menus_opacity_summary">Çiqas menu naveroka blur kirî weşandine (0 şeffaf e, 100 tîr e)</string>
+  <string name="morphe_glass_menus_opacity_summary">Çiqas menu naveroka blur kirî vedigire (0 şeffaf e, 100 tîr e)</string>
   <string name="morphe_glass_menus_blur_title">Blur</string>
   <string name="morphe_glass_menus_blur_summary">Çiqas naveroka li pişt menu blur dibe</string>
   <string name="morphe_glass_menus_dim_title">Tîrkirin</string>
@@ -448,9 +448,9 @@ Heke paşê were girtin, pêşniyar tê kirin ku daneyên sepanê paqij bikin da
   <string name="morphe_ryd_estimated_like_title">Hezkirinên texmînî nîşan bide</string>
   <string name="morphe_ryd_estimated_like_summary">Hejmara hezkirinên texmînî nîşan dide li ser vîdyoyên ku afirîner hezkirin neçalak kiriye</string>
   <string name="morphe_ryd_toast_on_connection_error_summary">Dema ku servera Return YouTube Dislike nayê gihîştin hişyarî nîşan dide</string>
-  <string name="morphe_ryd_attribution_summary">"Return YouTube Dislike hejmarên dislike ên ku YouTube di sala 2021'an de veşartibû dîsa zindî dike. Hejmar ji daneyên ku beriya rakirinê hatine arşîvkirin tên û ji bo vîdyoyên nû li gorî vote'yên bikaranhatîyên wê tên xประมาณkirin, lewma ew Approximate in û her çend rojan own dîtin
+  <string name="morphe_ryd_attribution_summary">"Return YouTube Dislike hejmarên dislike ên ku YouTube di sala 2021'an de veşartibû dîsa zindî dike. Hejmar ji daneyên ku beriya rakirinê hatine arşîvkirin tên û ji bo vîdyoyên nû li gorî vote'yên bikaranhatîyên wê tên texmînkirin, lewma ew nêzîkî ne û her çend rojan carekê nûve dibin
 
-ID'ya vîdyoya ku hûn temaşe dikin ji bo Return YouTube Dislike API tê şandin, û like û dislike'ên we bi awayekî anonîm têne şandin da ku xประมาณkirin bêne baştirkirin"</string>
+ID'ya vîdyoya ku hûn temaşe dikin ji bo Return YouTube Dislike API tê şandin, û like û dislike'ên we bi awayekî anonîm têne şandin da ku texmînan bêne baştirkirin"</string>
   <!-- Statistic strings are shown in the settings only when Morphe debug mode is enabled. Typical users will never see these. -->
   <string name="morphe_ryd_statistics_category_title">Statîstîkên API-ya Return YouTube Dislike ya vê cîhazê</string>
   <string name="morphe_ryd_statistics_getFetchCallResponseTimeAverage_title">Demê bersîva API-yê, bi navînî</string>
@@ -474,7 +474,7 @@ ID'ya vîdyoya ku hûn temaşe dikin ji bo Return YouTube Dislike API tê şandi
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_group_content_title">Naverok</string>
   <string name="morphe_settings_group_playback_title">Dudan</string>
-  <string name="morphe_settings_group_integrations_title">Entegraksyon</string>
+  <string name="morphe_settings_group_integrations_title">Entegrasyon</string>
   <string name="morphe_settings_group_app_title">App</string>
   <string name="morphe_comments_screen_title">Şîrove</string>
   <string name="morphe_feed_screen_title">Fîd</string>
@@ -524,7 +524,7 @@ ID'ya vîdyoya ku hûn temaşe dikin ji bo Return YouTube Dislike API tê şandi
   <string name="morphe_copy_code">Koda kopî bike</string>
   <string name="morphe_corner_radius_title">Tîrêja qunyasê</string>
   <string name="morphe_do_not_show_again">Dîsa nîşan nede</string>
-  <string name="morphe_download_force_4k_title">Berhevkirina berdestbûna daxistina 4K</string>
+  <string name="morphe_download_force_4k_title">Berdestbûna daxistina 4K bi zor bike</string>
   <string name="morphe_glass_opacity_title">Şeffafiya şûşê</string>
   <string name="morphe_header_logo_title">Logoya jorîn</string>
   <string name="morphe_header_logo_ai_hint">Logo ya li kuna kurteya jorîn a rûpela sereke</string>
@@ -549,10 +549,10 @@ ID'ya vîdyoya ku hûn temaşe dikin ji bo Return YouTube Dislike API tê şandi
   <string name="morphe_hide_video_ads_title">Reklamên vîdyoyê veşêre</string>
   <string name="morphe_loading">Barkirin…</string>
   <string name="morphe_name">Nav</string>
-  <string name="morphe_navigation_bar_glass_size_button_spacing">Sipasiya bişkojan</string>
+  <string name="morphe_navigation_bar_glass_size_button_spacing">Valahiya bişkojan</string>
   <string name="morphe_navigation_bar_glass_size_buttons_shown">Bişkojan hatin nîşandan: %1$s ji %2$s</string>
   <string name="morphe_navigation_bar_glass_size_height">Bilindî</string>
-  <string name="morphe_navigation_bar_glass_size_width">Berita herî mezin</string>
+  <string name="morphe_navigation_bar_glass_size_width">Firehiya herî mezin</string>
   <string name="morphe_navigation_bar_glass_title">Şirîta navîgasyonê ya şûşe çalak bike</string>
   <string name="morphe_navigation_buttons_order_title">Rêza bişkokên navîgasyonê</string>
   <string name="morphe_navigation_buttons_order_summary">Bişkokan bikşîne da ku rêza wan di şirîta navîgasyonê de biguherî</string>

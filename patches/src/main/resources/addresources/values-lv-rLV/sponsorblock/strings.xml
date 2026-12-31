@@ -24,7 +24,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_ai_hint">Automātiski izlaist sponsorus, intro, outro un citus segmentus</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock ir kopienas veidota sistēma, lai izlaistu kaitinošas daļas YouTube video</string>
   <string name="morphe_sb_player_button_title">Rādīt SponsorBlock pogu</string>
-  <string name="morphe_sb_player_button_summary">Pievieno pogu video plejerim, lai baltu par SponsorBlock segmentiem vai iesniegtu jaunus</string>
+  <string name="morphe_sb_player_button_summary">Pievieno pogu video plejerim, lai balsotu par SponsorBlock segmentiem vai iesniegtu jaunus</string>
   <string name="morphe_sb_square_layout_title">Izmantot kvadrātveida izkārtojumu</string>
   <string name="morphe_sb_square_layout_summary">Izmantot kvadrātveida stūrus SponsorBlock pogām un vadības elementiem</string>
   <string name="morphe_sb_compact_skip_button_title">Izmantot kompaktu izlaišanas pogu</string>
@@ -40,8 +40,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_video_length_without_segments_summary">Atņem visus segmentus no kopējā video ilguma, kas rādīts meklēšanas joslā</string>
   <string name="morphe_sb_chapters_title">Rādīt SponsorBlock nodaļas</string>
   <string name="morphe_sb_chapters_entry_1">Nekad</string>
-  <string name="morphe_sb_chapters_entry_2">Dots prioritāte oriģinālajām nodaļām</string>
-  <string name="morphe_sb_chapters_entry_3">Dots prioritāte SponsorBlock nodaļām</string>
+  <string name="morphe_sb_chapters_entry_2">Dot priekšroku oriģinālajām nodaļām</string>
+  <string name="morphe_sb_chapters_entry_3">Dot priekšroku SponsorBlock nodaļām</string>
   <string name="morphe_sb_chapters_entry_4">Apvienot ar oriģinālajām nodaļām</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Nodaļas</string>
@@ -79,7 +79,7 @@ Second \"item\" text"</string>
 Tajā ietilpst jūsu privātais lietotāja ID. Esiet piesardzīgi, kopīgojot šo informāciju"</string>
   <string name="morphe_sb_settings_import_successful">Iestatījumi veiksmīgi importēti</string>
   <string name="morphe_sb_settings_import_failed">Importēšana neizdevās: %s</string>
-  <string name="morphe_sb_settings_import_partial">"Dažas iestatījumus neizdevās importēt:
+  <string name="morphe_sb_settings_import_partial">"Dažus iestatījumus neizdevās importēt:
 %s"</string>
   <string name="morphe_sb_settings_export_failed">Eksportēšana neizdevās: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Jūsu iestatījumos ir privāts SponsorBlock lietotāja ID.
@@ -103,7 +103,7 @@ Jūsu lietotāja ID ir līdzīgi kā parole, un to nedrīkst kopīgot"</string>
   <string name="morphe_sb_segments_preview">Priekšskats / Kopsavilkums</string>
   <string name="morphe_sb_segments_preview_summary">Klippu apkopojums, kas rāda, kas būs tālāk vai kas notika video vai citos sērijas video, kur visa informācija tiek atkārtota citā vietā</string>
   <string name="morphe_sb_segments_filler">Atkāpes / Joki</string>
-  <string name="morphe_sb_segments_filler_summary">Tangenciālas ainas vai joki, kas nav nepieciešami, lai saprastu galveno video saturu. Neskaitāmas sadaļas, kas sniedz kontekstu vai fona informāciju</string>
+  <string name="morphe_sb_segments_filler_summary">Tangenciālas ainas vai joki, kas nav nepieciešami, lai saprastu galveno video saturu. Neietver sadaļas, kas sniedz kontekstu vai fona informāciju</string>
   <string name="morphe_sb_segments_nomusic">Mūzika: sadaļa bez mūzikas</string>
   <string name="morphe_sb_segments_nomusic_summary">Tikai lietošanai mūzikas video. Mūzikas video fragmenti bez mūzikas, kas vēl nav aptvertas ar citu kategoriju</string>
   <string name="morphe_sb_skip_button_compact">Izlaist</string>
@@ -134,7 +134,7 @@ Jūsu lietotāja ID ir līdzīgi kā parole, un to nedrīkst kopīgot"</string>
   <string name="morphe_sb_skipped_filler">Izlaista atkāpe</string>
   <string name="morphe_sb_skipped_nomusic">Izlaista sadaļa bez mūzikas</string>
   <string name="morphe_sb_skipped_unsubmitted">Izlaists neiesniegts segments</string>
-  <string name="morphe_sb_skipped_multiple_segments">Izlaists vairāki segmenti</string>
+  <string name="morphe_sb_skipped_multiple_segments">Izlaisti vairāki segmenti</string>
   <string name="morphe_sb_skip_automatically">Izlaist automātiski</string>
   <string name="morphe_sb_skip_automatically_once">Izlaist automātiski vienreiz</string>
   <string name="morphe_sb_skip_showbutton">Rādīt izlaišanas pogu</string>
@@ -163,7 +163,7 @@ Tas jau eksistē"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">no %1$s līdz %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_votes">Balzes %s</string>
+  <string name="morphe_sb_vote_segment_votes">Balsis %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Bloķēts</string>
   <!-- Shown after the score of a segment that is hidden because the user downvoted it. -->
@@ -175,7 +175,7 @@ Tas jau eksistē"</string>
   <string name="morphe_sb_new_segment_title">Jauns SponsorBlock segments</string>
   <string name="morphe_sb_new_segment_create">Izveidot jaunu segmentu</string>
   <string name="morphe_sb_new_segment_rewind">Atgriezties atpakaļ</string>
-  <string name="morphe_sb_new_segment_forward">Tiesīt uz priekšu</string>
+  <string name="morphe_sb_new_segment_forward">Soli uz priekšu</string>
   <string name="morphe_sb_new_segment_preview">Segmenta priekšskatījums</string>
   <string name="morphe_sb_new_segment_mark_start">Sākums</string>
   <string name="morphe_sb_new_segment_mark_end">Beigas</string>

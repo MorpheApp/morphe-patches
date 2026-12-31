@@ -168,7 +168,9 @@ Erfordert die Anmeldung mit deinem Discord-Konto"</string>
   <string name="morphe_download_audio_language_title">Bevorzugte Download-Audiosprache</string>
   <string name="morphe_download_audio_language_summary">Videos ohne Audiospur in dieser Sprache speichern die Standardspur</string>
   <string name="morphe_download_audio_language_summary_default">Downloads speichern die Standard-Audiospur des Videos</string>
+  <string name="morphe_download_audio_language_summary_original">Downloads speichern die Original-Audiospur des Videos anstelle einer synchronisierten Version</string>
   <string name="morphe_download_audio_language_entry_default">Standard-Audiospur</string>
+  <string name="morphe_download_audio_language_entry_original">Originalsprache</string>
   <string name="morphe_download_quality_about_title">1080p nicht verfügbar</string>
   <string name="morphe_download_quality_about_summary">Wenn In-App-Downloads kein 1080p anbieten, aktiviere \"Geräteabmessungen vortäuschen\" in den erweiterten Einstellungen</string>
   <string name="morphe_export_video_download_load_failed">Videoformate konnten nicht geladen werden</string>
@@ -861,10 +863,10 @@ Um auf die Einstellungen zuzugreifen, aktivieren Sie den Einstellungen-Button ü
   <string name="morphe_you_button_account_switcher_title">Kürzel für Kontowechsel</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Halte die Schaltfläche \"Du\" gedrückt, um den Kontowechsel zu öffnen</string>
-  <string name="morphe_you_tab_icon_title">\'Du\'-Tab-Symbol</string>
+  <string name="morphe_you_tab_icon_title">Symbol für die Schaltfläche \"Du\"</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Kontobild</string>
   <string name="morphe_you_tab_icon_entry_generic">Allgemeines Kontosymbol</string>
-  <string name="morphe_you_tab_icon_entry_library">Symbol für die Videobibliothek, der Tab heißt Bibliothek</string>
+  <string name="morphe_you_tab_icon_entry_library">Symbol für die Videomediathek, und die Schaltfläche heißt Mediathek</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Overlay-Schaltflächen</string>
   <string name="morphe_overlay_buttons_screen_summary">Wähle aus, welche Schaltflächen über dem Videoplayer angezeigt werden.</string>
@@ -2651,11 +2653,21 @@ Wenn Sie diese Probleme bemerken, schalten Sie diese Einstellung aus"</string>
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Die Anmeldung bei Android VR ist erforderlich</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• Die Qualität kann auf 720p beschränkt sein</string>
-  <string name="morphe_spoof_video_streams_av1_title">\"Android VR\" / \"visionOS\" AV1 erlauben</string>
-  <string name="morphe_spoof_video_streams_av1_summary">Erlaubt softwareseitige AV1-Dekodierung bei Verwendung des \"Android VR\" / \"visionOS\"-Clients</string>
+  <string name="morphe_spoof_video_streams_av1_title">\'Android VR\' / \'visionOS\' AV1 erlauben</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Erlaubt softwareseitige AV1-Dekodierung, wenn der \"Android VR\" / \"visionOS\" Client verwendet wird</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Durch Aktivierung dieser Einstellung kann Software-AV1-Decodierung verwendet werden.
 
 Die Videowiedergabe mit AV1 kann stottern oder Bilder überspringen"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Software-AV1-Dekodierung zulassen</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Verwendet den Prozessor zur Dekodierung von AV1, wenn das Gerät keinen Hardware-AV1-Dekoder besitzt. Die Akkulaufzeit kann sehr schlecht sein. Erfordert die Einstellung \"Standard\" für den \"Videocodec\"</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Warnung: Die Akkulaufzeit kann deutlich schlechter sein
+
+Software-AV1-Dekodierung nutzt den Prozessor für das gesamte Video:
+• Ihr Akku wird schneller leer
+• Das Gerät kann überhitzen und langsamer werden
+• Die Wiedergabe kann ruckeln, Frames verlieren oder einfrieren
+
+Aktivieren Sie dies nur, wenn Sie diese Probleme akzeptieren. Wenn Ihnen diese auffallen, deaktivieren Sie diese Einstellung"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Player-JavaScript-Variante</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Spoofing in „Statistiken für Nerds“ anzeigen</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

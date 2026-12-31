@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Đã đăng xuất khỏi trang web YouTube</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' không khả dụng. Hãy cài đặt hoặc bật nó để đăng nhập</string>
   <string name="morphe_oauth2_connection_failure_timeout">OAuth2 tạm thời không khả dụng (API đã hết thời gian chờ)</string>
-  <string name="morphe_oauth2_connection_failure_status_400">\'Phiên đăng nhập Android VR đã hết hạn, hãy thử đăng nhập lại vào VR</string>
+  <string name="morphe_oauth2_connection_failure_status_400">Phiên đăng nhập \'Android VR\' đã hết hạn, hãy thử đăng nhập lại vào VR</string>
   <string name="morphe_oauth2_connection_failure_status">OAuth2 tạm thời không khả dụng (trạng thái %s)</string>
   <string name="morphe_oauth2_connection_failure_generic">OAuth2 tạm thời không khả dụng</string>
   <string name="morphe_oauth2_connection_failure_auth_not_approved">Không thể đăng nhập vào VR vì xác thực qua trang web không được chấp thuận</string>
@@ -325,7 +325,7 @@ Yêu cầu AI cung cấp mã ngắn hơn, hoặc dán mã thành từng phần"<
   <string name="morphe_proxy_host_summary">Nhập tên miền hoặc địa chỉ IP của máy chủ proxy</string>
   <string name="morphe_proxy_port_title">Cổng proxy</string>
   <string name="morphe_proxy_port_summary">Cổng của máy chủ proxy</string>
-  <string name="morphe_proxy_https_title">Dùng HTTP proxy</string>
+  <string name="morphe_proxy_https_title">Dùng HTTPS proxy</string>
   <string name="morphe_proxy_https_summary">Kết nối đến máy chủ proxy bằng HTTPS thay vì HTTP</string>
   <string name="morphe_proxy_auth_enabled_title">Xác thực proxy</string>
   <string name="morphe_proxy_auth_enabled_summary">Gửi xác thực Basic kèm theo các yêu cầu proxy</string>

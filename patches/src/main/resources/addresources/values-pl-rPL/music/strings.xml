@@ -493,8 +493,10 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Umożliwia zamknięcie miniodtwarzacza przesunięciem w dół</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Przycisk Wstecz otwiera stronę główną przed zamknięciem aplikacji</string>
-  <string name="morphe_music_back_opens_home_summary">Cofnięcie z innej zakładki otwiera stronę główną. Na stronie głównej dwukrotne cofnięcie zamyka aplikację</string>
+  <string name="morphe_music_back_action_title">Powrót z karty</string>
+  <string name="morphe_music_back_action_entry_close_app">Zamknij aplikację</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Otwórz zakładkę Główna, cofnij dwa razy, aby zamknąć</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Otwórz zakładkę Główna, cofnij raz, aby zamknąć</string>
   <string name="morphe_music_back_opens_home_toast">Cofnij ponownie, aby zamknąć aplikację</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Ukryj przycisk Główna</string>
@@ -726,6 +728,8 @@ Okładka pliku z urządzenia jest wyświetlana tylko wtedy, gdy zalogujesz się 
   <string name="morphe_music_yandex_music_video_shot_title">Klipy filmowe Yandex Music</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Wyświetla klip filmowy Yandex Music jako tło odtwarzacza, jeśli utwór go posiada. Niedostępne we wszystkich krajach</string>
   <string name="morphe_music_artwork_background_brightness_title">Jasność filmu w tle</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Ukryj dolny gradient</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Wyświetla film w tle aż do samego dołu odtwarzacza, bez gradientu zasłaniającego jego dolną część</string>
   <string name="morphe_music_apple_music_artwork_title">Animowane okładki z Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">Wyświetla animowaną okładkę albumu z Apple Music w odtwarzaczu, jeśli album ją posiada</string>
   <string name="morphe_music_animated_artwork_priority_title">Preferowana okładka</string>
@@ -926,6 +930,8 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_show_current_button_summary">Podczas ręcznego przewijania tekstu utworu wyświetla przycisk pozwalający wrócić do aktualnie śpiewanego wersu</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Pokaż przycisk \"Pełny ekran\"</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Podczas ręcznego przewijania tekstu wyświetla przycisk rozwijający tekst na pełny ekran</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Pełnoekranowy tekst w orientacji poziomej</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">Na tabletach w orientacji poziomej przycisk Tekst otwiera tekst utworu na pełnym ekranie</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Okładka w trybie poziomym na pełnym ekranie</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Wyświetla okładkę albumu obok tekstu w orientacji poziomej. Wyłącz, aby tekst zajmował całą szerokość. Okładka służy również jako proste sterowanie odtwarzaniem: przesuń w lewo lub w prawo, aby przełączać utwory, przesuń w górę lub w dół, aby przełączyć tytuł i wykonawcę, dotknij, aby odtworzyć lub wstrzymać, oraz przytrzymaj, aby przełączać style okładki</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Tekst na pełnym ekranie</string>

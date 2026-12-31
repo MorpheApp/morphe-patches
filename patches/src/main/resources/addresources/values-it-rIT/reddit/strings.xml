@@ -67,7 +67,7 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_summary_on">Ogni scorrimento rapido porta in cima al post successivo o precedente. I trascinamenti lenti scorrono normalmente</string>
   <string name="morphe_snap_feed_scroll_summary_off">Gli scorrimenti rapidi fanno scorrere il feed liberamente</string>
   <!-- layout.feedcards.roundedPostCardsPatch -->
-  <string name="morphe_feed_cards_title">Postcard arrotondate</string>
+  <string name="morphe_feed_cards_title">Schede dei post arrotondate</string>
   <string name="morphe_feed_cards_summary_on">I post del feed vengono mostrati come schede arrotondate con spazio intorno ad esse</string>
   <string name="morphe_feed_cards_summary_off">I post del feed vengono mostrati come un elenco piatto con linee di divisione</string>
   <string name="morphe_feed_cards_ai_hint">Trasforma i post del feed in schede arrotondate separate invece di un elenco piatto con linee di divisione</string>
@@ -82,8 +82,8 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_count_summary">Quanti post successivi si accumulano sopra la barra inferiore</string>
   <string name="morphe_feed_cards_stack_dim_amount_title">Oscuramento pila</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Quanto le schede nella pila sfumano nello sfondo. 0 le disattiva</string>
-  <string name="morphe_feed_cards_stack_blur_amount_title">Sfocatura stack</string>
-  <string name="morphe_feed_cards_stack_blur_amount_summary">Quante schede nello stack sono sfocate. 0 le disattiva</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Sfocatura pila</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Quante schede nella pila sono sfocate. 0 le disattiva</string>
   <!-- layout.postcardstyle.postCardStylePatch -->
   <string name="morphe_post_card_style_preview">Anteprima di una scheda post</string>
   <string name="morphe_post_card_style_title">Stile scheda post</string>
@@ -95,7 +95,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_title">Pulsanti della scheda</string>
   <string name="morphe_post_card_buttons_summary">Vetro per i pulsanti fluttuanti sull\'immagine. Effetto satinato e sfocatura colore di ciò che sta dietro su Android 14 e versioni successive</string>
   <string name="morphe_post_card_buttons_entry_frosted">Satinato</string>
-  <string name="morphe_post_card_buttons_entry_clear">Cancella</string>
+  <string name="morphe_post_card_buttons_entry_clear">Trasparente</string>
   <string name="morphe_post_card_buttons_entry_color">Colore</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar di alta qualità</string>
@@ -158,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_colorize_comment_indent_lines_summary">Assegna a ogni livello di risposta un proprio colore di linea, così i thread lunghi sono più facili da seguire</string>
   <string name="morphe_colorize_comment_indent_lines_palette_title">Colori delle linee</string>
   <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">Arcobaleno (brillante)</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">Pastello (soft)</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">Pastello (morbido)</string>
   <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">Tenue (si fonde con la pagina)</string>
   <!-- layout.communities.hideCommunitiesShelfPatch -->
   <string name="morphe_hide_communities_shelf_title">Nascondi lo scaffale delle community</string>
@@ -181,7 +181,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_text_title">Copia testo</string>
   <string name="morphe_copy_text_summary">Consente di selezionare e copiare il testo nei post e nei commenti</string>
   <!-- layout.doubletap.doubleTapUpvotePatch -->
-  <string name="morphe_double_tap_upvote_title">Tocca due volte per votare positamente</string>
+  <string name="morphe_double_tap_upvote_title">Tocca due volte per votare positivamente</string>
   <string name="morphe_double_tap_upvote_summary">Tocca due volte un post nel feed per votarlo positivamente. Un singolo tocco apre il post subito dopo, così i due gesti possono essere distinti</string>
   <!-- layout.emojireply.commentEmojiReplyPatch -->
   <string name="morphe_comment_emoji_reply_title">Risposta con emoji con pressione prolungata</string>
@@ -193,7 +193,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_title">Mantieni la posizione del feed</string>
   <string name="morphe_keep_feed_position_summary">Mantiene il feed nella stessa posizione dopo aver chiuso un post, un\'immagine o un video, invece di spostare il post aperto in cima</string>
   <!-- layout.feedscroll.feedFollowSwipePatch -->
-  <string name="morphe_feed_follows_swipe_title">Il feed segue i post scorruti</string>
+  <string name="morphe_feed_follows_swipe_title">Il feed segue i post scorsi</string>
   <string name="morphe_feed_follows_swipe_summary">Dopo aver scorso tra i post, il feed si trova all\'ultimo post visualizzato invece che al post aperto per primo</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Filtri flair</string>
@@ -227,7 +227,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_title">Stile barra personalizzato</string>
   <string name="morphe_glass_navigation_bar_summary">Mostra la barra di navigazione come una capsula fluttuante sopra il feed. Sui tablet, la barra laterale ha lo stesso aspetto</string>
   <string name="morphe_glass_navigation_bar_blur_title">Sfocatura</string>
-  <string name="morphe_glass_navigation_bar_blur_summary">Quanto la pagina dietro la barra sia sfocata quando l\'effetto è Sbrinato (Android 12 e versioni successive). A 0, e prima di Android 12, la barra è tinta</string>
+  <string name="morphe_glass_navigation_bar_blur_summary">Quanto la pagina dietro la barra sia sfocata quando l\'effetto è Satinato (Android 12 e versioni successive). A 0, e prima di Android 12, la barra è tinta</string>
   <string name="morphe_glass_navigation_bar_color_title">Colore</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automatico</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Chiaro</string>
@@ -282,7 +282,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">L\'evidenziazione scorre verso il pulsante selezionato</string>
   <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">L\'evidenziazione si sposta sul pulsante selezionato senza scorrere</string>
   <string name="morphe_glass_navigation_bar_strength_title">Contrasto</string>
-  <string name="morphe_glass_navigation_bar_strength_entry_clear">Disattiva</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_clear">Trasparente</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Bilanciato</string>
   <string name="morphe_glass_navigation_bar_strength_entry_solid">Solido</string>
   <string name="morphe_glass_navigation_bar_style_title">Effetto</string>
@@ -360,7 +360,7 @@ Second \"item\" text"</string>
   <string name="morphe_home_feed_tabs_summary">Mostra le schede Per te, Seguiti e Popolari nel feed home e consente di scorrere tra di esse. Per Seguiti è necessario un account connesso</string>
   <!-- layout.navigation.hideNavigationButtonsPatch -->
   <string name="morphe_navigation_bar_profile_button_title">Pulsante profilo nella barra superiore</string>
-  <string name="morphe_navigation_bar_profile_button_summary_on">Tu è stato rimosso dalla barra di navigazione. Tocca l\'icona del profilo nella barra superiore per aprirlo</string>
+  <string name="morphe_navigation_bar_profile_button_summary_on">La voce Tu è stata rimossa dalla barra di navigazione. Tocca l\'icona del profilo nella barra superiore per aprirlo</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Rimuove Tu dalla barra di navigazione e lo mostra come icona nella barra superiore</string>
   <string name="morphe_navigation_bar_shortcut_auto_scroll">Scorri</string>
   <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Scorrimento automatico del feed (play/pausa)</string>
@@ -453,7 +453,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_notification_swipe_delete_title">Disabilita scorrimento per eliminare le notifiche</string>
   <string name="morphe_disable_notification_swipe_delete_summary">Impedisce l\'eliminazione accidentale durante lo scorrimento a sinistra. Le notifiche possono ancora essere eliminate dal menu Altro</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
-  <string name="morphe_disable_post_detail_swipe_title">Disattiva swipe dettagli post</string>
+  <string name="morphe_disable_post_detail_swipe_title">Disattiva lo swipe dei dettagli del post</string>
   <string name="morphe_disable_post_detail_swipe_summary">Scorrere lateralmente in un post non aprirà più il post successivo o precedente</string>
   <!-- layout.posttext.showPostTextInFeedPatch -->
   <string name="morphe_show_post_text_in_feed_title">Mostra il testo del post nel feed</string>

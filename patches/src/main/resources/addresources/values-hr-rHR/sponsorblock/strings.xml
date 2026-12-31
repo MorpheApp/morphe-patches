@@ -57,7 +57,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_offline_segments_summary">Omogućuje preskakanje segmenata preuzetih videozapisa dok ste izvan mreže</string>
   <string name="morphe_sb_toast_on_connection_error_summary">Prikazuje obavijest kada SponsorBlock poslužitelj nije dostupan</string>
   <string name="morphe_sb_track_skip_count_title">Omogući praćenje broja preskakanja</string>
-  <string name="morphe_sb_track_skip_count_summary">Šalje broj preskakanja na SponsorBlock leaderboard kako bi se pratilo koliko je vremena uštedjeno</string>
+  <string name="morphe_sb_track_skip_count_summary">Šalje broj preskakanja na SponsorBlock top listu kako bi se pratilo koliko je vremena uštedjeno</string>
   <string name="morphe_sb_min_segment_duration_title">Minimalno trajanje segmenta</string>
   <string name="morphe_sb_min_segment_duration_summary">Segmenti kraći od ove vrijednosti (u sekundama) neće biti prikazani niti preskočeni</string>
   <string name="morphe_sb_min_segment_duration_invalid">Neispravno trajanje vremena</string>
@@ -79,7 +79,7 @@ Second \"item\" text"</string>
 To uključuje vaš privatni korisnički ID. Obavezno ovo mudro podijelite"</string>
   <string name="morphe_sb_settings_import_successful">Postavke uspješno uvezene</string>
   <string name="morphe_sb_settings_import_failed">Nije moguće uvesti: %s</string>
-  <string name="morphe_sb_settings_import_partial">"Neke postavke nisu mogle biti uvezené:
+  <string name="morphe_sb_settings_import_partial">"Neke postavke nisu mogle biti uvezene:
 %s"</string>
   <string name="morphe_sb_settings_export_failed">Nije moguće izvesti: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Vaše postavke sadrže privatni SponsorBlock korisnički ID.
@@ -107,7 +107,7 @@ Vaš korisnički ID je poput lozinke i nikada se ne smije dijeliti"</string>
   <string name="morphe_sb_segments_nomusic">Glazba: dio bez glazbe</string>
   <string name="morphe_sb_segments_nomusic_summary">Samo za upotrebu u glazbenim spotovima. Dijelovi glazbenih spotova bez glazbe koji već nisu pokriveni drugom kategorijom</string>
   <string name="morphe_sb_skip_button_compact">Preskoči</string>
-  <string name="morphe_sb_skip_button_compact_highlight">Prikaži</string>
+  <string name="morphe_sb_skip_button_compact_highlight">Istakni</string>
   <string name="morphe_sb_skip_button_sponsor">Preskoči oglase</string>
   <string name="morphe_sb_skip_button_selfpromo">Preskoči samopromociju</string>
   <string name="morphe_sb_skip_button_interaction">Preskoči interakcije</string>
@@ -193,7 +193,7 @@ Već postoji"</string>
 Ako ne šaljete istaknuti dio, dodirnite Odustani i označite drugu lokaciju"</string>
   <string name="morphe_sb_stats_title">Statistike</string>
   <!-- Shown in the settings preferences, and translations can be any text length. -->
-  <string name="morphe_sb_stats_connection_failure">Statistike su privremeno nedostupne (API je istekao)</string>
+  <string name="morphe_sb_stats_connection_failure">Statistike su privremeno nedostupne (API nije dostupan)</string>
   <string name="morphe_sb_stats_sb_disabled">SponsorBlock je onemogućen</string>
   <string name="morphe_sb_stats_username_change">Kliknite ovdje da promijenite ime</string>
   <string name="morphe_sb_stats_reputation">Vaša reputacija je &lt;b&gt;%.2f&lt;/b&gt;</string>

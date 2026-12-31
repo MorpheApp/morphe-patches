@@ -151,7 +151,7 @@ Eksporter indstillingerne til en fil for at gemme dem alle, eller kopier uden de
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Støtter</string>
   <string name="morphe_settings_about_supporters_summary">Støtter på Open Collective</string>
-  <string name="morphe_settings_about_supporters_become">Bliv støtte</string>
+  <string name="morphe_settings_about_supporters_become">Bliv støtter</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
   <string name="morphe_settings_about_people_more">Og %s flere</string>
   <string name="morphe_settings_about_people_unavailable">Kunne ikke indlæse listen</string>
@@ -218,7 +218,7 @@ Reproducer adfærden en gang, før du starter, ellers er flag, som appen ikke ha
 Kun flag, som appen har berørt, og som ikke er tvunget til, kan bruges i en binær søgning"</string>
   <string name="morphe_debug_feature_flags_manager_bisect_status">"Trin %1$s
 
-%2$s flag, %3$s af dem er blokeret for dette trin.
+%2$s flag tilbage, %3$s af dem er blokeret for dette trin.
 
 Genstart appen, kontrollér om adfærden er til stede, og svar derefter"</string>
   <string name="morphe_debug_feature_flags_manager_bisect_in_progress">Søgning efter funktionsflag i gang</string>
@@ -356,8 +356,8 @@ Hvis du ønsker den mest problemfrie oplevelse, så &lt;b&gt;afinstaller&lt;/b&g
   <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
   <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
   <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano understøttes ikke på denne enhed</string>
-  <string name="morphe_settings_ai_search_summary_gemini_nano">Find indstillinger ved at beskrive, hvad du ønsker. Bruger on-device Gemini Nano</string>
-  <string name="morphe_settings_ai_search_summary_embedding_gemma">Find indstillinger ved at beskrive, hvad du ønsker. Bruger on-device Gemma AI</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Find indstillinger ved at beskrive, hvad du ønsker. Bruger Gemini Nano på enheden</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Find indstillinger ved at beskrive, hvad du ønsker. Bruger Gemma AI på enheden</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI-søgning er tilgængelig på nyere telefoner</string>
   <string name="morphe_settings_ai_search_delete_title">Slet download af AI-søgning?</string>
   <string name="morphe_settings_ai_search_delete_message">Frigør %s. Hvis du vælger Gemma Embeddings igen, downloades den igen via Wi-Fi</string>

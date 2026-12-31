@@ -24,14 +24,14 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_ai_hint">Saltatu automatikoki patrozinadoreak, sarreraak, amaierak eta beste segmentuak</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock YouTube bideoen zati gogaikarriak saltatzeko sistema kolektiboa da</string>
   <string name="morphe_sb_player_button_title">Erakutsi SponsorBlock botoia</string>
-  <string name="morphe_sb_player_button_summary">Botoi bat gehitzen dio bideoatzari SponsorBlock segmentuei boikatzeko edo berriak bidaltzeko</string>
+  <string name="morphe_sb_player_button_summary">Botoi bat gehitzen dio bideo-erreproduzigailuari SponsorBlock segmentuei bozkatzeko edo berriak bidaltzeko</string>
   <string name="morphe_sb_square_layout_title">Erabili karratuzko diseinua</string>
   <string name="morphe_sb_square_layout_summary">Izkin karratuak erabiltzen ditu SponsorBlock botoi eta kontrolentzat</string>
   <string name="morphe_sb_compact_skip_button_title">Erabili Saltatu botoi konpaktua</string>
   <string name="morphe_sb_compact_skip_button_summary">Saltatu botoiaren zabalera murrizten du espazioa aurrezteko</string>
   <string name="morphe_sb_auto_hide_skip_button_title">Saltatu botoia automatikoki ezkutatu</string>
   <string name="morphe_sb_auto_hide_skip_button_summary">Saltatu botoia segundo batzuen ondoren ezkutatzen du, segmentu osoan ikusgai mantendu beharrean</string>
-  <string name="morphe_sb_auto_hide_skip_button_duration_title">Saltzeko botoiaren iraupena</string>
+  <string name="morphe_sb_auto_hide_skip_button_duration_title">Saltatzeko botoiaren iraupena</string>
   <string name="morphe_sb_auto_hide_skip_button_duration_summary">Ezarri Saltatu botoiak zenbat denboran ikusgai geratzen diren</string>
   <string name="morphe_sb_toast_on_skip_summary">Jakinarazpen bat erakusten du segmentu bat automatikoki saltatzen denean</string>
   <string name="morphe_sb_toast_on_skip_duration_title">Salto jakinarazpenaren iraupena</string>
@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_video_length_without_segments_title">Erakutsi bideoaren luzera segmenturik gabe</string>
   <string name="morphe_sb_video_length_without_segments_summary">Kendu segmentu guztiak bilaketa-barran erakutsi den bideoaren guztizko iraupenetik</string>
   <string name="morphe_sb_chapters_title">Erakutsi SponsorBlock kapituluak</string>
-  <string name="morphe_sb_chapters_entry_1">Inork</string>
+  <string name="morphe_sb_chapters_entry_1">Inoiz ez</string>
   <string name="morphe_sb_chapters_entry_2">Lehenengo kapituluak lehenetsi</string>
   <string name="morphe_sb_chapters_entry_3">SponsorBlock kapituluak lehenetsi</string>
   <string name="morphe_sb_chapters_entry_4">Lehenengo kapituluekin konbinatu</string>
@@ -51,10 +51,10 @@ Second \"item\" text"</string>
   <string name="morphe_sb_guidelines_summary">Gideek segmentu berriak sortzeko arauak eta aholkuak dituzte</string>
   <string name="morphe_sb_guidelines_popup_title">Jarraitu gidaak</string>
   <string name="morphe_sb_guidelines_popup_content">Irakurri SponsorBlock gidak segmentu berriak sortu aurretik</string>
-  <string name="morphe_sb_guidelines_popup_already_read">Irkurria</string>
+  <string name="morphe_sb_guidelines_popup_already_read">Irakurria</string>
   <string name="morphe_sb_guidelines_popup_open">Erakutsi</string>
   <string name="morphe_sb_offline_segments_title">Deskargatutako bideoen segmentuak gorde</string>
-  <string name="morphe_sb_offline_segments_summary">Konexiorik gabe deskargatutako bideoen segmentuak sal daitezke</string>
+  <string name="morphe_sb_offline_segments_summary">Konexiorik gabe deskargatutako bideoen segmentuak salta daitezke</string>
   <string name="morphe_sb_toast_on_connection_error_summary">Jakinarazpen bat erakutsi SponsorBlock zerbitzaria eskuragarri ez denean</string>
   <string name="morphe_sb_track_skip_count_title">Gaitu salto-kontaketaren jarraipena</string>
   <string name="morphe_sb_track_skip_count_summary">Saltoen kopurua SponsorBlock sailkapenera bidaltzen du, aurreztutako denbora jarraitzeko</string>
@@ -79,7 +79,7 @@ Second \"item\" text"</string>
 Honek zure erabiltzaile-ID pribatua dakar. Ziurtatu arduraz partekatzen duzula"</string>
   <string name="morphe_sb_settings_import_successful">Konfigurazioa ongi inportatu da</string>
   <string name="morphe_sb_settings_import_failed">Inportatzeak huts egin du: %s</string>
-  <string name="morphe_sb_settings_import_partial">"configuringazio batzuk ezin izan dira importatu:
+  <string name="morphe_sb_settings_import_partial">"Konfigurazio batzuk ezin izan dira importatu:
 %s"</string>
   <string name="morphe_sb_settings_export_failed">Esportatzea huts egin du: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Zure konfigurazioak SponsorBlock erabiltzaile-ID pribatu bat dauka.
@@ -92,7 +92,7 @@ Zure erabiltzaile-IDa pasahitz baten antzekoa da, eta inoiz ez litzateke parteka
   <string name="morphe_sb_segments_selfpromo_summary">Sponsorraren antzekoa, baina ordaindu gabeko edo auto-promozioetarako. Merchandising, dohaintzak edo kolaboratu duten pertsonei buruzko ataletan sartzen da</string>
   <string name="morphe_sb_segments_interaction">Elkarrekintza-gogorarazlea (harpidetu)</string>
   <string name="morphe_sb_segments_interaction_summary">Gustatu, harpidetu edo jarraitzeko gogorarazpen labur bat edukiaren erdian. Luzeagoa bada edo zerbait zehatzari buruzkoa bada, auto-promozioan egon beharko litzateke</string>
-  <string name="morphe_sb_segments_highlight">Ardura</string>
+  <string name="morphe_sb_segments_highlight">Nabarmena</string>
   <string name="morphe_sb_segments_highlight_summary">Bideoaren zati hau da jende gehienek bilatzen dutena</string>
   <string name="morphe_sb_segments_intro">Etena / Sarrera-animazioa</string>
   <string name="morphe_sb_segments_intro_summary">Benetako edukirik gabeko tartea. Pausa bat, irudi estatiko bat edo animazio errepikatua izan daiteke. Informazioa duten trantsizioak ez dira barne</string>
@@ -194,7 +194,7 @@ Nabarmena bidali nahi ez baduzu, sakatu Utzi eta markatu bigarren kokapena"</str
   <string name="morphe_sb_stats_title">Estatistikak</string>
   <!-- Shown in the settings preferences, and translations can be any text length. -->
   <string name="morphe_sb_stats_connection_failure">Estatistikak une batez ez daude erabilgarri (APIa ez dabil)</string>
-  <string name="morphe_sb_stats_sb_disabled">SponsorBlock desaktizatuta dago</string>
+  <string name="morphe_sb_stats_sb_disabled">SponsorBlock desaktibatuta dago</string>
   <string name="morphe_sb_stats_username_change">Sakatu hemen zure erabiltzaile izena aldatzeko</string>
   <string name="morphe_sb_stats_reputation">Zure ospea &lt;b&gt;%.2f&lt;/b&gt; da</string>
   <string name="morphe_sb_stats_submissions">&lt;b&gt;%s&lt;/b&gt; segmentu sortu dituzu</string>
@@ -211,7 +211,7 @@ Nabarmena bidali nahi ez baduzu, sakatu Utzi eta markatu bigarren kokapena"</str
   <string name="morphe_sb_stats_saved_second_format">%s segundu</string>
   <string name="morphe_sb_color_opacity_label">Opakutasuna:</string>
   <string name="morphe_sb_color_dot_label">Kolorea:</string>
-  <string name="morphe_sb_about_api_summary">"SponsorBlock bideo-segmentuen datu-base crowdsourceatua da, sponsorak, sarrera-zatiak, amaiera-zatiak eta izapiltzeko gogorarazpenak bezalakoak jasota. Komunitateak bidaltzen eta bozatzen ditu segmentuak, eta datu-basea irekia eta doan dago deskargatzeko
+  <string name="morphe_sb_about_api_summary">"SponsorBlock bideo-segmentuen datu-base crowdsourceatua da, sponsorak, sarrera-zatiak, amaiera-zatiak eta harpidetzeko gogorarazpenak bezalakoak jasota. Komunitateak bidaltzen eta bozatzen ditu segmentuak, eta datu-basea irekia eta doan dago deskargatzeko
 
 Ikusten ari zaren bideoaren IDa SponsorBlock APIra bidaltzen da bere segmentuak lortzeko"</string>
 </resources>

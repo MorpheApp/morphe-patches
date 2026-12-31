@@ -188,7 +188,7 @@ Eksportermappe: %s"</string>
   <string name="morphe_music_hide_filter_bar_title">Skjul filterlinje</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">Fjerner rækken med chips til stemning og aktivitet øverst i hjemmefeedet</string>
   <string name="morphe_music_hide_floating_play_button_title">Skjul svævende afspilningsknap</string>
-  <string name="morphe_music_hide_floating_play_button_summary">Skjuler den svævende afspilningsknap i Liket musik og andre playlister</string>
+  <string name="morphe_music_hide_floating_play_button_summary">Skjuler den svævende afspilningsknap i Liked musik og andre playlister</string>
   <string name="morphe_music_hide_grid_shelves_title">Skjul gitterhylder</string>
   <string name="morphe_music_hide_grid_shelves_ai_hint">Fjerner kortsektioner med flere kolonner fra hjemme- og udforskningsfeedet</string>
   <string name="morphe_music_hide_new_button_title">Skjul Ny-knappen</string>
@@ -205,7 +205,7 @@ Eksportermappe: %s"</string>
   <string name="morphe_music_hide_list_shelves_title">Skjul listehylder</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Fjerner lodrette rækker med sange og spillelister fra hjemme- og gennemse-feeds</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Tekstpanel</string>
-  <string name="morphe_music_hide_new_from_shelf_title">Skjul \'Fra\' hylden</string>
+  <string name="morphe_music_hide_new_from_shelf_title">Skjul \'Nyt fra\' hylden</string>
   <string name="morphe_music_hide_playlist_shelves_title">Skjul playlistehylder</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Skjul \'Hurtigvalg\'-hylden</string>
   <string name="morphe_music_hide_speed_dial_shelf_ai_hint">Fjerner hurtigvalgsgitteret med favoritsange og -kunstnere øverst på hjemmeskærmen</string>
@@ -330,7 +330,7 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <string name="morphe_music_disable_audio_ducking_title">Deaktivér audio ducking</string>
   <string name="morphe_music_disable_audio_ducking_summary">Lydstyrken sænkes ikke, når en anden app afspiller en kort lyd, såsom en meddelelse</string>
   <!-- interaction.likefilter.queueLikeFilterPatch -->
-  <string name="morphe_music_queue_like_filter_title">Kø-synes-filter</string>
+  <string name="morphe_music_queue_like_filter_title">Kø-likes-filter</string>
   <string name="morphe_music_queue_like_filter_summary">Fjerner sange med få likes fra mix og radio. Playlister, albummer og sange, du tilføjer til køen, ændres ikke. Antal likes er fra Return YouTube Dislike</string>
   <string name="morphe_music_queue_like_filter_minimum_likes_title">Minimum antal likes</string>
   <string name="morphe_music_queue_like_filter_minimum_likes_summary">Sange med færre likes fjernes fra køen</string>
@@ -338,7 +338,7 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <string name="morphe_music_disable_dislike_redirection_title">Deaktiver omdirigering af \'synes ikke godt om\'</string>
   <string name="morphe_music_disable_dislike_redirection_summary">Forhindrer at der springes til næste nummer, når knappen \'synes ikke godt om\' trykkes</string>
   <!-- interaction.trackswipe.disableSwipeToChangeTrackPatch -->
-  <string name="morphe_music_disable_player_swipe_to_change_track_title">Deaktivér strygning for at skifte nummer tackles</string>
+  <string name="morphe_music_disable_player_swipe_to_change_track_title">Deaktivér strygning for at skifte nummer</string>
   <string name="morphe_music_disable_player_swipe_to_change_track_summary">Forhindrer spring til næste eller forrige nummer ved at stryge til venstre eller højre på afspilleren</string>
   <string name="morphe_music_disable_miniplayer_swipe_to_change_track_summary">Forhindrer spring til næste eller forrige nummer ved at stryge til venstre eller højre på miniafspilleren</string>
   <!-- interaction.loop.loopVideoPatch -->
@@ -493,8 +493,10 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Giver mulighed for at lukke miniafspilleren ved at swipe ned på den</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Tilbage åbner Hjem, før appen lukkes</string>
-  <string name="morphe_music_back_opens_home_summary">Tilbage fra en anden fane åbner fanen Hjem. På fanen Hjem lukkes appen, når du trykker tilbage to gange</string>
+  <string name="morphe_music_back_action_title">Gå tilbage fra en fane</string>
+  <string name="morphe_music_back_action_entry_close_app">Luk appen</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Åbn Hjem, gå tilbage to gange for at lukke</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Åbn Hjem, gå tilbage én gang for at lukke</string>
   <string name="morphe_music_back_opens_home_toast">Tryk tilbage igen for at lukke appen</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Skjul hjem-knap</string>
@@ -726,6 +728,8 @@ Databasen er licenseret under ODC Open Database License (ODbL). Indlæg fra Soul
   <string name="morphe_music_yandex_music_video_shot_title">Yandex Music videoklip</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Viser videoklippet fra Yandex Music som baggrund i afspilleren, hvis sangen har et. Ikke tilgængeligt i alle lande</string>
   <string name="morphe_music_artwork_background_brightness_title">Baggrundsvideoens lysstyrke</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Skjul nederste gradient</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Viser baggrundsvideoen helt ned til bunden af afspilleren, uden gradienten der skjuler den nederste del</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music animeret artwork</string>
   <string name="morphe_music_apple_music_artwork_summary">Viser det animerede albumcover fra Apple Music i afspilleren, hvis albummet har et</string>
   <string name="morphe_music_animated_artwork_priority_title">Foretrukket artwork</string>
@@ -852,7 +856,7 @@ Trin:
 
 Trin til at indsætte cookien:
 1. Log ind på open.spotify.com
-2. Åbn DevTools $\rightarrow$ Application $\rightarrow$ Cookies $\rightarrow$ open.spotify.com
+2. Åbn DevTools → Application → Cookies → open.spotify.com
 3. Kopier værdien af \"sp_dc\""</string>
   <string name="morphe_music_spotify_login_title">Log ind på Spotify</string>
   <string name="morphe_music_spotify_login_confirm">"Spotify-loginsiden åbnes i denne app, og sp_dc-cookien gemmes, når du er logget ind.
@@ -926,6 +930,8 @@ Krævede cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_show_current_button_summary">Viser en knap, der hopper tilbage til den linje, der bliver sunget, mens sangteksten rulles manuelt</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Vis knap til fuldskærm</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Viser en knap, der udvider sangteksten til fuld skærm, mens du ruller gennem teksten manuelt</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Fuldskærmstekster i bredformat</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">På tablets i bredformat åbner knappen Sangtekster teksterne i fuld skærm</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Omslag i landskabsfuldskærm</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Viser albumcoveret ved siden af teksterne i landskabstilstand; slå fra for at lade teksterne bruge hele bredden. Coveret fungerer også som enkle afspilningsknapper: stryg til venstre eller højre for at springe spor over, stryg op eller ned for at skifte mellem titel og artist, tryk for at afspille eller sætte på pause, og langt tryk for at skifte mellem coverstile</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Sangtekst i fuldskærm</string>
@@ -1270,7 +1276,7 @@ Tryk to gange nedenfor for at optage et SponsorBlock-segment"</string>
   <string name="morphe_music_lyrics_transcribe_no_text">Ingen sangtekster at justere - transskriberer i stedet</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC kunne ikke behandle dette spor</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">QuickLRC-kreditpoint er brugt op for dette spor</string>
-  <string name="morphe_music_lyrics_about_summary">"Sangtekster matches efter titel og artist; usædvanlige metadata kan medføre, at intet findes eller den forkerte version findes. Brug opdater for at skifte version. Udbydere markeret med * kræver en token. Alle aktiverede udbydere forespørges ikke altid i din rækkefølge, men svarer baseret på deres hastighed
+  <string name="morphe_music_lyrics_about_summary">"Sangtekster sammenholdes efter titel og artist; usædvanlige metadata kan medføre, at intet findes eller den forkerte version findes. Brug opdater for at skifte version. Udbydere markeret med * kræver en token. Alle aktiverede udbydere forespørges ikke altid i din rækkefølge, men svarer baseret på deres hastighed
 
 Sangtekster kommer fra tredjepartstjenester, som ikke er tilknyttet, sponsoreret eller godkendt af Morphe. Hver tjeneste bruges som den er: sangteksterne, deres tilgængelighed og deres licensering forbliver hos disse tjenester og deres licensgivere, og brug af dem kan være underlagt deres servicevilkår. Det, der når en aktiveret tjeneste, er kun det opslag, du har anmodet om - titlen, artisten og, hvor tjenesten har brug for det, video-id'et. Det valgfri AI-endpoint og QuickLRC-transskription kører kun efter, at du har konfigureret dem, og modtager sangtekstteksten eller sporets video-URL"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Slå kun udbyderne til, du bruger, eller behold standardindstillingerne - konstante anmodninger kan overvælde små fællesskabssangtekstwebsider</string>
@@ -1740,7 +1746,7 @@ Vil du bruge denne konto til sikkerhedskopien fra nu af?"</string>
   <string name="morphe_music_builtin_notifications_does">Vælger hvilke meddelelser YouTube Music sender til dig</string>
   <string name="morphe_music_builtin_history_title">Visnings- og søgehistorik</string>
   <string name="morphe_music_builtin_history_path">Indstillinger &gt; Privatliv &amp; data &gt; Sæt visningshistorik på pause / Sæt søgehistorik på pause</string>
-  <string name="morphe_music_builtin_history_does">Pauser dit ur eller din søgehistorik</string>
+  <string name="morphe_music_builtin_history_does">Pauser din visningshistorik eller søgehistorik</string>
   <!-- interaction.askmusic.askMusicPatch -->
   <string name="morphe_music_ask_music_screen_title">Spørg Music Studio</string>
   <string name="morphe_music_ask_music_screen_summary">Chat med en AI, der finder sange, laver playlister og forklarer sangtekster</string>
@@ -1802,7 +1808,7 @@ Vil du bruge denne konto til sikkerhedskopien fra nu af?"</string>
   <string name="morphe_music_ask_music_input_hint_image">Spørg om dette billede</string>
   <string name="morphe_music_ask_music_send">Send</string>
   <string name="morphe_music_ask_music_voice">Stemme</string>
-  <string name="morphe_music_ask_music_voice_prompt">Spør om musik</string>
+  <string name="morphe_music_ask_music_voice_prompt">Spørg om musik</string>
   <string name="morphe_music_ask_music_voice_unavailable">Stemmeindtastning er ikke tilgængelig</string>
   <string name="morphe_music_ask_music_voice_listening">Lytter…</string>
   <string name="morphe_music_ask_music_voice_stop">Stop</string>
@@ -1827,7 +1833,7 @@ Vil du bruge denne konto til sikkerhedskopien fra nu af?"</string>
   <string name="morphe_music_ask_music_questions_submitted">Indsendt</string>
   <string name="morphe_music_ask_music_questions_none">Vælg en mulighed eller tryk på Husker ikke</string>
   <string name="morphe_music_ask_music_questions_skip">Husker ikke</string>
-  <string name="morphe_music_ask_music_questions_skipped">Springt over</string>
+  <string name="morphe_music_ask_music_questions_skipped">Sprunget over</string>
   <string name="morphe_music_ask_music_questions_skip_message">Jeg husker ikke disse detaljer</string>
   <string name="morphe_music_ask_music_song">Sang</string>
   <string name="morphe_music_ask_music_song_by">Sang • %s</string>

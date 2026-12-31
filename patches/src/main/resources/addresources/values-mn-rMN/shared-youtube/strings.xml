@@ -48,18 +48,18 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_2">Цэвэр хар</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Цэвэр хар)</string>
   <string name="morphe_theme_color_dark_entry_9">Сонгодог YouTube</string>
-  <string name="morphe_theme_color_dark_entry_10">Баримгяа ягаан</string>
-  <string name="morphe_theme_color_dark_entry_11">Баримгяа цэнхэр</string>
-  <string name="morphe_theme_color_dark_entry_12">Баримгяа ногоон</string>
-  <string name="morphe_theme_color_dark_entry_13">Баримгяа шар</string>
-  <string name="morphe_theme_color_dark_entry_14">Баримгяа улбар шар</string>
-  <string name="morphe_theme_color_dark_entry_15">Баримгяа улаан</string>
+  <string name="morphe_theme_color_dark_entry_10">Бараан ягаан</string>
+  <string name="morphe_theme_color_dark_entry_11">Бараан цэнхэр</string>
+  <string name="morphe_theme_color_dark_entry_12">Бараан ногоон</string>
+  <string name="morphe_theme_color_dark_entry_13">Бараан шар</string>
+  <string name="morphe_theme_color_dark_entry_14">Бараан улбар шар</string>
+  <string name="morphe_theme_color_dark_entry_15">Бараан улаан</string>
   <string name="morphe_theme_color_entry_1">Аппликейшний үндсэн</string>
   <string name="morphe_theme_color_entry_4">Material You (Тэглүүр)</string>
   <string name="morphe_theme_color_entry_5">Material You (Үндсэн)</string>
   <string name="morphe_theme_color_entry_6">Material You (Нэмэлт)</string>
   <string name="morphe_theme_color_entry_7">Material You (Гуравдагч)</string>
-  <string name="morphe_theme_color_custom_entry">Бүтээлчээр тохируулсан</string>
+  <string name="morphe_theme_color_custom_entry">Захиалгаар тохируулсан</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_title">Татаж авах</string>
   <string name="morphe_download_mode_title">Татах горим</string>
@@ -164,7 +164,7 @@ Engine нь зөвхөн шаардлагатай клиентүүдийн ви�
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Вэб хуудасны скриптлэтүүд</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Веб болон Мобайл Веб клиентууд стриминг сесс авахын тулд нээдэг веб хуудсыг ачаалах явцад ажиллах JavaScript код
 
-Алдаа гарвал эдгээр клиентийн видео стрим зогсох可能性があります"</string>
+Алдаа гарвал эдгээр клиентийн видео стрим зогсохболомжтой"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Хуудас ачаалах эхлэлд, тоглуулагчаас өмнө хуудас бүр дээр нэг удаа ажиллана
 // Алдааг мэдэгдлээр харуулна. Өөрчлөлтийн дараа апп-ыг дахин ачаална
@@ -189,7 +189,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Веб хуудасны скриптлетүүд амжилтгүй боллоо: %s</string>
-  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google веб клиент хуудсыг ердиös бус урсгалын улмаас хаасан байна (google.com/sorry). Энэ нь YouTube-ийн бот шалгалт биш юм. Өөр клиент ашиглана уу</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google веб клиент хуудсыг ердийн бус урсгалын улмаас хаасан байна (google.com/sorry). Энэ нь YouTube-ийн бот шалгалт биш юм. Өөр клиент ашиглана уу</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\'-ээр нэвтрэх</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'-т тусад нь нэвтрэх шаардлагатай. Үргэлжлүүлэхийн тулд энд дарна уу</string>
@@ -255,10 +255,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_oauth2_toast_invalid">VR нэвтрэх токен хүчингүй байна, VR-т дахин нэвтрэхийг оролдоно уу</string>
   <!-- misc.medianotification.mediaNotificationControlsPatch -->
   <string name="morphe_notification_media_screen_title">Мэдэгдлийн медиа удирдлага</string>
-  <string name="morphe_notification_media_screen_summary">Түгээн дэлгэц болон мэдэгдлийн хэсэгт харагдах тоглуулах удирдлагуудыг тохируулна уу</string>
-  <string name="morphe_hide_notification_media_prev_next_summary">Медиа мэдэгдэл, түгээн дэлгэц болон чихэвчний удирдлага дээрх Өмнөх болон Дараагийн товчлууруудыг нууна</string>
+  <string name="morphe_notification_media_screen_summary">Түгжээний дэлгэц болон мэдэгдлийн хэсэгт харагдах тоглуулах удирдлагуудыг тохируулна уу</string>
+  <string name="morphe_hide_notification_media_prev_next_summary">Медиа мэдэгдэл, түгжээний дэлгэц болон чихэвчний удирдлага дээрх Өмнөх болон Дараагийн товчлууруудыг нууна</string>
   <string name="morphe_disable_notification_media_seekbar_title">Хайлтын зурвасыг идэвхгүй болгох</string>
-  <string name="morphe_disable_notification_media_seekbar_summary">Түгээн дэлгэц болон мэдэгдлийн хэсэг дээрх хайлтын зурвасыг чирж өөрчлөхийг хязгаарлана</string>
+  <string name="morphe_disable_notification_media_seekbar_summary">Түгжээний дэлгэц болон мэдэгдлийн хэсэг дээрх хайлтын зурвасыг чирж өөрчлөхийг хязгаарлана</string>
   <string name="morphe_notification_media_prev_next_title">Өмнөх &amp; Дараах товчлуурууд</string>
   <string name="morphe_notification_media_prev_next_ai_hint">Мэдэгдэл болон түгжээний дэлгэцийн товчлуурууд дуу солихын оронд урагш, хойш алгасах</string>
   <string name="morphe_notification_media_prev_next_summary">Медиа мэдэгдэл, түгжээний дэлгэц болон чихэвчний удирдлагад</string>
@@ -274,13 +274,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_quic_protocol_title">QUIC протоколыг идэвхгүй болгох</string>
   <!-- video.quality.prioritizeVideoQualityPatch -->
   <string name="morphe_prioritize_video_quality_title">Видеоны чанарыг тэргүүн эрэмбэлэх</string>
-  <string name="morphe_prioritize_video_quality_summary">Кодекийн үр ашгаас илүү боломжтой хамгийн өндөр видео чанарыг ưuгоолно</string>
+  <string name="morphe_prioritize_video_quality_summary">Кодекийн үр ашгаас илүү боломжтой хамгийн өндөр видео чанарыг тэргүүлнэ</string>
   <string name="morphe_prioritize_video_quality_dialog">Хэрэв энэ тохиргоог унтраавал хуучин видеонууд дээр видео чанарын сонголтууд харагдахгүй байж болно</string>
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">DRC аудиог идэвхгүй болгох</string>
-  <string name="morphe_disable_drc_audio_stream_summary">Динамик мужийг шахаж сэргээсэн хувилбарын оронд эх аудиог тоглуулахна</string>
+  <string name="morphe_disable_drc_audio_stream_summary">Динамик мужийг шахаж сэргээсэн хувилбарын оронд эх аудиог тоглуулна</string>
   <string name="morphe_disable_loudness_normalization_title">Дууны түвшин тэнцвэржүүлэлтийг идэвхгүй болгох</string>
-  <string name="morphe_disable_loudness_normalization_summary">Чанга дууг стандарт түвшинд бууруулахгүйгээр анхны хэмжээгээр нь тоглуулахна</string>
+  <string name="morphe_disable_loudness_normalization_summary">Чанга дууг стандарт түвшинд бууруулахгүйгээр анхны хэмжээгээр нь тоглуулна</string>
   <!-- misc.audio.focus.ignoreAudioFocusPatch -->
   <string name="morphe_ignore_audio_focus_title">Аудио фокусыг үл тоомсорох</string>
   <string name="morphe_ignore_audio_focus_ai_hint">Дууг хөгжим, тоглоом, подкаст эсвэл өөр аппликейшний урсгалтай хольж, аль нэг нь нөгөөгөө зогсоохгүйгээр сонсох</string>
@@ -293,13 +293,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_skip_silence_ai_hint">Дуугүй хэсгүүдийг алгасах</string>
   <string name="morphe_skip_silence_summary">Видеоны дууны чимээгүй хэсгүүдийг автоматаар алгасна</string>
   <string name="morphe_skip_silence_minimum_pause_title">Түр зогсолтын хамгийн бага хугацаа</string>
-  <string name="morphe_skip_silence_minimum_pause_summary">Зөвхөн энэ хугацаанаас дээшх тэмдэглэгээг богиносгоно. Дараагийн видео эхлэхэд хэрэгжиж эхэлнэ</string>
+  <string name="morphe_skip_silence_minimum_pause_summary">Зөвхөн энэ хугацаанаас дээшх түр зогсолтыг богиносгоно. Дараагийн видео эхлэхэд хэрэгжиж эхэлнэ</string>
   <!-- misc.videoeffects.videoEffectsPatch -->
   <string name="morphe_video_effect_title">Видео эффект</string>
   <string name="morphe_video_effect_entry_none">Унтраасан</string>
   <string name="morphe_video_effects_custom_title">Видео эффектийг засах</string>
   <string name="morphe_video_effects_custom_summary">Видео эффектийг өөрчлөх, нэрийг нь солих, устгах эсвэл шинээр нэмэх. Эффектүүд нь шейдерийн код тул AI чатбот шинээр бичих боломжтой</string>
-  <string name="morphe_video_effects_custom_empty">Видео эффект байхгүй байна. Үзүүлэлт нэмэхийг дарж шинээр үүсгэнэ үү</string>
+  <string name="morphe_video_effects_custom_empty">Видео эффект байхгүй байна. Эффект нэмэхийг дарж шинээр үүсгэнэ үү</string>
   <string name="morphe_video_effects_custom_add">Эффект нэмэх</string>
   <string name="morphe_video_effects_custom_restore">Үндсэн тохиргоог сэргээх</string>
   <string name="morphe_video_effects_custom_add_title">Шинэ эффект</string>
@@ -313,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_cut_off_message">"Код нь функц эсвэл тайлбар дотор дуусгасан тул хуулж буулгах явцад тасарсан байх магадлалтай. Буулгасан текст %s тэмдэгтээр тасарсан байж болно.
 
 AI-аас илүү богино код хүсэх эсвэл кодыг хэсэг хэсгээр нь буулгана уу"</string>
-  <string name="morphe_video_effects_custom_copy_error">Хуулах үед алдаа гарлаа</string>
+  <string name="morphe_video_effects_custom_copy_error">Алдааг хуулах</string>
   <string name="morphe_video_effects_custom_save_anyway">Ямартай ч хамаагүй хадгалах</string>
   <string name="morphe_video_effects_custom_delete_title">Эффектийг устгах уу?</string>
   <string name="morphe_video_effects_custom_delete_message">%s устгагдана</string>
@@ -347,7 +347,7 @@ AI-аас илүү богино код хүсэх эсвэл кодыг хэсэ
   <string name="morphe_replace_links_with_shortener_title">Хуваалцах холбоосуудыг youtu.be болгож өөрчлөх</string>
   <string name="morphe_replace_links_with_shortener_summary">Видеог богиносгосон \'youtu.be\' URL формат ашиглахыг шаарддаг</string>
   <!-- video.quality.rememberVideoQualityPatch -->
-  <string name="morphe_remember_video_quality_last_selected_title">Видео чанарыг санаалах</string>
+  <string name="morphe_remember_video_quality_last_selected_title">Видео чанарыг санах</string>
   <string name="morphe_remember_video_quality_last_selected_ai_hint">Аппликейшн автоматаар өөрчлөхгүйгээр таны сонгосон нягтралыг хадгалах</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Таны гараар сонгосон чанарыг цаашдаа бүх видеод хэрэглэнэ</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Чанар өөрчлөлтийн мэдэгдэл</string>
@@ -418,11 +418,11 @@ AI-аас илүү богино код хүсэх эсвэл кодыг хэсэ
   <string name="morphe_custom_font_file_title">Өөрийн фонт файл</string>
   <string name="morphe_custom_font_file_summary">TTF эсвэл OTF фонт файл сонгоно уу</string>
   <string name="morphe_custom_font_file_invalid">Сонгосон файл нь TTF эсвэл OTF фонт биш байна</string>
-  <string name="morphe_custom_font_failed_to_load">Загвар фонтыг ачаалж чадсангүй тул унтраалаа</string>
+  <string name="morphe_custom_font_failed_to_load">Өөрийн фонтыг ачаалж чадсангүй тул унтраалаа</string>
   <!-- layout.liquidglass.baseLiquidGlassPatch -->
   <string name="morphe_glass_style_title">Шилний загвар</string>
-  <string name="morphe_glass_style_summary">Массажлагдсан шил нь ард талын зүйлийг бүдгэрүүлдэг, харин шингэн шил нь түүнийг нь наамайлгадаг. Унтраавал доор юуг сонгосноос үлмагээр бүх шилний эффект унтрах болно</string>
-  <string name="morphe_glass_style_entry_frosted">Массажлагдсан</string>
+  <string name="morphe_glass_style_summary">Бүдэгрүүлсэн шил нь ард талын зүйлийг бүдгэрүүлдэг, харин шингэн шил нь түүнийг нь наамайлгадаг. Унтраавал доор юуг сонгосноос үл хамааран бүх шилний эффектийг унтраана</string>
+  <string name="morphe_glass_style_entry_frosted">Бүдэгрүүлсэн</string>
   <string name="morphe_glass_style_entry_liquid">Шингэн</string>
   <!-- layout.glassmenus.glassMenusPatch -->
   <string name="morphe_glass_menus_screen_title">Цэсүүд</string>
@@ -442,7 +442,7 @@ AI-аас илүү богино код хүсэх эсвэл кодыг хэсэ
   <!-- Video likes have been set to hidden by the video uploader. -->
   <string name="morphe_ryd_video_likes_hidden_by_video_owner">Эзэмшигчээр нуугдсан</string>
   <string name="morphe_ryd_accessibility_dislike_count">Энэ бичлэгийг бусад %s хүнтэй хамт таалахгүй гэх</string>
-  <string name="morphe_ryd_accessibility_dislike_percentage">Энэ бичлэгийг таалахгүй гэх, сануудын %s нь таалагдаагүй байна</string>
+  <string name="morphe_ryd_accessibility_dislike_percentage">Энэ бичлэгийг таалахгүй гэх, саналын %s нь таалагдаагүй байна</string>
   <string name="morphe_ryd_enabled_title">Return YouTube Dislike-ийг идэвхжүүлэх</string>
   <string name="morphe_ryd_dislike_percentage_title">Үгүйсгэлийг хувиар харуулах</string>
   <string name="morphe_ryd_dislike_percentage_summary">Үгүйсгэлийг тоогоор бус, таалагдсан тооны хувиар харуулна</string>
@@ -505,9 +505,9 @@ AI-аас илүү богино код хүсэх эсвэл кодыг хэсэ
   <string name="morphe_change_start_page_entry_library">Сан</string>
   <string name="morphe_change_start_page_entry_playlists">Жагсаалтууд</string>
   <string name="morphe_change_start_page_entry_search">Хайлт</string>
-  <string name="morphe_change_start_page_entry_subscriptions">Бүртгэлүүд</string>
+  <string name="morphe_change_start_page_entry_subscriptions">Захиалгууд</string>
   <string name="morphe_change_start_page_title">Эхлэл хуудас</string>
-  <string name="morphe_change_start_page_ai_hint">Аппликейшн Захиалба, Хайх эсвэл Сан гэх мэт аль таб эсвэл хуудсан дээр нээгдэхгэрийг тохируулна</string>
+  <string name="morphe_change_start_page_ai_hint">Аппликейшн Захиалга, Хайх эсвэл Сан гэх мэт аль таб эсвэл хуудсан дээр нээгдэхийг тохируулна</string>
   <string name="morphe_action_buttons_screen_title">Үйлдэл хийх товчнууд</string>
   <string name="morphe_flyout_menu_screen_title">Гүйдэг цэс</string>
   <string name="morphe_miniplayer_screen_title">Мини тоглуулагч</string>
@@ -515,7 +515,7 @@ AI-аас илүү богино код хүсэх эсвэл кодыг хэсэ
   <string name="morphe_buttons_category_title">Товчнууд</string>
   <string name="morphe_glass_category_title">Шил</string>
   <string name="morphe_glass_places_category_title">Хаана ашиглах вэ</string>
-  <string name="morphe_glass_screen_summary">Навигацийн тող, мини-тоглуулагч, цэсүүд болон аппликейшний бусад хэсгүүдийн шилэн эффект</string>
+  <string name="morphe_glass_screen_summary">Навигацийн мөр, мини-тоглуулагч, цэсүүд болон аппликейшний бусад хэсгүүдийн шилэн эффект</string>
   <string name="morphe_cancel">Цуцлах</string>
   <string name="morphe_comments_screen_summary">Сэтгэгдлийн хэсэгт аль бүрэлдэхүүн хэсгүүдийг харуулахыг сонгоно уу</string>
   <string name="morphe_comment_translate_title">Сэтгэгдлийг орчуулах</string>
@@ -550,11 +550,11 @@ AI-аас илүү богино код хүсэх эсвэл кодыг хэсэ
   <string name="morphe_hide_video_ads_title">Видео сурталчилгаануудыг нуух</string>
   <string name="morphe_loading">Ачаалж байна…</string>
   <string name="morphe_name">Нэр</string>
-  <string name="morphe_navigation_bar_glass_size_button_spacing">Тумцны зай</string>
+  <string name="morphe_navigation_bar_glass_size_button_spacing">Товчлуурын зай</string>
   <string name="morphe_navigation_bar_glass_size_buttons_shown">Харагдаж буй товчлуур: %1$s-аас %2$s</string>
   <string name="morphe_navigation_bar_glass_size_height">Өндөр</string>
   <string name="morphe_navigation_bar_glass_size_width">Хамгийн их өргөн</string>
-  <string name="morphe_navigation_bar_glass_title">Шилэн навигацийн цувралыг идэвхжүүлэх</string>
+  <string name="morphe_navigation_bar_glass_title">Шилэн навигацийн мөрийг идэвхжүүлэх</string>
   <string name="morphe_navigation_buttons_order_title">Навигацийн товчнуудын дараалал</string>
   <string name="morphe_navigation_buttons_order_summary">Навигацийн мөрөнд товчнуудын дарааллыг өөрчлөхийн тулд чирж зөөж тохируулна уу</string>
   <string name="morphe_positive_number_invalid">Утга нь эерэг тоо байх ёстой</string>
@@ -593,12 +593,12 @@ AI-аас илүү богино код хүсэх эсвэл кодыг хэсэ
   <string name="morphe_discord_rpc_account_logged_out_toast">Гаралт хийлээ</string>
   <string name="morphe_discord_rpc_activity_name_title">Үйл ажиллагааны нэр</string>
   <string name="morphe_discord_rpc_activity_name_entry_custom">Захиалгат</string>
-  <string name="morphe_discord_rpc_button_label_title">Тумцны шошго</string>
-  <string name="morphe_discord_rpc_custom_activity_name_title">Үйл ажиллагааны tùyхцэд нэр</string>
+  <string name="morphe_discord_rpc_button_label_title">Товчны шошго</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Захиалгат үйл ажиллагааны нэр</string>
   <string name="morphe_discord_rpc_details_template_title">Эхний мөр</string>
   <string name="morphe_discord_rpc_display_category_title">Харуулах</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Түр зогсоох үед нуух</string>
-  <string name="morphe_discord_rpc_show_buttons_title">Тумц харуулах</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Товч харуулах</string>
   <string name="morphe_discord_rpc_show_timestamps_title">Цаг хугацаа харуулах</string>
   <string name="morphe_discord_rpc_state_template_title">Хоёр дахь мөр</string>
   <string name="morphe_discord_rpc_templates_category_title">Текст</string>

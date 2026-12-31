@@ -25,7 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Paleidimo animacija</string>
-  <string name="morphe_splash_screen_style_ai_hint">Animuotas logotipas, rodomas programelės paleidimo metu</string>
+  <string name="morphe_splash_screen_style_ai_hint">Animuotas logotipas, rodomas programėlės paleidimo metu</string>
   <string name="morphe_splash_screen_style_entry_1">Išjungta</string>
   <string name="morphe_splash_screen_style_entry_2">Spalva</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe spalvota versija</string>
@@ -126,7 +126,7 @@ Norėdami pakeisti piktogramą visur, įdiekite pataisą iš naujo ir pakeiskite
 Jei esate „YouTube Premium“ vartotojas, šis nustatymas gali būti nereikalingas"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
   <string name="morphe_spoof_video_streams_unavailable_summary">Norėdami naudoti šią funkciją, išjunkite „Morphe MicroG srautų klastojimas“</string>
-  <string name="morphe_spoof_video_streams_ai_hint">Ištaiko vaizdo įrašus, kurie nenori groti, nuolat įkraunasi arba buferizuojasi, arba rodo grojimo klaidą arba pranešimą „turinys neprieinamus“</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Ištaiso vaizdo įrašus, kurie nenori groti, nuolat įkraunasi arba buferizuojasi, arba rodo grojimo klaidą arba pranešimą „turinys neprieinamas“</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Nepavyko gauti jokių kliento srautų</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Numatytasis klientas neveikia</string>
@@ -139,12 +139,12 @@ Padaryti %2$s numatytuoju klientu?"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"\"Android System WebView\" išjungta arba neįdiegta.
 
-Vaizgo atkūrimui reikia \"Android System WebView\". Įjunkite ją ir atnaujinkite iki naujausios versijos.
+Vaizdo atkūrimui reikia \"Android System WebView\". Įjunkite ją ir atnaujinkite iki naujausios versijos.
 
 Bakstelėkite \"OK\", kad atidarytumėte \"Android System WebView\""</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"\"Android System WebView\" versija yra senos (%s).
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"\"Android System WebView\" versija yra sena (%s).
 
-Vaizgo atkūrimas gali neveikti, kol \"Android System WebView\" nebus atnaujinta iki naujausios versijos.
+Vaizdo atkūrimas gali neveikti, kol \"Android System WebView\" nebus atnaujinta iki naujausios versijos.
 
 Bakstelėkite \"OK\", kad atidarytumėte \"Android System WebView\""</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">\"Android System WebView\" neįdiegta. Įdiegkite ją, kad sutvarkytumėte vaizdo įrašų atkūrimą</string>
@@ -155,7 +155,7 @@ Bakstelėkite \"OK\", kad atidarytumėte \"Android System WebView\""</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Naudoti QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Deobfuskacijai naudoti QuackJS vietoj yt-dlp-ejs (WebView)</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript variklio skriptai</string>
-  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript kodas, vykdomas WebView (V8) JavaScript variklyje prieš įkrantant grotuvo JavaScript
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript kodas, vykdomas WebView (V8) JavaScript variklyje prieš įkraunant grotuvo JavaScript
 
 Variklis atšifruoja tik tų klientų vaizdo srautus, kuriems to reikia"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
@@ -231,7 +231,7 @@ Kad prisijungtumėte, paspauskite Tęsti žemiau"</string>
 
 • Prisijungus galima žiūrėti vaizdo įrašus, kuriems reikia paskyros, pavyzdžiui, vaizdo įrašus su amžiaus apribojimu
 • „Google“ prisijungimo puslapis atsidaro šioje programėlėje
-• Prisijungimas naudojamas tik tam, kad būtų gautii vaizdo įrašai, kuriuos spusteleite
+• Prisijungimas naudojamas tik tam, kad būtų gauti vaizdo įrašai, kuriuos spusteleite
 • Prisijungimas išsaugomas tik šioje įrenginyje
 • Kiekvienas svetainės klientas turi savo prisijungimą pasirinktam numatytajam klientui
 
@@ -240,10 +240,10 @@ Norėdami prisijungti, žemiau spauskite „Tęsti“"</string>
 
 • Jūsų \"Morphe\" nustatymai neimportuos ir neeksportuos prisijungimo prie „YouTube“ svetainės
 • Jei „Google“ nutrauks prisijungimą, vaizdo įrašai bus naudojami be prisijungimo, kol prisijungsite vėl
-• Atsijungus, ši įrenginio paskyrota sesija taip pat bus užbaigta ir „YouTube“ svetainėje"</string>
+• Atsijungus, šis įrenginys taip pat bus atjungtas nuo „YouTube“ svetainės"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Tinklo prisijungimo galiojimas baigėsi, pabandykite prisijungti dar kartą</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Atsijungta nuo „YouTube“ svetainės</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\"Android System WebView\" nepriejo. Norėdami prisijungti, įsidinkite arba įjunkite jį</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\"Android System WebView\" nepasiekiama. Norėdami prisijungti, įdiekite arba įjunkite ją</string>
   <string name="morphe_oauth2_connection_failure_timeout">OAuth2 laikinai nepasiekiamas (API laikas baigėsi)</string>
   <string name="morphe_oauth2_connection_failure_status_400">\"Android VR\" prisijungimo sesija baigėsi, pabandykite prisijungti prie VR dar kartą</string>
   <string name="morphe_oauth2_connection_failure_status">OAuth2 laikinai nepasiekiamas (būsena %s)</string>
@@ -300,18 +300,18 @@ Norėdami prisijungti, žemiau spauskite „Tęsti“"</string>
   <string name="morphe_video_effects_custom_summary">Keiskite, pervardykite, ištrinkite arba pridėkite vaizdo efektus. Efektai yra shader kodo fragmentai, tad dirbtinio intelekto pokalbinis botas gali parašyti naujų</string>
   <string name="morphe_video_effects_custom_empty">Nėra vaizdo efektų. Bakstelėkite „Pridėti efektą“, kad sukurtumėte naują</string>
   <string name="morphe_video_effects_custom_add">Pridėti efektą</string>
-  <string name="morphe_video_effects_custom_restore">Atstatyti numatytąsias nustatymus</string>
+  <string name="morphe_video_effects_custom_restore">Atstatyti numatytuosius nustatymus</string>
   <string name="morphe_video_effects_custom_add_title">Naujas efektas</string>
   <string name="morphe_video_effects_custom_edit_title">Redaguoti efektą</string>
   <string name="morphe_video_effects_custom_name_empty">Įveskite efekto pavadinimą</string>
   <string name="morphe_video_effects_custom_name_exists">Efektas su tokiu pavadinimu jau egzistuoja</string>
   <string name="morphe_video_effects_custom_error_title">Efekte yra klaida</string>
-  <string name="morphe_video_effects_custom_error_message">"Vaizgo įrašai rodomi be efekto, kol kodas nebus pataisytas. Perduokite šią klaidą DI, kuri parašė kodą:
+  <string name="morphe_video_effects_custom_error_message">"Vaizdo įrašai rodomi be efekto, kol kodas nebus pataisytas. Perduokite šią klaidą DI, kuri parašė kodą:
 
 %s"</string>
   <string name="morphe_video_effects_custom_cut_off_message">"Kodas baigiasi funkcijos arba komentaro viduryje, todėl jis tikriausiai buvo apkirptas kopijuojant arba įklijuojant. Įklijuotas tekstas gali būti apkirptas iki %s simbolių.
 
-Papraskaite dirbtinį intelektą, kad pateiktų trumpesnį kodą, arba įklijuokite kodą dalimis"</string>
+Paprašykite dirbtinį intelektą, kad pateiktų trumpesnį kodą, arba įklijuokite kodą dalimis"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopijavimo klaida</string>
   <string name="morphe_video_effects_custom_save_anyway">Vis tiek išsaugoti</string>
   <string name="morphe_video_effects_custom_delete_title">Ištrinti efektą?</string>
@@ -344,11 +344,11 @@ Papraskaite dirbtinį intelektą, kad pateiktų trumpesnį kodą, arba įklijuok
   <string name="morphe_replace_music_with_youtube_title">Keisti bendrinimo nuorodas į youtube.com</string>
   <string name="morphe_replace_music_with_youtube_summary">Bendrinamose nuorodose pakeičia music.youtube.com į youtube.com</string>
   <string name="morphe_replace_links_with_shortener_title">Keisti bendrinimo nuorodas į youtu.be</string>
-  <string name="morphe_replace_links_with_shortener_summary">Kite vaizdo įrašus, kad būtų naudojamas trumpintas \"youtu.be\" URL formatas</string>
+  <string name="morphe_replace_links_with_shortener_summary">Verčia vaizdo įrašus, kad būtų naudojamas trumpintas \"youtu.be\" URL formatas</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Įsiminti vaizdo kokybę</string>
   <string name="morphe_remember_video_quality_last_selected_ai_hint">Išlaiko pasirinktą raišką, nepriklausomai nuo to, ar programėlė ją keičia</string>
-  <string name="morphe_remember_video_quality_last_selected_summary">Jūsų rankenai pasirinkta kokybė bus taikoma visiems būsimiems vaizdo įrašams</string>
+  <string name="morphe_remember_video_quality_last_selected_summary">Jūsų rankiniu būdu pasirinkta kokybė bus taikoma visiems būsimiems vaizdo įrašams</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Pranešimai apie kokybės pakeitimą</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Rodo pranešimą, kai yra išsaugota nauja numatytinė kokybė</string>
   <string name="morphe_remember_video_quality_toast_mobile">Numatytinė mobiliojo tinklo kokybė pakeista į: %s</string>
@@ -420,18 +420,18 @@ Jei vėliau ši funkcija išjungiama, rekomenduojama išvalyti programėlės duo
   <string name="morphe_custom_font_failed_to_load">Nepavyko įkelti pasirinktinio šrifto, todėl jis išjungtas</string>
   <!-- layout.liquidglass.baseLiquidGlassPatch -->
   <string name="morphe_glass_style_title">Stiklo stilius</string>
-  <string name="morphe_glass_style_summary">Matuminis stiklas blurina tai, kas yra už jo, o skystas stiklas dar ir išlanksto. Parinktis \"Išjungti\" išjungia stiklą visur, nevarbu, kas pasirinkta žemiau</string>
-  <string name="morphe_glass_style_entry_frosted">Matuminis</string>
+  <string name="morphe_glass_style_summary">Matinis stiklas neryškina tai, kas yra už jo, o skystas stiklas dar ir išlanksto. Parinktis \"Išjungti\" išjungia stiklą visur, nesvarbu, kas pasirinkta žemiau</string>
+  <string name="morphe_glass_style_entry_frosted">Matinis</string>
   <string name="morphe_glass_style_entry_liquid">Skystas</string>
   <!-- layout.glassmenus.glassMenusPatch -->
   <string name="morphe_glass_menus_screen_title">Meniu</string>
   <string name="morphe_glass_menus_title">Įjungti stiklo meniu</string>
-  <string name="morphe_glass_menus_summary">Rodo meniu ir apatinius skiltis kaip stiklą, blurred turinį už jų</string>
-  <string name="morphe_glass_menus_opacity_summary">Kiek meniu uždengia aptumptą turinį (0 – skaidru, 100 – neperžiūru)</string>
-  <string name="morphe_glass_menus_blur_title">Aptumpimas</string>
-  <string name="morphe_glass_menus_blur_summary">Kiek yra aptumptas turinys už meniu</string>
-  <string name="morphe_glass_menus_dim_title">Sutemsinimas</string>
-  <string name="morphe_glass_menus_dim_summary">Kiek yra suteminta ekrano dalis aplink apatinę skydelę</string>
+  <string name="morphe_glass_menus_summary">Rodo meniu ir apatinius skiltis kaip stiklą, neryškintą turinį už jų</string>
+  <string name="morphe_glass_menus_opacity_summary">Kiek meniu uždengia neryškų turinį (0 – skaidru, 100 – neperžiūru)</string>
+  <string name="morphe_glass_menus_blur_title">Neryškumas</string>
+  <string name="morphe_glass_menus_blur_summary">Kiek yra neryškintas turinys už meniu</string>
+  <string name="morphe_glass_menus_dim_title">Patamsinimas</string>
+  <string name="morphe_glass_menus_dim_summary">Kiek yra patamsinta ekrano dalis aplink apatinį skydelį</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <!-- Brief notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="morphe_ryd_failure_connection_timeout">„Nepatinka“ laikinai nepasiekiami (API laikas baigėsi)</string>
@@ -506,7 +506,7 @@ Jei vėliau ši funkcija išjungiama, rekomenduojama išvalyti programėlės duo
   <string name="morphe_change_start_page_entry_search">Ieškoti</string>
   <string name="morphe_change_start_page_entry_subscriptions">Prenumeratos</string>
   <string name="morphe_change_start_page_title">Pradinis puslapis</string>
-  <string name="morphe_change_start_page_ai_hint">Kuri skirtukas arba puslapis atsidaro programai paleidus, pavyzdžiui, \"Prenumeratos\", \"Tyrinėti“ arba „Biblioteka“</string>
+  <string name="morphe_change_start_page_ai_hint">Kuris skirtukas arba puslapis atsidaro programai paleidus, pavyzdžiui, „Prenumeratos“, „Tyrinėti“ arba „Biblioteka“</string>
   <string name="morphe_action_buttons_screen_title">Veiksmo mygtukai</string>
   <string name="morphe_flyout_menu_screen_title">Išskleidžiamas meniu</string>
   <string name="morphe_miniplayer_screen_title">Miniplayeris</string>
@@ -523,34 +523,34 @@ Jei vėliau ši funkcija išjungiama, rekomenduojama išvalyti programėlės duo
   <string name="morphe_comment_translate_style_original_and_translated">Originalas (išverstas)</string>
   <string name="morphe_copy_code">Kopijuoti kodą</string>
   <string name="morphe_corner_radius_title">Kampų radiusas</string>
-  <string name="morphe_do_not_show_again">Rodyti daugiau nerodyti</string>
-  <string name="morphe_download_force_4k_title">Pristygstyti 4K atsisiuntimo galimybę</string>
+  <string name="morphe_do_not_show_again">Nerodyti daugiau</string>
+  <string name="morphe_download_force_4k_title">Priverstinai įjungti 4K atsisiuntimo galimybę</string>
   <string name="morphe_glass_opacity_title">Stiklo skaidrumas</string>
   <string name="morphe_header_logo_title">Antraštės logotipas</string>
   <string name="morphe_header_logo_ai_hint">Logotipas viršutiniame kairiajame pagrindinio ekrano kampe</string>
   <string name="morphe_hide_action_bar_title">Slėpti veiksmų juostą</string>
   <string name="morphe_hide_cast_button_title">Paslėpti transliacijos mygtuką</string>
   <string name="morphe_hide_comments_button_title">Paslėpti komentarų mygtuką</string>
-  <string name="morphe_hide_comments_community_guidelines_title">Slėpti bendruomenės gairių</string>
+  <string name="morphe_hide_comments_community_guidelines_title">Slėpti bendruomenės gaires</string>
   <string name="morphe_hide_comments_emoji_button_title">Paslėpti emocijų mygtuką</string>
   <string name="morphe_hide_comments_gif_button_title">Paslėpti GIF mygtuką</string>
   <string name="morphe_hide_comments_gifs_and_images_summary">Paslepia GIF ir vaizdus, pridėtus prie komentarų ir atsakymų</string>
   <string name="morphe_hide_comments_gifs_and_images_title">Paslėpti GIF ir vaizdus</string>
   <string name="morphe_hide_comments_info_button_title">Paslėpti Info mygtuką</string>
-  <string name="morphe_hide_comments_timestamp_button_title">Paslėpti laiką nurodančią mygtuką</string>
+  <string name="morphe_hide_comments_timestamp_button_title">Paslėpti laiką nurodantį mygtuką</string>
   <string name="morphe_hide_horizontal_shelves_title">Paslėpti horizontalias lentynas</string>
   <string name="morphe_hide_like_dislike_button_title">Paslėpti Patinka ir Nepatinka mygtuką</string>
   <string name="morphe_hide_like_dislike_buttons_title">Paslėpti Patinka ir Nepatinka mygtukus</string>
   <string name="morphe_hide_navigation_bar_title">Slėpti naršymo juostą</string>
   <string name="morphe_hide_navigation_button_labels_title">Slėpti naršymo mygtukų etiketes</string>
-  <string name="morphe_hide_previous_next_buttons_title">Paslepti mygtukus „Ankstesnis“ &amp; „Kitas“</string>
-  <string name="morphe_hide_search_button_title">Paslepti paieškos mygtuką</string>
+  <string name="morphe_hide_previous_next_buttons_title">Paslėpti mygtukus „Ankstesnis“ &amp; „Kitas“</string>
+  <string name="morphe_hide_search_button_title">Paslėpti paieškos mygtuką</string>
   <string name="morphe_hide_translate_button_title">Paslėpti vertimo mygtuką</string>
   <string name="morphe_hide_video_ads_title">Slėpti vaizdo įrašo skelbimus</string>
   <string name="morphe_loading">Įkeliama…</string>
   <string name="morphe_name">Pavadinimas</string>
   <string name="morphe_navigation_bar_glass_size_button_spacing">Mygtukų tarpas</string>
-  <string name="morphe_navigation_bar_glass_size_buttons_shown">Rodymi mygtukai: %1$s iš %2$s</string>
+  <string name="morphe_navigation_bar_glass_size_buttons_shown">Rodomi mygtukai: %1$s iš %2$s</string>
   <string name="morphe_navigation_bar_glass_size_height">Aukštis</string>
   <string name="morphe_navigation_bar_glass_size_width">Maksimalus plotis</string>
   <string name="morphe_navigation_bar_glass_title">Įjungti stiklinę navigacijos juostą</string>
@@ -572,7 +572,7 @@ Jei vėliau ši funkcija išjungiama, rekomenduojama išvalyti programėlės duo
   <string name="morphe_translated_only">Tik išversti</string>
   <string name="morphe_translating">Verčiama…</string>
   <string name="morphe_translation_language_title">Vertimo kalba</string>
-  <string name="morphe_username_change_unknown_error">Nepavyko pakeisti vartotojo vardο: Būsena: %1$s %2$s</string>
+  <string name="morphe_username_change_unknown_error">Nepavyko pakeisti vartotojo vardo: Būsena: %1$s %2$s</string>
   <string name="morphe_username_changed">Vartotojo vardas sėkmingai pakeistas</string>
   <string name="morphe_username_html">Jūsų vartotojo vardas: &lt;b&gt;%s&lt;/b&gt;</string>
   <string name="morphe_videos">Vaizdo įrašai</string>
@@ -584,7 +584,7 @@ Jei vėliau ši funkcija išjungiama, rekomenduojama išvalyti programėlės duo
   <string name="morphe_discord_rpc_enabled_title">Įjungti Discord Rich Presence</string>
   <string name="morphe_discord_rpc_account_title">Discord paskyra</string>
   <string name="morphe_discord_rpc_account_login_failed">Nepavyko prisijungti prie Discord: %s</string>
-  <string name="morphe_discord_rpc_account_no_browser">Nepavyko prisijungti prie Discord, nes nėra įdiegto naršyklio</string>
+  <string name="morphe_discord_rpc_account_no_browser">Nepavyko prisijungti prie Discord, nes nėra įdiegtos naršyklės</string>
   <string name="morphe_discord_rpc_account_summary_discord_app">To nereikia, šio įrenginio Discord programėlė rodo jūsų veiklą. Bakstelėkite, kad vis tiek prisijungtumėte</string>
   <string name="morphe_discord_rpc_account_summary_logged_in">Prisijungta kaip %s</string>
   <string name="morphe_discord_rpc_account_summary_logged_out">Neprisijungta. Palieskite norėdami prisijungti</string>
@@ -592,8 +592,8 @@ Jei vėliau ši funkcija išjungiama, rekomenduojama išvalyti programėlės duo
   <string name="morphe_discord_rpc_account_logged_out_toast">Atsijungta</string>
   <string name="morphe_discord_rpc_activity_name_title">Veiklos pavadinimas</string>
   <string name="morphe_discord_rpc_activity_name_entry_custom">Pasirinktinis</string>
-  <string name="morphe_discord_rpc_button_label_title">Mygtuko etiketas</string>
-  <string name="morphe_discord_rpc_custom_activity_name_title">Customizuotas veiklos pavadinimas</string>
+  <string name="morphe_discord_rpc_button_label_title">Mygtuko etiketė</string>
+  <string name="morphe_discord_rpc_custom_activity_name_title">Pasirinktinis veiklos pavadinimas</string>
   <string name="morphe_discord_rpc_details_template_title">Pirma eilutė</string>
   <string name="morphe_discord_rpc_display_category_title">Ekranas</string>
   <string name="morphe_discord_rpc_hide_when_paused_title">Slėpti sustabdymo metu</string>

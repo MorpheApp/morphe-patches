@@ -213,7 +213,7 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Ocultar estantería \'Tus descargas\'</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Ocultar selector Audio / Vídeo</string>
   <string name="morphe_music_hide_player_arrows_title">Ocultar flechas del reproductor</string>
-  <string name="morphe_music_hide_player_arrows_summary">Oculta las flechas del botón de contraer, el título de la canción y la letra en vivo. Tocar sobre ellas seguirá funcionando</string>
+  <string name="morphe_music_hide_player_arrows_summary">Oculta las flechas del botón de contraer, del título de la canción y de las letras en tiempo real. Pulsarlas sigue funcionando</string>
   <string name="morphe_music_hide_repeat_button_title">Ocultar botón Repetir</string>
   <string name="morphe_music_hide_shuffle_button_title">Ocultar botón Aleatorio</string>
   <string name="morphe_music_hide_comments_context_title">Ocultar mensaje de contexto</string>
@@ -493,8 +493,10 @@ Pausar el fundido para ver un vídeo musical puede dejar algunos vídeos en negr
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Permite cerrar el reproductor en miniatura deslizando hacia abajo sobre él</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Atrás abre Inicio antes de cerrar la aplicación</string>
-  <string name="morphe_music_back_opens_home_summary">Al volver desde otra pestaña se abre la pestaña Inicio. En la pestaña Inicio, al volver atrás dos veces se cierra la aplicación</string>
+  <string name="morphe_music_back_action_title">Volver desde una pestaña</string>
+  <string name="morphe_music_back_action_entry_close_app">Cerrar la aplicación</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Abrir Inicio, volver dos veces para cerrar</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Abrir Inicio, volver una vez para cerrar</string>
   <string name="morphe_music_back_opens_home_toast">Vuelve atrás de nuevo para cerrar la aplicación</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Ocultar botón Inicio</string>
@@ -726,6 +728,8 @@ La base de datos está bajo licencia ODC Open Database License (ODbL). Las entra
   <string name="morphe_music_yandex_music_video_shot_title">Tomas de vídeo de Yandex Music</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Muestra la toma de vídeo de Yandex Music como fondo del reproductor, si la canción tiene una. No disponible en todos los países</string>
   <string name="morphe_music_artwork_background_brightness_title">Brillo del vídeo de fondo</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Ocultar degradado inferior</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Muestra el vídeo de fondo hasta la parte inferior del reproductor, sin el degradado que oculta su parte inferior</string>
   <string name="morphe_music_apple_music_artwork_title">Portada animada de Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">Muestra el arte del álbum animado de Apple Music en el reproductor, si el álbum tiene uno</string>
   <string name="morphe_music_animated_artwork_priority_title">Arte preferido</string>
@@ -926,6 +930,8 @@ Cookies requeridas: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_show_current_button_summary">Mientras se desplazan las letras a mano, muestra un botón que vuelve a la línea que se está cantando</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Mostrar botón \'Pantalla completa\'</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Al desplazar la letra manualmente, muestra un botón que expande la letra a pantalla completa</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Letras a pantalla completa en modo horizontal</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">En tabletas en modo horizontal, el botón de Letras abre las letras a pantalla completa</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Portada en pantalla completa horizontal</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Muestra la carátula del álbum junto a la letra en horizontal; desactívala para que la letra use todo el ancho. La carátula también funciona como controles de reproducción sencillos: desliza a la izquierda o derecha para saltar pistas, desliza arriba o abajo para alternar el título y el artista, toca para reproducir o pausar, y mantén pulsado para cambiar de estilo de carátula</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Letra a pantalla completa</string>
@@ -1163,7 +1169,7 @@ Cookies requeridas: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_mini_encapsulation_title">Formato de línea de letra</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Formato de la línea de letra en el Reproductor en miniatura y en MediaSession. {lrc} es la línea y {n} es cuántas veces seguidas se canta. El texto entre dos puntos solo se muestra cuando la línea se repite. Usa \\: para dos puntos</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">El formato debe contener {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Formato de la línea de título y artista en el minirreproductor y MediaSession, además del tiempo de animación</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Formato de la línea de título y artista en el reproductor en miniatura y MediaSession, además del tiempo de animación</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Tiempo mínimo en pantalla (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Tiempo máximo en pantalla (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Solo para animaciones multilínea. Mantén cada fotograma durante al menos el tiempo mínimo. Al llegar al máximo, avanza la línea del artista incluso si la letra permanece igual</string>
@@ -1200,7 +1206,7 @@ Se aplica a ambos límites. Con 1,75, cuatro caracteres de ancho completo cuenta
   <string name="morphe_music_lyrics_text_size_summary">Fuente, tamaño y color del texto de la letra</string>
   <string name="morphe_music_lyrics_text_size_section_label">Tamaño del texto</string>
   <string name="morphe_music_lyrics_timing_offset_title">Desfase de sincronización</string>
-  <string name="morphe_music_lyrics_timing_offset_summary">Desfase de sincronización global, del minirreproductor y del dispositivo de salida</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Desfase de sincronización global, del reproductor en miniatura y del dispositivo de salida</string>
   <string name="morphe_music_lyrics_timing_offset_hint">Para establecer un desfase solo para la canción actual, desliza horizontalmente sobre los botones de la parte inferior del panel de letra</string>
   <string name="morphe_music_lyrics_device_offset_title">Desfase de sincronización del dispositivo de salida</string>
   <string name="morphe_music_lyrics_device_offset_summary">Salida actual: %s</string>
@@ -1291,11 +1297,11 @@ Las letras provienen de servicios de terceros que no están afiliados, patrocina
   <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Estilo de fondo de la letra: predeterminado, desenfoque dinámico (animado o estático), carátula del álbum, color sólido, foto personalizada o arte animado; animar el fondo dinámico; preajustes de color de fondo y color personalizado; fondo del panel y de la pantalla completa por separado</string>
   <string name="morphe_music_lyrics_animation_style_ai_hint">Estilo de resaltado de palabras (Suave, Nítido, Carácter, Karaoke) y animación de desplazamiento (Sencilla, Elástica, Relajada)</string>
   <string name="morphe_music_lyrics_save_format_ai_hint">Qué archivos escribe al guardar la letra: solo el archivo fuente original, TTML, LRC o todos los formatos</string>
-  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Límites de la letra en el minirreproductor: máximo de caracteres por línea de letra, longitud del nombre del artista y peso del ancho de línea</string>
-  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Plantilla de pista del minirreproductor y tiempos mínimo y máximo de visualización del artista en milisegundos</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Límites de la letra en el reproductor en miniatura: máximo de caracteres por línea de letra, longitud del nombre del artista y peso del ancho de línea</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Plantilla de pista del reproductor en miniatura y tiempos mínimo y máximo de visualización del artista en milisegundos</string>
   <string name="morphe_music_lyrics_translation_language_ai_hint">Idioma de destino para las traducciones de letras, incluidos el furigana ruby japonés y los diccionarios locales Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
   <string name="morphe_music_lyrics_romanize_language_ai_hint">Idioma para la romanización y las guías de pronunciación de la letra, incluidos ruby japonés, Kuromoji, Sudachi y el estilo de lectura de CLDR</string>
-  <string name="morphe_music_lyrics_timing_offset_ai_hint">Desfase de sincronización global para la letra sincronizada, el desfase de la siguiente línea de minirreproductor y MediaSession, el desfase de sincronización por dispositivo de salida aplicado automáticamente al cambiar de ruta de audio, y el desfase temporal por canción establecido deslizando sobre la letra</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Desfase de sincronización global para la letra sincronizada, el desfase de la siguiente línea del reproductor en miniatura y MediaSession, el desfase de sincronización por dispositivo de salida aplicado automáticamente al cambiar de ruta de audio, y el desfase temporal por canción establecido deslizando sobre la letra</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Diccionario sin conexión</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Lista de palabras Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">Transliterador ICU</string>

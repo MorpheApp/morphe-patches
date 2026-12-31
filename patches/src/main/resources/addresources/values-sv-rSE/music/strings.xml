@@ -136,7 +136,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_song_saved">Låten har ersatts</string>
   <string name="morphe_music_replace_song_restore">Återställ original</string>
   <string name="morphe_music_replace_song_restored">Originallåten har återställts</string>
-  <string name="morphe_music_auto_song_version_title">Spara alltid låtversionen</string>
+  <string name="morphe_music_auto_song_version_title">Spela alltid låtversionen</string>
   <string name="morphe_music_auto_song_version_summary">Ersätter officiella musikvideor i kön med motsvarande låt. Kräver att appinställningen \'Spela inte musikvideor\' är aktiverad. Spår utan en exakt matchning förblir oförändrade</string>
   <!-- interaction.downloads.downloadsPatch -->
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
@@ -462,7 +462,7 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_change_start_page_entry_episodes_for_later">Avsnitt som sparats till senare</string>
   <string name="morphe_change_start_page_entry_liked_music">Musik jag gillar</string>
   <string name="morphe_change_start_page_entry_moods_and_genres">Stämningar och genrer</string>
-  <string name="morphe_change_start_page_entry_new_releases">Nya versioner</string>
+  <string name="morphe_change_start_page_entry_new_releases">Nya släpp</string>
   <string name="morphe_change_start_page_entry_new_releases_albums">Nya släpp (album)</string>
   <string name="morphe_change_start_page_entry_new_releases_videos">Nya släpp (videor)</string>
   <string name="morphe_change_start_page_entry_uploads">Uppladdningar</string>
@@ -493,8 +493,10 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Tillåter att stänga minispelaren genom att svepa ner på den</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Bakåt öppnar Start innan appen stängs</string>
-  <string name="morphe_music_back_opens_home_summary">Att gå bakåt från en annan flik öppnar fliken Start. På fliken Start stänger två tryck bakåt appen</string>
+  <string name="morphe_music_back_action_title">Gå tillbaka från en flik</string>
+  <string name="morphe_music_back_action_entry_close_app">Stäng appen</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Öppna Hem, gå tillbaka två gånger för att stänga</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Öppna Hem, gå tillbaka en gång för att stänga</string>
   <string name="morphe_music_back_opens_home_toast">Tryck bakåt igen för att stänga appen</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Dölj knappen Hem</string>
@@ -549,7 +551,7 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_miniplayer_glass_blur_summary">Hur mycket sidan bakom den glasklara minispelaren är suddig (Android 12 och senare). Vid 0 visas sidan skarpt, och före Android 12 är sidan täckt</string>
   <string name="morphe_music_miniplayer_glass_light_summary">Tonar glasminispelaren vit istället för mörk, för ett ljusare och klarare glas</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">Tonar glasminispelaren med färgen från albumbilden för låten som spelas</string>
-  <string name="morphe_music_miniplayer_glass_spinning_artwork_title">Sjunkande albumomslag</string>
+  <string name="morphe_music_miniplayer_glass_spinning_artwork_title">Snurrande albumomslag</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Gör albumomslaget i glasminispelaren runt och roterar det som en skiva medan en låt spelas</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Dölj framstegsmätare</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Döljer framstegsmätaren längst ner i glasminispelaren</string>
@@ -726,6 +728,8 @@ Databasen är licensierad under ODC Open Database License (ODbL). Poster från S
   <string name="morphe_music_yandex_music_video_shot_title">Yandex Music videoklipp</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Visar videoklippet från Yandex Music som bakgrund i spelaren, om låten har ett sådant. Finns inte tillgängligt i alla länder</string>
   <string name="morphe_music_artwork_background_brightness_title">Bakgrundsvideons ljusstyrka</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Dölj nedre gradient</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Visar bakgrundsvideon ända ner till spelarens botten, utan gradienten som döljer den nedre delen</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music animerat omslag</string>
   <string name="morphe_music_apple_music_artwork_summary">Visar Apple Musics animerade albumomslag i spelaren, om albumet har ett sådant</string>
   <string name="morphe_music_animated_artwork_priority_title">Föredraget artwork</string>
@@ -816,7 +820,7 @@ Tabbar separerar kolumnerna: ordet, dess utläsning och valfritt vikten av den u
   <string name="morphe_music_lyrics_cache_confirm_card_ai">Radera %1$s MB (%2$s objekt) av cachade berättelse- och nyckelordskort som sparas på den här enheten?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Temporär offset-cache</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Rensa temporär offset-cache</string>
-  <string name="morphe_music_lyrics_cache_offset_summary">%2$s sparade spåroffset}</string>
+  <string name="morphe_music_lyrics_cache_offset_summary">%2$s sparade spåroffset</string>
   <string name="morphe_music_lyrics_cache_total_category_title">Total cacheanvändning</string>
   <string name="morphe_music_lyrics_cache_clear_all_title">Rensa alla cacheminnen</string>
   <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$s objekt)</string>
@@ -852,7 +856,7 @@ Steg:
 
 Steg för att klistra in cookien:
 1. Logga in på open.spotify.com
-2. Öppna DevTools $\rightarrow$ Application $\rightarrow$ Cookies $\rightarrow$ open.spotify.com
+2. Öppna DevTools → Application → Cookies → open.spotify.com
 3. Kopiera värdet för \"sp_dc\""</string>
   <string name="morphe_music_spotify_login_title">Logga in på Spotify</string>
   <string name="morphe_music_spotify_login_confirm">"Spotifys inloggningssida öppnas i den här appen, och sp_dc-cookien sparas när du har loggat in
@@ -891,7 +895,12 @@ Steg:
   <string name="morphe_music_musixmatch_token_toast_cleared">Musixmatch: användartoken rensades</string>
   <string name="morphe_music_musixmatch_token_toast_invalid">Musixmatch: ogiltig användartoken - vänligen kontrollera och försök igen</string>
   <string name="morphe_music_youtube_cookies_title">YouTube-cookies</string>
-  <string name="morphe_music_youtube_cookies_dialog_instruction">"Klistra in hela cookie-strängen (nyckel=värde-par åtskilda med semikolon)
+  <string name="morphe_music_youtube_cookies_dialog_instruction">"Klistra in dina YouTube-cookies för att hämta undertexter och timetext från YouTube.
+
+Steg:
+1. Öppna youtube.com i en webbläsare och logga in
+2. Öppna DevTools (F12) → Application → Cookies → youtube.com
+3. Kopiera hela cookie-strängen (nyckel=värde-par åtskilda med semikolon)
 
 Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID, LOGIN_INFO"</string>
   <string name="morphe_music_youtube_cookies_toast_saved">YouTube: cookies har sparats.</string>
@@ -921,6 +930,8 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_show_current_button_summary">Visar en knapp som hoppar tillbaka till raden som sjungs när man scrollar genom texten manuellt</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Visa knapp för helskärm</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Visar en knapp som expanderar texten till helskärm när du scrollar manuellt genom texten</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Sångtexter i helskärm i liggande läge</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">På surfplattor i liggande läge öppnar knappen Sångtexter texterna i helskärm</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Omslag i liggande helskärm</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Visar albumomslaget bredvid texterna i liggande läge; stäng av för att låta texterna använda hela bredden. Omslaget fungerar som enkla uppspelningskontroller: svep åt vänster eller höger för att hoppa mellan spår, svep uppåt eller nedåt för att växla mellan titel och artist, tryck för att spela eller pausa och håll inne för att växla mellan omslagsstilar</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Helskärmstext</string>
@@ -1012,7 +1023,7 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_share_source_line">Genererad från %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Genererad av AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Anpassad färg</string>
-  <string name="morphe_music_lyrics_share_text_color">Textfärg för lyrik</string>
+  <string name="morphe_music_lyrics_share_text_color">Textfärg för låttexter</string>
   <string name="morphe_music_lyrics_share_photo_failed">Kunde inte ladda vald bild</string>
   <string name="morphe_music_lyrics_share_card_cta">Dela kort</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopiera text</string>
@@ -1186,7 +1197,7 @@ Gäller båda gränserna. Vid 1,75 räknas fyra helbreddstecken som 7"</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Markeringar för informationsrader</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Om texter filtreras felaktigt till botten, justera eller rensa detta. Kommaseparerade markörer: rader som innehåller en markör följd av kolon visas som medverkandeinformation längst ned. Lämna tomt för att inaktivera.</string>
   <string name="morphe_music_lyrics_force_capitalize_title">Textnormalisering</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Normaliserar versernas versalutnyttjande: den första bokstaven i varje rad, pronomenet \"Jag\" samt vanliga latinska, kyrilliska och grekiska förkortningar, medan i.e./e.g./т.д./π.χ. förblir gemener och ord med avsiktlig blandad versalutnyttjande lämnas orörda</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Normaliserar texternas versalutnyttjande: den första bokstaven i varje rad, pronomenet \"Jag\" samt vanliga latinska, kyrilliska och grekiska förkortningar, medan i.e./e.g./т.д./π.χ. förblir gemener och ord med avsiktlig blandad versalutnyttjande lämnas orörda</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Ta bort avslutande skiljetecken</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Tar bort punkter, kommatecken, kolon och semikolon i slutet av textrader. Frågetecken, utropstecken, ellips, citattecken och parenteser behålls</string>
   <string name="morphe_music_lyrics_han_form_title">Konvertering av kinesisk form</string>
@@ -1212,7 +1223,7 @@ Tryck två gånger nedanför för att spela in ett SponsorBlock-segment"</string
   <string name="morphe_music_lyrics_sb_no_video">Det här spåret har inget video-ID att skicka in</string>
   <!-- Shown under the lyrics. The placeholder is a service name such as LRCLIB. -->
   <string name="morphe_music_lyrics_source_label">Källa: %s</string>
-  <string name="morphe_music_lyrics_contribute_credit">Långtryck på kopieringsknappen för att spara denna LRC; om du kan finjustera tidstämmningen och dela dem med community-leverantörerna skulle vi vara tacksamma</string>
+  <string name="morphe_music_lyrics_contribute_credit">Långtryck på kopieringsknappen för att spara denna LRC; om du kan finjustera tidsstämplarna och dela dem med community-leverantörerna skulle vi vara tacksamma</string>
   <string name="morphe_music_lyrics_translated_by_google">Översatt av Google</string>
   <string name="morphe_music_lyrics_romanized_by_google">Romaniserad av Google</string>
   <string name="morphe_music_lyrics_translated_by_ai">Översatt av %s</string>
@@ -1245,7 +1256,7 @@ Tryck två gånger nedanför för att spela in ett SponsorBlock-segment"</string
   <string name="morphe_music_lyrics_transcribe_key_saved">QuickLRC API-nyckel sparad</string>
   <string name="morphe_music_lyrics_transcribe_key_rejected">QuickLRC accepterade inte den nyckeln</string>
   <string name="morphe_music_lyrics_transcribe_key_cleared">QuickLRC API-nyckel rensad</string>
-  <string name="morphe_music_lyrics_transcribe_key_dialog_instruction">QuickLRC lägger till tidstämmning till texter som saknar det, eller transkriberar dem från låten, mot en kostnad av krediter. Med en inställd nyckel erbjuder låtar utan texter transkription och sökdialogen får en synkroniseringsknapp</string>
+  <string name="morphe_music_lyrics_transcribe_key_dialog_instruction">QuickLRC lägger till tidsstämplar till texter som saknar dem, eller transkriberar dem från låten, mot en kostnad av krediter. Med en inställd nyckel erbjuder låtar utan texter transkription och sökdialogen får en synkroniseringsknapp</string>
   <string name="morphe_music_lyrics_transcribe_align">Begär QuickLRC-synkning</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Synkar</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Verkställ synkning</string>
@@ -1267,11 +1278,11 @@ Tryck två gånger nedanför för att spela in ett SponsorBlock-segment"</string
   <string name="morphe_music_lyrics_transcribe_out_of_credits">QuickLRC-kreditpoäng är upbrukade för detta spår</string>
   <string name="morphe_music_lyrics_about_summary">"Texter matchas efter titel och artist, ovanlig metadata kan göra att inget hittas eller att fel version visas. Använd uppdatera för att byta version. Leverantörer markerade med * kräver en token. Alla aktiverade leverantörer anropas inte alltid i din ordning, utan svarar baserat på sin hastighet.
 
-Texter kommer från tredjepartstjänster som inte är anslutna till, sponsrade eller godkända av Morphe. Varje tjänst används som den är: texterna, deras tillgänglighet och deras licensiering tillhör dessa tjänster och deras licensgivare, och användningen av dem kan lyda under deras användarvillkor. Det som når en aktiverad tjänst är endast sökningen du bad om - titeln, artisten och, där tjänsten behöver det, video-ID. Den valfria AI-slutpunkten och QuickLRC-transkriberingen körs endast efter att du har konfigurerat dem, och tar emot texten till låten eller spårets videouRL"</string>
+Texter kommer från tredjepartstjänster som inte är anslutna till, sponsrade eller godkända av Morphe. Varje tjänst används som den är: texterna, deras tillgänglighet och deras licensiering tillhör dessa tjänster och deras licensgivare, och användningen av dem kan lyda under deras användarvillkor. Det som når en aktiverad tjänst är endast sökningen du bad om - titeln, artisten och, där tjänsten behöver det, video-ID. Den valfria AI-slutpunkten och QuickLRC-transkriberingen körs endast efter att du har konfigurerat dem, och tar emot texten till låten eller spårets video-URL"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Aktivera endast de leverantörer du använder, eller behåll standardinställningen - konstanta förfrågningar kan överbelasta små community-sidor för texter</string>
   <string name="morphe_music_lyrics_hide_info_title">Dölj kreditraden</string>
   <string name="morphe_music_lyrics_hide_info_summary">Dölj kreditraden som visas under texten.</string>
-  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics tillåter inte export av verser till filer</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics tillåter inte export av texter till filer</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Växla mellan översättning och romanisering</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Flyttar översättningen ovanför texten; uttal och romanisering förblir under</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Justering av texter</string>
@@ -1327,8 +1338,8 @@ Texter kommer från tredjepartstjänster som inte är anslutna till, sponsrade e
   <string name="morphe_music_lyrics_ai_config_api_token_label">API-nyckel (valfri)</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_label">Extra förfrågningskropp (valfri JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Extra förfrågningshuvuden (valfri JSON)</string>
-  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Sätt citattecken kring namn och värden, t.ex. {\"api-key\": \"abc\"}. Ett o citerat värde som innehåller / : eller ett nummer avvisas. Ett tomt värde tar bort en rubrik</string>
-  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Sätt citattecken kring namn och värden, t.ex. {\"temperature\": 0.3}. Ett o citerat värde som innehåller / eller : avvisas. Modell och meddelanden kan inte ställas in här</string>
+  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Sätt citattecken kring namn och värden, t.ex. {\"api-key\": \"abc\"}. Ett ociterat värde som innehåller / : eller ett nummer avvisas. Ett tomt värde tar bort en rubrik</string>
+  <string name="morphe_music_lyrics_ai_config_extra_body_hint">Sätt citattecken kring namn och värden, t.ex. {\"temperature\": 0.3}. Ett ociterat värde som innehåller / eller : avvisas. Modell och meddelanden kan inte ställas in här</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Resonemangsinsats</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Standard</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Extremt hög</string>
@@ -1401,7 +1412,7 @@ Texter kommer från tredjepartstjänster som inte är anslutna till, sponsrade e
   <string name="morphe_music_smart_loudness_gain_warning">En förstärkning över +3 dB kan orsaka distorsion. Den nuvarande maximala förstärkningen är +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">Minska distorsion automatiskt</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Begränsar förstärkningen till +2 dB. En högre förstärkning utan detta måste bekräftas</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Höj tysta spår upp till +%s dB? Höga partier komprimeras och Crossfade begränsar överlappande spår, men ljudet kan fortfarande klippa och distorderas</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Höj tysta spår upp till +%s dB? Höga partier komprimeras och Crossfade begränsar överlappande spår, men ljudet kan fortfarande klippa och distorsioneras</string>
   <string name="morphe_music_smart_loudness_song_boost">Volymförstärkning för låtar</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">Begär upp till dubbelt så stor signalamplitud (+6 dB). Högre förstärkning kan orsaka klippning, särskilt på högljudda spår</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">Höj alla låtar med %s%%? Högre förstärkning kan orsaka klippning och distorsion. Hög volym kan skada din hörsel, dina högtalare och dina hörlurar</string>
@@ -1735,7 +1746,7 @@ Vill du använda det här kontot för säkerhetskopieringen från och med nu?"</
   <string name="morphe_music_builtin_notifications_does">Väljer vilka aviseringar YouTube Music skickar till dig</string>
   <string name="morphe_music_builtin_history_title">Tittar- och sökhistorik</string>
   <string name="morphe_music_builtin_history_path">Inställningar &gt; Sekretess &amp; data &gt; Pausa tittarhistorik / Pausa sökhistorik</string>
-  <string name="morphe_music_builtin_history_does">Pausar din klocka eller sökhistorik</string>
+  <string name="morphe_music_builtin_history_does">Pausar din tittarhistorik eller sökhistorik</string>
   <!-- interaction.askmusic.askMusicPatch -->
   <string name="morphe_music_ask_music_screen_title">Fråga Music Studio</string>
   <string name="morphe_music_ask_music_screen_summary">Chatta med en AI som hittar låtar, skapar spellistor och förklarar texter</string>

@@ -77,10 +77,10 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_custom_item_hint">Vnesite ime</string>
   <string name="morphe_settings_name_empty_warning">Ime ne sme biti prazno</string>
   <string name="morphe_settings_new_indicator_days_title">Osvetliti nove nastavitve</string>
-  <string name="morphe_settings_new_indicator_days_summary">Število dni, ko je ob nastavitvah in možnostih, dodanih z posodobitvijo, prikazana pisanka</string>
+  <string name="morphe_settings_new_indicator_days_summary">Število dni, ko je ob nastavitvah in možnostih, dodanih z posodobitvijo, prikazana pika</string>
   <string name="morphe_settings_new_indicator_days_off">Izklopljeno</string>
   <string name="morphe_settings_new_indicator_clear_title">Označi vse nastavitve kot videne</string>
-  <string name="morphe_settings_new_indicator_clear_summary">Odstrani pisanko iz vseh novih nastavitev in možnosti</string>
+  <string name="morphe_settings_new_indicator_clear_summary">Odstrani piko iz vseh novih nastavitev in možnosti</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Označiti vse nastavitve kot videne?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Pika je odstranjena iz vseh novih nastavitev in možnosti. Nastavitve, dodane z bodočimi posodobitvami, bodo še vedno označene</string>
   <string name="morphe_show_menu_icons_title">Prikaži ikone nastavitev Morphe</string>
@@ -103,7 +103,7 @@ Za prevajanje novih jezikov ali izboljšanje že obstoječih prevodov obiščite
 
 Zasebni podatki so kot geslo in ga nikoli ne smete deliti"</string>
   <string name="morphe_settings_copy_too_large_title">Nastavitve so prevelike za kopiranje</string>
-  <string name="morphe_settings_copy_too_large_message">"Vaše nastavitve so prevelike, da bi jih nekateri tipkovnici kopirali, zato lahko del nastavitev izgine.
+  <string name="morphe_settings_copy_too_large_message">"Vaše nastavitve so prevelike, da bi jih nekatere tipkovnice kopirale, zato lahko del nastavitev izgine.
 
 Izvozite nastavitve v datoteko, da jih shranite vse, ali pa kopirajte brez največjih nastavitev"</string>
   <string name="morphe_settings_copy_without_large">Kopiraj brez največjih</string>
@@ -119,14 +119,14 @@ Izvozite nastavitve v datoteko, da jih shranite vse, ali pa kopirajte brez najve
   <!-- %s is the name of the settings file -->
   <string name="morphe_auto_export_existing_message">Uvozi nastavitve v %s ali nadpisuj datoteko z trenutnimi nastavitvami?</string>
   <!-- %s is the name of the settings file -->
-  <string name="morphe_auto_export_unreadable_message">Datoteke %s ni mogoče uvoziti. Jo nadpisi z trenutnimi nastavitvami?</string>
+  <string name="morphe_auto_export_unreadable_message">Datoteke %s ni mogoče uvoziti. Jo nadpiši z trenutnimi nastavitvami?</string>
   <string name="morphe_auto_export_import">Uvozi</string>
   <string name="morphe_auto_export_overwrite">Nadpisi</string>
   <string name="morphe_auto_export_write_failed">Datoteke z nastavitvami ni bilo mogoče shraniti</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Popravkov</string>
   <string name="morphe_settings_about_version">Različica</string>
-  <string name="morphe_settings_about_prerelease">Predizidba</string>
+  <string name="morphe_settings_about_prerelease">Predizdaja</string>
   <string name="morphe_settings_about_update_available">Na voljo je posodobitev: %s</string>
   <string name="morphe_settings_about_update_hint">Če želite posodobiti svoje popravke, uporabite Morphe za ponovno popravitev te aplikacije</string>
   <string name="morphe_settings_about_links_header">Uradne povezave</string>
@@ -136,7 +136,7 @@ Izvozite nastavitve v datoteko, da jih shranite vse, ali pa kopirajte brez najve
   <string name="morphe_settings_about_links_dev_header_up_to_date">Posodobljeno</string>
   <string name="morphe_settings_about_contributors">Prispevalci</string>
   <!-- Periods the contributors are listed for, picked from a menu in the header -->
-  <string name="morphe_settings_about_contributors_all_time">Vse čas</string>
+  <string name="morphe_settings_about_contributors_all_time">Ves čas</string>
   <string name="morphe_settings_about_contributors_6_months">6 mesecev</string>
   <string name="morphe_settings_about_contributors_3_months">3 mesece</string>
   <!-- Spoken name of the button in the header that opens the menu of periods -->
@@ -156,16 +156,16 @@ Izvozite nastavitve v datoteko, da jih shranite vse, ali pa kopirajte brez najve
   <string name="morphe_settings_about_people_more">Še %s drugih</string>
   <string name="morphe_settings_about_people_unavailable">Ni bilo mogoče naložiti seznama</string>
   <string name="morphe_settings_about_contributors_current">Trenutni razvoj</string>
-  <string name="morphe_settings_about_contributors_prior">Pretekla razvojanost</string>
-  <string name="morphe_settings_about_links_morphe">Aktivna razvojanost</string>
+  <string name="morphe_settings_about_contributors_prior">Pretekli razvoj</string>
+  <string name="morphe_settings_about_links_morphe">Aktivni razvoj</string>
   <string name="morphe_settings_about_links_rvx">2022 &#8209; 2025</string>
   <string name="morphe_settings_about_links_rv">2022 &#8209; 2025</string>
   <string name="morphe_settings_about_links_vanced">2019 &#8209; 2022</string>
   <string name="morphe_settings_about_links_licenses">Obvestila o licencah</string>
   <!-- misc.debugging.enableDebuggingPatch -->
-  <string name="morphe_debug_screen_title">Odmevanje</string>
+  <string name="morphe_debug_screen_title">Razhroščevanje</string>
   <string name="morphe_debug_screen_summary">Konfigurirajte napredne možnosti za razvijalce in diagnostične dnevnike</string>
-  <string name="morphe_debug_level_title">Razpodobno beleženje</string>
+  <string name="morphe_debug_level_title">Razhroščevalno beleženje</string>
   <string name="morphe_debug_level_entry_disabled">Onemogočeno</string>
   <string name="morphe_debug_level_entry_debug">Razhroščevanje</string>
   <string name="morphe_debug_level_entry_verbose">Podroben</string>
@@ -178,7 +178,7 @@ Ne boste obveščeni o nepredvidenih dogodkih"</string>
   <string name="morphe_debug_export_logs_success">Dnevniki za odpravljanje napak so uspešno izvoženi</string>
   <string name="morphe_debug_export_logs_failed">Izvoz dnevnikov za odpravljanje napak je spodletel</string>
   <string name="morphe_debug_logs_search_hint">Išči v zapisih za odpravljanje napak…</string>
-  <string name="morphe_debug_logs_disabled">Odmevanje beleženja je onemogočeno</string>
+  <string name="morphe_debug_logs_disabled">Beleženje razhroščevanja je onemogočeno</string>
   <string name="morphe_debug_logs_none_found">Dnevnikov za odpravljanje napak ni bilo najdenih</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Dnevniki za odpravljanje napak so kopirani</string>
   <string name="morphe_debug_logs_failed_to_export">Izvoz dnevnikov za odpravljanje napak je spodletel: %s</string>
@@ -244,16 +244,16 @@ Vedenje je med iskanjem izginilo že prej, zato je lahko vpletenih več zastavic
   <string name="microg_toast_not_installed_message">MicroG ni nameščen. Namestite ga</string>
   <string name="microg_dialog_title">Akcija potrebna</string>
   <string name="microg_dialog_old_microg_title">Zahtevan je nov MicroG</string>
-  <string name="microg_dialog_old_microg_message">"Ta aplikacija zdaj potrebuje nov MicroG in ne deluje več ze stare različijo MicroG, ki jo imate nameščeno.
+  <string name="microg_dialog_old_microg_message">"Ta aplikacija zdaj potrebuje nov MicroG in ne deluje več s staro različico MicroG, ki jo imate nameščeno.
 
-Stari MicroG se ne more posodobiti na novo različijo. Tapnite za odprtje spletne strani, nato pa nov MicroG prenesite in namestite.
+Stari MicroG se ne more posodobiti na novo različico. Tapnite za odprtje spletne strani, nato pa nov MicroG prenesite in namestite.
 
 Najprej ne odstranite starega MicroG, da bodo lahko vaši računi kopirani v nov MicroG"</string>
   <string name="microg_dialog_outdated_message">"Vaša različica MicroG v%1$s je zastarela in lahko povzroči težave.
 
 Prosimo, posodobite MicroG na najnovejšo različico v%2$s"</string>
   <string name="microg_dialog_ignore_text">Prezri</string>
-  <string name="microg_dialog_conflict_message">"Namiščeni MicroG ni priporočen s strani Morphe:
+  <string name="microg_dialog_conflict_message">"Nameščeni MicroG ni priporočen s strani Morphe:
 
 %s
 
@@ -272,9 +272,9 @@ Onemogočanje optimizacij baterije za MicroG ne bo negativno vplivalo na porabo 
 
 Tapnite gumba Nadaljuj in dovolite spremembe optimizacij"</string>
   <string name="morphe_microg_battery_optimization_dialog_title">Pokaži pogovorno okno za optimizacijo baterije MicroG</string>
-  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Onemogočanje tega bo skrile okno za optimizacijo baterije MicroG.
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Onemogočanje tega bo skrilo okno za optimizacijo baterije MicroG.
 
-Če spremembe optimizacij niso spremenjene, lahko izberete:
+Če spremembe optimizacij niso spremenjene, lahko opazite:
 • Aplikacija se lahko nenadoma zapre
 • Obvestila morda ne delujejo
 • Ozadna predvajanja morda ne deluje"</string>
@@ -298,7 +298,7 @@ Tapnite gumba Nadaljuj in dovolite spremembe optimizacij"</string>
 &lt;br/&gt;&lt;br/&gt;
 🔧 Pričakujte nenavadno obnašanje aplikacije ali neznane napake, ko popravljamo popravke za to različico aplikacije.
 &lt;br/&gt;&lt;br/&gt;
-Če želite najbolj brezhibno izkušnjo, potem &lt;b&gt;odinstalirajte&lt;/b&gt; to in posodobite priporočeno različico aplikacije ✅ &lt;b&gt;%2$s&lt;/b&gt;"</string>
+Če želite najbolj brezhibno izkušnjo, potem &lt;b&gt;odinstalirajte&lt;/b&gt; to in zakrpajte priporočeno različico aplikacije ✅ &lt;b&gt;%2$s&lt;/b&gt;"</string>
   <string name="morphe_experimental_app_version_dialog_confirm">⚠️ Želim eksperimentalno</string>
   <string name="morphe_experimental_app_version_dialog_open_homepage">✅ Želim stabilno</string>
   <!-- misc.announcements.patchesUpdateNoticePatch -->
@@ -316,8 +316,8 @@ Tapnite gumba Nadaljuj in dovolite spremembe optimizacij"</string>
   <!-- misc.crashlog.crashLogPatch -->
   <string name="morphe_crash_log_saved_documents">Dnevnik zrušitve shranjen v uporabniške dokumente: %s</string>
   <string name="morphe_crash_log_saved">Dnevnik zrušitve shranjen: %s</string>
-  <string name="morphe_crash_log_native_saved_documents">Native crash log shranjen v uporabnikove dokumente: %s</string>
-  <string name="morphe_crash_log_native_saved">Native crash log shranjen: %s</string>
+  <string name="morphe_crash_log_native_saved_documents">Dnevnik zrušitve native shranjen v uporabnikove dokumente: %s</string>
+  <string name="morphe_crash_log_native_saved">Dnevnik zrušitve native shranjen: %s</string>
   <!-- Default video quality of YouTube, YouTube Music and Reddit -->
   <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
   <string name="morphe_video_quality_default_entry_1">Avtomatsko</string>
@@ -356,11 +356,11 @@ Tapnite gumba Nadaljuj in dovolite spremembe optimizacij"</string>
   <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
   <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
   <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano na tej napravi ni podprt</string>
-  <string name="morphe_settings_ai_search_summary_gemini_nano">Poi nastavitve tako, da opišete, kaj želite. Uporablja Gemini Nano na napravi</string>
-  <string name="morphe_settings_ai_search_summary_embedding_gemma">Poi nastavitve tako, da opišete, kaj želite. Uporablja Gemma AI na napravi</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Poiščite nastavitve tako, da opišete, kaj želite. Uporablja Gemini Nano na napravi</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Poiščite nastavitve tako, da opišete, kaj želite. Uporablja Gemma AI na napravi</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI iskanje je na voljo na novejših telefonih</string>
   <string name="morphe_settings_ai_search_delete_title">Izbrisati prenos AI iskanja?</string>
-  <string name="morphe_settings_ai_search_delete_message">Klicuje %s. Če ponovno izberete Gemma Embeddings, se bodo preko Wi-Fi povezave ponovno prenesli</string>
+  <string name="morphe_settings_ai_search_delete_message">Sprosti %s. Če ponovno izberete Gemma Embeddings, se bodo preko Wi-Fi povezave ponovno prenesli</string>
   <string name="morphe_settings_ai_search_delete_confirm">Izbriši</string>
   <string name="morphe_settings_ai_search_delete_keep">Obhrani</string>
   <string name="morphe_settings_assistant_downloading">Priprava Geminija… %s%%</string>
@@ -378,8 +378,8 @@ Tapnite gumba Nadaljuj in dovolite spremembe optimizacij"</string>
   <string name="morphe_settings_assistant_model_verifying">Preverjanje prenosa...</string>
   <string name="morphe_settings_assistant_model_loading">Začetek AI iskanja…</string>
   <string name="morphe_settings_assistant_model_indexing">Priprava AI iskanja… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Prenos je spodbil. Preverite svojo povezavo in poskusite znova</string>
-  <string name="morphe_settings_assistant_model_no_space">Neprimern prostor za shranjevanje. Za prenos je treba %s prostega prostora</string>
+  <string name="morphe_settings_assistant_model_download_failed">Prenos je spodletel. Preverite svojo povezavo in poskusite znova</string>
+  <string name="morphe_settings_assistant_model_no_space">Ni dovolj prostora za shranjevanje. Za prenos je treba %s prostega prostora</string>
   <string name="morphe_settings_assistant_no_match">Morphe tega še ne zna</string>
   <string name="morphe_settings_assistant_reason_match">Ustreza \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Omenjeno s strani %s zgoraj</string>

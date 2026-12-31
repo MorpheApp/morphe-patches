@@ -493,8 +493,10 @@ Wenn du Crossfade pausierst, um ein Musikvideo anzusehen, kann das dazu führen,
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Ermöglicht das Schließen des Miniplayers durch Herunterwischen darauf.</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Zurück öffnet vor dem Schließen der App die Startseite</string>
-  <string name="morphe_music_back_opens_home_summary">Zurück von einem anderen Tab öffnet den Tab „Startseite“. Auf dem Tab „Startseite“ schließt zweimaliges Zurückgehen die App</string>
+  <string name="morphe_music_back_action_title">Zurückkehren von einem Tab</string>
+  <string name="morphe_music_back_action_entry_close_app">App schließen</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Home öffnen, zweimal zurückgehen zum Schließen</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Home öffnen, einmal zurückgehen zum Schließen</string>
   <string name="morphe_music_back_opens_home_toast">Erneut zurückgehen, um die App zu schließen</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Startseite-Button ausblenden</string>
@@ -726,6 +728,8 @@ Die Datenbank ist unter der ODC Open Database License (ODbL) lizenziert. Einträ
   <string name="morphe_music_yandex_music_video_shot_title">Yandex Music Video Shots</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Zeigt den Video Shot von Yandex Music als Hintergrund des Players an, sofern vorhanden. Nicht in allen Ländern verfügbar</string>
   <string name="morphe_music_artwork_background_brightness_title">Helligkeit des Hintergrundvideos</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Unterer Farbverlauf ausblenden</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Zeigt das Hintergrundvideo bis zum unteren Rand des Players an, ohne den Farbverlauf, der den unteren Teil verdeckt</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music animiertes Artwork</string>
   <string name="morphe_music_apple_music_artwork_summary">Zeigt das animierte Album-Artwork von Apple Music im Player an, sofern das Album eines besitzt</string>
   <string name="morphe_music_animated_artwork_priority_title">Bevorzugtes Artwork</string>
@@ -926,6 +930,8 @@ Erforderliche Cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_show_current_button_summary">Beim manuellen Scrollen des Songtexts wird eine Schaltfläche angezeigt, die zurück zur gerade gesungenen Zeile springt</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Vollbild-Schaltfläche anzeigen</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Beim manuellen Scrollen der Songtexte wird eine Schaltfläche angezeigt, die die Songtexte auf den gesamten Bildschirm erweitert</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Songtexte im Vollbildmodus in Querformat</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">Auf Tablets im Querformat öffnet die Schaltfläche \"Songtexte\" die Songtexte im Vollbildmodus</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Cover im Querformat-Vollbild</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Zeigt das Albumcover im Querformat neben den Songtexten an; deaktiviere dies, damit die Songtexte die volle Breite nutzen. Das Cover dient zugleich als einfache Wiedergabesteuerung: Wische nach links oder rechts, um Titel zu überspringen, wische nach oben oder unten, um Titel und Interpret ein- oder auszublenden, tippe zum Abspielen oder Pausieren und halte gedrückt, um zwischen Cover-Stilen zu wechseln</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Songtexte im Vollbild</string>

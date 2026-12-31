@@ -168,7 +168,9 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">Preferowany język dźwięku przy pobieraniu</string>
   <string name="morphe_download_audio_language_summary">Filmy bez ścieżki dźwiękowej w tym języku są zapisywane z domyślną ścieżką</string>
   <string name="morphe_download_audio_language_summary_default">Pobierane filmy są zapisywane z domyślną ścieżką dźwiękową</string>
+  <string name="morphe_download_audio_language_summary_original">Pobieranie zapisuje oryginalną ścieżkę dźwiękową filmu zamiast wersji z dubbingiem</string>
   <string name="morphe_download_audio_language_entry_default">Domyślna ścieżka dźwiękowa</string>
+  <string name="morphe_download_audio_language_entry_original">Język oryginalny</string>
   <string name="morphe_download_quality_about_title">Jakość 1080p jest niedostępna</string>
   <string name="morphe_download_quality_about_summary">Jeśli pobieranie w aplikacji nie oferuje jakości 1080p, włącz opcję \"Fałszuj rozdzielczość urządzenia\" w ustawieniach \"Zaawansowane\"</string>
   <string name="morphe_export_video_download_load_failed">Nie udało się wczytać formatów filmu</string>
@@ -861,10 +863,10 @@ Aby uzyskać dostęp do Ustawień, włącz przycisk Ustawienia w:
   <string name="morphe_you_button_account_switcher_title">Skrót przełącznika kont</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Przytrzymaj przycisk Ty, aby otworzyć przełącznik kont</string>
-  <string name="morphe_you_tab_icon_title">Ikona zakładki \"Ty\"</string>
+  <string name="morphe_you_tab_icon_title">Ikona przycisku Ty</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Zdjęcie konta</string>
   <string name="morphe_you_tab_icon_entry_generic">Ogólna ikona konta</string>
-  <string name="morphe_you_tab_icon_entry_library">Ikona biblioteki filmów, a zakładka nazywa się Biblioteka</string>
+  <string name="morphe_you_tab_icon_entry_library">Ikona biblioteki filmów, a przycisk nazywa się Biblioteka</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Przyciski odtwarzacza</string>
   <string name="morphe_overlay_buttons_screen_summary">Zdecyduj, które przyciski będą wyświetlane na odtwarzaczu</string>
@@ -2655,6 +2657,16 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Włączenie tej opcji może wymusić programowe dekodowanie AV1.
 
 Odtwarzanie filmu z użyciem AV1 może powodować zacinanie się lub gubienie klatek"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Zezwalaj na programowe dekodowanie AV1</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Używa procesora do dekodowania AV1, jeśli urządzenie nie ma sprzętowego dekodera AV1. Czas pracy na baterii może być bardzo słaby. Wymaga ustawienia opcji \"Kodek filmu\" na \"Domyślny\"</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Ostrzeżenie: Czas pracy na baterii może być znacznie gorszy
+
+​Programowe dekodowanie AV1 wykorzystuje procesor przez cały czas trwania filmu:
+• Bateria będzie się rozładowywać szybciej
+• Urządzenie może się przegrzewać i zwalniać
+• Odtwarzanie może się zacinać, gubić klatki lub zawieszać
+
+​Włącz to tylko wtedy, gdy akceptujesz te problemy. Jeśli je zauważysz, wyłącz to ustawienie"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Wariant skryptu JS odtwarzacza</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Pokaż fałszowanie w \"Statystyki dla nerdów\"</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

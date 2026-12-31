@@ -157,10 +157,10 @@ Tryck på OK för att öppna Android System WebView"</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript-motorns scriptlets</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript-kod som körs i JavaScript-motorn i WebView (V8), innan spelarens JavaScript laddas
 
-Motorn avobfuskera endast videoströmmar för de klienter som kräver det"</string>
+Motorn avobfuskerar endast videoströmmar för de klienter som kräver det"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript-motorns scriptlets misslyckades: %s</string>
-  <string name="morphe_spoof_video_streams_website_scriptlets_title">Webbplatsens sidans skriptlet</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Webbsidans scriptlets</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript-kod som körs på webbsidan som Web- och Mobile Web-klienterna öppnar för att få streaming-sessionen, när sidan börjar laddas
 
 Ett fel kan stoppa videoströmmarna för dessa klienter"</string>
@@ -168,22 +168,22 @@ Ett fel kan stoppa videoströmmarna för dessa klienter"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Körs en gång på varje sida, när sidan börjar laddas, före sidans spelare
 // Ett fel visas i en avisering. Starta om appen efter en ändring
 
-// Set a value before the player of the page reads it
+// Sätt ett värde innan sidans spelare läser det
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Wrap a function of the page, such as its network requests
+// Omslut en funktion på sidan, till exempel dess nätverksanrop
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
 };
 
-// Change the data the page reads
+// Ändra data som sidan läser
 const parse = JSON.parse;
 JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Run code once the page is loaded. console.error is shown in the debug log
+// Kör kod när sidan har laddats. console.error visas i felsökningsloggen
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
@@ -256,7 +256,7 @@ Tryck på fortsätt nedan för att logga in"</string>
   <string name="morphe_notification_media_screen_title">Mediekontroller för avisering</string>
   <string name="morphe_notification_media_screen_summary">Anpassa de uppspelningskontroller som visas på låsskärmen och i aviseringspanelen</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Döljer knapparna Föregående och Nästa i medieaviseringen, på låsskärmen och för hörlursstyrning</string>
-  <string name="morphe_disable_notification_media_seekbar_title">Inaktivera sökfältet</string>
+  <string name="morphe_disable_notification_media_seekbar_title">Inaktivera sökreglaget</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Förhindrar att sökreglaget kan dras på låsskärmen och i aviseringspanelen</string>
   <string name="morphe_notification_media_prev_next_title">Föregående &amp; nästa-knappar</string>
   <string name="morphe_notification_media_prev_next_ai_hint">Gör så att knapparna i aviseringen och på låsskärmen spolar framåt och bakåt istället för att byta spår</string>
@@ -298,7 +298,7 @@ Tryck på fortsätt nedan för att logga in"</string>
   <string name="morphe_video_effect_entry_none">Av</string>
   <string name="morphe_video_effects_custom_title">Redigera videoeffekter</string>
   <string name="morphe_video_effects_custom_summary">Ändra, byt namn på, ta bort eller lägg till videoeffekter. Effekter är shader-kod, så en AI-chatbot kan skriva nya</string>
-  <string name="morphe_video_effects_custom_empty">Inga videeffekter. Tryck på Lägg till effekt för att skapa en</string>
+  <string name="morphe_video_effects_custom_empty">Inga videoeffekter. Tryck på Lägg till effekt för att skapa en</string>
   <string name="morphe_video_effects_custom_add">Lägg till effekt</string>
   <string name="morphe_video_effects_custom_restore">Återställ till standard</string>
   <string name="morphe_video_effects_custom_add_title">Ny effekt</string>
@@ -564,7 +564,7 @@ ID för videon du tittar på skickas till Return YouTube Dislike API, och dina g
   <string name="morphe_settings_button_entry_off">Av</string>
   <string name="morphe_settings_button_entry_morphe">Tryck öppnar Morphe-inställningar, långt tryck öppnar appinställningar</string>
   <string name="morphe_settings_button_entry_app">Tryck öppnar appinställningar, långt tryck öppnar Morphe-inställningar</string>
-  <string name="morphe_show_video_effect_menu_title">Visa meny för videovideeffekter</string>
+  <string name="morphe_show_video_effect_menu_title">Visa meny för videoeffekter</string>
   <string name="morphe_submit">Skicka in</string>
   <string name="morphe_time_adjustment_step_title">Tidsjusteringssteg</string>
   <string name="morphe_toast_on_connection_error_title">Visa meddelanden om anslutningsfel</string>

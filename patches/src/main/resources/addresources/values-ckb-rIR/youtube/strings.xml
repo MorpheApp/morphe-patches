@@ -168,7 +168,9 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">زمانی دەنگی دڵخواز بۆ داگرتن</string>
   <string name="morphe_download_audio_language_summary">ئەو ڤیدیۆیانەی کە تراکی دەنگی بەم زمانە نییە، تراکە سەرەکییەکە پاشکەوت دەکەن</string>
   <string name="morphe_download_audio_language_summary_default">داگرتنەکان تراکە دەنگی سەرەکییەکەی ڤیدیۆکە پاشکەوت دەکەن</string>
+  <string name="morphe_download_audio_language_summary_original">داگرتنی ڤیدیۆکان تراکی دەنگی ڕەسەنی ڤیدیۆکە پاشکەوت دەکات لەجیاتی وەشانی دۆبلاژکراو</string>
   <string name="morphe_download_audio_language_entry_default">تراکی دەنگی سەرەکی</string>
+  <string name="morphe_download_audio_language_entry_original">زمانی ڕەسەن</string>
   <string name="morphe_download_quality_about_title">1080p بەردەست نییە</string>
   <string name="morphe_download_quality_about_summary">ئەگەر داگرتنی ناو ئەپڵیکەیشنەکە کوالێتی 1080p پێشکەش ناکات، \'Spoof device dimensions\' چالاک بکە لە ڕێکخستنە پێشکەوتووەکاندا</string>
   <string name="morphe_export_video_download_load_failed">نەتوانرا فۆرماتەکانی ڤیدیۆکە باربکرێن</string>
@@ -861,10 +863,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">کورتکاتی گۆڕینی هەژمار</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">دوگمەی \'تۆ\' بە درێژی دابگرە بۆ کردنەوەی گۆڕینی هەژمار</string>
-  <string name="morphe_you_tab_icon_title">ئایکۆنی تابی \'تۆ\'</string>
+  <string name="morphe_you_tab_icon_title">ئایکۆنی دوگمەی تۆ</string>
   <string name="morphe_you_tab_icon_entry_account_picture">وێنەی هەژمار</string>
   <string name="morphe_you_tab_icon_entry_generic">ئایکۆنی گشتی هەژمار</string>
-  <string name="morphe_you_tab_icon_entry_library">ئایکۆنی کتێبخانەی ڤیدیۆ، و ناوی تابەکە کتێبخانەیە</string>
+  <string name="morphe_you_tab_icon_entry_library">ئایکۆنی کتێبخانەی ڤیدیۆ، و دوگمەکە بەناوی کتێبخانە ناودراوە</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">دوگمەکانی پۆشین</string>
   <string name="morphe_overlay_buttons_screen_summary">دیاری بکە کام دوگمەکان لەسەر دیسپڵەی ڤیدیۆکە دەربکەون</string>
@@ -2652,11 +2654,21 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• چوونەژوورەوە بۆ Android VR پێویستە</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• ڕەنگە کوالێتییەکە بە 720p سنووردار بکرێت</string>
-  <string name="morphe_spoof_video_streams_av1_title">ڕێگە بدە بە AV1 بۆ \'Android VR\' / \'visionOS\'</string>
+  <string name="morphe_spoof_video_streams_av1_title">ڕێگەبدە بە AV1 بۆ \'Android VR\' / \'visionOS\'</string>
   <string name="morphe_spoof_video_streams_av1_summary">ڕێگە بە دیکۆدکردنی نەرمەکاڵی AV1 دەدات کاتێک کلایانتی \'Android VR\' / \'visionOS\' بەکاردەهێنرێت</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"چالاککردنی ئەم ڕێکخستنە ڕەنگە دیکۆدکردنی نەرمەکاڵای AV1 بەکاربهێنێت.
 
 لێدانی ڤیدیۆ بە AV1 ڕەنگە لەرزین یان لەدەستدانی فریم ڕووبدات"</string>
+  <string name="morphe_allow_software_av1_decoding_title">ڕێگە بدە بە دیکۆدکردنی نەرمەکاڵی AV1</string>
+  <string name="morphe_allow_software_av1_decoding_summary">پڕۆسێسەر بەکاردەهێنێت بۆ دیکۆدکردنی AV1 ئەگەر ئامێرەکە هیچ دیکۆدەرێکی ڕەقەکاڵی AV1ی نەبێت. تەمەنی باتری ڕەنگە زۆر خراپ بێت. پێویستە \'Video codec\' لەسەر \'Default\' دابنرێت</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"ئاگاداری: تەمەنی باتری ڕەنگە زۆر خراپتر بێت
+
+دیکۆدکردنی سۆفتوێری AV1 پرۆسێسەر بەکاردەهێنێت بۆ تەواوی ڤیدیۆکە:
+• باترییەکەت خێراتر دەکوژێتەوە
+• ئامێرەکە ڕەنگە گەرم بێت و خاو بێتەوە
+• لێدانەوە ڕەنگە بپچڕێت، فریمەکانی بنەبڕێت یان ڕاوەستێت
+
+تەنها ئەمە چالاک بکە ئەگەر ئەم کێشانە قبوڵ دەکەیت. ئەگەر تێبینییان کرد، ئەم ڕێکخستنە بکوژێنەوە"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">وەشانی JavaScript ی لێدەر</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">پیشاندانی فێڵکردن لە \'Stats for nerds\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

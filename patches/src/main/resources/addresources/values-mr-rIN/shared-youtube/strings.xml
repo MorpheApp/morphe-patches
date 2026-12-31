@@ -97,9 +97,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_icon_entry_3">मॉर्फे गडद</string>
   <string name="morphe_custom_branding_icon_entry_4">मॉर्फे फिकट</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe खेळ प्रकाश</string>
+  <string name="morphe_custom_branding_icon_entry_5">Morphe प्ले लाईट</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe खेळ काळा</string>
+  <string name="morphe_custom_branding_icon_entry_6">Morphe प्ले काळा</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">सानुकूल</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"यामुळे तुमच्या ॲप लाँचरमध्ये दिसणारे आयकॉन बदलते.
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">वेबसाइट पेज स्क्रिप्टलेट्स अयशस्वी झाले: %s</string>
-  <string name="morphe_spoof_video_streams_website_unusual_traffic">असामान्य ट्रॅफिकमुळे Google ने वेब क्लायंट पेज ब्लॉक केले आहे (google.com/sorry). ही YouTube बोट तपासणी नाही. दुसरा क्लायंट वापरत आहे</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">असामान्य ट्रॅफिकमुळे Google ने वेब क्लायंट पेज ब्लॉक केले आहे (google.com/sorry). ही YouTube बॉट तपासणी नाही. दुसरा क्लायंट वापरत आहे</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' साइन इन</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' साठी स्वतंत्र साइन-इन आवश्यक आहे. पुढे जाण्यासाठी येथे टॅप करा</string>
@@ -208,17 +208,17 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"ॲक्टिव्हेशन कोड: %s
 
-1. 'वेबसाइट उघडा' खाली टॅप करा.
+1. 'वेबसाइट उघडा' खाली टॅप करून 'Connect a device' वेबसाइट उघडा.
 2. क्लिपबोर्डमधून (किंवा टाइप करा) वर दर्शविलेला ॲक्टिव्हेशन कोड पेस्ट करा.
-3. Google मध्ये साइन इन करण्यास सांगितले तर, Google खात्यात साइन इन करा.
-4. 'YouTube VR' ॲक्सेसवर टॅप करा.
+3. Google मध्ये साइन इन करण्यास सांगितले तर, Google खात्यात साइन इन करा. तुमची अनेक खाती असल्यास, हे YouTube खाते निवडा.
+4. 'YouTube VR' ॲक्सेसला परवानगी देण्यासाठी टॅप करा.
 5. डिव्हाइस कनेक्ट झाल्याचा संदेश मिळाल्यानंतर या ॲपवर परत जा"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">ॲक्टिव्हेशन कोड जारी करण्यात अयशस्वी</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">ऑथेंटिकेशन टोकन जारी करण्यात अयशस्वी</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">सक्सेसफुली साइन इन झाले</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"ऑथेंटिकेशन सेव्ह झाले
 
-• तुमचे Morphe सेटिंग्ज Android VR ऑथेंटिकेशन इम्पोर्ट/एक्सपोर्ट करणार नाहीत
+• तुमची Morphe सेटिंग्ज Android VR ऑथेंटिकेशन इम्पोर्ट/एक्सपोर्ट करणार नाहीत
 • जर हे ॲप 6 महिन्यांसाठी वापरले नसेल, तर Google हे ऑथेंटिकेशन काढून टाकेल
 • तुम्ही तुमचे Google पासवर्ड बदलल्यास किंवा तुमच्या Google सेटिंग्जमधून हे डिव्हाइस अनरजिस्टर केल्यास तुम्हाला पुन्हा साइन इन करावे लागेल"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">वेब साइन इन</string>
@@ -420,7 +420,7 @@ AI ला संक्षिप्त कोडसाठी विचारा, 
   <string name="morphe_custom_font_failed_to_load">कस्टम फॉन्ट लोड होऊ शकला नाही आणि तो बंद करण्यात आला आहे</string>
   <!-- layout.liquidglass.baseLiquidGlassPatch -->
   <string name="morphe_glass_style_title">ग्लास स्टाईल</string>
-  <string name="morphe_glass_style_summary">फ्रॉस्टेड ग्लास त्याच्या मागे असलेल्या गोष्टींना ब्लर करते, लिक्विड ग्लास त्यांना वाकवते देखील. Off निवडल्यास खाली जे काही निवडले असेल, त्या regardless सर्व ठिकाणी ग्लास बंद होतो</string>
+  <string name="morphe_glass_style_summary">फ्रॉस्टेड ग्लास त्याच्या मागे असलेल्या गोष्टींना ब्लर करते, लिक्विड ग्लास त्यांना वाकवते देखील. बंद निवडल्यास खाली जे काही निवडले असेल, त्याची पर्वा न करता सर्व ठिकाणी ग्लास बंद होतो</string>
   <string name="morphe_glass_style_entry_frosted">फ्रॉस्टेड</string>
   <string name="morphe_glass_style_entry_liquid">लिक्विड</string>
   <!-- layout.glassmenus.glassMenusPatch -->
@@ -443,7 +443,7 @@ AI ला संक्षिप्त कोडसाठी विचारा, 
   <string name="morphe_ryd_accessibility_dislike_count">इतर %s लोकांसोबत या व्हिडिओला नापसंद करा</string>
   <string name="morphe_ryd_accessibility_dislike_percentage">या व्हिडिओला नापसंद करा, %s मतं नापसंद आहेत</string>
   <string name="morphe_ryd_enabled_title">Return YouTube Dislike सक्षम करा</string>
-  <string name="morphe_ryd_dislike_percentage_title">आवड म्हणून dislikes दर्शवा</string>
+  <string name="morphe_ryd_dislike_percentage_title">डिसलाईक्स टक्केवारी म्हणून दर्शवा</string>
   <string name="morphe_ryd_dislike_percentage_summary">dislikes ची संख्या ऐवजी likes च्या टक्केवारीनुसार दर्शवते</string>
   <string name="morphe_ryd_estimated_like_title">अंदाजित likes दर्शवा</string>
   <string name="morphe_ryd_estimated_like_summary">निर्मात्याने likes अक्षम केलेल्या व्हिडिओवर अंदाजित like संख्या दर्शवते</string>

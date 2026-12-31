@@ -168,7 +168,9 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">لغة الصوت المفضلة للتنزيل</string>
   <string name="morphe_download_audio_language_summary">يتم حفظ المقطع الافتراضي للفيديوهات التي لا تحتوي على مقطع صوتي بهذه اللغة</string>
   <string name="morphe_download_audio_language_summary_default">يتم حفظ مقطع الصوت الافتراضي للفيديو في التنزيلات</string>
+  <string name="morphe_download_audio_language_summary_original">تحفظ التنزيلات المقطع الصوتي الأصلي للفيديو بدلًا من النسخة المدبلجة</string>
   <string name="morphe_download_audio_language_entry_default">مقطع الصوت الافتراضي</string>
+  <string name="morphe_download_audio_language_entry_original">اللغة الأصلية</string>
   <string name="morphe_download_quality_about_title">دقّة 1080p غير متوفرة</string>
   <string name="morphe_download_quality_about_summary">إذا كانت التنزيلات داخل التطبيق لا توفر دقّة 1080p، فقم بتفعيل \'تمويه أبعاد الجهاز\' في الإعدادات المتقدمة</string>
   <string name="morphe_export_video_download_load_failed">تعذر تحميل تنسيقات الفيديو</string>
@@ -564,7 +566,7 @@ Second \"item\" text"</string>
   <string name="morphe_save_to_watch_later_button_title">عرض زر الحفظ في المشاهدة لاحقًا</string>
   <string name="morphe_save_to_watch_later_button_summary">انقر للحفظ في المشاهدة لاحقًا، واضغط مع الاستمرار لخيارات قائمة المحتوى التالي</string>
   <string name="morphe_save_to_watch_later_flyout_button_title">عرض زر الحفظ في قائمة \"المشاهدة لاحقًا\" في قائمة إعدادات المشغّل المنبثقة</string>
-  <string name="morphe_save_to_watch_later_flyout_button_summary">يتيح حفظ الفيديوهات المتعلقة بالأطفال في قائمة \"المشاهدة لاحقًا\" من قائمة إعدادات الفيديو المنبثقة</string>
+  <string name="morphe_save_to_watch_later_flyout_button_summary">يتيح حفظ الفيديو الذي تشاهده حاليًا في قائمة \"المشاهدة لاحقًا\" من قائمة إعدادات الفيديو المنبثقة</string>
   <string name="morphe_save_to_watch_later_redirect_playlist_id_title">إعادة توجيه المشاهدة لاحقًا إلى قائمة تشغيل</string>
   <string name="morphe_swap_save_and_queue_actions_title">تبديل إجراءات حفظ وإضافة إلى قائمة المحتوى التالي</string>
   <string name="morphe_swap_save_and_queue_actions_summary">انقر لخيارات قائمة المحتوى التالي، واضغط مع الاستمرار للحفظ في المشاهدة لاحقًا</string>
@@ -713,12 +715,12 @@ Second \"item\" text"</string>
   <!-- The placeholder is a short count, such as 1.25M. -->
   <string name="morphe_action_button_subscribers">%s مشترك</string>
   <string name="morphe_action_button_subscribers_one">%s مشترك</string>
-  <string name="morphe_portrait_subscribers_suffix_title">إظهار لاحقة المشتركين</string>
+  <string name="morphe_portrait_subscribers_suffix_title">عرض لاحقة المشتركين</string>
   <string name="morphe_portrait_subscribers_suffix_summary">إضافة كلمة \"مشتركين\" بعد عدد المشتركين، مثل 1.25 مليون مشترك</string>
   <string name="morphe_portrait_single_row_title">إبقاء أزرار الوضع العمودي في صف واحد</string>
-  <string name="morphe_portrait_single_row_summary">إظهار صورة القناة الرمزية، وزر الاشتراك أو الجرس، وأزرار الإجراءات في صف واحد قابل للتمرير، باستخدام تخطيط شريط إجراءات الفيديو الكلاسيكي ذو الصف الواحد. يظهر عدد المشتركين أسفل زر الاشتراك أو الجرس</string>
+  <string name="morphe_portrait_single_row_summary">يعرض صورة القناة الرمزية، زر الاشتراك أو الجرس، وأزرار الإجراءات في صف واحد قابل للتمرير، باستخدام تخطيط شريط إجراءات الفيديو الكلاسيكي ذو الصف الواحد. يظهر عدد المشتركين أسفل زر الاشتراك أو الجرس</string>
   <string name="morphe_compact_portrait_single_row_title">تقليل التباعد في الصف الواحد</string>
-  <string name="morphe_compact_portrait_single_row_summary">تقريب صورة القناة الرمزية، وزر الاشتراك أو الجرس، وأزرار الإجراءات من بعضها البعض</string>
+  <string name="morphe_compact_portrait_single_row_summary">تقريب صورة القناة الرمزية، زر الاشتراك أو الجرس، وأزرار الإجراءات من بعضها البعض</string>
   <string name="morphe_portrait_subscriber_count_position_title">موضع عدد المشتركين (صفان)</string>
   <string name="morphe_portrait_subscriber_count_position_name">بجانب اسم القناة</string>
   <string name="morphe_portrait_subscriber_count_position_side">بجانب زر الاشتراك أو الجرس</string>
@@ -732,7 +734,7 @@ Second \"item\" text"</string>
   <string name="morphe_compact_action_button_spacing_title">تقليل تباعد الأزرار</string>
   <string name="morphe_compact_action_button_spacing_summary">تقريب أزرار الإجراءات من بعضها البعض، بما في ذلك الفجوة التي تلي زر الإعجاب وعدم الإعجاب</string>
   <string name="morphe_hide_action_button_labels_title">إخفاء تسميات زر الإجراء</string>
-  <string name="morphe_hide_action_button_labels_summary">إظهار أيقونات الأزرار فقط مثل التنزيل والحفظ والإبلاغ. مع الاحتفاظ بعدد الإعجابات والتسميات في القوائم</string>
+  <string name="morphe_hide_action_button_labels_summary">يعرض أيقونات الأزرار فقط مثل التنزيل، الحفظ، الإبلاغ. مع الاحتفاظ بعدد الإعجابات والتسميات في القوائم</string>
   <string name="morphe_portrait_button_shape_title">شكل الزر</string>
   <string name="morphe_portrait_button_shape_entry_1">الأصلية</string>
   <string name="morphe_portrait_button_shape_entry_2">دائرة</string>
@@ -862,10 +864,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">اختصار تبديل الحسابات</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">اضغط مع الاستمرار على زر \'أنت\' لفتح أداة تبديل الحسابات</string>
-  <string name="morphe_you_tab_icon_title">علامة تبويب «أنت»</string>
+  <string name="morphe_you_tab_icon_title">أيقونة زر \"أنت\"</string>
   <string name="morphe_you_tab_icon_entry_account_picture">صورة الحساب</string>
   <string name="morphe_you_tab_icon_entry_generic">أيقونة حساب عام</string>
-  <string name="morphe_you_tab_icon_entry_library">أيقونة مكتبة الفيديو، وعلامة التبويب تُسمى «المكتبة»</string>
+  <string name="morphe_you_tab_icon_entry_library">أيقونة مكتبة الفيديو، والزر يُسمى «المكتبة»</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">أزرار الواجهة</string>
   <string name="morphe_overlay_buttons_screen_summary">اختر الأزرار التي تظهر فوق مشغل الفيديو</string>
@@ -2005,7 +2007,7 @@ Second \"item\" text"</string>
   <string name="morphe_miniplayer_docked_summary">يربط المشغل المصغر بشريط التنقل وجوانب الشاشة، بدلًا من جعله يطفو فوقهما</string>
   <string name="morphe_miniplayer_glass_summary">يظهر المشغل المصغر كزجاج شبه شفاف بزوايا مستديرة، مثل شريط التنقل الزجاجي. يتطلب تفعيل شريط التنقل الزجاجي</string>
   <string name="morphe_miniplayer_tab_glass_title">علامة تبويب المشغل المصغر المخفية</string>
-  <string name="morphe_miniplayer_tab_glass_summary">تظهر علامة التبويب التي يتم عرضها عندما يكون المشغل المصغر مخفياً بجانب الشاشة على شكل زجاج فوق الصفحة. تتطلب نظام Android 12 أو إصداراً أحدث</string>
+  <string name="morphe_miniplayer_tab_glass_summary">تظهر علامة التبويب التي يتم عرضها عندما يكون المشغل المصغر مخفيًا بجانب الشاشة على شكل زجاج فوق الصفحة. تتطلب نظام Android 12 أو إصدارًا أحدث</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">إخفاء أزرار الواجهة</string>
   <string name="morphe_miniplayer_hide_title_title">إخفاء العنوان والقناة</string>
   <string name="morphe_miniplayer_not_available_title">مشغلات مصغرة إضافية</string>
@@ -2302,7 +2304,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">ينقل مشغل الفيديو العمودي إلى أسفل فتحة الكاميرا عند إخفاء شريط الحالة، مما يترك شريطًا فارغًا في الأعلى. قم بإيقاف تشغيل هذا الخيار للسماح للفيديو بملء الشاشة خلف فتحة الكاميرا</string>
   <!-- layout.refresh.glassRefreshIndicatorPatch -->
   <string name="morphe_refresh_indicator_glass_title">مؤشر التحديث</string>
-  <string name="morphe_refresh_indicator_glass_summary">تظهر الدائرة التي يتم عرضها عند سحب الخلاصة لأسفل لتحديثها على شكل زجاج فوق الخلاصة. تتطلب نظام Android 12 أو إصداراً أحدث</string>
+  <string name="morphe_refresh_indicator_glass_summary">تظهر الدائرة التي يتم عرضها عند سحب الخلاصة لأسفل لتحديثها على شكل زجاج فوق الخلاصة. تتطلب نظام Android 12 أو إصدارًا أحدث</string>
   <!-- layout.topbar.glassTopBarPatch -->
   <string name="morphe_glass_top_bar_screen_title">الشريط العلوي</string>
   <string name="morphe_top_bar_glass_title">شريط علوي زجاجي</string>
@@ -2657,6 +2659,16 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"قد يؤدي تفعيل هذا الإعداد إلى استخدام فك تشفير AV1 البرمجي.
 
 قد يتسبب تشغيل الفيديو باستخدام AV1 في التقطيع أو إسقاط الإطارات"</string>
+  <string name="morphe_allow_software_av1_decoding_title">السماح بفك تشفير AV1 برمجيًا</string>
+  <string name="morphe_allow_software_av1_decoding_summary">يستخدم المعالج لفك ترميز AV1 إذا لم يكن لدى الجهاز وحدة فك ترميز AV1 مدمجة. قد تكون فترة تشغيل البطارية سيئة جدًا. يتطلب ضبط \'ترميز الفيديو\' على \'الافتراضي\'</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"تحذير: قد ينخفض عمر البطارية بشكل ملحوظ
+
+يستخدم فك تشفير AV1 البرمجي المعالج للفيديو بالكامل:
+• ستنفد البطارية بشكل أسرع
+• قد ترتفع حرارة الجهاز وتقل سرعته
+• قد يحدث تقطع في التشغيل، سقوط في الإطارات أو تجميد
+
+قم بتفعيل هذا الخيار فقط إذا كنت تتقبل هذه المشكلات. إذا لاحظت حدوثها، فقم بإيقاف هذا الإعداد"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">متغير JavaScript الخاص بالمشغل</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">عرض التمويه في \'إحصاءات تقنية\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

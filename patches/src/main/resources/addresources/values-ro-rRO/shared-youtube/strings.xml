@@ -95,11 +95,11 @@ Verificați dacă numele pachetului este corect și aplicația este instalată"<
   <string name="morphe_custom_branding_icon_entry_1">Original</string>
   <string name="morphe_custom_branding_icon_entry_2">Morphe negru</string>
   <string name="morphe_custom_branding_icon_entry_3">Închis Morphe</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe întunecat</string>
+  <string name="morphe_custom_branding_icon_entry_4">Morphe deschis</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe joacă ușor</string>
+  <string name="morphe_custom_branding_icon_entry_5">Morphe play deschis</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe joacă negru</string>
+  <string name="morphe_custom_branding_icon_entry_6">Morphe play negru</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Personalizat</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Această setare schimbă pictograma afișată în lansatorul de aplicații.
@@ -212,7 +212,7 @@ Pentru a te autentifica, apasă butonul Continuă de mai jos"</string>
 2. Copiază din clipboard (sau tastează) codul de autentificare de mai sus
 3. Autentifichează-te la Google dacă este cerut. Dacă ai mai multe conturi, alege acest cont YouTube
 4. Apasă 'Permite accesului YouTube VR'
-5. Înapoiază în această aplicație după apariția mesajului 'Dispozitiv conectat'"</string>
+5. Revino în această aplicație după apariția mesajului 'Dispozitiv conectat'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Nu s-a putut emite codul de activare</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Nu s-a putut emite tokenul de autentificare</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Autentificat cu succes</string>
@@ -235,7 +235,7 @@ Pentru a te autentifica, apasă butonul Continuă de mai jos"</string>
 • Autentificarea este salvată doar pe acest dispozitiv
 • Fiecare client web are propria autentificare, pentru clientul implicit selectat
 
-Pentru a te autentifica, apasă continuă mai jos"</string>
+Pentru a te autentifica, apasă butonul Continuă de mai jos"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Autentificarea a fost salvată
 
 • Setările tale Morphe nu vor importa/exporta autentificarea de pe site-ul YouTube
@@ -245,7 +245,7 @@ Pentru a te autentifica, apasă continuă mai jos"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">S-a efectuat deconectarea de pe site-ul YouTube</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\"Android System WebView\" nu este disponibil. Instalează-l sau activează-l pentru a te autentifica</string>
   <string name="morphe_oauth2_connection_failure_timeout">OAuth2 este momentan indisponibil (API a expirat)</string>
-  <string name="morphe_oauth2_connection_failure_status_400">Autentificarea la \"Android VR\" a expirat, încearcă din nou să te autentifichi în VR</string>
+  <string name="morphe_oauth2_connection_failure_status_400">Autentificarea la \"Android VR\" a expirat, încearcă din nou să te autentifici în VR</string>
   <string name="morphe_oauth2_connection_failure_status">OAuth2 temporar indisponibil (status %s)</string>
   <string name="morphe_oauth2_connection_failure_generic">OAuth2 este momentan indisponibil</string>
   <string name="morphe_oauth2_connection_failure_auth_not_approved">Nu te poți autentifica la VR, autentificarea pe site nu a fost aprobată</string>
@@ -320,7 +320,7 @@ Cereți AI-ului un cod mai scurt sau lipiți codul în fragmente"</string>
   <string name="morphe_proxy_screen_title">Proxy de rețea</string>
   <string name="morphe_proxy_screen_summary">Direcționează cererile de rețea prin intermediul unui proxy</string>
   <string name="morphe_proxy_enabled_title">Activează proxy</string>
-  <string name="morphe_proxy_enabled_summary">Rutările cererilor de rețea suportate printr-un proxy HTTP sau HTTPS configurat</string>
+  <string name="morphe_proxy_enabled_summary">Direcționează cererile de rețea suportate printr-un proxy HTTP sau HTTPS configurat</string>
   <string name="morphe_proxy_host_title">Gazda proxy</string>
   <string name="morphe_proxy_host_summary">Numele de domeniu sau adresa IP a serverului proxy</string>
   <string name="morphe_proxy_port_title">Portul proxy</string>
@@ -420,11 +420,11 @@ Dacă această opțiune este dezactivată ulterior, se recomandă ștergerea dat
   <string name="morphe_custom_font_failed_to_load">Fontul personalizat nu a putut fi încărcat și este dezactivat</string>
   <!-- layout.liquidglass.baseLiquidGlassPatch -->
   <string name="morphe_glass_style_title">Stil de sticlă</string>
-  <string name="morphe_glass_style_summary">Sticla mată difuzează ceea ce se află în spatele ei, sticla lichidă o curbează, de asemenea. Opțiunea Off dezactivează sticla peste tot, indiferent de ce este ales mai jos</string>
+  <string name="morphe_glass_style_summary">Sticla mată estompează ceea ce se află în spatele ei, sticla lichidă o curbează, de asemenea. Opțiunea Off dezactivează sticla peste tot, indiferent de ce este ales mai jos</string>
   <string name="morphe_glass_style_entry_frosted">Mat</string>
   <string name="morphe_glass_style_entry_liquid">Lichid</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Meniuuri</string>
+  <string name="morphe_glass_menus_screen_title">Meniuri</string>
   <string name="morphe_glass_menus_title">Activați meniurile de sticlă</string>
   <string name="morphe_glass_menus_summary">Afișează meniurile și panourile inferioare ca sticlă, cu conținutul din spatele lor blurat</string>
   <string name="morphe_glass_menus_opacity_summary">Cât de mult acoperă meniul conținutul blurat (0 este transparent, 100 este opac)</string>

@@ -52,7 +52,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Ez da emaitzarik aurkitu \'%s\'-rentzat</string>
   <string name="morphe_settings_search_no_results_summary">Saiatu beste gako-hitz bat</string>
   <string name="morphe_settings_search_recent_searches">Azken bilaketak</string>
-  <string name="morphe_settings_search_more_results">Emaitz المزيد</string>
+  <string name="morphe_settings_search_more_results">Emaitza gehiago</string>
   <string name="morphe_settings_search_remove_message">Kendu bilaketa historiatik?</string>
   <string name="morphe_settings_search_remove">Kendu bilaketa historiatik</string>
   <string name="morphe_settings_search_clear_history">Garbitu bilaketa historia</string>
@@ -66,8 +66,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">Bilaketa historia hutsik dago</string>
   <string name="morphe_settings_search_empty_history_summary">Bilaketa historia gordetzeko, idatzi bilaketa bat eta sakatu Enter</string>
   <string name="morphe_settings_search_history_title">Erakutsi ezarpenen bilaketa historia</string>
-  <string name="morphe_settings_search_bar_title">Erakutsi bilaketa barra arauetan</string>
-  <string name="morphe_settings_search_bar_summary">Konfigurazio-pantailak bilaketa-barra bat erakusten du Hizkuntza eta Ganera botoekin, konfigurazio-izenaren eta bilaketa-botoiaren ordez</string>
+  <string name="morphe_settings_search_bar_title">Erakutsi bilaketa barra konfigurazioetan</string>
+  <string name="morphe_settings_search_bar_summary">Konfigurazio-pantailak bilaketa-barra bat erakusten du Hizkuntza eta Honi buruz botoekin, konfigurazio-izenaren eta bilaketa-botoiaren ordez</string>
   <string name="morphe_settings_name_title">Morphe konfigurazioen izena</string>
   <string name="morphe_settings_name_default_item">Lehenetsia</string>
   <string name="morphe_settings_name_entry_2">Osagarriak</string>
@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_title">Markatu konfigurazio guztiak ikusitako gisa</string>
   <string name="morphe_settings_new_indicator_clear_summary">Kendu puntua konfigurazio eta aukera berri guztietatik</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Konfigurazio guztiak ikusitako gisa markatu?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Puntuazioa ezabatzen da ሁሉም ezarpen eta aukeru berrietatik. Etorkizuneko eguneratzeekin gehituen ezarpenak nabarmen jarraituko dira</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Puntuazioa ezabatzen da ezarpen eta aukera berri guztietatik. Etorkizuneko eguneratzeekin gehituen ezarpenak nabarmen jarraituko dira</string>
   <string name="morphe_show_menu_icons_title">Erakutsi Morphe ezarpenen ikonoak</string>
   <string name="morphe_settings_menu_copy_path">Kopiatuta: %s</string>
   <string name="morphe_language_title">Morphe hizkuntza</string>
@@ -102,11 +102,11 @@ Hizkuntza berriak itzultzeko edo dauden itzulpenak hobetzeko, bisitatu morphe.so
   <string name="morphe_settings_export_private_data_warning">"Zure konfigurazioak datu pribatuak dauka, API gako bat, cookie bat edo kontu-token bat adibidez.
 
 Datu pribatuak pasahitz baten antzekoak dira, eta inoiz ez litzateke partekatu behar"</string>
-  <string name="morphe_settings_copy_too_large_title">Konfigurazioa kopiatzeko handitutik dago</string>
+  <string name="morphe_settings_copy_too_large_title">Konfigurazioa handiegia da kopiatzeko</string>
   <string name="morphe_settings_copy_too_large_message">"Zure konfigurazioak handiegiak dira batzuen kopiatzeko, eta konfigurazio zati bat galdu daiteke.
 
 Esportatu konfigurazioak fitxategi batera dena gordetzeko, edo kopiatu konfigurazio handien gabe"</string>
-  <string name="morphe_settings_copy_without_large">Kopiatu handienestek gabe</string>
+  <string name="morphe_settings_copy_without_large">Kopiatu handienak gabe</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Konfigurazioa kopiatuta, honako hauek kanpoan utzita: %s</string>
   <string name="morphe_auto_export_title">Auto-exporteko ezarpenak</string>
@@ -115,11 +115,11 @@ Esportatu konfigurazioak fitxategi batera dena gordetzeko, edo kopiatu konfigura
   <string name="morphe_auto_export_summary_location">%s-tik gordetzen ditu</string>
   <string name="morphe_auto_export_change_folder">Aldatu karpeta</string>
   <string name="morphe_auto_export_turn_off">Desaktibatu</string>
-  <string name="morphe_auto_export_existing_title">Konfigurazio-fitxari bat dago jada</string>
+  <string name="morphe_auto_export_existing_title">Konfigurazio fitxategi bat dago jada</string>
   <!-- %s is the name of the settings file -->
-  <string name="morphe_auto_export_existing_message">%s-ko konfigurazioak inportatu, edo fitxaria gunean dagoen konfigurazioarekin ordezkatzea?</string>
+  <string name="morphe_auto_export_existing_message">%s-ko konfigurazioak inportatu, edo fitxategia gunean dagoen konfigurazioarekin ordezkatzea?</string>
   <!-- %s is the name of the settings file -->
-  <string name="morphe_auto_export_unreadable_message">%s fitxaria ezin da inportatu. Gunean dagoen konfigurazioarekin ordezkatzea?</string>
+  <string name="morphe_auto_export_unreadable_message">%s fitxategia ezin da inportatu. Gunean dagoen konfigurazioarekin ordezkatzea?</string>
   <string name="morphe_auto_export_import">Inportatu</string>
   <string name="morphe_auto_export_overwrite">Gainidazi</string>
   <string name="morphe_auto_export_write_failed">Ezin izan da konfigurazio fitxategia gorde</string>
@@ -134,7 +134,7 @@ Esportatu konfigurazioak fitxategi batera dena gordetzeko, edo kopiatu konfigura
   <string name="morphe_settings_about_links_donate">Donatu</string>
   <string name="morphe_settings_about_links_translations">Itzulpenak</string>
   <string name="morphe_settings_about_links_dev_header_up_to_date">Eguneratuta</string>
-  <string name="morphe_settings_about_contributors">Collaboradoreak</string>
+  <string name="morphe_settings_about_contributors">Kolaboratzaileak</string>
   <!-- Periods the contributors are listed for, picked from a menu in the header -->
   <string name="morphe_settings_about_contributors_all_time">Denbora guztia</string>
   <string name="morphe_settings_about_contributors_6_months">6 hilabete</string>
@@ -246,9 +246,9 @@ Jokabidea bilaketan goizago desagertu zen, beraz, bandera bat baino gehiago egon
   <string name="microg_dialog_old_microg_title">MicroG berritzaile bat behar da</string>
   <string name="microg_dialog_old_microg_message">"Aplikazio honek orain MicroG berritzailea behar du, eta instalatuta duzun MicroG zaharrarekin gehiago ez dabil.
 
-MicroG zaharra ezin da berritzailean eguneratu. Sakatu webgunea irekitzeko, eta ownondo eta instalatu MicroG berritzailea.
+MicroG zaharra ezin da berritzailean eguneratu. Sakatu webgunea irekitzeko, eta deskargatu eta instalatu MicroG berritzailea.
 
-Ez ezezazu MicroG zaharra lehenago, zure kontuak MicroG berritzailean kopiatu ahal izateko"</string>
+Ez desinstalatu lehenik MicroG zaharra, zure kontuak MicroG berritzailean kopiatu ahal izateko"</string>
   <string name="microg_dialog_outdated_message">"Zure MicroG v%1$s bertsioa zaharkituta dago eta arazoak sor ditzake.
 
 Mesedez, eguneratu MicroG azken bertsiora: v%2$s"</string>
@@ -260,7 +260,7 @@ Mesedez, eguneratu MicroG azken bertsiora: v%2$s"</string>
 Sakatu desinstalatzeko, eta ondoren berrireki aplikazio hau eta instalatu Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Desinstalatu</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-k ez du atzealdeanra egiteko baimenik.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-k ez du atzealdean exekutatzeko baimenik.
 
 Jarraitu zure telefonorako \"Don't kill my app\" gida eta aplikatu instrukzioak zure MicroG instalazioan.
 
@@ -303,13 +303,13 @@ Esperientzia arazorik gabeena nahi baduzu, &lt;b&gt;desinstalatu&lt;/b&gt; hau e
   <string name="morphe_experimental_app_version_dialog_open_homepage">✅ Egonkorra nahi dut</string>
   <!-- misc.announcements.patchesUpdateNoticePatch -->
   <string name="morphe_patches_update_notice_title">Erakutsi aplikazio barruko jakinarazpena patching eguneratzeetarako</string>
-  <string name="morphe_patches_update_notice_entry_off">Txoelectrico</string>
+  <string name="morphe_patches_update_notice_entry_off">Itzalita</string>
   <string name="morphe_patches_update_notice_entry_stable">Kaleratze egonkorrak</string>
-  <string name="morphe_patches_update_notice_entry_dev">Kaleratze egonkorrak eta garapenduak</string>
+  <string name="morphe_patches_update_notice_entry_dev">Kaleratze egonkorrak eta garapen-bertsioak</string>
   <string name="morphe_patches_update_notice_dialog_title">Patch berriak eskuragarriak dira</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (gaurora: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (unekoa: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Ezaugarri berriak</string>
-  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Doiketak</string>
+  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Akats-konponketak</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Beste aldaketak</string>
   <string name="morphe_patches_update_notice_dialog_more">…eta %s gehiago</string>
   <string name="morphe_patches_update_notice_dialog_dismiss">Utzi</string>
@@ -350,20 +350,20 @@ Esperientzia arazorik gabeena nahi baduzu, &lt;b&gt;desinstalatu&lt;/b&gt; hau e
   <string name="morphe_settings_assistant_summary_search">Aurkitu konfigurazio egokiak deskribatuz</string>
   <string name="morphe_settings_assistant_summary_local">Zure telefonoak AI bilaketak konfigurazioak aurkitzen ditu zure asmoaren arabera</string>
   <string name="morphe_settings_assistant_suggestions">AI iradokizunak</string>
-  <string name="morphe_settings_assistant_best_matches">Irabazi onenak</string>
+  <string name="morphe_settings_assistant_best_matches">Emaitza onenak</string>
   <string name="morphe_settings_ai_search_type_title">AI bilaketa</string>
   <string name="morphe_settings_ai_search_type_entry_none">AI bilaketa gabe</string>
   <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
   <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
   <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano ez dago onartuta gailu honetan</string>
-  <string name="morphe_settings_ai_search_summary_gemini_nano">Aurkitu araukadunak nahi duzuna deskribatuz. Gailuko Gemini Nano erabiltzen du</string>
-  <string name="morphe_settings_ai_search_summary_embedding_gemma">Aurkitu araukadunak nahi duzuna deskribatuz. Gailuko Gemma AI erabiltzen du</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Aurkitu konfigurazioak nahi duzuna deskribatuz. Gailuko Gemini Nano erabiltzen du</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Aurkitu konfigurazioak nahi duzuna deskribatuz. Gailuko Gemma AI erabiltzen du</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI bilaketa telefono berriagoetan dago eskuragarri</string>
   <string name="morphe_settings_ai_search_delete_title">AI bilaketaren deskarga ezabatu?</string>
   <string name="morphe_settings_ai_search_delete_message">%s askatzen du. Gemma Embeddings berriro aukeratzen baduzu, Wi-Fi bidez berriro deskargatuko da</string>
   <string name="morphe_settings_ai_search_delete_confirm">Ezabatu</string>
   <string name="morphe_settings_ai_search_delete_keep">Gorde</string>
-  <string name="morphe_settings_assistant_downloading">Gemini prestatzen ari zahiz… %s%%</string>
+  <string name="morphe_settings_assistant_downloading">Gemini prestatzen ari da… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Gemini prestatzen...</string>
   <string name="morphe_settings_assistant_looking">%s bilatzen ari zara…</string>
   <string name="morphe_settings_assistant_unavailable">Erantzun inteligenteak Gemini Nano duten telefono batek behar dituzte. Bilaketa erabiliko da ordez</string>
@@ -371,7 +371,7 @@ Esperientzia arazorik gabeena nahi baduzu, &lt;b&gt;desinstalatu&lt;/b&gt; hau e
   <string name="morphe_settings_assistant_model_failed">AI bilaketa ezin izan da hasi telefono honetan. Hitzen bilaketa erabiliko da ordez</string>
   <string name="morphe_settings_assistant_model_download">Deskargatu AI bilaketa</string>
   <string name="morphe_settings_assistant_model_download_title">AI bilaketa deskargatu?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI bilaketak ezarpenak zure asmoaren arabera aurkitzen ditu, idatzitako hitzekin soilik ez. %s behin deskargatzen du eta zure telefonoanra executor da, beraz, idatzitakoa inoiz ez du telefonoa utzi</string>
+  <string name="morphe_settings_assistant_model_download_message">AI bilaketak ezarpenak zure asmoaren arabera aurkitzen ditu, idatzitako hitzekin soilik ez. %s behin deskargatzen du eta zure telefonoan exekutatzen da, beraz, idatzitakoa inoiz ez du telefonoa utzi</string>
   <string name="morphe_settings_assistant_model_download_confirm">Deskargatu</string>
   <string name="morphe_settings_assistant_model_cancel">Ezeztatu deskarga</string>
   <string name="morphe_settings_assistant_model_downloading">AI bilaketa deskargatzen ari da… %s%%</string>
@@ -380,11 +380,11 @@ Esperientzia arazorik gabeena nahi baduzu, &lt;b&gt;desinstalatu&lt;/b&gt; hau e
   <string name="morphe_settings_assistant_model_indexing">AI bilaketa prestatzen ari da… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Deskarga huts egin du. Egiaztatu zure konexioa eta saiatu berriro</string>
   <string name="morphe_settings_assistant_model_no_space">Ez dago biltegiratze nahikoa. Deskargak %s libre behar ditu</string>
-  <string name="morphe_settings_assistant_no_match">Morphek ez du hori egin dezake oraindik</string>
+  <string name="morphe_settings_assistant_no_match">Morphek ezin du hori egin oraindik</string>
   <string name="morphe_settings_assistant_reason_match">\"%s\"rekin bat dator</string>
   <string name="morphe_settings_assistant_linked_reason">%s-k aialdean aipatuta</string>
   <string name="morphe_settings_assistant_more">Lagun ditzakezun beste konfigurazio batzuk</string>
-  <string name="morphe_settings_assistant_builtin_header">%s-ren konfigurazio propioan</string>
+  <string name="morphe_settings_assistant_builtin_header">%s-ren berezko konfigurazioan</string>
   <string name="morphe_settings_assistant_builtin_help">Sakatu %s-ren ezarpenak irekitzeko, eta jarraitu bidea</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, ireki %2$s konfigurazioak</string>
 </resources>

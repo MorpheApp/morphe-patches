@@ -58,7 +58,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutrálne)</string>
   <string name="morphe_theme_color_entry_5">Material You (Primárne)</string>
   <string name="morphe_theme_color_entry_6">Material You (Sekundárne)</string>
-  <string name="morphe_theme_color_entry_7">Material You (Ternárne)</string>
+  <string name="morphe_theme_color_entry_7">Material You (Terciárne)</string>
   <string name="morphe_theme_color_custom_entry">Vlastná</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_title">Sťahovania</string>
@@ -139,12 +139,12 @@ Urobiť %2$s predvoleným klientom?"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView je vypnutý alebo nie je nainštalovaný.
 
-Preyhrávanie videa vyžaduje Android System WebView. Zapnite ho a aktualizujte na najnovšiu verziu.
+Prehrávanie videa vyžaduje Android System WebView. Zapnite ho a aktualizujte na najnovšiu verziu.
 
 Ťuknite na OK, aby ste otvorili Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView je zastaraný (verzia %s).
 
-Preyhrávanie videa môže zlyhať, kým nebude Android System WebView aktualizovaný na najnovšiu verziu.
+Prehrávanie videa môže zlyhať, kým nebude Android System WebView aktualizovaný na najnovšiu verziu.
 
 Ťuknite na OK, aby ste otvorili Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView nie je nainštalovaný. Nainštalujte ho, aby ste opravili prehrávanie videa</string>
@@ -157,7 +157,7 @@ Preyhrávanie videa môže zlyhať, kým nebude Android System WebView aktualizo
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Skriptlety enginu JavaScript</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Kód JavaScript spustený v engine JavaScriptu WebView (V8) pred načítaním JavaScriptu prehrávača
 
-Engine deobfuskujete len videoprúdov klientov, ktorí to vyžadujú"</string>
+Engine deobfuskuje len videoprúdy klientov, ktorí to vyžadujú"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Skriptlety enginu JavaScript zlyhali: %s</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Skriptlety stránok webovej stránky</string>
@@ -168,27 +168,27 @@ Chyba môže zastaviť videostreamy týchto klientov"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Spustí sa raz na každej stránke, keď sa stránka začne načítavať, pred prehrávačom stránky
 // Chyba sa zobrazí v oznámení. Po zmene aplikáciu reštartujte
 
-// Set a value before the player of the page reads it
+// Nastaví hodnotu pred tým, ako ju prehrávač stránky prečíta
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Wrap a function of the page, such as its network requests
+// Obalí funkciu stránky, napríklad jej sieťové požiadavky
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
 };
 
-// Change the data the page reads
+// Zmení údaje, ktoré stránka číta
 const parse = JSON.parse;
 JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Run code once the page is loaded. console.error is shown in the debug log
+// Spustí kód po načítaní stránky. console.error sa zobrazí v logu ladenia
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Skriptlety webovej stránky zlyhali: %s</string>
-  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google zablokoval stránku webového klienta kvôli neobvyklému správu (google.com/sorry). Toto nie je kontrola bota YouTube. Používanie iného klienta</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google zablokoval stránku webového klienta kvôli neobvyklej prevádzke (google.com/sorry). Toto nie je kontrola bota YouTube. Používanie iného klienta</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Prihlásenie k „Android VR“</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" vyžaduje samostatné prihlásenie. Ak chcete pokračovať, klepnite sem</string>
@@ -282,7 +282,7 @@ Ak sa chcete prihlásiť, stlačte nižšie tlačidlo Pokračovať"</string>
   <string name="morphe_disable_loudness_normalization_summary">Prehráva hlasité audio v pôvodnej hlasitosti namiesto jeho zníženia na štandardnú úroveň</string>
   <!-- misc.audio.focus.ignoreAudioFocusPatch -->
   <string name="morphe_ignore_audio_focus_title">Ignorovať audio fokus</string>
-  <string name="morphe_ignore_audio_focus_ai_hint">Zmiešajte zvuk s hudbou, hrami, podcastmi alebo streamom z інaj aplikácie bez toho, aby jedna z nich zastavila druhú</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Zmiešajte zvuk s hudbou, hrami, podcastmi alebo streamom z inej aplikácie bez toho, aby jedna z nich zastavila druhú</string>
   <string name="morphe_ignore_audio_focus_summary">Hrá súčasne s ostatnými aplikáciami, ktoré prehrávajú alebo nahrávajú zvuk. Prehrávanie sa taktiež nepozastaví pri telefonických hovoroch alebo alarmoch</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Vynútiť pôvodný jazyk zvukovej stopy</string>
@@ -294,10 +294,10 @@ Ak sa chcete prihlásiť, stlačte nižšie tlačidlo Pokračovať"</string>
   <string name="morphe_skip_silence_minimum_pause_title">Minimálna dĺžka pauzy</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Skracujú sa len pauzy aspoň tejto dĺžky. Prejaví sa to pri spustení ďalšieho videa</string>
   <!-- misc.videoeffects.videoEffectsPatch -->
-  <string name="morphe_video_effect_title">Videofekt</string>
+  <string name="morphe_video_effect_title">Videoefekt</string>
   <string name="morphe_video_effect_entry_none">Vypnuté</string>
-  <string name="morphe_video_effects_custom_title">Upraviť videofekty</string>
-  <string name="morphe_video_effects_custom_summary">Zmeňujte, premenujte, mažte alebo pridávajte videofekty. Efekty sú shader kódom, takže ich môže napísať AI chatbot</string>
+  <string name="morphe_video_effects_custom_title">Upraviť videoefekty</string>
+  <string name="morphe_video_effects_custom_summary">Zmeňujte, premenujte, mažte alebo pridávajte videoefekty. Efekty sú shader kódom, takže ich môže napísať AI chatbot</string>
   <string name="morphe_video_effects_custom_empty">Žiadne videoefekty. Klepnite na Pridať efekt a vytvorte jeden</string>
   <string name="morphe_video_effects_custom_add">Pridať efekt</string>
   <string name="morphe_video_effects_custom_restore">Obnoviť predvolené nastavenia</string>
@@ -342,14 +342,14 @@ Požiadajte AI o kratší kód alebo vložte kód po častiach"</string>
   <string name="morphe_force_original_audio_not_available">Ak chcete použiť túto funkciu, zmeňte \'Spoofovanie video streamov\' na ľubovoľného klienta okrem \'Android Studio\' a \'Android VR Downgraded\'</string>
   <!-- misc.privacy.sanitizeSharingLinksPatch -->
   <string name="morphe_replace_music_with_youtube_title">Zmeniť odkazy na zdieľanie na youtube.com</string>
-  <string name="morphe_replace_music_with_youtube_summary">Nahrádza music.youtube.com na youtube.com v zdieľaných odkazoch.</string>
+  <string name="morphe_replace_music_with_youtube_summary">Nahrádza music.youtube.com za youtube.com v zdieľaných odkazoch.</string>
   <string name="morphe_replace_links_with_shortener_title">Zmeniť odkazy na zdieľanie na youtu.be</string>
   <string name="morphe_replace_links_with_shortener_summary">Vynutí používanie skráteného formátu URL \"youtu.be\" pre videá</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Zapamätať kvalitu videa</string>
   <string name="morphe_remember_video_quality_last_selected_ai_hint">Ponechajte si vybrané rozlíšenie namiesto toho, aby ho aplikácia menila</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Váš manuálny výber kvality sa aplikuje na všetky budúce videá</string>
-  <string name="morphe_remember_video_quality_last_selected_toast_title">Oznamrenia o zmene kvality</string>
+  <string name="morphe_remember_video_quality_last_selected_toast_title">Oznámenia o zmene kvality</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Zobrazí oznámenie, keď sa uloží nová predvolená kvalita</string>
   <string name="morphe_remember_video_quality_toast_mobile">Predvolená mobilná kvalita bola zmenená na: %s</string>
   <string name="morphe_remember_video_quality_toast_wifi">Predvolená kvalita Wi-Fi bola zmenená na: %s</string>
@@ -390,7 +390,7 @@ Zaznamenajú sa však aj niektoré používateľské údaje, ako napríklad vaš
 Zapnite 'Napodobňovať video streamy' a opravte prehrávanie"</string>
   <string name="morphe_microg_stream_spoofing_dialog_turn_on">Zapnúť</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_title">Falošovať verziu aplikácie</string>
+  <string name="morphe_spoof_app_version_title">Falšovať verziu aplikácie</string>
   <string name="morphe_spoof_app_version_ai_hint">Vráťte starší vzhľad a rozloženie aplikácie</string>
   <string name="morphe_spoof_app_version_summary">Oklame server, aby si myslel, že používate staršiu verziu aplikácie, a tak obnoví staršie funkcie rozhrania</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Verzia aplikácie bude sfalšovaná na staršiu verziu.
@@ -427,14 +427,14 @@ Ak sa táto funkcia neskôr vypne, odporúča sa vymazať údaje aplikácie, aby
   <string name="morphe_glass_menus_screen_title">Menu</string>
   <string name="morphe_glass_menus_title">Povoliť sklenené ponuky</string>
   <string name="morphe_glass_menus_summary">Zobrazuje menu a spodné panely ako sklo, pričom obsah za nimi je rozostrený</string>
-  <string name="morphe_glass_menus_opacity_summary">Do aklej miery ponuka zakryje rozmazaný obsah (0 je priehľadné, 100 je nepriehľadné)</string>
+  <string name="morphe_glass_menus_opacity_summary">Do akej miery ponuka zakryje rozmazaný obsah (0 je priehľadné, 100 je nepriehľadné)</string>
   <string name="morphe_glass_menus_blur_title">Rozmazanie</string>
   <string name="morphe_glass_menus_blur_summary">Do aklej miery je obsah za ponukou rozmazaný</string>
   <string name="morphe_glass_menus_dim_title">Stmievanie</string>
-  <string name="morphe_glass_menus_dim_summary">Do aklej miery je obrazovka okolo spodného panela stmievnená</string>
+  <string name="morphe_glass_menus_dim_summary">Do akej miery je obrazovka okolo spodného panela stmievnená</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <!-- Brief notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="morphe_ryd_failure_connection_timeout">Nedostupné (časový limit API vypršal)</string>
+  <string name="morphe_ryd_failure_connection_timeout">Počet \'Nepáči sa mi\' je dočasne nedostupný (časový limit API vypršal)</string>
   <string name="morphe_ryd_failure_connection_status_code">Počet \'Nepáči sa mi\' nie je dostupný (stav %s)</string>
   <string name="morphe_ryd_failure_client_rate_limit_requested">Počet \'Nepáči sa mi\' nie je dostupný (limit API klienta)</string>
   <string name="morphe_ryd_failure_generic">Počet \'Nepáči sa mi\' nie je dostupný (%s)</string>
@@ -506,7 +506,7 @@ ID videa, ktoré sledujete, sa posiela do Return YouTube Dislike API a vaše laj
   <string name="morphe_change_start_page_entry_search">Hľadať</string>
   <string name="morphe_change_start_page_entry_subscriptions">Odbery</string>
   <string name="morphe_change_start_page_title">Úvodná stránka</string>
-  <string name="morphe_change_start_page_ai_hint">Ktorá karta alebo stránka sa pri otvorení aplikácie zobrazí, napríklad Predplatné, Preskúmať alebo Knihovňa</string>
+  <string name="morphe_change_start_page_ai_hint">Ktorá karta alebo stránka sa pri otvorení aplikácie zobrazí, napríklad Predplatné, Preskúmať alebo Knižnica</string>
   <string name="morphe_action_buttons_screen_title">Tlačidlá akcií</string>
   <string name="morphe_flyout_menu_screen_title">Vyskakovacie menu</string>
   <string name="morphe_miniplayer_screen_title">Miniprehrávač</string>
@@ -534,7 +534,7 @@ ID videa, ktoré sledujete, sa posiela do Return YouTube Dislike API a vaše laj
   <string name="morphe_hide_comments_community_guidelines_title">Skryť pokyny pre komunitu</string>
   <string name="morphe_hide_comments_emoji_button_title">Skryť tlačidlo Emoji</string>
   <string name="morphe_hide_comments_gif_button_title">Skryť tlačidlo GIF</string>
-  <string name="morphe_hide_comments_gifs_and_images_summary">Skryje GIF-y a obrázky priložené k komentárom a odpoveďam</string>
+  <string name="morphe_hide_comments_gifs_and_images_summary">Skryje GIF-y a obrázky priložené k komentárom a odpovediam</string>
   <string name="morphe_hide_comments_gifs_and_images_title">Skryť GIF-y a obrázky</string>
   <string name="morphe_hide_comments_info_button_title">Skryť tlačidlo Info</string>
   <string name="morphe_hide_comments_timestamp_button_title">Skryť tlačidlo časového značenia</string>

@@ -493,8 +493,10 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Laat toe om die mini-speler te verwyder deur daarop af te swiep</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Terugknoppie open Tuis voor die app sluit</string>
-  <string name="morphe_music_back_opens_home_summary">Terugwaarts gaan vanaf \'n ander oortjie open die Tuis-oortjie. Op die Tuis-oortjie sluit die app as jy twee keer terug druk</string>
+  <string name="morphe_music_back_action_title">Gaan terug vanaf \'n tabblad</string>
+  <string name="morphe_music_back_action_entry_close_app">Maak die toepassing toe</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Maak Tuis oop, gaan twee keer terug om toe te maak</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Maak Tuis oop, gaan een keer terug om toe te maak</string>
   <string name="morphe_music_back_opens_home_toast">Druk weer terug om die app te sluit</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Verberg Tuisknoppie</string>
@@ -518,7 +520,7 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Wys Aflaai-knoppie</string>
   <string name="morphe_music_navigation_bar_glass_summary">Wys die navigasiebalk as \'n drywende, afgeronde, semi-deursigtige kapsule</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Glas-navigasiebalk-grootte en styl</string>
-  <string name="morphe_music_navigation_bar_glass_size_summary">Pas die hoogte, die breedte, die knoppie-spasiëring, die opasiteit en die randhelderheid van die glas-navigasiebalk aan, met \'n voorbehoud. Knoppies wat nie in die breedte van die skerm pas nie, word versteek</string>
+  <string name="morphe_music_navigation_bar_glass_size_summary">Pas die hoogte, die breedte, die knoppie-spasiëring, die opasiteit en die randhelderheid van die glas-navigasiebalk aan, met \'n voorskou. Knoppies wat nie in die breedte van die skerm pas nie, word versteek</string>
   <string name="morphe_music_navigation_bar_glass_full_width_title">Volbreë glas-navigasiebalk</string>
   <string name="morphe_music_navigation_bar_glass_full_width_summary">Rek die glas-navigasiebalk tot die breedte wat in die grootte gestel is, so breed soos die geminimeerde speler by 100%, ook met enkele knoppies</string>
   <string name="morphe_music_navigation_bar_glass_round_title">Ronde glas-navigasiebalk</string>
@@ -726,6 +728,8 @@ Die databasis is gelisensieer onder die ODC Open Database License (ODbL). Inskry
   <string name="morphe_music_yandex_music_video_shot_title">Yandex Music-videobeelde</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Wys die videobeeld van Yandex Music as die agtergrond van die speler, as die liedjie een het. Nie beskikbaar in alle lande nie</string>
   <string name="morphe_music_artwork_background_brightness_title">Agtergrondvideo-helderheid</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Steek onderste gradiënt weg</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Wys die agtergrondvideo tot aan die onderkant van die speler, sonder die gradiënt wat die onderste deel daarvan wegsteek</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music geanimeerde kunswerk</string>
   <string name="morphe_music_apple_music_artwork_summary">Wys die geanimeerde albumkunswerk van Apple Music in die speler, as die album een het</string>
   <string name="morphe_music_animated_artwork_priority_title">Voorkeur kunswerk</string>
@@ -926,6 +930,8 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_show_current_button_summary">Wys \'n knoppie wat terugspring na die reël wat gesing word terwyl die lirieke handmatig geskuif word</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Wys volskermknoppie</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Terwyl die lirieke handmatig geskrol word, wys \'n knoppie wat die lirieke na volskerm uitbrei</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Volskermlirieke in landskap</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">Op tablette in landskap maak die Lirieke-knoppie die lirieke in volskerm oop</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Omslag in landskap-volle skerm</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Wys die albumomslag langs die lirieke in landskapmodus; skakel af om die lirieke die volle breedte te laat gebruik. Die omslag dien as eenvoudige afspeelkontroles: swiep links of regs om snitte oor te slaan, swiep op of af om die titel en kunstenaar te wissel, tik om te speel of te pouseer, en druk lank om omslagstyle te wissel</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Volskerm lirieke</string>
@@ -1340,7 +1346,7 @@ Lirieke kom van derdeparty-dienste wat nie geaffilieer, geborg of deur Morphe on
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Outentiseringssleutel (Gratis of Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">KI kon nie afdelings vir hierdie snit bespeur nie</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Bespeur besig</string>
-  <string name="morphe_music_lyrics_ai_section_apply">Pas sleutels toe</string>
+  <string name="morphe_music_lyrics_ai_section_apply">Pas afdelings toe</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Geen lirieke om afdelings vir te bespeur nie</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Skakel vetikone af</string>

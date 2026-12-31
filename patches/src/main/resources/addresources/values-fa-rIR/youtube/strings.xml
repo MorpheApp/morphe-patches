@@ -168,7 +168,9 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">زبان ترجیحی برای دانلود صدا</string>
   <string name="morphe_download_audio_language_summary">ویدیوهایی که ترک صوتی به این زبان ندارند، ترک پیش‌فرض را ذخیره می‌کنند</string>
   <string name="morphe_download_audio_language_summary_default">دانلودها ترک صوتی پیش‌فرض ویدیو را ذخیره می‌کنند</string>
+  <string name="morphe_download_audio_language_summary_original">دانلودها به‌جای نسخهٔ دوبله‌شده، ترک صوتی اصلی ویدئو را ذخیره می‌کنند</string>
   <string name="morphe_download_audio_language_entry_default">ترک صوتی پیش‌فرض</string>
+  <string name="morphe_download_audio_language_entry_original">زبان اصلی</string>
   <string name="morphe_download_quality_about_title">1080p در دسترس نیست</string>
   <string name="morphe_download_quality_about_summary">اگر دانلودهای داخل برنامه کیفیت 1080p را ارائه نمی‌کنند، گزینه \"Spoof device dimensions\" را در تنظیمات پیشرفته فعال کنید</string>
   <string name="morphe_export_video_download_load_failed">بارگذاری فرمت‌های ویدیو امکان‌پذیر نبود</string>
@@ -451,7 +453,7 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts فقط اعضا</string>
   <string name="morphe_play_all_button_type_entry_12">پخش‌های زنده فقط اعضا</string>
   <!-- interaction.playlist.playlistPatch -->
-  <string name="morphe_keep_playlist_panel_position_title">حفظ موقع پنل لیست پخش</string>
+  <string name="morphe_keep_playlist_panel_position_title">حفظ موقعیت پنل لیست پخش</string>
   <string name="morphe_keep_playlist_panel_position_summary">هنگام ضربه زدن روی یک ویدیو در لیست پخش زیر پلیر، لیست اسکرول نمی‌شود</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">مخفی کردن اسنک‌بار حذف از لیست پخش</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">پس از حذف یک ویدیو از لیست پخش، تاییدیه نمایش داده نمی‌شود</string>
@@ -469,7 +471,7 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_cleanup_summary">گزینه‌ای را به منوهای لیست‌های پخش شما اضافه می‌کند که بسیاری از ویدیوهای لیست پخش را به‌طور هم‌زمان حذف می‌کند</string>
   <string name="morphe_playlist_cleanup_menu_item">پاکسازی لیست پخش</string>
   <string name="morphe_playlist_cleanup_open_title">پاکسازی یک لیست پخش</string>
-  <string name="morphe_playlist_cleanup_open_summary">یکی از لیست‌های پخش خود، مانند \"ملاقات‌های بعدی\" را انتخاب کرده و بسیاری از ویدیوهای آن را به‌طور هم‌زمان حذف کنید</string>
+  <string name="morphe_playlist_cleanup_open_summary">یکی از لیست‌های پخش خود، مانند \"بعداً تماشا شود\" را انتخاب کرده و بسیاری از ویدیوهای آن را به‌طور هم‌زمان حذف کنید</string>
   <string name="morphe_playlist_cleanup_choose">یک لیست پخش را انتخاب کنید</string>
   <string name="morphe_playlist_cleanup_loading_playlists">در حال بارگذاری لیست‌های پخش شما…</string>
   <string name="morphe_playlist_cleanup_load_playlists_failed">بارگذاری لیست‌های پخش شما امکان‌پذیر نبود</string>
@@ -511,7 +513,7 @@ Second \"item\" text"</string>
   <string name="morphe_open_post_images_fullscreen_failed">تصویر بارگذاری نشد</string>
   <string name="morphe_feed_post_text_title">متن پست‌های قفسه جامعه</string>
   <string name="morphe_feed_post_text_entry_default">پیش‌فرض</string>
-  <string name="morphe_feed_post_text_entry_expand">ضرب کردن باعث باز یا بسته شدن متن می‌شود، به جای باز کردن جامعه</string>
+  <string name="morphe_feed_post_text_entry_expand">ضربه زدن باعث باز یا بسته شدن متن می‌شود، به جای باز کردن جامعه</string>
   <string name="morphe_feed_post_text_entry_full">نمایش متن کامل</string>
   <string name="morphe_disable_post_card_community_navigation_title">غیرفعال کردن زدن روی پست‌های بخش جامعه</string>
   <string name="morphe_disable_post_card_community_navigation_summary">زدن روی یک پست در بخش جامعه، جامعه را باز نمی‌کند. برای باز کردن آن، روی عنوان بخش بزنید</string>
@@ -760,7 +762,7 @@ Second \"item\" text"</string>
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">پنهان‌کردن دکمهٔ Hype</string>
   <string name="morphe_hide_like_count_title">پنهان‌کردن تعداد لایک‌ها</string>
-  <string name="morphe_hide_like_count_summary">تعداد لایک‌ها را پنهان می‌کند، اما دکمه لایک را خیر</string>
+  <string name="morphe_hide_like_count_summary">تعداد لایک‌ها را پنهان می‌کند، اما دکمه لایک را پنهان نمی‌کند</string>
   <string name="morphe_hide_more_button_title">پنهان‌کردن دکمهٔ بیشتر</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">پنهان‌کردن دکمهٔ تبلیغ</string>
@@ -807,7 +809,7 @@ Second \"item\" text"</string>
 • ناوبری ← نوار ابزار ← نمایش دکمه تنظیمات"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"این کار نوار پیمایش، از جمله برگهٔ «شما» را کاملاً پنهان می‌کند
 
-برای دسترسی به تنظیمات، دکمهٔ تنظیمات را از مسیر پیمایش $\rightarrow$ نوار ابزار $\rightarrow$ نمایش دکمهٔ تنظیمات فعال کنید"</string>
+برای دسترسی به تنظیمات، دکمهٔ تنظیمات را از مسیر پیمایش → نوار ابزار → نمایش دکمهٔ تنظیمات فعال کنید"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">پنهان کردن نقطه محتوای جدید</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">پنهان‌کردن دکمهٔ اعلان‌ها</string>
@@ -861,10 +863,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">میانبر تعویض حساب</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">برای باز کردن تعویض‌کننده حساب، دکمه \"شما\" را فشار دهید و نگه دارید</string>
-  <string name="morphe_you_tab_icon_title">نماد تب «شما»</string>
+  <string name="morphe_you_tab_icon_title">آیکون دکمه شما</string>
   <string name="morphe_you_tab_icon_entry_account_picture">عکس حساب کاربری</string>
   <string name="morphe_you_tab_icon_entry_generic">نماد عمومی حساب کاربری</string>
-  <string name="morphe_you_tab_icon_entry_library">نماد کتابخانه ویدیو، و تب با نام «کتابخانه»</string>
+  <string name="morphe_you_tab_icon_entry_library">آیکون کتابخانه ویدیوها، و نام دکمه کتابخانه است</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">دکمه‌های روی‌هم‌افتاده</string>
   <string name="morphe_overlay_buttons_screen_summary">انتخاب کنید کدام دکمه‌ها روی پخش‌کنندهٔ ویدئو نمایش داده شوند</string>
@@ -916,7 +918,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">محیطی (رنگ‌های ویدیو)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">رنگ تینت کنترل‌های شیشه‌ای پلیر</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">شدت تینت کنترل‌های شیشه‌ای پلیر</string>
-  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">میزان شدت رنگ شیشه کنترل‌های بازیکن</string>
+  <string name="morphe_glass_player_control_buttons_tint_intensity_summary">میزان شدت رنگ شیشه کنترل‌های پخش‌کننده</string>
   <!-- layout.captions.autoCaptionsPatch -->
   <string name="morphe_auto_captions_style_title">زیرنویس‌های خودکار</string>
   <string name="morphe_auto_captions_style_entry_default">پیش‌فرض</string>
@@ -1113,7 +1115,7 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_green">سبز</string>
   <string name="morphe_caption_appearance_red">قرمز</string>
   <string name="morphe_caption_appearance_blue">آبی</string>
-  <string name="morphe_caption_preview_primary">دریا امروز صبح کاملاً آرام است</string>
+  <string name="morphe_caption_preview_primary">دریاچه امروز صبح کاملاً آرام است</string>
   <!-- These companion samples intentionally differ from the language of the editor. -->
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">زیرنویس‌ها در حالت تصویر در تصویر</string>
@@ -1341,7 +1343,7 @@ Second \"item\" text"</string>
 • اعداد متحرک انیمیشن ندارند
 • دکمه تغییر حساب کاربری ممکن است در تب کتابخانه نمایش داده نشود"</string>
   <!-- layout.feedcards.feedCardLayoutPatch -->
-  <string name="morphe_feed_card_layout_title">طرح کارت خبرنامه</string>
+  <string name="morphe_feed_card_layout_title">طرح کارت فید</string>
   <string name="morphe_feed_card_layout_entry_1">کلاسیک</string>
   <string name="morphe_feed_card_layout_entry_2">کارت‌ها</string>
   <string name="morphe_feed_card_layout_entry_3">کارت‌هایی با دکمه‌های لایک، کامنت و ذخیره</string>
@@ -1444,7 +1446,7 @@ Second \"item\" text"</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">هموارسازی نور</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">مدت زمانی که طول می‌کشد تا نور ویدیو را دنبال کند. با مقدار ۰، نور به‌طور دقیق ویدیو را دنبال می‌کند</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">شدت نور</string>
-  <string name="morphe_enhanced_ambient_mode_strength_summary">میزان شدت نور در صفحه ساعت و نوارهای سیاه</string>
+  <string name="morphe_enhanced_ambient_mode_strength_summary">میزان شدت نور در صفحه تماشا و نوارهای سیاه</string>
   <string name="morphe_interface_ambient_colors_title">رنگ‌های محیطی رابط کاربری</string>
   <string name="morphe_interface_ambient_colors_summary">بخش بالای صفحات خانه و کانال را با درخششی ملایم از تصاویر بندانگشتی، بنر یا آواتار آن‌ها رنگ‌آمیزی می‌کند</string>
   <string name="morphe_shorts_ambient_mode_title">حالت محیطی Shorts</string>
@@ -1473,7 +1475,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_account_menu_filter_strings_summary">آیتم‌های منوی پایین کتابخانه / شما برای پنهان کردن</string>
   <string name="morphe_hide_account_menu_liked_videos_title">پنهان کردن \"ویدئوهای پسندیده\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">پنهان کردن فوتر \"سیاست حریم خصوصی\" و \"شرایط خدمات\"</string>
-  <string name="morphe_hide_account_menu_watch_later_title">پنهان کردن \"مته بعداً تماشا کنید\"</string>
+  <string name="morphe_hide_account_menu_watch_later_title">پنهان کردن \"بعداً تماشا کنید\"</string>
   <string name="morphe_hide_account_menu_your_videos_title">پنهان کردن «ویدیوهای شما»</string>
   <string name="morphe_hide_album_cards_title">پنهان‌کردن کارت‌های آلبوم</string>
   <string name="morphe_hide_album_cards_summary">کارت‌های آلبوم زیر توضیحات هنرمند را پنهان می‌کند</string>
@@ -1576,7 +1578,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_upload_time_title">پنهان‌کردن زمان بارگذاری</string>
   <!-- Translations should match the language used in 'morphe_hide_view_count_summary'. -->
   <string name="morphe_hide_upload_time_summary">"محدودیت‌ها:
-• قفسه‌های Shorts ممکن است همچنان زمان بارگذاری را نشان دهند
+• قفسه‌های Shorts ممکن است همچنان زمان آپلود را نشان دهند
 • با طرح‌بندی خودرویی کار نمی‌کند"</string>
   <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">پنهان کردن برچسب‌های ویدیو</string>
@@ -2078,7 +2080,7 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_separate_portrait_title">تنظیمات مجزا برای حالت عمودی</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">استفاده از اندازه فونت، مدت زمان پیمایش و ناحیه نمایش متفاوت در حالت عمودی. هنگام فعال‌سازی، این مقادیر از مقادیر فعلی شروع می‌شوند</string>
   <string name="morphe_niconico_comments_timed_comments_title">نمایش نظرات زمان‌بندی شده</string>
-  <string name="morphe_niconico_comments_timed_summary">نظرات برتری که حاوی زمان مثل ۱:۲۳ هستند، در همان زمان نمایش داده می‌شوند</string>
+  <string name="morphe_niconico_comments_timed_summary">نظرات برتر که حاوی زمان مثل ۱:۲۳ هستند، در همان زمان نمایش داده می‌شوند</string>
   <string name="morphe_niconico_comments_timed_entry_without_chat">در ویدیوهای بدون چت</string>
   <string name="morphe_niconico_comments_timed_entry_replay">همچنین در بازپخش چت پخش‌های زنده و نمایش‌های اولیه</string>
   <string name="morphe_niconico_comments_translate_title">ترجمه نظرات</string>
@@ -2268,7 +2270,7 @@ Second \"item\" text"</string>
   <string name="morphe_custom_snackbar_theme_summary">اسنک‌بارها به جای رنگ‌های طرح متضاد، از رنگ‌ها و شعاع گوشه‌های زیر استفاده می‌کنند</string>
   <string name="morphe_snackbar_glass_summary">اسنک‌بارها به صورت شیشه‌ای روی صفحه رسم می‌شوند. رنگ‌های سفارشی استفاده نمی‌شوند</string>
   <string name="morphe_hide_snackbar_title">پنهان‌کردن نوار پیام</string>
-  <string name="morphe_hide_snackbar_ai_hint">نوار پیام کوچک که در پایین ظاهر می‌شود، مانند \"ذخیره شد در موردای بعداً تماشا شود\"</string>
+  <string name="morphe_hide_snackbar_ai_hint">نوار پیام کوچک که در پایین ظاهر می‌شود، مانند \"ذخیره شد در بعداً تماشا شود\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">همهٔ اشتراک‌ها</string>
   <string name="morphe_change_start_page_entry_browse">مرور کانال‌ها</string>
@@ -2551,7 +2553,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_quick_channel_state_off">شبح خودکار برای این کانال خاموش است</string>
   <string name="morphe_ghost_play_quick_channel_state_on">شبح خودکار برای این کانال روشن است</string>
   <string name="morphe_ghost_play_quick_history_sub">%s ویدیو · ادامه تماشا یا ذخیره در YouTube</string>
-  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s ویدیو · برای ادامه تماشا در حالت Ghost ضرب کنید</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s ویدیو · برای ادامه تماشا در حالت Ghost ضربه بزنید</string>
   <string name="morphe_ghost_play_quick_power_hint">برای تغییر حالت شبح ضربه بزنید</string>
   <string name="morphe_ghost_play_quick_save_btn">ذخیره</string>
   <string name="morphe_ghost_play_quick_save_history_title">ذخیره در سابقهٔ تماشا</string>
@@ -2650,11 +2652,21 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• ورود به Android VR لازم است</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• کیفیت ممکن است به 720p محدود شود</string>
-  <string name="morphe_spoof_video_streams_av1_title">اجازه‌دادن به AV1 در \"Android VR\" / \"visionOS\"</string>
+  <string name="morphe_spoof_video_streams_av1_title">اجازه‌دادن به AV1 در «Android VR» / «visionOS»</string>
   <string name="morphe_spoof_video_streams_av1_summary">هنگام استفاده از کلاینت «Android VR» / «visionOS»، رمزگشایی نرم‌افزاری AV1 را مجاز می‌کند</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"فعال‌کردن این تنظیم ممکن است از رمزگشایی نرم‌افزاری AV1 استفاده کند.
 
 پخش ویدئو با AV1 ممکن است دچار لکنت شود یا فریم‌ها را از دست بدهد"</string>
+  <string name="morphe_allow_software_av1_decoding_title">اجازه دادن به رمزگشایی نرم‌افزاری AV1</string>
+  <string name="morphe_allow_software_av1_decoding_summary">اگر دستگاه رمزگشای سخت‌افزاری AV1 نداشته باشد، از پردازنده برای رمزگشایی AV1 استفاده می‌کند. عمر باتری ممکن است بسیار کاهش یابد. نیازمند تنظیم «Video codec» روی «Default» است</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"هشدار: عمر باتری ممکن است بسیار کاهش یابد
+
+رمزگشایی نرم‌افزاری AV1 برای کل ویدیو از پردازنده استفاده می‌کند:
+• باتری شما سریع‌تر تخلیه می‌شود
+• دستگاه ممکن است بیش از حد گرم شده و سرعتش کاهش یابد
+• پخش ممکن است دچار لکنت شود، فریم‌ها حذف شوند یا تصویر متوقف شود
+
+تنها در صورتی این گزینه را فعال کنید که این مشکلات را می‌پذیرید. اگر متوجه این موارد شدید، این تنظیم را خاموش کنید"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">گونهٔ JavaScript پخش‌کننده</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">نمایش جعل در «آمار برای نردها»</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2763,7 +2775,7 @@ AVC (H.264)
   <string name="morphe_series_tracker_backup_saved">پشتیبان سریال ذخیره شد</string>
   <string name="morphe_series_tracker_catalog_unavailable">برای تلاش بارگذاری قسمت‌ها تازه‌سازی کنید. فهرست‌های پخش خصوصی نیازمند دسترسی حساب هستند؛ نشان آن‌ها همچنان در YouTube باز می‌شود</string>
   <string name="morphe_series_tracker_clear_progress_title">پاک‌کردن تمام پیشرفت محلی؟</string>
-  <string name="morphe_series_tracker_clear_progress_message">این کار موقعیت‌ها، اعمال‌های تماشا شده و انتخاب‌های تکرار پخش برای هر ویدئو را پاک می‌کند. مجموعه‌های ذخیره شده و فهرست‌های آن‌ها باقی می‌مانند. اگر ضبط فعال باشد، پخش جدید ثبت خواهد شد</string>
+  <string name="morphe_series_tracker_clear_progress_message">این کار موقعیت‌ها، اعمال‌های تماشا شده و انتخاب‌های ادامهٔ پخش برای هر ویدئو را پاک می‌کند. مجموعه‌های ذخیره شده و فهرست‌های آن‌ها باقی می‌مانند. اگر ضبط فعال باشد، پخش جدید ثبت خواهد شد</string>
   <string name="morphe_series_tracker_clear_search">پاک‌سازی جست‌وجو</string>
   <string name="morphe_series_tracker_completion_title">علامت‌گذاری قسمت‌ها به عنوان تماشا شده</string>
   <string name="morphe_series_tracker_completion_summary">حداقل %1$s%% تماشا شده با حداکثر 90 ثانیه زمان باقی‌مانده، یا %2$s ثانیه باقی مانده</string>
@@ -2823,12 +2835,12 @@ AVC (H.264)
   <string name="morphe_series_tracker_playlist_order">ترتیب فهرست پخش</string>
   <string name="morphe_series_tracker_record_consent">"فقط پیشرفت سریال‌های ذخیره‌شده و ویدیوهای علامت‌گذاری‌شده خود را ثبت کنید
 
-این کتابخانه روی این دستگاه ذخیره می‌شود و بین حساب‌های YouTube به اشتراک گذاشته می‌شود. کنترل‌های توقف و پاک کردن تاریخچه YouTube آن را تغییر نمی‌دهند. برای پاک کردن آن از مسیر Series $\rightarrow$ More $\rightarrow$ Clear local progress استفاده کنید
+این کتابخانه روی این دستگاه ذخیره می‌شود و بین حساب‌های YouTube به اشتراک گذاشته می‌شود. کنترل‌های توقف و پاک کردن تاریخچه YouTube آن را تغییر نمی‌دهند. برای پاک کردن آن از مسیر Series → More → Clear local progress استفاده کنید
 
 ثبت خودکار در حالت ناشناس، زمانی که هویت حساب در دسترس نیست، یا هنگام تغییر به یک حساب دیگر متوقف می‌شود. برای استفاده از آن با آن حساب، دوباره ردیابی را فعال کنید"</string>
   <string name="morphe_series_tracker_record_followed_progress_title">ثبت پیشرفت سریال‌های دنبال‌شده</string>
   <string name="morphe_series_tracker_record_followed_progress_summary">پخش در این گوشی را برای سریال‌ها و نشانک‌های ذخیره‌شده ثبت کنید</string>
-  <string name="morphe_series_tracker_record_short">تنها پیشرفت روی این دستگاه ثبت شود</string>
+  <string name="morphe_series_tracker_record_short">پیشرفت روی این دستگاه ثبت شود</string>
   <string name="morphe_series_tracker_recovery_choose">می‌توانید هر قسمت زیر را نیز انتخاب کنید. قسمت‌های قدیمی‌تر تغییر نمی‌کنند</string>
   <string name="morphe_series_tracker_recovery_continue">ادامه با قسمت %1$s · %2$s</string>
   <string name="morphe_series_tracker_recovery_duplicate">این قسمت اکنون بیش از یک بار ظاهر می‌شود. انتخاب کنید از کدام ادامه دهید</string>
@@ -2903,8 +2915,8 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_speeds_empty">سرعت‌هایی که با هر ضربه تغییر کنند را انتخاب کنید</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">لیست چرخش سرعت نامعتبر است، به حالت پیش‌فرض بازگردانده شد</string>
   <string name="morphe_playback_speed_dialog_button_title">نمایش دکمهٔ سرعت پخش</string>
-  <string name="morphe_playback_speed_button_entry_menu">ضرب کردن منوی سرعت را باز می‌کند، ضرب کردن و نگه داشتن سرعت را بازنشانی می‌کند</string>
-  <string name="morphe_playback_speed_button_entry_cycle">ضرب کردن به سرعت بعدی در لیست می‌رود، ضرب کردن و نگه داشتن منوی سرعت را باز می‌کند</string>
+  <string name="morphe_playback_speed_button_entry_menu">ضربه زدن منوی سرعت را باز می‌کند، ضربه زدن و نگه داشتن سرعت را بازنشانی می‌کند</string>
+  <string name="morphe_playback_speed_button_entry_cycle">ضربه زدن به سرعت بعدی در لیست می‌رود، ضربه زدن و نگه داشتن منوی سرعت را باز می‌کند</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">سرعت‌های پخش سفارشی</string>
   <string name="morphe_custom_playback_speeds_summary">گزینهٔ سرعت پخش دلخواه خود را وارد کنید</string>

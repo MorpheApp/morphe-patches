@@ -161,14 +161,16 @@ Kinakailangang mag-log in gamit ang iyong Discord account"</string>
   <string name="morphe_disable_chapter_skip_double_tap_title">Patayin ang double tap na paglaktaw sa kabanata</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Hindi pinapagana ang double-tap gesture gamit ang dalawang daliri na lumalaktaw sa mga chapter, na maaaring hindi sinasadyang ma-trigger gamit ang isang daliri</string>
   <string name="morphe_disable_double_tap_seek_pill_title">I-disable ang double-tap seek pill</string>
-  <string name="morphe_disable_double_tap_seek_pill_summary">I-di-disable ang pill na may nakalaktaw na mga segundo na sumusunod sa seekbar handle pagkatapos ng double-tap</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Dini-disable ang pill na may nakalaktaw na mga segundo na sumusunod sa seekbar handle pagkatapos ng double-tap</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Nag-aalok ng mga download na 1440p at 4K kahit magpasya ang YouTube na hindi ito maaaring i-play ng device na ito</string>
   <string name="morphe_download_audio_language_title">Ninanais na wika ng audio para sa download</string>
   <string name="morphe_download_audio_language_summary">Ang mga video na walang audio track sa wikang ito ay magse-save ng default track</string>
   <string name="morphe_download_audio_language_summary_default">Ang mga download ay magse-save ng default audio track ng video</string>
+  <string name="morphe_download_audio_language_summary_original">Ine-save ng mga Download ang orihinal na audio track ng video sa halip na dubbed na bersyon</string>
   <string name="morphe_download_audio_language_entry_default">Default na audio track</string>
+  <string name="morphe_download_audio_language_entry_original">Orihinal na wika</string>
   <string name="morphe_download_quality_about_title">Hindi available ang 1080p</string>
   <string name="morphe_download_quality_about_summary">Kung hindi nag-aalok ng 1080p ang mga in-app download, i-on ang \'Spoof device dimensions\' sa Advanced settings</string>
   <string name="morphe_export_video_download_load_failed">Hindi ma-load ang mga video format</string>
@@ -338,7 +340,7 @@ Folder ng export: %s"</string>
   <string name="morphe_loop_count_screen_summary">Piliin kung ilang beses mag-lo-loop ang isang video bago ang susunod na video</string>
   <string name="morphe_loop_count_title">I-enable ang bilang ng loop</string>
   <string name="morphe_loop_count_summary">Ang More menu ng player ay nagpapakita ng Loop count sa tabi ng Loop video, upang piliin kung ilang beses ipe-play ang video bago ang susunod na video</string>
-  <string name="morphe_loop_count_dialog_message">Ilang beses magpe-play ang video bago ang susunod na video, mula %1$s hanggang %2$s. Iwang walang laman para i-loop ang video nang walang limitasyon</string>
+  <string name="morphe_loop_count_dialog_message">Ilang beses magpe-play ang video bago ang susunod na video, mula %1$s hanggang %2$s. Iwanang walang laman para i-loop ang video nang walang limitasyon</string>
   <string name="morphe_loop_count_clear_title">Burahin ang mga naka-save na loop count</string>
   <string name="morphe_loop_count_clear_summary">Kalimutan ang mga loop count na naka-save sa iyong mga playlist. Mga naka-save na video: %s</string>
   <string name="morphe_loop_count_clear_dialog_message">Ang mga video ng iyong mga playlist ay kakalimutan ang kanilang loop count, at ang Loop video ay hindi na bubukas kapag pinu-play sila ng isang playlist</string>
@@ -803,8 +805,8 @@ Para ayusin ito, i-on ang 'I-spoof ang mga video stream' at baguhin ang 'Default
   <string name="morphe_hide_you_button_user_dialog_message">"Itinatago nito ang button na 'Ikaw', na ginagamit para ma-access ang Settings.
 
 Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng:
-• Navigation $\rightarrow$ Navigation bar $\rightarrow$ Ipakita ang Settings button
-• Navigation $\rightarrow$ Toolbar $\rightarrow$ Ipakita ang Settings button"</string>
+• Navigation → Navigation bar → Ipakita ang Settings button
+• Navigation → Toolbar → Ipakita ang Settings button"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Lubos nitong itinatago ang navigation bar, kabilang ang tab na 'Ikaw'.
 
 Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng Navigation → Toolbar → Ipakita ang Settings button"</string>
@@ -861,10 +863,10 @@ Para ma-access ang Settings, i-enable ang Settings button via:
   <string name="morphe_you_button_account_switcher_title">Shortcut sa account switcher</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">I-long press ang button na \'Ikaw\' para buksan ang account switcher</string>
-  <string name="morphe_you_tab_icon_title">Icon ng tab na \'Ikaw\'</string>
+  <string name="morphe_you_tab_icon_title">Icon ng button na You</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Larawan ng account</string>
   <string name="morphe_you_tab_icon_entry_generic">Generic na icon ng account</string>
-  <string name="morphe_you_tab_icon_entry_library">Icon ng video library, at ang tab ay tinatawag na Library</string>
+  <string name="morphe_you_tab_icon_entry_library">Icon ng video library, at ang button ay tinatawag na Library</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Mga button sa overlay</string>
   <string name="morphe_overlay_buttons_screen_summary">Pumili kung aling mga button ang lalabas sa ibabaw ng video player</string>
@@ -1271,11 +1273,11 @@ Ang bawat response ay naglalaman pagkatapos ng mas maraming data, kaya maaaring 
   <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Mga titulong crowdsourced &amp; mga pinalitang thumbnail</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Mga orihinal na thumbnail</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Mga orihinal na thumbnail</string>
-  <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Kinukuha pa rin</string>
-  <string name="morphe_dearrow_thumbnail_options_entry_4">Kinukuha pa rin</string>
+  <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Mga still na kuha</string>
+  <string name="morphe_dearrow_thumbnail_options_entry_4">Mga still na kuha</string>
   <string name="morphe_dearrow_thumbnail_home_ai_hint">Palitan ang mga clickbait video thumbnail ng mga community pick o mga still video frame</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Mga still na kuha ng video</string>
-  <string name="morphe_dearrow_thumbnail_stills_about_summary">Kinukuha pa rin ang mga larawan mula sa simula / gitna / dulo ng bawat video. Ang mga larawang ito ay nasa loob ng YouTube at walang panlabas na API na ginagamit</string>
+  <string name="morphe_dearrow_thumbnail_stills_about_summary">Ang mga still na kuha ay kinukuha mula sa simula / gitna / dulo ng bawat video. Ang mga larawang ito ay nasa loob ng YouTube at walang panlabas na API na ginagamit</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Kumuha ng frame ng video mula sa</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_1">Simula</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">Gitna</string>
@@ -1445,7 +1447,7 @@ Automotive layout
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Bahagyang pagpapakinis</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Gaano katagal bago sumunod ang ilaw sa video. Sa 0, sinusunod nito nang maigi ang video</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Lakas ng liwanag</string>
-  <string name="morphe_enhanced_ambient_mode_strength_summary">Kung gaano kalakas ang liwanag sa pahina ng relo at sa mga itim na bar</string>
+  <string name="morphe_enhanced_ambient_mode_strength_summary">Kung gaano kalakas ang liwanag sa watch page at sa mga itim na bar</string>
   <string name="morphe_interface_ambient_colors_title">Ambient colors ng interface</string>
   <string name="morphe_interface_ambient_colors_summary">Kinukulayan ang itaas ng mga page ng home at channel ng isang soft glow mula sa kanilang mga thumbnail, banner o avatar</string>
   <string name="morphe_shorts_ambient_mode_title">Ambient mode ng Shorts</string>
@@ -1598,7 +1600,7 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_visit_channel_button_title">Itago ang button na \'Bisitahin ang channel\'</string>
   <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
           This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
-  <string name="morphe_hide_visit_community_button_title">Itago ang button na \'Bisitahin ang Komunidad</string>
+  <string name="morphe_hide_visit_community_button_title">Itago ang button na \'Bisitahin ang Komunidad\'</string>
   <string name="morphe_hide_web_search_results_title">Itago ang mga resulta ng paghahanap sa web</string>
   <string name="morphe_hide_web_search_results_summary">Itinatago ang seksyong \'Resulta mula sa web\' mula sa mga resulta ng paghahanap</string>
   <string name="morphe_hide_you_may_like_section_title">Itago ang seksyon na \'Baka magustuhan mo rin\'</string>
@@ -2327,12 +2329,12 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_splash_screen_style_glow_not_supported">Hindi suportado ng device na ito ang glow splash screen</string>
   <string name="morphe_theme_color_light_entry_2">Puti</string>
   <string name="morphe_theme_color_light_entry_3">Material You (Puti)</string>
-  <string name="morphe_theme_color_light_entry_9">Mababaw na rosas</string>
-  <string name="morphe_theme_color_light_entry_10">Mababaw na asul</string>
-  <string name="morphe_theme_color_light_entry_11">Mababaw na berde</string>
-  <string name="morphe_theme_color_light_entry_12">Mababaw na dilaw</string>
-  <string name="morphe_theme_color_light_entry_13">Mababaw na kahel</string>
-  <string name="morphe_theme_color_light_entry_14">Mababaw na pula</string>
+  <string name="morphe_theme_color_light_entry_9">Maputlang rosas</string>
+  <string name="morphe_theme_color_light_entry_10">Maputlang asul</string>
+  <string name="morphe_theme_color_light_entry_11">Maputlang berde</string>
+  <string name="morphe_theme_color_light_entry_12">Maputlang dilaw</string>
+  <string name="morphe_theme_color_light_entry_13">Maputlang kahel</string>
+  <string name="morphe_theme_color_light_entry_14">Maputlang pula</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Bypass image region restrictions</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Nagre-redirect ng mga request ng thumbnail sa isang alternatibong server para ayusin ang mga nawawalang imahe sa mga restricted country</string>
@@ -2653,9 +2655,19 @@ Kung mapapansin ang mga isyung ito, i-off ang setting na ito"</string>
   <string name="morphe_spoof_video_streams_about_720p_max">• Maaaring limitado ang kalidad sa 720p</string>
   <string name="morphe_spoof_video_streams_av1_title">Payagan ang \'Android VR\' / \'visionOS\' AV1</string>
   <string name="morphe_spoof_video_streams_av1_summary">Pinapayagan ang software AV1 decoding kapag ginagamit ang \'Android VR\' / \'visionOS\' client</string>
-  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Ang pag-enable nito ay maaaring gumamit ng software AV1 decoding.
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Ang pag-enable sa setting na ito ay maaaring gumamit ng software AV1 decoding.
 
-Ang video playback na may AV1 ay maaaring mag-stutter o mag-drop ng frames"</string>
+Ang pag-playback ng video gamit ang AV1 ay maaaring mag-stutter o magkaroon ng drop frames"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Payagan ang software AV1 decoding</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Ginagamit ang processor para i-decode ang AV1 kung ang device ay walang hardware AV1 decoder. Maaaring maging napakasama ng battery life. Kinakailangan na ang \'Video codec\' ay nakaset sa \'Default\'</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Babala: Maaaring mas lumala ang battery life
+
+Ang software AV1 decoding ay gumagamit ng processor para sa buong video:
+• Mas mabilis mauubos ang iyong battery
+• Maaaring mag-overheat at bumagal ang device
+• Maaaring mag-stutter, mag-drop ng frames o mag-freeze ang playback
+
+I-on lamang ito kung tinatanggap mo ang mga problemang ito. Kung mapansin mo ang mga ito, i-off ang setting na ito"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Variant ng JavaScript ng Player</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Ipakita ang paggagaya sa \'Stats for nerds\'.</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -3141,7 +3153,7 @@ Huwag kailanman ibahagi ang token, dahil nagbibigay ito ng access sa iyong Yande
   <string name="morphe_youtube_builtin_double_tap_seek_does">Itinatakda kung ilang segundo ang nilalaktawan ng double-tap</string>
   <string name="morphe_youtube_builtin_zoom_to_fill_title">I-zoom para punan ang screen</string>
   <string name="morphe_youtube_builtin_zoom_to_fill_path">Mga Setting &gt; Pag-play &gt; I-zoom para punan ang screen</string>
-  <string name="morphe_youtube_builtin_zoom_to_fill_does">Laging nizo-zoom ang mga video para mapuno ang screen sa full screen</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">Laging pinapa-zoom ang mga video para mapuno ang screen sa full screen</string>
   <string name="morphe_youtube_builtin_picture_in_picture_title">Picture-in-picture</string>
   <string name="morphe_youtube_builtin_picture_in_picture_path">Mga Setting &gt; Pag-play &gt; Picture-in-picture</string>
   <string name="morphe_youtube_builtin_picture_in_picture_does">Patuloy na nagpe-play sa isang maliit na window kapag iniwan ang app</string>

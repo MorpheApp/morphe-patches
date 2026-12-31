@@ -168,9 +168,11 @@ Requiere iniciar sesión con tu cuenta de Discord"</string>
   <string name="morphe_download_audio_language_title">Idioma de audio preferido para la descarga</string>
   <string name="morphe_download_audio_language_summary">Los vídeos que no tengan una pista de audio en este idioma guardarán la pista predeterminada</string>
   <string name="morphe_download_audio_language_summary_default">Las descargas guardan la pista de audio predeterminada del vídeo</string>
+  <string name="morphe_download_audio_language_summary_original">Las descargas guardan la pista de audio original del video en lugar de una versión doblada</string>
   <string name="morphe_download_audio_language_entry_default">Pista de audio predeterminada</string>
+  <string name="morphe_download_audio_language_entry_original">Idioma original</string>
   <string name="morphe_download_quality_about_title">1080p no disponible</string>
-  <string name="morphe_download_quality_about_summary">Si las descargas dentro de la aplicación no ofrecen 1080p, activa \"Simular dimensiones del dispositivo\" en los Ajustes avanzados</string>
+  <string name="morphe_download_quality_about_summary">Si las descargas dentro de la aplicación no ofrecen 1080p, activa \'Falsificar dimensiones del dispositivo\' en los Ajustes avanzados</string>
   <string name="morphe_export_video_download_load_failed">No se pudieron cargar los formatos de vídeo</string>
   <string name="morphe_export_video_download_in_progress">El vídeo ya se está descargando</string>
   <string name="morphe_export_video_download_started">Descargando vídeo</string>
@@ -708,14 +710,14 @@ Para solucionar esto, activa 'Falsificar transmisiones de vídeo' y cambia 'Clie
   <string name="morphe_portrait_buttons">Botones en modo vertical</string>
   <string name="morphe_customize_portrait_buttons_title">Personalizar botones en modo vertical</string>
   <string name="morphe_show_action_bar_subscribers_title">Mostrar número de suscriptores</string>
-  <string name="morphe_show_action_bar_subscribers_summary">Muestra el número de suscriptores del canal, que se carga desde YouTube si la aplicación no lo tiene. Utiliza el diseño de barra de acción de video clásico de dos filas, a menos que los botones se mantengan en una sola fila</string>
+  <string name="morphe_show_action_bar_subscribers_summary">Muestra el número de suscriptores del canal, que se carga desde YouTube si la aplicación no lo tiene. Utiliza el diseño de barra de acción de vídeo clásico de dos filas, a menos que los botones se mantengan en una sola fila</string>
   <!-- The placeholder is a short count, such as 1.25M. -->
   <string name="morphe_action_button_subscribers">%s suscriptores</string>
   <string name="morphe_action_button_subscribers_one">%s suscriptor</string>
   <string name="morphe_portrait_subscribers_suffix_title">Mostrar sufijo de suscriptores</string>
   <string name="morphe_portrait_subscribers_suffix_summary">Añade la palabra \'suscriptores\' después del número de suscriptores, como 1.25M suscriptores</string>
   <string name="morphe_portrait_single_row_title">Mantener los botones del modo vertical en una fila</string>
-  <string name="morphe_portrait_single_row_summary">Muestra el avatar del canal, el botón Suscribirse o la campana y los botones de acción en una fila desplazable, usando el diseño clásico de la barra de acciones de video de una fila. El número de suscriptores se muestra debajo del botón Suscribirse o la campana</string>
+  <string name="morphe_portrait_single_row_summary">Muestra el avatar del canal, el botón Suscribirse o la campana y los botones de acción en una fila desplazable, usando el diseño clásico de la barra de acciones de vídeo de una fila. El número de suscriptores se muestra debajo del botón Suscribirse o la campana</string>
   <string name="morphe_compact_portrait_single_row_title">Reducir el espaciado de una fila</string>
   <string name="morphe_compact_portrait_single_row_summary">Acerca entre sí el avatar del canal, el botón Suscribirse o la campana y los botones de acción</string>
   <string name="morphe_portrait_subscriber_count_position_title">Posición del número de suscriptores (dos filas)</string>
@@ -861,10 +863,10 @@ Para acceder a los Ajustes, activa el botón de Ajustes a través de:
   <string name="morphe_you_button_account_switcher_title">Acceso directo al selector de cuentas</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Mantén pulsado el botón \'Tú\' para abrir el selector de cuentas</string>
-  <string name="morphe_you_tab_icon_title">Icono de la pestaña \'Tú\'</string>
+  <string name="morphe_you_tab_icon_title">Icono del botón Tú</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Foto de la cuenta</string>
   <string name="morphe_you_tab_icon_entry_generic">Icono de cuenta genérico</string>
-  <string name="morphe_you_tab_icon_entry_library">Icono de la biblioteca de videos, y la pestaña se llama Biblioteca</string>
+  <string name="morphe_you_tab_icon_entry_library">Icono de la biblioteca de videos, y el botón se llama Biblioteca</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Botones superpuestos</string>
   <string name="morphe_overlay_buttons_screen_summary">Elige qué botones aparecen sobre el reproductor de vídeo</string>
@@ -891,7 +893,7 @@ Para acceder a los Ajustes, activa el botón de Ajustes a través de:
   <string name="morphe_glass_player_control_buttons_title">Fondo de controles del reproductor de cristal</string>
   <string name="morphe_glass_player_control_buttons_summary">Dibuja el fondo de los controles del reproductor como cristal. Elige a continuación dónde usarlo. Requiere Android 12 o posterior</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Botones del reproductor</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Dibuja los botones del reproductor, el tiempo del video y los textos de las miniaturas de la barra de búsqueda como cristal</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Dibuja los botones del reproductor, el tiempo del vídeo y los textos de las miniaturas de la barra de búsqueda como cristal</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Botones del reproductor en miniatura</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Dibuja los botones del reproductor en miniatura minimalista como cristal, y permite cristal líquido para los botones de todos los reproductores en miniatura</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Acciones rápidas de pantalla completa</string>
@@ -1196,7 +1198,7 @@ Debe haber una transcripción disponible. SRT y WebVTT usan las marcas de tiempo
   <string name="morphe_bilingual_caption_channel_memory_summary">Recuerda el interruptor de subtítulos bilingües para cada canal en los vídeos normales. Los canales sin una opción guardada, y los Shorts, usan el interruptor predeterminado</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_title">Restablecer opciones bilingües del canal</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_summary">Olvidar las opciones de subtítulos bilingües guardadas para el canal actual o para todos los canales</string>
-  <string name="morphe_bilingual_caption_channel_memory_reset_message">¿Olvidar la opción de subtítulos bilingües guardada para el canal actual para que vuelva a seguir el interruptor predeterminado, o olvidar las opciones de todos los canales?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">¿Olvidar la opción guardada de subtítulos bilingües del canal actual para que vuelva a seguir el interruptor predeterminado, u olvidar las elecciones de todos los canales?</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Opción bilingüe del canal actual borrada</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_empty">No hay opciones bilingües de canales guardadas</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_done">Opciones bilingües del canal borradas</string>
@@ -2003,8 +2005,8 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <string name="morphe_miniplayer_docked_title">Reproductor en miniatura acoplado</string>
   <string name="morphe_miniplayer_docked_summary">Acopla el reproductor en miniatura a la barra de navegación y a los lados de la pantalla, en lugar de flotar sobre ellos</string>
   <string name="morphe_miniplayer_glass_summary">Muestra el minirreproductor como cristal translúcido con esquinas redondeadas, como la barra de navegación de cristal. Requiere la barra de navegación de cristal</string>
-  <string name="morphe_miniplayer_tab_glass_title">Pestaña del miniplayer oculto</string>
-  <string name="morphe_miniplayer_tab_glass_summary">La pestaña que se muestra mientras el miniplayer está oculto en un lado de la pantalla se dibuja como cristal sobre la página. Requiere Android 12 o posterior</string>
+  <string name="morphe_miniplayer_tab_glass_title">Pestaña del reproductor en miniatura oculto</string>
+  <string name="morphe_miniplayer_tab_glass_summary">La pestaña que se muestra mientras el reproductor en miniatura está oculto en un lado de la pantalla se dibuja como cristal sobre la página. Requiere Android 12 o posterior</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">Ocultar botones superpuestos</string>
   <string name="morphe_miniplayer_hide_title_title">Ocultar título y canal</string>
   <string name="morphe_miniplayer_not_available_title">Reproductores en miniatura adicionales</string>
@@ -2656,6 +2658,16 @@ Si nota estos problemas, desactive este ajuste"</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Al activar este ajuste, es posible que se utilice la decodificación AV1 del software.
 
 La reproducción de vídeo con AV1 puede ir a tirones o perder fotogramas"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Permitir decodificación por software de AV1</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Utiliza el procesador para decodificar AV1 si el dispositivo no tiene un decodificador de AV1 por hardware. La duración de la batería puede verse muy afectada. Requiere que el \'Códec de vídeo\' esté configurado en \'Predeterminado\'</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Advertencia: la duración de la batería puede ser mucho menor
+
+La decodificación de AV1 por software utiliza el procesador para todo el vídeo:
+• La batería se agotará más rápido
+• El dispositivo puede sobrecalentarse y ralentizarse
+• La reproducción puede dar tirones, perder fotogramas o congelarse
+
+Activa esto solo si aceptas estos problemas. Si los notas, desactiva este ajuste"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Variante de JavaScript del reproductor</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Mostrar la falsificación en \'Estadísticas avanzadas\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2697,27 +2709,27 @@ La reproducción de vídeo con AV1 puede ir a tirones o perder fotogramas"</stri
 • Los videos se reproducen sin HDR
 
 Forzar
-• La aplicación considera este dispositivo compatible con HDR
-• Úselo si la decodificación HDR funciona pero YouTube no ofrece HDR, como en algunos dispositivos HyperOS que ocultan HLG
-• Los colores pueden verse mal si la pantalla no puede mostrar HDR realmente
+• La aplicación trata este dispositivo como compatible con HDR
+• Úsalo si la decodificación HDR funciona pero YouTube no ofrece HDR, como en algunos dispositivos HyperOS que ocultan HLG
+• Los colores pueden verse mal si la pantalla no puede mostrar realmente HDR
 • La reproducción puede fallar si el decodificador no puede manejar HDR
-• HDR depende aún del cliente de flujos de video simulados"</string>
+• El HDR sigue dependiendo del cliente de Falsificar transmisiones de vídeo"</string>
   <string name="morphe_video_codec_title">Códec de vídeo</string>
   <string name="morphe_video_codec_ai_hint">Elige un formato de video más ligero para ahorrar batería y reducir el calor</string>
   <string name="morphe_video_codec_entry_default">Predeterminado</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
-• Puede mejorar la duración de la batería y solucionar los problemas de interrupciones en la reproducción
-• Utiliza más datos de internet que AV1
+• Puede mejorar la duración de la batería y corregir los saltos en la reproducción
+• Usa más datos de internet que AV1
 
 AVC (H.264)
-• Requiere un cliente de falsificar transmisión de vídeo «Android Studio», «Android VR» o «visionOS»
+• Requiere un cliente de Falsificar transmisiones de vídeo 'Android Studio', 'Android VR' o 'visionOS'
 • Puede mejorar aún más la duración de la batería
 • Puede restaurar las resoluciones de vídeo que faltan en dispositivos más antiguos
-• La resolución máxima es de 1080p
-• Es posible que los vídeos HDR no utilicen AVC
+• La resolución máxima es 1080p
+• Es posible que los vídeos HDR no usen AVC
 • Algunos dispositivos no pueden forzar AVC"</string>
   <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
-  <string name="morphe_video_codec_avc_not_available">Para forzar AVC, cambia «Falsificar transmisiones de vídeo» a «Android Studio», «Android VR» o «visionOS»</string>
+  <string name="morphe_video_codec_avc_not_available">Para forzar AVC, cambia \'Falsificar transmisiones de vídeo\' a \'Android Studio\', \'Android VR\' o \'visionOS\'</string>
   <!-- video.delay.videoDelayPatch -->
   <string name="morphe_video_delay_title">Demora del vídeo</string>
   <string name="morphe_video_delay_summary">Demora el vídeo para mantenerlo sincronizado con el audio que va con demora, como el de los auriculares Bluetooth (0-5000 ms)</string>

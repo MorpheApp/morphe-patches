@@ -168,7 +168,9 @@ Discord hesabınızla giriş yapmanızı gerektirir"</string>
   <string name="morphe_download_audio_language_title">Tercih edilen ses indirme dili</string>
   <string name="morphe_download_audio_language_summary">Bu dilde ses izi bulunmayan videolar varsayılan izi kaydeder</string>
   <string name="morphe_download_audio_language_summary_default">İndirmeler videonun varsayılan ses izini kaydeder</string>
+  <string name="morphe_download_audio_language_summary_original">İndirmeler, videonun dublajlı bir versiyonu yerine orijinal ses parçasını kaydeder</string>
   <string name="morphe_download_audio_language_entry_default">Varsayılan ses izi</string>
+  <string name="morphe_download_audio_language_entry_original">Orijinal dil</string>
   <string name="morphe_download_quality_about_title">1080p mevcut değil</string>
   <string name="morphe_download_quality_about_summary">Uygulama içi indirmeler 1080p sunmuyorsa, Gelişmiş ayarlar\'dan \'Cihaz boyutlarını taklit et\' seçeneğini açın</string>
   <string name="morphe_export_video_download_load_failed">Video formatları yüklenemedi</string>
@@ -861,10 +863,10 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin:
   <string name="morphe_you_button_account_switcher_title">Hesap değiştirici kısayolu</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Hesap değiştiriciyi açmak için \"Siz\" düğmesine uzun basın</string>
-  <string name="morphe_you_tab_icon_title">\'Siz\' sekmesi simgesi</string>
+  <string name="morphe_you_tab_icon_title">Siz düğme simgesi</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Hesap resmi</string>
   <string name="morphe_you_tab_icon_entry_generic">Genel hesap simgesi</string>
-  <string name="morphe_you_tab_icon_entry_library">Video kitaplığı simgesi; sekmenin adı Kitaplık</string>
+  <string name="morphe_you_tab_icon_entry_library">Video kitaplığı simgesi ve düğme Kitaplık olarak adlandırılır</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Katman düğmeleri</string>
   <string name="morphe_overlay_buttons_screen_summary">Video oynatıcıda hangi düğmelerin görüneceğini seçin</string>
@@ -1433,7 +1435,7 @@ Otomotiv düzeni
   <string name="morphe_enhanced_ambient_mode_blur_title">Işık bulanıklığı</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Videonun yanındaki ışığın ne kadar bulanık olacağı. 0 değerinde videonun şekillerini korur</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Karartma süresi</string>
-  <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Kaydırma durduktan sonra ışığın ne kadar süre karartılı kalacağı. 0 değeriyle, ışık yalnızca kaydırma sırasında kararır ve kaydırma durur durmaz eski haline döner</string>
+  <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Kaydırma durduktan sonra ışığın ne kadar süre karanlık kalacağı. 0 değeriyle, ışık yalnızca kaydırma sırasında kararır ve kaydırma durur durmaz eski haline döner</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Kaydırırken karart</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Sayfa kaydırıldığında veya dokunulduğunda ışığı karartır</string>
   <string name="morphe_enhanced_ambient_mode_placement_title">Işığı şurada göster</string>
@@ -2656,6 +2658,16 @@ Eğer bu sorunları fark ederseniz, bu ayarı kapatın"</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Bu ayarı etkinleştirmek yazılım tabanlı AV1 kod çözmeyi kullanabilir.
 
 AV1 ile video oynatma takılabilir veya kare atlayabilir"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Yazılımsal AV1 kod çözmeye izin ver</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Cihazda donanımsal AV1 kod çözücü yoksa AV1\'i kod çözmek için işlemciyi kullanır. Pil ömrü çok kötü olabilir. \'Video kodeği\' ayarının \'Varsayılan\' olarak ayarlanmasını gerektirir</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Uyarı: Pil ömrü çok daha kötü olabilir
+
+Yazılımsal AV1 kod çözme, videonun tamamı için işlemciyi kullanır:
+• Piliniz daha hızlı tükenir
+• Cihaz aşırı ısınabilir ve yavaşlayabilir
+• Oynatma takılabilir, kareler atlayabilir veya donabilir
+
+Yalnızca bu sorunları kabul ediyorsanız bunu açın. Bunları fark ederseniz, bu ayarı kapatın"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Oynatıcı JavaScript varyantı</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">\'Meraklısı için istatistikler\'de taklit göster</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2693,7 +2705,15 @@ AV1 ile video oynatma takılabilir veya kare atlayabilir"</string>
   <string name="morphe_hdr_video_entry_default">Varsayılan</string>
   <string name="morphe_hdr_video_entry_disable">Devre dışı bırak</string>
   <string name="morphe_hdr_video_entry_force">Zorla</string>
-  <string name="morphe_hdr_video_user_dialog_message">"Devre dışı bırak\n• Videolar HDR olmadan oynatılır\n\nZorla\n• Uygulama bu cihazı HDR destekli olarak değerlendirir\n• HDR kodlama çalışıyor ama YouTube HDR sunmuyorsa bunu kullanın; bazı HyperOS cihazlarda HLG gizlenir\n• Ekran gerçekten HDR gösteremiyorsa renkler yanlış görünebilir\n• Kod çözücü HDR'yi işleyemezse oynatma başarısız olabilir\n• HDR yine de taklit video akışı istemcisine bağlıdır"</string>
+  <string name="morphe_hdr_video_user_dialog_message">"Devre dışı bırak
+• Videolar HDR olmadan oynatılır
+
+Zorla
+• Uygulama bu cihazı HDR destekli olarak değerlendirir
+• HDR kodlama çalışıyor ama YouTube HDR sunmuyorsa bunu kullanın; bazı HyperOS cihazlarda HLG gizlenir
+• Ekran gerçekten HDR gösteremiyorsa renkler yanlış görünebilir
+• Kod çözücü HDR'yi işleyemezse oynatma başarısız olabilir
+• HDR yine de taklit video akışı istemcisine bağlıdır"</string>
   <string name="morphe_video_codec_title">Video kodek</string>
   <string name="morphe_video_codec_ai_hint">Pil tasarrufu sağlamak ve ısınmayı azaltmak için daha hafif bir video formatı seçin</string>
   <string name="morphe_video_codec_entry_default">Varsayılan</string>

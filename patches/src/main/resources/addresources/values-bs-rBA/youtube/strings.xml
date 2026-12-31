@@ -168,7 +168,9 @@ Zahtijeva prijavu na vaš Discord račun"</string>
   <string name="morphe_download_audio_language_title">Preferirani jezik za preuzimanje audia</string>
   <string name="morphe_download_audio_language_summary">Videozapisi bez audio trake na ovom jeziku spremaju zadanu traku</string>
   <string name="morphe_download_audio_language_summary_default">Preuzimanja spremaju zadanu audio traku videozapisa</string>
+  <string name="morphe_download_audio_language_summary_original">Preuzimanja čuvaju originalni audio zapis videa umjesto sinhronizovane verzije</string>
   <string name="morphe_download_audio_language_entry_default">Zadana audio traka</string>
+  <string name="morphe_download_audio_language_entry_original">Originalni jezik</string>
   <string name="morphe_download_quality_about_title">1080p nije dostupno</string>
   <string name="morphe_download_quality_about_summary">Ako preuzimanja unutar aplikacije ne nude 1080p, uključite \"Imitiraj dimenzije uređaja\" u Naprednim postavkama</string>
   <string name="morphe_export_video_download_load_failed">Nije moguće učitati formate videozapisa</string>
@@ -861,10 +863,10 @@ Da biste pristupili Postavkama, omogućite dugme Postavke putem:
   <string name="morphe_you_button_account_switcher_title">Prečica za promjenu računa</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Dugo pritisnite dugme \"Vi\" da otvorite prozor za promjenu računa</string>
-  <string name="morphe_you_tab_icon_title">Ikona kartice ‘Vi’</string>
+  <string name="morphe_you_tab_icon_title">Ikona dugmeta You</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Slika profila</string>
   <string name="morphe_you_tab_icon_entry_generic">Generička ikona računa</string>
-  <string name="morphe_you_tab_icon_entry_library">Ikona video biblioteke, a kartica se zove Biblioteka</string>
+  <string name="morphe_you_tab_icon_entry_library">Ikona video biblioteke, a dugme se zove Biblioteka</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Overlay dugmad</string>
   <string name="morphe_overlay_buttons_screen_summary">Odaberite koje se dugmad prikazuju preko video playera</string>
@@ -2653,9 +2655,19 @@ Ako primijetite ove probleme, isključite ovu postavku"</string>
   <string name="morphe_spoof_video_streams_about_720p_max">• Kvaliteta može biti ograničena na 720p</string>
   <string name="morphe_spoof_video_streams_av1_title">Dozvoli \'Android VR\' / \'visionOS\' AV1</string>
   <string name="morphe_spoof_video_streams_av1_summary">Omogućava softversko AV1 dekodiranje pri korištenju \'Android VR\' / \'visionOS\' klijenta</string>
-  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Omogućavanjem ove postavke može se koristiti softversko AV1 dekodiranje.
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Omogućavanje ove postavke može koristiti softversko AV1 dekodiranje.
 
-Reprodukcija videa sa AV1-om može kočiti ili gubiti sličice"</string>
+Reprodukcija videa s AV1-om može kočiti ili gubiti okvire"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Dozvoli softversko AV1 dekodiranje</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Koristi procesor za dekodiranje AV1-a ako uređaj nema hardverski AV1 dekoder. Trajanje baterije može biti veoma loše. Zahtijeva da \'Video kodek\' bude postavljen na \'Zadano\'</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Upozorenje: Trajanje baterije može biti znatno kraće
+
+Softversko AV1 dekodiranje koristi procesor za cijeli video:
+• Baterija će se brže trošiti
+• Uređaj se može pregrijati i usporiti
+• Reprodukcija može kočkati, gubiti frejmove ili se zamrznuti
+
+Uključite ovo samo ako prihvaćate ove probleme. Ako ih primijetite, isključite ovu postavku"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">JavaScript varijanta plejera</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Prikaži simulaciju u \'Statistici za programere\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

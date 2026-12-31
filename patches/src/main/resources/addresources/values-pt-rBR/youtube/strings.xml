@@ -168,7 +168,9 @@ Requer login com sua conta do Discord"</string>
   <string name="morphe_download_audio_language_title">Idioma de áudio preferido para download</string>
   <string name="morphe_download_audio_language_summary">Se não houver faixa de áudio neste idioma, os vídeos usam a faixa padrão</string>
   <string name="morphe_download_audio_language_summary_default">Os downloads mantêm a faixa de áudio padrão do vídeo</string>
+  <string name="morphe_download_audio_language_summary_original">Os downloads salvam a faixa de áudio original do vídeo em vez de uma versão dublada</string>
   <string name="morphe_download_audio_language_entry_default">Faixa de áudio padrão</string>
+  <string name="morphe_download_audio_language_entry_original">Idioma original</string>
   <string name="morphe_download_quality_about_title">1080p não disponível</string>
   <string name="morphe_download_quality_about_summary">Se os downloads no aplicativo não oferecerem 1080p, ative \"Simular dimensões do dispositivo\" nas configurações Avançadas</string>
   <string name="morphe_export_video_download_load_failed">Não foi possível carregar os formatos de vídeo</string>
@@ -859,10 +861,10 @@ Para acessar as Configurações, ative o botão de Configurações via:
   <string name="morphe_you_button_account_switcher_title">Atalho para alternar de conta</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Toque e segure o botão \'Você\' para trocar de conta</string>
-  <string name="morphe_you_tab_icon_title">Ícone da aba \"Você\"</string>
+  <string name="morphe_you_tab_icon_title">Ícone do botão Você</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Foto da conta</string>
   <string name="morphe_you_tab_icon_entry_generic">Ícone de conta genérico</string>
-  <string name="morphe_you_tab_icon_entry_library">Ícone da biblioteca de vídeos; a aba se chama Biblioteca</string>
+  <string name="morphe_you_tab_icon_entry_library">Ícone da biblioteca de vídeos, e o botão chama-se Biblioteca</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Botões de sobreposição</string>
   <string name="morphe_overlay_buttons_screen_summary">Escolha quais botões aparecem sobre o reprodutor de vídeo</string>
@@ -889,7 +891,7 @@ Para acessar as Configurações, ative o botão de Configurações via:
   <string name="morphe_glass_player_control_buttons_title">Fundo de vidro dos controles do player</string>
   <string name="morphe_glass_player_control_buttons_summary">Desenha o fundo dos controles do player como vidro. Escolha abaixo onde usar. Requer Android 12 ou posterior</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Botões do player</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Desenha os botões do player, o tempo do vídeo e os textos das miniaturas da barra de busca como vidro</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Desenha os botões do player, o tempo do vídeo e os textos das miniaturas da barra de progresso como vidro</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Botões do miniplayer</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Desenha os botões do miniplayer minimalista como vidro e permite vidro líquido para os botões de todos os miniplayers</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Ações rápidas de tela cheia</string>
@@ -1508,7 +1510,7 @@ Configurações → Reprodução (ou Reprodução automática) → Reproduzir o 
   <string name="morphe_hide_handle_summary">Oculta o identificador do seu canal na guia \'Você\'</string>
   <string name="morphe_hide_help_feedback_menu_summary">Oculta o menu \'Ajuda &amp; feedback\' ao usar o botão de três pontos, como nos resultados da pesquisa</string>
   <string name="morphe_hide_history_shelf_title">Ocultar seção do histórico</string>
-  <string name="morphe_hide_horizontal_shelves_summary">Oculta carrosséis horizontais como Últimas notícias, Postagens da comunidade que você pode gostar, Continuar assistindo, Conheça mais canais, Conheça mais tópicos, Para você, Vídeos mais recentes, Mais relevantes, Postagens da comunidade de criadores, Loja e Assistir novamente. Postagens na guia Inscrições têm sua própria configuração em \"Ocultar postagens da comunidade\"</string>
+  <string name="morphe_hide_horizontal_shelves_summary">Oculta carrosséis horizontais como Últimas notícias, Postagens da comunidade de que você pode gostar, Continuar assistindo, Conheça mais canais, Conheça mais tópicos, Para você, Vídeos mais recentes, Mais relevantes, Postagens da comunidade do criador, Loja e Assistir novamente. Postagens na guia Inscrições têm sua própria configuração em \"Ocultar postagens da comunidade\"</string>
   <string name="morphe_hide_image_shelf_title">Ocultar carrossel de imagens</string>
   <string name="morphe_hide_image_shelf_summary">Oculta carrosséis de imagens nos resultados da pesquisa</string>
   <string name="morphe_hide_in_this_video_button_title">Ocultar botão \'Neste vídeo\'</string>
@@ -2248,10 +2250,10 @@ Para mostrar o menu 'Faixa de áudio', altere 'Simular streams de vídeo' para q
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">Barra de progresso do Shorts</string>
   <string name="morphe_shorts_seekbar_position_summary">Mova a barra de progresso do player do Shorts e altere suas margens laterais</string>
-  <string name="morphe_shorts_seekbar_studio_height_summary">Mova a barra de pesquisa da parte inferior (0%) para a parte superior (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Mova a barra de progresso da parte inferior (0%) para a parte superior (100%)</string>
   <string name="morphe_shorts_seekbar_studio_height_title">Altura</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (cerca de %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Mantém as extremidades da barra de pesquisa afastadas dos cantos arredondados da tela. 0 mantém a margem padrão</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Mantém as extremidades da barra de progresso afastadas dos cantos arredondados da tela. 0 mantém a margem padrão</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Espaço lateral</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Barra de avisos</string>
@@ -2654,6 +2656,16 @@ Se notar esses problemas, desative esta configuração"</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Ativar esta configuração pode usar a decodificação por software do AV1.
 
 A reprodução de vídeos com AV1 pode apresentar travamentos ou perda de quadros"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Permitir decodificação de AV1 por software</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Usa o processador para decodificar AV1 se o dispositivo não possuir um decodificador de AV1 por hardware. A duração da bateria pode ser muito baixa. Requer que \'Codec de vídeo\' esteja definido como \'Padrão\'</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Aviso: a bateria pode durar muito menos
+
+A decodificação de AV1 por software utiliza o processador durante todo o vídeo:
+• A bateria será consumida mais rapidamente
+• O dispositivo pode superaquecer e ficar lento
+• A reprodução pode apresentar engasgos, quedas de quadros ou congelamentos
+
+Ative esta opção apenas se aceitar esses problemas. Se notá-los, desative esta configuração"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Variante de JavaScript do player</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Mostrar cliente simulado nas \'Estatísticas para nerds\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2765,7 +2777,7 @@ AVC (H.264)
   <string name="morphe_series_tracker_clear_progress_message">Isso apaga posições, substituições de status assistido e seleções de retomada para todos os vídeos. As séries salvas e seus catálogos permanecem. Novas reproduções serão registradas se o registro estiver ativado</string>
   <string name="morphe_series_tracker_clear_search">Limpar pesquisa</string>
   <string name="morphe_series_tracker_completion_title">Marcar episódios como assistidos</string>
-  <string name="morphe_series_tracker_completion_summary">Pelo menos %1$s% assistido com no máximo 90 segundos restantes, ou %2$s segundos restantes</string>
+  <string name="morphe_series_tracker_completion_summary">Pelo menos %1$s%% assistido com no máximo 90 segundos restantes, ou %2$s segundos restantes</string>
   <string name="morphe_series_tracker_completion_explanation">Marcar automaticamente um episódio como assistido após qualquer um dos limites. A regra de porcentagem também exige que não haja mais de 90 segundos restantes, para que o final de episódios longos não seja pulado. A regra de tempo restante aplica-se a vídeos com mais de um minuto; defina como 0 para desativá-la. As alterações aplicam-se às atualizações futuras de progresso. As escolhas manuais de assistido/não assistido são mantidas</string>
   <string name="morphe_series_tracker_completion_percent">Porcentagem vista (1-100)</string>
   <string name="morphe_series_tracker_completion_range">Digite um valor de %1$s para %2$s</string>

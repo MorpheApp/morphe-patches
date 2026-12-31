@@ -493,8 +493,10 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Umožňuje zavřít minipřehrávač přejetím prstu dolů</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Zpět otevře Domů před zavřením aplikace</string>
-  <string name="morphe_music_back_opens_home_summary">Návrat z jiné karty otevře kartu Domů. Na kartě Domů zavře aplikaci dvojí stisk tlačítka zpět</string>
+  <string name="morphe_music_back_action_title">Návrat z karty</string>
+  <string name="morphe_music_back_action_entry_close_app">Zavřít aplikaci</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Otevřít Domů, pro zavření odejít zpět dvakrát</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Otevřít Domů, pro zavření odejít zpět jednou</string>
   <string name="morphe_music_back_opens_home_toast">Pro zavření aplikace stiskněte znovu zpět</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Skrýt tlačítko Domů</string>
@@ -726,6 +728,8 @@ Databáze je licencována podle licence ODC Open Database License (ODbL). Zápis
   <string name="morphe_music_yandex_music_video_shot_title">Videostřihy Yandex Music</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Zobrazuje videostřih Yandex Music jako pozadí přehrávače, pokud skladba jeden má. Není k dispozici ve všech zemích</string>
   <string name="morphe_music_artwork_background_brightness_title">Jas pozadí videa</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Skrýt spodní přechod</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Zobrazí video na pozadí až do spodní části přehrávače, bez přechodu, který zakrývá jeho dolní část</string>
   <string name="morphe_music_apple_music_artwork_title">Animovaný obal Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">Zobrazuje animovaný obal alba Apple Music v přehrávači, pokud album jeden má</string>
   <string name="morphe_music_animated_artwork_priority_title">Preferovaná grafika</string>
@@ -926,6 +930,8 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_show_current_button_summary">Při ručním posouvání textu písně zobrazí tlačítko, které vás vrátí k aktuálně zpívané řádku</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Zobrazit tlačítko celá obrazovka</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Při ručním posouvání textu písní zobrazí tlačítko, které rozšiřuje text písní na celou obrazovku</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Texty písní na celou obrazovku v krajině</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">Na tabletech v orientaci na krajinu tlačítko Texty otevře texty písní na celou obrazovku</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Obal v plné obrazovce v orientaci na šířku</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Zobrazuje obal alba vedle textu písně v režimu na šířku; vypnutím necháte text využít celou šířku. Obal slouží také jako jednoduché ovládání přehrávání: přejetím doleva nebo doprava přeskočíte skladby, přejetím nahoru nebo dolů přepnete název a interpreta, klepnutím přehrajete nebo pozastavíte a dlouhým stisknutím procházíte styly obalu</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Text písně na celou obrazovku</string>

@@ -130,7 +130,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_bottom_bar_pinned_toast">סרגל הניווט נשאר גלוי בזמן גלילה</string>
   <string name="morphe_swipe_bottom_bar_unpinned_toast">סרגל הניווט נסתר בזמן גלילה</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
-  <string name="morphe_high_contrast_navigation_buttons_title">לחצנים בניסיוניות גבוהה</string>
+  <string name="morphe_high_contrast_navigation_buttons_title">לחצנים בניגודיות גבוהה</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">מציג את הכפתורים שלא נבחרו של סרגל הניווט ואת הלשוניות העליונות בשחור במצב בהיר ובלבן במצב כהה, במקום באפור</string>
   <!-- layout.bottombar.navigationIconSizePatch -->
   <string name="morphe_navigation_icon_size_title">גודל סמל</string>
@@ -159,7 +159,7 @@ Second \"item\" text"</string>
   <string name="morphe_colorize_comment_indent_lines_palette_title">צבעי קווים</string>
   <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">קשת (בהיר)</string>
   <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">פסטל (רך)</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">עמום (נבלנד עם הדף)</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">עמום (מתמזג עם הדף)</string>
   <!-- layout.communities.hideCommunitiesShelfPatch -->
   <string name="morphe_hide_communities_shelf_title">הסתר מדף קהילות</string>
   <string name="morphe_hide_communities_shelf_summary">מסתיר את המדף של קהילות קשורות או מוצעות בתתי-רדיט</string>
@@ -227,7 +227,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_title">סגנון סרגל מותאם אישית</string>
   <string name="morphe_glass_navigation_bar_summary">מציג את סרגל הניווט כקפסולה צפה מעל הפיד. בטאבלטים, לסרגל הצד יש את אותו מראה</string>
   <string name="morphe_glass_navigation_bar_blur_title">טשטוש</string>
-  <string name="morphe_glass_navigation_bar_blur_summary">כמה הדף שמאחורי הסרגל מטושטש כאשר האפקט הוא זכוכית חלבית (Android 12 ומעלה). בערך 0, ולפני Android 12, הסרגל צבוע</string>
+  <string name="morphe_glass_navigation_bar_blur_summary">כמה הדף שמאחורי הסרגל מטושטש כאשר האפקט הוא זכוכית חלבית (Android 12 ומעלה). ב-0, ולפני Android 12, הסרגל צבוע</string>
   <string name="morphe_glass_navigation_bar_color_title">צבע</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">אוטומטי</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">בהיר</string>
@@ -406,8 +406,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_people_also_search_for_section_title">הסתר את סעיף \"אנשים חיפשו גם\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">מסתיר את סעיף \"אנשים חיפשו גם\" מתוצאות החיפוש</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
-  <string name="morphe_hide_pinned_posts_title">הסתר פוסטים נע pinned</string>
-  <string name="morphe_hide_pinned_posts_summary">מסתיר פוסטים נע בפידי ה-subreddit</string>
+  <string name="morphe_hide_pinned_posts_title">הסתר פוסטים נעוצים</string>
+  <string name="morphe_hide_pinned_posts_summary">מסתיר פוסטים נעוצים בפידי ה-subreddit</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">מהירות הפעלת וידאו</string>
   <string name="morphe_video_playback_speed_controls_summary">מוסיף את בקרת מהירות ההפעלה של Reddit (מ-0.5× עד 2×) לנגן הווידאו במסך מלא</string>
@@ -539,12 +539,12 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.immersiveModePatch -->
   <string name="morphe_hide_media_viewer_status_bar_title">הסתרת שורת המצב בצופה המדיה</string>
   <string name="morphe_hide_media_viewer_status_bar_summary">גורם לשורת המצב של המערכת להופיע ולהיעלם בהדרגה יחד עם הכותרת, הכפתורים ובקרי הווידאו</string>
-  <string name="morphe_immersive_mode_title">מצב רב-חושי</string>
+  <string name="morphe_immersive_mode_title">מצב סוחף</string>
   <string name="morphe_immersive_mode_summary">מסתיר את שורת המצב של המערכת ברחבי Reddit. החלק למטה מהחלק העליון כדי להציג אותה זמנית</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">סרגל סטטוס שקוף</string>
   <string name="morphe_see_through_status_bar_summary">הפיד הראשי נגלל למעלה תחת סרגל הסטטוס ונבלע בתוכו. עבור פריסת טלפון בלבד</string>
-  <string name="morphe_see_through_status_bar_fade_title">הדרכה של שורת המצב</string>
+  <string name="morphe_see_through_status_bar_fade_title">הצללה של שורת המצב</string>
   <string name="morphe_see_through_status_bar_fade_summary">מוסיף הצללה לחלק העליון של הפיד מתחת לשורת המצב כדי שהשעון והסמלים יישארו קריאים. כבה כדי לקבל שורת מצב שקופה לחלוטין</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">דיאלוג להסרת פוסטים למבוגרים</string>
@@ -565,7 +565,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_in_app_toasts_summary">מסתירה הודעות של Reddit, כגון אישורים על שמירת פוסטים או הורדת תמונות</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">הסתר כרזת השעיה</string>
-  <string name="morphe_hide_suspension_banner_summary">מסתיר את הכרזה בבית ובתיבת הדואר בעוד חשבונך מושעה או חסומה. ההשעיה עצמה עדיין חלה</string>
+  <string name="morphe_hide_suspension_banner_summary">מסתיר את הכרזה בבית ובתיבת הדואר בעוד חשבונך מושעה או חסום. ההשעיה עצמה עדיין חלה</string>
   <!-- layout.tabletgrid.tabletGridFeedPatch -->
   <string name="morphe_tablet_grid_columns_title">עמודות רשת</string>
   <string name="morphe_tablet_grid_columns_entry_auto">אוטומטי (2 עמודות בטאבלטים קטנים, 3 במסכים רחבים יותר)</string>
@@ -634,7 +634,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_canvas_color_title">צבע בהיר מותאם אישית מאחורי הפיד</string>
   <string name="morphe_theme_light_canvas_color_summary">הסרגל העליון, הלשוניות והאזור שסביב גיליון הפוסט של ערכת הנושא הבהירה</string>
   <string name="morphe_theme_light_secondary_title">ערכת נושא בהירה: תיבות וכפתורים</string>
-  <string name="morphe_theme_light_secondary_summary">שדה חיפוש, כפתורים, כרטיסיות ותיבות בולטות אחרות</string>
+  <string name="morphe_theme_light_secondary_summary">שדה חיפוש, כפתורים, כרטיסים ותיבות בולטות אחרות</string>
   <string name="morphe_theme_light_secondary_color_title">רקע בהיר משני מותאם אישית</string>
   <string name="morphe_theme_light_secondary_color_summary">שדה החיפוש, כפתורים ותיבות בולטות של ערכת הנושא הבהירה</string>
   <string name="morphe_theme_logo_title">צביעת לוגו Reddit</string>
@@ -966,7 +966,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_keyword_highlights_path">הגדרות &gt; מתקדם &gt; הדגשת מילות מפתח בתגובות</string>
   <string name="morphe_reddit_builtin_keyword_highlights_does">מדגיש מילות מפתח בתגובות שניתן ללחוץ עליהן כדי לחפש</string>
   <string name="morphe_reddit_builtin_image_attribution_title">ייחוס לתמונה שמורה</string>
-  <string name="morphe_reddit_builtin_image_attribution_path">הגדרות &gt; הגדרות חשבון &gt; ניהול התראות</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">הגדרות &gt; מתקדם &gt; ייחוס לתמונה שמורה</string>
   <string name="morphe_reddit_builtin_image_attribution_does">מוסיף ייחוס של Reddit לתמונות שאתה שומר או משתף</string>
   <string name="morphe_reddit_builtin_notifications_title">התראות</string>
   <string name="morphe_reddit_builtin_notifications_path">הגדרות &gt; הגדרות חשבון &gt; ניהול התראות</string>

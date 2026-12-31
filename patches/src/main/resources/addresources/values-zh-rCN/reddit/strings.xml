@@ -303,7 +303,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_preview">导航栏预览</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">始终显示“隐藏”</string>
-  <string name="morphe_always_show_hide_summary">在动态帖子菜单中显示“隐藏”，以及在 Reddit 显示诸如“显示 fewer 类似帖子”等推荐选项时显示</string>
+  <string name="morphe_always_show_hide_summary">在动态帖子菜单中显示“隐藏”，以及在 Reddit 显示诸如“减少显示此类帖子”等推荐选项时显示</string>
   <!-- layout.interactive.hideInteractivePostsPatch -->
   <string name="morphe_hide_interactive_posts_title">隐藏互动帖子</string>
   <string name="morphe_hide_interactive_posts_summary">从首页 feed 和其他推荐 feed 中隐藏游戏及其他互动应用的帖子</string>
@@ -519,8 +519,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">显示 Morphe 设置</string>
   <string name="morphe_settings_in_sidebar_summary">在侧边栏顶部显示 Morphe 设置</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
-  <string name="morphe_post_bottom_sheet_title">帖子底部工作表</string>
-  <string name="morphe_post_bottom_sheet_summary">在较窄的屏幕上，帖子将在 feed 之上的工作表中打开。向下轻扫帖子顶部，或点击 feed 即可将其关闭</string>
+  <string name="morphe_post_bottom_sheet_title">帖子底部面板</string>
+  <string name="morphe_post_bottom_sheet_summary">在较窄的屏幕上，帖子将在 feed 之上的面板中打开。向下轻扫帖子顶部，或点击 feed 即可将其关闭</string>
   <string name="morphe_post_side_panel_title">帖子侧边栏</string>
   <string name="morphe_post_side_panel_summary">在宽屏平板电脑上，帖子将在 feed 旁边的面板中打开</string>
   <string name="morphe_post_side_panel_dim_title">Feed 调暗</string>
@@ -534,7 +534,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_side_panel_remember_width_summary_off">帖子将以上述面板宽度打开。拖动面板边缘仅调整当前打开帖子的尺寸</string>
   <string name="morphe_post_side_panel_resize_handle">调整面板尺寸</string>
   <string name="morphe_post_side_panel_width_title">面板宽度</string>
-  <string name="morphe_post_side_panel_width_entry_one_third">Feed 的三分之一 remercie</string>
+  <string name="morphe_post_side_panel_width_entry_one_third">Feed 的三分之一</string>
   <string name="morphe_post_side_panel_width_entry_two_thirds">Feed 的三分之二</string>
   <!-- layout.statusbar.immersiveModePatch -->
   <string name="morphe_hide_media_viewer_status_bar_title">隐藏媒体查看器状态栏</string>
@@ -678,8 +678,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_advanced_colors_title">高级颜色</string>
   <string name="morphe_theme_advanced_colors_summary">独立颜色设置、Material You 强度和壁纸按钮</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
-  <string name="morphe_hide_trending_shelves_title">隐藏热门书架</string>
-  <string name="morphe_hide_trending_shelves_summary">从信息流和搜索建议中隐藏热门标签</string>
+  <string name="morphe_hide_trending_shelves_title">隐藏热门板块</string>
+  <string name="morphe_hide_trending_shelves_summary">从信息流和搜索建议中隐藏热门板块</string>
   <!-- layout.videopip.videoPipPatch -->
   <string name="morphe_video_pip_title">画中画</string>
   <string name="morphe_video_pip_summary_on">在全屏视频播放时退出应用，将在小窗口中打开该视频</string>
@@ -765,7 +765,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">一段时间后返回应用时，不再重新加载主页动态并将其移至顶部。下拉刷新仍然有效</string>
   <!-- misc.chatbubbles.chatBubblesPatch -->
   <string name="morphe_chat_bubbles_title">将聊天以气泡形式打开</string>
-  <string name="morphe_chat_bubbles_summary">在“收件箱” $\rightarrow$ “聊天”中长按某个聊天，然后点击“以气泡形式打开”，即可将其保留在其他应用之上的悬浮窗中。首次操作时，请在打开的 Android 页面中选择“所有对话都可以气泡化”</string>
+  <string name="morphe_chat_bubbles_summary">在“收件箱” → “聊天”中长按某个聊天，然后点击“以气泡形式打开”，即可将其保留在其他应用之上的悬浮窗中。首次操作时，请在打开的 Android 页面中选择“所有对话都可以气泡化”</string>
   <string name="morphe_chat_bubbles_action">以气泡形式打开</string>
   <string name="morphe_chat_bubbles_allow">选择“所有对话都可以气泡化”，然后再次点击“以气泡形式打开”</string>
   <string name="morphe_chat_bubbles_notifications">请开启 Reddit 通知以使用聊天气泡</string>

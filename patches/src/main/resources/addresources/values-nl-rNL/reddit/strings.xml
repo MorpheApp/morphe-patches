@@ -329,8 +329,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_media_viewer_overlay_summary">Verbergt de titel, knoppen en videobediening bij het openen van een afbeelding of video. Tik op de media om ze te tonen</string>
   <!-- layout.mediaviewer.keepMediaViewerInSubredditPatch -->
   <string name="morphe_keep_media_viewer_in_subreddit_title">Mediaviewer in subreddit houden</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">Door te swipen in de mediabeviewer op volledig scherm worden alleen berichten getoond uit de subreddit van het bericht dat je hebt geopend. In kleine subreddits eindigt de lijst eerder</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">Door te swipen in de mediabeviewer op volledig scherm kunnen berichten van andere subreddits worden getoond</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">Door te swipen in de mediaviewer op volledig scherm worden alleen berichten getoond uit de subreddit van het bericht dat je hebt geopend. In kleine subreddits eindigt de lijst eerder</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">Door te swipen in de mediaviewer op volledig scherm kunnen berichten van andere subreddits worden getoond</string>
   <!-- layout.mediaviewer.mediaViewerBlackBackgroundPatch -->
   <string name="morphe_media_viewer_black_background_title">Zwarte achtergrond in de mediaviewer</string>
   <string name="morphe_media_viewer_black_background_summary">Gebruikt in de mediaviewer een zwarte achtergrond voor afbeeldingen en video\'s, in plaats van de achtergrondkleur van het thema</string>
@@ -339,7 +339,7 @@ Second \"item\" text"</string>
   <string name="morphe_media_viewer_fade_summary">Sterkte van de donkere fade achter het bijschrift bij het bekijken van afbeeldingen en video\'s, van 0 (geen fade) tot 1 (de standaard van Reddit)</string>
   <!-- layout.mediaviewer.swipeUpForCommentsPatch -->
   <string name="morphe_swipe_up_for_comments_title">Omhoog vegen voor reacties</string>
-  <string name="morphe_swipe_up_for_comments_summary">Omhoog vegen in de mediabeviewer opent de reacties in plaats van het volgende bericht. Veeg zijwaarts voor het volgende bericht</string>
+  <string name="morphe_swipe_up_for_comments_summary">Omhoog vegen in de mediaviewer opent de reacties in plaats van het volgende bericht. Veeg zijwaarts voor het volgende bericht</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Schakel moderne home-interface uit</string>
   <string name="morphe_disable_modern_home_ai_hint">Herstel de klassieke lay-out van de Home-feed zonder de tabbladen Voor jou en Volgend</string>
@@ -537,7 +537,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_side_panel_width_entry_one_third">Een derde van de feed</string>
   <string name="morphe_post_side_panel_width_entry_two_thirds">Twee derde van de feed</string>
   <!-- layout.statusbar.immersiveModePatch -->
-  <string name="morphe_hide_media_viewer_status_bar_title">Systeembalk van mediabeviewer verbergen</string>
+  <string name="morphe_hide_media_viewer_status_bar_title">Systeembalk van mediaviewer verbergen</string>
   <string name="morphe_hide_media_viewer_status_bar_summary">Zorgt dat de systeembalk in- en uitfadet samen met de titel, knoppen en videobediening</string>
   <string name="morphe_immersive_mode_title">Immersieve modus</string>
   <string name="morphe_immersive_mode_summary">Verbergt de systeembalk door heel Reddit. Veeg vanaf de bovenkant naar beneden om deze tijdelijk weer te geven</string>
@@ -798,7 +798,7 @@ Dit kan niet in de app worden uitgeschakeld. Alleen het wissen van de appgegeven
   <string name="morphe_download_location_example_images">Afbeeldingen: %s</string>
   <string name="morphe_download_location_example_videos">Video\'s: %s</string>
   <string name="morphe_download_location_folder_title">Opslaan naar</string>
-  <string name="morphe_download_location_folder_default">Standaarden mappen van Reddit</string>
+  <string name="morphe_download_location_folder_default">Standaardmappen van Reddit</string>
   <string name="morphe_download_location_folder_default_short">Standaard</string>
   <string name="morphe_download_location_folder_unavailable">De downloadmap is niet langer beschikbaar. In plaats daarvan opgeslagen in de standaardmap van Reddit</string>
   <string name="morphe_download_location_invalid_folder">Deze map kan niet voor downloads gebruikt worden</string>
@@ -826,7 +826,7 @@ Dit kan niet in de app worden uitgeschakeld. Alleen het wissen van de appgegeven
   <string name="morphe_share_link_custom_domain_title">Aangepast domein voor deelink</string>
   <string name="morphe_share_link_custom_domain_summary">Een domein zoals example.com</string>
   <string name="morphe_share_link_domain_title">Domein voor het delen van links</string>
-  <string name="morphe_share_link_domain_summary">Domein dat wordt gebruikt voor gedeelde links. Inbed-vriendelijke domeinen tonen een voorbeeld in chat-apps zoals Discord, en korte deel-links worden vervangen door de volledige link</string>
+  <string name="morphe_share_link_domain_summary">Domein dat wordt gebruikt voor gedeelde links. Embed-vriendelijke domeinen tonen een voorbeeld in chat-apps zoals Discord, en korte deel-links worden vervangen door de volledige link</string>
   <string name="morphe_share_link_domain_entry_custom">Aangepast</string>
   <!-- misc.privatebrowsing.privateBrowsingModePatch -->
   <string name="morphe_private_browsing_mode_title">Privé surfmodus</string>
@@ -914,10 +914,10 @@ Om een oudere versie te gebruiken, moet je Reddit &lt;b&gt;deïnstalleren&lt;/b&
   <string name="morphe_settings_assistant_offtopic_note">Ik vind alleen instellingen om de %s-app aan te passen en te modden. Probeer iets als \"promotieberichten verbergen\" of \"maak de balk transparant\"</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Opent een editor: sleep knoppen om de volgorde te wijzigen, tik op Verwijderen om er een te verbergen, gebruik Toevoegen om Zoeken, Chat, Maken of Inbox terug te brengen, of voeg een community-snelkoppeling toe. Start Reddit opnieuw op na het opslaan</string>
   <string name="morphe_finer_text_size_ai_hint">Opent de schuifregelaar voor tekstgrootte van Reddit met fijnere stappen van 85% tot 200%</string>
-  <string name="morphe_reddit_builtin_dark_mode_title">Donkere modus thanked</string>
-  <string name="morphe_reddit_builtin_dark_mode_path">Instellingen &gt; Donkere modus &gt; Donkere modus remercie</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Donkere modus</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Instellingen &gt; Donkere modus &gt; Donkere modus</string>
   <string name="morphe_reddit_builtin_dark_mode_does">Schakelt Reddit tussen licht en donker</string>
-  <string name="morphe_reddit_builtin_auto_dark_mode_title">Automatische donkere modus remercie</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Automatische donkere modus</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_path">Instellingen &gt; Donkere modus &gt; Automatische donkere modus</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Volgt de donkere modus van je telefoon of schakelt bij zonsopgang en zonsondergang</string>
   <string name="morphe_reddit_builtin_themes_title">Licht thema en donker thema</string>

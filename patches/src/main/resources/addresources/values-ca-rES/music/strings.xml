@@ -493,8 +493,10 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Permet tancar el miniplayer desllisant-lo cap avall</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">En prémer enrere, s\'obre l\'Inici abans de tancar l\'aplicació</string>
-  <string name="morphe_music_back_opens_home_summary">En tornar enrere des d\'una altra pestanya s\'obre la pestanya Inici. A la pestanya Inici, en tornar enrere dues vegades es tanca l\'aplicació</string>
+  <string name="morphe_music_back_action_title">Tornar d\'una pestanya</string>
+  <string name="morphe_music_back_action_entry_close_app">Tancar l\'aplicació</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Obre l\'Inici, torna dues vegades per tancar</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Obre l\'Inici, torna una vegada per tancar</string>
   <string name="morphe_music_back_opens_home_toast">Torna enrere una altra vegada per tancar l\'aplicació</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Amaga el botó d\'Inici</string>
@@ -726,6 +728,8 @@ La base de dades està llicenciada sota la llicència ODC Open Database License 
   <string name="morphe_music_yandex_music_video_shot_title">Plans de vídeo de Yandex Music</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Mostra el pla de vídeo de Yandex Music com a fons del reproductor, si la cançó en té un. No està disponible a tots els països</string>
   <string name="morphe_music_artwork_background_brightness_title">Brillantor del vídeo de fons</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Ocultar el gradient inferior</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Mostra el vídeo de fons fins a la part inferior del reproductor, sense el gradient que en oculta la part baixa</string>
   <string name="morphe_music_apple_music_artwork_title">Portada animada d\'Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">Mostra l\'art animat de l\'àlbum d\'Apple Music al reproductor, si l\'àlbum en té un</string>
   <string name="morphe_music_animated_artwork_priority_title">Obra artística preferida</string>
@@ -926,6 +930,8 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_show_current_button_summary">Mentre es desplaçen les lletres manualment, mostra un botó que torna a la línia que es canta</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Mostrar botó de pantalla completa</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Mentre es desplaçen les lletres manualment, mostra un botó que expandeix les lletres a pantalla completa</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Letres a pantalla completa en mode horitzontal</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">En les tabletes en mode horitzontal, el botó de Letres obre les letres a pantalla completa</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Portada en pantalla completa horitzontal</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Mostra la portada de l\'àlbum al costat de la lletra en orientació horitzontal; desactiva-ho perquè la lletra ocupi tot l\'ample. La portada fa de controls de reproducció senzills: llisca a l\'esquerra o a la dreta per saltar pistes, llisca amunt o avall per alternar el títol i l\'artista, toca per reproduir o pausar, i mantén premut per canviar d\'estil de portada</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Lletres a pantalla completa</string>
@@ -1656,7 +1662,7 @@ Les lletres provenen de serveis de tercers que no estan afiliats, patrocinats ni
   <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Setmanalment</string>
   <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Mensualment</string>
   <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Només manual</string>
-  <string name="morphe_music_smart_downloads_sync_now_title">Faç copia de seguretat ara</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Fes una còpia de seguretat ara</string>
   <string name="morphe_music_smart_downloads_sync_now_summary">Desa les cançons de les descàrregues intel·ligents al teu compte</string>
   <string name="morphe_music_smart_downloads_sync_never">Última còpia de seguretat: Mai</string>
   <string name="morphe_music_smart_downloads_sync_last_format">Última còpia de seguretat: %s</string>

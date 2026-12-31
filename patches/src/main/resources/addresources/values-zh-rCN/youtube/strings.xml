@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">自动播放控制</string>
   <string name="morphe_autoplay_control_ai_hint">停止在一段视频结束时自动开始播放下一段视频</string>
-  <string name="morphe_autoplay_control_summary">添加一个播放器按钮和一条关于下一个视频的规则。播放列表和队列将继续播放，Mix 在播放一定数量的视频后停止，推荐视频则永不播放。点击按钮切换至下一个模式，长按显示列表</string>
+  <string name="morphe_autoplay_control_summary">添加一个播放器按钮和一条关于下一个视频的规则。播放列表和队列将继续播放，合辑在播放一定数量的视频后停止，推荐视频则永不播放。点击按钮切换至下一个模式，长按显示列表</string>
   <string name="morphe_autoplay_mix_length">合辑：%s 个视频</string>
   <string name="morphe_autoplay_mix_no_limit">合辑：无限制</string>
   <string name="morphe_autoplay_mix_stop_after_title">合辑长度</string>
@@ -168,7 +168,9 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">首选下载音频语言</string>
   <string name="morphe_download_audio_language_summary">没有此语言音频轨道的视频将保存默认轨道</string>
   <string name="morphe_download_audio_language_summary_default">下载将保存视频的默认音频轨道</string>
+  <string name="morphe_download_audio_language_summary_original">下载将保存视频的原始音频轨道，而非配音版本</string>
   <string name="morphe_download_audio_language_entry_default">默认音频轨道</string>
+  <string name="morphe_download_audio_language_entry_original">原始语言</string>
   <string name="morphe_download_quality_about_title">1080p 不可用</string>
   <string name="morphe_download_quality_about_summary">如果应用内下载不提供 1080p，请在“高级设置”中开启“伪装设备尺寸”</string>
   <string name="morphe_export_video_download_load_failed">无法加载视频格式</string>
@@ -357,7 +359,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_range_toast_on">循环播放 %1$s - %2$s</string>
   <string name="morphe_loop_video_range_invalid_time">无效的时间范围</string>
   <string name="morphe_loop_video_range_dialog_title">循环范围</string>
-  <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (empty = 视频结束)</string>
+  <string name="morphe_loop_video_range_hint_end">[hh:]mm:ss (留空 = 视频结束)</string>
   <string name="morphe_loop_video_range_hint_start">[hh:]mm:ss（留空 = 视频开始）</string>
   <string name="morphe_loop_video_range_label_end">结束</string>
   <string name="morphe_loop_video_range_label_start">开始</string>
@@ -390,8 +392,8 @@ Second \"item\" text"</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">清除队列</string>
   <string name="morphe_native_playlist_queue_cleared">队列已清除</string>
-  <string name="morphe_native_playlist_queue_loading_mix">正在加载混音……</string>
-  <string name="morphe_native_playlist_queue_mix_choice">将混音添加到队列或观看混音？</string>
+  <string name="morphe_native_playlist_queue_loading_mix">正在加载合辑……</string>
+  <string name="morphe_native_playlist_queue_mix_choice">将合辑添加到队列或观看合辑？</string>
   <string name="morphe_native_playlist_queue_not_ready">此视频的队列尚未准备就绪。请打开视频播放器并重试</string>
   <string name="morphe_native_playlist_queue_saved">播放列表已保存</string>
   <string name="morphe_native_playlist_queue_saved_to">已保存至 %s</string>
@@ -486,7 +488,7 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_cleanup_remove_all">移除所有视频</string>
   <string name="morphe_playlist_cleanup_preview">将移除 %2$s 个视频中的 %1$s 个</string>
   <string name="morphe_playlist_cleanup_remove">移除</string>
-  <string name="morphe_playlist_cleanup_confirm">从 %3$s 中移除 %2$s 视频中的 %1$s 个？此操作无法撤销</string>
+  <string name="morphe_playlist_cleanup_confirm">从 %3$s 中移除 %2$s 个视频中的 %1$s 个？此操作无法撤销</string>
   <string name="morphe_playlist_cleanup_progress">已移除 %2$s 个视频中的 %1$s 个</string>
   <string name="morphe_playlist_cleanup_stop">停止</string>
   <string name="morphe_playlist_cleanup_done">已移除 %s 个视频。请刷新播放列表以查看更改</string>
@@ -861,10 +863,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">账号切换器快捷方式</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">长按「我」按钮以打开账号切换器</string>
-  <string name="morphe_you_tab_icon_title">「我」页面图标</string>
+  <string name="morphe_you_tab_icon_title">“您”按钮图标</string>
   <string name="morphe_you_tab_icon_entry_account_picture">账户头像</string>
   <string name="morphe_you_tab_icon_entry_generic">通用账户图标</string>
-  <string name="morphe_you_tab_icon_entry_library">视频库图标，标签名为「媒体库」</string>
+  <string name="morphe_you_tab_icon_entry_library">视频库图标，且按钮名为「媒体库」</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">悬浮按钮</string>
   <string name="morphe_overlay_buttons_screen_summary">选择要在视频播放器上显示的按钮</string>
@@ -1349,7 +1351,7 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_feed_card_layout_entry_5">带有点赞、评论、保存按钮及头像发光效果的卡片</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">关闭信息流自动刷新</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">防止首页和订阅 feed 以及播放列表在过时后自动刷新</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">防止首页和订阅信息流以及播放列表在过时后自动刷新</string>
   <string name="morphe_disable_home_button_feed_refresh_title">禁用首页按钮刷新信息流</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">防止在双击首页按钮时刷新首页信息流。信息流只会滚动至顶部</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -1766,7 +1768,10 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_unwatched_videos_channels_title">频道页面</string>
   <string name="morphe_unwatched_videos_related_title">相关视频</string>
   <string name="morphe_unwatched_videos_about_category_title">关于未观看视频</string>
-  <string name="morphe_unwatched_videos_about_summary">"视频会根据缩略图上的观看进度条被隐藏\n没有进度条的视频始终显示。Shorts、播放列表和合辑从不被隐藏\n所选页面会被过滤，并显示工具栏开关。相关视频会被过滤，但没有开关\n工具栏开关会重新加载页面。在此更改过滤器后，请刷新或重新打开页面以再次应用过滤"</string>
+  <string name="morphe_unwatched_videos_about_summary">"视频会根据缩略图上的观看进度条被隐藏
+没有进度条的视频始终显示。Shorts、播放列表和合辑从不被隐藏
+所选页面会被过滤，并显示工具栏开关。相关视频会被过滤，但没有开关
+工具栏开关会重新加载页面。在此更改过滤器后，请刷新或重新打开页面以再次应用过滤"</string>
   <string name="morphe_unwatched_videos_show_all">显示所有视频</string>
   <string name="morphe_unwatched_videos_chip">未观看</string>
   <string name="morphe_unwatched_videos_show_unwatched">显示未观看视频</string>
@@ -2467,7 +2472,7 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">幽灵模式</string>
   <string name="morphe_ghost_play_screen_summary">观看视频且不影响观看记录或推荐</string>
-  <string name="morphe_ghost_play_already_saved_to_history_toast">已保存至 YouTube 观看记录 expiring</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">已保存至 YouTube 观看记录</string>
   <string name="morphe_ghost_play_anonymize_requests_title">匿名化播放请求</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">从幽灵播放和事件请求中剥离账户请求头以增强隔离。启用时，年龄限制内容、仅限会员内容、私有播放列表以及 Premium 功能将无法使用</string>
   <string name="morphe_ghost_play_auto_search_title">自动幽灵播放搜索结果视频</string>
@@ -2487,7 +2492,7 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_ghost_play_channels_loading_details">正在加载最近的视频……</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">未找到最近的视频（点击重试）</string>
   <string name="morphe_ghost_play_channels_recent_videos">最近的视频</string>
-  <string name="morphe_ghost_play_channels_search_count">找到 %s 个频道。点击“添加”以启用自动 Ghost 模式</string>
+  <string name="morphe_ghost_play_channels_search_count">找到 %s 个频道。点击“添加”以启用自动幽灵模式</string>
   <string name="morphe_ghost_play_channels_search_error">搜索失败。请检查网络连接后重试</string>
   <string name="morphe_ghost_play_channels_search_guide">输入频道名称、@ handle 或 YouTube 频道 URL，然后点击搜索</string>
   <string name="morphe_ghost_play_channels_search_hint">频道名称、@标识名或 URL……</string>
@@ -2512,11 +2517,11 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_ghost_play_flyout_button_title">在视频菜单中显示</string>
   <string name="morphe_ghost_play_flyout_button_summary">在视频的三点菜单中添加\"以幽灵模式播放\"</string>
   <string name="morphe_ghost_play_history_title">本地幽灵历史记录</string>
-  <string name="morphe_ghost_play_history_clear_confirm_title">清除本地 Ghost 历史记录？</string>
+  <string name="morphe_ghost_play_history_clear_confirm_title">清除本地幽灵历史记录？</string>
   <string name="morphe_ghost_play_history_clear_confirm_message">这将删除所有保存在设备上的幽灵模式条目，且无法撤销</string>
-  <string name="morphe_ghost_play_history_cleared_toast">本地 Ghost 历史记录已清除</string>
-  <string name="morphe_ghost_play_history_empty">暂无本地 Ghost 历史记录</string>
-  <string name="morphe_ghost_play_history_item_removed_toast">已从本地 Ghost 历史记录中删除</string>
+  <string name="morphe_ghost_play_history_cleared_toast">本地幽灵历史记录已清除</string>
+  <string name="morphe_ghost_play_history_empty">暂无本地幽灵历史记录</string>
+  <string name="morphe_ghost_play_history_item_removed_toast">已从本地幽灵历史记录中删除</string>
   <string name="morphe_ghost_play_history_limit_title">本地幽灵历史记录上限</string>
   <string name="morphe_ghost_play_history_limit_summary">设备上保存的最大视频数（最旧的条目将自动删除）</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · 已保存 %2$s 个视频 (%3$s)</string>
@@ -2525,7 +2530,7 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_ghost_play_history_limit_500">500 个视频</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 个视频</string>
   <string name="morphe_ghost_play_history_limit_unlimited">无限制</string>
-  <string name="morphe_ghost_play_history_no_match">本地 Ghost 历史记录中没有匹配的视频</string>
+  <string name="morphe_ghost_play_history_no_match">本地幽灵历史记录中没有匹配的视频</string>
   <string name="morphe_ghost_play_history_save_cd">保存至 YouTube 观看记录</string>
   <string name="morphe_ghost_play_history_saved_cd">已保存至 YouTube 观看记录</string>
   <string name="morphe_ghost_play_history_search_hint">通过视频标题或频道进行筛选……</string>
@@ -2543,13 +2548,13 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_ghost_play_player_button_action_entry_toggle">切换幽灵模式</string>
   <string name="morphe_ghost_play_player_button_action_entry_save">保存到观看历史记录</string>
   <string name="morphe_ghost_play_player_button_title">显示幽灵模式按钮</string>
-  <string name="morphe_ghost_play_player_button_summary">在视频播放器中显示 Ghost 模式按钮（长按可快速控制）</string>
+  <string name="morphe_ghost_play_player_button_summary">在视频播放器中显示幽灵模式按钮（长按可快速控制）</string>
   <string name="morphe_ghost_play_quick_channel_count">已配置 %s 个频道</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">列表 (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">此频道已关闭自动幽灵模式</string>
   <string name="morphe_ghost_play_quick_channel_state_on">此频道已开启自动幽灵模式</string>
   <string name="morphe_ghost_play_quick_history_sub">%s 个视频 · 在 YouTube 中继续播放或保存</string>
-  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s 个视频 · 点击以在 Ghost 模式下继续播放</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s 个视频 · 点击以在幽灵模式下继续播放</string>
   <string name="morphe_ghost_play_quick_power_hint">点击以切换幽灵模式</string>
   <string name="morphe_ghost_play_quick_save_btn">保存</string>
   <string name="morphe_ghost_play_quick_save_history_title">保存到观看历史记录</string>
@@ -2564,11 +2569,11 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_ghost_play_quick_timer_sub">点击选择时长</string>
   <string name="morphe_ghost_play_save_to_history_failed_toast">无法保存到 YouTube 观看记录</string>
   <string name="morphe_ghost_play_saved_to_history_toast">已保存到 YouTube 观看记录</string>
-  <string name="morphe_ghost_play_session_off_toast">Ghost 模式已关闭</string>
-  <string name="morphe_ghost_play_session_on_toast">Ghost 模式已开启</string>
+  <string name="morphe_ghost_play_session_off_toast">幽灵模式已关闭</string>
+  <string name="morphe_ghost_play_session_on_toast">幽灵模式已开启</string>
   <string name="morphe_ghost_play_state_off">关闭</string>
   <string name="morphe_ghost_play_state_on">开启</string>
-  <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">定时器已清除，Ghost 模式保持开启</string>
+  <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">定时器已清除，幽灵模式保持开启</string>
   <string name="morphe_ghost_play_timer_custom_hint">自定义分钟数 (1-720)……</string>
   <string name="morphe_ghost_play_timer_invalid_toast">请输入 1 到 720 分钟之间的时长</string>
   <string name="morphe_ghost_play_timer_set_toast">幽灵模式已启用 %s 分钟</string>
@@ -2577,8 +2582,8 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">此视频已开启幽灵模式</string>
   <string name="morphe_ghost_play_video_off_toast">此视频已关闭幽灵模式</string>
-  <string name="morphe_ghost_play_view_history_title">打开本地 Ghost 历史记录</string>
-  <string name="morphe_ghost_play_view_history_summary">在 Ghost 模式下查看、搜索、恢复播放或清除您的设备历史记录</string>
+  <string name="morphe_ghost_play_view_history_title">打开本地幽灵历史记录</string>
+  <string name="morphe_ghost_play_view_history_summary">在幽灵模式下查看、搜索、恢复播放或清除您的设备历史记录</string>
   <string name="morphe_ghost_play_view_history_summary_empty">尚未记录视频（仅存储在本设备上）</string>
   <string name="morphe_ghost_play_view_history_summary_count">设备上存储了 %1$s 个视频 (%2$s)。点击查看或恢复</string>
   <!-- misc.settings.settingsPatch -->
@@ -2648,11 +2653,21 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• 需要登录 Android VR</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• 视频质量可能限制为 720p</string>
-  <string name="morphe_spoof_video_streams_av1_title">允许“Android VR”/“visionOS”AV1</string>
-  <string name="morphe_spoof_video_streams_av1_summary">在使用“Android VR”/“visionOS”客户端时允许软件 AV1 解码</string>
-  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"启用此设置可能会使用软件 AV1 解码。
+  <string name="morphe_spoof_video_streams_av1_title">允许 \"Android VR\" / \"visionOS\" AV1</string>
+  <string name="morphe_spoof_video_streams_av1_summary">在使用 \'Android VR\' / \'visionOS\' 客户端时允许软件 AV1 解码</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"启用此设置可能会使用软件 AV1 解码
 
 使用 AV1 播放视频可能会卡顿或丢帧"</string>
+  <string name="morphe_allow_software_av1_decoding_title">允许软件 AV1 解码</string>
+  <string name="morphe_allow_software_av1_decoding_summary">如果设备没有硬件 AV1 解码器，则使用处理器来解码 AV1。电池续航能力可能会非常差。要求 \'视频编解码器\' 设置为 \'默认\'</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"警告：电池续航可能会大幅下降
+
+软件 AV1 解码将使用处理器处理整个视频：
+• 电池电量消耗更快
+• 设备可能会过热并导致运行速度降低
+• 回放可能会出现卡顿、掉帧或冻结
+
+仅在您接受这些问题时才开启此选项。如果您注意到这些问题，请关闭此设置"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">播放器JavaScript变种</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">在“高级统计信息”中显示伪造信息</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2821,7 +2836,7 @@ AVC (H.264)
   <string name="morphe_series_tracker_playlist_order">播放列表顺序</string>
   <string name="morphe_series_tracker_record_consent">"仅为您保存的剧集和书签视频记录进度。
 
-此库存储在设备上，并在 YouTube 账号之间共享。YouTube 的暂停和清除历史记录控制无法更改此设置。请使用“剧集 $\rightarrow$ 更多 $\rightarrow$ 清除本地进度”来擦除记录。
+此库存储在设备上，并在 YouTube 账号之间共享。YouTube 的暂停和清除历史记录控制无法更改此设置。请使用“剧集 → 更多 → 清除本地进度”来擦除记录。
 
 在无痕模式下、账号身份不可用或您切换到另一个账号时，自动记录将停止。请重新启用跟踪以在该账号中使用此功能"</string>
   <string name="morphe_series_tracker_record_followed_progress_title">记录已跟踪剧集的进度</string>
@@ -2928,7 +2943,7 @@ AVC (H.264)
   <string name="morphe_remember_playback_speed_last_selected_summary">将您的手动速度选择应用于所有未来的视频</string>
   <string name="morphe_remember_playback_speed_last_selected_toast_title">速度更改通知</string>
   <string name="morphe_remember_playback_speed_last_selected_toast_summary">保存新的默认播放速度时显示通知</string>
-  <string name="morphe_shorts_playback_speed_default_title">Short 默认播放速度</string>
+  <string name="morphe_shorts_playback_speed_default_title">Shorts 默认播放速度</string>
   <string name="morphe_shorts_remember_playback_speed_title">记住 Shorts 的播放速度</string>
   <string name="morphe_shorts_remember_playback_speed_summary">将您手动选择的 Shorts 速度应用于以后所有的 Shorts。如果关闭，速度将在关闭 Shorts 播放器后恢复为默认值</string>
   <!-- video.speed.replay.replaySlowerPatch -->
@@ -2943,7 +2958,7 @@ AVC (H.264)
   <string name="morphe_replay_video_speed_invalid">回放速度无效，已重置为默认值</string>
   <string name="morphe_replay_video_start">以较慢速度回放</string>
   <string name="morphe_replay_video_swipe_title">向左滑动以慢速回放</string>
-  <string name="morphe_replay_video_swipe_summary">在视频上向左滑动可回退 1-10 秒，具体取决于滑动长度。滑动控制 seek，且顶部区域的滑动具有优先级</string>
+  <string name="morphe_replay_video_swipe_summary">在视频上向左滑动可回退 1-10 秒，具体取决于滑动长度。滑动控制跳转，且顶部区域的滑动具有优先级</string>
   <string name="morphe_replay_video_swipe_preview">回放 %s 秒</string>
   <string name="morphe_replay_video_unavailable">此视频不支持慢速回放</string>
   <!-- video.speed.shorts.shortsPlaybackSpeedFlyoutPatch -->
@@ -3036,7 +3051,9 @@ AVC (H.264)
   <string name="morphe_vot_yandex_fallback_title">Yandex 备用语音</string>
   <string name="morphe_vot_yandex_fallback_summary">在 Yandex 准备翻译或翻译失败时使用其他语音。关闭此选项则改为播放原始音频</string>
   <string name="morphe_vot_yandex_intro_title">Yandex 语音</string>
-  <string name="morphe_vot_yandex_intro_message">"Yandex 同时提供翻译和语音，因此翻译服务提供方仅在 Yandex 语音准备就绪前使用。\n\nYandex 会接收您翻译的每个视频的链接和标题，以及您的 IP 地址。如果此前没有人翻译过该视频，其音频将被下载并发送给 Yandex。每分钟视频约消耗 0.7 MB 流量，移动数据下同样如此"</string>
+  <string name="morphe_vot_yandex_intro_message">"Yandex 同时提供翻译和语音，因此翻译服务提供方仅在 Yandex 语音准备就绪前使用。
+
+Yandex 会接收您翻译的每个视频的链接和标题，以及您的 IP 地址。如果此前没有人翻译过该视频，其音频将被下载并发送给 Yandex。每分钟视频约消耗 0.7 MB 流量，移动数据下同样如此"</string>
   <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
   <string name="morphe_vot_yandex_part">第 %1$s 部分，共 %2$s 部分</string>
   <string name="morphe_vot_yandex_partly_ready">开头部分已就绪，其余部分正在翻译</string>
@@ -3044,7 +3061,11 @@ AVC (H.264)
   <string name="morphe_vot_yandex_remaining">约剩 %s 秒</string>
   <string name="morphe_vot_yandex_server_title">Yandex 代理服务器</string>
   <string name="morphe_vot_yandex_server_direct">直接连接</string>
-  <string name="morphe_vot_yandex_server_user_dialog_message">"如果您所在网络屏蔽了 Yandex，代理服务器会有所帮助。列出的服务器由志愿者运行，并非由 Yandex 或 Morphe 运营，可能随时停止工作。\n\n服务器所有者可以看到您的 IP 地址、您翻译的视频以及发送给 Yandex 的音频。\n\n实时语音仅支持直接连接或自定义服务器，而自定义服务器还会获得您 Yandex 账户的访问权限"</string>
+  <string name="morphe_vot_yandex_server_user_dialog_message">"如果您所在网络屏蔽了 Yandex，代理服务器会有所帮助。列出的服务器由志愿者运行，并非由 Yandex 或 Morphe 运营，可能随时停止工作。
+
+服务器所有者可以看到您的 IP 地址、您翻译的视频以及发送给 Yandex 的音频。
+
+实时语音仅支持直接连接或自定义服务器，而自定义服务器还会获得您 Yandex 账户的访问权限"</string>
   <string name="morphe_vot_yandex_sign_in">登录</string>
   <string name="morphe_vot_yandex_sign_in_again">请重新登录 Yandex 以使用实时语音</string>
   <string name="morphe_vot_yandex_sign_in_failed">无法登录 Yandex</string>

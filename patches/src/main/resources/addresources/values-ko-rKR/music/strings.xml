@@ -462,7 +462,7 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">나중에 감상할 에피소드</string>
   <string name="morphe_change_start_page_entry_liked_music">좋아요 표시한 음악</string>
   <string name="morphe_change_start_page_entry_moods_and_genres">무드 및 장르</string>
-  <string name="morphe_change_start_page_entry_new_releases">개의 새 릴리스</string>
+  <string name="morphe_change_start_page_entry_new_releases">새 릴리스</string>
   <string name="morphe_change_start_page_entry_new_releases_albums">신보 (앨범)</string>
   <string name="morphe_change_start_page_entry_new_releases_videos">신보 (비디오)</string>
   <string name="morphe_change_start_page_entry_uploads">업로드</string>
@@ -493,8 +493,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">아래로 스와이프하여 미니 플레이어를 닫을 수 있습니다</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">앱을 닫기 전에 뒤로 가기로 홈 열기</string>
-  <string name="morphe_music_back_opens_home_summary">다른 탭에서 뒤로 가면 홈 탭이 열립니다. 홈 탭에서 뒤로 가기를 두 번 누르면 앱이 닫힙니다</string>
+  <string name="morphe_music_back_action_title">탭에서 뒤로 가기</string>
+  <string name="morphe_music_back_action_entry_close_app">앱 종료</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">홈 열기, 두 번 뒤로 가기 하여 종료</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">홈 열기, 한 번 뒤로 가기 하여 종료</string>
   <string name="morphe_music_back_opens_home_toast">앱을 닫으려면 한 번 더 뒤로 가기를 누르세요</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">홈 버튼 숨기기</string>
@@ -726,6 +728,8 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_music_yandex_music_video_shot_title">Yandex Music 비디오 샷</string>
   <string name="morphe_music_yandex_music_video_shot_summary">곡에 Yandex Music 비디오 샷이 있는 경우 이를 플레이어 배경으로 표시합니다. 일부 국가에서는 사용할 수 없습니다</string>
   <string name="morphe_music_artwork_background_brightness_title">배경 비디오 밝기</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">하단 그라데이션 숨기기</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">하단 부분을 가리는 그라데이션 없이 플레이어 하단까지 배경 비디오를 표시합니다</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music 애니메이션 아트워크</string>
   <string name="morphe_music_apple_music_artwork_summary">앨범에 Apple Music 애니메이션 앨범 아트워크가 있는 경우 플레이어에 표시합니다</string>
   <string name="morphe_music_animated_artwork_priority_title">선호하는 아트워크</string>
@@ -741,7 +745,7 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">대부분이 잘려 나가는 플레이어 배경 대신, 플레이어 아트워크 위에 정사각형 Apple Music 아트워크를 표시하거나 Apple Music 플레이어 스타일로 표시합니다</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">전체 화면 플레이어에서 상태 표시줄 숨기기</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">플레이어 컨트롤이 숨겨진 동안 상태 표시줄을 숨깁니다</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;루핑 Canvas 비디오를 플레이어 배경으로 표시합니다. Spotify 가사와 동일하게 Spotify 토큰을 사용합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 아트워크&lt;/b&gt;&lt;br&gt;플레이어 아트워크 위에 애니메이션 앨범 아트워크를 표시합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 비디오 샷&lt;/b&gt;&lt;br&gt;루핑 비디오 샷을 플레이어 배경으로 표시합니다. 계정은 필요하지 않지만, Yandex Music은 모든 국가에서 사용할 수 없습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;기본 아트워크&lt;/b&gt;&lt;br&gt;두 가지 이상의 옵션이 활성화된 경우, 곡에 해당 아트워크가 있으면 기본 아트워크가 사용됩니다. 플레이어에 비디오가 표시되는 동안에는 애니메이션 아트워크가 표시되지 않습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;전체 화면 플레이어&lt;/b&gt;&lt;br&gt;모든 소스의 애니메이션 아트워크를 플레이어 배경으로 표시합니다. 플레이어 컨트롤은 5초 후 또는 아트워크를 탭하면 숨겨지며, 곡 정보, 라이브 가사 및 진행률을 표시하는 바가 나타납니다. 다시 탭하면 컨트롤이 표시되고, 가사를 탭하면 가사 창이 열립니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;글래스 액션 버튼&lt;/b&gt;&lt;br&gt;좋아요 및 공유와 같은 플레이어의 액션 버튼을 글래스 캡슐 형태로 그립니다. 애니메이션 아트워크 유무와 관계없이 작동합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;면책 조항&lt;/b&gt;&lt;br&gt;Spotify Canvas는 Spotify 계정으로 비공식 Spotify API를 사용합니다. 주의해서 사용하십시오.</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;루핑 Canvas 비디오를 플레이어 배경으로 표시합니다. Spotify 가사와 동일하게 Spotify 토큰을 사용합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 아트워크&lt;/b&gt;&lt;br&gt;플레이어 아트워크 위에 애니메이션 앨범 아트워크를 표시합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 비디오 샷&lt;/b&gt;&lt;br&gt;루핑 비디오 샷을 플레이어 배경으로 표시합니다. 계정은 필요하지 않지만, Yandex Music은 모든 국가에서 사용할 수 없습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;선호하는 아트워크&lt;/b&gt;&lt;br&gt;두 가지 이상의 옵션이 활성화된 경우, 곡에 해당 아트워크가 있으면 선호하는 아트워크가 사용됩니다. 플레이어에 비디오가 표시되는 동안에는 애니메이션 아트워크가 표시되지 않습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;전체 화면 플레이어&lt;/b&gt;&lt;br&gt;모든 소스의 애니메이션 아트워크를 플레이어 배경으로 표시합니다. 플레이어 컨트롤은 5초 후 또는 아트워크를 탭하면 숨겨지며, 곡 정보, 라이브 가사 및 진행률을 표시하는 바가 나타납니다. 다시 탭하면 컨트롤이 표시되고, 가사를 탭하면 가사 창이 열립니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;글래스 액션 버튼&lt;/b&gt;&lt;br&gt;좋아요 및 공유와 같은 플레이어의 액션 버튼을 글래스 캡슐 형태로 그립니다. 애니메이션 아트워크 유무와 관계없이 작동합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;면책 조항&lt;/b&gt;&lt;br&gt;Spotify Canvas는 Spotify 계정으로 비공식 Spotify API를 사용합니다. 주의해서 사용하십시오.</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Apple Music 플레이어</string>
   <string name="morphe_music_apple_music_player_summary">플레이어 상단에 곡 아트워크를 배경과 어우러지게 화면 끝까지 표시합니다. 뮤직 비디오는 변경되지 않음</string>
@@ -928,6 +932,8 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_show_current_button_summary">가사를 직접 스크롤하는 동안, 현재 노래하고 있는 줄로 바로 이동하는 버튼을 표시합니다</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">전체 화면 버튼 표시</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">가사를 수동으로 스크롤하는 동안 가사를 전체 화면으로 확대하는 버튼을 표시합니다</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">가로 모드에서 가사 전체 화면 표시</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">가로 모드의 태블릿에서는 가사 버튼을 누르면 가사가 전체 화면으로 열립니다</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">가로 전체 화면 커버</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">가로 모드에서 가사 옆에 앨범 커버를 표시합니다. 끄면 가사가 전체 너비를 사용합니다. 커버는 간단한 재생 컨트롤로도 쓰입니다: 좌우로 밀면 트랙을 건너뛰고, 위아래로 밀면 제목과 아티스트를 전환하며, 탭하면 재생 또는 일시정지, 길게 누르면 커버 스타일을 순환합니다</string>
   <string name="morphe_music_lyrics_fullscreen_enter">전체 화면 가사</string>

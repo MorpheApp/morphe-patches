@@ -106,7 +106,7 @@ Second \"item\" text"</string>
   <string name="morphe_comment_search_title">Поиск комментариев</string>
   <string name="morphe_comment_search_summary">Нажмите кнопку поиска в комментариях, чтобы отобразить только те загруженные комментарии, которые содержат все искомые слова. Чтобы найти фразу, заключите слова в кавычки</string>
   <string name="morphe_comment_search_applied">Измените порядок сортировки или снова откройте комментарии, чтобы выполнить поиск по ним</string>
-  <string name="morphe_comment_search_cleared">Поиск завершён. Измените порядок сортировки или снова откройте комментарии, чтобы отобразить все комментарии</string>
+  <string name="morphe_comment_search_cleared">Поиск очищен. Измените порядок сортировки или снова откройте комментарии, чтобы отобразить все комментарии</string>
   <string name="morphe_comment_search_hint">Слова для поиска</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Запрос \"Продолжить просмотр?\"</string>
@@ -168,7 +168,9 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">Предпочитаемый язык аудио для загрузки</string>
   <string name="morphe_download_audio_language_summary">Для видео без аудиодорожки на этом языке будет сохранена дорожка по умолчанию</string>
   <string name="morphe_download_audio_language_summary_default">При загрузке сохраняется аудиодорожка по умолчанию</string>
+  <string name="morphe_download_audio_language_summary_original">Загрузки сохраняют оригинальную аудиодорожку видео вместо дублированной версии</string>
   <string name="morphe_download_audio_language_entry_default">Аудиодорожка по умолчанию</string>
+  <string name="morphe_download_audio_language_entry_original">Оригинальный язык</string>
   <string name="morphe_download_quality_about_title">1080p недоступно</string>
   <string name="morphe_download_quality_about_summary">Если загрузки в приложении не предлагают 1080p, включите \"Подмену размеров устройства\" в расширенных настройках</string>
   <string name="morphe_export_video_download_load_failed">Не удалось загрузить форматы видео</string>
@@ -458,7 +460,7 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_long_press_drag_title">Удерживайте, чтобы изменить порядок видео в плейлисте</string>
   <string name="morphe_playlist_long_press_drag_summary">Нажмите и удерживайте видео в вашем плейлисте, чтобы переместить его на новую позицию</string>
   <string name="morphe_playlist_wide_drag_handles_title">Расширить маркеры перетаскивания плейлиста</string>
-  <string name="morphe_playlist_wide_drag_handles_summary">Маркеры перемещения плейлиста стало удобнее захватывать</string>
+  <string name="morphe_playlist_wide_drag_handles_summary">Маркеры перемещения плейлиста стали удобнее захватывать</string>
   <string name="morphe_restore_old_playlist_button_title">Восстановить старую кнопку плейлиста</string>
   <string name="morphe_restore_old_playlist_button_summary">Панель со следующим видео открывает плейлист под проигрывателем вместо круглой кнопки</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
@@ -518,7 +520,7 @@ Second \"item\" text"</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">Скачивание изображений из публикаций</string>
   <string name="morphe_post_image_download_summary">Рядом с кнопкой \"Поделиться\" в публикациях с изображениями или GIF появляется кнопка скачивания, а в их меню - пункт \"Скачать\"</string>
-  <string name="morphe_post_image_download_failed">Не удалось загрузить изображение</string>
+  <string name="morphe_post_image_download_failed">Не удалось скачать изображение</string>
   <string name="morphe_post_image_download_flyout">Скачать изображения</string>
   <string name="morphe_post_image_download_flyout_single">Скачать изображение</string>
   <string name="morphe_post_image_download_not_found">В этой публикации изображения не найдены</string>
@@ -861,10 +863,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">Ярлык переключения аккаунтов</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Нажмите и удерживайте кнопку \"Вы\", чтобы открыть переключатель аккаунтов</string>
-  <string name="morphe_you_tab_icon_title">Значок вкладки «Вы»</string>
+  <string name="morphe_you_tab_icon_title">Иконка кнопки \"Вы\"</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Фото профиля</string>
   <string name="morphe_you_tab_icon_entry_generic">Общий значок аккаунта</string>
-  <string name="morphe_you_tab_icon_entry_library">Значок видеотеки; вкладка называется «Библиотека»</string>
+  <string name="morphe_you_tab_icon_entry_library">Иконка библиотеки видео, а кнопка называется \"Библиотека\"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Кнопки наложения</string>
   <string name="morphe_overlay_buttons_screen_summary">Выберите, какие элементы отображаются поверх видеопроигрывателя</string>
@@ -2145,7 +2147,7 @@ Second \"item\" text"</string>
   <string name="morphe_open_videos_fullscreen_title">Открыть видео в полноэкранном режиме</string>
   <string name="morphe_open_videos_fullscreen_ai_hint">Запускать каждое видео в полноэкранном альбомном режиме</string>
   <string name="morphe_open_videos_fullscreen_entry_1">Выключено</string>
-  <string name="morphe_open_videos_fullscreen_entry_3">Ландшафт</string>
+  <string name="morphe_open_videos_fullscreen_entry_3">Альбомная</string>
   <!-- layout.player.icons.playerIconStylePatch -->
   <string name="morphe_player_icon_style_title">Стиль значков проигрывателя</string>
   <string name="morphe_player_icon_style_entry_auto">Автоматически</string>
@@ -2490,7 +2492,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_channels_loading_details">Загрузка недавних видео…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Недавние видео не найдены (нажмите, чтобы повторить)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Недавние видео</string>
-  <string name="morphe_ghost_play_channels_search_count">%s найденные сделки. Нажмите Добавить, чтобы включить авто призрак</string>
+  <string name="morphe_ghost_play_channels_search_count">Найдено каналов: %s. Нажмите Добавить, чтобы включить авто призрак</string>
   <string name="morphe_ghost_play_channels_search_error">Ошибка поиска. Проверьте подключение и попробуйте снова</string>
   <string name="morphe_ghost_play_channels_search_guide">Введите название канала, @handle или URL-адрес канала YouTube и нажмите \"Поиск\"</string>
   <string name="morphe_ghost_play_channels_search_hint">Название канала, @handle или URL…</string>
@@ -2656,6 +2658,16 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Включение этой опции может использовать программное декодирование AV1.
 
 Воспроизведение видео с AV1 может прерываться или пропускать кадры"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Разрешить программное декодирование AV1</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Использует процессор для декодирования AV1, если устройство не имеет аппаратного декодера AV1. Время работы от батареи может значительно сократиться. Требуется, чтобы \"Видеокодек\" был установлен на \"По умолчанию\"</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Предупреждение: время работы от аккумулятора может значительно сократиться
+
+Программное декодирование AV1 задействует процессор для всего видео:
+• Аккумулятор будет разряжаться быстрее
+• Устройство может перегреться и начать тормозить
+• Воспроизведение может прерываться, пропускать кадры или зависать
+
+Включайте эту опцию только в том случае, если вы согласны с этими проблемами. Если вы их заметите, выключите эту настройку"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Вариант JavaScript проигрывателя</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Показывать подмену в \"Статистике для сисадминов\"</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

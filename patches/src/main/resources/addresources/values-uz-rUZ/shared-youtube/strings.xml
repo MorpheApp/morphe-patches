@@ -137,20 +137,20 @@ Agar siz YouTube Premium foydalanuvchisi bo'lsangiz, ushbu sozlash talab qilinma
   <string name="morphe_spoof_video_streams_user_dialog_message">Ushbu sozlamani o\'chirish ijro bilan bog\'liq muammolarga olib kelishi mumkin</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView o\"chirilgan yoki o\"rnatilmagan.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView o'chirilgan yoki o'rnatilmagan.
 
-Videoni ijro etish uchun Android System WebView kerak. Uni yoqing va eng so\"nggi versiyaga yangilang.
+Videoni ijro etish uchun Android System WebView kerak. Uni yoqing va eng so'nggi versiyaga yangilang.
 
 Android System WebView’ni ochish uchun OK tugmasini bosing"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView versiyasi eskirgan (%s).
 
-Android System WebView eng so\"nggi versiyaga yangilanguncha videoni ijro etishda xatoliklar yuz berishi mumkin.
+Android System WebView eng so'nggi versiyaga yangilanguncha videoni ijro etishda xatoliklar yuz berishi mumkin.
 
 Android System WebView’ni ochish uchun OK tugmasini bosing"</string>
-  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView o\"rnatilmagan. Videoni ijro etishni tuzatish uchun uni o\"rnating</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView o\'rnatilmagan. Videoni ijro etishni tuzatish uchun uni o\'rnating</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
-  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Agar mijozlar topilmasa: Android VR ga kirish imkoniyatini sinab ko‘ring</string>
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Quyidagini yoqib ko‘ring: Video oqimlarini soxtalashtirish &gt; Android VR ga kirish</string>
   <string name="morphe_spoof_video_streams_client_type_title">Standart mijoz</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS dan foydalanish</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Deobfuskatsiya uchun yt-dlp-ejs (WebView) o\'rniga QuackJS dan foydalanish</string>
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Veb-sayt sahifasi skriptletlari ishlamadi: %s</string>
-  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google g\'ayritabish traffic tufayli veb-klient sahifasini blokladi (google.com/sorry). Bu YouTube bot tekshiruvi emas. Boshqa klientdan foydalanilmoqda</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google g\'ayritabiiy traffic tufayli veb-klient sahifasini blokladi (google.com/sorry). Bu YouTube bot tekshiruvi emas. Boshqa klientdan foydalanilmoqda</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\"ga kirish</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' alohida tizimga kirishni talab qiladi. Davom etish uchun bu yerni bosing</string>
@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG tomonidan boshqariladi
 
-Eski kirish oqimidan foydalanish uchun \"Google ilovalariga kirish\" funksiyasini o\"chiring"</string>
+Eski kirish oqimidan foydalanish uchun \"Google ilovalariga kirish\" funksiyasini o'chiring"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\' tizimiga kiring</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'ga kirish ba'zi foydalanuvchilar uchun ijro muammolarini bartaraf etishi mumkin
 
@@ -222,7 +222,7 @@ Kirish uchun quyidagidan davom eting"</string>
 • Agar ushbu ilovadan 6 oy davomida foydalanilmasa, Google ushbu kimlik tasdiqlanishini olib tashlaydi
 • Google parolingizni o'zgartirsangiz yoki ushbu qurilmani Google sozlamalaridan olib tashlasangiz, qayta kirishingiz kerak"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Veb-tizimga kirish</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Ixtiyoriy: videolarni o\"z hisobingiz orqali ko\"rish uchun YouTube veb-saytiga kiring. Davom etish uchun bu yerni bosing</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Ixtiyoriy: videolarni o\'z hisobingiz orqali ko\'rish uchun YouTube veb-saytiga kiring. Davom etish uchun bu yerni bosing</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Hozirda YouTube veb-saytiga kirilgan</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Ushbu funksiyadan foydalanish uchun \'Standart mijoz\'ni Veb-mijozga o\'zgartiring</string>
@@ -243,7 +243,7 @@ Tizimga kirish uchun quyida davom etish tugmasini bosing"</string>
 • Tizimdan chiqish ushbu qurilmani YouTube veb-saytidan ham chiqaradi"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Veb-kirish muddati tugadi, qaytadan kirishga harakat qilib ko\'ring</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">YouTube veb-saytidan chiqildi</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\"Android System WebView\" mavjud emas. Tizimga kirish uchun uni o\"rnating yoki yoqing</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\"Android System WebView\" mavjud emas. Tizimga kirish uchun uni o\'rnating yoki yoqing</string>
   <string name="morphe_oauth2_connection_failure_timeout">OAuth2 vaqtinchalik mavjud emas (API vaqti tugadi)</string>
   <string name="morphe_oauth2_connection_failure_status_400">\"Android VR\" tizimiga kirish muddati tugadi, VR’ga qaytadan kirishga harakat qiling</string>
   <string name="morphe_oauth2_connection_failure_status">OAuth2 vaqtincha mavjud emas (status %s)</string>
@@ -298,7 +298,7 @@ Tizimga kirish uchun quyida davom etish tugmasini bosing"</string>
   <string name="morphe_video_effect_entry_none">O\'chiq</string>
   <string name="morphe_video_effects_custom_title">Video effektlarni tahrirlash</string>
   <string name="morphe_video_effects_custom_summary">Video effektlarni o\'zgartiring, qayta nomlang, o\'chiring yoki qo\'shing. Effektlar shader kodi hisoblanadi, shuning uchun AI chatbot yangilarini yozishi mumkin</string>
-  <string name="morphe_video_effects_custom_empty">Video effektlar yo\"q. Effekt yaratish uchun Effekt qo\"shish tugmasini bosing</string>
+  <string name="morphe_video_effects_custom_empty">Video effektlar yo\'q. Effekt yaratish uchun Effekt qo\'shish tugmasini bosing</string>
   <string name="morphe_video_effects_custom_add">Effekt qo\'shish</string>
   <string name="morphe_video_effects_custom_restore">Standart sozlamalarni tiklash</string>
   <string name="morphe_video_effects_custom_add_title">Yangi effekt</string>
@@ -309,13 +309,13 @@ Tizimga kirish uchun quyida davom etish tugmasini bosing"</string>
   <string name="morphe_video_effects_custom_error_message">"Kod tuzatilguncha videolar effektsiz ko'rsatiladi. Ushbu xatolikni kodni yozgan AIga taqdim eting:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kod funksiya yoki izoh ichida tugagan, shuning uchun u nusxalangan yoki joylashtirilgan paytda qirqilib ketgan bo\"lishi mumkin. Joylashtirilgan matn %s belgidan keyin qirqilishi mumkin.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kod funksiya yoki izoh ichida tugagan, shuning uchun u nusxalangan yoki joylashtirilgan paytda qirqilib ketgan bo'lishi mumkin. Joylashtirilgan matn %s belgidan keyin qirqilishi mumkin.
 
-Sun’iy intellektdan qisqaroq kod so\"rang yoki kodni qismlarga bo\"lib joylashtiring"</string>
+Sun’iy intellektdan qisqaroq kod so'rang yoki kodni qismlarga bo'lib joylashtiring"</string>
   <string name="morphe_video_effects_custom_copy_error">Nusxalashda xatolik</string>
   <string name="morphe_video_effects_custom_save_anyway">Baribir saqlash</string>
   <string name="morphe_video_effects_custom_delete_title">Effektni o\'chirish?</string>
-  <string name="morphe_video_effects_custom_delete_message">%s o\"chiriladi</string>
+  <string name="morphe_video_effects_custom_delete_message">%s o\'chiriladi</string>
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">Tarmoq proksisi</string>
   <string name="morphe_proxy_screen_summary">Proksi orqali qo‘llab-quvvatlanadigan tarmoq so‘rovlarini yo‘naltirish</string>
@@ -355,14 +355,14 @@ Sun’iy intellektdan qisqaroq kod so\"rang yoki kodni qismlarga bo\"lib joylash
   <string name="morphe_remember_video_quality_toast_wifi">Standart Wi-Fi sifati: %s ga o\'zgartirildi</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_litho_title">Lito logging</string>
-  <string name="morphe_debug_litho_entry_disabled">O\"chirilgan</string>
+  <string name="morphe_debug_litho_entry_disabled">O\'chirilgan</string>
   <string name="morphe_debug_litho_entry_path">Yo\'l</string>
   <string name="morphe_debug_litho_entry_path_and_buffer">Yo\'l va bufer</string>
-  <string name="morphe_debug_litho_user_dialog_message">"Ilova maket komponentlarini, jumladan, ba\"zi UI komponentlarining ekrandagi matnlarini qayd etadi.
+  <string name="morphe_debug_litho_user_dialog_message">"Ilova maket komponentlarini, jumladan, ba'zi UI komponentlarining ekrandagi matnlarini qayd etadi.
 
 Bu maxsus filtrlarni yaratishda komponentlarni aniqlashga yordam beradi.
 
-Biroq, bu shuningdek, IP-manzilingiz kabi ba\"zi foydalanuvchi ma\"lumotlarini ham qayd etadi"</string>
+Biroq, bu shuningdek, IP-manzilingiz kabi ba'zi foydalanuvchi ma'lumotlarini ham qayd etadi"</string>
   <!-- Custom filter -->
   <string name="morphe_custom_filter_screen_title">Maxsus filtr</string>
   <string name="morphe_custom_filter_screen_summary">Yashirish uchun maxsus filtrni sozlang</string>
@@ -420,7 +420,7 @@ Agar keyinchalik o'chirilsa, UI xatolarining oldini olish uchun ilova ma'lumotla
   <string name="morphe_custom_font_failed_to_load">Maxsus shrift yuklanmadi va o\'chirildi</string>
   <!-- layout.liquidglass.baseLiquidGlassPatch -->
   <string name="morphe_glass_style_title">Shisha uslubi</string>
-  <string name="morphe_glass_style_summary">Xira shisha orqasidagilarni xiralashtiradi, suyuq shisha esa ularni egadi. \"O\"chirilgan\" rejimi quyida nima tanlanganidan qat’i qaramay, hamma joyda shishani o\"chiradi</string>
+  <string name="morphe_glass_style_summary">Xira shisha orqasidagilarni xiralashtiradi, suyuq shisha esa ularni egadi. \"O\'chirilgan\" rejimi quyida nima tanlanganidan qat’i qaramay, hamma joyda shishani o\'chiradi</string>
   <string name="morphe_glass_style_entry_frosted">Xira</string>
   <string name="morphe_glass_style_entry_liquid">Suyuq</string>
   <!-- layout.glassmenus.glassMenusPatch -->
@@ -536,7 +536,7 @@ Siz tomosha qilayotgan videoning ID-si Return YouTube Dislike API-ga yuboriladi,
   <string name="morphe_hide_comments_gif_button_title">GIF tugmasini yashirish</string>
   <string name="morphe_hide_comments_gifs_and_images_summary">Izohlar va javoblarga biriktirilgan GIFlar va rasmlarni yashiradi</string>
   <string name="morphe_hide_comments_gifs_and_images_title">GIFlar va rasmlarni yashirish</string>
-  <string name="morphe_hide_comments_info_button_title">Ma³lumot tugmasini yashirish</string>
+  <string name="morphe_hide_comments_info_button_title">Ma\'lumot tugmasini yashirish</string>
   <string name="morphe_hide_comments_timestamp_button_title">Vaqt belgisi tugmasini yashirish</string>
   <string name="morphe_hide_horizontal_shelves_title">Gorizontal javonlarni yashirish</string>
   <string name="morphe_hide_like_dislike_button_title">Yoqtirish va yoqtirmaslik tugmasini yashirish</string>
@@ -583,9 +583,9 @@ Siz tomosha qilayotgan videoning ID-si Return YouTube Dislike API-ga yuboriladi,
   <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
   <string name="morphe_discord_rpc_enabled_title">Discord Rich Presence-ni yoqish</string>
   <string name="morphe_discord_rpc_account_title">Discord hisobi</string>
-  <string name="morphe_discord_rpc_account_login_failed">Discord-ga kirishning imkoni bo\"lmadi: %s</string>
-  <string name="morphe_discord_rpc_account_no_browser">Discord-ga kirishning imkoni bo\"lmadi, veb-brauzer o\"rnatilmagan</string>
-  <string name="morphe_discord_rpc_account_summary_discord_app">Kerak emas, ushbu qurilmadagi Discord ilovasi faoliyatingizni ko\"rsatadi. Baribir kirish uchun bosing</string>
+  <string name="morphe_discord_rpc_account_login_failed">Discord-ga kirishning imkoni bo\'lmadi: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Discord-ga kirishning imkoni bo\'lmadi, veb-brauzer o\'rnatilmagan</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Kerak emas, ushbu qurilmadagi Discord ilovasi faoliyatingizni ko\'rsatadi. Baribir kirish uchun bosing</string>
   <string name="morphe_discord_rpc_account_summary_logged_in">%s sifatida kirdingiz</string>
   <string name="morphe_discord_rpc_account_summary_logged_out">Tizimga kirmagansiz. Kirish uchun bosing</string>
   <string name="morphe_discord_rpc_account_log_out">Profildan chiqish</string>

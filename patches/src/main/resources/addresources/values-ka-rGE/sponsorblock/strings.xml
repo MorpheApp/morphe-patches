@@ -24,9 +24,9 @@ Second \"item\" text"</string>
   <string name="morphe_sb_enabled_ai_hint">სპონსორების, ინტროების, აუტროებისა და სხვა სეგმენტების ავტომატური გამოტოვება</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock არის კოლექტიური სისტემა YouTube ვიდეოების გამაღიზიანებელი ნაწილების გამოსატოვებლად</string>
   <string name="morphe_sb_player_button_title">SponsorBlock-ის ღილაკის ჩვენება</string>
-  <string name="morphe_sb_player_button_summary">ამატებს ღილაკს ვიდეო ప్ლეიერში SponsorBlock-ის სეგმენტებზე კენახისთვის ან ახლის დასამატებლად</string>
+  <string name="morphe_sb_player_button_summary">ამატებს ღილაკს ვიდეო პლეერში SponsorBlock-ის სეგმენტებზე კენჭისყრისთვის ან ახლის დასამატებლად</string>
   <string name="morphe_sb_square_layout_title">კვადრატული განლაგების გამოყენება</string>
-  <string name="morphe_sb_square_layout_summary">იყენებს კვადრატულ კუთხეებს SponsorBlock-ის ღილაკებისა და კონტროლერებისთვის</string>
+  <string name="morphe_sb_square_layout_summary">იყენებს კვადრატულ კუთხეებს SponsorBlock-ის ღილაკებისა და მართვის ელემენტებისთვის</string>
   <string name="morphe_sb_compact_skip_button_title">კომპაქტური გამოტოვების ღილაკის გამოყენება</string>
   <string name="morphe_sb_compact_skip_button_summary">ამცირებს გამოტოვების ღილაკის სიგანეს სივრცის დასაზოგად</string>
   <string name="morphe_sb_auto_hide_skip_button_title">გამოტოვების ღილაკის ავტომატური დამალვა</string>
@@ -40,8 +40,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_video_length_without_segments_summary">გამოკლებს ყველა სეგმენტს seekbar-ზე ჩვენებულ ვიდეოს საერთო ხანგრძლივობას</string>
   <string name="morphe_sb_chapters_title">SponsorBlock-ის თავების ჩვენება</string>
   <string name="morphe_sb_chapters_entry_1">არასოდეს</string>
-  <string name="morphe_sb_chapters_entry_2">ორიგინალი თავების and preferირება</string>
-  <string name="morphe_sb_chapters_entry_3">SponsorBlock-ის თავების preferირება</string>
+  <string name="morphe_sb_chapters_entry_2">ორიგინალი თავების უპირატესობა</string>
+  <string name="morphe_sb_chapters_entry_3">SponsorBlock-ის თავების უპირატესობა</string>
   <string name="morphe_sb_chapters_entry_4">გაერთიანება ორიგინალ თავებთან</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">თავები</string>
@@ -69,11 +69,11 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_whitelisted_channel_title">შეტყობინება თეთრ სიაში მყოფი არხის შესახებ</string>
   <string name="morphe_sb_toast_on_whitelisted_channel_summary">აჩვენებს შეტყობინებას, როდესაც SponsorBlock გათიშულია თეთრ სიაში მყოფი არხისთვის</string>
   <string name="morphe_sb_channel_whitelisted_toast">SponsorBlock გათიშულია ამ არხისთვის</string>
-  <string name="morphe_sb_api_url_reset">API URL-ის განახლება</string>
+  <string name="morphe_sb_api_url_reset">API URL-ის გადაყენება</string>
   <string name="morphe_sb_api_url_invalid">API URL არასწორია</string>
   <string name="morphe_sb_api_url_changed">API URL შეიცვალა</string>
   <string name="morphe_sb_settings_ie_title">პარამეტრების იმპორტი / ექსპორტი</string>
-  <string name="morphe_sb_settings_ie_summary">თქვენი SponsorBlock JSON კონფიგურაცია, რომელიც შეიძლება được იმპორტირებული / ექსპორტირებული იყოს Morphe-სა და სხვა SponsorBlock პლატფორმებზე</string>
+  <string name="morphe_sb_settings_ie_summary">თქვენი SponsorBlock JSON კონფიგურაცია, რომელიც შეიძლება იმპორტირებული / ექსპორტირებული იყოს Morphe-სა და სხვა SponsorBlock პლატფორმებზე</string>
   <string name="morphe_sb_settings_ie_summary_warning">"თქვენი SponsorBlock JSON კონფიგურაცია, რომელიც შეიძლება იმპორტირებული / ექსპორტირებული იყოს Morphe-სა და სხვა SponsorBlock პლატფორმებზე
 
 ეს მოიცავს თქვენს პირად მომხმარებლის ID-ს. ფრთხილად გააზიარეთ"</string>
@@ -91,7 +91,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_segments_selfpromo">უანაზღაურებელი / თვითპრომოცია</string>
   <string name="morphe_sb_segments_selfpromo_summary">მსგავსია სპონსორისა, გარდა უანაზღაურებელი / თვითპრომოციისა. მოიცავს სექციებს მერჩანდაიზის, შემოწირულებების ან იმის შესახებ, ვისთანაც ისინი თანამშრომლობდნენ</string>
   <string name="morphe_sb_segments_interaction">ინტერაქციის შეხსენება (გამოწერა)</string>
-  <string name="morphe_sb_segments_interaction_summary">მოკლე შეხსენება მოწონების, გამოწერის ან გამორჩეულობის შესახებ კონტენტის შუაში. თუ ის გრძელია ან რაიმე კონკრეტულს ეხება, ის უნდა განთავსდეს თვითპრომოციის განყოფილებაში</string>
+  <string name="morphe_sb_segments_interaction_summary">მოკლე შეხსენება მოწონების, გამოწერის ან ფოლოუს შესახებ კონტენტის შუაში. თუ ის გრძელია ან რაიმე კონკრეტულს ეხება, ის უნდა განთავსდეს თვითპრომოციის განყოფილებაში</string>
   <string name="morphe_sb_segments_highlight">მთავარი მომენტი</string>
   <string name="morphe_sb_segments_highlight_summary">ვიდეოს ის ნაწილი, რომელსაც ადამიანთა უმეტესობა ეძებს</string>
   <string name="morphe_sb_segments_intro">შესვენება / შესავალი ანიმაცია</string>
@@ -99,11 +99,11 @@ Second \"item\" text"</string>
   <string name="morphe_sb_segments_outro">დასკვნითი ბარათები / ტიტრები</string>
   <string name="morphe_sb_segments_outro_summary">ტიტრები ან მომენტი, როდესაც YouTube-ის დასკვნითი ბარათები ჩნდება. არ არის განკუთვნილი ინფორმაციას შემცველი დასკვნებისთვის</string>
   <string name="morphe_sb_segments_hook">დასაინტერესებელი დასაწყისი / მისალმება</string>
-  <string name="morphe_sb_segments_hook_summary">მომავალი ვიდეოს ትრეილერები გახმოვანებით, მისალმებები და დამშვიდობებები. არ მოიცავს სექციებს, რომლებიც ამატებს დამატებით კონტენტს</string>
+  <string name="morphe_sb_segments_hook_summary">მომავალი ვიდეოს ტრეილერები გახმოვანებით, მისალმებები და დამშვიდობებები. არ მოიცავს სექციებს, რომლებიც ამატებს დამატებით კონტენტს</string>
   <string name="morphe_sb_segments_preview">წინასწარი ნახვა / შეჯამება</string>
   <string name="morphe_sb_segments_preview_summary">კლიპების კოლექცია, რომელიც აჩვენებს, რა მოხდება ან რა მოხდა ვიდეოში ან სერიის სხვა ვიდეოებში, სადაც მთელი ინფორმაცია სხვაგანაც მეორდება</string>
   <string name="morphe_sb_segments_filler">გვერდითი თემები / ხუმრობები</string>
-  <string name="morphe_sb_segments_filler_summary">გვერდითი სცენები ან ხუმრობები, რომლებიც არ არის საჭირო ვიდეოს მთავარი შინაარსის გასაგებად. არ მოიცავს სექციებს, რომლებიც უზრუნველყოფს კონტექსტს ან დეტალებს</string>
+  <string name="morphe_sb_segments_filler_summary">გვერდითი სცენები ან ხუმრობები, რომლებიც არ არის საჭირო ვიდეოს მთავარი შინაარსის გასაგებად. არ მოიცავს სექციებს, რომლებიც უზრუნველყოფენ კონტექსტს ან დეტალებს</string>
   <string name="morphe_sb_segments_nomusic">მუსიკა: არამუსიკალური სექცია</string>
   <string name="morphe_sb_segments_nomusic_summary">მხოლოდ მუსიკალური ვიდეოებისთვის. მუსიკალური ვიდეოების ის სექციები მუსიკის გარეშე, რომლებიც უკვე არ არის მოცული სხვა კატეგორიით</string>
   <string name="morphe_sb_skip_button_compact">გამოტოვება</string>
@@ -122,7 +122,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_skip_button_nomusic">გამოტოვე არამუსიკალური</string>
   <string name="morphe_sb_skip_button_unsubmitted">სეგმენტის გამოტოვება</string>
   <string name="morphe_sb_skipped_sponsor">სპონსორის გამოტოვება</string>
-  <string name="morphe_sb_skipped_selfpromo">თვითპრომოუშენის გამოტოვება</string>
+  <string name="morphe_sb_skipped_selfpromo">თვითპრომოციის გამოტოვება</string>
   <string name="morphe_sb_skipped_interaction">გამაღიზიანებელი შეხსენების გამოტოვება</string>
   <string name="morphe_sb_skipped_highlight">გაგრძელება მთავარ ნაწილზე</string>
   <string name="morphe_sb_skipped_intro_beginning">ინტროს გამოტოვება</string>
@@ -183,7 +183,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_new_segment_time_end">დრო, როდესაც სეგმენტი სრულდება</string>
   <string name="morphe_sb_new_segment_start_is_before_end">დასაწყისი უნდა იყოს დასრულების წინ</string>
   <string name="morphe_sb_new_segment_mark_locations_first">ჯერ მონიშნეთ ადგილი დროის ზოლზე</string>
-  <string name="morphe_sb_new_segment_preview_segment_first">გადახედეთ სეგმენტს და დარწმუნდით, რომ იგი შეუფერხებლად გადავარდნილია</string>
+  <string name="morphe_sb_new_segment_preview_segment_first">გადახედეთ სეგმენტს და დარწმუნდით, რომ იგი შეუფერხებლად გადახტება</string>
   <string name="morphe_sb_new_segment_edit_by_hand_parse_error">მითითებული დრო არასწორია</string>
   <string name="morphe_sb_new_segment_highlight_title">გამოკვეთილის გაგზავნა</string>
   <string name="morphe_sb_new_segment_highlight_content">"არის თუ არა გამოკვეთილის დრო სწორი?

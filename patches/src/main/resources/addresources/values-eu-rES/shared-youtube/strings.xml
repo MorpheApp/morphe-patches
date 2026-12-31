@@ -25,7 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Hasi-animazioa</string>
-  <string name="morphe_splash_screen_style_ai_hint">Appa abiaritzean agertzen den logotipo animatua</string>
+  <string name="morphe_splash_screen_style_ai_hint">Aplikazioa abiaraztean agertzen den logotipo animatua</string>
   <string name="morphe_splash_screen_style_entry_1">Desaktibatuta</string>
   <string name="morphe_splash_screen_style_entry_2">Kolorea</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Kolorea</string>
@@ -38,7 +38,7 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_ai_hint">Abiaragilean app ikonaren azpian agertzen den izena</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_colors_title">Temaren koloreak</string>
-  <string name="morphe_theme_colors_summary">Aplikazioaren atzefondoaren, testuaren eta accentuate koloreak</string>
+  <string name="morphe_theme_colors_summary">Aplikazioaren atzefondoaren, testuaren eta azentu koloreak</string>
   <string name="morphe_theme_colors_dark">Tema iluna</string>
   <string name="morphe_theme_colors_light">Tema argia</string>
   <string name="morphe_theme_colors_background">Atzefondoa</string>
@@ -48,13 +48,13 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_2">Beltz garbia</string>
   <string name="morphe_theme_color_dark_entry_3">Material You (Beltz garbia)</string>
   <string name="morphe_theme_color_dark_entry_9">YouTube Klasikoa</string>
-  <string name="morphe_theme_color_dark_entry_10">Ardoi iluna</string>
+  <string name="morphe_theme_color_dark_entry_10">Arrosa iluna</string>
   <string name="morphe_theme_color_dark_entry_11">Urdin iluna</string>
   <string name="morphe_theme_color_dark_entry_12">Berde iluna</string>
   <string name="morphe_theme_color_dark_entry_13">Horia iluna</string>
   <string name="morphe_theme_color_dark_entry_14">Laranja iluna</string>
   <string name="morphe_theme_color_dark_entry_15">Gorri iluna</string>
-  <string name="morphe_theme_color_entry_1">Aplikazioaren lehenestekoa</string>
+  <string name="morphe_theme_color_entry_1">Aplikazioaren lehenetsia</string>
   <string name="morphe_theme_color_entry_4">Material You (Neutroa)</string>
   <string name="morphe_theme_color_entry_5">Material You (Primaria)</string>
   <string name="morphe_theme_color_entry_6">Material You (Sekundaria)</string>
@@ -78,7 +78,7 @@ Second \"item\" text"</string>
   <string name="morphe_external_downloader_other_item">Besteak</string>
   <string name="morphe_external_downloader_not_found_title">Aplikazioa ez dago instalatuta</string>
   <string name="morphe_external_downloader_not_installed_warning">%s ez dago instalatuta. Mesedez, instalatu</string>
-  <string name="morphe_external_downloader_package_not_found_warning">"Ezin izan da pakete-izen honek instalatutako aplikazioik aurkitu: %s
+  <string name="morphe_external_downloader_package_not_found_warning">"Ezin izan da pakete-izen honek instalatutako aplikaziorik aurkitu: %s
 
 Egiaztatu pakete-izena zuzena dela eta aplikazioa instalatuta dagoela"</string>
   <string name="morphe_external_downloader_empty_warning">Paketearen izena ezin da hutsik egon</string>
@@ -112,7 +112,7 @@ Konfigurazio honek ez du ikonoa aldatuko kokaleku hauetan:
 
 Ikonoa leku guztietan aldatzeko, berriro patch-atu eta aldatu 'Aplikazioaren ikonoa' patch aukera"</string>
   <string name="morphe_custom_branding_notification_icon_title">Jakinarazpen ikonoa</string>
-  <string name="morphe_custom_branding_notification_icon_ai_hint">sestu-barran eta jakinarazpenetan agertzen den ikono txikia</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">egoera-barran eta jakinarazpenetan agertzen den ikono txikia</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Aplikazioaren ikonoarekin bat etorri</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -126,7 +126,7 @@ Ikonoa leku guztietan aldatzeko, berriro patch-atu eta aldatu 'Aplikazioaren iko
 YouTube Premium erabiltzailea bazara, agian ez da ezarpen hau behar"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
   <string name="morphe_spoof_video_streams_unavailable_summary">Ezaugarri hau erabiltzeko, desaktibu \"Morphe MicroG stream spoofing\"</string>
-  <string name="morphe_spoof_video_streams_ai_hint">Bideoak ez duten erreproduzitzen, kargatzen jarraitzen duten edo buffering-ean dauden, edo erreprodukzio errorea edo \"edukia ez dago eskuragarri\" mezua erakutsi duten kasuetan konpondu</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Erreproduzitzen ez diren bideoak, kargatzen jarraitzen duten edo buffering-ean dauden, edo erreprodukzio errorea edo \"edukia ez dago eskuragarri\" mezua erakutsi duten kasuetan konpondu</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Ezin izan da bezeroen streamik lortu</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Lehenetsitako bezeroak ez dabil</string>
@@ -137,9 +137,9 @@ YouTube Premium erabiltzailea bazara, agian ez da ezarpen hau behar"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">Ezarpen hau desaktibatzeak erreprodukzio arazoak eragin ditzake</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView txututa dago edo ez dago instalatua.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView itzalita dago edo ez dago instalatua.
 
-Bideoak erreproduziteko Android System WebView behar da. Aktibatu eta egunizatu azken bertsiora.
+Bideoak erreproduziteko Android System WebView behar da. Aktibatu eta eguneratu azken bertsiora.
 
 Sakatu OK Android System WebView irekitzeko"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView bertsio zaharra da (%s bertsioa).
@@ -155,7 +155,7 @@ Sakatu OK Android System WebView irekitzeko"</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Erabili QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Erabili QuackJS yt-dlp-ejs-en (WebView) ordez deobfuskazioa egiteko</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript motorraren scriptlet-ak</string>
-  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript kodea WebView-ren JavaScript motorrean (V8)ra executezatuko da, sehailariaren JavaScripta kargatu aurretik
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript kodea WebView-ren JavaScript motorrean (V8)ra exekutatuko da, erreproduzigailuaren JavaScripta kargatu aurretik
 
 Motorrak behar duten bezeroen bideo-fluxuak soilik deobfuskatu egingo ditu"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
@@ -163,10 +163,10 @@ Motorrak behar duten bezeroen bideo-fluxuak soilik deobfuskatu egingo ditu"</str
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Webgunearen orrialdeko scriptlet-ak</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Web eta Mobile Web bezeroek streaming saioa lortzeko irekitzen duten webgune orrian exekutatzen den JavaScript kodea, orria kargatzen hasten denean
 
-Erro batzuek bezero hauen bideo streamak stopatu ditzake"</string>
+Errore batzuek bezero hauen bideo streamak stopatu ditzake"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Behin exekutatzen da orrian, orria kargatzen hasten denean, orriaren playeraren aurretik
-// Erro bat jakinarazten da toast baten bidez. Berraktzak aplikazioa berrifiziatu
+// Errore bat jakinarazten da toast baten bidez. Berrabiarazi aplikazioa aldaketaren ondoren
 
 // Set a value before the player of the page reads it
 Object.defineProperty(window, 'exampleFlag', { value: false });
@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-k kontrolatzen du
 
 Sarrera-fluxu zaharra erabiltzeko, desaktibu \"Google aplikazioetan saioa hasi\""</string>
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\'-n saioa hasi bizi izan da</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\'-n saioa hasi</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'-n saioa hastea konpondu ditzake erreprodukzio arazoak erabiltzaile batzuentzat
 
 Saioa hasteko, sakatu behean jarraitu"</string>
@@ -221,26 +221,26 @@ Saioa hasteko, sakatu behean jarraitu"</string>
 • Morphe konfigurazioek ez dute Android VR autentifikazioa inportatu/esportatuko
 • Aplikazio hau 6 hilabetez erabili gabe badago, Googlek autentifikazio hau kenduko du
 • Google pasahitza aldatzen baduzu edo gailu hau Google ezarpenetatik kentzen baduzu, berriro saioa hasi beharko duzu"</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web bidean saioa hasi insurgents</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Aukeratua: saioa hasi YouTube webgunetan zure kontuarekin bideoaka izateko. Egun hemen jarraitzeko</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Unean YouTube webgunean saioa hasita dagozu</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web bidez saioa hasi</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Aukerakoa: saioa hasi YouTube webgunetan zure kontuarekin bideoak erreproduzitzeko. Sakatu hemen jarraitzeko</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Unean YouTube webgunean saioa hasita dago</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Ezaugarri hau erabiltzeko, aldatu \'Bezero lehenetsia\' Web bezero batera</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">YouTube webgunean saioa hasi</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Web bezeroek bideoak erreparatuta gabe edo YouTube webgunean saioa hasituta joku ditzakete
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Web bezeroek bideoak saioa hasi gabe edo YouTube webgunean saioa hasita erreproduzi ditzakete
 
-• Saioa hasituta, kontu bat behar duten bideoak joku daitezke, adina mugatutako bideoak adibidez
+• Saioa hasita, kontu bat behar duten bideoak erreproduzi daitezke, adina mugatutako bideoak adibidez
 • Google-ren saioa hasten duten orria aplikazio honetan irekiko da
-• Saioa hasten dena joku ditzukezunen bideoak lortzeko soilik erabiltzen da
+• Saioa hasten dena erreproduzitzen dituzun bideoak lortzeko soilik erabiltzen da
 • Saioa hasten dena gailu honetan soilik gordetzen da
-• Web bezero bakoitzak bere saioa du, hautatutako bezero lehenetsugarriarentzat
+• Web bezero bakoitzak bere saioa du, hautatutako bezero lehenetsiarentzat
 
-Saioa hasteko, sakatu beheko jarraipena"</string>
+Saioa hasteko, sakatu beheko jarraitu"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Sarrera gorde da
 
 • Zure Morphe konfigurazioek ez dute YouTube webguneko sarrera inportatuko/esportatuko
-• Googlek sarrera amaituta, bideoak saioa hasi gabe joko dira berriro saioa hasi arte
-• Saioa itxilota, gailu honek ere YouTube webguneko saioa itxildu egingo du"</string>
+• Googlek sarrera amaituta, bideoak saioa hasi gabe erreproduzituko dira berriro saioa hasi arte
+• Saioa ixtean, gailu honek ere YouTube webguneko saioa itxiko du"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Web sarrera iraungi da, saiatu berriro saioa hasten</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">YouTube webguneko saioa itxita</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' eskuragarri ez da. Instalatu edo aktibatu saioa hasteko</string>
@@ -277,19 +277,19 @@ Saioa hasteko, sakatu beheko jarraipena"</string>
   <string name="morphe_prioritize_video_quality_dialog">Ezarpen hau desaktibatuta badago, bideo zaharrek ez dute kalitate aukerarik erakutsi ahal izango</string>
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">Desaktibatu DRC audioa</string>
-  <string name="morphe_disable_drc_audio_stream_summary">Jualdu audio originala, narasi dinaminiko konpresatuko bertsioaren ordez</string>
+  <string name="morphe_disable_drc_audio_stream_summary">Erreproduzitu audio originala, barruti dinamiko konprimituko bertsioaren ordez</string>
   <string name="morphe_disable_loudness_normalization_title">Desaktibu bolumen normalizazioa</string>
-  <string name="morphe_disable_loudness_normalization_summary">Jualdu audio gogorra bere bolumen originalean, maila estandar batean jaitsi beharrean</string>
+  <string name="morphe_disable_loudness_normalization_summary">Erreproduzitu audio ozena bere bolumen originalean, maila estandar batean jaitsi beharrean</string>
   <!-- misc.audio.focus.ignoreAudioFocusPatch -->
-  <string name="morphe_ignore_audio_focus_title">Ezaitz audio fokusa</string>
+  <string name="morphe_ignore_audio_focus_title">Ezikusi audio fokua</string>
   <string name="morphe_ignore_audio_focus_ai_hint">Nahasi soinua musika, jokoak, podcastak edo beste aplikazio baten stream-arekin, batak bestea pausetu gabe</string>
-  <string name="morphe_ignore_audio_focus_summary">Soinua play edo grabak egiten duten beste aplikazioekin baterara 재생 egiten du. Erregaleratzea ez da pausetu telefono-deiekin edo alarmekin}</string>
+  <string name="morphe_ignore_audio_focus_summary">Soinua erreproduzitzen edo grabatzen duten beste aplikazioekin batera erreproduzitzen da. Erreprodukzioa ez da pausatzen telefono-deiekin edo alarmekin</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Audioren jatorrizko hizkuntza behartu</string>
   <string name="morphe_force_original_audio_summary">Bideoaren jatorrizko audio-pista beti erreproduzitzen du, bertsio doblatua erabili beharrean</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Saltatu isiltasuna</string>
-  <string name="morphe_skip_silence_ai_hint">Sotua gabe duten zati isilak saltatu</string>
+  <string name="morphe_skip_silence_ai_hint">Soinurik gabeko zati isilak saltatu</string>
   <string name="morphe_skip_silence_summary">Bideo-audioko isiltasun-tarteak automatikoki saltatzen ditu</string>
   <string name="morphe_skip_silence_minimum_pause_title">Pausaren gutxieneko luzera</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Luzera honetako edo luzeagoak diren pausak soilik laburtzen dira. Hurrengo bideoa hasten denean aplikatzen da</string>
@@ -297,7 +297,7 @@ Saioa hasteko, sakatu beheko jarraipena"</string>
   <string name="morphe_video_effect_title">Bideo efektua</string>
   <string name="morphe_video_effect_entry_none">Itzalita</string>
   <string name="morphe_video_effects_custom_title">Editatu bideo efektuak</string>
-  <string name="morphe_video_effects_custom_summary">Aldatu, bizizatu, ezbatu edo gehitu bideo efektuak. Efektuak shader kodeak dira, beraz, AI chatbot batek berriak idatzi ditzake</string>
+  <string name="morphe_video_effects_custom_summary">Aldatu, berrizendatu, ezabatu edo gehitu bideo efektuak. Efektuak shader kodeak dira, beraz, AI chatbot batek berriak idatzi ditzake</string>
   <string name="morphe_video_effects_custom_empty">Ez dago bideo-efekturik. Sakatu Efektua gehitu bat egiteko</string>
   <string name="morphe_video_effects_custom_add">Efektua gehitu</string>
   <string name="morphe_video_effects_custom_restore">Lehenetsiak berreskuratu</string>
@@ -309,9 +309,9 @@ Saioa hasteko, sakatu beheko jarraipena"</string>
   <string name="morphe_video_effects_custom_error_message">"Bideoak efekturik gabe erakutsiko dira kodea konpondu arte. Eman errore hau kodea idatzi duen AI-ari:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kodea funtzio baten edo komentario baten barruan amaitzen da, beraz, kopiatzean edo pastingean mozketu egin da probabilitatez. Pastatutako testua %s karakteretan moztu egin daiteke.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kodea funtzio baten edo komentario baten barruan amaitzen da, beraz, kopiatzean edo itsasketan mozketu egin da probabilitatez. Pastatutako testua %s karakteretan moztu egin daiteke.
 
-Eskatu AI-ari kode laburragoa, edo pasteatu kodea zatietan"</string>
+Eskatu AI-ari kode laburragoa, edo itsatsi kodea zatietan"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopiatze errorea</string>
   <string name="morphe_video_effects_custom_save_anyway">Gorde hala ere</string>
   <string name="morphe_video_effects_custom_delete_title">Efektua ezabatu?</string>
@@ -360,13 +360,13 @@ Eskatu AI-ari kode laburragoa, edo pasteatu kodea zatietan"</string>
   <string name="morphe_debug_litho_entry_path_and_buffer">Bidebidea eta bufferra</string>
   <string name="morphe_debug_litho_user_dialog_message">"Aplikazioaren layout komponentak erregistratzen ditu, UI komponentu batzuen pantailako testuak barne.
 
-Honek komponentak identifikatzen lagun dezake filter personnaliserak sortzean.
+Honek komponentak identifikatzen lagun dezake filter pertsonalizatuak sortzean.
 
 Hala ere, honek erabiltzailearen datu batzuk ere erregistratuko ditu, zure IP helbidea adibidez"</string>
   <!-- Custom filter -->
   <string name="morphe_custom_filter_screen_title">Iragazki pertsonalizatua</string>
-  <string name="morphe_custom_filter_screen_summary">Konfiguratu kustomizazio-iragazkiak edozein komponenteari ezkutatzeko</string>
-  <string name="morphe_custom_filter_title">Aktibatu kustomizazio-iragazkia</string>
+  <string name="morphe_custom_filter_screen_summary">Konfiguratu iragazki pertsonalizatuak edozein komponenteari ezkutatzeko</string>
+  <string name="morphe_custom_filter_title">Aktibatu iragazki pertsonalizatua</string>
   <!-- 'Component path builder strings' is the technical name for identifying the Litho UI layout items to hide. This is an advanced feature and most users will never use this. -->
   <string name="morphe_custom_filter_strings_summary">Iragazteko osagaien bide-eraikitzaile kate-zerrenda, lerro bakoitzean bana</string>
   <string name="morphe_custom_filter_toast_invalid_syntax">Iragazki pertsonalizatu baliogabea: %s</string>
@@ -383,7 +383,7 @@ Hala ere, honek erabiltzailearen datu batzuk ere erregistratuko ditu, zure IP he
   <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG lokal spoofing-a (gomendatua)</string>
   <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API spoofing-a</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Eguneratu MicroG. Instalatutako bertsioak ez du stream spoofing-a onartzen</string>
-  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG stream spoofing-ak ez own dabil</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG stream spoofing-ak ez dabil</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
   <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG-k ez du bideoak erreproduziteko beharrezkoa lortu
 
@@ -391,7 +391,7 @@ Aktibatu \"Bideo-fluxuak imitatzea\" erreprodukzioa konponduz"</string>
   <string name="morphe_microg_stream_spoofing_dialog_turn_on">Aktibatu</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Aplikazio bertsioa imitatzea</string>
-  <string name="morphe_spoof_app_version_ai_hint">Apparen itxura eta diseinu zahagoa berreskuratu</string>
+  <string name="morphe_spoof_app_version_ai_hint">Apparen itxura eta diseinu zaharragoa berreskuratu</string>
   <string name="morphe_spoof_app_version_summary">Zerbitzariari bertsio zahar bat erabiltzen ari zarela pentsarazten dio, interfaze zaharren ezaugarriak berreskuratzeko</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Aplikazioaren bertsioa bertsio zaharrago batera faltsutuko da.
 
@@ -408,7 +408,7 @@ Gero desaktibatuz gero, gomendagarria da aplikazioaren datuak garbitzea UI akats
   <string name="morphe_app_refresh_rate_type_title">Gainidatzi freskatze-tasa</string>
   <string name="morphe_app_refresh_rate_type_entry_1">Beti</string>
   <string name="morphe_app_refresh_rate_type_entry_2">Erreprodukzioa zutik</string>
-  <string name="morphe_app_refresh_rate_type_entry_3">Erregengatzea pantaila osoan</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">Erreprodukzioa pantaila osoan</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Erreprodukzioa zutik eta pantaila osoan</string>
   <!-- layout.font.baseCustomFontPatch -->
   <string name="morphe_custom_font_type_title">Letra-tipoa</string>
@@ -419,19 +419,19 @@ Gero desaktibatuz gero, gomendagarria da aplikazioaren datuak garbitzea UI akats
   <string name="morphe_custom_font_file_invalid">Hautatutako fitxategia ez da TTF edo OTF letra-tipo bat</string>
   <string name="morphe_custom_font_failed_to_load">Letra pertsonalizatua ezin izan da kargatu eta desaktibatu da</string>
   <!-- layout.liquidglass.baseLiquidGlassPatch -->
-  <string name="morphe_glass_style_title">Itsas estiloa</string>
-  <string name="morphe_glass_style_summary">Itsas frostedak bere atzean dagoena blurratzen du; itsas likidoak, berriz, kurbatzen du. Itzaldu egiteak itsas efektua guztiz kentzea dakar, behean zer aukeratu den arrain</string>
+  <string name="morphe_glass_style_title">Beira estiloa</string>
+  <string name="morphe_glass_style_summary">Frostatutako beirak bere atzean dagoena lausotzen du; beira likidoak, berriz, kurbatzen du. Itzalita dagoenean, beira efektua guztietan desaktibatzen da, behean zer aukeratu den kontuan hartu gabe</string>
   <string name="morphe_glass_style_entry_frosted">Frostatua</string>
   <string name="morphe_glass_style_entry_liquid">Likidoa</string>
   <!-- layout.glassmenus.glassMenusPatch -->
   <string name="morphe_glass_menus_screen_title">Menuak</string>
-  <string name="morphe_glass_menus_title">Gactivate beilak menuak</string>
+  <string name="morphe_glass_menus_title">Gaitu beira-menuak</string>
   <string name="morphe_glass_menus_summary">Menuak eta beheko panelak beirale gisa erakusten ditu, hauen atzean dagoen edukia bluratuta</string>
-  <string name="morphe_glass_menus_opacity_summary">Menuak zenbat coverdu duen edukia bluratua (0 garbia da, 100 opaez)</string>
+  <string name="morphe_glass_menus_opacity_summary">Menuak zenbat estaltzen duen bluratutako edukia (0 garbia da, 100 opakua)</string>
   <string name="morphe_glass_menus_blur_title">Lausotu</string>
   <string name="morphe_glass_menus_blur_summary">Menua atzean dagoen edukia zenbat bluratzen den</string>
   <string name="morphe_glass_menus_dim_title">Iluntzea</string>
-  <string name="morphe_glass_menus_dim_summary">Beheko honekin inguruko pantaila zenbat iluntzen den</string>
+  <string name="morphe_glass_menus_dim_summary">Beheko orriaren inguruko pantaila zenbat iluntzen den</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <!-- Brief notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="morphe_ryd_failure_connection_timeout">Ez-gustuak une batez ez daude eskuragarri (APIak denbora gehiegi behar izan du)</string>
@@ -473,7 +473,7 @@ Ikusten ari zaren bideoaren IDa Return YouTube Dislike APIra bidaltzen da, eta z
   <string name="morphe_toolbar_screen_summary">Aukeratu zein osagai agertzen diren tresna-barran</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_group_content_title">Edukia</string>
-  <string name="morphe_settings_group_playback_title">Erregengatzea</string>
+  <string name="morphe_settings_group_playback_title">Erreprodukzioa</string>
   <string name="morphe_settings_group_integrations_title">Integrazioak</string>
   <string name="morphe_settings_group_app_title">Aplikazioa</string>
   <string name="morphe_comments_screen_title">Komentarioak</string>
@@ -506,7 +506,7 @@ Ikusten ari zaren bideoaren IDa Return YouTube Dislike APIra bidaltzen da, eta z
   <string name="morphe_change_start_page_entry_search">Bilaketa</string>
   <string name="morphe_change_start_page_entry_subscriptions">Harpidetzak</string>
   <string name="morphe_change_start_page_title">Hasi-orria</string>
-  <string name="morphe_change_start_page_ai_hint">Zein fitxategian edo orrialdean hasten den aplikazioa, adibidez, Hariztunetak, Arakaso edo Liburutegian</string>
+  <string name="morphe_change_start_page_ai_hint">Zein fitxan edo orrialdean hasten den aplikazioa, adibidez, Harpidetzak, Arakatu edo Liburutegian</string>
   <string name="morphe_action_buttons_screen_title">Ekintza-botoiak</string>
   <string name="morphe_flyout_menu_screen_title">Hegaleko menua</string>
   <string name="morphe_miniplayer_screen_title">Miniplayer-a</string>
@@ -524,10 +524,10 @@ Ikusten ari zaren bideoaren IDa Return YouTube Dislike APIra bidaltzen da, eta z
   <string name="morphe_copy_code">Kopiatu kodea</string>
   <string name="morphe_corner_radius_title">Izkinen erradioa</string>
   <string name="morphe_do_not_show_again">Ez erakutsi berriz</string>
-  <string name="morphe_download_force_4k_title">Force 4K deskarga eskuragarritasuna</string>
+  <string name="morphe_download_force_4k_title">Behartu 4K deskarga eskuragarritasuna</string>
   <string name="morphe_glass_opacity_title">Beira opakutasuna</string>
   <string name="morphe_header_logo_title">Goiburuko logotipoa</string>
-  <string name="morphe_header_logo_ai_hint">Hegiaren pantailaren goiko ezkerreko txokoan dagoen logotipoa</string>
+  <string name="morphe_header_logo_ai_hint">Hasierako pantailaren goiko ezkerreko txokoan dagoen logotipoa</string>
   <string name="morphe_hide_action_bar_title">Ezkutatu ekintza barra</string>
   <string name="morphe_hide_cast_button_title">Ezkutatu Cast botoia</string>
   <string name="morphe_hide_comments_button_title">Ezkutatu Iruzkinak botoia</string>
@@ -551,13 +551,13 @@ Ikusten ari zaren bideoaren IDa Return YouTube Dislike APIra bidaltzen da, eta z
   <string name="morphe_name">Izena</string>
   <string name="morphe_navigation_bar_glass_size_button_spacing">Botoien espazioa</string>
   <string name="morphe_navigation_bar_glass_size_buttons_shown">Erakutsitako botoiak: %1$s / %2$s</string>
-  <string name="morphe_navigation_bar_glass_size_height">Altura</string>
+  <string name="morphe_navigation_bar_glass_size_height">Altuera</string>
   <string name="morphe_navigation_bar_glass_size_width">Gehienezko zabalera</string>
   <string name="morphe_navigation_bar_glass_title">Gaitu nabigazio barra beirazkoa</string>
   <string name="morphe_navigation_buttons_order_title">Nabigazio-botoien ordena</string>
   <string name="morphe_navigation_buttons_order_summary">Arrastatu botoiak nabigazio barrako ordena aldatzeko</string>
   <string name="morphe_positive_number_invalid">Balioa zenbaki positibo bat izan behar da</string>
-  <string name="morphe_private_user_id_invalid">Hiztegi pribatuko erabiltzaile-IDak gutxienez 30 karaktereko luzera izan behar du</string>
+  <string name="morphe_private_user_id_invalid">Erabiltzaile-ID pribatuak gutxienez 30 karaktereko luzera izan behar du</string>
   <string name="morphe_private_user_id_title">Zure pribatuko erabiltzaile-IDa</string>
   <string name="morphe_rename">Berrizendatu</string>
   <string name="morphe_show_settings_button_title">Erakutsi Konfigurazio botoia</string>
@@ -583,8 +583,8 @@ Ikusten ari zaren bideoaren IDa Return YouTube Dislike APIra bidaltzen da, eta z
   <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
   <string name="morphe_discord_rpc_enabled_title">Gaitu Discord Rich Presence</string>
   <string name="morphe_discord_rpc_account_title">Discord kontua</string>
-  <string name="morphe_discord_rpc_account_login_failed">Ez izan ordna Discordean sartu: %s</string>
-  <string name="morphe_discord_rpc_account_no_browser">Ez izan ordna Discordean sartu, web aialaik etaik ez dago instalatuta</string>
+  <string name="morphe_discord_rpc_account_login_failed">Ezin izan da Discordean sartu: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Ezin izan da Discordean sartu, web nabigatzailerik ez dago instalatuta</string>
   <string name="morphe_discord_rpc_account_summary_discord_app">Ez da beharrezkoa, gailu honetako Discord aplikazioak zure jarduera erakusten du. Sakatu berriz ere sartzeko</string>
   <string name="morphe_discord_rpc_account_summary_logged_in">Sartuta %s gisa</string>
   <string name="morphe_discord_rpc_account_summary_logged_out">Sartuta ez dago. Sakatu sartzeko</string>
@@ -596,7 +596,7 @@ Ikusten ari zaren bideoaren IDa Return YouTube Dislike APIra bidaltzen da, eta z
   <string name="morphe_discord_rpc_custom_activity_name_title">Ekintza pertsonalizatuaren izena</string>
   <string name="morphe_discord_rpc_details_template_title">Lehen lerroa</string>
   <string name="morphe_discord_rpc_display_category_title">Bistaratzea</string>
-  <string name="morphe_discord_rpc_hide_when_paused_title">Ezkututu pausedean dagoenean</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Ezkutatu pausatuta dagoenean</string>
   <string name="morphe_discord_rpc_show_buttons_title">Botoia erakutsi</string>
   <string name="morphe_discord_rpc_show_timestamps_title">Denbora-zigilak erakutsi</string>
   <string name="morphe_discord_rpc_state_template_title">Bigarren lerroa</string>

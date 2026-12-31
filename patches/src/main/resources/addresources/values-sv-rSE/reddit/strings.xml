@@ -36,7 +36,7 @@ Second \"item\" text"</string>
   <string name="morphe_custom_font_selected_font">Valt typsnitt – %s</string>
   <!-- font.finerTextSizePatch -->
   <string name="morphe_finer_text_size_title">Finare textstorlek</string>
-  <string name="morphe_finer_text_size_summary">Inställningar $\rightarrow$ Tillgänglighet $\rightarrow$ Öka textstorlek går från 85% till 200% i finare steg</string>
+  <string name="morphe_finer_text_size_summary">Inställningar → Tillgänglighet → Öka textstorlek går från 85% till 200% i finare steg</string>
   <!-- font.forceSystemFontPatch -->
   <string name="morphe_force_system_font_title">Framtvinga systemtypsnitt</string>
   <string name="morphe_force_system_font_summary">Använd enhetens systemtypsnitt istället för Reddit Sans eller Roboto. Om du aktiverar den här inställningen inaktiveras även Eget typsnitt</string>
@@ -85,8 +85,8 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Stack-oskärpa</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Hur många kort i stacken som är suddiga. 0 stänger av det</string>
   <!-- layout.postcardstyle.postCardStylePatch -->
-  <string name="morphe_post_card_style_preview">Förhandsgranskning av ett vykort</string>
-  <string name="morphe_post_card_style_title">Vykortsstil</string>
+  <string name="morphe_post_card_style_preview">Förhandsgranskning av ett inläggskort</string>
+  <string name="morphe_post_card_style_title">Inläggskortsstil</string>
   <string name="morphe_post_card_style_summary">Hur inlägg med en bild, ett galleri eller en video ser ut i flöden</string>
   <string name="morphe_post_card_style_entry_reddit">Reddit-standard</string>
   <string name="morphe_post_card_style_entry_fade">Mjuk toning</string>
@@ -150,7 +150,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comment_avatars_title">Dölj användaravatarer i kommentarer</string>
   <string name="morphe_hide_comment_avatars_summary">Döljer avataren bredvid namnen på kommentarsförfattarna</string>
   <string name="morphe_hide_comment_community_badges_title">Dölj community-märken i kommentarer</string>
-  <string name="morphe_hide_comment_community_badges_summary">Döljer communityns prestationmärke bredvid namnen på kommentarförfattare</string>
+  <string name="morphe_hide_comment_community_badges_summary">Döljer communityns prestationsmärke bredvid namnen på kommentarförfattare</string>
   <string name="morphe_hide_comment_user_flairs_title">Dölj användarflairs i kommentarer</string>
   <string name="morphe_hide_comment_user_flairs_summary">Döljer flairen bredvid namnen på kommentarförfattare</string>
   <!-- layout.commentlines.colorizeCommentIndentLinesPatch -->
@@ -210,7 +210,7 @@ Second \"item\" text"</string>
   <!-- layout.flair.showFlairsInHomeFeedPatch -->
   <string name="morphe_show_flairs_in_home_feed_title">Visa flairer i hemkanalen</string>
   <string name="morphe_show_flairs_in_home_feed_summary">Visar flairer på inlägg i hemkanalen</string>
-  <string name="morphe_show_flairs_in_home_feed_user_dialog_message">Vissa inlägg kan visa en flair</string>
+  <string name="morphe_show_flairs_in_home_feed_user_dialog_message">Vissa inlägg kanske inte visar en flair</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Flödets media i full bredd</string>
   <string name="morphe_full_width_feed_media_summary">Visar bilder och videor kant till kant i flödet och på inläggssidan, utan sidoutfyllnad och rundade hörn</string>
@@ -227,7 +227,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_title">Anpassad fältstil</string>
   <string name="morphe_glass_navigation_bar_summary">Visar navigeringsfältet som en flytande kapsel över flödet. På surfplattor har sidofältet samma utseende</string>
   <string name="morphe_glass_navigation_bar_blur_title">Suddighet</string>
-  <string name="morphe_glass_navigation_bar_blur_summary">Hur mycket sidan bakom listen suddas ut när effekten är Frosted (Android 12 och senare). Vid 0, och före Android 12, är listen tonad</string>
+  <string name="morphe_glass_navigation_bar_blur_summary">Hur mycket sidan bakom fältet suddas ut när effekten är Frosted (Android 12 och senare). Vid 0, och före Android 12, är fältet tonat</string>
   <string name="morphe_glass_navigation_bar_color_title">Färg</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automatiskt</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Ljust</string>
@@ -342,7 +342,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Om du sveper uppåt i medievisaren öppnas kommentarerna istället för nästa inlägg. Svep åt sidan för nästa inlägg</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Inaktivera modernt användargränssnitt för startsidan</string>
-  <string name="morphe_disable_modern_home_ai_hint">Återställ det klassiska layouten för hem-feeden utan flikarna För dig och Följer</string>
+  <string name="morphe_disable_modern_home_ai_hint">Återställ den klassiska layouten för hem-feeden utan flikarna För dig och Följer</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Dölj fliken Följer</string>
   <string name="morphe_hide_following_tab_summary">Döljer fliken Följer i hemflödet</string>
@@ -555,7 +555,7 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">Inaktiverar NSFW-innehåll och NSFW-sökresultat för alla konton och anonym surfning. Detta kan inte ångras</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW-innehåll och NSFW-sökresultat kommer att inaktiveras för alla konton och anonymt surfande.
 
-Detta kan inte stängas av i appen. Endast rensning av appdata ångär detta"</string>
+Detta kan inte stängas av i appen. Endast rensning av appdata ångrar detta"</string>
   <string name="morphe_nsfw_blocked_title">NSFW-innehåll är permanent inaktiverat</string>
   <string name="morphe_nsfw_blocked_message">Det här innehållet är inte tillgängligt eftersom NSFW-innehåll är permanent inaktiverat</string>
   <string name="morphe_remove_nsfw_dialog_title">Ta bort varningsdialogruta för 18+</string>
@@ -765,7 +765,7 @@ Detta kan inte stängas av i appen. Endast rensning av appdata ångär detta"</s
   <string name="morphe_disable_home_feed_auto_refresh_summary">När du återvänder till appen efter ett tag laddas hemflödet inte längre om och flyttas till toppen. Dra för att uppdatera fungerar fortfarande</string>
   <!-- misc.chatbubbles.chatBubblesPatch -->
   <string name="morphe_chat_bubbles_title">Öppna chattar som bubblor</string>
-  <string name="morphe_chat_bubbles_summary">Håll ner en chatt i Inkorgen $\rightarrow$ Chattar och tryck på Öppna som bubbla för att hålla den i ett flytande fönster över andra appar. Första gången, välj Alla konversationer kan bubblas på Android-sidan som öppnas</string>
+  <string name="morphe_chat_bubbles_summary">Håll ner en chatt i Inkorgen → Chattar och tryck på Öppna som bubbla för att hålla den i ett flytande fönster över andra appar. Första gången, välj Alla konversationer kan bubblas på Android-sidan som öppnas</string>
   <string name="morphe_chat_bubbles_action">Öppna som bubbla</string>
   <string name="morphe_chat_bubbles_allow">Välj Alla konversationer kan bubblas, tryck sedan på Öppna som bubbla igen</string>
   <string name="morphe_chat_bubbles_notifications">Slå på Reddit-aviseringar för att använda chattbubblor</string>

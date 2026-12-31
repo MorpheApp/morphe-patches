@@ -493,8 +493,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">ڕێگە دەدات مینیپڵەیەرەکە بە ڕاکێشانی خوارەوە ببڕیت</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">گەڕانەوە پێش داخستنی بەرنامە ماڵەوە دەکاتەوە</string>
-  <string name="morphe_music_back_opens_home_summary">گەڕانەوە لە تابێکی تر تابی ماڵەوە دەکاتەوە. لەسەر تابی ماڵەوە، دوو جار گەڕانەوە بەرنامەکە دادەخات</string>
+  <string name="morphe_music_back_action_title">گەڕانەوە لە تاپێک</string>
+  <string name="morphe_music_back_action_entry_close_app">داخستنی ئەپەکە</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">کڕینی سەرەتا، دوو جار گەڕانەوە بۆ داخستن</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">کڕینی سەرەتا، یەک جار گەڕانەوە بۆ داخستن</string>
   <string name="morphe_music_back_opens_home_toast">دیسان گەڕانەوە بکە بۆ داخستنی بەرنامە</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">دوگمەی ماڵەوە بشارەوە</string>
@@ -726,6 +728,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_yandex_music_video_shot_title">وێنەی ڤیدیۆیی Yandex Music</string>
   <string name="morphe_music_yandex_music_video_shot_summary">وێنەی ڤیدیۆیی Yandex Music وەک پاشبنەمای پلەیەرەکە پیشان دەدات، ئەگەر گۆرانییەکە هەبێت. لە هەموو وڵاتاندا بەردەست نییە</string>
   <string name="morphe_music_artwork_background_brightness_title">ڕۆشنایی ڤیدیۆی پاشبنەما</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">شاردنی گڕادێنتی خوارەوە</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">ڤیدیۆکەی پشتەوە تا کۆتایی پلەیەرەکە پیشان دەدات، بەبێ ئەو گڕادێنتەی کە بەشی خوارەوەی دادەپۆشێت</string>
   <string name="morphe_music_apple_music_artwork_title">وێنەی جوڵاوەری Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">پیشاندانی پیشاندەی جوڵاوەی ئەلبوومی Apple Music لە پلەیەرەکەدا، ئەگەر ئەلبوومەکە هەبێت</string>
   <string name="morphe_music_animated_artwork_priority_title">وێنەی دڵخواز</string>
@@ -926,6 +930,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_current_button_summary">لە کاتی سکرۆڵ کردنی تێکستەکانی گۆرانی بە دەست، دوگمەیەک نیشان دەدات کە دەگەڕێتەوە بۆ ئەو دێڕەی کە لەو کاتەدا دەوترێت</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">پیشاندانی دوگمەی شاشەی تەواو</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">کاتێک بە دەست تێکستی گۆرانییەکە دەجوڵێنیت، دوگمەیەک پیشان دەدات کە تێکستەکە بۆ شاشەی تەواو فراوان دەکات</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">تێکستی گۆرانی بە شاشەی تەواو لە شێوەی ئاسۆیی</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">لەسەر تابلێتەکان لە شێوەی ئاسۆیی، دوگمەی تێکستی گۆرانی تێکستەکە بە شاشەی تەواو دەکاتەوە</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">بەرگ لە شاشەی تەواوی ئاسۆیی</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">بەرگی ئەلبەمەکە لە تەنیشت تێکستی گۆرانییەکە پیشان دەدات لە شێوەی ئاسۆیی؛ ناچالاکی بکە بۆ ئەوەی تێکستەکە تەواوی پانییەکە بەکاربهێنێت. بەرگەکە وەک کۆنترۆڵی سادەی لێدانیش کاردەکات: بەرەو چەپ یان ڕاست ڕابکێشه بۆ گۆڕینی گۆرانییەکان، بەرەو سەر یان خوارەوە ڕابکێشه بۆ گۆڕینی ناونیشان و خواندە، دابگرە بۆ لێدان یان وەستان، و فشارێکی درێژ بدە بۆ گۆڕینی شێوازەکانی بەرگەکە</string>
   <string name="morphe_music_lyrics_fullscreen_enter">تێکستی گۆرانی لە شاشەی تەواو</string>

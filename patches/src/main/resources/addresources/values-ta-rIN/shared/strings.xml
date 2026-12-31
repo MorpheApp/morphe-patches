@@ -23,18 +23,25 @@ Second \"item\" text"</string>
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
+  <string name="morphe_settings_save">சேமி</string>
+  <string name="morphe_settings_reset">மீட்டமை</string>
   <string name="morphe_settings_move_up">மேலே நகர்த்தவும்</string>
   <string name="morphe_settings_move_down">கீழே நகர்த்தவும்</string>
   <!-- %s is the name of the value -->
   <string name="morphe_settings_number_invalid">எண் அல்ல: %s</string>
+  <string name="morphe_settings_import">இறக்குமதி</string>
+  <string name="morphe_settings_search_hint">அமைப்புகளைத் தேடுங்கள்</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%2$s-இல் %1$s ஆன் செய்யப்பட்டுள்ளது</string>
   <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
   <string name="morphe_settings_search_bar_hint">%s தேடல்</string>
   <string name="morphe_settings_search_idle_description">Morphe அமைப்புகளைத் தேடுங்கள்</string>
+  <string name="morphe_settings_screen_info_title">பற்றி</string>
   <string name="morphe_settings_search_more_results">கூடுதல் முடிவுகள்</string>
   <string name="morphe_settings_search_bar_title">அமைப்புகளில் தேடல் பட்டையைக் காட்டு</string>
   <string name="morphe_settings_search_bar_summary">அமைப்புகள் பெயர் மற்றும் தேடல் பொத்தானுக்குப் பதிலாக, அமைப்புகள் திரை மொழி மற்றும் இதைப் பற்றி பொத்தான்களுடன் கூடிய தேடல் பட்டையைக் காட்டுகிறது</string>
+  <string name="morphe_settings_name_default_item">இயல்புநிலை</string>
+  <string name="morphe_settings_name_custom_item">தனிப்பயன்</string>
   <string name="morphe_settings_new_indicator_days_title">புதிய அமைப்புகளை முன்னிலைப்படுத்து</string>
   <string name="morphe_settings_new_indicator_days_summary">புதுப்பிப்பு மூலம் சேர்க்கப்பட்ட அமைப்புகள் மற்றும் விருப்பங்களின் அருகில் ஒரு புள்ளி காட்டப்படும் நாட்களின் எண்ணிக்கை</string>
   <string name="morphe_settings_new_indicator_days_off">ஆஃப்</string>
@@ -43,6 +50,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">அனைத்து அமைப்புகளையும் பார்த்ததாகக் குறிக்க வேண்டுமா?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">அனைத்து புதிய அமைப்புகள் மற்றும் விருப்பங்களிலிருந்தும் புள்ளி நீக்கப்படும். எதிர்கால புதுப்பிப்புகளால் சேர்க்கப்படும் அமைப்புகள் இன்னும் முன்னிலைப்படுத்தப்படும்</string>
   <string name="morphe_language_ai_hint">போனை விட வேறு மொழியில் செயலியைப் பயன்படுத்தவும்</string>
+  <string name="morphe_language_DEFAULT">செயலியின் மொழி</string>
   <string name="morphe_settings_export_private_data_warning">"உங்கள் அமைப்புகளில் API சாவி, குக்கீ அல்லது கணக்கு டோக்கன் போன்ற தனிப்பட்ட தரவுகள் உள்ளன.
 
 தனிப்பட்ட தரவுகள் கடவுச்சொல்லைப் போன்றவை, அவற்றை ஒருபோதும் பகிரக்கூடாது"</string>
@@ -94,15 +102,18 @@ Second \"item\" text"</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
   <string name="morphe_settings_about_people_more">மற்றும் மேலும் %s பேர்</string>
   <string name="morphe_settings_about_people_unavailable">பட்டியலை ஏற்ற முடியவில்லை</string>
+  <string name="morphe_settings_about_contributors_prior">முந்தைய மேம்பாடு</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_level_title">பிழைத்திருத்தப் பதிவு</string>
   <string name="morphe_debug_level_entry_disabled">முடக்கப்பட்டது</string>
   <string name="morphe_debug_level_entry_debug">பிழைத்திருத்தம்</string>
   <string name="morphe_debug_level_entry_verbose">விரிவான விவரங்கள்</string>
+  <string name="morphe_debug_export_logs_title">பிழைத்திருத்தப் பதிவுகளை ஏற்றுமதி செய்</string>
   <!-- Keep short, four of these are shown in one row. -->
   <!-- Keep short, four of these are shown in one row. -->
   <!-- Keep short, four of these are shown in one row. -->
   <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_bisect_start_button">தொடங்கு</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.microGSupportResourcePatch -->
   <string name="morphe_microg_screen_summary">MicroG விருப்பங்களை உள்ளமைக்கவும்</string>
@@ -117,11 +128,13 @@ Second \"item\" text"</string>
   <string name="microg_dialog_outdated_message">"உங்கள் MicroG v%1$s பழையதாகிவிட்டது, இது சிக்கல்களை ஏற்படுத்தக்கூடும்.
 
 தயவுசெய்து MicroG-ஐ சமீபத்திய பதிப்பு v%2$s-க்கு மேம்படுத்துங்கள்"</string>
+  <string name="microg_dialog_ignore_text">புறக்கணி</string>
   <string name="microg_dialog_conflict_message">"நிறுவப்பட்டுள்ள MicroG, Morphe-ஆல் பரிந்துரைக்கப்படவில்லை:
 
 %s
 
 அதை நீக்கத் தட்டவும், பின்னர் இந்த செயலியை மீண்டும் திறந்து Morphe MicroG-ஐ நிறுவவும்"</string>
+  <string name="microg_dialog_uninstall_text">நிறுவலை நீக்கு</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="morphe_microg_remote_auth_title">Google செயலிகளில் உள்நுழையவும்</string>
   <string name="morphe_microg_remote_auth_summary">MicroG வழியாக பிற Google செயலிகளில் உள்நுழைய அனுமதிக்கிறது</string>

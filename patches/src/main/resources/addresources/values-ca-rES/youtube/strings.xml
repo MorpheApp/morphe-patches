@@ -168,7 +168,9 @@ Cal iniciar sessió amb el vostre compte de Discord"</string>
   <string name="morphe_download_audio_language_title">Idioma d\'àudio de descàrrega preferit</string>
   <string name="morphe_download_audio_language_summary">Els vídeos sense una pista d\'àudio en aquest idioma descarreguen la pista per defecte</string>
   <string name="morphe_download_audio_language_summary_default">Les descàrregues guarden la pista d\'àudio per defecte del vídeo</string>
+  <string name="morphe_download_audio_language_summary_original">Les descàrregues desenvolupen la pista d\'àudio original del vídeo en lloc d\'una versió doblada</string>
   <string name="morphe_download_audio_language_entry_default">Pista d\'àudio per defecte</string>
+  <string name="morphe_download_audio_language_entry_original">Idioma original</string>
   <string name="morphe_download_quality_about_title">1080p no disponible</string>
   <string name="morphe_download_quality_about_summary">Si les descàrregues a l\'app no ofereixen 1080p, activa \'Simular dimensions del dispositiu\' a l\'ajust Advanced</string>
   <string name="morphe_export_video_download_load_failed">No s\'han pogut carregar els formats de vídeo</string>
@@ -861,10 +863,10 @@ Per accedir a la Configuració, activeu el botó de Configuració a través de:
   <string name="morphe_you_button_account_switcher_title">Accés directe al canvi de compte</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Mantingueu premut el botó \"Tu\" per obrir el canvi de compte</string>
-  <string name="morphe_you_tab_icon_title">Icona de la pestanya \'Tu\'</string>
+  <string name="morphe_you_tab_icon_title">Icona del botó You</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Imatge del compte</string>
   <string name="morphe_you_tab_icon_entry_generic">Icona genèrica del compte</string>
-  <string name="morphe_you_tab_icon_entry_library">Icona de la biblioteca de vídeos; la pestanya s\'anomena Biblioteca</string>
+  <string name="morphe_you_tab_icon_entry_library">Icona de la biblioteca de vídeos, i el botó es anomenat Biblioteca</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Botons de superposició</string>
   <string name="morphe_overlay_buttons_screen_summary">Tria quins botons apareixen sobre el reproductor de vídeo</string>
@@ -2651,11 +2653,21 @@ Si nota aquests problemes, desactivi aquest ajust"</string>
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Cal iniciar sessió a Android VR</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• La qualitat pot estar limitada a 720p</string>
-  <string name="morphe_spoof_video_streams_av1_title">Permetre AV1 de \'Android VR\' / \'visionOS\'</string>
-  <string name="morphe_spoof_video_streams_av1_summary">Permet la descodificació per programari d\'AV1 quan s\'utilitza el client \'Android VR\' / \'visionOS\'</string>
-  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Activar aquesta configuració pot utilitzar la descodificació AV1 per programari.
+  <string name="morphe_spoof_video_streams_av1_title">Permetre AV1 de \"Android VR\" / \"visionOS\"</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Permet la descodificació per programari AV1 quan s\'utilitza el client \'Android VR\' / \'visionOS\'</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"L'activació d'aquest ajust pot utilitzar la descodificació per programari AV1.
 
-La reproducció de vídeos amb AV1 pot tenir talls o pèrdues de fotogrames"</string>
+La reproducció de vídeo amb AV1 pot tenir talls o pèrdua de fotogrames"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Permetre la descodificació per programari AV1</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Utilitza el processador per descodificar AV1 si el dispositiu no té un descodificador AV1 per maquinari. La durada de la bateria pot ser molt baixa. Requereix que el \'Codec de vídeo\' estigui configurat com a \'Per defecte\'</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Avís: la durada de la bateria pot ser molt inferior
+
+La descodificació per programari d'AV1 utilitza el processador per a tot el vídeo:
+• La bateria s'esgotarà més ràpidament
+• El dispositiu pot sobreescalfar i anar més lent
+• La reproducció pot tenir salts, pèrdues de fotogrames o congelar-se
+
+Activeu aquesta opció només si accepteu aquests problemes. Si els noteu, desactiveu aquest ajust"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Variant de JavaScript del reproductor</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Mostrar la simulació a \'Estadístiques per a experts\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->

@@ -156,7 +156,7 @@ Android System WebView'ı açmak için Tamam'a dokunun"</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript motoru scriptlet\'leri</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Oynatıcı JavaScript'i yüklenmeden önce WebView'in (V8) JavaScript motorunda çalıştırılan JavaScript kodu
 
-Motor, yalnızca bunu gerektiren istemcilerin video akışlarını gizlemeden çıkarır"</string>
+Motor, yalnızca bunu gerektiren istemcilerin video akışlarının gizlemesini çözer"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript motoru scriptlet\'leri başarısız oldu: %s</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Web sitesi sayfa betikleri</string>
@@ -167,22 +167,22 @@ Bir hata, bu istemcilerin video akışlarını durdurabilir"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Sayfa yüklenmeye başladığında, sayfanın oynatıcısından önce her sayfada bir kez çalışır
 // Bir hata bildirimde gösterilir. Bir değişiklikten sonra uygulamayı yeniden başlatın
 
-// Set a value before the player of the page reads it
+// Sayfanın oynatıcısı okumadan önce bir değer ayarlar
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Wrap a function of the page, such as its network requests
+// Ağ istekleri gibi sayfanın bir işlevini sarmalar
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
 };
 
-// Change the data the page reads
+// Sayfanın okuduğu verileri değiştirir
 const parse = JSON.parse;
 JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Run code once the page is loaded. console.error is shown in the debug log
+// Sayfa yüklendikten sonra kodu bir kez çalıştırır. console.error hata ayıklama günlüğünde gösterilir
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>

@@ -493,8 +493,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">এটি আপনাকে মিনিপ্লেয়ারটি নিচের দিকে সোয়াইপ করে সরিয়ে ফেলতে দেয়</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">অ্যাপ বন্ধ করার আগে ব্যাক বোতাম হোম খোলে</string>
-  <string name="morphe_music_back_opens_home_summary">অন্য ট্যাব থেকে ফিরে গেলে হোম ট্যাব খোলে। হোম ট্যাবে দুবার ফিরে গেলে অ্যাপ বন্ধ হয়</string>
+  <string name="morphe_music_back_action_title">একটি ট্যাব থেকে ফিরে যাওয়া</string>
+  <string name="morphe_music_back_action_entry_close_app">অ্যাপটি বন্ধ করুন</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">হোম খুলুন, বন্ধ করতে দুবার ফিরে যান</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">হোম খুলুন, বন্ধ করতে একবার ফিরে যান</string>
   <string name="morphe_music_back_opens_home_toast">অ্যাপ বন্ধ করতে আবার ফিরে যান</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">হোম বোতামটি লুকান</string>
@@ -726,6 +728,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_yandex_music_video_shot_title">Yandex Music ভিডিও শট</string>
   <string name="morphe_music_yandex_music_video_shot_summary">গানের Yandex Music ভিডিও শট থাকলে তা প্লেয়ারের ব্যাকগ্রাউন্ড হিসেবে দেখায়। সব দেশে উপলব্ধ নয়</string>
   <string name="morphe_music_artwork_background_brightness_title">ব্যাকগ্রাউন্ড ভিডিওর উজ্জ্বলতা</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">নিচের গ্রেডিয়েন্ট হাইড করুন</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">প্লেয়ারের একদম নিচ পর্যন্ত ব্যাকগ্রাউন্ড ভিডিওটি দেখায়, নিচের অংশ হাইড করার গ্রেডিয়েন্ট ছাড়াই</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music অ্যানিমেটেড আর্টওয়ার্ক</string>
   <string name="morphe_music_apple_music_artwork_summary">অ্যালবামের Apple Music অ্যানিমেটেড আর্টওয়ার্ক থাকলে তা প্লেয়ারে দেখায়</string>
   <string name="morphe_music_animated_artwork_priority_title">পছন্দসই আর্টওয়ার্ক</string>
@@ -926,6 +930,8 @@ Rime Wordlist যে লিস্টগুলো পড়বে তা টিক �
   <string name="morphe_music_lyrics_show_current_button_summary">হাতে লিরিক্স স্ক্রল করার সময়, একটি বোতাম দেখায় যা গাওয়া লাইনে ফিরে যায়</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">ফুলস্ক্রিন বোতাম দেখান</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">হাতে লিরিক্স স্ক্রোল করার সময়, একটি বোতাম দেখায় যা লিরিক্সকে ফুল স্ক্রিন করে তোলে</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">ল্যান্ডস্কেপ মোডে ফুলস্ক্রিন লিরিক্স</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">ল্যান্ডস্কেপ মোডে ট্যাবলেটের ক্ষেত্রে, লিরিক্স বোতামটি ফুল স্ক্রিনে লিরিক্স খুলে দেয়</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">ল্যান্ডস্কেপ ফুলস্ক্রিনে কভার</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">ল্যান্ডস্কেপ মোডে লিরিক্সের পাশে অ্যালবাম কভার দেখায়; পুরো প্রস্থ ব্যবহার করতে লিরিক্সকে দিতে এটি বন্ধ করুন। কভারটি সাধারণ প্লেব্যাক নিয়ন্ত্রণ হিসেবেও কাজ করে: ট্র্যাক এড়িয়ে যেতে বাঁ বা ডানে সোয়াইপ করুন, শিরোনাম ও শিল্পী দেখাতে বা লুকাতে উপরে বা নিচে সোয়াইপ করুন, চালাতে বা বিরতি দিতে ট্যাপ করুন, এবং কভার স্টাইল বদলাতে দীর্ঘ-প্রেস করুন</string>
   <string name="morphe_music_lyrics_fullscreen_enter">ফুল স্ক্রিন লিরিক্স</string>

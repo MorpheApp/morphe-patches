@@ -162,7 +162,7 @@ Second \"item\" text"</string>
   <string name="morphe_export_video_download_progress">正在下載：%s%%</string>
   <string name="morphe_export_video_download_canceled">下載已取消</string>
   <string name="morphe_export_video_download_failed">無法下載</string>
-  <string name="morphe_export_video_download_playlist_unsupported">相簿和播放清單無法匯出至文件。請改為下載每首歌曲</string>
+  <string name="morphe_export_video_download_playlist_unsupported">專輯和播放清單無法匯出至文件。請改為下載每首歌曲</string>
   <string name="morphe_export_download_all_flyout_title">將全部匯出至裝置</string>
   <string name="morphe_export_download_all_started">正在匯出所有下載內容</string>
   <string name="morphe_export_download_all_title">所有下載</string>
@@ -247,7 +247,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_about_how_title">運作方式</string>
   <string name="morphe_music_crossfade_about_how_summary">"淡入淡出會根據您設定的持續時間和曲線，將一首歌的結尾與下一首歌的開頭重疊
 
-它在自動前進和手動跳過時運行， each 都有各自的開關。在自動前進時，混合將在歌曲結束前幾秒開始"</string>
+它在自動前進和手動跳過時運行，各自都有獨立的開關。在自動前進時，混合將在歌曲結束前幾秒開始"</string>
   <string name="morphe_music_crossfade_about_quirks_title">限制</string>
   <string name="morphe_music_crossfade_about_quirks_summary">"開啟交叉淡化時，音樂影片只會以音訊形式播放。長按隨機播放可暫停交叉淡化並觀看影片
 
@@ -462,7 +462,7 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">待播清單</string>
   <string name="morphe_change_start_page_entry_liked_music">喜歡的音樂</string>
   <string name="morphe_change_start_page_entry_moods_and_genres">心情與曲風</string>
-  <string name="morphe_change_start_page_entry_new_releases">個新發行版本</string>
+  <string name="morphe_change_start_page_entry_new_releases">新發行版本</string>
   <string name="morphe_change_start_page_entry_new_releases_albums">新發行 (專輯)</string>
   <string name="morphe_change_start_page_entry_new_releases_videos">新發行 (影片)</string>
   <string name="morphe_change_start_page_entry_uploads">上傳項目</string>
@@ -493,8 +493,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">允許透過在迷你播放器上滑動來關閉它</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">返回鍵先開啟首頁再關閉應用程式</string>
-  <string name="morphe_music_back_opens_home_summary">從其他分頁按返回會開啟首頁分頁。在首頁分頁上連按兩次返回會關閉應用程式</string>
+  <string name="morphe_music_back_action_title">從分頁返回</string>
+  <string name="morphe_music_back_action_entry_close_app">關閉應用程式</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">開啟「首頁」，返回兩次以關閉</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">開啟「首頁」，返回一次以關閉</string>
   <string name="morphe_music_back_opens_home_toast">再按一次返回鍵即可關閉應用程式</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">隱藏「首頁」按鈕</string>
@@ -520,7 +522,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_size_title">玻璃導航欄的大小與樣式</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">調整玻璃導航欄的高度、寬度、按鈕間距、不透明度和邊框亮度，並提供預覽。超出螢幕寬度的按鈕將被隱藏</string>
   <string name="morphe_music_navigation_bar_glass_full_width_title">全寬玻璃效果導覽列</string>
-  <string name="morphe_music_navigation_bar_glass_full_width_summary">將玻璃效果導覽列延伸至其設定的寬度，在 100% 時與迷你播放器一樣寬，且僅包含少量按鈕</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">將玻璃效果導覽列延伸至其設定的寬度，在 100% 時與迷你播放器一樣寬，也適用於按鈕較少的情況</string>
   <string name="morphe_music_navigation_bar_glass_round_title">圓角玻璃效果導覽列</string>
   <string name="morphe_music_navigation_bar_glass_round_summary">讓玻璃導覽列呈現圓角，而非像玻璃迷你播放器那樣的直角</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">玻璃模糊</string>
@@ -622,7 +624,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lastfm_token_status_failed">登入失敗：%s</string>
   <string name="morphe_music_lastfm_token_toast_saved">Last.fm 憑證已儲存！</string>
   <!-- 'scrobble' must be kept untranslated -->
-  <string name="morphe_music_scrobbling_timing_title">何时 scrobble</string>
+  <string name="morphe_music_scrobbling_timing_title">何時 scrobble</string>
   <string name="morphe_settings_music_scrobbling_metadata_title">Metadata 清理</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_title">清理 Metadata</string>
   <string name="morphe_music_scrobbling_metadata_cleanup_summary">在同步聆聽紀錄之前自動清理標題、藝人和專輯中的常見雜亂內容（例如「官方影片」、「復刻版」、「現場」）</string>
@@ -653,7 +655,7 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_placeholders_summary">預留位置：{song.name}、{artist.name}、{album.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">在播放暫停時從您的設定檔中移除曲目</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">清理元資料</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">移除如 \"Official Video」、「Remastered」及 \"- Topic\" 等冗餘資訊</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">移除如 \"Official Video\"、「Remastered」及 \"- Topic\" 等冗餘資訊</string>
   <string name="morphe_discord_rpc_animated_artwork_title">顯示動態封面</string>
   <string name="morphe_discord_rpc_animated_artwork_summary">"如果已開啟動態封面，則顯示歌曲的動態封面；如果正在播放影片，則顯示簡短的動態預覽
 
@@ -726,6 +728,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_yandex_music_video_shot_title">Yandex Music 影片片段</string>
   <string name="morphe_music_yandex_music_video_shot_summary">如果歌曲具有 Yandex Music 影片片段，則將其顯示為播放器的背景。並非所有國家/地區均可用</string>
   <string name="morphe_music_artwork_background_brightness_title">背景影片亮度</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">隱藏底部漸層</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">將背景影片顯示至播放器底部，而不使用隱藏其下半部分的漸層</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music 動態封面</string>
   <string name="morphe_music_apple_music_artwork_summary">如果專輯具有動畫封面，則在播放器中顯示 Apple Music 的動畫專輯封面</string>
   <string name="morphe_music_animated_artwork_priority_title">首選封面</string>
@@ -926,6 +930,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_current_button_summary">手動捲動歌詞時，顯示一個可跳回目前演唱行數的按鈕</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">顯示全螢幕按鈕</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">手動捲動歌詞時，顯示可將歌詞擴展至全螢幕的按鈕</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">橫向模式全螢幕歌詞</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">在平板電腦的橫向模式中，「歌詞」按鈕會以全螢幕開啟歌詞</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">全螢幕橫向顯示封面</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">在橫向模式下於歌詞旁顯示專輯封面；關閉後歌詞可使用整個寬度。封面兼作簡易播放控制：左右滑動可切換曲目，上下滑動可切換顯示標題和歌手，點選可播放或暫停，長按可循環切換封面樣式</string>
   <string name="morphe_music_lyrics_fullscreen_enter">全螢幕歌詞</string>
@@ -1272,7 +1278,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">此曲目的 QuickLRC 積分已用完</string>
   <string name="morphe_music_lyrics_about_summary">"歌詞是根據標題和藝人進行匹配的，不尋常的元數據可能會導致找不到結果或版本錯誤。請使用重新整理來切換版本。標有 * 的提供商需要權杖。所有已啟用的提供商並不總是按照您的順序請求，而是根據其回應速度進行回應。
 
-歌詞來自與 Morphe 無關、不受其贊助或認可的第三方服務。每項服務均按原樣使用：歌詞、其可用性和其許可權仍歸這些服務及其許可方所有，使用這些服務可能受其服務條款的約束。傳送到已啟用服務的僅是您請求的查詢內容 —— 標題、藝人，以及在該服務需要時提供影片 ID。選用的 AI 端點和 QuickLRC 轉錄僅在您配置後運行，並接收歌詞文本或曲目的影片 URL"</string>
+歌詞來自與 Morphe 無關、不受其贊助或認可的第三方服務。每項服務均按原樣使用：歌詞、其可用性和其授權仍歸這些服務及其許可方所有，使用這些服務可能受其服務條款的約束。傳送到已啟用服務的僅是您請求的查詢內容 —— 標題、藝人，以及在該服務需要時提供影片 ID。選用的 AI 端點和 QuickLRC 轉錄僅在您配置後運行，並接收歌詞文本或曲目的影片 URL"</string>
   <string name="morphe_music_lyrics_source_advice_summary">僅啟用您使用的提供者，或保持預設值 - 不斷請求可能會使小型社群歌詞網站不堪負荷</string>
   <string name="morphe_music_lyrics_hide_info_title">隱藏來源標示</string>
   <string name="morphe_music_lyrics_hide_info_summary">在歌詞畫面中隱藏來源標示</string>
@@ -1302,7 +1308,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_use_ai_section_title">使用 AI 檢測段落</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">僅在使用者提供的提供者未提供如副歌或主歌等段落標記，而由您的 OpenAI 相容模型檢測時使用。編輯此行也會打開其提示詞</string>
   <string name="morphe_music_lyrics_share_use_ai_title">分享卡片 AI</string>
-  <string name="morphe_music_lyrics_share_use_ai_summary">將選定的歌詞總結成一個故事，並為故事卡片提取關鍵字元素。編輯該行可配置共用的 OpenAI 兼容端點及其兩個提示詞</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">將選定的歌詞總結成一個故事，並為故事卡片提取關鍵字元素。編輯該行可配置共用的 OpenAI 相容端點及其兩個提示詞</string>
   <string name="morphe_music_lyrics_ai_config_story_prompt_label">故事提示詞</string>
   <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">關鍵字提示詞</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">API 端點 URL（例如 https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions）</string>
@@ -1689,7 +1695,7 @@ Second \"item\" text"</string>
   <string name="morphe_live_chat_translate_deepl_api_key_summary">您的 DeepL API 金鑰。如果 DeepL 失敗，例如達到金鑰的每月限制時，將使用 Google 翻譯</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">例如：隱藏升級按鈕、顯示歌詞、跳過贊助片段</string>
-  <string name="morphe_settings_assistant_offtopic_note">我只能找到自訂和修改 YouTube Music 應用程式的設定。請嘗試輸入例如 \"隱藏更新按鈕\" 或 \"顯示歌詞\"</string>
+  <string name="morphe_settings_assistant_offtopic_note">我只能找到自訂和修改 YouTube Music 應用程式的設定。請嘗試輸入例如 \"隱藏升級按鈕\" 或 \"顯示歌詞\"</string>
   <string name="morphe_music_builtin_restricted_mode_title">受限模式</string>
   <string name="morphe_music_builtin_restricted_mode_path">設定 &gt; 一般 &gt; 受限模式</string>
   <string name="morphe_music_builtin_restricted_mode_does">隱藏可能包含成人內容的歌曲和影片</string>

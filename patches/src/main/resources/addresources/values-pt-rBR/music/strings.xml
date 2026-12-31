@@ -493,8 +493,10 @@ Pausar o crossfade para assistir a um videoclipe pode deixar alguns vídeos pret
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Permite dispensar o miniplayer deslizando-o para baixo</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Voltar abre a Início antes de fechar o app</string>
-  <string name="morphe_music_back_opens_home_summary">Voltar de outra aba abre a aba Início. Na aba Início, voltar duas vezes fecha o app</string>
+  <string name="morphe_music_back_action_title">Voltando de uma guia</string>
+  <string name="morphe_music_back_action_entry_close_app">Fechar o app</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Abrir Início, voltar duas vezes para fechar</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Abrir Início, voltar uma vez para fechar</string>
   <string name="morphe_music_back_opens_home_toast">Volte mais uma vez para fechar o app</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Ocultar botão Início</string>
@@ -513,7 +515,7 @@ Pausar o crossfade para assistir a um videoclipe pode deixar alguns vídeos pret
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Traz de volta a aba de clipes musicais curtos na barra inferior</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Mostrar botão Inscrições</string>
-  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Abre uma página com os novos vídeos, álbuns e singles dos artistas e canais que você inscreveu, do mais recente para o mais antigo</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Abre uma página com os novos vídeos, álbuns e singles dos artistas e canais que você segue, do mais recente para o mais antigo</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Mostrar botão Downloads</string>
   <string name="morphe_music_navigation_bar_glass_summary">Exibe a barra de navegação como uma cápsula translúcida, arredondada e flutuante</string>
@@ -540,7 +542,7 @@ Pausar o crossfade para assistir a um videoclipe pode deixar alguns vídeos pret
   <string name="morphe_music_miniplayer_glass_title">Ativar efeito de vidro</string>
   <string name="morphe_music_miniplayer_glass_summary">Exibe o miniplayer flutuante como um cartão de vidro translúcido e arredondado</string>
   <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Mesclar com a barra de navegação</string>
-  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Exibe o miniplayer glass e a barra de navegação glass como um único cartão glass. Requer a barra de navegação glass</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Exibe o miniplayer de vidro e a barra de navegação de vidro como um único cartão de vidro. Requer a barra de navegação de vidro</string>
   <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Use o miniplayer normal nas letras e comentários</string>
   <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">Exibe o miniplayer padrão em vez do cartão de vidro enquanto as letras, comentários ou a fila de reprodução estiverem abertos</string>
   <string name="morphe_music_miniplayer_glass_style_title">Estilo do miniplayer de vidro</string>
@@ -726,6 +728,8 @@ O banco de dados é licenciado sob a ODC Open Database License (ODbL). As entrad
   <string name="morphe_music_yandex_music_video_shot_title">Vídeos curtos do Yandex Music</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Mostra o vídeo curto do Yandex Music como plano de fundo do player, se a música possuir um. Não disponível em todos os países</string>
   <string name="morphe_music_artwork_background_brightness_title">Brilho do vídeo de fundo</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Ocultar gradiente inferior</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Exibe o vídeo de fundo até a parte inferior do player, sem o gradiente que oculta a sua parte inferior</string>
   <string name="morphe_music_apple_music_artwork_title">Capa do álbum animada do Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">Mostra a arte animada do álbum do Apple Music no player, se o álbum possuir uma</string>
   <string name="morphe_music_animated_artwork_priority_title">Arte preferida</string>
@@ -811,7 +815,7 @@ Tabulações separam as colunas: a palavra, a leitura e, opcionalmente, o peso d
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Limpar Cache de Seção de IA</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$s conjuntos de seções)</string>
   <string name="morphe_music_lyrics_cache_card_ai_category_title">Cache de IA do Cartão</string>
-  <string name="morphe_music_lyrics_cache_clear_card_ai_title">Limpar cache de IA de cartõesão</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">Limpar cache de IA de cartões</string>
   <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$s itens)</string>
   <string name="morphe_music_lyrics_cache_confirm_card_ai">Excluir %1$s MB (%2$s itens) de cartões de história e palavras-chave em cache mantidos neste dispositivo?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Cache Temporário de Deslocamento</string>
@@ -891,7 +895,12 @@ Etapas:
   <string name="morphe_music_musixmatch_token_toast_cleared">Musixmatch: token do usuário limpo</string>
   <string name="morphe_music_musixmatch_token_toast_invalid">Musixmatch: token de usuário inválido — verifique e tente novamente</string>
   <string name="morphe_music_youtube_cookies_title">YouTube Cookies</string>
-  <string name="morphe_music_youtube_cookies_dialog_instruction">"Cole a string completa de cookies (pares chave=valor separados por ponto e vírgula)
+  <string name="morphe_music_youtube_cookies_dialog_instruction">"Cole seus cookies do YouTube para consultar legendas e timetext do YouTube.
+
+Etapas:
+1. Abra youtube.com em um navegador e faça login
+2. Abra o DevTools (F12) → Application → Cookies → youtube.com
+3. Copie a string completa de cookies (pares chave=valor separados por ponto e vírgula)
 
 Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID, LOGIN_INFO"</string>
   <string name="morphe_music_youtube_cookies_toast_saved">YouTube: cookies salvos</string>
@@ -921,6 +930,8 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_show_current_button_summary">Ao rolar a letra manualmente, mostra um botão que retorna para a linha que está sendo cantada</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Exibir botão de tela cheia</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Ao rolar as letras manualmente, mostra um botão que expande as letras para tela cheia</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Letras em tela cheia no modo paisagem</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">Em tablets no modo paisagem, o botão de Letras abre as letras em tela cheia</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Capa em tela cheia horizontal</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Mostra a capa do álbum ao lado da letra na orientação paisagem; desative para que a letra use toda a largura. A capa funciona também como controles de reprodução simples: deslize para a esquerda ou direita para pular faixas, deslize para cima ou para baixo para alternar o título e o artista, toque para reproduzir ou pausar e pressione por mais tempo para alternar entre estilos de capa</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Letras em tela cheia</string>
@@ -1186,7 +1197,7 @@ Aplica-se a ambos os limites. Em 1,75, quatro caracteres de largura total contam
   <string name="morphe_music_lyrics_credit_line_regex_title">Marcadores de linha de informação</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Se as letras forem filtradas incorretamente para a parte inferior, ajuste ou limpe este campo. Marcadores separados por vírgula: linhas que contêm um marcador seguido de dois pontos são mostradas como informações de crédito na parte inferior. Deixe vazio para desativar</string>
   <string name="morphe_music_lyrics_force_capitalize_title">Normalização de texto</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Normaliza a capitalização das letras das letras: a primeira letra de cada linha, o pronome \"I\" e abreviações comuns em latim, cirílico e grego, mantendo i.e./e.g./т.д./π.χ. em letras minúsculas e deixando intocadas as palavras com capitalização mista intencional</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Normaliza a capitalização das letras: a primeira letra de cada linha, o pronome \"I\" e abreviações comuns em latim, cirílico e grego, mantendo i.e./e.g./т.д./π.χ. em letras minúsculas e deixando intocadas as palavras com capitalização mista intencional</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Remover pontuação final</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Remove pontos finais, vírgulas, dois-pontos e pontos e vírgulas ao final das linhas da letra. Pontos de interrogação, pontos de exclamação, reticências, aspas e colchetes são mantidos</string>
   <string name="morphe_music_lyrics_han_form_title">Conversão chinesa</string>
@@ -1404,7 +1415,7 @@ As letras vêm de serviços de terceiros sem afiliação, patrocínio ou endosso
   <string name="morphe_music_smart_loudness_confirm_gain">Aumentar faixas quietas em até +%s dB? Partes barulhentas serão comprimidas e o Crossfade limita trilhas entrelaçadas, mas o áudio ainda pode clipar e distorcer</string>
   <string name="morphe_music_smart_loudness_song_boost">Aumento de volume das músicas</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">Pede até o dobro da amplitude do sinal (+6 dB). Maiores ganhos podem causar distorção, especialmente em trilhas altas</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Aumentar todas as músicas em %s%%? Altos ganhos podem causar picos e distorção. Altos volumes podem danificar sua audição, falantes e fones de ouvido</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Aumentar o volume de todas as músicas em %s%%? Um ganho maior pode causar saturação e distorção. O volume alto pode prejudicar sua audição e danificar os alto-falantes e os fones de ouvido</string>
   <string name="morphe_music_show_sound_studio_player_button_title">Mostrar botão Sound Studio</string>
   <string name="morphe_music_show_sound_studio_player_button_summary">Exibe um botão na barra superior do player para alterar o som. Pressione e segure o botão para ativar ou desativar os efeitos</string>
   <string name="morphe_music_sound_studio_title">Sound Studio</string>

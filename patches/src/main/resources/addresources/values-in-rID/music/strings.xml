@@ -146,7 +146,7 @@ Second \"item\" text"</string>
   <string name="morphe_download_force_1080p_summary">Menyimpan unduhan 1080p meskipun YouTube Music memilih kualitas yang lebih rendah, jika perangkat ini dapat memutarnya</string>
   <string name="morphe_download_force_4k_summary">Menyimpan unduhan 1440p dan 4K meskipun YouTube Music memutuskan bahwa perangkat ini tidak dapat memutarnya</string>
   <string name="morphe_music_sync_in_app_downloads_title">Tampilkan lagu yang diunduh</string>
-  <string name="morphe_music_sync_in_app_downloads_summary">Menu lagu menampilkan Unduh untuk lagu yang telah diunduh, dan Unduh meminta untuk menghapus lagu yang diunduh</string>
+  <string name="morphe_music_sync_in_app_downloads_summary">Menu lagu menampilkan Diunduh untuk lagu yang telah diunduh, dan Unduh meminta untuk menghapus lagu yang diunduh</string>
   <string name="morphe_export_download_folder_title">Ekspor unduhan</string>
   <string name="morphe_export_download_folder_summary">"Ekspor lagu dan video yang disimpan di dalam aplikasi ke penyimpanan perangkat Anda menggunakan menu flyout unduhan di dalam aplikasi. Ketuk untuk mengganti folder ekspor
 
@@ -199,9 +199,9 @@ Folder ekspor: %s"</string>
   <string name="morphe_music_hide_library_liked_music_summary">Menyembunyikan \'Musik yang disukai\' di tab Koleksi</string>
   <string name="morphe_music_hide_library_artists_title">Sembunyikan artis</string>
   <string name="morphe_music_hide_library_artists_summary">Menyembunyikan artis di tab Koleksi</string>
-  <string name="morphe_music_hide_no_connection_bar_title">Sembunyikan bil \'Tidak ada koneksi\'</string>
-  <string name="morphe_music_hide_no_connection_bar_summary">Menyembunyikan bil status koneksi dan perintah luring di bagian bawah layar</string>
-  <string name="morphe_music_hide_no_connection_bar_ai_hint">Menghapus bil bawah yang menunjukkan Tidak ada koneksi, Koneksi buruk atau Kembali daring, serta perintah luring yang tertaut ke unduhan</string>
+  <string name="morphe_music_hide_no_connection_bar_title">Sembunyikan bilah \'Tidak ada koneksi\'</string>
+  <string name="morphe_music_hide_no_connection_bar_summary">Menyembunyikan bilah status koneksi dan perintah luring di bagian bawah layar</string>
+  <string name="morphe_music_hide_no_connection_bar_ai_hint">Menghapus bilah bawah yang menunjukkan Tidak ada koneksi, Koneksi buruk atau Kembali daring, serta perintah luring yang tertaut ke unduhan</string>
   <string name="morphe_music_hide_list_shelves_title">Sembunyikan rak daftar</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Menghapus baris lagu dan daftar putar vertikal dari feed beranda dan jelajahi</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel Lirik</string>
@@ -493,8 +493,10 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Mengizinkan untuk menutup pemutar mini dengan mengusapnya ke bawah</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Kembali membuka Beranda sebelum menutup aplikasi</string>
-  <string name="morphe_music_back_opens_home_summary">Kembali dari tab lain membuka tab Beranda. Di tab Beranda, kembali dua kali akan menutup aplikasi</string>
+  <string name="morphe_music_back_action_title">Kembali dari tab</string>
+  <string name="morphe_music_back_action_entry_close_app">Tutup aplikasi</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Buka Beranda, kembali dua kali untuk menutup</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Buka Beranda, kembali sekali untuk menutup</string>
   <string name="morphe_music_back_opens_home_toast">Tekan kembali sekali lagi untuk menutup aplikasi</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Sembunyikan tombol Beranda</string>
@@ -726,6 +728,8 @@ Database ini dilisensikan di bawah ODC Open Database License (ODbL). Entri dari 
   <string name="morphe_music_yandex_music_video_shot_title">Cuplikan video Yandex Music</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Menampilkan cuplikan video Yandex Music sebagai latar belakang pemutar, jika lagu tersebut memilikinya. Tidak tersedia di semua negara</string>
   <string name="morphe_music_artwork_background_brightness_title">Kecerahan video latar belakang</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Sembunyikan gradien bawah</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Menampilkan video latar belakang hingga bagian bawah pemutar, tanpa gradien yang menyembunyikan bagian bawahnya</string>
   <string name="morphe_music_apple_music_artwork_title">Karya seni animasi Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">Menampilkan artwork album animasi dari Apple Music di pemutar, jika album tersebut memilikinya</string>
   <string name="morphe_music_animated_artwork_priority_title">Karya seni pilihan</string>
@@ -852,7 +856,7 @@ Langkah-langkah:
 
 Langkah-langkah untuk menempel cookie:
 1. Masuk di open.spotify.com
-2. Buka DevTools $\rightarrow$ Application $\rightarrow$ Cookies $\rightarrow$ open.spotify.com
+2. Buka DevTools → Application → Cookies → open.spotify.com
 3. Salin nilai \"sp_dc\""</string>
   <string name="morphe_music_spotify_login_title">Masuk ke Spotify</string>
   <string name="morphe_music_spotify_login_confirm">"Halaman login Spotify terbuka di aplikasi ini, dan cookie sp_dc akan disimpan setelah Anda masuk.
@@ -926,6 +930,8 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_show_current_button_summary">Saat menggulir lirik secara manual, menampilkan tombol yang melompat kembali ke baris yang sedang dinyanyikan</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Tampilkan tombol layar penuh</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Saat menggulir lirik secara manual, menampilkan tombol yang memperluas lirik ke layar penuh</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Lirik layar penuh dalam mode lanskap</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">Pada tablet dalam mode lanskap, tombol Lirik membuka lirik dalam layar penuh</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Sampul dalam layar penuh lanskap</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Menampilkan sampul album di samping lirik dalam mode lanskap; matikan agar lirik menggunakan lebar penuh. Sampul juga berfungsi sebagai kontrol pemutaran sederhana: geser ke kiri atau kanan untuk melewati lagu, geser ke atas atau bawah untuk mengganti tampilan judul dan artis, ketuk untuk memutar atau menjeda, dan tekan lama untuk beralih gaya sampul</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Lirik layar penuh</string>
@@ -1185,7 +1191,7 @@ Berlaku untuk kedua batas. Pada 1,75, empat karakter lebar penuh dihitung sebaga
   <string name="morphe_music_lyrics_embedding_filter_title">Gunakan filter kemiripan LiteRT-LM</string>
   <string name="morphe_music_lyrics_embedding_filter_summary">Juga menghapus baris dan dekorasi judul yang cocok dengan filter yang Anda simpan, menggunakan model embedding on-device yang diunduh. Kata benda khusus dan stopwords hanya melindungi teks. Membutuhkan model pencarian AI; tidak dapat diaktifkan sampai model tersebut diunduh</string>
   <string name="morphe_music_lyrics_custom_regex_title">Regex metadata</string>
-  <string name="morphe_music_lyrics_custom_regex_summary">Ekspresi reguler diterapkan pada judul, artis, dan album sebelum mencari lirik dan saat menilai apakah dua judul cocok. Biarkan kosong untuk menonaktifkan keduanya. Default menghapus keramaian umum seperti \"Official Video\", \"Remaster\", \"【插曲】\", dan \"- Topic\"</string>
+  <string name="morphe_music_lyrics_custom_regex_summary">Ekspresi reguler diterapkan pada judul, artis, dan album sebelum mencari lirik dan saat menilai apakah dua judul cocok. Biarkan kosong untuk menonaktifkan keduanya. Default menghapus kekacauan umum seperti \"Official Video\", \"Remaster\", \"【插曲】\", dan \"- Topic\"</string>
   <string name="morphe_music_lyrics_text_filter_title">Regex filter lirik</string>
   <string name="morphe_music_lyrics_text_filter_summary">Regular expression hanya diterapkan pada teks lirik asli (bukan terjemahan atau romanisasi). Biarkan kosong untuk menonaktifkan</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Penanda baris info</string>
@@ -1246,11 +1252,11 @@ Ketuk dua kali di bawah untuk merekam segmen SponsorBlock"</string>
   <string name="morphe_music_lyrics_refreshed">Segarkan</string>
   <string name="morphe_music_lyrics_transcribe_key_title">Kunci API QuickLRC</string>
   <string name="morphe_music_lyrics_transcribe_key_summary">QuickLRC mentranskripsikan atau menyelaraskan waktu lirik untuk trek saat ini</string>
-  <string name="morphe_music_lyrics_transcribe_key_set_summary">Kunci QuickLRC disimpan. Gunakan tombol susun dalam dialog pencarian lirik, atau ajakan panel ketika trek tidak memiliki lirik</string>
+  <string name="morphe_music_lyrics_transcribe_key_set_summary">Kunci QuickLRC disimpan. Gunakan tombol penyelarasan dalam dialog pencarian lirik, atau ajakan panel ketika trek tidak memiliki lirik</string>
   <string name="morphe_music_lyrics_transcribe_key_saved">Kunci API QuickLRC telah disimpan</string>
   <string name="morphe_music_lyrics_transcribe_key_rejected">QuickLRC tidak menerima kunci tersebut</string>
   <string name="morphe_music_lyrics_transcribe_key_cleared">Kunci API QuickLRC telah dihapus</string>
-  <string name="morphe_music_lyrics_transcribe_key_dialog_instruction">QuickLRC memberi waktu pada lirik yang tidak memiliki waktu, atau mentranskripsinya dari trek, dengan biaya kredit. Dengan kunci yang ditetapkan, trek tanpa lirik menawarkan transkripsi dan dialog pencarian mendapatkan tombol penyusunan</string>
+  <string name="morphe_music_lyrics_transcribe_key_dialog_instruction">QuickLRC memberi waktu pada lirik yang tidak memiliki waktu, atau mentranskripsinya dari trek, dengan biaya kredit. Dengan kunci yang ditetapkan, trek tanpa lirik menawarkan transkripsi dan dialog pencarian mendapatkan tombol penyelarasan</string>
   <string name="morphe_music_lyrics_transcribe_align">Permintaan penyelarasan QuickLRC</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Menyelaraskan</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Terapkan penyelarasan</string>
@@ -1267,7 +1273,7 @@ Ketuk dua kali di bawah untuk merekam segmen SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_working">Mentranskripsi</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripsi dibatalkan</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Hanya trek yang diputar dari YouTube yang dapat ditranskripsi</string>
-  <string name="morphe_music_lyrics_transcribe_no_text">1 lirik untuk diselaraskan - melainkan ditranskripsikan</string>
+  <string name="morphe_music_lyrics_transcribe_no_text">Tidak ada lirik untuk diselaraskan - melainkan ditranskripsikan</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC tidak dapat memproses trek ini</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">Kredit QuickLRC telah habis untuk trek ini</string>
   <string name="morphe_music_lyrics_about_summary">"Lirik dicocokkan berdasarkan judul dan artis, metadata yang tidak biasa mungkin tidak menemukan apa pun atau versi yang salah. Gunakan refresh untuk mengganti versi. Penyedia yang ditandai * memerlukan token. Semua penyedia yang diaktifkan tidak selalu diminta sesuai urutan Anda, tetapi merespons berdasarkan kecepatan mereka.

@@ -29,7 +29,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_reset_color">Atiestatīt krāsu</string>
   <string name="morphe_settings_move_up">Pārvietot uz augšu</string>
   <string name="morphe_settings_move_down">Pārvietot uz leju</string>
-  <string name="morphe_settings_color_invalid">Negaidīta krāsa</string>
+  <string name="morphe_settings_color_invalid">Nederīga krāsa</string>
   <!-- %s is the name of the value -->
   <string name="morphe_settings_number_invalid">Nav skaitlis: %s</string>
   <string name="morphe_settings_restart_title">Nepieciešams restartēt</string>
@@ -77,12 +77,12 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_custom_item_hint">Ievadiet nosaukumu</string>
   <string name="morphe_settings_name_empty_warning">Nosaukums nedrīkst būt tukšs</string>
   <string name="morphe_settings_new_indicator_days_title">Izcelt jaunus iestatījumus</string>
-  <string name="morphe_settings_new_indicator_days_summary">Dienu skaits, kad blakus ar atjauninājumu pievienotajām iestatījumiem un opcijām tiek rādīts punkts</string>
+  <string name="morphe_settings_new_indicator_days_summary">Dienu skaits, kad blakus ar atjauninājumu pievienotajiem iestatījumiem un opcijām tiek rādīts punkts</string>
   <string name="morphe_settings_new_indicator_days_off">Izslēgts</string>
   <string name="morphe_settings_new_indicator_clear_title">Atzīmēt visus iestatījumus kā redzētus</string>
   <string name="morphe_settings_new_indicator_clear_summary">Noņemt punktu no visiem jaunajiem iestatījumiem un opcijām</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Atzīmēt visus iestatījumus kā redzētus?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Punktums tiekdzēsts no visiem jauniem iestatījumiem un opcijām. Nākamajos atjauninājumos pievienotie iestatījumi joprojām būs izcelti</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Punktums tiek dzēsts no visiem jauniem iestatījumiem un opcijām. Nākamajos atjauninājumos pievienotie iestatījumi joprojām būs izcelti</string>
   <string name="morphe_show_menu_icons_title">Rādīt Morphe iestatījumu ikonas</string>
   <string name="morphe_settings_menu_copy_path">Kopēts: %s</string>
   <string name="morphe_language_title">Morphe valoda</string>
@@ -99,9 +99,9 @@ Lai tulkotu jaunas valodas vai uzlabotu esošos tulkojumus, apmeklējiet morphe.
   <string name="morphe_settings_export_file">Eksportēt failā</string>
   <string name="morphe_settings_export_file_success">Iestatījumi veiksmīgi eksportēti</string>
   <string name="morphe_settings_export_file_failed">Iestatījumu eksportēšana neizdevās</string>
-  <string name="morphe_settings_export_private_data_warning">"Jūsu iestatījumos ir privāti dati, piemēram, API atslēga, failu cookie vai konta marķērs.
+  <string name="morphe_settings_export_private_data_warning">"Jūsu iestatījumos ir privāti dati, piemēram, API atslēga, sīkdatne vai konta marķērs.
 
-Privāti dati ir līdzīgi paroles, un tos nedrīkst nekad kopīgot"</string>
+Privāti dati ir līdzīgi parolei, un tos nedrīkst nekad kopīgot"</string>
   <string name="morphe_settings_copy_too_large_title">Iestatījumi pārāk lieli, lai tos kopētu</string>
   <string name="morphe_settings_copy_too_large_message">"Jūsu iestatījumi ir pārāk apjomīgi, lai dažas tastatūras tos varētu kopēt, un daļa no iestatījumiem var tikt zaudēta.
 
@@ -114,7 +114,7 @@ Eksportējiet iestatījumus failā, lai saglabātu visus, vai arī kopējiet bez
   <!-- %s is the path of the folder the settings file is saved to -->
   <string name="morphe_auto_export_summary_location">Saglabāt %s</string>
   <string name="morphe_auto_export_change_folder">Mainīt mapi</string>
-  <string name="morphe_auto_export_turn_off">Izeslēgt</string>
+  <string name="morphe_auto_export_turn_off">Izslēgt</string>
   <string name="morphe_auto_export_existing_title">Iestatījumu fails jau eksistē</string>
   <!-- %s is the name of the settings file -->
   <string name="morphe_auto_export_existing_message">Importēt iestatījumus no %s vai aizstāt failu ar pašreizējiem iestatījumiem?</string>
@@ -165,9 +165,9 @@ Eksportējiet iestatījumus failā, lai saglabātu visus, vai arī kopējiet bez
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_screen_title">Atkļūdošana</string>
   <string name="morphe_debug_screen_summary">Konfigurēt papildu izstrādātāja iespējas un diagnostikas žurnālus</string>
-  <string name="morphe_debug_level_title">Atklādes žurnāls</string>
+  <string name="morphe_debug_level_title">Atkļūdošanas žurnāls</string>
   <string name="morphe_debug_level_entry_disabled">Atspējots</string>
-  <string name="morphe_debug_level_entry_debug">Atklāde</string>
+  <string name="morphe_debug_level_entry_debug">Atkļūdošana</string>
   <string name="morphe_debug_level_entry_verbose">Detalizēts</string>
   <string name="morphe_debug_toast_on_error_title">Rādīt paziņojumu par Morphe kļūdu</string>
   <string name="morphe_debug_toast_on_error_user_dialog_message">"Izslēdzot kļūdu paziņojumus, tiek slēpti visi Morphe kļūdu paziņojumi.
@@ -200,11 +200,11 @@ Jūs nesaņemsiet paziņojumus par nevēlamiem notikumiem"</string>
   <string name="morphe_debug_feature_flags_manager_toast_copied">Funkciju karogi kopēti starpliktuvē</string>
   <string name="morphe_debug_feature_flags_manager_toast_no_flags">Restartējiet lietotni, lai izmantotu šo iestatījumu</string>
   <string name="morphe_debug_feature_flags_manager_import_export_title">Eksportēt un importēt</string>
-  <string name="morphe_debug_feature_flags_manager_import_success">Importēti %s funkciju karodzi</string>
+  <string name="morphe_debug_feature_flags_manager_import_success">Importēti %s funkciju karogi</string>
   <string name="morphe_debug_feature_flags_manager_import_failed">Nav atrastu funkciju karogu</string>
   <string name="morphe_debug_feature_flags_manager_export_file_success">Funkciju karogi eksportēti veiksmīgi</string>
   <string name="morphe_debug_feature_flags_manager_export_file_failed">Funkciju karogu eksportēšana neizdevās</string>
-  <string name="morphe_debug_feature_flags_manager_import_file_success">Funkciju karogi ielādēti, nospiediet Saglabāt, lai tos pielāgotu</string>
+  <string name="morphe_debug_feature_flags_manager_import_file_success">Funkciju karogi ielādēti, nospiediet Saglabāt, lai tos piemērotu</string>
   <string name="morphe_debug_feature_flags_manager_import_file_failed">Faila nolasīšana neizdevās</string>
   <string name="morphe_debug_feature_flags_manager_bisect_title">Binārā meklēšana</string>
   <string name="morphe_debug_feature_flags_manager_bisect_start_message">"Atrod, kurš funkciju karogs izraisa lietotnes uzvedību.
@@ -283,7 +283,7 @@ Ja akumulatora optimizācijas netiek mainītas, iespējams, varat novērot:
   <string name="morphe_microg_remote_auth_not_available">Nepieciešams atjaunināt uz jaunāko MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Atvērt sistēmas kopīgošanas logu</string>
-  <string name="morphe_open_system_share_sheet_summary">Satura kopīšanas laikā atver sistēmas kopīšanas izvēlni vietā lietotnes izvēlnes</string>
+  <string name="morphe_open_system_share_sheet_summary">Satura kopīgošanas laikā atver sistēmas kopīgošanas izvēlni vietā lietotnes izvēlnes</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">Lietotnes saites apstrāde</string>
   <string name="morphe_link_handling_summary">Konfigurēt saites, lai tās atvērtu šajā lietotnē</string>
@@ -316,8 +316,8 @@ Ja vēlaties vismazāk problēmu, tad &lt;b&gt;atinstalējiet&lt;/b&gt; šo un l
   <!-- misc.crashlog.crashLogPatch -->
   <string name="morphe_crash_log_saved_documents">Avārijas žurnāls saglabāts lietotāja dokumentos: %s</string>
   <string name="morphe_crash_log_saved">Avārijas žurnāls saglabāts: %s</string>
-  <string name="morphe_crash_log_native_saved_documents">Dzeltenējuma žurnāls saglabāts lietotāja dokumentos: %s</string>
-  <string name="morphe_crash_log_native_saved">Dzeltenējuma žurnāls saglabāts: %s</string>
+  <string name="morphe_crash_log_native_saved_documents">Vietējais avārijas žurnāls saglabāts lietotāja dokumentos: %s</string>
+  <string name="morphe_crash_log_native_saved">Vietējais avārijas žurnāls saglabāts: %s</string>
   <!-- Default video quality of YouTube, YouTube Music and Reddit -->
   <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
   <string name="morphe_video_quality_default_entry_1">Automātiski</string>
@@ -360,7 +360,7 @@ Ja vēlaties vismazāk problēmu, tad &lt;b&gt;atinstalējiet&lt;/b&gt; šo un l
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Meklējiet iestatījumus, aprakstot to, ko vēlaties. Izmanto ierīces Gemma AI</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI meklēšana ir pieejama jaunākos tālruņos</string>
   <string name="morphe_settings_ai_search_delete_title">Dzēst AI meklēšanas lejupielādi?</string>
-  <string name="morphe_settings_ai_search_delete_message">Atbrīvo %s. Ja jūs vēlreiz izvēlēsies Gemma Embeddings, tas tiks atjaunoti lejupklādēts, izmantojot Wi-Fi</string>
+  <string name="morphe_settings_ai_search_delete_message">Atbrīvo %s. Ja jūs vēlreiz izvēlēsies Gemma Embeddings, tas tiks atkal lejupielādēts, izmantojot Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">Dzēst</string>
   <string name="morphe_settings_ai_search_delete_keep">Atstāt</string>
   <string name="morphe_settings_assistant_downloading">Sagatavoju Gemini… %s%%</string>
@@ -371,20 +371,20 @@ Ja vēlaties vismazāk problēmu, tad &lt;b&gt;atinstalējiet&lt;/b&gt; šo un l
   <string name="morphe_settings_assistant_model_failed">AI meklēšanu šajā tālrunī neizdevās startēt. Tā vietā tiek izmantota vārdu meklēšana</string>
   <string name="morphe_settings_assistant_model_download">Lejupielādēt AI meklēšanu</string>
   <string name="morphe_settings_assistant_model_download_title">Lejupielādēt AI meklēšanu?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI meklēšana atrod iestatījumus pēc jūsu nodoma, nevis tikai pēc ievadītiem vārdiem. Tas vienreiz lejupklādē %s un darbojas jūsu tālrunī, tāpēc jūsu ievadītie dati nekad neatstāj ierīci</string>
+  <string name="morphe_settings_assistant_model_download_message">AI meklēšana atrod iestatījumus pēc jūsu nodoma, nevis tikai pēc ievadītiem vārdiem. Tas vienreiz lejupielādē %s un darbojas jūsu tālrunī, tāpēc jūsu ievadītie dati nekad neatstāj ierīci</string>
   <string name="morphe_settings_assistant_model_download_confirm">Lejupielādēt</string>
   <string name="morphe_settings_assistant_model_cancel">Atcelt lejupielādi</string>
   <string name="morphe_settings_assistant_model_downloading">Lejupielādē AI meklēšanu… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Lejupielādes pārbaude...</string>
   <string name="morphe_settings_assistant_model_loading">AI meklēšanas startēšana...</string>
   <string name="morphe_settings_assistant_model_indexing">Sagatavo AI meklēšanu… %s%%</string>
-  <string name="morphe_settings_assistant_model_download_failed">Lejupklādēšana neizdevās. Pārbaudiet savienojumu un mēģiniet vēlreiz</string>
-  <string name="morphe_settings_assistant_model_no_space">Nepieciešams vairāk glabāšanas vietas. Lejupklādēšanai nepieciešams %s brīvas vietas</string>
+  <string name="morphe_settings_assistant_model_download_failed">Lejupielādēšana neizdevās. Pārbaudiet savienojumu un mēģiniet vēlreiz</string>
+  <string name="morphe_settings_assistant_model_no_space">Nepieciešams vairāk glabāšanas vietas. Lejupielādēšanai nepieciešams %s brīvas vietas</string>
   <string name="morphe_settings_assistant_no_match">Morphe vēl neprot to izdarīt</string>
   <string name="morphe_settings_assistant_reason_match">Atbilst \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Augstāk minējis %s</string>
   <string name="morphe_settings_assistant_more">Citi iestatījumi, kas varētu palīdzēt</string>
   <string name="morphe_settings_assistant_builtin_header">%s pašos iestatījumos</string>
-  <string name="morphe_settings_assistant_builtin_help">Kliediet, lai atvērtu %s iestatījumus, pēc tam sekojiet norādītajam ceļam</string>
+  <string name="morphe_settings_assistant_builtin_help">Pieskarieties, lai atvērtu %s iestatījumus, pēc tam sekojiet norādītajam ceļam</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, atver %2$s iestatījumus</string>
 </resources>

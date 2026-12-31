@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">Ավտոմատ հերթագրման կառավարում</string>
   <string name="morphe_autoplay_control_ai_hint">Կանխեք հաջորդ տեսանյութի ինքնաբեր միացումը, երբ մեկը ավարտվում է</string>
-  <string name="morphe_autoplay_control_summary">Ավելացնում է նվագարկման կոճակ և կանոն հաջորդ տեսանյութի համար: Ցուցակները և հերթերը շարունակվում են, Mix-ը կանգնում է որոշակի քանակությամբ տեսանյութերից հետո, իսկ առաջարկվող տեսանյութը երբեք չի նվագվում: Չափելու համար սեղմեք կոճակը՝ հաջորդ ռեժիմի համար, սեղմեք և պահեք՝ ցուցակի համար:</string>
+  <string name="morphe_autoplay_control_summary">Ավելացնում է նվագարկման կոճակ և կանոն հաջորդ տեսանյութի համար: Ցուցակները և հերթերը շարունակվում են, Mix-ը կանգնում է որոշակի քանակությամբ տեսանյութերից հետո, իսկ առաջարկվող տեսանյութը երբեք չի նվագվում: Հպեք կոճակը՝ հաջորդ ռեժիմի համար, սեղմեք և պահեք՝ ցուցակի համար:</string>
   <string name="morphe_autoplay_mix_length">Mix. %s տեսանյութ</string>
   <string name="morphe_autoplay_mix_no_limit">Mix. առանց սահմանափակման</string>
   <string name="morphe_autoplay_mix_stop_after_title">Mix-ի տևողությունը</string>
@@ -55,21 +55,21 @@ Second \"item\" text"</string>
   <string name="morphe_autoplay_mode_entry_2">Մեկ անգամ</string>
   <string name="morphe_autoplay_mode_entry_3">Անջատված</string>
   <!-- interaction.cast.castingPatch -->
-  <string name="morphe_cast_screen_title">Тրանսլյացիա</string>
+  <string name="morphe_cast_screen_title">Տրանսլյացիա</string>
   <string name="morphe_cast_screen_summary">Պահպանեք Cast սեսիայի կապը և տրանսլյացիա իրականացրեք առանց գովազդների</string>
   <string name="morphe_cast_ad_free_cast_menu_title">Ցուցադրել Cast սարքերը առանց գովազդների Cast մենյուում</string>
   <string name="morphe_cast_ad_free_cast_menu_summary">Այս ցանցի Cast սարքերի ցանկը երկրորդ անգամ ներկայացվում է Cast մենյուում որպես \"(առանց գովազդների)\": Ընտրելով դրանցից մեկը՝ տեսանյութը կնվագի առանց գովազդների՝ այս հեռախոսի միջոցով</string>
   <string name="morphe_cast_ad_free_casting">Հեռարձակում %s-ի վրա</string>
   <string name="morphe_cast_ad_free_codecs_title">Տեսանյութերի կոդեկներ</string>
-  <string name="morphe_cast_ad_free_codecs_summary">Ավելի նոր կոդեկները ապահովում են ավելի լավ որակ և ավելի բարձր կետայնություն, սակայն հին Cast սարքերը հնարավոր է չunterstütեն դրանք</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Ավելի նոր կոդեկները ապահովում են ավելի լավ որակ և ավելի բարձր լուծաչափ, սակայն հին Cast սարքերը հնարավոր է չաջակցեն դրանք</string>
   <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (բոլոր սարքերի համար, մինչև 1080p)</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 և VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 և AV1</string>
   <string name="morphe_cast_ad_free_failed">Չհաջողվեց հեռարձակել %s-ի վրա</string>
   <string name="morphe_cast_ad_free_min_quality_title">Տրանսլյացիայի նվազագույն որակ</string>
-  <string name="morphe_cast_ad_free_min_quality_summary">Օգտագործում է այս որակը կամ ավելի բարձրը, եթե հասանելի է: Բարձր կարգավորումները կարող ենបերել բուֆերացման</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Օգտագործում է այս որակը կամ ավելի բարձրը, եթե հասանելի է: Բարձր կարգավորումները կարող են բերել բուֆերացման</string>
   <string name="morphe_cast_ad_free_min_quality_entry_none">Առանց նվազագույնի</string>
-  <string name="morphe_cast_ad_free_no_streams">Այս տեսանյութը հնարավոր չէ հեռարձակել առանց գովազդների: Ուղի հեռարձակումները չեն աջակցվի</string>
+  <string name="morphe_cast_ad_free_no_streams">Այս տեսանյութը հնարավոր չէ հեռարձակել առանց գովազդների: Ուղիղ հեռարձակումները չեն աջակցվի</string>
   <string name="morphe_cast_ad_free_notification_channel">Հեռարձակում առանց գովազդների</string>
   <string name="morphe_cast_ad_free_pause">Դադարեցնել</string>
   <string name="morphe_cast_ad_free_play">Նվագարկել</string>
@@ -109,24 +109,24 @@ Second \"item\" text"</string>
   <string name="morphe_comment_search_cleared">Որոնումը մաքրված է: Փոխեք տեսակավորման հերթականությունը կամ նորից բացեք մեկնաբանությունները՝ բոլոր մեկնաբանությունները ցուցադրելու համար</string>
   <string name="morphe_comment_search_hint">Փնտրվող բառերը</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
-  <string name="morphe_continue_watching_prompt_title">«Շարունակե՞լ դիտումը» հրդեհում</string>
+  <string name="morphe_continue_watching_prompt_title">«Շարունակե՞լ դիտումը» հուշում</string>
   <string name="morphe_continue_watching_prompt_entry_1">Լռելյայն</string>
   <string name="morphe_continue_watching_prompt_entry_2">Անջատված է</string>
   <string name="morphe_continue_watching_prompt_entry_3">Անջատված է, միշտ ցույց տալ ավտոմատ նվագարկման հետհաշվարկը</string>
   <!-- interaction.copytext.copyTextPatch -->
   <string name="morphe_copy_comments_title">Պատճենել մեկնաբանությունները</string>
   <string name="morphe_copy_comments_summary">Սեղմեք և պահեք մեկնաբանությունը՝ այն պատճենելու համար</string>
-  <string name="morphe_copy_comments_success">Մեկնաբանությունը պատճենվեց հիշողության մեջ</string>
+  <string name="morphe_copy_comments_success">Մեկնաբանությունը պատճենվեց սեղմատախտակին</string>
   <string name="morphe_copy_post_text_title">Պատճենել գրառման տեքստը</string>
   <string name="morphe_copy_post_text_summary">Սեղմած պահեք գրառումը՝ դրա ամբողջ տեքստը պատճենելու համար, այլ ոչ թե դրա մի մասը ընտրելու համար</string>
   <string name="morphe_copy_select_text_title">Ընտրել նկարագրությունների և հրապարակումների տեքստը</string>
   <string name="morphe_copy_select_text_summary">Սեղմեք և պահեք տեսանյութի նկարագրությունը կամ հրապարակումը՝ դրա ցանկացած մասը ընտրելու և պատճենելու համար</string>
   <string name="morphe_copy_select_text_copy_all">Պատճենել ամբողջը</string>
   <string name="morphe_copy_select_text_dialog_title">Ընտրել տեքստը</string>
-  <string name="morphe_copy_select_text_success">Տեքստը պատճենվեց հիշողության մեջ</string>
+  <string name="morphe_copy_select_text_success">Տեքստը պատճենվեց սեղմատախտակին</string>
   <string name="morphe_copy_video_title_title">Պատճենել տեսանյութի վերնագիրը</string>
   <string name="morphe_copy_video_title_summary">Սեղմեք և պահեք տեսանյութի վերնագիրը՝ այն պատճենելու համար</string>
-  <string name="morphe_copy_video_title_success">Տեսանյութի վերնագիրը պատճենվեց հիշողության մեջ</string>
+  <string name="morphe_copy_video_title_success">Տեսանյութի վերնագիրը պատճենվեց սեղմատախտակին</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_copy_video_link_button_title">Ցուցադրել «Պատճենել տեսանյութի հղումը» կոճակը</string>
   <string name="morphe_copy_video_link_button_summary">Հպեք՝ տեսանյութի հղումը պատճենելու համար, հպեք և սեղմեք՝ ժամանակային նշումով պատճենելու համար</string>
@@ -136,7 +136,7 @@ Second \"item\" text"</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Ժամանակային նշումով հղումը պատճենվեց սեղմատախտակին</string>
   <string name="morphe_shorts_copy_link_flyout_title">Պատճենել հղումը</string>
   <string name="morphe_shorts_copy_link_flyout_button_title">Ցուցադրել «Պատճենել հղումը» կոճակը Shorts-ի մենյուում</string>
-  <string name="morphe_shorts_copy_link_flyout_button_summary">Ավելացնում է «Պատճենել հղումը» կայցուկը Shorts-ի նվագարկիչի մենյուին: Հղումը ներառում է ժամանակային նշում, եթե միացված է «Պատճենել ժամանակային նշումը լռելյայն» տարբերակը</string>
+  <string name="morphe_shorts_copy_link_flyout_button_summary">Ավելացնում է «Պատճենել հղումը» տարրը Shorts-ի նվագարկիչի մենյուին: Հղումը ներառում է ժամանակային նշում, եթե միացված է «Պատճենել ժամանակային նշումը լռելյայն» տարբերակը</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Ցուցադրում է տեսանյութը, որը դուք դիտում եք, ձեր Discord-ի օգտատիրոջ պրոֆիլի կարգավիճակում</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence-ը ցուցադրում է նվագարկվող տեսանյութը ձեր Discord պրոֆիլում
@@ -149,7 +149,7 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Ալիքի անունը</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Տեսանյութի վերնագիրը</string>
   <string name="morphe_discord_rpc_button_label_summary">Տեսանյութը բացող կոճակի տեքստը</string>
-  <string name="morphe_discord_rpc_placeholders_summary">Տեղադրնշաններ՝ {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_placeholders_summary">Տեղապահներ՝ {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Հեռացնել տեսանյութը ձեր պրոֆիլից, երբ նվագարկումը դադարեցված է</string>
   <string name="morphe_discord_rpc_animated_artwork_title">Ցույց տալ անիմացիոն նախադիտում</string>
   <string name="morphe_discord_rpc_animated_artwork_summary">"Ցույց տալ տեսանյութի կարճ անիմացիոն նախադիտում՝ նրա մանրապատկերի փոխարեն, եթե տեսանյութն ունի այն
@@ -168,7 +168,9 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">Աուդիո ներբեռնման նախընտրելի լեզուն</string>
   <string name="morphe_download_audio_language_summary">Այս լեզվով ձայնային տրեկ չունեցող տեսանյութերի համար պահպանվում է լռելյայն տրեկը</string>
   <string name="morphe_download_audio_language_summary_default">Ներբեռնումների ժամանակ պահպանվում է տեսանյութի լռելյայն ձայնային տրեկը</string>
+  <string name="morphe_download_audio_language_summary_original">Ներբեռնումները պահպանում են տեսանյութի բնօրինակ ձայնային գիծը՝ դուբլյաժված տարբերակի փոխարեն</string>
   <string name="morphe_download_audio_language_entry_default">Լռելյայն ձայնային տրեկ</string>
+  <string name="morphe_download_audio_language_entry_original">Բնօրինակ լեզու</string>
   <string name="morphe_download_quality_about_title">1080p-ն հասանելի չէ</string>
   <string name="morphe_download_quality_about_summary">Եթե հավելվածի ներսում ներբեռնումները չեն առաջարկում 1080p, ապա «Ընդլայնված կարգավորումներ» բաժնում միացրեք \"Սարքի չափսերի կեղծումը\"</string>
   <string name="morphe_export_video_download_load_failed">Չհաջողվեց բեռնել տեսանյութի ձևաչափերը</string>
@@ -199,7 +201,7 @@ Second \"item\" text"</string>
   <string name="morphe_external_downloader_quick_options">Բոլոր տարբերակները</string>
   <string name="morphe_external_downloader_quick_video">Տեսանյութ</string>
   <string name="morphe_external_downloader_quick_video_quality">Full HD (1080p)</string>
-  <string name="morphe_feed_download_flyout_button_title">Հարկադիր ներբեռնման կետ թռիչքային մենյուում</string>
+  <string name="morphe_feed_download_flyout_button_title">Հարկադիր ներբեռնման կետ լողացող մենյուում</string>
   <string name="morphe_feed_download_flyout_button_summary">Ավելացնում է ներբեռնման կետ այն ֆիդի տեսանյութերի մենյուներում, որոնք չունեն այդպիսին</string>
   <string name="morphe_shorts_download_flyout_button_title">Ցուցադրել ներբեռնումը Shorts-երի մենյուում</string>
   <string name="morphe_shorts_download_flyout_button_summary">Ավելացնում է ներբեռնման տարբերակը Shorts-ի նվագարկիչի մենյուին</string>
@@ -217,14 +219,14 @@ Second \"item\" text"</string>
   <string name="morphe_disable_haptic_feedback_zoom_title">Անջատել զոմի հապտիկ արձագանքը</string>
   <!-- interaction.holdgesture.holdGesturePatch -->
   <string name="morphe_hold_gesture_screen_title">Սեղմելու ժեստ</string>
-  <string name="morphe_hold_gesture_screen_summary">Փոխեք և ստափակեք վերարտադրման արագությունը, ինչպես նաև կատարեք գործողություններ՝ սեղմելով, պահելով և քաշելով</string>
+  <string name="morphe_hold_gesture_screen_summary">Փոխեք և սառեցրեք վերարտադրման արագությունը, ինչպես նաև կատարեք գործողություններ՝ սեղմելով, պահելով և քաշելով</string>
   <string name="morphe_hold_gesture_title">Միացնել սեղմելու ժեստը</string>
-  <string name="morphe_hold_gesture_summary">Տեսանյութը սեղմելուն և պահելուն կարող է հաջորդել քաշումը: Սեղմած պահելու ընթացքում արագությունը հավասար է սեղմելու և պահելու կայացման արագությանը</string>
+  <string name="morphe_hold_gesture_summary">Տեսանյութը սեղմելուն և պահելուն կարող է հաջորդել քաշումը: Սեղմած պահելու ընթացքում արագությունը հավասար է սեղմելու և պահելու վերարտադրման արագությանը</string>
   <string name="morphe_hold_gesture_dialog_title">Սեղմելու և պահելու ժեստը միացված է</string>
   <string name="morphe_hold_gesture_dialog_turn_off">Անջատել սեղմելու և պահելու ժեստը</string>
   <string name="morphe_hold_gesture_frame_failed">Չհաջողվեց պահպանել կադրը</string>
   <string name="morphe_hold_gesture_frame_saved">Կադրը պահպանվեց %s-ում</string>
-  <string name="morphe_hold_gesture_haptic_feedback_summary">Թռչնում է, երբ արագությունը փոխվում է և երբ արագությունը ստվարվում է</string>
+  <string name="morphe_hold_gesture_haptic_feedback_summary">Թրթռում է, երբ արագությունը փոխվում է և երբ արագությունը սառեցվում է</string>
   <string name="morphe_hold_gesture_launcher_title">Քաշեք վերև՝ գործարկիչը բացելու համար</string>
   <string name="morphe_hold_gesture_launcher_summary">Սեղմելու և պահելուց հետո քաշեք վերև՝ մատի շուրջ գործողությունները ցույց տալու համար: Բաց թողեք մատը գործողության վրա՝ այն գործարկելու համար</string>
   <string name="morphe_hold_gesture_launcher_action_loop">Կրկնել տեսանյութը</string>
@@ -236,18 +238,18 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_launcher_actions_available">Այլ գործողություններ</string>
   <string name="morphe_hold_gesture_launcher_actions_empty">Գործարկիչը չի ցուցադրվում առանց գործողությունների</string>
   <string name="morphe_hold_gesture_lock_title">Քաշեք ներքև՝ արագությունը սառեցնելու համար</string>
-  <string name="morphe_hold_gesture_lock_summary">Հպատակելու և սեղմած պահելուց հետո, քաշեք ներքև, որպեսզի արագությունը պահպանվի մ আঙիտը բարձրացնելիս: Հպեք նշանին կամ նորից սեղմած պահեք՝ սառեցումը հանելու համար</string>
+  <string name="morphe_hold_gesture_lock_summary">Հպելու և սեղմած պահելուց հետո, քաշեք ներքև, որպեսզի արագությունը պահպանվի մատը բարձրացնելիս: Հպեք նշանին կամ նորից սեղմած պահեք՝ սառեցումը հանելու համար</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">Միշտ ցույց տալ սառեցման նշանը</string>
-  <string name="morphe_hold_gesture_lock_badge_always_summary">Ցույց է տալիս ստափակ արագության նշանը նաև այն ժամանակ, երբ վերարտադրողի կառավարման կոճակները չեն ցուցադրվում: Եթե անջատված է, նշանը ցուցադրվում է վերարտադրողի կառավարման կոճակների հետ միասին</string>
+  <string name="morphe_hold_gesture_lock_badge_always_summary">Ցույց է տալիս սառեցված արագության նշանը նաև այն ժամանակ, երբ վերարտադրողի կառավարման կոճակները չեն ցուցադրվում: Եթե անջատված է, նշանը ցուցադրվում է վերարտադրողի կառավարման կոճակների հետ միասին</string>
   <string name="morphe_hold_gesture_lock_hint">Քաշեք ներքև՝ արգելափակելու համար</string>
   <string name="morphe_hold_gesture_lock_release">Բաց թողեք՝ %s-ը արգելափակելու համար</string>
   <string name="morphe_hold_gesture_press_to_swipe_summary">Չի օգտագործվում, երբ միացված է սեղմելով սլայդելը: Հպեք՝ փոփոխելու համար</string>
-  <string name="morphe_hold_gesture_press_to_swipe_dialog_message">Hold ժեստը և swipe-ի համար սեղմելու ժեստը երկուսն էլ սկսվում են հպումով և սեղմած պահելով, ուստի դրանցից միայն մեկը կարող է միացված լինել</string>
+  <string name="morphe_hold_gesture_press_to_swipe_dialog_message">Պահելու ժեստը և սահեցնելու համար սեղմելու ժեստը երկուսն էլ սկսվում են հպումով և սեղմած պահելով, ուստի դրանցից միայն մեկը կարող է միացված լինել</string>
   <string name="morphe_hold_gesture_press_to_swipe_toast">Սեղմելու և պահելու ժեստը չի օգտագործվում, երբ միացված է սեղմելով սլայդելը</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Սեղմելով սլայդելը միացված է</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Անջատել սեղմելով սլայդելը</string>
-  <string name="morphe_hold_gesture_screen_unlock">Հպեք՝ կողպողելու համար</string>
-  <string name="morphe_hold_gesture_slide_to_seek_summary">Չի օգտագործվում, երբ միացված է \"սահեցնել հայտնաբերելու համար\" ֆունկցիան</string>
+  <string name="morphe_hold_gesture_screen_unlock">Հպեք՝ ապակողպելու համար</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Չի օգտագործվում, երբ միացված է \"սահեցնել փնտրելու համար\" ֆունկցիան</string>
   <string name="morphe_hold_gesture_speed_max_title">Ամենաարագ արագությունը</string>
   <string name="morphe_hold_gesture_speed_max_summary">Ամենաարագ արագությունը, որին կարող է հասնել քաշումը (մինչև 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Ամենադանդաղ արագություն</string>
@@ -257,7 +259,7 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_speed_sensitivity_entry_2">Նորմալ</string>
   <string name="morphe_hold_gesture_speed_sensitivity_entry_3">Բարձր</string>
   <string name="morphe_hold_gesture_speed_swipe_title">Քաշեք կողքի՝ արագությունը փոխելու համար</string>
-  <string name="morphe_hold_gesture_speed_swipe_summary">Հպပြီး սեղմած պահելուց հետո քաշեք ձախ՝ ավելի դանդաղ նվագելու համար, և աջ՝ ավելի արագ նվագելու համար: Որքան հեռու քաշեք, արագությունը կշարունակի փոխվել, մինչև մատը վերադառնա</string>
+  <string name="morphe_hold_gesture_speed_swipe_summary">Հպելուց և սեղմած պահելուց հետո քաշեք ձախ՝ ավելի դանդաղ նվագելու համար, և աջ՝ ավելի արագ նվագելու համար: Որքան հեռու քաշեք, արագությունը կշարունակի փոխվել, մինչև մատը վերադառնա</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">Սառեցումը հանել տեսանյութի փոփոխության ժամանակ</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_summary">Սառեցված արագությունը դադարում է, երբ սկսվում է մեկ այլ տեսանյութ</string>
   <!-- interaction.keyboard.keyboardShortcutsPatch -->
@@ -282,22 +284,22 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcut_start_end_title">Home և End ստեղների միջոցով անցումն է դեպի վերջեր</string>
   <string name="morphe_keyboard_shortcut_percentage_title">0-ից 9-ը թռիչքներ են տեսանյութի միջոցով</string>
   <string name="morphe_keyboard_shortcut_percentage_summary">Ցատկում է տեսանյութի տասներորդ մասերին, օրինակ՝ 5-ը կեսն է</string>
-  <string name="morphe_keyboard_shortcut_volume_title">Վերև և ներքև սլաքները փոխում են ձայնի ระดับը</string>
+  <string name="morphe_keyboard_shortcut_volume_title">Վերև և ներքև սլաքները փոխում են ձայնի մակարդակը</string>
   <string name="morphe_keyboard_shortcut_volume_summary">Միայն երբ տեսանյութն բաց է: Այլ դեպքերում սլաքները տեղաշարժվում են էկրանի տարրերի միջև, և սա դրանց հեռացնում է այդ գործառույթից</string>
   <string name="morphe_keyboard_shortcut_mute_title">M-ը անջատում է ձայնը</string>
-  <string name="morphe_keyboard_shortcut_mute_summary">Լռեցնում է մեդիայի ձայնը, քանի որ հավելվածը չունի հիարի նվագարկիչն առանձին լռեցնելու հնարավորություն</string>
-  <string name="morphe_keyboard_shortcut_fullscreen_title">F-ը միացնում/անջատում է լրամեկ էկրանը</string>
+  <string name="morphe_keyboard_shortcut_mute_summary">Լռեցնում է մեդիայի ձայնը, քանի որ հավելվածը չունի նվագարկիչն առանձին լռեցնելու հնարավորություն</string>
+  <string name="morphe_keyboard_shortcut_fullscreen_title">F-ը միացնում/անջատում է լրիվ էկրանը</string>
   <string name="morphe_keyboard_shortcut_miniplayer_title">I-ն փոքրացնում է նվագարկիչը</string>
-  <string name="morphe_keyboard_shortcut_miniplayer_summary">Տեղափոխում է նվագարկիչը անկյուն, և նորից հայտնում է այն: Ոչինչ չի անում լրամասային ռեժիմում, որտեղ հետ գնալը դուրս է բերում լրամասային ռեժիմից</string>
+  <string name="morphe_keyboard_shortcut_miniplayer_summary">Տեղափոխում է նվագարկիչը անկյուն, և նորից դուրս է բերում այն: Ոչինչ չի անում լրիվ էկրանի ռեժիմում, որտեղ հետ գնալը դուրս է բերում լրիվ էկրանի ռեժիմից</string>
   <string name="morphe_keyboard_shortcut_next_previous_title">Shift-ը N և P ստեղների հետ փոխում է տեսանյութը</string>
   <string name="morphe_keyboard_shortcut_next_previous_summary">Սեղմում է նվագարկիչի հաջորդ և նախորդ կոճակները, ուստի ոչինչ չի կատարվում այնտեղ, որտեղ նվագարկիչը չունի այդ կոճակները</string>
   <string name="morphe_keyboard_shortcut_search_title">Control և F-ն բացում են որոնումը</string>
-  <string name="morphe_keyboard_shortcut_refresh_title">Control և R-ը վերաբեռնում են ленտան</string>
-  <string name="morphe_keyboard_shortcut_refresh_summary">Վերաբեռնում է ленտան այնպես, ինչպես դա անում է ներքև քաշելը: Աշխատում է միայն այնտեղ, որտեղ կա քաշելու լենտա</string>
-  <string name="morphe_keyboard_shortcuts_show_list_title">Control-ը բացում է ստեղնաշարի հապարակների ցուցակը</string>
-  <string name="morphe_keyboard_shortcuts_show_list_summary">Հավելվածը բացում է կីրակտիվների սեփական ցանկը, երբ Control ստեղնը սեղմվում է առանձին: Անջատեք սա, որպեսզի դադարի դա անել: Control-ը դեռ աշխատում է որպես կីրակտիվի մաս</string>
+  <string name="morphe_keyboard_shortcut_refresh_title">Control և R-ը վերաբեռնում են լենտան</string>
+  <string name="morphe_keyboard_shortcut_refresh_summary">Վերաբեռնում է լենտան այնպես, ինչպես դա անում է ներքև քաշելը: Աշխատում է միայն այնտեղ, որտեղ կա քաշելու լենտա</string>
+  <string name="morphe_keyboard_shortcuts_show_list_title">Control-ը բացում է ստեղնաշարի դյուրանցումների ցուցակը</string>
+  <string name="morphe_keyboard_shortcuts_show_list_summary">Հավելվածը բացում է դյուրանցումների սեփական ցանկը, երբ Control ստեղնը սեղմվում է առանձին: Անջատեք սա, որպեսզի դադարի դա անել: Control-ը դեռ աշխատում է որպես դյուրանցման մաս</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">Պահպանել նվագարկիչի կառավարիչները թաքցված</string>
-  <string name="morphe_keyboard_shortcuts_hide_controls_summary">Կանգնեցնում է նվագարկիչի կառավարիչների հայտնվելը, երբ ստեղնակիրը դադարեցնում կամ փնտրում է, քանի որ դուք օգտվել եք ստեղնաշարից, այլ ոչ թե կոճակներից</string>
+  <string name="morphe_keyboard_shortcuts_hide_controls_summary">Կանգնեցնում է նվագարկիչի կառավարիչների հայտնվելը, երբ դյուրանցումը դադարեցնում կամ փնտրում է, քանի որ դուք օգտվել եք ստեղնաշարից, այլ ոչ թե կոճակներից</string>
   <!-- interaction.livecalendar.liveStreamCalendarPatch -->
   <string name="morphe_live_stream_calendar_title">Ավելացնել ուղիղ եթերները օրացույցում</string>
   <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
@@ -337,7 +339,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_count_screen_title">Կրկնությունների քանակը</string>
   <string name="morphe_loop_count_screen_summary">Ընտրեք, թե քանի անգամ կրկնվի տեսանյութը նախքան հաջորդ տեսանյութի անցումը</string>
   <string name="morphe_loop_count_title">Միացնել կրկնությունների քանակը</string>
-  <string name="morphe_loop_count_summary">Համարիչի «Էլի» մենյուն ցույց է տալիս «Կրկնել տեսանյութը» տարբերակի կողքին կրկնությունների քանակը, որպեսզի ընտրեք, թե քանի անգամ պետք է նվագարկվի տեսանյութը հաջորդին անցնելուց առաջ</string>
+  <string name="morphe_loop_count_summary">Նվագարկիչի «Ավելին» մենյուն ցույց է տալիս «Կրկնել տեսանյութը» տարբերակի կողքին կրկնությունների քանակը, որպեսզի ընտրեք, թե քանի անգամ պետք է նվագարկվի տեսանյութը հաջորդին անցնելուց առաջ</string>
   <string name="morphe_loop_count_dialog_message">Քանի անգամ պետք է նվագարկվի տեսանյութը հաջորդ տեսանյութից առաջ, %1$s-ից մինչև %2$s: Թողեք դատարկ՝ տեսանյութը առանց սահմանափակման կրկնօրինակելու համար</string>
   <string name="morphe_loop_count_clear_title">Մաքրել պահպանված կրկնությունների քանակը</string>
   <string name="morphe_loop_count_clear_summary">Ջնջել ձեր ցուցակներում պահպանված կրկնությունների քանակը: Պահպանված տեսանյութեր՝ %s</string>
@@ -367,7 +369,7 @@ Second \"item\" text"</string>
   <string name="morphe_loop_video_title">Միացնել տեսանյութի կրկնությունը</string>
   <!-- interaction.markwatched.markAsWatchedPatch -->
   <string name="morphe_mark_as_watched_flyout_button_title">Ցուցադրել «նշել որպես դիտված» կոճակը մենյուներում</string>
-  <string name="morphe_mark_as_watched_flyout_button_summary">Ավելացնում է տարր լիգաների տեսանյութերի մենյուներին, որը տեսանյութն ավելացնում է ձեր դիտման պատմության մեջ առանց այն միացնելու</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">Ավելացնում է տարր լենտաների տեսանյութերի մենյուներին, որը տեսանյութն ավելացնում է ձեր դիտման պատմության մեջ առանց այն միացնելու</string>
   <string name="morphe_mark_as_watched_flyout_action">Նշել որպես դիտված</string>
   <string name="morphe_mark_as_watched_done">Նշվեց որպես դիտված</string>
   <string name="morphe_mark_as_watched_failed">Չհաջողվեց նշել որպես դիտված</string>
@@ -453,23 +455,23 @@ Second \"item\" text"</string>
   <!-- interaction.playlist.playlistPatch -->
   <string name="morphe_keep_playlist_panel_position_title">Պահպանել նվագացուցակի վահանակի դիրքը</string>
   <string name="morphe_keep_playlist_panel_position_summary">Նվագացուցակը, որը գտնվում է նվագարկիչի ներքևում, չի թերթվում, երբ դուք սեղմում եք դրանում գտնվող տեսանյութի վրա</string>
-  <string name="morphe_playlist_hide_removal_snackbar_title">Թաքցնել վարցուցակից հեռացման snackbar-ը</string>
-  <string name="morphe_playlist_hide_removal_snackbar_summary">Տեսանյութը վարցուցակից հեռացնելուց հետո հաստատումը չի ցուցադրվի</string>
+  <string name="morphe_playlist_hide_removal_snackbar_title">Թաքցնել նվագացուցակից հեռացման snackbar-ը</string>
+  <string name="morphe_playlist_hide_removal_snackbar_summary">Տեսանյութը նվագացուցակից հեռացնելուց հետո հաստատումը չի ցուցադրվի</string>
   <string name="morphe_playlist_long_press_drag_title">Սեղմեք երկար՝ վերակազմավորելու playlist-ի տեսանյութերը</string>
   <string name="morphe_playlist_long_press_drag_summary">Սեղմեք և պահեք ձեր playlist-ի տեսանյութը՝ այն նոր դիրքի տեղափոխելու համար</string>
-  <string name="morphe_playlist_wide_drag_handles_title">Լայնացնելվարցուցակի քարփակման բռնակները</string>
-  <string name="morphe_playlist_wide_drag_handles_summary">Վարցուցակի քարփակման բռնակները ավելի հեշտ է բռնել</string>
-  <string name="morphe_restore_old_playlist_button_title">Վերականգնել հին пլեյլիստի կոճակը</string>
-  <string name="morphe_restore_old_playlist_button_summary">Հաջորդ տեսանյութի զուգնագիծը բացում է пլեյլիստը նվագարկիչի ներքևում, փոխարենը կլոր կոճակի</string>
+  <string name="morphe_playlist_wide_drag_handles_title">Լայնացնել նվագացուցակի քարշման բռնակները</string>
+  <string name="morphe_playlist_wide_drag_handles_summary">Նվագացուցակի քարշման բռնակները ավելի հեշտ է բռնել</string>
+  <string name="morphe_restore_old_playlist_button_title">Վերականգնել հին պլեյլիստի կոճակը</string>
+  <string name="morphe_restore_old_playlist_button_summary">Հաջորդ տեսանյութի զուգնագիծը բացում է պլեյլիստը նվագարկիչի ներքևում, փոխարենը կլոր կոճակի</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
-  <string name="morphe_playlist_panel_button_title">Ցուցադրելացուցակների կոճակ</string>
+  <string name="morphe_playlist_panel_button_title">Ցուցադրել նվագացուցակների կոճակ</string>
   <string name="morphe_playlist_panel_button_summary">Հպեք՝ նվագացուցակի վահանակը բացելու համար: Ցուցադրվում է միայն նվագացուցակը միացնելիս</string>
   <!-- interaction.playlistcleanup.playlistCleanupPatch -->
   <string name="morphe_playlist_cleanup_title">Ցուցադրել պլեյլիստի մաքրումը</string>
-  <string name="morphe_playlist_cleanup_summary">Ավելացնում է տարր ձեր պլեյլիստերի մենյուներին, որը միանգամից հեռացնում է պլեյլիստի բազմ sayıda տեսանյութ</string>
+  <string name="morphe_playlist_cleanup_summary">Ավելացնում է տարր ձեր պլեյլիստերի մենյուներին, որը միանգամից հեռացնում է պլեյլիստի բազմաթիվ տեսանյութ</string>
   <string name="morphe_playlist_cleanup_menu_item">Մաքրել պլեյլիստը</string>
   <string name="morphe_playlist_cleanup_open_title">Մաքրել պլեյլիստը</string>
-  <string name="morphe_playlist_cleanup_open_summary">Ընտրեք ձեր պլեյլիստերից մեկը, օրինակ՝ «Դիտել ավելի ուշ»-ը, և միանգամից հեռացրեք դրա բազմ sayıda տեսանյութ</string>
+  <string name="morphe_playlist_cleanup_open_summary">Ընտրեք ձեր պլեյլիստերից մեկը, օրինակ՝ «Դիտել ավելի ուշ»-ը, և միանգամից հեռացրեք դրա բազմաթիվ տեսանյութ</string>
   <string name="morphe_playlist_cleanup_choose">Ընտրեք նվագացուցակ</string>
   <string name="morphe_playlist_cleanup_loading_playlists">Բեռնվում են ձեր նվագացուցակները…</string>
   <string name="morphe_playlist_cleanup_load_playlists_failed">Չհաջողվեց բեռնել ձեր նվագացուցակները</string>
@@ -534,7 +536,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_translate_flyout_original">Ցուցադրել բնօրինակը</string>
   <string name="morphe_post_translate_same_language">Գրառումն արդեն թարգմանության լեզվով է</string>
   <!-- interaction.reload.reloadVideoButtonPatch -->
-  <string name="morphe_dismiss_player_not_available_toast">Տեսանյութի ID-ն հասանելի չէ: Խնդրում ենք տեսանյութը վերբեռնել ձեռքով</string>
+  <string name="morphe_dismiss_player_not_available_toast">Տեսանյութի ID-ն հասանելի չէ: Խնդրում ենք տեսանյութը վերաբեռնել ձեռքով</string>
   <string name="morphe_reload_video_button_title">Ցուցադրել տեսանյութի վերաբեռնման կոճակը</string>
   <!-- interaction.savetowatchlater.saveToWatchLaterButtonPatch -->
   <string name="morphe_queue_manager_add_to_queue_and_open_queue">Ավելացնել հերթի մեջ և բացել</string>
@@ -558,15 +560,15 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Հեռացնել և բացել հերթը</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Հեռացնել և վերաբեռնել տեսանյութը</string>
   <string name="morphe_queue_manager_save_queue">Պահպանել հերթը նվագացուցակում</string>
-  <string name="morphe_queue_restore_title">Պահպանել հերթը սեស្សիաների միջև</string>
+  <string name="morphe_queue_restore_title">Պահպանել հերթը սեսիաների միջև</string>
   <string name="morphe_queue_restore_summary">Հերթը պահպանվում է հավելվածը վերագործարկելուց հետո</string>
   <string name="morphe_save_to_watch_later_button_title">Ցուցադրել «Պահպանել ավելի ուշ դիտելու համար» կոճակը</string>
-  <string name="morphe_save_to_watch_later_button_summary">Հպրեք՝ «Ավելի ուշ դիտելու համար» պահպանելու, սեղմեք և պահեք՝ հերթի տարբերակների համար</string>
+  <string name="morphe_save_to_watch_later_button_summary">Հպեք՝ «Ավելի ուշ դիտելու համար» պահպանելու, սեղմեք և պահեք՝ հերթի տարբերակների համար</string>
   <string name="morphe_save_to_watch_later_flyout_button_title">Ցուցադրել \"Պահպանել ավելի ուշ դիտելու համար\" կոճակը նվագարկիչի կարգավորումների ընտրացանկում</string>
   <string name="morphe_save_to_watch_later_flyout_button_summary">Թույլ է տալիս պահպանել ընթացիկ դիտվող տեսանյութը \"Ավելի ուշ դիտելու\" ցանկում՝ տեսանյութի կարգավորումների ընտրացանկից</string>
   <string name="morphe_save_to_watch_later_redirect_playlist_id_title">Վերահղել «Դիտել ավելի ուշ»-ը նվագացուցակի</string>
   <string name="morphe_swap_save_and_queue_actions_title">Փոխել «Պահպանել» և «Հերթի մեջ» գործողությունների տեղերը</string>
-  <string name="morphe_swap_save_and_queue_actions_summary">Հպրեք՝ հերթի տարբերակների համար, սեղմեք և պահեք՝ «Ավելի ուշ դիտելու համար» պահպանելու</string>
+  <string name="morphe_swap_save_and_queue_actions_summary">Հպեք՝ հերթի տարբերակների համար, սեղմեք և պահեք՝ «Ավելի ուշ դիտելու համար» պահպանելու</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Միացնել seekbar-ի հատուկ կոճակը</string>
   <string name="morphe_custom_seekbar_thumb_summary">Փոխարինել seekbar-ի կոճակը հատուկ պատկերով կամ անիմացիոն GIF-ով</string>
@@ -581,8 +583,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_precise_seeking_gesture_title">Անջատել ճշգրիտ փնտրտուքի ժեստը</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Անջատում է ճշգրիտ փնտրման ռեժիմը, որն ակտիվանում է փնտրման սլայդերը վերև քաշելիս</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
-  <string name="morphe_feed_thumbnail_scrub_title">Սլայդ edin նախնական պատկերները նախադիտման համար</string>
-  <string name="morphe_feed_thumbnail_scrub_mode_summary">Կարճ ժամանակով սեղմեք լентыի տեսանյութի նկարի վրա և քաշեք դեպի կողք՝ տեսանյութը նախադիտելու համար: Եթե բաց թողնելը բացում է տեսանյութը, ապա չեղարկելու համար սահեցրեք վերև կամ ներքև՝ նկարից դուրս</string>
+  <string name="morphe_feed_thumbnail_scrub_title">Սահեցրեք նախնական պատկերները նախադիտման համար</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">Կարճ ժամանակով սեղմեք հոսքի տեսանյութի նկարի վրա և քաշեք դեպի կողք՝ տեսանյութը նախադիտելու համար: Եթե բաց թողնելը բացում է տեսանյութը, ապա չեղարկելու համար սահեցրեք վերև կամ ներքև՝ նկարից դուրս</string>
   <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">Միայն նախադիտում</string>
   <string name="morphe_feed_thumbnail_scrub_mode_entry_open">Նախադիտել և բացել տեսանյութը ընտրված ժամանակի վրա</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Բաց արձակեք՝ չեղարկելու համար</string>
@@ -622,12 +624,12 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_zones_category_title">Գոտիներ</string>
   <string name="morphe_swipe_seek_category_title">Փնտրում</string>
   <string name="morphe_swipe_behavior_category_title">Վարքագիծ</string>
-  <string name="morphe_swipe_overlay_category_title">Ձևափոխում</string>
+  <string name="morphe_swipe_overlay_category_title">Վերադրում</string>
   <string name="morphe_swipe_brightness_sensitivity_title">Պայծառության սահեցման զգայունություն</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">Ավելի բարձր արժեքները պահանջում են ավելի շատ սահեցում պայծառության յուրաքանչյուր քայլի համար</string>
   <string name="morphe_swipe_change_video_title">Միացնել սվայպը տեսանյութերը փոխելու համար</string>
   <string name="morphe_swipe_change_video_summary">Սահեցրեք լրիվ էկրանի ռեժիմում՝ անցնելու հաջորդ կամ նախորդ տեսանյութին</string>
-  <string name="morphe_swipe_haptic_feedback_summary">Թռչնում է, երբ սեղմելով և պահելով սկսվում է սլայդի ժեստը</string>
+  <string name="morphe_swipe_haptic_feedback_summary">Թրթռում է, երբ սեղմելով և պահելով սկսվում է սլայդի ժեստը</string>
   <string name="morphe_swipe_ignore_when_locked_title">Անտեսել սվայփերը արգելափակման ժամանակ</string>
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the player menu item. -->
   <string name="morphe_swipe_ignore_when_locked_summary">Սվայփ ժեստերը անտեսվում են, երբ նվագարկիչը արգելափակված է «Արգելափակել էկրանը» տարբերակով</string>
@@ -638,7 +640,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_overlay_background_opacity_title">Սահեցման վերադրույքի ֆոնի թափանցիկությունը</string>
   <string name="morphe_swipe_overlay_progress_brightness_color_title">Սահեցման շերտի պայծառության գույնը</string>
   <string name="morphe_swipe_overlay_progress_brightness_color_summary">Սահմանեք պայծառության կառավարման առաջընթացի գույնը</string>
-  <string name="morphe_swipe_overlay_progress_speed_color_title">Սահի շերտի արագության գույնը</string>
+  <string name="morphe_swipe_overlay_progress_speed_color_title">Սահեցման շերտի արագության գույնը</string>
   <string name="morphe_swipe_overlay_progress_speed_color_summary">Սահմանեք վերարտադրման արագության կառավարման առաջընթացի սահմանի գույնը</string>
   <string name="morphe_swipe_overlay_progress_volume_color_title">Սահեցման շերտի ձայնի գույնը</string>
   <string name="morphe_swipe_overlay_progress_volume_color_summary">Սահմանեք ձայնի կառավարման առաջընթացի գույնը</string>
@@ -694,9 +696,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_icon_entry_8">Բնօրինակ անալոգ</string>
   <string name="morphe_custom_branding_icon_entry_9">Բնօրինակ տորթ</string>
   <string name="morphe_custom_branding_icon_entry_10">Բնօրինակ մետաղ</string>
-  <string name="morphe_custom_branding_icon_entry_11">Օրիգինալ շտկար</string>
+  <string name="morphe_custom_branding_icon_entry_11">Օրիգինալ մորթ</string>
   <string name="morphe_custom_branding_icon_entry_12">Օրիգինալ ակվարել</string>
-  <string name="morphe_custom_branding_icon_entry_13">Օրիգինալ դասիկ</string>
+  <string name="morphe_custom_branding_icon_entry_13">Օրիգինալ դասական</string>
   <string name="morphe_custom_branding_icon_entry_14">Օրիգինալ ռետրո ՀՏ</string>
   <!-- layout.branding.header.changeHeaderPatch -->
   <string name="morphe_header_logo_entry_1">Լռելյայն</string>
@@ -704,9 +706,9 @@ Second \"item\" text"</string>
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">Անհատական</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">Անհատականացրեք դիվերտիզի կոճակները և ընտրեք, թե որ կոճակները հայտնվեն դիվերտիզի և լիարժեք էկրանի ռեժիմներում</string>
+  <string name="morphe_action_buttons_screen_summary">Անհատականացրեք ուղղահայաց կոճակները և ընտրեք, թե որ կոճակները հայտնվեն ուղղահայաց և լիարժեք էկրանի ռեժիմներում</string>
   <string name="morphe_portrait_buttons">Դիմանկարի կոճակներ</string>
-  <string name="morphe_customize_portrait_buttons_title">Անհատականացրեք դիվերտիզի կոճակները</string>
+  <string name="morphe_customize_portrait_buttons_title">Անհատականացրեք ուղղահայաց կոճակները</string>
   <string name="morphe_show_action_bar_subscribers_title">Ցուցադրել բաժանորդների քանակը</string>
   <string name="morphe_show_action_bar_subscribers_summary">Ցուցադրում է ալիքի բաժանորդների քանակը, որը բեռնվում է YouTube-ից, եթե հավելվածը չունի այդ տվյալները: Օգտագործում է տեսանյութերի գործողությունների գալերեայի «Classic Two-Rows» դասավորությունը, եթե կոճակները չեն պահվում մեկ տողում</string>
   <!-- The placeholder is a short count, such as 1.25M. -->
@@ -714,8 +716,8 @@ Second \"item\" text"</string>
   <string name="morphe_action_button_subscribers_one">%s բաժանորդ</string>
   <string name="morphe_portrait_subscribers_suffix_title">Ցույց տալ բաժանորդների սուֆիքսը</string>
   <string name="morphe_portrait_subscribers_suffix_summary">Ավելացնում է \"բաժանորդներ\" բառը բաժանորդների քանակից հետո, օրինակ՝ 1.25M բաժանորդ</string>
-  <string name="morphe_portrait_single_row_title">Պահել դիվերտիսմենտի կոճակները մեկ տողում</string>
-  <string name="morphe_portrait_single_row_summary">Ցույց է տալիս ալիքի ավատարը, \"Բաժանորդագրվել\" կոճակը կամ զանգակը, և գործողությունների կոճակները մեկ թողնող տողում՝ օգտագործելով Classic One-Row տեսանյութերի գործողությունների տողի դասավորությունը: Բաժանորդների քանակը ցուցադրվում է \"Բաժանորդագրվել\" կոճակի կամ զանգակի տակ</string>
+  <string name="morphe_portrait_single_row_title">Պահել ուղղահայաց կոճակները մեկ տողում</string>
+  <string name="morphe_portrait_single_row_summary">Ցույց է տալիս ալիքի ավատարը, \"Բաժանորդագրվել\" կոճակը կամ զանգակը, և գործողությունների կոճակները մեկ ոլորվող տողում՝ օգտագործելով Classic One-Row տեսանյութերի գործողությունների տողի դասավորությունը: Բաժանորդների քանակը ցուցադրվում է \"Բաժանորդագրվել\" կոճակի կամ զանգակի տակ</string>
   <string name="morphe_compact_portrait_single_row_title">Նվազեցնել մեկ տողի միջակայքը</string>
   <string name="morphe_compact_portrait_single_row_summary">Տեղափոխում է ալիքի ավատարը, \"Բաժանորդագրվել\" կոճակը կամ զանգակը, և գործողությունների կոճակները ավելի մոտ իրար</string>
   <string name="morphe_portrait_subscriber_count_position_title">Բաժանորդների քանակի դիրքը (երկու տող)</string>
@@ -728,10 +730,10 @@ Second \"item\" text"</string>
   <string name="morphe_compact_portrait_bell_summary">Ծանուցումների զանգիկը դարձնում է ավելի նեղ, լայն սլաքի վերևում տեղադրելով զանգիկի ավելի մեծ սիմվոլ</string>
   <string name="morphe_portrait_control_rounded">Կլորացված ուղղանկյուն</string>
   <string name="morphe_portrait_control_rectangle">Ուղղանկյուն</string>
-  <string name="morphe_compact_action_button_spacing_title">Նվազեցնել կոճիռների հեռավորությունը</string>
-  <string name="morphe_compact_action_button_spacing_summary">Մոտեցնում է գործողությունների կոճիռները միմյանց, ներառյալ «Հավանել» և «Չհավանել» կոճիռներից հետո եղած բացը</string>
-  <string name="morphe_hide_action_button_labels_title">Թաքցնել գործողությունների կոճիռների պիտակները</string>
-  <string name="morphe_hide_action_button_labels_summary">Ցուցադրում է միայն այնպիսի կոճիռների սիկոնները, ինչպիսիք են՝ «Ներբեռնել», «Պահպանել» և «Հայտնել»: Հավանելների քանակը և մենյուների պիտակները պահպանվում են</string>
+  <string name="morphe_compact_action_button_spacing_title">Նվազեցնել կոճակների հեռավորությունը</string>
+  <string name="morphe_compact_action_button_spacing_summary">Մոտեցնում է գործողությունների կոճակները միմյանց, ներառյալ «Հավանել» և «Չհավանել» կոճակներից հետո եղած բացը</string>
+  <string name="morphe_hide_action_button_labels_title">Թաքցնել գործողությունների կոճակների պիտակները</string>
+  <string name="morphe_hide_action_button_labels_summary">Ցուցադրում է միայն այնպիսի կոճակների սիկոնները, ինչպիսիք են՝ «Ներբեռնել», «Պահպանել» և «Հայտնել»: Հավանելների քանակը և մենյուների պիտակները պահպանվում են</string>
   <string name="morphe_portrait_button_shape_title">Կոճիռի ձևը</string>
   <string name="morphe_portrait_button_shape_entry_1">Օրիգինալ</string>
   <string name="morphe_portrait_button_shape_entry_2">Շրջան</string>
@@ -861,17 +863,17 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">Հաշիվների փոխման կրճատ գործողություն</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Սեղմեք և պահեք «Դուք» կոճակը՝ հաշիվների փոխման պատուհանը բացելու համար</string>
-  <string name="morphe_you_tab_icon_title">«Դուք» ներդիրի պատկերակ</string>
+  <string name="morphe_you_tab_icon_title">«Դուք» կոճակի սիմվոլը</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Հաշվի նկար</string>
   <string name="morphe_you_tab_icon_entry_generic">Ընդհանուր հաշվի պատկերակ</string>
-  <string name="morphe_you_tab_icon_entry_library">Տեսադարանի պատկերակ, ներդիրը կոչվում է Գրադարան</string>
+  <string name="morphe_you_tab_icon_entry_library">Տեսանյութերի գրադարանի սիմվոլը, իսկ կոճակը կոչվում է «Գրադարան»</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Վերադիր կոճակներ</string>
   <string name="morphe_overlay_buttons_screen_summary">Ընտրեք, թե որ կոճակները հայտնվեն տեսանյութի նվագարկիչի վրա</string>
   <string name="morphe_player_buttons_layout_title">Կոճակների դիրքերը</string>
   <string name="morphe_player_buttons_layout_summary">Քաշեք կոճակները՝ դրանք տեղափոխելու նվագարկիչի վերևի կամ ներքևի մասը</string>
   <string name="morphe_player_buttons_layout_empty">Միացրեք կոճակը՝ դրա դիրքն ընտրելու համար</string>
-  <string name="morphe_player_buttons_layout_overlapping">Մեկ տողում չափազանց շատ կոճակներ կան, դրանց միasն մասը համընկնում են</string>
+  <string name="morphe_player_buttons_layout_overlapping">Մեկ տողում չափազանց շատ կոճակներ կան, դրանց մի մասը համընկնում են</string>
   <string name="morphe_player_buttons_layout_move_left">Տեղափոխել ձախ</string>
   <string name="morphe_player_buttons_layout_move_right">Տեղափոխել աջ</string>
   <string name="morphe_hide_autoplay_button_title">Թաքցնել «Ավտոմատ միացում» կոճակը</string>
@@ -891,19 +893,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_title">Ապակյա նվագարկիչի կառավարման կոճակների ֆոն</string>
   <string name="morphe_glass_player_control_buttons_summary">Կառավարման կոճակների հետնամասը պատկերում է որպես ապակե։ Ստորև ընտրեք, թե որտեղ օգտագործել այն։ Պահանջվում է Android 12 կամ ավելի նոր տարբերակ</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Նվագիչի կոճակները</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Նկարում է խաղացուցիչի կոճակները, տեսանյութի ժամանակը և փնտրողի նկարակների տեքստերը որպես ապակիոճ</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Նկարում է խաղացուցիչի կոճակները, տեսանյութի ժամանակը և փնտրողի նկարակների տեքստերը որպես ապակի</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Մինի-նվագիչի կոճակները</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Մինիմալիստական մինի-նվագիչի կոճակները պատկերում է որպես ապակի, և թույլ է տալիս օգտագործել հեղուկ ապակի բոլոր մինի-նվագիչների կոճակների համար</string>
-  <string name="morphe_glass_player_controls_quick_actions_title">Լիահողմ արագ գործողություններ</string>
-  <string name="morphe_glass_player_controls_quick_actions_summary">Լիահողմ արագ գործողությունները պատկերում է որպես ապակի</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Լիաէկրան արագ գործողություններ</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Լիաէկրան արագ գործողությունները պատկերում է որպես ապակի</string>
   <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock-ի բաց թողնելու կոճակներ</string>
   <string name="morphe_glass_player_controls_skip_buttons_summary">SponsorBlock-ի բաց թողնելու կոճակները պատկերում է որպես ապակի</string>
   <string name="morphe_glass_player_controls_swipe_overlay_title">Սահեցման կառավարման շերտ</string>
   <string name="morphe_glass_player_controls_swipe_overlay_summary">Սահեցման կառավարման շերտը պատկերում է որպես ապակի</string>
   <string name="morphe_glass_player_controls_heatmap_title">Seekbar-ի ջերմային քարտեզ</string>
   <string name="morphe_glass_player_controls_heatmap_summary">Գծում է փնտրելու ժամանակ ցուցադրվող ջերմային քարտեզը ապակու էֆեկտով</string>
-  <string name="morphe_glass_player_control_buttons_edge_title">Անցուցիչի կառավարման ապակե եզրեր</string>
-  <string name="morphe_glass_player_control_buttons_edge_summary">Գծում է լուսավոր եզր անցուցիչի կառավարման ապակու շուրջ</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Նվագարկիչի կառավարման ապակե եզրեր</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Գծում է լուսավոր եզր նվագարկիչի կառավարման ապակու շուրջ</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Ապակյա նվագարկիչի կառավարման գույնը</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Առանց գույնի</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Կապույտ</string>
@@ -913,7 +915,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_orange">Նարնջագույն</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Ցիան</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">Անհատական</string>
-  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Շրջապակա միջավայր (տեսանյութի գույները)</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Շրջակա միջավայր (տեսանյութի գույները)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Ապակե նվագարկիչի կառավարման կոճակների երանգի գույնը</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_title">Ապակե նվագարկիչի կառավարման կոճակների երանգի ինտենսիվությունը</string>
   <string name="morphe_glass_player_control_buttons_tint_intensity_summary">Որքանով է ուժեղ լինելու նվագարկիչի կառավարման կոճակների ապակու գույնը</string>
@@ -985,7 +987,7 @@ Second \"item\" text"</string>
   <string name="morphe_captions_about_automatic_visibility_title">Ավտոմատ տեսանելիություն</string>
   <string name="morphe_captions_about_automatic_visibility_summary">"Լռելյայն կարգավորումը հետևում է YouTube-ին։ Shorts-ի համար այլ ռեժիմ ընտրելու համար բացեք «Ավտոմատ ենթագրերը» և անջատեք \"Օգտագործել նույն կարգավորումը Shorts-ի համար\" տարբերակը։ Ընտրեք ռեժիմը յուրաքանչյուր ներդիրում, ապա սեղմեք «Պահպանել»։
 
-CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանելիությունը։ Երբ միացված է «Հիշել ենթագրերը ըստ ալիքի» տարբերակը, սովորական տեսանյութերի ընտրությունները պահպանվում են տվյալ ալիքի համար և չափազանցում դրա ավտոմատ կարգավորումը։ Այն ալիքերի համար, որոնց համար ընտրություն չի պահպանվել, օգտագործվում է ավտոմատ կարգավորումը։ Սովորական տեսանյութի ռեժիմի փոփոխումը կամ «Վերականգնել ալիքի ենթագրերի ընտրությունները» տարբերակի օգտագործումը մաքրում է պահպանված ալիքի ընտրությունները"</string>
+CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանելիությունը։ Երբ միացված է «Հիշել ենթագրերը ըստ ալիքի» տարբերակը, սովորական տեսանյութերի ընտրությունները պահպանվում են տվյալ ալիքի համար և գերազանցում դրա ավտոմատ կարգավորումը։ Այն ալիքերի համար, որոնց համար ընտրություն չի պահպանվել, օգտագործվում է ավտոմատ կարգավորումը։ Սովորական տեսանյութի ռեժիմի փոփոխումը կամ «Վերականգնել ալիքի ենթագրերի ընտրությունները» տարբերակի օգտագործումը մաքրում է պահպանված ալիքի ընտրությունները"</string>
   <string name="morphe_captions_about_languages_title">Լեզվական նախընտրություններ</string>
   <string name="morphe_captions_about_languages_summary">"Դասավորեք նախընտրելի լեզուները ըստ առաջնահերթության: Օգտագործվում է առաջին հասանելի ընտրությունը: Հավելվածի լեզուն հետևում է ձեր հավելվածի ընթացիկ լեզվին. տեսանյութի բնօրինակ լեզուն հետևում է տեսանյութին, այլ ոչ թե ֆիքսված լեզվին:
 
@@ -1001,23 +1003,23 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
 
 Կարգավիճակի հաղորդագրությունները տեղեկացնում են, երբ երկրորդ լեզուն պատրաստվում է կամ հասանելի չէ"</string>
   <string name="morphe_captions_about_stable_title">Կայուն սուբտիտրերի բլոկներ</string>
-  <string name="morphe_captions_about_stable_summary">"Միացրեք ենթագրերի կայուն բլոկները՝ աջակցվող ավտոմատ ենթագրերը ամբողջական բլոկներով կարդալու համար, այլ ոչ թե հաճախ փոփոխվող հատվածներով: Բլոկերը հետևում են ենթագրերի բնօրինակ ժամանակացույցին, ներառյալ փոփոխությունից (seek) հետո:
+  <string name="morphe_captions_about_stable_summary">"Միացրեք ենթագրերի կայուն բլոկները՝ աջակցվող ավտոմատ ենթագրերը ամբողջական բլոկներով կարդալու համար, այլ ոչ թե հաճախ փոփոխվող հատվածներով: Բլոկերը հետևում են ենթագրերի բնօրինակ ժամանակացույցին, ներառյալ տեղափոխումից (seek) հետո:
 
 Այնտեղ, որտեղ ժամանակացույցը թույլ է տալիս, բլոկերը տեղավորվում են երկու տողի մեջ՝ առանց տեքստը հեռացնելու կամ ձեր ընտրած տառատեսակի չափսը նվազեցնելու: Վերբեռնված ենթագրերը պահպանում են իրենց բնօրինակ դասավորությունը:"</string>
   <string name="morphe_captions_about_appearance_title">Արտաքին տեսքը և դասավորությունը</string>
-  <string name="morphe_captions_about_appearance_summary">"Բացեք «Պรับ customize ենթագրերը» կամ «Չափսը և ոճը» նվագարկիչի մենյուում: Փոփոխությունները պահպանվում են ավտոմատ կերպով: Միալեզու և Երկլեզու պրոֆիլները անկախ են: Երկլեզու տարբերակում օգտագործեք ընդհանուր ոճ կամ առանձին հարմարեցրեք Հիմնական և Երկրորդային լեզուները. միջակայքը և ցուցադրման հերթականությունը մնում են ընդհանուր:
+  <string name="morphe_captions_about_appearance_summary">"Բացեք «Հարմարեցնել ենթագրերը» կամ «Չափսը և ոճը» նվագարկիչի մենյուում: Փոփոխությունները պահպանվում են ավտոմատ կերպով: Միալեզու և Երկլեզու պրոֆիլները անկախ են: Երկլեզու տարբերակում օգտագործեք ընդհանուր ոճ կամ առանձին հարմարեցրեք Հիմնական և Երկրորդային լեզուները. միջակայքը և ցուցադրման հերթականությունը մնում են ընդհանուր:
 
 Հարմարեցրեք չափսը, տառատեսակը, գույները, թափանցիկությունը, տեքստի եզրերը և ֆոնները: Ավտոմատ լայնությունը ընտրում է ընթեռնելի լայնություն աջակցվող կայուն բլոկների համար. ձեռքով սահմանված լայնությունը սահմանում է առավելագույնը: Ավտոմատ դիրքը պահպանում է նվագարկիչի տեղադրությունը: Ձեռքով դիրքը տեղափոխում է սովորական ենթագրերը նվագարկիչի անվտանգ հատվածում, ներառյալ լրիվ էկրանի սև զտիչները: Ավտոմատ կառավարման անջատումը վերականգնում է դրա վերջին ձեռքով սահմանված արժեքը:
 
-Փոխարենը կարող եք օգտագործել Android-ի ենթագրերի ոճը երկու լեզուների համար էլ: Ձեր Morphe պրոֆիլները մնում են պահպանված: Հրապարակողի տեղադրումը կարող է ունենալ առաջնահերթություն: «Վերակն restored»-ը թույլ է տալիս ընտրել ձեր պրոֆիլի համապատասխան շրջանակը:"</string>
+Փոխարենը կարող եք օգտագործել Android-ի ենթագրերի ոճը երկու լեզուների համար էլ: Ձեր Morphe պրոֆիլները մնում են պահպանված: Հրապարակողի տեղադրումը կարող է ունենալ առաջնահերթություն: «Վերակայել»-ը թույլ է տալիս ընտրել ձեր պրոֆիլի համապատասխան շրջանակը:"</string>
   <string name="morphe_captions_about_publisher_title">Հրատարակի ձևաչափումը</string>
   <string name="morphe_captions_about_publisher_summary">"Աջակցվող վերբեռնված ենթագրերը պահպանում են իրենց տառատեսակները, տեքստի հարաբերական չափսերը, գույները, թափանցիկությունը, ֆոնները, տեքստի եզրերը և դիրքավորումը, ներառյալ տարբերությունները տողի ներսում: Ruby ընթերցումները, ուղղահայաց տեքստը, պտտված նիշերը և խտացված տեքստը պահպանվում են աջակցվող համադրությունների համար:
 
-Կարաոկեի և անիմացիայի փոփոխությունները հետևում են ենթագրերի հետ տրամադրված ժամանակացույցին: Աջակցվ지 않는 համադրությունների դեպքում օգտագործվում է նվագարկիչի սկզբնական վերնմասը կամ ընթեռնելի այլընտրանքը:"</string>
+Կարաոկեի և անիմացիայի փոփոխությունները հետևում են ենթագրերի հետ տրամադրված ժամանակացույցին: Աջակցվող համադրությունների դեպքում օգտագործվում է նվագարկիչի սկզբնական ցուցադրումը կամ ընթեռնելի այլընտրանքը:"</string>
   <string name="morphe_captions_about_playback_title">Վերարտադրման ռեժիմներ</string>
-  <string name="morphe_captions_about_playback_summary">"Ենթագրերը հետևում են ընտռայցին, երբ դուք փոխում եք դիրքը կամ անցնում եք լրիվ էկրանի ռեժիմի: Օգտագործեք «Ենթագրերը պատկերի մեջ պատկերի» և «Ենթագրերը մինի-ընտռայցում» տարբերակները, որպեսզի ենթագրերը տեսանելի մնան յուրաքանչյուր կոմպակտ ընտռայցում: Մինիմալիստական զողերը թաքցնում են ենթագրերը, մինչև դուք ընդլայնեք ընտռայցը
+  <string name="morphe_captions_about_playback_summary">"Ենթագրերը հետևում են նվագարկիչին, երբ դուք փոխում եք դիրքը կամ անցնում եք լրիվ էկրանի ռեժիմի: Օգտագործեք «Ենթագրերը պատկերի մեջ պատկերի» և «Ենթագրերը մինի-նվագարկիչում» տարբերակները, որպեսզի ենթագրերը տեսանելի մնան յուրաքանչյուր կոմպակտ նվագարկիչում: Նվազագույն շերտերը թաքցնում են ենթագրերը, մինչև դուք ընդլայնեք նվագարկիչը
 
-Կոմպակտ ընտռայցը կարող է ցույց տալ միայն հիմնական լեզուն, եթե երկու լեզուները չեն տեղավորվում"</string>
+Կոմպակտ նվագարկիչը կարող է ցույց տալ միայն հիմնական լեզուն, եթե երկու լեզուները չեն տեղավորվում"</string>
   <string name="morphe_captions_about_limitations_title">Սահմանափակումներ</string>
   <string name="morphe_captions_about_limitations_summary">"Ենթագրերի և թարգմանությունների հասանելիությունը կախված է տեսանյութից և ընտրված ծառայությունից: Երկրորդ լեզուն կարող է որոշ ժամանակ պահանջել հայտնվելու համար կամ կարող է անհասանելի լինել:
 
@@ -1029,7 +1031,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
 
 Համայնքային ենթագրերը նվագարկվում են տեսանյութի հետ համաժամանակ, նույնիսկ երբ YouTube CC-ն անջատված է կամ YouTube-ի ենթագրերի թրեկ հասանելի չէ: Դրանք կանգնեցնելու համար օգտագործեք «Անջատել» կամ «Անջատել NekoCap-ը»:
 
-Բացահայտումը ուղարկում է տեսանյութի ID-ն, ոչ թե YouTube-ի ኩքիները կամ հաշվի տվյալները: Ենթագրերի բովանդակությունը ներբեռնվում է միայն այն բանից հետո, երբ դուք ընտրում եք թրեկը: Այս փորձարարական գործառույթը նախատեսված է Watch նվագարկիչի համար և կախված է NekoCap-ի հասանելիությունից:"</string>
+Բացահայտումը ուղարկում է տեսանյութի ID-ն, ոչ թե YouTube-ի քուքիները կամ հաշվի տվյալները: Ենթագրերի բովանդակությունը ներբեռնվում է միայն այն բանից հետո, երբ դուք ընտրում եք թրեկը: Այս փորձարարական գործառույթը նախատեսված է Watch նվագարկիչի համար և կախված է NekoCap-ի հասանելիությունից:"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">Օգտագործել Android-ի ենթագրերի ոճը</string>
   <string name="morphe_caption_appearance_android_summary">Երկու լեզուներն էլ օգտագործում են ձեր սարքի ենթագրերի ոճը</string>
@@ -1117,7 +1119,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <!-- These companion samples intentionally differ from the language of the editor. -->
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Ենթագրերը «նկարը նկարի մեջ» ռեժիմում</string>
-  <string name="morphe_captions_in_miniplayer_title">Ենթգրերը փոքրացված նվագարկիչում</string>
+  <string name="morphe_captions_in_miniplayer_title">Ենթագրերը փոքրացված նվագարկիչում</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_title">Թաքցնել ենթագրերը լիք էկրանի ժամանակ քաշելիս</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">Լիք էկրանի ռեժիմում թեթևակի քաշեք ներքև՝ ենթագրերը թաքցնելու համար, մինչև բաց թողնեք</string>
   <string name="morphe_captions_about_export_title">Տրանսկրիպտի արտահանում</string>
@@ -1141,7 +1143,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_transcript_search_category_title">Տրանսկրիպտի որոնում</string>
   <string name="morphe_transcript_search_title">Միացնել տրանսկրիպտի որոնումը</string>
   <string name="morphe_transcript_search_ai_hint">Գտեք արտասանված բառերը կամ արտահայտությունները տեսանյութի տրանսկրիպտում և անցեք դրանց ժամանակային նշումներին</string>
-  <string name="morphe_transcript_search_summary">Ավելացնում է որոնման կոճակ տրանսկրիպտի վահանակին՝ արտասանված բառերը գտնելու, համընկնումները նշելու փոխառիվի վրա և համընկնումների միջև անցում կատարելու համար</string>
+  <string name="morphe_transcript_search_summary">Ավելացնում է որոնման կոճակ տրանսկրիպտի վահանակին՝ արտասանված բառերը գտնելու, համընկնումները նշելու առաջընթացի գծի վրա և համընկնումների միջև անցում կատարելու համար</string>
   <string name="morphe_transcript_search_flyout_title">Ցույց տալ նվագիչի մենյուում</string>
   <string name="morphe_transcript_search_flyout_summary">Ավելացնում է «Որոնել տրանսկրիպտում» կետը տեսանյութի նվագիչի մենյուին</string>
   <string name="morphe_transcript_search_menu_title">Որոնել տրանսկրիպտում</string>
@@ -1191,7 +1193,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_caption_block_translation_failed">Ենթագրերի որոշ թարգմանություններն անհասանելի են: Ցուցադրվում են հասանելի ենթագրերը</string>
   <string name="morphe_dual_captions_enabled_title">Երկլեզու տառագրություն</string>
   <string name="morphe_secondary_caption_language_title">Երկրորդական լեզու</string>
-  <string name="morphe_secondary_caption_language_summary">Լեզվի ընտրությունը կարող է ակտիվացնել թարգմանությունը, եթե «Երկլեզու ենթագրեր» տարբերակն միացված է: Վերբեռնված գիծերը պահպանում են իրենց ժամանակացույցն ու ոճերը: Ծառայողի թարգմանության դեպքում ենթագրերի տեքստը ուղարկվում է Google-ին կամ Microsoft-ին</string>
+  <string name="morphe_secondary_caption_language_summary">Լեզվի ընտրությունը կարող է ակտիվացնել թարգմանությունը, եթե «Երկլեզու ենթագրեր» տարբերակն միացված է: Վերբեռնված գիծերը պահպանում են իրենց ժամանակացույցն ու ոճերը: Ծառայության թարգմանության դեպքում ենթագրերի տեքստը ուղարկվում է Google-ին կամ Microsoft-ին</string>
   <string name="morphe_bilingual_caption_channel_memory_title">Հիշել երկլեզու ենթագրերը ըստ ալիքի</string>
   <string name="morphe_bilingual_caption_channel_memory_summary">Հիշում է երկլեզու ենթագրերի անջատիչի կարգավորումը սովորական տեսանյութերի յուրաքանչյուր ալիքի համար: Այն ալիքների համար, որտեղ ընտրությունը չի պահպանվել, ինչպես նաև Shorts-երի համար, օգտագործվում է լռելյայն անջատիչը</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_title">Վերականգնել ալիքի երկլեզու ընտրությունները</string>
@@ -1205,10 +1207,10 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_stable_caption_blocks_summary">Ցուցադրել ավտոմատ ենթագրերը բլոկներով, երբ ժամանակացույցը և տարածությունը թույլ են տալիս</string>
   <string name="morphe_caption_primary_rendition">Հիմնական · %s</string>
   <string name="morphe_caption_showing_original">Ցուցադրվում են բնօրինակ ենթագրերը, քանի որ թարգմանությունը հասանելի չէ</string>
-  <string name="morphe_caption_resume_for_translation">Վերսկսեք հասնալու համար երկրորդ լեզուն</string>
+  <string name="morphe_caption_resume_for_translation">Վերսկսեք նվագարկումը՝ երկրորդ լեզուն բեռնելու համար</string>
   <string name="morphe_caption_companion_held">Թարգմանությունը չափազանց ուշ է հասել այս ենթագրի համար</string>
   <string name="morphe_caption_companion_hidden_for_space">Դարձրեք նվագարկիչն ավելի մեծ՝ երկու լեզուներն էլ տեսնելու համար</string>
-  <string name="morphe_caption_companion_rendition">Ոդնիռ · %s</string>
+  <string name="morphe_caption_companion_rendition">Ուղեկից · %s</string>
   <string name="morphe_caption_provider_disclosure">Google-ը կամ Microsoft-ը կարող են ստանալ ենթագրի տեքստը՝ ցանկացած լեզվով թարգմանելու համար</string>
   <string name="morphe_caption_additional_target">Լրացուցիչ թարգմանություն</string>
   <string name="morphe_caption_read_paused">Կարդալ դադարեցված ենթագրերը</string>
@@ -1228,20 +1230,20 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_fix_transcript_title">Ուղղել տառադարձումը</string>
   <string name="morphe_fix_transcript_summary">Լուծում է նախնական պայմանի ստուգման սխալը, որը կարող է խոչընդոտել տեքստի բեռնմանը</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow-ը փոխարինում է կլիկբեյթ վերնագրերը և նկարները համայնքային այնպիսինмиով, որոնք ավելի ճշգրիտ են և պակաս սենսացիոն: Վերնագրերը գրվում և քվեարկվում են համայնքի կողմից, իսկ նկարները տեսանյութից վերցված կադրերն են
+  <string name="morphe_dearrow_about_summary">"DeArrow-ը փոխարինում է կլիկբեյթ վերնագրերը և նկարները համայնքային այնպիսիներով, որոնք ավելի ճշգրիտ են և պակաս սենսացիոն: Վերնագրերը գրվում և քվեարկվում են համայնքի կողմից, իսկ նկարները տեսանյութից վերցված կադրերն են
 
 Եթե տեսանյութը չունի DeArrow նկար, ցուցադրվում է բնօրինակը կամ կադրի պատկերը"</string>
   <string name="morphe_dearrow_account_connection_failure">Հաշվի մանրամասները ժամանակավորապես հասանելի չեն</string>
-  <string name="morphe_dearrow_account_thumbnails_summary">Հպրեք այստեղ՝ ձեր նկարակները տեսնելու համար</string>
-  <string name="morphe_dearrow_account_thumbnails">Դուք ներկայացրել եք &lt;b&gt;%s&lt;/b&gt; նկարակներ</string>
-  <string name="morphe_dearrow_account_titles_summary">Հպրեք այստեղ՝ ձեր վերնագրերը տեսնելու համար</string>
+  <string name="morphe_dearrow_account_thumbnails_summary">Հպեք այստեղ՝ ձեր նկարները տեսնելու համար</string>
+  <string name="morphe_dearrow_account_thumbnails">Դուք ներկայացրել եք &lt;b&gt;%s&lt;/b&gt; նկարներ</string>
+  <string name="morphe_dearrow_account_titles_summary">Հպեք այստեղ՝ ձեր վերնագրերը տեսնելու համար</string>
   <string name="morphe_dearrow_account_titles">Դուք ներկայացրել եք &lt;b&gt;%s&lt;/b&gt; վերնագրեր</string>
-  <string name="morphe_dearrow_account_username_change">Հպրեք այստեղ՝ օգտանունը փոխելու համար: Օգտանունը նույնն է, ինչ SponsorBlock-ում</string>
+  <string name="morphe_dearrow_account_username_change">Հպեք այստեղ՝ օգտանունը փոխելու համար: Օգտանունը նույնն է, ինչ SponsorBlock-ում</string>
   <string name="morphe_dearrow_anonymize_title">Անանունացնել DeArrow-ի օգտագործումը</string>
   <string name="morphe_dearrow_anonymize_summary">Հարցումները ներառում են նաև այլ տեսանյութեր, ուստի DeArrow սերվերը չի կարող իմանալ, թե որ տեսանյութն եք դուք դիտում: Վերնագրերը և նկարները կարող են բեռնվել ավելի դանդաղ</string>
   <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow-ն արդեն իսկ գաղտնի է: Այն չի օգտագործում հետագծում, cookie-ներ կամ հաշիվներ՝ վերնագրերն ու նկարները ստանալու համար
 
-Այս կարգավորումն ուռած լինելու դեպքում յուրաքանչյուր հարցում նաև ներառում է բազմ sayıda այլ տեսանյութեր, ուստի հարցումն ինքնին չի բացահայտում, թե որ տեսանյութն եք դուք դիտում
+Այս կարգավորումը միացված լինելու դեպքում յուրաքանչյուր հարցում նաև ներառում է բազմաթիվ այլ տեսանյութեր, ուստի հարցումն ինքնին չի բացահայտում, թե որ տեսանյութն եք դուք դիտում
 
 Այնուհետև յուրաքանչյուր պատասխան պարունակում է ավելի շատ տվյալներ, ուստի վերնագրերն ու նկարները կարող են բեռնվել ավելի դանդաղ"</string>
   <string name="morphe_dearrow_api_url_title">API վերջնակետ</string>
@@ -1261,7 +1263,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_dearrow_guidelines_popup_title">Հետևեք ուղեցույցներին</string>
   <string name="morphe_dearrow_guidelines_popup_already_read">Արդեն կարդացել եմ</string>
   <string name="morphe_dearrow_guidelines_popup_content">Կարդացեք DeArrow ուղեցույցները՝ նախքան վերնագրերի և նկարների համար հայտ ներկայացնելը կամ քվեարկելը</string>
-  <string name="morphe_dearrow_guidelines_popup_open">Ցույց տրամադրել</string>
+  <string name="morphe_dearrow_guidelines_popup_open">Ցույց տալ</string>
   <string name="morphe_dearrow_private_user_id_summary">Նույն օգտատիրոջ ID-ն, ինչ SponsorBlock-ում: Այն պետք է պահել գաղտնի: Սա նման է գաղտնաբառի և չպետք է փոխանցվի ոչ մեկին: Եթե ինչ-որ մեկը տիրապետի դրան, նա կարող է ներկայանալ որպես դուք</string>
   <string name="morphe_dearrow_submitting_title">Ուղարկվում են վերնագրերն ու նախնական պատկերները</string>
   <string name="morphe_dearrow_icon_title">Սիմվոլ՝ բնօրինակ վերնագիրը &amp; նկարը ցույց տալու համար</string>
@@ -1280,7 +1282,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_dearrow_thumbnail_stills_time_entry_1">Սկիզբ</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">Միջին</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">Ավարտ</string>
-  <string name="morphe_dearrow_thumbnails_title">DeArrow նկարահատվածները</string>
+  <string name="morphe_dearrow_thumbnails_title">DeArrow նկարները</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow վերնագրեր</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1302,7 +1304,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_dearrow_vote_downvoted">Բացասական ձայնը ուղարկվել է DeArrow-ին</string>
   <string name="morphe_dearrow_vote_failed_code">Չհաջողվեց ուղարկել ձայնը (կարգավիճակի կոդը՝ %s)</string>
   <string name="morphe_dearrow_vote_failed_connection">Չհաջողվեց ուղարկել քվեն: Ստուգեք կապը և փորձեք նորից</string>
-  <string name="morphe_dearrow_vote_failed_locked">Սա արգելափակված է և կարող է բացաս的に գնահատվել միայն VIP օգտատերերի կողմից</string>
+  <string name="morphe_dearrow_vote_failed_locked">Սա արգելափակված է և կարող է բացասաբար գնահատվել միայն VIP օգտատերերի կողմից</string>
   <string name="morphe_dearrow_vote_failed_rate_limit">Այս տեսանյութի համար ձայնարկումը դեռ ընթացքի է: Փորձեք նորից մի փոքր ուշ</string>
   <!-- %s is the reason sent by the DeArrow server, which is in English. -->
   <string name="morphe_dearrow_vote_failed_reason">DeArrow-ը չընդունեց ձայնը. %s</string>
@@ -1321,7 +1323,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <!-- %s is a time of the video, such as 10:14.19 -->
   <string name="morphe_dearrow_vote_thumbnail_time">Կադրը %s-ին</string>
   <string name="morphe_dearrow_vote_thumbnails">Նկարներ</string>
-  <string name="morphe_dearrow_vote_time_step_summary">Ժամանակի կոպիտ ճշգրտման կոճակների ժամանակային քայլը նախնական պատկերը ուղարկելիս (միլիվայրկյաններով)</string>
+  <string name="morphe_dearrow_vote_time_step_summary">Ժամանակի նուրբ ճշգրտման կոճակների ժամանակային քայլը նախնական պատկերը ուղարկելիս (միլիվայրկյաններով)</string>
   <string name="morphe_dearrow_vote_titles">Վերնագրեր</string>
   <!-- Shown instead of the score of a title submitted by a user who is not yet verified. -->
   <string name="morphe_dearrow_vote_unverified">Չհաստատված</string>
@@ -1338,7 +1340,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
 • Նվագարկի ցուցակի (կամ հարակից կարգավորումների) բաղադրիչները կարող են չաշխատել
 • Տեսանյութի նկարագրության երաժշտական բաժինը կարող է չաշխատել
 • Նվագարկի ցուցակի կետերը հնարավոր չէ թաքցնել
-• Թվերի փոփոխությունը չի անիմացիայի
+• Թվերի փոփոխությունը չի անիմացվում
 • Հաշվի փոխման կոճակը կարող է չհայտնվել «Գրադարան» ներդիրում"</string>
   <!-- layout.feedcards.feedCardLayoutPatch -->
   <string name="morphe_feed_card_layout_title">Լրահոսի քարտի դասավորություն</string>
@@ -1349,9 +1351,9 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_feed_card_layout_entry_5">Քարտեր՝ հավանման, մեկնաբանության և պահպանման կոճակներով ու ավատարի փայլով</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Անջատել հոսքի ավտոմատ թարմացումը</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Կանխում է Գլխավոր էջի և Բաժանորդագրությունների հոսքերի, ինչպես նաև վերցուցակների ավտոմատ թարմացումը, երբ դրանք հնացած են դառնում</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Կանխում է Գլխավոր էջի և Բաժանորդագրությունների հոսքերի, ինչպես նաև նվագացուցակների ավտոմատ թարմացումը, երբ դրանք հնացած են դառնում</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Անջատել Գլխավոր էջի կոճակի հոսքի թարմացումը</string>
-  <string name="morphe_disable_home_button_feed_refresh_summary">Կանխում է Գլխավոր էջի հոսքի թարմացումը, երբ Գլխավոր էջի կոճակը սեղմվում է երկու անգամ: Հոսքը պարզապես թափառվում է դեպի վերև</string>
+  <string name="morphe_disable_home_button_feed_refresh_summary">Կանխում է Գլխավոր էջի հոսքի թարմացումը, երբ Գլխավոր էջի կոճակը սեղմվում է երկու անգամ: Հոսքը պարզապես ոլորվում է դեպի վերև</string>
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Ցույց տալ դիտումների քանակը նկարների վրա</string>
   <string name="morphe_feed_view_count_summary">Հոսքի տեսանյութերի դիտումների քանակը ցուցադրվում է նկարահատվածի ներքևի ձախ մասում՝ վերնագրի տակ ցուցադրելու փոխարեն: Որոշ տեսանյութեր, օրինակ՝ շելֆերում, կարող են դիտումների քանակ չցուցադրել</string>
@@ -1425,17 +1427,17 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_disable_ambient_mode_where_entry_fullscreen">Լիաէկրան ռեժիմում</string>
   <string name="morphe_disable_ambient_mode_where_entry_always">Միշտ</string>
   <string name="morphe_enhanced_ambient_mode_title">Լուսավորության բարելավված ռեժիմ</string>
-  <string name="morphe_enhanced_ambient_mode_summary">Լուսավորում է դիտման ողջ էջը և սև զողերը տեսանյութի գույներով՝ փոխարինելով Ambient ռեժիմին</string>
+  <string name="morphe_enhanced_ambient_mode_summary">Լուսավորում է դիտման ողջ էջը և սև զոլերը տեսանյութի գույներով՝ փոխարինելով Ambient ռեժիմին</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_title">Մարտկոցի խնայողություն</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Անջատված</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Հավասարակշռված</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Առավելագույն</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Լույսի աղոտում</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Որքանով է աղոտվում տեսանյութի կողքի լույսը: 0-ի դեպքում այն պահպանում է տեսանյութի ձևերը</string>
-  <string name="morphe_enhanced_ambient_mode_dim_duration_title">Մարմարման տևողությունը</string>
-  <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Թե ինչքան ժամանակ լույսը մնում է մարմարած թռչարկումը դադարելուց հետո: 0 արժեքի դեպքում միայն թռչարկումն է մարմարում լույսը, և այն վերականգնվում է հենց թռչարկումը դադարում է</string>
-  <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Մարմարել թռչարկման ժամանակ</string>
-  <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Մարմարում է լույսը, երբ էջը թռչարկվում է կամ դիպչում է</string>
+  <string name="morphe_enhanced_ambient_mode_dim_duration_title">Մգացման տևողությունը</string>
+  <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Թե ինչքան ժամանակ լույսը մնում է մգացած ոլորումը դադարելուց հետո: 0 արժեքի դեպքում միայն ոլորումն է մգացնում լույսը, և այն վերականգնվում է հենց ոլորումը դադարում է</string>
+  <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Մգացնել ոլորման ժամանակ</string>
+  <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Մգացնում է լույսը, երբ էջը ոլորվում է կամ դիպչում է</string>
   <string name="morphe_enhanced_ambient_mode_placement_title">Ցուցադրել լույսը</string>
   <string name="morphe_enhanced_ambient_mode_placement_entry_1">Դիտման էջում և լիաէկրան ռեժիմում</string>
   <string name="morphe_enhanced_ambient_mode_placement_entry_2">Միայն դիտման էջում</string>
@@ -1445,13 +1447,13 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Լույսի հարթեցում</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Որքան ժամանակ է պահանջվում լույսին հետևել տեսանյութին: 0-ի դեպքում այն սերտորեն հետևում է տեսանյութին</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Լույսի ուժգնությունը</string>
-  <string name="morphe_enhanced_ambient_mode_strength_summary">Որքան ուժեղ է լույսը ժամացույցի էջում և սև զուգագծերի վրա</string>
+  <string name="morphe_enhanced_ambient_mode_strength_summary">Որքան ուժեղ է լույսը դիտման էջում և սև զուգագծերի վրա</string>
   <string name="morphe_interface_ambient_colors_title">Ինտերֆեյսի շրջապատող գույներ</string>
   <string name="morphe_interface_ambient_colors_summary">Գունավորում է գլխավոր էջի և ալիքների էջերի վերնամասը՝ օգտագործելով նրանց նկարների, բաների կամ ավատարների մեղմ փայլը</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts-ի շրջապատող լույսի ռեժիմը</string>
   <string name="morphe_shorts_ambient_mode_summary">Shorts-ի շուրջը գտնվող մութ հատվածները լցնում է տեսանյութի գույների մեղմ փայլով</string>
   <string name="morphe_watch_page_ambient_colors_title">Դիտման էջի շրջապատող գույները</string>
-  <string name="morphe_watch_page_ambient_colors_summary">Գունավորում է դիտման էջը հացնողի ներքևում՝ տեսանյութի նկարի մեղմ փայլով, երբ հացնողի մենյուում Ambient ռեժիմն անջատված է: Անջատում է Հարմարեցված Ambient ռեժիմը</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Գունավորում է դիտման էջը նվագարկիչի ներքևում՝ տեսանյութի նկարի մեղմ փայլով, երբ նվագարկիչի մենյուում Ambient ռեժիմն անջատված է: Անջատում է Հարմարեցված Ambient ռեժիմը</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Թաքցնել ավտոմատ միացման նախադիտումը</string>
   <string name="morphe_hide_autoplay_preview_summary">Թաքցնում է հաջորդող տեսանյութի նախադիտումը լրիվ էկրանով նախքան ավտոմատ միացումը սկսվելը</string>
@@ -1534,7 +1536,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_hide_medical_panels_title">Թաքցնել բժշկական վահանակները</string>
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">Թաքցնել \"Միայն անդամների համար\" տեսանյութերը</string>
-  <string name="morphe_hide_members_only_videos_summary">Թաքցնում է ալիքի անդամակցության \"Միայն անդամների համար\" նշանով տեսանյութերը ленտաներում, ալիքի էջերում և կապված տեսանյութերի բաժնում, ինչպես նաև ալիքի զտիչների տողի \"Միայն անդամների համար\" կոճակը</string>
+  <string name="morphe_hide_members_only_videos_summary">Թաքցնում է ալիքի անդամակցության \"Միայն անդամների համար\" նշանով տեսանյութերը լենտաներում, ալիքի էջերում և կապված տեսանյութերի բաժնում, ինչպես նաև ալիքի զտիչների տողի \"Միայն անդամների համար\" կոճակը</string>
   <string name="morphe_hide_course_cards_title">Թաքցնել դասընթացների քարտերը</string>
   <string name="morphe_hide_mix_playlists_title">Թաքցնել Mix պլեյլիստները</string>
   <string name="morphe_hide_playlist_cards_title">Թաքցնել պլեյլիստների քարտերը</string>
@@ -1542,7 +1544,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_hide_movies_section_title">Թաքցնել ֆիլմերի բաժինը</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_notifications_menu_header_title">Թաքցնել Ծանուցումների մենյուի վերնագիրը</string>
-  <string name="morphe_hide_notifications_menu_header_summary">Թաքցնում է Ծանուցումների մենյուի վերնագիրը զանգակնի կոճակը սեղմելիս</string>
+  <string name="morphe_hide_notifications_menu_header_summary">Թաքցնում է Ծանուցումների մենյուի վերնագիրը զանգակի կոճակը սեղմելիս</string>
   <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears in the Subscriptions feed for future live streams or unreleased videos. -->
   <string name="morphe_hide_notify_me_button_title">Թաքցնել «Ծանուցել ինձ» կոճակը</string>
@@ -1581,7 +1583,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
 • Չի աշխատում ավտոմոբիլային դասավորության հետ"</string>
   <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Թաքցնել տեսանյութերի պիտակները</string>
-  <string name="morphe_hide_video_labels_summary">Թաքցնում է այնպիսի պիտակներ, ինչպիսիք են՝ \"Ավտոմատ կրկնօրինակված\" / \"Կրկնօրինակված\", \"Վարձակատվորվում է\", \"Հայտարագովազված\", \"Նոր\", \"Մարդիկ նաև դիտել են\", \"ապրանք(ներ)\" և \"Ձեզ դուր կարող է գալ նաև\"</string>
+  <string name="morphe_hide_video_labels_summary">Թաքցնում է այնպիսի պիտակներ, ինչպիսիք են՝ \"Ավտոմատ կրկնօրինակված\" / \"Կրկնօրինակված\", \"Վարձատրվում է\", \"Հայտարագովազված\", \"Նոր\", \"Մարդիկ նաև դիտել են\", \"ապրանք(ներ)\" և \"Ձեզ դուր կարող է գալ նաև\"</string>
   <string name="morphe_hide_video_thumbnail_title">Թաքցնել տեսանյութի նկարը</string>
   <string name="morphe_hide_video_title_title">Թաքցնել տեսանյութի վերնագիրը</string>
   <string name="morphe_hide_video_title_summary">Թաքցնում է տեսանյութի վերնագիրը լրիվ էկրանի ռեժիմում</string>
@@ -1668,7 +1670,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_hide_live_menu_title">Թաքցնել Live մենյուն</string>
   <string name="morphe_hide_memberships_menu_title">Թաքցնել անդամակցությունների մենյուն</string>
   <string name="morphe_hide_movies_menu_title">Թաքցնել «Ֆիլմեր և հեռուստատեսություն» մենյուն</string>
-  <string name="morphe_hide_music_menu_title">Թաքցնել Երաժշկության մենյուն</string>
+  <string name="morphe_hide_music_menu_title">Թաքցնել Երաժշտության մենյուն</string>
   <string name="morphe_hide_news_menu_title">Թաքցնել նորությունների մենյուն</string>
   <string name="morphe_hide_playables_menu_title">Թաքցնել Playables մենյուն</string>
   <string name="morphe_hide_podcasts_menu_title">Թաքցնել Փոդքաստների մենյուն</string>
@@ -1718,14 +1720,14 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_hide_filter_bar_in_related_videos_title">Թաքցնել կապված տեսանյութերում</string>
   <string name="morphe_hide_keyword_content_screen_title">Բանալի բառերի զտիչ</string>
   <string name="morphe_hide_keyword_content_screen_summary">Ընտրեք կոնկրետ բառեր կամ արտահայտություններ՝ լենտաներում և որոնման մեջ տեսանյութերը թաքցնելու համար</string>
-  <string name="morphe_hide_keyword_content_about_summary">"Գլխամաս / Բաժանորդագրություններ / Որոնում / Մեկնաբանություններ / Գրառումները զտվում են՝ թաքցնելու բանալի արտահայտություններին համապատասխանող բովանդակությունը
+  <string name="morphe_hide_keyword_content_about_summary">"Գլխավոր էջ / Բաժանորդագրություններ / Որոնում / Մեկնաբանություններ / Գրառումները զտվում են՝ թաքցնելու բանալի արտահայտություններին համապատասխանող բովանդակությունը
 
 Սահմանափակումներ.
 • Որոշ Shorts-եր չեն կարող թաքցվել ալիքի անվանով
 • Որոշ UI բաղադրիչներ հնարավոր չէ թաքցնել"</string>
   <string name="morphe_hide_keyword_content_about_whole_words_title">Համընկնություն ամբողջական բառերի հետ</string>
   <!-- Translations must use a localized example. For languages that do not use spaces between words (Chinese, Japanese, etc.) the English AI example should be used since no localized examples exist. Or if using machine translations, or if nobody wants to think of a localized example, then the English 'ai' example should be left as-is. -->
-  <string name="morphe_hide_keyword_content_about_whole_words_summary">Բանալի բառը/արտահայտությունը չակերտներով շրջելը կկանխի տեսանյութերի վերնագրերի և ալիքների անվանումների մասնակի համընկնումները&lt;br&gt;&lt;br&gt;Օրինակ՝&lt;br&gt;&lt;b&gt;\"ai\"&lt;/b&gt;-ը կթաքցնի տեսանյութը՝ &lt;b&gt;How does AI work?&lt;/b&gt;&lt;br&gt;բայց չի թաքցնի՝ &lt;b&gt;What does fair use mean?&lt;/b&gt;</string>
+  <string name="morphe_hide_keyword_content_about_whole_words_summary">Բանալի բառը/արտահայտությունը չակերտներով շրջապատելը կկանխի տեսանյութերի վերնագրերի և ալիքների անվանումների մասնակի համընկնումները&lt;br&gt;&lt;br&gt;Օրինակ՝&lt;br&gt;&lt;b&gt;\"ai\"&lt;/b&gt;-ը կթաքցնի տեսանյութը՝ &lt;b&gt;How does AI work?&lt;/b&gt;&lt;br&gt;բայց չի թաքցնի՝ &lt;b&gt;What does fair use mean?&lt;/b&gt;</string>
   <string name="morphe_hide_keyword_content_comments_title">Թաքցնել մեկնաբանությունները ըստ բանալի բառերի</string>
   <string name="morphe_hide_keyword_content_home_title">Թաքցնել Գլխավոր էջի տեսանյութերը ըստ բանալի բառերի</string>
   <string name="morphe_hide_keyword_content_phrases_title">Թաքցնելու բանալի բառերը</string>
@@ -1748,17 +1750,17 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_hide_stats_hidden_24h_reset_title">Վերակայե՞լ վերջին 24 ժամվա հաշվիչը։</string>
   <string name="morphe_hide_stats_hidden_all_title">Թաքցված տեսանյութեր, ամբողջ ժամանակահատվածում</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Վերակայե՞լ ժամանակի բոլոր հաշվիչները։</string>
-  <string name="morphe_show_full_feed_titles_title">Ցուցադրել տեսանյութերի լիարժեք վերնագրերը ленտաներում</string>
+  <string name="morphe_show_full_feed_titles_title">Ցուցադրել տեսանյութերի լիարժեք վերնագրերը լենտաներում</string>
   <string name="morphe_show_full_feed_titles_summary">Տեսանյութերի երկար վերնագրերը փաթեթավորում է լենտաներում, ալիքի տեսանյութերում, նվագացուցակներում, բաժանորդագրություններում և դիտումների պատմության մեջ</string>
   <string name="morphe_unwatched_videos_screen_title">Չդիտված տեսանյութեր</string>
-  <string name="morphe_unwatched_videos_screen_summary">Զտեք դիտված տեսանյութերը և ընտրեք, թե որտեղ ցուցադրել գործիքների and panel-ի փոխանջատիչը</string>
+  <string name="morphe_unwatched_videos_screen_summary">Զտեք դիտված տեսանյութերը և ընտրեք, թե որտեղ ցուցադրել գործիքների և վահանակի փոխանջատիչը</string>
   <string name="morphe_hide_watched_videos_title">Թաքցնել դիտված տեսանյութերը</string>
   <string name="morphe_hide_watched_videos_summary">Թաքցնել այն տեսանյութերը, որոնց դիտման առաջընթացը հասնում է ընտրված տոկոսին</string>
   <string name="morphe_watched_video_percentage_title">Դիտման տոկոսը</string>
   <string name="morphe_watched_video_percentage_ai_hint">Թե ինչքան է տեսնում տեսանյութը, որը ցուցադրվում է որպես զուգնկարի վրայի գիծ</string>
   <string name="morphe_watched_video_percentage_summary">Տեսանյութը դիտված համարվելու համար անհրաժեշտ դիտման նվազագույն առաջընթացը</string>
-  <string name="morphe_unwatched_videos_button_title">Ցուցադրել գործիքներիպանակի փոխարկիչը</string>
-  <string name="morphe_unwatched_videos_button_summary">Գործիքներիպանակից անցում կատարել բոլոր տեսանյութերի և չդիտված տեսանյութերի միջև</string>
+  <string name="morphe_unwatched_videos_button_title">Ցուցադրել գործիքների վահանակի փոխարկիչը</string>
+  <string name="morphe_unwatched_videos_button_summary">Գործիքների վահանակից անցում կատարել բոլոր տեսանյութերի և չդիտված տեսանյութերի միջև</string>
   <string name="morphe_unwatched_videos_screens_title">Ցուցադրել փոխարկիչը և միացնել զտիչը</string>
   <string name="morphe_unwatched_videos_home_title">Գլխավոր էջ</string>
   <string name="morphe_unwatched_videos_subscriptions_title">Բաժանորդագրություններ</string>
@@ -1775,14 +1777,14 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_unwatched_videos_show_unwatched">Ցուցադրել չդիտված տեսանյութերը</string>
   <string name="morphe_unwatched_videos_refresh">Թարմացրեք կամ նորից բացեք այս էջը՝ տեսանյութերի զտիչը կիրառելու համար</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Տևողության զտիչ</string>
-  <string name="morphe_hide_videos_by_duration_screen_summary">Թաքցնել լարումներում և որոնման արդյունքներում չափազանց կարճ կամ երկար տեսանյութերը</string>
+  <string name="morphe_hide_videos_by_duration_screen_summary">Թաքցնել հոսքերում և որոնման արդյունքներում չափազանց կարճ կամ երկար տեսանյութերը</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Գլխավոր / Բաժանորդագրություններ / Որոնում բաժինները զտվում են տեսանյութերը ըստ տևողության թաքցնելու համար
 
 Սահմանափակումներ.
-• Ուղիղ եթերները, Shorts-երը, ಪլեյլիստները և միքսերը չեն թաքցվում
+• Ուղիղ եթերները, Shorts-երը, Պլեյլիստները և միքսերը չեն թաքցվում
 • Անհայտ տևողությամբ տեսանյութերը չեն թաքցվում"</string>
   <string name="morphe_hide_videos_by_duration_home_title">Թաքցնել Գլխավոր էջի տեսանյութերը ըստ տևողության</string>
-  <string name="morphe_hide_videos_by_duration_home_ai_hint">Թաքցնել կարճ կամ շատ երկար տեսանյութերը ленտայից</string>
+  <string name="morphe_hide_videos_by_duration_home_ai_hint">Թաքցնել կարճ կամ շատ երկար տեսանյութերը լենտայից</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">Առավելագույն տևողություն (րոպե)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">Այս տևողությունից երկար տեսանյութերը թաքցվում են: 0 = չկա առավելագույնը</string>
   <string name="morphe_hide_videos_by_duration_minimum_title">Նվազագույն տևողություն (րոպե)</string>
@@ -1793,7 +1795,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_hide_videos_by_duration_toast_broad">Տևողության զտիչը կթաքցնի բոլոր տեսանյութերը</string>
   <string name="morphe_hide_videos_by_views_screen_title">Դիտումների քանակի զտիչ</string>
   <string name="morphe_hide_videos_by_views_screen_summary">Թաքցրեք թեյլերում և որոնման արդյունքներում այն տեսանյութերը, որոնք ունեն չափազանց քիչ կամ չափազանց շատ դիտումներ</string>
-  <string name="morphe_hide_videos_by_views_about_summary">"Գլխամասը / Բաժանորդագրությունները / Որոնումը զտվում են՝ ըստ դիտումների քանակի թաքցնելու տեսանյութերը և Shorts-երը
+  <string name="morphe_hide_videos_by_views_about_summary">"Գլխավոր էջը / Բաժանորդագրությունները / Որոնումը զտվում են՝ ըստ դիտումների քանակի թաքցնելու տեսանյութերը և Shorts-երը
 
 Սահմանափակումներ.
 • YouTube-ը կլորացնում է դիտումների քանակը, ուստի 1.2K դիտումը հաշվարկվում է որպես 1200 դիտում
@@ -1819,7 +1821,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_hide_live_chat_timed_reactions_summary">Թաքցնում է կոճակը, որը թույլ է տալիս օգտատերերին արձագանքել էմոջիներով ուղիղ եթերային չաթում</string>
   <string name="morphe_hide_live_chat_tooltips_title">Թաքցնել հուշումները</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Թաքցնում է չաթի մուտքագրման տողի մոտ ցուցադրվող հուշումների պատուհանները, օրինակ՝ միայն բաժանորդների համար նախատեսված չաթի ծանուցումը</string>
-  <string name="morphe_hide_live_chat_top_fans_button_title">Թաքցնել \"Լավագույն երկրպագ khuyếnիչները\" կոճակը</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Թաքցնել \"Լավագույն երկրպագուները\" կոճակը</string>
   <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
           for the live chat filter options in the menu at the top of the live chat. -->
   <string name="morphe_show_live_chat_all_messages_title">Ցուցադրել «Բոլոր հաղորդագրությունները»</string>
@@ -1857,7 +1859,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_hide_player_flyout_lock_screen_title">Թաքցնել \"Կողպել էկրանը\" մենյուն</string>
   <string name="morphe_hide_player_flyout_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն թռիչքային մենյուում</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_hide_player_flyout_additional_settings_title">Թաքցնել \"Լրացուցիչ կարգավորումներ\" / Ելս մենյուն</string>
+  <string name="morphe_hide_player_flyout_additional_settings_title">Թաքցնել \"Լրացուցիչ կարգավորումներ\" / Ավելին մենյուն</string>
   <!-- 'Ambient mode' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_ambient_mode_title">Թաքցնել \"Շրջապատային ռեժիմ\" մենյուն</string>
   <!-- 'Audio Track' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1924,13 +1926,13 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_hide_shorts_header_title">Թաքցնել վերնագիրը</string>
   <string name="morphe_hide_shorts_header_summary">Թաքցնում է հետդարձի կոճակը, վերնագիրը, որոնման և մենյուի կոճակները Shorts-ի նվագարկիչի վերևում: Այդ դեպքում որոնումն ու մենյուն հասանելի չեն Shorts-ում, և միայն համակարգային հետդարձ ժեստը կամ կոճակը է հետ գնում</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
-  <string name="morphe_hide_shorts_home_title">Թաքցնել «Գլխավոր» լիգայում և հարակից տեսանյութերում</string>
+  <string name="morphe_hide_shorts_home_title">Թաքցնել «Գլխավոր» լենտայում և հարակից տեսանյութերում</string>
   <string name="morphe_hide_shorts_info_panel_title">Թաքցնել տեղեկատվական վահանակը</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
-  <string name="morphe_hide_shorts_like_fountain_title">Թաքցնել «Հավանել» կոճակի շռայլության անիմացիան</string>
+  <string name="morphe_hide_shorts_like_fountain_title">Թաքցնել «Հավանել» կոճակի շատրվանի անիմացիան</string>
   <string name="morphe_hide_shorts_location_label_title">Թաքցնել տեղադրության պիտակը</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Թաքցնել \"Նոր գրառումներ\" կոճակը</string>
-  <string name="morphe_hide_shorts_notifications_title">Թաքցնել հրդապիղ ծանուցումներում</string>
+  <string name="morphe_hide_shorts_notifications_title">Թաքցնել push ծանուցումներում</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Թաքցնել դադարեցման վերապատկերման կոճակները</string>
   <string name="morphe_hide_shorts_posts_title">Թաքցնել հրապարակումները</string>
   <string name="morphe_hide_shorts_save_sound_button_title">Թաքցնել \"Պահպանել երաժշտությունը\" կոճակը</string>
@@ -1938,14 +1940,14 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_hide_shorts_sound_button_title">Թաքցնել «Ձայն» կոճակը</string>
   <string name="morphe_hide_shorts_sound_metadata_label_title">Թաքցնել ձայնի մետատվյալների պիտակը</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
-  <string name="morphe_hide_shorts_subscriptions_title">Թաքցնել «Բաժանորդագրություններ» լրացուցիչում</string>
+  <string name="morphe_hide_shorts_subscriptions_title">Թաքցնել «Բաժանորդագրություններ» լենտայում</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Թաքցնել «Գնել Super Thanks» կոճակը</string>
   <string name="morphe_hide_shorts_tagged_products_title">Թաքցնել թեգված ապրանքները</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Թաքցնել «Առաջիկա» կոճակը</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Թաքցնել \"Օգտագործել այս ձայնը\" կոճակը</string>
   <string name="morphe_hide_shorts_use_template_button_title">Թաքցնել \"Օգտագործել այս կաղապարը\" կոճակը</string>
   <string name="morphe_hide_shorts_video_description_title">Թաքցնել տեսանյութի նկարագրության մեջ</string>
-  <string name="morphe_shorts_feed_category_title">Shorts-ի ленտա</string>
+  <string name="morphe_shorts_feed_category_title">Shorts-ի լենտա</string>
   <!-- layout.hide.signintotvpopup.disableSignInToTVPopupPatch -->
   <string name="morphe_disable_connect_your_devices_popup_title">Անջատել «Միացրեք ձեր սարքերը» պատուհանը</string>
   <string name="morphe_disable_sign_in_to_tv_popup_title">Անջատել «Մուտք գործեք հեռուստացույց» պատուհանը</string>
@@ -1957,7 +1959,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Սեղմեք և քաշեք ներդիրների վրայով բարձրացված ապակյա ոսպնյակի միջոցով</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Սեղմեք և սահեցրեք ներդիրները</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Բաժանորդագրություններ</string>
-  <string name="morphe_liquid_glass_studio_tint_summary">Ավելացնում է փափուկ շերտ, որպեսզի սրբացումները և տեքստը մնան հեշտ ընթեռնելի վառ բովանդակության վրա</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Ավելացնում է փափուկ շերտ, որպեսզի պատկերակները և տեքստը մնան հեշտ ընթեռնելի վառ բովանդակության վրա</string>
   <string name="morphe_liquid_glass_studio_tint_title">Երանգ</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Ուղիղ եթերի չատի թարգմանություն</string>
@@ -1967,7 +1969,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_live_chat_translate_bold_title">Թարգմանված տեքստը դարձնել թավ</string>
   <string name="morphe_live_chat_translate_bold_summary">Ցուցադրում է թարգմանված տեքստը թավ տառերով</string>
   <string name="morphe_live_chat_translate_color_title">Թարգմանված տեքստի գույնը</string>
-  <string name="morphe_live_chat_translate_copied">Հաղորդագրությունը պատճենվեց հիշողության մեջ</string>
+  <string name="morphe_live_chat_translate_copied">Հաղորդագրությունը պատճենվեց սեղմատախտակին</string>
   <string name="morphe_live_chat_translate_copy_button_title">Ցուցադրել հաղորդագրությունը պատճենելու կոճակը</string>
   <string name="morphe_live_chat_translate_copy_button_summary">Ավելացնում է պատճենման փոքր կոճակ յուրաքանչյուր չաթի հաղորդագրության համար</string>
   <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API բանալի</string>
@@ -1993,7 +1995,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_miniplayer_disable_drag_and_drop_summary">Արգելում է փոքրացված նվագարկիչի քաշումը էկրանի տարբեր անկյուններ</string>
   <string name="morphe_miniplayer_disable_horizontal_drag_title">Անջատել հորիզոնական քաշման ժեստը</string>
   <string name="morphe_miniplayer_disable_horizontal_drag_summary">Արգելում է մինի-նվագարկիչի փակումը՝ այն հորիզոնական ուղղությամբ էկրանից դուրս քաշելով</string>
-  <string name="morphe_miniplayer_disable_horizontal_drag_playback_title">Դադարեցրեք ընկացումը հորիզոնական քաշելով</string>
+  <string name="morphe_miniplayer_disable_horizontal_drag_playback_title">Դադարեցրեք վերարտադրումը հորիզոնական քաշելով</string>
   <string name="morphe_miniplayer_disable_horizontal_drag_playback_summary">Վերարտադրումը կդադարի, երբ մինիպլեյերը էկրանից դուրս կքաշվի</string>
   <string name="morphe_miniplayer_disable_horizontal_reposition_title">Հիշել քաշելու վիճակի դիրքը</string>
   <string name="morphe_miniplayer_disable_horizontal_reposition_summary">Մինիպլեյերը էկրանից դուրս քաշելը կպահպանի դրա UI վիճակը</string>
@@ -2010,14 +2012,14 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_miniplayer_not_available_title">Լրացուցիչ մինիպլեյերներ</string>
   <string name="morphe_miniplayer_not_available_summary">YouTube-ը հեռացրել է բոլոր լրացուցիչ մինիպլեյերները: Ավելի շատ մինիպլեյերի տիպեր վերականգնելու համար փաթեթավորեք (patch) YouTube 21.28.208 կամ ավելի հին տարբերակը</string>
   <string name="morphe_miniplayer_opacity_title">Վերնադրի թափանցիկությունը</string>
-  <string name="morphe_miniplayer_restore_session_title">Շարունակել դիտումը միացմանពេល</string>
-  <string name="morphe_miniplayer_restore_session_summary">Պահպանում է ձեր ընկնող հոսքը և հերթը այս սարքի վրա և բացում է այն դադարեցված վիճակում, երբ YouTube-ը միացնում է</string>
+  <string name="morphe_miniplayer_restore_session_title">Շարունակել դիտումը միացման ժամանակ</string>
+  <string name="morphe_miniplayer_restore_session_summary">Պահպանում է ձեր ընթացիկ նվագարկումը և հերթը այս սարքի վրա և բացում է այն դադարեցված վիճակում, երբ YouTube-ը միացնում է</string>
   <string name="morphe_miniplayer_snap_to_sides_title">Կպչել ամենամոտ կողմին</string>
   <string name="morphe_miniplayer_snap_to_sides_summary">Մինիպլեյերը պահում է այն բարձրության վրա, որի վրա այն տեղադրվել է, և կպնդում է միայն ձախ կամ աջ եզրին, այլ ոչ թե ամենամոտ անկյունին</string>
   <string name="morphe_miniplayer_swipe_up_expand_title">Ընդլայնել վերև սահեցնելով</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">Մինի-նվագարկիչը վերև սահեցնելը ընդլայնում է նվագարկիչը, փոխարեն տեղափոխելու մինի-նվագարկիչը էկրանի վերև</string>
   <string name="morphe_miniplayer_type_title">Մինի-նվագիչի տեսակը</string>
-  <string name="morphe_miniplayer_type_ai_hint">Փոքր լողացող տեսանյութերի ընտռայчը, որը հայտնվում է, երբ դուք լքում եք տեսանյութը կամ թողնում եք այն էկրանից</string>
+  <string name="morphe_miniplayer_type_ai_hint">Փոքր լողացող տեսանյութերի նվագարկիչը, որը հայտնվում է, երբ դուք լքում եք տեսանյութը կամ թողնում եք այն էկրանից</string>
   <string name="morphe_miniplayer_type_entry_0">Անջատված</string>
   <string name="morphe_miniplayer_type_entry_1">Լռելյայն</string>
   <string name="morphe_miniplayer_type_entry_2">Մինիմալ</string>
@@ -2038,7 +2040,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_override_youtube_music_buttons_summary">Բացում է ձեր նախընտրած երաժշտական հավելվածը YouTube Music-ի ստանդարտ հավելվածի փոխարեն</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico-ի մեկնաբանություններ</string>
-  <string name="morphe_niconico_comments_ai_hint">Ցուցադրում է danmaku կամ bullet-ոգնիով սահող չատի հաղորդագրություններ, որոնք անցնում են տեսանյութի վրայով</string>
+  <string name="morphe_niconico_comments_ai_hint">Ցուցադրում է danmaku կամ bullet-ոճով սահող չատի հաղորդագրություններ, որոնք անցնում են տեսանյութի վրայով</string>
   <string name="morphe_niconico_comments_screen_summary">Ցուցադրել ուղիղ չատը և չատի կրկնությունը որպես մեկնաբանություններ, որոնք սահում են տեսանյութի վրայով</string>
   <string name="morphe_niconico_comments_summary">Ցուցադրում է վերադրված կոճակ տեսանյութի նվագարկիչում: Հպեք՝ մեկնաբանությունները ցուցադրելու կամ թաքցնելու համար, սեղմեք և պահեք՝ արագ կարգավորումների համար</string>
   <string name="morphe_niconico_comments_display_area_title">Ցուցադրման տարածք</string>
@@ -2054,7 +2056,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_niconico_comments_font_size_title">Մեկնաբանության տառատեսակի չափսը</string>
   <string name="morphe_niconico_comments_font_size_summary">Մեկնաբանությունների տեքստի չափսը (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Թաքցնել մեկնաբանությունները, որոնք կհամընկնեն</string>
-  <string name="morphe_niconico_comments_hide_crowded_summary">Երբ ցուցադրման տարածին լցված է, նոր մեկնաբանությունները թաքցվում են՝ այլ մեկնաբանությունների վրա չզ疊վելու համար</string>
+  <string name="morphe_niconico_comments_hide_crowded_summary">Երբ ցուցադրման տարածքը լցված է, նոր մեկնաբանությունները թաքցվում են՝ այլ մեկնաբանությունների վրա չհամընկնելու համար</string>
   <string name="morphe_niconico_comments_live_premieres_title">Ցուցադրել պրեմիերաների ժամանակ</string>
   <string name="morphe_niconico_comments_live_premieres_summary">Պրեմիերաները, քանի դեռ դրանք ցուցադրվում են</string>
   <string name="morphe_niconico_comments_live_streams_title">Ցուցադրել ուղիղ եթերների ժամանակ</string>
@@ -2067,17 +2069,17 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_niconico_comments_opacity_summary">Մեկնաբանության տեքստի և ֆոնների թափանցիկությունը</string>
   <string name="morphe_niconico_comments_pip_title">Ցուցադրել պատկեր-պատկերի մեջ</string>
   <string name="morphe_niconico_comments_pip_summary">Մեկնաբանությունները փոքրացվում են՝ պատուհանին համապատասխանեցնելու համար</string>
-  <string name="morphe_niconico_comments_portrait_title">Ցուցադրել դիվերտիզիոն ռեժիմում</string>
-  <string name="morphe_niconico_comments_portrait_summary">Ցուցադրել մեկնաբանությունները, երբ էկրանը դիվերտիզիոն ռեժիմում է: Անջատեք դրանք միայն լանդշաֆտային ռեժիմում ցուցադրելու համար</string>
-  <string name="morphe_niconico_comments_portrait_display_area_title">Ցուցադրման տարածքը դիվերտիսմենտի ռեժիմում</string>
-  <string name="morphe_niconico_comments_portrait_display_area_summary">Թե որքան մաս է զբաղեցնում մեկնաբանությունների տարածքը նվագարկիչի վերևի մասից դիվերտիսմենտի ռեժիմում</string>
-  <string name="morphe_niconico_comments_portrait_font_size_title">Մեկնաբանության տառատեսակի չափսը դիվերտիզիոն ռեժիմում</string>
-  <string name="morphe_niconico_comments_portrait_font_size_summary">Մեկնաբանությունների տեքստի չափսը դիվերտիզիոն ռեժիմում (12-40 sp)</string>
-  <string name="morphe_niconico_comments_portrait_travel_duration_title">Տևողությունը դիվերտիզիոն ռեժիմում</string>
-  <string name="morphe_niconico_comments_portrait_travel_duration_summary">Քանի վայրկյան են մեկնաբանությունները ծախսում էկրանն անցնելու համար դիվերտիսմենտ ռեժիմում</string>
-  <string name="morphe_niconico_comments_reset_title">Վերակուղարկել այս կարգավորումները՞</string>
-  <string name="morphe_niconico_comments_separate_portrait_title">Առանձին կարգավորումներ դիվերտիզիոն ռեժիմի համար</string>
-  <string name="morphe_niconico_comments_separate_portrait_summary">Օգտագործել տարբեր տառատեսակի չափս, տևողություն և ցուցադրման հատված դիվերտիզիոն ռեժիմում: Միացնելիս դրանք սկսվում են ընթացիկ արժեքներից</string>
+  <string name="morphe_niconico_comments_portrait_title">Ցուցադրել դիմանկար ռեժիմում</string>
+  <string name="morphe_niconico_comments_portrait_summary">Ցուցադրել մեկնաբանությունները, երբ էկրանը դիմանկար ռեժիմում է: Անջատեք դրանք միայն լանդշաֆտային ռեժիմում ցուցադրելու համար</string>
+  <string name="morphe_niconico_comments_portrait_display_area_title">Ցուցադրման տարածքը դիմանկար ռեժիմում</string>
+  <string name="morphe_niconico_comments_portrait_display_area_summary">Թե որքան մաս է զբաղեցնում մեկնաբանությունների տարածքը նվագարկիչի վերևի մասից դիմանկար ռեժիմում</string>
+  <string name="morphe_niconico_comments_portrait_font_size_title">Մեկնաբանության տառատեսակի չափսը դիմանկար ռեժիմում</string>
+  <string name="morphe_niconico_comments_portrait_font_size_summary">Մեկնաբանությունների տեքստի չափսը դիմանկար ռեժիմում (12-40 sp)</string>
+  <string name="morphe_niconico_comments_portrait_travel_duration_title">Տևողությունը դիմանկար ռեժիմում</string>
+  <string name="morphe_niconico_comments_portrait_travel_duration_summary">Քանի վայրկյան են մեկնաբանությունները ծախսում էկրանն անցնելու համար դիմանկար ռեժիմում</string>
+  <string name="morphe_niconico_comments_reset_title">Վերակայել այս կարգավորումները՞</string>
+  <string name="morphe_niconico_comments_separate_portrait_title">Առանձին կարգավորումներ դիմանկար ռեժիմի համար</string>
+  <string name="morphe_niconico_comments_separate_portrait_summary">Օգտագործել տարբեր տառատեսակի չափս, տևողություն և ցուցադրման հատված դիմանկար ռեժիմում: Միացնելիս դրանք սկսվում են ընթացիկ արժեքներից</string>
   <string name="morphe_niconico_comments_timed_comments_title">Ցուցադրել ժամանակային մեկնաբանությունները</string>
   <string name="morphe_niconico_comments_timed_summary">Լավագույն մեկնաբանությունները, որոնք պարունակում են ժամանակ, օրինակ՝ 1:23, ցուցադրվում են այդ ժամանակին</string>
   <string name="morphe_niconico_comments_timed_entry_without_chat">Առանց չատի տեսանյութերի դեպքում</string>
@@ -2102,17 +2104,17 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_playback_in_feeds_entry_always_on">Միշտ միացված</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">Միայն Wi-Fi-ով</string>
   <string name="morphe_playback_in_feeds_entry_off">Անջատված</string>
-  <string name="morphe_playback_in_feeds_seek_buttons_title">Ցուցադրել փնտրման կոճակները լիգաներում</string>
-  <string name="morphe_playback_in_feeds_seek_buttons_summary">Ցուցադրում է փնտրման կոճակները լիգաներում նվագվող տեսանյութերի վրա, նույնիսկ երբ YouTube-ը չի ցուցադրում դրանք</string>
+  <string name="morphe_playback_in_feeds_seek_buttons_title">Ցուցադրել փնտրման կոճակները հոսքերում</string>
+  <string name="morphe_playback_in_feeds_seek_buttons_summary">Ցուցադրում է փնտրման կոճակները հոսքերում նվագվող տեսանյութերի վրա, նույնիսկ երբ YouTube-ը չի ցուցադրում դրանք</string>
   <!-- layout.player.buttons.muteVideoButtonPatch -->
-  <string name="morphe_mute_video_button_title">Ցույց տալ «Մուտքի անջատում» կոճակը</string>
+  <string name="morphe_mute_video_button_title">Ցույց տալ «Լռեցնել» կոճակը</string>
   <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
   <string name="morphe_disable_fullscreen_dragged_down_gesture_title">Անջատել հորիզոնական էկրանի ներքև սահեցման ժեստը</string>
   <string name="morphe_disable_fullscreen_gestures_title">Լրիվ էկրանի ժեստեր</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Անջատել դիմանկարի վերև սահեցման ժեստը</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Լրիվ էկրանի ռեժիմում վերև սահեցնելը բացում է այլ տեսանյութերի ցուցակ</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Անջատել դիմանկարի ներքև սահեցման ժեստը</string>
-  <string name="morphe_disable_fullscreen_zoom_gesture_title">Անջատել մատներով խยายման ժեստը</string>
+  <string name="morphe_disable_fullscreen_zoom_gesture_title">Անջատել մատներով մեծացման ժեստը</string>
   <string name="morphe_restore_pinch_to_zoom_title">Վերականգնել մատներով մեծացումը</string>
   <!-- layout.player.fullscreen.exitFullscreenPatch -->
   <string name="morphe_exit_fullscreen_title">Դուրս գալ լրիվ էկրանի ռեժիմից տեսանյութի ավարտին</string>
@@ -2130,12 +2132,12 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Ներքև</string>
   <string name="morphe_fullscreen_video_alignment_entry_automatic">Ավտոմատ (խուսափել տեսախցիկից)</string>
   <string name="morphe_fullscreen_video_alignment_offset_title">Կամընտիր 16:9 շեղում</string>
-  <string name="morphe_fullscreen_video_alignment_offset_summary">Թողեք 0-ի վրա, եթե տեսախցիկը դեռ ծածկում է տեսանյութը: Հորիզոնական դիրքում 16:9 տեսանյութերը տեղափոխում է այսքան պիքսելով, իսկ այլ կողមն hérացության տեսանյութերը՝ համապատասխանաբար: Օգտագործեք բացասական թիվ՝ դրանք հակառակ ուղղությամբ տեղափոխելու համար: Ոչ մի ազդեցություն չունի այն էկրաններին, որտեղ Android-ը հայտնում է տեսախցիկի вырезի մասին</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Թողեք 0-ի վրա, եթե տեսախցիկը դեռ ծածկում է տեսանյութը: Հորիզոնական դիրքում 16:9 տեսանյութերը տեղափոխում է այսքան պիքսելով, իսկ այլ հարաբերակցության տեսանյութերը՝ համապատասխանաբար: Օգտագործեք բացասական թիվ՝ դրանք հակառակ ուղղությամբ տեղափոխելու համար: Ոչ մի ազդեցություն չունի այն էկրաններին, որտեղ Android-ը հայտնում է տեսախցիկի կտրվածքի մասին</string>
   <string name="morphe_fullscreen_video_alignment_offset_hint">Եթե տեսախցիկը ծածկում է տեսանյութը, փոխեք \"Կամընտիր 16:9 շեղումը\" Տեսանյութ → Պատկեր բաժնում</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Ցուցադրել տեսանյութի հավասարեցման կոճակը</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">Հպեք՝ լիաէկրանային ռեժիմում փոխելու Վերև, Կենտրոն, Ներքև և Ավտոմատ դիրքերը</string>
-  <string name="morphe_fullscreen_video_scale_title">Լրամասն էկրանի տեսանյութի մասշտաբ</string>
-  <string name="morphe_fullscreen_video_scale_ai_hint">Մեծացրեք կամ կտրեք՝ հեռացնելու սև զրಳುները և լրացնելու ամբողջ էկրանը</string>
+  <string name="morphe_fullscreen_video_scale_title">Լրիվ էկրանի տեսանյութի մասշտաբ</string>
+  <string name="morphe_fullscreen_video_scale_ai_hint">Մեծացրեք կամ կտրեք՝ հեռացնելու սև շերտերը և լրացնելու ամբողջ էկրանը</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Լռելյայն</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">Ձգել (լրացնել էկրանը)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Մեծացնել (կտրել լրացնելու համար)</string>
@@ -2159,7 +2161,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_player_overlay_opacity_title">Պլեյերի overlay-ի թափանցիկությունը</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Ցուցադրել ցուցակների վահանակը լիք էկրանով</string>
-  <string name="morphe_fullscreen_playlist_panel_summary">Բացում է плейլիստի վահանակը լիարժեք էկրանի հիමնական նվագարկիչի վրա: Անջատված լինելու դեպքում վահանակի բացումը պլանշետների վրա դուրս է բերում լիարժեք էկրանից</string>
+  <string name="morphe_fullscreen_playlist_panel_summary">Բացում է պլեյլիստի վահանակը լիարժեք էկրանի հիմնական նվագարկիչի վրա: Անջատված լինելու դեպքում վահանակի բացումը պլանշետների վրա դուրս է բերում լիարժեք էկրանից</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Անջատել պլեյլիստի ավտոմատ միացումը</string>
   <string name="morphe_disable_playlist_autoplay_summary">Կանխում է պլեյլիստերի ավտոմատ անցումը հաջորդ տեսանյութին</string>
@@ -2167,12 +2169,12 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_reverse_playlist_autoplay_title">Պլեյլիստի ավտոմատ միացման հակառակ հերթականություն</string>
   <string name="morphe_reverse_playlist_autoplay_summary">Պլեյլիստերը ավտոմատ միացվում են վերջին տեսանյութից առաջինին: Միքսերը չեն շրջվում</string>
   <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
-  <string name="morphe_restore_home_feed_title">Վերականգնել Գլխավոր էջի ленտան</string>
-  <string name="morphe_restore_home_feed_summary">Գլխավոր էջը թարմացնելուց հետո գործիքների andի «չեղարկել» կոճակը վերադարձնում է այն ленտան, որը փոխարինվել է, մինչև այն հասած թողարկման մակարդակը</string>
+  <string name="morphe_restore_home_feed_title">Վերականգնել Գլխավոր էջի լենտան</string>
+  <string name="morphe_restore_home_feed_summary">Գլխավոր էջը թարմացնելուց հետո գործիքների «չեղարկել» կոճակը վերադարձնում է այն լենտան, որը փոխարինվել է, ինչքան որ այն ոլորված էր</string>
   <string name="morphe_restore_home_feed_redo_title">Ցուցադրել կրկնման կոճակը</string>
-  <string name="morphe_restore_home_feed_redo_summary">Պահպանում է կոճակը չեղարկումից հետո, որպեսզի այն ленտան, որից եկել եք, հնարավոր լինի վերադարձնել: Անջատեք սա, որպեսզի կոճակը կատարի միայն չեղարկում</string>
-  <string name="morphe_restore_home_feed_undo_description">Չեղարկել գլխավոր էջի ленտայի թարմացումը</string>
-  <string name="morphe_restore_home_feed_redo_description">Կրկնել գլխավոր էջի ленտայի թարմացումը</string>
+  <string name="morphe_restore_home_feed_redo_summary">Պահպանում է կոճակը չեղարկումից հետո, որպեսզի այն լենտան, որից եկել եք, հնարավոր լինի վերադարձնել: Անջատեք սա, որպեսզի կոճակը կատարի միայն չեղարկում</string>
+  <string name="morphe_restore_home_feed_undo_description">Չեղարկել գլխավոր էջի լենտայի թարմացումը</string>
+  <string name="morphe_restore_home_feed_redo_description">Կրկնել գլխավոր էջի լենտայի թարմացումը</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">Հոսքի նկարահատվածի հավանումների դիրքը</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">Դիտումների քանակի կողքին</string>
@@ -2297,18 +2299,18 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_hide_status_bar_mode_entry_never">Երբեք</string>
   <string name="morphe_hide_status_bar_mode_entry_tabletop">Սեղանի ռեժիմում</string>
   <string name="morphe_hide_status_bar_mode_entry_always">Միշտ</string>
-  <string name="morphe_hide_status_bar_avoid_cutout_title">Պահել նվագարկիչը էկրանի recorte-ից ներքև</string>
-  <string name="morphe_hide_status_bar_avoid_cutout_summary">Տեղափոխում է դիվերտիզացված տեսանվագարկիչը էկրանի recorte-ից ներքև, երբ կարգավիճակի տողը թաքցված է՝ վերևում թողնելով դատարկ տող: Անջատեք սա, որպեսզի տեսանյութը լրացնի էկրանը՝ recorte-ի հետևից</string>
+  <string name="morphe_hide_status_bar_avoid_cutout_title">Պահել նվագարկիչը էկրանի կտրվածքից ներքև</string>
+  <string name="morphe_hide_status_bar_avoid_cutout_summary">Տեղափոխում է դիմանկար տեսանվագարկիչը էկրանի կտրվածքից ներքև, երբ կարգավիճակի տողը թաքցված է՝ վերևում թողնելով դատարկ տող: Անջատեք սա, որպեսզի տեսանյութը լրացնի էկրանը՝ կտրվածքի հետևից</string>
   <!-- layout.refresh.glassRefreshIndicatorPatch -->
   <string name="morphe_refresh_indicator_glass_title">Թարմացման ցուցիչ</string>
-  <string name="morphe_refresh_indicator_glass_summary">Շրջանը, որը ցուցադրվում է, երբ լիգան քաշվում է ներքև թարմացնելու համար, նկարվում է որպես ապակի լիգայի վրա: Պահանջվում է Android 12 կամ ավելի նոր տարբերակ</string>
+  <string name="morphe_refresh_indicator_glass_summary">Շրջանը, որը ցուցադրվում է, երբ հոսքը քաշվում է ներքև թարմացնելու համար, նկարվում է որպես ապակի հոսքի վրա: Պահանջվում է Android 12 կամ ավելի նոր տարբերակ</string>
   <!-- layout.topbar.glassTopBarPatch -->
   <string name="morphe_glass_top_bar_screen_title">Վերևի վահանակ</string>
   <string name="morphe_top_bar_glass_title">Ապակե վերին տող</string>
   <string name="morphe_top_bar_glass_summary">Գլխավոր էջում տեսանյութերը թողնում են վերին տողի և կարգավիճակի տողի հետևում և ապակու նման լղոզվում են դրանց միջով: Պահանջվում է Android 12 կամ ավելի նոր տարբերակ</string>
   <string name="morphe_top_bar_glass_opacity_summary">Կարգավորեք ապակե վերին տողի թափանցիկության մակարդակը (0-ն թափանցիկ է, 100-ը՝ անթափանցիկ)</string>
   <string name="morphe_top_bar_glass_fade_title">Անհետացրեք ապակե վերին տողը</string>
-  <string name="morphe_top_bar_glass_fade_summary">Ապակին տեղադրվում է վերևի զողիից մի փոքր ցածր և այնտեղ աստիճանաբար անհետանում է, փոխանակ ավարտվի եզրով</string>
+  <string name="morphe_top_bar_glass_fade_summary">Ապակին տեղադրվում է վերևի տողից մի փոքր ցածր և այնտեղ աստիճանաբար անհետանում է, փոխանակ ավարտվի եզրով</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Միացնել գրադիենտային բեռնման էկրանը</string>
   <string name="morphe_gradient_loading_screen_summary">Բեռնման էկրանին ցուցադրում է գրադիենտային ֆոն՝ միագույնի փոխարեն</string>
@@ -2317,7 +2319,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_seekbar_custom_color_invalid">Սլայդերի գույնի անվավեր արժեք</string>
   <string name="morphe_seekbar_custom_color_accent_title">Seekbar-ի շեշտադրվող գույնը</string>
   <string name="morphe_seekbar_custom_color_accent_summary">Սահմանեք տեսանյութի առաջդիմության ստորի երկրորդական գույնը</string>
-  <string name="morphe_seekbar_custom_color_primary_title">Դիպայողի գույնը</string>
+  <string name="morphe_seekbar_custom_color_primary_title">Սահիչի գույնը</string>
   <string name="morphe_seekbar_custom_color_primary_summary">Սահմանեք տեսանյութի առաջդիմության ստորի հիմնական գույնը</string>
   <string name="morphe_splash_screen_duration_title">Մուտքի անիմացիայի տևողությունը</string>
   <string name="morphe_splash_screen_duration_summary">Թե որքան ժամանակ է նվագում փայլի անիմացիան: Հպեք անիմացիային՝ այն բաց թողնելու համար</string>
@@ -2362,7 +2364,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_aislist_submit_already_blocklisted">Այս ալիքն արդեն կա AiSList-ի արգելափակման ցուցակում</string>
   <string name="morphe_aislist_submit_already_warnlisted">Այս ալիքն արդեն կա AiSList-ի զգուշացման ցուցակում</string>
   <string name="morphe_aislist_submit_category_title">Հայտնել AI ալիքների մասին</string>
-  <string name="morphe_aislist_submit_failed">AiSList-ը andstests է, փորձեք ավելի ուշ</string>
+  <string name="morphe_aislist_submit_failed">AiSList-ը անհասանելի է, փորձեք ավելի ուշ</string>
   <string name="morphe_aislist_submit_failed_channel">Չհաջողվեց գտնել այս տեսանյութի ալիքը</string>
   <string name="morphe_aislist_submit_failed_conflict">AiSList-ը չկարողացավ պահպանել հաղորդումը, փորձեք ավելի ուշ</string>
   <string name="morphe_aislist_submit_failed_rate_limit">Ուղարկվել է չափազանց շատ հաղորդումներ, փորձեք ավելի ուշ</string>
@@ -2406,11 +2408,11 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_shorts_disable_background_playback_title">Անջատել ֆոնային նվագումը</string>
   <!-- misc.dailylimit.dailyVideoLimitPatch -->
   <string name="morphe_daily_video_limit_screen_title">Օրական տեսանյութերի սահմանափակում</string>
-  <string name="morphe_daily_video_limit_screen_summary">Թաքցնել \"Գլխավոր\" և \"Բաժանորդագրություններ\" լիգաները օրական որոշակի քանակի տեսանյութեր դիտելուց հետո</string>
+  <string name="morphe_daily_video_limit_screen_summary">Թաքցնել \"Գլխավոր\" և \"Բաժանորդագրություններ\" լենտաները օրական որոշակի քանակի տեսանյութեր դիտելուց հետո</string>
   <string name="morphe_daily_video_limit_enabled_title">Միացնել օրական տեսանյութերի սահմանափակումը</string>
-  <string name="morphe_daily_video_limit_enabled_summary">\"Գլխավոր\" և \"Բաժանորդագրություններ\" լիգաները թաքցվում են օրական սահմանին հասնելուն պես: Միայն լիգայում միացնող տեսանյութերը չեն հաշվվում</string>
+  <string name="morphe_daily_video_limit_enabled_summary">\"Գլխավոր\" և \"Բաժանորդագրություններ\" լենտաները թաքցվում են օրական սահմանին հասնելուն պես: Միայն լենտայում միացնող տեսանյութերը չեն հաշվվում</string>
   <string name="morphe_daily_video_limit_max_title">Առավելագույն տեսանյութեր օրական</string>
-  <string name="morphe_daily_video_limit_max_summary">Օրական դիտվող եզակի տեսանյութերի առավելագույն քանակը, նախքան ленտաները թաքցնելը: Ավտոմատ կերպով վերակայացվում է կեսգիշերին</string>
+  <string name="morphe_daily_video_limit_max_summary">Օրական դիտվող եզակի տեսանյութերի առավելագույն քանակը, նախքան լենտաները թաքցնելը: Ավտոմատ կերպով վերակայացվում է կեսգիշերին</string>
   <string name="morphe_daily_video_limit_reached_message">Տեսանյութերի օրական սահմանաչափը սպառված է (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_render_next_title">RenderNext լոգավորում</string>
@@ -2420,11 +2422,11 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_debug_save_push_notifications_summary">Պահպանում է ստացված push ծանուցումները հավելվածի տվյալների ֆայլում: Ֆայլը կարող է ներառել գաղտնի տեղեկություններ, ինչպիսիք են ծանուցումների տեքստերը և ալիքների անվանումները</string>
   <string name="morphe_debug_saved_push_notifications_title">Արտահանել պահպանված push ծանուցումները</string>
   <string name="morphe_debug_saved_push_notifications_summary">Արտահանել կամ մաքրել պահպանված push ծանուցումները</string>
-  <string name="morphe_debug_saved_push_notifications_cleared">Պահպանված հրողնությունները մաքրվեցին</string>
-  <string name="morphe_debug_saved_push_notifications_count">Պահպանված հրողնությունները՝ %s</string>
-  <string name="morphe_debug_saved_push_notifications_export_failed">Հրողնությունների արտահանումը ձախողվեց</string>
-  <string name="morphe_debug_saved_push_notifications_export_success">Հրողնությունները հաջողությամբ արտահանվեցին</string>
-  <string name="morphe_debug_saved_push_notifications_none_found">Պահպանված հրողնություններ չեն գտնվել</string>
+  <string name="morphe_debug_saved_push_notifications_cleared">Պահպանված ծանուցումները մաքրվեցին</string>
+  <string name="morphe_debug_saved_push_notifications_count">Պահպանված ծանուցումները՝ %s</string>
+  <string name="morphe_debug_saved_push_notifications_export_failed">Ծանուցումների արտահանումը ձախողվեց</string>
+  <string name="morphe_debug_saved_push_notifications_export_success">Ծանուցումները հաջողությամբ արտահանվեցին</string>
+  <string name="morphe_debug_saved_push_notifications_none_found">Պահպանված ծանուցումներ չեն գտնվել</string>
   <!-- misc.fix.backtoexitgesture.fixBackToExitGesturePatch -->
   <string name="morphe_back_button_always_exits_feed_title">«Հետ» կոճակը դուրս է բերում լենտայից</string>
   <string name="morphe_back_button_always_exits_feed_summary">«Հետ» կոճակը սեղմելը միշտ դուրս է բերում հավելվածից՝ լենտայի վերև գնալու փոխարեն</string>
@@ -2460,7 +2462,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Հարկադիր RenderNext</string>
   <string name="morphe_force_rendernext_summary">Նկարում է դասավորության բաղադրիչները RenderNext-ով՝ հավելվածի ավելի նոր ռենդերով: Morphe-ի կողմից թաքցված բաղադրիչները դեռևս նկարվում են Litho-ով</string>
-  <string name="morphe_force_rendernext_user_dialog_message">RenderNext-ը դեռևս փորձ experimental է հավելվածում, և որոշ բաղադրիչներ կարող են գծվել սխալ կամ ընդհանրապես չգծվել</string>
+  <string name="morphe_force_rendernext_user_dialog_message">RenderNext-ը դեռևս փորձարարական է հավելվածում, և որոշ բաղադրիչներ կարող են գծվել սխալ կամ ընդհանրապես չգծվել</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Վերականգնել նվագարկիչի կոճակների հին ոճը</string>
   <string name="morphe_restore_old_player_buttons_summary">Վերադարձնում է տեսանյութի նվագարկիչի հաստ կառավարման կոճակները հին, ավելի բարակ տեսողական ոճին</string>
@@ -2468,7 +2470,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_disable_post_history_title">Անջատել գրառումների պատմությունը</string>
   <string name="morphe_disable_post_history_summary">Համայնքի այն գրառումները, որոնք բացում եք կամ թերթում, չեն ավելացվի ձեր YouTube պատմության մեջ</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
-  <string name="morphe_ghost_play_screen_title">👻 Ուղնկալի ռեժիմ</string>
+  <string name="morphe_ghost_play_screen_title">👻 Ghost ռեժիմ</string>
   <string name="morphe_ghost_play_screen_summary">Դիտեք տեսանյութեր՝ առանց ազդելու դիտման պատմության կամ հանձնարարականների վրա</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">Արդեն պահվել է YouTube-ի դիտումների պատմության մեջ</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Անանունացնել նվագարկման հարցումները</string>
@@ -2490,8 +2492,8 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_ghost_play_channels_loading_details">Վերջին տեսանյութերը բեռնվում են…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Վերջին տեսանյութեր չեն գտնվել (հպեք նորից փորձելու համար)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Վերջին տեսանյութերը</string>
-  <string name="morphe_ghost_play_channels_search_count">Գտնվել է %s ալիք: Չափողով ավելացրեք՝ ավտո-ghost-ը միացնելու համար</string>
-  <string name="morphe_ghost_play_channels_search_error">Որոնումը ձախացավ: Ստուգեք կապը և փորձեք նորից</string>
+  <string name="morphe_ghost_play_channels_search_count">Գտնվել է %s ալիք: Հպեք «Ավելացնել»-ը՝ ավտո-ghost-ը միացնելու համար</string>
+  <string name="morphe_ghost_play_channels_search_error">Որոնումը ձախողվեց: Ստուգեք կապը և փորձեք նորից</string>
   <string name="morphe_ghost_play_channels_search_guide">Մուտքագրեք ալիքի անունը, @handle-ը կամ YouTube ալիքի URL-ը և սեղմեք «Որոնել»</string>
   <string name="morphe_ghost_play_channels_search_hint">Ալիքի անունը, @handle-ը կամ URL-ը…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Այդ հարցման համար ալիքներ չեն գտնվել</string>
@@ -2502,13 +2504,13 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_ghost_play_enabled_ai_hint">Անանուն դիտում. դիտեք առանց պատմության մեջ պահպանելու</string>
   <string name="morphe_ghost_play_enabled_summary">Թույլ է տալիս դիտել ընտրված տեսանյութերը, Shorts-երը, որոնումներ, ալիքներ կամ ամբողջ սեսիաները՝ առանց ազդելու դիտումների պատմության կամ հանձնարարականների վրա</string>
   <string name="morphe_ghost_play_external_links_title">Այլ հավելվածներից բացված տեսանյութերը</string>
-  <string name="morphe_ghost_play_external_links_entry_normal">Բացել սովորականիվ</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Բացել սովորաբար</string>
   <string name="morphe_ghost_play_external_links_entry_ask">Հարցնել ամեն անգամ</string>
   <string name="morphe_ghost_play_external_links_entry_ghost">Միշտ բացել Ghost ռեժիմով</string>
   <string name="morphe_ghost_play_external_links_no_details">Չհաջողվեց բեռնել տեսանյութի մանրամասները</string>
   <string name="morphe_ghost_play_external_links_open_ghost">Բացել Ghost ռեժիմով</string>
   <string name="morphe_ghost_play_external_links_open_ghost_hint">Չի ազդի դիտումների պատմության կամ հանձնարարականների վրա</string>
-  <string name="morphe_ghost_play_external_links_open_normally_hint">Պահպանվում է դիտումների պատմության մեջ սովորականիվ</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Պահպանվում է դիտումների պատմության մեջ սովորաբար</string>
   <string name="morphe_ghost_play_external_links_remember">Հիշել իմ ընտրությունը</string>
   <string name="morphe_ghost_play_external_links_remembered_toast">Պահպանված է: Դուք կարող եք փոխել սա Ghost ռեժիմի կարգավորումներում</string>
   <string name="morphe_ghost_play_flyout_action">Նվագարկել Ghost ռեժիմով</string>
@@ -2537,9 +2539,9 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_ghost_play_local_history_summary">Հիշում է Ghost ռեժիմի տեսանյութերը և նվագման դիրքերը միայն այս սարքի վրա (երբեք չեն ուղարկվում YouTube-ին)</string>
   <string name="morphe_ghost_play_manage_channels_title">Ավտո-ghost ալիքներ</string>
   <string name="morphe_ghost_play_manage_channels_summary">Որոնեք, ավելացրեք, ստուգեք և կառավարեք այն ալիքները, որոնք միշտ նվագում են Ghost ռեժիմով</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">Կարգավորված է %s ալիք: Չափողով որոննեք, ստուգեք կամ հեռացրեք</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">Կարգավորված է %s ալիք: Հպեք՝ որոնելու, ստուգելու կամ հեռացնելու համար</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost ռեժիմն ակտիվ է</string>
-  <string name="morphe_ghost_play_mode_active_summary">Երբ ՄԻՋԱԾ է, ցանկացած տեսանյութ, որը բացում եք սովորական կերպով ленտաներից, հարակից տեսանյութերից կամ որոնումից, նվագարկվում է Ghost ռեժիմով՝ առանց երեք կետով մենյուի օգտագործման, իսկ որոնումները չեն պահպանվում որոնման պատմության մեջ</string>
+  <string name="morphe_ghost_play_mode_active_summary">Երբ ՄԻՋԱԾ է, ցանկացած տեսանյութ, որը բացում եք սովորական կերպով լենտաներից, հարակից տեսանյութերից կամ որոնումից, նվագարկվում է Ghost ռեժիմով՝ առանց երեք կետով մենյուի օգտագործման, իսկ որոնումները չեն պահպանվում որոնման պատմության մեջ</string>
   <string name="morphe_ghost_play_persist_mode_title">Հիշել Ghost ռեժիմը վերագործարկումներից հետո</string>
   <string name="morphe_ghost_play_persist_mode_summary">Պահպանում է Ghost ռեժիմը ՄԻԱԾ վիճակում նույնիսկ YouTube-ը փակելուց և նորից բացելուց հետո</string>
   <string name="morphe_ghost_play_player_button_action_title">Նվագարկիչի կոճակի գործողություն</string>
@@ -2592,9 +2594,9 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_seekbar_screen_summary">Անհատականացրեք տեսանյութի առաջդիմության սալի տեսքը և գործողությունները</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Սահեցման կառավարում</string>
   <string name="morphe_swipe_controls_screen_summary">Սահեցրեք տեսանյութի նվագարկիչի վրա՝ փոխելու լուսավորությունը, ձայնի ուժը և արագությունը, կամ տեղափոխվելու տեսանյութի որևէ հատված</string>
-  <string name="morphe_gestures_screen_title">Զհեստեր</string>
+  <string name="morphe_gestures_screen_title">Ժեստեր</string>
   <string name="morphe_video_speed_category_title">Վերարտադրման արագություն</string>
-  <string name="morphe_player_fullscreen_category_title">Լրամասն էկրան</string>
+  <string name="morphe_player_fullscreen_category_title">Լրիվ էկրան</string>
   <string name="morphe_player_autoplay_category_title">Ավտոմատ նվագարկում և կրկնություն</string>
   <string name="morphe_player_background_category_title">Ֆոնային նվագարկում</string>
   <string name="morphe_player_end_screen_category_title">Վերջնական էկրան</string>
@@ -2616,10 +2618,10 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_shorts_player_video_details_category_title">Տեսանյութի մանրամասներ</string>
   <string name="morphe_feed_shelves_category_title">Դարակներ և բաժիններ</string>
   <string name="morphe_feed_channels_category_title">Ալիքներ</string>
-  <string name="morphe_feed_banners_category_title">Բաններներ և հուշումներ</string>
+  <string name="morphe_feed_banners_category_title">Բաններ և հուշումներ</string>
   <string name="morphe_feed_thumbnails_category_title">Մինիատյուրներ</string>
   <string name="morphe_feed_video_menu_category_title">Տեսանյութի մենյու</string>
-  <string name="morphe_feed_posts_category_title">Տարածումներ</string>
+  <string name="morphe_feed_posts_category_title">Գրառումներ</string>
   <string name="morphe_feed_playlists_category_title">Պլեյլիստեր</string>
   <string name="morphe_shorts_player_screen_title">Shorts-ի նվագիչ</string>
   <string name="morphe_shorts_player_screen_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն Shorts-ի նվագարկիչում</string>
@@ -2644,23 +2646,33 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_spoof_video_streams_about_end_early">• Վերարտադրությունը կարող է ավարտվել 1 վայրկյան շուտ</string>
   <string name="morphe_spoof_video_streams_about_js">• Եթե deobfuscation-ը ձախողվի, միացումը կարող է չաշխատել</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
-  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView-ն անջատված է կամ տեղադրված չէ: Միացրեք և թարմացրեք այն, այլապես վերարտադրումը կարող է ձախտվել</string>
-  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView-ն հնացած է: Թարմացրեք այն, այլապես վերարտադրումը կարող է ձախտվել</string>
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView-ն անջատված է կամ տեղադրված չէ: Միացրեք և թարմացրեք այն, այլապես վերարտադրումը կարող է ձախողվել</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView-ն հնացած է: Թարմացրեք այն, այլապես վերարտադրումը կարող է ձախողվել</string>
   <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
   <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Բնօրինակ ձայնի պարտադրումը հասանելի չէ</string>
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Պահանջվում է մուտք գործել Android VR</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• Որակը կարող է սահմանափակվել մինչև 720p</string>
-  <string name="morphe_spoof_video_streams_av1_title">Թույլատրել \"Android VR\" / \"visionOS\" AV1-ը</string>
-  <string name="morphe_spoof_video_streams_av1_summary">Թույլ է տալիս AV1-ի ծրագրային դեկոդավորում \"Android VR\" / \"visionOS\" հաճախորդի օգտագործման ժամանակ</string>
-  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Այս կարգավորման ակտիվացումը կարող է օգտագործել AV1-ի ծրագրային դեկոդավորումը
+  <string name="morphe_spoof_video_streams_av1_title">Թույլատրել \'Android VR\' / \'visionOS\' AV1</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Թույլ է տալիս ծրագրային AV1 դեկոդավորում \'Android VR\' / \'visionOS\' հաճախորդն օգտագործելիս</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Այս կարգավորման միացումը կարող է օգտագործել ծրագրային AV1 դեկոդավորում:
 
 AV1-ով տեսանյութի վերարտադրությունը կարող է կտրվել կամ կադրեր բաց թողնել"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Թույլ տալ ծրագրային AV1 դեկոդավորումը</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Օգտագործում է պրոցեսորը AV1-ը դեկոդավորելու համար, եթե սարքը չունի ապարատային AV1 դեկոդեր: Մարտկոցի կյանքը կարող է լինել շատ վատ: Պահանջվում է \'Տեսանյութի կոդեկ\' կարգավորումը սահմանել \'Լռելյայն\' արժեքի վրա</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Զգուշացում. Մարտկոցի ծառայության ժամանակը կարող է զգալիորեն նվազել
+
+AV1-ի ծրագրային վերծուծումն օգտագործում է պրոցեսորը ամբողջ տեսանյութի համար.
+• Մարտկոցը կլիցքանա ավելի արագ
+• Սարքը կարող է գերտաքանալ և դանդաղել
+• Վերարտադրումը կարող է կտրվել, կադրերը՝ բաց թողնվել կամ սառել
+
+Միացրեք սա միայն, եթե համաձայն եք այս խնդիրների հետ: Եթե նկատում եք դրանք, անջատեք այս կարգավորումը"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Player-ի JavaScript տարբերակը</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Ցուցադրել կեղծումը \'Stats for nerds\'-ում</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
   <string name="morphe_ads_channel_whitelist_title">Ալիքի գովազդային սպիտակ ցուցակ</string>
-  <string name="morphe_ads_channel_whitelist_summary">Սպիտակ ցուցակում ներառված ալիքների տեսանյութերը ցուցադրվում են գովազդներով, որպեսզի նրանց δημιουργիչները վարձատրվեն: Մնացած բոլոր ալիքներում գովազդները մնում են արգելափակված</string>
+  <string name="morphe_ads_channel_whitelist_summary">Սպիտակ ցուցակում ներառված ալիքների տեսանյութերը ցուցադրվում են գովազդներով, որպեսզի նրանց ստեղծողները վարձատրվեն: Մնացած բոլոր ալիքներում գովազդները մնում են արգելափակված</string>
   <string name="morphe_ads_channel_whitelist_flyout_add">Ավելացնել ալիքը գովազդների սպիտակ ցուցակում</string>
   <string name="morphe_ads_channel_whitelist_flyout_remove">Հեռացնել ալիքը գովազդների սպիտակ ցուցակից</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Գովազդային սպիտակ ցուցակը ցատկող մենյուում</string>
@@ -2733,7 +2745,7 @@ AVC (H.264)
   <string name="morphe_remember_live_stream_position_user_dialog_message">Այս ֆունկցիան չի աշխատում 24/7 ուղիղ հեռարձակումների և այլ «միշտ միացված» հեռարձակումների հետ</string>
   <!-- video.quality.advancedVideoQualityMenuPatch -->
   <string name="morphe_advanced_video_quality_menu_title">Բացել որակի ընդլայնված մենյուն</string>
-  <string name="morphe_advanced_video_quality_menu_summary">Բաց է թողնում որակի ընտրության մենյուն և անմիջապես բացում որակի առաջացած մենյուն</string>
+  <string name="morphe_advanced_video_quality_menu_summary">Բաց է թողնում որակի ընտրության մենյուն և անմիջապես բացում որակի ընդլայնված մենյուն</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">Թաքցնել Premium որակի տարբերակները</string>
   <string name="morphe_hide_premium_video_quality_ai_hint">Հեռացրեք 1080p բարելավված բիթրեյթի տարբերակները, որոնք պահանջում են վճարովի բաժանորդագրություն</string>
@@ -2748,7 +2760,7 @@ AVC (H.264)
   <string name="morphe_video_quality_dialog_button_title">Ցույց տալ որակի կոճակը</string>
   <string name="morphe_video_quality_button_summary">Սեղմեք և պահեք՝ որակը լռելյայն արժեքին վերակայելու համար</string>
   <string name="morphe_video_quality_button_entry_label">Պիտակ, օրինակ՝ FHD</string>
-  <string name="morphe_video_quality_button_entry_resolution">Կայլեր, օրինակ՝ 1080</string>
+  <string name="morphe_video_quality_button_entry_resolution">Լուծաչափ, օրինակ՝ 1080</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">Սերիալների հետևող</string>
   <string name="morphe_series_tracker_screen_summary">Հետևեք նվագացուցակներին որպես սերիալների և պահպանեք ձեր տեղը</string>
@@ -2902,9 +2914,9 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_speeds_picked">Կոճակի արագությունները</string>
   <string name="morphe_playback_speed_button_cycle_speeds_available">Այլ արագություններ</string>
   <string name="morphe_playback_speed_button_cycle_speeds_empty">Ընտրեք արագությունները, որոնց միջոցով հաջորդական փոփոխություն է կատարվում հպումի ժամանակ</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_invalid">Անվավեր արագությունների փոխ替ման ցուցակ, վերակայացվեց լռելյայն արժեքին</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_invalid">Անվավեր արագությունների փոխարկման ցուցակ, վերակայվեց լռելյայն արժեքին</string>
   <string name="morphe_playback_speed_dialog_button_title">Ցույց տալ վերարտադրման արագության կոճակը</string>
-  <string name="morphe_playback_speed_button_entry_menu">Հպումը բացում է արագության մենյուն, հպումը և պահումը վերակնդOrCreateում է արագությունը</string>
+  <string name="morphe_playback_speed_button_entry_menu">Հպումը բացում է արագության մենյուն, հպումը և պահումը վերակայում է արագությունը</string>
   <string name="morphe_playback_speed_button_entry_cycle">Հպումը տեղափոխում է ցուցակի հաջորդ արագության վրա, հպումը և պահումը բացում է արագության մենյուն</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">Վերարտադրման անհատական արագություններ</string>
@@ -2914,7 +2926,7 @@ AVC (H.264)
   <string name="morphe_custom_playback_speeds_parse_exception">Վերարտադրման անհատական արագությունների անվավեր արժեքներ</string>
   <string name="morphe_custom_speed_menu_title">Վերարտադրման արագության անհատականացված մենյու</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Միացնել ձայնի տոնայնության կառավարումը</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Ձայները հնչում են բարձր կամ ինչպես սկրատերներ արագացնելիս</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Ձայները հնչում են բարձր կամ ինչպես սկյուռիկներ արագացնելիս</string>
   <string name="morphe_playback_audio_time_stretching_title">Ձայնի ժամանակային ձգում</string>
   <string name="morphe_playback_audio_time_stretching_summary">Թույլ է տալիս առանձնահատուկ սահմանել արագությունը և տոնայնությունը, ինչը կարող է առաջացնել ձայնային արտեֆակտներ</string>
   <string name="morphe_restore_old_speed_menu_title">Վերականգնել վերարտադրման արագության հին մենյուն</string>
@@ -2935,19 +2947,19 @@ AVC (H.264)
   <string name="morphe_shorts_remember_playback_speed_title">Հիշել վերարտադրման արագությունը Shorts-ում</string>
   <string name="morphe_shorts_remember_playback_speed_summary">Կիրառում է Shorts-երի արագության ձեր ձեռքով ընտրած արժեքը բոլոր հետագա Shorts-երի համար: Եթե անջատված է, արագությունը վերադառնում է լռելյայն արժեքին Shorts-երի նվագարկիչը փակելուց հետո</string>
   <!-- video.speed.replay.replaySlowerPatch -->
-  <string name="morphe_replay_video_button_title">Ցուցադրել կրկնափայմանում դանդաղեցնելու կոճակը</string>
-  <string name="morphe_replay_video_button_summary">Հետ է թափັດրում և ժամանակավորապես դանդաղեցնում տեսանյութը: Հንկիծեք նորից՝ չեղարկելու համար</string>
-  <string name="morphe_replay_video_seconds_title">Հետհայտման տևողությունը</string>
-  <string name="morphe_replay_video_seconds_summary">Թե քանի վայրկյանով է կոճակը հետ հայտում տեսանյութը</string>
+  <string name="morphe_replay_video_button_title">Ցուցադրել դանդաղ կրկնելու կոճակը</string>
+  <string name="morphe_replay_video_button_summary">Հետ է փաթաթում և ժամանակավորապես դանդաղեցնում տեսանյութը: Հպեք նորից՝ չեղարկելու համար</string>
+  <string name="morphe_replay_video_seconds_title">Հետ փաթաթման տևողությունը</string>
+  <string name="morphe_replay_video_seconds_summary">Թե քանի վայրկյանով է կոճակը հետ փաթաթում տեսանյութը</string>
   <string name="morphe_replay_video_slow_seconds_title">Դանդաղ վերարտադրման տևողությունը</string>
-  <string name="morphe_replay_video_slow_seconds_summary">Թե տեսանյութի քանի վայրկյանն է նվագում վերարտադրման արագությամբ հետհայտումից հետո</string>
+  <string name="morphe_replay_video_slow_seconds_summary">Թե տեսանյութի քանի վայրկյանն է նվագում վերարտադրման արագությամբ հետ փաթաթումից հետո</string>
   <string name="morphe_replay_video_speed_title">Վերարտադրման արագությունը</string>
   <string name="morphe_replay_video_speed_summary">Վերարտադրման արագությունը, օրինակ՝ 0.5: Վերարտադրումը երբեք չի լինում ավելի արագ, քան ընթացիկ արագությունը</string>
   <string name="morphe_replay_video_speed_invalid">Վերարտադրման անթույլատրելի արագություն, վերակարգավորվում է լռելյայն արժեքին</string>
   <string name="morphe_replay_video_start">Վերարտադրել ավելի դանդաղ</string>
-  <string name="morphe_replay_video_swipe_title">Սահեցրեք ձախ՝ ավելի դանդաղ կրկնափայմանելու համար</string>
-  <string name="morphe_replay_video_swipe_summary">Սահեցրեք ձախ տեսանյութի վրա՝ հետ թափադրելու 1-10 վայրկյան, կախված սահեցման երկարությունից: Սահեցման կառավարման գործիքները և վերին գոտու սահեցումներն ունեն առաջնահերթություն</string>
-  <string name="morphe_replay_video_swipe_preview">Կրկնափայմանել %s վ</string>
+  <string name="morphe_replay_video_swipe_title">Սահեցրեք ձախ՝ ավելի դանդաղ կրկնելու համար</string>
+  <string name="morphe_replay_video_swipe_summary">Սահեցրեք ձախ տեսանյութի վրա՝ հետ փաթաթելու 1-10 վայրկյան, կախված սահեցման երկարությունից: Սահեցման կառավարման գործիքները և վերին գոտու սահեցումներն ունեն առաջնահերթություն</string>
+  <string name="morphe_replay_video_swipe_preview">Կրկնել %s վ</string>
   <string name="morphe_replay_video_unavailable">Դանդաղ վերարտադրումը հասանելի չէ այս տեսանյութի համար</string>
   <!-- video.speed.shorts.shortsPlaybackSpeedFlyoutPatch -->
   <string name="morphe_shorts_playback_speed_flyout_title">Վերարտադրման արագություն · %s</string>
@@ -2966,7 +2978,7 @@ AVC (H.264)
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Ձայնային թարգմանություն</string>
   <string name="morphe_vot_enabled_ai_hint">Դուբլավորեք օտարկարեն տեսանյութերը՝ թարգմանված ենթագրերը TTS-ի միջոցով բարձրաձայն կարդալով</string>
-  <string name="morphe_vot_screen_summary">Բարձրաձայն կարդալ տեսանյութի ենթագրերը՝ օգտագործելով սարքի տեքստ-to-speech-ը, համաժամեցնելով նվագարկման հետ</string>
+  <string name="morphe_vot_screen_summary">Բարձրաձայն կարդալ տեսանյութի ենթագրերը՝ օգտագործելով սարքի տեքստից խոսքի համակարգը, համաժամեցնելով նվագարկման հետ</string>
   <string name="morphe_vot_caption_language_title">Լեզու</string>
   <string name="morphe_vot_cost_free">Անվճար</string>
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
@@ -2980,7 +2992,7 @@ AVC (H.264)
   <string name="morphe_vot_max_speech_rate_summary">Արագության առավելագույն բազմապատկիչը, երբ խոսքը տեղավորվում է ենթագրի բացատեղում</string>
   <string name="morphe_vot_mymemory_email_title">MyMemory-ի էլ. հասցեն</string>
   <string name="morphe_vot_mymemory_email_summary">Կամընտիր: Մուտքագրեք ձեր MyMemory էլեկտրոնային հասցեն՝ օրական սահմանաչափը 5,000-ից 50,000 նիշի բարձրացնելու համար: Թողեք դատարկ՝ անանուն սահմանաչափն օգտագործելու համար</string>
-  <string name="morphe_vot_mymemory_error">MyMemory-ի թարգմանությունը ձախացավ (կարգավիճակ %s)</string>
+  <string name="morphe_vot_mymemory_error">MyMemory-ի թարգմանությունը ձախողվեց (կարգավիճակ %s)</string>
   <string name="morphe_vot_mymemory_info_summary">"Անվճար թարգմանության API, API բանալի չի պահանջվում: Մինչև 5,000 նիշ օրական անվճար սակագնով, կամ մինչև 50,000 նիշ օրական՝ էլեկտրոնային հասցեով:
 
 Սեղմեք այստեղ՝ MyMemory.translated.net կայքը բացելու համար"</string>
@@ -2993,7 +3005,7 @@ AVC (H.264)
   <string name="morphe_vot_openrouter_api_key_summary">Ձեր OpenRouter API բանալին: Ստեղծեք բանալի OpenRouter.ai &gt; Workspace &gt; API Keys բաժնում</string>
   <string name="morphe_vot_openrouter_credits_title">OpenRouter կրեդիտների սահմանը սպառված է</string>
   <string name="morphe_vot_openrouter_credits_message">Ձեր OpenRouter կրեդիտների սահմանը սպառված է: Լրացրեք ձեր հաշվեկշիռը կամ բարձրացրեք բանալիի ծախսերի սահմանը OpenRouter.ai կայքում</string>
-  <string name="morphe_vot_openrouter_error">OpenRouter թարգմանությունը ձախցավ (HTTP %s)</string>
+  <string name="morphe_vot_openrouter_error">OpenRouter թարգմանությունը ձախողվեց (HTTP %s)</string>
   <string name="morphe_vot_openrouter_info_summary">"Վճարովի AI թարգմանություն OpenRouter-ի միջոցով: Լիցքավորեք մեկ անգամ և թարգմանեք հազարավոր տեսանյութեր: Mistral Nemo-ն ամենամատչելի տարբերակն է, իսկ Gemma 4-ն ապահովում է ամենաբարձր որակը:
 
 Սեղմեք այստեղ՝ OpenRouter.ai կայքը բացելու համար"</string>
@@ -3036,7 +3048,7 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">Չհաջողվեց ստանալ այս տեսանյութի աուդիոն Yandex-ի համար</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex-ը չի թարգմանում 4 ժամից երկար տեսանյութեր</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex-ը չկարողացավ թարգմանել այս տեսանյութը</string>
-  <string name="morphe_vot_yandex_fallback_title">Հաջորդ ձայնը Yandex-ի համար</string>
+  <string name="morphe_vot_yandex_fallback_title">Պահուստային ձայնը Yandex-ի համար</string>
   <string name="morphe_vot_yandex_fallback_summary">Օգտագործել այլ ձայն, մինչ Yandex-ը պատրաստում է թարգմանությունը, կամ եթե այն ձախողվի։ Անջատեք՝ փոխարենը լսելու բնօրինակ աուդիոն</string>
   <string name="morphe_vot_yandex_intro_title">Yandex ձայներ</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex-ը և թարգմանում, և խոսում է, ուստի թարգմանության մատակարարը օգտագործվում է միայն մինչև Yandex ձայնի պատրաստ լինելը։
@@ -3113,14 +3125,14 @@ Yandex-ը ստանում է յուրաքանչյուր թարգմանվող տե
   <string name="morphe_export_transcript_error">Չհաջողվեց պահպանել տրանսկրիպտը</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA համայնքի թրեքները օգտագործում են libass-ը հեղինակային ոճերի և անիմացիաների համար: Դրանց դասավորությունը հետևում է սցենարին, այլ ոչ թե արտաքին տեսքի սովորական կառավարման միջոցներին: Բացակայող տառատեսակները կարող են փոխել արդյունքը: Եթե համակարգային գրադարանները հնարավոր չէ բեռնել, օրինակ՝ որոշ root տեղադրումների դեպքում, այս թրեքները չեն թվարկվում</string>
   <!-- misc.assistant.settingsAssistantPatch -->
-  <string name="morphe_settings_assistant_hint">օր.՝ թաքցնել Shorts-երը, բաց թողնել հովարիչ հատվածները, կանգնեցնել տեսանյութերի ավտոմատ միացումը</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ես գտնում եմ միայն YouTube հավելվածը հարմարեցնելու և մոդիֆիկացնելու կարգավորումներ: Փորձեք օրինակ՝ \"թաքցնել Shorts-երը\" կամ \"բաց թողնել հովարտվող հատվածները\"</string>
+  <string name="morphe_settings_assistant_hint">օր.՝ թաքցնել Shorts-երը, բաց թողնել հովանավորված հատվածները, կանգնեցնել տեսանյութերի ավտոմատ միացումը</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ես գտնում եմ միայն YouTube հավելվածը հարմարեցնելու և մոդիֆիկացնելու կարգավորումներ: Փորձեք օրինակ՝ \"թաքցնել Shorts-երը\" կամ \"բաց թողնել հովանավորվող հատվածները\"</string>
   <string name="morphe_youtube_builtin_appearance_title">Արտաքին տեսք</string>
   <string name="morphe_youtube_builtin_appearance_path">Կարգավորումներ &gt; Ընդհանուր &gt; Արտաքին տեսք</string>
   <string name="morphe_youtube_builtin_appearance_does">Ընտրում է բաց կամ մութ թեմա, կամ հետևում է ձեր հեռախոսին</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_title">Վերարտադրումը լենտաներում</string>
-  <string name="morphe_youtube_builtin_playback_in_feeds_path">Կարգավորումներ &gt; Ընդհանուր &gt; Վերարտադրում լիգաներում</string>
-  <string name="morphe_youtube_builtin_playback_in_feeds_does">Ընտրում է՝ արդյոք տեսանյութերը պետք է նվագվեն, երբ դուք թերթում եք ленտաները</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">Կարգավորումներ &gt; Ընդհանուր &gt; Վերարտադրում լենտաներում</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">Ընտրում է՝ արդյոք տեսանյութերը պետք է նվագվեն, երբ դուք թերթում եք լենտաները</string>
   <string name="morphe_youtube_builtin_rotate_shorts_title">Պտտել Shorts-երը</string>
   <string name="morphe_youtube_builtin_rotate_shorts_path">Կարգավորումներ &gt; Ընդհանուր &gt; Պտտել Shorts-ը</string>
   <string name="morphe_youtube_builtin_rotate_shorts_does">Ցուցադրում է Shorts-երը լանդշաֆտային դիրքում, երբ շրջում եք հեռախոսը</string>
@@ -3156,7 +3168,7 @@ Yandex-ը ստանում է յուրաքանչյուր թարգմանվող տե
   <string name="morphe_youtube_builtin_video_quality_does">Սահմանում է տեսանյութերի լռելյայն որակը բջջային կապի և Wi-Fi-ի համար</string>
   <string name="morphe_youtube_builtin_background_play_title">Ֆոնային նվագարկում</string>
   <string name="morphe_youtube_builtin_background_play_path">Կարգավորումներ &gt; Ֆոնային ռեժիմ և ներբեռնումներ &gt; Ֆոնային նվագարկում</string>
-  <string name="morphe_youtube_builtin_background_play_does">Շարունակում է հնչյունային միջոցով پخشելը էկրանը անջատված լինելիս կամ այլ հավելվածների մեջ</string>
+  <string name="morphe_youtube_builtin_background_play_does">Շարունակում է աուդիոն նվագարկելը էկրանը անջատված լինելիս կամ այլ հավելվածների մեջ</string>
   <string name="morphe_youtube_builtin_download_quality_title">Ներբեռնման որակ</string>
   <string name="morphe_youtube_builtin_download_quality_path">Կարգավորումներ &gt; Ֆոնային ռեժիմ և ներբեռնումներ &gt; Ներբեռնման որակ</string>
   <string name="morphe_youtube_builtin_download_quality_does">Սահմանում է ներբեռնված տեսանյութերի որակը</string>

@@ -51,7 +51,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_10">Pinku okumnyama</string>
   <string name="morphe_theme_color_dark_entry_11">Blue okumnyama</string>
   <string name="morphe_theme_color_dark_entry_12">Okuluhlaza okumnyama</string>
-  <string name="morphe_theme_color_dark_entry_13">Okuphelu okumnyama</string>
+  <string name="morphe_theme_color_dark_entry_13">Ophuzi omnyama</string>
   <string name="morphe_theme_color_dark_entry_14">Okubomvu okukhanyayo okumnyama</string>
   <string name="morphe_theme_color_dark_entry_15">Okubomvu okumnyama</string>
   <string name="morphe_theme_color_entry_1">I-default ye-App</string>
@@ -89,7 +89,7 @@ Qinisekisa ukuthi igama lepakeji lilungile nokuthi i-app ifakiwe"</string>
   <string name="morphe_export_download_folder_missing">Akukwazanga ukutholakala ifolda ye-export %s</string>
   <string name="morphe_export_download_flyout_title">Export ku-device</string>
   <string name="morphe_export_download_canceled">I-export icancelwe</string>
-  <string name="morphe_offline_video_quality_1440p">iQuad HD (1440p)</string>
+  <string name="morphe_offline_video_quality_1440p">Quad HD (1440p)</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Okuhleliwe</string>
   <string name="morphe_custom_branding_icon_entry_1">Okokuqala</string>
@@ -126,8 +126,8 @@ Ukuze ushintshe i-icon yonke indawo, patch futhi ushintshe i-option ye-patch eth
 Uma ungumsebenzisi we-YouTube Premium, le setting kungenzeka ingadingeki"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
   <string name="morphe_spoof_video_streams_unavailable_summary">Ukuze usebenzise lesi sici, vala \'Ukulingisa kokusakaza kwe-Morphe MicroG\'</string>
-  <string name="morphe_spoof_video_streams_ai_hint">Ilungisa amavidiyo angadlali, aqhubeke nokulodwa noma i-buffering, noma aveze iphutha lokudlala noma \'okuqukethwe akutholakali\'</string>
-  <string name="morphe_spoof_video_streams_no_clients_toast">Akukwazanga ukuthola noma yiziphi izimuerzo ze-client</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Ilungisa amavidiyo angadlali, aqhubeke elayishwa noma i-buffering, noma aveze iphutha lokudlala noma \'okuqukethwe akutholakali\'</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">Akukwazanga ukuthola noma yiziphi izisakazo ze-client</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">I-client evamile ayisebenzi</string>
   <string name="morphe_spoof_video_streams_client_failing_dialog_message">"u-%1$s akasebenzanga kaningi ngokulandelana, kodwa u-%2$s usebenze.
@@ -157,15 +157,15 @@ Chofoza u-OK ukuvula i-Android System WebView"</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Ama-scriptlet e-engine ye-JavaScript</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Ikhodi ye-JavaScript eqala e-engine ye-JavaScript ye-WebView V8, ngaphambi kokuthi i-JavaScript ye-player ilandwe
 
-I-engine ihlanza amagama amastrima evidiyo amaklayenti adinga lokhu kuphela"</string>
+I-engine ihlanza ama-stream evidiyo amaklayenti adinga lokhu kuphela"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Ama-scriptlet e-engine ye-JavaScript ahlulekile: %s</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Ama-scriptlet ekhasini lewebhusayithi</string>
-  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Ikhodi ye-JavaScript esebenza ekhasini lewebhusayithi elivulwa ama-Web ne-Mobile Web clients ukuze lithole iseshini yokuguza, lapho ikhasi liqala ukulodwa
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Ikhodi ye-JavaScript esebenza ekhasini lewebhusayithi elivulwa ama-Web ne-Mobile Web clients ukuze lithole iseshini yokusakaza, lapho ikhasi liqala ukulayishwa
 
-Iphutha lingamisa ukugeza kwevidiyo kwala ma-clients"</string>
+Iphutha lingamisa ukusakazwa kwevidiyo kwala ma-clients"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
-  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Isebenza kanye kulelo khasi, lapho ikhasi liqala ukulodwa, ngaphambi komdlali wekhasi
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Isebenza kanye kulelo khasi, lapho ikhasi liqala ukulayishwa, ngaphambi komdlali wekhasi
 // Iphutha lisongeka kwi-notification. Qala futhi i-app ngemva kokushintsha
 
 // Set a value before the player of the page reads it
@@ -187,18 +187,18 @@ JSON.parse = function (text, reviver) {
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
-  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Ama-scriptlets ekhasi lewebhusayithi ahlulekile: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Ama-scriptlets ekhasini lewebhusayithi ahlulekile: %s</string>
   <string name="morphe_spoof_video_streams_website_unusual_traffic">I-Google ivimbe ikhasi le-web client ngenxa yokuhamba kwethrafikhi engajwayelekile (google.com/sorry). Lokhu akukhona ukuhlolwa kwe-bot ye-YouTube. Kusetshenziswe omunye u-client</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Uku-sign in kwe-\'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' idinga ukungena okuhlukile. Thinta lapha ukuze uqhubeke</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Njengamanje ungena ku-\'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ukuze usebenzise le mpumulo, shintsha i\'Default client\' ibe yi\'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ukuze usebenzise lesi sici, shintsha i\'Default client\' ibe yi\'Android VR\'</string>
   <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Kulawulwa nguMicroG
 
-Ukuze usebenzise indlela yakudala yokungena, vula 'Sign in to Google apps'"</string>
+Ukuze usebenzise indlela yakudala yokungena, vala 'Sign in to Google apps'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Ngena ku-\'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Ukungena ku-'Android VR' kungalungisa izinkinga zokudlala kubabukeli abathile
 
@@ -211,10 +211,10 @@ Ukuze ungene, cindezela uqhubeke ngezansi"</string>
 1. Thinta u\"Vula iwebhusayithi\" ngezansi ukuze uvule iwebhusayithi ethi \"Xhumana nendlela\"
 2. Namathisela (noma bhala) ikhodi yokuvula ebonakala ngenhla
 3. Ngena ku-Google uma ucelwa. Uma unama-akhawunti amaningi, khetha leli akhawunti le-YouTube
-4. Thinta u\"Vumela i-YouTube VR\" ukuba ithole ukufunda
+4. Thinta u\"Vumela i-YouTube VR\" ukuze ifinyelele
 5. Buyela kulolu hlelo ngemuva kokufika umlayezo othi \"Idivayisi ixhumekile\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Kuhlulekile ukukhipha ikhodi yokuvula</string>
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Ithokheni lokuqinisekisa</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Kuhlulekile ukukhipha ithokheni lokuqinisekisa</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Ungene ngempumelelo</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Ukuqinisekisa kugcinwe
 
@@ -232,10 +232,10 @@ Ukuze ungene, cindezela uqhubeke ngezansi"</string>
 • Uma ungenile, amavidiyo adinga i-akhawunti angadlala, njengamavidiyo anemingcele yeminyaka
 • Ikhasi lokungena lika-Google livulwa kule app
 • Ukungena kusetshenziswa kuphela ukuze uthole amavidiyo owadlala
-• Ukungena kusindwa kuphela kuleli device
+• Ukungena kugcinwa kuphela kuleli device
 • Iklayenti lewebhu ngalinye linokungena kwalo, ekilayentini elijwayelekile elikhethiwe
 
-Ukuze ungene, press qhubeka ngezansi"</string>
+Ukuze ungene, cindezela uqhubeke ngezansi"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Ukungena kugcinwe
 
 • Izilungiselelo zakho ze-Morphe ngeke zifake/zikhiphe ukungena kuwebhusayithi ye-YouTube
@@ -279,14 +279,14 @@ Ukuze ungene, press qhubeka ngezansi"</string>
   <string name="morphe_disable_drc_audio_stream_title">Khumesha i-DRC audio</string>
   <string name="morphe_disable_drc_audio_stream_summary">Idlala umsindo wokuqala esikhundleni senguqulo ene-dynamic range ecindezelwe</string>
   <string name="morphe_disable_loudness_normalization_title">Khumesha i-loudness normalization</string>
-  <string name="morphe_disable_loudness_normalization_summary">Idlala umsindo omkhulu ngomphiko wawo wokuqala esikhundleni sokuwuphonsa ezingeni elijwayelekile</string>
+  <string name="morphe_disable_loudness_normalization_summary">Idlala umsindo omkhulu ngevolumu yawo yokuqala esikhundleni sokuwuphonsa ezingeni elijwayelekile</string>
   <!-- misc.audio.focus.ignoreAudioFocusPatch -->
-  <string name="morphe_ignore_audio_focus_title">Ngeuki i-audio focus</string>
+  <string name="morphe_ignore_audio_focus_title">Ukunganaki i-audio focus</string>
   <string name="morphe_ignore_audio_focus_ai_hint">Hlanganisa umsindo nomculo, imidlalo, ama-podcast noma umsindo ovalayo ovela kwenye i-app ngaphandle kokuba eyodwa imise eyinye</string>
   <string name="morphe_ignore_audio_focus_summary">Idlala ngesikhathi esifanayo nezinye izinhlelo ezidlala noma ezirekhoda umsindo. Ukudlala akumi ngezocingo noma ama-alamu</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Phoqa ulimi lwe-audio lwangokuqala</string>
-  <string name="morphe_force_original_audio_summary">Uhlale udlala umkhondo womculo wokuqala wevidiyo esikhundleni senye engihunyushwe</string>
+  <string name="morphe_force_original_audio_summary">Uhlale udlala umkhondo womculo wokuqala wevidiyo esikhundleni senye ehunyushiwe</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Gxuma ukuthula</string>
   <string name="morphe_skip_silence_ai_hint">Dlula izinganiso ezinomsindo ongaphansi</string>
@@ -294,19 +294,19 @@ Ukuze ungene, press qhubeka ngezansi"</string>
   <string name="morphe_skip_silence_minimum_pause_title">Ubude obuncane bokuphetha</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Kufushiswa kuphela okuphumayo okubanzi kangaka. Kuzosebenza lapho kuqala i-video elandelayo</string>
   <!-- misc.videoeffects.videoEffectsPatch -->
-  <string name="morphe_video_effect_title">Umniningwane wevidiyo</string>
+  <string name="morphe_video_effect_title">Umphumela wevidiyo</string>
   <string name="morphe_video_effect_entry_none">Valiwe</string>
   <string name="morphe_video_effects_custom_title">Hlela imiphumela yevidiyo</string>
-  <string name="morphe_video_effects_custom_summary">Shintsha, nikeza igama elisha, susa noma weze imiphumela yevidiyo. Imiphumela iyikhodi yeshader, ngakho i-AI chatbot ingabhala eyintsha</string>
-  <string name="morphe_video_effects_custom_empty">Azikho izithombe ze-video. Thinta uAdd effect ukuze wenze eyodwa</string>
-  <string name="morphe_video_effects_custom_add">Weza umphumela</string>
+  <string name="morphe_video_effects_custom_summary">Shintsha, nikeza igama elisha, susa noma wengeze imiphumela yevidiyo. Imiphumela iyikhodi yeshader, ngakho i-AI chatbot ingabhala eyintsha</string>
+  <string name="morphe_video_effects_custom_empty">Azikho imiphumela yevidiyo. Thinta uEngeza umphumela ukuze wenze eyodwa</string>
+  <string name="morphe_video_effects_custom_add">Engeza umphumela</string>
   <string name="morphe_video_effects_custom_restore">Buyisela izilungiselelo eziyisisekelo</string>
-  <string name="morphe_video_effects_custom_add_title">Umfanekiso omusha</string>
-  <string name="morphe_video_effects_custom_edit_title">Hlela umfanekiso</string>
-  <string name="morphe_video_effects_custom_name_empty">Faka igama lomfanekiso</string>
-  <string name="morphe_video_effects_custom_name_exists">Umfanekiso onemalo elinjalo usekhona</string>
-  <string name="morphe_video_effects_custom_error_title">Umfanekiso unamaphutha</string>
-  <string name="morphe_video_effects_custom_error_message">"Amanama abonakala ngaphandle komfanekiso kuze kube yilapho ikhodi ilungiswe. Nikeza lolu phutha ku-AI ebhalile ikhodi:
+  <string name="morphe_video_effects_custom_add_title">Umphumela omusha</string>
+  <string name="morphe_video_effects_custom_edit_title">Hlela umphumela</string>
+  <string name="morphe_video_effects_custom_name_empty">Faka igama lomphumela</string>
+  <string name="morphe_video_effects_custom_name_exists">Umphumela onegama elinjalo usekhona</string>
+  <string name="morphe_video_effects_custom_error_title">Umphumela unamaphutha</string>
+  <string name="morphe_video_effects_custom_error_message">"Amavidiyo abonakala ngaphandle komphumela kuze kube yilapho ikhodi ilungiswe. Nikeza lolu phutha ku-AI ebhalile ikhodi:
 
 %s"</string>
   <string name="morphe_video_effects_custom_cut_off_message">"Ikhodi iphela phakathi komsebenzi noma emmyisweni, ngakho kungenzeka ukuthi icutshwa ngenkathi ikopishwa noma inamatheliswa. Umbhalo onamatheliswe ungacutshwa ku- %s characters.
@@ -362,16 +362,16 @@ Cela i-AI ikunike ikhodi emfushane, noma namathelise ikhodi ngezicucu"</string>
 
 Lokhu kungasiza ukuhlonza izakhiro lapho kudalwa ama-filter okuzenzela.
 
-Nokho, lokhu kuzobhala phansi naphika eminye imininingwane yomsebenzisi efana ne-IP address yakho"</string>
+Nokho, lokhu kuzobhala phansi nezinye imininingwane yomsebenzisi efana ne-IP address yakho"</string>
   <!-- Custom filter -->
   <string name="morphe_custom_filter_screen_title">Ifiltha elilayishwe</string>
-  <string name="morphe_custom_filter_screen_summary">Lungisa amafiltha alayishwe ukuze ufihle noma yisiphi isisindo</string>
+  <string name="morphe_custom_filter_screen_summary">Lungisa amafiltha alayishwe ukuze ufihle noma yisiphi isakhi</string>
   <string name="morphe_custom_filter_title">Vula ifiltha elilayishwe</string>
   <!-- 'Component path builder strings' is the technical name for identifying the Litho UI layout items to hide. This is an advanced feature and most users will never use this. -->
-  <string name="morphe_custom_filter_strings_summary">Uhlu lwezingcingo zokwakha indlela yesisindo zokuhlunga, ezihlukaniswe imigqa emisha</string>
+  <string name="morphe_custom_filter_strings_summary">Uhlu lwezingcingo zokwakha indlela yesakhi zokuhlunga, ezihlukaniswe imigqa emisha</string>
   <string name="morphe_custom_filter_toast_invalid_syntax">Ifiltha elilayishwe elingelona: %s</string>
   <!-- layout.hide.settingsmenu.hideSettingsMenuFilterPatch -->
-  <string name="morphe_settings_menu_filter_screen_title">Ihlolo lemenyu yezilungiselelo</string>
+  <string name="morphe_settings_menu_filter_screen_title">Isihlungi semenyu yezilungiselelo</string>
   <string name="morphe_settings_menu_filter_screen_summary">Fihla izinto esikrinini sezilungiselelo zezohlelo ezijwayelekile ngokwegama lazo elibonakalayo</string>
   <string name="morphe_settings_menu_filter_picker_empty">Vula isikrini sezilungiselelo zezohlelo ezijwayelekile kanye ukuze ugcwalise uhlu</string>
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
@@ -380,7 +380,7 @@ Nokho, lokhu kuzobhala phansi naphika eminye imininingwane yomsebenzisi efana ne
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Ukulingisa kokusakaza kwe-Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Kukhubaziwe</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">I-spoofing lenda le-Morphe MicroG (kunconywa)</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">I-spoofing lendawo le-Morphe MicroG (kunconywa)</string>
   <string name="morphe_microg_stream_spoofing_entry_3">I-API spoofing le-Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Buyekeza i-MicroG. Inguqulo efakiwe ayisekeli ukulingisa kokusakaza</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Ukulingisa kokusakaza kwe-Morphe MicroG akusebenzi</string>
@@ -397,7 +397,7 @@ Vula 'Lingisa okusakazwa kwamavidiyo' ukuze ulungise ukudlala"</string>
 
 Lokhu kuzoshintsha ukubonakala nezici zohlelo lokusebenza, kodwa kungenzeka uhlangabezane nezinkinga nezinye izinkinga zohlelo lokusebenza.
 
-Esikhundleni sokusebenzisa lesi sici, kuyanconywa kakhulu ukuthi usebenzise imodi yochwepheshe ye-Morphe Manager bese uhlaza inguqulo endala esekelwayo yalolu hlelo lokusebenza.
+Esikhundleni sokusebenzisa lesi sici, kuyanconywa kakhulu ukuthi usebenzise imodi yochwepheshe ye-Morphe Manager bese ufake i-patch enguqulo endala esekelwayo yalolu hlelo lokusebenza.
 
 Uma kuvalwa kamuva, kuyanconywa ukuthi usule idatha yohlelo lokusebenza ukuvimbela izinkinga ze-UI"</string>
   <string name="morphe_spoof_app_version_target_title">Yenza i-version yohlelo lusebenze njenge-target</string>
@@ -448,7 +448,7 @@ Uma kuvalwa kamuva, kuyanconywa ukuthi usule idatha yohlelo lokusebenza ukuvimbe
   <string name="morphe_ryd_estimated_like_title">Khombisa izinto ezithandwayo ezilinganiselwe</string>
   <string name="morphe_ryd_estimated_like_summary">Khombisa isibalo sezinto ezithandwayo ezilinganiselwe kumavidiyo lapho umdali evale khona izinto ezithandwayo</string>
   <string name="morphe_ryd_toast_on_connection_error_summary">Khombisa isaziso lapho iserba le-Return YouTube Dislike ingatholakali</string>
-  <string name="morphe_ryd_attribution_summary">"I-Return YouTube Dislike ibuyisa izibalo zezinto ezingathandwa u-YouTube azifihlayo ngo-2021. Izibalo zivela kudatha egcinwe ngaphambi kokususwa kwazo futhi zibalulelwe ama-video amasha ngokuvota kwabasebenzisi bayo, ngakho zingaba ngobuningi futhi zivuselelwa njalo emalangeni ambalwa
+  <string name="morphe_ryd_attribution_summary">"I-Return YouTube Dislike ibuyisa izibalo zezinto ezingathandeki u-YouTube azifihlayo ngo-2021. Izibalo zivela kudatha egcinwe ngaphambi kokususwa kwazo futhi zibalulelwe ama-video amasha ngokuvota kwabasebenzisi bayo, ngakho zingaba ngobuningi futhi zivuselelwa njalo emalangeni ambalwa
 
 I-ID ye-video oyibukayo ithunyelwa ku-Return YouTube Dislike API, kanti ukuthanda nokungathanda kwakho kuthunyelwa ngokungaziwa ukuze kuthuthukiswe ukubalulelwa"</string>
   <!-- Statistic strings are shown in the settings only when Morphe debug mode is enabled. Typical users will never see these. -->
@@ -464,8 +464,8 @@ I-ID ye-video oyibukayo ithunyelwa ku-Return YouTube Dislike API, kanti ukuthand
   <string name="morphe_ryd_statistics_getFetchCallNumberOfFailures_title">Ukuthola amavoti e-API, inombolo yezikhathi zokuphela kwesikhathi</string>
   <string name="morphe_ryd_statistics_getFetchCallNumberOfFailures_zero_summary">Azikho izingcingo zenetivu eziphelelwe isikhathi</string>
   <string name="morphe_ryd_statistics_getFetchCallNumberOfFailures_non_zero_summary">%s izingcingo zenetwork ziphelile isikhathi</string>
-  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_title">Imikhawulo yebhadi le-API client</string>
-  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_zero_summary">Azikho imikhawulo yebhadi le-client ehlanganyelwe</string>
+  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_title">Imikhawulo ye-API client</string>
+  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_zero_summary">Azikho imikhawulo ye-client ehlanganyelwe</string>
   <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_non_zero_summary">Umkhawulo we-rate limit we-client uhlangana nezikhathi ezi-%s</string>
   <string name="morphe_ryd_statistics_millisecond_text">%s milliseconds</string>
   <string name="morphe_navigation_bar_screen_summary">Khetha ukuthi yiziphi izinkinobho ezivela kubha yokuhamba engaphansi</string>
@@ -506,7 +506,7 @@ I-ID ye-video oyibukayo ithunyelwa ku-Return YouTube Dislike API, kanti ukuthand
   <string name="morphe_change_start_page_entry_search">Sesha</string>
   <string name="morphe_change_start_page_entry_subscriptions">Ukubhalisa</string>
   <string name="morphe_change_start_page_title">Ikhasi lokuqala</string>
-  <string name="morphe_change_start_page_ai_hint">Iyiphawo noma ikhasi i-app evulwa kulo, njenge-Subscriptions, Explore noma Library</string>
+  <string name="morphe_change_start_page_ai_hint">Ithebhu noma ikhasi i-app evulwa kulo, njenge-Subscriptions, Explore noma Library</string>
   <string name="morphe_action_buttons_screen_title">Izinkinobho zezenzo</string>
   <string name="morphe_flyout_menu_screen_title">Imenyu ephumayo</string>
   <string name="morphe_miniplayer_screen_title">Umdlali omncane</string>
@@ -553,11 +553,11 @@ I-ID ye-video oyibukayo ithunyelwa ku-Return YouTube Dislike API, kanti ukuthand
   <string name="morphe_navigation_bar_glass_size_buttons_shown">Amabhathoni abonakalayo: %1$s kwe-%2$s</string>
   <string name="morphe_navigation_bar_glass_size_height">Ubude</string>
   <string name="morphe_navigation_bar_glass_size_width">Ubukhulu obukhulu</string>
-  <string name="morphe_navigation_bar_glass_title">Vumela ibha yokusebenza yeglasi</string>
-  <string name="morphe_navigation_buttons_order_title">Ukuhleleka kwezin ನೋಡ-navigation</string>
-  <string name="morphe_navigation_buttons_order_summary">Khipha izinkinobho ukuze ushintshe ukuhleleka kwazo kubha ye-navigation</string>
+  <string name="morphe_navigation_bar_glass_title">Vumela ibha yokuzulazula yeglasi</string>
+  <string name="morphe_navigation_buttons_order_title">Ukuhleleka kwezinkinobho zokuzulazula</string>
+  <string name="morphe_navigation_buttons_order_summary">Hudula izinkinobho ukuze ushintshe ukuhleleka kwazo kubha ye-navigation</string>
   <string name="morphe_positive_number_invalid">Inani kufanele libe yinombolo eyisizinda</string>
-  <string name="morphe_private_user_id_invalid">I-ID yomsebenzisi eyimfihlo kufanele ibe nobude obungaguquki obungaphansi kwama-character ayi-30</string>
+  <string name="morphe_private_user_id_invalid">I-ID yomsebenzisi eyimfihlo kufanele ibe nobude obungenani ama-character ayi-30</string>
   <string name="morphe_private_user_id_title">I-ID yakho yomsebenzisi eyimfihlo</string>
   <string name="morphe_rename">Shintsha igama</string>
   <string name="morphe_show_settings_button_title">Khombisa inkinobho yeZilungiselelo</string>

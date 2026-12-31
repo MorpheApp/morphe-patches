@@ -80,7 +80,7 @@ Second \"item\" text"</string>
   <string name="morphe_external_downloader_not_installed_warning">%s не ўсталяваны. Усталюйце яго</string>
   <string name="morphe_external_downloader_package_not_found_warning">"Не ўдалося знайсці ўсталяваную праграму з назвай пакета: %s
 
-Пераправерце, ці правільна паказана назва пакета і ці ўсталявана праграма"</string>
+Праверце, ці правільна паказана назва пакета і ці ўсталявана праграма"</string>
   <string name="morphe_external_downloader_empty_warning">Назва пакета не можа быць пустай</string>
   <string name="morphe_export_download_folder_dialog_title">Папка экспарту</string>
   <string name="morphe_export_download_folder_change">Змяніць папку</string>
@@ -123,7 +123,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_screen_summary">Наладзіць імітацыю кліента, каб пазбегнуць праблем з прайграваннем</string>
   <string name="morphe_spoof_video_streams_summary">"Выпраўляе праблемы з прайграваннем для большасці карыстальнікаў праз запыт сумяшчальнага відэапатоку
 
-Калі вы карыстальнік YouTube Premium, гэтая настройка можа быць не патрэбнай"</string>
+Калі вы карыстальнік YouTube Premium, гэтая налада можа быць не патрэбнай"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
   <string name="morphe_spoof_video_streams_unavailable_summary">Каб скарыстацца гэтай функцыяй, выключыце \"Спуфінг стрымаў Morphe MicroG\"</string>
   <string name="morphe_spoof_video_streams_ai_hint">Выпраўляе відэа, якія не прайграваюцца, пастаянна загружаюцца або буферызуюцца, альбо паказваюць памылку прайгравання або \"контэнт недаступны\"</string>
@@ -147,7 +147,7 @@ Second \"item\" text"</string>
 Відтварэнне відэа можа працаваць няправільна, пакуль Android System WebView не будзе абнавілены да апошняй версіі.
 
 Націсніце OK, каб адкрыць Android System WebView"</string>
-  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView не ўсталяваны. Усталюйце яго, каб выправіць працяг відэа</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView не ўсталяваны. Усталюйце яго, каб выправіць прайграванне відэа</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
   <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Паспрабуйце ўключыць: Імітацыя відэапатокаў &gt; Уваход у Android VR</string>
@@ -155,7 +155,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Выкарыстаць QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Выкарыстоўваць QuackJS замест yt-dlp-ejs (WebView) для дэабфускацыі</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Скрыптлеты рухавіка JavaScript</string>
-  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Код JavaScript, які выконываецца ў рухавіку JavaScript WebView (V8) да загрузкі JavaScript-кода плеера
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Код JavaScript, які выконваецца ў рухавіку JavaScript WebView (V8) да загрузкі JavaScript-кода плеера
 
 Рухавік дэабфускуе відэапатокі толькі тых кліентаў, якім гэта патрабуецца"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
@@ -166,12 +166,12 @@ Second \"item\" text"</string>
 Памылка можа спыніць відэапатокі гэтых кліентаў"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Запускаецца адзін раз на кожнай старонцы, калі старонка пачынае загружацца, перад плэерам старонкі
-// Памылка паказваецца ў апавесценні. Перазапусціце праграму пасля змяны
+// Памылка паказваецца ў паведамленні. Перазапусціце праграму пасля змяны
 
 // Усталюйце значэнне перад тым, як плэер старонкі прачытае яго
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Абагорніце функцыю старонкі, напрыклад, яе сеткавыя запыты
+// Абгарніце функцыю старонкі, напрыклад, яе сеткавыя запыты
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 • Калі гэтая праграма не будзе выкарыстоўвацца на працягу 6 месяцаў, Google выдаліць гэтую аўтэнтыфікацыю
 • Вам спатрэбіцца ўвайсці ў сістэму зноў, калі вы змяніце пароль Google або адключаце гэтую прыладу ў наладках Google"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Уваход праз вэб</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Неабавязкова: ўвойдзіце на 웹-сайт YouTube, каб праглядаць відэа са свайго ўліковага запісу. Націсніце тут, каб працягнуць</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Неабавязкова: ўвойдзіце на вэб-сайт YouTube, каб праглядаць відэа са свайго ўліковага запісу. Націсніце тут, каб працягнуць</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">У дадзены момант вы ўвайшли ў сістэму на вебсаіце YouTube</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Каб скарыстацца гэтай функцыяй, змяніце \"Кліент па змаўчанні\" на вэбкліент</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Вэбкліенты прайграваюць відэа без ўваходу ў сістэму або з уваходам у сістэму на вебсаіце YouTube
 
 • Пры ўваходзе ў сістэму можна прайграваць відэа, якія патрабуюць наяўнасці ўліковага запісу, напрыклад, відэа з абмежаваннем па ўзросці
-• Старонка ўваходу ў Google адкрываецца ў гэтым праграме
+• Старонка ўваходу ў Google адкрываецца ў гэтай праграме
 • Уваход у сістэму выкарыстоўваецца толькі для атрымання відэа, якія вы прайграваеце
 • Даныя ўваходу захаваны толькі на гэтай прыладнасці
 • Кожны вэбкліент мае свой уласны ўваход для выбранага кліента па змаўчанні
@@ -238,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 Каб увайсці, націсніце «працягнуць» ніжэй"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Уваход захаваны
 
-• Налады Morphe не будуць імпартаваць/эקסпартаваць уваход у вэбсайт YouTube
+• Налады Morphe не будуць імпартаваць/экспартаваць уваход у вэбсайт YouTube
 • Калі Google завершыць сеанс, відэа будуць прайгравацца без аўтарызацыі, пакуль вы не ўвайдзеце зноў
 • Выхад з сістэмы таксама выведзе гэтую прыладу з вэбсайта YouTube"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Тэрмін дзеяння вэб-ўваходу скончыўся, паспрабуйце ўвойсці зноў</string>
@@ -254,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_oauth2_toast_invalid">Несапраўдны токен уваходу ў VR, паспрабуйце ўвайсці ў VR зноў</string>
   <!-- misc.medianotification.mediaNotificationControlsPatch -->
   <string name="morphe_notification_media_screen_title">Кіраванне медыя ў апавяшчэннях</string>
-  <string name="morphe_notification_media_screen_summary">Настройце элементы кіравання прайграваннем, якія адлюстроўваюцца на экране блакіроўкі і ў панэлі паведамленняў</string>
+  <string name="morphe_notification_media_screen_summary">Наладзьце элементы кіравання прайграваннем, якія адлюстроўваюцца на экране блакіроўкі і ў панэлі паведамленняў</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Хавае кнопкі \"Папярэдняя\" і \"Наступная\" ў паведамленні аб медыя, на экране блакіроўкі і ў кіраванні навушнікамі</string>
   <string name="morphe_disable_notification_media_seekbar_title">Адключаць палосу пракруткі</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Забараняе перацягванне палосы пракруткі на экране блакіроўкі і ў панэлі паведамленняў</string>
@@ -272,18 +272,18 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.quic.disableQUICProtocolPatch -->
   <string name="morphe_disable_quic_protocol_title">Адключаць пратакол QUIC</string>
   <!-- video.quality.prioritizeVideoQualityPatch -->
-  <string name="morphe_prioritize_video_quality_title">Прыярытэзаваць якасць відэа</string>
+  <string name="morphe_prioritize_video_quality_title">Аддаваць перавагу якасці відэа</string>
   <string name="morphe_prioritize_video_quality_summary">Надае прыярытэт найвышэйшай даступнай якасці відэа над эфектыўнасцю кодэка</string>
   <string name="morphe_prioritize_video_quality_dialog">Калі гэтую наладу выключыць, для старых відэа могуць быць недаступныя параметры якасці</string>
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
-  <string name="morphe_disable_drc_audio_stream_title">Адмноўць DRC аўдыё</string>
-  <string name="morphe_disable_drc_audio_stream_summary">Праграіравае арыгінальнае аўдыё замест версіі са сціснутым дынамічным дыяпазоном</string>
-  <string name="morphe_disable_loudness_normalization_title">Адмноўць нармалізацыю гучнасці</string>
-  <string name="morphe_disable_loudness_normalization_summary">Праграіравае гучнае аўдыё на яго арыгінальным узроўні замест яго зніжэння да стандартнага ўзроўня</string>
+  <string name="morphe_disable_drc_audio_stream_title">Адключыць DRC аўдыё</string>
+  <string name="morphe_disable_drc_audio_stream_summary">Прайграе арыгінальнае аўдыё замест версіі са сціснутым дынамічным дыяпазоном</string>
+  <string name="morphe_disable_loudness_normalization_title">Адключыць нармалізацыю гучнасці</string>
+  <string name="morphe_disable_loudness_normalization_summary">Прайграе гучнае аўдыё на яго арыгінальным узроўні замест яго зніжэння да стандартнага ўзроўня</string>
   <!-- misc.audio.focus.ignoreAudioFocusPatch -->
   <string name="morphe_ignore_audio_focus_title">Ігнараваць аўдыяфокус</string>
   <string name="morphe_ignore_audio_focus_ai_hint">Змяшайце гук з музыкай, гульнямі, падкастамі або стрымам з іншай праграмы, каб яны не прыпынялі адзін аднаго</string>
-  <string name="morphe_ignore_audio_focus_summary">Працуе адначасова з іншымі праграмамі, якія прайграваюць або запісваюць гук. Прайграванне таксама не прыпыняецца падчас тэлефанічных званкоў або сігналаў будзільніка</string>
+  <string name="morphe_ignore_audio_focus_summary">Працуе адначасова з іншымі праграмамі, якія прайграваюць або запісваюць гук. Прайграванне таксама не прыпыняецца падчас тэлефонных званкоў або сігналаў будзільніка</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Прымусіць арыгінальную мову аўдыя</string>
   <string name="morphe_force_original_audio_summary">Заўсёды прайграе арыгінальную аўдыядарожку відэа замест дубляванай версіі</string>
@@ -303,13 +303,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_restore">Скінуць да стандартных</string>
   <string name="morphe_video_effects_custom_add_title">Новы эфект</string>
   <string name="morphe_video_effects_custom_edit_title">Рэдагаваць эфект</string>
-  <string name="morphe_video_effects_custom_name_empty">Увядзіце назву для эфекта</string>
+  <string name="morphe_video_effects_custom_name_empty">Увядзіце назву для эфекту</string>
   <string name="morphe_video_effects_custom_name_exists">Эфект з такой назвай ужо існуе</string>
   <string name="morphe_video_effects_custom_error_title">У эфекце памылка</string>
   <string name="morphe_video_effects_custom_error_message">"Відэа паказваюцца без эфекту, пакуль код не будзе выпраўлены. Перадайце гэтую памылку ШІ, які напісаў код:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Код заканчваецца ўнутры функцыі або каментарыя, таму ён, верагодна, быў абрэзаны пры капіраванні або ўстаўцы. Устаўлены тэкст можа быць абрэзаны на ўзначы %s сімвалаў.
+  <string name="morphe_video_effects_custom_cut_off_message">"Код заканчваецца ўнутры функцыі або каментарыя, таму ён, верагодна, быў абрэзаны пры капіраванні або ўстаўцы. Устаўлены тэкст можа быць абрэзаны каля %s сімвалаў.
 
 Папрасіце ШІ даць больш кароткі код або ўстаўце код часткамі"</string>
   <string name="morphe_video_effects_custom_copy_error">Капіяваць памылку</string>
@@ -358,14 +358,14 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_debug_litho_entry_disabled">Адключана</string>
   <string name="morphe_debug_litho_entry_path">Шлях</string>
   <string name="morphe_debug_litho_entry_path_and_buffer">Шлях і буфер</string>
-  <string name="morphe_debug_litho_user_dialog_message">"Рэгіструе кампаненты макета праграмы, уключаючы тэкст на экране для некаторых кампанентаў інтэрфейса.
+  <string name="morphe_debug_litho_user_dialog_message">"Запісвае кампаненты макета праграмы, уключаючы тэкст на экране для некаторых кампанентаў інтэрфейса.
 
 Гэта можа дапамагчы вызначыць кампаненты пры стварэнні карыстальніцкіх фільтраў.
 
-Аднак гэта таксама зарэгіструе некаторыя даныя карыстальніка, такія як ваш IP-адрас"</string>
+Аднак гэта таксама запіша некаторыя даныя карыстальніка, такія як ваш IP-адрас"</string>
   <!-- Custom filter -->
   <string name="morphe_custom_filter_screen_title">Спецыяльны фільтр</string>
-  <string name="morphe_custom_filter_screen_summary">Настройце спецыяльныя фільтры, каб схаваць любы кампанент</string>
+  <string name="morphe_custom_filter_screen_summary">Наладзьце спецыяльныя фільтры, каб схаваць любы кампанент</string>
   <string name="morphe_custom_filter_title">Уключыць спецыяльны фільтр</string>
   <!-- 'Component path builder strings' is the technical name for identifying the Litho UI layout items to hide. This is an advanced feature and most users will never use this. -->
   <string name="morphe_custom_filter_strings_summary">Спіс радкоў пабудоўніка шляху кампанента для фільтрацыі, аддзяленых новымі радкамі</string>
@@ -380,7 +380,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Спуфінг стрымаў Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Адключана</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Локальны спфуфінг Morphe MicroG (рэкамендуецца)</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Локальны спуфінг Morphe MicroG (рэкамендуецца)</string>
   <string name="morphe_microg_stream_spoofing_entry_3">Спуфінг API Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Абнавіце MicroG. Усталяваная версія не падтрымлівае спэфінг патокаў</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Спэфінг патокаў Morphe MicroG не працуе</string>
@@ -420,18 +420,18 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_failed_to_load">Не ўдалося загрузіць уласны шрыфт, ён выключаны</string>
   <!-- layout.liquidglass.baseLiquidGlassPatch -->
   <string name="morphe_glass_style_title">Стыль шкла</string>
-  <string name="morphe_glass_style_summary">Матавае шкло размывае тое, што знаходзіцца за ім, жыдкое шкло таксама выгінае яго. Варыянт «Выклічыць» выключае шкло ўсюды, незалежна ад выбранага ніжэй</string>
+  <string name="morphe_glass_style_summary">Матавае шкло размывае тое, што знаходзіцца за ім, вадкае шкло таксама выгінае яго. Варыянт «Выключыць» выключае шкло ўсюды, незалежна ад выбранага ніжэй</string>
   <string name="morphe_glass_style_entry_frosted">Матавае</string>
-  <string name="morphe_glass_style_entry_liquid">Жыдкое</string>
+  <string name="morphe_glass_style_entry_liquid">Вадкае</string>
   <!-- layout.glassmenus.glassMenusPatch -->
   <string name="morphe_glass_menus_screen_title">Меню</string>
-  <string name="morphe_glass_menus_title">Уключаць шклоўныя меню</string>
+  <string name="morphe_glass_menus_title">Уключаць шкляныя меню</string>
   <string name="morphe_glass_menus_summary">Паказвае меню і ніжнія панэлі як шкло, пры гэтым змесціва за імі размываецца</string>
-  <string name="morphe_glass_menus_opacity_summary">Насколько меню перакрывае размытае змесціва (0 — празрыста, 100 — непрозрачна)</string>
+  <string name="morphe_glass_menus_opacity_summary">Наколькі меню перакрывае размытае змесціва (0 — празрыста, 100 — непразрыста)</string>
   <string name="morphe_glass_menus_blur_title">Размыццё</string>
-  <string name="morphe_glass_menus_blur_summary">Сцяпінь размыцця змесціва за меню</string>
-  <string name="morphe_glass_menus_dim_title">Заціменне</string>
-  <string name="morphe_glass_menus_dim_summary">Насколько пацямняецца экран вакол ніжняй панэлі</string>
+  <string name="morphe_glass_menus_blur_summary">Ступень размыцця змесціва за меню</string>
+  <string name="morphe_glass_menus_dim_title">Зацямненне</string>
+  <string name="morphe_glass_menus_dim_summary">Наколькі пацямняецца экран вакол ніжняй панэлі</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <!-- Brief notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="morphe_ryd_failure_connection_timeout">Дызлайкі часова недаступныя (таймаут API)</string>
@@ -473,7 +473,7 @@ ID відэа, якое вы глядзіце, адпраўляецца ў API R
   <string name="morphe_toolbar_screen_summary">Выберыце, якія кампаненты будуць паказвацца на панэлі інструментаў</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_group_content_title">Змесціва</string>
-  <string name="morphe_settings_group_playback_title">Відпрацоўка</string>
+  <string name="morphe_settings_group_playback_title">Прайграванне</string>
   <string name="morphe_settings_group_integrations_title">Інтэграцыі</string>
   <string name="morphe_settings_group_app_title">Праграма</string>
   <string name="morphe_comments_screen_title">Каментары</string>
@@ -483,7 +483,7 @@ ID відэа, якое вы глядзіце, адпраўляецца ў API R
   <string name="morphe_general_title">Агульнае</string>
   <string name="morphe_navigation_screen_title">Навігацыя</string>
   <string name="morphe_privacy_screen_title">Прыватнасць &amp; спасылкі</string>
-  <string name="morphe_morphe_settings_screen_title">Налады &amp; рэзэрвовае капіяванне</string>
+  <string name="morphe_morphe_settings_screen_title">Налады &amp; рэзервовае капіраванне</string>
   <string name="morphe_video_quality_category_title">Якасць</string>
   <string name="morphe_video_audio_category_title">Аудыё</string>
   <string name="morphe_video_picture_category_title">Карцінка</string>
@@ -559,14 +559,14 @@ ID відэа, якое вы глядзіце, адпраўляецца ў API R
   <string name="morphe_positive_number_invalid">Значэнне павінна быць станоўчым лікам</string>
   <string name="morphe_private_user_id_invalid">Прыватны ID карыстальніка павінен быць не менш за 30 сімвалаў</string>
   <string name="morphe_private_user_id_title">Ваш прыватны ідэнтыфікатар карыстальніка</string>
-  <string name="morphe_rename">Пераімаваць</string>
+  <string name="morphe_rename">Перайменаваць</string>
   <string name="morphe_show_settings_button_title">Паказваць кнопку \"Налады\"</string>
   <string name="morphe_settings_button_entry_off">Выкл.</string>
   <string name="morphe_settings_button_entry_morphe">Націсканне адкрывае налады Morphe, доўгае націсканне — налады праграмы</string>
   <string name="morphe_settings_button_entry_app">Націсканне адкрывае налады праграмы, доўгае націсканне — налады Morphe</string>
   <string name="morphe_show_video_effect_menu_title">Паказваць меню эфектаў відэа</string>
   <string name="morphe_submit">Адправіць</string>
-  <string name="morphe_time_adjustment_step_title">Крок карзіроўкі часу</string>
+  <string name="morphe_time_adjustment_step_title">Крок перамоткі часу</string>
   <string name="morphe_toast_on_connection_error_title">Паказваць паведамленні памылак злучэння</string>
   <string name="morphe_toast_on_skip_title">Паказваць паведамленне пра прапуск</string>
   <string name="morphe_translated_only">Толькі перакладзеныя</string>

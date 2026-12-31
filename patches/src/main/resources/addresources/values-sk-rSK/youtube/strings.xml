@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">Ovládanie automatického prehrávania</string>
   <string name="morphe_autoplay_control_ai_hint">Zabráňte automatickému spusteniu ďalšieho videa po skončení aktuálneho</string>
-  <string name="morphe_autoplay_control_summary">Pridá tlačidlo prehrávača a pravidlo pre ďalšie video. Playlisty a fronty pokračujú, Mix sa zastaví po určitém počte videí, odporúčané video sa nikdy neprehrá. Ťuknutím na tlačidlo prepnete režim, podržaním otvoríte zoznam</string>
+  <string name="morphe_autoplay_control_summary">Pridá tlačidlo prehrávača a pravidlo pre ďalšie video. Playlisty a fronty pokračujú, Mix sa zastaví po určitom počte videí, odporúčané video sa nikdy neprehrá. Ťuknutím na tlačidlo prepnete režim, podržaním otvoríte zoznam</string>
   <string name="morphe_autoplay_mix_length">Mix: %s videí</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: bez limitu</string>
   <string name="morphe_autoplay_mix_stop_after_title">Dĺžka Mixu</string>
@@ -71,7 +71,7 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_min_quality_entry_none">Bez minima</string>
   <string name="morphe_cast_ad_free_no_streams">Toto video nemožno preniesť bez reklám. Live streamy nie sú podporované</string>
   <string name="morphe_cast_ad_free_notification_channel">Prenos bez reklám</string>
-  <string name="morphe_cast_ad_free_pause">Poznať</string>
+  <string name="morphe_cast_ad_free_pause">Pozastaviť</string>
   <string name="morphe_cast_ad_free_play">Prehrať</string>
   <string name="morphe_cast_ad_free_preparing">Pripravovanie videa pre %s</string>
   <string name="morphe_cast_ad_free_quality_title">Kvalita videa</string>
@@ -168,9 +168,11 @@ Vyžaduje prihlásenie sa pomocou vášho účtu Discord"</string>
   <string name="morphe_download_audio_language_title">Preferovaný jazyk sťahovania zvuku</string>
   <string name="morphe_download_audio_language_summary">Videá bez zvukovej stopy v tomto jazyku uložia predvolenú stopu</string>
   <string name="morphe_download_audio_language_summary_default">Sťahovania uložia predvolenú zvukovú stopu videa</string>
+  <string name="morphe_download_audio_language_summary_original">Sťahovania uložia pôvodnú zvukovú stopu videa namiesto nadabovanej verzie</string>
   <string name="morphe_download_audio_language_entry_default">Predvolená zvuková stopa</string>
+  <string name="morphe_download_audio_language_entry_original">Pôvodný jazyk</string>
   <string name="morphe_download_quality_about_title">1080p nie je k dispozícii</string>
-  <string name="morphe_download_quality_about_summary">Ak sťahovania v aplikácii nen ponúkajú 1080p, zapnite možnosť \"Simulovať rozmery zariadenia\" v Pokročilých nastaveniach</string>
+  <string name="morphe_download_quality_about_summary">Ak sťahovania v aplikácii neponúkajú 1080p, zapnite možnosť \"Simulovať rozmery zariadenia\" v Pokročilých nastaveniach</string>
   <string name="morphe_export_video_download_load_failed">Nepodarilo sa načítať formáty videa</string>
   <string name="morphe_export_video_download_in_progress">Video sa už sťahuje</string>
   <string name="morphe_export_video_download_started">Sťahujem video</string>
@@ -180,7 +182,7 @@ Vyžaduje prihlásenie sa pomocou vášho účtu Discord"</string>
   <string name="morphe_export_video_download_failed">Nepodarilo sa sťahovať video</string>
   <string name="morphe_export_download_failed">Nepodarilo sa exportovať video</string>
   <string name="morphe_export_download_folder_title">Exportovať uložené videá</string>
-  <string name="morphe_export_download_folder_summary">"Exportujte videá uložené v aplikácii do úložiska vášho zariadenia pomocou vysuvacieho menu sťahovaní v aplikácii. Ťuknite sem na zmenu priečinka na export
+  <string name="morphe_export_download_folder_summary">"Exportujte videá uložené v aplikácii do úložiska vášho zariadenia pomocou vysuvacieho menu sťahovania v aplikácii. Ťuknite sem na zmenu priečinka na export
 
 Priečinok na export: %s"</string>
   <string name="morphe_export_download_notification_channel">Exporty videí</string>
@@ -189,7 +191,7 @@ Priečinok na export: %s"</string>
   <string name="morphe_export_download_started">Exportovanie videa</string>
   <string name="morphe_external_downloader_mark_watched_title">Označiť sťahovania ako zhliadnuté</string>
   <string name="morphe_external_downloader_mark_watched_summary">Videá, ktoré si stiahnete, sa pridajú do vašej histórie sledovania na YouTube</string>
-  <string name="morphe_external_downloader_overlay_button_title">Zobraziť tlačidlo na stiahnutie preklapiačnej obrazovky prehrávača</string>
+  <string name="morphe_external_downloader_overlay_button_title">Zobraziť tlačidlo na stiahnutie v prekrytí prehrávača</string>
   <string name="morphe_external_downloader_overlay_button_summary">Zobrazí tlačidlo v videoprehrávači, ktoré otvorí vašu externú aplikáciu na sťahovanie</string>
   <string name="morphe_external_downloader_quick_audio">Zvuk</string>
   <string name="morphe_external_downloader_quick_audio_quality">Stredná kvalita (192 kbps)</string>
@@ -238,7 +240,7 @@ Priečinok na export: %s"</string>
   <string name="morphe_hold_gesture_lock_title">Pretiahnutím nadol zamknite rýchlosť</string>
   <string name="morphe_hold_gesture_lock_summary">Po klepnutí a podržaní pretiahnite nadol, aby ste zachovali rýchlosť aj po zdvihnutí prsta. Klepnutím na odznaku alebo opätovným klepnutím a podržaním rýchlosť odomknite</string>
   <string name="morphe_hold_gesture_lock_badge_always_title">Vždy zobrazovať odznak zámku</string>
-  <string name="morphe_hold_gesture_lock_badge_always_summary">Zobrazuje znáčku zamknutej rýchlosti aj vtedy, keď nie sú zobrazené ovládacie prvky prehrávača. Ak je táto možnosť vypnutá, znáčka sa zobrazí spolu s ovládacími prvkami prehrávača</string>
+  <string name="morphe_hold_gesture_lock_badge_always_summary">Zobrazuje značku zamknutej rýchlosti aj vtedy, keď nie sú zobrazené ovládacie prvky prehrávača. Ak je táto možnosť vypnutá, značka sa zobrazí spolu s ovládacími prvkami prehrávača</string>
   <string name="morphe_hold_gesture_lock_hint">Potiahnite nadol na zamknutie</string>
   <string name="morphe_hold_gesture_lock_release">K uvoľneniu pre zamknutie %s</string>
   <string name="morphe_hold_gesture_press_to_swipe_summary">Nepoužíva sa, keď je zapnuté stlačiť a potiahnuť. Klepnutím zmeníte</string>
@@ -259,12 +261,12 @@ Priečinok na export: %s"</string>
   <string name="morphe_hold_gesture_speed_swipe_title">Ťahajte do strany na zmenu rýchlosti</string>
   <string name="morphe_hold_gesture_speed_swipe_summary">Po podržaní ťahajte doľava pre pomalšie prehrávanie a doprava pre rýchlejšie. Čím ďalej potiahnete, tým sa viac mení rýchlosť, kým prst nevrátite</string>
   <string name="morphe_hold_gesture_unlock_on_video_change_title">Odomknúť pri zmene videa</string>
-  <string name="morphe_hold_gesture_unlock_on_video_change_summary">Zamknutá rýchlosť končí s aníciom ďalšieho videa</string>
+  <string name="morphe_hold_gesture_unlock_on_video_change_summary">Zamknutá rýchlosť končí, keď sa spustí ďalšie video</string>
   <!-- interaction.keyboard.keyboardShortcutsPatch -->
   <string name="morphe_keyboard_shortcuts_screen_title">Klávesnicové skratky</string>
   <string name="morphe_keyboard_shortcuts_screen_summary">Ovládajte prehrávač pomocou hardvérovej klávesnice</string>
   <string name="morphe_keyboard_shortcuts_title">Klávesnicové skratky</string>
-  <string name="morphe_keyboard_shortcuts_summary">Pridáva skratky webovej stránky do aplikácie. Kľúče sa počas písania ignorujú</string>
+  <string name="morphe_keyboard_shortcuts_summary">Pridáva skratky webovej stránky do aplikácie. Klávesy sa počas písania ignorujú</string>
   <string name="morphe_keyboard_shortcut_play_pause_title">K prehráva a pozastavuje</string>
   <string name="morphe_keyboard_shortcut_hold_speed_title">Podržte medzeru pre zrýchlenie</string>
   <string name="morphe_keyboard_shortcut_hold_speed_summary">Podržanie medzery prehráva v dvojnásobnej rýchlosti, kým nepustíte, namiesto opakovaného prehrávania a pozastavenia. Stlačením medzery sa stále prehráva a pozastavuje</string>
@@ -275,7 +277,7 @@ Priečinok na export: %s"</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 sekúnd</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_30s">30 sekúnd</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_60s">60 sekúnd</string>
-  <string name="morphe_keyboard_shortcut_speed_title">Shift s kľúčmi , a . mení rýchlosť</string>
+  <string name="morphe_keyboard_shortcut_speed_title">Shift s klávesami , a . mení rýchlosť</string>
   <string name="morphe_keyboard_shortcut_speed_summary">Každé stlačenie zmení rýchlosť prehrávania o štvrtinu</string>
   <string name="morphe_keyboard_shortcut_step_title">, a . posunujte sa vo videu</string>
   <string name="morphe_keyboard_shortcut_step_summary">Pozastaví a posunie o približne jeden snímok. Vyhľadávanie prebieha podľa času, nie podľa snímkov, takže posun dopadne na najbližší snímok namiesto presne nasledujúceho</string>
@@ -337,8 +339,8 @@ Priečinok na export: %s"</string>
   <string name="morphe_loop_count_screen_title">Počet opakovaní</string>
   <string name="morphe_loop_count_screen_summary">Vyberte, kolkokrát sa má video zopakovať pred ďalším videom</string>
   <string name="morphe_loop_count_title">Povoliť počet opakovaní</string>
-  <string name="morphe_loop_count_summary">Menu Viac prehrávača zobrazuje Počet opakovaní vedľa položky Opravovať video, aby ste si vybrali, kolko ráz sa video prehrá pred ďalším videom</string>
-  <string name="morphe_loop_count_dialog_message">Kolko ráz sa má video prehrať pred ďalším videom, od %1$s do %2$s. Ak pole ponecháte prázdne, video sa bude opakovať bez limitu</string>
+  <string name="morphe_loop_count_summary">Menu Viac prehrávača zobrazuje Počet opakovaní vedľa položky Opakovať video, aby ste si vybrali, koľkokrát sa video prehrá pred ďalším videom</string>
+  <string name="morphe_loop_count_dialog_message">Koľkokrát sa má video prehrať pred ďalším videom, od %1$s do %2$s. Ak pole ponecháte prázdne, video sa bude opakovať bez limitu</string>
   <string name="morphe_loop_count_clear_title">Vymazať uložené počty opakovaní</string>
   <string name="morphe_loop_count_clear_summary">Zabudnúť počty opakovaní uložené vo vašich playlistoch. Uložené videá: %s</string>
   <string name="morphe_loop_count_clear_dialog_message">Videá vo vašich playlistoch zabudnú svoj počet opakovaní a funkcia Opravovať video sa už nezapne, keď ich playlist prehrá</string>
@@ -348,7 +350,7 @@ Priečinok na export: %s"</string>
   <string name="morphe_loop_count_decrease">Menejkrát</string>
   <string name="morphe_loop_count_increase">Viackrát</string>
   <string name="morphe_loop_count_playlists_title">Uložiť počet opakovaní v playlistoch</string>
-  <string name="morphe_loop_count_playlists_summary">Každé video v playliste si pamätá vami zvolený počet opakovaní a funkcia Opravovať video sa zapne, keď ho playlist prehrá znova. Ak je vypnutá, počet opakovaní platí len pre aktuálne prehrávane video</string>
+  <string name="morphe_loop_count_playlists_summary">Každé video v playliste si pamätá vami zvolený počet opakovaní a funkcia Opravovať video sa zapne, keď ho playlist prehrá znova. Ak je vypnutá, počet opakovaní platí len pre aktuálne prehrávané video</string>
   <string name="morphe_loop_count_times">%s krát</string>
   <!-- interaction.loop.loopVideoButtonPatch -->
   <string name="morphe_loop_video_button_title">Zobraziť tlačidlo Opakovať video</string>
@@ -372,14 +374,14 @@ Priečinok na export: %s"</string>
   <string name="morphe_mark_as_watched_done">Označené ako prehliadnuté</string>
   <string name="morphe_mark_as_watched_failed">Nepodarilo sa označiť ako prehliadnuté</string>
   <!-- interaction.videobookmarks.videoBookmarksPatch -->
-  <string name="morphe_video_bookmarks_button_title">Zobraziť tlačidlo Zakladka</string>
+  <string name="morphe_video_bookmarks_button_title">Zobraziť tlačidlo Záložka</string>
   <string name="morphe_video_bookmarks_button_summary">Ťuknutím si zakladkujte aktuálny čas videa, podržaním zobrazíte zakladky videa</string>
-  <string name="morphe_video_bookmarks_library_button_title">Zobraziť tlačidlo Všetky zakladky</string>
-  <string name="morphe_video_bookmarks_library_button_summary">Ťuknutím zobrazíte zakladky všetkých videí</string>
-  <string name="morphe_video_bookmarks_library_title">Všetky zakladky</string>
+  <string name="morphe_video_bookmarks_library_button_title">Zobraziť tlačidlo Všetky záložky</string>
+  <string name="morphe_video_bookmarks_library_button_summary">Ťuknutím zobrazíte záložky všetkých videí</string>
+  <string name="morphe_video_bookmarks_library_title">Všetky záložky</string>
   <string name="morphe_video_bookmarks_library_summary">Zobrazte záložky všetkých videí. Stlačte a podržte záložku, aby ste ju premenovali alebo odstránili, prípadne video, aby ste odstránili všetky jeho záložky</string>
-  <string name="morphe_video_bookmarks_title">Zakladky</string>
-  <string name="morphe_video_bookmarks_search_hint">Hľadať videá a zakladky</string>
+  <string name="morphe_video_bookmarks_title">Záložky</string>
+  <string name="morphe_video_bookmarks_search_hint">Hľadať videá a záložky</string>
   <string name="morphe_video_bookmarks_empty">Zatiaľ žiadne zakladky. V prehrávači videa ťuknite na tlačidlo Zakladka, aby ste si zakladkovali aktuálny čas</string>
   <string name="morphe_video_bookmarks_no_results">Neboli nájdené žiadne záložky</string>
   <string name="morphe_video_bookmarks_added">Uložené do záložiek na %s</string>
@@ -419,7 +421,7 @@ Priečinok na export: %s"</string>
   <string name="morphe_pip_action_entry_next">Nasledujúce video</string>
   <string name="morphe_pip_action_entry_rewind">Vrátenie o 10 sekúnd</string>
   <string name="morphe_pip_action_entry_fast_forward">Presun o 10 sekúnd vpred</string>
-  <string name="morphe_pip_action_entry_play_pause">Hrať/pauza</string>
+  <string name="morphe_pip_action_entry_play_pause">Prehrávať/pozastaviť</string>
   <string name="morphe_pip_action_entry_background_playback">Prehrávanie na pozadí</string>
   <string name="morphe_pip_action_center_title">Stredné tlačidlo</string>
   <string name="morphe_pip_action_left_title">Ľavé tlačidlo</string>
@@ -455,15 +457,15 @@ Poznámka: Možno nebude fungovať na živých prenosoch"</string>
   <string name="morphe_keep_playlist_panel_position_summary">Playlist pod prehrávačom sa neposúva, keď v ňom klepnete na video</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Skryť snackbar pri odberaní z playlistu</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Po odstránení videa z playlistu sa nezobrazí potvrdenie</string>
-  <string name="morphe_playlist_long_press_drag_title">Dlhým stlačením zmeníte poradie videí v zozname ጠ 재생</string>
-  <string name="morphe_playlist_long_press_drag_summary">Korene podržte video vo svojom zozname ጠ 재생 a pretiahnite ho na novú pozíciu</string>
+  <string name="morphe_playlist_long_press_drag_title">Dlhým stlačením zmeníte poradie videí v zozname</string>
+  <string name="morphe_playlist_long_press_drag_summary">Podržte video vo svojom zozname a pretiahnite ho na novú pozíciu</string>
   <string name="morphe_playlist_wide_drag_handles_title">Rozšíriť rukoväte na presúvanie playlistov</string>
   <string name="morphe_playlist_wide_drag_handles_summary">Rukoväte na presúvanie playlistov sa ľahšie chytajú</string>
   <string name="morphe_restore_old_playlist_button_title">Tlačidlo na obnovenie starého zoznamu skladieb</string>
   <string name="morphe_restore_old_playlist_button_summary">Lišta s ďalším videom otvorí zoznam skladieb pod prehrávačom namiesto okrúhleho tlačidla</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Zobraziť tlačidlo Playlist</string>
-  <string name="morphe_playlist_panel_button_summary">Ťuknutím otvorte panel playlists. Zobrazuje sa iba pri prehrávaní playlistu</string>
+  <string name="morphe_playlist_panel_button_summary">Ťuknutím otvorte panel playlistov. Zobrazuje sa iba pri prehrávaní playlistu</string>
   <!-- interaction.playlistcleanup.playlistCleanupPatch -->
   <string name="morphe_playlist_cleanup_title">Zobraziť vyčistenie playlistov</string>
   <string name="morphe_playlist_cleanup_summary">Do menu vašich playlistov pridá položku, ktorá umožní naraz odstrániť viac videí z playlistu</string>
@@ -479,8 +481,8 @@ Poznámka: Možno nebude fungovať na živých prenosoch"</string>
   <string name="morphe_playlist_cleanup_keep_first">Ponechať prvé videá, ostatné odstrániť</string>
   <string name="morphe_playlist_cleanup_keep_number">Počet videí na ponechanie:</string>
   <string name="morphe_playlist_cleanup_keep_last">Ponechať posledné videá, ostatné odstrániť</string>
-  <string name="morphe_playlist_cleanup_remove_watched">Odstrániť zvidené videá</string>
-  <string name="morphe_playlist_cleanup_remove_watched_number">Zvidené aspoň toto percentum videa:</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Odstrániť zhliadnuté videá</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">Zhliadnuté aspoň na toto percento videa:</string>
   <string name="morphe_playlist_cleanup_remove_unavailable">Odstrániť súkromné a zmazané videá</string>
   <string name="morphe_playlist_cleanup_remove_shorts">Odstrániť Shorts</string>
   <string name="morphe_playlist_cleanup_remove_all">Odstrániť všetky videá</string>
@@ -506,7 +508,7 @@ Poznámka: Možno nebude fungovať na živých prenosoch"</string>
   <string name="morphe_save_to_playlist_search_summary">Do menu Uložiť do playlistu pridáva pole hľadania pre nájdenie playlistu podľa jeho názvu</string>
   <string name="morphe_save_to_playlist_search_hint">Hľadať playlisty</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
-  <string name="morphe_open_post_images_fullscreen_title">Otvierať obrázky príspevkov vo celom obraze</string>
+  <string name="morphe_open_post_images_fullscreen_title">Otvárať obrázky príspevkov vo celom obraze</string>
   <string name="morphe_open_post_images_fullscreen_summary">Klepnutím na obrázok príspevku sa otvorí na celú obrazovku namiesto kanála príspevkov alebo komunity</string>
   <string name="morphe_open_post_images_fullscreen_failed">Obrázok sa nepodarilo načítať</string>
   <string name="morphe_feed_post_text_title">Text príspevkov na polici komunity</string>
@@ -582,7 +584,7 @@ Poznámka: Možno nebude fungovať na živých prenosoch"</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Zakáže režim presného vyhľadávania, ktorý sa aktivuje pri vyťahovaní ukazovateľa vyhľadávania</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Posúvaním nad náhľadmi si môžete zobraziť ukážku</string>
-  <string name="morphe_feed_thumbnail_scrub_mode_summary">Krátko podržte miniaturu videa vo feede a potahajte do strany pre náhľad videa. Ak uvoľnenie otvorí video, potahajte nahor alebo nadol mimo miniatury na zrušenie</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">Krátko podržte miniaturu videa vo feede a potiahnite do strany pre náhľad videa. Ak uvoľnenie otvorí video, potiahnite nahor alebo nadol mimo miniatury na zrušenie</string>
   <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">Len náhľad</string>
   <string name="morphe_feed_thumbnail_scrub_mode_entry_open">Náhľad a otvorenie videa vo vybranom čase</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Puštite na zrušenie</string>
@@ -591,7 +593,7 @@ Poznámka: Možno nebude fungovať na živých prenosoch"</string>
   <string name="morphe_slide_to_seek_summary">Stlačte a podržte video pre posúvanie a vyhľadávanie namiesto prehrávania rýchlosťou 2x</string>
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Povoliť posúvanie klepnutím</string>
-  <string name="morphe_tap_to_seek_summary">Ťuknite kamkoľvek na posúvaciu lištu, aby ste preskokli na danú pozíciu namiesto ťahania</string>
+  <string name="morphe_tap_to_seek_summary">Ťuknite kamkoľvek na posúvaciu lištu, aby ste preskočili na danú pozíciu namiesto ťahania</string>
   <!-- interaction.seekbar.hideSeekbarPatch -->
   <string name="morphe_fullscreen_large_seekbar_title">Povoliť veľký ukazovateľ videa na celú obrazovku</string>
   <string name="morphe_hide_seekbar_title">Skryť ukazovateľ videa</string>
@@ -630,7 +632,7 @@ Ak to chcete vyriešiť, zapnite 'Spoofovať video streamy' a zmeňte 'Predvolen
   <string name="morphe_swipe_haptic_feedback_summary">Vibruje pri stlačení a podržaní, ktorým sa spustí gesto potiahnutia</string>
   <string name="morphe_swipe_ignore_when_locked_title">Ignorovať potiahnutia pri zamknutí</string>
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the player menu item. -->
-  <string name="morphe_swipe_ignore_when_locked_summary">K gesturem potiahnutia sa neprihliadá, kým je prehrávač zamknutý pomocou funkcie „Zamknúť obrazovku“</string>
+  <string name="morphe_swipe_ignore_when_locked_summary">Gestá potiahnutia sa ignorujú, kým je prehrávač zamknutý pomocou funkcie „Zamknúť obrazovku“</string>
   <string name="morphe_swipe_left_zone_title">Gesto potiahnutia vľavo</string>
   <string name="morphe_swipe_lowest_value_enable_auto_brightness_title">Povoliť automatický jas posúvaním</string>
   <string name="morphe_swipe_lowest_value_enable_auto_brightness_summary">Posúvanie jasu na jeho najnižšiu hodnotu aktivuje automatický jas systému</string>
@@ -638,7 +640,7 @@ Ak to chcete vyriešiť, zapnite 'Spoofovať video streamy' a zmeňte 'Predvolen
   <string name="morphe_swipe_overlay_background_opacity_title">Priepustnosť pozadia prekryvu posúvania</string>
   <string name="morphe_swipe_overlay_progress_brightness_color_title">Farba pokroku prekryvu posúvania jasu</string>
   <string name="morphe_swipe_overlay_progress_brightness_color_summary">Nastavte farbu ukazovateľa priebehu jasu</string>
-  <string name="morphe_swipe_overlay_progress_speed_color_title">Farba rýchlosti prebiehajúceho prekrytia</string>
+  <string name="morphe_swipe_overlay_progress_speed_color_title">Farba rýchlosti prekrytia posúvania</string>
   <string name="morphe_swipe_overlay_progress_speed_color_summary">Nastavte farbu ukazovateľa priebehu ovládania rýchlosti prehrávania</string>
   <string name="morphe_swipe_overlay_progress_volume_color_title">Farba pokroku prekryvu posúvania hlasitosti</string>
   <string name="morphe_swipe_overlay_progress_volume_color_summary">Nastavte farbu ukazovateľa priebehu hlasitosti</string>
@@ -673,14 +675,14 @@ Ak to chcete vyriešiť, zapnite 'Spoofovať video streamy' a zmeňte 'Predvolen
   <string name="morphe_swipe_volume_distance_title">Citlivosť ovládania hlasitosti posúvaním</string>
   <string name="morphe_swipe_volume_distance_summary">Vyššie hodnoty vyžadujú viac potiahnutí na jeden krok hlasitosti</string>
   <string name="morphe_swipe_volume_steps_title">Kroky hlasitosti</string>
-  <string name="morphe_swipe_volume_steps_entry_default">Predvolené zariadenia</string>
+  <string name="morphe_swipe_volume_steps_entry_default">Predvolené nastavenie zariadenia</string>
   <string name="morphe_swipe_zone_label_brightness">Jas</string>
   <string name="morphe_swipe_zone_label_native">Natívne</string>
   <string name="morphe_swipe_zone_label_off">Vypnuté</string>
   <string name="morphe_swipe_zone_label_speed">Rýchlosť</string>
   <string name="morphe_swipe_zone_label_volume">Hlasitosť</string>
   <string name="morphe_swipe_zone_width_title">Šírka ľavej/pravej zóny</string>
-  <string name="morphe_swipe_zone_width_summary">Percentuálna časť každého okrajov obrazovky vyhradená pre gestá potiahnutia vľavo a vpravo (5-50)</string>
+  <string name="morphe_swipe_zone_width_summary">Percentuálna časť každého okraja obrazovky vyhradená pre gestá potiahnutia vľavo a vpravo (5-50)</string>
   <string name="morphe_volume_boost_title">Zosilnenie hlasitosti</string>
   <string name="morphe_volume_boost_summary">Potiahnutím nahor za maximálnu hlasitosť ju zvýšite, čo môže skresliť hlasný zvuk</string>
   <!-- layout.animations.forceAnimationsPatch -->
@@ -708,7 +710,7 @@ Ak to chcete vyriešiť, zapnite 'Spoofovať video streamy' a zmeňte 'Predvolen
   <string name="morphe_portrait_buttons">Tlačidlá na výšku</string>
   <string name="morphe_customize_portrait_buttons_title">Prispôsobenie tlačidiel v režime na výšku</string>
   <string name="morphe_show_action_bar_subscribers_title">Zobrazovať počet odberateľov</string>
-  <string name="morphe_show_action_bar_subscribers_summary">Zobrazuje počet odberateľov kanála, ktorý sa načíta z YouTube, ak ho aplikácia nemá. Používa rozloženie akcičného panela videa v klasickom štýle dvoch riadkov, pokiaľ nie sú tlačidlá ponechané v jednom riadku</string>
+  <string name="morphe_show_action_bar_subscribers_summary">Zobrazuje počet odberateľov kanála, ktorý sa načíta z YouTube, ak ho aplikácia nemá. Používa rozloženie akčného panela videa v klasickom štýle dvoch riadkov, pokiaľ nie sú tlačidlá ponechané v jednom riadku</string>
   <!-- The placeholder is a short count, such as 1.25M. -->
   <string name="morphe_action_button_subscribers">%s odberateľov</string>
   <string name="morphe_action_button_subscribers_one">%s odberateľ</string>
@@ -807,7 +809,7 @@ Ak chcete prístup k Nastaveniam získať, zapnite tlačidlo Nastavenia prostred
 • Navigácia → Nástrojový panel → Zobraziť tlačidlo Nastavenia"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Tým sa úplne skryje navigačný panel, vrátane karty \"Vy\".
 
-Ak chcete pristúpiť k Nastaveniam, povollte tlačidlo Nastavenia cez Navigácia $\rightarrow$ Nástrojný panel $\rightarrow$ Zobraziť tlačidlo Nastavenia"</string>
+Ak chcete pristúpiť k Nastaveniam, povoľte tlačidlo Nastavenia cez Navigácia → Nástrojný panel → Zobraziť tlačidlo Nastavenia"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Skryť bodku nového obsahu</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Skryť tlačidlo Upozornenia</string>
@@ -849,22 +851,22 @@ Prístup k Nastaveniam umožnite aktivovaním tlačidla Nastavenia cez:
   <string name="morphe_navigation_bar_style_entry_3">Priehľadný</string>
   <string name="morphe_navigation_bar_style_entry_4">Nepriehľadný</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Tento štýl nemusí byť podporovaný vaším zariadením alebo verziou YouTube, čo môže spôsobiť problémy s rozložením alebo pády</string>
-  <string name="morphe_show_downloads_button_title">Zobraziť tlačidlo siel</string>
+  <string name="morphe_show_downloads_button_title">Zobraziť tlačidlo sťahovania</string>
   <string name="morphe_show_history_button_title">Zobraziť tlačidlo histórie</string>
   <string name="morphe_show_search_button_title">Zobraziť tlačidlo Hľadať</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Zobraziť tlačidlo Pozrieť neskôr</string>
   <string name="morphe_swap_create_with_notifications_button_title">Vymení tlačidlo Vytvoriť za tlačidlo Notifikácie</string>
-  <string name="morphe_swap_create_with_notifications_button_summary">Presunie tlačidlo Oznámenia do navigačného panela a tlačidlo Vytvoriť do nástrojového panela. Ak zmeny nenastupujú, skúste prepnúť do inkognito režimu</string>
+  <string name="morphe_swap_create_with_notifications_button_summary">Presunie tlačidlo Oznámenia do navigačného panela a tlačidlo Vytvoriť do nástrojového panela. Ak sa zmeny neprejavia, skúste prepnúť do inkognito režimu</string>
   <string name="morphe_toolbar_buttons_order_title">Poradie tlačidiel v nástrojovom paneli</string>
   <string name="morphe_toolbar_buttons_order_summary">Ťahajte tlačidlá, aby ste zmenili ich poradie v nástrojovom paneli</string>
-  <string name="morphe_you_button_account_switcher_title">Klávisnica pre prepínanie účtov</string>
+  <string name="morphe_you_button_account_switcher_title">Skratka pre prepínanie účtov</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Dlho stlačte tlačidlo „Vy“, aby ste otvorili prepínač účtov</string>
-  <string name="morphe_you_tab_icon_title">Ikona karty „Vy“</string>
+  <string name="morphe_you_tab_icon_title">Ikona tlačidla Vy</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Obrázok účtu</string>
   <string name="morphe_you_tab_icon_entry_generic">Všeobecná ikona účtu</string>
-  <string name="morphe_you_tab_icon_entry_library">Ikona knižnice videí, karta sa nazýva Knižnica</string>
+  <string name="morphe_you_tab_icon_entry_library">Ikona knihovne videí, a tlačidlo sa volá Knihovňa</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Tlačidlá prekryvu</string>
   <string name="morphe_overlay_buttons_screen_summary">Vyberte si, ktoré tlačidlá sa zobrazia nad prehrávačom videa</string>
@@ -882,7 +884,7 @@ Prístup k Nastaveniam umožnite aktivovaním tlačidla Nastavenia cez:
   <string name="morphe_hide_player_control_buttons_background_title">Skryť pozadie tlačidiel prehrávača</string>
   <string name="morphe_hide_player_control_buttons_background_summary">Skryje tmavé tienenie okolo ovládacích prvkov prehrávača videa</string>
   <string name="morphe_hide_settings_button_title">Skryť tlačidlo Nastavenia</string>
-  <string name="morphe_player_control_buttons_background_opacity_title">Priehľadnosť pozadia ovládacích tlačidiel</string>
+  <string name="morphe_player_control_buttons_background_opacity_title">Nepriehľadnosť pozadia ovládacích tlačidiel</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Upravte nepriehľadnosť pozadia za tlačidlami ovládania prehrávača a za časovou lištou (0 je neviditeľné, 100 je plné)</string>
   <string name="morphe_player_top_buttons_background_title">Pozadie horných tlačidiel</string>
   <string name="morphe_player_top_buttons_background_summary">Zobrazuje pozadie ovládacích tlačidiel aj za tlačidlami v hornej časti prehrávača, aby zostali čitateľné aj pri jasnom videu</string>
@@ -900,8 +902,8 @@ Prístup k Nastaveniam umožnite aktivovaním tlačidla Nastavenia cez:
   <string name="morphe_glass_player_controls_skip_buttons_summary">Vykreslí tlačidlá preskočenia SponsorBlock ako sklo</string>
   <string name="morphe_glass_player_controls_swipe_overlay_title">Vrstva ovládania potiahnutím</string>
   <string name="morphe_glass_player_controls_swipe_overlay_summary">Vykreslí vrstvu ovládania potiahnutím ako sklo</string>
-  <string name="morphe_glass_player_controls_heatmap_title">Tepelná mapa lišty vyhľadávania</string>
-  <string name="morphe_glass_player_controls_heatmap_summary">Vykresľuje tepelnú mapu zobrazenú pri prepínaní ako sklo</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Tepelná mapa posuvníka</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Vykresľuje tepelnú mapu zobrazenú pri posúvaní ako sklo</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Hrana sklenených ovládačov prehrávača</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Vykreslí svetelnú hranu okolo skla ovládačov prehrávača</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Odtieň ovládacích prvkov prehrávača z vrstvového skla</string>
@@ -911,7 +913,7 @@ Prístup k Nastaveniam umožnite aktivovaním tlačidla Nastavenia cez:
   <string name="morphe_glass_player_control_buttons_tint_entry_purple">Fialová</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_pink">Ružová</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_orange">Oranžová</string>
-  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Kýchnutá modrá</string>
+  <string name="morphe_glass_player_control_buttons_tint_entry_cyan">Azúrová</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_custom">Vlastné</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_ambient">Ambientná (farby videa)</string>
   <string name="morphe_glass_player_control_buttons_tint_custom_color_title">Farba odtieňa sklenených ovládacích prvkov prehrávača</string>
@@ -936,7 +938,7 @@ Prístup k Nastaveniam umožnite aktivovaním tlačidla Nastavenia cez:
   <string name="morphe_caption_channel_memory_reset_current_done">Výber titulkov pre aktuálny kanál bol vymazaný</string>
   <string name="morphe_caption_channel_memory_reset_empty">Neboli uložené žiadne voľby titulkov pre kanály</string>
   <string name="morphe_caption_channel_memory_reset_done">Voľby titulkov pre kanály boli vymazané</string>
-  <string name="morphe_caption_regular_videos">Běžné videá</string>
+  <string name="morphe_caption_regular_videos">Bežné videá</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">To isté ako pri bežných videách</string>
   <string name="morphe_caption_link_shorts">Použiť rovnaké nastavenie pre Shorts</string>
   <string name="morphe_caption_known_picker_hint">Skryť automatické titulky, keď je zvuk v jazyku, ktorý tu vyberiete</string>
@@ -971,11 +973,11 @@ Je potrebné poskytnúť 'Cookies pre titulky'"</string>
   <string name="morphe_community_captions_unverified">Neoverené</string>
   <string name="morphe_community_captions_active">NekoCap · %s</string>
   <string name="morphe_community_captions_selected">Vybrané · %s</string>
-  <string name="morphe_community_captions_no_video">Povoleňte titulky komunity a otvorte video v prehrávači</string>
+  <string name="morphe_community_captions_no_video">Povoľte titulky komunity a otvorte video v prehrávači</string>
   <string name="morphe_community_captions_confirmed_empty">Pre toto video nie sú k dispozícii žiadne verejné stopy NekoCap</string>
   <string name="morphe_community_captions_checking">Kontrola titulkov v NekoCap…</string>
   <string name="morphe_community_captions_short_end">Komunitné titulky boli načítané so skráteným koncovým značníkom. Pôvodný súbor môže byť neúplný</string>
-  <string name="morphe_community_captions_retry">Nepodarilo sa vykonať kontrolu NekoCap. Opätovať hľadanie</string>
+  <string name="morphe_community_captions_retry">Nepodarilo sa vykonať kontrolu NekoCap. Skúsiť hľadanie znova</string>
   <string name="morphe_community_captions_unsupported">Titulky NekoCap vyžadujú nedostupný formát</string>
   <string name="morphe_community_captions_off">Vypnúť NekoCap</string>
   <string name="morphe_community_captions_loading">Načítavanie titulkov komunity…</string>
@@ -997,11 +999,11 @@ Použite menu Automatický preklad na usporiadanie obľúbených položiek a vý
 
 Nahrané stopy si zachovajú načasovanie a štýly. Ak je stopa nedostupná alebo sa pomaly načítava, ktorýkoľvek z jazykov môže byť preložený spoločnosťou Google alebo Microsoft. Tým sa text titulkov odošle do danej služby.
 
-Pri zapnutý možnosti Zapamätať si dvojjazyčné titulky podľa kanála sa prepínač dvojjazyčných titulkov v menu prehrávača uloží iba pre daný kanál bez zmeny predvoleného nastavenia pre ostatné kanály. Kanály bez uloženého výberu si zachovajú predvolené nastavenie.
+Pri zapnutej možnosti Zapamätať si dvojjazyčné titulky podľa kanála sa prepínač dvojjazyčných titulkov v menu prehrávača uloží iba pre daný kanál bez zmeny predvoleného nastavenia pre ostatné kanály. Kanály bez uloženého výberu si zachovajú predvolené nastavenie.
 
 Stavové správy vám oznámia, keď sa druhý jazyk pripravuje alebo nie je dostupný"</string>
   <string name="morphe_captions_about_stable_title">Stabilné bloky titulkov</string>
-  <string name="morphe_captions_about_stable_summary">"Povoleňte stabilné bloky titulkov, aby ste podporované automatické titulky mohli čítať v celých blokoch namiesto často sa meniacich fragmentov. Bloky nasledujú pôvodné časovanie titulkov, vrátane času po presunutí v videu
+  <string name="morphe_captions_about_stable_summary">"Povoľte stabilné bloky titulkov, aby ste podporované automatické titulky mohli čítať v celých blokoch namiesto často sa meniacich fragmentov. Bloky nasledujú pôvodné časovanie titulkov, vrátane času po presunutí v videu
 
 Kde to časovanie umožňuje, bloky zapadnú do dvoch riadkov bez odstraňovania textu alebo zmenšovania zvolenej veľkosti písma. Nahrané titulky si zachovajú svoje pôvodné rozloženie"</string>
   <string name="morphe_captions_about_appearance_title">Vzhľad a rozloženie</string>
@@ -1015,13 +1017,13 @@ Namiesto toho môžete pre oba jazyky použiť štýl titulkov Androidu. Vaše p
 
 Zmeny v karaoke a animáciách sledujú načasovanie poskytnuté s titulkami. Nepodporované kombinácie používajú pôvodné vykresľovanie prehrávača alebo čitateľnú náhradnú možnosť"</string>
   <string name="morphe_captions_about_playback_title">Režimy prehrávania</string>
-  <string name="morphe_captions_about_playback_summary">"Titulky sledujú prehrávač pri presúvaní alebo prepnutí do celobildovového režimu. Použite Titulky v režime obraz v obraze a Titulky v mini-prehrávači, aby zostali titulky viditeľné v každom kompaktnom prehrávači. Minimalistické lišty titulky skryjú, kým prehrávač nerozbalíte
+  <string name="morphe_captions_about_playback_summary">"Titulky sledujú prehrávač pri presúvaní alebo prepnutí do celoobrazovkového režimu. Použite Titulky v režime obraz v obraze a Titulky v mini-prehrávači, aby zostali titulky viditeľné v každom kompaktnom prehrávači. Minimalistické lišty titulky skryjú, kým prehrávač nerozbalíte
 
 Kompaktný prehrávač môže zobraziť iba primárny jazyk, ak sa oba jazyky nevedia zmestiť"</string>
   <string name="morphe_captions_about_limitations_title">Obmedzenia</string>
-  <string name="morphe_captions_about_limitations_summary">"Dostupnosť titulkov a prekladov závisí od videa a vybraného palvelka. Druhý jazyk môže trvať dlhšie, kým sa objaví, alebo nemusí byť dostupný
+  <string name="morphe_captions_about_limitations_summary">"Dostupnosť titulkov a prekladov závisí od videa a vybranej služby. Druhý jazyk môže trvať dlhšie, kým sa objaví, alebo nemusí byť dostupný
 
-Stabilné bloky môžu presiahnuť dva riadky alebo sa vrátiť k pôvodným titulkom prehrávača, keď načasovanie, priestor alebo kapacita stopy znemožňujú bezpečné groupovanie
+Stabilné bloky môžu presiahnuť dva riadky alebo sa vrátiť k pôvodným titulkom prehrávača, keď načasovanie, priestor alebo kapacita stopy znemožňujú bezpečné zoskupovanie
 
 Niektoré prekryvajúce sa vrstvy, efekt okrajov, hranice okien a pokročilá typografia sú podporované len čiastočne. Dostupné funkcie závisia taktiež od verzie YouTube a režimu prehrávania"</string>
   <string name="morphe_captions_about_community_title">Komunitné titulky</string>
@@ -1044,14 +1046,14 @@ Vyhľadávanie posiela ID videa, nie súbory cookie YouTube alebo údaje účtu.
   <string name="morphe_caption_appearance_layout">Rozloženie</string>
   <string name="morphe_caption_appearance_background">Pozadie</string>
   <string name="morphe_caption_appearance_edge">Hrana</string>
-  <string name="morphe_caption_appearance_profile_single">Jednyjazyčné</string>
+  <string name="morphe_caption_appearance_profile_single">Jednojazyčné</string>
   <string name="morphe_caption_appearance_profile_bilingual">Dvojjazyčné</string>
-  <string name="morphe_caption_font_added">Kresba pridaná. Vaša novšia voľba bola zachovaná</string>
+  <string name="morphe_caption_font_added">Písmo pridané. Vaša novšia voľba bola zachovaná</string>
   <string name="morphe_caption_appearance_primary">Primárne</string>
   <string name="morphe_caption_appearance_secondary">Sekundárne</string>
   <string name="morphe_caption_appearance_independent">Prispôsobiť každý jazyk</string>
-  <string name="morphe_caption_appearance_match_primary">Zhodiť s primárnymi titulkami</string>
-  <string name="morphe_caption_appearance_override_publisher_styles">Prebiť štýly vydavateľa</string>
+  <string name="morphe_caption_appearance_match_primary">Zosúladiť s primárnymi titulkami</string>
+  <string name="morphe_caption_appearance_override_publisher_styles">Prepísať štýly vydavateľa</string>
   <string name="morphe_caption_appearance_override_publisher_styles_summary">Použite svoje voľby veľkosti a štýlu pre jednojazyčné a dvojjazyčné titulky. Zachovajte umiestnenie autora a všetky štýly ponechajte na hodnotu Predvolené</string>
   <string name="morphe_caption_appearance_automatic_width">Automatická šírka</string>
   <string name="morphe_caption_appearance_automatic_position">Automatická pozícia</string>
@@ -1096,9 +1098,9 @@ Vyhľadávanie posiela ID videa, nie súbory cookie YouTube alebo údaje účtu.
   <string name="morphe_caption_appearance_sans_serif">Bezpatkové písmo</string>
   <string name="morphe_caption_appearance_serif">Patkové písmo</string>
   <string name="morphe_caption_appearance_monospace">Monospaced písmo</string>
-  <string name="morphe_caption_appearance_add_font">Pridať kresbu</string>
+  <string name="morphe_caption_appearance_add_font">Pridať písmo</string>
   <string name="morphe_caption_appearance_condensed">Kondenzované</string>
-  <string name="morphe_caption_appearance_custom_font_remove_hint">Dlhým stlačením odstránite yazımo</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Dlhým stlačením odstránite písmo</string>
   <string name="morphe_caption_appearance_custom_font_remove_title">Odstrániť %s?</string>
   <string name="morphe_caption_appearance_custom_font_remove_message">Odstrániť tento font zo všetkých profilov titulkov? Profily, ktoré ho používajú, budú používať predvolený font</string>
   <string name="morphe_caption_appearance_custom_font_remove_failed">Font sa nepodarilo odstrániť</string>
@@ -1118,8 +1120,8 @@ Vyhľadávanie posiela ID videa, nie súbory cookie YouTube alebo údaje účtu.
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Titulky v režime obraz v obraze</string>
   <string name="morphe_captions_in_miniplayer_title">Titulky v miniplayeri</string>
-  <string name="morphe_hide_captions_on_fullscreen_drag_title">Skryť titulky pri potiahnutí v celoblastnom režime</string>
-  <string name="morphe_hide_captions_on_fullscreen_drag_summary">V celoblastnom režime mierne potiahnite nadol, aby ste skryli titulky až do momentu, kým nepustíte</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Skryť titulky pri potiahnutí v režime celej obrazovky</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">V režime celej obrazovky mierne potiahnite nadol, aby ste skryli titulky až do momentu, kým nepustíte</string>
   <string name="morphe_captions_about_export_title">Export prepisu</string>
   <string name="morphe_captions_about_export_summary">"V časti Pokročilé povoleňte Kopírovať prepis a následne otvorte panel s prepisom videa. Funkcia Kopírovať vloží text do schránky; Export uloží súbor vo formáte TXT, SRT alebo WebVTT pomocou Androidovského vyberač súborov.
 
@@ -1154,7 +1156,7 @@ Prepis musí byť k dispozícii. Formáty SRT a WebVTT používajú dostupné č
   <string name="morphe_transcript_search_match_one">1 zhoda</string>
   <string name="morphe_transcript_search_match_many">%s zhôd</string>
   <string name="morphe_transcript_search_counter">%1$s / %2$s</string>
-  <string name="morphe_transcript_search_open_list">Zobraziť zoznam zhodených výsledkov</string>
+  <string name="morphe_transcript_search_open_list">Zobraziť zoznam zhodných výsledkov</string>
   <string name="morphe_transcript_search_previous">Predošlý výsledok</string>
   <string name="morphe_transcript_search_next">Nasledujúci výsledok</string>
   <string name="morphe_transcript_search_close">Zavrieť vyhľadávanie v prepise</string>
@@ -1200,7 +1202,7 @@ Prepis musí byť k dispozícii. Formáty SRT a WebVTT používajú dostupné č
   <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Voľba dvojjazykovosti aktuálneho kanála bola vymazaná</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_empty">Neboli uložené žiadne voľby dvojjazykovosti kanálov</string>
   <string name="morphe_bilingual_caption_channel_memory_reset_done">Voľby dvojjazykovosti kanálov boli vymazané</string>
-  <string name="morphe_stable_caption_blocks_title">Stabilné bloky popisov</string>
+  <string name="morphe_stable_caption_blocks_title">Stabilné bloky titulkov</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Zoskupte automaticky generované titulky do blokov, aby ste znížili zmeny slovo po slove</string>
   <string name="morphe_stable_caption_blocks_summary">Zobrazujte automatické titulky v blokoch, keď to umožňujú časovanie a priestor</string>
   <string name="morphe_caption_primary_rendition">Primárny · %s</string>
@@ -1216,9 +1218,9 @@ Prepis musí byť k dispozícii. Formáty SRT a WebVTT používajú dostupné č
   <string name="morphe_caption_retry_failed">Preklad titulkov je stále nedostupný</string>
   <string name="morphe_caption_upload_retry">Znovu skúsiť nahrať titulky</string>
   <string name="morphe_caption_retry_action">Znovu skúsiť preklad titulkov</string>
-  <string name="morphe_caption_retry_not_ready">Tieto titulky ešte nie je možné opätoviť</string>
+  <string name="morphe_caption_retry_not_ready">Tieto titulky ešte nie je možné znova skúsiť</string>
   <string name="morphe_caption_secondary_status_preparing">Pripravuje sa druhý jazyk…</string>
-  <string name="morphe_caption_same_language">Obe jazyky sú rovnaké. V nastaveniach vyberte iný sekundárny jazyk</string>
+  <string name="morphe_caption_same_language">Oba jazyky sú rovnaké. V nastaveniach vyberte iný sekundárny jazyk</string>
   <string name="morphe_caption_secondary_status_unavailable">Druhý jazyk je nedostupný</string>
   <string name="morphe_caption_secondary_status_retry">Preklad je dočasne nedostupný</string>
   <string name="morphe_caption_secondary_choose">Vyberte jazyk pre dvojjazyčné titulky</string>
@@ -1228,13 +1230,13 @@ Prepis musí byť k dispozícii. Formáty SRT a WebVTT používajú dostupné č
   <string name="morphe_fix_transcript_title">Opraviť prepis</string>
   <string name="morphe_fix_transcript_summary">Rieši zlyhanie kontroly predpokladov, ktoré môže zabrániť načítaniu prepisu</string>
   <!-- layout.dearrow.deArrowPatch -->
-  <string name="morphe_dearrow_about_summary">"DeArrow nahradí clickbaitové názvy a náhľady tými od komunity, ktoré sú presnejšie a menej senzačnú. Názvy píše a hlasuje o nich komunita a náhľady sú snímky z videa
+  <string name="morphe_dearrow_about_summary">"DeArrow nahradí clickbaitové názvy a náhľady tými od komunity, ktoré sú presnejšie a menej senzačné. Názvy píše a hlasuje o nich komunita a náhľady sú snímky z videa
 
 Ak video nemá náhľad DeArrow, zobrazí sa originálny alebo zachytený statický snímok"</string>
   <string name="morphe_dearrow_account_connection_failure">Podrobnosti o účte sú dočasne nedostupné</string>
   <string name="morphe_dearrow_account_thumbnails_summary">Ťuknite sem, aby ste si pozreli svoje miniatúry</string>
   <string name="morphe_dearrow_account_thumbnails">Pridali ste &lt;b&gt;%s&lt;/b&gt; náhľadov</string>
-  <string name="morphe_dearrow_account_titles_summary">Ťuknite sem, aby ste si pozreli svoje názovky</string>
+  <string name="morphe_dearrow_account_titles_summary">Ťuknite sem, aby ste si pozreli svoje názvy</string>
   <string name="morphe_dearrow_account_titles">Pridali ste &lt;b&gt;%s&lt;/b&gt; titulov</string>
   <string name="morphe_dearrow_account_username_change">Ťuknite sem na zmenu používateľského mena. Používateľské meno je rovnaké ako v SponsorBlock</string>
   <string name="morphe_dearrow_anonymize_title">Anonymizovať používanie DeArrow</string>
@@ -1243,7 +1245,7 @@ Ak video nemá náhľad DeArrow, zobrazí sa originálny alebo zachytený static
 
 Pri zapnutom tomto nastavení sa každá požiadavka pýta aj na mnoho ďalších videí, takže samotná požiadavka neprezradí, ktoré video si práve prezeráte.
 
-Každá odpoveď následne obsahuje viac údajov, takže názvy a náhľady sa môžu načítavť pomalšie"</string>
+Každá odpoveď následne obsahuje viac údajov, takže názvy a náhľady sa môžu načítavať pomalšie"</string>
   <string name="morphe_dearrow_api_url_title">Koncový bod API</string>
   <string name="morphe_dearrow_api_url_summary">URL adresa koncového bodu vyrovnávacej pamäte náhľadov DeArrow</string>
   <string name="morphe_dearrow_casual_mode_title">Bežný režim</string>
@@ -1256,19 +1258,19 @@ Každá odpoveď následne obsahuje viac údajov, takže názvy a náhľady sa m
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="morphe_dearrow_error">DeArrow je dočasne nedostupný (kód stavu: %s)</string>
   <string name="morphe_dearrow_error_generic">DeArrow je dočasne nedostupný</string>
-  <string name="morphe_dearrow_guidelines_title">Od recommendations</string>
-  <string name="morphe_dearrow_guidelines_summary">Od recommendations obsahujú pravidlá a tipy pre odosielanie a hlasovanie o názvoch a náhľadებზე</string>
+  <string name="morphe_dearrow_guidelines_title">Pokyny</string>
+  <string name="morphe_dearrow_guidelines_summary">Pokyny obsahujú pravidlá a tipy pre odosielanie a hlasovanie o názvoch a náhľadoch</string>
   <string name="morphe_dearrow_guidelines_popup_title">Dodržujte pokyny</string>
   <string name="morphe_dearrow_guidelines_popup_already_read">Už som si prečítal</string>
-  <string name="morphe_dearrow_guidelines_popup_content">Pred odošaním alebo hlasovaním o názvoch a náhľadoch si prečítajte pokyny DeArrow</string>
+  <string name="morphe_dearrow_guidelines_popup_content">Pred odoslaním alebo hlasovaním o názvoch a náhľadoch si prečítajte pokyny DeArrow</string>
   <string name="morphe_dearrow_guidelines_popup_open">Zobraziť mi</string>
   <string name="morphe_dearrow_private_user_id_summary">K rovnakému používateľskému ID ako v SponsorBlock. Mali by ste ho držať v súkromí. Je to ako heslo a nemali by ste ho s nikým zdieľať. Pokiaľ ho niekto má, môže sa za vás vydávať</string>
   <string name="morphe_dearrow_submitting_title">Odosielanie názvov a náhľadov</string>
   <string name="morphe_dearrow_icon_title">Ikona na zobrazenie pôvodného názvu &amp; miniatúry</string>
   <string name="morphe_dearrow_icon_entry_none">Nikdy</string>
-  <string name="morphe_dearrow_icon_entry_titles">Crowdsourced názvy</string>
+  <string name="morphe_dearrow_icon_entry_titles">Názvy od komunity</string>
   <string name="morphe_dearrow_icon_entry_thumbnails">Nahradené náhľady</string>
-  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Crowdsourced názvy &amp; nahradené náhľady</string>
+  <string name="morphe_dearrow_icon_entry_titles_and_thumbnails">Názvy od komunity &amp; nahradené náhľady</string>
   <string name="morphe_dearrow_thumbnail_options_entry_1">Pôvodné náhľady</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow a pôvodné náhľady</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow a statické snímky</string>
@@ -1292,10 +1294,10 @@ Každá odpoveď následne obsahuje viac údajov, takže názvy a náhľady sa m
   <string name="morphe_dearrow_titles_player_title">Playlisty prehrávača &amp; odporúčania</string>
   <string name="morphe_dearrow_titles_search_title">Výsledky vyhľadávania</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
-  <string name="morphe_dearrow_titles_subscription_title">Karty Odbery</string>
+  <string name="morphe_dearrow_titles_subscription_title">Karta Odbery</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Zobraziť tlačidlo DeArrow</string>
-  <string name="morphe_dearrow_vote_button_summary">Pridá do vrchu videoprehrávača tlačidlo na hlasovanie o názvoch a náhľadებზე DeArrow alebo na odoslanie nových</string>
+  <string name="morphe_dearrow_vote_button_summary">Pridá do vrchu videoprehrávača tlačidlo na hlasovanie o názvoch a náhľadoch DeArrow alebo na odoslanie nových</string>
   <!-- %s is a time of the video, such as 10:14.19 -->
   <string name="morphe_dearrow_vote_current_frame_content">Odoslať snímok v čase %s ako náhľad?</string>
   <string name="morphe_dearrow_vote_current_frame_playing">Video sa prehráva. Ak chcete odoslať snímok, ktorý vidíte, najprv video pozastavte</string>
@@ -1348,8 +1350,8 @@ Zmeny zahŕňajú:
   <string name="morphe_feed_card_layout_entry_4">Karty so žiarivým avatarom</string>
   <string name="morphe_feed_card_layout_entry_5">Karty s tlačidlami pre páčenie sa, komentovanie a uloženie a so žiarivým avatarom</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
-  <string name="morphe_disable_auto_feed_refresh_title">Zakázať automatické obnovovanie kanála</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Zabraňuje automatickému obnoveniu feedu Domov, feedu OdobERATEĽov a zoznamov prevzvedení po ich zastaraní</string>
+  <string name="morphe_disable_auto_feed_refresh_title">Zakázať automatické obnovovanie informačného kanála</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Zabraňuje automatickému obnoveniu feedu Domov, feedu Odbery a prehrávacích zoznamov po ich zastaraní</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Zakázať obnovenie feedu tlačidlom Domov</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Zabráni obnoveniu domovského feedu pri dvojitom klepnutí na tlačidlo Domov. Feed sa len posunie na začiatok</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -1357,14 +1359,14 @@ Zmeny zahŕňajú:
   <string name="morphe_feed_view_count_summary">Počet zobrazení videí v kanáli sa zobrazuje vľavo dole pri ich miniaturách namiesto pod nadpisom. Niektoré videá, napríklad v poličkách, nemusia zobrazovať počet zobrazení</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Značky náhľadov</string>
-  <string name="morphe_feed_glass_badges_summary">Znáčky na náhľadových obrázkoch videí vo feede, ako sú dĺžka, počet zobrazení, počet páči sa mi a tlačidlo Pozrieť neskôr, sú vykreslené ako sklo. Vyžaduje Android 12 alebo novší</string>
+  <string name="morphe_feed_glass_badges_summary">Značky na náhľadových obrázkoch videí vo feede, ako sú dĺžka, počet zobrazení, počet páči sa mi a tlačidlo Pozrieť neskôr, sú vykreslené ako sklo. Vyžaduje Android 12 alebo novší</string>
   <!-- layout.feedviews.shortsDurationPatch -->
   <string name="morphe_feed_shorts_duration_title">Zobrazovať dĺžku trvania na náhľadoch Shorts</string>
   <string name="morphe_feed_shorts_duration_summary">Dĺžka trvania Shorts sa zobrazuje na ich náhľadoch v feedoch. Ak ju YouTube do feedu nezaradí, načíta sa pre každý Short zobrazený na obrazovke</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Vo fronte nie je nič</string>
   <string name="morphe_local_queue_empty_hint">Na ľubovoľnom videu použite možnosť Prehrať ako ďalšie vo fronte</string>
-  <string name="morphe_local_queue_full">Front je plný</string>
+  <string name="morphe_local_queue_full">Fronta je plná</string>
   <string name="morphe_local_queue_now_playing">Práve sa prehráva</string>
   <string name="morphe_local_queue_open">Fronta (%s)</string>
   <string name="morphe_local_queue_play_failed">Nepodarilo sa spustiť video</string>
@@ -1372,7 +1374,7 @@ Zmeny zahŕňajú:
   <string name="morphe_local_queue_reorder">Preusporiadať</string>
   <string name="morphe_local_queue_unavailable">Toto video sa nepodarilo pridať do radu</string>
   <string name="morphe_native_queue_fetch_on_scroll_title">Načítavaj stránky fronty pri skrolovaní</string>
-  <string name="morphe_native_queue_fetch_on_scroll_summary">Načítava viac videí z zoznamu ጠ 재생 pri skrolovaní blízko konca fronty</string>
+  <string name="morphe_native_queue_fetch_on_scroll_summary">Načítava viac videí zo zoznamu pri skrolovaní blízko konca fronty</string>
   <string name="morphe_native_queue_thumbnail_button_title">Zobrazovať tlačidlo fronty na náhľadoch</string>
   <string name="morphe_native_queue_thumbnail_entry_play_last">Ťuknutím pridáte video na koniec fronty, podržaním ho spustíte ako ďalšie</string>
   <string name="morphe_native_queue_thumbnail_entry_play_next">Ťuknutím spustíte video ako ďalšie, podržaním ho pridáte na koniec fronty</string>
@@ -1418,24 +1420,24 @@ Rozloženie pre automobil
   <string name="morphe_ambient_mode_screen_title">Režim okolitého prostredia</string>
   <string name="morphe_ambient_mode_screen_summary">Spravujte viditeľnosť a obmedzenia režimu okolitého prostredia</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Obehnúť obmedzenia režimu okolitého prostredia</string>
-  <string name="morphe_bypass_ambient_mode_restrictions_summary">Režimu okolitého prostredia umožňuje zostať aktívny v režime úspory batérie</string>
+  <string name="morphe_bypass_ambient_mode_restrictions_summary">Umožňuje režimu okolitého prostredia zostať aktívny v režime úspory batérie</string>
   <string name="morphe_disable_ambient_mode_title">Zakázať režim okolitého prostredia</string>
   <string name="morphe_disable_ambient_mode_where_ai_hint">Žiara farieb videa okolo prehrávača v tmavom režime</string>
   <string name="morphe_disable_ambient_mode_where_entry_never">Nikdy</string>
   <string name="morphe_disable_ambient_mode_where_entry_fullscreen">Na celú obrazovku</string>
   <string name="morphe_disable_ambient_mode_where_entry_always">Vždy</string>
   <string name="morphe_enhanced_ambient_mode_title">Vylepšený ambientný režim</string>
-  <string name="morphe_enhanced_ambient_mode_summary">Osvetli celý stránku sledovania a čierne pruhy farbami videa namiesto ambientného režimu</string>
+  <string name="morphe_enhanced_ambient_mode_summary">Osvetľuje celú stránku sledovania a čierne pruhy farbami videa namiesto ambientného režimu</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_title">Úspora batérie</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Vypnuté</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Vyvážený</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Maximálny</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Rozostrenie svetla</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Ako veľmi je rozostrené svetlo vedľa videa. Pri hodnote 0 si zachováva tvary videa</string>
-  <string name="morphe_enhanced_ambient_mode_dim_duration_title">Dĺžka ztmavenia</string>
-  <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Ako dlho zostane svetlo ztmavené po zastavení scrollovania. Pri hodnote 0 svetlo ztmavuje len samotné scrollovanie a vráti sa späť hneď, ako scrollovanie prestane</string>
-  <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Ztmaviť pri scrollovaní</string>
-  <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Ztmaví svetlo pri scrollovaní stránky alebo pri dotyku</string>
+  <string name="morphe_enhanced_ambient_mode_dim_duration_title">Dĺžka stmavenia</string>
+  <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Ako dlho zostane svetlo stmavené po zastavení scrollovania. Pri hodnote 0 svetlo stmavuje len samotné scrollovanie a vráti sa späť hneď, ako scrollovanie prestane</string>
+  <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Stmaviť pri scrollovaní</string>
+  <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Stmaví svetlo pri scrollovaní stránky alebo pri dotyku</string>
   <string name="morphe_enhanced_ambient_mode_placement_title">Zobraziť svetlo v</string>
   <string name="morphe_enhanced_ambient_mode_placement_entry_1">Stránka s videí a celá obrazovka</string>
   <string name="morphe_enhanced_ambient_mode_placement_entry_2">Len stránka s videí</string>
@@ -1443,15 +1445,15 @@ Rozloženie pre automobil
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Udržať text čitateľný</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Pri jasných videách stmavuje svetlo, aby text na stránke zostal čitateľný</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Vyhladenie svetla</string>
-  <string name="morphe_enhanced_ambient_mode_smoothing_summary">Ako dlho svetlo trvá, kým sled합니다 video. Pri hodnote 0 sleduje video veľmi tesne</string>
+  <string name="morphe_enhanced_ambient_mode_smoothing_summary">Ako dlho svetlo trvá, kým sleduje video. Pri hodnote 0 sleduje video veľmi tesne</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Intenzita svetla</string>
-  <string name="morphe_enhanced_ambient_mode_strength_summary">Ak intenzívne je svetlo na stránke hodiniek a na čiernych pruhoch</string>
+  <string name="morphe_enhanced_ambient_mode_strength_summary">Ako intenzívne je svetlo na stránke sledovania a na čiernych pruhoch</string>
   <string name="morphe_interface_ambient_colors_title">Ambientné farby rozhrania</string>
   <string name="morphe_interface_ambient_colors_summary">Farebne vyzdobí hornú časť domovskej stránky a stránok kanálov jemnou žiarou odvodenou z ich náhľadov, bannera alebo avatara</string>
   <string name="morphe_shorts_ambient_mode_title">Ambientný režim pre Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Vyplní tmavé oblasti okolo Shorts jemnou žiarou v farbách videa</string>
   <string name="morphe_watch_page_ambient_colors_title">Ambientné farby stránky sledovania</string>
-  <string name="morphe_watch_page_ambient_colors_summary">Farebne vy zvýrazní stránku sledovania pod prehrávačom jemnou žiarou z náhľadu videa, keď je v menu prehrávača vypnutý ambientný režim. Vypína vylepšený ambientný režim</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Farebne zvýrazní stránku sledovania pod prehrávačom jemnou žiarou z náhľadu videa, keď je v menu prehrávača vypnutý ambientný režim. Vypína vylepšený ambientný režim</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Skryť automatické náhľady</string>
   <string name="morphe_hide_autoplay_preview_summary">Skryje náhľad nadchádzajúceho videa na celú obrazovku pred spustením automatického prehrávania</string>
@@ -1496,7 +1498,7 @@ Nastavenia → Prehrávanie (alebo Automatické prehrávanie) → Automaticky pr
   <string name="morphe_hide_emergency_box_title">Skryť núdzové boxy</string>
   <string name="morphe_hide_emergency_box_ai_hint">Odstráňte bannery s krizovými linkami a núdzovými zdrojmi nad vyhľadávaním alebo videami</string>
   <string name="morphe_hide_expandable_card_title">Rozšíriteľné karty pod videami</string>
-  <string name="morphe_hide_expandable_card_ai_hint">Odstráňte alebo z minimized kategórie tém, produktov a informačné karty pod prehrávačom</string>
+  <string name="morphe_hide_expandable_card_ai_hint">Odstráňte alebo zbaľte kategórie tém, produktov a informačné karty pod prehrávačom</string>
   <string name="morphe_hide_expandable_card_entry_1">Zobraziť všetko</string>
   <string name="morphe_hide_expandable_card_entry_2">Skryť iba kartu zhrnutia</string>
   <string name="morphe_hide_expandable_card_entry_3">Skryť všetko</string>
@@ -1566,7 +1568,7 @@ Nastavenia → Prehrávanie (alebo Automatické prehrávanie) → Automaticky pr
   <string name="morphe_subscribed_channels_bar_entry_hide">Skryť</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Skryť pravidlá pre odberateľov</string>
   <string name="morphe_hide_surveys_title">Skryť prieskumy</string>
-  <string name="morphe_hide_surveys_summary">Skryje prieskumy a návrhy týkajúce sa presnosti odporúčania kanála</string>
+  <string name="morphe_hide_surveys_summary">Skryje prieskumy a návrhy týkajúce sa presnosti odporúčaní vo feede</string>
   <string name="morphe_hide_sync_button_title">Skryť tlačidlo \'Synchronizovať s videom\'</string>
   <string name="morphe_hide_tap_and_hold_gradient_title">Skryť gradient pri ťuknutí a podržaní</string>
   <string name="morphe_hide_tap_and_hold_gradient_summary">Skryje gradient ovládacích prvkov prehrávača, keď pri podržaní posúvate prstom na zrýchlenie</string>
@@ -1624,8 +1626,8 @@ Nastavenia → Prehrávanie (alebo Automatické prehrávanie) → Automaticky pr
   <string name="morphe_hide_posts_shelf_title">Skryť poličku príspevkov</string>
   <!-- 'Store' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_store_button_title">Skryť tlačidlo Obchod</string>
-  <string name="morphe_disable_comment_replies_collapse_title">Zakázať zrúnanie odpovedí</string>
-  <string name="morphe_disable_comment_replies_collapse_summary">Ťuknutím na komentár sa jeho odpovede nez minimized ani sa neotvoria na vlastnej stránke a ťuknutím na odpoveď sa nezkráti</string>
+  <string name="morphe_disable_comment_replies_collapse_title">Zakázať zbaľovanie odpovedí</string>
+  <string name="morphe_disable_comment_replies_collapse_summary">Ťuknutím na komentár sa jeho odpovede nezbalia ani sa neotvoria na vlastnej stránke a ťuknutím na odpoveď sa nezkráti</string>
   <string name="morphe_hide_comments_by_members_header_title">Skryť nadpis \'Komentáre od členov\'</string>
   <string name="morphe_hide_comments_carousel_title">Povoliť filter karuzelu komentárov</string>
   <string name="morphe_hide_comments_carousel_summary">"• Zadajte kľúčové slovo alebo celé meno (napr. Ask, Community, Hype, Listen)
@@ -1690,7 +1692,7 @@ Nastavenia → Prehrávanie (alebo Automatické prehrávanie) → Automaticky pr
   <string name="morphe_hide_attributes_section_summary">Skryje odporúčané miesta, hry, hudbu a spomenuté osoby</string>
   <string name="morphe_hide_channel_links_section_title">Skryť sekciu odkazov kanála</string>
   <string name="morphe_hide_chapters_section_title">Skryť sekciu Kapitoly</string>
-  <string name="morphe_hide_corrections_section_title">Skryť sekciu Oprav</string>
+  <string name="morphe_hide_corrections_section_title">Skryť sekciu Opravy</string>
   <string name="morphe_hide_course_progress_section_title">Skryť sekciu \'Postup v kurze\'</string>
   <string name="morphe_hide_explore_course_section_title">Skryť sekciu \'Preskúmať tento kurz\'</string>
   <string name="morphe_hide_explore_podcast_section_title">Skryť sekciu \'Preskúmať podcast\'</string>
@@ -1713,7 +1715,7 @@ Nastavenia → Prehrávanie (alebo Automatické prehrávanie) → Automaticky pr
   <string name="morphe_hide_video_details_section_title">Skryť sekciu \'Podrobnosti o videu\'</string>
   <string name="morphe_hide_filter_bar_screen_title">Pás filtra</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Skryť v komentároch</string>
-  <string name="morphe_hide_filter_bar_in_feed_title">Skryť v kanáloch</string>
+  <string name="morphe_hide_filter_bar_in_feed_title">Skryť vo feedoch</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">Riadok čipov s témami v hornej časti Domov, napríklad Všetko, Hudba a Hry</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">Skryť v súvisiacich videách</string>
   <string name="morphe_hide_keyword_content_screen_title">Filter kľúčových slov</string>
@@ -1731,7 +1733,7 @@ Obmedzenia:
   <string name="morphe_hide_keyword_content_phrases_title">Kľúčové slová na skrytie</string>
   <string name="morphe_hide_keyword_content_phrases_summary">"Zadajte kľúčové slová a frázy, ktoré chcete skryť, oddelené novými riadkami
 
-Kľúčové slová môžu byť akýkoľvek text zobrazený v názvoch videí. Kľúčové slovo @Používateľskomeno skryje všetok obsah od konkrétnych tvorcov"</string>
+Kľúčové slová môžu byť akýkoľvek text zobrazený v názvoch videí. Kľúčové slovo @Používateľské meno skryje všetok obsah od konkrétnych tvorcov"</string>
   <string name="morphe_hide_keyword_content_posts_title">Skryť príspevky podľa kľúčových slov</string>
   <string name="morphe_hide_keyword_content_search_title">Skryť výsledky vyhľadávania pomocou kľúčových slov</string>
   <string name="morphe_hide_keyword_content_stats_hidden_breakdown">"• Domov: %1$s
@@ -1749,7 +1751,7 @@ Kľúčové slová môžu byť akýkoľvek text zobrazený v názvoch videí. K�
   <string name="morphe_hide_stats_hidden_all_title">Skryté videá, všetko</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Resetovať celkové počítadlo?</string>
   <string name="morphe_show_full_feed_titles_title">Zobrazovať celé názvy videí vo feedoch</string>
-  <string name="morphe_show_full_feed_titles_summary">Zalamuje dlhé názvy videí vo feedoch, videách kanála, playlistoch, odobere a histórii sledovania</string>
+  <string name="morphe_show_full_feed_titles_summary">Zalamuje dlhé názvy videí vo feedoch, videách kanála, playlistoch, odberoch a histórii sledovania</string>
   <string name="morphe_unwatched_videos_screen_title">Neprehliadnuté videá</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtrujte prehliadnuté videá a vyberte, kde sa má zobraziť prepínač nástrojového panela</string>
   <string name="morphe_hide_watched_videos_title">Skryť prehliadnuté videá</string>
@@ -1781,7 +1783,7 @@ Prepínač na paneli nástrojov znovu načíta stránku. Po zmene filtra tu obno
 Obmedzenia:
 • Livestreamy, Shorts, playlisty a mixy sa neskryjú
 • Videá s neznámou dĺžkou sa neskryjú"</string>
-  <string name="morphe_hide_videos_by_duration_home_title">Skryť videá na Domovkej stránke podľa dĺžky</string>
+  <string name="morphe_hide_videos_by_duration_home_title">Skryť videá na Domovskej stránke podľa dĺžky</string>
   <string name="morphe_hide_videos_by_duration_home_ai_hint">Skryte krátke alebo veľmi dlhé videá z feedu</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">Maximálna dĺžka (minúty)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">Videá dlhšie ako táto dĺžka sa skryjú. 0 = žiadne maximum</string>
@@ -1791,7 +1793,7 @@ Obmedzenia:
   <string name="morphe_hide_videos_by_duration_subscriptions_title">Skryť videá v Odberoch podľa dĺžky</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="morphe_hide_videos_by_duration_toast_broad">Filter dĺžky skryje všetky videá</string>
-  <string name="morphe_hide_videos_by_views_screen_title">Filter počet zobrazení</string>
+  <string name="morphe_hide_videos_by_views_screen_title">Filter počtu zobrazení</string>
   <string name="morphe_hide_videos_by_views_screen_summary">Skryte videá v feedoch a vo vyhľadávaní, ktoré majú príliš málo alebo príliš veľa zobrazení</string>
   <string name="morphe_hide_videos_by_views_about_summary">"Domov / Odobery / Vyhľadávanie sú filtrované tak, aby sa skryli videá a Shorts podľa počtu zobrazení
 
@@ -1810,7 +1812,7 @@ Obmedzenia:
   <string name="morphe_hide_videos_by_views_toast_broad">Filter počtu zobrazení skryje všetky videá</string>
   <string name="morphe_live_chat_screen_title">Živý chat</string>
   <string name="morphe_live_chat_screen_summary">Vyberte, ktoré komponenty sa zobrazia v živom chate</string>
-  <string name="morphe_hide_live_chat_ai_chat_summary_title">Skryť AI súhrn četu</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Skryť AI súhrn chatu</string>
   <string name="morphe_hide_live_chat_donators_bar_title">Skryť panel darovateľov</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Skryť animáciu darov a karty</string>
   <string name="morphe_hide_live_chat_gift_button_title">Skryť tlačidlo Dar</string>
@@ -1823,7 +1825,7 @@ Obmedzenia:
   <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
           for the live chat filter options in the menu at the top of the live chat. -->
   <string name="morphe_show_live_chat_all_messages_title">Zobraziť \"Všetky správy\"</string>
-  <string name="morphe_show_live_chat_all_messages_summary">Živý čet sa otvorí s možnosťou \"Všetky správy\" namiesto \"Najlepšie správy\"</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Živý chat sa otvorí s možnosťou \"Všetky správy\" namiesto \"Najlepšie správy\"</string>
   <string name="morphe_post_buttons_screen_summary">Vyberte si rozloženie tlačidiel pod príspevkami komunity a to, ktoré tlačidlá chcete skryť</string>
   <string name="morphe_hide_post_comments_preview_title">Skryť náhľad komentárov</string>
   <string name="morphe_hide_post_comments_preview_summary">Skryje náhľad komentárov pod príspevkami</string>
@@ -2002,17 +2004,17 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_miniplayer_disable_rounded_corners_title">Vypnúť zaoblené rohy</string>
   <string name="morphe_miniplayer_docked_title">Pripnutý minimalizovaný prehrávač</string>
   <string name="morphe_miniplayer_docked_summary">Pripne minimalizovaný prehrávač k navigačnej lište a okrajom obrazovky namiesto toho, aby nad nimi plával</string>
-  <string name="morphe_miniplayer_glass_summary">Zobrazuje miniplayer ako polopriehľadné sklo s rounded rohmi, podobne ako sklenený navigačný panel. Vyžaduje sklenený navigačný panel</string>
+  <string name="morphe_miniplayer_glass_summary">Zobrazuje miniplayer ako polopriehľadné sklo so zaoblenými rohmi, podobne ako sklenený navigačný panel. Vyžaduje sklenený navigačný panel</string>
   <string name="morphe_miniplayer_tab_glass_title">Karta skrytého miniplayera</string>
   <string name="morphe_miniplayer_tab_glass_summary">Karta zobrazená pri skrytom miniplayeri na strane obrazovky je vykreslená ako sklo nad stránkou. Vyžaduje Android 12 alebo novšiu verziu</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">Skryť prekryvné tlačidlá</string>
   <string name="morphe_miniplayer_hide_title_title">Skryť názov a kanál</string>
   <string name="morphe_miniplayer_not_available_title">Ďalšie miniplayery</string>
   <string name="morphe_miniplayer_not_available_summary">YouTube odstránilo všetky ďalšie miniplayery. Ak chcete obnoviť viac typov miniplayerov, patchujte YouTube 21.28.208 alebo staršie verzie</string>
-  <string name="morphe_miniplayer_opacity_title">Priehľadnosť prekrytia</string>
+  <string name="morphe_miniplayer_opacity_title">Nepriehľadnosť prekrytia</string>
   <string name="morphe_miniplayer_restore_session_title">Pokračovať v sledovaní pri spustení</string>
   <string name="morphe_miniplayer_restore_session_summary">Uloží vaše prehrávanie a frontu v tomto zariadení a po spustení YouTube ich otvorí v pozastavenom stave</string>
-  <string name="morphe_miniplayer_snap_to_sides_title">Připnúť k najbližšej strane</string>
+  <string name="morphe_miniplayer_snap_to_sides_title">Pripnúť k najbližšej strane</string>
   <string name="morphe_miniplayer_snap_to_sides_summary">Udržiava miniplayer v výške, v ktorej bol pustený, a pripína ho len k ľavému alebo pravému okraju namiesto najbližšieho rohu</string>
   <string name="morphe_miniplayer_swipe_up_expand_title">Rozšírenie potiahnutím nahor</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">Potiahnutím minimalizovaného prehrávača nahor sa prehrávač rozšíri namiesto presunu minimalizovaného prehrávača na hornú časť obrazovky</string>
@@ -2038,7 +2040,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_override_youtube_music_buttons_summary">Otvorenie vašej preferovanej hudobnej aplikácie namiesto vstavanej aplikácie YouTube Music</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Komentáre Niconico</string>
-  <string name="morphe_niconico_comments_ai_hint">Zobrazuje danmaku alebo posúvacie chatu v štýle „bullet“, ktoré preletia cez video</string>
+  <string name="morphe_niconico_comments_ai_hint">Zobrazuje danmaku alebo posúvacie správy chatu v štýle „bullet“, ktoré preletia cez video</string>
   <string name="morphe_niconico_comments_screen_summary">Zobrazuje živý chat a opakovanie chatu ako komentáre, ktoré prechádzajú cez video</string>
   <string name="morphe_niconico_comments_summary">Zobrazuje tlačidlo v prehrávači videa. Klepnutím zobrazíte alebo skryjete komentáre, podržaním otvoríte rýchle nastavenia</string>
   <string name="morphe_niconico_comments_display_area_title">Oblasť zobrazenia</string>
@@ -2054,7 +2056,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_niconico_comments_font_size_title">Veľkosť písma komentárov</string>
   <string name="morphe_niconico_comments_font_size_summary">Veľkosť textu komentárov (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Skryť prekrývajúce sa komentáre</string>
-  <string name="morphe_niconico_comments_hide_crowded_summary">Keď je zobraziacou plocha plná, nové komentáre sa skryjú namiesto toho, aby prekrývali iné komentáre</string>
+  <string name="morphe_niconico_comments_hide_crowded_summary">Keď je zobrazovacia plocha plná, nové komentáre sa skryjú namiesto toho, aby prekrývali iné komentáre</string>
   <string name="morphe_niconico_comments_live_premieres_title">Zobrazovať pri premiérach</string>
   <string name="morphe_niconico_comments_live_premieres_summary">Premiéry počas ich prehrávania</string>
   <string name="morphe_niconico_comments_live_streams_title">Zobraziť v živých streamoch</string>
@@ -2068,7 +2070,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_niconico_comments_pip_title">Zobraziť v režime obraz v obraze</string>
   <string name="morphe_niconico_comments_pip_summary">Komentáre sú zmenšené tak, aby sa zmestili do okna</string>
   <string name="morphe_niconico_comments_portrait_title">Zobrazovať v portrétovom režime</string>
-  <string name="morphe_niconico_comments_portrait_summary">Zobrazovať komentáre, keď je obrazovka v portrétovom režime. Vypnite, aby sa zobrazovali len v landscape režime</string>
+  <string name="morphe_niconico_comments_portrait_summary">Zobrazovať komentáre, keď je obrazovka v portrétovom režime. Vypnite, aby sa zobrazovali len v režime na šírku</string>
   <string name="morphe_niconico_comments_portrait_display_area_title">Zobrazená oblasť v portrétovom režime</string>
   <string name="morphe_niconico_comments_portrait_display_area_summary">Koľko z prehrávača, od horného okraja, komentáre v portrétovom režime využívajú</string>
   <string name="morphe_niconico_comments_portrait_font_size_title">Veľkosť písma komentárov v portrétovom režime</string>
@@ -2090,7 +2092,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_niconico_comments_travel_duration_summary">Koľko sekúnd trvá, kým komentáre prejdú cez obrazovku. Nižšie hodnoty znamenajú rýchlejší pohyb</string>
   <string name="morphe_niconico_comments_video_types_title">Typy videí</string>
   <!-- layout.notifications.ungroupNotificationsPatch -->
-  <string name="morphe_ungroup_notifications_title">Rozhrúpiť upozornenia</string>
+  <string name="morphe_ungroup_notifications_title">Zrušiť zoskupovanie upozornení</string>
   <string name="morphe_ungroup_notifications_summary">Zobrazuje každé video zeskupených nahraných videí kanála ako samostatné upozornenie</string>
   <!-- layout.originaltitles.restoreOriginalTitlesPatch -->
   <string name="morphe_restore_original_titles_title">Obnoviť pôvodné názvy</string>
@@ -2130,10 +2132,10 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Dolná</string>
   <string name="morphe_fullscreen_video_alignment_entry_automatic">Automaticky (vyhnúť sa kamere)</string>
   <string name="morphe_fullscreen_video_alignment_offset_title">Voliteľný posun 16:9</string>
-  <string name="morphe_fullscreen_video_alignment_offset_summary">Nechajte hodnotu 0, pokiaľ kamera stále zakrýva video. Posúva videá 16:9 o tento počet pixelov v landscape režime a videá s inými pomermi strán im prispôsobí. Na ich posun opačným smerom použite záporné číslo. Nemá žiadny vplyv na obrazovky, kde Android hlási výrez kamery</string>
-  <string name="morphe_fullscreen_video_alignment_offset_hint">Ak kamera zakrýva video, zmeňte \"Voliteľný posun 16:9\" v sekcii Video $\rightarrow$ Obraz</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Nechajte hodnotu 0, pokiaľ kamera stále zakrýva video. Posúva videá 16:9 o tento počet pixelov v režime na šírku a videá s inými pomermi strán im prispôsobí. Na ich posun opačným smerom použite záporné číslo. Nemá žiadny vplyv na obrazovky, kde Android hlási výrez kamery</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Ak kamera zakrýva video, zmeňte \"Voliteľný posun 16:9\" v sekcii Video → Obraz</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Zobraziť tlačidlo zarovnania videa</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Ťuknutím prepínajte medzi možnosťami Horný, Stred, Dolný a Automaticky vo celobildovom režime</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Ťuknutím prepínajte medzi možnosťami Horný, Stred, Dolný a Automaticky v režime celej obrazovky</string>
   <string name="morphe_fullscreen_video_scale_title">Mierka videa na celú obrazovku</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Zoomujte alebo orezte video, aby ste odstránili čierne pruhy a vyplnili celú obrazovku</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Predvolený</string>
@@ -2143,7 +2145,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_fullscreen_video_scale_button_mode_summary">Ťuknutím prepínajte medzi režimami Predvolené, Natiahnuť a Zoom</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Otvoriť videá v režime celej obrazovky</string>
-  <string name="morphe_open_videos_fullscreen_ai_hint">Spúšťajte každé video v režime celom obrazovky v landscape orientácii</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">Spúšťajte každé video v režime celom obrazovky v orientácii na šírku</string>
   <string name="morphe_open_videos_fullscreen_entry_1">Vypnutý</string>
   <string name="morphe_open_videos_fullscreen_entry_3">Na šírku</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -2156,7 +2158,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_tint_player_icons_title">Použiť farbu motívu pre ikony prehrávača</string>
   <string name="morphe_tint_player_icons_summary">Tlačidlá prehrávača používajú farbu textu a ikon motívu namiesto bielej. Farby, ktoré sú cez video príliš tmavé na to, aby boli viditeľné, sa nepoužívajú</string>
   <!-- layout.player.overlay.customPlayerOverlayOpacityPatch -->
-  <string name="morphe_player_overlay_opacity_title">Priehľadnosť prekrytia prehrávača</string>
+  <string name="morphe_player_overlay_opacity_title">Nepriehľadnosť prekrytia prehrávača</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">Zobraziť panel playlistu v plnej obrazovke</string>
   <string name="morphe_fullscreen_playlist_panel_summary">Otvára panel playlists nad prehrávačom v plnej obrazovke. Keď je vypnuté, otvorenie panela na tabletoch ukončí režim plnej obrazovky</string>
@@ -2171,7 +2173,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_restore_home_feed_summary">Po obnovení domovskej stránky tlačidlo v nástrojovom paneli vrátí feed, ktorý bol nahradený, a to až do miesta, kam ste prešli</string>
   <string name="morphe_restore_home_feed_redo_title">Zobraziť tlačidlo Opakovať</string>
   <string name="morphe_restore_home_feed_redo_summary">Ponechá tlačidlo po operácii Undo, takže môžete vrátiť feed, z ktorého ste prišli. Vypnite toto nastavenie, aby tlačidlo slúžilo len na operáciu Undo</string>
-  <string name="morphe_restore_home_feed_undo_description">Kopírovať obnovenie aktualizácie domovského feedu</string>
+  <string name="morphe_restore_home_feed_undo_description">Vrátiť aktualizáciu domovského feedu</string>
   <string name="morphe_restore_home_feed_redo_description">Opakovať aktualizáciu domovského feedu</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">Pozícia páčidla v prúde</string>
@@ -2232,7 +2234,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_shorts_like_photo_studio_preview_unliked">Nepáči sa to. Klepnutím pridáte páčenie sa</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">Pridáva tenký obrys okolo fotiek výplne srdca</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">Tenký biely lem</string>
-  <string name="morphe_shorts_like_photo_studio_size_summary">Večšia fotografia úplne prekryje červené okraje</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Väčšia fotografia úplne prekryje červené okraje</string>
   <string name="morphe_shorts_like_photo_studio_size_title">Veľkosť fotografie</string>
   <string name="morphe_shorts_like_photo_toast_invalid">Nepodarilo sa načítať tento obrázok</string>
   <string name="morphe_shorts_like_photo_toast_updated">Srdiečko pri páčení Shorts bolo aktualizované</string>
@@ -2259,7 +2261,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Skryť snackbary alebo zmeňte ich farby a tvar</string>
   <string name="morphe_custom_snackbar_color_dark_title">Farba pozadia tmavého motívu</string>
-  <string name="morphe_custom_snackbar_color_dark_summary">Farba pozadia snackbarov v tmavom téme. Text je čierny alebo biely, podľa toho, čo je lepšie čitateľné</string>
+  <string name="morphe_custom_snackbar_color_dark_summary">Farba pozadia snackbarov v tmavom motíve. Text je čierny alebo biely, podľa toho, čo je lepšie čitateľné</string>
   <string name="morphe_custom_snackbar_color_light_title">Farba pozadia svetlého motívu</string>
   <string name="morphe_custom_snackbar_color_light_summary">Farba pozadia snackbarov vo svetlej téme. Text je čierny alebo biely, podľa toho, čo je lepšie čitateľné</string>
   <string name="morphe_custom_snackbar_corner_radius_summary">Zaoblenie rohov snackbarov v dp</string>
@@ -2269,7 +2271,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_custom_snackbar_theme_summary">Snackbars používajú nižšie uvedené farby a polomer rohov namiesto farieb opačnej témy</string>
   <string name="morphe_snackbar_glass_summary">Snackbary sa vykresľujú ako sklo cez stránku. Vlastné farby sa nepoužívajú</string>
   <string name="morphe_hide_snackbar_title">Skryť snackbar</string>
-  <string name="morphe_hide_snackbar_ai_hint">Malý lišta s oznámením, ktorá vyskakuje v spodnej časti, napríklad „Uložené do Pozrieť neskôr“</string>
+  <string name="morphe_hide_snackbar_ai_hint">Malá lišta s oznámením, ktorá vyskakuje v spodnej časti, napríklad „Uložené do Pozrieť neskôr“</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">Všetky odbery</string>
   <string name="morphe_change_start_page_entry_browse">Prehliadať kanály</string>
@@ -2308,7 +2310,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_top_bar_glass_summary">Na domovskej obrazovke sa videá posunujú za hornou lištou a statusovú lištu a sú cez ne rozostrené ako cez sklo. Vyžaduje Android 12 alebo novší</string>
   <string name="morphe_top_bar_glass_opacity_summary">Upravte úroveň priehľadnosti sklenenej hornej lišty (0 je priehľadné, 100 je nepriehľadné)</string>
   <string name="morphe_top_bar_glass_fade_title">Postupné zmiznutie sklenenej hornej lišty</string>
-  <string name="morphe_top_bar_glass_fade_summary">Sklo sa umiestni nieco pod hornú lištu a tam postupne zmizne, namiesto toho, aby končilo ostrou hranou</string>
+  <string name="morphe_top_bar_glass_fade_summary">Sklo sa umiestni niečo pod hornú lištu a tam postupne zmizne, namiesto toho, aby končilo ostrou hranou</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Povoliť farebný prechod na obrazovke načítania</string>
   <string name="morphe_gradient_loading_screen_summary">Zobrazuje gradientné pozadie na obrazovke načítania namiesto jednoduchej farby</string>
@@ -2472,7 +2474,7 @@ Ak si všimnete tieto problémy, vypnite toto nastavenie"</string>
   <string name="morphe_ghost_play_screen_summary">Sledujte videá bez toho, aby to ovplyvnilo históriu sledovania alebo odporúčania</string>
   <string name="morphe_ghost_play_already_saved_to_history_toast">Už je uložené do histórie sledovania na YouTube</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Anonymizovať požiadavky na prehrávanie</string>
-  <string name="morphe_ghost_play_anonymize_requests_summary">Odstraňuje hlavičky účtov zo žiadosťov o ghost playback a udalosti pre silnejšiu izoláciu. Pri zapnutí nie sú k dispozícii funkcie s vekovým obmedzením, playlists len pre členov, súkromné playlisty ani funkcie Premium</string>
+  <string name="morphe_ghost_play_anonymize_requests_summary">Odstraňuje hlavičky účtov zo žiadostí o ghost playback a udalosti pre silnejšiu izoláciu. Pri zapnutí nie sú k dispozícii funkcie s vekovým obmedzením, playlists len pre členov, súkromné playlisty ani funkcie Premium</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost videá z vyhľadávania</string>
   <string name="morphe_ghost_play_auto_search_summary">Automaticky sleduje videá otvorené z výsledkov vyhľadávania v režime Ghost</string>
   <string name="morphe_ghost_play_auto_shorts_title">Auto-ghost Shorts</string>
@@ -2534,13 +2536,13 @@ Ak si všimnete tieto problémy, vypnite toto nastavenie"</string>
   <string name="morphe_ghost_play_history_search_hint">Filtrovať podľa názvu videa alebo kanála…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s videí (%s) · tapnutím obnovte Ghost mode, podržaním odstráňte</string>
   <string name="morphe_ghost_play_local_history_title">Uchovať lokálnu históriu Ghost</string>
-  <string name="morphe_ghost_play_local_history_summary">Zapoamätá videá v režime Ghost a pozície prehrávania iba na tomto zariadení (nikdy sa neposielajú do YouTube)</string>
+  <string name="morphe_ghost_play_local_history_summary">Zapamätá videá v režime Ghost a pozície prehrávania iba na tomto zariadení (nikdy sa neposielajú do YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost kanály</string>
   <string name="morphe_ghost_play_manage_channels_summary">Hľadajte, pridávajte, kontrolujte a spravujte kanály, ktoré sa vždy prehrávajú v režime Ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%s kanálov nastavených. Tapnutím hľadajte, kontrolujte alebo odstraňujte</string>
   <string name="morphe_ghost_play_mode_active_title">Režim Ghost je aktívny</string>
   <string name="morphe_ghost_play_mode_active_summary">Keď je táto možnosť zapnutá, každé video, ktoré otvoríte normálne z feedov, súvisiacich videí alebo vyhľadávania, sa prehrá v Ghost režime bez použitia ponuky s tromi bodkami a vyhľadávania sa neukladajú do histórie vyhľadávania</string>
-  <string name="morphe_ghost_play_persist_mode_title">Zapamätať si režim Ghost po reštartovaní backpacks</string>
+  <string name="morphe_ghost_play_persist_mode_title">Zapamätať si režim Ghost po reštartovaní</string>
   <string name="morphe_ghost_play_persist_mode_summary">Udrží režim Ghost zapnutý aj po zatvorení a opätovnom otvorení YouTube</string>
   <string name="morphe_ghost_play_player_button_action_title">Akcia tlačidla prehrávača</string>
   <string name="morphe_ghost_play_player_button_action_entry_toggle">Prepnúť režim Ghost</string>
@@ -2558,7 +2560,7 @@ Ak si všimnete tieto problémy, vypnite toto nastavenie"</string>
   <string name="morphe_ghost_play_quick_save_history_title">Uložiť do histórie pozerania</string>
   <string name="morphe_ghost_play_quick_saved_btn">Uložené ✓</string>
   <string name="morphe_ghost_play_quick_saved_history_title">Uložené do histórie pozerania</string>
-  <string name="morphe_ghost_play_quick_saving_btn">Ukladzanie…</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Ukladanie…</string>
   <string name="morphe_ghost_play_quick_timer_title">Časovaný Ghost mode</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Vymazať časovač (ponechať ZAPNUTÉ)</string>
   <string name="morphe_ghost_play_quick_timer_change">Zmeniť čas</string>
@@ -2591,7 +2593,7 @@ Ak si všimnete tieto problémy, vypnite toto nastavenie"</string>
   <string name="morphe_settings_screen_07_seekbar_title">Posuvník</string>
   <string name="morphe_seekbar_screen_summary">Prispôsobte si vzhľad a správanie lišty pokroku videa</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Ovládanie potiahnutím</string>
-  <string name="morphe_swipe_controls_screen_summary">Potiahnutím po videoprehrávači môžete zmeniť jas, hlasitosť a rýchlosť alebo prepnúť v videu</string>
+  <string name="morphe_swipe_controls_screen_summary">Potiahnutím po videoprehrávači môžete zmeniť jas, hlasitosť a rýchlosť alebo pretáčať video</string>
   <string name="morphe_gestures_screen_title">Gestá</string>
   <string name="morphe_video_speed_category_title">Rýchlosť prehrávania</string>
   <string name="morphe_player_fullscreen_category_title">Celá obrazovka</string>
@@ -2604,7 +2606,7 @@ Ak si všimnete tieto problémy, vypnite toto nastavenie"</string>
   <string name="morphe_hold_gesture_launcher_category_title">Spúšťač</string>
   <string name="morphe_miniplayer_dragging_category_title">Ťahanie</string>
   <string name="morphe_general_popups_category_title">Vyskakovacie okná</string>
-  <string name="morphe_hide_description_featured_category_title">Odborné</string>
+  <string name="morphe_hide_description_featured_category_title">Vybrané</string>
   <string name="morphe_hide_description_learning_category_title">Učenie</string>
   <string name="morphe_hide_player_flyout_headers_footers_category_title">Hlavičky a pätky</string>
   <string name="morphe_explore_menu_sections_category_title">Sekcie</string>
@@ -2644,18 +2646,28 @@ Ak si všimnete tieto problémy, vypnite toto nastavenie"</string>
   <string name="morphe_spoof_video_streams_about_end_early">• Prehrávanie môže skončiť o 1 sekundu skôr</string>
   <string name="morphe_spoof_video_streams_about_js">• Ak deobfuskácia zlyhá, prehrávanie nemusí fungovať</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
-  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView je vypnutý alebo nie je nainštalovaný. Zapnite ho a aktualizujte, inak môže prehrať zlyhať</string>
-  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView je zastaraný. Aktualizujte ho, inak môže prehrať zlyhať</string>
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView je vypnutý alebo nie je nainštalovaný. Zapnite ho a aktualizujte, inak môže prehrávanie zlyhať</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView je zastaraný. Aktualizujte ho, inak môže prehrávanie zlyhať</string>
   <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
   <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Vynútenie pôvodného zvuku nie je k dispozícii</string>
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Vyžaduje sa prihlásenie do Android VR</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• Kvalita môže byť obmedzená na 720p</string>
-  <string name="morphe_spoof_video_streams_av1_title">Povoliť AV1 pre „Android VR“ / „visionOS“</string>
-  <string name="morphe_spoof_video_streams_av1_summary">Umožňuje softvérové dekódovanie AV1 pri používaní klienta „Android VR“ / „visionOS“</string>
+  <string name="morphe_spoof_video_streams_av1_title">Povoliť AV1 pre \"Android VR\" / \"visionOS\"</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Umožňuje softvérové dekódovanie AV1 pri používaní klienta \"Android VR\" / \"visionOS\"</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Povolením tohto nastavenia sa môže využívať softvérové dekódovanie AV1.
 
 Pri prehrávaní pomocou AV1 sa video môže zasekávať alebo vynechávať snímky"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Povoliť softvérové dekódovanie AV1</string>
+  <string name="morphe_allow_software_av1_decoding_summary">K dekódovaniu AV1 využíva procesor, ak zariadenie nemá hardvérový dekodér AV1. Výdrž batérie môže byť veľmi nízka. Vyžaduje nastavenie \"Video codec\" na hodnotu \"Default\"</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Varovanie: Výdrž batérie môže byť výrazne nižšia
+
+Softvérové dekódovanie AV1 využíva procesor pre celé video:
+• Batéria sa bude vybíjať rýchlejšie
+• Zariadenie sa môže prehriať a spomaľiť
+• Prehrávanie môže zakúsať, vynechávať snímky alebo zamrznúť
+
+Zapnite túto možnosť len v prípade, že prijímate tieto problémy. Ak ich zaznamenáte, zapnutie tejto funkcie vypnite"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Variant JavaScriptu prehrávača</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Zobraziť falšovanie v \'Stats for nerds\'.</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2831,7 +2843,7 @@ Automatické zaznamenávanie sa zastaví v režime inkognito, keď nie je dostup
   <string name="morphe_series_tracker_record_followed_progress_summary">Zaznamenávať prehrávanie v tomto telefóne pre uložené seriály a záložky</string>
   <string name="morphe_series_tracker_record_short">Zaznamenávať postup v tomto zariadení</string>
   <string name="morphe_series_tracker_recovery_choose">Môžete si tiež vybrať ktorúkoľvek nižšiu epizódu. Skoršie epizódy sa nemenia</string>
-  <string name="morphe_series_tracker_recovery_continue">Pokračovať s epizódom %1$s · %2$s</string>
+  <string name="morphe_series_tracker_recovery_continue">Pokračovať s epizódou %1$s · %2$s</string>
   <string name="morphe_series_tracker_recovery_duplicate">Táto epizóda sa teraz zobrazuje viac než raz. Vyberte, z ktorej má pokračovať</string>
   <string name="morphe_series_tracker_recovery_missing">Vaša uložená epizóda už nie je v tomto playliste. Uložená poloha zostáva</string>
   <string name="morphe_series_tracker_removed">Seriály odstránené</string>
@@ -2841,7 +2853,7 @@ Automatické zaznamenávanie sa zastaví v režime inkognito, keď nie je dostup
   <string name="morphe_series_tracker_reverse_order">Reverzné poradie playlistu</string>
   <string name="morphe_series_tracker_saved_position">Uložené video · %s</string>
   <string name="morphe_series_tracker_search_series">Hľadať seriály</string>
-  <string name="morphe_series_tracker_show_button_title">Zobraziť tlačidlá Sledovanie seriálov</string>
+  <string name="morphe_series_tracker_show_button_title">Zobraziť tlačidlo Sledovanie seriálov</string>
   <string name="morphe_series_tracker_show_button_summary">Pridá tlačidlo prehrávača na sledovanie alebo otvorenie seriálu aktuálneho videa</string>
   <string name="morphe_series_tracker_show_hidden_episodes">Zobraziť skryté epizódy</string>
   <string name="morphe_series_tracker_show_navigation_button_title">Zobraziť sériu v navigačnom paneli</string>
@@ -2850,7 +2862,7 @@ Automatické zaznamenávanie sa zastaví v režime inkognito, keď nie je dostup
   <string name="morphe_series_tracker_sync_checking">Kontrola postupu YouTube...</string>
   <string name="morphe_series_tracker_sync_consent">Čítať stav sledovania a pozície pokračovania pre vaše sledované série z aktuálneho účtu YouTube. Na tomto telefóne sa ukladajú iba zodpovedajúce epizódy. Kontroly prebiehajú, keď je otvorená knižnica seriálov a pred Pokračovať. História YouTube musí byť na druhom zariadení povolená</string>
   <string name="morphe_series_tracker_sync_failed">Postup YouTube je nedostupný. Používa sa uložený postup</string>
-  <string name="morphe_series_tracker_sync_partial">Niektoré kroky YouTube sú nedostupné. Uložené polohy sa ponechávajú</string>
+  <string name="morphe_series_tracker_sync_partial">Časť postupu YouTube nie je dostupná. Uložené polohy sa ponechávajú</string>
   <string name="morphe_series_tracker_tracking_paused">Zaznamenávanie postupu je vypnuté</string>
   <string name="morphe_series_tracker_ui_all_series">Všetky seriály</string>
   <string name="morphe_series_tracker_ui_clear_all_local_progress">Vymazať všetok miestny postup</string>
@@ -2893,7 +2905,7 @@ Automatické zaznamenávanie sa zastaví v režime inkognito, keď nie je dostup
   <string name="morphe_series_tracker_watched">Pozreté</string>
   <string name="morphe_series_tracker_watched_count">%1$s / %2$s epizód pozretých</string>
   <string name="morphe_series_tracker_watched_on_advance">Označiť ako pozreté pri prechode na ďalšiu epizódu</string>
-  <string name="morphe_series_tracker_watched_to_here">Pozreté po tu</string>
+  <string name="morphe_series_tracker_watched_to_here">Pozreté až sem</string>
   <string name="morphe_series_tracker_youtube_progress_title">Použiť postup zo služby YouTube</string>
   <string name="morphe_series_tracker_youtube_progress_summary">Pokračovať v sledovaných seriáloch po prehratí na inom zariadení</string>
   <!-- video.speed.button.playbackSpeedButtonPatch -->
@@ -2902,7 +2914,7 @@ Automatické zaznamenávanie sa zastaví v režime inkognito, keď nie je dostup
   <string name="morphe_playback_speed_button_cycle_speeds_picked">Rýchlosti tlačidla</string>
   <string name="morphe_playback_speed_button_cycle_speeds_available">Ostatné rýchlosti</string>
   <string name="morphe_playback_speed_button_cycle_speeds_empty">Vyberte rýchlosti, ktoré sa budú prepínať ťuknutím</string>
-  <string name="morphe_playback_speed_button_cycle_speeds_invalid">Kód zoznamu cyklu rýchlostí je neplatný, resetovanie na predvolené nastavenia</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_invalid">Zoznam cyklu rýchlostí je neplatný, resetovanie na predvolené nastavenia</string>
   <string name="morphe_playback_speed_dialog_button_title">Zobraziť tlačidlo rýchlosti prehrávania</string>
   <string name="morphe_playback_speed_button_entry_menu">Ťuknutím otvoríte menu rýchlosti, stlačením a podržaním resetujete rýchlosť</string>
   <string name="morphe_playback_speed_button_entry_cycle">Ťuknutím prejdete na ďalšiu rýchlosť v zozname, podržaním otvoríte ponuku rýchlostí</string>
@@ -2914,7 +2926,7 @@ Automatické zaznamenávanie sa zastaví v režime inkognito, keď nie je dostup
   <string name="morphe_custom_playback_speeds_parse_exception">Neplatné vlastné rýchlosti prehrávania</string>
   <string name="morphe_custom_speed_menu_title">Vlastné menu rýchlosti prehrávania</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Povoliť ovládanie výšky zvuku</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Hlasy pri zrýchlení zniačia vysoký tón alebo zniačia ako veveričky</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Hlasy pri zrýchlení znejú vysoko alebo ako veveričky</string>
   <string name="morphe_playback_audio_time_stretching_title">Časové pretiahanie zvuku</string>
   <string name="morphe_playback_audio_time_stretching_summary">Umožňuje nezávisle nastavovať rýchlosť a výšku zvuku, čo môže spôsobiť artefakty zvuku</string>
   <string name="morphe_restore_old_speed_menu_title">Obnoviť staré menu rýchlosti prehrávania</string>
@@ -2938,13 +2950,13 @@ Automatické zaznamenávanie sa zastaví v režime inkognito, keď nie je dostup
   <string name="morphe_replay_video_button_title">Zobraziť tlačidlo pre pomalšie prehratie</string>
   <string name="morphe_replay_video_button_summary">Pretočí video späť a dočasne ho spomalí. Opätovne ťuknite na zrušenie</string>
   <string name="morphe_replay_video_seconds_title">Dĺžka prevíjania</string>
-  <string name="morphe_replay_video_seconds_summary">O koľko sekúnd tlačidlo prevínio video</string>
+  <string name="morphe_replay_video_seconds_summary">O koľko sekúnd tlačidlo pretáča video</string>
   <string name="morphe_replay_video_slow_seconds_title">Dĺžka spomaleného prehrávania</string>
-  <string name="morphe_replay_video_slow_seconds_summary">Koľko sekúnd videa sa po prevínaní prehrá rýchlosťou opakovania</string>
+  <string name="morphe_replay_video_slow_seconds_summary">Koľko sekúnd videa sa po pretočení prehrá rýchlosťou opakovania</string>
   <string name="morphe_replay_video_speed_title">Rýchlosť opakovania</string>
   <string name="morphe_replay_video_speed_summary">Rýchlosť prehrávania opakovania, napríklad 0,5. Opakovanie nikdy nie je rýchlejšie ako aktuálna rýchlosť</string>
-  <string name="morphe_replay_video_speed_invalid">Neplatná rýchlosť opakovania, resetované na predvolenú}</string>
-  <string name="morphe_replay_video_start">Opraviť pomalšie</string>
+  <string name="morphe_replay_video_speed_invalid">Neplatná rýchlosť opakovania, resetované na predvolenú</string>
+  <string name="morphe_replay_video_start">Opakovať pomalšie</string>
   <string name="morphe_replay_video_swipe_title">Potiahnite vľavo pre pomalšie prehratie</string>
   <string name="morphe_replay_video_swipe_summary">Potiahnite na videu vľavo, aby ste ho pretočili o 1 až 10 sekúnd v závislosti od dĺžky potiahnutia. Ovládanie potiahnutím hľadá pozíciu a potiahnutia v hornej zóne majú prednosť</string>
   <string name="morphe_replay_video_swipe_preview">Prehrať %s s</string>
@@ -3123,7 +3135,7 @@ Token nikdy nezdieľajte, pretože poskytuje prístup k vášmu účtu Yandex"</
   <string name="morphe_youtube_builtin_playback_in_feeds_does">Určuje, či sa videá majú prehrávať pri prehliadaní feedov</string>
   <string name="morphe_youtube_builtin_rotate_shorts_title">Otočiť Shorts</string>
   <string name="morphe_youtube_builtin_rotate_shorts_path">Nastavenia &gt; Všeobecné &gt; Otočiť Shorts</string>
-  <string name="morphe_youtube_builtin_rotate_shorts_does">Zobrazuje Shorts v landscape orientácii pri otočení telefónu</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">Zobrazuje Shorts v orientácii na šírku pri otočení telefónu</string>
   <string name="morphe_youtube_builtin_location_title">Lokalita</string>
   <string name="morphe_youtube_builtin_location_path">Nastavenia &gt; Všeobecné &gt; Lokalita</string>
   <string name="morphe_youtube_builtin_location_does">Zmení krajinu, pre ktorú YouTube zobrazuje obsah</string>
@@ -3178,7 +3190,7 @@ Token nikdy nezdieľajte, pretože poskytuje prístup k vášmu účtu Yandex"</
   <string name="morphe_youtube_builtin_notifications_title">Upozornenia</string>
   <string name="morphe_youtube_builtin_notifications_path">Nastavenia &gt; Oznámenia</string>
   <string name="morphe_youtube_builtin_notifications_does">Vyberá, ktoré oznámenia vám YouTube posiela</string>
-  <string name="morphe_youtube_builtin_watch_history_title">Kniha sledovaných videí</string>
+  <string name="morphe_youtube_builtin_watch_history_title">História sledovania</string>
   <string name="morphe_youtube_builtin_watch_history_path">Nastavenia &gt; História &amp; súkromie &gt; Pozastaviť / Vymazať históriu sledovania</string>
   <string name="morphe_youtube_builtin_watch_history_does">Pozastaví alebo vymaže históriu sledovania</string>
   <string name="morphe_youtube_builtin_search_history_title">História vyhľadávania</string>

@@ -85,8 +85,8 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Blur tumpukan</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Seberapa banyak kartu dalam tumpukan yang diburamkan. 0 untuk menonaktifkannya</string>
   <!-- layout.postcardstyle.postCardStylePatch -->
-  <string name="morphe_post_card_style_preview">Pratinjau kartu pos</string>
-  <string name="morphe_post_card_style_title">Gaya kartu pos</string>
+  <string name="morphe_post_card_style_preview">Pratinjau kartu postingan</string>
+  <string name="morphe_post_card_style_title">Gaya kartu postingan</string>
   <string name="morphe_post_card_style_summary">Tampilan postingan dengan gambar, galeri, atau video di feed</string>
   <string name="morphe_post_card_style_entry_reddit">Bawaan Reddit</string>
   <string name="morphe_post_card_style_entry_fade">Pudar lembut</string>
@@ -123,7 +123,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_blocked_comments_not_found">Tetap tidak ditemukan tanpa login Anda. Komentar telah dihapus, atau tidak dapat dicocokkan</string>
   <string name="morphe_show_blocked_comments_failed">Tidak dapat memuat komentar. Coba lagi nanti</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
-  <string name="morphe_disable_bottom_bar_auto_hide_title">Tetapkan bar tetap terlihat saat menggulir</string>
+  <string name="morphe_disable_bottom_bar_auto_hide_title">Biarkan bar tetap terlihat saat menggulir</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Menjaga bilah navigasi bawah tetap terlihat saat menggulir</string>
   <string name="morphe_swipe_bottom_bar_title">Geser bilah untuk mengubah visibilitas</string>
   <string name="morphe_swipe_bottom_bar_summary">Geser ke bawah pada bilah navigasi bawah agar tersembunyi saat menggulir, atau geser ke atas agar tetap terlihat</string>
@@ -260,7 +260,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_saved">Tersimpan sebagai Prasetelan Saya</string>
   <string name="morphe_glass_navigation_bar_preset_removed">Prasetelan Saya dihapus</string>
   <string name="morphe_glass_navigation_bar_readability_title">Keterbacaan</string>
-  <string name="morphe_glass_navigation_bar_readability_summary">Menerangkan halaman di belakang kaca Buram terang dan menggelapkannya di belakang kaca gelap, sehingga ikon dan label tetap jelas</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Mencerahkan halaman di belakang kaca Buram terang dan menggelapkannya di belakang kaca gelap, sehingga ikon dan label tetap jelas</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Refraksi</string>
   <string name="morphe_glass_navigation_bar_refraction_summary">Kaca buram membengkokkan halaman di belakang tepinya seperti lensa</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Ujung bulat</string>
@@ -765,7 +765,7 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_disable_home_feed_auto_refresh_summary">Kembali ke aplikasi setelah beberapa saat tidak lagi memuat ulang feed beranda dan memindahkannya ke atas. Tarik untuk menyegarkan tetap berfungsi</string>
   <!-- misc.chatbubbles.chatBubblesPatch -->
   <string name="morphe_chat_bubbles_title">Buka chat sebagai gelembung</string>
-  <string name="morphe_chat_bubbles_summary">Tekan lama chat di Kotak Masuk $\rightarrow$ Chat dan ketuk Buka sebagai gelembung untuk menjaganya tetap dalam jendela mengambang di atas aplikasi lain. Untuk pertama kali, pilih Semua percakapan dapat menjadi gelembung di halaman Android yang terbuka</string>
+  <string name="morphe_chat_bubbles_summary">Tekan lama chat di Kotak Masuk → Chat dan ketuk Buka sebagai gelembung untuk menjaganya tetap dalam jendela mengambang di atas aplikasi lain. Untuk pertama kali, pilih Semua percakapan dapat menjadi gelembung di halaman Android yang terbuka</string>
   <string name="morphe_chat_bubbles_action">Buka sebagai gelembung</string>
   <string name="morphe_chat_bubbles_allow">Pilih Semua percakapan dapat menjadi gelembung, lalu ketuk Buka sebagai gelembung lagi</string>
   <string name="morphe_chat_bubbles_notifications">Aktifkan notifikasi Reddit untuk menggunakan gelembung chat</string>
@@ -788,7 +788,7 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_download_all_started">Mengunduh %s item</string>
   <string name="morphe_download_all_this_one">Yang ini</string>
   <string name="morphe_download_location_title">Lokasi unduhan</string>
-  <string name="morphe_download_location_account_anonymous">Anonim (masuk atau mode penyamaran)</string>
+  <string name="morphe_download_location_account_anonymous">Anonim (tidak masuk atau mode penyamaran)</string>
   <string name="morphe_download_location_account_current">%s (saat ini)</string>
   <string name="morphe_download_location_account_logged_out">%s (tidak masuk)</string>
   <string name="morphe_download_location_all_title">Semua akun</string>
@@ -836,7 +836,7 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_private_browsing_mode_entry_incognito">Incognito</string>
   <!-- misc.redgifs.redgifsAudioPatch -->
   <string name="morphe_redgifs_audio_title">Putar Redgifs dengan audio</string>
-  <string name="morphe_redgifs_audio_summary">Memutar video Redgifs asli alih-alin salinan Reddit, yang sering tidak memiliki audio</string>
+  <string name="morphe_redgifs_audio_summary">Memutar video Redgifs asli alih-alih salinan Reddit, yang sering tidak memiliki audio</string>
   <string name="morphe_redgifs_hd_title">Kualitas HD Redgifs</string>
   <string name="morphe_redgifs_hd_summary">Memutar video Redgifs HD. Video HD lebih besar dan mungkin jeda untuk memuat</string>
   <!-- misc.settings.settingsPatch -->

@@ -160,15 +160,17 @@ Yêu cầu đăng nhập bằng tài khoản Discord của bạn"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Tắt chạm hai lần để bỏ qua chương</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Tắt cử chỉ chạm bằng hai ngón để chuyển chương, tránh vô tình kích hoạt bằng một ngón</string>
-  <string name="morphe_disable_double_tap_seek_pill_title">Tắt nhãn tìm kiếm khi chạm hai lần</string>
-  <string name="morphe_disable_double_tap_seek_pill_summary">Tắt nhãn hiển thị số giây đã bỏ qua theo sau tay cầm thanh tìm kiếm sau khi chạm hai lần</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Tắt nhãn tua khi chạm hai lần</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Tắt nhãn hiển thị số giây đã bỏ qua theo sau tay cầm thanh tua sau khi chạm hai lần</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Cung cấp tùy chọn tải xuống 1440p và 4K ngay cả khi YouTube quyết định thiết bị này không thể phát được</string>
   <string name="morphe_download_audio_language_title">Ngôn ngữ âm thanh tải xuống ưu tiên</string>
   <string name="morphe_download_audio_language_summary">Các video không có bản âm thanh bằng ngôn ngữ này sẽ lưu bản âm thanh mặc định</string>
   <string name="morphe_download_audio_language_summary_default">Các bản tải xuống sẽ lưu bản âm thanh mặc định của video</string>
+  <string name="morphe_download_audio_language_summary_original">Nội dung tải xuống sẽ lưu bản âm thanh gốc của video thay vì bản lồng tiếng</string>
   <string name="morphe_download_audio_language_entry_default">Bản âm thanh mặc định</string>
+  <string name="morphe_download_audio_language_entry_original">Ngôn ngữ gốc</string>
   <string name="morphe_download_quality_about_title">Không có sẵn 1080p</string>
   <string name="morphe_download_quality_about_summary">Nếu tùy chọn tải xuống trong ứng dụng không có 1080p, hãy bật \'Giả lập kích thước thiết bị\' trong Cài đặt nâng cao</string>
   <string name="morphe_export_video_download_load_failed">Không thể tải các định dạng video</string>
@@ -247,7 +249,7 @@ Thư mục xuất: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Bấm giữ để vuốt đã được bật</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Tắt bấm giữ để vuốt</string>
   <string name="morphe_hold_gesture_screen_unlock">Chạm để mở khóa</string>
-  <string name="morphe_hold_gesture_slide_to_seek_summary">Không được sử dụng khi tính năng vuốt để tìm kiếm đang bật</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Không được sử dụng khi tính năng vuốt để tua đang bật</string>
   <string name="morphe_hold_gesture_speed_max_title">Tốc độ nhanh nhất</string>
   <string name="morphe_hold_gesture_speed_max_summary">Tốc độ tối đa mà thao tác kéo có thể đạt được (lên đến 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Tốc độ chậm nhất</string>
@@ -446,7 +448,7 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_play_all_button_type_entry_6">Chỉ Shorts (Theo độ phổ biến)</string>
   <string name="morphe_play_all_button_type_entry_7">Chỉ video phát trực tiếp (Theo thời gian)</string>
   <string name="morphe_play_all_button_type_entry_8">Chỉ video phát trực tiếp (Theo độ phổ biến)</string>
-  <string name="morphe_play_all_button_type_entry_9">Nội dung dành cho tất cả mọi người</string>
+  <string name="morphe_play_all_button_type_entry_9">Tất cả nội dung chỉ dành cho hội viên</string>
   <string name="morphe_play_all_button_type_entry_10">Video chỉ dành cho hội viên</string>
   <string name="morphe_play_all_button_type_entry_11">Video ngắn chỉ dành cho hội viên</string>
   <string name="morphe_play_all_button_type_entry_12">Video phát trực tiếp chỉ dành cho hội viên</string>
@@ -861,10 +863,10 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_you_button_account_switcher_title">Phím tắt chuyển đổi tài khoản</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Nhấn và giữ nút \"Bạn\" để mở trình chuyển đổi tài khoản</string>
-  <string name="morphe_you_tab_icon_title">Biểu tượng tab \'Bạn\'</string>
+  <string name="morphe_you_tab_icon_title">Biểu tượng nút Bạn</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Ảnh tài khoản</string>
   <string name="morphe_you_tab_icon_entry_generic">Biểu tượng tài khoản chung</string>
-  <string name="morphe_you_tab_icon_entry_library">Biểu tượng thư viện video, và tab có tên là Thư viện</string>
+  <string name="morphe_you_tab_icon_entry_library">Biểu tượng thư viện video, và nút này được gọi là Thư viện</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Nút lớp phủ</string>
   <string name="morphe_overlay_buttons_screen_summary">Chọn các nút sẽ hiển thị trên trình phát video</string>
@@ -891,7 +893,7 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_glass_player_control_buttons_title">Nền điều khiển trình phát dạng kính</string>
   <string name="morphe_glass_player_control_buttons_summary">Vẽ nền của các nút điều khiển trình phát dưới dạng kính. Chọn nơi sử dụng tùy chọn này bên dưới. Yêu cầu Android 12 trở lên</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Các nút trình phát</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Vẽ các nút điều khiển người chơi, thời gian video và văn bản của hình thu nhỏ thanh tìm kiếm dưới dạng kính</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Vẽ các nút điều khiển trình phát, thời gian video và văn bản của hình thu nhỏ thanh tua dưới dạng kính</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Các nút trình phát thu nhỏ</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Vẽ các nút của trình phát thu nhỏ tối giản dưới dạng kính, và cho phép kính lỏng cho các nút của tất cả trình phát thu nhỏ</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Thao tác nhanh toàn màn hình</string>
@@ -900,8 +902,8 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_glass_player_controls_skip_buttons_summary">Hiển thị các nút bỏ qua SponsorBlock dưới dạng kính</string>
   <string name="morphe_glass_player_controls_swipe_overlay_title">Lớp phủ cử chỉ vuốt</string>
   <string name="morphe_glass_player_controls_swipe_overlay_summary">Hiển thị lớp phủ cử chỉ vuốt dưới dạng kính</string>
-  <string name="morphe_glass_player_controls_heatmap_title">Heatmap thanh tìm kiếm</string>
-  <string name="morphe_glass_player_controls_heatmap_summary">Vẽ heatmap hiển thị dưới dạng kính khi tìm kiếm</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Heatmap thanh tua</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Vẽ heatmap hiển thị dưới dạng kính khi tua</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Viền điều khiển trình phát dạng kính</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Vẽ viền sáng xung quanh phần kính của các nút điều khiển trình phát</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Màu tint điều khiển trình phát dạng kính</string>
@@ -995,7 +997,7 @@ Sử dụng menu Tự động dịch để sắp xếp các mục yêu thích v�
   <string name="morphe_captions_about_bilingual_title">Phụ đề song ngữ</string>
   <string name="morphe_captions_about_bilingual_summary">"Chọn một ngôn ngữ phụ. Nếu Phụ đề song ngữ đã được bật trong menu trình phát, tùy chọn này có thể kích hoạt bản dịch sau khi khởi động lại.
 
-Các bản nhạc được tải lên vẫn giữ nguyên thời gian và kiểu dáng. Nếu một bản nhạc không khả dụng hoặc tải chậm, một trong hai ngôn ngữ có thể được dịch bởi Google hoặc Microsoft. Việc này sẽ gửi văn bản phụ đề đến dịch vụ đó.
+Các bản phụ đề được tải lên vẫn giữ nguyên thời gian và kiểu dáng. Nếu một bản phụ đề không khả dụng hoặc tải chậm, một trong hai ngôn ngữ có thể được dịch bởi Google hoặc Microsoft. Việc này sẽ gửi văn bản phụ đề đến dịch vụ đó.
 
 Khi bật Ghi nhớ phụ đề song ngữ theo kênh, công tắc Phụ đề song ngữ trong menu trình phát sẽ chỉ được lưu cho kênh đó mà không thay đổi mặc định cho các kênh khác. Các kênh không có lựa chọn đã lưu sẽ giữ nguyên mặc định.
 
@@ -1025,11 +1027,11 @@ Các khối ổn định có thể vượt quá hai dòng hoặc quay trở lạ
 
 Một số lớp chồng chéo, hiệu ứng cạnh, viền cửa sổ và kiểu chữ nâng cao chỉ được hỗ trợ một phần. Các tính năng khả dụng cũng tùy thuộc vào phiên bản YouTube và chế độ phát lại"</string>
   <string name="morphe_captions_about_community_title">Phụ đề cộng đồng</string>
-  <string name="morphe_captions_about_community_summary">"Bật phụ đề cộng đồng để tìm các bản nhạc công khai trên NekoCap bằng ID video hiện tại. Khi tìm thấy các bản nhạc, NekoCap sẽ xuất hiện trong menu Phụ đề của video. Kiểm tra ngôn ngữ và người dịch, sau đó chọn một bản nhạc để tải xuống và phát.
+  <string name="morphe_captions_about_community_summary">"Bật phụ đề cộng đồng để tìm các bản phụ đề công khai trên NekoCap bằng ID video hiện tại. Khi tìm thấy các bản phụ đề, NekoCap sẽ xuất hiện trong menu Phụ đề của video. Kiểm tra ngôn ngữ và người dịch, sau đó chọn một bản phụ đề để tải xuống và phát.
 
-Phụ đề cộng đồng phát khớp thời gian với video ngay cả khi CC của YouTube bị tắt hoặc không có bản nhạc phụ đề YouTube nào khả dụng. Sử dụng Tắt hoặc Tắt NekoCap để dừng chúng.
+Phụ đề cộng đồng phát khớp thời gian với video ngay cả khi CC của YouTube bị tắt hoặc không có bản phụ đề YouTube nào khả dụng. Sử dụng Tắt hoặc Tắt NekoCap để dừng chúng.
 
-Tính năng Khám phá sẽ gửi ID video, không gửi cookie hoặc thông tin xác thực tài khoản YouTube. Nội dung phụ đề chỉ được tải xuống sau khi bạn chọn một bản nhạc. Tính năng thử nghiệm này dành cho trình phát Xem và phụ thuộc vào tính khả dụng của NekoCap"</string>
+Tính năng Khám phá sẽ gửi ID video, không gửi cookie hoặc thông tin xác thực tài khoản YouTube. Nội dung phụ đề chỉ được tải xuống sau khi bạn chọn một bản phụ đề. Tính năng thử nghiệm này dành cho trình phát Xem và phụ thuộc vào tính khả dụng của NekoCap"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">Sử dụng kiểu phụ đề của Android</string>
   <string name="morphe_caption_appearance_android_summary">Cả hai ngôn ngữ đều sử dụng kiểu phụ đề trên thiết bị của bạn</string>
@@ -1141,7 +1143,7 @@ Bản ghi phải khả dụng. SRT và WebVTT sử dụng các mốc thời gian
   <string name="morphe_transcript_search_category_title">Tìm kiếm bản ghi nội dung</string>
   <string name="morphe_transcript_search_title">Bật tìm kiếm bản ghi nội dung</string>
   <string name="morphe_transcript_search_ai_hint">Tìm các từ hoặc cụm từ được nói trong bản ghi nội dung video và chuyển đến mốc thời gian của chúng</string>
-  <string name="morphe_transcript_search_summary">Thêm nút tìm kiếm vào bảng bản ghi nội dung để tìm các từ được nói, làm nổi bật các kết quả khớp trên thanh tìm kiếm và chuyển giữa các kết quả khớp</string>
+  <string name="morphe_transcript_search_summary">Thêm nút tìm kiếm vào bảng bản ghi nội dung để tìm các từ được nói, làm nổi bật các kết quả khớp trên thanh tua và chuyển giữa các kết quả khớp</string>
   <string name="morphe_transcript_search_flyout_title">Hiển thị trong menu trình phát</string>
   <string name="morphe_transcript_search_flyout_summary">Thêm mục Tìm kiếm bản ghi nội dung vào menu trình phát video</string>
   <string name="morphe_transcript_search_menu_title">Tìm kiếm bản ghi nội dung</string>
@@ -2651,11 +2653,21 @@ Nếu bạn nhận thấy những sự cố này, hãy tắt cài đặt này"</
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Yêu cầu đăng nhập vào Android VR</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• Chất lượng có thể bị giới hạn ở 720p</string>
-  <string name="morphe_spoof_video_streams_av1_title">Cho phép AV1 \'Android VR\' / \'visionOS\'</string>
+  <string name="morphe_spoof_video_streams_av1_title">Cho phép \"Android VR\" / \"visionOS\" AV1</string>
   <string name="morphe_spoof_video_streams_av1_summary">Cho phép giải mã AV1 bằng phần mềm khi sử dụng client \'Android VR\' / \'visionOS\'</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Bật cài đặt này có thể sử dụng giải mã AV1 bằng phần mềm.
 
 Phát video bằng AV1 có thể bị giật hoặc tụt khung hình"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Cho phép giải mã AV1 bằng phần mềm</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Sử dụng bộ xử lý để giải mã AV1 nếu thiết bị không có bộ giải mã AV1 phần cứng. Thời lượng pin có thể rất thấp. Yêu cầu cài đặt \'Video codec\' thành \'Default\'</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Cảnh báo: Thời lượng pin có thể tệ hơn nhiều
+
+Giải mã AV1 bằng phần mềm sử dụng bộ xử lý cho toàn bộ video:
+• Pin của bạn sẽ cạn nhanh hơn
+• Thiết bị có thể bị quá nhiệt và chạy chậm lại
+• Việc phát lại có thể bị giật, mất khung hình hoặc đóng băng
+
+Chỉ bật tính năng này nếu bạn chấp nhận những vấn đề này. Nếu bạn nhận thấy chúng, hãy tắt cài đặt này"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">Biến thể JavaScript của trình phát</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Hiện thông tin giả mạo trong \'Thống kê chi tiết\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2986,7 +2998,7 @@ Ghi tự động dừng ở chế độ ẩn danh, khi danh tính tài khoản k
 Bấm vào đây để truy cập MyMemory.translated.net"</string>
   <string name="morphe_vot_mymemory_quota_title">Đã đạt giới hạn dịch hàng ngày của MyMemory</string>
   <string name="morphe_vot_mymemory_quota_message_no_email">Bạn đã dùng hết hạn mức dịch miễn phí của MyMemory cho hôm nay (5.000 ký tự). Hãy thêm email MyMemory trong phần Cài đặt để nâng giới hạn hằng ngày lên 50.000 ký tự hoặc chuyển sang dịch vụ dịch khác</string>
-  <string name="morphe_vot_mymemory_quota_message_with_email">Bạn đã dùng hết hạn mức dịch miễn phí của MyMemory cho hôm nay (5.000 ký tự). Hãy chuyển sang dịch vụ dịch khác hoặc thử lại vào ngày mai</string>
+  <string name="morphe_vot_mymemory_quota_message_with_email">Bạn đã dùng hết hạn mức dịch miễn phí của MyMemory cho hôm nay (50.000 ký tự). Hãy chuyển sang dịch vụ dịch khác hoặc thử lại vào ngày mai</string>
   <string name="morphe_vot_mymemory_quota_next_available">Có thể thử lại vào lúc %s</string>
   <string name="morphe_vot_no_captions">Video này không có phụ đề để dịch</string>
   <string name="morphe_vot_openrouter_api_key_title">Khóa API OpenRouter</string>

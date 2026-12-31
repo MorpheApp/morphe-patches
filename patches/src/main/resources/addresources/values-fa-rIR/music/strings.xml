@@ -468,7 +468,7 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_uploads">آپلودها</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">اجبار جهت عمودی</string>
-  <string name="morphe_music_force_portrait_orientation_summary">پنهان‌کردن متن ترانه‌های پخش‌نشده</string>
+  <string name="morphe_music_force_portrait_orientation_summary">برنامه را هنگام چرخش دستگاه در حالت عمودی نگه می‌دارد</string>
   <!-- layout.theme.lightThemePatch -->
   <string name="morphe_music_light_theme_title">تم روشن</string>
   <string name="morphe_music_theme_colors_summary">تم روشن، رنگ‌های پس‌زمینه، متن و رنگ‌های تأکیدی برنامه</string>
@@ -493,8 +493,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">اجازه می‌دهد با کشیدن مینی‌پخش‌کننده به پایین آن را ببندید</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">دکمه بازگشت پیش از بستن برنامه، صفحه اصلی را باز می‌کند</string>
-  <string name="morphe_music_back_opens_home_summary">بازگشت از تب دیگر، تب صفحه اصلی را باز می‌کند. در تب صفحه اصلی، دو بار بازگشت برنامه را می‌بندد</string>
+  <string name="morphe_music_back_action_title">بازگشت از یک تب</string>
+  <string name="morphe_music_back_action_entry_close_app">بستن برنامه</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">باز کردن صفحه خانه، دو بار بازگشت برای بستن</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">باز کردن صفحه خانه، یک بار بازگشت برای بستن</string>
   <string name="morphe_music_back_opens_home_toast">یک بار دیگر بازگشت را بزنید تا برنامه بسته شود</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">پنهان‌کردن دکمهٔ خانه</string>
@@ -726,6 +728,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_yandex_music_video_shot_title">نماهای ویدیویی Yandex Music</string>
   <string name="morphe_music_yandex_music_video_shot_summary">اگر آهنگ دارای نمای ویدیویی Yandex Music باشد، آن را به عنوان پس‌زمینه پخش‌کننده نمایش می‌دهد. در همه کشورها در دسترس نیست</string>
   <string name="morphe_music_artwork_background_brightness_title">روشنایی ویدیوی پس‌زمینه</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">مخفی کردن گرادینت پایین</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">ویدیو پس‌زمینه را تا پایین پخش‌کننده، بدون گرادینتی که بخش پایینی آن را می‌پوشاند، نمایش می‌دهد</string>
   <string name="morphe_music_apple_music_artwork_title">کاور متحرک Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">اگر آلبوم دارای اثر هنری متحرک Apple Music باشد، آن را در پخش‌کننده نمایش می‌دهد</string>
   <string name="morphe_music_animated_artwork_priority_title">آرت‌ورک ترجیحی</string>
@@ -926,6 +930,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_current_button_summary">هنگام اسکرول کردن دستی متن ترانه، دکمه‌ای را نمایش می‌دهد که به خط در حال خواندن باز می‌گردد</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">نمایش دکمه تمام‌صفحه</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">هنگام پیمایش دستی متن آهنگ، دکمه‌ای را نمایش می‌دهد که متن آهنگ را به حالت تمام‌صفحه گسترش می‌دهد</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">متن ترانه تمام‌صفحه در حالت افقی</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">در تبلت‌ها در حالت افقی، دکمه Lyrics متن ترانه را به‌صورت تمام‌صفحه باز می‌کند</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">کاور در حالت تمام‌صفحه افقی</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">کاور آلبوم را در حالت افقی کنار متن آهنگ نشان می‌دهد؛ برای استفاده از کل عرض برای متن، خاموش کنید. کاور به‌عنوان کنترل‌های ساده پخش نیز عمل می‌کند: با کشیدن به چپ یا راست آهنگ‌ها را رد کنید، با کشیدن به بالا یا پایین عنوان و هنرمند را تغییر دهید، برای پخش یا توقف ضربه بزنید و با فشردن طولانی بین سبک‌های کاور بچرخید</string>
   <string name="morphe_music_lyrics_fullscreen_enter">متن ترانه تمام‌صفحه</string>
@@ -1002,7 +1008,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_keyword_failed">استخراج کلمات کلیدی امکان‌پذیر نبود</string>
   <string name="morphe_music_lyrics_share_word_cloud_loading">ساخت ابر کلمات...</string>
   <string name="morphe_music_lyrics_share_word_cloud_empty">کلمه‌ای برای ابر کلمات وجود ندارد</string>
-  <string name="morphe_music_lyrics_word_cloud_stopwords_title">کلماتای استاپ ابر کلمات</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">کلمات توقف ابر کلمات</string>
   <string name="morphe_music_lyrics_word_cloud_stopwords_summary">کلماتی که توسط ابر کلمات محلی نادیده گرفته شده‌اند. برای ویرایش ضربه بزنید</string>
   <string name="morphe_music_lyrics_word_cloud_stopwords_label">کلمات نادیده گرفته شده (جدا شده با ویرگول، فاصله یا خط جدید)</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">اسامی خاص ابر کلمات</string>
@@ -1221,7 +1227,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_translated_by_google">ترجمه شده توسط گوگل</string>
   <string name="morphe_music_lyrics_romanized_by_google">لاتین‌نویسی توسط Google</string>
   <string name="morphe_music_lyrics_translated_by_ai">ترجمه توسط %s</string>
-  <string name="morphe_music_lyrics_romanized_by">رومیزه شده توسط %s</string>
+  <string name="morphe_music_lyrics_romanized_by">لاتین‌نویسی شده توسط %s</string>
   <string name="morphe_music_lyrics_with_ruby_provider">%1$s (با %2$s)</string>
   <!-- Tappable label under the lyrics that turns the translation on. -->
   <string name="morphe_music_lyrics_translate_hide">ترجمه شد</string>
@@ -1250,7 +1256,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_key_saved">کلید API QuickLRC ذخیره شد</string>
   <string name="morphe_music_lyrics_transcribe_key_rejected">QuickLRC آن کلید را قبول نکرد</string>
   <string name="morphe_music_lyrics_transcribe_key_cleared">کلید API QuickLRC پاک شد</string>
-  <string name="morphe_music_lyrics_transcribe_key_dialog_instruction">QuickLRC شعرهایی که فاقد زمان هستند را زمان‌بندی می‌کند یا آن‌ها را از ترک بازخوانی می‌کند، با هزینه اعتبار. با کلیدی تنظیم شده، ترک‌هایی بدون شعر پیشنهاد بازخوانی دارند و دیالوگ جستگیری یک دکمه تراز اضافه می‌گیرد</string>
+  <string name="morphe_music_lyrics_transcribe_key_dialog_instruction">QuickLRC شعرهایی که فاقد زمان هستند را زمان‌بندی می‌کند یا آن‌ها را از ترک بازخوانی می‌کند، با هزینه اعتبار. با کلیدی تنظیم شده، ترک‌هایی بدون شعر پیشنهاد بازخوانی دارند و دیالوگ جستجو یک دکمه تراز اضافه می‌گیرد</string>
   <string name="morphe_music_lyrics_transcribe_align">درخواست تراز QuickLRC</string>
   <string name="morphe_music_lyrics_transcribe_aligning">در حال تراز کردن</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">اعمال تراز</string>
@@ -1267,7 +1273,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_working">در حال رونویسی</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">رونویسی لغو شد</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">فقط قطعاتی که از YouTube پخش می‌شوند قابل رونویسی هستند</string>
-  <string name="morphe_music_lyrics_transcribe_no_text">بدون شعی برای تراز - در حال بازخوانی</string>
+  <string name="morphe_music_lyrics_transcribe_no_text">بدون شعری برای تراز - در حال بازخوانی</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC نمی‌تواند این قطعه را پردازش کند</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">اعتبار QuickLRC برای این قطعه تمام شده است</string>
   <string name="morphe_music_lyrics_about_summary">"متون ترانه بر اساس عنوان و هنرمند مطابقت داده می‌شوند؛ متادیتاهای غیرمعمول ممکن است هیچ نتیجه‌ای نداشته باشند یا نسخه اشتباهی را بیابند. برای تغییر نسخه‌ها از گزینه رفرش استفاده کنید. ارائه‌دهندگانی که با * علامت‌گذاری شده‌اند به توکن نیاز دارند. تمام ارائه‌دهندگان فعال شده همیشه به ترتیب شما درخواست نمی‌شوند، بلکه بر اساس سرعتشان پاسخ می‌دهند.
@@ -1275,7 +1281,7 @@ Second \"item\" text"</string>
 متون ترانه از سرویس‌های شخص ثالثی تامین می‌شوند که وابسته به Morphe نیستند، توسط آن حمایت مالی نمی‌شوند و مورد تایید آن نیستند. هر یک به همان صورتی که هستند استفاده می‌شوند: متون ترانه، در دسترس بودن و مجوزهای آن‌ها نزد آن سرویس‌ها و مجوزدهندگانشان باقی می‌ماند و استفاده از آن‌ها می‌تواند تابع شرایط خدمات آن‌ها باشد. آنچه به یک سرویس فعال می‌رسد تنها جستجویی است که شما خواسته‌اید - عنوان، هنرمند و در مواردی که سرویس نیاز داشته باشد، ID ویدیو. نقطه اتصال اختیاری AI و نسخه‌برداری QuickLRC تنها پس از پیکربندی توسط شما اجرا شده و متن ترانه یا URL ویدیوی ترک را دریافت می‌کنند"</string>
   <string name="morphe_music_lyrics_source_advice_summary">فقط ارائه‌دهندگانی که استفاده می‌کنید را فعال کنید یا پیش‌فرض را حفظ کنید - درخواست‌های مداوم می‌تواند سایت‌های متن آهنگ جامعه کوچک را دچار اشکال کند</string>
   <string name="morphe_music_lyrics_hide_info_title">پنهان‌کردن خط اعتبار</string>
-  <string name="morphe_music_lyrics_hide_info_summary">پنهان‌کردن متن ترانه‌های پخش‌نشده</string>
+  <string name="morphe_music_lyrics_hide_info_summary">پنهان‌کردن خط اعتبار نمایش‌داده‌شده زیر متن ترانه</string>
   <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics اجازه خروجی گرفتن از ترانه‌ها در فایل‌ها را نمی‌دهد</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">جابجایی ترجمه و لاتین‌نویسی</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">ترجمه را به بالای متن ترانه منتقل می‌کند؛ خوانش و رومی‌سازی در پایین باقی می‌مانند</string>
@@ -1362,7 +1368,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_pause_resume_title">محو شدن هنگام توقف و ادامه پخش</string>
   <string name="morphe_music_crossfade_pause_fade_title">محو تدریجی هنگام توقف</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">مدت زمان محو شدن در توقف و بازگشت</string>
-  <string name="morphe_music_crossfade_resume_fade_title">افزایش تدریجی صدا هنگامe بازگشت</string>
+  <string name="morphe_music_crossfade_resume_fade_title">افزایش تدریجی صدا هنگام بازگشت</string>
   <string name="morphe_music_crossfade_seek_duration_title">مدت محو متقاطع جستجو</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
@@ -1535,12 +1541,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_backup_saved">پشتیبان در %s ذخیره شد</string>
   <string name="morphe_music_smart_downloads_backup_failed">ذخیره‌سازی پشتیبان ممکن نشد</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s آهنگ بازیابی شد، %2$s آهنگ در صف قرار گرفت</string>
-  <string name="morphe_music_smart_downloads_restore_none">هیچ پشتیبانی یافت نشد</string>
+  <string name="morphe_music_smart_downloads_restore_none">هیچ نسخه پشتیبان یافت نشد</string>
   <string name="morphe_music_smart_downloads_action_pin">سنجاق</string>
   <string name="morphe_music_smart_downloads_action_unpin">برداشتن سنجاق</string>
   <string name="morphe_music_smart_downloads_action_protect">محافظت</string>
   <string name="morphe_music_smart_downloads_action_unprotect">لغو محافظت</string>
-  <string name="morphe_music_smart_downloads_action_cache_now">اکنون دانلود شود</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">اکنون دانلود کنید</string>
   <string name="morphe_music_smart_downloads_action_exclude">استثنا و حذف</string>
   <string name="morphe_music_smart_downloads_action_delete">حذف</string>
   <string name="morphe_music_smart_downloads_toast_protected">محافظت شده</string>
@@ -1669,7 +1675,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_sync_backup_failed">پشتیبان‌گیری ناموفق بود. اتصال را بررسی کنید و دوباره تلاش کنید</string>
   <string name="morphe_music_smart_downloads_sync_restore_failed">بازیابی ناموفق بود. اتصال را بررسی کنید و دوباره تلاش کنید</string>
   <string name="morphe_music_smart_downloads_sync_no_songs">دانلودهای هوشمند آهنگی برای پشتیبان‌گیری ندارد</string>
-  <string name="morphe_music_smart_downloads_sync_no_backup_found">هیچ نسخه پشتیبانی در این حساب پیدا نشد</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">هیچ نسخه پشتیبان در این حساب پیدا نشد</string>
   <string name="morphe_music_smart_downloads_sync_other_account_title">نسخه پشتیبان پیدا نشد</string>
   <string name="morphe_music_smart_downloads_sync_other_account_message">"پلی‌لیست پشتیبان این دستگاه در این حساب پیدا نشد. این پلی‌لیست تغییر کرده یا حذف شده است، یا حساب دیگری وارد شده است.
 

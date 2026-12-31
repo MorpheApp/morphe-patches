@@ -168,7 +168,9 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_title">पसंदीदा डाउनलोड ऑडियो भाषा</string>
   <string name="morphe_download_audio_language_summary">जिन वीडियो में इस भाषा में ऑडियो ट्रैक नहीं है, वे डिफ़ॉल्ट ट्रैक सहेजते हैं</string>
   <string name="morphe_download_audio_language_summary_default">डाउनलोड वीडियो का डिफ़ॉल्ट ऑडियो ट्रैक सहेजते हैं</string>
+  <string name="morphe_download_audio_language_summary_original">डाउनलोड, डब किए गए वर्ज़न के बजाय वीडियो के ओरिजिनल ऑडियो ट्रैक को सेव करते हैं</string>
   <string name="morphe_download_audio_language_entry_default">डिफ़ॉल्ट ऑडियो ट्रैक</string>
+  <string name="morphe_download_audio_language_entry_original">ओरिजिनल भाषा</string>
   <string name="morphe_download_quality_about_title">1080p उपलब्ध नहीं है</string>
   <string name="morphe_download_quality_about_summary">यदि इन-ऐप डाउनलोड 1080p विकल्प नहीं देते हैं, तो Advanced settings में \'Spoof device dimensions\' चालू करें</string>
   <string name="morphe_export_video_download_load_failed">वीडियो फॉर्मेट लोड नहीं किए जा सके</string>
@@ -213,7 +215,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">अध्याय हैप्टिक्स अक्षम करें</string>
   <string name="morphe_disable_haptic_feedback_precise_seeking_title">सटीक खोज हैप्टिक्स अक्षम करें</string>
   <string name="morphe_disable_haptic_feedback_seek_undo_title">खोज पूर्ववत हैप्टिक्स अक्षम करें</string>
-  <string name="morphe_disable_haptic_feedback_tap_and_hold_title">डिसेबल टैप ऐंड होल्ड हॅप्टिक्स</string>
+  <string name="morphe_disable_haptic_feedback_tap_and_hold_title">टैप और होल्ड हैप्टिक्स अक्षम करें</string>
   <string name="morphe_disable_haptic_feedback_zoom_title">ज़ूम हैप्टिक्स अक्षम करें</string>
   <!-- interaction.holdgesture.holdGesturePatch -->
   <string name="morphe_hold_gesture_screen_title">होल्ड जेस्चर</string>
@@ -269,7 +271,7 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcut_hold_speed_title">गति बढ़ाने के लिए स्पेस दबाकर रखें</string>
   <string name="morphe_keyboard_shortcut_hold_speed_summary">स्पेस दबाकर रखने से, बार-बार चलाने और रोकने के बजाय, आपके छोड़ने तक दोगुनी गति से प्ले होता है। स्पेस दबाने से अभी भी प्ले और पॉज़ होता है</string>
   <string name="morphe_keyboard_shortcut_seek_title">J और L पीछे और आगे करने के लिए हैं</string>
-  <string name="morphe_keyboard_shortcut_seek_length_title">पीछे और आगे जाने की लंबाई &amp;</string>
+  <string name="morphe_keyboard_shortcut_seek_length_title">पीछे और आगे जाने की लंबाई</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_5s">5 सेकंड</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_10s">10 सेकंड</string>
   <string name="morphe_keyboard_shortcut_seek_length_entry_15s">15 सेकंड</string>
@@ -861,10 +863,10 @@ Settings तक पहुँचने के लिए, निम्न के �
   <string name="morphe_you_button_account_switcher_title">अकाउंट स्विचर शॉर्टकट</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">अकाउंट स्विचर खोलने के लिए \'आप\' बटन को देर तक दबाएं</string>
-  <string name="morphe_you_tab_icon_title">\'You\' टैब आइकन</string>
+  <string name="morphe_you_tab_icon_title">आपका बटन आइकन</string>
   <string name="morphe_you_tab_icon_entry_account_picture">खाता चित्र</string>
   <string name="morphe_you_tab_icon_entry_generic">सामान्य खाता आइकन</string>
-  <string name="morphe_you_tab_icon_entry_library">वीडियो लाइब्रेरी आइकन, और टैब का नाम लाइब्रेरी है</string>
+  <string name="morphe_you_tab_icon_entry_library">वीडियो लाइब्रेरी आइकन, और बटन का नाम लाइब्रेरी है</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">ओवरले बटन</string>
   <string name="morphe_overlay_buttons_screen_summary">चुनें कि वीडियो प्लेयर पर कौन से बटन दिखाई दें</string>
@@ -956,7 +958,7 @@ Settings तक पहुँचने के लिए, निम्न के �
   <string name="morphe_captions_screen_title">कैप्शन</string>
   <string name="morphe_captions_enabled_title">Morphe कैप्शन सुविधाओं को सक्षम करें</string>
   <string name="morphe_captions_enabled_summary">Morphe द्वारा जोड़ी गई सभी कैप्शन सुविधाओं को अक्षम करने के लिए बंद करें</string>
-  <string name="morphe_captions_advanced_title">अधिक</string>
+  <string name="morphe_captions_advanced_title">उन्नत</string>
   <string name="morphe_captions_advanced_summary">कुकी और ट्रांसक्रिप्ट विकल्प</string>
   <string name="morphe_captions_languages_title">भाषा और अनुवाद</string>
   <string name="morphe_captions_presentation_title">दिखावट और व्यवहार</string>
@@ -965,7 +967,7 @@ Settings तक पहुँचने के लिए, निम्न के �
   <string name="morphe_community_captions_summary">सार्वजनिक सबटाइटल खोजने के लिए वर्तमान YouTube वीडियो ID को NekoCap पर भेजें। सबटाइटल सामग्री केवल तब प्राप्त की जाती है जब आप कोई ट्रैक चुनते हैं</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
   <string name="morphe_community_captions_track">"%1$s · %2$s
-%3$s · %4$s likes"</string>
+%3$s · %4$s लाइक्स"</string>
   <string name="morphe_community_captions_unknown_author">अज्ञात अनुवादक</string>
   <string name="morphe_community_captions_verified">सत्यापित</string>
   <string name="morphe_community_captions_unverified">अनवेरिफ़ाइड</string>
@@ -1947,7 +1949,7 @@ CC बटन वर्तमान वीडियो के लिए विज
   <string name="morphe_hide_shorts_video_description_title">वीडियो विवरण में छुपाएं</string>
   <string name="morphe_shorts_feed_category_title">Shorts फ़ीड</string>
   <!-- layout.hide.signintotvpopup.disableSignInToTVPopupPatch -->
-  <string name="morphe_disable_connect_your_devices_popup_title">\'कनेक्ट आपके डिवाइस\' पॉपअप अक्षम करें</string>
+  <string name="morphe_disable_connect_your_devices_popup_title">\'अपने डिवाइस कनेक्ट करें\' पॉपअप अक्षम करें</string>
   <string name="morphe_disable_sign_in_to_tv_popup_title">\'टीवी पर साइन इन करें\' पॉपअप बंद करें</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">वीडियो टाइमस्टैम्प छुपाएं</string>
@@ -2009,7 +2011,7 @@ CC बटन वर्तमान वीडियो के लिए विज
   <string name="morphe_miniplayer_hide_title_title">शीर्षक और चैनल छिपाएँ</string>
   <string name="morphe_miniplayer_not_available_title">अतिरिक्त मिनीप्लेयर</string>
   <string name="morphe_miniplayer_not_available_summary">YouTube ने सभी अतिरिक्त मिनीप्लेयर हटा दिए हैं। अधिक मिनीप्लेयर प्रकारों को रिस्टोर करने के लिए, YouTube 21.28.208 या उससे पुराने वर्ज़न को पैच करें</string>
-  <string name="morphe_miniplayer_opacity_title">ओवरले अस्पष्टता</string>
+  <string name="morphe_miniplayer_opacity_title">ओवरले अपारदर्शिता</string>
   <string name="morphe_miniplayer_restore_session_title">स्टार्टअप पर देखना जारी रखें</string>
   <string name="morphe_miniplayer_restore_session_summary">इस डिवाइस पर आपके प्लेबैक और क्यू को सेव करता है और YouTube शुरू होने पर इसे पॉज़ किया हुआ खोलता है</string>
   <string name="morphe_miniplayer_snap_to_sides_title">निकटतम किनारे पर स्नैप करें</string>
@@ -2156,7 +2158,7 @@ CC बटन वर्तमान वीडियो के लिए विज
   <string name="morphe_tint_player_icons_title">प्लेयर आइकन के लिए थीम का रंग उपयोग करें</string>
   <string name="morphe_tint_player_icons_summary">प्लेयर बटन सफेद के बजाय थीम के टेक्स्ट और आइकन रंग का उपयोग करते हैं। जो रंग वीडियो पर देखने के लिए बहुत गहरे हैं, उनका उपयोग नहीं किया जाता</string>
   <!-- layout.player.overlay.customPlayerOverlayOpacityPatch -->
-  <string name="morphe_player_overlay_opacity_title">प्लेयर ओवरले अस्पष्टता</string>
+  <string name="morphe_player_overlay_opacity_title">प्लेयर ओवरले अपारदर्शिता</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
   <string name="morphe_fullscreen_playlist_panel_title">फुलस्क्रीन में प्लेलिस्ट पैनल दिखाएं</string>
   <string name="morphe_fullscreen_playlist_panel_summary">फुलस्क्रीन प्लेयर के ऊपर प्लेलिस्ट पैनल खोलता है। बंद होने पर, टैबलेट पर पैनल खोलने से फुलस्क्रीन मोड समाप्त हो जाता है</string>
@@ -2283,7 +2285,7 @@ CC बटन वर्तमान वीडियो के लिए विज
   <string name="morphe_change_start_page_entry_news">समाचार</string>
   <string name="morphe_change_start_page_entry_notifications">सूचनाएं</string>
   <string name="morphe_change_start_page_entry_premium_member_hub">Premium सदस्य हब</string>
-  <string name="morphe_change_start_page_entry_purchases">खरीदें</string>
+  <string name="morphe_change_start_page_entry_purchases">खरीदारी</string>
   <string name="morphe_change_start_page_entry_shopping">खरीदारी</string>
   <string name="morphe_change_start_page_entry_sports">खेल</string>
   <string name="morphe_change_start_page_entry_virtual_reality">वर्चुअल रियलिटी</string>
@@ -2314,7 +2316,7 @@ CC बटन वर्तमान वीडियो के लिए विज
   <string name="morphe_gradient_loading_screen_summary">लोडिंग स्क्रीन पर एक ठोस रंग के बजाय एक ग्रेडिएंट पृष्ठभूमि दिखाता है</string>
   <string name="morphe_seekbar_custom_color_title">कस्टम सीकबार रंग सक्षम करें</string>
   <string name="morphe_seekbar_custom_color_ai_hint">वीडियो प्रोग्रेस बार का रंग, जो डिफ़ॉल्ट रूप से लाल होता है</string>
-  <string name="morphe_seekbar_custom_color_invalid">अमान्य सर्च बार रंग मूल्य</string>
+  <string name="morphe_seekbar_custom_color_invalid">अमान्य सीकबार रंग मान</string>
   <string name="morphe_seekbar_custom_color_accent_title">सीकबार एक्सेंट रंग</string>
   <string name="morphe_seekbar_custom_color_accent_summary">वीडियो प्रोग्रेस बार का माध्यमिक रंग सेट करें</string>
   <string name="morphe_seekbar_custom_color_primary_title">सीकबार रंग</string>
@@ -2653,9 +2655,19 @@ CC बटन वर्तमान वीडियो के लिए विज
   <string name="morphe_spoof_video_streams_about_720p_max">• गुणवत्ता 720p तक सीमित हो सकती है</string>
   <string name="morphe_spoof_video_streams_av1_title">\'Android VR\' / \'visionOS\' AV1 की अनुमति दें</string>
   <string name="morphe_spoof_video_streams_av1_summary">\'Android VR\' / \'visionOS\' क्लाइंट का उपयोग करते समय सॉफ़्टवेयर AV1 डिकोडिंग की अनुमति देता है</string>
-  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"इस सेटिंग को सक्षम करने से सॉफ्टवेयर AV1 डिकोडिंग का उपयोग हो सकता है।
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"इस सेटिंग को सक्षम करने से सॉफ़्टवेयर AV1 डिकोडिंग का उपयोग हो सकता है।
 
-AV1 के साथ वीडियो प्लेबैक में झटके आ सकते हैं या फ्रेम गिर सकते हैं"</string>
+AV1 के साथ वीडियो प्लेबैक में रुकावट आ सकती है या फ्रेम ड्रॉप हो सकते हैं"</string>
+  <string name="morphe_allow_software_av1_decoding_title">सॉफ़्टवेयर AV1 डिकोडिंग की अनुमति दें</string>
+  <string name="morphe_allow_software_av1_decoding_summary">यदि डिवाइस में हार्डवेयर AV1 डिकोडर नहीं है तो AV1 को डिकोड करने के लिए प्रोसेसर का उपयोग करता है। बैटरी लाइफ बहुत खराब हो सकती है। इसके लिए \'Video codec\' का \'Default\' पर सेट होना आवश्यक है</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"चेतावनी: बैटरी लाइफ काफी कम हो सकती है
+
+सॉफ्टवेयर AV1 डिकोडिंग पूरे वीडियो के लिए प्रोसेसर का उपयोग करता है:
+• आपकी बैटरी तेज़ी से खत्म होगी
+• डिवाइस ज़्यादा गर्म हो सकता है और धीमा हो सकता है
+• प्लेबैक अटक सकता है, फ्रेम ड्रॉप हो सकते हैं या फ्रीज़ हो सकता है
+
+इसे केवल तभी चालू करें यदि आप इन समस्याओं को स्वीकार करते हैं। यदि आप इन्हें नोटिस करते हैं, तो इस सेटिंग को बंद कर दें"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">प्लेयर जावास्क्रिप्ट वैरिएंट</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">स्पूफिंग को \'स्टैट्स फॉर नर्ड्स\' में दिखाएं</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2767,14 +2779,14 @@ AVC (H.264)
   <string name="morphe_series_tracker_clear_progress_message">यह हर वीडियो के लिए स्थितियां, देखी गई ओवरराइड और पुनः प्रारंभ चयन हटा देता है। सुरक्षित सीरीज और उनकी कैटलॉग बनी रहती हैं। यदि रिकॉर्डिंग सक्षम है तो नया प्लेबैक रिकॉर्ड किया जाएगा</string>
   <string name="morphe_series_tracker_clear_search">खोज साफ़ करें</string>
   <string name="morphe_series_tracker_completion_title">एपिसोड देखे गए के रूप में चिन्हित करें</string>
-  <string name="morphe_series_tracker_completion_summary">%1$s%% या कम से कम शेष 90 सेकंड के साथ देखा गया, या %2$s सेकंड शेष</string>
+  <string name="morphe_series_tracker_completion_summary">कम से कम %1$s%% देखा गया, शेष 90 सेकंड या उससे कम के साथ, या %2$s सेकंड शेष</string>
   <string name="morphe_series_tracker_completion_explanation">या तो थ्रेशोल्ड के बाद एक एपिसोड को स्वचालित रूप से देखा हुआ मार्क करें। प्रतिशत नियम के लिए शेष 90 सेकंड से अधिक नहीं होने की भी आवश्यकता होती है, इसलिए लंबे एपिसोड का अंत स्किप नहीं होता है। शेष समय का नियम एक मिनट से लंबे वीडियो पर लागू होता है; इसे अक्षम करने के लिए इसे 0 पर सेट करें। बदलाव भविष्य की प्रगति अपडेट पर लागू होंगे। मैन्युअल देखा/नहीं देखा चुना गया विकल्प बनाए रखे जाएंगे</string>
   <string name="morphe_series_tracker_completion_percent">देखा गया प्रतिशत (1-100)</string>
   <string name="morphe_series_tracker_completion_range">%1$s से %2$s तक मान दर्ज करें</string>
   <string name="morphe_series_tracker_completion_seconds">शेष सेकंड (0-300; 0 अक्षम करता है)</string>
   <string name="morphe_series_tracker_continue_series">%s जारी रखें</string>
   <string name="morphe_series_tracker_discovery_unavailable">कोई प्लेलिस्ट नहीं मिली</string>
-  <string name="morphe_series_tracker_empty_library">अपनी सीरीज की एपिसोड को ट्रैक करने के लिए प्लेलिस्ट का अनुसरण करें</string>
+  <string name="morphe_series_tracker_empty_library">अपनी सीरीज के एपिसोड को ट्रैक करने के लिए प्लेलिस्ट का अनुसरण करें</string>
   <string name="morphe_series_tracker_enable">स्थानीय ट्रैकिंग सक्षम करें</string>
   <string name="morphe_series_tracker_enable_short">सक्षम करें</string>
   <string name="morphe_series_tracker_episode_order">एपिसोड क्रम</string>
@@ -2883,7 +2895,7 @@ AVC (H.264)
   <string name="morphe_series_tracker_ui_use_automatic_status">स्वचालित स्थिति का उपयोग करें</string>
   <string name="morphe_series_tracker_ui_watch_history">देखने का इतिहास</string>
   <string name="morphe_series_tracker_unavailable_episode">अनुपलब्ध एपिसोड</string>
-  <string name="morphe_series_tracker_undo">पहले जैसा करें</string>
+  <string name="morphe_series_tracker_undo">पूर्ववत करें</string>
   <string name="morphe_series_tracker_untitled_episode">शीर्षकहीन एपिसोड</string>
   <string name="morphe_series_tracker_video_not_in_playlist">यह वीडियो इस प्लेलिस्ट में नहीं है</string>
   <string name="morphe_series_tracker_view_count">%s व्यूज़</string>
