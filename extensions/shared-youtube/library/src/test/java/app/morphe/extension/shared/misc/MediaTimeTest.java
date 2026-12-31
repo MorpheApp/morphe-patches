@@ -32,4 +32,11 @@ public class MediaTimeTest {
         assertEquals(-1, MediaTime.parse(""));
         assertEquals(-1, MediaTime.parse("1:75"));
     }
+
+    @Test
+    public void parsesTimestampsWithTextDirectionMarks() {
+        final char leftToRightEmbedding = 0x202A;
+        final char popDirectionalFormatting = 0x202C;
+        assertEquals(83_000, MediaTime.parse(leftToRightEmbedding + "1:23" + popDirectionalFormatting));
+    }
 }

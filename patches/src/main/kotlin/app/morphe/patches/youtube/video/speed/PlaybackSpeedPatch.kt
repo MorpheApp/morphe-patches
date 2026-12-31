@@ -20,6 +20,7 @@ import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.information.EXTENSION_CLASS
 import app.morphe.patches.youtube.video.speed.button.playbackSpeedButtonPatch
 import app.morphe.patches.youtube.video.speed.custom.customPlaybackSpeedPatch
+import app.morphe.patches.youtube.video.speed.remainingtime.remainingTimePatch
 import app.morphe.patches.youtube.video.speed.remember.rememberPlaybackSpeedPatch
 import app.morphe.patches.youtube.video.speed.shorts.shortsPlaybackSpeedFlyoutPatch
 import app.morphe.patches.youtube.video.speed.shorts.shortsSpeedLockPatch
@@ -38,11 +39,13 @@ internal val settingsMenuShortsSpeedGroup = mutableSetOf<BasePreference>()
 val playbackSpeedPatch = patch(
     name = "Playback speed",
     description = "Adds options to customize available playback speeds, set a default playback speed, " +
-        "and show a speed dialog button in the video player.",
+        "show a speed dialog button in the video player, " +
+        "and show the remaining time at the current playback speed.",
 ) {
     dependsOn(
         customPlaybackSpeedPatch,
         rememberPlaybackSpeedPatch,
+        remainingTimePatch,
         playbackSpeedButtonPatch,
         shortsPlaybackSpeedFlyoutPatch,
         shortsSpeedLockPatch,
