@@ -83,6 +83,11 @@ public final class QuickButtonsPatch {
             this.menuLabelNames = menuLabelNames;
         }
 
+        @Nullable
+        String getIconName() {
+            return iconName;
+        }
+
         private boolean isPostMenuAction() {
             return menuLabelNames.length > 0;
         }

@@ -32,10 +32,12 @@ import app.morphe.extension.reddit.patches.NavigationProfileButtonPatch;
 import app.morphe.extension.reddit.patches.RecentlyVisitedLimitPatch;
 import app.morphe.extension.reddit.patches.SettingsInSidebarPatch;
 import app.morphe.extension.reddit.patches.SubredditCreateButtonPatch;
+import app.morphe.extension.reddit.patches.TopBarPreview;
 import app.morphe.extension.reddit.patches.TopBarPreview.Scene;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.GlassNavigationBarPresetPreference;
+import app.morphe.extension.reddit.settings.preference.LivePreviewPreference;
 import app.morphe.extension.reddit.settings.preference.NavigationBarPreviewPreference;
 import app.morphe.extension.reddit.settings.preference.NavigationBarSeekBarPreference;
 import app.morphe.extension.reddit.settings.preference.NavigationBarTabsPreference;
@@ -43,7 +45,6 @@ import app.morphe.extension.reddit.settings.preference.NavigationProfileButtonPr
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.StartPagePreference;
-import app.morphe.extension.reddit.settings.preference.TopBarPreviewPreference;
 import app.morphe.extension.reddit.settings.preference.TopBarSeekBarPreference;
 import app.morphe.extension.shared.Utils;
 
@@ -191,7 +192,9 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
 
         if (GlassNavigationBarPatch.isSearchButtonSupported()) {
             addSection(context, glassPage, "morphe_glass_navigation_bar_category_search_tabs", searchAndTabs -> {
-                searchAndTabs.addPreference(new TopBarPreviewPreference(context, Scene.HOME));
+                searchAndTabs.addPreference(new LivePreviewPreference(
+                        context, "morphe_top_bar_preview_home",
+                        ctx -> new TopBarPreview(ctx, Scene.HOME)));
                 addSwitches(searchAndTabs, Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON);
                 addList(searchAndTabs, Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE);
                 addSwitches(searchAndTabs,
@@ -253,7 +256,9 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
 
     private void addTopBarPreferences(Context context, PreferenceGroup group) {
         if (CollapsedHeadersPatch.isPatchIncluded()) {
-            group.addPreference(new TopBarPreviewPreference(context, Scene.COMMUNITY));
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_top_bar_preview_community",
+                    ctx -> new TopBarPreview(ctx, Scene.COMMUNITY)));
             addSwitches(group, Settings.COLLAPSED_PAGE_HEADERS);
         }
 

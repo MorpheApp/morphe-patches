@@ -13,31 +13,32 @@ import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
-import app.morphe.extension.reddit.patches.TopBarPreview;
-import app.morphe.extension.reddit.patches.TopBarPreview.Scene;
+import app.morphe.extension.reddit.patches.LivePreview;
 import app.morphe.extension.shared.settings.preference.SettingsPreviewPreference;
 
 /**
- * Row with a live {@link TopBarPreview}, which follows the saved settings.
+ * Row with a live {@link LivePreview}, which follows the saved settings.
  */
-public final class TopBarPreviewPreference extends SettingsPreviewPreference {
+public final class LivePreviewPreference extends SettingsPreviewPreference {
 
-    private final Scene scene;
+    public interface PreviewFactory {
+        LivePreview create(Context context);
+    }
+
+    private final PreviewFactory factory;
     @Nullable
-    private TopBarPreview preview;
+    private LivePreview preview;
 
-    public TopBarPreviewPreference(Context context, Scene scene) {
-        super(context, switch (scene) {
-            case HOME -> "morphe_top_bar_preview_home";
-            case SCROLLING -> "morphe_top_bar_preview_scrolling";
-            case COMMUNITY -> "morphe_top_bar_preview_community";
-        });
-        this.scene = scene;
+    public LivePreviewPreference(Context context, String key, PreviewFactory factory) {
+        super(context, key);
+        this.factory = factory;
+        // Avoid recycling views between preferences that host different preview scenes.
+        setRecycleEnabled(false);
     }
 
     @Override
     protected View createView(Context context) {
-        preview = new TopBarPreview(context, scene);
+        preview = factory.create(context);
         return createRow(preview, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 

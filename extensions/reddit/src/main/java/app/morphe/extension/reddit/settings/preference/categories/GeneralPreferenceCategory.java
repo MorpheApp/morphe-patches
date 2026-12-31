@@ -33,11 +33,13 @@ import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeColorRole;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
+import app.morphe.extension.reddit.patches.TopBarPreview;
 import app.morphe.extension.reddit.patches.TopBarPreview.Scene;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.CustomFontFilePreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontTogglePreference;
 import app.morphe.extension.reddit.settings.preference.ForceSystemFontPreference;
+import app.morphe.extension.reddit.settings.preference.LivePreviewPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.PostCardSeekBarPreference;
 import app.morphe.extension.reddit.settings.preference.PostCardStylePreviewPreference;
@@ -46,7 +48,6 @@ import app.morphe.extension.reddit.settings.preference.ThemeCardsPreference;
 import app.morphe.extension.reddit.settings.preference.ThemePresetPreference;
 import app.morphe.extension.reddit.settings.preference.ThemePreviewPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeWallpaperPreference;
-import app.morphe.extension.reddit.settings.preference.TopBarPreviewPreference;
 import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
@@ -229,7 +230,9 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
 
     private void addScreenPreferences(Context context, PreferenceGroup group) {
         if (ImmersiveModePatch.isPatchIncluded() || SeeThroughStatusBarPatch.isPatchIncluded()) {
-            group.addPreference(new TopBarPreviewPreference(context, Scene.SCROLLING));
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_top_bar_preview_scrolling",
+                    ctx -> new TopBarPreview(ctx, Scene.SCROLLING)));
         }
 
         if (ImmersiveModePatch.isPatchIncluded()) {
