@@ -20,10 +20,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -36,6 +32,7 @@ import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.PlayerResp
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.VideoDetails;
 import app.morphe.extension.shared.patches.AudioTrackTags;
 import app.morphe.extension.shared.patches.BaseInAppDownloadsPatch;
+import app.morphe.extension.shared.requests.FutureUtils;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
@@ -218,7 +215,7 @@ final class CastStreams {
                 captions.add(new Captions(track.getVssId(), track.getLanguageCode(), track.getBaseUrl()));
             }
         }
-        return new CastStreams(videoId, title.isEmpty() ? videoId : title, duration,
+        return new CastStreams(videoId, title, duration,
                 data.client().getUserAgent(), Collections.unmodifiableList(streams),
                 Collections.unmodifiableList(captions));
     }
@@ -226,21 +223,19 @@ final class CastStreams {
     /**
      * The TV client answers without a title, so another client is asked, which must not delay the cast for long.
      * The app still has the title of the previous video when it casts the next one.
+     *
+     * @return The title, or the video id if no client answers with a title in time.
      */
     private static String title(String videoId, VideoDetails details, ClientType streamsClient) {
         if (!details.getTitle().isEmpty()) {
             return details.getTitle();
         }
-        Future<String> title = Utils.submitOnBackgroundThread(
-                () -> BaseInAppDownloadsPatch.detailsWithTitle(videoId, details, streamsClient).getTitle());
-        try {
-            return title.get(TITLE_TIMEOUT_MILLISECONDS, TimeUnit.MILLISECONDS);
-        } catch (InterruptedException ex) {
-            Thread.currentThread().interrupt();
-        } catch (ExecutionException | TimeoutException ex) {
-            Logger.printInfo(() -> "No title for: " + videoId, ex);
-        }
-        return "";
+        @Nullable VideoDetails detailsWithTitle = FutureUtils.getOrNull(Utils.submitOnBackgroundThread(
+                () -> BaseInAppDownloadsPatch.detailsWithTitle(videoId, details, streamsClient)),
+                TITLE_TIMEOUT_MILLISECONDS, "Cast title");
+        return detailsWithTitle == null || detailsWithTitle.getTitle().isEmpty()
+                ? videoId
+                : detailsWithTitle.getTitle();
     }
 
     /**

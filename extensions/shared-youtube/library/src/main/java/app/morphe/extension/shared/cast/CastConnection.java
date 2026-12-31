@@ -75,8 +75,8 @@ public final class CastConnection implements Closeable {
     /**
      * The receiver refuses other playback rates.
      */
-    public static final double MIN_PLAYBACK_RATE = 0.5;
-    public static final double MAX_PLAYBACK_RATE = 2;
+    public static final float MIN_PLAYBACK_RATE = 0.5f;
+    public static final float MAX_PLAYBACK_RATE = 2;
 
     public interface Listener {
         /**
@@ -180,6 +180,10 @@ public final class CastConnection implements Closeable {
      * Request id of the last load. Failures of other requests do not end the cast.
      */
     private int activeLoadRequestId = -1;
+    /**
+     * Url of the last load, or empty if nothing was loaded.
+     */
+    private String loadedUrl = "";
 
     public CastConnection(InetAddress host, int port) throws IOException {
         try {
@@ -236,8 +240,18 @@ public final class CastConnection implements Closeable {
 
     /**
      * Starts the Default Media Receiver and connects to it. Blocks until it runs.
+     * Closes this connection if it does not start.
      */
     public void launch() throws IOException, JSONException {
+        try {
+            launchAndConnect();
+        } catch (IOException | JSONException ex) {
+            close();
+            throw ex;
+        }
+    }
+
+    private void launchAndConnect() throws IOException, JSONException {
         send(RECEIVER_ID, NAMESPACE_CONNECTION, new JSONObject().put("type", "CONNECT"));
         send(RECEIVER_ID, NAMESPACE_RECEIVER, new JSONObject()
                 .put("type", "LAUNCH")
@@ -272,7 +286,9 @@ public final class CastConnection implements Closeable {
             throws IOException, JSONException {
         final int loadRequestId = requestId.getAndIncrement();
         // Media loaded into a running receiver app replaces the media of the previous load.
-        final int previousSessionId = mediaSessionId.get();
+        int previousSessionId = mediaSessionId.get();
+        final String previousUrl = loadedUrl;
+        loadedUrl = url;
         send(transportId, NAMESPACE_MEDIA, new JSONObject()
                 .put("type", "LOAD")
                 .put("requestId", loadRequestId)
@@ -304,6 +320,10 @@ public final class CastConnection implements Closeable {
                         continue;
                     }
                     JSONObject status = statuses.getJSONObject(0);
+                    if (!previousUrl.equals(url) && isStatusOf(status, previousUrl)) {
+                        // The previous load was replaced before any status of it was read.
+                        previousSessionId = status.optInt("mediaSessionId");
+                    }
                     if (previousSessionId != 0 && status.optInt("mediaSessionId") == previousSessionId) {
                         continue;
                     }
@@ -479,8 +499,8 @@ public final class CastConnection implements Closeable {
     /**
      * @param rate From {@link #MIN_PLAYBACK_RATE} to {@link #MAX_PLAYBACK_RATE}. A load resets it to 1.
      */
-    public void setPlaybackRate(double rate) throws IOException, JSONException {
-        sendMediaCommand("SET_PLAYBACK_RATE", "playbackRate", rate);
+    public void setPlaybackRate(float rate) throws IOException, JSONException {
+        sendMediaCommand("SET_PLAYBACK_RATE", "playbackRate", (double) rate);
     }
 
     /**
@@ -657,6 +677,11 @@ public final class CastConnection implements Closeable {
             command.put(parameter, value);
         }
         send(transportId, NAMESPACE_MEDIA, command);
+    }
+
+    private static boolean isStatusOf(JSONObject status, String url) {
+        @Nullable JSONObject media = status.optJSONObject("media");
+        return media != null && url.equals(media.optString("contentId"));
     }
 
     private void updateMediaSessionId(JSONObject status) {

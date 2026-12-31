@@ -134,12 +134,17 @@ final class CastPlayback {
      */
     static void changeVolume(double level) {
         CastPlayback playback = CastAdFreeService.current();
-        CastMediaSession session = playback == null ? null : playback.mediaSession;
+        if (playback == null) {
+            return;
+        }
+        CastMediaSession session = playback.mediaSession;
+        CastConnection castConnection = playback.connection;
         if (session != null) {
             session.changeVolume(level);
-        } else {
-            // No video is loaded yet.
-            command(connection -> connection.setVolume(level));
+        } else if (castConnection != null && castConnection.isLaunched()) {
+            // No video is loaded yet. Before the launch the app does not know the volume of the device and
+            // assumes 100%, so a volume key could make a quiet device loud.
+            playback.sendCommand(connection -> connection.setVolume(level));
         }
     }
 
@@ -163,7 +168,7 @@ final class CastPlayback {
      * @return The nearest speed the Cast device can play.
      */
     static float castSpeed(float speed) {
-        return (float) Math.max(CastConnection.MIN_PLAYBACK_RATE, Math.min(CastConnection.MAX_PLAYBACK_RATE, speed));
+        return Utils.clamp(speed, CastConnection.MIN_PLAYBACK_RATE, CastConnection.MAX_PLAYBACK_RATE);
     }
 
     /**
@@ -315,8 +320,8 @@ final class CastPlayback {
     private void runCast(Video first, InetAddress host, int port) {
         // A device that cannot play the next video would go on with the previous one.
         boolean failed = true;
-        @Nullable CastConnection castConnection = null;
         try {
+            @Nullable CastConnection castConnection = null;
             @Nullable CastStreamServer streamServer = null;
             @Nullable Video video = first;
             for (int load = 0; video != null; load++) {
@@ -399,9 +404,6 @@ final class CastPlayback {
             Logger.printException(() -> "runCast failure", ex);
         } finally {
             Thread thread = Thread.currentThread();
-            if (castConnection != null && worker != thread && !castConnection.isLaunched()) {
-                castConnection.close();
-            }
             final boolean stopReceiverApp = failed;
             Utils.runOnMainThread(() -> {
                 // The cast can be replaced before the main thread runs this.

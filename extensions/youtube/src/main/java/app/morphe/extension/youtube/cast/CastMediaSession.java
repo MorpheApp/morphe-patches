@@ -21,6 +21,8 @@ import androidx.annotation.Nullable;
 
 import org.json.JSONObject;
 
+import app.morphe.extension.shared.Utils;
+
 /**
  * Media session of a cast, so the system media controls, the lock screen and the volume keys
  * control the playback on the Cast device.
@@ -95,7 +97,7 @@ final class CastMediaSession {
             }
 
             private void setVolume(int newVolume) {
-                final int clamped = Math.max(0, Math.min(MAX_VOLUME, newVolume));
+                final int clamped = Utils.clamp(newVolume, 0, MAX_VOLUME);
                 setCurrentVolume(clamped);
                 controls.setVolume((double) clamped / MAX_VOLUME);
             }

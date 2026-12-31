@@ -192,20 +192,26 @@ final class CastSpeaker implements Speaker {
     }
 
     private void loadPending() {
-        @Nullable Load load = pendingLoad.getAndSet(null);
-        if (load == null || stopped) {
+        if (pendingLoad.get() == null || stopped) {
             return;
         }
         try {
             CastConnection castConnection = connection;
             if (castConnection == null || castConnection.isClosed()) {
-                castConnection = launch();
+                castConnection = new CastConnection(device.host(), device.port());
+                castConnection.launch();
                 connection = castConnection;
                 if (stopped) {
                     // Stopped during the launch, when there was no connection to stop yet.
                     closeReceiverApp();
                     return;
                 }
+            }
+
+            // Taken after the launch, as a track change during it replaces the stream.
+            @Nullable Load load = pendingLoad.getAndSet(null);
+            if (load == null) {
+                return;
             }
 
             CastConnection.Listener listener = createListener();
@@ -240,18 +246,9 @@ final class CastSpeaker implements Speaker {
         }
     }
 
-    private CastConnection launch() throws IOException, JSONException {
-        CastConnection castConnection = new CastConnection(device.host(), device.port());
-        try {
-            castConnection.launch();
-            return castConnection;
-        } catch (IOException | JSONException ex) {
-            castConnection.close();
-            throw ex;
-        }
-    }
-
     private void onFailed() {
+        // Otherwise the worker connects again for it.
+        pendingLoad.set(null);
         Utils.showToastLong(str("morphe_music_casting_connection_failed", name()));
         SpeakerManager.onSpeakerLost(this, false);
         closeReceiverApp();
