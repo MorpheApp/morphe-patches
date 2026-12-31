@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/7376
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -9,6 +9,8 @@ package app.morphe.extension.music.patches.casting;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertSame;
 
 import org.junit.After;
 import org.junit.Test;
@@ -21,8 +23,8 @@ import app.morphe.extension.shared.cast.CastDeviceFinder.CastDevice;
 public class CastSpeakerTest {
 
     private static final InetAddress HOST = InetAddress.getLoopbackAddress();
-    private static final CastDevice SPEAKER = new CastDevice("Speaker", HOST, 8009);
-    private static final CastDevice SPEAKER_PAIR = new CastDevice("Speaker pair", HOST, 32000);
+    private static final CastDevice SPEAKER = new CastDevice("id1", "Speaker", HOST, 8009);
+    private static final CastDevice SPEAKER_PAIR = new CastDevice("id2", "Speaker pair", HOST, 32000);
 
     @After
     public void removeSpeakers() {
@@ -34,20 +36,35 @@ public class CastSpeakerTest {
         return CastSpeaker.getFound().stream().map(CastSpeaker::name).toList();
     }
 
+    private static List<CastSpeaker> find(CastDevice... devices) {
+        for (CastDevice device : devices) {
+            CastSpeaker.update(device, true);
+        }
+        assertEquals(List.of("Speaker", "Speaker pair"), foundNames());
+        return CastSpeaker.getFound();
+    }
+
     /**
      * A stereo pair or speaker group is announced on the address of one of its speakers, with another port.
      */
     @Test
     public void speakerGroupIsListedNextToTheSpeakerThatHostsIt() {
-        CastSpeaker.update(SPEAKER, true);
-        CastSpeaker.update(SPEAKER_PAIR, true);
-        // Each search finds the same devices again.
-        CastSpeaker.update(SPEAKER, true);
-
-        assertEquals(List.of("Speaker", "Speaker pair"), foundNames());
+        List<CastSpeaker> found = find(SPEAKER, SPEAKER_PAIR);
         // The list marks the active speaker by its id.
-        List<CastSpeaker> found = CastSpeaker.getFound();
         assertNotEquals(found.get(0).id(), found.get(1).id());
+        // Each search finds the same devices again, and a speaker keeps its connection.
+        assertEquals(found, find(SPEAKER, SPEAKER_PAIR));
+    }
+
+    @Test
+    public void movedSpeakerGroupReplacesItsOldEntry() {
+        List<CastSpeaker> found = find(SPEAKER, SPEAKER_PAIR);
+        List<CastSpeaker> foundAfterMove = find(new CastDevice("id2", "Speaker pair", HOST, 32001));
+
+        assertSame(found.get(0), foundAfterMove.get(0));
+        assertNotSame(found.get(1), foundAfterMove.get(1));
+        // If it is the active speaker, the list still marks it.
+        assertEquals(found.get(1).id(), foundAfterMove.get(1).id());
     }
 
     /**

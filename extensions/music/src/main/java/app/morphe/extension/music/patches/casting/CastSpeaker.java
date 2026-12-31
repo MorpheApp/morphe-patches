@@ -100,14 +100,16 @@ final class CastSpeaker implements Speaker {
     }
 
     /**
-     * Adds a device that can play, and removes one that no longer can, such as after it was paired.
+     * Adds a device that can play, or replaces it if its name or address changed. Removes a device that
+     * no longer can play, such as after it was paired.
+     * If it is the active speaker, the replaced one keeps its connection until it is disconnected.
      */
     static void update(CastDeviceFinder.CastDevice device, boolean canPlay) {
-        CastSpeaker speaker = new CastSpeaker(device);
         if (canPlay) {
-            found.putIfAbsent(speaker.id(), speaker);
+            found.compute(device.id(), (id, speaker) ->
+                    speaker != null && speaker.device.equals(device) ? speaker : new CastSpeaker(device));
         } else {
-            found.remove(speaker.id());
+            found.remove(device.id());
         }
     }
 
@@ -135,11 +137,11 @@ final class CastSpeaker implements Speaker {
     }
 
     /**
-     * Includes the port, as a speaker group or stereo pair has the address of one of its speakers.
+     * Not the address, as a speaker group or stereo pair has the address of one of its speakers.
      */
     @Override
     public String id() {
-        return "cast:" + ip() + ":" + device.port();
+        return "cast:" + device.id();
     }
 
     @Override
