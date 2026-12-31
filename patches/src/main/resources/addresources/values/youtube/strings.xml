@@ -2322,7 +2322,8 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
 
     <!-- layout.subscriptions.restoreOldSubscriptionsLayoutPatch -->
     <string name="morphe_restore_old_subscriptions_layout_title">Restore old Subscriptions layout</string>
-    <string name="morphe_restore_old_subscriptions_layout_summary">Test build: pull down to refresh the Subscriptions tab to load only the posts of the subscribed channels</string>
+    <!-- 'Posts' and 'All' should be translated using the same localized wording YouTube displays for the chips. -->
+    <string name="morphe_restore_old_subscriptions_layout_summary">Pulling down to refresh the Subscriptions tab shows only the posts of the subscribed channels. To show the videos again, tap \'All\' or restart the app. Useful if the \'Posts\' chip is missing</string>
 
     <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
     <string name="morphe_ryd_feed_counts_position_title">Feed thumbnail like position</string>

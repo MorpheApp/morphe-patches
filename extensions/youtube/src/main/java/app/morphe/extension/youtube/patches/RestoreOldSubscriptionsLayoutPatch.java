@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/7363
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -24,7 +24,9 @@ import app.morphe.extension.youtube.settings.Settings;
 /**
  * YouTube replaces the posts of the subscribed channels in the Subscriptions tab with shelves of
  * community posts, for the accounts of an A/B test. These accounts also have no "Posts" chip.
- * Refreshing the Subscriptions tab sends the request of the "Posts" chip instead.
+ * Pulling down to refresh the Subscriptions tab sends the token of the "Posts" chip instead,
+ * so the tab then shows only these posts. The "All" chip shows the videos again, also after
+ * the next refresh, as the token of a refresh has params after a chip was tapped.
  */
 @SuppressWarnings("unused")
 public final class RestoreOldSubscriptionsLayoutPatch {
@@ -39,21 +41,29 @@ public final class RestoreOldSubscriptionsLayoutPatch {
     private static final int TOKEN_FIELD = 80226972;
     private static final int TOKEN_BROWSE_ID_FIELD = 2;
     /**
-     * Only refreshing the tab without a selected chip sends a token without params.
+     * Only a refresh before any chip was tapped sends a token without params.
+     * Loading more items and the refresh of a list of posts send a token with params.
      */
     private static final int TOKEN_PARAMS_FIELD = 3;
 
     private static final int PARAMS_FILTER_FIELD = 49;
+    /**
+     * Empty in the tokens of all chips.
+     */
     private static final int PARAMS_UNKNOWN_FIELD = 72;
     private static final int FILTER_CHIP_FIELD = 6;
 
+    /**
+     * The server picks the list by the type of the chip. It ignores the name, which is not localized,
+     * and the index, which depends on the chips that the account has.
+     */
     private static final int CHIP_TYPE_FIELD = 2;
     private static final int CHIP_TYPE_VALUE_FIELD = 1;
     private static final int CHIP_TYPE_POSTS = 8;
     private static final int CHIP_NAME_FIELD = 3;
     private static final String CHIP_NAME_POSTS = "Posts";
-    private static final int CHIP_UNKNOWN_FIELD = 9;
-    private static final int CHIP_UNKNOWN_VALUE = 4;
+    private static final int CHIP_INDEX_FIELD = 9;
+    private static final int CHIP_INDEX_POSTS = 4;
 
     /**
      * Injection point.
@@ -61,7 +71,12 @@ public final class RestoreOldSubscriptionsLayoutPatch {
     @Nullable
     public static byte[] overrideRequestBody(@Nullable String url, Map<String, String> headers, @Nullable byte[] body) {
         try {
-            if (!RESTORE_OLD_SUBSCRIPTIONS_LAYOUT || url == null || body == null || !url.contains(BROWSE_PATH)) {
+            if (!RESTORE_OLD_SUBSCRIPTIONS_LAYOUT || url == null || body == null
+                    || !BROWSE_PATH.equals(Uri.parse(url).getPath())) {
+                return body;
+            }
+            // The tab would be empty, and would load more posts without end.
+            if (Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get()) {
                 return body;
             }
 
@@ -96,7 +111,7 @@ public final class RestoreOldSubscriptionsLayoutPatch {
                 ProtoNode.encodeMessage(CHIP_TYPE_FIELD, ProtoNode.encode(
                         output -> output.writeInt32(CHIP_TYPE_VALUE_FIELD, CHIP_TYPE_POSTS))),
                 ProtoNode.encodeString(CHIP_NAME_FIELD, CHIP_NAME_POSTS),
-                ProtoNode.encode(output -> output.writeInt32(CHIP_UNKNOWN_FIELD, CHIP_UNKNOWN_VALUE))
+                ProtoNode.encode(output -> output.writeInt32(CHIP_INDEX_FIELD, CHIP_INDEX_POSTS))
         );
         byte[] params = ProtoNode.concat(
                 ProtoNode.encodeMessage(PARAMS_FILTER_FIELD,

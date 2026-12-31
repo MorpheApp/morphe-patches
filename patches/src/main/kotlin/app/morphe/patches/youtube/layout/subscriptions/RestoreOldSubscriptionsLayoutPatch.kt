@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/7363
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -22,7 +22,7 @@ private const val EXTENSION_CLASS =
 @Suppress("unused")
 val restoreOldSubscriptionsLayoutPatch = patch(
     name = "Restore old Subscriptions layout",
-    description = "Adds an option to show the posts of the subscribed channels in the Subscriptions tab, " +
+    description = "Adds an option to show the posts of the subscribed channels when the Subscriptions tab is refreshed, " +
             "if YouTube replaces them with shelves of community posts.",
 ) {
     dependsOn(
