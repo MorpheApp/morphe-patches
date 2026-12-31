@@ -65,6 +65,10 @@ public class CastSpeakerTest {
         assertNotSame(found.get(1), foundAfterMove.get(1));
         // If it is the active speaker, the list still marks it.
         assertEquals(found.get(1).id(), foundAfterMove.get(1).id());
+
+        // The old address times out after the new one answered.
+        CastSpeaker.update(SPEAKER_PAIR, null);
+        assertEquals(foundAfterMove, CastSpeaker.getFound());
     }
 
     /**
@@ -83,5 +87,11 @@ public class CastSpeakerTest {
         CastSpeaker.update(SPEAKER, false);
         CastSpeaker.update(SPEAKER_PAIR, true);
         assertEquals(List.of("Speaker pair"), foundNames());
+    }
+
+    @Test
+    public void speakerThatDoesNotAnswerIsListed() {
+        CastSpeaker.update(SPEAKER, null);
+        assertEquals(List.of("Speaker"), foundNames());
     }
 }

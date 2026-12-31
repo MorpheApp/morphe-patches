@@ -91,7 +91,7 @@ final class CastSpeaker implements Speaker {
      */
     static void onFound(CastDeviceFinder.CastDevice device, Runnable onUpdated) {
         Utils.runOnBackgroundThread(() -> {
-            final boolean canPlay = canPlay(device);
+            @Nullable Boolean canPlay = canPlay(device);
             Utils.runOnMainThread(() -> {
                 update(device, canPlay);
                 onUpdated.run();
@@ -103,9 +103,14 @@ final class CastSpeaker implements Speaker {
      * Adds a device that can play, or replaces it if its name or address changed. Removes a device that
      * no longer can play, such as after it was paired.
      * If it is the active speaker, the replaced one keeps its connection until it is disconnected.
+     *
+     * @param canPlay Null if the device did not answer. It is listed, but replaces nothing, as this can be
+     *                the old address of a speaker group that moved, which times out after the new one answered.
      */
-    static void update(CastDeviceFinder.CastDevice device, boolean canPlay) {
-        if (canPlay) {
+    static void update(CastDeviceFinder.CastDevice device, @Nullable Boolean canPlay) {
+        if (canPlay == null) {
+            found.putIfAbsent(device.id(), new CastSpeaker(device));
+        } else if (canPlay) {
             found.compute(device.id(), (id, speaker) ->
                     speaker != null && speaker.device.equals(device) ? speaker : new CastSpeaker(device));
         } else {
@@ -115,9 +120,10 @@ final class CastSpeaker implements Speaker {
 
     /**
      * @return False if the device answers that it cannot play, such as a speaker of a stereo pair.
-     *         A device that does not answer is still listed.
+     *         Null if it does not answer.
      */
-    private static boolean canPlay(CastDeviceFinder.CastDevice device) {
+    @Nullable
+    private static Boolean canPlay(CastDeviceFinder.CastDevice device) {
         try (CastConnection castConnection = new CastConnection(device.host(), device.port())) {
             final boolean canLaunch = castConnection.canLaunch();
             if (!canLaunch) {
@@ -126,7 +132,7 @@ final class CastSpeaker implements Speaker {
             return canLaunch;
         } catch (IOException | JSONException ex) {
             Logger.printInfo(() -> "Could not ask if the Cast device can play: " + device, ex);
-            return true;
+            return null;
         }
     }
 
