@@ -169,10 +169,8 @@ final class SpeakerBottomSheet {
         if (castDeviceFinder != null) {
             castDeviceFinder.stop();
         }
-        castDeviceFinder = new CastDeviceFinder(context, true, device -> {
-            CastSpeaker.onFound(device);
-            showDevices();
-        });
+        castDeviceFinder = new CastDeviceFinder(context, true,
+                device -> CastSpeaker.onFound(device, this::showDevices));
         castDeviceFinder.start();
     }
 

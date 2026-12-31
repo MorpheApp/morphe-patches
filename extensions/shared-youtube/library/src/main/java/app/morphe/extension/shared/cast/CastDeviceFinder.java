@@ -23,7 +23,6 @@ import java.net.InetAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
@@ -34,7 +33,11 @@ import app.morphe.extension.shared.Utils;
  */
 public final class CastDeviceFinder {
 
-    public record CastDevice(String name, InetAddress host, int port) {
+    /**
+     * @param id Stays the same when the address or port changes, such as when a speaker group moves to
+     *           another one of its speakers.
+     */
+    public record CastDevice(String id, String name, InetAddress host, int port) {
         @NonNull
         @Override
         public String toString() {
@@ -43,6 +46,10 @@ public final class CastDeviceFinder {
     }
 
     private static final String SERVICE_TYPE = "_googlecast._tcp";
+    /**
+     * TXT record key of the id of the device or speaker group.
+     */
+    private static final String ID_KEY = "id";
     /**
      * TXT record key of the name the user gave the device.
      */
@@ -318,7 +325,8 @@ public final class CastDeviceFinder {
     private void onResolved(NsdServiceInfo service, @Nullable InetAddress host) {
         resolving = false;
         if (!stopped && host != null && (includeSpeakers || hasVideoOutput(service))) {
-            onFound.accept(new CastDevice(getName(service), host, service.getPort()));
+            onFound.accept(new CastDevice(getText(service, ID_KEY), getText(service, FRIENDLY_NAME_KEY),
+                    host, service.getPort()));
         }
         resolveNext();
     }
@@ -340,11 +348,13 @@ public final class CastDeviceFinder {
         }
     }
 
-    private static String getName(NsdServiceInfo service) {
-        Map<String, byte[]> attributes = service.getAttributes();
-        @Nullable byte[] name = attributes.get(FRIENDLY_NAME_KEY);
-        return name != null && name.length > 0
-                ? new String(name, StandardCharsets.UTF_8)
+    /**
+     * @return The value in the TXT record of the service, or the name of the service if there is none.
+     */
+    private static String getText(NsdServiceInfo service, String key) {
+        @Nullable byte[] value = service.getAttributes().get(key);
+        return value != null && value.length > 0
+                ? new String(value, StandardCharsets.UTF_8)
                 : service.getServiceName();
     }
 }

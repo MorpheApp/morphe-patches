@@ -119,6 +119,7 @@ public final class CastConnection implements Closeable {
      * How long a read waits for a message, so the reader can stop to load another video.
      */
     private static final int READ_TIMEOUT_MILLISECONDS = 500;
+    private static final int AVAILABILITY_TIMEOUT_MILLISECONDS = 5_000;
     private static final int LAUNCH_TIMEOUT_MILLISECONDS = 20_000;
     /**
      * Time for the receiver to start playing after a load, including its first buffering.
@@ -186,6 +187,34 @@ public final class CastConnection implements Closeable {
      */
     public double getVolumeLevel() {
         return volumeLevel;
+    }
+
+    /**
+     * Asks the device if it can start the Default Media Receiver, without starting it.
+     * Blocks until the device answers.
+     *
+     * @return If {@link #launch} can work. The speakers of a stereo pair refuse it, as only the pair plays.
+     */
+    public boolean canLaunch() throws IOException, JSONException {
+        send(RECEIVER_ID, NAMESPACE_CONNECTION, new JSONObject().put("type", "CONNECT"));
+        send(RECEIVER_ID, NAMESPACE_RECEIVER, new JSONObject()
+                .put("type", "GET_APP_AVAILABILITY")
+                .put("appId", new JSONArray().put(DEFAULT_MEDIA_RECEIVER_APP_ID))
+                .put("requestId", requestId.getAndIncrement()));
+
+        final long deadline = System.currentTimeMillis() + AVAILABILITY_TIMEOUT_MILLISECONDS;
+        while (System.currentTimeMillis() < deadline) {
+            @Nullable CastMessage message = read();
+            if (message == null) {
+                continue;
+            }
+            @Nullable JSONObject availability = new JSONObject(message.getPayloadUtf8())
+                    .optJSONObject("availability");
+            if (availability != null) {
+                return !"APP_UNAVAILABLE".equals(availability.optString(DEFAULT_MEDIA_RECEIVER_APP_ID));
+            }
+        }
+        throw new IOException("No answer to the app availability");
     }
 
     /**

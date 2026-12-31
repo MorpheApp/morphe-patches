@@ -44,7 +44,7 @@ final class CastSpeaker implements Speaker {
     private static final int MAX_VOLUME = 100;
 
     /**
-     * The Cast devices found, by their address.
+     * The Cast devices found, by their id.
      */
     private static final Map<String, CastSpeaker> found = new ConcurrentHashMap<>();
 
@@ -85,10 +85,55 @@ final class CastSpeaker implements Speaker {
     }
 
     /**
-     * Adds a device the Cast device finder found.
+     * Asks a device the Cast device finder found if it can play, and updates the devices found.
+     *
+     * @param onUpdated Called on the main thread once the device answered.
      */
-    static void onFound(CastDeviceFinder.CastDevice device) {
-        found.putIfAbsent(device.host().getHostAddress(), new CastSpeaker(device));
+    static void onFound(CastDeviceFinder.CastDevice device, Runnable onUpdated) {
+        Utils.runOnBackgroundThread(() -> {
+            @Nullable Boolean canPlay = canPlay(device);
+            Utils.runOnMainThread(() -> {
+                update(device, canPlay);
+                onUpdated.run();
+            });
+        });
+    }
+
+    /**
+     * Adds a device that can play, or replaces it if its name or address changed. Removes a device that
+     * no longer can play, such as after it was paired.
+     * If it is the active speaker, the replaced one keeps its connection until it is disconnected.
+     *
+     * @param canPlay Null if the device did not answer. It is listed, but replaces nothing, as this can be
+     *                the old address of a speaker group that moved, which times out after the new one answered.
+     */
+    static void update(CastDeviceFinder.CastDevice device, @Nullable Boolean canPlay) {
+        if (canPlay == null) {
+            found.putIfAbsent(device.id(), new CastSpeaker(device));
+        } else if (canPlay) {
+            found.compute(device.id(), (id, speaker) ->
+                    speaker != null && speaker.device.equals(device) ? speaker : new CastSpeaker(device));
+        } else {
+            found.remove(device.id());
+        }
+    }
+
+    /**
+     * @return False if the device answers that it cannot play, such as a speaker of a stereo pair.
+     *         Null if it does not answer.
+     */
+    @Nullable
+    private static Boolean canPlay(CastDeviceFinder.CastDevice device) {
+        try (CastConnection castConnection = new CastConnection(device.host(), device.port())) {
+            final boolean canLaunch = castConnection.canLaunch();
+            if (!canLaunch) {
+                Logger.printDebug(() -> "Cast device cannot play: " + device);
+            }
+            return canLaunch;
+        } catch (IOException | JSONException ex) {
+            Logger.printInfo(() -> "Could not ask if the Cast device can play: " + device, ex);
+            return null;
+        }
     }
 
     static List<CastSpeaker> getFound() {
@@ -97,9 +142,12 @@ final class CastSpeaker implements Speaker {
         return speakers;
     }
 
+    /**
+     * Not the address, as a speaker group or stereo pair has the address of one of its speakers.
+     */
     @Override
     public String id() {
-        return "cast:" + ip();
+        return "cast:" + device.id();
     }
 
     @Override
