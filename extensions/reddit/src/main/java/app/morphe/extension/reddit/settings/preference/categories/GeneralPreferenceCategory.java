@@ -25,6 +25,7 @@ import app.morphe.extension.reddit.patches.HideSuspensionBannerPatch;
 import app.morphe.extension.reddit.patches.HighQualityAvatarsPatch;
 import app.morphe.extension.reddit.patches.ImmersiveModePatch;
 import app.morphe.extension.reddit.patches.PostCardStylePatch;
+import app.morphe.extension.reddit.patches.PostCardStylePreview;
 import app.morphe.extension.reddit.patches.RemoveSubRedditDialogPatch;
 import app.morphe.extension.reddit.patches.RoundedPostCardsPatch;
 import app.morphe.extension.reddit.patches.SeeThroughStatusBarPatch;
@@ -32,18 +33,20 @@ import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeColorRole;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
+import app.morphe.extension.reddit.patches.TopBarPreview.Scene;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.CustomFontFilePreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontTogglePreference;
 import app.morphe.extension.reddit.settings.preference.ForceSystemFontPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
+import app.morphe.extension.reddit.settings.preference.PostCardSeekBarPreference;
 import app.morphe.extension.reddit.settings.preference.PostCardStylePreviewPreference;
-import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeAccentPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeCardsPreference;
 import app.morphe.extension.reddit.settings.preference.ThemePresetPreference;
 import app.morphe.extension.reddit.settings.preference.ThemePreviewPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeWallpaperPreference;
+import app.morphe.extension.reddit.settings.preference.TopBarPreviewPreference;
 import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
@@ -89,7 +92,8 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
                 group -> addFontsPreferences(context, group));
         addSection(context, "morphe_appearance_section_icons_title",
                 group -> addIconsPreferences(context, group));
-        addSection(context, "morphe_general_section_screen_title", this::addScreenPreferences);
+        addSection(context, "morphe_general_section_screen_title",
+                group -> addScreenPreferences(context, group));
         addSection(context, "morphe_general_section_popups_banners_title", this::addPopupsAndBannersPreferences);
     }
 
@@ -142,33 +146,36 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
     }
 
     private void addPostCardsPreferences(Context context, PreferenceGroup group) {
-        if (PostCardStylePatch.isPatchIncluded()) {
+        if (PostCardStylePreview.isSupported()) {
             group.addPreference(new PostCardStylePreviewPreference(context));
+        }
+
+        if (PostCardStylePatch.isPatchIncluded()) {
             addList(group, Settings.POST_CARD_STYLE);
             addList(group, Settings.POST_CARD_BUTTONS);
         }
 
         if (RoundedPostCardsPatch.isPatchIncluded()) {
             addSwitches(group, Settings.FEED_CARDS);
-            addIndentedPreference(group, new SeekBarSettingPreference(
+            addIndentedPreference(group, new PostCardSeekBarPreference(
                     context,
                     Settings.FEED_CARDS_CORNER
             ));
-            addIndentedPreference(group, new SeekBarSettingPreference(
+            addIndentedPreference(group, new PostCardSeekBarPreference(
                     context,
                     Settings.FEED_CARDS_SPACING
             ));
             addIndentedSwitch(group, Settings.FEED_CARDS_STACKED);
-            addIndentedPreference(group, new SeekBarSettingPreference(
+            addIndentedPreference(group, new PostCardSeekBarPreference(
                     context,
                     Settings.FEED_CARDS_STACK_COUNT
             ));
-            addIndentedPreference(group, new SeekBarSettingPreference(
+            addIndentedPreference(group, new PostCardSeekBarPreference(
                     context,
                     Settings.FEED_CARDS_STACK_DIM_AMOUNT
             ));
             if (RoundedPostCardsPatch.isStackBlurSupported()) {
-                addIndentedPreference(group, new SeekBarSettingPreference(
+                addIndentedPreference(group, new PostCardSeekBarPreference(
                         context,
                         Settings.FEED_CARDS_STACK_BLUR_AMOUNT
                 ));
@@ -220,7 +227,11 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
         }
     }
 
-    private void addScreenPreferences(PreferenceGroup group) {
+    private void addScreenPreferences(Context context, PreferenceGroup group) {
+        if (ImmersiveModePatch.isPatchIncluded() || SeeThroughStatusBarPatch.isPatchIncluded()) {
+            group.addPreference(new TopBarPreviewPreference(context, Scene.SCROLLING));
+        }
+
         if (ImmersiveModePatch.isPatchIncluded()) {
             addSwitches(group, Settings.IMMERSIVE_MODE);
         }

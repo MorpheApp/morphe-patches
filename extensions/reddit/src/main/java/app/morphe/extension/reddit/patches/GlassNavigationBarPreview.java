@@ -382,7 +382,24 @@ public final class GlassNavigationBarPreview extends View {
     }
 
     private int getValue(IntegerSetting setting) {
+        return getSettingValue(setting, pendingSetting, pendingValue);
+    }
+
+    private static int getSettingValue(IntegerSetting setting,
+                                       @Nullable IntegerSetting pendingSetting,
+                                       int pendingValue) {
         return SeekBarPreference.clampToRange(setting, setting == pendingSetting ? pendingValue : setting.get());
+    }
+
+    static GlassLook readGlassLook(boolean frosted,
+                                   @Nullable IntegerSetting pendingSetting,
+                                   int pendingValue) {
+        return new GlassLook(
+                Settings.GLASS_NAVIGATION_BAR_STRENGTH.get(),
+                frosted,
+                getSettingValue(Settings.GLASS_NAVIGATION_BAR_OPACITY, pendingSetting, pendingValue),
+                getSettingValue(Settings.GLASS_NAVIGATION_BAR_SHINE, pendingSetting, pendingValue),
+                getSettingValue(Settings.GLASS_NAVIGATION_BAR_GRAIN, pendingSetting, pendingValue));
     }
 
     private int getIconSizePercent() {
@@ -410,12 +427,7 @@ public final class GlassNavigationBarPreview extends View {
         final boolean frosted = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && glass
                 && Settings.GLASS_NAVIGATION_BAR_STYLE.get() == GlassStyle.FROSTED
                 && blurPercent > 0;
-        GlassLook look = new GlassLook(
-                Settings.GLASS_NAVIGATION_BAR_STRENGTH.get(),
-                frosted,
-                getValue(Settings.GLASS_NAVIGATION_BAR_OPACITY),
-                getValue(Settings.GLASS_NAVIGATION_BAR_SHINE),
-                getValue(Settings.GLASS_NAVIGATION_BAR_GRAIN));
+        GlassLook look = readGlassLook(frosted, pendingSetting, pendingValue);
 
         final int heightPercent = getValue(Settings.GLASS_NAVIGATION_BAR_HEIGHT);
         final float rowHeightDp = glass

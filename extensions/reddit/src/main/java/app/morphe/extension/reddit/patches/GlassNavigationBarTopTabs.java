@@ -105,13 +105,13 @@ public final class GlassNavigationBarTopTabs {
     private static final float TABLET_TAB_BAR_EXTRA_HEIGHT_DP = 8;
     private static final float TABLET_TABS_MAX_WIDTH_DP = 420;
     private static final float DEFAULT_RAIL_WIDTH_DP = 96;
-    private static final float CAPSULE_MARGIN_DP = 4;
-    private static final float TOP_BAR_GLASS_GAP_DP = 8;
+    static final float CAPSULE_MARGIN_DP = 4;
+    static final float TOP_BAR_GLASS_GAP_DP = 8;
     private static final float DEFAULT_TOP_BAR_BUTTON_DIAMETER_DP = 48;
-    private static final float SELECTED_PILL_INSET_X_DP = 2;
-    private static final float SELECTED_PILL_INSET_Y_DP = 4;
+    static final float SELECTED_PILL_INSET_X_DP = 2;
+    static final float SELECTED_PILL_INSET_Y_DP = 4;
     private static final float TAB_CORNER_RADIUS_DP = 100;
-    private static final float LABEL_FONT_SIZE_SP = 13;
+    static final float LABEL_FONT_SIZE_SP = 13;
     private static final float LABEL_LINE_HEIGHT_SP = 17;
     /**
      * TextUnit type bits of a sp value.

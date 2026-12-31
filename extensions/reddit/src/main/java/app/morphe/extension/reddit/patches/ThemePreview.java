@@ -347,7 +347,7 @@ public final class ThemePreview extends View {
      * @return White or black, whichever is easier to read on the background.
      */
     @ColorInt
-    private static int getContentColor(@ColorInt int background) {
+    static int getContentColor(@ColorInt int background) {
         return ColorUtils.calculateLuminance(background) < DARK_LUMINANCE ? Color.WHITE : Color.BLACK;
     }
 
@@ -367,14 +367,14 @@ public final class ThemePreview extends View {
         }
     }
 
-    private static String redditString(String redditKey, String fallbackKey) {
+    static String redditString(String redditKey, String fallbackKey) {
         return ResourceUtils.getStringIdentifier(redditKey) != 0
                 ? ResourceUtils.getString(redditKey)
                 : str(fallbackKey);
     }
 
     @Nullable
-    private static Drawable loadIcon(Context context, String drawableName) {
+    static Drawable loadIcon(Context context, String drawableName) {
         final int id = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, drawableName);
         if (id == 0) {
             return null;
