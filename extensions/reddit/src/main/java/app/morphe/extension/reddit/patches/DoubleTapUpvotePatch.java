@@ -478,7 +478,7 @@ public final class DoubleTapUpvotePatch {
 
         UpvoteArrowDrawable(float density) {
             fillPaint.setStyle(Paint.Style.FILL);
-            fillPaint.setColor(REDDIT_ORANGE);
+            fillPaint.setColor(ThemePatch.getUpvoteColor(REDDIT_ORANGE));
             fillPaint.setPathEffect(new CornerPathEffect(ARROW_CORNER_RADIUS_DP * density));
         }
 

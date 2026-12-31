@@ -280,6 +280,18 @@ val themePatch = patch(
                 }
             }
 
+            // Use the range form because 2026.40.0 has 16 locals, putting the parameters above v15.
+            val upvoteHooks = (1..19 step 2).joinToString("\n") { register ->
+                """
+                    invoke-static/range { p$register .. p${register + 1} }, $EXTENSION_CLASS->upvoteColor(J)J
+                    move-result-wide p$register
+                """.trimIndent()
+            }
+            UpvotePaletteToStringFingerprint.matchAll(1..2).forEach { paletteMatch ->
+                UpvotePaletteConstructorFingerprint(paletteMatch.originalClassDef.type).method
+                    .addInstructions(0, upvoteHooks)
+            }
+
             PrimaryColorsToStringFingerprint.instructionMatches.first().getMethodCalled().apply {
                 findInstructionIndicesReversedOrThrow(Opcode.RETURN_WIDE).forEach { index ->
                     hookReturnWide(index, "primaryColor")

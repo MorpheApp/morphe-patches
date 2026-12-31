@@ -413,6 +413,30 @@ internal class BrandColorGetterFingerprint(paletteClass: String) : Fingerprint(
 )
 
 /**
+ * String representation of the Compose upvote colors.
+ * Matches 2 classes with 2026.50.0+, like [NeutralPaletteToStringFingerprint].
+ */
+internal object UpvotePaletteToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    filters = listOf(
+        string("Upvote(background=")
+    )
+)
+
+/**
+ * Before 2026.50.0, R8 merged the downvote palette into this class, and a last int parameter
+ * tells which one it is.
+ */
+internal class UpvotePaletteConstructorFingerprint(paletteClass: String) :
+    Fingerprint(
+        definingClass = paletteClass,
+        name = "<init>",
+        returnType = "V",
+        parameters = List(10) { "J" } + if (is_2026_50_0_or_greater) listOf() else listOf("I")
+    )
+
+/**
  * String representation of the Compose primary button colors, calling the color getter first.
  * With 2026.50.0+ this is the palette class with state.
  */

@@ -139,6 +139,10 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
                     "morphe_theme_advanced_colors_title", "morphe_theme_advanced_colors_summary",
                     advancedPage -> addAdvancedThemeColorPreferences(context, advancedPage));
 
+            if (ThemePatch.isAccentSupported()) {
+                addSwitches(group, Settings.THEME_UPVOTE);
+            }
+
             // The accent color of the logo is a Material You color.
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 addSwitches(group, Settings.THEME_LOGO);

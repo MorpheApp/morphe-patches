@@ -55,6 +55,7 @@ import app.morphe.extension.reddit.patches.ThemePatch.MaterialYouStrengthAvailab
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeAccent;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeStrength;
+import app.morphe.extension.reddit.patches.ThemePatch.UpvoteAvailability;
 import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch.PlaybackSpeedControls;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.BooleanSetting;
@@ -222,6 +223,7 @@ public class Settings extends BaseSettings {
     public static final StringSetting THEME_LIGHT_SECONDARY_COLOR = new StringSetting("morphe_theme_light_secondary_color", "#E4DCCB", true, new CustomColorAvailability(THEME_LIGHT_SECONDARY));
     public static final EnumSetting<ThemeStrength> THEME_MATERIAL_YOU_STRENGTH = new EnumSetting<>("morphe_theme_material_you_strength", ThemeStrength.MEDIUM, true, new MaterialYouStrengthAvailability(THEME_DARK, THEME_DARK_CANVAS, THEME_DARK_SECONDARY, THEME_LIGHT, THEME_LIGHT_CANVAS, THEME_LIGHT_SECONDARY));
     public static final BooleanSetting THEME_LOGO = new BooleanSetting("morphe_theme_logo", FALSE, true);
+    public static final BooleanSetting THEME_UPVOTE = new BooleanSetting("morphe_theme_upvote", FALSE, true, new UpvoteAvailability(THEME_ACCENT));
     public static final BooleanSetting VIDEO_BACKGROUND_PLAYBACK = new BooleanSetting("morphe_video_background_playback", FALSE);
     public static final BooleanSetting VIDEO_PIP = new BooleanSetting("morphe_video_pip", FALSE);
     public static final BooleanSetting VIDEO_PIP_SKIP_NSFW = new BooleanSetting("morphe_video_pip_skip_nsfw", FALSE, parentsAny(VIDEO_PIP, VIDEO_BACKGROUND_PLAYBACK));

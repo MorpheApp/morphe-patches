@@ -132,9 +132,9 @@ public final class ThemePatch {
             0xFFFF895D, 0xFFFF8864
     };
     /**
-     * Stock orange of the upvote button and the logo.
+     * Stock orange fill of a cast upvote in both themes.
      */
-    private static final int STOCK_UPVOTE = 0xFFFF4500;
+    private static final int STOCK_UPVOTE = 0xFFD93900;
 
     /**
      * Lightness of each step of the ramp built from a custom accent color.
@@ -469,6 +469,27 @@ public final class ThemePatch {
     }
 
     /**
+     * Available while an accent color other than the app default is selected.
+     */
+    public static final class UpvoteAvailability implements Setting.Availability {
+        private final EnumSetting<ThemeAccent> accent;
+
+        public UpvoteAvailability(EnumSetting<ThemeAccent> accent) {
+            this.accent = accent;
+        }
+
+        @Override
+        public boolean isAvailable() {
+            return accent.get() != ThemeAccent.APP_DEFAULT;
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(accent);
+        }
+    }
+
+    /**
      * A background color of the light and dark themes, set by a preset and a custom color setting.
      */
     public enum ThemeColorRole {
@@ -614,6 +635,10 @@ public final class ThemePatch {
      * Logo setting at app startup, to tell if the settings need a restart.
      */
     private static volatile boolean startupLogo;
+    /**
+     * Upvote setting at app startup, to tell if the settings need a restart.
+     */
+    private static volatile boolean startupUpvote;
 
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
@@ -638,6 +663,7 @@ public final class ThemePatch {
             darkColors = readThemeColors(true);
             accentLab = readAccentLab();
             startupLogo = Settings.THEME_LOGO.get();
+            startupUpvote = Settings.THEME_UPVOTE.get();
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
         }
@@ -650,7 +676,8 @@ public final class ThemePatch {
         return !readThemeColors(false).equals(lightColors)
                 || !readThemeColors(true).equals(darkColors)
                 || !Arrays.deepEquals(readAccentLab(), accentLab)
-                || Settings.THEME_LOGO.get() != startupLogo;
+                || Settings.THEME_LOGO.get() != startupLogo
+                || Settings.THEME_UPVOTE.get() != startupUpvote;
     }
 
     private static ThemeColors readThemeColors(boolean dark) {
@@ -889,7 +916,7 @@ public final class ThemePatch {
                 foreground,
                 ramp == null ? foreground : getPrimaryAccentColor(foreground, ramp),
                 ramp == null ? ThemeAccent.APP_DEFAULT.color : getRampAccentColor(ThemeAccent.APP_DEFAULT.color, ramp),
-                ramp == null ? STOCK_UPVOTE : getBrandAccentColor(STOCK_UPVOTE, dark, ramp));
+                ramp == null || !Settings.THEME_UPVOTE.get() ? STOCK_UPVOTE : getRampAccentColor(STOCK_UPVOTE, ramp));
     }
 
     /**
@@ -1300,6 +1327,42 @@ public final class ThemePatch {
             Logger.printException(() -> "brandColor failure", ex);
         }
 
+        return original;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static long upvoteColor(long original) {
+        try {
+            if (isNotSrgb(original)) {
+                return original;
+            }
+
+            final int color = toColor(original);
+            final int replaced = getUpvoteColor(color);
+            return replaced == color ? original : toComposeColor(replaced);
+        } catch (Exception ex) {
+            Logger.printException(() -> "upvoteColor failure", ex);
+        }
+
+        return original;
+    }
+
+    /**
+     * @return The accent color for a stock upvote orange, keeping its alpha, or {@code original}.
+     */
+    @ColorInt
+    static int getUpvoteColor(@ColorInt int original) {
+        double[][] ramp = accentLab;
+        if (ramp == null || !startupUpvote) {
+            return original;
+        }
+
+        // Disabled upvote colors are the same oranges with 30% alpha.
+        if (contains(BRAND_ORANGE, ColorUtils.setAlphaComponent(original, 255))) {
+            return getRampAccentColor(original, ramp);
+        }
         return original;
     }
 
