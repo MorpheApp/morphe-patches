@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import java.util.ArrayDeque;
 import java.util.Objects;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 /**
@@ -72,11 +73,19 @@ final class OfflineWatchHistoryTracker {
 
     private final ReportSink reportSink;
     private final Supplier<Object> accountEpoch;
+    private final Predicate<Runnable> deferUntilOnline;
+    private final Runnable resumeReports = this::dispatchLocked;
     private final ArrayDeque<Report> pendingReports = new ArrayDeque<>();
     @Nullable private Playback trackedPlayback;
     @Nullable private Report inFlight;
 
     OfflineWatchHistoryTracker(ReportSink reportSink, Supplier<Object> accountEpoch) {
+        this(reportSink, accountEpoch, action -> false);
+    }
+
+    OfflineWatchHistoryTracker(ReportSink reportSink, Supplier<Object> accountEpoch,
+                               Predicate<Runnable> deferUntilOnline) {
+        this.deferUntilOnline = Objects.requireNonNull(deferUntilOnline);
         this.reportSink = Objects.requireNonNull(reportSink);
         this.accountEpoch = Objects.requireNonNull(accountEpoch);
     }
@@ -198,8 +207,13 @@ final class OfflineWatchHistoryTracker {
         dispatchLocked();
     }
 
-    private void dispatchLocked() {
+    private synchronized void dispatchLocked() {
         if (inFlight != null) {
+            return;
+        }
+        // Keep the queue intact across player close. The shared reconnect helper
+        // deduplicates this stable callback and releases it on a validated network.
+        if (!pendingReports.isEmpty() && deferUntilOnline.test(resumeReports)) {
             return;
         }
         // Do not submit queued playback from an earlier account or incognito session.

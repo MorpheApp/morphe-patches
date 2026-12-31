@@ -48,6 +48,7 @@ import app.morphe.extension.shared.innertube.Offline.OfflineabilityRenderer;
 import app.morphe.extension.shared.innertube.Offline.PlaylistDownloadButtonViewModel;
 import app.morphe.extension.shared.innertube.Offline.PlaylistDownloadStatusEntityId;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
+import app.morphe.extension.shared.requests.NetworkReconnect;
 import app.morphe.extension.shared.patches.BaseInAppDownloadsPatch;
 import app.morphe.extension.shared.patches.DownloadMode;
 import app.morphe.extension.shared.settings.Setting;
@@ -291,7 +292,8 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
     }
 
     private static final OfflineWatchHistoryTracker watchHistoryTracker =
-            new OfflineWatchHistoryTracker(MarkWatchedRequest::markOfflinePlaybackWatched, AuthUtils::getAccountEpoch);
+            new OfflineWatchHistoryTracker(MarkWatchedRequest::markOfflinePlaybackWatched,
+                    AuthUtils::getAccountEpoch, NetworkReconnect::runWhenOnline);
 
     private static final AtomicBoolean watchHistoryObserversRegistered = new AtomicBoolean();
 

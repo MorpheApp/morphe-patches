@@ -210,4 +210,62 @@ public class OfflineWatchHistoryTrackerTest {
         tracker.onPaused();
         assertEquals(List.of("vid1@35000", "vid2@25000"), sink.events);
     }
+
+    private static final class Connection {
+        Runnable waiting;
+        boolean offline = true;
+
+        boolean defer(Runnable action) {
+            if (offline) waiting = action;
+            return offline;
+        }
+
+        void reconnect() {
+            offline = false;
+            waiting.run();
+        }
+    }
+
+    @Test
+    public void reconnectAfterCloseKeepsLatestPositionAndOrder() {
+        RecordingSink sink = new RecordingSink();
+        Connection connection = new Connection();
+        OfflineWatchHistoryTracker tracker = new OfflineWatchHistoryTracker(sink, () -> sink, connection::defer);
+        tracker.onPlaybackTime(true, "A", "PPSV", 45_000L, 90_000L);
+        tracker.onPlaybackTime(true, "A", "PPSV", 14_500L, 90_000L);
+        tracker.onPlayerClosedOrVideoChanged();
+        assertEquals(List.of(), sink.events);
+        connection.reconnect();
+        tracker.onPlaybackTime(true, "B", "PPSV", 13_000L, 90_000L);
+        tracker.onPaused();
+        assertEquals(List.of("A@14500", "B@13000"), sink.events);
+    }
+
+    @Test
+    public void reconnectResumesRetryAfterNetworkLossDuringRequest() {
+        DeferredSink sink = new DeferredSink();
+        Connection connection = new Connection();
+        connection.offline = false;
+        OfflineWatchHistoryTracker tracker = new OfflineWatchHistoryTracker(sink, () -> sink.epoch, connection::defer);
+        tracker.onPlaybackTime(true, "A", "PPSV", 14_500L, 90_000L);
+        tracker.onPlayerClosedOrVideoChanged();
+        connection.offline = true;
+        sink.complete(0, false);
+        assertEquals(List.of("A@14500"), sink.events);
+        connection.reconnect();
+        assertEquals(List.of("A@14500", "A@14500"), sink.events);
+        sink.complete(1, true);
+    }
+
+    @Test
+    public void reconnectDropsClosedPlaybackAfterAccountChange() {
+        DeferredSink sink = new DeferredSink();
+        Connection connection = new Connection();
+        OfflineWatchHistoryTracker tracker = new OfflineWatchHistoryTracker(sink, () -> sink.epoch, connection::defer);
+        tracker.onPlaybackTime(true, "A", "PPSV", 14_500L, 90_000L);
+        tracker.onPlayerClosedOrVideoChanged();
+        sink.epoch = new Object();
+        connection.reconnect();
+        assertEquals(List.of(), sink.events);
+    }
 }
