@@ -1,13 +1,12 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/7347
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.patches;
 
-import android.annotation.SuppressLint;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Path;
@@ -15,6 +14,7 @@ import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 
@@ -22,13 +22,16 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
-import java.util.Map;
+import java.util.Collections;
+import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -39,144 +42,113 @@ import app.morphe.extension.youtube.settings.Settings;
 final class YouToolbarButtonIcon {
     private static final NavigationBarPatch.YouTabIcon ICON = Settings.YOU_TAB_ICON.get();
 
-    private static WeakReference<View> youTabRef = new WeakReference<>(null);
+    private static final int accountPictureId = ResourceUtils.getIdIdentifier("pivot_bar_thumbnail");
 
-    /** The toolbar reuses its views, so the previous binding of a view must be removed. */
-    private static final Map<ImageView, WeakReference<PictureBinding>> bindings = new WeakHashMap<>();
+    /** View of the hidden 'You' tab that the app loads the account picture into. */
+    private static WeakReference<ImageView> tabPictureRef = new WeakReference<>(null);
+
+    /**
+     * Icon the tab shows until the picture is loaded. It is not used for the toolbar,
+     * because it does not have the color of the toolbar icons and can be black on a dark toolbar.
+     */
+    private static WeakReference<Drawable> tabPlaceholderRef = new WeakReference<>(null);
+
+    /** Toolbar buttons that already show the picture of the tab. */
+    private static final Set<ImageView> pictureButtons = Collections.newSetFromMap(new WeakHashMap<>());
 
     private YouToolbarButtonIcon() {
     }
 
+    /**
+     * Called on the main thread when the app creates the 'You' tab, which it does again if the account changes.
+     */
     static void setYouTab(View tabView) {
-        youTabRef = new WeakReference<>(tabView);
-    }
+        if (ICON != NavigationBarPatch.YouTabIcon.ACCOUNT_PICTURE) return;
 
-    /**
-     * Called for every icon the toolbar loads. Must be called on the main thread.
-     *
-     * @param isYouButton If the view now shows the moved 'You' button.
-     */
-    static void update(ImageView imageView, boolean isYouButton) {
         try {
-            WeakReference<PictureBinding> previousRef = bindings.remove(imageView);
-            PictureBinding previous = previousRef == null ? null : previousRef.get();
-            if (previous != null) previous.remove(imageView);
-            if (!isYouButton) return;
-
-            switch (ICON) {
-                case ACCOUNT_PICTURE -> {
-                    PictureBinding binding = new PictureBinding(imageView);
-                    bindings.put(imageView, new WeakReference<>(binding));
-                    binding.add(imageView);
-                }
-                case LIBRARY -> {
-                    imageView.setImageResource(ResourceUtils.getDrawableIdentifier(
-                            "morphe_outline_video_library_24"));
-                    imageView.setColorFilter(ThemeUtils.getAppForegroundColor());
-                    imageView.setContentDescription(ResourceUtils.getString("library"));
-                }
-                default -> {
-                    // The button is already created with the generic account icon.
-                }
+            // The tab has a regular icon if the user is logged out or is using incognito mode.
+            ImageView tabPicture = tabView.findViewById(accountPictureId);
+            if (tabPicture != null) {
+                // The view has the size of its parent, and the app loads the picture when the size is known.
+                // The hidden tab is never laid out, so it needs a fixed size.
+                ViewGroup.LayoutParams params = tabPicture.getLayoutParams();
+                params.width = Dim.dp24;
+                params.height = Dim.dp24;
+                tabPicture.setLayoutParams(params);
             }
+            tabPictureRef = new WeakReference<>(tabPicture);
+            // The size was not known yet, so this is not the picture.
+            tabPlaceholderRef = new WeakReference<>(tabPicture == null ? null : tabPicture.getDrawable());
         } catch (Exception ex) {
-            Logger.printException(() -> "YouToolbarButtonIcon update failure", ex);
+            Logger.printException(() -> "setYouTab failure", ex);
         }
     }
 
     /**
-     * Keeps the toolbar button showing the picture of the 'You' tab, which is loaded
-     * after the toolbar is created, and changes when the account changes.
+     * Called on the main thread before the app sets the icon of the button. The app creates the menu
+     * of a toolbar more than once, and then sets the icon of the same view again.
      */
-    private static final class PictureBinding implements ViewTreeObserver.OnPreDrawListener,
-            View.OnAttachStateChangeListener {
-        private final WeakReference<ImageView> targetRef;
-        @Nullable
-        private final Drawable genericIcon;
-        @Nullable
-        private Drawable shownPicture;
-        @Nullable
-        private Drawable shownIcon;
+    static void setIcon(ImageView button) {
+        switch (ICON) {
+            case ACCOUNT_PICTURE -> {
+                if (!pictureButtons.add(button)) return;
 
-        PictureBinding(ImageView target) {
-            targetRef = new WeakReference<>(target);
-            genericIcon = target.getDrawable();
-        }
-
-        void add(ImageView target) {
-            target.addOnAttachStateChangeListener(this);
-            if (target.isAttachedToWindow()) onViewAttachedToWindow(target);
-            onPreDraw();
-        }
-
-        void remove(ImageView target) {
-            target.removeOnAttachStateChangeListener(this);
-            onViewDetachedFromWindow(target);
-        }
-
-        @Override
-        public void onViewAttachedToWindow(@NonNull View view) {
-            view.getViewTreeObserver().addOnPreDrawListener(this);
-        }
-
-        @Override
-        public void onViewDetachedFromWindow(@NonNull View view) {
-            view.getViewTreeObserver().removeOnPreDrawListener(this);
-        }
-
-        @Override
-        public boolean onPreDraw() {
-            ImageView target = targetRef.get();
-            if (target == null) return true;
-
-            Drawable picture = findAccountPicture();
-            if (picture == null) {
-                // Signed out, incognito, or not yet loaded.
-                if (shownIcon != null && target.getDrawable() == shownIcon) {
-                    target.setImageDrawable(genericIcon);
-                }
-                shownPicture = null;
-                shownIcon = null;
-            } else if (picture != shownPicture || target.getDrawable() != shownIcon) {
-                shownPicture = picture;
-                shownIcon = new CircleDrawable(picture);
-                target.setImageDrawable(shownIcon);
+                // The app loads the picture after the toolbar is created, and changes it with the account.
+                ViewTreeObserver.OnPreDrawListener listener = () -> {
+                    updateAccountPicture(button);
+                    return true;
+                };
+                WindowListeners.addWhileAttached(button,
+                        observer -> observer.addOnPreDrawListener(listener),
+                        observer -> observer.removeOnPreDrawListener(listener));
             }
-            return true;
+            case LIBRARY -> Utils.runOnMainThread(() -> {
+                button.setImageResource(ResourceUtils.getDrawableIdentifier("morphe_outline_video_library_24"));
+                button.setColorFilter(ThemeUtils.getAppForegroundColor());
+                button.setContentDescription(ResourceUtils.getString("library"));
+            });
+            case GENERIC -> {
+                // The button is created with this icon.
+            }
         }
     }
 
-    @SuppressLint("DiscouragedApi")
-    @Nullable
-    private static Drawable findAccountPicture() {
-        View tab = youTabRef.get();
-        if (tab == null) return null;
-        final int id = ResourceUtils.getIdIdentifier("pivot_bar_thumbnail");
-        if (id == 0 || !(tab.findViewById(id) instanceof ImageView thumbnail)) return null;
+    private static void updateAccountPicture(ImageView button) {
+        ImageView tabPicture = tabPictureRef.get();
+        Drawable tabIcon = tabPicture == null ? null : tabPicture.getDrawable();
+        Drawable picture = tabIcon == tabPlaceholderRef.get() ? null : tabIcon;
+        Drawable icon = button.getDrawable();
+        CircleDrawable circle = icon instanceof CircleDrawable shown ? shown : null;
+        if (picture == (circle == null ? null : circle.source)) return;
 
-        // The hidden tab is never laid out, and image loaders can wait for a view size.
-        if (thumbnail.getWidth() == 0) {
-            final int spec = View.MeasureSpec.makeMeasureSpec(Dim.dp24, View.MeasureSpec.EXACTLY);
-            thumbnail.measure(spec, spec);
-            thumbnail.layout(0, 0, Dim.dp24, Dim.dp24);
-        }
-        return thumbnail.getDrawable();
+        Drawable genericIcon = circle == null ? icon : circle.genericIcon;
+        button.setImageDrawable(picture == null ? genericIcon : new CircleDrawable(picture, genericIcon));
     }
 
     /**
      * Draws the account picture as a circle. Draws to the canvas of the view, which supports
-     * hardware bitmaps, and ignores the color filter the toolbar applies to its icons.
+     * hardware bitmaps, and ignores the color the toolbar applies to its icons.
      */
     private static final class CircleDrawable extends Drawable {
+        /** Drawable of the tab this is a copy of. */
+        final Drawable source;
+        /** Icon the app set on the button, shown again if the tab has no picture. */
+        @Nullable
+        final Drawable genericIcon;
         private final Drawable picture;
         private final Path circle = new Path();
 
-        CircleDrawable(Drawable picture) {
-            this.picture = picture;
+        CircleDrawable(Drawable source, @Nullable Drawable genericIcon) {
+            this.source = source;
+            this.genericIcon = genericIcon;
+            // The copy has its own bounds and alpha. Changing the bounds of the source redraws the window.
+            ConstantState state = source.getConstantState();
+            picture = state == null ? source : state.newDrawable().mutate();
         }
 
         @Override
         protected void onBoundsChange(@NonNull Rect bounds) {
+            picture.setBounds(bounds);
             circle.reset();
             circle.addCircle(bounds.exactCenterX(), bounds.exactCenterY(),
                     Math.min(bounds.width(), bounds.height()) / 2f, Path.Direction.CW);
@@ -184,13 +156,9 @@ final class YouToolbarButtonIcon {
 
         @Override
         public void draw(@NonNull Canvas canvas) {
-            // The picture is shared with the 'You' tab, so its bounds are restored.
-            Rect original = picture.copyBounds();
             final int save = canvas.save();
             canvas.clipPath(circle);
-            picture.setBounds(getBounds());
             picture.draw(canvas);
-            picture.setBounds(original);
             canvas.restoreToCount(save);
         }
 
@@ -206,6 +174,8 @@ final class YouToolbarButtonIcon {
 
         @Override
         public void setAlpha(int alpha) {
+            picture.setAlpha(alpha);
+            invalidateSelf();
         }
 
         @Override
