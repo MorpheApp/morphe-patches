@@ -17,12 +17,19 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
+import app.morphe.patches.youtube.misc.navigation.EXTENSION_BROWSE_PAGE_INTERFACE
+import app.morphe.patches.youtube.misc.navigation.addBrowsePageHook
+import app.morphe.patches.youtube.misc.navigation.addSearchResultsHook
+import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
+import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.proto.entityPayloadHookPatch
 import app.morphe.patches.youtube.misc.proto.hookEntityPayload
 import app.morphe.patches.youtube.misc.sectionlist.sectionListHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.misc.toolbar.actionBarMenuHookPatch
+import app.morphe.patches.youtube.misc.toolbar.addActionBarMenuHook
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.util.ResourceGroup
@@ -45,6 +52,9 @@ val commentSearchPatch = patch(
         addResourcesPatch,
         lithoFilterPatch,
         engagementPanelHookPatch,
+        browseIdHookPatch,
+        actionBarMenuHookPatch,
+        playerTypeHookPatch,
         videoInformationPatch,
         elementProtoParserHookPatch,
         entityPayloadHookPatch,
@@ -90,5 +100,11 @@ val commentSearchPatch = patch(
             }
         }
 
+        // A page with comments has an action bar of its own, which gets the search button.
+        addBrowsePageHook(
+            "$EXTENSION_FILTER->setBrowsePage(${EXTENSION_BROWSE_PAGE_INTERFACE}Ljava/lang/String;)V"
+        )
+        addSearchResultsHook("$EXTENSION_FILTER->clearBrowsePage()V")
+        addActionBarMenuHook("$EXTENSION_FILTER->addSearchMenuItem(Landroid/view/Menu;)V")
     }
 }
