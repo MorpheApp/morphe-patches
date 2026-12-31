@@ -272,6 +272,7 @@ val sponsorBlockPatch = patch(
 
         // Append the new time to the player layout.
         AppendTimeFingerprint.let {
+            it.clearMatch() // Fingerprint is shared and indexes may no longer be correct.
             it.method.apply {
                 val index = it.instructionMatches.last().index
                 val register = getInstruction<OneRegisterInstruction>(index).registerA
