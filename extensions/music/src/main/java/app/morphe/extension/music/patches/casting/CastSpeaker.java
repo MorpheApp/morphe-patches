@@ -44,7 +44,7 @@ final class CastSpeaker implements Speaker {
     private static final int MAX_VOLUME = 100;
 
     /**
-     * The Cast devices found, by their address.
+     * The Cast devices found, by their id.
      */
     private static final Map<String, CastSpeaker> found = new ConcurrentHashMap<>();
 
@@ -88,7 +88,8 @@ final class CastSpeaker implements Speaker {
      * Adds a device the Cast device finder found.
      */
     static void onFound(CastDeviceFinder.CastDevice device) {
-        found.putIfAbsent(device.host().getHostAddress(), new CastSpeaker(device));
+        CastSpeaker speaker = new CastSpeaker(device);
+        found.putIfAbsent(speaker.id(), speaker);
     }
 
     static List<CastSpeaker> getFound() {
@@ -97,9 +98,12 @@ final class CastSpeaker implements Speaker {
         return speakers;
     }
 
+    /**
+     * Includes the port, as a speaker group or stereo pair has the address of one of its speakers.
+     */
     @Override
     public String id() {
-        return "cast:" + ip();
+        return "cast:" + ip() + ":" + device.port();
     }
 
     @Override
