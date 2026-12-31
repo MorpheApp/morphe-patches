@@ -29,10 +29,10 @@ internal object HomeSearchBarHintFingerprint : Fingerprint(
     )
 )
 
-// Inside TextStyle.copy(), the second default parameter is the font size.
+// Inside TextStyle.copy(), reads the font size of the style if the default is used.
 internal object HintFontSizeFingerprint : Fingerprint(
     filters = listOf(
-        literal(2),
+        literal(FONT_SIZE_DEFAULT_BIT),
         opcode(Opcode.IF_EQZ, MatchAfterWithin(3)),
         fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(3)),
         fieldAccess(opcode = Opcode.IGET_WIDE, type = "J", location = MatchAfterWithin(3))
@@ -43,14 +43,15 @@ internal object HomeSearchBarFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
         literal(24f), // Corner radius.
-        // The same flag selects a solid brush and skips the gradient glow.
         methodCall(parameters = listOf("I"), returnType = "V"),
+        // Selects a solid outline instead of a gradient. The same register later skips the gradient glow.
         opcode(Opcode.IF_NEZ, MatchAfterWithin(4)),
         opcode(Opcode.NEW_INSTANCE, MatchAfterWithin(3)),
         methodCall(definingClass = "Ljava/util/Arrays;", name = "asList"),
         methodCall(parameters = emptyList(), returnType = "J"),
         opcode(Opcode.MOVE_RESULT_WIDE, MatchAfterImmediately()),
         literal(48f), // Height.
+        literal(8f), // Padding around the logo and hint.
         literal(32f), // Logo size.
         resourceLiteral(ResourceType.DRAWABLE, "icon_brand_full_color")
     )
@@ -64,10 +65,12 @@ internal object HomeSearchBarLegacyFingerprint : Fingerprint(
         opcode(Opcode.MOVE_RESULT_WIDE, MatchAfterImmediately()),
         fieldAccess(opcode = Opcode.SGET_WIDE, type = "J", location = MatchAfterWithin(4)),
         literal(0.4f), // Glow alpha.
-        fieldAccess(opcode = Opcode.SGET, type = "F"),
+        fieldAccess(opcode = Opcode.SGET, type = "F"), // Height, halved for the corner radius.
         opcode(Opcode.DIV_FLOAT, MatchAfterWithin(3)),
-        fieldAccess(opcode = Opcode.SGET, type = "F"),
-        fieldAccess(opcode = Opcode.SGET, type = "F"),
+        fieldAccess(opcode = Opcode.SGET, type = "F"), // Height.
+        literal(8), // Padding around the logo and hint.
+        opcode(Opcode.INT_TO_FLOAT, MatchAfterWithin(5)),
+        fieldAccess(opcode = Opcode.SGET, type = "F"), // Logo size.
         resourceLiteral(ResourceType.DRAWABLE, "icon_brand_full_color")
     )
 )

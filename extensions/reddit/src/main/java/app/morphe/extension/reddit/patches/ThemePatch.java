@@ -1336,7 +1336,9 @@ public final class ThemePatch {
 
     /**
      * Injection point.
-     * Accent tint for top app bar content, falling back to the supplied color.
+     * Tint of the navigation icon of the top app bar. Also used for the home search bar outline.
+     *
+     * @return The accent color, or {@code original} if the app default accent is used.
      */
     public static long getAccentTint(long original) {
         try {

@@ -7,6 +7,8 @@
 
 package app.morphe.extension.reddit.patches;
 
+import androidx.annotation.ColorInt;
+
 import app.morphe.extension.reddit.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -25,8 +27,17 @@ public final class CustomizeSearchBarPatch {
         ORIGINAL, GRAY, THEME
     }
 
+    /**
+     * Compose packs the unit of a TextUnit above its float value.
+     */
     private static final long TEXT_UNIT_TYPE_MASK = 0xFFFFFFFF00000000L;
+    @ColorInt
     private static final int GRAY = 0xFF888888;
+
+    /**
+     * Read once, because both are used inside a composable. Changing a setting without
+     * a restart must not change only some parts of a search bar that is already shown.
+     */
     private static final SearchBarHeight HEIGHT = Settings.SEARCH_BAR_HEIGHT.get();
     private static final SearchBarOutline OUTLINE = Settings.SEARCH_BAR_OUTLINE.get();
 
@@ -38,39 +49,51 @@ public final class CustomizeSearchBarPatch {
         return false;  // Modified during patching.
     }
 
-    public static float height(float original) {
-        return HEIGHT == SearchBarHeight.DEFAULT ? original : HEIGHT.dp;
-    }
-
-    public static float radius(float original) {
-        return HEIGHT == SearchBarHeight.DEFAULT ? original : HEIGHT.dp / 2f;
-    }
-
+    /**
+     * Injection point.
+     * Scales the height, corner radius, padding and logo by the same factor.
+     */
     public static float scaleSize(float original) {
         return HEIGHT == SearchBarHeight.DEFAULT ? original : original * HEIGHT.dp / SearchBarHeight.DEFAULT.dp;
     }
 
+    /**
+     * Injection point.
+     */
     public static boolean resizeHint() {
         return HEIGHT != SearchBarHeight.DEFAULT;
     }
 
+    /**
+     * Injection point.
+     */
     public static long scaleFontSize(long original) {
-        // Compose packs the unit type above the float value. Keep the unit for Android font scaling.
         final float size = Float.intBitsToFloat((int) original);
         return (original & TEXT_UNIT_TYPE_MASK) | Integer.toUnsignedLong(Float.floatToRawIntBits(scaleSize(size)));
     }
 
+    /**
+     * Injection point.
+     */
     public static boolean useSolidOutline(boolean original) {
         return OUTLINE != SearchBarOutline.ORIGINAL || original;
     }
 
-    public static long outlineColor(long original) {
-        if (OUTLINE == SearchBarOutline.ORIGINAL) return original;
+    /**
+     * Injection point.
+     */
+    public static long getOutlineColor(long original) {
+        if (OUTLINE == SearchBarOutline.ORIGINAL) {
+            return original;
+        }
         final long gray = ThemePatch.toComposeColor(GRAY);
         return OUTLINE == SearchBarOutline.THEME ? ThemePatch.getAccentTint(gray) : gray;
     }
 
-    public static float glowAlpha(float original) {
-        return OUTLINE == SearchBarOutline.ORIGINAL ? original : 0f;
+    /**
+     * Injection point.
+     */
+    public static float getGlowAlpha(float original) {
+        return OUTLINE == SearchBarOutline.ORIGINAL ? original : 0;
     }
 }

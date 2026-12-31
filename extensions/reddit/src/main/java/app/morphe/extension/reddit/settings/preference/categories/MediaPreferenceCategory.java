@@ -13,9 +13,6 @@ import android.content.Context;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import app.morphe.extension.reddit.patches.AllowVideoDownloadsPatch;
 import app.morphe.extension.reddit.patches.AutoCaptionsPatch;
 import app.morphe.extension.reddit.patches.DefaultVideoQualityPatch;
@@ -107,7 +104,14 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
 
     private void addVideoPreferences(Context context, PreferenceGroup group) {
         if (VideoPlaybackSpeedPatch.isPatchIncluded()) {
-            group.addPreference(createPlaybackSpeedControlsPreference(context));
+            if (VideoPlaybackSpeedPatch.isHoldToSpeedSupported()) {
+                addList(group, Settings.VIDEO_PLAYBACK_SPEED_CONTROLS);
+            } else {
+                // Older app versions cannot speed up a video while it is held.
+                // Without holding, it works the same as the menu.
+                addListWithout(group, Settings.VIDEO_PLAYBACK_SPEED_CONTROLS,
+                        PlaybackSpeedControls.MENU_AND_HOLD, PlaybackSpeedControls.MENU);
+            }
         }
 
         if (DefaultVideoQualityPatch.isPatchIncluded()) {
@@ -153,40 +157,6 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
         if (DownloadLocationPatch.isPatchIncluded()) {
             group.addPreference(new DownloadLocationPreference(context));
         }
-    }
-
-    /**
-     * Older app versions cannot speed up a video while it is held, so they only offer the menu.
-     */
-    private static CustomDialogListPreference createPlaybackSpeedControlsPreference(Context context) {
-        CustomDialogListPreference preference = new CustomDialogListPreference(
-                context,
-                Settings.VIDEO_PLAYBACK_SPEED_CONTROLS
-        );
-        if (VideoPlaybackSpeedPatch.isHoldToSpeedSupported()) {
-            return preference;
-        }
-
-        // Without holding, it works the same as the menu.
-        if (Settings.VIDEO_PLAYBACK_SPEED_CONTROLS.get() == PlaybackSpeedControls.MENU_AND_HOLD) {
-            Settings.VIDEO_PLAYBACK_SPEED_CONTROLS.save(PlaybackSpeedControls.MENU);
-        }
-
-        String holdValue = PlaybackSpeedControls.MENU_AND_HOLD.name();
-        CharSequence[] entries = preference.getEntries();
-        CharSequence[] values = preference.getEntryValues();
-        List<CharSequence> keptEntries = new ArrayList<>();
-        List<CharSequence> keptValues = new ArrayList<>();
-        for (int i = 0; i < values.length; i++) {
-            if (!holdValue.contentEquals(values[i])) {
-                keptEntries.add(entries[i]);
-                keptValues.add(values[i]);
-            }
-        }
-        preference.setEntries(keptEntries.toArray(new CharSequence[0]));
-        preference.setEntryValues(keptValues.toArray(new CharSequence[0]));
-
-        return preference;
     }
 
     /**

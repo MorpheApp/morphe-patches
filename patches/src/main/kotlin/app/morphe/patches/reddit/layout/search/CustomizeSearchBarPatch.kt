@@ -10,18 +10,21 @@ package app.morphe.patches.reddit.layout.search
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/CustomizeSearchBarPatch;"
+
+/**
+ * Bit of the font size in the default parameters mask of TextStyle.copy().
+ */
+internal const val FONT_SIZE_DEFAULT_BIT = 2
 
 @Suppress("unused")
 val customizeSearchBarPatch = patch(
@@ -33,105 +36,108 @@ val customizeSearchBarPatch = patch(
     dependsOn(settingsPatch, versionCheckPatch)
 
     execute {
-        hookHintFontSize()
+        /**
+         * Scales the size in the float register of a matched instruction.
+         */
+        fun Fingerprint.scaleSize(matchIndex: Int) {
+            val match = instructionMatches[matchIndex]
+            val register = match.getInstruction<OneRegisterInstruction>().registerA
+            method.addInstructions(
+                match.index + 1,
+                """
+                    invoke-static { v$register }, $EXTENSION_CLASS->scaleSize(F)F
+                    move-result v$register
+                """
+            )
+        }
 
+        /**
+         * Replaces the outline color in the wide register of a matched instruction.
+         */
+        fun Fingerprint.replaceOutlineColor(matchIndex: Int) {
+            val match = instructionMatches[matchIndex]
+            val register = match.getInstruction<OneRegisterInstruction>().registerA
+            method.addInstructions(
+                match.index + 1,
+                """
+                    invoke-static { v$register, v${register + 1} }, $EXTENSION_CLASS->getOutlineColor(J)J
+                    move-result-wide v$register
+                """
+            )
+        }
+
+        HomeSearchBarHintFingerprint.let {
+            val copyMatch = it.instructionMatches[1]
+            val fontSizeMatches = HintFontSizeFingerprint.match(copyMatch.getMethodCalled()).instructionMatches
+            val spanStyle = fontSizeMatches[2].fieldReference
+            val fontSize = fontSizeMatches[3].fieldReference
+
+            // TextStyle.copy(style, color, fontSize, ..., defaults). The color and font size are wide.
+            val registers = copyMatch.instruction.registersUsed
+            val styleRegister = registers[0]
+            val sizeRegister = registers[3]
+            val defaultsRegister = registers.last()
+
+            // Clearing the default bit makes the copy use the font size argument instead of the size of the style.
+            it.method.addInstructions(
+                copyMatch.index,
+                """
+                    invoke-static { }, $EXTENSION_CLASS->resizeHint()Z
+                    move-result t0
+                    if-eqz t0, :original_size
+                    iget-object t0, v$styleRegister, $spanStyle
+                    iget-wide v$sizeRegister, t0, $fontSize
+                    invoke-static { v$sizeRegister, v${sizeRegister + 1} }, $EXTENSION_CLASS->scaleFontSize(J)J
+                    move-result-wide v$sizeRegister
+                    and-int/lit8 v$defaultsRegister, v$defaultsRegister, ${FONT_SIZE_DEFAULT_BIT.inv()}
+                    :original_size
+                    nop
+                """
+            )
+        }
+
+        // Last match first, so the indices of the matches before it stay valid.
         if (is_2026_24_0_or_greater) {
-            HomeSearchBarFingerprint.apply {
-                hookFloat(8, "scaleSize")
-                hookFloat(7, "height")
-                hookColor(6)
-                hookSolidOutline(2)
-                hookFloat(0, "radius")
+            HomeSearchBarFingerprint.let {
+                it.scaleSize(9) // Logo.
+                it.scaleSize(8) // Padding.
+                it.scaleSize(7) // Height.
+                it.replaceOutlineColor(6)
+
+                val solidMatch = it.instructionMatches[2]
+                val solidRegister = solidMatch.getInstruction<OneRegisterInstruction>().registerA
+                it.method.addInstructions(
+                    solidMatch.index,
+                    """
+                        invoke-static { v$solidRegister }, $EXTENSION_CLASS->useSolidOutline(Z)Z
+                        move-result v$solidRegister
+                    """
+                )
+
+                it.scaleSize(0) // Corner radius.
             }
         } else {
-            HomeSearchBarLegacyFingerprint.apply {
-                hookFloat(7, "scaleSize")
-                hookFloat(6, "height")
-                hookFloat(4, "height") // The shape uses half the height.
-                hookFloat(3, "glowAlpha")
-                hookColor(2)
-                hookColor(1)
+            HomeSearchBarLegacyFingerprint.let {
+                it.scaleSize(9) // Logo.
+                it.scaleSize(8) // Padding.
+                it.scaleSize(6) // Height.
+                it.scaleSize(4) // Height that is halved for the corner radius.
+
+                val glowMatch = it.instructionMatches[3]
+                val glowRegister = glowMatch.getInstruction<OneRegisterInstruction>().registerA
+                it.method.addInstructions(
+                    glowMatch.index + 1,
+                    """
+                        invoke-static { v$glowRegister }, $EXTENSION_CLASS->getGlowAlpha(F)F
+                        move-result v$glowRegister
+                    """
+                )
+
+                it.replaceOutlineColor(2)
+                it.replaceOutlineColor(1)
             }
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }
-}
-
-private fun hookHintFontSize() {
-    val hint = HomeSearchBarHintFingerprint
-    val copy = hint.instructionMatches[1]
-    val fields = HintFontSizeFingerprint.match(copy.getMethodCalled()).instructionMatches
-    val spanStyle = fields[2].fieldReference
-    val fontSize = fields[3].fieldReference
-
-    // Read the original TextUnit without changing the shared style.
-    val scaledSize = hint.classDef.addMethod(
-        name = "patch_getSearchHintFontSize",
-        accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
-        parameters = listOf(spanStyle.definingClass),
-        returnType = "J",
-        smali = """
-            iget-object v0, p0, $spanStyle
-            iget-wide v0, v0, $fontSize
-            invoke-static { v0, v1 }, $EXTENSION_CLASS->scaleFontSize(J)J
-            move-result-wide v0
-            return-wide v0
-        """
-    )
-
-    // TextStyle.copy(style, color, fontSize, ...). Clear the font size default bit only when resizing.
-    val registers = copy.instruction.registersUsed
-    val style = registers.first()
-    val size = registers[3]
-    val defaults = registers.last()
-    hint.method.addInstructions(
-        copy.index,
-        """
-            invoke-static { }, $EXTENSION_CLASS->resizeHint()Z
-            move-result t0
-            if-eqz t0, :original_size
-            invoke-static/range { v$style .. v$style }, $scaledSize
-            move-result-wide v$size
-            and-int/lit8 v$defaults, v$defaults, -0x3
-            :original_size
-            nop
-        """
-    )
-}
-
-private fun Fingerprint.hookFloat(matchIndex: Int, name: String) {
-    val match = instructionMatches[matchIndex]
-    val register = match.getInstruction<OneRegisterInstruction>().registerA
-    method.addInstructions(
-        match.index + 1,
-        """
-            invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->$name(F)F
-            move-result v$register
-        """
-    )
-}
-
-private fun Fingerprint.hookSolidOutline(matchIndex: Int) {
-    val match = instructionMatches[matchIndex]
-    val register = match.getInstruction<OneRegisterInstruction>().registerA
-    method.addInstructions(
-        match.index,
-        """
-            invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->useSolidOutline(Z)Z
-            move-result v$register
-        """
-    )
-}
-
-private fun Fingerprint.hookColor(matchIndex: Int) {
-    val match = instructionMatches[matchIndex]
-    val register = match.getInstruction<OneRegisterInstruction>().registerA
-    method.addInstructions(
-        match.index + 1,
-        """
-            invoke-static/range { v$register .. v${register + 1} }, $EXTENSION_CLASS->outlineColor(J)J
-            move-result-wide v$register
-        """
-    )
 }
