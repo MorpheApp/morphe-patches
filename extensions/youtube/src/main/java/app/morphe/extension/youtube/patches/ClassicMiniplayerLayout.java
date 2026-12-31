@@ -23,6 +23,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.ui.Dim;
@@ -31,13 +34,14 @@ import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Contents of the Classic miniplayer, shown over the player. The title and the channel are in a footer
- * below the video, and each button is either in the footer or in its corner of the video.
+ * below the video, and each button can be placed independently in the footer or over the video.
  */
 @SuppressLint("ViewConstructor")
 final class ClassicMiniplayerLayout extends FrameLayout {
 
     private static final int BUTTON_SIZE = Dim.dp40;
-    private static final int CORNER_BUTTON_PADDING = Dim.dp10;
+    private static final int OVERLAY_BUTTON_PADDING = Dim.dp10;
+    private static final int OVERLAY_BUTTON_GAP = Dim.dp4;
     private static final int FOOTER_BUTTON_PADDING = Dim.dp8;
     /**
      * Room the title keeps in a footer that is too narrow for all the buttons.
@@ -50,10 +54,10 @@ final class ClassicMiniplayerLayout extends FrameLayout {
     private static final int PROGRESS_COLOR = 0xFFFF3050;
     private static final int RIPPLE_COLOR = 0x50FFFFFF;
     /**
-     * Darkens the video behind the buttons in the corners.
+     * Darkens the video behind the overlay buttons.
      */
-    private static final int CORNER_BUTTON_COLOR = 0x44000000;
-    private static final float CORNER_BUTTON_ALPHA =
+    private static final int OVERLAY_BUTTON_COLOR = 0x44000000;
+    private static final float OVERLAY_BUTTON_ALPHA =
             SeekBarPreference.clampToRange(Settings.MINIPLAYER_CLASSIC_OPACITY) / 100f;
     /**
      * Next and Previous while there is no video to change to.
@@ -75,6 +79,8 @@ final class ClassicMiniplayerLayout extends FrameLayout {
     private final FrameLayout video;
     private final LinearLayout footer;
     private final View progress;
+    private final List<ImageView> overlayButtons = new ArrayList<>(4);
+    private final List<ClassicMiniplayerButtonPosition> overlayPositions = new ArrayList<>(4);
 
     /**
      * @param gesture Handles all touches, so a swipe or a resize can also start on a button.
@@ -102,16 +108,14 @@ final class ClassicMiniplayerLayout extends FrameLayout {
         labels.addView(subtitle, LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
         footer.addView(labels, new LinearLayout.LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
 
-        // The settings name the corners, so they are the same in a right-to-left layout.
-        playPause = addButton(context, "accessibility_play",
-                true, Settings.MINIPLAYER_CLASSIC_PLAY_CORNER.get(), Gravity.TOP | Gravity.LEFT);
-        next = addButton(context, "accessibility_next",
-                SHOW_NEXT, Settings.MINIPLAYER_CLASSIC_NEXT_CORNER.get(), Gravity.BOTTOM | Gravity.RIGHT);
+        previous = addButton(context, "accessibility_previous", SHOW_PREVIOUS,
+                Settings.MINIPLAYER_CLASSIC_PREVIOUS_POSITION.get());
+        playPause = addButton(context, "accessibility_play", true,
+                Settings.MINIPLAYER_CLASSIC_PLAY_POSITION.get());
+        next = addButton(context, "accessibility_next", SHOW_NEXT,
+                Settings.MINIPLAYER_CLASSIC_NEXT_POSITION.get());
         close = addButton(context, "accessibility_bottom_sheet_close_button",
-                Settings.MINIPLAYER_CLASSIC_CLOSE.get(), Settings.MINIPLAYER_CLASSIC_CLOSE_CORNER.get(),
-                Gravity.TOP | Gravity.RIGHT);
-        previous = addButton(context, "accessibility_previous",
-                SHOW_PREVIOUS, true, Gravity.BOTTOM | Gravity.LEFT);
+                Settings.MINIPLAYER_CLASSIC_CLOSE.get(), Settings.MINIPLAYER_CLASSIC_CLOSE_POSITION.get());
 
         progress = new View(context);
         progress.setBackgroundColor(
@@ -134,11 +138,11 @@ final class ClassicMiniplayerLayout extends FrameLayout {
     }
 
     /**
-     * @param corner        If the button is in its corner of the video instead of in the footer.
-     * @param cornerGravity The corner of the button.
+     * @param position Where the button is displayed if enabled.
      */
     @SuppressLint("ClickableViewAccessibility")
-    private ImageView addButton(Context context, String descriptionName, boolean show, boolean corner, int cornerGravity) {
+    private ImageView addButton(Context context, String descriptionName, boolean show,
+                                ClassicMiniplayerButtonPosition position) {
         ImageView button = new ImageView(context) {
             @Override
             public boolean onTouchEvent(MotionEvent event) {
@@ -152,12 +156,16 @@ final class ClassicMiniplayerLayout extends FrameLayout {
         if (!show) return button;
 
         GradientDrawable circle = null;
-        if (corner) {
+        if (position != ClassicMiniplayerButtonPosition.FOOTER) {
             circle = new GradientDrawable();
             circle.setShape(GradientDrawable.OVAL);
-            circle.setColor(CORNER_BUTTON_COLOR);
-            button.setAlpha(CORNER_BUTTON_ALPHA);
-            video.addView(button, new LayoutParams(BUTTON_SIZE, BUTTON_SIZE, cornerGravity));
+            circle.setColor(OVERLAY_BUTTON_COLOR);
+            button.setAlpha(OVERLAY_BUTTON_ALPHA);
+            // Absolute coordinates keep placements consistent in RTL. Calculated again
+            // whenever the video changes size or aspect ratio.
+            video.addView(button, new LayoutParams(BUTTON_SIZE, BUTTON_SIZE, Gravity.TOP | Gravity.LEFT));
+            overlayButtons.add(button);
+            overlayPositions.add(position);
         } else {
             footer.addView(button, BUTTON_SIZE, BUTTON_SIZE);
         }
@@ -176,7 +184,7 @@ final class ClassicMiniplayerLayout extends FrameLayout {
 
     private void setAvailable(ImageView button, boolean available) {
         button.setEnabled(available);
-        button.setAlpha((button.getParent() == video ? CORNER_BUTTON_ALPHA : 1f)
+        button.setAlpha((button.getParent() == video ? OVERLAY_BUTTON_ALPHA : 1f)
                 * (available ? 1f : UNAVAILABLE_ALPHA));
     }
 
@@ -192,7 +200,19 @@ final class ClassicMiniplayerLayout extends FrameLayout {
         // The buttons are smaller if there is no room for them, such as above the keyboard in landscape.
         final int width = MeasureSpec.getSize(widthMeasureSpec);
         final int videoHeight = Math.max(0, MeasureSpec.getSize(heightMeasureSpec) - footerHeight);
-        fitButtons(video, Math.min(width, videoHeight) / 2, CORNER_BUTTON_PADDING);
+        var positions = ClassicMiniplayerButtonPosition.layout(overlayPositions,
+                width, videoHeight, BUTTON_SIZE, OVERLAY_BUTTON_GAP);
+        for (int i = 0; i < overlayButtons.size(); i++) {
+            ImageView button = overlayButtons.get(i);
+            var bounds = positions.get(i);
+            var params = (LayoutParams) button.getLayoutParams();
+            params.width = bounds.size();
+            params.height = bounds.size();
+            params.leftMargin = bounds.left();
+            params.topMargin = bounds.top();
+            int padding = Math.min(OVERLAY_BUTTON_PADDING, bounds.size() / 4);
+            button.setPadding(padding, padding, padding, padding);
+        }
 
         final int footerButtons = footer.getChildCount() - 1;
         if (footerButtons > 0) {

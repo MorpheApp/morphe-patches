@@ -26,6 +26,7 @@ import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.InputType
+import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
@@ -169,11 +170,29 @@ val miniplayerPatch = patch(
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_miniplayer_classic_next"),
-                    SwitchPreference("morphe_miniplayer_classic_next_corner"),
+                    ListPreference(
+                        key = "morphe_miniplayer_classic_next_position",
+                        entriesKey = "morphe_miniplayer_classic_position_entries",
+                        entryValuesKey = "morphe_miniplayer_classic_position_entry_values"
+                    ),
                     SwitchPreference("morphe_miniplayer_classic_previous"),
+                    ListPreference(
+                        key = "morphe_miniplayer_classic_previous_position",
+                        entriesKey = "morphe_miniplayer_classic_position_entries",
+                        entryValuesKey = "morphe_miniplayer_classic_position_entry_values"
+                    ),
                     SwitchPreference("morphe_miniplayer_classic_close"),
-                    SwitchPreference("morphe_miniplayer_classic_close_corner"),
-                    SwitchPreference("morphe_miniplayer_classic_play_corner"),
+                    ListPreference(
+                        key = "morphe_miniplayer_classic_close_position",
+                        entriesKey = "morphe_miniplayer_classic_position_entries",
+                        entryValuesKey = "morphe_miniplayer_classic_position_entry_values"
+                    ),
+                    ListPreference(
+                        key = "morphe_miniplayer_classic_play_position",
+                        entriesKey = "morphe_miniplayer_classic_position_entries",
+                        entryValuesKey = "morphe_miniplayer_classic_position_entry_values",
+                        tag = EXPLAINED_LIST_PREFERENCE
+                    ),
                     SwitchPreference("morphe_miniplayer_classic_progress"),
                     seekBarPreference("morphe_miniplayer_classic_opacity", summaryKey = "morphe_opacity_summary")
                 )

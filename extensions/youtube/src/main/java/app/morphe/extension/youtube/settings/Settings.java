@@ -102,6 +102,7 @@ import app.morphe.extension.youtube.patches.HideStatusBarPatch.HideStatusBarMode
 import app.morphe.extension.youtube.patches.InAppDownloadsPatch.MarkDownloadsWatchedAvailability;
 import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch.RestoreOldPlayerButtonsAvailability;
 import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationStyle;
+import app.morphe.extension.youtube.patches.ClassicMiniplayerButtonPosition;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniPlayerDisableResumingAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerAnyModernAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerClassicAvailability;
@@ -967,10 +968,11 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting MINIPLAYER_DRAG_CORNERS = new BooleanSetting("morphe_miniplayer_drag_corners", FALSE, true, new MiniplayerFooterAvailability());
     public static final BooleanSetting MINIPLAYER_CLASSIC_NEXT = new BooleanSetting("morphe_miniplayer_classic_next", TRUE, true, new MiniplayerClassicAvailability());
     public static final BooleanSetting MINIPLAYER_CLASSIC_CLOSE = new BooleanSetting("morphe_miniplayer_classic_close", TRUE, true, new MiniplayerClassicAvailability());
-    public static final BooleanSetting MINIPLAYER_CLASSIC_PLAY_CORNER = new BooleanSetting("morphe_miniplayer_classic_play_corner", FALSE, true, new MiniplayerClassicAvailability());
-    public static final BooleanSetting MINIPLAYER_CLASSIC_CLOSE_CORNER = new BooleanSetting("morphe_miniplayer_classic_close_corner", FALSE, true, parentsAll(new MiniplayerClassicAvailability(), parent(MINIPLAYER_CLASSIC_CLOSE)));
-    public static final BooleanSetting MINIPLAYER_CLASSIC_NEXT_CORNER = new BooleanSetting("morphe_miniplayer_classic_next_corner", FALSE, true, parentsAll(new MiniplayerClassicAvailability(), parent(MINIPLAYER_CLASSIC_NEXT)));
     public static final BooleanSetting MINIPLAYER_CLASSIC_PREVIOUS = new BooleanSetting("morphe_miniplayer_classic_previous", FALSE, true, new MiniplayerClassicAvailability());
+    public static final EnumSetting<ClassicMiniplayerButtonPosition> MINIPLAYER_CLASSIC_PLAY_POSITION = new EnumSetting<>("morphe_miniplayer_classic_play_position", ClassicMiniplayerButtonPosition.FOOTER, true, new MiniplayerClassicAvailability());
+    public static final EnumSetting<ClassicMiniplayerButtonPosition> MINIPLAYER_CLASSIC_CLOSE_POSITION = new EnumSetting<>("morphe_miniplayer_classic_close_position", ClassicMiniplayerButtonPosition.FOOTER, true, parentsAll(new MiniplayerClassicAvailability(), parent(MINIPLAYER_CLASSIC_CLOSE)));
+    public static final EnumSetting<ClassicMiniplayerButtonPosition> MINIPLAYER_CLASSIC_NEXT_POSITION = new EnumSetting<>("morphe_miniplayer_classic_next_position", ClassicMiniplayerButtonPosition.FOOTER, true, parentsAll(new MiniplayerClassicAvailability(), parent(MINIPLAYER_CLASSIC_NEXT)));
+    public static final EnumSetting<ClassicMiniplayerButtonPosition> MINIPLAYER_CLASSIC_PREVIOUS_POSITION = new EnumSetting<>("morphe_miniplayer_classic_previous_position", ClassicMiniplayerButtonPosition.BOTTOM_LEFT, true, parentsAll(new MiniplayerClassicAvailability(), parent(MINIPLAYER_CLASSIC_PREVIOUS)));
     public static final BooleanSetting MINIPLAYER_CLASSIC_PROGRESS = new BooleanSetting("morphe_miniplayer_classic_progress", TRUE, true, new MiniplayerClassicAvailability());
     public static final IntegerSetting MINIPLAYER_CLASSIC_OPACITY = new IntegerSetting("morphe_miniplayer_classic_opacity", 75, true, new MiniplayerClassicAvailability());
     public static final BooleanSetting MINIPLAYER_HIDE_TITLE = new BooleanSetting("morphe_miniplayer_hide_title", FALSE, true, new MiniplayerMinimalBar2Availability());
@@ -1466,6 +1468,9 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting DEPRECATED_SEARCH_COMMENTS = new BooleanSetting("morphe_search_comments", TRUE);
     private static final BooleanSetting DEPRECATED_SHORTS_HIDE_ACTION_BUTTON_LABELS = new BooleanSetting("morphe_shorts_hide_action_button_labels", TRUE);
     private static final BooleanSetting DEPRECATED_SKIP_LIVE_SHORTS = new BooleanSetting("morphe_skip_live_shorts", FALSE);
+    private static final BooleanSetting DEPRECATED_MINIPLAYER_CLASSIC_PLAY_CORNER = new BooleanSetting("morphe_miniplayer_classic_play_corner", FALSE);
+    private static final BooleanSetting DEPRECATED_MINIPLAYER_CLASSIC_CLOSE_CORNER = new BooleanSetting("morphe_miniplayer_classic_close_corner", FALSE);
+    private static final BooleanSetting DEPRECATED_MINIPLAYER_CLASSIC_NEXT_CORNER = new BooleanSetting("morphe_miniplayer_classic_next_corner", FALSE);
     private static final BooleanSetting DEPRECATED_FORCE_SYSTEM_FONT = new BooleanSetting("morphe_force_system_font", FALSE, true);
     private static final BooleanSetting DEPRECATED_FORCE_AVC_CODEC = new BooleanSetting("morphe_force_avc_codec", FALSE, true);
     private static final BooleanSetting DEPRECATED_FORCE_VP9_CODEC = new BooleanSetting("morphe_force_vp9_codec", FALSE, true);
@@ -1620,6 +1625,7 @@ public class Settings extends SharedYouTubeSettings {
         migrateEnhancedAmbientModeDefaults();
         migrateEnhancedAmbientModePlacement();
         migrateSwitchesToLists();
+        migrateClassicMiniplayerButtonPositions();
         migrateReplayVideoSwipeWithoutButton();
         migrateLiquidGlassToStyle();
 
@@ -1794,6 +1800,24 @@ public class Settings extends SharedYouTubeSettings {
             setting.save(DEPRECATED_DEARROW_TITLES.get());
         }
         DEPRECATED_DEARROW_TITLES.resetToDefault();
+    }
+
+    private static void migrateClassicMiniplayerButtonPositions() {
+        migrateClassicMiniplayerCorner(DEPRECATED_MINIPLAYER_CLASSIC_PLAY_CORNER,
+                MINIPLAYER_CLASSIC_PLAY_POSITION, ClassicMiniplayerButtonPosition.TOP_LEFT);
+        migrateClassicMiniplayerCorner(DEPRECATED_MINIPLAYER_CLASSIC_CLOSE_CORNER,
+                MINIPLAYER_CLASSIC_CLOSE_POSITION, ClassicMiniplayerButtonPosition.TOP_RIGHT);
+        migrateClassicMiniplayerCorner(DEPRECATED_MINIPLAYER_CLASSIC_NEXT_CORNER,
+                MINIPLAYER_CLASSIC_NEXT_POSITION, ClassicMiniplayerButtonPosition.BOTTOM_RIGHT);
+    }
+
+    private static void migrateClassicMiniplayerCorner(BooleanSetting old,
+            EnumSetting<ClassicMiniplayerButtonPosition> position, ClassicMiniplayerButtonPosition corner) {
+        // An explicitly saved new position takes precedence over an imported legacy switch.
+        if (old.get() && !Setting.preferences.preferences.contains(position.key)) {
+            position.save(corner);
+        }
+        old.resetToDefault();
     }
 
     private static void migrateForceSystemFontToType() {
