@@ -85,11 +85,47 @@ final class CastSpeaker implements Speaker {
     }
 
     /**
-     * Adds a device the Cast device finder found.
+     * Asks a device the Cast device finder found if it can play, and updates the devices found.
+     *
+     * @param onUpdated Called on the main thread once the device answered.
      */
-    static void onFound(CastDeviceFinder.CastDevice device) {
+    static void onFound(CastDeviceFinder.CastDevice device, Runnable onUpdated) {
+        Utils.runOnBackgroundThread(() -> {
+            final boolean canPlay = canPlay(device);
+            Utils.runOnMainThread(() -> {
+                update(device, canPlay);
+                onUpdated.run();
+            });
+        });
+    }
+
+    /**
+     * Adds a device that can play, and removes one that no longer can, such as after it was paired.
+     */
+    static void update(CastDeviceFinder.CastDevice device, boolean canPlay) {
         CastSpeaker speaker = new CastSpeaker(device);
-        found.putIfAbsent(speaker.id(), speaker);
+        if (canPlay) {
+            found.putIfAbsent(speaker.id(), speaker);
+        } else {
+            found.remove(speaker.id());
+        }
+    }
+
+    /**
+     * @return False if the device answers that it cannot play, such as a speaker of a stereo pair.
+     *         A device that does not answer is still listed.
+     */
+    private static boolean canPlay(CastDeviceFinder.CastDevice device) {
+        try (CastConnection castConnection = new CastConnection(device.host(), device.port())) {
+            final boolean canLaunch = castConnection.canLaunch();
+            if (!canLaunch) {
+                Logger.printDebug(() -> "Cast device cannot play: " + device);
+            }
+            return canLaunch;
+        } catch (IOException | JSONException ex) {
+            Logger.printInfo(() -> "Could not ask if the Cast device can play: " + device, ex);
+            return true;
+        }
     }
 
     static List<CastSpeaker> getFound() {

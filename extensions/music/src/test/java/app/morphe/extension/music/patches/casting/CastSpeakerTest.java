@@ -10,6 +10,7 @@ package app.morphe.extension.music.patches.casting;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 
+import org.junit.After;
 import org.junit.Test;
 
 import java.net.InetAddress;
@@ -19,20 +20,51 @@ import app.morphe.extension.shared.cast.CastDeviceFinder.CastDevice;
 
 public class CastSpeakerTest {
 
+    private static final InetAddress HOST = InetAddress.getLoopbackAddress();
+    private static final CastDevice SPEAKER = new CastDevice("Speaker", HOST, 8009);
+    private static final CastDevice SPEAKER_PAIR = new CastDevice("Speaker pair", HOST, 32000);
+
+    @After
+    public void removeSpeakers() {
+        CastSpeaker.update(SPEAKER, false);
+        CastSpeaker.update(SPEAKER_PAIR, false);
+    }
+
+    private static List<String> foundNames() {
+        return CastSpeaker.getFound().stream().map(CastSpeaker::name).toList();
+    }
+
     /**
      * A stereo pair or speaker group is announced on the address of one of its speakers, with another port.
      */
     @Test
-    public void speakerGroupIsListedNextToTheSpeakerThatHostsIt() throws Exception {
-        InetAddress host = InetAddress.getByName("192.0.2.102");
-        CastSpeaker.onFound(new CastDevice("Speaker", host, 8009));
-        CastSpeaker.onFound(new CastDevice("Speaker pair", host, 32000));
+    public void speakerGroupIsListedNextToTheSpeakerThatHostsIt() {
+        CastSpeaker.update(SPEAKER, true);
+        CastSpeaker.update(SPEAKER_PAIR, true);
         // Each search finds the same devices again.
-        CastSpeaker.onFound(new CastDevice("Speaker", host, 8009));
+        CastSpeaker.update(SPEAKER, true);
 
-        List<CastSpeaker> found = CastSpeaker.getFound();
-        assertEquals(List.of("Speaker", "Speaker pair"), found.stream().map(CastSpeaker::name).toList());
+        assertEquals(List.of("Speaker", "Speaker pair"), foundNames());
         // The list marks the active speaker by its id.
+        List<CastSpeaker> found = CastSpeaker.getFound();
         assertNotEquals(found.get(0).id(), found.get(1).id());
+    }
+
+    /**
+     * Only the pair plays media, and not the speakers it consists of.
+     */
+    @Test
+    public void speakerIsListedOnlyWhileItCanPlay() {
+        CastSpeaker.update(SPEAKER, false);
+        CastSpeaker.update(SPEAKER_PAIR, true);
+        assertEquals(List.of("Speaker pair"), foundNames());
+
+        // The pair is separated, and later paired again.
+        CastSpeaker.update(SPEAKER, true);
+        CastSpeaker.update(SPEAKER_PAIR, false);
+        assertEquals(List.of("Speaker"), foundNames());
+        CastSpeaker.update(SPEAKER, false);
+        CastSpeaker.update(SPEAKER_PAIR, true);
+        assertEquals(List.of("Speaker pair"), foundNames());
     }
 }
