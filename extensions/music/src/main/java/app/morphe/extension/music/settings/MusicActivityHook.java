@@ -203,7 +203,7 @@ public class MusicActivityHook extends BaseActivityHook {
             searchViewController.closeSearch();
             return true;
         }
-        return AbstractPreferenceFragment.showRestartDialogIfNeeded(activity);
+        return AbstractPreferenceFragment.showRestartDialogIfNeeded(activity, activity::finish);
     }
 
     /**

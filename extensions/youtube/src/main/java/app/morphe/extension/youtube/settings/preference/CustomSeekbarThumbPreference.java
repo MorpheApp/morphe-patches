@@ -19,6 +19,7 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.utils.DocumentPicker;
 import app.morphe.extension.youtube.patches.CustomSeekbarThumbPatch;
 import app.morphe.extension.youtube.settings.Settings;
@@ -64,6 +65,7 @@ public class CustomSeekbarThumbPreference extends Preference {
                             && CustomSeekbarThumbPatch.importThumbFile(appContext, uri),
                     fileName -> {
                         Settings.CUSTOM_SEEKBAR_THUMB_FILE.save(fileName);
+                        AbstractPreferenceFragment.keepWhenDiscarded(Settings.CUSTOM_SEEKBAR_THUMB_FILE);
 
                         CustomSeekbarThumbPreference preference = shownPreference.get();
                         if (preference != null) {

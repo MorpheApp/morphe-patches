@@ -95,7 +95,8 @@ public abstract class ActivitySettingsAssistantHost implements SettingsAssistant
      * @param pageExtra     Boolean extra set when the page is shown.
      */
     protected void openSettingsPage(String activityClass, String pageExtra, @Nullable String page) {
-        if (activity == null || AbstractPreferenceFragment.showRestartDialogIfNeeded(activity)) {
+        if (activity == null || AbstractPreferenceFragment.showRestartDialogIfNeeded(
+                activity, () -> openSettingsPage(activityClass, pageExtra, page))) {
             return;
         }
         try {

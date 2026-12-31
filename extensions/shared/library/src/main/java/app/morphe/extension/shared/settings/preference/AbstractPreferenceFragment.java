@@ -349,6 +349,13 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     private static boolean restartNeeded;
 
     /**
+     * Setting values when the settings were opened, kept across activity/fragment recreation
+     * so the user can discard changes without restarting.
+     */
+    @Nullable
+    private static SettingsSnapshot snapshot;
+
+    /**
      * Confirm and restart dialog button text and title.
      * Set by subclasses if Strings cannot be added as a resource.
      */
@@ -494,18 +501,32 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     }
 
     /**
+     * Keeps the current value of a setting if the user discards changes when closing the settings.
+     * For a setting whose value describes a file that was already replaced.
+     */
+    public static void keepWhenDiscarded(Setting<?> setting) {
+        SettingsSnapshot current = snapshot;
+        if (current != null) {
+            current.forget(setting);
+        }
+    }
+
+    /**
      * Shows the restart dialog if a changed setting requires an app restart.
      * Must be called when the user closes the settings.
      *
+     * @param closeSettings Closes the settings after the changes are discarded.
+     *                      Runs with no restart needed, so it may call this method again.
      * @return If the dialog is shown, and the settings must not close yet.
      */
-    public static boolean showRestartDialogIfNeeded(Context context) {
+    public static boolean showRestartDialogIfNeeded(Context context, Runnable closeSettings) {
         if (!restartNeeded) {
+            snapshot = null;
             return false;
         }
         restartNeeded = false;
 
-        showRestartDialog(context);
+        showRestartDialog(context, closeSettings);
         return true;
     }
 
@@ -514,6 +535,10 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
      * including the back button.
      */
     public static void showRestartDialog(Context context) {
+        showRestartDialog(context, null);
+    }
+
+    private static void showRestartDialog(Context context, @Nullable Runnable onDiscard) {
         Utils.verifyOnMainThread();
         if (restartDialogTitle == null) {
             restartDialogTitle = str("morphe_settings_restart_title");
@@ -525,14 +550,28 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             restartDialogButtonText = str("morphe_settings_restart");
         }
 
-        CustomDialog customDialog = new CustomDialog.Builder(context)
+        final SettingsSnapshot snapshotToDiscard = onDiscard != null ? snapshot : null;
+        final boolean[] discarded = {false};
+        CustomDialog.Builder builder = new CustomDialog.Builder(context)
                 .setTitle(restartDialogTitle)
                 .setMessage(restartDialogMessage)
-                .setOkButton(restartDialogButtonText)
-                .build();
+                .setOkButton(restartDialogButtonText);
+        if (snapshotToDiscard != null) {
+            builder.setCancelButton(str("morphe_settings_discard_changes"), () -> discarded[0] = true);
+        }
 
-        Dialog dialog = customDialog.getDialog();
-        dialog.setOnDismissListener(d -> Utils.restartApp(context));
+        Dialog dialog = builder.build().getDialog();
+        dialog.setOnDismissListener(d -> {
+            if (discarded[0] && snapshotToDiscard != null && onDiscard != null) {
+                snapshotToDiscard.restore();
+                snapshot = null;
+                // Restoring a value may trigger a preference listener that marks a restart as needed.
+                restartNeeded = false;
+                onDiscard.run();
+            } else {
+                Utils.restartApp(context);
+            }
+        });
         dialog.show();
     }
 
@@ -1242,11 +1281,13 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
                     if (activity != null) {
                         Intent intent = activity.getIntent();
                         intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
-                        // Activity is recreated and not closed, so do not show the restart dialog yet.
+                        // Activity is recreated and not closed, so do not show the restart dialog or drop the snapshot yet.
                         final boolean restartWasNeeded = restartNeeded;
+                        final SettingsSnapshot savedSnapshot = snapshot;
                         restartNeeded = false;
                         activity.finish();
                         restartNeeded = restartWasNeeded;
+                        snapshot = savedSnapshot;
                         activity.overridePendingTransition(0, 0);
                         startActivity(intent);
                         activity.overridePendingTransition(0, 0);
@@ -1270,6 +1311,9 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             // otherwise the syncing of Setting -> UI
             // causes a callback to the listener even though nothing changed.
             initialize();
+            if (snapshot == null) {
+                snapshot = new SettingsSnapshot();
+            }
             // Updates all Preferences values and their availability using the current values of the settings.
             updatePreferenceScreen(getPreferenceScreen(), true);
 

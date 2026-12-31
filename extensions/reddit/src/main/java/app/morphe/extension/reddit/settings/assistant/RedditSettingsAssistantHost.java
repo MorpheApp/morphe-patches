@@ -160,7 +160,8 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
         if (controller != null && controller.getFragment() instanceof Fragment fragment) {
             Activity hostActivity = fragment.getActivity();
             if (hostActivity != null
-                    && AbstractPreferenceFragment.showRestartDialogIfNeeded(hostActivity)) {
+                    && AbstractPreferenceFragment.showRestartDialogIfNeeded(
+                            hostActivity, () -> openBuiltIn(target))) {
                 return;
             }
             Fragment parent = fragment.getParentFragment();

@@ -71,6 +71,7 @@ public class CustomFontFilePreference extends Preference {
                     fileName -> {
                         // The font file can also be picked when the custom font is selected without a file.
                         SharedYouTubeSettings.CUSTOM_FONT_FILE.save(fileName);
+                        AbstractPreferenceFragment.keepWhenDiscarded(SharedYouTubeSettings.CUSTOM_FONT_FILE);
                         SharedYouTubeSettings.CUSTOM_FONT_TYPE.save(FontType.CUSTOM);
 
                         CustomFontFilePreference preference = shownPreference.get();
