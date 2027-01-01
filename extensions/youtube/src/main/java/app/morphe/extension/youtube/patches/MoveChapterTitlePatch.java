@@ -228,6 +228,16 @@ public final class MoveChapterTitlePatch {
         return original && !Settings.MOVE_CHAPTER_TITLE_ABOVE_TIMESTAMP.get();
     }
 
+    /** The landscape flag is independent of the current device orientation. */
+    public static boolean useLandscapeFullscreenPivot(boolean original) {
+        return landscapePivot(original, Settings.MOVE_CHAPTER_TITLE_ABOVE_TIMESTAMP.get(),
+                Settings.CHAPTER_TITLE_LANDSCAPE_POSITION.get());
+    }
+
+    static boolean landscapePivot(boolean original, boolean enabled, LandscapePosition position) {
+        return original && placement(enabled, true, position, false) == Placement.ORIGINAL;
+    }
+
     /** Apply overlay reservations to the native row even while its constraints are parked. */
     public static ViewGroup.LayoutParams timeRowParams(View container) {
         if (chapterContainerId != 0 && container.getTag(chapterContainerId) instanceof Controller controller) {
@@ -249,6 +259,9 @@ public final class MoveChapterTitlePatch {
         final List<Runnable> restore = new ArrayList<>();
         @Nullable
         View raisedCaptions;
+        float captionBaseline;
+        int appliedOffset;
+        int[] windows = new int[4];
         final int[] titleLocation = new int[2];
         final int[] captionsLocation = new int[2];
         ActionSlot slot;
@@ -275,6 +288,7 @@ public final class MoveChapterTitlePatch {
         @Override
         public void onViewDetachedFromWindow(View v) {
             bottom.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+            restoreCaptions();
             clearSlot();
         }
 
@@ -285,6 +299,7 @@ public final class MoveChapterTitlePatch {
                 raiseCaptions();
             } catch (Exception ex) {
                 bottom.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                restoreCaptions();
                 clearSlot();
                 Logger.printException(() -> "Could not position chapter title", ex);
             }
@@ -297,9 +312,14 @@ public final class MoveChapterTitlePatch {
                     landscape, Settings.CHAPTER_TITLE_LANDSCAPE_POSITION.get(),
                     Settings.SWAP_CHAPTER_TITLE_QUICK_ACTIONS.get());
             if (swap != null) {
-                if (target == Placement.SWAP && swap.isActive(timestampsContainer)
-                        && fitsTimeRow(swap.actionsWidth)) {
+                if (target == Placement.SWAP && swap.isActive(timestampsContainer)) {
                     swap.update(timestampsContainer, layoutConfig().horizontalMargin);
+                    if (!timestampsContainer.isShown()) return;
+                    swap.actionsWidth = requiredWidth(swap.actionsWidth,
+                            ActionBounds.occupiedWidth(swap.actions), swap.actions.getWidth());
+                    if (fitsTimeRow(swap.actionsWidth)) return;
+                    // Let the controls regain their native width before considering another swap.
+                    clearSlot();
                     return;
                 }
                 clearSlot();
@@ -358,32 +378,45 @@ public final class MoveChapterTitlePatch {
         private void raiseCaptions() {
             final boolean titleAbove = chapterContainer.getLayoutParams() == aboveMargins
                     && chapterTitleView.isShown() && chapterContainer.getHeight() > 0;
-            if (!titleAbove) {
-                if (raisedCaptions != null) {
-                    raisedCaptions.setTranslationY(0);
-                    raisedCaptions = null;
-                }
+            View line = !titleAbove || captionLineId == 0 ? null : bottom.getRootView().findViewById(captionLineId);
+            if (line == null || !(line.getParent() instanceof View window)
+                    || !(window.getParent() instanceof ViewGroup captions) || !captions.isShown()) {
+                restoreCaptions();
                 return;
             }
-
-            View line = captionLineId == 0 ? null : bottom.getRootView().findViewById(captionLineId);
-            if (line == null || !(line.getParent() instanceof View window)
-                    || !(window.getParent() instanceof ViewGroup captions)) return;
+            if (raisedCaptions != captions) restoreCaptions();
+            float current = captions.getTranslationY();
+            if (raisedCaptions == null || current != captionBaseline + appliedOffset) {
+                captionBaseline = current;
+                appliedOffset = 0;
+                raisedCaptions = captions;
+            }
 
             chapterContainer.getLocationInWindow(titleLocation);
             captions.getLocationInWindow(captionsLocation);
-            final int titleTop = titleLocation[1] - captionsLocation[1] + Math.round(captions.getTranslationY());
-            int offset = 0;
-            for (int i = 0, count = captions.getChildCount(); i < count; i++) {
+            final int titleTop = titleLocation[1] - captionsLocation[1] + appliedOffset;
+            int count = captions.getChildCount();
+            if (windows.length < count * 2) windows = new int[count * 2];
+            int used = 0;
+            for (int i = 0; i < count; i++) {
                 View caption = captions.getChildAt(i);
-                if (caption.getVisibility() != View.VISIBLE) continue;
-                final int top = caption.getTop() + Math.round(caption.getTranslationY());
-                offset = Math.min(offset, captionOffset(top, top + caption.getHeight(),
-                        titleTop, titleTop + chapterContainer.getHeight()));
+                if (caption.getVisibility() != View.VISIBLE || caption.getHeight() == 0) continue;
+                int top = caption.getTop() + Math.round(caption.getTranslationY());
+                windows[used++] = top;
+                windows[used++] = top + caption.getHeight();
             }
-            // Move the parent of the captions, because the position of a caption can be changed by its style.
-            if (captions.getTranslationY() != offset) captions.setTranslationY(offset);
-            raisedCaptions = captions;
+            appliedOffset = groupOffset(windows, used, titleTop, titleTop + chapterContainer.getHeight());
+            float target = captionBaseline + appliedOffset;
+            if (current != target) captions.setTranslationY(target);
+        }
+
+        private void restoreCaptions() {
+            if (raisedCaptions == null) return;
+            float current = raisedCaptions.getTranslationY();
+            float target = restoredTranslation(current, captionBaseline, appliedOffset);
+            if (current != target) raisedCaptions.setTranslationY(target);
+            raisedCaptions = null;
+            appliedOffset = 0;
         }
 
         private static boolean isAncestor(View ancestor, View view) {
@@ -549,7 +582,7 @@ public final class MoveChapterTitlePatch {
         final View chip;
         final ViewGroup row;
         final FrameLayout titleHost;
-        final int actionsWidth;
+        int actionsWidth;
         final int actionIndex;
         final int chipIndex;
         final ViewGroup.LayoutParams actionParams;
@@ -627,6 +660,30 @@ public final class MoveChapterTitlePatch {
                 parent.addView(actions, Math.min(actionIndex, parent.getChildCount()), actionParams);
             }
         }
+    }
+
+    static float restoredTranslation(float current, float baseline, int offset) {
+        return current == baseline + offset ? baseline : current;
+    }
+
+    // Raising one window can bring another into the title. Each change clears at least
+    // one window permanently, so this terminates regardless of child order.
+    static int groupOffset(int[] windows, int used, int titleTop, int titleBottom) {
+        int offset = 0;
+        int previous;
+        do {
+            previous = offset;
+            for (int i = 0; i < used; i += 2) {
+                offset = Math.min(offset, previous + captionOffset(windows[i] + previous,
+                        windows[i + 1] + previous, titleTop, titleBottom));
+            }
+        } while (offset != previous);
+        return offset;
+    }
+
+    // A hidden or compressed row cannot establish a smaller natural width.
+    static int requiredWidth(int previous, int measured, int rowWidth) {
+        return measured == 0 || rowWidth < previous ? Math.max(previous, measured) : measured;
     }
 
     /** Distance to move a caption so it ends where the title starts, or zero if they do not overlap. */

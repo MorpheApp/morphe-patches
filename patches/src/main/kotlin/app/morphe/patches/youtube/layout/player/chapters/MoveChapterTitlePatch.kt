@@ -133,12 +133,12 @@ val moveChapterTitlePatch = patch(
 
         if (is_21_49_or_greater) {
             listOf(
-                PortraitFullscreenPivotFeatureFlagFingerprint,
-                LandscapeFullscreenPivotFeatureFlagFingerprint
-            ).forEach {
-                it.method.insertLiteralOverride(
-                    it.instructionMatches.first().index,
-                    "$EXTENSION_CLASS->useFullscreenPivot(Z)Z"
+                PortraitFullscreenPivotFeatureFlagFingerprint to "useFullscreenPivot",
+                LandscapeFullscreenPivotFeatureFlagFingerprint to "useLandscapeFullscreenPivot"
+            ).forEach { (fingerprint, methodName) ->
+                fingerprint.method.insertLiteralOverride(
+                    fingerprint.instructionMatches.first().index,
+                    "$EXTENSION_CLASS->$methodName(Z)Z"
                 )
             }
         }

@@ -230,5 +230,36 @@ public class MoveChapterTitlePatchTest {
         assertEquals(64, fullSize);
         assertTrue(fullSize > matchedSize);
     }
+
+    @Test
+    public void portraitOnlyPreservesLandscapePivot() {
+        for (LandscapePosition position : LandscapePosition.values()) {
+            assertTrue(MoveChapterTitlePatch.landscapePivot(true, false, position));
+            assertFalse(MoveChapterTitlePatch.landscapePivot(false, true, position));
+            assertEquals(position == LandscapePosition.PORTRAIT_ONLY,
+                    MoveChapterTitlePatch.landscapePivot(true, true, position));
+        }
+    }
+
+    @Test
+    public void restoreOnlyOurCaptionTranslation() {
+        assertEquals(8.5f, MoveChapterTitlePatch.restoredTranslation(-31.5f, 8.5f, -40), 0f);
+        assertEquals(12f, MoveChapterTitlePatch.restoredTranslation(12f, 8.5f, -40), 0f);
+    }
+
+    @Test
+    public void raisingCaptionsClearsNewOverlapsInEitherOrder() {
+        assertEquals(-100, MoveChapterTitlePatch.groupOffset(new int[]{770, 790, 650, 730}, 4, 690, 760));
+        assertEquals(-100, MoveChapterTitlePatch.groupOffset(new int[]{650, 730, 770, 790}, 4, 690, 760));
+        assertEquals(0, MoveChapterTitlePatch.groupOffset(new int[]{770, 790, 650, 730}, 2, 690, 760));
+    }
+
+    @Test
+    public void swappedActionsTrackChangesWithoutLearningCompressedWidths() {
+        assertEquals(400, MoveChapterTitlePatch.requiredWidth(300, 400, 420));
+        assertEquals(250, MoveChapterTitlePatch.requiredWidth(400, 250, 420));
+        assertEquals(400, MoveChapterTitlePatch.requiredWidth(400, 300, 300));
+        assertEquals(400, MoveChapterTitlePatch.requiredWidth(400, 0, 420));
+    }
 }
 
