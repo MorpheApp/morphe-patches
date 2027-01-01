@@ -13,6 +13,7 @@ import com.google.protobuf.InvalidProtocolBufferException;
 
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -268,6 +269,7 @@ final class FlyoutVideoParser {
 
         String bestVideoId = "";
         int bestCount = -1;
+        Set<String> videoIds = new LinkedHashSet<>();
         for (ProtoNode node : ProtoNode.textNodes(root)) {
             if (!getWords(node.getText()).equals(textWords)) {
                 continue;
@@ -294,6 +296,7 @@ final class FlyoutVideoParser {
             }
             foundWords.retainAll(cardWords);
             final int count = foundWords.size();
+            videoIds.add(videoId);
             if (count > bestCount) {
                 bestCount = count;
                 bestVideoId = videoId;
@@ -301,6 +304,11 @@ final class FlyoutVideoParser {
                 bestVideoId = "";
             }
         }
+        final int matchingTexts = bestCount;
+        String foundVideoId = bestVideoId;
+        Logger.printDebug(() -> "Flyout cards with the text: " + text + " videos: " + videoIds
+                + " matching texts: " + matchingTexts + " of: " + cardTexts
+                + " found: " + (foundVideoId.isEmpty() ? "none, using the first video after the text" : foundVideoId));
         return bestVideoId;
     }
 
