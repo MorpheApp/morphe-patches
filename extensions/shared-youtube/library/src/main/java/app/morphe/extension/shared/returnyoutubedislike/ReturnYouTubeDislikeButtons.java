@@ -65,6 +65,9 @@ public final class ReturnYouTubeDislikeButtons {
      */
     private static volatile boolean likeCountHidden;
 
+    // Set only by YouTube; the shared Music rendering keeps its existing behavior.
+    private static volatile boolean dislikeCountHidden;
+
     private ReturnYouTubeDislikeButtons() {
     }
 
@@ -77,6 +80,10 @@ public final class ReturnYouTubeDislikeButtons {
 
     public static void setLikeCountHidden(boolean hidden) {
         likeCountHidden = hidden;
+    }
+
+    public static void setDislikeCountHidden(boolean hidden) {
+        dislikeCountHidden = hidden;
     }
 
     /**
@@ -234,7 +241,7 @@ public final class ReturnYouTubeDislikeButtons {
      */
     public static void onYogaSetWidth(long nodePointer, float width) {
         try {
-            if (!RYD_ENABLED) {
+            if (!RYD_ENABLED || dislikeCountHidden) {
                 return;
             }
             ReturnYouTubeDislike videoData = currentVideoData();
@@ -760,7 +767,7 @@ public final class ReturnYouTubeDislikeButtons {
 
         @Nullable
         private String getText() {
-            if (isLike && likeCountHidden) {
+            if (ActionBarCountVisibility.isHidden(isLike, likeCountHidden, dislikeCountHidden)) {
                 return null;
             }
             ReturnYouTubeDislike videoData = currentVideoData();

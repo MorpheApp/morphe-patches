@@ -1122,6 +1122,7 @@ public class Settings extends SharedYouTubeSettings {
 
     // Return YouTube Dislike
     // ReturnYoutubeDislike settings are declared in SharedYouTubeSettings, since they are shared with YouTube Music.
+    public static final BooleanSetting RYD_HIDE_ACTION_BAR_COUNTS = new BooleanSetting("morphe_ryd_hide_action_bar_counts", FALSE, true, parent(RYD_ENABLED));
     public static final EnumSetting<FeedLikes> RYD_FEED_LIKES = new EnumSetting<>("morphe_ryd_feed_likes", FeedLikes.OFF, true, parent(RYD_ENABLED));
     public static final EnumSetting<FeedCountsPosition> RYD_FEED_COUNTS_POSITION = new EnumSetting<>("morphe_ryd_feed_counts_position", FeedCountsPosition.NEXT_TO_VIEW_COUNT, true, parentsAll(parent(RYD_ENABLED), parentNot(RYD_FEED_LIKES, FeedLikes.OFF)));
 
