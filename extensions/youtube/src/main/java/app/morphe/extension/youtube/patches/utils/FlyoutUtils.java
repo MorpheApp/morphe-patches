@@ -2122,16 +2122,17 @@ public final class FlyoutUtils {
             return false;
         }
         List<String> titles = new ArrayList<>();
-        collectCardTexts(group, titles, new ArrayList<>());
+        collectCardTexts(group, titles, new ArrayList<>(), new ArrayList<>());
         return !titles.isEmpty();
     }
 
     private static String findVideoIdOfCardTexts(byte[] buffer, ViewGroup card) {
         List<String> titles = new ArrayList<>();
         List<String> metadata = new ArrayList<>();
-        collectCardTexts(card, titles, metadata);
+        List<String> cardTexts = new ArrayList<>();
+        collectCardTexts(card, titles, metadata, cardTexts);
         for (String title : titles) {
-            String videoId = FlyoutVideoParser.findVideoIdOfTitle(buffer, title);
+            String videoId = FlyoutVideoParser.findVideoIdOfTitle(buffer, title, cardTexts);
             if (!videoId.isEmpty()) {
                 return videoId;
             }
@@ -2148,14 +2149,17 @@ public final class FlyoutUtils {
     /**
      * @param titles   Receives the texts that can be the title, in the order they are drawn.
      * @param metadata Receives the texts with a delimiter, such as the channel and the view count.
+     * @param allTexts Receives all texts, including the duration.
      */
-    private static void collectCardTexts(View view, List<String> titles, List<String> metadata) {
+    private static void collectCardTexts(View view, List<String> titles, List<String> metadata,
+                                         List<String> allTexts) {
         for (CharSequence text : ElementHostsPatch.getTexts(view)) {
             if (text == null) {
                 continue;
             }
             // The titles of the video are known without the DeArrow icon.
             String cardText = DeArrowTitleIcon.removeIcon(text).toString().trim();
+            allTexts.add(cardText);
             if (FeedVideoCardsPatch.isVideoBadgeText(cardText) || !CARD_TEXT_PATTERN.matcher(cardText).find()) {
                 continue;
             }
@@ -2163,7 +2167,7 @@ public final class FlyoutUtils {
             (hasDelimiter ? metadata : titles).add(cardText);
         }
         for (View child : FeedVideoCardsPatch.getCardChildren(view)) {
-            collectCardTexts(child, titles, metadata);
+            collectCardTexts(child, titles, metadata, allTexts);
         }
     }
 
