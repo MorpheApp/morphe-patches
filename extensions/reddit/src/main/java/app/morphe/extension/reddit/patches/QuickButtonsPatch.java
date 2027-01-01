@@ -626,7 +626,9 @@ public final class QuickButtonsPatch {
                         : click.button() == QuickButton.SAVE ? "action_unsave" : "action_unsubscribe_from_post";
                 String description = ResourceUtils.getString(label);
                 if (!description.equals(button.patch_getContentDescription())) {
-                    return button.patch_newAction(description, click);
+                    Object copy = button.patch_newAction(description, click);
+                    PostButtonStylePatch.copyButton(action, copy);
+                    return copy;
                 }
             }
         } catch (Exception ex) {

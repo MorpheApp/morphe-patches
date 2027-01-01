@@ -1446,6 +1446,27 @@ public final class ThemePatch {
         return original;
     }
 
+    static long getTonalColor(boolean dark) {
+        double[][] ramp = accentLab;
+        if (ramp == null) {
+            return toComposeColor(getSecondaryBackgroundColor(
+                    dark ? DARK_SECONDARY : LIGHT_SECONDARY, dark));
+        }
+        final int accent = getPrimaryAccentColor(dark ? Color.WHITE : Color.BLACK, ramp);
+        final int base = toColor(getBackgroundColor(dark ? DARK_BACKGROUND : LIGHT_BACKGROUND));
+        final float ratio = (dark ? PILL_ALPHA_DARK : PILL_ALPHA_LIGHT) / 255f;
+        return toComposeColor(blendOpaque(base, accent, ratio));
+    }
+
+    @ColorInt
+    static int getTonalPreviewColor(PreviewColors colors, boolean stock, boolean dark) {
+        if (stock || readAccentLab() == null) {
+            return colors.boxes();
+        }
+        final float ratio = (dark ? PILL_ALPHA_DARK : PILL_ALPHA_LIGHT) / 255f;
+        return blendOpaque(colors.background(), colors.accentContent(), ratio);
+    }
+
     /**
      * Injection point. Called after an activity sets its XML theme, which older screens use.
      * The 'Material You' presets apply their colors on top of it, and the accent colors use the dark state.
@@ -1594,7 +1615,7 @@ public final class ThemePatch {
     /**
      * Compose keeps the lower 32 bits empty for sRGB colors and uses them for other color spaces.
      */
-    private static boolean isNotSrgb(long composeColor) {
+    static boolean isNotSrgb(long composeColor) {
         return (int) composeColor != 0;
     }
 

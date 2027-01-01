@@ -27,6 +27,7 @@ import app.morphe.extension.reddit.patches.HideSuspensionBannerPatch;
 import app.morphe.extension.reddit.patches.HighQualityAvatarsPatch;
 import app.morphe.extension.reddit.patches.ImmersiveModePatch;
 import app.morphe.extension.reddit.patches.LoadingStylePatch;
+import app.morphe.extension.reddit.patches.PostButtonStylePatch;
 import app.morphe.extension.reddit.patches.PostCardStylePatch;
 import app.morphe.extension.reddit.patches.PostCardStylePreview;
 import app.morphe.extension.reddit.patches.RemoveSubRedditDialogPatch;
@@ -67,6 +68,7 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
     public boolean getSettingsStatus() {
         return ThemePatch.isPatchIncluded() ||
                 PostCardStylePatch.isPatchIncluded() ||
+                PostButtonStylePatch.isPatchIncluded() ||
                 RoundedPostCardsPatch.isPatchIncluded() ||
                 CornerStylePatch.isPatchIncluded() ||
                 AvatarShapePatch.isPatchIncluded() ||
@@ -170,6 +172,10 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
         if (PostCardStylePatch.isPatchIncluded()) {
             addList(group, Settings.POST_CARD_STYLE);
             addList(group, Settings.POST_CARD_BUTTONS);
+        }
+
+        if (PostButtonStylePatch.isPatchIncluded()) {
+            addList(group, Settings.POST_BUTTON_STYLE);
         }
 
         if (RoundedPostCardsPatch.isPatchIncluded()) {

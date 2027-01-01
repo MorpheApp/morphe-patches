@@ -29,6 +29,8 @@ import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
+import java.util.Arrays;
+
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardButtons;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardStyle;
 import app.morphe.extension.reddit.utils.ComposeUtils;
@@ -97,6 +99,12 @@ final class PostCardStyleDraw {
     static final class Pill {
         @Nullable
         private RenderNode blurNode;
+        @Nullable
+        private Path path;
+        @Nullable
+        private float[] radii;
+        private float cachedWidth = -1f;
+        private float cachedHeight = -1f;
     }
 
     /**
@@ -527,6 +535,39 @@ final class PostCardStyleDraw {
             return;
         }
 
+        final float radius = height / 2;
+        PILL_PATH.rewind();
+        PILL_PATH.addRoundRect(0, 0, width, height, radius, radius, Path.Direction.CW);
+        drawPillWithPath(canvas, pill, width, height, belowMedia, hasPosition, x, y, PILL_PATH, radius, null);
+    }
+
+    /**
+     * Draws the glass behind a button with per-corner radii.
+     */
+    void drawPill(Canvas canvas, Pill pill, float width, float height,
+                  boolean belowMedia, boolean hasPosition, float x, float y, float[] radii) {
+        if (width <= 0 || height <= 0) {
+            return;
+        }
+
+        if (pill.path == null || pill.radii == null) {
+            pill.path = new Path();
+            pill.radii = new float[8];
+        }
+        if (pill.cachedWidth != width || pill.cachedHeight != height
+                || !Arrays.equals(pill.radii, radii)) {
+            pill.cachedWidth = width;
+            pill.cachedHeight = height;
+            System.arraycopy(radii, 0, pill.radii, 0, 8);
+            pill.path.rewind();
+            pill.path.addRoundRect(0, 0, width, height, pill.radii, Path.Direction.CW);
+        }
+        drawPillWithPath(canvas, pill, width, height, belowMedia, hasPosition, x, y, pill.path, 0f, pill.radii);
+    }
+
+    private void drawPillWithPath(Canvas canvas, Pill pill, float width, float height,
+                                  boolean belowMedia, boolean hasPosition, float x, float y,
+                                  Path clipPath, float radius, @Nullable float[] radii) {
         RenderNode source = null;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && hasPosition && canBlur(canvas)) {
             if (!belowMedia) {
@@ -546,12 +587,8 @@ final class PostCardStyleDraw {
                     : (blur ? PILL_TINT_FROSTED_LIGHT : PILL_TINT_FROSTED_NO_BLUR_LIGHT);
         };
 
-        final float radius = height / 2;
-        PILL_PATH.rewind();
-        PILL_PATH.addRoundRect(0, 0, width, height, radius, radius, Path.Direction.CW);
-
         final int saveCount = canvas.save();
-        canvas.clipPath(PILL_PATH);
+        canvas.clipPath(clipPath);
         if (blur) {
             drawPillBlur(canvas, pill, source, width, height, x, y);
         }
@@ -561,8 +598,13 @@ final class PostCardStyleDraw {
         }
         canvas.restoreToCount(saveCount);
 
-        GlassNavigationBarShine.drawSurface(canvas, 0, 0, width, height, radius, dark, PILL_SHINE_PERCENT, 0);
-        GlassNavigationBarShine.drawRim(canvas, 0, 0, width, height, radius, dark, PILL_SHINE_PERCENT);
+        if (radii != null) {
+            GlassNavigationBarShine.drawSurface(canvas, 0, 0, width, height, radii, dark, PILL_SHINE_PERCENT, 0);
+            GlassNavigationBarShine.drawRim(canvas, 0, 0, width, height, radii, dark, PILL_SHINE_PERCENT);
+        } else {
+            GlassNavigationBarShine.drawSurface(canvas, 0, 0, width, height, radius, dark, PILL_SHINE_PERCENT, 0);
+            GlassNavigationBarShine.drawRim(canvas, 0, 0, width, height, radius, dark, PILL_SHINE_PERCENT);
+        }
     }
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)

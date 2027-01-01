@@ -41,6 +41,7 @@ import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.HideViewedPostsPatch.ViewedPosts;
 import app.morphe.extension.reddit.patches.LoadingStylePatch.LoadingStyle;
 import app.morphe.extension.reddit.patches.PermanentNsfwPatch;
+import app.morphe.extension.reddit.patches.PostButtonStylePatch.PostButtonStyle;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.ButtonsAvailability;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardButtons;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardStyle;
@@ -131,6 +132,7 @@ public class Settings extends BaseSettings {
     public static final IntegerSetting FEED_CARDS_STACK_BLUR_AMOUNT = new IntegerSetting("morphe_feed_cards_stack_blur_amount", 0, true, parentsAll(parent(FEED_CARDS), parent(FEED_CARDS_STACKED)));
     public static final EnumSetting<PostCardStyle> POST_CARD_STYLE = new EnumSetting<>("morphe_post_card_style", PostCardStyle.REDDIT, true);
     public static final EnumSetting<PostCardButtons> POST_CARD_BUTTONS = new EnumSetting<>("morphe_post_card_buttons", PostCardButtons.FROSTED, true, new ButtonsAvailability());
+    public static final EnumSetting<PostButtonStyle> POST_BUTTON_STYLE = new EnumSetting<>("morphe_post_button_style", PostButtonStyle.REDDIT, true);
     public static final EnumSetting<CornerStyle> CORNER_STYLE = new EnumSetting<>("morphe_corner_style", CornerStyle.REDDIT, true);
     public static final EnumSetting<AvatarShape> AVATAR_SHAPE = new EnumSetting<>("morphe_avatar_shape", AvatarShape.REDDIT, true);
     public static final EnumSetting<TitleStyle> TITLE_STYLE = new EnumSetting<>("morphe_title_style", TitleStyle.REDDIT, true);

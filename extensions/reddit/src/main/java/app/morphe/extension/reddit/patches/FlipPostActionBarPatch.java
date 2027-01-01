@@ -94,7 +94,7 @@ public final class FlipPostActionBarPatch {
         private static void arrangeCommentRow(int totalSize, int[] sizes, int[] outPositions) {
             final int count = sizes.length;
             // Same spacing as between the other buttons.
-            final int spacing = Dim.dp6;
+            final int spacing = PostButtonStylePatch.isJoined() ? Dim.dp2 : Dim.dp6;
 
             int x = 0;
             if (Settings.FLIP_POST_ACTION_BAR.get()) {
