@@ -91,7 +91,7 @@ public final class ThemePatch {
     /**
      * Minimum contrast of text on a tinted fill (WCAG AA).
      */
-    private static final double MIN_TEXT_CONTRAST = 4.5;
+    static final double MIN_TEXT_CONTRAST = 4.5;
 
     /**
      * Colors darker than this are of the dark theme.
@@ -1446,6 +1446,9 @@ public final class ThemePatch {
         return original;
     }
 
+    /**
+     * @return The soft accent color of tonal buttons, or the secondary fill without an accent color.
+     */
     static long getTonalColor(boolean dark) {
         double[][] ramp = accentLab;
         if (ramp == null) {
@@ -1458,6 +1461,19 @@ public final class ThemePatch {
         return toComposeColor(blendOpaque(base, accent, ratio));
     }
 
+    /**
+     * @return The tonal button color of the current settings.
+     */
+    @ColorInt
+    static int getTonalPreviewColor(boolean dark) {
+        return isPatchIncluded()
+                ? getTonalPreviewColor(getPreviewColors(dark, false), false, dark)
+                : toColor(getTonalColor(dark));
+    }
+
+    /**
+     * @param stock If the app default colors are shown.
+     */
     @ColorInt
     static int getTonalPreviewColor(PreviewColors colors, boolean stock, boolean dark) {
         if (stock || readAccentLab() == null) {

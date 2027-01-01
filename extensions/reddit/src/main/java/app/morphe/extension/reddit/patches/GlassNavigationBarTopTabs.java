@@ -17,7 +17,6 @@ import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 
-import app.morphe.extension.reddit.patches.TabStylePatch.TabStyle;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.reddit.utils.ComposeUtils.ContentDrawScope;
@@ -129,9 +128,7 @@ public final class GlassNavigationBarTopTabs {
 
     private static final boolean ENABLED = GlassNavigationBarPatch.isSearchButtonEnabled()
             && Settings.GLASS_NAVIGATION_BAR_TOP_TABS.get();
-    private static final boolean GLASS_TABS = ENABLED
-            && (Settings.TAB_STYLE.get() == TabStyle.GLASS
-                    || Settings.TAB_STYLE.get() == TabStyle.GLASS_FILLED);
+    private static final boolean GLASS_TABS = ENABLED && Settings.TAB_STYLE.get().glass;
     private static final int HEIGHT_PERCENT = SeekBarPreference.clampToRange(
             Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT);
     private static final int WIDTH_PERCENT = SeekBarPreference.clampToRange(
@@ -363,6 +360,13 @@ public final class GlassNavigationBarTopTabs {
         }
     }
 
+    private static float scaleTabRowHeight(float heightDp) {
+        return HEIGHT_PERCENT == 100
+                ? heightDp
+                : scaleTabRowHeight(heightDp, HEIGHT_PERCENT, ENABLED, TabStylePatch.isFilled(),
+                        Resources.getSystem().getConfiguration().fontScale);
+    }
+
     /**
      * @return The height of a Home tab row without glass, never too low for its label.
      */
@@ -384,8 +388,7 @@ public final class GlassNavigationBarTopTabs {
      */
     public static float getHeaderHeight(float height) {
         if (!ENABLED) {
-            return scaleTabRowHeight(height, HEIGHT_PERCENT, false, TabStylePatch.isFilled(),
-                    Resources.getSystem().getConfiguration().fontScale);
+            return scaleTabRowHeight(height);
         }
         return GlassNavigationBarPatch.isWideWindow() ? 0 : HEADER_HEIGHT_DP;
     }
@@ -400,10 +403,7 @@ public final class GlassNavigationBarTopTabs {
         final float result = ENABLED && GlassNavigationBarPatch.isWideWindow()
                 ? height + TABLET_TAB_BAR_EXTRA_HEIGHT_DP
                 : height;
-        return isCapsuleActive()
-                ? result
-                : scaleTabRowHeight(result, HEIGHT_PERCENT, ENABLED, TabStylePatch.isFilled(),
-                        Resources.getSystem().getConfiguration().fontScale);
+        return isCapsuleActive() ? result : scaleTabRowHeight(result);
     }
 
     /**

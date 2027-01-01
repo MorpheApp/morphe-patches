@@ -74,7 +74,7 @@ val postButtonStylePatch = patch(
                     addInstructionsAtControlFlowLabel(
                         callMatch.index,
                         """
-                            invoke-static/range { v$floatReg .. v$floatReg }, $EXTENSION_CLASS->getButtonSpacing(F)F
+                            invoke-static { v$floatReg }, $EXTENSION_CLASS->getButtonSpacing(F)F
                             move-result v$floatReg
                         """
                     )
@@ -95,11 +95,11 @@ val postButtonStylePatch = patch(
             button.method.apply {
                 addInstructionsAtControlFlowLabel(
                     callMatch.index,
-                    "invoke-static/range { v$modReg .. v$modReg }, $EXTENSION_CLASS->setButtonModifier(Ljava/lang/Object;)V"
+                    "invoke-static { v$modReg }, $EXTENSION_CLASS->setButtonModifier(Ljava/lang/Object;)V"
                 )
                 addInstructions(
                     0,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->beginButton(Ljava/lang/Object;)V"
+                    "invoke-static { p0 }, $EXTENSION_CLASS->beginButton(Ljava/lang/Object;)V"
                 )
             }
         }
@@ -110,11 +110,11 @@ val postButtonStylePatch = patch(
             vote.method.apply {
                 addInstructionsAtControlFlowLabel(
                     callMatch.index,
-                    "invoke-static/range { v$modReg .. v$modReg }, $EXTENSION_CLASS->setButtonModifier(Ljava/lang/Object;)V"
+                    "invoke-static { v$modReg }, $EXTENSION_CLASS->setButtonModifier(Ljava/lang/Object;)V"
                 )
                 addInstructions(
                     0,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->beginButton(Ljava/lang/Object;)V"
+                    "invoke-static { p0 }, $EXTENSION_CLASS->beginButton(Ljava/lang/Object;)V"
                 )
             }
         }
@@ -133,9 +133,9 @@ val postButtonStylePatch = patch(
             addInstructionsAtControlFlowLabel(
                 surfaceMatch.index,
                 """
-                    invoke-static/range { v$fillReg .. v${fillReg + 1} }, $EXTENSION_CLASS->getFillColor(J)J
+                    invoke-static { v$fillReg, v${fillReg + 1} }, $EXTENSION_CLASS->getFillColor(J)J
                     move-result-wide v$fillReg
-                    invoke-static/range { v$borderReg .. v$borderReg }, $EXTENSION_CLASS->getBorder(Ljava/lang/Object;)Ljava/lang/Object;
+                    invoke-static { v$borderReg }, $EXTENSION_CLASS->getBorder(Ljava/lang/Object;)Ljava/lang/Object;
                     move-result-object v$borderReg
                     check-cast v$borderReg, $borderType
                 """
@@ -143,14 +143,14 @@ val postButtonStylePatch = patch(
             addInstructions(
                 shapeMatch.index + 1,
                 """
-                    invoke-static/range { v$shapeReg .. v$shapeReg }, $EXTENSION_CLASS->getShape(Ljava/lang/Object;)Ljava/lang/Object;
+                    invoke-static { v$shapeReg }, $EXTENSION_CLASS->getShape(Ljava/lang/Object;)Ljava/lang/Object;
                     move-result-object v$shapeReg
                     check-cast v$shapeReg, $shapeType
                 """
             )
             addInstructions(
                 0,
-                "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->beginDraw(Ljava/lang/Object;)V"
+                "invoke-static { p1 }, $EXTENSION_CLASS->beginDraw(Ljava/lang/Object;)V"
             )
         }
 
@@ -167,28 +167,28 @@ val postButtonStylePatch = patch(
             addInstructionsAtControlFlowLabel(
                 outlineMatch.index,
                 """
-                    invoke-static/range { v$outlineReg .. v${outlineReg + 1} }, $EXTENSION_CLASS->getOutlineColor(J)J
+                    invoke-static { v$outlineReg, v${outlineReg + 1} }, $EXTENSION_CLASS->getOutlineColor(J)J
                     move-result-wide v$outlineReg
                 """
             )
             addInstructionsAtControlFlowLabel(
                 fillMatch.index,
                 """
-                    invoke-static/range { v$fillReg .. v${fillReg + 1} }, $EXTENSION_CLASS->getFillColor(J)J
+                    invoke-static { v$fillReg, v${fillReg + 1} }, $EXTENSION_CLASS->getFillColor(J)J
                     move-result-wide v$fillReg
                 """
             )
             addInstructions(
                 shapeMatch.index + 1,
                 """
-                    invoke-static/range { v$shapeReg .. v$shapeReg }, $EXTENSION_CLASS->getShape(Ljava/lang/Object;)Ljava/lang/Object;
+                    invoke-static { v$shapeReg }, $EXTENSION_CLASS->getShape(Ljava/lang/Object;)Ljava/lang/Object;
                     move-result-object v$shapeReg
                     check-cast v$shapeReg, $shapeType
                 """
             )
             addInstructions(
                 0,
-                "invoke-static/range { p2 .. p2 }, $EXTENSION_CLASS->beginDraw(Ljava/lang/Object;)V"
+                "invoke-static { p2 }, $EXTENSION_CLASS->beginDraw(Ljava/lang/Object;)V"
             )
         }
 

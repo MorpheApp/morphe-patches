@@ -17,13 +17,16 @@ internal val loadingStylePatch = patch {
     dependsOn(settingsPatch)
 
     execute {
-        val match = LottieRawResourceFingerprint.instructionMatches.first()
-        val regs = match.instruction.registersUsed
-        LottieRawResourceFingerprint.method.replaceInstruction(
-            match.index,
-            "invoke-static { v${regs[0]}, v${regs[1]} }, " +
-                "$EXTENSION_CLASS->openRawResource(Landroid/content/res/Resources;I)Ljava/io/InputStream;"
-        )
+        LottieRawResourceFingerprint.let {
+            val match = it.instructionMatches.first()
+            val (resourcesRegister, idRegister) = match.instruction.registersUsed
+
+            it.method.replaceInstruction(
+                match.index,
+                "invoke-static { v$resourcesRegister, v$idRegister }, " +
+                    "$EXTENSION_CLASS->openRawResource(Landroid/content/res/Resources;I)Ljava/io/InputStream;"
+            )
+        }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }

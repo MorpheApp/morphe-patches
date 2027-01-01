@@ -290,10 +290,7 @@ public final class PostCardStylePreview extends LivePreview {
             buttonsJoined = PostButtonStylePatch.isPreviewJoined();
             buttonsTonal = PostButtonStylePatch.isPreviewTonal();
             innerCornerPx = CornerStylePatch.getPreviewCornerSize(PostButtonStylePatch.INNER_DP) * density;
-            tonalColor = !buttonsTonal ? Color.TRANSPARENT
-                    : ThemePatch.isPatchIncluded()
-                    ? ThemePatch.getTonalPreviewColor(ThemePatch.getPreviewColors(darkMode, false), false, darkMode)
-                    : toArgb(ThemePatch.getTonalColor(darkMode));
+            tonalColor = buttonsTonal ? ThemePatch.getTonalPreviewColor(darkMode) : Color.TRANSPARENT;
 
             fullWidthMedia = FullWidthFeedMediaPatch.isPatchIncluded()
                     && Settings.FULL_WIDTH_FEED_MEDIA.get();
@@ -713,38 +710,29 @@ public final class PostCardStylePreview extends LivePreview {
     }
 
     private void drawActionPill(Canvas canvas, int index, boolean styled, Position position, boolean rtl) {
-        if (buttonsTonal) {
-            fillPaint.setColor(tonalColor);
-            canvas.drawPath(PostButtonStylePatch.buildButtonPath(pillShapePath, pillCornerRadii,
-                    pillRect.left, pillRect.top, pillRect.right, pillRect.bottom,
-                    position, innerCornerPx, rtl), fillPaint);
-            return;
-        }
-        if (styled) {
+        if (styled && !buttonsTonal) {
+            float[] radii = null;
+            if (position != Position.FULL) {
+                radii = pillCornerRadii;
+                PostButtonStylePatch.setCornerRadii(radii, position, pillRect.height(), innerCornerPx, rtl);
+            }
             final int saveCount = canvas.save();
             canvas.translate(pillRect.left, pillRect.top);
-            if (position != Position.FULL) {
-                final float outer = pillRect.height() / 2f;
-                final float inner = Math.min(outer, innerCornerPx);
-                PostButtonStylePatch.setCornerRadii(pillCornerRadii, position, outer, inner, rtl);
-                draw.drawPill(canvas, pills[index], pillRect.width(), pillRect.height(),
-                        false, true, pillRect.left, pillRect.top - imageRect.top, pillCornerRadii);
-            } else {
-                draw.drawPill(canvas, pills[index], pillRect.width(), pillRect.height(),
-                        false, true, pillRect.left, pillRect.top - imageRect.top);
-            }
+            draw.drawPill(canvas, pills[index], pillRect.width(), pillRect.height(),
+                    false, true, pillRect.left, pillRect.top - imageRect.top, radii);
             canvas.restoreToCount(saveCount);
             return;
         }
-        borderPaint.setColor(darkMode ? BORDER_DARK : BORDER_LIGHT);
-        if (position != Position.FULL) {
-            canvas.drawPath(PostButtonStylePatch.buildButtonPath(pillShapePath, pillCornerRadii,
-                    pillRect.left, pillRect.top, pillRect.right, pillRect.bottom,
-                    position, innerCornerPx, rtl), borderPaint);
-            return;
+
+        Path path = PostButtonStylePatch.buildButtonPath(
+                pillShapePath, pillCornerRadii, pillRect, position, innerCornerPx, rtl);
+        if (buttonsTonal) {
+            fillPaint.setColor(tonalColor);
+            canvas.drawPath(path, fillPaint);
+        } else {
+            borderPaint.setColor(darkMode ? BORDER_DARK : BORDER_LIGHT);
+            canvas.drawPath(path, borderPaint);
         }
-        final float radius = pillRect.height() / 2f;
-        canvas.drawRoundRect(pillRect, radius, radius, borderPaint);
     }
 
     private void drawVoteContent(Canvas canvas, RectF rect, int color) {

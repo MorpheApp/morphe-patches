@@ -18,7 +18,9 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 
+import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
+import androidx.core.graphics.ColorUtils;
 
 import java.util.Collections;
 import java.util.Set;
@@ -39,10 +41,24 @@ import kotlin.jvm.functions.Function1;
 public final class TabStylePatch {
 
     public enum TabStyle {
-        REDDIT,
-        FILLED,
-        GLASS,
-        GLASS_FILLED
+        REDDIT(false, false),
+        FILLED(true, false),
+        GLASS(false, true),
+        GLASS_FILLED(true, true);
+
+        /**
+         * If the selected tab is in a solid pill.
+         */
+        public final boolean filled;
+        /**
+         * If the Home tabs in the top bar are on a glass capsule.
+         */
+        public final boolean glass;
+
+        TabStyle(boolean filled, boolean glass) {
+            this.filled = filled;
+            this.glass = glass;
+        }
     }
 
     static final float BOX_INSET_X_DP = 3f;
@@ -59,14 +75,13 @@ public final class TabStylePatch {
 
     private static final long COLOR_WHITE = 0xFFFFFFFF00000000L;
     private static final long COLOR_BLACK = 0xFF00000000000000L;
-    private static final double MIN_WHITE_CONTRAST = 4.5;
 
     private static final boolean FILLED =
-            isPatchIncluded() && isFilledStyle(Settings.TAB_STYLE.get());
+            isPatchIncluded() && Settings.TAB_STYLE.get().filled;
 
     private static final Set<Object> GLASS_TABS =
             Collections.newSetFromMap(new WeakHashMap<>());
-    private static volatile long selectedColor;
+    private static long selectedColor;
 
     private static final Paint BOX_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
     private static final Path CLIP_PATH = new Path();
@@ -114,6 +129,8 @@ public final class TabStylePatch {
     }
 
     private static final class TabClipDraw implements Function1<ContentDrawScope, Object> {
+        private static final int NOT_SAVED = -1;
+
         private final boolean drawBox;
 
         TabClipDraw(boolean drawBox) {
@@ -124,7 +141,7 @@ public final class TabStylePatch {
         @Nullable
         public Object invoke(ContentDrawScope scope) {
             Canvas canvas = null;
-            int save = -1;
+            int saveCount = NOT_SAVED;
             try {
                 final long size = scope.patch_getSize();
                 final float w = unpackFirst(size);
@@ -136,31 +153,25 @@ public final class TabStylePatch {
                     final float radius = drawBox
                             ? BOX_CORNER_DP * density
                             : Math.min(CLIP_RECT.width(), CLIP_RECT.height()) / 2f;
+                    CLIP_PATH.rewind();
+                    CLIP_PATH.addRoundRect(CLIP_RECT, radius, radius, Path.Direction.CW);
                     canvas = scope.patch_getCanvas().patch_getNativeCanvas();
-                    if (canvas != null) {
-                        CLIP_PATH.reset();
-                        CLIP_PATH.addRoundRect(CLIP_RECT, radius, radius, Path.Direction.CW);
-                        save = canvas.save();
-                        canvas.clipPath(CLIP_PATH);
-                        if (drawBox) {
-                            BOX_PAINT.setColor(getBoxColor(Utils.isDarkModeEnabled()));
-                            canvas.drawRoundRect(CLIP_RECT, radius, radius, BOX_PAINT);
-                        }
+                    saveCount = canvas.save();
+                    canvas.clipPath(CLIP_PATH);
+                    if (drawBox) {
+                        BOX_PAINT.setColor(getBoxColor(Utils.isDarkModeEnabled()));
+                        canvas.drawRoundRect(CLIP_RECT, radius, radius, BOX_PAINT);
                     }
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "TabClipDraw failure", ex);
-                if (canvas != null && save != -1) {
-                    canvas.restoreToCount(save);
-                    save = -1;
-                }
             }
 
             try {
                 scope.patch_drawContent();
             } finally {
-                if (canvas != null && save != -1) {
-                    canvas.restoreToCount(save);
+                if (saveCount != NOT_SAVED) {
+                    canvas.restoreToCount(saveCount);
                 }
             }
             return null;
@@ -178,16 +189,12 @@ public final class TabStylePatch {
         return false; // Modified during patching.
     }
 
-    private static boolean isFilledStyle(TabStyle style) {
-        return style == TabStyle.FILLED || style == TabStyle.GLASS_FILLED;
-    }
-
     static boolean isFilled() {
         return FILLED;
     }
 
     static boolean isPreviewFilled() {
-        return isPatchIncluded() && isFilledStyle(Settings.TAB_STYLE.get());
+        return isPatchIncluded() && Settings.TAB_STYLE.get().filled;
     }
 
     static long getSelectedColor() {
@@ -207,31 +214,17 @@ public final class TabStylePatch {
         return darkMode ? BOX_COLOR_DARK : BOX_COLOR_LIGHT;
     }
 
-    static int getContrastingLabelColor(int argb) {
-        final int pill = argb | 0xFF000000;
-        final double whiteContrast = calculateContrast(Color.WHITE, pill);
-        if (whiteContrast >= MIN_WHITE_CONTRAST) {
-            return Color.WHITE;
-        }
-        final double blackContrast = calculateContrast(Color.BLACK, pill);
-        return whiteContrast >= blackContrast ? Color.WHITE : Color.BLACK;
-    }
-
-    private static double calculateContrast(int foreground, int background) {
-        final double fgLum = relativeLuminance(foreground);
-        final double bgLum = relativeLuminance(background);
-        return (Math.max(fgLum, bgLum) + 0.05) / (Math.min(fgLum, bgLum) + 0.05);
-    }
-
-    private static double relativeLuminance(int argb) {
-        return 0.2126 * linearize((argb >>> 16) & 0xFF)
-                + 0.7152 * linearize((argb >>> 8) & 0xFF)
-                + 0.0722 * linearize(argb & 0xFF);
-    }
-
-    private static double linearize(int channel) {
-        final double value = channel / 255.0;
-        return value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+    /**
+     * @return White if it is readable on the pill, otherwise whichever of white and black is easier to read.
+     */
+    @ColorInt
+    static int getContrastingLabelColor(@ColorInt int pillColor) {
+        final int pill = pillColor | 0xFF000000;
+        final double whiteContrast = ColorUtils.calculateContrast(Color.WHITE, pill);
+        return whiteContrast >= ThemePatch.MIN_TEXT_CONTRAST
+                || whiteContrast >= ColorUtils.calculateContrast(Color.BLACK, pill)
+                ? Color.WHITE
+                : Color.BLACK;
     }
 
     /**

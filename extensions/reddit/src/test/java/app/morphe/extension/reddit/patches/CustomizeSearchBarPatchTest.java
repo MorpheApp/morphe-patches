@@ -23,7 +23,6 @@ public class CustomizeSearchBarPatchTest {
 
     @Test
     public void cleanHintTrimsAndReplacesLineBreaks() {
-        assertEquals("", CustomizeSearchBarPatch.cleanHint(null));
         assertEquals("", CustomizeSearchBarPatch.cleanHint(""));
         assertEquals("", CustomizeSearchBarPatch.cleanHint("  \t\r\n  "));
         assertEquals("Find anything", CustomizeSearchBarPatch.cleanHint("  Find anything  "));

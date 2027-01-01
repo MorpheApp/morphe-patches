@@ -8,6 +8,7 @@
 package app.morphe.extension.reddit.patches;
 
 import android.graphics.Path;
+import android.graphics.RectF;
 
 import androidx.annotation.Nullable;
 
@@ -133,7 +134,12 @@ public final class PostButtonStylePatch {
         }
     }
 
-    static void setCornerRadii(float[] radii, Position position, float outer, float inner, boolean rtl) {
+    /**
+     * Sets the corners that touch another button of the group to {@code innerPx}, and the others to round ends.
+     */
+    static void setCornerRadii(float[] radii, Position position, float height, float innerPx, boolean rtl) {
+        final float outer = height / 2f;
+        final float inner = Math.min(outer, innerPx);
         if (rtl) {
             if (position == Position.START) {
                 position = Position.END;
@@ -153,14 +159,15 @@ public final class PostButtonStylePatch {
         radii[7] = start;
     }
 
-    static Path buildButtonPath(Path path, float[] radii,
-                                float left, float top, float right, float bottom,
+    /**
+     * @param path  Reused for the returned path.
+     * @param radii Reused for the corner radii.
+     */
+    static Path buildButtonPath(Path path, float[] radii, RectF rect,
                                 Position position, float innerPx, boolean rtl) {
-        final float outer = (bottom - top) / 2f;
-        final float inner = Math.min(outer, innerPx);
-        setCornerRadii(radii, position, outer, inner, rtl);
+        setCornerRadii(radii, position, rect.height(), innerPx, rtl);
         path.rewind();
-        path.addRoundRect(left, top, right, bottom, radii, Path.Direction.CW);
+        path.addRoundRect(rect, radii, Path.Direction.CW);
         return path;
     }
 

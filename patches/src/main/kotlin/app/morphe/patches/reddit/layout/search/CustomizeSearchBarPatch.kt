@@ -147,7 +147,7 @@ val customizeSearchBarPatch = patch(
             addInstructions(
                 0,
                 """
-                    invoke-static/range { p$hintRegister .. p$hintRegister }, $EXTENSION_CLASS->getHint(Ljava/lang/String;)Ljava/lang/String;
+                    invoke-static { p$hintRegister }, $EXTENSION_CLASS->getHint(Ljava/lang/String;)Ljava/lang/String;
                     move-result-object p$hintRegister
                 """
             )

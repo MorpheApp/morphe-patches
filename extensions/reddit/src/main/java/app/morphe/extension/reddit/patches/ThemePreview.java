@@ -514,12 +514,17 @@ public final class ThemePreview extends View {
                 searchFieldRect.right - 12 * density, searchFieldRect.bottom);
     }
 
+    private static void setTabShape(RectF shape, RectF tab, float padX, float insetY) {
+        shape.set(tab.left - padX, tab.top + insetY, tab.right + padX, tab.bottom - insetY);
+    }
+
     private void layoutTopTabs() {
         final float pad = PADDING_DP * density;
         final float top = TAB_ROW_TOP_DP * density;
         final float bottom = TAB_ROW_BOTTOM_DP * density;
         final float gap = TAB_GAP_DP * density;
         final boolean filled = style != null && style.filledTabs;
+        final float shapePadX = filled ? TAB_FILLED_PAD_X_DP * density : 0;
 
         float textSize = TAB_TEXT_SIZE_DP * density;
         textPaint.setTextSize(textSize);
@@ -530,7 +535,6 @@ public final class ThemePreview extends View {
         float latestWidth = textPaint.measureText(latestLabel);
 
         if (filled) {
-            final float shapePadX = TAB_FILLED_PAD_X_DP * density;
             final float totalLabelsWidth = homeWidth + popularWidth + latestWidth;
             final float maxLabelsWidth = Math.max(0f,
                     sceneWidth - 2f * pad - 2f * shapePadX - 2f * gap);
@@ -544,39 +548,26 @@ public final class ThemePreview extends View {
                 popularWidth = textPaint.measureText(popularLabel);
                 latestWidth = textPaint.measureText(latestLabel);
             }
-            tabTextSize = textSize;
+        }
+        tabTextSize = textSize;
 
-            final float shapeHeight = TAB_FILLED_HEIGHT_DP * density;
-            final float shapeTop = top + (bottom - top - shapeHeight) / 2f;
-            float x = pad + shapePadX;
-            tabHomeRect.set(x, top, x + homeWidth, bottom);
-            tabHomeShapeRect.set(x - shapePadX, shapeTop, x + homeWidth + shapePadX, shapeTop + shapeHeight);
+        float x = pad + shapePadX;
+        tabHomeRect.set(x, top, x + homeWidth, bottom);
+        x += homeWidth + gap;
+        tabPopularRect.set(x, top, x + popularWidth, bottom);
+        x += popularWidth + gap;
+        tabLatestRect.set(x, top, x + latestWidth, bottom);
+
+        if (filled) {
+            final float insetY = (bottom - top - TAB_FILLED_HEIGHT_DP * density) / 2f;
+            setTabShape(tabHomeShapeRect, tabHomeRect, shapePadX, insetY);
+            setTabShape(tabPopularShapeRect, tabPopularRect, shapePadX, insetY);
+            setTabShape(tabLatestShapeRect, tabLatestRect, shapePadX, insetY);
             selectedTabRect.set(tabHomeShapeRect);
             selectedTabUnderlineRect.setEmpty();
-
-            x += homeWidth + gap;
-            tabPopularRect.set(x, top, x + popularWidth, bottom);
-            tabPopularShapeRect.set(x - shapePadX, shapeTop, x + popularWidth + shapePadX, shapeTop + shapeHeight);
-
-            x += popularWidth + gap;
-            tabLatestRect.set(x, top, x + latestWidth, bottom);
-            tabLatestShapeRect.set(x - shapePadX, shapeTop, x + latestWidth + shapePadX, shapeTop + shapeHeight);
         } else {
-            tabTextSize = textSize;
-            float x = pad;
-            tabHomeRect.set(x, top, x + homeWidth, bottom);
-            selectedTabUnderlineRect.set(x, bottom - 3 * density, x + homeWidth, bottom);
-            selectedTabRect.set(x, top + 9 * density, x + homeWidth, bottom);
-
-            x += homeWidth + gap;
-            tabPopularRect.set(x, top, x + popularWidth, bottom);
-
-            x += popularWidth + gap;
-            tabLatestRect.set(x, top, x + latestWidth, bottom);
-
-            tabHomeShapeRect.setEmpty();
-            tabPopularShapeRect.setEmpty();
-            tabLatestShapeRect.setEmpty();
+            selectedTabUnderlineRect.set(pad, bottom - 3 * density, pad + homeWidth, bottom);
+            selectedTabRect.set(pad, top + 9 * density, pad + homeWidth, bottom);
         }
 
         sheetRect.set(0, bottom, sceneWidth, sceneHeight);
@@ -833,9 +824,11 @@ public final class ThemePreview extends View {
     }
 
     private void drawTopTabs(Canvas canvas, Style s) {
+        final int accentColor = s.colors.accentContent();
+        final int selectedColor;
         if (s.filledTabs) {
             final float pillRadius = Math.min(tabHomeShapeRect.width(), tabHomeShapeRect.height()) / 2f;
-            fillPaint.setColor(s.colors.accentContent());
+            fillPaint.setColor(accentColor);
             canvas.drawRoundRect(tabHomeShapeRect, pillRadius, pillRadius, fillPaint);
 
             final float boxRadius = TabStylePatch.BOX_CORNER_DP * density;
@@ -843,25 +836,18 @@ public final class ThemePreview extends View {
             canvas.drawRoundRect(tabPopularShapeRect, boxRadius, boxRadius, fillPaint);
             canvas.drawRoundRect(tabLatestShapeRect, boxRadius, boxRadius, fillPaint);
 
-            textPaint.setTextSize(tabTextSize);
-            textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-            textPaint.setColor(TabStylePatch.getContrastingLabelColor(s.colors.accentContent()));
-            drawCenteredText(canvas, homeLabel, tabHomeRect, textPaint);
+            selectedColor = TabStylePatch.getContrastingLabelColor(accentColor);
+        } else {
+            fillPaint.setColor(accentColor);
+            canvas.drawRoundRect(selectedTabUnderlineRect, 1.5f * density, 1.5f * density, fillPaint);
 
-            textPaint.setTypeface(Typeface.DEFAULT);
-            textPaint.setColor(s.muted);
-            drawCenteredText(canvas, popularLabel, tabPopularRect, textPaint);
-            drawCenteredText(canvas, latestLabel, tabLatestRect, textPaint);
-            return;
+            selectedColor = accentColor;
         }
 
         textPaint.setTextSize(tabTextSize);
         textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-        textPaint.setColor(s.colors.accentContent());
+        textPaint.setColor(selectedColor);
         drawCenteredText(canvas, homeLabel, tabHomeRect, textPaint);
-
-        fillPaint.setColor(s.colors.accentContent());
-        canvas.drawRoundRect(selectedTabUnderlineRect, 1.5f * density, 1.5f * density, fillPaint);
 
         textPaint.setTypeface(Typeface.DEFAULT);
         textPaint.setColor(s.muted);
@@ -919,28 +905,15 @@ public final class ThemePreview extends View {
                                 @ColorInt int pillColor, @ColorInt int contentColor,
                                 boolean outlined, Position position, float innerCornerPx,
                                 @Nullable Drawable icon, String text, int fallbackType) {
-        if (position == Position.FULL) {
-            final float radius = pillRect.height() / 2f;
-            if (outlined) {
-                strokePaint.setColor(pillColor);
-                strokePaint.setStrokeWidth(density);
-                canvas.drawRoundRect(pillRect, radius, radius, strokePaint);
-            } else {
-                fillPaint.setColor(pillColor);
-                canvas.drawRoundRect(pillRect, radius, radius, fillPaint);
-            }
+        Path path = PostButtonStylePatch.buildButtonPath(
+                pillPath, pillCornerRadii, pillRect, position, innerCornerPx, layoutRtl);
+        if (outlined) {
+            strokePaint.setColor(pillColor);
+            strokePaint.setStrokeWidth(density);
+            canvas.drawPath(path, strokePaint);
         } else {
-            Path path = PostButtonStylePatch.buildButtonPath(pillPath, pillCornerRadii,
-                    pillRect.left, pillRect.top, pillRect.right, pillRect.bottom,
-                    position, innerCornerPx, layoutRtl);
-            if (outlined) {
-                strokePaint.setColor(pillColor);
-                strokePaint.setStrokeWidth(density);
-                canvas.drawPath(path, strokePaint);
-            } else {
-                fillPaint.setColor(pillColor);
-                canvas.drawPath(path, fillPaint);
-            }
+            fillPaint.setColor(pillColor);
+            canvas.drawPath(path, fillPaint);
         }
 
         if (icon != null) {

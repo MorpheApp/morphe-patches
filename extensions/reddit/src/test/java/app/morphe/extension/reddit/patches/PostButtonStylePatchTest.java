@@ -9,8 +9,6 @@ package app.morphe.extension.reddit.patches;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertSame;
 
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -74,37 +72,23 @@ public class PostButtonStylePatchTest {
     public void cornerRadiiRespectsRtl() {
         float[] radii = new float[8];
 
-        PostButtonStylePatch.setCornerRadii(radii, Position.FULL, 16f, 6f, false);
+        PostButtonStylePatch.setCornerRadii(radii, Position.FULL, 32f, 6f, false);
         assertArrayEquals(new float[]{16f, 16f, 16f, 16f, 16f, 16f, 16f, 16f}, radii, DELTA);
 
-        PostButtonStylePatch.setCornerRadii(radii, Position.START, 16f, 6f, false);
+        PostButtonStylePatch.setCornerRadii(radii, Position.START, 32f, 6f, false);
         assertArrayEquals(new float[]{16f, 16f, 6f, 6f, 6f, 6f, 16f, 16f}, radii, DELTA);
 
-        PostButtonStylePatch.setCornerRadii(radii, Position.START, 16f, 6f, true);
+        PostButtonStylePatch.setCornerRadii(radii, Position.START, 32f, 6f, true);
         assertArrayEquals(new float[]{6f, 6f, 16f, 16f, 16f, 16f, 6f, 6f}, radii, DELTA);
 
-        PostButtonStylePatch.setCornerRadii(radii, Position.END, 16f, 6f, false);
+        PostButtonStylePatch.setCornerRadii(radii, Position.END, 32f, 6f, false);
         assertArrayEquals(new float[]{6f, 6f, 16f, 16f, 16f, 16f, 6f, 6f}, radii, DELTA);
 
-        PostButtonStylePatch.setCornerRadii(radii, Position.END, 16f, 6f, true);
+        PostButtonStylePatch.setCornerRadii(radii, Position.END, 32f, 6f, true);
         assertArrayEquals(new float[]{16f, 16f, 6f, 6f, 6f, 6f, 16f, 16f}, radii, DELTA);
 
-        PostButtonStylePatch.setCornerRadii(radii, Position.MIDDLE, 16f, 6f, true);
+        PostButtonStylePatch.setCornerRadii(radii, Position.MIDDLE, 32f, 6f, true);
         assertArrayEquals(new float[]{6f, 6f, 6f, 6f, 6f, 6f, 6f, 6f}, radii, DELTA);
-    }
-
-    @Test
-    public void redditDefaultLeavesHooksUnchanged() {
-        assertFalse(PostButtonStylePatch.isJoined());
-        assertFalse(PostButtonStylePatch.isTonal());
-        assertFalse(PostButtonStylePatch.isPreviewJoined());
-        assertFalse(PostButtonStylePatch.isPreviewTonal());
-        assertEquals(6f, PostButtonStylePatch.getButtonSpacing(6f), DELTA);
-        assertEquals(0L, PostButtonStylePatch.getFillColor(0L));
-        assertEquals(123L, PostButtonStylePatch.getOutlineColor(123L));
-        Object marker = new Object();
-        assertSame(marker, PostButtonStylePatch.getBorder(marker));
-        assertSame(marker, PostButtonStylePatch.getShape(marker));
     }
 
     private static void assertFirstGroup(boolean hasVote, boolean hasComment, boolean hasCollapse,

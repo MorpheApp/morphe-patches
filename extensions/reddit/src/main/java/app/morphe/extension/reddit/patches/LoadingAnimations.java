@@ -31,10 +31,18 @@ final class LoadingAnimations {
     private static final int GREEN_SHIFT = 8;
     private static final double MAX_CHANNEL = 255.0;
 
-    private static final String TRIM_PATH_JSON =
-            "{\"ty\":\"tm\",\"s\":{\"a\":1,\"k\":[{\"i\":{\"x\":[0.833],\"y\":[0.833]},\"o\":{\"x\":[0.167],\"y\":[0.167]},\"t\":18.2,\"s\":[0]},{\"t\":36,\"s\":[99]}]},"
-                    + "\"e\":{\"a\":1,\"k\":[{\"i\":{\"x\":[0.833],\"y\":[0.833]},\"o\":{\"x\":[0.167],\"y\":[0.167]},\"t\":0.4,\"s\":[1]},{\"t\":18.2,\"s\":[100]}]},"
-                    + "\"o\":{\"a\":1,\"k\":[{\"i\":{\"x\":[0.5],\"y\":[1]},\"o\":{\"x\":[0.5],\"y\":[0]},\"t\":0.4,\"s\":[0]},{\"t\":36,\"s\":[360]}]},\"m\":1,\"nm\":\"Trim Paths 1\"}";
+    /**
+     * Frames the app plays. The arc grows in the first half and shrinks in the second half.
+     */
+    private static final int INLINE_START_FRAME = 1;
+    private static final int INLINE_END_FRAME = 37;
+    private static final int INLINE_MIDDLE_FRAME = (INLINE_START_FRAME + INLINE_END_FRAME) / 2;
+    /**
+     * Length of the shortest arc, in percent of the outline.
+     */
+    private static final int INLINE_MIN_ARC = 2;
+
+    private static final String EASE_JSON = "\"i\":{\"x\":[0.2],\"y\":[1]},\"o\":{\"x\":[0.4],\"y\":[0]},";
 
     private static final String TRANSFORM_JSON =
             "{\"ty\":\"tr\",\"p\":{\"a\":0,\"k\":[0,0]},\"a\":{\"a\":0,\"k\":[0,0]},\"s\":{\"a\":0,\"k\":[100,100]},\"r\":{\"a\":0,\"k\":0},\"o\":{\"a\":0,\"k\":100}}";
@@ -56,7 +64,7 @@ final class LoadingAnimations {
             final double degrees = PAGE_TOTAL_ROTATION * i / PAGE_SHAPE_COUNT;
             sb.append('{');
             if (i < PAGE_SHAPE_COUNT) {
-                sb.append("\"i\":{\"x\":[0.2],\"y\":[1]},\"o\":{\"x\":[0.4],\"y\":[0]},");
+                sb.append(EASE_JSON);
             }
             sb.append("\"t\":").append(frame).append(",\"s\":[");
             appendNum(sb, degrees);
@@ -91,9 +99,14 @@ final class LoadingAnimations {
         return sb.toString();
     }
 
+    /**
+     * The app tints the stroke of this animation, which it finds by the names
+     * "Shape Layer 4", "Ellipse 1" and "Stroke 1".
+     */
     static String inlineJson() {
         StringBuilder sb = new StringBuilder(8192);
-        sb.append("{\"v\":\"5.7.0\",\"fr\":24,\"ip\":1,\"op\":37,\"w\":368,\"h\":368,\"ddd\":0,\"assets\":[],\"markers\":[],\"layers\":[")
+        sb.append("{\"v\":\"5.7.0\",\"fr\":24,\"ip\":").append(INLINE_START_FRAME)
+                .append(",\"op\":").append(INLINE_END_FRAME).append(",\"w\":368,\"h\":368,\"ddd\":0,\"assets\":[],\"markers\":[],\"layers\":[")
                 .append("{\"ddd\":0,\"ind\":1,\"ty\":4,\"nm\":\"Shape Layer 4\",\"sr\":1,\"ks\":{")
                 .append("\"o\":{\"a\":0,\"k\":100},\"r\":{\"a\":0,\"k\":0},")
                 .append("\"p\":{\"a\":0,\"k\":[184,184,0]},\"a\":{\"a\":0,\"k\":[0,0,0]},\"s\":{\"a\":0,\"k\":[100,100,100]}},")
@@ -108,10 +121,25 @@ final class LoadingAnimations {
 
         sb.append("}},{\"ty\":\"st\",\"nm\":\"Stroke 1\",\"c\":{\"a\":0,\"k\":[0.5,0.5,0.5,1]},\"o\":{\"a\":0,\"k\":100},\"w\":{\"a\":0,\"k\":44},\"lc\":2,\"lj\":2},")
                 .append(TRANSFORM_JSON)
-                .append("]},")
-                .append(TRIM_PATH_JSON)
-                .append("],\"ip\":0,\"op\":49,\"st\":0,\"bm\":0}]}");
+                .append("]},{\"ty\":\"tm\",\"nm\":\"Arc\",\"m\":1,\"s\":");
+        appendAnimatedValue(sb, EASE_JSON, INLINE_MIDDLE_FRAME, 0, INLINE_END_FRAME, 100 - INLINE_MIN_ARC);
+        sb.append(",\"e\":");
+        appendAnimatedValue(sb, EASE_JSON, INLINE_START_FRAME, INLINE_MIN_ARC, INLINE_MIDDLE_FRAME, 100);
+        sb.append(",\"o\":");
+        appendAnimatedValue(sb, "", INLINE_START_FRAME, 0, INLINE_END_FRAME, 360);
+        sb.append("}],\"ip\":0,\"op\":").append(INLINE_END_FRAME).append(",\"st\":0,\"bm\":0}]}");
         return sb.toString();
+    }
+
+    /**
+     * @param easeJson Easing between both values, or an empty string for a constant speed.
+     */
+    private static void appendAnimatedValue(StringBuilder sb, String easeJson,
+                                            int startFrame, int startValue, int endFrame, int endValue) {
+        sb.append("{\"a\":1,\"k\":[{").append(easeJson)
+                .append("\"t\":").append(startFrame).append(",\"s\":[").append(startValue)
+                .append("]},{\"t\":").append(endFrame).append(",\"s\":[").append(endValue)
+                .append("]}]}");
     }
 
     static double[] pageShapeRadii(int shapeIndex, double targetMaxRadius) {

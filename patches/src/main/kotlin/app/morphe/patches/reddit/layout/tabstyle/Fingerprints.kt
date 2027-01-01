@@ -21,6 +21,7 @@ internal const val EXTENSION_CLASS =
  * Indicator drawn under the selected tab in Compose design-system tab rows.
  */
 internal object TabIndicatorFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/ui/compose/ds/",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("I", "L", "L", "Z"),
@@ -31,8 +32,7 @@ internal object TabIndicatorFingerprint : Fingerprint(
         methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("L", "F")),
         methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("F"), returnType = "L"),
         methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("L", "J", "L"), returnType = "L")
-    ),
-    custom = { _, classDef -> classDef.type.startsWith("Lcom/reddit/ui/compose/ds/") }
+    )
 )
 
 /**

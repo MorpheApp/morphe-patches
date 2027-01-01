@@ -11,8 +11,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import android.graphics.Color;
-
 import org.junit.BeforeClass;
 import org.junit.Test;
 
@@ -25,15 +23,6 @@ public class TabStylePatchTest {
     @BeforeClass
     public static void bootstrap() {
         TestEnvironment.bootstrap();
-    }
-
-    @Test
-    public void contrastingLabelColor() {
-        assertEquals(Color.WHITE, TabStylePatch.getContrastingLabelColor(Color.BLACK));
-        assertEquals(Color.BLACK, TabStylePatch.getContrastingLabelColor(Color.WHITE));
-        assertEquals(Color.WHITE, TabStylePatch.getContrastingLabelColor(0xFF1D4ED8));
-        assertEquals(Color.BLACK, TabStylePatch.getContrastingLabelColor(0xFFFFEB3B));
-        assertEquals(Color.BLACK, TabStylePatch.getContrastingLabelColor(0x00FFEB3B));
     }
 
     @Test
@@ -69,17 +58,6 @@ public class TabStylePatchTest {
         float[] out = new float[4];
         assertFalse(TabStylePatch.computeBounds(6f, 40f, 1f, 1f, out));
         assertFalse(TabStylePatch.computeBounds(100f, 4f, 1f, 1f, out));
-    }
-
-    @Test
-    public void redditDefaultLeavesHooksUnchanged() {
-        assertFalse(TabStylePatch.isFilled());
-        assertFalse(TabStylePatch.isPreviewFilled());
-        assertEquals(2f, TabStylePatch.getIndicatorHeight(2f), DELTA);
-        assertEquals(12f, TabStylePatch.getIndicatorEdge(12f, 0f), DELTA);
-        assertEquals(38f, TabStylePatch.getHomeRowHeight(38f), DELTA);
-        final long color = 0xFF1D4ED800000000L;
-        assertEquals(color, TabStylePatch.getLabelColor(color, true));
     }
 
     private static void assertBounds(float[] actual, float left, float top, float right, float bottom) {

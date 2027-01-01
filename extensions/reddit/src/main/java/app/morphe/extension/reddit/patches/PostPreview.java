@@ -256,10 +256,7 @@ public final class PostPreview extends ScenePreview {
             buttonsJoined = PostButtonStylePatch.isPreviewJoined();
             buttonsTonal = PostButtonStylePatch.isPreviewTonal();
             innerCornerPx = CornerStylePatch.getPreviewCornerSize(PostButtonStylePatch.INNER_DP) * density;
-            tonalColor = !buttonsTonal ? Color.TRANSPARENT
-                    : ThemePatch.isPatchIncluded()
-                    ? ThemePatch.getTonalPreviewColor(ThemePatch.getPreviewColors(darkMode, false), false, darkMode)
-                    : toArgb(ThemePatch.getTonalColor(darkMode));
+            tonalColor = buttonsTonal ? ThemePatch.getTonalPreviewColor(darkMode) : Color.TRANSPARENT;
         } else {
             showFlair = ShowFlairsInHomeFeedPatch.isPatchIncluded()
                     && Settings.SHOW_FLAIRS_IN_HOME_FEED.get();
@@ -585,23 +582,15 @@ public final class PostPreview extends ScenePreview {
 
     private void drawActionPill(Canvas canvas, int item) {
         RectF rect = actionRects[item];
-        final Position position = actionPositions[item];
-        if (position == Position.FULL && !buttonsTonal) {
-            final float r = rect.height() / 2f;
+        Path path = PostButtonStylePatch.buildButtonPath(
+                pillPath, pillCornerRadii, rect, actionPositions[item], innerCornerPx, layoutRtl);
+        if (buttonsTonal) {
+            fillPaint.setColor(tonalColor);
+            canvas.drawPath(path, fillPaint);
+        } else {
             strokePaint.setColor(outlineColor);
             strokePaint.setStrokeWidth(density);
-            canvas.drawRoundRect(rect, r, r, strokePaint);
-        } else {
-            Path path = PostButtonStylePatch.buildButtonPath(pillPath, pillCornerRadii,
-                    rect.left, rect.top, rect.right, rect.bottom, position, innerCornerPx, layoutRtl);
-            if (buttonsTonal) {
-                fillPaint.setColor(tonalColor);
-                canvas.drawPath(path, fillPaint);
-            } else {
-                strokePaint.setColor(outlineColor);
-                strokePaint.setStrokeWidth(density);
-                canvas.drawPath(path, strokePaint);
-            }
+            canvas.drawPath(path, strokePaint);
         }
 
         final float iconSize = ACTION_ICON_DP * density;

@@ -20,9 +20,6 @@ import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import java.util.function.Consumer;
 
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
@@ -180,13 +177,7 @@ public abstract class ConditionalPreferenceCategory extends PreferenceCategory {
         }
 
         CustomDialogListPreference preference = new CustomDialogListPreference(getContext(), setting);
-        List<CharSequence> entries = new ArrayList<>(Arrays.asList(preference.getEntries()));
-        List<CharSequence> values = new ArrayList<>(Arrays.asList(preference.getEntryValues()));
-        final int index = preference.findIndexOfValue(unsupported.name());
-        entries.remove(index);
-        values.remove(index);
-        preference.setEntries(entries.toArray(new CharSequence[0]));
-        preference.setEntryValues(values.toArray(new CharSequence[0]));
+        preference.removeEntry(unsupported.name());
         group.addPreference(preference);
     }
 

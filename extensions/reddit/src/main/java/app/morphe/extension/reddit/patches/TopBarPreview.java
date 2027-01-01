@@ -26,7 +26,6 @@ import androidx.annotation.Nullable;
 
 import app.morphe.extension.reddit.patches.CustomizeSearchBarPatch.SearchBarHeight;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassLook;
-import app.morphe.extension.reddit.patches.TabStylePatch.TabStyle;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Utils;
 
@@ -228,8 +227,7 @@ public final class TopBarPreview extends ScenePreview {
         immersive = ImmersiveModePatch.isPatchIncluded() && Settings.IMMERSIVE_MODE.get();
         searchButtonActive = GlassNavigationBarPatch.isSearchButtonConfigured();
         topTabsInBar = searchButtonActive && Settings.GLASS_NAVIGATION_BAR_TOP_TABS.get();
-        TabStyle tabStyle = Settings.TAB_STYLE.get();
-        glassTopTabs = topTabsInBar && (tabStyle == TabStyle.GLASS || tabStyle == TabStyle.GLASS_FILLED);
+        glassTopTabs = topTabsInBar && Settings.TAB_STYLE.get().glass;
         filledTabs = TabStylePatch.isPreviewFilled();
         topTabsHeightPercent = getValue(Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT);
         topTabsWidthPercent = getValue(Settings.GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH);

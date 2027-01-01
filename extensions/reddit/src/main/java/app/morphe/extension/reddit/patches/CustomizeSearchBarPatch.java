@@ -50,12 +50,15 @@ public final class CustomizeSearchBarPatch {
         return false;  // Modified during patching.
     }
 
+    /**
+     * @return The saved text of the Home search bar, or an empty string to keep the text of Reddit.
+     */
     static String getHintText() {
         return cleanHint(Settings.SEARCH_BAR_TEXT.get());
     }
 
     static String cleanHint(String value) {
-        return value == null ? "" : value.replaceAll("[\\r\\n]+", " ").trim();
+        return value.replaceAll("[\\r\\n]+", " ").trim();
     }
 
     /**

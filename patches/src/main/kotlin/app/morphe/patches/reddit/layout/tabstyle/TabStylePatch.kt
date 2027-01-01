@@ -89,7 +89,7 @@ val tabStylePatch = patch(
                 addInstructionsAtControlFlowLabel(
                     ctorMatch.index,
                     """
-                        invoke-static/range { v$modifierRegister .. v$selectedRegister }, $EXTENSION_CLASS->getTabModifier(${MODIFIER_INTERFACE}Z)Ljava/lang/Object;
+                        invoke-static { v$modifierRegister, v$selectedRegister }, $EXTENSION_CLASS->getTabModifier(${MODIFIER_INTERFACE}Z)Ljava/lang/Object;
                         move-result-object v$modifierRegister
                         check-cast v$modifierRegister, $modifierType
                     """
@@ -97,8 +97,7 @@ val tabStylePatch = patch(
                 addInstructions(
                     colorMatch.index,
                     """
-                        move/from16 t0, v$selectedRegister
-                        invoke-static { v${colorRegs[0]}, v${colorRegs[1]}, t0 }, $EXTENSION_CLASS->getLabelColor(JZ)J
+                        invoke-static { v${colorRegs[0]}, v${colorRegs[1]}, v$selectedRegister }, $EXTENSION_CLASS->getLabelColor(JZ)J
                         move-result-wide v${colorRegs[0]}
                     """
                 )

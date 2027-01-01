@@ -460,6 +460,9 @@ public final class PostCardStylePatch {
     private static final class PillState {
         private final PostCardStyleDraw.Pill pill = new PostCardStyleDraw.Pill();
         private final Position position;
+        /**
+         * Radii of a button joined with others, or null for a button with round ends.
+         */
         @Nullable
         private final float[] radii;
         private WeakReference<LayoutCoordinates> coordinates = new WeakReference<>(null);
@@ -510,16 +513,12 @@ public final class PostCardStylePatch {
             final float width = unpackFirst(size);
             final float height = unpackSecond(size);
             if (radii != null) {
-                final float outer = height / 2f;
-                final float inner = Math.min(outer,
-                        CornerStylePatch.getCornerSize(PostButtonStylePatch.INNER_DP) * ComposeUtils.getDensity());
-                PostButtonStylePatch.setCornerRadii(radii, position, outer, inner, ViewDirection.isRightToLeft());
-                card.draw.drawPill(scope.patch_getCanvas().patch_getNativeCanvas(), pill,
-                        width, height, card.hasBottomArea, hasPosition, x, y, radii);
-            } else {
-                card.draw.drawPill(scope.patch_getCanvas().patch_getNativeCanvas(), pill,
-                        width, height, card.hasBottomArea, hasPosition, x, y);
+                PostButtonStylePatch.setCornerRadii(radii, position, height,
+                        CornerStylePatch.getCornerSize(PostButtonStylePatch.INNER_DP) * ComposeUtils.getDensity(),
+                        ViewDirection.isRightToLeft());
             }
+            card.draw.drawPill(scope.patch_getCanvas().patch_getNativeCanvas(), pill,
+                    width, height, card.hasBottomArea, hasPosition, x, y, radii);
         }
 
         /**

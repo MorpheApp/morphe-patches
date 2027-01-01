@@ -45,7 +45,7 @@ public final class LoadingStylePatch {
     }
 
     /**
-     * Injection point. Runs on a background thread; must not touch mutable static state.
+     * Injection point. Called by Lottie, usually on a background thread.
      */
     public static InputStream openRawResource(Resources resources, int id) {
         if (STYLE == LoadingStyle.EXPRESSIVE) {
