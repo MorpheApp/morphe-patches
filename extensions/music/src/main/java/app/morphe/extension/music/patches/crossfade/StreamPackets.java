@@ -19,6 +19,8 @@ import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -39,6 +41,7 @@ abstract class StreamPackets {
     }
 
     final MediaFormat format;
+    MediaTap.Stream source;
 
     private StreamPackets(MediaFormat format) {
         this.format = format;
@@ -63,24 +66,37 @@ abstract class StreamPackets {
     }
 
     static StreamPackets open(String videoId) throws Exception {
+        return open(videoId, Collections.emptyList());
+    }
+
+    static StreamPackets open(String videoId, Collection<MediaTap.Stream> skip) throws Exception {
         List<MediaTap.Stream> tapped = MediaTap.all(videoId);
-        if (tapped.isEmpty()) throw new NotDownloaded("nothing of it came");
+        tapped.removeAll(skip);
+        if (tapped.isEmpty()) throw new NotDownloaded(skip.isEmpty() ? "nothing of it came" : "no other copy of it came");
+        Exception failed = null;
         for (MediaTap.Stream s : tapped) {
+            StreamPackets p;
             WebmReader r = WebmReader.open(withHeader(s));
-            if (r != null) return new Webm(r);
+            // player read it from where it played, never its header
+            if (r == null) r = WebmReader.openHeaderless(s::readAt, s.present());
+            if (r != null) {
+                p = new Webm(r);
+            } else {
+                long have = s.contiguous();
+                if (have == 0) continue;
+                byte[] data = new byte[(int) have];
+                s.copy(0, data, 0, (int) have);
+                try {
+                    p = Extracted.of(data);
+                } catch (Exception e) {
+                    if (failed == null) failed = e;
+                    continue;
+                }
+            }
+            p.source = s;
+            return p;
         }
-        // player read it from where it played, never its header
-        for (MediaTap.Stream s : tapped) {
-            WebmReader r = WebmReader.openHeaderless(s::readAt, s.present());
-            if (r != null) return new Webm(r);
-        }
-        for (MediaTap.Stream s : tapped) {
-            long have = s.contiguous();
-            if (have == 0) continue;
-            byte[] data = new byte[(int) have];
-            s.copy(0, data, 0, (int) have);
-            return Extracted.of(data);
-        }
+        if (failed != null) throw failed;
         throw new NotDownloaded("none of its clusters downloaded");
     }
 

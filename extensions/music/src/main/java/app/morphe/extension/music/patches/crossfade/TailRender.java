@@ -17,7 +17,9 @@ import androidx.annotation.Nullable;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.ShortBuffer;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 
 import app.morphe.extension.music.crossfade.DeckProcessor;
@@ -192,6 +194,45 @@ final class TailRender {
     }
 
     static Decoded decode(StreamPackets packets, double from, int frames, int sampleRate, int channels) throws Exception {
+        Decoded first = null;
+        OtherFormat wrong = null;
+        try {
+            first = decodeCopy(packets, from, frames, sampleRate, channels);
+            if (first.frames >= frames || first.ended) return first;
+        } catch (OtherFormat e) {
+            wrong = e;
+        }
+        if (packets.source != null) {
+            List<MediaTap.Stream> tried = new ArrayList<>();
+            tried.add(packets.source);
+            while (true) {
+                StreamPackets other;
+                try {
+                    other = StreamPackets.open(packets.source.videoId, tried);
+                } catch (Exception none) {
+                    break;
+                }
+                try {
+                    Decoded d = decodeCopy(other, from, frames, sampleRate, channels);
+                    if (d.frames >= frames || d.ended) {
+                        int itag = packets.source.itag;
+                        String why = wrong != null ? wrong.getMessage() : "has less of it";
+                        CrossfadeLog.info(() -> "decoded " + other.source.videoId + " from its itag " + other.source.itag
+                                + " copy, the itag " + itag + " one read last " + why);
+                        return d;
+                    }
+                } catch (Exception ignored) {
+                } finally {
+                    other.release();
+                }
+                tried.add(other.source);
+            }
+        }
+        if (wrong != null) throw wrong;
+        return first;
+    }
+
+    private static Decoded decodeCopy(StreamPackets packets, double from, int frames, int sampleRate, int channels) throws Exception {
         float[] out = new float[frames * channels];
         int covered = 0;
         boolean stopped = false, missing = false;
@@ -242,10 +283,10 @@ final class TailRender {
                     continue;
                 }
                 if (index < 0) continue;
-                if (rate != sampleRate || (ch != channels && ch != 1)) {
-                    throw new OtherFormat(rate, ch, sampleRate, channels);
-                }
                 if (info.size > 0) {
+                    if (rate != sampleRate || (ch != channels && ch != 1)) {
+                        throw new OtherFormat(rate, ch, sampleRate, channels);
+                    }
                     ByteBuffer buffer = codec.getOutputBuffer(index);
                     if (buffer != null) {
                         samples = toFloats(buffer, info, encoding, samples);

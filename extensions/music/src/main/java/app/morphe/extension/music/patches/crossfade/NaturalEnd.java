@@ -47,6 +47,7 @@ final class NaturalEnd {
         volatile int frames;
         volatile boolean failed;
         volatile boolean notDownloaded;
+        volatile boolean otherFormat;
         volatile long failedAtMs;
         final long startedAtMs = SystemClock.uptimeMillis();
 
@@ -314,7 +315,7 @@ final class NaturalEnd {
     }
 
     private static boolean retries(End e) {
-        return SystemClock.uptimeMillis() - e.failedAtMs >= GaplessTransition.NOT_DOWNLOADED_RETRY_MS
+        return !e.otherFormat && SystemClock.uptimeMillis() - e.failedAtMs >= GaplessTransition.NOT_DOWNLOADED_RETRY_MS
                 && (!e.notDownloaded || MediaTap.grewAt(e.id) >= e.startedAtMs);
     }
 
@@ -346,8 +347,13 @@ final class NaturalEnd {
             e.notDownloaded = t instanceof StreamPackets.NotDownloaded;
             e.failedAtMs = SystemClock.uptimeMillis();
             e.failed = true;
+            e.otherFormat = t instanceof TailRender.OtherFormat;
             if (t instanceof StreamPackets.NotDownloaded) {
                 CrossfadeLog.info("natural end: " + e.id + " not decoded yet, " + t.getMessage());
+            } else if (e.otherFormat) {
+                String all = AudioTap.decksNow();
+                CrossfadeLog.info(() -> String.format(Locale.US, "natural end: %s not decoded, it %s, the decks:%s",
+                        e.id, t.getMessage(), all));
             } else {
                 String all = AudioTap.decksNow();
                 CrossfadeLog.info(() -> String.format(Locale.US, "natural end: %s decoded for %d Hz x%d, the decks:%s",

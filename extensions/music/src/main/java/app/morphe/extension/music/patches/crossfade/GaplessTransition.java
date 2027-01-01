@@ -479,6 +479,8 @@ public final class GaplessTransition {
                     r.decodedChannels = ((TailRender.OtherFormat) e).channels;
                     CrossfadeLog.info("tail of " + outId + " not rendered, no deck played it yet and it "
                             + e.getMessage() + ": again once its deck plays");
+                } else if (e instanceof TailRender.OtherFormat) {
+                    CrossfadeLog.info("tail of " + outId + " not rendered, it " + e.getMessage());
                 } else {
                     CrossfadeLog.error("tail of " + outId + " failed", e);
                 }

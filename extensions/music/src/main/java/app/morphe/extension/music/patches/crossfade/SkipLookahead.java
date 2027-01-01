@@ -15,7 +15,9 @@ import android.os.SystemClock;
 import androidx.annotation.Nullable;
 
 import java.nio.ByteBuffer;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 
 import app.morphe.extension.music.settings.Settings;
@@ -180,6 +182,7 @@ final class SkipLookahead {
         int encoding = AudioFormat.ENCODING_PCM_16BIT, outRate, outChannels;
         float[] samples = new float[0];
         final MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+        final List<MediaTap.Stream> otherFormat = new ArrayList<>();
 
         Session(String id, AudioTap.Deck deck) {
             this.id = id;
@@ -206,7 +209,7 @@ final class SkipLookahead {
         private boolean openAt(double from) {
             releaseCodec();
             try {
-                packets = StreamPackets.open(id);
+                packets = StreamPackets.open(id, otherFormat);
                 MediaFormat input = packets.format;
                 packets.seekTo(Math.max(0, Math.round((from - PREROLL_SECONDS) * 1e6)));
                 outRate = input.getInteger(MediaFormat.KEY_SAMPLE_RATE);
@@ -245,7 +248,7 @@ final class SkipLookahead {
             if (codec == null || !decoding) return false;
             StreamPackets fresh;
             try {
-                fresh = StreamPackets.open(id);
+                fresh = StreamPackets.open(id, otherFormat);
             } catch (Exception e) {
                 CrossfadeLog.progress("look-ahead reopen", 5_000, () -> "look-ahead: " + id + " not opened again, " + e);
                 return false;
@@ -340,12 +343,18 @@ final class SkipLookahead {
                     continue;
                 }
                 if (index < 0) continue;
-                if (outRate != rate || (outChannels != channels && outChannels != 1)) {
-                    codec.releaseOutputBuffer(index, false);
-                    throw new IllegalStateException(String.format(Locale.US, "decodes to %d Hz x%d, the sink plays %d Hz x%d",
-                            outRate, outChannels, rate, channels));
-                }
                 if (info.size > 0) {
+                    if (outRate != rate || (outChannels != channels && outChannels != 1)) {
+                        codec.releaseOutputBuffer(index, false);
+                        String why = String.format(Locale.US, "decodes to %d Hz x%d, the sink plays %d Hz x%d",
+                                outRate, outChannels, rate, channels);
+                        MediaTap.Stream wrong = packets.source;
+                        if (wrong == null) throw new IllegalStateException(why);
+                        otherFormat.add(wrong);
+                        if (!openAt(acceptFrom)) throw new IllegalStateException(why);
+                        CrossfadeLog.info(() -> "look-ahead: " + id + " on from another copy, its itag " + wrong.itag + " " + why);
+                        return false;
+                    }
                     decoding = true;
                     ByteBuffer buffer = codec.getOutputBuffer(index);
                     if (buffer != null) take(buffer);
