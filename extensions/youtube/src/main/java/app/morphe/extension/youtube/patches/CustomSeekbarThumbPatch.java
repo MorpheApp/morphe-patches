@@ -272,7 +272,12 @@ public final class CustomSeekbarThumbPatch {
         final int height = thumb.getIntrinsicHeight();
 
         float scale = 1;
-        if (Settings.CUSTOM_SEEKBAR_THUMB_SCALE_TYPE.get() == ThumbScaleType.FIT_SEEKBAR) {
+        final boolean fullscreen = app.morphe.extension.youtube.shared.PlayerType.getCurrent()
+                == app.morphe.extension.youtube.shared.PlayerType.WATCH_WHILE_FULLSCREEN;
+        ThumbScaleType scaleType = Settings.CUSTOM_SEEKBAR_THUMB_SEPARATE_FULLSCREEN.get() && fullscreen
+                ? Settings.CUSTOM_SEEKBAR_THUMB_FULLSCREEN_SCALE_TYPE.get()
+                : Settings.CUSTOM_SEEKBAR_THUMB_SCALE_TYPE.get();
+        if (scaleType == ThumbScaleType.FIT_SEEKBAR) {
             scale = radius * FIT_SEEKBAR_HEIGHT_TO_RADIUS / height;
         }
         scale = Math.min(scale, (float) Dim.dp(MAX_THUMB_SIZE_DP) / Math.max(width, height));
