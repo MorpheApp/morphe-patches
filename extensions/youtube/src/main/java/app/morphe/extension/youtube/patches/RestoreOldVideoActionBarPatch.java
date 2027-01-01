@@ -38,6 +38,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AddToPlaylistButtonViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AnimationHints;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModelHolder;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactChannelBarModel;
@@ -312,6 +313,11 @@ public class RestoreOldVideoActionBarPatch {
     private static final String OVERFLOW_BUTTON_ICON = "yt_outline_experimental_overflow_horizontal_black_24";
     private static final String MORE_ACTIONS_TEXT = "accessibility_more_actions_video";
     private static final int LIKE_COUNT_ENTITY_TYPE = 445;
+    /**
+     * Animations of the buttons that the user taps, such as the like icon of the classic layout.
+     */
+    private static final int ANIMATION_CATEGORY_ANIMATED_INTERACTION = 5;
+    private static final int ANIMATION_DECISION_OFF = 3;
     private static final int CLASSIC_BUTTON_TYPE = 5;
     private static final int CLASSIC_BUTTON_SIZE = 2;
     private static final int CLASSIC_DOWNLOAD_BUTTON_STYLE = 4;
@@ -628,11 +634,14 @@ public class RestoreOldVideoActionBarPatch {
             }
 
             LockupModel lockupModel = model.getLockupModel();
+            AnimationHints animationHints = lockupModel.getContext().getAnimationHints();
             VideoActionBarViewModel actionBar = lockupModel.getViewModel().getVideoActionBarViewModel();
             Logger.printDebug(() -> {
                 StringBuilder message = new StringBuilder("Action bar style: ").append(actionBar.getLayoutStyle())
                         .append(" shown layout: ").append(DISPLAY_LAYOUT)
-                        .append(" forced RenderNext: ").append(FORCE_RENDERNEXT);
+                        .append(" forced RenderNext: ").append(FORCE_RENDERNEXT)
+                        .append(" animation decisions: ")
+                        .append(animationHints.getDecisionsMap());
                 for (VideoActionBarItem action : actionBar.getActionsList()) {
                     VideoActionBarItemContent content = action.getContent();
                     VideoActionBarLikeDislike likeDislike = content.getLikeDislikeButtons();
@@ -647,6 +656,22 @@ public class RestoreOldVideoActionBarPatch {
                 }
                 return message.toString();
             });
+            final boolean showsClassic = DISPLAY_LAYOUT == VideoActionBarLayout.DEFAULT
+                    ? actionBar.getLayoutStyle() == LAYOUT_STYLE_CLASSIC
+                    : DISPLAY_LAYOUT != VideoActionBarLayout.MINIMAL;
+            if (FORCE_RENDERNEXT && showsClassic && model.hasLockupModel()
+                    && animationHints.getDecisionsOrDefault(ANIMATION_CATEGORY_ANIMATED_INTERACTION, 0) != ANIMATION_DECISION_OFF) {
+                // The template shows the like icon as a Lottie animation if the animations of the buttons are on.
+                // RenderNext no longer draws it after a tap, and its space is lost, so the dislike button moves over
+                // the count. The template shows the icon of the button instead if these animations are off.
+                Logger.printDebug(() -> "Like animation replaced with the icon, animation decision: "
+                        + animationHints.getDecisionsMap().get(ANIMATION_CATEGORY_ANIMATED_INTERACTION));
+                lockupModel = lockupModel.toBuilder()
+                        .setContext(lockupModel.getContext().toBuilder().setAnimationHints(animationHints.toBuilder()
+                                .putDecisions(ANIMATION_CATEGORY_ANIMATED_INTERACTION, ANIMATION_DECISION_OFF)))
+                        .build();
+                bytes = Elements.withModel(element, model.toBuilder().setLockupModel(lockupModel).build()).toByteArray();
+            }
             if (DISPLAY_LAYOUT == VideoActionBarLayout.DEFAULT) {
                 // The layout of the server is kept, but the buttons that the server sends without an icon,
                 // such as the Save item of the More menu, get the icon of the button.

@@ -833,6 +833,13 @@ message LikeStatusEntityKey {
 // Context of the element models.
 message ElementContext {
     ElementsExperiments elementsExperiments = 1022;
+    AnimationHints animationHints = 515683879;
+}
+
+// Animations that the templates use or replace with an image, which the server chooses for the device.
+message AnimationHints {
+    // Animation decision (1 on, 2 throttled, 3 off) by animation category, such as 5 for the animated interactions.
+    map<int32, int32> decisions = 1;
 }
 
 message ElementsExperiments {
