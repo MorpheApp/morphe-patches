@@ -54,7 +54,8 @@ public final class FutureUtils {
         } catch (CancellationException ex) {
             Logger.printInfo(() -> name + " was previously cancelled");
         } catch (InterruptedException ex) {
-            Logger.printException(() -> name + " interrupted", ex);
+            // Not an error, the caller was told to stop waiting.
+            Logger.printInfo(() -> name + " interrupted", ex);
             if (cancelIfNotDone) future.cancel(true);
             Thread.currentThread().interrupt(); // Restore interrupt status flag.
         } catch (ExecutionException ex) {

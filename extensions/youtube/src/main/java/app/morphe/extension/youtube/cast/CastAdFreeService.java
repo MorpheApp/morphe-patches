@@ -66,6 +66,7 @@ public final class CastAdFreeService extends Service {
     static final String EXTRA_DEVICE_NAME = "device_name";
     static final String EXTRA_DEVICE_ADDRESS = "device_address";
     static final String EXTRA_DEVICE_PORT = "device_port";
+    static final String EXTRA_DEVICE_HAS_VIDEO = "device_has_video";
     static final String EXTRA_START_SECONDS = "start_seconds";
     private static final String EXTRA_START_NUMBER = "start_number";
 
@@ -97,6 +98,7 @@ public final class CastAdFreeService extends Service {
                 .putExtra(EXTRA_DEVICE_NAME, device.name())
                 .putExtra(EXTRA_DEVICE_ADDRESS, device.host().getAddress())
                 .putExtra(EXTRA_DEVICE_PORT, device.port())
+                .putExtra(EXTRA_DEVICE_HAS_VIDEO, device.hasVideo())
                 .putExtra(EXTRA_START_SECONDS, startSeconds)
                 .putExtra(EXTRA_START_NUMBER, ++lastStart);
         // An app with the original package name can also be a regular install, which has this service.

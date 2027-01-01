@@ -13,6 +13,7 @@ import static app.morphe.extension.youtube.cast.CastAdFreeService.ACTION_PAUSE;
 import static app.morphe.extension.youtube.cast.CastAdFreeService.ACTION_PLAY;
 import static app.morphe.extension.youtube.cast.CastAdFreeService.ACTION_STOP;
 import static app.morphe.extension.youtube.cast.CastAdFreeService.EXTRA_DEVICE_ADDRESS;
+import static app.morphe.extension.youtube.cast.CastAdFreeService.EXTRA_DEVICE_HAS_VIDEO;
 import static app.morphe.extension.youtube.cast.CastAdFreeService.EXTRA_DEVICE_NAME;
 import static app.morphe.extension.youtube.cast.CastAdFreeService.EXTRA_DEVICE_PORT;
 import static app.morphe.extension.youtube.cast.CastAdFreeService.EXTRA_START_SECONDS;
@@ -40,6 +41,8 @@ import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicReference;
 
 import app.morphe.extension.shared.Logger;
@@ -48,7 +51,9 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.cast.CastConnection;
 import app.morphe.extension.shared.cast.StreamingLocks;
+import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 /**
  * Keeps a cast running while the app is in the background: serves the streams of the video to the
@@ -84,6 +89,23 @@ final class CastPlayback {
      * The captions the app shows, or empty for none. Kept for the next videos, as the app sends them once.
      */
     private static volatile String captionsVssId = "";
+    /**
+     * If the changes of the playback speed are observed. Used on the main thread.
+     */
+    private static boolean observingSpeed;
+    /**
+     * Sends the commands in order, so the last speed or volume is the one that stays.
+     */
+    private static final ExecutorService commandExecutor = Executors.newSingleThreadExecutor();
+    /**
+     * How long the device can still report the volume of before a change.
+     */
+    private static final long VOLUME_SETTLE_MILLISECONDS = 1_000;
+    /**
+     * A device can round the volume to its own steps. Taking over the rounded volume would undo a change that is
+     * smaller than a step, and the volume keys would never get past it.
+     */
+    private static final double VOLUME_ROUNDING = 0.07;
 
     /**
      * Shows the captions on the Cast device.
@@ -94,7 +116,7 @@ final class CastPlayback {
         captionsVssId = vssId;
         CastPlayback playback = CastAdFreeService.current();
         @Nullable CastStreams streams = playback == null ? null : playback.castStreams;
-        if (streams != null) {
+        if (streams != null && playback.deviceHasVideo) {
             final int trackId = captionsTrackId(streams.captionsIndex(vssId));
             command(connection -> connection.setActiveTextTrack(trackId));
         }
@@ -102,6 +124,51 @@ final class CastPlayback {
 
     private static int captionsTrackId(int captionsIndex) {
         return captionsIndex < 0 ? CastConnection.NO_TRACK : captionsIndex + 1;
+    }
+
+    /**
+     * Changes the volume of the Cast device. The app handles the volume keys while it is open and does not show
+     * the volume, so the volume bar of the system is shown.
+     *
+     * @param level From 0 to 1.
+     */
+    static void changeVolume(double level) {
+        CastPlayback playback = CastAdFreeService.current();
+        if (playback == null) {
+            return;
+        }
+        CastMediaSession session = playback.mediaSession;
+        CastConnection castConnection = playback.connection;
+        if (session != null) {
+            session.changeVolume(level);
+        } else if (castConnection != null && castConnection.isLaunched()) {
+            // No video is loaded yet. Before the launch the app does not know the volume of the device and
+            // assumes 100%, so a volume key could make a quiet device loud.
+            playback.sendCommand(connection -> connection.setVolume(level));
+        }
+    }
+
+    /**
+     * The app keeps the speed to itself while casting, but shows the time as if the device played at that speed.
+     */
+    private static void onSpeedChanged(float speed) {
+        if (CastAdFreeService.current() == null) {
+            return;
+        }
+        final float castSpeed = castSpeed(speed);
+        command(connection -> connection.setPlaybackRate(castSpeed));
+        // The Shorts player keeps its own speed, and would change it back each time.
+        if (castSpeed != speed && !ShortsPlayerState.isOpen()) {
+            // Once every observer got this speed.
+            Utils.runOnMainThread(() -> VideoInformation.changePlaybackSpeed(castSpeed));
+        }
+    }
+
+    /**
+     * @return The nearest speed the Cast device can play.
+     */
+    static float castSpeed(float speed) {
+        return Utils.clamp(speed, CastConnection.MIN_PLAYBACK_RATE, CastConnection.MAX_PLAYBACK_RATE);
     }
 
     /**
@@ -133,8 +200,17 @@ final class CastPlayback {
      */
     private final AtomicReference<Video> nextVideo = new AtomicReference<>();
     @Nullable
-    private InetAddress castHost;
-    private int castPort;
+    private volatile InetAddress castHost;
+    private volatile int castPort;
+    /**
+     * If the device shows video. A speaker gets only the audio.
+     */
+    private volatile boolean deviceHasVideo;
+    /**
+     * Last volume set by the user on this phone, and when.
+     */
+    private volatile double requestedVolume;
+    private volatile long volumeRequestedMillis;
     @Nullable
     private CastStreamServer server;
     @Nullable
@@ -162,8 +238,10 @@ final class CastPlayback {
         if (current != null && currentWorker != null && currentWorker.isAlive() && !current.isClosed()
                 && host.equals(castHost) && port == castPort) {
             Logger.printDebug(() -> "Casting " + videoId + " on the running receiver");
-            nextVideo.set(new Video(videoId, startSeconds));
-            current.stopReading();
+            synchronized (this) {
+                nextVideo.set(new Video(videoId, startSeconds));
+                current.stopReading();
+            }
             return;
         }
 
@@ -172,12 +250,18 @@ final class CastPlayback {
         deviceName = intent.getStringExtra(EXTRA_DEVICE_NAME);
         castHost = host;
         castPort = port;
+        deviceHasVideo = intent.getBooleanExtra(EXTRA_DEVICE_HAS_VIDEO, true);
 
         Notification notification = buildProgressNotification(0);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             service.startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
         } else {
             service.startForeground(NOTIFICATION_ID, notification);
+        }
+
+        if (!observingSpeed) {
+            observingSpeed = true;
+            VideoInformation.onPlaybackSpeedChange.addObserver(CastPlayback::onSpeedChanged);
         }
 
         locks = new StreamingLocks(service, LOCK_TAG);
@@ -210,13 +294,52 @@ final class CastPlayback {
         return true;
     }
 
+    /**
+     * @return The video asked for in the meantime, or null if there is none.
+     */
+    @Nullable
+    private synchronized Video takeNextVideo(CastConnection castConnection) {
+        if (worker != Thread.currentThread() || castConnection.isClosed()) {
+            return null;
+        }
+        @Nullable Video next = nextVideo.getAndSet(null);
+        if (next != null) {
+            castConnection.clearStopReading();
+        }
+        return next;
+    }
+
+    /**
+     * @return If a cast to the device is running, which can have been started again after it was stopped.
+     */
+    private static boolean isCastingTo(InetAddress host, int port) {
+        CastPlayback current = CastAdFreeService.current();
+        return current != null && current.worker != null && host.equals(current.castHost) && port == current.castPort;
+    }
+
     private void runCast(Video first, InetAddress host, int port) {
+        // A device that cannot play the next video would go on with the previous one.
+        boolean failed = true;
         try {
             @Nullable CastConnection castConnection = null;
             @Nullable CastStreamServer streamServer = null;
             @Nullable Video video = first;
             for (int load = 0; video != null; load++) {
-                CastStreams streams = CastStreams.fetch(video.id());
+                if (castConnection != null) {
+                    // Otherwise the previous video plays until the next one is loaded.
+                    castConnection.pause();
+                }
+                CastStreams streams;
+                try {
+                    streams = CastStreams.fetch(video.id());
+                } catch (CastStreams.NoStreamsException ex) {
+                    @Nullable Video next = castConnection == null ? null : takeNextVideo(castConnection);
+                    if (next == null) {
+                        throw ex;
+                    }
+                    video = next;
+                    continue;
+                }
                 if (castConnection == null) {
                     castConnection = new CastConnection(host, port);
                     if (!setConnection(castConnection)) {
@@ -224,6 +347,15 @@ final class CastPlayback {
                         return;
                     }
                     castConnection.launch();
+                    if (worker != Thread.currentThread()) {
+                        // Stopped or replaced during the launch, when the receiver app could not be stopped yet.
+                        if (!isCastingTo(host, port)) {
+                            castConnection.stopReceiverAppAndWait();
+                        }
+                        castConnection.close();
+                        return;
+                    }
+                    CastMenuLounge.onVolume(castConnection.getVolumeLevel());
 
                     streamServer = new CastStreamServer(host);
                     if (!setServer(streamServer)) {
@@ -232,12 +364,19 @@ final class CastPlayback {
                     }
                 }
 
+                // Loading a video that is no longer wanted would play it until the next one is fetched.
+                @Nullable Video newerVideo = takeNextVideo(castConnection);
+                if (newerVideo != null) {
+                    video = newerVideo;
+                    continue;
+                }
+
                 // Each video has its own urls, so the receiver does not reuse what it has of the previous one.
                 @Nullable CastConnection.Listener listener = loadVideo(castConnection, streamServer, streams,
                         video, "video" + load + "/");
                 if (listener == null) {
                     // A video asked for during the load replaces the video that was loading.
-                    @Nullable Video next = castConnection.isClosed() ? null : nextVideo.getAndSet(null);
+                    @Nullable Video next = takeNextVideo(castConnection);
                     if (next != null) {
                         video = next;
                         continue;
@@ -248,8 +387,9 @@ final class CastPlayback {
                     return;
                 }
                 castConnection.readUntilClosed(listener);
-                video = castConnection.isClosed() ? null : nextVideo.getAndSet(null);
+                video = takeNextVideo(castConnection);
             }
+            failed = false;
         } catch (CastStreams.NoStreamsException ex) {
             Logger.printInfo(() -> "Video cannot be cast: " + ex.getMessage());
             if (worker == Thread.currentThread()) {
@@ -264,10 +404,11 @@ final class CastPlayback {
             Logger.printException(() -> "runCast failure", ex);
         } finally {
             Thread thread = Thread.currentThread();
+            final boolean stopReceiverApp = failed;
             Utils.runOnMainThread(() -> {
                 // The cast can be replaced before the main thread runs this.
                 if (worker == thread) {
-                    stopCast(false);
+                    stopCast(stopReceiverApp);
                 }
             });
         }
@@ -284,11 +425,12 @@ final class CastPlayback {
     private CastConnection.Listener loadVideo(CastConnection castConnection, CastStreamServer streamServer,
                                               CastStreams streams, Video video, String pathPrefix)
             throws IOException, JSONException {
+        final boolean hasVideo = deviceHasVideo;
         final int maxHeight = Settings.CAST_AD_FREE_QUALITY.get().maxHeight;
         final int minHeight = Settings.CAST_AD_FREE_MIN_QUALITY.get().minHeight;
         streamServer.putStreams(pathPrefix, streams, Settings.CAST_AD_FREE_READ_AHEAD.get());
         List<CastConnection.TextTrack> textTracks = new ArrayList<>();
-        for (int i = 0; i < streams.captions.size(); i++) {
+        for (int i = 0; hasVideo && i < streams.captions.size(); i++) {
             CastStreams.Captions captions = streams.captions.get(i);
             String path = pathPrefix + CastStreamServer.captionsPath(i);
             streamServer.put(path, CastStreamServer.captions(captions.url(), streams.userAgent));
@@ -296,10 +438,11 @@ final class CastPlayback {
                     captions.languageCode()));
         }
         // The manifest names the streams by paths relative to itself.
+        String manifest = hasVideo
+                ? streams.dashManifest(maxHeight, Settings.CAST_AD_FREE_CODECS.get(), minHeight)
+                : streams.audioManifest();
         streamServer.put(pathPrefix + CastStreamServer.MANIFEST_PATH, CastStreamServer.bytes(
-                streams.dashManifest(maxHeight, Settings.CAST_AD_FREE_CODECS.get(), minHeight)
-                        .getBytes(StandardCharsets.UTF_8),
-                DASH_CONTENT_TYPE));
+                manifest.getBytes(StandardCharsets.UTF_8), DASH_CONTENT_TYPE));
 
         CastMediaSession session = new CastMediaSession(service, streams.title, createControls());
         session.setVolume(castConnection.getVolumeLevel());
@@ -320,7 +463,8 @@ final class CastPlayback {
         paused = false;
         CastConnection.Listener listener = createListener(castConnection, streams.title);
         CastConnection.Media media = new CastConnection.Media(streams.title, null, thumbnailUrl(video.id()),
-                video.startSeconds(), false, 0, textTracks, captionsTrackId(streams.captionsIndex(captionsVssId)));
+                video.startSeconds(), false, 0, textTracks,
+                hasVideo ? captionsTrackId(streams.captionsIndex(captionsVssId)) : CastConnection.NO_TRACK);
 
         // DASH plays the qualities of one codec, and adapts to the network.
         // Receivers without a DASH player get one file instead.
@@ -330,7 +474,7 @@ final class CastPlayback {
             // Only the DASH streams are buffered.
             streamServer.stopReadAhead();
         }
-        @Nullable CastStreams.Stream videoStream = streams.progressiveVideo(maxHeight);
+        @Nullable CastStreams.Stream videoStream = hasVideo ? streams.progressiveVideo(maxHeight) : null;
         @Nullable CastStreams.Stream audio = streams.progressiveAudio();
         if (!playing && nextVideo.get() != null) {
             return null;
@@ -364,6 +508,13 @@ final class CastPlayback {
         if (!playing) {
             return null;
         }
+        // Each load resets the speed of the device.
+        Utils.runOnMainThread(() -> {
+            final float speed = VideoInformation.getPlaybackSpeed();
+            if (speed != 1) {
+                onSpeedChanged(speed);
+            }
+        });
         showPlaybackNotification(streams.title);
         return listener;
     }
@@ -404,6 +555,11 @@ final class CastPlayback {
             }
 
             @Override
+            public void onVolumeChanged(double level) {
+                Utils.runOnMainThread(() -> onDeviceVolume(castConnection));
+            }
+
+            @Override
             public void onLoadFailed() {
                 Utils.showToastLong(str("morphe_cast_ad_free_failed", deviceName));
             }
@@ -412,6 +568,28 @@ final class CastPlayback {
             public void onClosed() {
             }
         };
+    }
+
+    /**
+     * Takes over the volume of the device, such as when it was changed on the device. Called on the main thread.
+     */
+    private void onDeviceVolume(CastConnection castConnection) {
+        if (castConnection != connection) {
+            return;
+        }
+        final double level = castConnection.getVolumeLevel();
+        final long settleMillis = volumeRequestedMillis + VOLUME_SETTLE_MILLISECONDS - System.currentTimeMillis();
+        if (settleMillis > 0) {
+            if (Math.abs(level - requestedVolume) > VOLUME_ROUNDING) {
+                Utils.runOnMainThreadDelayed(() -> onDeviceVolume(castConnection), settleMillis);
+            }
+            return;
+        }
+        CastMediaSession session = mediaSession;
+        if (session != null) {
+            session.setVolume(level);
+        }
+        CastMenuLounge.onVolume(level);
     }
 
     private CastMediaSession.Controls createControls() {
@@ -438,6 +616,9 @@ final class CastPlayback {
 
             @Override
             public void setVolume(double level) {
+                requestedVolume = level;
+                volumeRequestedMillis = System.currentTimeMillis();
+                CastMenuLounge.onVolume(level);
                 sendCommand(castConnection -> castConnection.setVolume(level));
             }
         };
@@ -452,7 +633,7 @@ final class CastPlayback {
         if (castConnection == null) {
             return;
         }
-        Utils.runOnBackgroundThread(() -> {
+        commandExecutor.execute(() -> {
             try {
                 command.send(castConnection);
             } catch (IOException | JSONException ex) {
@@ -493,11 +674,12 @@ final class CastPlayback {
             thread.interrupt();
         }
 
-        if (castConnection != null) {
+        // The worker closes a connection that is still launching.
+        if (castConnection != null && castConnection.isLaunched()) {
             Utils.runOnBackgroundThread(() -> {
                 if (stopReceiverApp) {
                     try {
-                        castConnection.stopReceiverApp();
+                        castConnection.stopReceiverAppAndWait();
                     } catch (IOException | JSONException ex) {
                         Logger.printInfo(() -> "Could not stop the receiver app", ex);
                     }

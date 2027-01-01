@@ -23,8 +23,8 @@ import app.morphe.extension.shared.cast.CastDeviceFinder.CastDevice;
 public class CastSpeakerTest {
 
     private static final InetAddress HOST = InetAddress.getLoopbackAddress();
-    private static final CastDevice SPEAKER = new CastDevice("id1", "Speaker", HOST, 8009);
-    private static final CastDevice SPEAKER_PAIR = new CastDevice("id2", "Speaker pair", HOST, 32000);
+    private static final CastDevice SPEAKER = new CastDevice("id1", "Speaker", HOST, 8009, false);
+    private static final CastDevice SPEAKER_PAIR = new CastDevice("id2", "Speaker pair", HOST, 32000, false);
 
     @After
     public void removeSpeakers() {
@@ -59,7 +59,7 @@ public class CastSpeakerTest {
     @Test
     public void movedSpeakerGroupReplacesItsOldEntry() {
         List<CastSpeaker> found = find(SPEAKER, SPEAKER_PAIR);
-        List<CastSpeaker> foundAfterMove = find(new CastDevice("id2", "Speaker pair", HOST, 32001));
+        List<CastSpeaker> foundAfterMove = find(new CastDevice("id2", "Speaker pair", HOST, 32001, false));
 
         assertSame(found.get(0), foundAfterMove.get(0));
         assertNotSame(found.get(1), foundAfterMove.get(1));

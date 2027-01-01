@@ -91,7 +91,7 @@ final class CastSpeaker implements Speaker {
      */
     static void onFound(CastDeviceFinder.CastDevice device, Runnable onUpdated) {
         Utils.runOnBackgroundThread(() -> {
-            @Nullable Boolean canPlay = canPlay(device);
+            @Nullable Boolean canPlay = device.canPlay();
             Utils.runOnMainThread(() -> {
                 update(device, canPlay);
                 onUpdated.run();
@@ -115,24 +115,6 @@ final class CastSpeaker implements Speaker {
                     speaker != null && speaker.device.equals(device) ? speaker : new CastSpeaker(device));
         } else {
             found.remove(device.id());
-        }
-    }
-
-    /**
-     * @return False if the device answers that it cannot play, such as a speaker of a stereo pair.
-     *         Null if it does not answer.
-     */
-    @Nullable
-    private static Boolean canPlay(CastDeviceFinder.CastDevice device) {
-        try (CastConnection castConnection = new CastConnection(device.host(), device.port())) {
-            final boolean canLaunch = castConnection.canLaunch();
-            if (!canLaunch) {
-                Logger.printDebug(() -> "Cast device cannot play: " + device);
-            }
-            return canLaunch;
-        } catch (IOException | JSONException ex) {
-            Logger.printInfo(() -> "Could not ask if the Cast device can play: " + device, ex);
-            return null;
         }
     }
 
@@ -210,8 +192,7 @@ final class CastSpeaker implements Speaker {
     }
 
     private void loadPending() {
-        @Nullable Load load = pendingLoad.getAndSet(null);
-        if (load == null || stopped) {
+        if (pendingLoad.get() == null || stopped) {
             return;
         }
         try {
@@ -220,6 +201,17 @@ final class CastSpeaker implements Speaker {
                 castConnection = new CastConnection(device.host(), device.port());
                 castConnection.launch();
                 connection = castConnection;
+                if (stopped) {
+                    // Stopped during the launch, when there was no connection to stop yet.
+                    closeReceiverApp();
+                    return;
+                }
+            }
+
+            // Taken after the launch, as a track change during it replaces the stream.
+            @Nullable Load load = pendingLoad.getAndSet(null);
+            if (load == null) {
+                return;
             }
 
             CastConnection.Listener listener = createListener();
@@ -255,9 +247,11 @@ final class CastSpeaker implements Speaker {
     }
 
     private void onFailed() {
-        closeConnection();
+        // Otherwise the worker connects again for it.
+        pendingLoad.set(null);
         Utils.showToastLong(str("morphe_music_casting_connection_failed", name()));
         SpeakerManager.onSpeakerLost(this, false);
+        closeReceiverApp();
     }
 
     private static CastConnection.Media media(@Nullable TrackInfo track) {
@@ -294,6 +288,21 @@ final class CastSpeaker implements Speaker {
                 // Handled by the worker once the reader returns.
             }
         };
+    }
+
+    /**
+     * Closes the receiver app, which otherwise stays open on the device. Only used on the worker.
+     */
+    private void closeReceiverApp() {
+        CastConnection castConnection = connection;
+        if (castConnection != null && !castConnection.isClosed()) {
+            try {
+                castConnection.stopReceiverAppAndWait();
+            } catch (IOException | JSONException ex) {
+                Logger.printInfo(() -> "Could not stop the receiver app of " + this, ex);
+            }
+        }
+        closeConnection();
     }
 
     private void closeConnection() {

@@ -18,6 +18,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
+import org.json.JSONException;
+
+import java.io.IOException;
 import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.nio.charset.StandardCharsets;
@@ -36,8 +39,29 @@ public final class CastDeviceFinder {
     /**
      * @param id Stays the same when the address or port changes, such as when a speaker group moves to
      *           another one of its speakers.
+     * @param hasVideo If the device shows video. Speakers, stereo pairs and speaker groups do not.
      */
-    public record CastDevice(String id, String name, InetAddress host, int port) {
+    public record CastDevice(String id, String name, InetAddress host, int port, boolean hasVideo) {
+        /**
+         * Asks the device if it can play. Blocks until it answers.
+         *
+         * @return False if the device answers that it cannot play, such as a speaker of a stereo pair.
+         *         Null if it does not answer.
+         */
+        @Nullable
+        public Boolean canPlay() {
+            try (CastConnection castConnection = new CastConnection(host, port)) {
+                final boolean canLaunch = castConnection.canLaunch();
+                if (!canLaunch) {
+                    Logger.printDebug(() -> "Cast device cannot play: " + this);
+                }
+                return canLaunch;
+            } catch (IOException | JSONException ex) {
+                Logger.printInfo(() -> "Could not ask if the Cast device can play: " + this, ex);
+                return null;
+            }
+        }
+
         @NonNull
         @Override
         public String toString() {
@@ -324,9 +348,10 @@ public final class CastDeviceFinder {
      */
     private void onResolved(NsdServiceInfo service, @Nullable InetAddress host) {
         resolving = false;
-        if (!stopped && host != null && (includeSpeakers || hasVideoOutput(service))) {
+        final boolean hasVideo = hasVideoOutput(service);
+        if (!stopped && host != null && (includeSpeakers || hasVideo)) {
             onFound.accept(new CastDevice(getText(service, ID_KEY), getText(service, FRIENDLY_NAME_KEY),
-                    host, service.getPort()));
+                    host, service.getPort(), hasVideo));
         }
         resolveNext();
     }

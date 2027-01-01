@@ -8,6 +8,7 @@
 package app.morphe.extension.youtube.cast;
 
 import android.content.Context;
+import android.media.AudioManager;
 import android.media.MediaMetadata;
 import android.media.VolumeProvider;
 import android.media.session.MediaSession;
@@ -19,6 +20,8 @@ import android.os.SystemClock;
 import androidx.annotation.Nullable;
 
 import org.json.JSONObject;
+
+import app.morphe.extension.shared.Utils;
 
 /**
  * Media session of a cast, so the system media controls, the lock screen and the volume keys
@@ -39,10 +42,11 @@ final class CastMediaSession {
     }
 
     private static final String TAG = "MorpheCastAdFree";
+    private static final int MAX_VOLUME = 100;
     /**
-     * Volume steps, like the 5% steps of Cast devices.
+     * Change of the volume for each press of a volume key, like the 5% steps of Cast devices.
      */
-    private static final int VOLUME_STEPS = 20;
+    private static final int VOLUME_KEY_STEP = 5;
     private static final long ACTIONS = PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE
             | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_SEEK_TO | PlaybackState.ACTION_STOP;
 
@@ -78,21 +82,24 @@ final class CastMediaSession {
                 controls.stop();
             }
         }, new Handler(Looper.getMainLooper()));
-        volume = new VolumeProvider(VolumeProvider.VOLUME_CONTROL_ABSOLUTE, VOLUME_STEPS, VOLUME_STEPS) {
+        volume = new VolumeProvider(VolumeProvider.VOLUME_CONTROL_ABSOLUTE, MAX_VOLUME, MAX_VOLUME) {
             @Override
-            public void onSetVolumeTo(int steps) {
-                setVolume(steps);
+            public void onSetVolumeTo(int newVolume) {
+                setVolume(newVolume);
             }
 
             @Override
             public void onAdjustVolume(int direction) {
-                setVolume(getCurrentVolume() + direction);
+                // Releasing a volume key adjusts by 0.
+                if (direction != 0) {
+                    setVolume(getCurrentVolume() + direction * VOLUME_KEY_STEP);
+                }
             }
 
-            private void setVolume(int steps) {
-                final int clamped = Math.max(0, Math.min(VOLUME_STEPS, steps));
+            private void setVolume(int newVolume) {
+                final int clamped = Utils.clamp(newVolume, 0, MAX_VOLUME);
                 setCurrentVolume(clamped);
-                controls.setVolume((double) clamped / VOLUME_STEPS);
+                controls.setVolume((double) clamped / MAX_VOLUME);
             }
         };
         session.setPlaybackToRemote(volume);
@@ -138,7 +145,20 @@ final class CastMediaSession {
      * @param level Volume of the Cast device, from 0 to 1.
      */
     void setVolume(double level) {
-        volume.setCurrentVolume((int) Math.round(level * VOLUME_STEPS));
+        volume.setCurrentVolume(toVolume(level));
+    }
+
+    /**
+     * Changes the volume of the Cast device, and shows the volume bar of the system.
+     *
+     * @param level From 0 to 1.
+     */
+    void changeVolume(double level) {
+        session.getController().setVolumeTo(toVolume(level), AudioManager.FLAG_SHOW_UI);
+    }
+
+    private static int toVolume(double level) {
+        return (int) Math.round(level * MAX_VOLUME);
     }
 
     void release() {
