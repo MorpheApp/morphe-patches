@@ -17,11 +17,15 @@ import android.preference.PreferenceScreen;
 import app.morphe.extension.reddit.patches.ChangeStartPagePatch;
 import app.morphe.extension.reddit.patches.CollapsedHeadersPatch;
 import app.morphe.extension.reddit.patches.CustomFeedsSidebarRowPatch;
+import app.morphe.extension.reddit.patches.CustomizeSearchBarPatch;
+import app.morphe.extension.reddit.patches.CustomizeSearchBarPatch.SearchBarOutline;
 import app.morphe.extension.reddit.patches.DisableBottomBarAutoHidePatch;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPreview;
+import app.morphe.extension.reddit.patches.HideAskButtonPatch;
 import app.morphe.extension.reddit.patches.HideCommunityMenuBadgePatch;
 import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch;
+import app.morphe.extension.reddit.patches.HideSearchBarLogoPatch;
 import app.morphe.extension.reddit.patches.HideSidebarComponentsPatch;
 import app.morphe.extension.reddit.patches.HighContrastNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.NavigationIconSizePatch;
@@ -31,6 +35,7 @@ import app.morphe.extension.reddit.patches.RecentlyVisitedLimitPatch;
 import app.morphe.extension.reddit.patches.SettingsInSidebarPatch;
 import app.morphe.extension.reddit.patches.SubredditCreateButtonPatch;
 import app.morphe.extension.reddit.patches.TabStylePatch;
+import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.patches.TopBarPreview;
 import app.morphe.extension.reddit.patches.TopBarPreview.Scene;
 import app.morphe.extension.reddit.settings.Settings;
@@ -64,6 +69,9 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 HighContrastNavigationButtonsPatch.isPatchIncluded() ||
                 NavigationIconSizePatch.isPatchIncluded() ||
                 NavigationLabelSizePatch.isPatchIncluded() ||
+                HideAskButtonPatch.isPatchIncluded() ||
+                HideSearchBarLogoPatch.isPatchIncluded() ||
+                CustomizeSearchBarPatch.isPatchIncluded() ||
                 CollapsedHeadersPatch.isPatchIncluded() ||
                 TabStylePatch.isPatchIncluded() ||
                 SettingsInSidebarPatch.isPatchIncluded() ||
@@ -266,6 +274,33 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
     }
 
     private void addTopBarPreferences(Context context, PreferenceGroup group) {
+        if (HideAskButtonPatch.isPatchIncluded() ||
+                HideSearchBarLogoPatch.isPatchIncluded() ||
+                CustomizeSearchBarPatch.isPatchIncluded()) {
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_search_bar_preview",
+                    ctx -> new TopBarPreview(ctx, Scene.SEARCH)));
+        }
+
+        if (HideAskButtonPatch.isPatchIncluded()) {
+            addSwitches(group, Settings.HIDE_ASK_BUTTON);
+        }
+
+        if (HideSearchBarLogoPatch.isPatchIncluded()) {
+            addSwitches(group, Settings.HIDE_SEARCH_BAR_LOGO);
+        }
+
+        if (CustomizeSearchBarPatch.isPatchIncluded()) {
+            addList(group, Settings.SEARCH_BAR_HEIGHT);
+            if (ThemePatch.isAccentSupported()) {
+                addList(group, Settings.SEARCH_BAR_OUTLINE);
+            } else {
+                // Without an accent, the theme outline is gray.
+                addListWithout(group, Settings.SEARCH_BAR_OUTLINE,
+                        SearchBarOutline.THEME, SearchBarOutline.GRAY);
+            }
+        }
+
         if (CollapsedHeadersPatch.isPatchIncluded()) {
             group.addPreference(new LivePreviewPreference(
                     context, "morphe_top_bar_preview_community",
