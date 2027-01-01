@@ -729,6 +729,7 @@ message LikeButtonViewModel {
     string likeAnimationUrl = 11;
     string likedAnimationUrl = 12;
     string likeCountAnimationParams = 14;
+    bytes likeRiveAnimation = 15; // Some accounts only. The classic action bar shows it instead of the icon.
 }
 
 message LikeStatusEntity {

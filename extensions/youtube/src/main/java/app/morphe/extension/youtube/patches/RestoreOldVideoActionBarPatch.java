@@ -626,6 +626,23 @@ public class RestoreOldVideoActionBarPatch {
 
             LockupModel lockupModel = model.getLockupModel();
             VideoActionBarViewModel actionBar = lockupModel.getViewModel().getVideoActionBarViewModel();
+            Logger.printDebug(() -> {
+                StringBuilder message = new StringBuilder("Action bar style: ").append(actionBar.getLayoutStyle())
+                        .append(" shown layout: ").append(DISPLAY_LAYOUT);
+                for (VideoActionBarItem action : actionBar.getActionsList()) {
+                    VideoActionBarItemContent content = action.getContent();
+                    VideoActionBarLikeDislike likeDislike = content.getLikeDislikeButtons();
+                    if (content.hasLikeButton() || content.hasLikeDislikeButtons()) {
+                        LikeButtonViewModel like = content.hasLikeButton()
+                                ? content.getLikeButton()
+                                : likeDislike.getLikeButton().getLikeButton();
+                        message.append(" like Rive animation bytes: ").append(like.getLikeRiveAnimation().size())
+                                .append(" like animation: ").append(like.getLikeAnimationUrl())
+                                .append(likeDislike.getLikeAnimationUrl());
+                    }
+                }
+                return message.toString();
+            });
             if (DISPLAY_LAYOUT == VideoActionBarLayout.DEFAULT) {
                 // The layout of the server is kept, but the buttons that the server sends without an icon,
                 // such as the Save item of the More menu, get the icon of the button.
@@ -767,7 +784,9 @@ public class RestoreOldVideoActionBarPatch {
                                                                 .clearAnimationEnabled3()
                                                                 .clearLikeAnimationUrl()
                                                                 .clearLikedAnimationUrl()
-                                                                .clearLikeCountAnimationParams()))
+                                                                .clearLikeCountAnimationParams()
+                                                                // The icon stays empty with the animation of the minimal layout.
+                                                                .clearLikeRiveAnimation()))
                                                 .setDislikeButton(VideoActionBarItemContent.newBuilder()
                                                         .setDislikeButton(content.getDislikeButton().toBuilder()
                                                                 .setToggleButtonViewModel(layoutToggleButton(dislikeToggleButton, false))))
