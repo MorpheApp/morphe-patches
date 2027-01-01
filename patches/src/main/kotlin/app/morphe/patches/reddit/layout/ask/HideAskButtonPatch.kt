@@ -51,18 +51,19 @@ val hideAskButtonPatch = patch(
             """
         )
 
+        // The tabs of older versions have no icon.
         if (is_2026_40_0_or_greater) {
             SearchTabsFingerprint.let {
                 // Only the Ask tab uses the AI icon. Skip adding it to the search results tabs.
                 val (constructor, add) = it.instructionMatches
                 val iconRegister = constructor.instruction.registersUsed[1]
                 it.method.addInstructions(
-                    add.index,
+                    constructor.index + 1,
                     """
                         invoke-static { }, $EXTENSION_CLASS->shouldHideAskButton()Z
                         move-result t0
                         if-eqz t0, :show
-                        sget-object t0, $SEARCH_TAB_ICON->AI:$SEARCH_TAB_ICON
+                        sget-object t0, $SEARCH_TAB_ICON_CLASS->AI:$SEARCH_TAB_ICON_CLASS
                         if-eq v$iconRegister, t0, :skip
                         :show
                         nop
