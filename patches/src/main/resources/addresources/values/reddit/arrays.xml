@@ -339,6 +339,42 @@
         <item>EXPRESSIVE</item>
     </string-array>
 
+    <!-- layout.loadingstyle.loadingStylePatch -->
+    <string-array name="morphe_loading_style_entries">
+        <item>@string/morphe_loading_style_entry_reddit</item>
+        <item>@string/morphe_loading_style_entry_expressive</item>
+    </string-array>
+    <string-array name="morphe_loading_style_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>EXPRESSIVE</item>
+    </string-array>
+
+    <!-- layout.tabstyle.tabStylePatch -->
+    <string-array name="morphe_tab_style_entries">
+        <item>@string/morphe_tab_style_entry_reddit</item>
+        <item>@string/morphe_tab_style_entry_filled</item>
+        <item>@string/morphe_tab_style_entry_glass</item>
+        <item>@string/morphe_tab_style_entry_glass_filled</item>
+    </string-array>
+    <string-array name="morphe_tab_style_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>FILLED</item>
+        <item>GLASS</item>
+        <item>GLASS_FILLED</item>
+    </string-array>
+
+    <!-- layout.postbuttonstyle.postButtonStylePatch -->
+    <string-array name="morphe_post_button_style_entries">
+        <item>@string/morphe_post_button_style_entry_reddit</item>
+        <item>@string/morphe_post_button_style_entry_joined</item>
+        <item>@string/morphe_post_button_style_entry_joined_tonal</item>
+    </string-array>
+    <string-array name="morphe_post_button_style_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>JOINED</item>
+        <item>JOINED_TONAL</item>
+    </string-array>
+
     <!-- layout.theme.themePatch -->
     <string-array name="morphe_theme_material_you_strength_entries">
         <item>@string/morphe_theme_material_you_strength_entry_light</item>

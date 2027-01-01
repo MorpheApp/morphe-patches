@@ -7,6 +7,7 @@
 
 package app.morphe.extension.reddit.patches;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -19,14 +20,17 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 import android.text.TextUtils;
+import android.view.animation.LinearInterpolator;
+import android.view.animation.PathInterpolator;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.reddit.patches.LoadingStylePatch.LoadingStyle;
 import app.morphe.extension.reddit.patches.TitleStylePatch.TitleStyle;
 
 /**
- * Live preview of corner style, avatar shape and title style for the settings.
+ * Live preview of corner style, avatar shape, title style and loading animation for the settings.
  * Reads the current saved settings so restart-only options show their result immediately.
  */
 public final class ShapesPreview extends ScenePreview {
@@ -54,6 +58,22 @@ public final class ShapesPreview extends ScenePreview {
     private static final float PILL_H_DP = 28f;
     private static final float PILL_BOTTOM_PAD_DP = 10f;
     private static final float PILL_TEXT_SP = 12f;
+    private static final float LOADER_SIZE_DP = 36f;
+    private static final float LOADER_GAP_DP = 12f;
+    private static final float LOADER_RADIUS_RATIO = 0.44f;
+    private static final float DEFAULT_RING_STROKE_DP = 3f;
+    private static final float DEFAULT_RING_RADIUS_RATIO = 0.36f;
+    private static final long EXPRESSIVE_DURATION_MS = 4550L;
+    private static final float EXPRESSIVE_TOTAL_ROTATION = 720f;
+    private static final float DEFAULT_RING_TURNS_PER_CYCLE = 4f;
+    private static final float DEFAULT_RING_SWEEP = 270f;
+    private static final float FULL_TURN_DEGREES = 360f;
+
+    private static final PathInterpolator MORPH_EASE =
+            new PathInterpolator(0.4f, 0f, 0.2f, 1f);
+    private static final double[][] SHAPE_RADII = buildShapeRadii();
+    private static final float[] SHAPE_COS = buildShapeTrig(true);
+    private static final float[] SHAPE_SIN = buildShapeTrig(false);
 
     private static final int MENU_ROW_COUNT = 3;
     private static final float[] MENU_BAR_WIDTH_RATIOS = {1f, 0.72f, 0.86f};
@@ -74,8 +94,10 @@ public final class ShapesPreview extends ScenePreview {
     private final Path pictureClipPath = new Path();
     private final Path farHillPath = new Path();
     private final Path nearHillPath = new Path();
+    private final Path morphPath = new Path();
 
     private final RectF titleRect = new RectF();
+    private final RectF loaderRect = new RectF();
     private final RectF userAvatarRect = new RectF();
     private final RectF userIconRect = new RectF();
     private final RectF communityAvatarRect = new RectF();
@@ -102,6 +124,11 @@ public final class ShapesPreview extends ScenePreview {
     private float sunCx;
     private float sunCy;
     private float sunRadius;
+    private boolean expressiveLoader;
+    private int loadingColor;
+    @Nullable
+    private ValueAnimator loaderAnimator;
+    private float animFraction;
 
     public ShapesPreview(Context context) {
         super(context, "morphe_shapes_preview");
@@ -114,13 +141,32 @@ public final class ShapesPreview extends ScenePreview {
         refresh();
     }
 
+    private static double[][] buildShapeRadii() {
+        double[][] table = new double[LoadingAnimations.PAGE_SHAPE_COUNT][];
+        for (int i = 0; i < table.length; i++) {
+            table[i] = LoadingAnimations.pageShapeRadii(i, 1.0);
+        }
+        return table;
+    }
+
+    private static float[] buildShapeTrig(boolean cos) {
+        final int points = SHAPE_RADII[0].length;
+        float[] values = new float[points];
+        for (int i = 0; i < points; i++) {
+            final double angle = 2.0 * Math.PI * i / points;
+            values[i] = (float) (cos ? Math.cos(angle) : Math.sin(angle));
+        }
+        return values;
+    }
+
     /**
      * @return If any patch shown by this preview is included.
      */
     public static boolean isSupported() {
         return CornerStylePatch.isPatchIncluded()
                 || AvatarShapePatch.isPatchIncluded()
-                || TitleStylePatch.isPatchIncluded();
+                || TitleStylePatch.isPatchIncluded()
+                || LoadingStylePatch.isPatchIncluded();
     }
 
     @Override
@@ -139,6 +185,47 @@ public final class ShapesPreview extends ScenePreview {
 
         pictureCornerPx = CornerStylePatch.getPreviewCornerSize(PICTURE_CORNER_DP) * density;
         menuCornerPx = CornerStylePatch.getPreviewCornerSize(MENU_CORNER_DP) * density;
+
+        if (LoadingStylePatch.isPatchIncluded()) {
+            expressiveLoader = LoadingStylePatch.getPreviewLoadingStyle() == LoadingStyle.EXPRESSIVE;
+            loadingColor = ThemePatch.getPreviewLoadingColor();
+        }
+    }
+
+    @Override
+    public void onVisibilityAggregated(boolean isVisible) {
+        super.onVisibilityAggregated(isVisible);
+        if (isVisible && LoadingStylePatch.isPatchIncluded() && ValueAnimator.areAnimatorsEnabled()) {
+            startLoaderAnimator();
+        } else {
+            stopLoaderAnimator();
+            if (!ValueAnimator.areAnimatorsEnabled()) {
+                animFraction = 0f;
+            }
+        }
+    }
+
+    private void startLoaderAnimator() {
+        if (loaderAnimator == null) {
+            loaderAnimator = ValueAnimator.ofFloat(0f, 1f);
+            loaderAnimator.setDuration(EXPRESSIVE_DURATION_MS);
+            loaderAnimator.setRepeatCount(ValueAnimator.INFINITE);
+            loaderAnimator.setRepeatMode(ValueAnimator.RESTART);
+            loaderAnimator.setInterpolator(new LinearInterpolator());
+            loaderAnimator.addUpdateListener(animator -> {
+                animFraction = animator.getAnimatedFraction();
+                invalidate();
+            });
+        }
+        if (!loaderAnimator.isStarted()) {
+            loaderAnimator.start();
+        }
+    }
+
+    private void stopLoaderAnimator() {
+        if (loaderAnimator != null) {
+            loaderAnimator.cancel();
+        }
     }
 
     @Override
@@ -147,7 +234,20 @@ public final class ShapesPreview extends ScenePreview {
         final float topPad = TOP_PAD_DP * density;
         final float titleHeight = titleHeightDp * density;
 
-        titleRect.set(pad, topPad, virtualWidth - pad, topPad + titleHeight);
+        final float titleRight;
+        if (LoadingStylePatch.isPatchIncluded()) {
+            final float loaderSize = LOADER_SIZE_DP * density;
+            final float loaderRight = virtualWidth - pad;
+            final float loaderCy = topPad + titleHeight / 2f;
+            loaderRect.set(loaderRight - loaderSize, loaderCy - loaderSize / 2f,
+                    loaderRight, loaderCy + loaderSize / 2f);
+            titleRight = loaderRect.left - LOADER_GAP_DP * density;
+        } else {
+            loaderRect.setEmpty();
+            titleRight = virtualWidth - pad;
+        }
+
+        titleRect.set(pad, topPad, titleRight, topPad + titleHeight);
         ellipsizedTitle = TextUtils.ellipsize(
                 titleText, titlePaint, Math.max(0f, titleRect.width()), TextUtils.TruncateAt.END);
 
@@ -202,6 +302,7 @@ public final class ShapesPreview extends ScenePreview {
 
         if (layoutRtl) {
             mirror(titleRect);
+            mirror(loaderRect);
             mirror(userAvatarRect);
             mirror(userIconRect);
             mirror(communityAvatarRect);
@@ -271,6 +372,10 @@ public final class ShapesPreview extends ScenePreview {
         final float titleBaseline = titleRect.centerY() - (titleMetrics.ascent + titleMetrics.descent) / 2f;
         canvas.drawText(ellipsizedTitle, 0, ellipsizedTitle.length(), titleX, titleBaseline, titlePaint);
 
+        if (LoadingStylePatch.isPatchIncluded()) {
+            drawLoader(canvas);
+        }
+
         drawAvatar(canvas, userAvatarRect, userIconRect, userIcon, SNOO_COLOR);
         drawAvatar(canvas, communityAvatarRect, communityIconRect, communityIcon, COMMUNITY_AVATAR_COLOR);
 
@@ -322,5 +427,60 @@ public final class ShapesPreview extends ScenePreview {
         setTextStyle(PILL_TEXT_SP, Typeface.DEFAULT_BOLD);
         textPaint.setColor(accentButtonTextColor);
         drawCenteredText(canvas, joinLabel, pillRect);
+    }
+
+    private void drawLoader(Canvas canvas) {
+        final float cx = loaderRect.centerX();
+        final float cy = loaderRect.centerY();
+        if (expressiveLoader) {
+            final int count = LoadingAnimations.PAGE_SHAPE_COUNT;
+            final float pos = animFraction * count;
+            final int idx = ((int) pos) % count;
+            final int next = (idx + 1) % count;
+            final float t = MORPH_EASE.getInterpolation(pos - (int) pos);
+            final float rotation = (idx + t) * (EXPRESSIVE_TOTAL_ROTATION / count);
+            final float radius = loaderRect.width() * LOADER_RADIUS_RATIO;
+
+            double[] r0 = SHAPE_RADII[idx];
+            double[] r1 = SHAPE_RADII[next];
+            final int points = r0.length;
+            morphPath.rewind();
+            for (int i = 0; i < points; i++) {
+                final float r = (float) ((r0[i] + (r1[i] - r0[i]) * t) * radius);
+                final float x = r * SHAPE_COS[i];
+                final float y = r * SHAPE_SIN[i];
+                if (i == 0) {
+                    morphPath.moveTo(x, y);
+                } else {
+                    morphPath.lineTo(x, y);
+                }
+            }
+            morphPath.close();
+
+            final int saveCount = canvas.save();
+            try {
+                canvas.translate(cx, cy);
+                canvas.rotate(rotation);
+                fillPaint.setColor(loadingColor);
+                canvas.drawPath(morphPath, fillPaint);
+            } finally {
+                canvas.restoreToCount(saveCount);
+            }
+        } else {
+            final float strokeW = DEFAULT_RING_STROKE_DP * density;
+            final float half = loaderRect.width() * DEFAULT_RING_RADIUS_RATIO;
+            strokePaint.setColor(mutedColor);
+            strokePaint.setStrokeWidth(strokeW);
+            final float startAngle = animFraction * FULL_TURN_DEGREES * DEFAULT_RING_TURNS_PER_CYCLE;
+            canvas.drawArc(
+                    cx - half,
+                    cy - half,
+                    cx + half,
+                    cy + half,
+                    startAngle,
+                    DEFAULT_RING_SWEEP,
+                    false,
+                    strokePaint);
+        }
     }
 }

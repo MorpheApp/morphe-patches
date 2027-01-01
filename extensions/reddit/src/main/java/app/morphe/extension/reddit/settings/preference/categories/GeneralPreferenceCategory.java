@@ -26,6 +26,8 @@ import app.morphe.extension.reddit.patches.HideInAppToastsPatch;
 import app.morphe.extension.reddit.patches.HideSuspensionBannerPatch;
 import app.morphe.extension.reddit.patches.HighQualityAvatarsPatch;
 import app.morphe.extension.reddit.patches.ImmersiveModePatch;
+import app.morphe.extension.reddit.patches.LoadingStylePatch;
+import app.morphe.extension.reddit.patches.PostButtonStylePatch;
 import app.morphe.extension.reddit.patches.PostCardStylePatch;
 import app.morphe.extension.reddit.patches.PostCardStylePreview;
 import app.morphe.extension.reddit.patches.RemoveSubRedditDialogPatch;
@@ -66,10 +68,12 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
     public boolean getSettingsStatus() {
         return ThemePatch.isPatchIncluded() ||
                 PostCardStylePatch.isPatchIncluded() ||
+                PostButtonStylePatch.isPatchIncluded() ||
                 RoundedPostCardsPatch.isPatchIncluded() ||
                 CornerStylePatch.isPatchIncluded() ||
                 AvatarShapePatch.isPatchIncluded() ||
                 TitleStylePatch.isPatchIncluded() ||
+                LoadingStylePatch.isPatchIncluded() ||
                 FullWidthFeedMediaPatch.isPatchIncluded() ||
                 FeedMediaMaxHeightPatch.isPatchIncluded() ||
                 TabletGridFeedPatch.isPatchIncluded() ||
@@ -170,6 +174,10 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
             addList(group, Settings.POST_CARD_BUTTONS);
         }
 
+        if (PostButtonStylePatch.isPatchIncluded()) {
+            addList(group, Settings.POST_BUTTON_STYLE);
+        }
+
         if (RoundedPostCardsPatch.isPatchIncluded()) {
             addSwitches(group, Settings.FEED_CARDS);
             addIndentedPreference(group, new PreviewSeekBarPreference(
@@ -235,6 +243,10 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (TitleStylePatch.isPatchIncluded()) {
             addList(group, Settings.TITLE_STYLE);
+        }
+
+        if (LoadingStylePatch.isPatchIncluded()) {
+            addList(group, Settings.LOADING_STYLE);
         }
     }
 

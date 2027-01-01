@@ -542,7 +542,8 @@ internal object HomeTabBarHeightFingerprint : Fingerprint(
     classFingerprint = HomeTabBarFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "F",
-    parameters = { if (is_2026_50_0_or_greater) listOf("Z", "Z", "L") else listOf("Z", "L") }
+    parameters = { if (is_2026_50_0_or_greater) listOf("Z", "Z", "L") else listOf("Z", "L") },
+    filters = listOf(opcode(Opcode.RETURN))
 )
 
 /**

@@ -29,7 +29,7 @@ internal const val FONT_SIZE_DEFAULT_BIT = 2
 @Suppress("unused")
 val customizeSearchBarPatch = patch(
     name = "Customize search bar",
-    description = "Adds options to change the height and outline of the home search bar."
+    description = "Adds options to change the text, height and outline of the home search bar."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
@@ -136,6 +136,21 @@ val customizeSearchBarPatch = patch(
                 it.replaceOutlineColor(2)
                 it.replaceOutlineColor(1)
             }
+        }
+
+        // Last change, so no instruction index matched above shifts.
+        HomeSearchBarHintFingerprint.method.apply {
+            val types = parameterTypes.map { it.toString() }
+            val hintIndex = types.indices.single { types[it] == "Ljava/lang/String;" }
+            val hintRegister = types.take(hintIndex).sumOf { if (it == "J" || it == "D") 2 else 1 }
+
+            addInstructions(
+                0,
+                """
+                    invoke-static { p$hintRegister }, $EXTENSION_CLASS->getHint(Ljava/lang/String;)Ljava/lang/String;
+                    move-result-object p$hintRegister
+                """
+            )
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

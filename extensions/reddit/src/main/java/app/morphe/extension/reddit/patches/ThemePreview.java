@@ -33,6 +33,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.graphics.ColorUtils;
 
+import app.morphe.extension.reddit.patches.PostButtonStylePatch.Position;
 import app.morphe.extension.reddit.patches.ThemePatch.PreviewColors;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils;
@@ -67,6 +68,13 @@ public final class ThemePreview extends View {
 
     private static final float BOTTOM_BAR_HEIGHT_DP = 64;
     private static final float PADDING_DP = 16;
+    private static final float TAB_TEXT_SIZE_DP = 14;
+    private static final float TAB_MIN_TEXT_SIZE_DP = 9;
+    private static final float TAB_ROW_TOP_DP = 56;
+    private static final float TAB_ROW_BOTTOM_DP = 96;
+    private static final float TAB_GAP_DP = 24;
+    private static final float TAB_FILLED_PAD_X_DP = 9;
+    private static final float TAB_FILLED_HEIGHT_DP = 32;
 
     /**
      * Color of the logo if the app has no logo drawable.
@@ -97,7 +105,12 @@ public final class ThemePreview extends View {
             @ColorInt int accentButtonText,
             @ColorInt int upvoteText,
             int[] indent,
-            int logoResId
+            int logoResId,
+            boolean filledTabs,
+            boolean joinedButtons,
+            boolean tonalButtons,
+            @ColorInt int tonalColor,
+            float innerCornerPx
     ) {
     }
 
@@ -114,8 +127,10 @@ public final class ThemePreview extends View {
     private final Path sheetPath = new Path();
     private final Path highlightPath = new Path();
     private final Path iconPath = new Path();
+    private final Path pillPath = new Path();
     private final float[] topCornerRadii = new float[8];
     private final float[] highlightCornerRadii = new float[8];
+    private final float[] pillCornerRadii = new float[8];
 
     private final RectF sceneBorderRect = new RectF();
     private final RectF menuIconRect = new RectF();
@@ -130,8 +145,12 @@ public final class ThemePreview extends View {
     private final RectF tabHomeRect = new RectF();
     private final RectF tabPopularRect = new RectF();
     private final RectF tabLatestRect = new RectF();
+    private final RectF tabHomeShapeRect = new RectF();
+    private final RectF tabPopularShapeRect = new RectF();
+    private final RectF tabLatestShapeRect = new RectF();
     private final RectF selectedTabRect = new RectF();
     private final RectF selectedTabUnderlineRect = new RectF();
+    private float tabTextSize;
     private final RectF sheetRect = new RectF();
 
     private final RectF communityIconRect = new RectF();
@@ -338,9 +357,17 @@ public final class ThemePreview extends View {
                 : LOGO_NAME;
         final int logoResId = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, logoName);
 
+        final boolean joinedButtons = PostButtonStylePatch.isPreviewJoined();
+        final boolean tonalButtons = PostButtonStylePatch.isPreviewTonal();
+        final int tonalColor = tonalButtons
+                ? ThemePatch.getTonalPreviewColor(colors, showStock, darkMode)
+                : Color.TRANSPARENT;
+        final float innerCornerPx = CornerStylePatch.getPreviewCornerSize(PostButtonStylePatch.INNER_DP) * density;
+
         return new Style(colors, muted, divider, colors.outline(),
                 getContentColor(colors.accentButton()), getContentColor(colors.upvote()),
-                indent, logoResId);
+                indent, logoResId, TabStylePatch.isPreviewFilled(),
+                joinedButtons, tonalButtons, tonalColor, innerCornerPx);
     }
 
     /**
@@ -487,28 +514,61 @@ public final class ThemePreview extends View {
                 searchFieldRect.right - 12 * density, searchFieldRect.bottom);
     }
 
+    private static void setTabShape(RectF shape, RectF tab, float padX, float insetY) {
+        shape.set(tab.left - padX, tab.top + insetY, tab.right + padX, tab.bottom - insetY);
+    }
+
     private void layoutTopTabs() {
-        final float top = 56 * density;
-        final float bottom = 96 * density;
-        final float gap = 24 * density;
+        final float pad = PADDING_DP * density;
+        final float top = TAB_ROW_TOP_DP * density;
+        final float bottom = TAB_ROW_BOTTOM_DP * density;
+        final float gap = TAB_GAP_DP * density;
+        final boolean filled = style != null && style.filledTabs;
+        final float shapePadX = filled ? TAB_FILLED_PAD_X_DP * density : 0;
 
-        textPaint.setTextSize(14 * density);
+        float textSize = TAB_TEXT_SIZE_DP * density;
+        textPaint.setTextSize(textSize);
         textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-        final float homeWidth = textPaint.measureText(homeLabel);
+        float homeWidth = textPaint.measureText(homeLabel);
         textPaint.setTypeface(Typeface.DEFAULT);
-        final float popularWidth = textPaint.measureText(popularLabel);
-        final float latestWidth = textPaint.measureText(latestLabel);
+        float popularWidth = textPaint.measureText(popularLabel);
+        float latestWidth = textPaint.measureText(latestLabel);
 
-        float x = PADDING_DP * density;
+        if (filled) {
+            final float totalLabelsWidth = homeWidth + popularWidth + latestWidth;
+            final float maxLabelsWidth = Math.max(0f,
+                    sceneWidth - 2f * pad - 2f * shapePadX - 2f * gap);
+            if (totalLabelsWidth > maxLabelsWidth && totalLabelsWidth > 0f) {
+                textSize = Math.max(TAB_MIN_TEXT_SIZE_DP * density,
+                        textSize * maxLabelsWidth / totalLabelsWidth);
+                textPaint.setTextSize(textSize);
+                textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+                homeWidth = textPaint.measureText(homeLabel);
+                textPaint.setTypeface(Typeface.DEFAULT);
+                popularWidth = textPaint.measureText(popularLabel);
+                latestWidth = textPaint.measureText(latestLabel);
+            }
+        }
+        tabTextSize = textSize;
+
+        float x = pad + shapePadX;
         tabHomeRect.set(x, top, x + homeWidth, bottom);
-        selectedTabUnderlineRect.set(x, bottom - 3 * density, x + homeWidth, bottom);
-        selectedTabRect.set(x, top + 9 * density, x + homeWidth, bottom);
-
         x += homeWidth + gap;
         tabPopularRect.set(x, top, x + popularWidth, bottom);
-
         x += popularWidth + gap;
         tabLatestRect.set(x, top, x + latestWidth, bottom);
+
+        if (filled) {
+            final float insetY = (bottom - top - TAB_FILLED_HEIGHT_DP * density) / 2f;
+            setTabShape(tabHomeShapeRect, tabHomeRect, shapePadX, insetY);
+            setTabShape(tabPopularShapeRect, tabPopularRect, shapePadX, insetY);
+            setTabShape(tabLatestShapeRect, tabLatestRect, shapePadX, insetY);
+            selectedTabRect.set(tabHomeShapeRect);
+            selectedTabUnderlineRect.setEmpty();
+        } else {
+            selectedTabUnderlineRect.set(pad, bottom - 3 * density, pad + homeWidth, bottom);
+            selectedTabRect.set(pad, top + 9 * density, pad + homeWidth, bottom);
+        }
 
         sheetRect.set(0, bottom, sceneWidth, sceneHeight);
     }
@@ -536,13 +596,15 @@ public final class ThemePreview extends View {
         final float rowTop = 384 * density;
         final float rowBottom = 416 * density;
         textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-        final float pillGap = 8 * density;
+        final boolean joined = style != null && style.joinedButtons;
+        final float innerGap = (joined ? PostButtonStylePatch.GAP_DP : 8) * density;
+        final float groupGap = 8 * density;
 
         float x = pad;
         x = layoutActionPill(x, rowTop, rowBottom, UPVOTE_COUNT_TEXT,
-                upvotePillRect, upvoteIconRect, upvoteTextRect) + pillGap;
+                upvotePillRect, upvoteIconRect, upvoteTextRect) + innerGap;
         x = layoutActionPill(x, rowTop, rowBottom, COMMENT_COUNT_TEXT,
-                commentsPillRect, commentsIconRect, commentsTextRect) + pillGap;
+                commentsPillRect, commentsIconRect, commentsTextRect) + groupGap;
         layoutActionPill(x, rowTop, rowBottom, shareLabel,
                 sharePillRect, shareIconRect, shareTextRect);
     }
@@ -625,6 +687,9 @@ public final class ThemePreview extends View {
         mirror(tabHomeRect);
         mirror(tabPopularRect);
         mirror(tabLatestRect);
+        mirror(tabHomeShapeRect);
+        mirror(tabPopularShapeRect);
+        mirror(tabLatestShapeRect);
         mirror(selectedTabRect);
         mirror(selectedTabUnderlineRect);
 
@@ -759,13 +824,30 @@ public final class ThemePreview extends View {
     }
 
     private void drawTopTabs(Canvas canvas, Style s) {
-        textPaint.setTextSize(14 * density);
-        textPaint.setTypeface(Typeface.DEFAULT_BOLD);
-        textPaint.setColor(s.colors.accentContent());
-        drawCenteredText(canvas, homeLabel, tabHomeRect, textPaint);
+        final int accentColor = s.colors.accentContent();
+        final int selectedColor;
+        if (s.filledTabs) {
+            final float pillRadius = Math.min(tabHomeShapeRect.width(), tabHomeShapeRect.height()) / 2f;
+            fillPaint.setColor(accentColor);
+            canvas.drawRoundRect(tabHomeShapeRect, pillRadius, pillRadius, fillPaint);
 
-        fillPaint.setColor(s.colors.accentContent());
-        canvas.drawRoundRect(selectedTabUnderlineRect, 1.5f * density, 1.5f * density, fillPaint);
+            final float boxRadius = TabStylePatch.BOX_CORNER_DP * density;
+            fillPaint.setColor(TabStylePatch.getBoxColor(darkMode));
+            canvas.drawRoundRect(tabPopularShapeRect, boxRadius, boxRadius, fillPaint);
+            canvas.drawRoundRect(tabLatestShapeRect, boxRadius, boxRadius, fillPaint);
+
+            selectedColor = TabStylePatch.getContrastingLabelColor(accentColor);
+        } else {
+            fillPaint.setColor(accentColor);
+            canvas.drawRoundRect(selectedTabUnderlineRect, 1.5f * density, 1.5f * density, fillPaint);
+
+            selectedColor = accentColor;
+        }
+
+        textPaint.setTextSize(tabTextSize);
+        textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+        textPaint.setColor(selectedColor);
+        drawCenteredText(canvas, homeLabel, tabHomeRect, textPaint);
 
         textPaint.setTypeface(Typeface.DEFAULT);
         textPaint.setColor(s.muted);
@@ -806,25 +888,32 @@ public final class ThemePreview extends View {
         drawAlignedText(canvas, LINK_TEXT, linkTextRect, textPaint);
 
         textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+        final Position votePos = s.joinedButtons ? Position.START : Position.FULL;
+        final Position commentPos = s.joinedButtons ? Position.END : Position.FULL;
         drawActionPill(canvas, upvotePillRect, upvoteIconRect, upvoteTextRect,
-                s.colors.upvote(), s.upvoteText, false, upvoteIcon, UPVOTE_COUNT_TEXT, 0);
+                s.colors.upvote(), s.upvoteText, false, votePos, s.innerCornerPx,
+                upvoteIcon, UPVOTE_COUNT_TEXT, 0);
         drawActionPill(canvas, commentsPillRect, commentsIconRect, commentsTextRect,
-                s.outline, s.colors.foreground(), true, commentIcon, COMMENT_COUNT_TEXT, 1);
+                s.tonalButtons ? s.tonalColor : s.outline, s.colors.foreground(), !s.tonalButtons,
+                commentPos, s.innerCornerPx, commentIcon, COMMENT_COUNT_TEXT, 1);
         drawActionPill(canvas, sharePillRect, shareIconRect, shareTextRect,
-                s.outline, s.colors.foreground(), true, shareIcon, shareLabel, 2);
+                s.tonalButtons ? s.tonalColor : s.outline, s.colors.foreground(), !s.tonalButtons,
+                Position.FULL, s.innerCornerPx, shareIcon, shareLabel, 2);
     }
 
     private void drawActionPill(Canvas canvas, RectF pillRect, RectF iconRect, RectF textRect,
                                 @ColorInt int pillColor, @ColorInt int contentColor,
-                                boolean outlined, @Nullable Drawable icon, String text, int fallbackType) {
-        final float radius = pillRect.height() / 2f;
+                                boolean outlined, Position position, float innerCornerPx,
+                                @Nullable Drawable icon, String text, int fallbackType) {
+        Path path = PostButtonStylePatch.buildButtonPath(
+                pillPath, pillCornerRadii, pillRect, position, innerCornerPx, layoutRtl);
         if (outlined) {
             strokePaint.setColor(pillColor);
             strokePaint.setStrokeWidth(density);
-            canvas.drawRoundRect(pillRect, radius, radius, strokePaint);
+            canvas.drawPath(path, strokePaint);
         } else {
             fillPaint.setColor(pillColor);
-            canvas.drawRoundRect(pillRect, radius, radius, fillPaint);
+            canvas.drawPath(path, fillPaint);
         }
 
         if (icon != null) {

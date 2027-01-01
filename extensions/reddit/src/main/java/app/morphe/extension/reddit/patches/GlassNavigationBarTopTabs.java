@@ -11,6 +11,8 @@ import static app.morphe.extension.reddit.utils.ComposeUtils.getDensity;
 import static app.morphe.extension.reddit.utils.ComposeUtils.unpackFirst;
 import static app.morphe.extension.reddit.utils.ComposeUtils.unpackSecond;
 
+import android.content.res.Resources;
+
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -113,6 +115,8 @@ public final class GlassNavigationBarTopTabs {
     private static final float TAB_CORNER_RADIUS_DP = 100;
     static final float LABEL_FONT_SIZE_SP = 13;
     private static final float LABEL_LINE_HEIGHT_SP = 17;
+    private static final float TAB_LINE_HEIGHT_SP = 20;
+    private static final float TAB_VERTICAL_PADDING_DP = 17;
     /**
      * TextUnit type bits of a sp value.
      */
@@ -124,8 +128,7 @@ public final class GlassNavigationBarTopTabs {
 
     private static final boolean ENABLED = GlassNavigationBarPatch.isSearchButtonEnabled()
             && Settings.GLASS_NAVIGATION_BAR_TOP_TABS.get();
-    private static final boolean GLASS_TABS = ENABLED
-            && Settings.GLASS_NAVIGATION_BAR_TOP_TABS_GLASS.get();
+    private static final boolean GLASS_TABS = ENABLED && Settings.TAB_STYLE.get().glass;
     private static final int HEIGHT_PERCENT = SeekBarPreference.clampToRange(
             Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT);
     private static final int WIDTH_PERCENT = SeekBarPreference.clampToRange(
@@ -161,6 +164,10 @@ public final class GlassNavigationBarTopTabs {
     private static float capsuleHeightPx;
 
     private GlassNavigationBarTopTabs() {
+    }
+
+    static boolean isEnabled() {
+        return ENABLED;
     }
 
     private static boolean isCapsuleActive() {
@@ -353,6 +360,27 @@ public final class GlassNavigationBarTopTabs {
         }
     }
 
+    private static float scaleTabRowHeight(float heightDp) {
+        return HEIGHT_PERCENT == 100
+                ? heightDp
+                : scaleTabRowHeight(heightDp, HEIGHT_PERCENT, ENABLED, TabStylePatch.isFilled(),
+                        Resources.getSystem().getConfiguration().fontScale);
+    }
+
+    /**
+     * @return The height of a Home tab row without glass, never too low for its label.
+     */
+    static float scaleTabRowHeight(float heightDp, int percent, boolean inTopBar, boolean filled, float fontScale) {
+        final float scaled = heightDp * percent / 100f;
+        if (percent >= 100) {
+            return scaled;
+        }
+        if (!inTopBar && !filled) {
+            return heightDp;
+        }
+        return Math.max(scaled, Math.min(heightDp, TAB_VERTICAL_PADDING_DP + TAB_LINE_HEIGHT_SP * fontScale));
+    }
+
     /**
      * Injection point.
      *
@@ -360,7 +388,7 @@ public final class GlassNavigationBarTopTabs {
      */
     public static float getHeaderHeight(float height) {
         if (!ENABLED) {
-            return height;
+            return scaleTabRowHeight(height);
         }
         return GlassNavigationBarPatch.isWideWindow() ? 0 : HEADER_HEIGHT_DP;
     }
@@ -372,9 +400,10 @@ public final class GlassNavigationBarTopTabs {
      * @param height Height of the Home tab bar, in dp.
      */
     public static float getTabBarHeight(float height) {
-        return ENABLED && GlassNavigationBarPatch.isWideWindow()
+        final float result = ENABLED && GlassNavigationBarPatch.isWideWindow()
                 ? height + TABLET_TAB_BAR_EXTRA_HEIGHT_DP
                 : height;
+        return isCapsuleActive() ? result : scaleTabRowHeight(result);
     }
 
     /**
@@ -393,7 +422,11 @@ public final class GlassNavigationBarTopTabs {
                 tabShape = ComposeUtils.newRoundedCornerShape(TAB_CORNER_RADIUS_DP);
             }
 
-            return modifier.patch_clip(tabShape);
+            Object clipped = modifier.patch_clip(tabShape);
+            if (isCapsuleActive() && TabStylePatch.isFilled()) {
+                TabStylePatch.markGlassTab(clipped);
+            }
+            return clipped;
         } catch (Exception ex) {
             Logger.printException(() -> "getTabModifier failure", ex);
         }
@@ -511,6 +544,13 @@ public final class GlassNavigationBarTopTabs {
         final float top = height - tabsHeightPx / 2 - pillHeight / 2;
         final float radius = Math.min(pillWidth, pillHeight) / 2;
 
+        if (TabStylePatch.isFilled()) {
+            final long color = TabStylePatch.getSelectedColor();
+            if (color != 0L) {
+                GlassNavigationBarPatch.drawPill(scope, left, top, pillWidth, pillHeight, radius, color);
+                return;
+            }
+        }
         GlassNavigationBarPatch.drawPill(scope, left, top, pillWidth, pillHeight, radius);
     }
 }

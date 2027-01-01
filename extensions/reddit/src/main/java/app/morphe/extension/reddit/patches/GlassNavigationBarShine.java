@@ -94,6 +94,7 @@ final class GlassNavigationBarShine {
 
     private static final Path CLIP_PATH = new Path();
     private static final Matrix SHADER_MATRIX = new Matrix();
+    private static final float[] RIM_RADII = new float[8];
 
     static {
         RIM_PAINT.setStyle(Paint.Style.STROKE);
@@ -165,7 +166,26 @@ final class GlassNavigationBarShine {
         CLIP_PATH.rewind();
         CLIP_PATH.addRoundRect(left, top, left + width, top + height,
                 radius, radius, Path.Direction.CW);
+        drawSurfaceContents(canvas, left, top, width, height, dark, shinePercent, grainPercent);
+    }
 
+    /**
+     * Draws the grain and the glow and shade inside a glass shape with per-corner radii.
+     */
+    static void drawSurface(Canvas canvas, float left, float top, float width, float height,
+                            float[] radii, boolean dark, int shinePercent, int grainPercent) {
+        if ((grainPercent <= 0 && shinePercent <= 0) || width <= 0 || height <= 0) {
+            return;
+        }
+
+        CLIP_PATH.rewind();
+        CLIP_PATH.addRoundRect(left, top, left + width, top + height,
+                radii, Path.Direction.CW);
+        drawSurfaceContents(canvas, left, top, width, height, dark, shinePercent, grainPercent);
+    }
+
+    private static void drawSurfaceContents(Canvas canvas, float left, float top, float width, float height,
+                                            boolean dark, int shinePercent, int grainPercent) {
         final int saveCount = canvas.save();
         canvas.clipPath(CLIP_PATH);
         if (grainPercent > 0) {
@@ -202,6 +222,31 @@ final class GlassNavigationBarShine {
         final float rimRadius = Math.max(0, radius - inset);
         canvas.drawRoundRect(left + inset, top + inset, left + width - inset, top + height - inset,
                 rimRadius, rimRadius, RIM_PAINT);
+    }
+
+    /**
+     * Draws the rim of light inside the edge of a glass shape with per-corner radii.
+     */
+    static void drawRim(Canvas canvas, float left, float top, float width, float height,
+                        float[] radii, boolean dark, int shinePercent) {
+        if (shinePercent <= 0) {
+            return;
+        }
+        ShineShaders shaders = getShaders(shinePercent);
+        RIM_PAINT.setStrokeWidth(shaders.rimStrokeWidth);
+        final float inset = shaders.rimStrokeWidth / 2;
+        if (width <= 2 * inset || height <= 2 * inset) {
+            return;
+        }
+
+        setGradient(RIM_PAINT, dark ? shaders.rimDark : shaders.rimLight, left, top, width, height);
+        for (int i = 0; i < 8; i++) {
+            RIM_RADII[i] = Math.max(0, radii[i] - inset);
+        }
+        CLIP_PATH.rewind();
+        CLIP_PATH.addRoundRect(left + inset, top + inset, left + width - inset, top + height - inset,
+                RIM_RADII, Path.Direction.CW);
+        canvas.drawPath(CLIP_PATH, RIM_PAINT);
     }
 
     private static void fillGradient(Canvas canvas, Shader shader, float left, float top,

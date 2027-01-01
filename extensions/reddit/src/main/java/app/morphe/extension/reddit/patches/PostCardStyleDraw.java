@@ -520,9 +520,10 @@ final class PostCardStyleDraw {
      * @param belowMedia  If the button is in the area below the media, and not over the media.
      * @param hasPosition If the position is known. Without it the glass is not blurred.
      * @param x           Position of the button in the media, or in the area below the media.
+     * @param radii       Radii of each corner, or null for round ends.
      */
     void drawPill(Canvas canvas, Pill pill, float width, float height,
-                  boolean belowMedia, boolean hasPosition, float x, float y) {
+                  boolean belowMedia, boolean hasPosition, float x, float y, @Nullable float[] radii) {
         if (width <= 0 || height <= 0) {
             return;
         }
@@ -548,7 +549,11 @@ final class PostCardStyleDraw {
 
         final float radius = height / 2;
         PILL_PATH.rewind();
-        PILL_PATH.addRoundRect(0, 0, width, height, radius, radius, Path.Direction.CW);
+        if (radii == null) {
+            PILL_PATH.addRoundRect(0, 0, width, height, radius, radius, Path.Direction.CW);
+        } else {
+            PILL_PATH.addRoundRect(0, 0, width, height, radii, Path.Direction.CW);
+        }
 
         final int saveCount = canvas.save();
         canvas.clipPath(PILL_PATH);
@@ -561,8 +566,13 @@ final class PostCardStyleDraw {
         }
         canvas.restoreToCount(saveCount);
 
-        GlassNavigationBarShine.drawSurface(canvas, 0, 0, width, height, radius, dark, PILL_SHINE_PERCENT, 0);
-        GlassNavigationBarShine.drawRim(canvas, 0, 0, width, height, radius, dark, PILL_SHINE_PERCENT);
+        if (radii == null) {
+            GlassNavigationBarShine.drawSurface(canvas, 0, 0, width, height, radius, dark, PILL_SHINE_PERCENT, 0);
+            GlassNavigationBarShine.drawRim(canvas, 0, 0, width, height, radius, dark, PILL_SHINE_PERCENT);
+        } else {
+            GlassNavigationBarShine.drawSurface(canvas, 0, 0, width, height, radii, dark, PILL_SHINE_PERCENT, 0);
+            GlassNavigationBarShine.drawRim(canvas, 0, 0, width, height, radii, dark, PILL_SHINE_PERCENT);
+        }
     }
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)

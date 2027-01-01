@@ -35,11 +35,12 @@ public final class CustomizeSearchBarPatch {
     static final int GRAY = 0xFF888888;
 
     /**
-     * Read once, because both are used inside a composable. Changing a setting without
+     * Read once, because these are used inside a composable. Changing a setting without
      * a restart must not change only some parts of a search bar that is already shown.
      */
     private static final SearchBarHeight HEIGHT = Settings.SEARCH_BAR_HEIGHT.get();
     private static final SearchBarOutline OUTLINE = Settings.SEARCH_BAR_OUTLINE.get();
+    private static final String TEXT = getHintText();
 
     /**
      * @return If this patch was included during patching.
@@ -47,6 +48,24 @@ public final class CustomizeSearchBarPatch {
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
         return false;  // Modified during patching.
+    }
+
+    /**
+     * @return The saved text of the Home search bar, or an empty string to keep the text of Reddit.
+     */
+    static String getHintText() {
+        return cleanHint(Settings.SEARCH_BAR_TEXT.get());
+    }
+
+    static String cleanHint(String value) {
+        return value.replaceAll("[\\r\\n]+", " ").trim();
+    }
+
+    /**
+     * Injection point.
+     */
+    public static String getHint(String original) {
+        return TEXT.isEmpty() ? original : TEXT;
     }
 
     /**

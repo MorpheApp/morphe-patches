@@ -14,6 +14,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
@@ -22,6 +23,7 @@ import android.graphics.drawable.Drawable;
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.reddit.patches.PostButtonStylePatch.Position;
 import app.morphe.extension.reddit.patches.QuickButtonsPatch.QuickButton;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch.ViewCount;
 import app.morphe.extension.reddit.settings.Settings;
@@ -126,6 +128,12 @@ public final class PostPreview extends ScenePreview {
     private final RectF[] actionRects = {
             new RectF(), new RectF(), new RectF(), new RectF()
     };
+    private final Position[] actionPositions = {
+            Position.FULL, Position.FULL, Position.FULL, Position.FULL
+    };
+    private final Position[] firstGroupPositions = new Position[3];
+    private final Path pillPath = new Path();
+    private final float[] pillCornerRadii = new float[8];
     private int startCount;
     private int endCount;
     private float actionRowTop;
@@ -152,6 +160,11 @@ public final class PostPreview extends ScenePreview {
     private QuickButton secondButton = QuickButton.SHARE;
     private boolean flipActionBar;
     private boolean swapVoteComment;
+    private boolean buttonsJoined;
+    private boolean buttonsTonal;
+    @ColorInt
+    private int tonalColor;
+    private float innerCornerPx;
 
     private boolean showFlair;
     private int postTextLines;
@@ -239,6 +252,11 @@ public final class PostPreview extends ScenePreview {
             final boolean flipIncluded = FlipPostActionBarPatch.isPatchIncluded();
             flipActionBar = flipIncluded && Settings.FLIP_POST_ACTION_BAR.get();
             swapVoteComment = flipIncluded && Settings.SWAP_POST_VOTE_COMMENT_BUTTONS.get();
+
+            buttonsJoined = PostButtonStylePatch.isPreviewJoined();
+            buttonsTonal = PostButtonStylePatch.isPreviewTonal();
+            innerCornerPx = CornerStylePatch.getPreviewCornerSize(PostButtonStylePatch.INNER_DP) * density;
+            tonalColor = buttonsTonal ? ThemePatch.getTonalPreviewColor(darkMode) : Color.TRANSPARENT;
         } else {
             showFlair = ShowFlairsInHomeFeedPatch.isPatchIncluded()
                     && Settings.SHOW_FLAIRS_IN_HOME_FEED.get();
@@ -316,15 +334,30 @@ public final class PostPreview extends ScenePreview {
         startCount = flipActionBar ? otherCount : voteCommentCount;
         endCount = flipActionBar ? voteCommentCount : otherCount;
 
-        for (RectF rect : actionRects) {
-            rect.setEmpty();
+        for (int i = 0; i < actionRects.length; i++) {
+            actionRects[i].setEmpty();
+            actionPositions[i] = Position.FULL;
+        }
+        if (buttonsJoined) {
+            PostButtonStylePatch.computeFirstGroupPositions(
+                    !hideVoteButtons, !hideComment, false, swapVoteComment, firstGroupPositions);
+            actionPositions[ITEM_VOTE] = firstGroupPositions[0];
+            actionPositions[ITEM_COMMENT] = firstGroupPositions[1];
+
+            final boolean showFirst = isShown(ITEM_FIRST);
+            final boolean showSecond = isShown(ITEM_SECOND);
+            final int otherTotal = (showFirst ? 1 : 0) + (showSecond ? 1 : 0);
+            int otherSlot = 0;
+            if (showFirst) actionPositions[ITEM_FIRST] = PostButtonStylePatch.getPosition(otherSlot++, otherTotal);
+            if (showSecond) actionPositions[ITEM_SECOND] = PostButtonStylePatch.getPosition(otherSlot, otherTotal);
         }
 
-        final float gap = ACTION_PILL_GAP_DP * density;
+        final float gap = (buttonsJoined ? PostButtonStylePatch.GAP_DP : ACTION_PILL_GAP_DP) * density;
+        final float groupGap = ACTION_PILL_GAP_DP * density;
         final float pillH = ACTION_PILL_H_DP * density;
         final float availableW = virtualWidth - 2f * pad;
         final float minTotal = measureItems(startItems, startCount, gap) + measureItems(endItems, endCount, gap)
-                + (startCount > 0 && endCount > 0 ? gap : 0f);
+                + (startCount > 0 && endCount > 0 ? groupGap : 0f);
         actionRowScale = minTotal > availableW ? availableW / minTotal : 1f;
         actionRowAnchorX = layoutRtl ? virtualWidth - pad : pad;
 
@@ -549,10 +582,16 @@ public final class PostPreview extends ScenePreview {
 
     private void drawActionPill(Canvas canvas, int item) {
         RectF rect = actionRects[item];
-        final float r = rect.height() / 2f;
-        strokePaint.setColor(outlineColor);
-        strokePaint.setStrokeWidth(density);
-        canvas.drawRoundRect(rect, r, r, strokePaint);
+        Path path = PostButtonStylePatch.buildButtonPath(
+                pillPath, pillCornerRadii, rect, actionPositions[item], innerCornerPx, layoutRtl);
+        if (buttonsTonal) {
+            fillPaint.setColor(tonalColor);
+            canvas.drawPath(path, fillPaint);
+        } else {
+            strokePaint.setColor(outlineColor);
+            strokePaint.setStrokeWidth(density);
+            canvas.drawPath(path, strokePaint);
+        }
 
         final float iconSize = ACTION_ICON_DP * density;
         final float dir = layoutRtl ? -1f : 1f;

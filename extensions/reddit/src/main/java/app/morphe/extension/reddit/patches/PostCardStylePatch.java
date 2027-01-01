@@ -16,15 +16,13 @@ import android.os.Build;
 
 import androidx.annotation.Nullable;
 
-import java.lang.ref.ReferenceQueue;
 import java.lang.ref.WeakReference;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Consumer;
 
+import app.morphe.extension.reddit.patches.PostButtonStylePatch.Position;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.reddit.utils.ComposeUtils.Callback;
@@ -34,9 +32,11 @@ import app.morphe.extension.reddit.utils.ComposeUtils.LayoutCoordinates;
 import app.morphe.extension.reddit.utils.ComposeUtils.Modifier;
 import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
 import app.morphe.extension.reddit.utils.RenderNodeUtils;
+import app.morphe.extension.reddit.utils.WeakIdentityMap;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.ui.ViewDirection;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 
@@ -419,10 +419,11 @@ public final class PostCardStylePatch {
             case ROLE_TOP_FIRST, ROLE_TOP -> STYLE == PostCardStyle.FULL;
             // Without blur the text is on the card color.
             case ROLE_TEXT -> STYLE == PostCardStyle.FULL && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
-            case ROLE_ACTIONS -> BUTTONS == PostCardButtons.COLOR
-                    // Clear buttons below the media show the light card color with the match style.
-                    || (BUTTONS == PostCardButtons.CLEAR && !(STYLE == PostCardStyle.MATCH
-                            && plan.card.hasBottomArea && !plan.card.draw.isCardDark()));
+            case ROLE_ACTIONS -> !PostButtonStylePatch.isTonal()
+                    && (BUTTONS == PostCardButtons.COLOR
+                            // Clear buttons below the media show the light card color with the match style.
+                            || (BUTTONS == PostCardButtons.CLEAR && !(STYLE == PostCardStyle.MATCH
+                                    && plan.card.hasBottomArea && !plan.card.draw.isCardDark())));
             default -> false;
         };
     }
@@ -436,9 +437,12 @@ public final class PostCardStylePatch {
      */
     public static Object tagModifier(Object modifier, @Nullable String tag) {
         if (!ENABLED || tag == null || !isButtonTag(tag)) return modifier;
+        if (PostButtonStylePatch.isTonal() && PostButtonStylePatch.isCurrentKnown()) {
+            return modifier;
+        }
 
         try {
-            PillState pill = new PillState();
+            PillState pill = new PillState(PostButtonStylePatch.getCurrentPosition());
             return drawBehind(onPositioned(modifier, "buttonPositioned", pill::onPositioned),
                     "buttonGlass", pill::draw);
         } catch (Exception ex) {
@@ -455,6 +459,12 @@ public final class PostCardStylePatch {
 
     private static final class PillState {
         private final PostCardStyleDraw.Pill pill = new PostCardStyleDraw.Pill();
+        private final Position position;
+        /**
+         * Radii of a button joined with others, or null for a button with round ends.
+         */
+        @Nullable
+        private final float[] radii;
         private WeakReference<LayoutCoordinates> coordinates = new WeakReference<>(null);
         /**
          * Buttons of the card. The card itself is not kept, because a vote replaces its state, and
@@ -462,6 +472,11 @@ public final class PostCardStylePatch {
          */
         private WeakReference<LayoutCoordinates> actionsCoordinates = new WeakReference<>(null);
         private boolean isOutsideCard;
+
+        PillState(Position position) {
+            this.position = position;
+            this.radii = position == Position.FULL ? null : new float[8];
+        }
 
         void onPositioned(LayoutCoordinates newCoordinates) {
             LayoutCoordinates oldCoordinates = coordinates.get();
@@ -495,8 +510,15 @@ public final class PostCardStylePatch {
             }
 
             final long size = scope.patch_getSize();
+            final float width = unpackFirst(size);
+            final float height = unpackSecond(size);
+            if (radii != null) {
+                PostButtonStylePatch.setCornerRadii(radii, position, height,
+                        CornerStylePatch.getCornerSize(PostButtonStylePatch.INNER_DP) * ComposeUtils.getDensity(),
+                        ViewDirection.isRightToLeft());
+            }
             card.draw.drawPill(scope.patch_getCanvas().patch_getNativeCanvas(), pill,
-                    unpackFirst(size), unpackSecond(size), card.hasBottomArea, hasPosition, x, y);
+                    width, height, card.hasBottomArea, hasPosition, x, y, radii);
         }
 
         /**
@@ -720,77 +742,6 @@ public final class PostCardStylePatch {
     }
 
     // endregion
-
-    /**
-     * Map with weak keys that are compared by identity, because different sections and lists of the
-     * app can be equal. Only used by the main thread. Changes nothing and allocates nothing if an
-     * entry is added again, as this is done for each scrolled frame.
-     */
-    private static final class WeakIdentityMap<K, V> {
-        private static final class WeakKey extends WeakReference<Object> {
-            private final int hash;
-
-            WeakKey(Object key, ReferenceQueue<Object> queue) {
-                super(key, queue);
-                hash = System.identityHashCode(key);
-            }
-
-            @Override
-            public int hashCode() {
-                return hash;
-            }
-
-            // Uses the identity equals of the super class, since put() never adds a key twice.
-        }
-
-        /**
-         * Finds the weak key of an object.
-         */
-        private static final class LookupKey {
-            @Nullable
-            private Object key;
-
-            @Override
-            public int hashCode() {
-                return System.identityHashCode(key);
-            }
-
-            @Override
-            public boolean equals(@Nullable Object other) {
-                return other instanceof WeakKey weakKey && weakKey.get() == key;
-            }
-        }
-
-        private final Map<Object, V> map = new HashMap<>();
-        private final ReferenceQueue<Object> collectedKeys = new ReferenceQueue<>();
-        private final LookupKey lookupKey = new LookupKey();
-
-        @Nullable
-        V get(K key) {
-            lookupKey.key = key;
-            V value = map.get(lookupKey);
-            lookupKey.key = null;
-            return value;
-        }
-
-        void put(K key, V value) {
-            if (get(key) == value) return;
-
-            for (Object collected = collectedKeys.poll(); collected != null; collected = collectedKeys.poll()) {
-                map.remove(collected);
-            }
-            remove(key);
-            map.put(new WeakKey(key, collectedKeys), value);
-        }
-
-        void remove(@Nullable K key) {
-            if (key == null) return;
-
-            lookupKey.key = key;
-            map.remove(lookupKey);
-            lookupKey.key = null;
-        }
-    }
 
     // region Reddit methods.
 

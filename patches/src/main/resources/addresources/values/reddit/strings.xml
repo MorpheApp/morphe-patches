@@ -108,7 +108,7 @@ Second \"item\" text"</string>
     <string name="morphe_post_card_buttons_entry_color">Color</string>
 
     <!-- layout.shapes.customizeShapesAndTextPatch -->
-    <string name="morphe_shapes_preview">Preview of the shapes and titles</string>
+    <string name="morphe_shapes_preview">Preview of the shapes, titles and loading animation</string>
 
     <!-- layout.cornerstyle.cornerStylePatch -->
     <string name="morphe_corner_style_title">Corner style</string>
@@ -130,6 +130,28 @@ Second \"item\" text"</string>
     <string name="morphe_title_style_entry_reddit">Reddit default</string>
     <string name="morphe_title_style_entry_larger">Larger</string>
     <string name="morphe_title_style_entry_expressive">Expressive</string>
+
+    <!-- layout.loadingstyle.loadingStylePatch -->
+    <string name="morphe_loading_style_title">Loading style</string>
+    <string name="morphe_loading_style_summary">The animation shown while pages load or refresh</string>
+    <string name="morphe_loading_style_entry_reddit">Reddit default</string>
+    <string name="morphe_loading_style_entry_expressive">Expressive</string>
+
+    <!-- layout.tabstyle.tabStylePatch -->
+    <string name="morphe_tab_style_title">Tab style</string>
+    <string name="morphe_tab_style_summary">How tabs look, such as on Home, in Inbox and on profiles. Filled puts the selected tab in a solid pill and the others in soft boxes. Glass tabs puts the Home tabs on a glass capsule when they are in the top bar</string>
+    <string name="morphe_tab_style_entry_reddit">Reddit default</string>
+    <string name="morphe_tab_style_entry_filled">Filled</string>
+    <string name="morphe_tab_style_entry_glass">Glass tabs</string>
+    <string name="morphe_tab_style_entry_glass_filled">Glass tabs, filled</string>
+    <string name="morphe_tab_style_glass_note">Shows with Home tabs in top bar. The glass itself, such as its color, effect and shine, is set in Bar style</string>
+
+    <!-- layout.postbuttonstyle.postButtonStylePatch -->
+    <string name="morphe_post_button_style_title">Post button style</string>
+    <string name="morphe_post_button_style_summary">How the buttons below posts look. Joined groups them with small gaps. Tonal also fills them with a soft accent color, also over pictures</string>
+    <string name="morphe_post_button_style_entry_reddit">Reddit default</string>
+    <string name="morphe_post_button_style_entry_joined">Joined</string>
+    <string name="morphe_post_button_style_entry_joined_tonal">Joined, tonal</string>
 
     <!-- layout.avatars.highQualityAvatarsPatch -->
     <string name="morphe_high_quality_avatars_title">High quality avatars</string>
@@ -277,8 +299,7 @@ Second \"item\" text"</string>
     <string name="morphe_collapsed_page_headers_summary">Communities, custom feeds and profiles open with the header collapsed into the top bar. Scroll up to show it</string>
 
     <!-- layout.glassnav.glassNavigationBarPatch -->
-    <string name="morphe_glass_navigation_bar_screen_summary_on">On</string>
-    <string name="morphe_glass_navigation_bar_screen_summary_off">Off</string>
+    <string name="morphe_glass_navigation_bar_screen_summary">Look, size and buttons</string>
     <string name="morphe_glass_navigation_bar_category_look">Look</string>
     <string name="morphe_glass_navigation_bar_category_size">Size and position</string>
     <string name="morphe_glass_navigation_bar_category_buttons">Buttons</string>
@@ -348,13 +369,10 @@ Second \"item\" text"</string>
     <string name="morphe_glass_navigation_bar_style_entry_tinted">Tinted</string>
     <string name="morphe_glass_navigation_bar_style_entry_frosted">Frosted</string>
     <string name="morphe_glass_navigation_bar_top_tabs_title">Home tabs in top bar</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_summary_on">The Home feed tabs are on a capsule between the menu and the avatar</string>
+    <string name="morphe_glass_navigation_bar_top_tabs_summary_on">The Home feed tabs are between the menu and the avatar</string>
     <string name="morphe_glass_navigation_bar_top_tabs_summary_off">The Home feed tabs are below the top bar</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Glass tabs</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">The Home tabs are on a glass capsule with a pill on the selected tab</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">The Home tabs are plain, with a line under the selected tab</string>
     <string name="morphe_glass_navigation_bar_top_tabs_height_title">Top tabs height</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Makes the glass around the Home tabs taller or shorter</string>
+    <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Makes the Home tabs taller or shorter. They stay high enough for their labels</string>
     <string name="morphe_glass_navigation_bar_top_tabs_width_title">Top tabs width</string>
     <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Narrows the Home tabs towards the middle</string>
     <string name="morphe_glass_navigation_bar_width_title">Width</string>
@@ -598,6 +616,8 @@ Second \"item\" text"</string>
     <string name="morphe_disable_screenshot_popup_summary">Disables the popup that appears when taking a screenshot</string>
 
     <!-- layout.search.customizeSearchBarPatch -->
+    <string name="morphe_search_bar_text_title">Home search bar text</string>
+    <string name="morphe_search_bar_text_summary">The text in the search bar at the top of Home. Leave it empty to use Reddit\'s text</string>
     <string name="morphe_search_bar_height_title">Home search bar height</string>
     <string name="morphe_search_bar_height_entry_default">48 dp (default)</string>
     <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -1006,7 +1026,7 @@ This cannot be turned off in the app. Only clearing the app data undoes it"</str
     <string name="morphe_appearance_section_post_cards_title">Feed and post cards</string>
     <string name="morphe_appearance_post_cards_screen_summary">Card style, rounded cards, media size and tablet grid</string>
     <string name="morphe_appearance_section_shapes_title">Shapes and text</string>
-    <string name="morphe_appearance_shapes_screen_summary">Corners, avatars and titles</string>
+    <string name="morphe_appearance_shapes_screen_summary">Corners, avatars, titles and loading</string>
     <string name="morphe_appearance_section_theme_title">Theme</string>
     <string name="morphe_appearance_theme_screen_summary">Themes, preview and colors</string>
     <string name="morphe_app_downgrade_dialog_message">"This Reddit installation was downgraded from &lt;b>%1$s&lt;/b> to &lt;b>%2$s&lt;/b>

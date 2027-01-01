@@ -26,6 +26,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
+import app.morphe.extension.reddit.patches.PostButtonStylePatch.Position;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardButtons;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardStyle;
 import app.morphe.extension.reddit.settings.Settings;
@@ -192,12 +193,19 @@ public final class PostCardStylePreview extends LivePreview {
     private final RectF imageRect = new RectF();
     private final RectF pillRect = new RectF();
     private final RectF rimRect = new RectF();
+    private final Path pillShapePath = new Path();
+    private final float[] pillCornerRadii = new float[8];
     private final RectF avatarRect = new RectF();
 
     private final PostCardStyleDraw.Pill[] pills = new PostCardStyleDraw.Pill[PILL_COUNT];
 
     private PostCardStyle style = PostCardStyle.REDDIT;
     private PostCardButtons buttons = PostCardButtons.FROSTED;
+    private boolean buttonsJoined;
+    private boolean buttonsTonal;
+    @ColorInt
+    private int tonalColor;
+    private float innerCornerPx;
     @Nullable
     private PostCardStyleDraw draw;
     private boolean fullWidthMedia;
@@ -254,6 +262,7 @@ public final class PostCardStylePreview extends LivePreview {
      */
     public static boolean isSupported() {
         return PostCardStylePatch.isPatchIncluded()
+                || PostButtonStylePatch.isPatchIncluded()
                 || RoundedPostCardsPatch.isPatchIncluded()
                 || FullWidthFeedMediaPatch.isPatchIncluded();
     }
@@ -277,6 +286,11 @@ public final class PostCardStylePreview extends LivePreview {
             }
 
             readThemeColors();
+
+            buttonsJoined = PostButtonStylePatch.isPreviewJoined();
+            buttonsTonal = PostButtonStylePatch.isPreviewTonal();
+            innerCornerPx = CornerStylePatch.getPreviewCornerSize(PostButtonStylePatch.INNER_DP) * density;
+            tonalColor = buttonsTonal ? ThemePatch.getTonalPreviewColor(darkMode) : Color.TRANSPARENT;
 
             fullWidthMedia = FullWidthFeedMediaPatch.isPatchIncluded()
                     && Settings.FULL_WIDTH_FEED_MEDIA.get();
@@ -652,33 +666,38 @@ public final class PostCardStylePreview extends LivePreview {
         final float pillH = ACTION_PILL_HEIGHT_DP * density;
         final float bottom = h - ACTIONS_BOTTOM_MARGIN_DP * density;
         final float top = bottom - pillH;
-        final float gap = ACTION_PILL_GAP_DP * density;
-        final int contentColor = styled ? pillContentColor(foreground) : muted;
+        final float innerGap = (buttonsJoined ? PostButtonStylePatch.GAP_DP : ACTION_PILL_GAP_DP) * density;
+        final float groupGap = ACTION_PILL_GAP_DP * density;
+        final int contentColor = buttonsTonal ? foreground : (styled ? pillContentColor(foreground) : muted);
 
         final float voteBaseW = VOTE_PILL_WIDTH_DP * density;
         final float smallBaseW = SMALL_PILL_WIDTH_DP * density;
-        final float availableW = Math.max(0f, w - 2f * pad - 3f * gap);
+        final float availableW = Math.max(0f, w - 2f * pad - 2f * innerGap - groupGap);
         final float pillScale = Math.min(1f, availableW / (voteBaseW + 3f * smallBaseW));
         final float voteW = voteBaseW * pillScale;
         final float smallW = smallBaseW * pillScale;
 
+        final Position startPos = buttonsJoined ? Position.START : Position.FULL;
+        final Position endPos = buttonsJoined ? Position.END : Position.FULL;
+
         float x = pad;
         setPillRect(x, top, voteW, bottom, w, rtl);
-        drawActionPill(canvas, 0, styled);
+        drawActionPill(canvas, 0, styled, startPos, rtl);
         drawVoteContent(canvas, pillRect, contentColor);
 
-        x += voteW + gap;
+        x += voteW + innerGap;
         setPillRect(x, top, smallW, bottom, w, rtl);
-        drawActionPill(canvas, 1, styled);
+        drawActionPill(canvas, 1, styled, endPos, rtl);
         drawCommentIcon(canvas, pillRect.centerX(), pillRect.centerY(), contentColor);
 
-        x += smallW + gap;
-        setPillRect(x, top, smallW, bottom, w, rtl);
-        drawActionPill(canvas, 2, styled);
+        final float shareLeft = w - pad - smallW;
+        final float repostLeft = buttonsJoined ? shareLeft - innerGap - smallW : x + smallW + groupGap;
+        setPillRect(repostLeft, top, smallW, bottom, w, rtl);
+        drawActionPill(canvas, 2, styled, startPos, rtl);
         drawRepostIcon(canvas, pillRect.centerX(), pillRect.centerY(), contentColor);
 
-        setPillRect(w - pad - smallW, top, smallW, bottom, w, rtl);
-        drawActionPill(canvas, 3, styled);
+        setPillRect(shareLeft, top, smallW, bottom, w, rtl);
+        drawActionPill(canvas, 3, styled, endPos, rtl);
         drawShareIcon(canvas, pillRect.centerX(), pillRect.centerY(), contentColor);
     }
 
@@ -690,18 +709,30 @@ public final class PostCardStylePreview extends LivePreview {
         }
     }
 
-    private void drawActionPill(Canvas canvas, int index, boolean styled) {
-        if (styled) {
+    private void drawActionPill(Canvas canvas, int index, boolean styled, Position position, boolean rtl) {
+        if (styled && !buttonsTonal) {
+            float[] radii = null;
+            if (position != Position.FULL) {
+                radii = pillCornerRadii;
+                PostButtonStylePatch.setCornerRadii(radii, position, pillRect.height(), innerCornerPx, rtl);
+            }
             final int saveCount = canvas.save();
             canvas.translate(pillRect.left, pillRect.top);
             draw.drawPill(canvas, pills[index], pillRect.width(), pillRect.height(),
-                    false, true, pillRect.left, pillRect.top - imageRect.top);
+                    false, true, pillRect.left, pillRect.top - imageRect.top, radii);
             canvas.restoreToCount(saveCount);
             return;
         }
-        final float radius = pillRect.height() / 2f;
-        borderPaint.setColor(darkMode ? BORDER_DARK : BORDER_LIGHT);
-        canvas.drawRoundRect(pillRect, radius, radius, borderPaint);
+
+        Path path = PostButtonStylePatch.buildButtonPath(
+                pillShapePath, pillCornerRadii, pillRect, position, innerCornerPx, rtl);
+        if (buttonsTonal) {
+            fillPaint.setColor(tonalColor);
+            canvas.drawPath(path, fillPaint);
+        } else {
+            borderPaint.setColor(darkMode ? BORDER_DARK : BORDER_LIGHT);
+            canvas.drawPath(path, borderPaint);
+        }
     }
 
     private void drawVoteContent(Canvas canvas, RectF rect, int color) {

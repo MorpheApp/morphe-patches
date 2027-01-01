@@ -91,7 +91,7 @@ public final class ThemePatch {
     /**
      * Minimum contrast of text on a tinted fill (WCAG AA).
      */
-    private static final double MIN_TEXT_CONTRAST = 4.5;
+    static final double MIN_TEXT_CONTRAST = 4.5;
 
     /**
      * Colors darker than this are of the dark theme.
@@ -135,6 +135,10 @@ public final class ThemePatch {
      * Stock orange fill of a cast upvote in both themes.
      */
     private static final int STOCK_UPVOTE = 0xFFD93900;
+    /**
+     * Stock orange fill of the loading animation.
+     */
+    private static final int STOCK_LOADING = 0xFFFF4500;
 
     /**
      * Lightness of each step of the ramp built from a custom accent color.
@@ -1443,6 +1447,43 @@ public final class ThemePatch {
     }
 
     /**
+     * @return The soft accent color of tonal buttons, or the secondary fill without an accent color.
+     */
+    static long getTonalColor(boolean dark) {
+        double[][] ramp = accentLab;
+        if (ramp == null) {
+            return toComposeColor(getSecondaryBackgroundColor(
+                    dark ? DARK_SECONDARY : LIGHT_SECONDARY, dark));
+        }
+        final int accent = getPrimaryAccentColor(dark ? Color.WHITE : Color.BLACK, ramp);
+        final int base = toColor(getBackgroundColor(dark ? DARK_BACKGROUND : LIGHT_BACKGROUND));
+        final float ratio = (dark ? PILL_ALPHA_DARK : PILL_ALPHA_LIGHT) / 255f;
+        return toComposeColor(blendOpaque(base, accent, ratio));
+    }
+
+    /**
+     * @return The tonal button color of the current settings.
+     */
+    @ColorInt
+    static int getTonalPreviewColor(boolean dark) {
+        return isPatchIncluded()
+                ? getTonalPreviewColor(getPreviewColors(dark, false), false, dark)
+                : toColor(getTonalColor(dark));
+    }
+
+    /**
+     * @param stock If the app default colors are shown.
+     */
+    @ColorInt
+    static int getTonalPreviewColor(PreviewColors colors, boolean stock, boolean dark) {
+        if (stock || readAccentLab() == null) {
+            return colors.boxes();
+        }
+        final float ratio = (dark ? PILL_ALPHA_DARK : PILL_ALPHA_LIGHT) / 255f;
+        return blendOpaque(colors.background(), colors.accentContent(), ratio);
+    }
+
+    /**
      * Injection point. Called after an activity sets its XML theme, which older screens use.
      * The 'Material You' presets apply their colors on top of it, and the accent colors use the dark state.
      */
@@ -1494,6 +1535,27 @@ public final class ThemePatch {
             }
         }
         return false;
+    }
+
+    /**
+     * @return The loading animation color for the active startup accent ramp.
+     */
+    @ColorInt
+    static int getLoadingColor() {
+        return getLoadingColor(accentLab);
+    }
+
+    /**
+     * @return The loading animation color for the currently saved accent setting.
+     */
+    @ColorInt
+    static int getPreviewLoadingColor() {
+        return getLoadingColor(readAccentLab());
+    }
+
+    @ColorInt
+    private static int getLoadingColor(@Nullable double[][] ramp) {
+        return ramp == null ? STOCK_LOADING : getRampAccentColor(STOCK_LOADING, ramp);
     }
 
     /**
@@ -1569,7 +1631,7 @@ public final class ThemePatch {
     /**
      * Compose keeps the lower 32 bits empty for sRGB colors and uses them for other color spaces.
      */
-    private static boolean isNotSrgb(long composeColor) {
+    static boolean isNotSrgb(long composeColor) {
         return (int) composeColor != 0;
     }
 
