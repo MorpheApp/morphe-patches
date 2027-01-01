@@ -355,7 +355,7 @@ public final class BeatTracker {
         for (int k = to; k < pos.length && fit.size() < before + REFINE_FIT_BEATS; k++) if (clear[k]) fit.add(k);
         // a line needs a hold on both sides, else it would extrapolate
         if (before < 4 || fit.size() - before < 4) return;
-        Line line = Line.through(fit.size(), fit::get, i -> pos[fit.get(i)]);
+        Line line = Line.through(fit.size(), i -> fit.get(i), i -> pos[fit.get(i)]);
         // tracker's own beats may skip a period in a breakdown: the line is only for a straight run
         for (int k = from; k < to; k++) {
             double at = line.at(k);
