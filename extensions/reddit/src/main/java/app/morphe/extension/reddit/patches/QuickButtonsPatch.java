@@ -185,6 +185,12 @@ public final class QuickButtonsPatch {
         boolean patch_isClosed();
     }
 
+    /** Before 2026.42.0 Reddit requests media access through the share sheet. */
+    public interface LegacyDownloadSheet {
+        /** Returns true if access is already granted. */
+        boolean patch_requestDownloadPermission();
+    }
+
     /**
      * Added during patching to the click of the Repost and Share buttons of posts in the feeds.
      */
@@ -323,6 +329,7 @@ public final class QuickButtonsPatch {
          */
         private WeakReference<ShareSheet> sheetRef = new WeakReference<>(null);
         private boolean actionStarted;
+        private boolean permissionRequested;
 
         ShareSheetClick(QuickButton button, @Nullable String postId) {
             this.button = button;
@@ -665,6 +672,9 @@ public final class QuickButtonsPatch {
             pendingShareSheetClicks.add(click);
 
             Utils.runOnMainThreadDelayed(() -> {
+                if (click.permissionRequested) {
+                    return;
+                }
                 ShareSheet sheet = click.sheetRef.get();
                 if (pendingShareSheetClicks.remove(click) || (sheet != null && !sheet.patch_isClosed())) {
                     Logger.printDebug(() -> "Share sheet did not run: " + button);
@@ -744,6 +754,20 @@ public final class QuickButtonsPatch {
         Utils.runOnMainThreadNowOrLater(() -> runShareSheetAction(loader));
     }
 
+    public static boolean isQuickDownloadPermissionRequest(ShareSheet sheet) {
+        if (!isEnabled()) {
+            return false;
+        }
+
+        try {
+            ShareSheetClick click = shareSheetClicks.get(sheet.patch_getViewModel().patch_getEventHandler());
+            return click != null && click.permissionRequested;
+        } catch (Exception ex) {
+            Logger.printException(() -> "isQuickDownloadPermissionRequest failure", ex);
+            return false;
+        }
+    }
+
     private static void runShareSheetAction(ShareSheetLinkLoader loader) {
         ShareSheetClick click = null;
         try {
@@ -763,6 +787,11 @@ public final class QuickButtonsPatch {
             handler.patch_useSessionScope();
 
             if (click.button == QuickButton.DOWNLOAD) {
+                if (sheet instanceof LegacyDownloadSheet legacy && !legacy.patch_requestDownloadPermission()) {
+                    // Reddit resumes the download and closes the sheet after permission is granted.
+                    click.permissionRequested = true;
+                    return;
+                }
                 Object block = handler.patch_newDownloadMedia();
                 if (handler instanceof DownloadAllFromGalleryPatch.ShareActionHandler galleryHandler) {
                     // Galleries then get the dialog to download every item.

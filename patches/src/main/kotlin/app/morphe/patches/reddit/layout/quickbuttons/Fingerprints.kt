@@ -135,6 +135,35 @@ internal object ShareActionDownloadMediaLegacyFingerprint : Fingerprint(
     )
 )
 
+internal object DownloadPermissionLegacyFingerprint : Fingerprint(
+    filters = listOf(
+        newInstance($$"Lcom/reddit/sharing/actions/handler/action/DownloadMediaEventHandler$handleDownload$1;"),
+        fieldAccess(
+            definingClass = "Lcom/reddit/sharing/custom/model/ShareScreenPermissionRequester;",
+            name = "DownloadMedia"
+        ),
+        methodCall(name = "getRequestCode", returnType = "I"),
+        methodCall(parameters = listOf("Lcom/reddit/screen/BaseScreen;", "I"), returnType = "Z")
+    )
+)
+
+internal object MediaPermissionGrantedLegacyFingerprint : Fingerprint(
+    definingClass = { DownloadPermissionLegacyFingerprint.instructionMatches.last().methodReference.definingClass },
+    returnType = "Z",
+    parameters = listOf("[Ljava/lang/String;", "[I"),
+    filters = listOf(string("android.permission.READ_MEDIA_VISUAL_USER_SELECTED"))
+)
+
+internal object DownloadPermissionResultLegacyFingerprint : Fingerprint(
+    classFingerprint = ActionSheetViewModelFingerprint,
+    returnType = "V",
+    parameters = listOf("I", "[Ljava/lang/String;", "[I"),
+    filters = listOf(
+        methodCall(returnType = "Lcom/reddit/sharing/actions/ActionsViewModel;"),
+        methodCall(name = "<init>", parameters = listOf("Lcom/reddit/sharing/custom/model/ShareScreenPermissionRequester;"))
+    )
+)
+
 /**
  * Static initializer of the Download action of the share sheet, which sets its instance.
  */

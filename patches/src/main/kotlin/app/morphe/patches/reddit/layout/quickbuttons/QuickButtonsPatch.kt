@@ -320,6 +320,7 @@ private fun hookShareSheetDownload() = ShareActionDownloadMediaFingerprint.let {
  * so the Download action is run. Its path does not use the share trigger or the continuation.
  */
 private fun hookShareSheetDownloadLegacy() = ShareActionDownloadMediaLegacyFingerprint.let {
+    hookDownloadPermissionLegacy()
     val handleAction = it.method
     val downloadAction = ShareDownloadActionFingerprint.instructionMatches.first().fieldReference
 
