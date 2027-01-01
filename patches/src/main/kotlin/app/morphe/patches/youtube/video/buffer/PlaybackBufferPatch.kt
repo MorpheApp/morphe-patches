@@ -11,11 +11,17 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
+import app.morphe.patches.shared.misc.request.hookMediaRequest
+import app.morphe.patches.shared.misc.request.hookMediaResponseChunk
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
+import app.morphe.patches.youtube.misc.request.mediaRequestPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
@@ -28,7 +34,11 @@ val playbackBufferPatch = patch( // TODO: Make this an internal patch of "Video 
 ) {
     dependsOn(
         sharedExtensionPatch,
-        settingsPatch
+        settingsPatch,
+        mediaRequestPatch,
+        videoInformationPatch,
+        playerTypeHookPatch,
+        fixProtoLibraryPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -37,6 +47,11 @@ val playbackBufferPatch = patch( // TODO: Make this an internal patch of "Video 
         PreferenceScreen.VIDEO_PLAYBACK.addPreferences(
             ListPreference("morphe_playback_buffer_size")
         )
+
+        // The native code of SABR streams does not use the limits below,
+        // and buffers what the server tells it to.
+        hookMediaRequest("$PLAYBACK_BUFFER_CLASS_DESCRIPTOR->onMediaRequest", replacesRequest = true)
+        hookMediaResponseChunk("$PLAYBACK_BUFFER_CLASS_DESCRIPTOR->onMediaResponseChunk", replacesChunk = true)
 
         ShouldContinueLoadingFingerprint.let {
             it.method.apply {
