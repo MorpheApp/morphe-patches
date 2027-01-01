@@ -15,10 +15,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.findInstructionIndicesReversedOrThrow
+import app.morphe.patcher.util.findRegisterSource
 import app.morphe.patches.shared.misc.request.buildRequestPatch
 import app.morphe.patches.shared.misc.request.hookBuildRequest
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -753,11 +755,8 @@ internal val keepPagesPatch = patch(
                 val call = getInstruction<FiveRegisterInstruction>(replaceIndex)
                 val pageRegister = call.registerE
                 // The page keeps the type the method gives it, as the method can use it after the call.
-                val pageType = getInstruction<ReferenceInstruction>(
-                    indexOfFirstInstructionReversedOrThrow(replaceIndex) {
-                        opcode == Opcode.CHECK_CAST && (this as OneRegisterInstruction).registerA == pageRegister
-                    }
-                ).reference
+                val pageType = findRegisterSource(replaceIndex, pageRegister, opcode(Opcode.CHECK_CAST))
+                    .getInstruction<ReferenceInstruction>().reference
 
                 replaceInstruction(
                     replaceIndex,

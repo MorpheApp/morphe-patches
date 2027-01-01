@@ -17,11 +17,9 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
-import app.morphe.patcher.util.p0Register
+import app.morphe.patcher.util.findAllParameterUses
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 internal const val EDGE_TO_EDGE_TOP_BAR_FEATURE_FLAG = 45400535L
@@ -194,13 +192,9 @@ internal object WindowInsetsConstructorFingerprint : Fingerprint(
  * Field of the stable insets, the fourth parameter of [WindowInsetsConstructorFingerprint].
  */
 internal val stableInsetsField: FieldReference
-    get() = WindowInsetsConstructorFingerprint.originalMethod.let { method ->
-        val stableInsetsRegister = method.p0Register + 4
-        method.implementation!!.instructions.single { instruction ->
-            instruction.opcode == Opcode.IPUT_OBJECT
-                    && (instruction as TwoRegisterInstruction).registerA == stableInsetsRegister
-        }.let { (it as ReferenceInstruction).reference as FieldReference }
-    }
+    get() = WindowInsetsConstructorFingerprint.originalMethod
+        .findAllParameterUses(3, fieldAccess(opcode = Opcode.IPUT_OBJECT))
+        .single().fieldReference
 
 /**
  * Shows the dialog with the live chat input field, which is drawn above the keyboard.

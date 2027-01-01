@@ -14,10 +14,12 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.findRegisterSource
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.BuildInnerTubeProtoRequestUriFingerprint
@@ -54,9 +56,7 @@ import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
@@ -234,18 +234,14 @@ internal val restoreOldVideoActionBarPatch = patch(
                 val appendEndpointIndex = method.indexOfFirstInstructionReversedOrThrow(
                     methodCall(name = "appendEncodedPath")
                 )
-                val endpointRegister = method.getInstruction<FiveRegisterInstruction>(appendEndpointIndex).registerD
-                val endpointIndex = method.indexOfFirstInstructionReversedOrThrow(appendEndpointIndex) {
-                    opcode == Opcode.IGET_OBJECT && (this as TwoRegisterInstruction).registerA == endpointRegister
-                }
-                val requestRegister = method.getInstruction<TwoRegisterInstruction>(endpointIndex).registerB
-                val requestIndex = method.indexOfFirstInstructionReversedOrThrow(endpointIndex) {
-                    opcode == Opcode.IGET_OBJECT && (this as TwoRegisterInstruction).registerA == requestRegister
-                }
-                Pair(
-                    method.getInstruction<ReferenceInstruction>(requestIndex).reference as FieldReference,
-                    method.getInstruction<ReferenceInstruction>(endpointIndex).reference as FieldReference
+                val fieldRead = fieldAccess(opcode = Opcode.IGET_OBJECT)
+                val endpoint = method.findRegisterSource(
+                    appendEndpointIndex,
+                    method.getInstruction(appendEndpointIndex).registersUsed[1],
+                    fieldRead
                 )
+                val request = method.findRegisterSource(endpoint.index, filter = fieldRead)
+                Pair(request.fieldReference, endpoint.fieldReference)
             }
 
             uriMatch.classDef.apply {

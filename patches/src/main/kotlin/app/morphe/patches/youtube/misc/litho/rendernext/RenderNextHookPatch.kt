@@ -11,11 +11,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.findRegisterSource
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
@@ -34,13 +36,10 @@ import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
-import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS =
@@ -197,13 +196,12 @@ val renderNextHookPatch = patch(
             )
 
             // The paint unit draws its color, its border, which draws itself, and its drawable.
-            val setColorIndex = it.instructionMatches.last().index
-            val colorRegister = it.method.getInstruction<FiveRegisterInstruction>(setColorIndex).registerD
-            val colorField = it.method.getInstruction(
-                it.method.indexOfFirstInstructionReversedOrThrow(setColorIndex) {
-                    opcode == Opcode.IGET && (this as TwoRegisterInstruction).registerA == colorRegister
-                }
-            ).getReference<FieldReference>()!!
+            val setColorCall = it.instructionMatches.last()
+            val colorField = it.method.findRegisterSource(
+                setColorCall.index,
+                setColorCall.instruction.registersUsed[1],
+                fieldAccess(opcode = Opcode.IGET)
+            ).fieldReference
             val drawableField = it.classDef.instanceFields.single { field ->
                 field.type == "Landroid/graphics/drawable/Drawable;"
             }

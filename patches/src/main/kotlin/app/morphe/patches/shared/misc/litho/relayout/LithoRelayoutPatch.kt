@@ -9,16 +9,17 @@ package app.morphe.patches.shared.misc.litho.relayout
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.findRegisterSource
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
-import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
@@ -52,16 +53,12 @@ val lithoRelayoutPatch = patch(
             }
 
             // The component tree of the Litho view is the tree that is measured.
-            val measureIndex = it.instructionMatches.last().index
-            val treeRegister = it.method.getInstruction<FiveRegisterInstruction>(measureIndex).registerC
-            val treeField = it.method.getInstruction(
-                it.method.indexOfFirstInstructionReversedOrThrow(measureIndex) {
-                    opcode == Opcode.IGET_OBJECT && (this as TwoRegisterInstruction).registerA == treeRegister
-                }
-            ).getReference<FieldReference>()!!
-            if (treeField.definingClass != it.classDef.type || treeField.type != COMPONENT_TREE_CLASS) {
-                throw PatchException("Unexpected component tree field: $treeField")
-            }
+            val measureCall = it.instructionMatches.last()
+            val treeField = it.method.findRegisterSource(
+                measureCall.index,
+                measureCall.instruction.registersUsed[0],
+                fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = COMPONENT_TREE_CLASS)
+            ).fieldReference
 
             it.classDef.apply {
                 addPatchInterface(EXTENSION_LITHO_VIEW_INTERFACE, "patch_getComponentTree", treeField)
