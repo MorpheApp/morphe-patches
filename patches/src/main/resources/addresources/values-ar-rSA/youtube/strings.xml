@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">يتم إرسال أعلى جودة إلى جهاز البث. ويتم تشغيل جودات أقل عندما تكون الشبكة بطيئة</string>
   <string name="morphe_cast_ad_free_read_ahead_title">التخزين المؤقت المسبق أثناء البث</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">يتم تحميل ما يصل إلى 20 ثانية مسبقًا، لتقليل انخفاض الجودة في الاتصالات ذات زمن الانتقال العالي. قد يستهلك التنقل بين المقاطع بيانات إضافية</string>
+  <string name="morphe_cast_ad_free_speakers_title">عرض مكبرات الصوت في قائمة Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">يسرد أيضًا مكبرات صوت Cast، أزواج السماعات الستيريو ومجموعات السماعات. عند اختيار أحدها، يتم تشغيل صوت الفيديو فقط</string>
   <string name="morphe_cast_ad_free_stop">إيقاف البث</string>
   <string name="morphe_disable_tv_autoconnect_title">تعطيل الاتصال التلقائي بالتلفاز</string>
   <string name="morphe_disable_tv_autoconnect_summary">لن يتصل التطبيق تلقائيًا بالتلفاز الذي يشغل مقطع فيديو بنفس الحساب، ولن يفتح جهاز التحكم عن بُعد الخاص بالتلفاز</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">يؤدي الضغط مع الاستمرار في أي مكان على فيديو في الخلاصة إلى فتح قائمته</string>
   <string name="morphe_feed_watch_later_button_title">عرض زر \"المشاهدة لاحقًا\" على المصغرات</string>
   <string name="morphe_feed_watch_later_button_summary">يظهر زر المشاهدة لاحقًا على الصور المصغرة لفيديوهات الخلاصة، مع علامة اختيار إذا كان الفيديو محفوظًا. يؤدي النقر عليه إلى حفظ الفيديو أو إزالته، ويؤدي النقر مع الاستمرار إلى فتح حفظ في قائمة التشغيل</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">ترتيب قائمة فيديو الخلاصة</string>
+  <string name="morphe_feed_flyout_order_summary">اسحب العناصر لتغيير ترتيبها في قائمة الفيديو المنبثقة في الخلاصات</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">الاهتزاز عند الضغط</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">تعطيل الاهتزاز للفصول</string>
@@ -811,6 +816,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"يخفي شريط التنقل بالكامل، بما في ذلك تبويب 'أنت'.
 
 للوصول إلى الإعدادات، قم بتفعيل زر الإعدادات عبر التنقل ← شريط الأدوات ← عرض زر الإعدادات"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">إخفاء زر الرسائل</string>
   <string name="morphe_hide_navigation_new_content_dot_title">إخفاء نقطة المحتوى الجديد</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">إخفاء زر الإشعارات</string>
@@ -864,7 +871,7 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">اختصار تبديل الحسابات</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">اضغط مع الاستمرار على زر \'أنت\' لفتح أداة تبديل الحسابات</string>
-  <string name="morphe_you_tab_icon_title">أيقونة زر \"أنت\"</string>
+  <string name="morphe_you_tab_icon_title">أيقونة زر أنت</string>
   <string name="morphe_you_tab_icon_entry_account_picture">صورة الحساب</string>
   <string name="morphe_you_tab_icon_entry_generic">أيقونة حساب عام</string>
   <string name="morphe_you_tab_icon_entry_library">أيقونة مكتبة الفيديو، والزر يُسمى «المكتبة»</string>
@@ -2933,6 +2940,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">استعادة قائمة سرعة التشغيل القديمة</string>
   <string name="morphe_speed_tap_and_hold_title">سرعة التشغيل بالضغط مع الاستمرار</string>
   <string name="morphe_speed_tap_and_hold_summary">تعيين مُضاعِف السرعة عند الضغط مع الاستمرار على الشاشة، اضبط على 0 لتعطيله</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">عرض الوقت المتبقي</string>
+  <string name="morphe_show_remaining_time_summary">يعرض الوقت المتبقي بناءً على سرعة التشغيل الحالية بجانب مدة الفيديو</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">استخدام السرعة العادية للموسيقى</string>
   <string name="morphe_disable_playback_speed_music_summary">تشغيل فيديوهات الموسيقى دائمًا بسرعة 1.0x</string>

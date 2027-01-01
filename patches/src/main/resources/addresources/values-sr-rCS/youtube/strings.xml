@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Najviši kvalitet se šalje na Cast uređaj. Reprodukuje se niži kvalitet kada je mreža spora</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Prebaferovanje tokom cast-ovanja</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Učitava do 20 sekundi unapred, kako bi se smanjili padovi kvaliteta na vezama sa visokom latencijom. Pretraživanje može trošiti dodatne podatke</string>
+  <string name="morphe_cast_ad_free_speakers_title">Prikaži zvučnike u Cast meniju</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Takođe izlistava Cast zvučnike, stereo parove i grupe zvučnika. Izbor jednog od njih reprodukuje samo audio zapis video zapisa</string>
   <string name="morphe_cast_ad_free_stop">Zaustavi cast-ovanje</string>
   <string name="morphe_disable_tv_autoconnect_title">Onemogući automatsko povezivanje sa TV-om</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplikacija se neće automatski povezivati sa TV-om koji pušta video sa istim nalogom i neće otvarati daljinski upravljač za TV</string>
@@ -210,6 +212,9 @@ Folder za izvoz: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Dodirivanjem i držanjem bilo gde na videu u protoku otvara se njegov meni</string>
   <string name="morphe_feed_watch_later_button_title">Prikaži dugme „Gledaj kasnije“ na sličicama</string>
   <string name="morphe_feed_watch_later_button_summary">Dugme „Pogledaj kasnije“ prikazuje se na sličicama videa u fidu, sa oznakom potvrde ako je video sačuvan. Dodirivanjem se video čuva ili uklanja, a držanjem otvara opcija „Sačuvaj u plejlistu“</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Redosled menija video snimaka u feed-u</string>
+  <string name="morphe_feed_flyout_order_summary">Prevucite stavke da biste promenili njihov redosled u flyout meniju video snimaka u feed-ovima</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Vibracija pri dodiru</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Onemogući vibraciju poglavlja</string>
@@ -810,6 +815,8 @@ Da biste pristupili Podešavanjima, omogućite dugme Podešavanja putem:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ovo potpuno sakriva navigacionu traku, uključujući karticu „Vi”.
 
 Da biste pristupili podešavanjima, omogućite dugme za podešavanja putem Navigacija → Alatna traka → Prikaži dugme za podešavanja"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Sakrij dugme „Poruke”</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Sakrij tačku za novi sadržaj</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Sakrij dugme „Obaveštenja”</string>
@@ -2932,6 +2939,9 @@ Automatsko beleženje staje u privatnom režimu, kada identitet naloga nije dost
   <string name="morphe_restore_old_speed_menu_title">Vrati stari meni za brzinu reprodukcije</string>
   <string name="morphe_speed_tap_and_hold_title">Dodirnite i zadržite brzinu reprodukcije</string>
   <string name="morphe_speed_tap_and_hold_summary">Postavite množitelj brzine kada pritisnete i zadržite ekran, postavite na 0 da biste onemogućili</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Prikaži preostalo vreme</string>
+  <string name="morphe_show_remaining_time_summary">Prikazuje preostalo vreme pri trenutnoj brzini reprodukcije pored dužine videa</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Koristite normalnu brzinu za muziku</string>
   <string name="morphe_disable_playback_speed_music_summary">Uvek puštajte muzičke spotove brzinom 1.0x</string>

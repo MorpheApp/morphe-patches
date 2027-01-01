@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">ফ্রস্টেড</string>
   <string name="morphe_post_card_buttons_entry_clear">মুছুন</string>
   <string name="morphe_post_card_buttons_entry_color">রং</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">শেপ এবং টাইটেলের প্রিভিউ</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">কর্নার স্টাইল</string>
+  <string name="morphe_corner_style_summary">বক্স, ছবি, শিট এবং মেনু কতটুকু গোলাকার হবে। সার্কেল এবং পিল বাটনগুলো একই থাকবে</string>
+  <string name="morphe_corner_style_entry_reddit">Reddit ডিফল্ট</string>
+  <string name="morphe_corner_style_entry_rounder">রাউন্ডার</string>
+  <string name="morphe_corner_style_entry_expressive">এক্সপ্রেসিভ</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">অ্যাভাটার শেপ</string>
+  <string name="morphe_avatar_shape_summary">ব্যবহারকারী এবং কমিউনিটির গোল ছবির আকার</string>
+  <string name="morphe_avatar_shape_entry_reddit">Reddit ডিফল্ট</string>
+  <string name="morphe_avatar_shape_entry_soft_square">সফট স্কয়ার</string>
+  <string name="morphe_avatar_shape_entry_square">স্কয়ার</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">টাইটেল স্টাইল</string>
+  <string name="morphe_title_style_summary">পৃষ্ঠার শিরোনাম এবং হেডিং-এর আকার এবং ওজন। পোস্টের শিরোনাম একই থাকে</string>
+  <string name="morphe_title_style_entry_reddit">Reddit ডিফল্ট</string>
+  <string name="morphe_title_style_entry_larger">বড়</string>
+  <string name="morphe_title_style_entry_expressive">এক্সপ্রেসিভ</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">উচ্চ মানের অবতার</string>
   <string name="morphe_high_quality_avatars_summary">ব্যবহারকারীর অবতারগুলো পূর্ণ রেজোলিউশনে দেখায়</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">প্রস্থ</string>
   <string name="morphe_glass_navigation_bar_width_summary">ফোনে নেভিগেশন বার এবং এর বোতামগুলোর প্রস্থ</string>
   <string name="morphe_navigation_bar_preview">ন্যাভিগেশন বারের প্রিভিউ</string>
+  <string name="morphe_top_bar_preview_home">টপ বারের প্রিভিউ</string>
+  <string name="morphe_top_bar_preview_scrolling">স্ট্যাটাস বারের প্রিভিউ</string>
+  <string name="morphe_top_bar_preview_community">কমিউনিটি হেডারের প্রিভিউ</string>
+  <string name="morphe_home_tabs_preview">হোম ফিড ট্যাবগুলির প্রিভিউ</string>
+  <string name="morphe_search_bar_preview">সার্চ বারের প্রিভিউ</string>
+  <string name="morphe_home_tab_for_you">আপনার জন্য</string>
+  <string name="morphe_home_tab_following">ফলো করছেন</string>
+  <string name="morphe_search_bar_preview_ask">জিজ্ঞাসা করুন</string>
+  <string name="morphe_post_buttons_preview">পোস্ট বোতামগুলির প্রিভিউ</string>
+  <string name="morphe_post_details_preview">ফিড-এ পোস্টের প্রিভিউ</string>
+  <string name="morphe_comment_preview">কমেন্টের প্রিভিউ</string>
+  <string name="morphe_preview_flair">ফ্লেয়ার</string>
+  <string name="morphe_preview_views">১.২ হাজার ভিউ</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">সবসময় Hide দেখান</string>
   <string name="morphe_always_show_hide_summary">ফিড পোস্টের মেনুতে Hide দেখায়, এমনকি যখন রেডিট \'এরকম পোস্ট কম দেখান\'-এর মতো সুপারিশের বিকল্পগুলো দেখায় তখনও দেখায়</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">নেভিগেশন বার থেকে \'তৈরি করুন\' সরিয়ে ফেললে কমিউনিটিতে একটি পোস্ট তৈরি করার বোতাম দেখায়</string>
   <string name="morphe_subreddit_create_button_label">পোস্ট তৈরি করুন</string>
   <string name="morphe_subreddit_create_button_description">r/%s-এ পোস্ট তৈরি করুন</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">\'People also search for\' সেকশনটি হাইড করুন</string>
   <string name="morphe_hide_people_also_search_for_section_summary">সার্চ রেজাল্ট থেকে \'People also search for\' সেকশনটি হাইড করে</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">\'আপনার জন্য\' অনুসন্ধান পরামর্শগুলি লুকান</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">অনুসন্ধান খোলার সময় \'আপনার জন্য\' বিভাগটি লুকায়</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">পিন করা পোস্টগুলো লুকান</string>
   <string name="morphe_hide_pinned_posts_summary">Subreddit ফিডগুলোতে পিন করা পোস্টগুলো লুকায়</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">স্ক্রিনশট পপআপ নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_screenshot_popup_summary">স্ক্রিনশট নেওয়ার সময় যে পপআপটি দেখা যায় সেটি নিষ্ক্রিয় করা হয়েছে</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">হোম সার্চ বার উচ্চতা</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (ডিফল্ট)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">হোম সার্চ বার আউটলাইন</string>
+  <string name="morphe_search_bar_outline_entry_original">মূল</string>
+  <string name="morphe_search_bar_outline_entry_gray">ধূসর</string>
+  <string name="morphe_search_bar_outline_entry_theme">থিম অ্যাকসেন্ট (কোন অ্যাকসেন্ট সেট করা না থাকলে ধূসর)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">সার্চ বারের লোগো লুকান</string>
   <string name="morphe_hide_search_bar_logo_summary">সার্চ বারের Reddit লোগোটি লুকায়</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">হালকা কমলা</string>
   <string name="morphe_theme_entry_light_red">হালকা লাল</string>
   <string name="morphe_theme_accent_title">অ্যাকসেন্ট রং</string>
-  <string name="morphe_theme_accent_summary">লিঙ্ক, হাইলাইট, আপভোট এবং ভরাট করা বোতাম</string>
+  <string name="morphe_theme_accent_summary">লিঙ্ক, হাইলাইটস এবং ফিল্ড বোতাম</string>
   <string name="morphe_theme_accent_color_title">কাস্টম এক্সেন্ট কালার</string>
-  <string name="morphe_theme_accent_color_summary">লিঙ্ক, হাইলাইট, আপভোট অরেঞ্জ এবং ফিলড বোতামের রঙ</string>
+  <string name="morphe_theme_accent_color_summary">লিঙ্ক, হাইলাইটস এবং ফিল্ড বোতামের রঙ</string>
   <string name="morphe_theme_dark_title">ডার্ক থিম: প্রধান ব্যাকগ্রাউন্ড</string>
   <string name="morphe_theme_dark_ai_hint">ডার্ক মোডের পেজ কালার পরিবর্তন করুন, যার মধ্যে পিওর ব্ল্যাক AMOLED বা Catppuccin অন্তর্ভুক্ত</string>
   <string name="morphe_theme_dark_summary">পোস্ট শিট, পোস্ট এবং মন্তব্য</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">লাইট থিমের সার্চ ফিল্ড, বোতাম এবং রেইজড বক্সসমূহ</string>
   <string name="morphe_theme_logo_title">Reddit লোগোর রং পরিবর্তন করুন</string>
   <string name="morphe_theme_logo_summary">Reddit লোগোটি অরেঞ্জের পরিবর্তে এক্সেন্ট কালার ব্যবহার করে। কাস্টম এক্সেন্ট কালারের ক্ষেত্রে, এটি আপনার ওয়ালপেপারের প্রাইমারি কালার ব্যবহার করে</string>
+  <string name="morphe_theme_upvote_title">আপভোটের রঙ</string>
+  <string name="morphe_theme_upvote_summary">আপভোটের ক্ষেত্রে কমলার পরিবর্তে অ্যাকসেন্ট রঙ ব্যবহৃত হবে</string>
   <string name="morphe_theme_cards_title">থিমসমূহ</string>
   <string name="morphe_theme_cards_hint">এক ট্যাপেই প্রতিটি রঙ সেট হয়ে যায়</string>
   <string name="morphe_theme_card_theme">%s থিম</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">টপ বার, ট্যাব এবং পোস্টের চারপাশের এলাকা</string>
   <string name="morphe_theme_role_background_hint">পোস্ট শিট, পোস্ট এবং কমেন্ট</string>
   <string name="morphe_theme_role_boxes_hint">ছবি, অবতার, কমিউনিটি আইকন এবং পূর্ণ ফিল্ড</string>
-  <string name="morphe_theme_role_accent_hint">লিঙ্ক, জয়েন, আপভোট এবং নির্বাচিত ট্যাব</string>
+  <string name="morphe_theme_role_accent_hint">লিঙ্ক, জয় এবং নির্বাচিত ট্যাব</string>
   <string name="morphe_theme_picker_both">%s · লাইট এবং ডার্ক</string>
   <string name="morphe_theme_picker_light">%s · লাইট</string>
   <string name="morphe_theme_picker_dark">%s · ডার্ক</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">আইকন এবং অবতার</string>
   <string name="morphe_appearance_section_post_cards_title">ফিড এবং পোস্ট কার্ড</string>
   <string name="morphe_appearance_post_cards_screen_summary">কার্ড স্টাইল, গোলাকার কার্ড, মিডিয়ার আকার এবং ট্যাবলেট গ্রিড</string>
+  <string name="morphe_appearance_section_shapes_title">আকৃতি এবং টেক্সট</string>
+  <string name="morphe_appearance_shapes_screen_summary">কোণ, অবতার এবং শিরোনাম</string>
   <string name="morphe_appearance_section_theme_title">থিম</string>
   <string name="morphe_appearance_theme_screen_summary">থিম, প্রিভিউ এবং রং</string>
   <string name="morphe_app_downgrade_dialog_message">"এই Reddit ইনস্টলেশনটি &lt;b&gt;%1$s&lt;/b&gt; থেকে &lt;b&gt;%2$s&lt;/b&gt;-এ ডাউনগ্রেড করা হয়েছে

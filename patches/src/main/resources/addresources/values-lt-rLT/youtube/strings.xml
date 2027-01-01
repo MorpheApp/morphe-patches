@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Į „Cast“ įrenginį siunčiama aukščiausia kokybė. Jei tinklo greitis mažas, vaizdas rodomas mažesne kokybe</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Išankstinis buferizavimas transliacijos metu</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Įkeliama iki 20 sekundžių į priekį, kad būtų sumažintas kokybės kritimas ryšiais su dideliu vėlavimu. Vietos keitimas gali vartoti papildomų duomenų</string>
+  <string name="morphe_cast_ad_free_speakers_title">Rodyti garsiakalbes \"Cast\" valgikliu</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Taip pat sąraše rodomos \"Cast\" garsiakalbės, stereoporos ir garsiakalbių grupės. Pasirinkus vieną iš jų, bus grojamas tik vaizdo įrašo garsas</string>
   <string name="morphe_cast_ad_free_stop">Stabdyti transliaciją</string>
   <string name="morphe_disable_tv_autoconnect_title">Išjungti automatinį TV ryšį</string>
   <string name="morphe_disable_tv_autoconnect_summary">Programėlė pati nesijungia prie TV, kuriame naudojant tą pačią paskyrą grojamas vaizdo įrašas, ir neatidaro TV nuotolinio valdymo</string>
@@ -210,6 +212,9 @@ Eksporto aplankas: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Paspaudus ir palaikius bet kuria srauto vaizdo įrašo vieta, atidaromas jo meniu</string>
   <string name="morphe_feed_watch_later_button_title">Rodyti „Pažiūrėti vėliau“ mygtuką prie miniatiūrų</string>
   <string name="morphe_feed_watch_later_button_summary">Srauto vaizdo įrašų miniatiūrose rodomas mygtukas „Žiūrėti vėliau“, o jei vaizdo įrašas išsaugotas – žymė. Paspaudus jį, vaizdo įrašas išsaugomas arba pašalinamas, o paspaudus ir laikant – atsidaro „Išsaugoti grojaraštyje“</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Vaizdo srautų menuo tvarkymas</string>
+  <string name="morphe_feed_flyout_order_summary">Vilkyti elementus, kad pakeistumėte jų tvarką vaizdo srautų išskleidžiamajame menuo</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptinis atsakas</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Išjungti skyrių haptinį atsaką</string>
@@ -810,6 +815,8 @@ Norėdami pasiekti nustatymus, įjunkite nustatymų mygtuką per:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Tai visiškai paslepia navigacijos juostą, įskaitant skirtuką „Jūs“.
 
 Norėdami pasiekti Nustatymus, įjunkite Nustatymų mygtuką per Navigacija → Įrankių juosta → Rodyti nustatymų mygtuką"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Paslėpti žinučių mygtuką</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Slėpti naujo turinio taškelį</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Slėpti pranešimų mygtuką</string>
@@ -2932,6 +2939,9 @@ Automatinis įrašymas sustabdomas slaptajame režime, kai paskyros tapatybė ne
   <string name="morphe_restore_old_speed_menu_title">Atkurti senąjį atkūrimo greičio meniu</string>
   <string name="morphe_speed_tap_and_hold_title">Palietus ir palaikius pakeičiamas atkūrimo greitis</string>
   <string name="morphe_speed_tap_and_hold_summary">Nustatykite greičio daugiklį, kai paspaudus ir laikant ekraną; nustatykite 0, kad išjungtumėte</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Rodyti likusį laiką</string>
+  <string name="morphe_show_remaining_time_summary">Šalia vaizdo įrašo trukmės rodo likusį laiką pagal dabartinį atkūrimo greitį</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Muzikai naudoti įprastą greitį</string>
   <string name="morphe_disable_playback_speed_music_summary">Muzikos vaizdo įrašus visada leisti 1,0x greičiu</string>

@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Kalîteya herî bilind ji bo amûrê Cast tê şandin. Gava tor hêdî ye, kalîteyên kêmtir lê dide</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Demê castkirinê prebuffer bike</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Heta 20 saniyan pêşwext tê barkirin, da ku di girêdanên bi latency ya bilind de daxistina kalîteyê kêm bibe. Lêgerîn dibe ku datayên zêdetir bikar bîne</string>
+  <string name="morphe_cast_ad_free_speakers_title">Axivên dengê di menyuya Cast de nîşan bide</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Her wiha axivên Cast, cureyên stereo û komên axivên dengê jî list dike. Bi hilbijartina yekê, tenê dengê vîdyoyê tê lîstkirin</string>
   <string name="morphe_cast_ad_free_stop">Castkirinê rawestîne</string>
   <string name="morphe_disable_tv_autoconnect_title">Girtina TV ya otomatîk rawestîne</string>
   <string name="morphe_disable_tv_autoconnect_summary">App bi xwe nagirêje TVyekê ku vîdyoyekî bi hesabê heman dileyize, û kontrolkerê TVyê naveke</string>
@@ -210,6 +212,9 @@ Foldera eksportê: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Bi tikandin û girtinê li her derê vîdyoyekê ya feedê, menuya wê vedibe</string>
   <string name="morphe_feed_watch_later_button_title">Butona \"Paşê temaşe bike\" li ser thumbnailan nîşan bide</string>
   <string name="morphe_feed_watch_later_button_summary">Bişkokeke \"Paşê temaşe bike\" li ser thumbnailên vîdyoyên feedê tê nîşandan, û heger vîdyo hatibe savekirin, nîşanekî rast heye. Bi lêdanê vîdyo tê savekirin an jê tê birin, û bi lêdan û girtinê \"Save bike di playlistê de\" vedibe</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Rêzika menyuya vîdyoyên feed</string>
+  <string name="morphe_feed_flyout_order_summary">Ji bo guhertina rêzika wan di menyuya vîdyoyên feed de, qalan bikşîne</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Vegera hestiyarî</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Vegera hestiyarî ya beşan asteng bike</string>
@@ -810,6 +815,8 @@ Ji bo gihîştina Mîhengên, bi vî rengî bişka Mîhengên çalak bike:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ev bi temamî şirîta navîgasyonê vedişêre, di navê wê de tabê 'Tu' jî heye.
 
 Ji bo gihîştina Mîhengên, bi rêya Navîgasyon → Toolbar → Buttona Mîhengên nîşan bide, buttona Mîhengên çalak bike"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Veşartina Butona Namên</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Xala naveroka nû vedişêre</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Bişkoja Notifications veşêre</string>
@@ -2932,6 +2939,9 @@ Tomarkirina otomatîk di incognito de, gava nasnameya hesabê tune be, an gava h
   <string name="morphe_restore_old_speed_menu_title">Menûya leza kevn vegerîne</string>
   <string name="morphe_speed_tap_and_hold_title">Leza lêxistinê bi tikandin û girtinê</string>
   <string name="morphe_speed_tap_and_hold_summary">Dema ekranê dikişînî û digirî, pirjimara lezê saz bike; ji bo neçalakirinê 0 bike</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Demê mayî nîşan bide</string>
+  <string name="morphe_show_remaining_time_summary">Li cem dirêjhatiya vîdyoyê, demê mayî li gorî leza lîstana niha nîşan dide</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Ji bo muzîkê leza normal bikar bîne</string>
   <string name="morphe_disable_playback_speed_music_summary">Vîdyoyên muzîkê her gav bi leza 1.0x bilîzin</string>

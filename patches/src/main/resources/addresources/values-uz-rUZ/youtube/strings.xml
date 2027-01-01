@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast qurilmasiga eng yuqori sifat yuboriladi. Tarmoq sekin bo\'lganda pastroq sifatlarda ijro etiladi</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Transmissiya paytida oldindan buferizatsiya qilish</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Yuqori kechikishli ulanishlarda sifat pasayishini kamaytirish uchun 20 soniyagacha oldindan yuklaydi. Pergish qo\'shimcha ma\'lumotlarni sarflashi mumkin</string>
+  <string name="morphe_cast_ad_free_speakers_title">Cast menyusida karnaylarni ko\'rsatish</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Shuningdek, Cast karnaylari, stereo juftliklar va karnaylar guruhlari ro\'yxati ham keltiriladi. Birini tanlasangiz, faqat videoning audio qismi ijro etiladi</string>
   <string name="morphe_cast_ad_free_stop">Uzatishni to\'xtatish</string>
   <string name="morphe_disable_tv_autoconnect_title">TVga avtomatik ulanishni o\"chirish</string>
   <string name="morphe_disable_tv_autoconnect_summary">Ilova bir xil hisobdan video ijro etayotgan TVga mustaqil ravishda ulanmaydi va TV masofaviy boshqaruvini ochmaydi</string>
@@ -210,6 +212,9 @@ Eksport papkasi: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Lenta videosining istalgan joyini bosib ushlab tursangiz, uning menyusi ochiladi</string>
   <string name="morphe_feed_watch_later_button_title">Miniyaturada \"Keyinroq ko\'rish\" tugmasini ko\'rsatish</string>
   <string name="morphe_feed_watch_later_button_summary">Lenta videolarining kichik rasmlarida \"Keyinroq ko\'rish\" tugmasi ko\'rsatiladi, agar video saqlangan bo\'lsa, unda belgisi paydo bo\'ladi. Uni bosish videoni saqlaydi yoki olib tashlaydi, bosib turish esa \"Pleylistga saqlash\" menyusini ochadi</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Lenta video menyusi tartibi</string>
+  <string name="morphe_feed_flyout_order_summary">Lentalardagi video menyusida elementlar tartibini o\'zgartirish uchun ularni suring</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptik javob</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Boblar uchun haptik javobni o\'chirish</string>
@@ -810,6 +815,8 @@ Sozlamalarga kirish uchun, Sozlamalar tugmasini quyidagi yo'l orqali yoqing:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Bu \"Siz\" vkladkasi bilan birga navigatsiya panelini butunlay yashiradi.
 
 Sozlamalarga kirish uchun Navigation → Toolbar → Show Settings button orqali Sozlamalar tugmasini yoqing"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Xabarlar tugmasini yashirish</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Yangi kontent nuqtasini yashirish</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">\'Bildirishnomalar\' tugmasini yashirish</string>
@@ -2932,6 +2939,9 @@ Avtomatik yozib olish inkognito rejimida, akkaunt identifikatori mavjud bo'lmaga
   <string name="morphe_restore_old_speed_menu_title">Eski tezlik menyusini tiklash</string>
   <string name="morphe_speed_tap_and_hold_title">Ijro tezligini ushlab turish</string>
   <string name="morphe_speed_tap_and_hold_summary">Video pleerni bosib ushlab turganingizda tezlik ko\'paytirgichni belgilash, o\'chirish uchun 0 ga qo\'ying</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Qolgan vaqtni ko\'rsatish</string>
+  <string name="morphe_show_remaining_time_summary">Video davomiyligi yonida joriy ijro tezligidagi qolgan vaqtni ko\'rsatadi</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Musiqa uchun tezlikni o\'chirish</string>
   <string name="morphe_disable_playback_speed_music_summary">Musiqa videolari doimo 1.0x tezlikda ijro etilsin</string>

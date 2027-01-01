@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Ubora wa juu zaidi umetumwa kwenye kifaa cha Cast. Inacheza ubora wa chini zaidi wakati mtandao unapokuwa wa polepole</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Prebuffer wakati wa kucast</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Hupakia hadi sekunde 20 mbele, ili kupunguza kushuka kwa ubora kwenye miunganisho yenye latency kubwa. Kutafuta kunaweza kutumia data ya ziada</string>
+  <string name="morphe_cast_ad_free_speakers_title">Onyesha spika kwenye menyu ya Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Pia orodhesha spika za Cast, jozi za stereo na makundi ya spika. Kuchagua moja kunacheza sauti ya video pekee</string>
   <string name="morphe_cast_ad_free_stop">Acha kutuma</string>
   <string name="morphe_disable_tv_autoconnect_title">Zima muunganisho wa TV wa kiotomatiki</string>
   <string name="morphe_disable_tv_autoconnect_summary">Programu haijiunganishi yenyewe kwenye TV inayocheza video kwa akaunti hiyo hiyo, na haifungui rimoti ya TV</string>
@@ -210,6 +212,9 @@ Folda ya uhamishaji: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Kugusa na kushikilia popote kwenye feed ya video hufungua menyu yake</string>
   <string name="morphe_feed_watch_later_button_title">Onyesha kitufe cha Tazama baadaye kwenye picha ndogo</string>
   <string name="morphe_feed_watch_later_button_summary">Kitufe cha Tazama baadaye huonyeshwa kwenye picha ndogo za video za feed, kikiwa na alama ya tiki ikiwa video imehifadhiwa. Kukigusa huhifadhi au huondoa video, na kukigusa na kukishikilia hufungua Hifadhi kwenye orodha ya nyimbo</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Mpangilio wa menyu ya video ya feed</string>
+  <string name="morphe_feed_flyout_order_summary">Buruta vipengele ili kubadilisha mpangilio wake katika menyu ya video inayotokea katika feed</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Mrejesho wa haptiki</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Zima haptiki za sura</string>
@@ -810,6 +815,8 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Hii huficha kabisa baa ya urambazaji, ikiwa ni pamoja na tabo ya 'Wewe'.
 
 Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Chombo cha zana → Onyesha kitufe cha Mipangilio"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Ficha kitufe cha Ujumbe</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Ficha nukta ya maudhui mapya</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Ficha kitufe cha Arifa</string>
@@ -2932,6 +2939,9 @@ Kurekodi kiotomatiki kunasimama katika hali ya siri, wakati utambulisho wa akaun
   <string name="morphe_restore_old_speed_menu_title">Rudisha menyu ya zamani ya kasi ya uchezaji</string>
   <string name="morphe_speed_tap_and_hold_title">Gusa na ushikilie kasi ya uchezaji</string>
   <string name="morphe_speed_tap_and_hold_summary">Weka kizidishaji cha kasi unapobonyeza na kushikilia skrini, weka 0 ili kuzima</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Onyesha muda uliobaki</string>
+  <string name="morphe_show_remaining_time_summary">Huonyesha muda uliobaki kulingana na kasi ya uchezaji ya sasa kando ya urefu wa video</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Tumia kasi ya kawaida kwa muziki</string>
   <string name="morphe_disable_playback_speed_music_summary">Cheza video za muziki kila wakati kwa kasi ya 1.0x</string>

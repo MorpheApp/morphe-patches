@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">A legmagasabb minőség kerül továbbításra a Cast eszközre. Lassú hálózat esetén alacsonyabb minőségeket játszik</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Előzetes buffering casting közben</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Akár 20 másodperccel előre tölti a tartalmat, hogy csökkentse a minőségcsökkenést a nagy késleltetésű kapcsolatoknál. A gyorsítókulcs használata extra adatforgalmat igényelhet</string>
+  <string name="morphe_cast_ad_free_speakers_title">Hangszórok megjelenítése a Cast menüben</string>
+  <string name="morphe_cast_ad_free_speakers_summary">A Cast hangszórokat, sztereópárokat és hangszórócsoportokat is felsorolja. Egyik kiválasztása esetén csak a videó hangja lesz lejátszva</string>
   <string name="morphe_cast_ad_free_stop">Továbbítás leállítása</string>
   <string name="morphe_disable_tv_autoconnect_title">Automatikus TV-csatlakozás kikapcsolása</string>
   <string name="morphe_disable_tv_autoconnect_summary">Az alkalmazás nem csatlakozik önmagától olyan TV-hez, amely ugyanazzal a fiókkal játszik egy videót, és nem nyitja meg a TV távirányítóját</string>
@@ -210,6 +212,9 @@ Export mappa: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">A hírfolyam videóján bárhol koppintás és hosszú nyomás nyitja meg a menüjét</string>
   <string name="morphe_feed_watch_later_button_title">Megtekintés később gomb megjelenítése a bélyegképeken</string>
   <string name="morphe_feed_watch_later_button_summary">A hírfolyam videóinak bélyegképein megjelenik egy Később megnézem gomb, pipával, ha a videó mentve van. A rákoppintás menti vagy eltávolítja a videót, a hosszú nyomás pedig megnyitja a Lejátszási listába mentés lehetőséget</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Feed videómenü sorrendje</string>
+  <string name="morphe_feed_flyout_order_summary">Húzd a téteket, hogy megváltoztasd a sorrendjüket a feedek videó felugró menüjében</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptikus visszajelzés</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Fejezetek haptikus visszajelzésének letiltása</string>
@@ -810,6 +815,8 @@ A Beállítások eléréséhez engedélyezze a Beállítások gombot itt:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ez teljesen elrejti a navigációs sávot, beleértve a \"Saját\" fület is.
 
 A Beállítások eléréséhez aktiválja a Beállítások gombot a Navigáció → Eszköztár → Beállítások gomb megjelenítése menüpontban"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Üzenetek gomb elrejtése</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Új tartalom pont elrejtése</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Értesítések gomb elrejtése</string>
@@ -2932,6 +2939,9 @@ Az automatikus rögzítés abbamarad incognito módban, amikor a fiókazonosság
   <string name="morphe_restore_old_speed_menu_title">Régi lejátszási sebesség menü visszaállítása</string>
   <string name="morphe_speed_tap_and_hold_title">Lejátszási sebesség érintéssel és nyomva tartással</string>
   <string name="morphe_speed_tap_and_hold_summary">Állítsa be a sebességszorzót, amikor a képernyőt nyomva tartja; 0-ra állítva letiltható</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Maradék idő megjelenítése</string>
+  <string name="morphe_show_remaining_time_summary">Megjeleníti a videohossz mellett a jelenlegi lejátszási sebességnél eltelt hátralévő időt</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Használj normál sebességet a zenéhez</string>
   <string name="morphe_disable_playback_speed_music_summary">A zenei videók mindig 1,0-s sebességgel legyenek lejátszva</string>

@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Làm mờ</string>
   <string name="morphe_post_card_buttons_entry_clear">Xóa</string>
   <string name="morphe_post_card_buttons_entry_color">Màu</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Xem trước các hình dạng và tiêu đề</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Kiểu góc</string>
+  <string name="morphe_corner_style_summary">Độ bo góc của các hộp, hình ảnh, trang và menu. Các hình tròn và nút hình viên thuốc sẽ không thay đổi</string>
+  <string name="morphe_corner_style_entry_reddit">Mặc định của Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">Bo tròn hơn</string>
+  <string name="morphe_corner_style_entry_expressive">Cách điệu</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Hình dạng ảnh đại diện</string>
+  <string name="morphe_avatar_shape_summary">Hình dạng của ảnh người dùng và cộng đồng hình tròn</string>
+  <string name="morphe_avatar_shape_entry_reddit">Mặc định của Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Hình vuông bo góc</string>
+  <string name="morphe_avatar_shape_entry_square">Hình vuông</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Kiểu tiêu đề</string>
+  <string name="morphe_title_style_summary">Kích thước và độ đậm của tiêu đề trang và đề mục. Tiêu đề bài đăng không thay đổi</string>
+  <string name="morphe_title_style_entry_reddit">Mặc định của Reddit</string>
+  <string name="morphe_title_style_entry_larger">Lớn hơn</string>
+  <string name="morphe_title_style_entry_expressive">Sinh động</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Ảnh đại diện chất lượng cao</string>
   <string name="morphe_high_quality_avatars_summary">Hiển thị ảnh đại diện của người dùng ở độ phân giải đầy đủ</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Chiều rộng</string>
   <string name="morphe_glass_navigation_bar_width_summary">Chiều rộng của thanh điều hướng và các nút của nó trên điện thoại</string>
   <string name="morphe_navigation_bar_preview">Xem trước thanh điều hướng</string>
+  <string name="morphe_top_bar_preview_home">Xem trước thanh trên cùng</string>
+  <string name="morphe_top_bar_preview_scrolling">Xem trước thanh trạng thái</string>
+  <string name="morphe_top_bar_preview_community">Xem trước tiêu đề cộng đồng</string>
+  <string name="morphe_home_tabs_preview">Xem trước các tab bảng tin trang chủ</string>
+  <string name="morphe_search_bar_preview">Xem trước thanh tìm kiếm</string>
+  <string name="morphe_home_tab_for_you">Dành cho bạn</string>
+  <string name="morphe_home_tab_following">Đang theo dõi</string>
+  <string name="morphe_search_bar_preview_ask">Hỏi</string>
+  <string name="morphe_post_buttons_preview">Xem trước các nút của bài viết</string>
+  <string name="morphe_post_details_preview">Xem trước các bài viết trong bảng tin</string>
+  <string name="morphe_comment_preview">Xem trước bình luận</string>
+  <string name="morphe_preview_flair">Nhãn</string>
+  <string name="morphe_preview_views">1,2k lượt xem</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Luôn hiển thị Ẩn</string>
   <string name="morphe_always_show_hide_summary">Hiển thị Ẩn trong menu của các bài viết trên bảng tin, cũng như khi Reddit hiển thị các tùy chọn đề xuất như \'Hiển thị ít bài viết như thế này hơn\'</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Hiển thị nút Tạo bài viết trong các cộng đồng khi mục Tạo bị xóa khỏi thanh điều hướng</string>
   <string name="morphe_subreddit_create_button_label">Tạo bài viết</string>
   <string name="morphe_subreddit_create_button_description">Tạo bài viết trong r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Ẩn phần \'Mọi người cũng tìm kiếm\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Ẩn phần \'Mọi người cũng tìm kiếm\' khỏi kết quả tìm kiếm</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Ẩn đề xuất tìm kiếm \'Dành cho bạn\'</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Ẩn phần \'Dành cho bạn\' khi mở tìm kiếm</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Ẩn các bài đăng đã ghim</string>
   <string name="morphe_hide_pinned_posts_summary">Ẩn các bài đăng đã ghim trong feed của subreddit</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Tắt hộp thoại chụp màn hình</string>
   <string name="morphe_disable_screenshot_popup_summary">Tắt hộp thoại xuất hiện khi chụp màn hình</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Chiều cao thanh tìm kiếm trang chủ</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (mặc định)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Đường viền thanh tìm kiếm Trang chủ</string>
+  <string name="morphe_search_bar_outline_entry_original">Gốc</string>
+  <string name="morphe_search_bar_outline_entry_gray">Xám</string>
+  <string name="morphe_search_bar_outline_entry_theme">Màu nhấn của chủ đề (màu xám nếu không đặt màu nhấn)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Ẩn logo thanh tìm kiếm</string>
   <string name="morphe_hide_search_bar_logo_summary">Ẩn logo Reddit trên thanh tìm kiếm</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Cam nhạt</string>
   <string name="morphe_theme_entry_light_red">Đỏ nhạt</string>
   <string name="morphe_theme_accent_title">Màu nổi bật</string>
-  <string name="morphe_theme_accent_summary">Liên kết, phần làm nổi bật, lượt bình chọn lên và các nút được tô màu</string>
+  <string name="morphe_theme_accent_summary">Liên kết, phần nổi bật và các nút được lấp đầy</string>
   <string name="morphe_theme_accent_color_title">Tùy chỉnh màu sắc nổi bật</string>
-  <string name="morphe_theme_accent_color_summary">Màu của các liên kết, phần làm nổi bật, màu cam của lượt bình chọn lên và các nút được đổ màu</string>
+  <string name="morphe_theme_accent_color_summary">Màu của liên kết, phần làm nổi bật và các nút được lấp đầy</string>
   <string name="morphe_theme_dark_title">Chủ đề tối: nền chính</string>
   <string name="morphe_theme_dark_ai_hint">Thay đổi màu trang ở chế độ tối, bao gồm cả màu đen thuần AMOLED hoặc Catppuccin</string>
   <string name="morphe_theme_dark_summary">Trang bài viết, bài viết và bình luận</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">Trường tìm kiếm, nút và các hộp nổi của chủ đề sáng</string>
   <string name="morphe_theme_logo_title">Đổi màu logo Reddit</string>
   <string name="morphe_theme_logo_summary">Logo Reddit sử dụng màu sắc nổi bật thay vì màu cam. Với màu sắc nổi bật tùy chỉnh, nó sẽ sử dụng màu chính của hình nền của bạn</string>
+  <string name="morphe_theme_upvote_title">Màu bình chọn lên</string>
+  <string name="morphe_theme_upvote_summary">Bình chọn lên sử dụng màu nhấn thay vì màu cam</string>
   <string name="morphe_theme_cards_title">Chủ đề</string>
   <string name="morphe_theme_cards_hint">Một chạm để thiết lập mọi màu sắc</string>
   <string name="morphe_theme_card_theme">chủ đề %s</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">Thanh trên cùng, tab và khu vực xung quanh các bài đăng</string>
   <string name="morphe_theme_role_background_hint">Trang bài đăng, bài đăng và bình luận</string>
   <string name="morphe_theme_role_boxes_hint">Hình ảnh, ảnh đại diện, biểu tượng cộng đồng và các trường đã điền</string>
-  <string name="morphe_theme_role_accent_hint">Liên kết, Tham gia, bình chọn lên và tab được chọn</string>
+  <string name="morphe_theme_role_accent_hint">Liên kết, Tham gia và tab được chọn</string>
   <string name="morphe_theme_picker_both">%s · sáng và tối</string>
   <string name="morphe_theme_picker_light">%s · sáng</string>
   <string name="morphe_theme_picker_dark">%s · tối</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">Biểu tượng và ảnh đại diện</string>
   <string name="morphe_appearance_section_post_cards_title">Nguồn cấp và thẻ bài đăng</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kiểu thẻ, thẻ bo tròn, kích thước phương tiện và lưới máy tính bảng</string>
+  <string name="morphe_appearance_section_shapes_title">Hình dạng và văn bản</string>
+  <string name="morphe_appearance_shapes_screen_summary">Góc, ảnh đại diện và tiêu đề</string>
   <string name="morphe_appearance_section_theme_title">Chủ đề</string>
   <string name="morphe_appearance_theme_screen_summary">Chủ đề, xem trước và màu sắc</string>
   <string name="morphe_app_downgrade_dialog_message">"Bản cài đặt Reddit này đã bị hạ cấp từ &lt;b&gt;%1$s&lt;/b&gt; xuống &lt;b&gt;%2$s&lt;/b&gt;

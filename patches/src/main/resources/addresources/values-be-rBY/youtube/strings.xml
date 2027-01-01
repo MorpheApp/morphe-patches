@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">На прыладу Cast адпраўляецца найвышэйшая якасць. Пры павольнай сетцы працуе ніжэйшая якасць</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Папярэдняя буферызацыя падчас трансляцыі</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Загружае да 20 секунд наперад, каб паменшыць зніжэнне якасці пры высокай затрымцы. Пярамотванне можа спатрэбіць дадатковыя даныя</string>
+  <string name="morphe_cast_ad_free_speakers_title">Паказваць дынамікі ў меню Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Таксама паказваюцца дынамікі Cast, стэрыяпары і групы дынамікаў. Пры выбары аднаго з іх будзе праігравацца толькі аўдыядарожка відэа</string>
   <string name="morphe_cast_ad_free_stop">Спыніць трансляцыю</string>
   <string name="morphe_disable_tv_autoconnect_title">Адключыць аўтаматычнае падключэнне да ТБ</string>
   <string name="morphe_disable_tv_autoconnect_summary">Праграма не падключаецца самастойна да ТБ, на якой відэа прайграецца з таго ж уліковага запісу, і не адкрывае дыстанцыйны пульт ТБ</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">Доўгае націсканне ў любым месці відэа ў стужцы адкрывае яго меню</string>
   <string name="morphe_feed_watch_later_button_title">Паказваць кнопку \"Глядзець пазней\" на мініятурах</string>
   <string name="morphe_feed_watch_later_button_summary">Кнопка \"Глядзець пазней\" паказваецца на мініятурах відэа ў стужцы, з адзнакай праверкі, калі відэа захавана. Націскане на яе захоўвае або выдаляе відэа, а націсканне і ўтрыманне адкрывае \"Захаваць у плэйліст\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Порадак меню відэа ў стужцы</string>
+  <string name="morphe_feed_flyout_order_summary">Перацягвайце элементы, каб змяніць іх парадак у выпадаючым меню відэа ў стужках</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Тактыльны водгук</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Выключаць тактыльны водгук раздзелаў</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Гэта цалкам схавае панэль навігацыі, уключаючы ўкладку \"Вы\".
 
 Каб атрымаць доступ да Налад, уключыце кнопку Налад праз Навігацыя → Панэль інструментаў → Паказваць кнопку Налад"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Схаваць кнопку \"Паведамленні\"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Схаваць кропку новага кантэнту</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Схаваць кнопку \"Апавяшчэнні\"</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">Аднавіць старое меню хуткасці прайгравання</string>
   <string name="morphe_speed_tap_and_hold_title">Націскаць і ўтрымліваць хуткасць прайгравання</string>
   <string name="morphe_speed_tap_and_hold_summary">Усталюйце множнік хуткасці пры націсканні і ўтрымліванні экрана; усталюйце 0, каб адключыць</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Паказваць засталы час</string>
+  <string name="morphe_show_remaining_time_summary">Паказвае час, які застаўся пры бягучай хуткасці прайгравання, побач з працягласцю відэа</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Выкарыстоўваць звычайную хуткасць для музыкі</string>
   <string name="morphe_disable_playback_speed_music_summary">Заўсёды прайграваць музычныя кліпы з хуткасцю 1.0x</string>

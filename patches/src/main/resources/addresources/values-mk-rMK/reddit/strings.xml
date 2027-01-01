@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Матирано</string>
   <string name="morphe_post_card_buttons_entry_clear">Прозирно</string>
   <string name="morphe_post_card_buttons_entry_color">Боја</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Преглед на облиците и насловите</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Стил на аглите</string>
+  <string name="morphe_corner_style_summary">Колку се заоблени кутиите, сликите, листовите и менијата. Круговите и копчињата во форма на пилула остануваат исти</string>
+  <string name="morphe_corner_style_entry_reddit">Reddit стандардно</string>
+  <string name="morphe_corner_style_entry_rounder">Позаоблен</string>
+  <string name="morphe_corner_style_entry_expressive">Експресивен</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Форма на аватар</string>
+  <string name="morphe_avatar_shape_summary">Форма на кружните слики на корисниците и заедниците</string>
+  <string name="morphe_avatar_shape_entry_reddit">Стандардно за Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Мек квадрат</string>
+  <string name="morphe_avatar_shape_entry_square">Квадрат</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Стил на насловот</string>
+  <string name="morphe_title_style_summary">Големина и тежина на насловите и заглавијата на страниците. Насловите на објавите остануваат исти</string>
+  <string name="morphe_title_style_entry_reddit">Стандардно за Reddit</string>
+  <string name="morphe_title_style_entry_larger">Поголемо</string>
+  <string name="morphe_title_style_entry_expressive">Експресивно</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари со висок квалитет</string>
   <string name="morphe_high_quality_avatars_summary">Прикажува кориснички аватари во полна резолуција</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Ширина</string>
   <string name="morphe_glass_navigation_bar_width_summary">Ширина на навигациската лента и нејзините копчиња на телефоните</string>
   <string name="morphe_navigation_bar_preview">Преглед на навигацијата</string>
+  <string name="morphe_top_bar_preview_home">Преглед на горната лента</string>
+  <string name="morphe_top_bar_preview_scrolling">Преглед на лентата за статус</string>
+  <string name="morphe_top_bar_preview_community">Преглед на заглавието на заедницата</string>
+  <string name="morphe_home_tabs_preview">Преглед на раздвоеките на почетниот фид</string>
+  <string name="morphe_search_bar_preview">Преглед на лентата за пребарување</string>
+  <string name="morphe_home_tab_for_you">За вас</string>
+  <string name="morphe_home_tab_following">Следење</string>
+  <string name="morphe_search_bar_preview_ask">Прашај</string>
+  <string name="morphe_post_buttons_preview">Преглед на копчињата за објава</string>
+  <string name="morphe_post_details_preview">Преглед на објави во фидот</string>
+  <string name="morphe_comment_preview">Преглед на коментари</string>
+  <string name="morphe_preview_flair">Флејр</string>
+  <string name="morphe_preview_views">1.2k прегледи</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Секогаш прикажи Криј</string>
   <string name="morphe_always_show_hide_summary">Прикажува \"Скриј\" во менито на објавите во фидот, исто така и кога Reddit прикажува опции за препорака како \"Прикажи помалку објави како оваа\"</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Прикажува копче за креирање објава во заедниците кога опцијата Креирај е отстранета од навигациската лента</string>
   <string name="morphe_subreddit_create_button_label">Креирај објава</string>
   <string name="morphe_subreddit_create_button_description">Креирај објава во r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Скриј ја секцијата \"Луѓето пребаруваат и за\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Ја крие секцијата \"Луѓето пребаруваат и за\" од резултатите од пребарувањето</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Скриј предлози за пребарување „За тебе“</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Го крие делот „За тебе“ при отворање на пребарувањето</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Криење на закачени објави</string>
   <string name="morphe_hide_pinned_posts_summary">Крие закачени објави во фидовите на subreddit</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Исклучи искачувачки прозорец за screenshots</string>
   <string name="morphe_disable_screenshot_popup_summary">Го исклучува искачувачкиот прозорец што се појавува кога се прави screenshot</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Висина на лентата за пребарување на почетната страница</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (стандардно)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Контура на лентата за пребарување на почетната страница</string>
+  <string name="morphe_search_bar_outline_entry_original">Оригинална</string>
+  <string name="morphe_search_bar_outline_entry_gray">Сива</string>
+  <string name="morphe_search_bar_outline_entry_theme">Акцент на темата (сива ако не е поставен акцент)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Скриј го логото во лентата за пребарување</string>
   <string name="morphe_hide_search_bar_logo_summary">Го крие логото на Reddit во лентата за пребарување</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Светло портокалова</string>
   <string name="morphe_theme_entry_light_red">Светло црвена</string>
   <string name="morphe_theme_accent_title">Акцентна боја</string>
-  <string name="morphe_theme_accent_summary">Линкови, истакнати делови, гласања и пополнети копчиња</string>
+  <string name="morphe_theme_accent_summary">Врски, истакнути делови и пополнети копчиња</string>
   <string name="morphe_theme_accent_color_title">Прилагодена акцентна боја</string>
-  <string name="morphe_theme_accent_color_summary">Боја на врските, истакнатите делови, портокалата боја за гласање нагоре и полните копчиња</string>
+  <string name="morphe_theme_accent_color_summary">Боја на врските, истакнатите делови и пополнетите копчиња</string>
   <string name="morphe_theme_dark_title">Темна тема: главна позадина</string>
   <string name="morphe_theme_dark_ai_hint">Промени ја бојата на страницата во темна тема, вклучувајќи чиста црна AMOLED или Catppuccin</string>
   <string name="morphe_theme_dark_summary">Лист за објави, објави и коментари</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">Поле за пребарување, копчиња и издигнати полиња на светлата тема</string>
   <string name="morphe_theme_logo_title">Обој го логото на Reddit</string>
   <string name="morphe_theme_logo_summary">Логото на Reddit го користи акцентната боја наместо портокалата. Со прилагодена акцентна боја, се користи примарната боја на вашата позадинска слика</string>
+  <string name="morphe_theme_upvote_title">Боја на гласовите</string>
+  <string name="morphe_theme_upvote_summary">Гласовите ја користат акцентната боја наместо портокалова</string>
   <string name="morphe_theme_cards_title">Теми</string>
   <string name="morphe_theme_cards_hint">Еден допир ги поставува сите бои</string>
   <string name="morphe_theme_card_theme">%s тема</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">Горна лента, табови и областа околу објавите</string>
   <string name="morphe_theme_role_background_hint">Листот за објава, објавите и коментарите</string>
   <string name="morphe_theme_role_boxes_hint">Слики, аватари, икони на заедницата и пополнети полиња</string>
-  <string name="morphe_theme_role_accent_hint">Линкови, Приклучи се, гласај за и избраниот таб</string>
+  <string name="morphe_theme_role_accent_hint">Линкови, Приклучи се и избраниот табулатор</string>
   <string name="morphe_theme_picker_both">%s · светла и темна</string>
   <string name="morphe_theme_picker_light">%s · светла</string>
   <string name="morphe_theme_picker_dark">%s · темна</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">Икони и аватари</string>
   <string name="morphe_appearance_section_post_cards_title">Фид и картички за објави</string>
   <string name="morphe_appearance_post_cards_screen_summary">Стил на картички, заоблени картички, големина на медиуми и мрежа за таблет</string>
+  <string name="morphe_appearance_section_shapes_title">Облици и текст</string>
+  <string name="morphe_appearance_shapes_screen_summary">Агли, аватари и наслови</string>
   <string name="morphe_appearance_section_theme_title">Тема</string>
   <string name="morphe_appearance_theme_screen_summary">Теми, преглед и бои</string>
   <string name="morphe_app_downgrade_dialog_message">"Оваа инсталација на Reddit беше вратена од &lt;b&gt;%1$s&lt;/b&gt; на &lt;b&gt;%2$s&lt;/b&gt;

@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">最高画質でキャスト デバイスに送信されます。ネットワーク速度が遅い場合は、低画質で再生されます</string>
   <string name="morphe_cast_ad_free_read_ahead_title">キャスト中のプリバッファ</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">遅延の大きい接続での画質低下を抑えるため、最大20秒先まで読み込みます。シーク時に追加データを使用する場合があります</string>
+  <string name="morphe_cast_ad_free_speakers_title">キャストメニューにスピーカーを表示する</string>
+  <string name="morphe_cast_ad_free_speakers_summary">キャストスピーカー、ステレオペア、スピーカーグループもリストに表示されます。いずれかを選択すると、ビデオの音声のみが再生されます</string>
   <string name="morphe_cast_ad_free_stop">キャストを停止</string>
   <string name="morphe_disable_tv_autoconnect_title">テレビの自動接続を無効化</string>
   <string name="morphe_disable_tv_autoconnect_summary">このアプリは、同じアカウントで動画を再生しているテレビには自動的に接続せず、テレビのリモコンも起動しなくなります</string>
@@ -210,6 +212,9 @@ Discord アカウントでのログインが必要です"</string>
   <string name="morphe_feed_long_press_menu_summary">フィードの動画をどこでもよいので長押しすると、フライアウト メニューを開きます</string>
   <string name="morphe_feed_watch_later_button_title">サムネイルに「後で見る」ボタンを表示</string>
   <string name="morphe_feed_watch_later_button_summary">フィード動画のサムネイルに「後で見る」ボタンが表示され、保存済みの場合はチェックマークが表示されます。タップすると動画を保存または削除し、長押しすると「プレイリストに保存」が開きます</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">フィードの動画メニューの順序</string>
+  <string name="morphe_feed_flyout_order_summary">アイテムをドラッグして、フィードの動画フライアウトメニューの順序を変更してください</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">触覚フィードバック</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">チャプターの触覚フィードバックを無効化</string>
@@ -810,6 +815,8 @@ Discord アカウントでのログインが必要です"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"これにより、「マイページ」タブを含むナビゲーション バーが完全に非表示になります。
 
 設定にアクセスするには、「ナビゲーション」→「ツールバー」→「設定ボタンを表示」から設定ボタンを有効にしてください"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">メッセージボタンを非表示</string>
   <string name="morphe_hide_navigation_new_content_dot_title">通知ドットを非表示</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">通知ボタンを非表示</string>
@@ -2933,6 +2940,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">以前の再生速度メニューに戻す</string>
   <string name="morphe_speed_tap_and_hold_title">長押し倍速再生の速度</string>
   <string name="morphe_speed_tap_and_hold_summary">画面を長押ししたときの再生速度を設定します。0 に設定すると、長押し倍速再生そのものが無効になります</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">残り時間を表示</string>
+  <string name="morphe_show_remaining_time_summary">現在の再生速度での残り時間を、動画の長さの隣に表示します</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">音楽動画を通常速度で再生</string>
   <string name="morphe_disable_playback_speed_music_summary">音楽動画を常に 1.0 倍速で再生します</string>

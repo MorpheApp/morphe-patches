@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Матавае</string>
   <string name="morphe_post_card_buttons_entry_clear">Ачысціць</string>
   <string name="morphe_post_card_buttons_entry_color">Колер</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Праглед фігур і загалоўкаў</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Стыль вугලікаў</string>
+  <string name="morphe_corner_style_summary">Насколько закругленыя будуць скрыні, малюнкі, лісты і меню. Колы і кнопкі-пілюлі застаюцца без змен</string>
+  <string name="morphe_corner_style_entry_reddit">Стандартны Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">Закруглены</string>
+  <string name="morphe_corner_style_entry_expressive">Экспрэсіўны</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Форма аватара</string>
+  <string name="morphe_avatar_shape_summary">Форма круглых выяваў карыстальнікаў і супольнасцей</string>
+  <string name="morphe_avatar_shape_entry_reddit">Па adaption Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Мяккі квадрат</string>
+  <string name="morphe_avatar_shape_entry_square">Квадрат</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Стыль загалоўкаў</string>
+  <string name="morphe_title_style_summary">Памер і тоўшчыня загалоўкаў старон і раздзелаў. Загалоўкі пастоў застаюцца нязменнымі</string>
+  <string name="morphe_title_style_entry_reddit">Стандартны Reddit</string>
+  <string name="morphe_title_style_entry_larger">Большы</string>
+  <string name="morphe_title_style_entry_expressive">Экспрэсіўны</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Выявы аватарў высокай якасці</string>
   <string name="morphe_high_quality_avatars_summary">Паказвае аватары карыстальнікаў у поўным разрозненні</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Шырыня</string>
   <string name="morphe_glass_navigation_bar_width_summary">Шырыня панэлі навігацыі і яе кнопак на тэлефонах</string>
   <string name="morphe_navigation_bar_preview">Папярэдні прагляд панэлі навігацыі</string>
+  <string name="morphe_top_bar_preview_home">Папярэдні прагляд верхняй панэлі</string>
+  <string name="morphe_top_bar_preview_scrolling">Папярэдні прагляд панэлі статусу</string>
+  <string name="morphe_top_bar_preview_community">Папярэдні прагляд загалоўка супольнасці</string>
+  <string name="morphe_home_tabs_preview">Папярэдні прагляд ўкладак галоўнай стужкі</string>
+  <string name="morphe_search_bar_preview">Папярэдні прагляд панэлі пошуку</string>
+  <string name="morphe_home_tab_for_you">Для вас</string>
+  <string name="morphe_home_tab_following">Падпіскі</string>
+  <string name="morphe_search_bar_preview_ask">Спытаць</string>
+  <string name="morphe_post_buttons_preview">Папярэдні прагляд кнопак паста</string>
+  <string name="morphe_post_details_preview">Папярэдні прагляд пастоў у стужцы</string>
+  <string name="morphe_comment_preview">Папярэдні прагляд каментарыяў</string>
+  <string name="morphe_preview_flair">Флэр</string>
+  <string name="morphe_preview_views">1,2 тыс. праглядаў</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Заўсёды паказваць «Схаваць»</string>
   <string name="morphe_always_show_hide_summary">Паказвае пункт «Схаваць» у меню пастоў стужкі, а таксама калі Reddit паказвае варыянты рэкамендацый, такія як «Паказваць менш падобных пастоў»</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Паказвае кнопку стварэння паста ў супольнасцях, калі пункт \"Стварыць\" выдалены з панэлі навігацыі</string>
   <string name="morphe_subreddit_create_button_label">Стварыць паст</string>
   <string name="morphe_subreddit_create_button_description">Стварыць паст у r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Схаваць раздзел \"Іншыя таксама шукаюць\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Схаваць раздзел \"Іншыя таксама шукаюць\" з вынікаў пошуку</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Схаваць прапановы пошуку \"Для вас\"</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Схавае раздзел \"Для вас\" пры адкрыцці пошуку</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Схаваць замацаваныя пасты</string>
   <string name="morphe_hide_pinned_posts_summary">Схаваць замацаваныя пасты ў стужках сабрэдытоў</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Адключыць ўсплывальнае акно скрыншота</string>
   <string name="morphe_disable_screenshot_popup_summary">Адключае ўсплывальнае акно, якое з\'яўляецца пры стварэнні скрыншота</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Вышыня паналі пошуку на галоўнай старонцы</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (па змаўчанні)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Контур панэлі пошуку на галоўнай старонцы</string>
+  <string name="morphe_search_bar_outline_entry_original">Арыгінальны</string>
+  <string name="morphe_search_bar_outline_entry_gray">Шэры</string>
+  <string name="morphe_search_bar_outline_entry_theme">Акцэнт тэмы (шэры, калі акцэнт не выбраны)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Схаваць лагатып у палі пошуку</string>
   <string name="morphe_hide_search_bar_logo_summary">Схаваць лагатып Reddit у палі пошуку</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Святлы памаранчавы</string>
   <string name="morphe_theme_entry_light_red">Святла-чырвоны</string>
   <string name="morphe_theme_accent_title">Акцэнтны колер</string>
-  <string name="morphe_theme_accent_summary">Спасылкі, падсвечкі, галасы «за» і запоўнены кнопкі</string>
+  <string name="morphe_theme_accent_summary">Спасылкі, падсветкі і запоўнены кнопкі</string>
   <string name="morphe_theme_accent_color_title">Свой акцэнтны колер</string>
-  <string name="morphe_theme_accent_color_summary">Колер спасылак, падсветкі, аранжавага колеру галасавання \"за\" і запоўненых кнопак</string>
+  <string name="morphe_theme_accent_color_summary">Колер спасылак, падсветак і запоўненых кнопак</string>
   <string name="morphe_theme_dark_title">Цёмная тэма: асноўны фон</string>
   <string name="morphe_theme_dark_ai_hint">Змяніць колер старонкі ў цёмным рэжыме, уключаючы чысты чорны AMOLED або Catppuccin</string>
   <string name="morphe_theme_dark_summary">Панэль поста, пасты і каментары</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">Поле пошуку, кнопкі і выпуклыя поля светлай тэмы</string>
   <string name="morphe_theme_logo_title">Абравіце лагатып Reddit у колер</string>
   <string name="morphe_theme_logo_summary">Логотып Reddit выкарыстоўвае акцэнтны колер замест аранжавага. Пры выкарыстанні ўласнага акцэнтнага колеру выкарыстоўваецца асноўны колер вашых шпалер</string>
+  <string name="morphe_theme_upvote_title">Колер галасаў \"за\"</string>
+  <string name="morphe_theme_upvote_summary">Для галасаў \"за\" выкарыстоўваецца акцэнтны колер замест памаранчавага</string>
   <string name="morphe_theme_cards_title">Тэмы</string>
   <string name="morphe_theme_cards_hint">Адзін націск усталёўвае ўсе колеры</string>
   <string name="morphe_theme_card_theme">тэма %s</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">Верхняя панэль, ўкладкі і вобласць вакол пастоў</string>
   <string name="morphe_theme_role_background_hint">Ліст паста, пасты і каментары</string>
   <string name="morphe_theme_role_boxes_hint">Выявы, аватары, іконкі супольнасцей і запоўнены полі</string>
-  <string name="morphe_theme_role_accent_hint">Спасылкі, «Далучыцца», галасаванне «за» і выбраная ўкладка</string>
+  <string name="morphe_theme_role_accent_hint">Спасылкі, кнопка \"Далучыцца\" і выбраная ўкладка</string>
   <string name="morphe_theme_picker_both">%s · светлы і цёмны</string>
   <string name="morphe_theme_picker_light">%s · светлы</string>
   <string name="morphe_theme_picker_dark">%s · цёмны</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">Значкі і аватары</string>
   <string name="morphe_appearance_section_post_cards_title">Стужка і карткі допісаў</string>
   <string name="morphe_appearance_post_cards_screen_summary">Стыль картак, закругленыя карткі, памер мультымедыя і сетка для планшэта</string>
+  <string name="morphe_appearance_section_shapes_title">Формы і тэкст</string>
+  <string name="morphe_appearance_shapes_screen_summary">Куты, аватары і загалоўкі</string>
   <string name="morphe_appearance_section_theme_title">Тэма</string>
   <string name="morphe_appearance_theme_screen_summary">Тэмы, перадпрагляд і колеры</string>
   <string name="morphe_app_downgrade_dialog_message">"Гэтая ўсталёўка Reddit была паніжана з &lt;b&gt;%1$s&lt;/b&gt; да &lt;b&gt;%2$s&lt;/b&gt;

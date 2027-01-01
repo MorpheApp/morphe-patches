@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Θολό</string>
   <string name="morphe_post_card_buttons_entry_clear">Διαφανές</string>
   <string name="morphe_post_card_buttons_entry_color">Χρωματιστή</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Προεπισκόπηση των σχημάτων και των τίτλων</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Στιλ γωνίας</string>
+  <string name="morphe_corner_style_summary">Πόσο στρογγυλεμένα είναι τα πλαίσια, οι εικόνες, τα φύλλα και τα μενού. Οι κύκλοι και τα κουμπιά σε σχήμα χαπιού παραμένουν τα ίδια</string>
+  <string name="morphe_corner_style_entry_reddit">Προεπιλογή Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">Στρογγυλεμένο</string>
+  <string name="morphe_corner_style_entry_expressive">Εκφραστικό</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Σχήμα avatar</string>
+  <string name="morphe_avatar_shape_summary">Σχήμα των κυκλικών εικόνων χρηστών και κοινοτήτων</string>
+  <string name="morphe_avatar_shape_entry_reddit">Προεπιλογή Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Ήπιο τετράγωνο</string>
+  <string name="morphe_avatar_shape_entry_square">Τετράγωνο</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Στυλ τίτλου</string>
+  <string name="morphe_title_style_summary">Μέγεθος και πάχος τίτλων σελίδων και επικεφαλίδων. Οι τίτλοι των αναρτήσεων παραμένουν ίδιοι</string>
+  <string name="morphe_title_style_entry_reddit">Προεπιλογή Reddit</string>
+  <string name="morphe_title_style_entry_larger">Μεγαλύτερο</string>
+  <string name="morphe_title_style_entry_expressive">Εκφραστικό</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar υψηλής ποιότητας</string>
   <string name="morphe_high_quality_avatars_summary">Εμφανίζει τα avatar των χρηστών σε πλήρη ανάλυση</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Πλάτος</string>
   <string name="morphe_glass_navigation_bar_width_summary">Πλάτος της γραμμής πλοήγησης και των κουμπιών της σε τηλέφωνα</string>
   <string name="morphe_navigation_bar_preview">Προεπισκόπηση της γραμμής πλοήγησης</string>
+  <string name="morphe_top_bar_preview_home">Προεπισκόπηση της üst μπάρας</string>
+  <string name="morphe_top_bar_preview_scrolling">Προεπισκόπηση της μπάρας κατάστασης</string>
+  <string name="morphe_top_bar_preview_community">Προεπισκόπηση κεφαλίδας κοινότητας</string>
+  <string name="morphe_home_tabs_preview">Προεπισκόπηση καρτελών ροής αρχικής</string>
+  <string name="morphe_search_bar_preview">Προεπισκόπηση της μπάρας αναζήτησης</string>
+  <string name="morphe_home_tab_for_you">Για εσάς</string>
+  <string name="morphe_home_tab_following">Ακολουθούμενοι</string>
+  <string name="morphe_search_bar_preview_ask">Ρώτησε</string>
+  <string name="morphe_post_buttons_preview">Προεπισκόπηση κουμπιών ανάρτησης</string>
+  <string name="morphe_post_details_preview">Προεπισκόπηση αναρτήσεων στο feed</string>
+  <string name="morphe_comment_preview">Προεπισκόπηση σχολίων</string>
+  <string name="morphe_preview_flair">Flair</string>
+  <string name="morphe_preview_views">1,2χιλ. προβολές</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Πάντα εμφάνιση της επιλογής Απόκρυψη</string>
   <string name="morphe_always_show_hide_summary">Εμφανίζει την επιλογή Απόκρυψη στο μενού των αναρτήσεων της ροής, καθώς και όταν το Reddit εμφανίζει επιλογές συστάσεων όπως \"Εμφάνιση λιγότερων αναρτήσεων σαν αυτή\"</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Εμφανίζει ένα κουμπί Δημιουργίας ανάρτησης στις κοινότητες όταν η Δημιουργία αφαιρεθεί από τη γραμμή πλοήγησης</string>
   <string name="morphe_subreddit_create_button_label">Δημιουργία ανάρτησης</string>
   <string name="morphe_subreddit_create_button_description">Δημιουργία ανάρτησης στο r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Απόκρυψη της ενότητας \"Άλλοι αναζητούν επίσης\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Απόκρυψη της ενότητας \"Άλλοι αναζητούν επίσης\" από τα αποτελέσματα αναζήτησης</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Απόκρυψη προτάσεων αναζήτησης \"Για εσάς\"</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Κρύβει την ενότητα \"Για εσάς\" κατά το άνοιγμα της αναζήτησης</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Απόκρυψη καρφιτσωμένων δημοσιεύσεων</string>
   <string name="morphe_hide_pinned_posts_summary">Απόκρυψη καρφιτσωμένων δημοσιεύσεων στα feeds των subreddit</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Απενεργοποίηση αναδυόμενου παραθύρου στη λήψη στιγμιότυπου οθόνης</string>
   <string name="morphe_disable_screenshot_popup_summary">Απενεργοποιεί το αναδυόμενο παράθυρο που εμφανίζεται κατά τη λήψη στιγμιότυπου της οθόνης</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Ύψος της γραμμής αναζήτησης στην αρχική</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (προεπιλογή)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Περίγραμμα μπάρας αναζήτησης αρχικής σελίδας</string>
+  <string name="morphe_search_bar_outline_entry_original">Αρχικό</string>
+  <string name="morphe_search_bar_outline_entry_gray">Γκρι</string>
+  <string name="morphe_search_bar_outline_entry_theme">Χρώμα έμφασης θέματος (γκρι εάν δεν έχει οριστεί χρώμα έμφασης)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Απόκρυψη λογοτύπου γραμμής αναζήτησης</string>
   <string name="morphe_hide_search_bar_logo_summary">Αποκρύπτει το λογότυπο του Reddit στη γραμμή αναζήτησης</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Ανοιχτό πορτοκαλί</string>
   <string name="morphe_theme_entry_light_red">Ανοιχτό κόκκινο</string>
   <string name="morphe_theme_accent_title">Χρώμα έμφασης</string>
-  <string name="morphe_theme_accent_summary">Σύνδεσμοι, επισημάνσεις, upvotes και γεμισμένα κουμπιά</string>
+  <string name="morphe_theme_accent_summary">Σύνδεσμοι, επισημάνσεις και γεμισμένα κουμπιά</string>
   <string name="morphe_theme_accent_color_title">Προσαρμοσμένο χρώμα έμφασης</string>
-  <string name="morphe_theme_accent_color_summary">Χρώμα συνδέσμων, επισημάνσεων, του πορτοκαλί χρώματος των upvote και των γεμισμένων κουμπιών</string>
+  <string name="morphe_theme_accent_color_summary">Χρώμα συνδέσμων, επισημάνσεων και γεμισμένων κουμπιών</string>
   <string name="morphe_theme_dark_title">Σκούρο θέμα: κύριο φόντο</string>
   <string name="morphe_theme_dark_ai_hint">Αλλαγή του χρώματος της σελίδας σε σκοτεινή λειτουργία, συμπεριλαμβανομένου του καθαρού μαύρου AMOLED ή του Catppuccin</string>
   <string name="morphe_theme_dark_summary">Φύλλο ανάρτησης, αναρτήσεις και σχόλια</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">Πεδίο αναζήτησης, κουμπιά και υπερυψωμένα πλαίσια του ανοιχτόχρωμου θέματος</string>
   <string name="morphe_theme_logo_title">Χρωματίστε το λογότυπο του Reddit</string>
   <string name="morphe_theme_logo_summary">Το λογότυπο του Reddit χρησιμοποιεί το χρώμα έμφασης αντί για το πορτοκαλί. Με ένα προσαρμοσμένο χρώμα έμφασης, χρησιμοποιεί το κύριο χρώμα της ταπετσαρίας σας</string>
+  <string name="morphe_theme_upvote_title">Χρώμα upvotes</string>
+  <string name="morphe_theme_upvote_summary">Τα upvotes χρησιμοποιούν το χρώμα έμφασης αντί για το πορτοκαλί</string>
   <string name="morphe_theme_cards_title">Θέματα</string>
   <string name="morphe_theme_cards_hint">Με ένα πάτημα ορίζονται όλα τα χρώματα</string>
   <string name="morphe_theme_card_theme">Θέμα %s</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">Πάνω μπάρα, καρτέλες και η περιοχή γύρω από τις δημοσιεύσεις</string>
   <string name="morphe_theme_role_background_hint">Το φύλλο της δημοσίευσης, οι δημοσιεύσεις και τα σχόλια</string>
   <string name="morphe_theme_role_boxes_hint">Εικόνες, avatar, εικονίδια κοινοτήτων και συμπληρωμένα πεδία</string>
-  <string name="morphe_theme_role_accent_hint">Σύνδεσμοι, Εγγραφή, upvote και η επιλεγμένη καρτέλα</string>
+  <string name="morphe_theme_role_accent_hint">Σύνδεσμοι, Εγγραφή και η επιλεγμένη καρτέλα</string>
   <string name="morphe_theme_picker_both">%s · ανοιχτό και σκούρο</string>
   <string name="morphe_theme_picker_light">%s · ανοιχτό</string>
   <string name="morphe_theme_picker_dark">%s · σκούρο</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">Εικονίδια και αβατάρ</string>
   <string name="morphe_appearance_section_post_cards_title">Ροή και κάρτες αναρτήσεων</string>
   <string name="morphe_appearance_post_cards_screen_summary">Στυλ καρτών, στρογγυλεμένες κάρτες, μέγεθος πολυμέσων και πλέγμα tablet</string>
+  <string name="morphe_appearance_section_shapes_title">Σχήματα και κείμενο</string>
+  <string name="morphe_appearance_shapes_screen_summary">Γωνίες, avatar και τίτλοι</string>
   <string name="morphe_appearance_section_theme_title">Θέμα</string>
   <string name="morphe_appearance_theme_screen_summary">Θέματα, προεπισκόπηση και χρώματα</string>
   <string name="morphe_app_downgrade_dialog_message">"Αυτή η εγκατάσταση του Reddit υποβαθμίστηκε από την έκδοση &lt;b&gt;%1$s&lt;/b&gt; στην έκδοση &lt;b&gt;%2$s&lt;/b&gt;

@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Бүдгэрсэн</string>
   <string name="morphe_post_card_buttons_entry_clear">Тунгалаг</string>
   <string name="morphe_post_card_buttons_entry_color">Өнгөт</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Дүрс болон гарчигуудын урьдчилан харах</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Булангийн загвар</string>
+  <string name="morphe_corner_style_summary">Хайрцаг, зураг, хуудас болон цэснүүд хэр зэрэг бөөрөнхий байхыг тохируулна. Дугуй болон капсул хэлбэрийн товчнууд хэвээр үлдэнэ</string>
+  <string name="morphe_corner_style_entry_reddit">Reddit-ийн анхны тохиргоо</string>
+  <string name="morphe_corner_style_entry_rounder">Дугуйрсан</string>
+  <string name="morphe_corner_style_entry_expressive">Илэрхий</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Аватарын хэлбэр</string>
+  <string name="morphe_avatar_shape_summary">Хэрэглэгч болон хамт олны зургийн тойрог хэлбэр</string>
+  <string name="morphe_avatar_shape_entry_reddit">Reddit-ийн анхны тохиргоо</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Зөөлөн дөрвөлжин</string>
+  <string name="morphe_avatar_shape_entry_square">Дөрвөлжин</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Гарчигны хэв маяг</string>
+  <string name="morphe_title_style_summary">Хуудасны гарчиг болон дэд гарчгийн хэмжээ, зузаан. Постын гарчиг хэвээрээ байна</string>
+  <string name="morphe_title_style_entry_reddit">Reddit-ийн анхны тохиргоо</string>
+  <string name="morphe_title_style_entry_larger">Илүү том</string>
+  <string name="morphe_title_style_entry_expressive">Илэрхийлэмжтэй</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Өндөр чанартай аватарууд</string>
   <string name="morphe_high_quality_avatars_summary">Хэрэглэгчийн аватаруудыг бүтэн нягтралтайгаар харуулна</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Өргөн</string>
   <string name="morphe_glass_navigation_bar_width_summary">Утасны навигацийн самбар болон түүний товчлууруудын өргөн</string>
   <string name="morphe_navigation_bar_preview">Навигацийн панелийн урьдчилан харуулах хэсэг</string>
+  <string name="morphe_top_bar_preview_home">Дээд хэсгийн урсгалын урьдчилсан харагдлага</string>
+  <string name="morphe_top_bar_preview_scrolling">Төлөвийн мэдээллийн зургооны урьдчилсан харагдлага</string>
+  <string name="morphe_top_bar_preview_community">Хамт олны толгой хэсгийн урьдчилсан харагдлага</string>
+  <string name="morphe_home_tabs_preview">Нүүр хуудасны feed таб-ын урьдчилсан харагдлага</string>
+  <string name="morphe_search_bar_preview">Хайлтын хэсгийн урьдчилсан харагдлага</string>
+  <string name="morphe_home_tab_for_you">Танд зориулсан</string>
+  <string name="morphe_home_tab_following">Дагаж буй</string>
+  <string name="morphe_search_bar_preview_ask">Асуух</string>
+  <string name="morphe_post_buttons_preview">Пост хийх товчнуудын урьдчилсан харагдлага</string>
+  <string name="morphe_post_details_preview">Фийдийн постуудын урьдчилсан харагдлага</string>
+  <string name="morphe_comment_preview">Сэтгэгдлийн урьдчилсан харагдлага</string>
+  <string name="morphe_preview_flair">Тэмдэглэгээ</string>
+  <string name="morphe_preview_views">1.2k хандалт</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">\"Нуух\" товчийг үргэлж харуулах</string>
   <string name="morphe_always_show_hide_summary">Постуудын цэсэнд, мөн Reddit \"Ийм постуудыг багасгах\" гэх мэт санал болгох сонголтуудыг харуулж буй үед \"Нуух\" товчийг харуулна</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Навигацийн хэсгээс \"Үүсгэх\" цэсийг хассан тохиолдолд коммюнити дотор Пост үүсгэх товчийг харуулна</string>
   <string name="morphe_subreddit_create_button_label">Пост үүсгэх</string>
   <string name="morphe_subreddit_create_button_description">r/%s-д пост үүсгэх</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">\'Бусад хүмүүс мөн хайсан\' хэсгийг нуух</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Хайлтын үр дүнгээс \'Бусад хүмүүс мөн хайсан\' хэсгийг нуух</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">\'Танд зориулсан\' хайлтын саналуудыг нуух</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Хайлтыг нээх үед \'Танд зориулсан\' хэсгийг нуух</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Бэхлэгдсэн постуудыг нуух</string>
   <string name="morphe_hide_pinned_posts_summary">Subreddit-ийн feed-д бэхлэгдсэн постуудыг нуух болно</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Скриншотны цонхыг идэвхгүй болгох</string>
   <string name="morphe_disable_screenshot_popup_summary">Скриншот авах үед гарч ирэх цонхыг идэвхгүй болгоно</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Нүүр хуудасны хайлтын хэсгийн өндөр</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (үндсэн)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Нүүр хуудасны хайлтын хэсгийн хүрээ</string>
+  <string name="morphe_search_bar_outline_entry_original">Эх хувилбар</string>
+  <string name="morphe_search_bar_outline_entry_gray">Саарал</string>
+  <string name="morphe_search_bar_outline_entry_theme">Сэдвийн тодотгол (тодотгол тохируулаагүй бол саарал)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Хайлтын мөрийн логог нуух</string>
   <string name="morphe_hide_search_bar_logo_summary">Хайлтын мөрийн Reddit логог нууна</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Цайвар улбар шар</string>
   <string name="morphe_theme_entry_light_red">Цайвар улаан</string>
   <string name="morphe_theme_accent_title">Акцент өнгө</string>
-  <string name="morphe_theme_accent_summary">Холбоосууд, онцлог, дэмжлэг болон дүүргэсэн товчнууд</string>
+  <string name="morphe_theme_accent_summary">Холбооснууд, онцлох хэсгүүд болон дүүргэсэн товчнууд</string>
   <string name="morphe_theme_accent_color_title">Захиалгат акцент өнгө</string>
-  <string name="morphe_theme_accent_color_summary">Холбоос, онцлол, дэмжлэг улбараа болон дүүргэсэн товчлууруудын өнгө</string>
+  <string name="morphe_theme_accent_color_summary">Холбооснууд, онцлох хэсгүүд болон дүүргэсэн товчнуудын өнгө</string>
   <string name="morphe_theme_dark_title">Харанхуй сэдэв: үндсэн арын дэвсгэр</string>
   <string name="morphe_theme_dark_ai_hint">Харанхуй горимын хуудасны өнгийг өөрчлөх, үүнд цэвэр хар AMOLED эсвэл Catppuccin орно</string>
   <string name="morphe_theme_dark_summary">Постны хуудас, постууд болон сэтгэгдэл</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">Гэрэлтэй сэдвийн хайлтын талбар, товчлуур болон тод хайрцагнууд</string>
   <string name="morphe_theme_logo_title">Reddit логоны өнгийг өөрчлөх</string>
   <string name="morphe_theme_logo_summary">Reddit-ийн лого нь улбараа өнгөний оронд акцент өнгийг ашиглана. Захиалгат акцент өнгө сонгосон тохиолдолд дэвсгэр зургийн үндсэн өнгийг ашиглана</string>
+  <string name="morphe_theme_upvote_title">Upvote-ийн өнгө</string>
+  <string name="morphe_theme_upvote_summary">Дэмжлэг илэрхийлэх хэсэгт улбар шар өнгөний оронд акцент өнгийг ашиглах</string>
   <string name="morphe_theme_cards_title">Сэвэршээнүүд</string>
   <string name="morphe_theme_cards_hint">Нэг товшилтоор бүх өнгийг тохируулна</string>
   <string name="morphe_theme_card_theme">%s сэвэршээ</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">Дээд хэсэг, таб болон постуудын эргэн тойрон дахь хэсэг</string>
   <string name="morphe_theme_role_background_hint">Постны хуудас, постууд болон сэтгэгдэл</string>
   <string name="morphe_theme_role_boxes_hint">Зураг, аватар, нийгэмлэгийн дүрс болон бөглөсөн талбарууд</string>
-  <string name="morphe_theme_role_accent_hint">Холбоосууд, Нэгдэх, дэмжих болон сонгосон таб</string>
+  <string name="morphe_theme_role_accent_hint">Холбооснууд, Нэгдэх товч болон сонгогдсон таб</string>
   <string name="morphe_theme_picker_both">%s · гэрэлгээн ба бараан</string>
   <string name="morphe_theme_picker_light">%s · гэрэлгээн</string>
   <string name="morphe_theme_picker_dark">%s · бараан</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">Дүрс тэмдэг ба аватар</string>
   <string name="morphe_appearance_section_post_cards_title">Урсгал ба постын карт</string>
   <string name="morphe_appearance_post_cards_screen_summary">Картын загвар, дугуй булан, медиа хэмжээ ба таблет сүлжээ</string>
+  <string name="morphe_appearance_section_shapes_title">Хэлбэр болон текст</string>
+  <string name="morphe_appearance_shapes_screen_summary">Булангууд, аватар болон гарчиг</string>
   <string name="morphe_appearance_section_theme_title">Загвар</string>
   <string name="morphe_appearance_theme_screen_summary">Загварууд, урьдчилан харах ба өнгөнүүд</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit-ийн энэхүү суулгалт &lt;b&gt;%1$s&lt;/b&gt;-ээс &lt;b&gt;%2$s&lt;/b&gt; хувилбар руу буурсан байна

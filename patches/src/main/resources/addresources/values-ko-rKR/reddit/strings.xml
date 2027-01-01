@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">프로스티드</string>
   <string name="morphe_post_card_buttons_entry_clear">지우기</string>
   <string name="morphe_post_card_buttons_entry_color">컬러</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">도형 및 제목 미리보기</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">모서리 스타일</string>
+  <string name="morphe_corner_style_summary">상자, 사진, 시트 및 메뉴의 둥근 정도입니다. 원형 및 알약 모양 버튼은 그대로 유지됩니다</string>
+  <string name="morphe_corner_style_entry_reddit">Reddit 기본값</string>
+  <string name="morphe_corner_style_entry_rounder">둥글게</string>
+  <string name="morphe_corner_style_entry_expressive">표현력이 풍부하게</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">아바타 모양</string>
+  <string name="morphe_avatar_shape_summary">사용자 및 커뮤니티 사진의 둥근 모양</string>
+  <string name="morphe_avatar_shape_entry_reddit">Reddit 기본값</string>
+  <string name="morphe_avatar_shape_entry_soft_square">부드러운 정사각형</string>
+  <string name="morphe_avatar_shape_entry_square">정사각형</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">제목 스타일</string>
+  <string name="morphe_title_style_summary">페이지 제목과 헤더의 크기 및 무게. 게시물 제목은 그대로 유지됩니다</string>
+  <string name="morphe_title_style_entry_reddit">Reddit 기본값</string>
+  <string name="morphe_title_style_entry_larger">더 크게</string>
+  <string name="morphe_title_style_entry_expressive">표현력이 풍부한</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">고화질 아바타</string>
   <string name="morphe_high_quality_avatars_summary">사용자 아바타를 전체 해상도로 표시합니다</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">너비</string>
   <string name="morphe_glass_navigation_bar_width_summary">휴대전화에서 내비게이션 바와 버튼의 너비</string>
   <string name="morphe_navigation_bar_preview">네비게이션 바 미리보기</string>
+  <string name="morphe_top_bar_preview_home">상단 바 미리보기</string>
+  <string name="morphe_top_bar_preview_scrolling">상태 표시줄 미리보기</string>
+  <string name="morphe_top_bar_preview_community">커뮤니티 헤더 미리보기</string>
+  <string name="morphe_home_tabs_preview">홈 피드 탭 미리보기</string>
+  <string name="morphe_search_bar_preview">검색바 미리보기</string>
+  <string name="morphe_home_tab_for_you">추천</string>
+  <string name="morphe_home_tab_following">팔로잉</string>
+  <string name="morphe_search_bar_preview_ask">문의하기</string>
+  <string name="morphe_post_buttons_preview">게시물 버튼 미리보기</string>
+  <string name="morphe_post_details_preview">피드 내 게시물 미리보기</string>
+  <string name="morphe_comment_preview">댓글 미리보기</string>
+  <string name="morphe_preview_flair">플레어</string>
+  <string name="morphe_preview_views">조회수 1.2k</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">항상 숨기기 표시</string>
   <string name="morphe_always_show_hide_summary">피드 게시물 메뉴와 Reddit이 \"이와 유사한 게시물 적게 표시\"와 같은 추천 옵션을 표시할 때 \'숨기기\'를 표시합니다</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">내비게이션 바에서 \'만들기\'가 제거되었을 때 커뮤니티에 게시물 작성 버튼을 표시합니다</string>
   <string name="morphe_subreddit_create_button_label">게시글 만들기</string>
   <string name="morphe_subreddit_create_button_description">r/%s에 게시글 작성</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">\'관련 검색어\' 섹션 숨기기</string>
   <string name="morphe_hide_people_also_search_for_section_summary">검색 결과에서 \'관련 검색어\' 섹션을 숨깁니다</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">\'추천\' 검색 제안 숨기기</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">검색창을 열 때 \'추천\' 섹션을 숨깁니다</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">고정된 게시물 숨기기</string>
   <string name="morphe_hide_pinned_posts_summary">서브레딧 피드에서 고정된 게시물을 숨깁니다</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">스크린샷 팝업 비활성화하기</string>
   <string name="morphe_disable_screenshot_popup_summary">스크린샷 촬영 시 나타나는 팝업을 비활성화합니다</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">홈 검색창 높이</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (기본값)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">홈 검색창 외곽선</string>
+  <string name="morphe_search_bar_outline_entry_original">원본</string>
+  <string name="morphe_search_bar_outline_entry_gray">회색</string>
+  <string name="morphe_search_bar_outline_entry_theme">테마 강조색 (강조색이 설정되지 않은 경우 회색)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">검색창 로고 숨기기</string>
   <string name="morphe_hide_search_bar_logo_summary">검색창에서 Reddit 로고를 숨깁니다</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">밝은 주황색</string>
   <string name="morphe_theme_entry_light_red">밝은 빨간색</string>
   <string name="morphe_theme_accent_title">강조 색상</string>
-  <string name="morphe_theme_accent_summary">링크, 강조 표시, 추천 및 채워진 버튼</string>
+  <string name="morphe_theme_accent_summary">링크, 하이라이트 및 채우기 버튼</string>
   <string name="morphe_theme_accent_color_title">사용자 정의 강조 색상</string>
-  <string name="morphe_theme_accent_color_summary">링크, 하이라이트, 추천 오렌지색 및 채워진 버튼의 색상</string>
+  <string name="morphe_theme_accent_color_summary">링크, 하이라이트 및 채우기 버튼 색상</string>
   <string name="morphe_theme_dark_title">어두운 테마: 기본 배경</string>
   <string name="morphe_theme_dark_ai_hint">순수 블랙 AMOLED 또는 Catppuccin을 포함하여 다크 모드 페이지 색상 변경</string>
   <string name="morphe_theme_dark_summary">게시물 시트, 게시물 및 댓글</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">라이트 테마의 검색 필드, 버튼 및 돌출된 상자</string>
   <string name="morphe_theme_logo_title">Reddit 로고 색상 변경</string>
   <string name="morphe_theme_logo_summary">Reddit 로고에 오렌지색 대신 강조 색상이 사용됩니다. 사용자 정의 강조 색상을 사용하면 배경화면의 기본 색상이 사용됩니다</string>
+  <string name="morphe_theme_upvote_title">추천수 색상</string>
+  <string name="morphe_theme_upvote_summary">추천수에 주황색 대신 강조 색상을 사용합니다</string>
   <string name="morphe_theme_cards_title">테마</string>
   <string name="morphe_theme_cards_hint">한 번의 탭으로 모든 색상을 설정합니다</string>
   <string name="morphe_theme_card_theme">%s 테마</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">상단 바, 탭 및 게시물 주변 영역</string>
   <string name="morphe_theme_role_background_hint">포스트 시트, 포스트 및 댓글</string>
   <string name="morphe_theme_role_boxes_hint">이미지, 아바타, 커뮤니티 아이콘 및 채워진 필드</string>
-  <string name="morphe_theme_role_accent_hint">링크, 가입, 추천 및 선택된 탭</string>
+  <string name="morphe_theme_role_accent_hint">링크, 가입 및 선택된 탭</string>
   <string name="morphe_theme_picker_both">%s · 라이트 및 다크</string>
   <string name="morphe_theme_picker_light">%s · 라이트</string>
   <string name="morphe_theme_picker_dark">%s · 다크</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">아이콘 및 아바타</string>
   <string name="morphe_appearance_section_post_cards_title">피드 및 게시물 카드</string>
   <string name="morphe_appearance_post_cards_screen_summary">카드 스타일, 둥근 카드, 미디어 크기 및 태블릿 그리드</string>
+  <string name="morphe_appearance_section_shapes_title">도형 및 텍스트</string>
+  <string name="morphe_appearance_shapes_screen_summary">모서리, 아바타 및 제목</string>
   <string name="morphe_appearance_section_theme_title">테마</string>
   <string name="morphe_appearance_theme_screen_summary">테마, 미리보기 및 색상</string>
   <string name="morphe_app_downgrade_dialog_message">"이 Reddit 앱은 &lt;b&gt;%1$s&lt;/b&gt;에서 &lt;b&gt;%2$s&lt;/b&gt; 버전으로 다운그레이드되었습니다

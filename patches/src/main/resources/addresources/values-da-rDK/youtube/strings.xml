@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Højeste kvalitet sendes til Cast-enheden. Den afspiller lavere kvaliteter, når netværket er langsomt</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Prebuffer under casting</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Indlæser op til 20 sekunder fremad for at reducere kvalitetstab på forbindelser med høj latenstid. Spoling kan bruge ekstra data</string>
+  <string name="morphe_cast_ad_free_speakers_title">Vis højttalere i Cast-menuen</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Viser også Cast-højttalere, stereopar og højttalergrupper. Hvis du vælger en af dem, afspilles kun lyden fra videoen</string>
   <string name="morphe_cast_ad_free_stop">Stop streaming</string>
   <string name="morphe_disable_tv_autoconnect_title">Deaktiver automatisk TV-forbindelse</string>
   <string name="morphe_disable_tv_autoconnect_summary">Appen opretter ikke selv forbindelse til et TV, der afspiller en video med den samme konto, og åbner ikke TV\'ets fjernbetjening</string>
@@ -210,6 +212,9 @@ Eksportmappe: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">At trykke og holde et vilkårligt sted på en feed-video åbner dens menu</string>
   <string name="morphe_feed_watch_later_button_title">Vis \'Se senere\'-knap på miniaturebilleder</string>
   <string name="morphe_feed_watch_later_button_summary">En \"Se senere\"-knap vises på miniaturebillederne af videoer i feedet, med et flueben, hvis videoen er gemt. Ved at trykke på den gemmes eller fjernes videoen, og ved at trykke og holde åbnes \"Gem i playliste\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Rækkefølge for videomenu i feed</string>
+  <string name="morphe_feed_flyout_order_summary">Træk elementerne for at ændre deres rækkefølge i videomenuen i feeds</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptisk feedback</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Deaktivér haptisk feedback for kapitler</string>
@@ -810,6 +815,8 @@ For at få adgang til Indstillinger skal du aktivere knappen Indstillinger via:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Dette skjuler navigationslinjen fuldstændigt, inklusive fanen 'Dig'.
 
 For at få adgang til Indstillinger skal du aktivere Indstillinger-knappen via Navigation → Værktøjslinje → Vis Indstillinger-knap"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Skjul knappen Beskeder</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Skjul prik for nyt indhold</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Skjul Notifikationer-knappen</string>
@@ -2932,6 +2939,9 @@ Automatisk registrering stopper i inkognitotilstand, når kontoidentiteten ikke 
   <string name="morphe_restore_old_speed_menu_title">Gendan gammel afspilningshastighedsmenu</string>
   <string name="morphe_speed_tap_and_hold_title">Tryk og hold afspilningshastighed</string>
   <string name="morphe_speed_tap_and_hold_summary">Indstil multiplikatoren for hastigheden, når du trykker og holder på skærmen, indstil til 0 for at deaktivere</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Vis resterende tid</string>
+  <string name="morphe_show_remaining_time_summary">Viser den resterende tid ved den aktuelle afspilningshastighed ved siden af videolængden</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Brug normal hastighed til musik</string>
   <string name="morphe_disable_playback_speed_music_summary">Afspil altid musikvideoer med 1,0x hastighed</string>

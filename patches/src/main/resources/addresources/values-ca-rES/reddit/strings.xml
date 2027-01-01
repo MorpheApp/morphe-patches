@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Esmerilat</string>
   <string name="morphe_post_card_buttons_entry_clear">Transparent</string>
   <string name="morphe_post_card_buttons_entry_color">Color</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Previsualització de les formes i els títols</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Estil de la cantonada</string>
+  <string name="morphe_corner_style_summary">Què tan arrodonides són les caixes, les imatges, els fulls i els menus. Els cercles i els botons tip píula es mantenen igual</string>
+  <string name="morphe_corner_style_entry_reddit">Per defecte de Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">Més arrodonit</string>
+  <string name="morphe_corner_style_entry_expressive">Expressiu</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Forma de l\'avatar</string>
+  <string name="morphe_avatar_shape_summary">Forma de les imatges rodones d\'usuaris i comunitats</string>
+  <string name="morphe_avatar_shape_entry_reddit">Per defecte de Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Quadrat suau</string>
+  <string name="morphe_avatar_shape_entry_square">Quadrat</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Estil del títol</string>
+  <string name="morphe_title_style_summary">Mida i pes dels títols de pàgina i els encapçalaments. Els títols de les publicacions es mantenen igual</string>
+  <string name="morphe_title_style_entry_reddit">Per defecte de Reddit</string>
+  <string name="morphe_title_style_entry_larger">Més gran</string>
+  <string name="morphe_title_style_entry_expressive">Expressiu</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatars d\'alta qualitat</string>
   <string name="morphe_high_quality_avatars_summary">Mostra els avatars dels usuaris en resolució completa</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Amplada</string>
   <string name="morphe_glass_navigation_bar_width_summary">Ampleza de la barra de navegació i els seus botons als telèfons</string>
   <string name="morphe_navigation_bar_preview">Vista prèvia de la barra de navegació</string>
+  <string name="morphe_top_bar_preview_home">Previsualització de la barra superior</string>
+  <string name="morphe_top_bar_preview_scrolling">Previsualització de la barra d\'estat</string>
+  <string name="morphe_top_bar_preview_community">Previsualització d\'un encabezat de comunitat</string>
+  <string name="morphe_home_tabs_preview">Previsualització de les pestanyes del feed d\'inici</string>
+  <string name="morphe_search_bar_preview">Previsualització de la barra de cerca</string>
+  <string name="morphe_home_tab_for_you">Per a tu</string>
+  <string name="morphe_home_tab_following">Seguint</string>
+  <string name="morphe_search_bar_preview_ask">Pregunta</string>
+  <string name="morphe_post_buttons_preview">Previsualització dels botons de publicació</string>
+  <string name="morphe_post_details_preview">Previsualització de les publicacions al feed</string>
+  <string name="morphe_comment_preview">Previsualització de els comentaris</string>
+  <string name="morphe_preview_flair">Etiqueta</string>
+  <string name="morphe_preview_views">1,2k visualitzacions</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Mostra sempre \"Ocultar\"</string>
   <string name="morphe_always_show_hide_summary">Mostra \"Ocultar\" al menú de les publicacions del feed, també quan Reddit mostra opcions de recomanació com \"Mostra menys publicacions com aquesta\"</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Mostra un botó de Crear publicació a les comunitats quan s\'elimina l\'opció Crea de la barra de navegació</string>
   <string name="morphe_subreddit_create_button_label">Crear publicació</string>
   <string name="morphe_subreddit_create_button_description">Crear publicació a r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Ocultar la secció \"La gent també busca\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Oculta la secció \"La gent també busca\" dels resultats de cerca</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Ocultar suggeriments de cerca \'Per a tu\'</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Oculta la secció \'Per a tu\' en obrir la cerca</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Ocultar publicacions fixades</string>
   <string name="morphe_hide_pinned_posts_summary">Oculta les publicacions fixades als feeds de subreddit</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Desactivar la finestra emergent de captures de pantalla</string>
   <string name="morphe_disable_screenshot_popup_summary">Desactiva la finestra emergent que apareix quan es fa una captura de pantalla</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Alçada de la barra de cerca de l\'inici</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (per defecte)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Contorn de la barra de cerca de l\'inici</string>
+  <string name="morphe_search_bar_outline_entry_original">Original</string>
+  <string name="morphe_search_bar_outline_entry_gray">Gris</string>
+  <string name="morphe_search_bar_outline_entry_theme">Accent del tema (gris si no n\'hi ha cap de configurat)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Ocultar el logotip de la barra de cerca</string>
   <string name="morphe_hide_search_bar_logo_summary">Oculta el logotip de Reddit a la barra de cerca</string>
@@ -609,9 +654,9 @@ Això no es pot desactivar des de l'aplicació. Només es pot revertir eliminant
   <string name="morphe_theme_entry_light_orange">Taronja clar</string>
   <string name="morphe_theme_entry_light_red">Vermell clar</string>
   <string name="morphe_theme_accent_title">Color d\'accent</string>
-  <string name="morphe_theme_accent_summary">Enllaços, ressalts, vots positius i botons omplits</string>
+  <string name="morphe_theme_accent_summary">Enllaços, ressalts i botons omplits</string>
   <string name="morphe_theme_accent_color_title">Color d\'accent personalitzat</string>
-  <string name="morphe_theme_accent_color_summary">Color dels enllaços, ressalts, el taronja de vots positius i els botons omplits</string>
+  <string name="morphe_theme_accent_color_summary">Color dels enllaços, ressalts i botons omplits</string>
   <string name="morphe_theme_dark_title">Tema fosc: fons principal</string>
   <string name="morphe_theme_dark_ai_hint">Canvia el color de la pàgina en mode fosc, incloent el negre pur AMOLED o Catppuccin</string>
   <string name="morphe_theme_dark_summary">Full de publicació, publicacions i comentaris</string>
@@ -639,6 +684,8 @@ Això no es pot desactivar des de l'aplicació. Només es pot revertir eliminant
   <string name="morphe_theme_light_secondary_color_summary">Camp de cerca, botons i caixes en relleu del tema clar</string>
   <string name="morphe_theme_logo_title">Coloreja el logotip de Reddit</string>
   <string name="morphe_theme_logo_summary">El logotip de Reddit utilitza el color d\'accent en lloc del taronja. Amb un color d\'accent personalitzat, utilitza el color primari del vostre fons de pantalla</string>
+  <string name="morphe_theme_upvote_title">Color dels vots positius</string>
+  <string name="morphe_theme_upvote_summary">Els vots positius fan servir el color d\'accent en lloc de l\'taronja</string>
   <string name="morphe_theme_cards_title">Temes</string>
   <string name="morphe_theme_cards_hint">Un toc defineix cada color</string>
   <string name="morphe_theme_card_theme">Tema %s</string>
@@ -658,7 +705,7 @@ Això no es pot desactivar des de l'aplicació. Només es pot revertir eliminant
   <string name="morphe_theme_role_canvas_hint">Barra superior, pestanyes i l\'àrea al voltant dels posts</string>
   <string name="morphe_theme_role_background_hint">La fulla del post, els posts i els comentaris</string>
   <string name="morphe_theme_role_boxes_hint">Imatges, avatars, icones de comunitat i camps omplerts</string>
-  <string name="morphe_theme_role_accent_hint">Enllaços, Unir-se, vot positiu i la pestanya seleccionada</string>
+  <string name="morphe_theme_role_accent_hint">Enllaços, Unir i la pestanya seleccionada</string>
   <string name="morphe_theme_picker_both">%s · clar i fosc</string>
   <string name="morphe_theme_picker_light">%s · clar</string>
   <string name="morphe_theme_picker_dark">%s · fosc</string>
@@ -852,6 +899,8 @@ Això no es pot desactivar des de l'aplicació. Només es pot revertir eliminant
   <string name="morphe_appearance_section_icons_title">Icones i avatars</string>
   <string name="morphe_appearance_section_post_cards_title">Feed i targetes de publicacions</string>
   <string name="morphe_appearance_post_cards_screen_summary">Estil de les targetes, targetes arrodonides, mida del contingut multimèdia i graella de tauleta</string>
+  <string name="morphe_appearance_section_shapes_title">Formes i text</string>
+  <string name="morphe_appearance_shapes_screen_summary">Cantons, avatars i títols</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Temes, vista prèvia i colors</string>
   <string name="morphe_app_downgrade_dialog_message">"Aquesta instal·lació de Reddit s'ha degradat de &lt;b&gt;%1$s&lt;/b&gt; a &lt;b&gt;%2$s&lt;/b&gt;

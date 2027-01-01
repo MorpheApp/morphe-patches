@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast սարքին ուղարկվում է ամենաբարձր որակը: Երբ ցանցը դանդաղ է, նվագարկվում են ավելի ցածր որակներ</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Նախնական բուֆերացում տրանսլյացիայի ժամանակ</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Նախապես բեռնում է մինչև 20 վայրկյան՝ նվազեցնելու որակի անկումները բարձր լատենցիայով կապերի դեպքում: Տեղափոխումը կարող է օգտագործել լրացուցիչ տվյալներ</string>
+  <string name="morphe_cast_ad_free_speakers_title">Ցուցադրել բարձրախոսները Cast մենյուում</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Նաև ցուցակում են Cast բարձրախոսները, ստերեո զույգերը և բարձրախոսների խմբերը: Մեկը ընտրելիս հնչում է միայն տեսանյութի ձայնը</string>
   <string name="morphe_cast_ad_free_stop">Դադարեցնել հեռարձակումը</string>
   <string name="morphe_disable_tv_autoconnect_title">Անջատել հեռուստացույցի ավտոմատ միացումը</string>
   <string name="morphe_disable_tv_autoconnect_summary">Հավելվածն ինքնուրույն չի միացնում նույն հաշվով տեսանյութ նվագող հեռուստացույցին և չի բացում հեռուստացույցի հեռկառավարման վահանակը</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">Հոսքի տեսանյութի ցանկացած հատվածի վրա սեղմելը և պահելը բացում է դրա մենյուն</string>
   <string name="morphe_feed_watch_later_button_title">Ցույց տալ «Դիտել ավելի ուշ» կոճակը նկարահատվածների վրա</string>
   <string name="morphe_feed_watch_later_button_summary">«Դիտել ավելի ուշ» կոճակը ցուցադրվում է հոսքի տեսանյութերի նկարահատվածների վրա, նշանի հետ, եթե տեսանյութը պահպանված է: Հպումով այն պահպանում է կամ հեռացնում տեսանյութը, իսկ սեղմելով և պահելով՝ բացում է «Պահպանել նվագացուցակում» բաժինը</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Տեսանյութերի թեյլի մենյուի հերթականությունը</string>
+  <string name="morphe_feed_flyout_order_summary">Քաշեք տարրերը՝ թեյլերում տեսանյութերի թեյլի մենյուի հերթականությունը փոխելու համար</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Հապտիկ հետադարձ կապ</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Անջատել գլուխների հապտիկ արձագանքը</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Սա ամբողջությամբ թաքցնում է կողմնավարի սալը, ներառյալ «Դուք» ներդիրը
 
 Կարգավորումների բաժինը բացելու համար ակտիվացրեք «Կարգավորումներ» կոճակը՝ Կողմնավարում → Գործիքների սալ → Ցուցադրել կարգավորումների կոճակը"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Թաքցնել հաղորդագրությունները կոճակը</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Թաքցնել նոր բովանդակության կետը</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Թաքցնել «Ծանուցումներ» կոճակը</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">Վերականգնել վերարտադրման արագության հին մենյուն</string>
   <string name="morphe_speed_tap_and_hold_title">Սեղմեք և պահեք վերարտադրման արագությունը</string>
   <string name="morphe_speed_tap_and_hold_summary">Սահմանեք արագության բազմապատկիչը էկրանին սեղմելիս և պահելիս, սահմանեք 0՝ անջատելու համար</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Ցույց տալ մնացած ժամանակը</string>
+  <string name="morphe_show_remaining_time_summary">Ցույց է տալիս տեսանյութի տևողության կողքին մնացած ժամանակը՝ ընթացիկ ընտացքի արագությամբ</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Օգտագործել սովորական արագությունը երաժշտության համար</string>
   <string name="morphe_disable_playback_speed_music_summary">Միշտ նվագարկել երաժշտական տեսանյութերը 1.0x արագությամբ</string>

@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Gematteerd</string>
   <string name="morphe_post_card_buttons_entry_clear">Wis</string>
   <string name="morphe_post_card_buttons_entry_color">Kleur</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Voorskou van die vorms en titels</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Hoekstyl</string>
+  <string name="morphe_corner_style_summary">Hoe rond bokse, prente, blaaie en spyskaarte is. Sirkels en pil-knoppies bly dieselfde</string>
+  <string name="morphe_corner_style_entry_reddit">Reddit-verstek</string>
+  <string name="morphe_corner_style_entry_rounder">Ronder</string>
+  <string name="morphe_corner_style_entry_expressive">Ekspressief</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Avatar-vorm</string>
+  <string name="morphe_avatar_shape_summary">Vorm van ronde gebruiker- en gemeenskapplikedfoto\'s</string>
+  <string name="morphe_avatar_shape_entry_reddit">Reddit-standaard</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Sagte vierkant</string>
+  <string name="morphe_avatar_shape_entry_square">Vierkant</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Titelstyl</string>
+  <string name="morphe_title_style_summary">Grootte en gewig van bladsytitels en opskrifte. Plaas-titels bly dieselfde</string>
+  <string name="morphe_title_style_entry_reddit">Reddit-standaard</string>
+  <string name="morphe_title_style_entry_larger">Groter</string>
+  <string name="morphe_title_style_entry_expressive">Ekspressief</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hoëgehalte-avatars</string>
   <string name="morphe_high_quality_avatars_summary">Wys gebruiker-avatars in volle resolusie</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Breedte</string>
   <string name="morphe_glass_navigation_bar_width_summary">Breedte van die navigasiebalk en sy knoppies op fone</string>
   <string name="morphe_navigation_bar_preview">Voorskou van die navigasiebalk</string>
+  <string name="morphe_top_bar_preview_home">Voorskou van die boonste balk</string>
+  <string name="morphe_top_bar_preview_scrolling">Voorskou van die statusbalk</string>
+  <string name="morphe_top_bar_preview_community">Voorskou van \'n gemeenskapsopskrif</string>
+  <string name="morphe_home_tabs_preview">Voorskou van die tuisblad-voer-tabbe</string>
+  <string name="morphe_search_bar_preview">Voorskou van die soekbalk</string>
+  <string name="morphe_home_tab_for_you">Vir Jou</string>
+  <string name="morphe_home_tab_following">Volg</string>
+  <string name="morphe_search_bar_preview_ask">Vra</string>
+  <string name="morphe_post_buttons_preview">Voorskou van die plasing-knoppies</string>
+  <string name="morphe_post_details_preview">Voorskou van plasings in die voer</string>
+  <string name="morphe_comment_preview">Voorskou van kommentare</string>
+  <string name="morphe_preview_flair">Flair</string>
+  <string name="morphe_preview_views">1.2k kykies</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Wys altyd Versteek</string>
   <string name="morphe_always_show_hide_summary">Wys Versteek in die spyskaart van voer-plasings, ook wanneer Reddit aanbevelingsopsies wys soos \'Wys minder plasings soos hierdie\'</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Wys \'n Skep-plasing-knoppie in gemeenskappe wanneer Skep van die navigasiebalk verwyder is</string>
   <string name="morphe_subreddit_create_button_label">Skep plasing</string>
   <string name="morphe_subreddit_create_button_description">Skep plasing in r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Steek \'Mense soek ook vir\' gedeelte weg</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Steek die \'Mense soek ook vir\' gedeelte in soekresultate weg</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Verberg \'Vir Jou\'-soekvoorstelle</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Verberg die \'Vir Jou\'-afdeling wanneer soek geopen word</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Verberg vasgesteekde plasings</string>
   <string name="morphe_hide_pinned_posts_summary">Verberg vasgesteekde plasings in subreddit-feeds</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Skakel kiekie-opspringkassie af</string>
   <string name="morphe_disable_screenshot_popup_summary">Deaktiveer die opspringkassie wat verskyn wanneer \'n skermkiekie geneem word</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Tuisblad soekbalk-hoogte</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (standaard)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Tuis-soekbalk-omtrek</string>
+  <string name="morphe_search_bar_outline_entry_original">Oorspronklik</string>
+  <string name="morphe_search_bar_outline_entry_gray">Grys</string>
+  <string name="morphe_search_bar_outline_entry_theme">Tema-aksent (grys as geen aksent gestel is)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Verberg soekbalk-logo</string>
   <string name="morphe_hide_search_bar_logo_summary">Verberg die Reddit-logo in die soekbalk</string>
@@ -609,9 +654,9 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_theme_entry_light_orange">Lig-oranje</string>
   <string name="morphe_theme_entry_light_red">Ligrooi</string>
   <string name="morphe_theme_accent_title">Aksentkleur</string>
-  <string name="morphe_theme_accent_summary">Skakels, uitliggings, stemme en gevulde knoppies</string>
+  <string name="morphe_theme_accent_summary">Skakels, hoogtepunte en gevulde knoppies</string>
   <string name="morphe_theme_accent_color_title">Pasgemaakte aksentkleur</string>
-  <string name="morphe_theme_accent_color_summary">Kleur van skakels, uitliggings, die opstem-oranje en gevulde knoppies</string>
+  <string name="morphe_theme_accent_color_summary">Kleur van skakels, hoogtepunte en gevulde knoppies</string>
   <string name="morphe_theme_dark_title">Donker tema: hoofagtergrond</string>
   <string name="morphe_theme_dark_ai_hint">Verander die donkermodus-bladsykleur, insluitend suiwer swart AMOLED of Catppuccin</string>
   <string name="morphe_theme_dark_summary">Plasing-blad, plasings en kommentaar</string>
@@ -639,6 +684,8 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_theme_light_secondary_color_summary">Soekveld, knoppies en verhoogde bokse van die ligte tema</string>
   <string name="morphe_theme_logo_title">Kleur die Reddit-logo</string>
   <string name="morphe_theme_logo_summary">Die Reddit-logo gebruik die aksentkleur in plaas van oranje. Met \'n pasgemaakte aksentkleur, gebruik dit jou agtergrondbeeld se primêre kleur</string>
+  <string name="morphe_theme_upvote_title">Kleur van opstemmings</string>
+  <string name="morphe_theme_upvote_summary">Opstemmings gebruik die aksentkleur in plaas van oranje</string>
   <string name="morphe_theme_cards_title">Temas</string>
   <string name="morphe_theme_cards_hint">Een tik stel elke kleur</string>
   <string name="morphe_theme_card_theme">%s-tema</string>
@@ -658,7 +705,7 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_theme_role_canvas_hint">Bo-balk, tabblaaie en die area rondom die plasings</string>
   <string name="morphe_theme_role_background_hint">Die plasingsblad, plasings en kommentare</string>
   <string name="morphe_theme_role_boxes_hint">Beelde, avatars, gemeenskapsikone en ingevulde velde</string>
-  <string name="morphe_theme_role_accent_hint">Skakels, Sluit aan, stem op en die geselekteerde tabblad</string>
+  <string name="morphe_theme_role_accent_hint">Skakels, Sluit aan en die geselekteerde tab</string>
   <string name="morphe_theme_picker_both">%s · lig en donker</string>
   <string name="morphe_theme_picker_light">%s · lig</string>
   <string name="morphe_theme_picker_dark">%s · donker</string>
@@ -852,6 +899,8 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_appearance_section_icons_title">Ikone en avatars</string>
   <string name="morphe_appearance_section_post_cards_title">Stroom- en plasingkaarte</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kaartstyl, afgeronde kaarte, mediagrootte en tablet-rooster</string>
+  <string name="morphe_appearance_section_shapes_title">Vorms en teks</string>
+  <string name="morphe_appearance_shapes_screen_summary">Hoeke, avatars en titels</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Temas, voorskou en kleure</string>
   <string name="morphe_app_downgrade_dialog_message">"Hierdie Reddit-installasie is gedegradeer vanaf &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;

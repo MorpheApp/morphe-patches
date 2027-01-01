@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">זכוכית חלבית</string>
   <string name="morphe_post_card_buttons_entry_clear">שקוף</string>
   <string name="morphe_post_card_buttons_entry_color">צבע</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">תצוגה מקדימה של הצורות והכותרות</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">סגנון פינות</string>
+  <string name="morphe_corner_style_summary">מידת העיגול של תיבות, תמונות, גיליונות ותפריטים. עיגולים וכפתורי גלולה יישארו ללא שינוי</string>
+  <string name="morphe_corner_style_entry_reddit">ברירת המחדל של Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">מעוגל יותר</string>
+  <string name="morphe_corner_style_entry_expressive">בעל ביטוי</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">צורת אווטאר</string>
+  <string name="morphe_avatar_shape_summary">הצורה של תמונות משתמשים וקהילות עגולות</string>
+  <string name="morphe_avatar_shape_entry_reddit">ברירת המחדל של Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">ריבוע רך</string>
+  <string name="morphe_avatar_shape_entry_square">ריבוע</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">סגנון כותרת</string>
+  <string name="morphe_title_style_summary">הגודל והמשקל של כותרות דפים וכותרות משניות. כותרות פוסטים נשארות ללא שינוי</string>
+  <string name="morphe_title_style_entry_reddit">ברירת המחדל של Reddit</string>
+  <string name="morphe_title_style_entry_larger">גדול יותר</string>
+  <string name="morphe_title_style_entry_expressive">בעינייני</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">אוואטרים באיכות גבוהה</string>
   <string name="morphe_high_quality_avatars_summary">מציג אוואטרים של משתמשים ברזולוציה מלאה</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">רוחב</string>
   <string name="morphe_glass_navigation_bar_width_summary">רוחב של סרגל הניווט והכפתורים שלו בטלפונים</string>
   <string name="morphe_navigation_bar_preview">תצוגה מקדימה של סרגל הניווט</string>
+  <string name="morphe_top_bar_preview_home">תצוגה מקדימה של הסרגל העליון</string>
+  <string name="morphe_top_bar_preview_scrolling">תצוגה מקדימה של שורת המצב</string>
+  <string name="morphe_top_bar_preview_community">תצוגה מקדימה של כותרת קהילה</string>
+  <string name="morphe_home_tabs_preview">תצוגה מקדימה של לשוניות הפיד בבית</string>
+  <string name="morphe_search_bar_preview">תצוגה מקדימה של שורת החיפוש</string>
+  <string name="morphe_home_tab_for_you">עבורך</string>
+  <string name="morphe_home_tab_following">נמענפים</string>
+  <string name="morphe_search_bar_preview_ask">שאל</string>
+  <string name="morphe_post_buttons_preview">תצוגה מקדימה של כפתורי הפוסט</string>
+  <string name="morphe_post_details_preview">תצוגה מקדימה של פוסטים בפיד</string>
+  <string name="morphe_comment_preview">תצוגה מקדימה של תגובות</string>
+  <string name="morphe_preview_flair">תג</string>
+  <string name="morphe_preview_views">1.2 אלף צפיות</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">הצג תמיד את \'הסתר\'</string>
   <string name="morphe_always_show_hide_summary">מציג את \"הסתר\" בתפריט של פוסטים בפיד, וגם כאשר Reddit מציג אפשרויות המלצה כגון \"הצג פחות פוסטים כאלה\"</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">מציג כפתור \'צור פוסט\' בקהילות כאשר \'צור\' הוסר מסרגל הניווט</string>
   <string name="morphe_subreddit_create_button_label">צור פוסט</string>
   <string name="morphe_subreddit_create_button_description">צור פוסט ב-r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">הסתר את סעיף \"אנשים חיפשו גם\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">מסתיר את סעיף \"אנשים חיפשו גם\" מתוצאות החיפוש</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">הסתר הצעות חיפוש \"עבורך\"</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">מסתיר את סעיף \"עבורך\" בעת פתיחת החיפוש</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">הסתר פוסטים נעוצים</string>
   <string name="morphe_hide_pinned_posts_summary">מסתיר פוסטים נעוצים בפידי ה-subreddit</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">השבת את חלון הקופץ של צילום המסך</string>
   <string name="morphe_disable_screenshot_popup_summary">מבטל את החלון הקופץ שמופיע בעת צילום מסך</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">גובה שורת החיפוש במסך הבית</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (ברירת מחדל)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">קו מתאר של שורת החיפוש בבית</string>
+  <string name="morphe_search_bar_outline_entry_original">מקורי</string>
+  <string name="morphe_search_bar_outline_entry_gray">אפור</string>
+  <string name="morphe_search_bar_outline_entry_theme">צבע דגש של ערכת הנושא (אפור אם לא הוגדר צבע דגש)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">הסתר את הלוגו בשורת החיפוש</string>
   <string name="morphe_hide_search_bar_logo_summary">מסתיר את הלוגו של Reddit בשורת החיפוש</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">כתום בהיר</string>
   <string name="morphe_theme_entry_light_red">אדום בהיר</string>
   <string name="morphe_theme_accent_title">צבע הדגשה</string>
-  <string name="morphe_theme_accent_summary">קישורים, הדגשות, הצבעות חיוביות וכפתורים מלאים</string>
+  <string name="morphe_theme_accent_summary">קישורים, הדגשות וכפתורים מלאים</string>
   <string name="morphe_theme_accent_color_title">צבע הדגשה מותאם אישית</string>
-  <string name="morphe_theme_accent_color_summary">צבע של קישורים, הדגשות, הכתום של ההצבעה למעלה וכפתורים מלאים</string>
+  <string name="morphe_theme_accent_color_summary">צבע של קישורים, הדגשות וכפתורים מלאים</string>
   <string name="morphe_theme_dark_title">ערכת נושא כהה: רקע ראשי</string>
   <string name="morphe_theme_dark_ai_hint">שנה את צבע הדף במצב כהה, כולל שחור AMOLED מוחלט או Catppuccin</string>
   <string name="morphe_theme_dark_summary">גיליון פוסטים, פוסטים ותגובות</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">שדה החיפוש, כפתורים ותיבות בולטות של ערכת הנושא הבהירה</string>
   <string name="morphe_theme_logo_title">צביעת לוגו Reddit</string>
   <string name="morphe_theme_logo_summary">לוגו Reddit משתמש בצבע ההדגשה במקום בכתום. עם צבע הדגשה מותאם אישית, הוא משתמש בצבע הראשי של טפט הרקע שלך</string>
+  <string name="morphe_theme_upvote_title">צבע הצבעות חיוביות</string>
+  <string name="morphe_theme_upvote_summary">הצבעות חיוביות משתמשות בצבע הדגשה במקום בכתום</string>
   <string name="morphe_theme_cards_title">ערכות נושא</string>
   <string name="morphe_theme_cards_hint">הקשה אחת קובעת כל צבע</string>
   <string name="morphe_theme_card_theme">ערכת נושא %s</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">סרגל עליון, לשוניות והאזור שסביב הפוסטים</string>
   <string name="morphe_theme_role_background_hint">גיליון הפוסט, פוסטים ותגובות</string>
   <string name="morphe_theme_role_boxes_hint">תמונות, אווטארים, סמלי קהילה ושדות מלאים</string>
-  <string name="morphe_theme_role_accent_hint">קישורים, הצטרפות, הצבעה למעלה והלשונית הנבחרת</string>
+  <string name="morphe_theme_role_accent_hint">קישורים, הצטרפות והלשונית הנבחרת</string>
   <string name="morphe_theme_picker_both">%s · בהיר וכהה</string>
   <string name="morphe_theme_picker_light">%s · בהיר</string>
   <string name="morphe_theme_picker_dark">%s · כהה</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">סמלים ואווטארים</string>
   <string name="morphe_appearance_section_post_cards_title">פיד וכרטיסי פוסטים</string>
   <string name="morphe_appearance_post_cards_screen_summary">סגנון כרטיסים, כרטיסים מעוגלים, גודל מדיה וטבלת רשת לטאבלט</string>
+  <string name="morphe_appearance_section_shapes_title">צורות וטקסט</string>
+  <string name="morphe_appearance_shapes_screen_summary">פינות, אווטארים וכותרות</string>
   <string name="morphe_appearance_section_theme_title">ערכת נושא</string>
   <string name="morphe_appearance_theme_screen_summary">ערכות נושא, תצוגה מקדימה וצבעים</string>
   <string name="morphe_app_downgrade_dialog_message">"התקנה זו של Reddit הורדה מגרסה &lt;b&gt;%1$s&lt;/b&gt; לגרסה &lt;b&gt;%2$s&lt;/b&gt;

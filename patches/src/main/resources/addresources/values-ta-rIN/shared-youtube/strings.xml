@@ -24,6 +24,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
+  <string name="morphe_splash_screen_style_title">துவக்க அனிமேஷன்</string>
   <string name="morphe_splash_screen_style_ai_hint">ஆப் தொடக்கத்தின் போது காட்டப்படும் அனிமேட்டட் லோகோ</string>
   <string name="morphe_splash_screen_style_entry_1">முடக்கப்பட்டது</string>
   <string name="morphe_splash_screen_style_entry_2">நிறம்</string>
@@ -31,6 +32,7 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_entry_4">ஒற்றை வண்ணம்</string>
   <string name="morphe_splash_screen_style_entry_5">Morphe மோனோக்ரோம்</string>
   <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">அமைப்பை முடிக்க மறுதொடக்கம் செய்யவும்</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">செயலியின் பெயர்</string>
   <string name="morphe_custom_branding_name_ai_hint">லாஞ்சரில் ஆப் ஐகானுக்குக் கீழே காட்டப்படும் பெயர்</string>
@@ -43,15 +45,43 @@ Second \"item\" text"</string>
   <string name="morphe_theme_colors_foreground">உரை மற்றும் ஐகான்கள்</string>
   <string name="morphe_theme_colors_accent">உச்ச வண்ணம்</string>
   <string name="morphe_theme_colors_system">சிஸ்டம் வண்ணம்</string>
+  <string name="morphe_theme_color_dark_entry_2">தூய கருப்பு</string>
+  <string name="morphe_theme_color_dark_entry_3">Material You (தூய கருப்பு)</string>
+  <string name="morphe_theme_color_dark_entry_9">கிளாசிக் YouTube</string>
+  <string name="morphe_theme_color_dark_entry_10">இருண்ட இளஞ்சிவப்பு</string>
+  <string name="morphe_theme_color_dark_entry_11">இருண்ட நீலம்</string>
+  <string name="morphe_theme_color_dark_entry_12">இருண்ட பச்சை</string>
+  <string name="morphe_theme_color_dark_entry_13">இருண்ட மஞ்சள்</string>
+  <string name="morphe_theme_color_dark_entry_14">இருண்ட ஆரஞ்சு</string>
+  <string name="morphe_theme_color_dark_entry_15">இருண்ட சிவப்பு</string>
+  <string name="morphe_theme_color_entry_1">செயலியின் இயல்புநிலை</string>
+  <string name="morphe_theme_color_entry_4">Material You (நடுநிலை)</string>
+  <string name="morphe_theme_color_entry_5">Material You (முதன்மை)</string>
+  <string name="morphe_theme_color_entry_6">Material You (இரண்டாம் நிலை)</string>
+  <string name="morphe_theme_color_entry_7">Material You (மூன்றாம் நிலை)</string>
   <string name="morphe_theme_color_custom_entry">தனிப்பயன்</string>
   <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">பதிவிறக்கங்கள்</string>
+  <string name="morphe_download_mode_title">பதிவிறக்க முறை</string>
   <string name="morphe_download_mode_entry_default">இயல்புநிலை</string>
+  <string name="morphe_download_mode_entry_in_app">செயலிக்குள் பதிவிறக்கு</string>
+  <string name="morphe_download_mode_entry_external">வெளிப்புற பதிவிறக்கி</string>
   <string name="morphe_download_mode_entry_export">ஆவணங்களுக்கு ஏற்றுமதி செய்</string>
   <string name="morphe_export_video_download_quality">தரம்</string>
   <string name="morphe_export_video_download_format">வடிவம்</string>
   <string name="morphe_export_video_download_audio_language">ஆடியோ மொழி</string>
   <string name="morphe_export_video_download_audio_only">ஆடியோ மட்டும்</string>
   <string name="morphe_export_video_download_button">பதிவிறக்கு</string>
+  <string name="morphe_external_downloader_name_title">பதிவிறக்கி தொகுப்புப் பெயர்</string>
+  <string name="morphe_external_downloader_name_summary">நீங்கள் நிறுவிய வெளிப்புறப் பதிவிறக்கி செயலியின் தொகுப்புப் பெயர்</string>
+  <string name="morphe_external_downloader_other_item_hint">தொகுப்புப் பெயரை உள்ளிடவும்</string>
+  <string name="morphe_external_downloader_other_item">மற்றவை</string>
+  <string name="morphe_external_downloader_not_found_title">செயலி நிறுவப்படவில்லை</string>
+  <string name="morphe_external_downloader_not_installed_warning">%s நிறுவப்படவில்லை. தயவுசெய்து நிறுவவும்</string>
+  <string name="morphe_external_downloader_package_not_found_warning">"தொகுப்புப் பெயர் %s கொண்ட நிறுவப்பட்ட செயலி கிடைக்கவில்லை
+
+தொகுப்புப் பெயர் சரியானதா என்றும் செயலி நிறுவப்பட்டுள்ளதா என்றும் சரிபார்க்கவும்"</string>
+  <string name="morphe_external_downloader_empty_warning">தொகுப்புப் பெயர் காலியாக இருக்கக் கூடாது</string>
   <string name="morphe_export_download_folder_dialog_title">ஏற்றுமதி கோப்புறை</string>
   <string name="morphe_export_download_folder_change">கோப்புறையை மாற்றவும்</string>
   <string name="morphe_export_download_folder_changed">ஏற்றுமதி கோப்புறை மாற்றப்பட்டது</string>
@@ -63,18 +93,48 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">தனிப்பயன்</string>
   <string name="morphe_custom_branding_icon_entry_1">அசல்</string>
+  <string name="morphe_custom_branding_icon_entry_2">Morphe கருப்பு</string>
+  <string name="morphe_custom_branding_icon_entry_3">Morphe அடர்</string>
+  <string name="morphe_custom_branding_icon_entry_4">Morphe வெளிர்</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
+  <string name="morphe_custom_branding_icon_entry_5">Morphe play வெளிர்</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
+  <string name="morphe_custom_branding_icon_entry_6">Morphe play கருப்பு</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">தனிப்பயன்</string>
+  <string name="morphe_custom_branding_icon_user_dialog_message">"இது உங்கள் செயலி துவக்கியில் காட்டப்படும் ஐகானை மாற்றும்.
+
+இந்த அமைப்பு பின்வரும் இடங்களில் உள்ள ஐகானை மாற்றாது:
+• சாதன கணினி அமைப்புகளின் செயலிப் பட்டியல்
+• சில புஷ் அறிவிப்புகள்
+• 'இதனுடன் திற' செயலித் தேர்வி
+• Android Auto ஐகான்
+
+எல்லா இடங்களிலும் ஐகானை மாற்ற, மீண்டும் பேட்ச் செய்து 'செயலி ஐகான்' பேட்ச் விருப்பத்தை மாற்றவும்"</string>
   <string name="morphe_custom_branding_notification_icon_title">அறிவிப்பு ஐகான்</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">நிலைப்பட்டை மற்றும் அறிவிப்புகளில் உள்ள சிறிய ஐகான்</string>
+  <string name="morphe_custom_branding_notification_icon_entry_1">செயலி ஐகானுடன் பொருத்து</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe அறிவிப்பு</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_message">உங்கள் பார்வை வரலாறு சேமிக்கப்படவில்லை.&lt;br&gt;&lt;br&gt;இது பெரும்பாலும் DNS விளம்பரத் தடுப்பான் அல்லது பிணைய ப்ராக்ஸியால் ஏற்படுகிறது.&lt;br&gt;&lt;br&gt;இதைச் சரிசெய்ய, &lt;b&gt;s.youtube.com&lt;/b&gt;-ஐ அனுமதிப்பட்டியலில் சேர்க்கவும் அல்லது எல்லா DNS தடுப்பான்களையும் ப்ராக்ஸிகளையும் அணைக்கவும்</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">வீடியோ ஸ்ட்ரீம்களைப் போலியாக்கு</string>
+  <string name="morphe_spoof_video_streams_screen_summary">பிளேபேக் சிக்கல்களைத் தடுக்க கிளையன்ட் போலியாக்கலை கட்டமை</string>
+  <string name="morphe_spoof_video_streams_summary">"இணக்கமான வீடியோ ஸ்ட்ரீமைக் கோருவதன் மூலம் பெரும்பாலான பயனர்களின் பிளேபேக் சிக்கல்களைச் சரிசெய்யும்
+
+நீங்கள் YouTube Premium பயனராக இருந்தால், இந்த அமைப்பு தேவைப்படாமல் போகலாம்"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
   <string name="morphe_spoof_video_streams_unavailable_summary">இந்த அம்சத்தைப் பயன்படுத்த, \'Morphe MicroG stream spoofing\'-ஐ ஆஃப் செய்யவும்</string>
   <string name="morphe_spoof_video_streams_ai_hint">இயங்காத வீடியோக்கள், தொடர்ந்து லோட் ஆகும் அல்லது பஃபரிங் ஆகும் வீடியோக்கள், அல்லது பிளேபேக் பிழை அல்லது \'உள்ளடக்கம் கிடைக்கவில்லை\' என்று காட்டும் வீடியோக்களைச் சரிசெய்கிறது</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">எந்த கிளையன்ட் ஸ்ட்ரீம்களையும் பெற முடியவில்லை</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">இயல்புநிலை கிளையன்ட் வேலை செய்யவில்லை</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s பல முறை தொடர்ச்சியாக வேலை செய்யவில்லை, ஆனால் %2$s வேலை செய்தது.
+
+%2$s-ஐ இயல்புநிலை கிளையன்டாக மாற்றவா?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">மாற்று</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">இந்த அமைப்பை அணைப்பதால் இயக்கத்தில் சிக்கல்கள் ஏற்படலாம்</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView அணைக்கப்பட்டுள்ளது அல்லது நிறுவப்படவில்லை.
@@ -90,6 +150,8 @@ Android System WebView-ஐத் திறக்க சரி என்பதை
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView நிறுவப்படவில்லை. வீடியோ பிளேபேக்கைச் சரிசெய்ய அதை நிறுவவும்</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">இதை இயக்கிப் பாருங்கள்: வீடியோ ஸ்ட்ரீம்களைப் போலியாக்கு &gt; Android VR உள்நுழைவு</string>
+  <string name="morphe_spoof_video_streams_client_type_title">இயல்புநிலை கிளையன்ட்</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS-ஐப் பயன்படுத்தவும்</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Deobfuscation-க்காக yt-dlp-ejs (WebView)-க்கு பதிலாக QuackJS-ஐப் பயன்படுத்தவும்</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript எஞ்சின் ஸ்கிரிப்லெட்டுகள்</string>
@@ -141,8 +203,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'-இல் உள்நுழைவது சில பயனர்களுக்குப் பிளேபேக்கில் ஏற்படும் சிக்கல்களைச் சரிசெய்யும்
 
 உள்நுழைய, கீழே உள்ள தொடர பொத்தானை அழுத்தவும்"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">வெளியேறு</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">வழிமுறைகள்</string>
   <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"செயல்படுத்தும் குறியீடு: %s
+
+1. கீழே உள்ள 'இணையதளத்தைத் திற' என்பதைத் தட்டி, 'சாதனத்தை இணை' இணையதளத்தைத் திறக்கவும்
+2. மேலே காட்டப்பட்டுள்ள செயல்படுத்தும் குறியீட்டை கிளிப்போர்டிலிருந்து ஒட்டவும் (அல்லது தட்டச்சு செய்யவும்)
+3. கேட்கப்பட்டால் Google-இல் உள்நுழையவும். உங்களிடம் பல கணக்குகள் இருந்தால் இந்த YouTube கணக்கைத் தேர்ந்தெடுக்கவும்
+4. 'YouTube VR-ஐ அனுமதி' என்பதைத் தட்டவும்
+5. 'சாதனம் இணைக்கப்பட்டது' செய்தியைப் பார்த்த பின் இந்தச் செயலிக்குத் திரும்பவும்"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">செயல்படுத்தும் குறியீட்டை வழங்க முடியவில்லை</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">அங்கீகார டோக்கனை வழங்க முடியவில்லை</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">வெற்றிகரமாக உள்நுழைந்துவிட்டீர்கள்</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"அங்கீகாரம் சேமிக்கப்பட்டது
+
+• உங்கள் Morphe அமைப்புகள் Android VR அங்கீகாரத்தை இறக்குமதி/ஏற்றுமதி செய்யாது
+• இந்தச் செயலி 6 மாதங்களுக்குப் பயன்படுத்தப்படாவிட்டால் Google இந்த அங்கீகாரத்தை நீக்கிவிடும்
+• உங்கள் Google கடவுச்சொல்லை மாற்றினாலோ அல்லது Google அமைப்புகளில் இந்தச் சாதனத்தைப் பதிவுநீக்கினாலோ மீண்டும் உள்நுழைய வேண்டியிருக்கும்"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web உள்நுழைவு</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">விருப்பத்தேர்வு: உங்கள் கணக்கைப் பயன்படுத்தி வீடியோக்களை இயக்க YouTube இணையதளத்தில் உள்நுழையவும். தொடர இங்கே தட்டவும்</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">தற்போது YouTube இணையதளத்தில் உள்நுழைந்துள்ளது</string>
@@ -166,11 +244,33 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">இணைய உள்நுழைவு காலாவதியானது, மீண்டும் உள்நுழைய முயற்சிக்கவும்</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">YouTube இணையதளத்திலிருந்து வெளியேறப்பட்டது</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' கிடைக்கவில்லை. உள்நுழைய அதை நிறுவவும் அல்லது செயல்படுத்தவும்</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 தற்காலிகமாகக் கிடைக்கவில்லை (API நேரம் கடந்துவிட்டது)</string>
   <string name="morphe_oauth2_connection_failure_status_400">\'Android VR\' உள்நுழைவு காலாவதியாகிவிட்டது, மீண்டும் VR-இல் உள்நுழைய முயற்சிக்கவும்</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 தற்காலிகமாகக் கிடைக்கவில்லை (நிலை %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 தற்காலிகமாகக் கிடைக்கவில்லை</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">VR-இல் உள்நுழைய முடியவில்லை, இணையதள அங்கீகாரம் அனுமதிக்கப்படவில்லை</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">VR-இல் உள்நுழைய முடியவில்லை: %s</string>
   <string name="morphe_oauth2_toast_reset">\'Android VR\'-லிருந்து வெளியேறப்பட்டது</string>
+  <string name="morphe_oauth2_toast_invalid">தவறான VR உள்நுழைவு டோக்கன், மீண்டும் VR-இல் உள்நுழைய முயலவும்</string>
   <!-- misc.medianotification.mediaNotificationControlsPatch -->
+  <string name="morphe_notification_media_screen_title">அறிவிப்பு மீடியா கட்டுப்பாடுகள்</string>
+  <string name="morphe_notification_media_screen_summary">பூட்டுத் திரையிலும் அறிவிப்புப் பலகத்திலும் காட்டப்படும் இயக்கக் கட்டுப்பாடுகளைத் தனிப்பயனாக்கவும்</string>
+  <string name="morphe_hide_notification_media_prev_next_summary">மீடியா அறிவிப்பு, பூட்டுத் திரை மற்றும் ஹெட்ஃபோன் கட்டுப்பாடுகளில் முந்தைய மற்றும் அடுத்த பொத்தான்களை மறைக்கும்</string>
+  <string name="morphe_disable_notification_media_seekbar_title">சீக்பாரை முடக்கு</string>
+  <string name="morphe_disable_notification_media_seekbar_summary">பூட்டுத் திரையிலும் அறிவிப்புப் பலகத்திலும் சீக்பாரை இழுப்பதைத் தடுக்கும்</string>
+  <string name="morphe_notification_media_prev_next_title">முந்தைய &amp; அடுத்த பொத்தான்கள்</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">அறிவிப்பு மற்றும் பூட்டுத் திரை பொத்தான்கள் டிராக்குகளை மாற்றுவதற்குப் பதிலாக முன்னோக்கியும் பின்னோக்கியும் செல்ல வைக்கவும்</string>
+  <string name="morphe_notification_media_prev_next_summary">மீடியா அறிவிப்பு, பூட்டுத் திரை மற்றும் ஹெட்ஃபோன் கட்டுப்பாடுகளுக்கு</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">வீடியோக்களை மாற்று</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">பின்செல்லுதல் மற்றும் முன்னோக்கிச் செல்லுதல்</string>
   <string name="morphe_notification_media_prev_next_entry_hide">மறை</string>
+  <string name="morphe_seek_notification_media_rewind_length_title">பின்செல்லும் நீளம்</string>
+  <string name="morphe_seek_notification_media_rewind_length_summary">முந்தைய பொத்தான் மூலம் பின்செல்ல வேண்டிய விநாடிகள்</string>
+  <string name="morphe_seek_notification_media_fast_forward_length_title">முன்னோக்கிச் செல்லும் நீளம்</string>
+  <string name="morphe_seek_notification_media_fast_forward_length_summary">அடுத்த பொத்தான் மூலம் முன்னோக்கிச் செல்ல வேண்டிய விநாடிகள்</string>
+  <string name="morphe_seek_notification_media_length_invalid">முன்/பின் செல்லும் நீளம் 1 முதல் %s விநாடிகளுக்குள் இருக்க வேண்டும். இயல்புநிலை பயன்படுத்தப்படுகிறது</string>
   <!-- misc.quic.disableQUICProtocolPatch -->
+  <string name="morphe_disable_quic_protocol_title">QUIC நெறிமுறையை முடக்கு</string>
   <!-- video.quality.prioritizeVideoQualityPatch -->
   <string name="morphe_prioritize_video_quality_title">வீடியோ தரத்திற்கு முன்னுரிமை அளிக்கவும்</string>
   <string name="morphe_prioritize_video_quality_summary">கோடெக் செயல்திறனை விடக் கிடைக்கும் மிக உயர்ந்த வீடியோ தரத்திற்கு முன்னுரிமை அளிக்கிறது</string>
@@ -185,8 +285,14 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_ignore_audio_focus_ai_hint">இசை, விளையாட்டுகள், பாட்காஸ்ட்கள் அல்லது மற்றொரு ஆப்பிலிருந்து வரும் ஸ்ட்ரீம் ஆகியவற்றின் ஒலியுடன், ஒன்று மற்றொன்றை நிறுத்தாமல் ஒலியை மிக்ஸ் செய்யவும்</string>
   <string name="morphe_ignore_audio_focus_summary">ஒலியை இயக்கும் அல்லது பதிவு செய்யும் பிற ஆப்புகளுடன் ஒரே நேரத்தில் இயங்கும். போன் கால்கள் அல்லது அலாரங்களுக்காகவும் பிளேபேக் நிறுத்தப்படாது</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
+  <string name="morphe_force_original_audio_title">அசல் ஆடியோ மொழியைக் கட்டாயப்படுத்து</string>
+  <string name="morphe_force_original_audio_summary">டப் செய்யப்பட்ட பதிப்புக்குப் பதிலாக வீடியோவின் அசல் ஆடியோ டிராக்கை எப்போதும் இயக்கும்</string>
   <!-- misc.audio.silence.skipSilencePatch -->
+  <string name="morphe_skip_silence_title">மௌனத்தைத் தவிர்</string>
   <string name="morphe_skip_silence_ai_hint">ஒலி இல்லாத அமைதியான பகுதிகளைத் தவிர்க்கவும்</string>
+  <string name="morphe_skip_silence_summary">வீடியோ ஆடியோவில் உள்ள அமைதியான இடைவெளிகளை தானாகத் தவிர்க்கும்</string>
+  <string name="morphe_skip_silence_minimum_pause_title">குறைந்தபட்ச இடைவெளி நீளம்</string>
+  <string name="morphe_skip_silence_minimum_pause_summary">இந்த நீளத்திற்கு குறையாத இடைவெளிகள் மட்டுமே குறைக்கப்படும். அடுத்த வீடியோ தொடங்கும்போது செயல்படும்</string>
   <!-- misc.videoeffects.videoEffectsPatch -->
   <string name="morphe_video_effect_title">வீடியோ விளைவு</string>
   <string name="morphe_video_effect_entry_none">ஆஃப்</string>
@@ -211,10 +317,33 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_delete_title">விளைவை நீக்கவா?</string>
   <string name="morphe_video_effects_custom_delete_message">%s நீக்கப்படும்</string>
   <!-- misc.proxy.networkProxyPatch -->
+  <string name="morphe_proxy_screen_title">நெட்வொர்க் ப்ராக்ஸி</string>
+  <string name="morphe_proxy_screen_summary">ஆதரிக்கப்படும் நெட்வொர்க் கோரிக்கைகளை ஒரு ப்ராக்ஸி வழியாக அனுப்பு</string>
+  <string name="morphe_proxy_enabled_title">ப்ராக்ஸியை இயக்கு</string>
+  <string name="morphe_proxy_enabled_summary">ஆதரிக்கப்படும் நெட்வொர்க் கோரிக்கைகளை கட்டமைக்கப்பட்ட HTTP அல்லது HTTPS ப்ராக்ஸி வழியாக அனுப்புகிறது</string>
+  <string name="morphe_proxy_host_title">ப்ராக்ஸி ஹோஸ்ட்</string>
+  <string name="morphe_proxy_host_summary">ப்ராக்ஸி சேவையகத்தின் ஹோஸ்ட்பெயர் அல்லது IP முகவரி</string>
+  <string name="morphe_proxy_port_title">ப்ராக்ஸி போர்ட்</string>
+  <string name="morphe_proxy_port_summary">ப்ராக்ஸி சேவையகத்தின் போர்ட்</string>
+  <string name="morphe_proxy_https_title">HTTPS ப்ராக்ஸியைப் பயன்படுத்து</string>
+  <string name="morphe_proxy_https_summary">HTTP-க்குப் பதிலாக HTTPS மூலம் ப்ராக்ஸி சேவையகத்துடன் இணை</string>
+  <string name="morphe_proxy_auth_enabled_title">ப்ராக்ஸி அங்கீகாரம்</string>
+  <string name="morphe_proxy_auth_enabled_summary">ப்ராக்ஸி கோரிக்கைகளுடன் அடிப்படை அங்கீகாரத்தை அனுப்புகிறது</string>
+  <string name="morphe_proxy_auth_username_title">ப்ராக்ஸி பயனர்பெயர்</string>
+  <string name="morphe_proxy_auth_username_summary">அடிப்படை ப்ராக்ஸி அங்கீகாரத்திற்கான பயனர்பெயர்</string>
+  <string name="morphe_proxy_auth_password_title">ப்ராக்ஸி கடவுச்சொல்</string>
+  <string name="morphe_proxy_auth_password_summary">அடிப்படை ப்ராக்ஸி அங்கீகாரத்திற்கான கடவுச்சொல்</string>
+  <string name="morphe_proxy_allow_direct_fallback_title">நேரடி மாற்று இணைப்பை அனுமதி</string>
+  <string name="morphe_proxy_allow_direct_fallback_summary">ப்ராக்ஸி தோல்வியுற்றால் நேரடியாக இணை</string>
   <!-- ad.hideFullscreenAdsPatch -->
+  <string name="morphe_hide_fullscreen_ads_title">முழுத்திரை விளம்பரங்களை மறை</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
           'Android Studio' and 'Android VR Downgraded' must be kept untranslated. -->
+  <string name="morphe_force_original_audio_not_available">இந்த அம்சத்தைப் பயன்படுத்த, \'வீடியோ ஸ்ட்ரீம்களைப் போலியாக்கு\' அமைப்பை \'Android Studio\' மற்றும் \'Android VR Downgraded\' தவிர வேறு எந்த கிளையன்டுக்கும் மாற்றவும்</string>
   <!-- misc.privacy.sanitizeSharingLinksPatch -->
+  <string name="morphe_replace_music_with_youtube_title">பகிர்வு இணைப்புகளை youtube.com ஆக மாற்று</string>
+  <string name="morphe_replace_music_with_youtube_summary">பகிர்வு இணைப்புகளில் music.youtube.com-ஐ youtube.com ஆக மாற்றுகிறது</string>
+  <string name="morphe_replace_links_with_shortener_title">பகிர்வு இணைப்புகளை youtu.be ஆக மாற்று</string>
   <string name="morphe_replace_links_with_shortener_summary">வீடியோக்கள் சுருக்கப்பட்ட \'youtu.be\' URL வடிவத்தைப் பயன்படுத்துமாறு கட்டாயப்படுத்துகிறது</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">வீடியோ தரத்தை நினைவில் கொள்க</string>
@@ -235,9 +364,19 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 
 இருப்பினும், இது உங்கள் IP முகவரி போன்ற சில பயனர் தரவுகளையும் பதிவு செய்யும்"</string>
   <!-- Custom filter -->
+  <string name="morphe_custom_filter_screen_title">தனிப்பயன் வடிகட்டி</string>
+  <string name="morphe_custom_filter_screen_summary">எந்தக் கூறையும் மறைக்க தனிப்பயன் வடிகட்டிகளை கட்டமை</string>
+  <string name="morphe_custom_filter_title">தனிப்பயன் வடிகட்டியை இயக்கு</string>
   <!-- 'Component path builder strings' is the technical name for identifying the Litho UI layout items to hide. This is an advanced feature and most users will never use this. -->
+  <string name="morphe_custom_filter_strings_summary">வடிகட்ட வேண்டிய கூறு பாதை உருவாக்கி சரங்களின் பட்டியல், புதிய வரிகளால் பிரிக்கப்பட்டது</string>
+  <string name="morphe_custom_filter_toast_invalid_syntax">தவறான தனிப்பயன் வடிகட்டி: %s</string>
   <!-- layout.hide.settingsmenu.hideSettingsMenuFilterPatch -->
+  <string name="morphe_settings_menu_filter_screen_title">அமைப்புகள் மெனு வடிகட்டி</string>
+  <string name="morphe_settings_menu_filter_screen_summary">நிலையான செயலி அமைப்புகள் திரையில் உள்ள உருப்படிகளை அவற்றின் தெரியும் பெயரால் மறைக்கும்</string>
+  <string name="morphe_settings_menu_filter_picker_empty">பட்டியலை நிரப்ப நிலையான செயலி அமைப்புகள் திரையை ஒருமுறை திறக்கவும்</string>
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
+  <string name="morphe_remove_viewer_discretion_dialog_title">பார்வையாளர் விவேக எச்சரிக்கை உரையாடலை அகற்று</string>
+  <string name="morphe_remove_viewer_discretion_dialog_summary">இது வயது கட்டுப்பாட்டைத் தவிர்க்காது. அதை தானாக ஏற்றுக்கொள்கிறது மட்டுமே</string>
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG ஸ்ட்ரீம் ஸ்பூஃபிங்</string>
   <string name="morphe_microg_stream_spoofing_entry_1">முடக்கப்பட்டது</string>
@@ -251,11 +390,34 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 இயக்கத்தை சரிசெய்ய 'Spoof video streams'-ஐ ஆன் செய்யவும்"</string>
   <string name="morphe_microg_stream_spoofing_dialog_turn_on">ஆன் செய்யவும்</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">செயலி பதிப்பை போலியாகக் காட்டு</string>
   <string name="morphe_spoof_app_version_ai_hint">ஆப்பின் பழைய தோற்றம் மற்றும் தளவமைப்பைக் கொண்டு வரவும்</string>
+  <string name="morphe_spoof_app_version_summary">நீங்கள் பழைய செயலி பதிப்பைப் பயன்படுத்துவதாக சேவையகத்தை நம்ப வைத்து, பழைய UI அம்சங்களை மீட்டெடுக்கிறது</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"செயலி பதிப்பு பழைய பதிப்பாகப் போலியாக்கப்படும்.
+
+இது செயலியின் தோற்றத்தையும் அம்சங்களையும் மாற்றும், ஆனால் பிழைகளும் பிற செயலி குறைகளும் ஏற்படலாம்.
+
+இந்த அம்சத்திற்குப் பதிலாக, Morphe Manager நிபுணர் பயன்முறையைப் பயன்படுத்தி, இந்த செயலியின் பழைய ஆதரிக்கப்பட்ட பதிப்பை பேட்ச் செய்வது மிகவும் பரிந்துரைக்கப்படுகிறது.
+
+பின்னர் அணைத்தால், UI பிழைகளைத் தடுக்க செயலி தரவை அழிப்பது பரிந்துரைக்கப்படுகிறது"</string>
+  <string name="morphe_spoof_app_version_target_title">போலி செயலி பதிப்பு இலக்கு</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">செயலியின் புதுப்பிப்பு விகிதம்</string>
   <string name="morphe_app_refresh_rate_default">இயல்புநிலை</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">புதுப்பிப்பு விகிதத்தை மேலெழுது</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">எப்போதும்</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">இயக்கம்: செங்குத்து</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">இயக்கம்: முழுத்திரை</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">இயக்கம்: செங்குத்து மற்றும் முழுத்திரை</string>
   <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">எழுத்துரு</string>
   <string name="morphe_custom_font_type_entry_default">இயல்புநிலை</string>
+  <string name="morphe_custom_font_type_entry_system">சாதனத்தின் கணினி எழுத்துரு</string>
+  <string name="morphe_custom_font_file_title">தனிப்பயன் எழுத்துரு கோப்பு</string>
+  <string name="morphe_custom_font_file_summary">TTF அல்லது OTF எழுத்துரு கோப்பைத் தேர்ந்தெடுக்கவும்</string>
+  <string name="morphe_custom_font_file_invalid">தேர்ந்தெடுத்த கோப்பு TTF அல்லது OTF எழுத்துரு அல்ல</string>
+  <string name="morphe_custom_font_failed_to_load">தனிப்பயன் எழுத்துருவை ஏற்ற முடியவில்லை, அது முடக்கப்பட்டது</string>
   <!-- layout.liquidglass.baseLiquidGlassPatch -->
   <string name="morphe_glass_style_title">கண்ணாடி பாணி</string>
   <string name="morphe_glass_style_summary">Frosted glass அதன் பின்னால் இருப்பதை மங்கலாக்குகிறது, liquid glass அதை வளைக்கிறது. Off என்பது கீழே எதைத் தேர்ந்தெடுத்தாலும் எல்லா இடங்களிலும் கண்ணாடியை அணைக்கும்</string>
@@ -272,11 +434,40 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_glass_menus_dim_summary">பாட்டம் ஷீட்டைச் சுற்றியுள்ள திரை எவ்வளவு தூரம் இருட்டாக்கப்பட்டுள்ளது</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <!-- Brief notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
+  <string name="morphe_ryd_failure_connection_timeout">வெறுப்புகள் தற்காலிகமாகக் கிடைக்கவில்லை (API நேரம் முடிந்தது)</string>
+  <string name="morphe_ryd_failure_connection_status_code">வெறுப்புகள் கிடைக்கவில்லை (நிலை %s)</string>
+  <string name="morphe_ryd_failure_client_rate_limit_requested">வெறுப்புகள் கிடைக்கவில்லை (கிளையன்ட் API வரம்பு)</string>
+  <string name="morphe_ryd_failure_generic">வெறுப்புகள் கிடைக்கவில்லை (%s)</string>
   <!-- Video likes have been set to hidden by the video uploader. -->
+  <string name="morphe_ryd_video_likes_hidden_by_video_owner">உரிமையாளரால் மறைக்கப்பட்டது</string>
   <string name="morphe_ryd_accessibility_dislike_count">மற்ற %s பேருடன் சேர்ந்து இந்த வீடியோவை விரும்பவில்லை</string>
+  <string name="morphe_ryd_accessibility_dislike_percentage">இந்த வீடியோவை வெறுக்கவும், வாக்குகளில் %s வெறுப்புகள்</string>
+  <string name="morphe_ryd_enabled_title">Return YouTube Dislike-ஐ இயக்கு</string>
+  <string name="morphe_ryd_dislike_percentage_title">வெறுப்புகளை சதவீதமாகக் காட்டு</string>
+  <string name="morphe_ryd_dislike_percentage_summary">வெறுப்புகளை எண்ணிக்கையாக இல்லாமல், விருப்பங்களின் சதவீதமாகக் காட்டுகிறது</string>
+  <string name="morphe_ryd_estimated_like_title">மதிப்பிடப்பட்ட விருப்பங்களைக் காட்டு</string>
+  <string name="morphe_ryd_estimated_like_summary">படைப்பாளர் விருப்பங்களை முடக்கிய வீடியோக்களில் மதிப்பிடப்பட்ட விருப்ப எண்ணிக்கையைக் காட்டுகிறது</string>
+  <string name="morphe_ryd_toast_on_connection_error_summary">Return YouTube Dislike சேவையகம் கிடைக்காதபோது அறிவிப்பைக் காட்டுகிறது</string>
+  <string name="morphe_ryd_attribution_summary">"Return YouTube Dislike, 2021 இல் YouTube மறைத்த வெறுப்பு எண்ணிக்கைகளை மீட்டெடுக்கிறது. இந்த எண்ணிக்கைகள் அகற்றப்படுவதற்கு முன் காப்பகப்படுத்தப்பட்ட தரவிலிருந்து வருகின்றன. புதிய வீடியோக்களுக்கு, அதன் பயனர்களின் வாக்குகளிலிருந்து மதிப்பிடப்படுகின்றன. எனவே அவை தோராயமானவை, ஒவ்வொரு சில நாட்களுக்கும் புதுப்பிக்கப்படும்
+
+நீங்கள் பார்க்கும் வீடியோவின் அடையாள எண் Return YouTube Dislike API-க்கு அனுப்பப்படுகிறது. மதிப்பீடுகளை மேம்படுத்த, உங்கள் விருப்பங்களும் வெறுப்புகளும் அநாமதேயமாக அனுப்பப்படுகின்றன"</string>
   <!-- Statistic strings are shown in the settings only when Morphe debug mode is enabled. Typical users will never see these. -->
+  <string name="morphe_ryd_statistics_category_title">இந்தச் சாதனத்தின் Return YouTube Dislike API புள்ளிவிவரங்கள்</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeAverage_title">API பதில் நேரம், சராசரி</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeMin_title">API பதில் நேரம், குறைந்தபட்சம்</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeMax_title">API பதில் நேரம், அதிகபட்சம்</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeLast_title">API பதில் நேரம், கடைசி மீடியா</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeLast_rate_limit_summary">வெறுப்புகள் தற்காலிகமாகக் கிடைக்கவில்லை - கிளையன்ட் API வரம்பு நடைமுறையில் உள்ளது</string>
+  <string name="morphe_ryd_statistics_getFetchCallCount_title">API பெறல் வாக்குகள், அழைப்புகளின் எண்ணிக்கை</string>
+  <string name="morphe_ryd_statistics_getFetchCallCount_zero_summary">நெட்வொர்க் அழைப்புகள் எதுவும் செய்யப்படவில்லை</string>
   <string name="morphe_ryd_statistics_getFetchCallCount_non_zero_summary">%s நெட்வொர்க் அழைப்புகள் செய்யப்பட்டன</string>
+  <string name="morphe_ryd_statistics_getFetchCallNumberOfFailures_title">API பெறல் வாக்குகள், நேரம் முடிந்த எண்ணிக்கை</string>
+  <string name="morphe_ryd_statistics_getFetchCallNumberOfFailures_zero_summary">எந்த நெட்வொர்க் அழைப்பும் நேரம் கடந்து தோல்வியடையவில்லை</string>
   <string name="morphe_ryd_statistics_getFetchCallNumberOfFailures_non_zero_summary">%s நெட்வொர்க் அழைப்புகள் காலாவதி ஆகின</string>
+  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_title">API கிளையன்ட் வரம்புகள்</string>
+  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_zero_summary">கிளையன்ட் வரம்புகள் எதுவும் ஏற்படவில்லை</string>
+  <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_non_zero_summary">கிளையன்ட் கோரிக்கை வீத வரம்பு %s முறை எட்டப்பட்டது</string>
+  <string name="morphe_ryd_statistics_millisecond_text">%s மில்லி விநாடிகள்</string>
   <string name="morphe_navigation_bar_screen_summary">கீழ் வழிசெலுத்தல் பட்டையில் எந்த பொத்தான்கள் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
   <string name="morphe_toolbar_screen_title">டூல்பார்</string>
   <string name="morphe_toolbar_screen_summary">டூல்பாரில் எந்தக் கூறுகள் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
@@ -326,6 +517,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_glass_screen_summary">நேவிகேஷன் பார், மினிப்ளேயர், மெனுக்கள் மற்றும் ஆப்பின் மற்ற பகுதிகளுக்கான கண்ணாடி விளைவு</string>
   <string name="morphe_cancel">ரத்துசெய்</string>
   <string name="morphe_comments_screen_summary">கருத்துக்கள் பகுதியில் எந்தக் கூறுகள் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
+  <string name="morphe_comment_translate_title">கருத்துகளை மொழிபெயர்</string>
+  <string name="morphe_comment_translate_summary">கருத்துகள் திரையில் தோன்றியவுடன் அவற்றை மொழிபெயர்க்கும்</string>
+  <string name="morphe_comment_translate_style_title">மொழிபெயர்ப்பு பாணி</string>
+  <string name="morphe_comment_translate_style_original_and_translated">அசல் (மொழிபெயர்க்கப்பட்டது)</string>
   <string name="morphe_copy_code">குறியீட்டை நகலெடு</string>
   <string name="morphe_corner_radius_title">மூலை ஆரம்</string>
   <string name="morphe_do_not_show_again">மீண்டும் காட்ட வேண்டாம்</string>
@@ -366,6 +561,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_private_user_id_title">உங்கள் தனியார் பயனர் ஐடி</string>
   <string name="morphe_rename">மறுபெயரிடு</string>
   <string name="morphe_show_settings_button_title">Settings பொத்தானைக் காட்டு</string>
+  <string name="morphe_settings_button_entry_off">முடக்கு</string>
+  <string name="morphe_settings_button_entry_morphe">தட்டினால் Morphe அமைப்புகள் திறக்கும், நீண்ட நேரம் அழுத்தினால் செயலி அமைப்புகள் திறக்கும்</string>
+  <string name="morphe_settings_button_entry_app">தட்டினால் செயலி அமைப்புகள் திறக்கும், நீண்ட நேரம் அழுத்தினால் Morphe அமைப்புகள் திறக்கும்</string>
   <string name="morphe_show_video_effect_menu_title">வீடியோ விளைவு மெனுவைக் காட்டு</string>
   <string name="morphe_submit">சமர்ப்பி</string>
   <string name="morphe_time_adjustment_step_title">நேர சரிசெய்தல் படி</string>

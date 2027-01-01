@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Cea mai înaltă calitate este trimisă către dispozitivul Cast. Se redau calități mai scăzute atunci când rețeaua este lentă</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Prebuffering în timpul redării</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Încarcă până la 20 de secunde în avans, pentru a reduce scăderile de calitate pe conexiunile cu latență ridicată. Navigarea în videoclip poate consuma date suplimentare</string>
+  <string name="morphe_cast_ad_free_speakers_title">Afișare difuzoare în meniul Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">De asemenea, sunt listate difuzoarele Cast, perechile stereo și grupurile de difuzoare. Selectarea unuia redă doar audio-ul videoclipului</string>
   <string name="morphe_cast_ad_free_stop">Oprire transmitere</string>
   <string name="morphe_disable_tv_autoconnect_title">Dezactivați conectarea automată la TV</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplicația nu se conectează singură la un televizor care redă un videoclip cu același cont și nu deschide telecomanda televizorului</string>
@@ -210,6 +212,9 @@ Folder de export: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Atingerea și menținerea apăsării oriunde pe un video din feed deschide meniul acestuia</string>
   <string name="morphe_feed_watch_later_button_title">Arată butonul „Vizionează mai târziu” pe miniaturi</string>
   <string name="morphe_feed_watch_later_button_summary">Un buton „Vizionează mai târziu” este afișat pe miniaturile videoclipurilor din feed, cu o bifă dacă videoclipul este salvat. Atingerea acestuia salvează sau șterge videoclipul, iar atingerea și menținerea deschide „Salvează în playlist”</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Ordinea meniului de videoclipuri din feed</string>
+  <string name="morphe_feed_flyout_order_summary">Trage elementele pentru a le schimba ordinea în meniul extensibil de videoclipuri din feed-uri</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Feedback haptic</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Dezactivare haptics capitole</string>
@@ -810,6 +815,8 @@ Pentru a accesa Setările, activați butonul de Setări prin:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Aceasta ascunde complet bara de navigare, inclusiv fila „Tu”.
 
 Pentru a accesa Setările, activați butonul de Setări prin Navigare → Bara de instrumente → Afișare buton Setări"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Ascunde butonul Mesaje</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Ascunde punctul de conținut nou</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Ascunde butonul Notificări</string>
@@ -2934,6 +2941,9 @@ Această bibliotecă este stocată pe acest dispozitiv și partajată între con
   <string name="morphe_restore_old_speed_menu_title">Restaurare meniu vechi de viteză de redare</string>
   <string name="morphe_speed_tap_and_hold_title">Atinge și menține apăsat viteza de redare</string>
   <string name="morphe_speed_tap_and_hold_summary">Stabilește multiplicatorul de viteză atunci când apăsați și mențineți apăsat pe ecran, setați la 0 pentru a dezactiva</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Afișare timp rămas</string>
+  <string name="morphe_show_remaining_time_summary">Afișează timpul rămas la viteza actuală de redare lângă durata videoclipului</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Utilizați viteza normală pentru muzică</string>
   <string name="morphe_disable_playback_speed_music_summary">Redă întotdeauna videoclipurile muzicale la viteza 1.0x</string>

@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast құрылғысына ең жоғары сапа жіберіледі. Желі баяу болғанда төменгі сапалар ойнатылады</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Трансляция кезінде алдын ала буферизациялау</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Кідірісі жоғары байланыста сапаның төмендеуін азайту үшін 20 секундқа дейін алдын ала жүктеледі. Іздеу кезінде қосымша деректер қолданылуы мүмкін</string>
+  <string name="morphe_cast_ad_free_speakers_title">Cast мәзірінде динамиктерді көрсету</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Сондай-ақ Cast динамиктері, стерео жұптары және динамиктер топтары көрсетіледі. Біреуін таңдағанда тек бейненің аудиосы ойнатылады</string>
   <string name="morphe_cast_ad_free_stop">Трансляцияны тоқтату</string>
   <string name="morphe_disable_tv_autoconnect_title">ТВ-ге автоматты қосылуды өшіру</string>
   <string name="morphe_disable_tv_autoconnect_summary">Қосымша бір аккаунтпен бейнеойнатып жатқан ТВ-ге өздігінен қосылмайды және ТВ пультін ашпайды</string>
@@ -210,6 +212,9 @@ Discord есептік жазбаңызбен кіруді талап етеді
   <string name="morphe_feed_long_press_menu_summary">Лентадағы бейненің кез келген жерін басып тұру оның мәзірін ашады</string>
   <string name="morphe_feed_watch_later_button_title">Шағын суреттерде «Кейінірек көру» батырмасын көрсету</string>
   <string name="morphe_feed_watch_later_button_summary">Лентадағы бейнелердің мұқабаларында «Кейінірек көру» батырмасы көрсетіледі, ал бейне сақталған болса, құсбелгі пайда болады. Оны басу бейнені сақтайды немесе жояды, ал басып тұру «Плейлистке сақтау» бөлімін ашады</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Лентадағы бейне мәзірінің реті</string>
+  <string name="morphe_feed_flyout_order_summary">Лентадағы бейне мәзіріндегі элементтердің ретін өзгерту үшін оларды сүйреңіз</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Тактильді кері байланыс</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Бөлімдердің тактильді кері байланысын өшіру</string>
@@ -810,6 +815,8 @@ Discord есептік жазбаңызбен кіруді талап етеді
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Бұл навигациялық панельді, соның ішінде \"Сіз\" қойындысын толығымен жасырады.
 
 Баптауларға кіру үшін Навигация → Құралдар панелі → Баптаулар түймесін көрсету арқылы Баптаулар түймесін қосыңыз"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">«Хабарламалар» түймесін жасыру</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Жаңа мазмұн нүктесін жасыру</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Хабарламалар түймесін жасыру</string>
@@ -2929,6 +2936,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">Ойнату жылдамдығының ескі мәзірін қалпына келтіру</string>
   <string name="morphe_speed_tap_and_hold_title">Ойнату жылдамдығын басып тұру</string>
   <string name="morphe_speed_tap_and_hold_summary">Экранды басып тұрғандағы жылдамдық көбейткішін орнатыңыз, өшіру үшін 0 мәнін қойыңыз</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Қалған уақытты көрсету</string>
+  <string name="morphe_show_remaining_time_summary">Бейне жазбаның ұзындығының жанында ағымдағы ойнату жылдамдығы бойынша қалған уақытты көрсетеді</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Музыка үшін қалыпты жылдамдықты қолдану</string>
   <string name="morphe_disable_playback_speed_music_summary">Музыкалық бейнероликтерді әрдайым 1.0x жылдамдығында ойнату</string>

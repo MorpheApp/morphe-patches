@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">S\'envia la qualitat més alta al dispositiu Cast. Es reproduixen qualitats més baixes quan la xarxa és lenta</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Pre-bufferització durant el cast</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Carrega fins a 20 segons per endavant per reduir les caigudes de qualitat en connexions amb alta latència. El desplaçament pot consumir dades addicionals</string>
+  <string name="morphe_cast_ad_free_speakers_title">Mostra els altaveus al menú de Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">També llista altaveus de Cast, parelles estéreo i grups d\'altaveus. En triar-ne un, només es reprodueix l\'àudio del vídeo</string>
   <string name="morphe_cast_ad_free_stop">Aturar la transmissió</string>
   <string name="morphe_disable_tv_autoconnect_title">Desactiva la connexió automàtica a la TV</string>
   <string name="morphe_disable_tv_autoconnect_summary">L\'aplicació no es connectarà automàticament a una TV que reprodueixi un vídeo amb el mateix compte i no obrirà el comandament de la TV</string>
@@ -210,6 +212,9 @@ Carpeta d'exportació: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Si mantens premut qualsevol part d\'un vídeo del feed, s\'obrirà el seu menú</string>
   <string name="morphe_feed_watch_later_button_title">Mostra el botó Veure més tard a les miniatures</string>
   <string name="morphe_feed_watch_later_button_summary">A la miniatura dels vídeos del feed es mostra un botó de \"Veure més tard\", amb una marca de selecció si el vídeo està desat. En tocar-lo, es desa o s\'elimina el vídeo, i en mantenir-lo premut s\'obre l\'opció \"Desar a la llista de reproducció\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Ordre del menú de vídeos del feed</string>
+  <string name="morphe_feed_flyout_order_summary">Arrossega els elements per canviar l\'ordre del menú desplegable de vídeos als feeds</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Resposta hàptica</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Desactivar la resposta hàptica dels capítols</string>
@@ -810,6 +815,8 @@ Per accedir a la Configuració, activeu el botó de Configuració a través de:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Això amaga completament la barra de navigació, incloent la pestanya \"Tu\".
 
 Per accedir a la Configuració, activa el botó de Configuració a través de Navegació → Barra d'eines → Mostrar botó de Configuració"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Ocultar el botó de Missatges</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Amaga el punt de contingut nou</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Amaga el botó de Notificacions</string>
@@ -2932,6 +2939,9 @@ El registre automàtic s'atura en mode incògnit, quan la identitat del compte n
   <string name="morphe_restore_old_speed_menu_title">Restaura el menú antic de velocitat de reproducció</string>
   <string name="morphe_speed_tap_and_hold_title">Mantén premuda la velocitat de reproducció</string>
   <string name="morphe_speed_tap_and_hold_summary">Estableix el multiplicador de velocitat quan mantinguis premuta la pantalla; estableix a 0 per desactivar-ho</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Mostrar el temps restant</string>
+  <string name="morphe_show_remaining_time_summary">Mostra el temps que resta a la velocitat de reproducció actual al costat de la durada del vídeo</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Utilitzar la velocitat normal per a la música</string>
   <string name="morphe_disable_playback_speed_music_summary">Reproduir sempre els vídeos musicals a velocitat 1.0x</string>

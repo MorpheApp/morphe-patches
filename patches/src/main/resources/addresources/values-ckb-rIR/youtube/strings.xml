@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">بەرزترین کوالێتی دەنێردرێت بۆ ئامێری Cast. کاتێک تۆڕەکە خاوە، کوالێتی نزمتر لێدەدات</string>
   <string name="morphe_cast_ad_free_read_ahead_title">پێش-بافەرینگ لە کاتی کاست</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">تا ٢٠ چرکە پێشوەختە باردەکات، بۆ کەمکردنەوەی دابەزینی کوالێتی لە پەیوەندییەکانی لاتینسی بەرز. گەڕان لە ڤیدیۆ ڕەنگە داتای زیاتر بەکاربهێنێت</string>
+  <string name="morphe_cast_ad_free_speakers_title">پیشاندانی سپیکەرەکان لە مێنیۆی Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">هەروەها لیستی سپیکەرەکانی Cast، جووتە ستیرۆکان و گروپەکانی سپیکەریش پیشان دەدات. هەڵبژاردنی یەکێکیان تەنها دەنگی ڤیدیۆکە لێ دەردەچێت</string>
   <string name="morphe_cast_ad_free_stop">ڕاگرتنی Cast</string>
   <string name="morphe_disable_tv_autoconnect_title">بێکارکردنی پەیوەندی خۆکار بە تەلەفزیۆن</string>
   <string name="morphe_disable_tv_autoconnect_summary">ئەپەکە بە خۆی ناپەیوەستێت بە تەلەفزیۆنێک کە ڤیدیۆیەک بە هەمان ئەکاونت لێی دەڕوات، و کۆنترۆڵی تەلەفزیۆنەکەش ناکات</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">کلیککردن و ڕاگرتن لە هەر شوێنێکی ڤیدیۆیەکی فید، مێنیوەکەی دەکاتەوە</string>
   <string name="morphe_feed_watch_later_button_title">نیشاندانی دوگمەی \"دواتر بینەری بکە\" لەسەر وێنەی پێشوەختەکان</string>
   <string name="morphe_feed_watch_later_button_summary">دوگمەی \"دواتر بینە\" لەسەر وێنەی پێشەکیی ڤیدیۆکانی فیدەکە پیشان دەدرێت، لەگەڵ نیشانەی تیک ئەگەر ڤیدیۆکە پاشکەوت کرابێت. کلیککردن ڤیدیۆکە پاشکەوت دەکات یان لایدەبات، و کلیککردنی درێژ بژاردەی \"پاشکەوتکردن لە لیست\" دەکاتەوە</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">ڕیزبەندی مینیۆی ڤیدیۆی فید</string>
+  <string name="morphe_feed_flyout_order_summary">بەندەکان ڕابکێشە بۆ گۆڕینی ڕیزبەندییەکەیان لە مینیۆی ڤیدیۆ لە فیدەکاندا</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">پێدانەوەی لەرزین (Haptic feedback)</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">ناچالاککردنی هەستی لەرزین بۆ بەشەکان</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"ئەمە بە تەواوی شریتی گەشتکردن دەشارێتەوە، لەوانەش تابی 'You'.
 
 بۆ گەیشتن بە ڕێکخستنەکان، دوگمەی ڕێکخستنەکان چالاک بکە لە ڕێگەی Navigation → Toolbar → Show Settings button"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">شاردنەوەی دوگمەی نامەیەکارییەکان</string>
   <string name="morphe_hide_navigation_new_content_dot_title">شاردنەوەی خاڵی ناوەڕۆکی نوێ</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">دوگمەی ئاگاداری بشارەوە</string>
@@ -2933,6 +2940,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">گەڕاندنەوەی مێنیۆی کۆنی خێرایی لێدان</string>
   <string name="morphe_speed_tap_and_hold_title">پەنجە لێبدە و خێرایی لێدانەکە بیگرە</string>
   <string name="morphe_speed_tap_and_hold_summary">جێگیرکەری خێرایی دیاری بکە کاتێک شاشەکە دەگریت، بۆ ڕاگرتن دایبنێ لەسەر 0</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">نیشاندانی کاتی ماوەکە</string>
+  <string name="morphe_show_remaining_time_summary">کاتی ماوەکە لە خێرایی لایەنی ئێستای لایەنێک لە درێژی ڤیدیۆکە پیشان دەدات</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">بەکارهێنانی خێرایی ئاسایی بۆ موزیک</string>
   <string name="morphe_disable_playback_speed_music_summary">هەمیشە ڤیدیۆکانی موزیک بە خێرایی 1.0x لێ بدە</string>

@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Hæsta gæðin eru send á Cast-tækið. Lægri gæði eru spiluð þegar netið er hægt</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Forhlaða við útsendingu</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Hleður allt að 20 sekúndum framundan til að draga úr gæðalágnun á tengingum með miklum seinkunum. Leitin gæti notað aukagögn</string>
+  <string name="morphe_cast_ad_free_speakers_title">Sýna hátalara í Cast-valmynd</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Sýnir einnig Cast-hátalara, stereopör og hátalarahópa. Ef valinn er einn spilar aðeins hljóð Sporins</string>
   <string name="morphe_cast_ad_free_stop">Stöðva sendingu</string>
   <string name="morphe_disable_tv_autoconnect_title">Slökkva á sjálfvirkri tengingu við sjónvarp</string>
   <string name="morphe_disable_tv_autoconnect_summary">Forritið tengist ekki sjálfkrafa við sjónvarp sem spilar myndband með sama reikningnum og opnar ekki stýringar sjónvarpsins</string>
@@ -210,6 +212,9 @@ Krefst innskráningar með Discord-aðgangnum þínum"</string>
   <string name="morphe_feed_long_press_menu_summary">Að ýta lengi hvar sem er á myndskeiði í straumi opnar valmynd þess</string>
   <string name="morphe_feed_watch_later_button_title">Sýna hnappinn Horfa síðar á smámyndum</string>
   <string name="morphe_feed_watch_later_button_summary">Hnappurinn \"Horfa síðar\" er sýndur á smámyndum myndbanda í straumnum, með hakmerki ef myndbandið er vistað. Með því að smella á hann er myndbandið vistað eða fjarlægt, og með því að halda á honum opnast \"Vista í spilunarlista\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Röð valmyndar myndbands-feed-sins</string>
+  <string name="morphe_feed_flyout_order_summary">Dragið atriðin til að breyta röð þeirra í myndbandsvalmyndinni í feed-um</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Titringsviðbrögð</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Slökkva á titringi við kafla</string>
@@ -810,6 +815,8 @@ Til að opna Stillingar, virkjaðu Stillingahnappinn í gegnum:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Þetta felur leiðsögustikuna alveg, þar á meðal flipann \"Þú\".
 
 Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tækjastika → Sýna stillingahnapp"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Fela skilaboð hnappinn</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Fela punktinn fyrir nýtt efni</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Fela Tilkynninga-hnappinn</string>
@@ -2932,6 +2939,9 @@ Sjálfvirk skráning stöðvast í huliðsham, þegar auðkenni reiknings er ekk
   <string name="morphe_restore_old_speed_menu_title">Endurheimta gamla hraðavalmynd</string>
   <string name="morphe_speed_tap_and_hold_title">Ýta og halda inni spilunarhraða</string>
   <string name="morphe_speed_tap_and_hold_summary">Stilltu margfeldi hraða þegar haldið er inni á skjánum; stilltu á 0 til að slökkva</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Sýna eftirlepni</string>
+  <string name="morphe_show_remaining_time_summary">Sýnir eftirlepni við núverandi spilunarhraða við hliðina á lengd myndbandsins</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Nota venjulegan hraða fyrir tónlist</string>
   <string name="morphe_disable_playback_speed_music_summary">Spila alltaf tónlistarmyndbönd á 1,0x hraða</string>

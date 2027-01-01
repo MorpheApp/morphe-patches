@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast төхөөрөмж рүү хамгийн өндөр чанараар илгээнэ. Сүлжээ удаашрах үед чанар буурч тоглогдоно</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Cast хийх үед урьдчилан буферинг хийх</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Холболтын хоцрогдол ихтэй үед чанар буурахыг багасгахын тулд 20 секунд хүртэлх хэсгийг урьдчилан ачаална. Урагшлах үед нэмэлт дата зарцуулагдаж болзошгүй</string>
+  <string name="morphe_cast_ad_free_speakers_title">Cast цэсэнд чанга яригчуудыг харуулах</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Мөн Cast чанга яригч, стерео хос болон чанга яригчийн бүлгүүдийг жагсаана. Нэгийг нь сонгосноор зөвхөн видеоны аудиог тоглуулах болно</string>
   <string name="morphe_cast_ad_free_stop">Cast-ийг зогсоох</string>
   <string name="morphe_disable_tv_autoconnect_title">Автомат ТВ холболтыг идэвхгүй болгох</string>
   <string name="morphe_disable_tv_autoconnect_summary">Аппликейшн нь ижил бүртгэлтэй, видео тоглуулж буй ТВ-д автоматаар холбогдохгүй бөгөөд ТВ-ийн алсаа удирдлагыг нээхгүй</string>
@@ -210,6 +212,9 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_feed_long_press_menu_summary">Фидийн видеоны хаана ч удаан дарахад цэс нээгдэнэ</string>
   <string name="morphe_feed_watch_later_button_title">Жижиг зургууд дээр \"Дараа үзэх\" товчийг харуулах</string>
   <string name="morphe_feed_watch_later_button_summary">Фийдийн видеонуудын жижиг зураг дээр \"Дараа үзэх\" товчлуур харагдах бөгөөд видео хадгалагдсан бол чагттай тэмдэглэгээнэ. Үүнийг товшилсноор видеог хадгалах эсвэл устгах бөгөөд удаан дарвал \"Жагсаалтад хадгалах\" цэсийг нээнэ</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Фидийн видео цэсний дараалал</string>
+  <string name="morphe_feed_flyout_order_summary">Фидийн видео цэсний зүйлсийг чирч дарааллыг нь өөрчилнө үү</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Хөдөлгөөний хариу үйлдэл</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Бүлэг хэсгүүдийн хөдөлгөөний хариу үйлдлийг идэвхгүй болгох</string>
@@ -810,6 +815,8 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Энэ нь 'Та' таб-тай навигацийн панелийг бүрэн нууна.
 
 Тохиргоонд хандахын тулд Навигаци → Баруун дээд хэсэг → Тохиргооны товчийг харуулах гэж идэвхжүүлнэ үү"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">\"Мессеж\" товчийг нуух</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Шинэ контентын цэгийг нуух</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Мэдэгдэл товчийг нуух</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">Тоглолтын хурдны хуучин цэсийг сэргээх</string>
   <string name="morphe_speed_tap_and_hold_title">Тоглуулах хурдыг даран удаан барих</string>
   <string name="morphe_speed_tap_and_hold_summary">Дэлгэц дээр даран удаан барих үеийн хурдны үржвэрийг тохируулна уу, идэвхгүй болгохын тулд 0 гэж тохируулна уу</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Үлдсэн хугацааг харуулах</string>
+  <string name="morphe_show_remaining_time_summary">Одоогийн тоглуулах хурдаар үлдсэн хугацааг видеоны урт дээр харуулна</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Хөгжимд хэвийн хурдыг ашиглах</string>
   <string name="morphe_disable_playback_speed_music_summary">Хөгжмийн бичлэгийг үргэлж 1.0x хурдаар тоглуулах</string>

@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">ສົ່ງຄຸນນະພາບສູງສຸດໄປຍັງອຸປະກອນ Cast. ມັນຈະຫຼິ້ນຄຸນນະພາບທີ່ຕ່ຳລົງເມື່ອເຄືອຂ່າຍຊ້າ</string>
   <string name="morphe_cast_ad_free_read_ahead_title">ບັບເຟີລ່ວງໜ້າໃນຂະນະທີ່ສົ່ງ</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">ໂຫຼດລ່ວງໜ້າໄດ້ເຖິງ 20 ວິນາທີ, ເພື່ອຫຼຸດຜ່ອນການຫຼຸດລົງຂອງຄຸນນະພາບໃນການເຊື່ອມຕໍ່ທີ່ມີຄວາມໜ່ວງສູງ. ການເລື່ອນຫາອາດໃຊ້ຂໍ້ມູນເພີ່ມເຕີມ</string>
+  <string name="morphe_cast_ad_free_speakers_title">ສະແດງລຳໂພງໃນເມນູ Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">ຍັງລາຍຊື່ລຳໂພງ Cast, ຄູ່ສະເຕີຣິໂອ ແລະ ກຸ່ມລຳໂພງ. ການເລືອກອັນໃດໜຶ່ງຈະຫຼິ້ນພຽງແຕ່ສຽງຂອງວິດີໂອເທົ່ານັ້ນ</string>
   <string name="morphe_cast_ad_free_stop">ຢຸດການ Cast</string>
   <string name="morphe_disable_tv_autoconnect_title">ປິດການເຊື່ອມຕໍ່ TV ອັດຕະໂນມັດ</string>
   <string name="morphe_disable_tv_autoconnect_summary">ແອັບຈະບໍ່ເຊື່ອມຕໍ່ດ້ວຍຕົນເອງກັບ TV ທີ່ຫຼິ້ນວິດີໂອດ້ວຍບັນຊີດຽວກັນ, ແລະ ຈະບໍ່ເປີດຣີໂມດຂອງ TV</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">ການແຕະ ແລະ ກົດຄ້າງໄວ້ຢູ່ບ່ອນໃດກໍໄດ້ໃນວິດີໂອຂອງຟີດ ຈະເປີດເມນູຂອງວິດີໂອນັ້ນ</string>
   <string name="morphe_feed_watch_later_button_title">ສະແດງປຸ່ມ ເບິ່ງພາຍຫຼັງ ໃນຮູບຕົວຢ່າງ</string>
   <string name="morphe_feed_watch_later_button_summary">ປຸ່ມ \"ເບິ່ງພາຍຫຼັງ\" ຈະຖືກສະແດງຢູ່ໃນຮູບຕົວຢ່າງຂອງວິດີໂອໃນ feed, ພ້ອມດ້ວຍເຄື່ອງໝາຍຖືກຖ້າວິດີໂອຖືກບັນທຶກໄວ້. ການແຕະປຸ່ມນີ້ຈະເປັນການບັນທຶກ ຫຼື ລຶບວິດີໂອ, ແລະ ການແຕະຄ້າງໄວ້ຈະເປີດ \"ບັນທຶກໄວ້ໃນລາຍການຫຼິ້ນ\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">ລໍາດັບເມນູວິດີໂອ flyout ໃນຟີດ</string>
+  <string name="morphe_feed_flyout_order_summary">ລາກລາຍການເພື່ອປ່ຽນລໍາດັບຂອງພວກມັນໃນເມນູວິດີໂອ flyout ໃນຟີດ</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">ການຕອບສະໜອງແບບສຳຜັດ</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">ປິດການຕອບສະໜອງແບບສຳຜັດຂອງບົດ</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"ສິ່ງນີ້ຈະເຊື່ອງແຖບການນຳທາງທັງໝົດ, ລວມທັງແທັບ 'ທ່ານ'.
 
 ເພື່ອເຂົ້າເຖິງການຕັ້ງຄ່າ, ໃຫ້ເປີດປຸ່ມການຕັ້ງຄ່າຜ່ານ ການນຳທາງ → ແຖບເຄື່ອງມື → ສະແດງປຸ່ມການຕັ້ງຄ່າ"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">ເຊື່ອງປຸ່ມຂໍ້ຄວາມ</string>
   <string name="morphe_hide_navigation_new_content_dot_title">ເຊື່ອງຈຸດເນື້ອຫາໃໝ່</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">ເຊື່ອງປຸ່ມການແຈ້ງເຕືອນ</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">ຄືນຄ່າເມນູຄວາມໄວໃນການຫຼິ້ນແບບເກົ່າ</string>
   <string name="morphe_speed_tap_and_hold_title">ແຕະຄ້າງໄວ້ເພື່ອປັບຄວາມໄວໃນການຫຼິ້ນ</string>
   <string name="morphe_speed_tap_and_hold_summary">ກຳນົດຕົວຄູນຄວາມໄວເມື່ອກົດ ແລະ ຄ້າງໄວ້ໃນໜ້າຈໍ, ກຳນົດເປັນ 0 ເພື່ອປິດການນຳໃຊ້</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">ສະແດງເວລາທີ່ເຫຼືອ</string>
+  <string name="morphe_show_remaining_time_summary">ສະແດງເວລາທີ່ເຫຼືອໃນຄວາມໄວການຫຼິ້ນປັດຈຸບັນ ຢູ່ຂ້າງຄວາມຍາວຂອງວິດີໂອ</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">ໃຊ້ຄວາມໄວປົກກະຕິສຳລັບເພງ</string>
   <string name="morphe_disable_playback_speed_music_summary">ຫຼິ້ນວິດີໂອເພງດ້ວຍຄວາມໄວ 1.0x ສະເໝີ</string>

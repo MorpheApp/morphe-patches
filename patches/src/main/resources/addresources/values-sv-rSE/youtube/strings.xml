@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Högsta kvalitet skickas till Cast-enheten. Lägre kvaliteter spelas upp när nätverket är långsamt</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Förbuffra under castning</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Laddar upp till 20 sekunder i förväg för att minska kvalitetsförluster vid anslutningar med hög fördröjning. Sökning kan förbruka extra data</string>
+  <string name="morphe_cast_ad_free_speakers_title">Visa högtalare i Cast-menyn</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Listar även Cast-högtalare, stereopar och högtalargrupper. Om du väljer en spelas endast ljudet från videon upp</string>
   <string name="morphe_cast_ad_free_stop">Sluta casta</string>
   <string name="morphe_disable_tv_autoconnect_title">Inaktivera automatisk TV-anslutning</string>
   <string name="morphe_disable_tv_autoconnect_summary">Appen ansluter inte automatiskt till en TV som spelar en video med samma konto, och öppnar inte TV:ns fjärrkontroll</string>
@@ -210,6 +212,9 @@ Exportmapp: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Genom att trycka och hålla någonstans på en flödesvideo öppnas dess meny</string>
   <string name="morphe_feed_watch_later_button_title">Visa knappen \"Titta senare\" på miniatyrbilder</string>
   <string name="morphe_feed_watch_later_button_summary">En knapp för \"Titta senare\" visas på miniatyrbilderna för videor i flödet, med en bock om videon är sparad. Genom att trycka på den sparas eller tas videon bort, och genom att trycka och hålla öppnas \"Spara i spellista\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Menyordning för videor i flödet</string>
+  <string name="morphe_feed_flyout_order_summary">Dra objekten för att ändra deras ordning i videomenyn i flöden</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptisk återkoppling</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Inaktivera haptik för kapitel</string>
@@ -810,6 +815,8 @@ För att komma åt Inställningar, aktivera knappen Inställningar via:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Detta döljer navigeringsfältet helt, inklusive fliken \"Du\".
 
 För att komma åt Inställningar, aktivera knappen Inställningar via Navigering → Verktygsfält → Visa knapp för inställningar"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Dölj knappen Meddelanden</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Dölj pricken för nytt innehåll</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Dölj knappen Aviseringar</string>
@@ -2932,6 +2939,9 @@ Automatisk registrering stoppas i inkognitoläge, när kontoidentiteten inte är
   <string name="morphe_restore_old_speed_menu_title">Återställ gammal meny för uppspelningshastighet</string>
   <string name="morphe_speed_tap_and_hold_title">Uppspelningshastighet när du trycker länge</string>
   <string name="morphe_speed_tap_and_hold_summary">Ange hastighetsmultiplikatorn för när du trycker länge på skärmen. Ange som 0 för att inaktivera</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Visa återstående tid</string>
+  <string name="morphe_show_remaining_time_summary">Visar den återstående tiden vid nuvarande uppspelningshastighet bredvid videolängden</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Använd normal hastighet för musik</string>
   <string name="morphe_disable_playback_speed_music_summary">Spela alltid musikvideor i 1,0x hastighet</string>

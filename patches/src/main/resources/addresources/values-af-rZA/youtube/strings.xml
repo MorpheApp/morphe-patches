@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Hoogste gehalte word na die Cast-toestel gestuur. Dit speel laer gehaltes wanneer die netwerk stadig is</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Pre-buffer tydens cast</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Laai tot 20 sekondes vooruit om gehalte-afname op konneksies met hoë latentie te verminder. Soek mag ekstra data gebruik</string>
+  <string name="morphe_cast_ad_free_speakers_title">Wys luidsprekers in die Cast-kieslys</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Lys ook Cast-luidsprekers, stereopaare en luidsprekergroepe. As jy een kies, word slegs die klank van die video gespeel</string>
   <string name="morphe_cast_ad_free_stop">Stop cast</string>
   <string name="morphe_disable_tv_autoconnect_title">Deaktiveer outomatiese TV-konneksie</string>
   <string name="morphe_disable_tv_autoconnect_summary">Die toepassing koppel nie vanself aan \'n TV wat \'n video met dieselfde rekening speel nie, en maak nie die TV se afstandbeheer oop nie</string>
@@ -210,6 +212,9 @@ Uitvoergids: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Tik en hou enige plek op \'n voervideo om die menu oop te maak</string>
   <string name="morphe_feed_watch_later_button_title">Wys Kyk later-knoppie op duimnaels</string>
   <string name="morphe_feed_watch_later_button_summary">\'n Kyk later-knoppie word op die duimnaels van voervideo\'s gewys, met \'n vinkmerk as die video gestoor is. Tik dit om die video te stoor of te verwyder, en tik en hou dit om Stoor na afspeellys oop te maak</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Feed-video-kieslysvolgorde</string>
+  <string name="morphe_feed_flyout_order_summary">Sleep die items om hul volgorde in die video-uitsprongkieslys in feeds te verander</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptiese terugvoer</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Deaktiveer hoofstuk-haptika</string>
@@ -810,6 +815,8 @@ Om Instellings te open, aktiveer die Instellings-knoppie via:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Dit steek die navigasiebalk heeltemal weg, insluitend die 'Jy'-tab.
 
 Om Instellings te open, aktiveer die Instellings-knoppie via Navigasie → Gereedskapbalk → Wys Instellings-knoppie"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Verberg Boodskappe-knoppie</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Versteek nuwe inhoudkolletjie</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Verberg Kennisgewings-knoppie</string>
@@ -2932,6 +2939,9 @@ Outomatiese opname stop in incognito, wanneer rekeningidentiteit onbeskikbaar is
   <string name="morphe_restore_old_speed_menu_title">Herstel ou afspeelspoed-menu</string>
   <string name="morphe_speed_tap_and_hold_title">Tik en hou speelspoed in</string>
   <string name="morphe_speed_tap_and_hold_summary">Stel die spoedvermenigvuldiger in wanneer jy die skerm ingedruk hou, stel op 0 om dit te deaktiveer</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Wys oorblywende tyd</string>
+  <string name="morphe_show_remaining_time_summary">Wys die tyd wat oor is teen die huidige terugspeelspoed langs die videolengte</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Gebruik normale spoed vir musiek</string>
   <string name="morphe_disable_playback_speed_music_summary">Speel musiekvideo\'s altyd teen 1.0x spoed</string>

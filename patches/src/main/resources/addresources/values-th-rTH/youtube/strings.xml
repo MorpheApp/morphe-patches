@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">ส่งคุณภาพสูงสุดไปยังอุปกรณ์แคสต์โดยจะเล่นคุณภาพที่ต่ำลงเมื่อเครือข่ายช้า</string>
   <string name="morphe_cast_ad_free_read_ahead_title">บัฟเฟอร์ล่วงหน้าขณะแคสต์</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">โหลดล่วงหน้าสูงสุด 20 วินาที เพื่อลดคุณภาพที่ลดลงในการเชื่อมต่อที่มีความหน่วงสูง การเลื่อนหาตำแหน่งอาจใช้ข้อมูลเพิ่มเติม</string>
+  <string name="morphe_cast_ad_free_speakers_title">แสดงลำโพงในเมนู Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">แสดงรายการลำโพง Cast, คู่สเตอริโอ และกลุ่มลำโพงด้วย หากเลือกรายการใดรายการหนึ่ง จะเล่นเฉพาะเสียงของวิดีโอเท่านั้น</string>
   <string name="morphe_cast_ad_free_stop">หยุดการแคสต์</string>
   <string name="morphe_disable_tv_autoconnect_title">ปิดการเชื่อมต่อทีวีอัตโนมัติ</string>
   <string name="morphe_disable_tv_autoconnect_summary">แอปจะไม่เชื่อมต่อกับทีวีที่เล่นวิดีโอด้วยบัญชีเดียวกันโดยอัตโนมัติ และจะไม่เปิดรีโมทของทีวี</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">การแตะและค้างไว้ที่ใดก็ได้บนวิดีโอฟีดจะเปิดเมนูของวิดีโอนั้น</string>
   <string name="morphe_feed_watch_later_button_title">แสดงปุ่มดูภายหลังบนภาพย่อ</string>
   <string name="morphe_feed_watch_later_button_summary">ปุ่ม \"ดูภายหลัง\" จะแสดงบนภาพตัวอย่างของวิดีโอในฟีด โดยจะมีเครื่องหมายถูกหากวิดีโอถูกบันทึกไว้ การแตะจะบันทึกหรือลบวิดีโอ และการแตะค้างไว้จะเปิด \"บันทึกไปยังเพลย์ลิสต์\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">ลำดับเมนูวิดีโอในฟีด</string>
+  <string name="morphe_feed_flyout_order_summary">ลากรายการเพื่อเปลี่ยนลำดับในเมนูวิดีโอแบบ flyout ในฟีด</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">การตอบสนองแบบสัมผัส</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">ปิดใช้งานแฮปติกบท</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"การตั้งค่านี้จะซ่อนแถบนำทางทั้งหมด รวมถึงแท็บ 'คุณ'
 
 เพื่อเข้าถึงการตั้งค่า ให้เปิดใช้งานปุ่มการตั้งค่าผ่าน การนำทาง → แถบเครื่องมือ → แสดงปุ่มการตั้งค่า"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">ซ่อนปุ่มข้อความ</string>
   <string name="morphe_hide_navigation_new_content_dot_title">ซ่อนจุดเนื้อหาใหม่</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">ซ่อนปุ่มการแจ้งเตือน</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">คืนค่าเมนูความเร็วในการเล่นแบบเก่า</string>
   <string name="morphe_speed_tap_and_hold_title">แตะค้างไว้ที่ความเร็วในการเล่น</string>
   <string name="morphe_speed_tap_and_hold_summary">ตั้งค่าตัวคูณความเร็วเมื่อกดและค้างไว้ที่หน้าจอ ตั้งค่าเป็น 0 เพื่อปิดการใช้งาน</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">แสดงเวลาที่เหลือ</string>
+  <string name="morphe_show_remaining_time_summary">แสดงเวลาที่เหลือตามความเร็วในการเล่นปัจจุบันไว้ข้างความยาวของวิดีโอ</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">ใช้ความเร็วปกติสำหรับเพลง</string>
   <string name="morphe_disable_playback_speed_music_summary">เล่นวิดีโอเพลงด้วยความเร็ว 1.0x เสมอ</string>

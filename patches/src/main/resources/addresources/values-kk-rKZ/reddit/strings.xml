@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Күңгірт</string>
   <string name="morphe_post_card_buttons_entry_clear">Мөлдір</string>
   <string name="morphe_post_card_buttons_entry_color">Түсті</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Пішіндер мен тақырыптардың алдын ала қарауы</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Бұрыштар стилі</string>
+  <string name="morphe_corner_style_summary">Қораптардың, суреттердің, парақтардың және мәзірлердің қаншалықты дөңгелек болатыны. Дөңгелектер мен капсула тәрізді батырмалар өзгеріссіз қалады</string>
+  <string name="morphe_corner_style_entry_reddit">Reddit әдепкі мәні</string>
+  <string name="morphe_corner_style_entry_rounder">Дөңгелектеу</string>
+  <string name="morphe_corner_style_entry_expressive">Экспрессивті</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Аватар пішіні</string>
+  <string name="morphe_avatar_shape_summary">Пайдаланушылар мен қауымдастықтардың дөңгелек суреттерінің пішіні</string>
+  <string name="morphe_avatar_shape_entry_reddit">Reddit әдепкі мәні</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Жұмсақ шаршы</string>
+  <string name="morphe_avatar_shape_entry_square">Шаршы</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Тақырып стилі</string>
+  <string name="morphe_title_style_summary">Бет тақырыптары мен бөлімдерінің өлшемі мен қалыңдығы. Пост тақырыптары өзгеріссіз қалады</string>
+  <string name="morphe_title_style_entry_reddit">Reddit әдепкі мәні</string>
+  <string name="morphe_title_style_entry_larger">Үлкенірек</string>
+  <string name="morphe_title_style_entry_expressive">Экспрессивті</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Жоғары сапалы аватарлар</string>
   <string name="morphe_high_quality_avatars_summary">Пайдаланушы аватарларын толық ажыратымдылықта көрсетеді</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Ені</string>
   <string name="morphe_glass_navigation_bar_width_summary">Телефондардағы навигациялық жолақтың және оның батырмаларының ені</string>
   <string name="morphe_navigation_bar_preview">Навигациялық жолақтың алдын ала қарауы</string>
+  <string name="morphe_top_bar_preview_home">Жоғарғы панельдің алдын ала қарауы</string>
+  <string name="morphe_top_bar_preview_scrolling">Мәртебе жолағының алдын ала қарауы</string>
+  <string name="morphe_top_bar_preview_community">Қауымдастық тақырыбының алдын ала қарауы</string>
+  <string name="morphe_home_tabs_preview">Басты лента қойындыларының алдын ала қарауы</string>
+  <string name="morphe_search_bar_preview">Іздеу жолағының алдын ала қарауы</string>
+  <string name="morphe_home_tab_for_you">Сіз үшін</string>
+  <string name="morphe_home_tab_following">Ізілеу</string>
+  <string name="morphe_search_bar_preview_ask">Сұрау</string>
+  <string name="morphe_post_buttons_preview">Жазба батырмаларының алдын қарау</string>
+  <string name="morphe_post_details_preview">Лентадағы жазбалардың алдын қарау</string>
+  <string name="morphe_comment_preview">Пікірлердің алдын қарау</string>
+  <string name="morphe_preview_flair">Флейр</string>
+  <string name="morphe_preview_views">1.2мың қаралым</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">«Жасыру» батырмасын әрқашан көрсету</string>
   <string name="morphe_always_show_hide_summary">Лента жазбаларының мәзірінде «Жасыру» батырмасын көрсетеді, сондай-ақ Reddit «Осындай жазбаларды аз көрсету» сияқты ұсыныс опцияларын көрсеткенде де пайда болады</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Навигациялық панельден «Жасау» жойылғанда, қауымдастықтарда жазба жасау түймесін көрсетеді</string>
   <string name="morphe_subreddit_create_button_label">Жазба жасау</string>
   <string name="morphe_subreddit_create_button_description">r/%s қауымдастығында жазба жасау</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">\"Адамдар сондай-ақ іздейді\" бөлімін жасыру</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Іздеу нәтижелерінен \"Адамдар сондай-ақ іздейді\" бөлімін жасырады</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">\"Сіз үшін\" іздеу ұсыныстарын жасыру</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Іздеуді ашқанда \"Сіз үшін\" бөлімін жасырады</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Бекітілген жазбаларды жасыру</string>
   <string name="morphe_hide_pinned_posts_summary">Subreddit ленталарында бекітілген жазбаларды жасырады</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Скриншот терезесін өшіру</string>
   <string name="morphe_disable_screenshot_popup_summary">Скриншот жасағанда пайда болатын терезені өшіреді</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Басты беттің іздеу жолағының биіктігі</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (әдепкі мәні)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Басты беттің іздеу жолағының жиегі</string>
+  <string name="morphe_search_bar_outline_entry_original">Түпнұсқа</string>
+  <string name="morphe_search_bar_outline_entry_gray">Сұр</string>
+  <string name="morphe_search_bar_outline_entry_theme">Тақырып екసенті (ексент орнатылмаса, сұр түс)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Іздеу жолағының логотипін жасыру</string>
   <string name="morphe_hide_search_bar_logo_summary">Іздеу жолағындағы Reddit логотипін жасырады</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Ашық қызғылт сары</string>
   <string name="morphe_theme_entry_light_red">Ашық қызыл</string>
   <string name="morphe_theme_accent_title">Акценттік түс</string>
-  <string name="morphe_theme_accent_summary">Сілтемелер, ерекшелеулер, дауыстар және толтырылған түймелер</string>
+  <string name="morphe_theme_accent_summary">Сілтемелер, ерекшелеулер және толтырылған батырмалар</string>
   <string name="morphe_theme_accent_color_title">Жеке accent түсі</string>
-  <string name="morphe_theme_accent_color_summary">Сілтемелердің, ерекшелеулердің, дауыс беру қызғылт сары түсінің және толтырылған батырмалардың түсі</string>
+  <string name="morphe_theme_accent_color_summary">Сілтемелердің, ерекшелеулердің және толтырылған батырмалардың түсі</string>
   <string name="morphe_theme_dark_title">Қараңғы тақырып: негізгі фон</string>
   <string name="morphe_theme_dark_ai_hint">Қара режимнің бет түсін өзгертіңіз, соның ішінде таза қара AMOLED немесе Catppuccin</string>
   <string name="morphe_theme_dark_summary">Жазба парағы, жазбалар мен пікірлер</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">Жарық тақырыптың іздеу өрісі, батырмалары және көтерілген қораптары</string>
   <string name="morphe_theme_logo_title">Reddit логотипін бояңыз</string>
   <string name="morphe_theme_logo_summary">Reddit логотипі қызғылт сары түстің орнына акценттік түсті қолданады. Жеке акценттік түс таңдалған жағдайда, ол тұсқағазыңыздың негізгі түсін қолданады</string>
+  <string name="morphe_theme_upvote_title">Жоғары бағалау түсі</string>
+  <string name="morphe_theme_upvote_summary">Жобалаудағы дауыстар қызғылт сары түстің орнына акценттік түсті қолданады</string>
   <string name="morphe_theme_cards_title">Тақырыптар</string>
   <string name="morphe_theme_cards_hint">Бір рет басу барлық түсті орнатады</string>
   <string name="morphe_theme_card_theme">%s тақырыбы</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">Жоғарғы панель, қойындылар және жазбалардың айналасындағы аймақ</string>
   <string name="morphe_theme_role_background_hint">Жазба парағы, жазбалар мен пікірлер</string>
   <string name="morphe_theme_role_boxes_hint">Кескіндер, аватарлар, қауымдастық белгілері және толтырылған өрістер</string>
-  <string name="morphe_theme_role_accent_hint">Сілтемелер, Қосылу, дауыс беру және таңдалған қойынды</string>
+  <string name="morphe_theme_role_accent_hint">Сілтемелер, Қосылу және таңдалған қойынды</string>
   <string name="morphe_theme_picker_both">%s · ашық және қою</string>
   <string name="morphe_theme_picker_light">%s · ашық</string>
   <string name="morphe_theme_picker_dark">%s · қою</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">Белгішелер және аватарлар</string>
   <string name="morphe_appearance_section_post_cards_title">Лента және жазба карточкалары</string>
   <string name="morphe_appearance_post_cards_screen_summary">Карточка стилі, дөңгелектенген карточкалар, медиа өлшемі және планшет торы</string>
+  <string name="morphe_appearance_section_shapes_title">Пішіндер мен мәтін</string>
+  <string name="morphe_appearance_shapes_screen_summary">Бұрыштар, аватарлар және тақырыптар</string>
   <string name="morphe_appearance_section_theme_title">Тақырып</string>
   <string name="morphe_appearance_theme_screen_summary">Тақырыптар, алдын ала қарау және түстер</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit-тің бұл нұсқасы &lt;b&gt;%1$s&lt;/b&gt; нұсқасынан &lt;b&gt;%2$s&lt;/b&gt; нұсқасына дейін төмендетілді

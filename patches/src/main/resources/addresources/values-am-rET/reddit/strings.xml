@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">የደበዘዘ</string>
   <string name="morphe_post_card_buttons_entry_clear">ግልጽ</string>
   <string name="morphe_post_card_buttons_entry_color">ቀለም</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">የቅርጾች እና የርዕሶች ቅድመ እይታ</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">የጥግ ስታይል</string>
+  <string name="morphe_corner_style_summary">ሳጥኖች፣ ምስሎች፣ ወረቀቶች እና ሜኑዎች ምን ያህል ክብ እንደሆኑ ይወስናል። ክብ እና የፒል ቁልፎች ተመሳሳይ ሆነው ይቀራሉ</string>
+  <string name="morphe_corner_style_entry_reddit">የReddit ነባር</string>
+  <string name="morphe_corner_style_entry_rounder">ክብ</string>
+  <string name="morphe_corner_style_entry_expressive">ገላጭ</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">የአቫታር ቅርጽ</string>
+  <string name="morphe_avatar_shape_summary">የተጠቃሚዎች እና የኮሙኒቲ ምስሎች ክብ ቅርጽ</string>
+  <string name="morphe_avatar_shape_entry_reddit">የReddit መደበኛ</string>
+  <string name="morphe_avatar_shape_entry_soft_square">ለስላሳ ስኩዌር</string>
+  <string name="morphe_avatar_shape_entry_square">ስኩዌር</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">የርዕስ ስታይል</string>
+  <string name="morphe_title_style_summary">የገጽ ርዕሶች እና ዋና ርዕሶች መጠን እና ክብደት። የፖስት ርዕሶች እንደነበሩ ይቀጥላሉ</string>
+  <string name="morphe_title_style_entry_reddit">የReddit መደበኛ</string>
+  <string name="morphe_title_style_entry_larger">ትልቅ</string>
+  <string name="morphe_title_style_entry_expressive">ገላጭ</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">ከፍተኛ ጥራት ያላቸው አቫታሮች</string>
   <string name="morphe_high_quality_avatars_summary">የተጠቃሚ አቫታሮችን በሙሉ ጥራት ያሳያል</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">ስፋት</string>
   <string name="morphe_glass_navigation_bar_width_summary">በስልኮች ላይ የናቪጌሽን ባሩ እና የቁልፎቹ ስፋት</string>
   <string name="morphe_navigation_bar_preview">የናቪጌሽን ባር ቅድመ እይታ</string>
+  <string name="morphe_top_bar_preview_home">የላይኛው አሞሌ ቅድመእይታ</string>
+  <string name="morphe_top_bar_preview_scrolling">የሁኔታ አሞሌ ቅድመእይታ</string>
+  <string name="morphe_top_bar_preview_community">የማህበረሰብ ርዕስ ቅድመእይታ</string>
+  <string name="morphe_home_tabs_preview">የመነሻ የፊድ ታቦች ቅድመእይታ</string>
+  <string name="morphe_search_bar_preview">የፍለጋ አሞሌ ቅድመእይታ</string>
+  <string name="morphe_home_tab_for_you">ለእርስዎ</string>
+  <string name="morphe_home_tab_following">የሚከተሉት</string>
+  <string name="morphe_search_bar_preview_ask">ጠይቁ</string>
+  <string name="morphe_post_buttons_preview">የፖስት ቁልፎች ቅድመእይታ</string>
+  <string name="morphe_post_details_preview">በፊድ ውስጥ ያሉ የፖስቶች ቅድመ እይታ</string>
+  <string name="morphe_comment_preview">የአስተያየቶች ቅድመ እይታ</string>
+  <string name="morphe_preview_flair">ፍሌር</string>
+  <string name="morphe_preview_views">1.2k እይታዎች</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">ሁልጊዜ \'ደበቅ\' የሚለውን አሳይ</string>
   <string name="morphe_always_show_hide_summary">በፊድ ፖስቶች ሜኑ ውስጥ \'ደብቅ\' ያሳያል፣ እንዲሁም Reddit እንደ \'እንደዚህ ያሉ ጥቂት ፖስቶችን አሳይ\' ያሉ የጥቆማ አማራጮችን ሲያሳይ ያሳያል</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">\"ፍጠር\" ከናቪጌሽን ባሩ ሲወገድ በማህበረሰቦች ውስጥ የፖስት መፍጠሪያ ቁልፍን ያሳያል</string>
   <string name="morphe_subreddit_create_button_label">ፖስት ፍጠር</string>
   <string name="morphe_subreddit_create_button_description">በ r/%s ውስጥ ፖስት ፍጠር</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">\'ሰዎች የሚፈልጉት\' ክፍልን ደብቅ</string>
   <string name="morphe_hide_people_also_search_for_section_summary">\'ሰዎች የሚፈልጉት\' ክፍልን ከፍለጋ ውጤቶች ውስጥ ይደብቃል</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">\'ለእርስዎ\' የፍለጋ ጥቆማዎችን ደብቅ</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">ፍለጋን ሲከፍቱ \'ለእርስዎ\' የሚለውን ክፍል ይደብቃል</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">የተሰመሩ ፖስቶችን ደብቅ</string>
   <string name="morphe_hide_pinned_posts_summary">በsubreddit ፊዶች ውስጥ የተሰመሩ ፖስቶችን ይደብቃል</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">የስክሪን ሾት ፖፕ-አፕ አጥፋ</string>
   <string name="morphe_disable_screenshot_popup_summary">ስክሪን ሾት በሚነሳበት ጊዜ የሚመጣውን ፖፕ-አፕ ያጠፋል</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">የመነሻ ገጽ የፍለጋ አሞሌ ቁመት</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (ነባሪ)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">የመነሻ ገጽ የፍለጋ አሞላል ቅርጽ</string>
+  <string name="morphe_search_bar_outline_entry_original">ኦሪጅናል</string>
+  <string name="morphe_search_bar_outline_entry_gray">ግራጫ</string>
+  <string name="morphe_search_bar_outline_entry_theme">የቲም አክሰንት (አክሰንት ካልተቀመጠ ግራጫ)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">የፍለጋ አሞሌውን አርማ ደብቅ</string>
   <string name="morphe_hide_search_bar_logo_summary">በፍለጋ አሞሌው ውስጥ ያለውን የReddit አርማ ይደብቃል</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">ቀላል ብርቱካናማ</string>
   <string name="morphe_theme_entry_light_red">ቀላል ቀይ</string>
   <string name="morphe_theme_accent_title">የጎላ ቀለም</string>
-  <string name="morphe_theme_accent_summary">ሊንኮች፣ ዋና ዋና ነጥቦች፣ የድምጽ ምርጫዎች እና የተሞሉ ቁልፎች</string>
+  <string name="morphe_theme_accent_summary">ሊንኮች፣ ዋና ዋና ነጥቦች እና የተሞሉ አዝራሮች</string>
   <string name="morphe_theme_accent_color_title">ብጁ የድምቀት ቀለም</string>
-  <string name="morphe_theme_accent_color_summary">የሊንኮች፣ የድምቀቶች፣ የላይኛው ድምጽ ብርቱካናማ ቀለም እና የተሞሉ ቁልፎች ቀለም</string>
+  <string name="morphe_theme_accent_color_summary">የሊንኮች፣ የዋና ዋና ነጥቦች እና የተሞሉ አዝራሮች ቀለም</string>
   <string name="morphe_theme_dark_title">ጥቁር ገጽታ፦ ዋና ዳራ</string>
   <string name="morphe_theme_dark_ai_hint">የጨለማ ሞድ ገጽ ቀለምን ይቀይሩ፣ ይህም ንጹህ ጥቁር AMOLED ወይም Catppuccinን ያጠቃልላል</string>
   <string name="morphe_theme_dark_summary">የፖስት ቅጽ፣ ፖስቶች እና አስተያየቶች</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">የቀለል ያለ ጭብጥ የፍለጋ መስክ፣ ቁልፎች እና ከፍ ያሉ ሳጥኖች</string>
   <string name="morphe_theme_logo_title">የReddit አርማን ቀለም ይቀይሩ</string>
   <string name="morphe_theme_logo_summary">የReddit አርማ ከብርቱካናማ ቀለም ይልቅ የድምቀት ቀለሙን ይጠቀማል። በብጁ የድምቀት ቀለም፣ የዎልፔፐርዎን ዋና ቀለም ይጠቀማል</string>
+  <string name="morphe_theme_upvote_title">የላይኛው ድምጽ ቀለም</string>
+  <string name="morphe_theme_upvote_summary">ላይኛው ድምጾች ከብርቱካናማ ቀለም ይልቅ የaccent ቀለሙን ይጠቀማሉ</string>
   <string name="morphe_theme_cards_title">ገጽታዎች</string>
   <string name="morphe_theme_cards_hint">በአንድ ንካ ሁሉንም ቀለሞች ያዘጋጃል</string>
   <string name="morphe_theme_card_theme">%s ገጽታ</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">የላይኛው ባር፣ ታቦች እና በፖስቶች ዙሪያ ያለው ቦታ</string>
   <string name="morphe_theme_role_background_hint">የፖስት ሉህ፣ ፖስቶች እና አስተያየቶች</string>
   <string name="morphe_theme_role_boxes_hint">ምስሎች፣ አቫታሮች፣ የኮሚዩኒቲ ምልክቶች እና የተሞሉ መስኮች</string>
-  <string name="morphe_theme_role_accent_hint">ሊንኮች፣ ይቀላቀሉ፣ ድጋፍ ይስጡ እና የተመረጠው ታብ</string>
+  <string name="morphe_theme_role_accent_hint">ሊንኮች፣ ይቀላቀሉ እና የተመረጠው ታብ</string>
   <string name="morphe_theme_picker_both">%s · ብርሃን እና ጨለማ</string>
   <string name="morphe_theme_picker_light">%s · ቀላል</string>
   <string name="morphe_theme_picker_dark">%s · ጥቁር</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">አዶዎች እና አምሳያዎች</string>
   <string name="morphe_appearance_section_post_cards_title">ምግብ እና የልጥፍ ካርዶች</string>
   <string name="morphe_appearance_post_cards_screen_summary">የካርድ ዘይቤ፣ የተጠጋጉ ካርዶች፣ የሚዲያ መጠን እና የታብሌት ፍርግርግ</string>
+  <string name="morphe_appearance_section_shapes_title">ቅርጾች እና ጽሁፎች</string>
+  <string name="morphe_appearance_shapes_screen_summary">ማዕዘኖች፣ አቫታሮች እና ርዕሶች</string>
   <string name="morphe_appearance_section_theme_title">ገጽታ</string>
   <string name="morphe_appearance_theme_screen_summary">ገጽታዎች፣ ቅድመ-እይታ እና ቀለሞች</string>
   <string name="morphe_app_downgrade_dialog_message">"ይህ የReddit ጭነት ከ&lt;b&gt;%1$s&lt;/b&gt; ወደ &lt;b&gt;%2$s&lt;/b&gt; ዝቅ ተደርጓል

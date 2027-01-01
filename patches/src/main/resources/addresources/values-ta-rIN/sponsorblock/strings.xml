@@ -20,10 +20,24 @@ Second \"item\" text"</string>
 
 -->
 <resources>
+  <string name="morphe_sb_enabled_title">SponsorBlock-ஐ இயக்கு</string>
   <string name="morphe_sb_enabled_ai_hint">ஸ்பான்சர்கள், அறிமுகங்கள், முடிவுரைகள் மற்றும் பிற பகுதிகளைத் தானாகவே தவிர்க்கவும்</string>
+  <string name="morphe_sb_enabled_summary">SponsorBlock என்பது YouTube வீடியோக்களில் உள்ள தொந்தரவு தரும் பகுதிகளைத் தவிர்க்க உதவும், பயனர்களின் பங்களிப்பால் இயங்கும் அமைப்பு</string>
   <string name="morphe_sb_player_button_title">SponsorBlock பொத்தானைக் காட்டு</string>
   <string name="morphe_sb_player_button_summary">SponsorBlock பிரிவுகளுக்கு வாக்களிக்க அல்லது புதியவற்றைச் சமர்ப்பிக்க வீடியோ பிளேயரில் ஒரு பொத்தானைச் சேர்க்கிறது</string>
+  <string name="morphe_sb_square_layout_title">சதுரத் தளவமைப்பைப் பயன்படுத்து</string>
   <string name="morphe_sb_square_layout_summary">SponsorBlock பொத்தான்கள் மற்றும் கட்டுப்பாடுகளுக்கு சதுர மூலைகளைப் பயன்படுத்துகிறது</string>
+  <string name="morphe_sb_compact_skip_button_title">கச்சிதமான தவிர் பொத்தானைப் பயன்படுத்து</string>
+  <string name="morphe_sb_compact_skip_button_summary">இடத்தை மிச்சப்படுத்த தவிர் பொத்தானின் அகலத்தைக் குறைக்கும்</string>
+  <string name="morphe_sb_auto_hide_skip_button_title">தவிர் பொத்தானைத் தானாக மறை</string>
+  <string name="morphe_sb_auto_hide_skip_button_summary">பகுதி முழுவதும் காட்டிக்கொண்டிருப்பதற்குப் பதிலாக, சில விநாடிகளுக்குப் பிறகு தவிர் பொத்தானை மறைக்கும்</string>
+  <string name="morphe_sb_auto_hide_skip_button_duration_title">தவிர் பொத்தான் கால அளவு</string>
+  <string name="morphe_sb_auto_hide_skip_button_duration_summary">தவிர் பொத்தான்கள் எவ்வளவு நேரம் தெரியும் என்பதை அமைக்கவும்</string>
+  <string name="morphe_sb_toast_on_skip_summary">ஒரு பகுதி தானாகத் தவிர்க்கப்படும்போது அறிவிப்பைக் காட்டும்</string>
+  <string name="morphe_sb_toast_on_skip_duration_title">தவிர் அறிவிப்பின் கால அளவு</string>
+  <string name="morphe_sb_toast_on_skip_duration_summary">செயல்தவிர் அறிவிப்பு எவ்வளவு நேரம் தெரியும் என்பதை அமைக்கவும்</string>
+  <string name="morphe_sb_video_length_without_segments_title">பகுதிகள் இல்லாமல் வீடியோ நீளத்தைக் காட்டு</string>
+  <string name="morphe_sb_video_length_without_segments_summary">சீக்பாரில் காட்டப்படும் மொத்த வீடியோ நீளத்திலிருந்து அனைத்துப் பகுதிகளின் நீளத்தையும் கழிக்கும்</string>
   <string name="morphe_sb_chapters_title">SponsorBlock அத்தியாயங்களைக் காட்டு</string>
   <string name="morphe_sb_chapters_entry_1">ஒருபோதும் இல்லை</string>
   <string name="morphe_sb_chapters_entry_2">அசல் அத்தியாயங்களை முன்னுரிமைப்படுத்து</string>
@@ -31,23 +45,123 @@ Second \"item\" text"</string>
   <string name="morphe_sb_chapters_entry_4">அசல் அத்தியாயங்களுடன் இணைக்கவும்</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">அத்தியாயங்கள்</string>
+  <string name="morphe_sb_create_segment_category_title">புதிய பகுதிகளை உருவாக்குதல்</string>
+  <string name="morphe_sb_create_new_segment_step_summary">நேரச் சரிசெய்தல் பொத்தான்கள் நகர்த்தும் நேர அளவு (மில்லி விநாடிகளில்)</string>
+  <string name="morphe_sb_guidelines_title">சமர்ப்பிப்பு வழிகாட்டுதல்கள்</string>
+  <string name="morphe_sb_guidelines_summary">புதிய பகுதிகளை உருவாக்குவதற்கான விதிகளும் குறிப்புகளும் வழிகாட்டுதல்களில் உள்ளன</string>
+  <string name="morphe_sb_guidelines_popup_title">வழிகாட்டுதல்களைப் பின்பற்றவும்</string>
+  <string name="morphe_sb_guidelines_popup_content">புதிய பகுதிகளை உருவாக்குவதற்கு முன் SponsorBlock வழிகாட்டுதல்களைப் படிக்கவும்</string>
+  <string name="morphe_sb_guidelines_popup_already_read">ஏற்கனவே படித்துவிட்டேன்</string>
+  <string name="morphe_sb_guidelines_popup_open">எனக்குக் காட்டு</string>
   <string name="morphe_sb_offline_segments_title">பதிவிறக்கம் செய்யப்பட்ட வீடியோக்களின் பகுதிகளைச் சேமிக்கவும்</string>
   <string name="morphe_sb_offline_segments_summary">ஆஃப்லைனில் இருக்கும்போது பதிவிறக்கம் செய்யப்பட்ட வீடியோக்களின் சில பகுதிகளைத் தவிர்க்க அனுமதிக்கிறது</string>
+  <string name="morphe_sb_toast_on_connection_error_summary">SponsorBlock சேவையகம் கிடைக்காதபோது அறிவிப்பைக் காட்டும்</string>
+  <string name="morphe_sb_track_skip_count_title">தவிர்ப்பு எண்ணிக்கை கண்காணிப்பை இயக்கு</string>
+  <string name="morphe_sb_track_skip_count_summary">எவ்வளவு நேரம் சேமிக்கப்பட்டது என்பதைக் கண்காணிக்க, தவிர்ப்பு எண்ணிக்கைகளை SponsorBlock முன்னிலைப் பட்டியலுக்கு அனுப்பும்</string>
+  <string name="morphe_sb_min_segment_duration_title">குறைந்தபட்ச பகுதி கால அளவு</string>
+  <string name="morphe_sb_min_segment_duration_summary">இந்த மதிப்பை (விநாடிகளில்) விடக் குறுகிய பகுதிகள் காட்டப்படவோ தவிர்க்கப்படவோ மாட்டாது</string>
+  <string name="morphe_sb_min_segment_duration_invalid">தவறான கால அளவு</string>
+  <string name="morphe_sb_private_user_id_Do_Not_Share_summary">இதை ரகசியமாக வைத்திருக்கவும். இது கடவுச்சொல் போன்றது, யாருடனும் பகிரக்கூடாது. யாரிடமாவது இது இருந்தால், அவர்கள் உங்களைப் போல் ஆள்மாறாட்டம் செய்யலாம்</string>
+  <string name="morphe_sb_api_url_title">API URL-ஐ மாற்று</string>
+  <string name="morphe_sb_api_url_summary">SponsorBlock சேவையகத்துடன் தொடர்பு கொள்ளப் பயன்படுத்தும் முகவரி</string>
+  <string name="morphe_sb_channel_whitelist_title">சேனல் அனுமதிப் பட்டியல்</string>
+  <string name="morphe_sb_channel_whitelist_summary">அனுமதிப் பட்டியலில் உள்ள சேனல்களுக்கு SponsorBlock முடக்கப்பட்டிருக்கும்</string>
+  <string name="morphe_sb_toast_on_whitelisted_channel_title">அனுமதிப் பட்டியல் சேனலில் அறிவி</string>
+  <string name="morphe_sb_toast_on_whitelisted_channel_summary">அனுமதிப் பட்டியல் சேனலுக்கு SponsorBlock முடக்கப்படும்போது அறிவிப்பைக் காட்டும்</string>
+  <string name="morphe_sb_channel_whitelisted_toast">இந்தச் சேனலுக்கு SponsorBlock முடக்கப்பட்டுள்ளது</string>
+  <string name="morphe_sb_api_url_reset">API URL மீட்டமைக்கப்பட்டது</string>
+  <string name="morphe_sb_api_url_invalid">API URL தவறானது</string>
+  <string name="morphe_sb_api_url_changed">API URL மாற்றப்பட்டது</string>
+  <string name="morphe_sb_settings_ie_title">அமைப்புகளை இறக்குமதி / ஏற்றுமதி செய்</string>
+  <string name="morphe_sb_settings_ie_summary">Morphe மற்றும் பிற SponsorBlock தளங்களுக்கு இறக்குமதி / ஏற்றுமதி செய்யக்கூடிய உங்கள் SponsorBlock JSON உள்ளமைவு</string>
+  <string name="morphe_sb_settings_ie_summary_warning">"Morphe மற்றும் பிற SponsorBlock தளங்களுக்கு இறக்குமதி / ஏற்றுமதி செய்யக்கூடிய உங்கள் SponsorBlock JSON உள்ளமைவு
+
+இதில் உங்கள் ரகசிய பயனர் ID உள்ளது. இதை கவனமாகப் பகிருங்கள்"</string>
+  <string name="morphe_sb_settings_import_successful">அமைப்புகள் வெற்றிகரமாக இறக்குமதி செய்யப்பட்டன</string>
+  <string name="morphe_sb_settings_import_failed">இறக்குமதி தோல்வியடைந்தது: %s</string>
   <string name="morphe_sb_settings_import_partial">"சில அமைப்புகளை இறக்குமதி செய்ய முடியவில்லை:
 %s"</string>
+  <string name="morphe_sb_settings_export_failed">ஏற்றுமதி தோல்வியடைந்தது: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"உங்கள் அமைப்புகளில் ஒரு தனிப்பட்ட SponsorBlock பயனர் ஐடி உள்ளது.
 
 உங்கள் பயனர் ஐடி ஒரு கடவுச்சொல்லைப் போன்றது, அதை ஒருபோதும் பகிரக்கூடாது"</string>
+  <string name="morphe_sb_diff_segments_title">பகுதியின் நடத்தையை மாற்று</string>
+  <string name="morphe_sb_segments_sponsor">ஸ்பான்சர்</string>
+  <string name="morphe_sb_segments_sponsor_summary">பணம் பெற்றுச் செய்யும் விளம்பரம், பணம் பெறும் பரிந்துரைகள் மற்றும் நேரடி விளம்பரங்கள். சுய விளம்பரத்திற்கோ, அவர்கள் விரும்பும் சமூக நோக்கங்கள் / படைப்பாளர்கள் / இணையதளங்கள் / பொருட்களை இலவசமாகக் குறிப்பிடுவதற்கோ அல்ல</string>
+  <string name="morphe_sb_segments_selfpromo">பணம் பெறாத / சுய விளம்பரம்</string>
+  <string name="morphe_sb_segments_selfpromo_summary">ஸ்பான்சருக்கு ஒத்தது, ஆனால் பணம் பெறாத / சுய விளம்பரத்திற்கானது. விற்பனைப் பொருட்கள், நன்கொடைகள், அல்லது யாருடன் ஒத்துழைத்தார்கள் என்ற தகவல் பற்றிய பகுதிகளை உள்ளடக்கும்</string>
+  <string name="morphe_sb_segments_interaction">ஈடுபாட்டு நினைவூட்டல் (சந்தா)</string>
+  <string name="morphe_sb_segments_interaction_summary">உள்ளடக்கத்தின் நடுவில் விருப்பம் தெரிவிக்க, சந்தா செலுத்த அல்லது பின்தொடர ஒரு குறுகிய நினைவூட்டல். இது நீளமாக இருந்தாலோ அல்லது ஏதேனும் குறிப்பிட்ட விஷயம் பற்றியதாக இருந்தாலோ, அதற்குப் பதிலாக சுய விளம்பரத்தின் கீழ் இருக்க வேண்டும்</string>
+  <string name="morphe_sb_segments_highlight">சிறப்பம்சம்</string>
+  <string name="morphe_sb_segments_highlight_summary">பெரும்பாலான மக்கள் தேடும் வீடியோவின் பகுதி</string>
+  <string name="morphe_sb_segments_intro">இடைவேளை / அறிமுக அனிமேஷன்</string>
+  <string name="morphe_sb_segments_intro_summary">உண்மையான உள்ளடக்கம் இல்லாத இடைவெளி. இடைநிறுத்தம், நிலையான ஃப்ரேம் அல்லது திரும்பத் திரும்ப வரும் அனிமேஷனாக இருக்கலாம். தகவல் கொண்ட காட்சி மாற்றங்களை உள்ளடக்காது</string>
+  <string name="morphe_sb_segments_outro">இறுதி அட்டைகள் / கிரெடிட்கள்</string>
+  <string name="morphe_sb_segments_outro_summary">கிரெடிட்கள் அல்லது YouTube இறுதி அட்டைகள் தோன்றும் நேரம். தகவல் கொண்ட முடிவுரைகளுக்கு அல்ல</string>
+  <string name="morphe_sb_segments_hook">ஹூக் / வாழ்த்துகள்</string>
+  <string name="morphe_sb_segments_hook_summary">வரவிருக்கும் வீடியோவின் குரல்வழி முன்னோட்டங்கள், வாழ்த்துகள் மற்றும் விடைபெறுதல்கள். கூடுதல் உள்ளடக்கத்தைச் சேர்க்கும் பகுதிகளை உள்ளடக்காது</string>
+  <string name="morphe_sb_segments_preview">முன்னோட்டம் / சுருக்கம்</string>
+  <string name="morphe_sb_segments_preview_summary">வீடியோவில் வரவிருப்பது அல்லது நடந்தது, அல்லது ஒரு தொடரின் பிற வீடியோக்களில் உள்ளவற்றைக் காட்டும் கிளிப்புகளின் தொகுப்பு. இதில் உள்ள தகவல் அனைத்தும் வேறு இடத்தில் மீண்டும் சொல்லப்பட்டிருக்கும்</string>
+  <string name="morphe_sb_segments_filler">தொடர்பற்றவை / நகைச்சுவைகள்</string>
+  <string name="morphe_sb_segments_filler_summary">வீடியோவின் முக்கிய உள்ளடக்கத்தைப் புரிந்துகொள்ளத் தேவையில்லாத தொடர்பற்ற காட்சிகள் அல்லது நகைச்சுவைகள். சூழல் அல்லது பின்னணி விவரங்களை வழங்கும் பகுதிகளை உள்ளடக்காது</string>
+  <string name="morphe_sb_segments_nomusic">இசை: இசையற்ற பகுதி</string>
+  <string name="morphe_sb_segments_nomusic_summary">இசை வீடியோக்களில் மட்டும் பயன்படுத்துவதற்கு. இசை வீடியோக்களில் இசை ஒலிக்காத, வேறு வகையில் ஏற்கனவே சேர்க்கப்படாத பகுதிகள்</string>
   <string name="morphe_sb_skip_button_compact">தவிர்</string>
+  <string name="morphe_sb_skip_button_compact_highlight">சிறப்பம்சம்</string>
+  <string name="morphe_sb_skip_button_sponsor">ஸ்பான்சரைத் தவிர்</string>
+  <string name="morphe_sb_skip_button_selfpromo">விளம்பரத்தைத் தவிர்</string>
+  <string name="morphe_sb_skip_button_interaction">ஈடுபாட்டைத் தவிர்</string>
+  <string name="morphe_sb_skip_button_highlight">சிறப்பம்சத்திற்குத் தாவு</string>
+  <string name="morphe_sb_skip_button_intro_beginning">அறிமுகத்தைத் தவிர்</string>
+  <string name="morphe_sb_skip_button_intro_middle">இடைவேளையைத் தவிர்</string>
+  <string name="morphe_sb_skip_button_outro">முடிவைத் தவிர்</string>
+  <string name="morphe_sb_skip_button_hook">ஹூக்கைத் தவிர்</string>
+  <string name="morphe_sb_skip_button_preview_beginning">முன்னோட்டத்தைத் தவிர்</string>
+  <string name="morphe_sb_skip_button_preview_end">சுருக்கத்தைத் தவிர்</string>
+  <string name="morphe_sb_skip_button_filler">தொடர்பற்றதைத் தவிர்</string>
+  <string name="morphe_sb_skip_button_nomusic">இசையற்றதைத் தவிர்</string>
+  <string name="morphe_sb_skip_button_unsubmitted">பகுதியைத் தவிர்</string>
+  <string name="morphe_sb_skipped_sponsor">ஸ்பான்சர் தவிர்க்கப்பட்டது</string>
+  <string name="morphe_sb_skipped_selfpromo">சுய விளம்பரம் தவிர்க்கப்பட்டது</string>
+  <string name="morphe_sb_skipped_interaction">தொந்தரவு தரும் நினைவூட்டல் தவிர்க்கப்பட்டது</string>
+  <string name="morphe_sb_skipped_highlight">சிறப்பம்சத்திற்குத் தாவப்பட்டது</string>
+  <string name="morphe_sb_skipped_intro_beginning">அறிமுகம் தவிர்க்கப்பட்டது</string>
+  <string name="morphe_sb_skipped_intro_middle">இடைவேளை தவிர்க்கப்பட்டது</string>
+  <string name="morphe_sb_skipped_outro">முடிவு தவிர்க்கப்பட்டது</string>
+  <string name="morphe_sb_skipped_hook">ஹூக் தவிர்க்கப்பட்டது</string>
+  <string name="morphe_sb_skipped_preview_beginning">முன்னோட்டம் தவிர்க்கப்பட்டது</string>
+  <string name="morphe_sb_skipped_preview_end">சுருக்கம் தவிர்க்கப்பட்டது</string>
+  <string name="morphe_sb_skipped_filler">தொடர்பற்றது தவிர்க்கப்பட்டது</string>
+  <string name="morphe_sb_skipped_nomusic">இசையற்ற பகுதி தவிர்க்கப்பட்டது</string>
+  <string name="morphe_sb_skipped_unsubmitted">சமர்ப்பிக்கப்படாத பகுதி தவிர்க்கப்பட்டது</string>
+  <string name="morphe_sb_skipped_multiple_segments">பல பகுதிகள் தவிர்க்கப்பட்டன</string>
+  <string name="morphe_sb_skip_automatically">தானாகத் தவிர்</string>
+  <string name="morphe_sb_skip_automatically_once">ஒருமுறை தானாகத் தவிர்</string>
+  <string name="morphe_sb_skip_showbutton">தவிர் பொத்தானைக் காட்டு</string>
+  <string name="morphe_sb_skip_seekbaronly">சீக்பாரில் காட்டு</string>
   <string name="morphe_sb_skip_ignore">முடக்கு</string>
+  <string name="morphe_sb_submit_failed_invalid">பகுதியைச் சமர்ப்பிக்க முடியவில்லை: %s</string>
+  <string name="morphe_sb_submit_failed_timeout">SponsorBlock தற்காலிகமாக செயலிழந்துள்ளது</string>
   <string name="morphe_sb_submit_failed_unknown_error">பகுதியை சமர்ப்பிக்க முடியவில்லை (நிலை: %1$s %2$s)</string>
+  <string name="morphe_sb_submit_failed_rate_limit">பகுதியைச் சமர்ப்பிக்க முடியவில்லை. கோரிக்கை வீத வரம்பு எட்டப்பட்டது (ஒரே பயனர் அல்லது IP-இலிருந்து மிக அதிகம்)</string>
+  <string name="morphe_sb_submit_failed_forbidden">பகுதியைச் சமர்ப்பிக்க முடியாது: %s</string>
+  <string name="morphe_sb_submit_failed_duplicate">"பகுதியைச் சமர்ப்பிக்க முடியாது.
+ஏற்கனவே உள்ளது"</string>
+  <string name="morphe_sb_submit_succeeded">பகுதி வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது</string>
   <!-- Notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
+  <string name="morphe_sb_sponsorblock_connection_failure_timeout">SponsorBlock தற்காலிகமாகக் கிடைக்கவில்லை (API நேரம் முடிந்தது)</string>
   <string name="morphe_sb_sponsorblock_connection_failure_status">SponsorBlock தற்காலிகமாக கிடைக்கவில்லை (நிலை %s)</string>
+  <string name="morphe_sb_sponsorblock_connection_failure_generic">SponsorBlock தற்காலிகமாகக் கிடைக்கவில்லை</string>
+  <string name="morphe_sb_vote_failed_timeout">பகுதிக்கு வாக்களிக்க முடியவில்லை (API நேரம் முடிந்தது)</string>
   <string name="morphe_sb_vote_failed_unknown_error">பகுதிக்கு வாக்களிக்க முடியவில்லை (நிலை: %1$s %2$s)</string>
+  <string name="morphe_sb_vote_failed_forbidden">பகுதிக்கு வாக்களிக்க முடியவில்லை: %s</string>
   <string name="morphe_sb_vote_submitted">வாக்கு SponsorBlock-க்கு சமர்ப்பிக்கப்பட்டது</string>
   <string name="morphe_sb_vote_downvote_submitted">எதிர்ப்பு வாக்கு SponsorBlock-க்கு சமர்ப்பிக்கப்பட்டது</string>
   <string name="morphe_sb_vote_undo_submitted">வாக்கு நீக்கம் SponsorBlock-க்கு சமர்ப்பிக்கப்பட்டது</string>
+  <string name="morphe_sb_vote_category">வகையை மாற்று</string>
+  <string name="morphe_sb_vote_no_segments">வாக்களிக்க பகுதிகள் இல்லை</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
+  <string name="morphe_sb_vote_segment_time_to_from">%1$s முதல் %2$s வரை</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
   <string name="morphe_sb_vote_segment_votes">வாக்குகள் %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
@@ -56,19 +170,48 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_segment_hidden">மறைக்கப்பட்டது</string>
   <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
   <string name="morphe_sb_vote_chapter_title">அத்தியாயம்: %s</string>
+  <string name="morphe_sb_new_segment_choose_category">பகுதியின் வகையைத் தேர்வு செய்</string>
   <string name="morphe_sb_new_segment_disabled_category">அமைப்புகளில் வகை முடக்கப்பட்ட உள்ளது. சமர்ப்பிக்க வகையை இயக்கவும்</string>
+  <string name="morphe_sb_new_segment_title">புதிய SponsorBlock பகுதி</string>
   <string name="morphe_sb_new_segment_create">புதிய பிரிவை உருவாக்கு</string>
   <string name="morphe_sb_new_segment_rewind">பின்செல்</string>
   <string name="morphe_sb_new_segment_forward">முன்செல்</string>
   <string name="morphe_sb_new_segment_preview">பிரிவை முன்னோட்டமாகப் பார்க்கவும்</string>
   <string name="morphe_sb_new_segment_mark_start">தொடங்கு</string>
+  <string name="morphe_sb_new_segment_mark_end">முடிவு</string>
+  <string name="morphe_sb_new_segment_time_start">பகுதி தொடங்கும் நேரம்</string>
+  <string name="morphe_sb_new_segment_time_end">பகுதி முடியும் நேரம்</string>
+  <string name="morphe_sb_new_segment_start_is_before_end">தொடக்கம் முடிவுக்கு முன் இருக்க வேண்டும்</string>
+  <string name="morphe_sb_new_segment_mark_locations_first">முதலில் நேரப் பட்டியில் ஓர் இடத்தைக் குறி</string>
+  <string name="morphe_sb_new_segment_preview_segment_first">பகுதியை முன்னோட்டமிட்டு, அது சீராகத் தவிர்க்கப்படுவதை உறுதிசெய்</string>
+  <string name="morphe_sb_new_segment_edit_by_hand_parse_error">தவறான நேரம் கொடுக்கப்பட்டது</string>
+  <string name="morphe_sb_new_segment_highlight_title">சிறப்பம்சத்தைச் சமர்ப்பி</string>
+  <string name="morphe_sb_new_segment_highlight_content">"சிறப்பம்சத்தின் நேரம் சரியா?
+
+%s
+
+சிறப்பம்சத்தைச் சமர்ப்பிக்கவில்லை என்றால், ரத்துசெய் என்பதைத் தட்டி இரண்டாவது இடத்தைக் குறிக்கவும்"</string>
+  <string name="morphe_sb_stats_title">புள்ளிவிவரங்கள்</string>
   <!-- Shown in the settings preferences, and translations can be any text length. -->
-  <string name="morphe_sb_stats_self_saved_reset_title">தவிர்க்கப்பட்ட பிரிவுகளின் கவுண்டரை மீட்டமைக்கவா?</string>
+  <string name="morphe_sb_stats_connection_failure">புள்ளிவிவரங்கள் தற்காலிகமாகக் கிடைக்கவில்லை (API செயலிழந்துள்ளது)</string>
+  <string name="morphe_sb_stats_sb_disabled">SponsorBlock முடக்கப்பட்டுள்ளது</string>
+  <string name="morphe_sb_stats_username_change">உங்கள் பயனர் பெயரை மாற்ற இங்கே தட்டவும்</string>
+  <string name="morphe_sb_stats_reputation">உங்கள் நற்பெயர் &lt;b&gt;%.2f&lt;/b&gt;</string>
+  <string name="morphe_sb_stats_submissions">நீங்கள் &lt;b&gt;%s&lt;/b&gt; பகுதிகளை உருவாக்கியுள்ளீர்கள்</string>
+  <string name="morphe_sb_stats_submissions_summary">உங்கள் பகுதிகளைப் பார்க்க இங்கே தட்டவும்</string>
+  <string name="morphe_sb_stats_saved_zero">SponsorBlock முன்னிலைப் பட்டியல்</string>
+  <string name="morphe_sb_stats_saved">நீங்கள் &lt;b&gt;%s&lt;/b&gt; பகுதிகளிலிருந்து மக்களைக் காப்பாற்றியுள்ளீர்கள்</string>
+  <string name="morphe_sb_stats_saved_summary_zero">உலகளாவிய புள்ளிவிவரங்களையும் சிறந்த பங்களிப்பாளர்களையும் பார்க்க இங்கே தட்டவும்</string>
+  <string name="morphe_sb_stats_saved_summary">அது அவர்களின் வாழ்நாளில் &lt;b&gt;%s&lt;/b&gt; ஆகும்.&lt;br&gt;முன்னிலைப் பட்டியலைப் பார்க்க இங்கே தட்டவும்</string>
+  <string name="morphe_sb_stats_self_saved">நீங்கள் &lt;b&gt;%s&lt;/b&gt; பகுதிகளைத் தவிர்த்துள்ளீர்கள்</string>
+  <string name="morphe_sb_stats_self_saved_summary">அது &lt;b&gt;%s&lt;/b&gt; ஆகும்</string>
+  <string name="morphe_sb_stats_self_saved_reset_title">தவிர்க்கப்பட்ட பகுதிகளின் கவுண்டரை மீட்டமைக்கவா?</string>
   <string name="morphe_sb_stats_saved_hour_format">%1$s மணி நேரம் %2$s நிமிடங்கள்</string>
   <string name="morphe_sb_stats_saved_minute_format">%1$s நிமிடங்கள் %2$s வினாடிகள்</string>
+  <string name="morphe_sb_stats_saved_second_format">%s விநாடிகள்</string>
   <string name="morphe_sb_color_opacity_label">ஒளிபுகாநிலை:</string>
   <string name="morphe_sb_color_dot_label">நிறம்:</string>
-  <string name="morphe_sb_about_api_summary">"SponsorBlock என்பது ஸ்பான்சர்கள், அறிமுகங்கள், முடிவுகள் மற்றும் சந்தா செலுத்த நினைவூட்டல்கள் போன்ற வீடியோ பிரிவுகளின் சமூகம் உருவாக்கிய தரவுத்தளம். பிரிவுகள் சமூகத்தால் சமர்ப்பிக்கப்பட்டு வாக்களிக்கப்படுகின்றன; தரவுத்தளம் திறந்தது மற்றும் இலவசமாகப் பதிவிறக்கம் செய்யக்கூடியது
+  <string name="morphe_sb_about_api_summary">"SponsorBlock என்பது ஸ்பான்சர்கள், அறிமுகங்கள், முடிவுகள் மற்றும் சந்தா செலுத்த நினைவூட்டல்கள் போன்ற வீடியோ பகுதிகளின் சமூகம் உருவாக்கிய தரவுத்தளம். பகுதிகள் சமூகத்தால் சமர்ப்பிக்கப்பட்டு வாக்களிக்கப்படுகின்றன; தரவுத்தளம் திறந்தது மற்றும் இலவசமாகப் பதிவிறக்கம் செய்யக்கூடியது
 
-நீங்கள் பார்க்கும் வீடியோவின் ID அதன் பிரிவுகளைப் பெறுவதற்காக SponsorBlock API-க்கு அனுப்பப்படும்"</string>
+நீங்கள் பார்க்கும் வீடியோவின் ID அதன் பகுதிகளைப் பெறுவதற்காக SponsorBlock API-க்கு அனுப்பப்படும்"</string>
 </resources>

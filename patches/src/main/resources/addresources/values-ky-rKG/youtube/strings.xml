@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast түзүлүшүнө эң жогорку сапат жөнөтүлөт. Тармак жай иштегенде төмөн сапатта ойнотулат</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Трансляция учурунда алдын ала буферизациялоо</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Жогорку кечигүүсү бар байланыштарда сапаттын төмөндөшүн азайтуу үчүн 20 секундка чейин алдын ала жүктөйт. Издегенде кошумча маалымат колдонулушу мүмкүн</string>
+  <string name="morphe_cast_ad_free_speakers_title">Cast менюсүндө динамиктерди көрсөтүү</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Ошондой эле Cast динамиктерин, стерео жуптарды жана динамиктердин топторун көрсөтөт. Бирөөнү тандасаңыз, видеонун аудиосу гана ойнотулат</string>
   <string name="morphe_cast_ad_free_stop">Жиберүүнү токтотуу</string>
   <string name="morphe_disable_tv_autoconnect_title">ТВ менен автоматтык түрдө туташууну өчүрүү</string>
   <string name="morphe_disable_tv_autoconnect_summary">Тиркеме бир эле аккаунт менен видео ойнотуп жаткан ТВга өзүнөн-өзү туташпайт жана ТВнун пульттарын ачпайт</string>
@@ -210,6 +212,9 @@ Discord аккаунтуңуз менен кирүүнү талап кылат"<
   <string name="morphe_feed_long_press_menu_summary">Лентадагы видеонун каалаган жерин басып тургуңуз, анда анын менюсу ачылат</string>
   <string name="morphe_feed_watch_later_button_title">Миниатюраларда «Кийинчерээк көрүү» баскычын көрсөтүү</string>
   <string name="morphe_feed_watch_later_button_summary">Лентадагы видеолордун кичинекей сүрөттөрүндө «Кийин көрүү» баскычы көрсөтүлөт, ал эми видео сакталса, белги белгиси пайда болот. Аны бассаңыз видео сакталат же өчүрүлөт, ал эми басып турсаңыз «Плейлистке сактоо» менюсу ачылат</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Лентадагы видео менюнун тартиби</string>
+  <string name="morphe_feed_flyout_order_summary">Ленталардагы видео менюсундагы элементтердин тартибин өзгөртүү үчүн аларды сүйрөңүз</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Гаптикалык кайтарым</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Бөлүмдөрдүн тактилдик кайтарымын өчүрүү</string>
@@ -810,6 +815,8 @@ Discord аккаунтуңуз менен кирүүнү талап кылат"<
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Бул навигациялык панельди, анын ичинде \"Сиз\" кошумчасын толугу менен жашырат.
 
 Жөндөөлөргө кирүү үчүн, Навигация → Куралдар панели → Жөндөөлөр баскычын көрсөтүү аркылуу Жөндөөлөр баскычын активдештириңиз"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Билдирүүлөр баскычын жашыруу</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Жаңы мазмундун чекитин жашыруу</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Билдирүүлөр баскычын жашыруу</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">Ойнотуу ылдамдыгынын эски менюсун калыбына келтирүү</string>
   <string name="morphe_speed_tap_and_hold_title">Ойнотуу ылдамдыгын басып туруу</string>
   <string name="morphe_speed_tap_and_hold_summary">Экранды басып турганда ылдамдыкты көбөйтүүнү белгилеңиз, өчүрүү үчүн 0 белгилеңиз</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Калган убакытты көрсөтүү</string>
+  <string name="morphe_show_remaining_time_summary">Видеонун узундугунун жанында учурдагы ойнотуу ылдамдыгындагы калган убакытты көрсөтөт</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Музыка үчүн кадимки ылдамдыкты колдонуу</string>
   <string name="morphe_disable_playback_speed_music_summary">Музыкалык видеолорду ар дайым 1.0x ылдамдыкта ойнотуу</string>

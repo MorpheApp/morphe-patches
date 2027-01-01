@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Høyeste kvalitet sendes til Cast-enheten. Den spiller av lavere kvaliteter når nettverket er tregt</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Forhåndsbufring under casting</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Laster opptil 20 sekunder forut for å redusere kvalitetsfall på tilkoblinger med høy forsinkelse. Spoling kan bruke ekstra data</string>
+  <string name="morphe_cast_ad_free_speakers_title">Vis høyttalere i Cast-menyen</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Lister også opp Cast-høyttalere, stereopar og høyttalergrupper. Hvis du velger en, spilles bare lyden fra videoen av</string>
   <string name="morphe_cast_ad_free_stop">Stopp sending</string>
   <string name="morphe_disable_tv_autoconnect_title">Deaktiver automatisk TV-tilkobling</string>
   <string name="morphe_disable_tv_autoconnect_summary">Appen kobler ikke automatisk til en TV som spiller en video med samme konto, og åpner ikke fjernkontrollen til TV-en</string>
@@ -210,6 +212,9 @@ Eksportmappe: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Å trykke og holde nede hvor som helst på en feed-video åpner menyen for den</string>
   <string name="morphe_feed_watch_later_button_title">Vis \"Se senere\"-knapp på miniatyrbilder</string>
   <string name="morphe_feed_watch_later_button_summary">En «Se senere»-knapp vises på miniatyrbildene til videoer i feeden, med en hake hvis videoen er lagret. Ved å trykke på den lagres eller fjernes videoen, og ved å trykke og holde åpnes «Lagre i spilleliste»</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Rekkefølge for videomeny i feed</string>
+  <string name="morphe_feed_flyout_order_summary">Dra elementene for å endre rekkefølgen i videomenyen i feeder</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptisk tilbakemelding</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Deaktiver haptisk tilbakemelding for kapitler</string>
@@ -810,6 +815,8 @@ For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Dette skjuler navigasjonsfeltet fullstendig, inkludert fanen \"Deg\".
 
 For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via Navigasjon → Verktøylinje → Vis Innstillinger-knapp"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Skjul Meldinger-knappen</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Skjul prikk for nytt innhold</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Skjul Varsler-knapp</string>
@@ -2932,6 +2939,9 @@ Automatisk opptak stopper i inkognito-modus når kontoidentiteten er utilgjengel
   <string name="morphe_restore_old_speed_menu_title">Gjenopprett gammel hastighetsmeny</string>
   <string name="morphe_speed_tap_and_hold_title">Trykk og hold avspillingshastigheten</string>
   <string name="morphe_speed_tap_and_hold_summary">Angi hastighetsmultiplikatoren når du trykker og holder skjermen, sett til 0 for å deaktivere</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Vis gjenværende tid</string>
+  <string name="morphe_show_remaining_time_summary">Viser tiden som gjenstår ved gjeldende avspillingshastighet ved siden av videolengden</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Bruk normal hastighet for musikk</string>
   <string name="morphe_disable_playback_speed_music_summary">Spill alltid av musikkvideoer med 1,0x hastighet</string>

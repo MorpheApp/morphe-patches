@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Najwyższa jakość wysyłana do urządzenia Cast. Przy wolnym połączeniu odtwarzane są niższe jakości</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Wstępne buforowanie podczas przesyłania</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Wczytuje do 20 sekund do przodu, aby ograniczyć spadki jakości na połączeniach z dużym opóźnieniem. Przewijanie może zużywać dodatkowe dane</string>
+  <string name="morphe_cast_ad_free_speakers_title">Pokaż głośniki w menu Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Wyświetla również głośniki Cast, pary stereo i grupy głośników. Wybranie jednego z nich odtwarza wyłącznie dźwięk filmu</string>
   <string name="morphe_cast_ad_free_stop">Zatrzymaj przesyłanie</string>
   <string name="morphe_disable_tv_autoconnect_title">Wyłącz automatyczne łączenie z telewizorem</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplikacja nie łączy się samoczynnie z telewizorem odtwarzającym film na tym samym koncie i nie otwiera pilota do telewizora</string>
@@ -210,6 +212,9 @@ Folder eksportu: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Przytrzymanie filmu w dowolnym miejscu na liście otwiera jego menu</string>
   <string name="morphe_feed_watch_later_button_title">Pokaż przycisk \"Do obejrzenia\" na miniaturkach</string>
   <string name="morphe_feed_watch_later_button_summary">Na miniaturkach filmów na stronie głównej wyświetlany jest przycisk \"Do obejrzenia\" ze znacznikiem wyboru, jeśli film jest zapisany. Dotknięcie go zapisuje lub usuwa film, a przytrzymanie otwiera okno \"Zapisz na playliście\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Kolejność w menu filmu na stronie</string>
+  <string name="morphe_feed_flyout_order_summary">Przeciągnij elementy, aby zmienić ich kolejność w wysuwanym menu filmu na stronach</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Wibracje</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Wyłącz wibracje zmiany rozdziału</string>
@@ -810,6 +815,8 @@ Aby uzyskać dostęp do Ustawień, włącz przycisk Ustawień w:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"To całkowicie ukrywa pasek nawigacji, w tym zakładkę \"Ty\".
 
 Aby przejść do ustawień, włącz przycisk w menu: Nawigacja → Pasek narzędzi → Pokaż przycisk Ustawienia"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Ukryj przycisk Wiadomości</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Ukryj kropkę nowych treści</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Ukryj przycisk Powiadomienia</string>
@@ -2931,6 +2938,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">Przywróć stare menu prędkości odtwarzania</string>
   <string name="morphe_speed_tap_and_hold_title">Prędkość po przytrzymaniu</string>
   <string name="morphe_speed_tap_and_hold_summary">Ustaw mnożnik prędkości podczas przytrzymania ekranu. Wartość 0 wyłącza funkcję</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Pokaż pozostały czas</string>
+  <string name="morphe_show_remaining_time_summary">Wyświetla pozostały czas przy bieżącej prędkości odtwarzania obok długości filmu</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Odtwarzaj muzykę z normalną prędkością</string>
   <string name="morphe_disable_playback_speed_music_summary">Zawsze odtwarzaj teledyski z prędkością 1x</string>

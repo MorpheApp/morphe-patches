@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Do zařízení Cast je odeslána nejvyšší kvalita. Při pomalém připojení k síti se přehrávají nižší kvality</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Předběžné pufrování při přenosu</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Načte až 20 sekund dopředu, aby se snížily poklesy kvality u připojení s vysokou latencí. Vyhledávání může spotřebovat více dat</string>
+  <string name="morphe_cast_ad_free_speakers_title">Zobrazit reproduktory v nabídce Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Zobrazí také reproduktory Cast, stereo páry a skupiny reproduktorů. Po výběru jednoho z nich se přehrává pouze audio z videa</string>
   <string name="morphe_cast_ad_free_stop">Zastavit vysílání</string>
   <string name="morphe_disable_tv_autoconnect_title">Zakázat automatické připojení k TV</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplikace se sama nepřipojí k TV, která přehrává video se stejným účtem, a neotevře dálkový ovladač TV</string>
@@ -210,6 +212,9 @@ Exportní složka: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Klepnutí a podržení na libovolné místo ve videu v kanálu otevře jeho nabídku</string>
   <string name="morphe_feed_watch_later_button_title">Zobrazit tlačítko Později na náhledech</string>
   <string name="morphe_feed_watch_later_button_summary">Na náhledech videí v kanálech se zobrazuje tlačítko Sledovat později se zaškrtávkou, pokud je video uloženo. Klepnutím se video uloží nebo odebere a dlouhým stisknutím se otevře Uložit do seznamu přehrávání</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Pořadí menu videí ve feedu</string>
+  <string name="morphe_feed_flyout_order_summary">Přetáhněte položky, abyste změnili jejich pořadí v menu videí ve feedech</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptická odezva</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Zakázat haptiku kapitol</string>
@@ -810,6 +815,8 @@ Pro přístup do Nastavení povolte tlačítko Nastavení pomocí:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Zcela skryje navigační lištu, včetně záložky 'Vy'.
 
 Pro přístup k Nastavení povolte tlačítko Nastavení přes Navigace → Nástrojová lišta → Zobrazit tlačítko Nastavení"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Skrýt tlačítko Zprávy</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Skrýt tečku nového obsahu</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Skrýt tlačítko Notifikace</string>
@@ -2932,6 +2939,9 @@ Automatické nahrávání se zastaví v anonymním režimu, když není dostupn�
   <string name="morphe_restore_old_speed_menu_title">Obnovit staré menu rychlosti přehrávání</string>
   <string name="morphe_speed_tap_and_hold_title">Klepněte a podržte rychlost přehrávání</string>
   <string name="morphe_speed_tap_and_hold_summary">Nastavte multiplikátor rychlosti, když stisknete a podržíte obrazovku, nastavte na 0, aby se deaktivoval</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Zobrazit zbývající čas</string>
+  <string name="morphe_show_remaining_time_summary">Vedle délky videa zobrazí zbývající čas při aktuální rychlosti přehrávání</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Použijte normální rychlost pro hudbu</string>
   <string name="morphe_disable_playback_speed_music_summary">Přehrávejte hudební videa vždy rychlostí 1,0x</string>

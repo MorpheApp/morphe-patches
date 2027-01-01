@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">কাস্ট ডিভাইসে সর্বোচ্চ মানের ভিডিও পাঠানো হয়েছে। নেটওয়ার্ক ধীর হলে এটি নিম্ন মানের ভিডিও চালায়</string>
   <string name="morphe_cast_ad_free_read_ahead_title">কাস্টিং করার সময় প্রিবাফার করুন</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">উচ্চ ল্যাটেন্সি সংযোগে গুণমানের পতন কমাতে ২০ সেকেন্ড পর্যন্ত আগে লোড করে। সিকিং-এর জন্য অতিরিক্ত ডেটা ব্যবহৃত হতে পারে</string>
+  <string name="morphe_cast_ad_free_speakers_title">Cast মেনুতে স্পিকারগুলো দেখান</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Cast স্পিকার, স্টেরিও পেয়ার এবং স্পিকার গ্রুপগুলোর তালিকাও দেখায়। একটি নির্বাচন করলে শুধুমাত্র ভিডিওর অডিও বাজবে</string>
   <string name="morphe_cast_ad_free_stop">কাস্টিং বন্ধ করুন</string>
   <string name="morphe_disable_tv_autoconnect_title">স্বয়ংক্রিয় টিভি সংযোগ নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_tv_autoconnect_summary">অ্যাপটি একই অ্যাকাউন্ট দিয়ে ভিডিও চালানোর কোনো টিভির সাথে নিজে থেকে সংযোগ স্থাপন করবে না এবং টিভির রিমোট খুলবে না</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">ফিডের যেকোনো ভিডিওতে ট্যাপ করে ধরে রাখলে এর মেনুটি খুলে যায়</string>
   <string name="morphe_feed_watch_later_button_title">থাম্বনেইলগুলিতে \'পরে দেখুন\' বাটন দেখান</string>
   <string name="morphe_feed_watch_later_button_summary">ফিড ভিডিওর থাম্বনেইলে একটি \'পরে দেখুন\' বোতাম দেখানো হয়, এবং ভিডিওটি সংরক্ষিত থাকলে একটি চেক মার্ক থাকে। এতে ট্যাপ করলে ভিডিওটি সংরক্ষণ বা সরিয়ে ফেলা হয়, এবং ট্যাপ করে ধরে রাখলে \'প্লেলিস্টে সংরক্ষণ করুন\' অপশনটি খোলে</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">ফিড ভিডিও মেনুর ক্রম</string>
+  <string name="morphe_feed_flyout_order_summary">ফিডের ভিডিও ফ্লাইআউট মেনুতে আইটেমগুলোর ক্রম পরিবর্তন করতে সেগুলো ড্র্যাগ করুন</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">কম্পন প্রতিক্রিয়া</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">অধ্যায়গুলোর কম্পন নিষ্ক্রিয় করুন</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"এটি নেভিগেশন বারটি সম্পূর্ণ লুকিয়ে ফেলে, যার মধ্যে 'আপনি' ট্যাবটিও অন্তর্ভুক্ত।
 
 সেটিংস অ্যাক্সেস করতে, Navigation → Toolbar → Show Settings button-এর মাধ্যমে সেটিংস বোতামটি সক্রিয় করুন"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">মেসেজ বোতাম লুকান</string>
   <string name="morphe_hide_navigation_new_content_dot_title">নতুন সামগ্রীর ডট লুকান</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">বিজ্ঞপ্তি বাটন লুকান</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">পুরানো প্লেব্যাক গতি মেনু পুনরুদ্ধার করুন</string>
   <string name="morphe_speed_tap_and_hold_title">প্লেব্যাক স্পিড-এ ট্যাপ করুন এবং ধরে রাখুন</string>
   <string name="morphe_speed_tap_and_hold_summary">প্রেস এবং ধরে রাখার সময় গতি গুণক সেট করুন, নিষ্ক্রিয় করতে 0 সেট করুন</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">অবশিষ্ট সময় দেখান</string>
+  <string name="morphe_show_remaining_time_summary">বর্তমান প্লেব্যাক স্পিডে ভিডিওর দৈর্ঘ্যের পাশে বাকি থাকা সময় দেখায়</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">স্বাভাবিক গতিতে গান শুনুন</string>
   <string name="morphe_disable_playback_speed_music_summary">মিউজিক ভিডিও সর্বদা স্বাভাবিক (১.০x) গতিতে প্লে করুন</string>

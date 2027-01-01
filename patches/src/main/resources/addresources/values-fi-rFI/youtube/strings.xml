@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast-laitteeseen lähetetään korkein laatu. Hitaalla verkolla toistetaan alemmat laadut</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Esipuskurointi castauksen aikana</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Lataa jopa 20 sekuntia etukäteen laadun heikkenemisen vähentämiseksi korkean viiveen yhteyksissä. Kelauksessa voi kulua enemmän dataa</string>
+  <string name="morphe_cast_ad_free_speakers_title">Näytä kaiuttimet Cast-valikossa</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Luettelee myös Cast-kaiuttimet, stereoparit ja kaiutinkeskittimet. Yhden valitseminen toistaa vain videon äänen</string>
   <string name="morphe_cast_ad_free_stop">Lopeta lähetys</string>
   <string name="morphe_disable_tv_autoconnect_title">Poista automaattinen TV-yhteys käytöstä</string>
   <string name="morphe_disable_tv_autoconnect_summary">Sovellus ei yhdistä automaattisesti televisioon, jolla toistetaan videota samalla tilillä, eikä avaa television kaukosäädintä</string>
@@ -210,6 +212,9 @@ Vientikansio: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Napauttamalla ja pitämällä painettuna mistä tahansa syötteen videosta avautuu sen valikko</string>
   <string name="morphe_feed_watch_later_button_title">Näytä Katso myöhemmin -painike pikkukuvissa</string>
   <string name="morphe_feed_watch_later_button_summary">Katso myöhemmin -painike näkyy syötteen videoiden pikkukuvissa, ja siinä on valintamerkki, jos video on tallennettu. Painamalla sitä video tallennetaan tai poistetaan, ja painamalla pitkään avautuu Tallenna soittolistaan</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Syötteen videovalikon järjestys</string>
+  <string name="morphe_feed_flyout_order_summary">Raahaa kohteita muuttaaksesi niiden järjestystä syötteiden videon pikavalikossa</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptinen palaute</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Poista videon osien haptiikka käytöstä</string>
@@ -810,6 +815,8 @@ Avaaksesi Asetukset, ota Asetukset-painike käyttöön seuraavasti:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Tämä piilottaa navigointipalkin kokonaan, mukaan lukien \"Sinä\"-välilehden.
 
 Päästäksesi asetuksiin, ota Asetukset-painike käyttöön kohdassa Navigointi → Työkalupalkki → Näytä Asetukset-painike"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Piilota Viestit-painike</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Piilota uuden sisällön piste</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Piilota Ilmoitukset-painike</string>
@@ -2932,6 +2939,9 @@ Automaattinen tallennus pysäytetään Incognito-tilassa, kun tilin tunnistetta 
   <string name="morphe_restore_old_speed_menu_title">Palauta vanha toistonopeusvalikko</string>
   <string name="morphe_speed_tap_and_hold_title">Napauta ja pidä toistonopeutta painettuna</string>
   <string name="morphe_speed_tap_and_hold_summary">Aseta nopeuskerroin, kun näyttöä painetaan pitkään; 0 poistaa käytöstä</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Näytä jäljellä oleva aika</string>
+  <string name="morphe_show_remaining_time_summary">Näyttää nykyisellä toistonopeudella jäljellä olevan ajan videon keston vieressä</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Käytä normaalinopeutta musiikille</string>
   <string name="morphe_disable_playback_speed_music_summary">Toista musiikkivideot aina 1.0x nopeudella</string>

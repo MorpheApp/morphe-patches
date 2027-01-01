@@ -23,25 +23,59 @@ Second \"item\" text"</string>
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
+  <string name="morphe_settings_confirm_user_dialog_title">தொடர விரும்புகிறீர்களா?</string>
   <string name="morphe_settings_save">சேமி</string>
   <string name="morphe_settings_reset">மீட்டமை</string>
+  <string name="morphe_settings_reset_color">நிறத்தை மீட்டமை</string>
   <string name="morphe_settings_move_up">மேலே நகர்த்தவும்</string>
   <string name="morphe_settings_move_down">கீழே நகர்த்தவும்</string>
+  <string name="morphe_settings_color_invalid">தவறான நிறம்</string>
   <!-- %s is the name of the value -->
   <string name="morphe_settings_number_invalid">எண் அல்ல: %s</string>
+  <string name="morphe_settings_restart_title">மறுதொடக்கம் தேவை</string>
+  <string name="morphe_settings_restart_dialog_message">இந்த மாற்றம் நடைமுறைக்கு வர செயலியை மறுதொடக்கம் செய்யவும்</string>
+  <string name="morphe_settings_restart">மறுதொடக்கம் செய்</string>
   <string name="morphe_settings_import">இறக்குமதி</string>
+  <string name="morphe_settings_import_reset">Morphe அமைப்புகள் இயல்புநிலைக்கு மீட்டமைக்கப்பட்டன</string>
+  <string name="morphe_settings_import_success">%s அமைப்புகள் இறக்குமதி செய்யப்பட்டன</string>
+  <string name="morphe_settings_import_failure_parse">இறக்குமதி தோல்வியடைந்தது: %s</string>
+  <string name="morphe_settings_navigate_up">மேலே செல்</string>
   <string name="morphe_settings_search_hint">அமைப்புகளைத் தேடுங்கள்</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%2$s-இல் %1$s ஆன் செய்யப்பட்டுள்ளது</string>
   <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">சார்ந்தது: %s</string>
+  <string name="morphe_settings_depends_on_title">சார்ந்தது</string>
   <string name="morphe_settings_search_bar_hint">%s தேடல்</string>
   <string name="morphe_settings_search_idle_description">Morphe அமைப்புகளைத் தேடுங்கள்</string>
   <string name="morphe_settings_screen_info_title">பற்றி</string>
+  <string name="morphe_settings_search_no_results_title">\'%s\'-க்கான முடிவுகள் எதுவும் கிடைக்கவில்லை</string>
+  <string name="morphe_settings_search_no_results_summary">வேறு முக்கியச் சொல்லை முயற்சிக்கவும்</string>
+  <string name="morphe_settings_search_recent_searches">சமீபத்திய தேடல்கள்</string>
   <string name="morphe_settings_search_more_results">கூடுதல் முடிவுகள்</string>
+  <string name="morphe_settings_search_remove_message">தேடல் வரலாற்றிலிருந்து நீக்கவா?</string>
+  <string name="morphe_settings_search_remove">தேடல் வரலாற்றிலிருந்து நீக்கு</string>
+  <string name="morphe_settings_search_clear_history">தேடல் வரலாற்றை அழி</string>
+  <string name="morphe_settings_search_clear_history_message">எல்லா தேடல் வரலாற்றையும் அழிக்க விரும்புகிறீர்களா?</string>
+  <string name="morphe_settings_search_tips_title">தேடல் குறிப்புகள்</string>
+  <string name="morphe_settings_search_tips_summary">"• ஒரு பாதையைத் தட்டினால் அங்கு செல்லும்
+• ஓர் அமைப்பை நீண்ட நேரம் அழுத்தினால் அங்கு செல்லும்
+• தேடல் சொல்லை வரலாற்றில் சேமிக்க Enter அழுத்தவும்
+• தேடல், பேரெழுத்து-சிற்றெழுத்து வேறுபாட்டையும் நிறுத்தக்குறிகளையும் கருத்தில் கொள்ளாது
+• முடக்கப்பட்ட துணை அமைப்புகளுக்கு மேலே அவற்றின் முதன்மை அமைப்புகள் தோன்றும்"</string>
+  <string name="morphe_settings_search_empty_history_title">தேடல் வரலாறு காலியாக உள்ளது</string>
+  <string name="morphe_settings_search_empty_history_summary">தேடல் வரலாற்றைச் சேமிக்க, ஒரு தேடல் சொல்லை தட்டச்சு செய்து Enter அழுத்தவும்</string>
+  <string name="morphe_settings_search_history_title">அமைப்புத் தேடல் வரலாற்றைக் காட்டு</string>
   <string name="morphe_settings_search_bar_title">அமைப்புகளில் தேடல் பட்டையைக் காட்டு</string>
   <string name="morphe_settings_search_bar_summary">அமைப்புகள் பெயர் மற்றும் தேடல் பொத்தானுக்குப் பதிலாக, அமைப்புகள் திரை மொழி மற்றும் இதைப் பற்றி பொத்தான்களுடன் கூடிய தேடல் பட்டையைக் காட்டுகிறது</string>
+  <string name="morphe_settings_name_title">Morphe அமைப்புகளின் பெயர்</string>
   <string name="morphe_settings_name_default_item">இயல்புநிலை</string>
+  <string name="morphe_settings_name_entry_2">கூடுதல்</string>
+  <string name="morphe_settings_name_entry_3">மாற்றங்கள்</string>
+  <string name="morphe_settings_name_entry_4">மார்ஃபிங் நேரம்</string>
   <string name="morphe_settings_name_custom_item">தனிப்பயன்</string>
+  <string name="morphe_settings_name_custom_item_hint">ஒரு பெயரை உள்ளிடு</string>
+  <string name="morphe_settings_name_empty_warning">பெயர் காலியாக இருக்கக்கூடாது</string>
   <string name="morphe_settings_new_indicator_days_title">புதிய அமைப்புகளை முன்னிலைப்படுத்து</string>
   <string name="morphe_settings_new_indicator_days_summary">புதுப்பிப்பு மூலம் சேர்க்கப்பட்ட அமைப்புகள் மற்றும் விருப்பங்களின் அருகில் ஒரு புள்ளி காட்டப்படும் நாட்களின் எண்ணிக்கை</string>
   <string name="morphe_settings_new_indicator_days_off">ஆஃப்</string>
@@ -49,8 +83,22 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">அனைத்து புதிய அமைப்புகள் மற்றும் விருப்பங்களில் இருந்தும் புள்ளியை நீக்கவும்</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">அனைத்து அமைப்புகளையும் பார்த்ததாகக் குறிக்க வேண்டுமா?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">அனைத்து புதிய அமைப்புகள் மற்றும் விருப்பங்களிலிருந்தும் புள்ளி நீக்கப்படும். எதிர்கால புதுப்பிப்புகளால் சேர்க்கப்படும் அமைப்புகள் இன்னும் முன்னிலைப்படுத்தப்படும்</string>
+  <string name="morphe_show_menu_icons_title">Morphe அமைப்பு ஐகான்களைக் காட்டு</string>
+  <string name="morphe_settings_menu_copy_path">நகலெடுக்கப்பட்டது: %s</string>
+  <string name="morphe_language_title">Morphe மொழி</string>
   <string name="morphe_language_ai_hint">போனை விட வேறு மொழியில் செயலியைப் பயன்படுத்தவும்</string>
+  <string name="morphe_language_user_dialog_message">"சில மொழிகளுக்கான மொழிபெயர்ப்புகள் விடுபட்டிருக்கலாம் அல்லது முழுமையடையாமல் இருக்கலாம்.
+
+புதிய மொழிகளை மொழிபெயர்க்கவோ தற்போதுள்ள மொழிபெயர்ப்புகளை மேம்படுத்தவோ morphe.software/translate என்ற தளத்திற்குச் செல்லவும்"</string>
   <string name="morphe_language_DEFAULT">செயலியின் மொழி</string>
+  <string name="morphe_pref_import_export_title">இறக்குமதி / ஏற்றுமதி</string>
+  <string name="morphe_pref_import_export_summary">Morphe அமைப்புகளை இறக்குமதி / ஏற்றுமதி செய்</string>
+  <string name="morphe_settings_import_file">கோப்பிலிருந்து இறக்குமதி செய்</string>
+  <string name="morphe_settings_import_file_success">அமைப்புகள் வெற்றிகரமாக இறக்குமதி செய்யப்பட்டன, பயன்படுத்த \'சேமி\' என்பதைத் தட்டவும்</string>
+  <string name="morphe_settings_import_file_failed">அமைப்புகளை இறக்குமதி செய்ய முடியவில்லை</string>
+  <string name="morphe_settings_export_file">கோப்புக்கு ஏற்றுமதி செய்</string>
+  <string name="morphe_settings_export_file_success">அமைப்புகள் வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டன</string>
+  <string name="morphe_settings_export_file_failed">அமைப்புகளை ஏற்றுமதி செய்ய முடியவில்லை</string>
   <string name="morphe_settings_export_private_data_warning">"உங்கள் அமைப்புகளில் API சாவி, குக்கீ அல்லது கணக்கு டோக்கன் போன்ற தனிப்பட்ட தரவுகள் உள்ளன.
 
 தனிப்பட்ட தரவுகள் கடவுச்சொல்லைப் போன்றவை, அவற்றை ஒருபோதும் பகிரக்கூடாது"</string>
@@ -81,6 +129,11 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_prerelease">முன்பதிப்பு வெளியீடு</string>
   <string name="morphe_settings_about_update_available">புதுப்பிப்பு கிடைக்கிறது: %s</string>
   <string name="morphe_settings_about_update_hint">உங்கள் பேட்ச்களைப் புதுப்பிக்க, இந்த செயலியை மீண்டும் பேட்ச் செய்ய Morphe-ஐப் பயன்படுத்தவும்</string>
+  <string name="morphe_settings_about_links_header">அதிகாரப்பூர்வ இணைப்புகள்</string>
+  <string name="morphe_settings_about_links_website">இணையதளம்</string>
+  <string name="morphe_settings_about_links_donate">நன்கொடை அளிக்கவும்</string>
+  <string name="morphe_settings_about_links_translations">மொழிபெயர்ப்புகள்</string>
+  <string name="morphe_settings_about_links_dev_header_up_to_date">புதுப்பித்த நிலையில் உள்ளது</string>
   <string name="morphe_settings_about_contributors">பங்களிப்பாளர்கள்</string>
   <!-- Periods the contributors are listed for, picked from a menu in the header -->
   <string name="morphe_settings_about_contributors_all_time">எல்லா நேரமும்</string>
@@ -102,23 +155,94 @@ Second \"item\" text"</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
   <string name="morphe_settings_about_people_more">மற்றும் மேலும் %s பேர்</string>
   <string name="morphe_settings_about_people_unavailable">பட்டியலை ஏற்ற முடியவில்லை</string>
+  <string name="morphe_settings_about_contributors_current">தற்போதைய மேம்பாடு</string>
   <string name="morphe_settings_about_contributors_prior">முந்தைய மேம்பாடு</string>
+  <string name="morphe_settings_about_links_morphe">செயலில் உள்ள மேம்பாடு</string>
+  <string name="morphe_settings_about_links_rvx">2022 &#8209; 2025</string>
+  <string name="morphe_settings_about_links_rv">2022 &#8209; 2025</string>
+  <string name="morphe_settings_about_links_vanced">2019 &#8209; 2022</string>
+  <string name="morphe_settings_about_links_licenses">உரிம அறிவிப்புகள்</string>
   <!-- misc.debugging.enableDebuggingPatch -->
+  <string name="morphe_debug_screen_title">பிழைதிருத்தம்</string>
+  <string name="morphe_debug_screen_summary">மேம்பட்ட டெவலப்பர் விருப்பங்களையும் கண்டறியும் பதிவுகளையும் கட்டமை</string>
   <string name="morphe_debug_level_title">பிழைத்திருத்தப் பதிவு</string>
   <string name="morphe_debug_level_entry_disabled">முடக்கப்பட்டது</string>
   <string name="morphe_debug_level_entry_debug">பிழைத்திருத்தம்</string>
   <string name="morphe_debug_level_entry_verbose">விரிவான விவரங்கள்</string>
+  <string name="morphe_debug_toast_on_error_title">Morphe பிழையின்போது சிறு அறிவிப்பைக் காட்டு</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"பிழை அறிவிப்புகளை அணைப்பது அனைத்து Morphe பிழை அறிவிப்புகளையும் மறைக்கும்.
+
+எதிர்பாராத நிகழ்வுகள் எதைப் பற்றியும் உங்களுக்கு அறிவிக்கப்படாது"</string>
   <string name="morphe_debug_export_logs_title">பிழைத்திருத்தப் பதிவுகளை ஏற்றுமதி செய்</string>
+  <string name="morphe_debug_export_logs_summary">Morphe டீபக் பதிவுகளை ஏற்றுமதி செய்</string>
+  <string name="morphe_debug_export_logs_success">டீபக் பதிவுகள் வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டன</string>
+  <string name="morphe_debug_export_logs_failed">டீபக் பதிவுகளை ஏற்றுமதி செய்ய முடியவில்லை</string>
+  <string name="morphe_debug_logs_search_hint">டீபக் பதிவுகளைத் தேடு…</string>
+  <string name="morphe_debug_logs_disabled">டீபக் பதிவு முடக்கப்பட்டுள்ளது</string>
+  <string name="morphe_debug_logs_none_found">டீபக் பதிவுகள் எதுவும் இல்லை</string>
+  <string name="morphe_debug_logs_copied_to_clipboard">டீபக் பதிவுகள் நகலெடுக்கப்பட்டன</string>
+  <string name="morphe_debug_logs_failed_to_export">டீபக் பதிவுகளை ஏற்றுமதி செய்ய முடியவில்லை: %s</string>
+  <string name="morphe_debug_feature_flags_manager_title">அம்சக் கொடிகள் மேலாளர்</string>
+  <string name="morphe_debug_feature_flags_manager_summary">பூலியன் அம்சக் கொடிகளை நிர்வகி</string>
+  <string name="morphe_debug_feature_flags_manager_search_hint">அம்சக் கொடிகளைத் தேடு…</string>
   <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_inactive">செயலில் இல்லாதவை (%s)</string>
   <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_active">செயலில் உள்ளவை (%s)</string>
   <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_blocked">தடுக்கப்பட்டவை (%s)</string>
   <!-- Keep short, four of these are shown in one row. -->
+  <string name="morphe_debug_feature_flags_manager_filter_forced">கட்டாயமானவை (%s)</string>
+  <string name="morphe_debug_feature_flags_manager_action_force_on">கட்டாயம் இயக்கு</string>
+  <string name="morphe_debug_feature_flags_manager_action_force_off">தடு</string>
+  <string name="morphe_debug_feature_flags_manager_toast_saved">அம்சக் கொடிகள் சேமிக்கப்பட்டன</string>
+  <string name="morphe_debug_feature_flags_manager_toast_reset">அம்சக் கொடிகள் மீட்டமைக்கப்பட்டன</string>
+  <string name="morphe_debug_feature_flags_manager_toast_copied">அம்சக் கொடிகள் கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டன</string>
+  <string name="morphe_debug_feature_flags_manager_toast_no_flags">இந்த அமைப்பைப் பயன்படுத்த செயலியை மறுதொடக்கம் செய்யவும்</string>
+  <string name="morphe_debug_feature_flags_manager_import_export_title">ஏற்றுமதி மற்றும் இறக்குமதி</string>
+  <string name="morphe_debug_feature_flags_manager_import_success">%s அம்சக் கொடிகள் இறக்குமதி செய்யப்பட்டன</string>
+  <string name="morphe_debug_feature_flags_manager_import_failed">அம்சக் கொடிகள் எதுவும் கிடைக்கவில்லை</string>
+  <string name="morphe_debug_feature_flags_manager_export_file_success">அம்சக் கொடிகள் வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டன</string>
+  <string name="morphe_debug_feature_flags_manager_export_file_failed">அம்சக் கொடிகளை ஏற்றுமதி செய்ய முடியவில்லை</string>
+  <string name="morphe_debug_feature_flags_manager_import_file_success">அம்சக் கொடிகள் ஏற்றப்பட்டன, பயன்படுத்த \'சேமி\' என்பதைத் தட்டவும்</string>
+  <string name="morphe_debug_feature_flags_manager_import_file_failed">கோப்பைப் படிக்க முடியவில்லை</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_title">பைனரி தேடல்</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_start_message">"எந்த அம்சக் கொடி செயலியின் நடத்தைக்குக் காரணம் என்று கண்டறியும்.
+
+%s கொடிகளில் பாதி தடுக்கப்படும், ஒவ்வொரு மறுதொடக்கத்திற்குப் பிறகும் நடத்தை இன்னும் இருக்கிறதா என்று நீங்கள் சொல்ல வேண்டும்.
+
+தொடங்குவதற்கு முன் ஒருமுறை நடத்தையை மீண்டும் உருவாக்குங்கள், இல்லையெனில் செயலி இன்னும் கேட்காத அம்சக் கொடிகள் தேடலில் விடுபடும்"</string>
   <string name="morphe_debug_feature_flags_manager_bisect_start_button">தொடங்கு</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_no_candidates">"தேடுவதற்கு அம்சக் கொடிகள் இல்லை.
+
+செயலி ஏற்கனவே கேட்ட மற்றும் தற்போது கட்டாயம் இயக்கப்படாத கொடிகள் மட்டுமே பைனரி தேடலில் பயன்படுத்தப்படலாம்"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_status">"படி %1$s
+
+%2$s கொடிகள் மீதமுள்ளன, இந்தப் படிக்கு அவற்றில் %3$s தடுக்கப்பட்டுள்ளன.
+
+செயலியை மறுதொடக்கம் செய்து, நடத்தை இருக்கிறதா என்று பார்த்து, கீழே பதிலளிக்கவும்"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_in_progress">அம்சக் கொடி தேடல் நடைபெற்று வருகிறது</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_present">நடத்தை உள்ளது</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_absent">நடத்தை இல்லை</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_cancel">பைனரி தேடலை ரத்துசெய்</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_canceled">பைனரி தேடல் ரத்து செய்யப்பட்டது</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_found">"அம்சக் கொடி %s நடத்தைக்குக் காரணம்.
+
+இப்போது அது தடுக்கப்பட்டுள்ளது"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_exhausted">"அம்சக் கொடி எதையும் கண்டறிய முடியவில்லை.
+
+செயலி நடத்தை எந்த அம்சக் கொடியாலும் கட்டுப்படுத்தப்படவில்லை எனத் தெரிகிறது"</string>
+  <string name="morphe_debug_feature_flags_manager_bisect_exhausted_multiple">"ஒரு அம்சக் கொடியை மட்டும் கண்டறிய முடியவில்லை.
+
+தேடலின் முந்தைய நிலையில் நடத்தை மறைந்துவிட்டது, எனவே ஒன்றுக்கு மேற்பட்ட கொடிகள் சம்பந்தப்பட்டிருக்கலாம் அல்லது பதில்களில் ஒன்று தவறாக இருந்திருக்கலாம்"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.microGSupportResourcePatch -->
   <string name="morphe_microg_screen_summary">MicroG விருப்பங்களை உள்ளமைக்கவும்</string>
   <string name="microg_settings_ai_hint">Google கணக்கு உள்நுழைவு, GmsCore மற்றும் பின்னணி புஷ் அறிவிப்பு அமைப்புகளை நிர்வகிக்கவும்</string>
+  <string name="microg_settings_summary">MicroG அமைப்புகளைத் திற</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
+  <string name="microg_toast_not_installed_message">MicroG நிறுவப்படவில்லை. அதை நிறுவவும்</string>
+  <string name="microg_dialog_title">நடவடிக்கை தேவை</string>
   <string name="microg_dialog_old_microg_title">புதிய MicroG தேவைப்படுகிறது</string>
   <string name="microg_dialog_old_microg_message">"இந்த செயலிக்கு இப்போது புதிய MicroG தேவை, நீங்கள் நிறுவியுள்ள பழைய MicroG உடன் இது இனி இயங்காது
 
@@ -136,6 +260,24 @@ Second \"item\" text"</string>
 அதை நீக்கத் தட்டவும், பின்னர் இந்த செயலியை மீண்டும் திறந்து Morphe MicroG-ஐ நிறுவவும்"</string>
   <string name="microg_dialog_uninstall_text">நிறுவலை நீக்கு</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-க்கு பின்னணியில் இயங்க அனுமதி இல்லை.
+
+உங்கள் சாதனத்துக்கான \"Don't kill my app\" வழிகாட்டியைப் பின்பற்றி, அதன் வழிமுறைகளை உங்கள் MicroG நிறுவலுக்குப் பொருத்துங்கள்.
+
+இந்தச் செயலி வேலை செய்ய இது தேவை"</string>
+  <string name="microg_dialog_open_website_text">இணையதளத்தைத் திற</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"சிக்கல்களைத் தவிர்க்க MicroG-இன் பேட்டரி மேம்படுத்தல்களை முடக்க வேண்டும்.
+
+MicroG-க்கான பேட்டரி மேம்படுத்தல்களை முடக்குவதால் பேட்டரி பயன்பாடு பாதிக்கப்படாது.
+
+தொடர, 'தொடர்' பொத்தானைத் தட்டி மேம்படுத்தல் மாற்றங்களை அனுமதிக்கவும்"</string>
+  <string name="morphe_microg_battery_optimization_dialog_title">MicroG பேட்டரி மேம்படுத்தல் உரையாடலைக் காட்டு</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"இதை முடக்குவது MicroG பேட்டரி மேம்படுத்தல் அறிவிப்பை மறைக்கும்.
+
+பேட்டரி மேம்படுத்தல்கள் மாற்றப்படாவிட்டால் பின்வருபவை ஏற்படலாம்:
+• செயலி திடீரென மூடப்படலாம்
+• அறிவிப்புகள் வேலை செய்யாமல் போகலாம்
+• பின்னணி இயக்கம் வேலை செய்யாமல் போகலாம்"</string>
   <string name="morphe_microg_remote_auth_title">Google செயலிகளில் உள்நுழையவும்</string>
   <string name="morphe_microg_remote_auth_summary">MicroG வழியாக பிற Google செயலிகளில் உள்நுழைய அனுமதிக்கிறது</string>
   <string name="morphe_microg_remote_auth_not_available">சமீபத்திய MicroG பதிப்பிற்கு மேம்படுத்த வேண்டும்</string>
@@ -143,7 +285,22 @@ Second \"item\" text"</string>
   <string name="morphe_open_system_share_sheet_title">சிஸ்டம் ஷேர் ஷீட்டைத் திறக்கவும்</string>
   <string name="morphe_open_system_share_sheet_summary">உள்ளடக்கத்தைப் பகிரும்போது ஆப்பிற்குள் இருக்கும் பகிர்வுத் திரைக்குப் பதிலாக கணினி பகிர்வுத் திரையைத் திறக்கிறது</string>
   <!-- misc.gms.linkHandlingPatch -->
+  <string name="morphe_link_handling_title">செயலி இணைப்பு கையாளுதல்</string>
+  <string name="morphe_link_handling_summary">இந்தச் செயலியில் திறக்கப்பட வேண்டிய இணைப்புகளைக் கட்டமை</string>
+  <string name="morphe_link_handling_step1_title">படி 1: அசல் செயலி இணைப்புகளை முடக்கு</string>
+  <string name="morphe_link_handling_step1_message">அசல் செயலியின் அமைப்புகளைத் திறந்து அனைத்து டொமைன் இணைப்புகளையும் முடக்கவும்</string>
+  <string name="morphe_link_handling_step2_title">படி 2: பேட்ச் செய்யப்பட்ட செயலி இணைப்புகளை இயக்கு</string>
+  <string name="morphe_link_handling_step2_message">பேட்ச் செய்யப்பட்ட செயலியின் அமைப்புகளைத் திறந்து அனைத்து டொமைன் இணைப்புகளையும் இயக்கவும்</string>
+  <string name="morphe_link_handling_open">அமைப்புகளைத் திற</string>
   <!-- misc.checks.experimentalAppNoticePatch -->
+  <string name="morphe_experimental_app_version_dialog_title">🚨 சோதனை எச்சரிக்கை 🚨</string>
+  <string name="morphe_experimental_app_version_dialog_message">"நீங்கள் ⚠️ &lt;b&gt;%1$s&lt;/b&gt; என்ற சோதனைச் செயலி பதிப்பைப் பயன்படுத்துகிறீர்கள்
+&lt;br/&gt;&lt;br/&gt;
+🔧 பேட்ச்களை இந்தச் செயலி பதிப்புக்கு ஏற்ப நாங்கள் நுணுக்கமாக மேம்படுத்தும்போது, செயலி விசித்திரமாக நடந்துகொள்ளலாம் அல்லது அடையாளம் காணப்படாத பிழைகள் இருக்கலாம்.
+&lt;br/&gt;&lt;br/&gt;
+மிகச் சிக்கலற்ற அனுபவம் வேண்டுமெனில், இதன் &lt;b&gt;நிறுவலை நீக்கிவிட்டு&lt;/b&gt;, பரிந்துரைக்கப்பட்ட ✅ &lt;b&gt;%2$s&lt;/b&gt; செயலி பதிப்பைப் பேட்ச் செய்யுங்கள்"</string>
+  <string name="morphe_experimental_app_version_dialog_confirm">⚠️ எனக்கு சோதனைப் பதிப்பு வேண்டும்</string>
+  <string name="morphe_experimental_app_version_dialog_open_homepage">✅ எனக்கு நிலையான பதிப்பு வேண்டும்</string>
   <!-- misc.announcements.patchesUpdateNoticePatch -->
   <string name="morphe_patches_update_notice_title">பேட்ச் அப்டேட்களுக்கான ஆப்-உட்புற அறிவிப்பைக் காட்டு</string>
   <string name="morphe_patches_update_notice_entry_off">அணைக்கப்பட்டது</string>
@@ -157,6 +314,8 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_dialog_more">…மற்றும் மேலும் %s</string>
   <string name="morphe_patches_update_notice_dialog_dismiss">தள்ளுபடி செய்</string>
   <!-- misc.crashlog.crashLogPatch -->
+  <string name="morphe_crash_log_saved_documents">செயலிழப்புப் பதிவு பயனர் ஆவணங்களில் சேமிக்கப்பட்டது: %s</string>
+  <string name="morphe_crash_log_saved">செயலிழப்புப் பதிவு சேமிக்கப்பட்டது: %s</string>
   <string name="morphe_crash_log_native_saved_documents">நேட்டிவ் கிராஷ் லாக் பயனர் ஆவணங்களில் சேமிக்கப்பட்டது: %s</string>
   <string name="morphe_crash_log_native_saved">நேட்டிவ் கிராஷ் லாக் சேமிக்கப்பட்டது: %s</string>
   <!-- Default video quality of YouTube, YouTube Music and Reddit -->

@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast მოწყობილობაზე იგზავნება უმაღლესი ხარისხის ვიდეო. ქსელის დაბალი სიჩქარის შემთხვევაში, ის უფრო დაბალი ხარისხითაა გამართული</string>
   <string name="morphe_cast_ad_free_read_ahead_title">წინასწარი ბუფერიზაცია Cast-ის დროს</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">ტვირთავს 20 წამამდე წინ, რათა შემცირდეს ხარისხის ვარდნა მაღალი დაყოვნების მქონე კავშირებისას. გადახვევამ შესაძლოა დამატებითი მონაცემები გამოიყენოს</string>
+  <string name="morphe_cast_ad_free_speakers_title">აჩვენეთ დინამიკები Cast-ის მენიუში</string>
+  <string name="morphe_cast_ad_free_speakers_summary">ასევე ჩამოთვლის Cast დინამიკებს, სტერეო წყვილებსა და დინამიკების ჯგუფებს. ერთ-ერთის არჩევით მხოლოდ ვიდეოს აუდიო ჩაირთვება</string>
   <string name="morphe_cast_ad_free_stop">ტრანსლაციის შეწყვეტა</string>
   <string name="morphe_disable_tv_autoconnect_title">გათიშეთ ტელევიზორთან ავტომატური კავშირი</string>
   <string name="morphe_disable_tv_autoconnect_summary">აპლიკაცია თავისით არ დაუკავშირდება ტელევიზორს, რომელიც იმავე ანგარიშით უკრავს ვიდეოს და არ გახსნის ტელევიზორის დისტანციურ მართვას</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">ფიდის ვიდეოს ნებისმიერ ადგილას დაჭერით და გეჭიროთ მისი მენიუს გახსნა</string>
   <string name="morphe_feed_watch_later_button_title">აჩვენეთ \"მოგვიანებით ნახვა\" ღილაკი მინიატურებზე</string>
   <string name="morphe_feed_watch_later_button_summary">ვიდეო ფიდის მინიატურებზე ჩნდება ღილაკი \"მოგვიანებით ნახვა\", ხოლო თუ ვიდეო შენახულია, ჩნდება მონიშვნის ნიშანი. მასზე დაჭერით ვიდეო ინახება ან იშლება, ხოლო ხანგრძლივი დაჭერით იხსნება \"შენახვა პლეილისტში\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">ფიდის ვიდეო მენიუს თანმიმდევრობა</string>
+  <string name="morphe_feed_flyout_order_summary">გადააადგილეთ ელემენტები ფიდების ვიდეო მენიუს თანმიმდევრობის შესაცვლელად</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">ჰაპტიკური უკუკავშირი</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">თავების ჰაპტიკის გამორთვა</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"ეს სრულად იმალავს ნავიგაციის პანელს, მათ შორის ჩანართს \"თქვენ\".
 
 პარამეტრებში შესასვლელად, გააქტიურეთ პარამეტრების ღილაკი: ნავიგაცია → ხელსაწყოების პანელი → პარამეტრების ღილაკის ჩვენება"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">შეტყობინებების ღილაკის დამალვა</string>
   <string name="morphe_hide_navigation_new_content_dot_title">ახალი კონტენტის წერტილის დამალვა</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">დამალეთ შეტყობინებების ღილაკი</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">დააბრუნეთ დაკვრის სიჩქარის ძველი მენიუ</string>
   <string name="morphe_speed_tap_and_hold_title">დაკვრის სიჩქარე: დააჭირეთ და გეჭიროთ</string>
   <string name="morphe_speed_tap_and_hold_summary">განსაზღვრეთ სიჩქარის მამრავლი ეკრანზე დაჭერისას; გასათიშად მიუთითეთ 0</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">დარჩენილი დროის ჩვენება</string>
+  <string name="morphe_show_remaining_time_summary">ვიდეოს სიგრძის გვერდით აჩვენებს დარჩენილ დროს განთავსების მიმდინარე სიჩქარით</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">მუსიკისთვის გამოიყენეთ ჩვეულებრივი სიჩქარე</string>
   <string name="morphe_disable_playback_speed_music_summary">მუსიკალური ვიდეოების ყოველთვის დაკვრა 1.0x სიჩქარით</string>

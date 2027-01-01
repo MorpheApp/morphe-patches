@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Матово</string>
   <string name="morphe_post_card_buttons_entry_clear">Прозрачно</string>
   <string name="morphe_post_card_buttons_entry_color">Цвят</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Предварително преглеждане на формите и заглавията</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Стил на ъглите</string>
+  <string name="morphe_corner_style_summary">Колко закръглени са кутиите, снимките, листовете и менютата. Кръговете и бутоните тип „хапче“ остават непроменени</string>
+  <string name="morphe_corner_style_entry_reddit">Стандартно за Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">Закръглен</string>
+  <string name="morphe_corner_style_entry_expressive">Експресивен</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Форма на аватар</string>
+  <string name="morphe_avatar_shape_summary">Форма на кръглите снимки на потребители и общности</string>
+  <string name="morphe_avatar_shape_entry_reddit">Стандартно за Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Мек квадрат</string>
+  <string name="morphe_avatar_shape_entry_square">Квадрат</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Стил на заглавията</string>
+  <string name="morphe_title_style_summary">Размер и тегло на заглавията на страниците и заглавните части. Заглавията на публикациите остават същите</string>
+  <string name="morphe_title_style_entry_reddit">Стандартно за Reddit</string>
+  <string name="morphe_title_style_entry_larger">По-голям</string>
+  <string name="morphe_title_style_entry_expressive">Експресивен</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари с високо качество</string>
   <string name="morphe_high_quality_avatars_summary">Показва потребителските аватари в пълна резолюция</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Ширина</string>
   <string name="morphe_glass_navigation_bar_width_summary">Ширина на навигационната лента и нейните бутони при телефони</string>
   <string name="morphe_navigation_bar_preview">Предварително преглеждане на навигационния панел</string>
+  <string name="morphe_top_bar_preview_home">Предварителен преглед на горната лента</string>
+  <string name="morphe_top_bar_preview_scrolling">Предварителен преглед на лентата за статус</string>
+  <string name="morphe_top_bar_preview_community">Предварителен преглед на заглавната част на общността</string>
+  <string name="morphe_home_tabs_preview">Предварителен преглед на раздела с фийд на началната страница</string>
+  <string name="morphe_search_bar_preview">Предварителен преглед на лентата за търсене</string>
+  <string name="morphe_home_tab_for_you">За теб</string>
+  <string name="morphe_home_tab_following">Последвани</string>
+  <string name="morphe_search_bar_preview_ask">Попитай</string>
+  <string name="morphe_post_buttons_preview">Предварителен преглед на бутоните на публикацията</string>
+  <string name="morphe_post_details_preview">Предварителен преглед на публикациите в нюзфийда</string>
+  <string name="morphe_comment_preview">Предварителен преглед на коментарите</string>
+  <string name="morphe_preview_flair">Етикет</string>
+  <string name="morphe_preview_views">1.2х хиляди гледания</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Винаги показвай \"Скрий\"</string>
   <string name="morphe_always_show_hide_summary">Показва \"Скрий\" в менюто на публикациите във фийда, както и когато Reddit показва опции за препоръка като \"Показвай по-малко публикации от този вид\"</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Показва бутон за създаване на публикация в общностите, когато „Създаване“ е премахнато от навигационната лента</string>
   <string name="morphe_subreddit_create_button_label">Създай публикация</string>
   <string name="morphe_subreddit_create_button_description">Създай публикация в r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Скрий секцията \"Хората търсят също\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Скрива секцията \"Хората търсят също\" от резултатите от търсенето</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Скриване на предложенията \"За вас\" при търсене</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Скрива раздела \"За вас\" при отваряне на търсенето</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Скриване на закрепени публикации</string>
   <string name="morphe_hide_pinned_posts_summary">Скрива закрепените публикации в фидовете на subreddit-ите</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Изключване на изскачащия прозорец за екранна снимка</string>
   <string name="morphe_disable_screenshot_popup_summary">Изключва изскачащия прозорец, който се появява при правене на екранна снимка</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Височина на лентата за търсене на началната страница</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (по подразбиране)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Контур на лентата за търсене на Начало</string>
+  <string name="morphe_search_bar_outline_entry_original">Оригинал</string>
+  <string name="morphe_search_bar_outline_entry_gray">Сив</string>
+  <string name="morphe_search_bar_outline_entry_theme">Акцент на темата (сив, ако не е зададен акцент)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Скриване на логото в лентата за търсене</string>
   <string name="morphe_hide_search_bar_logo_summary">Скрива логото на Reddit в лентата за търсене</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Светлооранжев</string>
   <string name="morphe_theme_entry_light_red">Светлочервен</string>
   <string name="morphe_theme_accent_title">Акцентен цвят</string>
-  <string name="morphe_theme_accent_summary">Връзки, подчертавания, гласове „за“ и запълнени бутони</string>
+  <string name="morphe_theme_accent_summary">Връзки, акценти и запълнени бутони</string>
   <string name="morphe_theme_accent_color_title">Персонализиран акцентен цвят</string>
-  <string name="morphe_theme_accent_color_summary">Цвят на връзките, подчертаванията, оранжевото за гласуване „нагоре“ и запълнените бутони</string>
+  <string name="morphe_theme_accent_color_summary">Цвят на връзките, акцентите и запълнените бутони</string>
   <string name="morphe_theme_dark_title">Тъмна тема: основен фон</string>
   <string name="morphe_theme_dark_ai_hint">Променете цвета на страницата в тъмен режим, включително чисто черно AMOLED или Catppuccin</string>
   <string name="morphe_theme_dark_summary">Панел с публикации, публикации и коментари</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">Поле за търсене, бутони и релефни полета на светлата тема</string>
   <string name="morphe_theme_logo_title">Оцветяване на логото на Reddit</string>
   <string name="morphe_theme_logo_summary">Логото на Reddit използва акцентния цвят вместо оранжево. При персонализиран акцентен цвят се използва основният цвят на вашия тапет</string>
+  <string name="morphe_theme_upvote_title">Цвят на гласовете \"нагоре\"</string>
+  <string name="morphe_theme_upvote_summary">Гласовете \"нагоре\" използват акцентния цвят вместо оранжев</string>
   <string name="morphe_theme_cards_title">Теми</string>
   <string name="morphe_theme_cards_hint">С едно докосване се задават всички цветове</string>
   <string name="morphe_theme_card_theme">Тема %s</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">Горна лента, раздели и областта около публикациите</string>
   <string name="morphe_theme_role_background_hint">Листът с публикацията, публикациите и коментарите</string>
   <string name="morphe_theme_role_boxes_hint">Изображения, аватари, икони на общности и попълнени полета</string>
-  <string name="morphe_theme_role_accent_hint">Връзки, Присъединяване, гласуване \"нагоре\" и избраният раздел</string>
+  <string name="morphe_theme_role_accent_hint">Връзки, \"Присъедини се\" и избраният раздел</string>
   <string name="morphe_theme_picker_both">%s · светъл и тъмен</string>
   <string name="morphe_theme_picker_light">%s · светъл</string>
   <string name="morphe_theme_picker_dark">%s · тъмен</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">Икони и аватари</string>
   <string name="morphe_appearance_section_post_cards_title">Емисия и карти с публикации</string>
   <string name="morphe_appearance_post_cards_screen_summary">Стил на картите, закръглени карти, размер на медията и мрежа за таблети</string>
+  <string name="morphe_appearance_section_shapes_title">Форми и текст</string>
+  <string name="morphe_appearance_shapes_screen_summary">Ъгли, аватари и заглавия</string>
   <string name="morphe_appearance_section_theme_title">Тема</string>
   <string name="morphe_appearance_theme_screen_summary">Теми, преглед и цветове</string>
   <string name="morphe_app_downgrade_dialog_message">"Тази инсталация на Reddit беше понижена от &lt;b&gt;%1$s&lt;/b&gt; до &lt;b&gt;%2$s&lt;/b&gt;

@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Yansıtılan cihaza gönderilen en yüksek kalite. Bağlantı yavaş olduğunda düşük kaliteler oynatılır</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Yayın sırasında ön tamponlama</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Yüksek gecikmeli bağlantılarda kalite düşüşlerini azaltmak için 20 saniyeye kadar önceden yükler. Arama işlemi ek veri kullanabilir</string>
+  <string name="morphe_cast_ad_free_speakers_title">Yayınla menüsünde hoparlörleri göster</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Yayınla hoparlörlerini, stereo çiftlerini ve hoparlör gruplarını da listeler. Birini seçtiğinizde yalnızca videonun sesi çalınır</string>
   <string name="morphe_cast_ad_free_stop">Yansıtmayı durdur</string>
   <string name="morphe_disable_tv_autoconnect_title">Otomatik TV bağlantısını devre dışı bırak</string>
   <string name="morphe_disable_tv_autoconnect_summary">Uygulama, aynı hesapla video oynatan bir TV\'ye kendiliğinden bağlanmaz ve TV\'nin uzaktan kumandasını açmaz</string>
@@ -210,6 +212,9 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Akış videosu üzerinde herhangi bir yere dokunup basılı tutmak, menüsünü açar</string>
   <string name="morphe_feed_watch_later_button_title">Küçük resimlerde Daha Sonra İzle düğmesini göster</string>
   <string name="morphe_feed_watch_later_button_summary">Akış videolarının küçük resimlerinde, video kaydedilmişse bir onay işaretiyle birlikte bir \'Daha sonra izle\' düğmesi gösterilir. Buna dokunmak videoyu kaydeder veya kaldırır, basılı tutmak ise \'Oynatma listesine kaydet\' seçeneğini açar</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Akış video menüsü sırası</string>
+  <string name="morphe_feed_flyout_order_summary">Akışlardaki video açılır menüsündeki sıralarını değiştirmek için öğeleri sürükleyin</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Titreşimli geri bildirim</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Bölümler titreşimini devre dışı bırak</string>
@@ -810,6 +815,8 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Bu, 'Siz' sekmesi de dahil olmak üzere gezinti çubuğunu tamamen gizler.
 
 Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti → Araç çubuğu → Ayarlar düğmesini göster"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Mesajlar düğmesini gizle</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Yeni içerik noktasını gizle</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Bildirimler düğmesini gizle</string>
@@ -2933,6 +2940,9 @@ Gizli moddayken, hesap kimliği kullanılamadığında veya farklı bir hesaba g
   <string name="morphe_restore_old_speed_menu_title">Eski oynatma hızı menüsünü geri getir</string>
   <string name="morphe_speed_tap_and_hold_title">Dokunup basılı tutma oynatma hızı</string>
   <string name="morphe_speed_tap_and_hold_summary">Ekrana basılı tutma hız çarpanını ayarlayın, devre dışı bırakmak için 0\'a ayarlayın</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Kalan süreyi göster</string>
+  <string name="morphe_show_remaining_time_summary">Video süresinin yanında, mevcut oynatma hızındaki kalan süreyi gösterir</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Müzik için normal hızı kullan</string>
   <string name="morphe_disable_playback_speed_music_summary">Müzik videolarını her zaman 1.0x hızında oynat</string>

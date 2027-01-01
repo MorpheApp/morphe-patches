@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Na napravo Cast je poslana najvišja kvaliteta. Ko je omrežje počasno, se predvaja nižja kvaliteta</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Prednalaganje med predvajanjem</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Naloži do 20 sekund vnaprej, da zmanjša padec kakovosti pri povezavah z visoko zakasnitvijo. Iskanje lahko porabi dodatne podatke</string>
+  <string name="morphe_cast_ad_free_speakers_title">Prikaži zvočnike v meniju Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Prikazuje tudi Cast zvočnike, stereo pare in skupine zvočnikov. Izbira enega predvaja samo zvok videa</string>
   <string name="morphe_cast_ad_free_stop">Ustavi predvajanje</string>
   <string name="morphe_disable_tv_autoconnect_title">Onemogoči samodejno povezovanje s TV-jem</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplikacija se ne poveže samodejno s TV-jem, ki predvaja video z istim računom, in ne odpre daljinskega upravljalnika za TV</string>
@@ -210,6 +212,9 @@ Izvozna mapa: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Dotik in držanje kjerkoli na videoposnetku v viru odpre njegov meni</string>
   <string name="morphe_feed_watch_later_button_title">Prikaži gumb »Ogled kasneje« na sličicah</string>
   <string name="morphe_feed_watch_later_button_summary">Na sličicah videov v viru se prikaže gumb Glej pozneje, s kvačico, če je video shranjen. S tapkanjem ga shranite ali odstranite, z dolgim tapkanjem pa odprete Shrani v seznam predvajanja</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Vrstni red menija s videoposodbami</string>
+  <string name="morphe_feed_flyout_order_summary">Povlecite elemente, da spremenite njihov vrstni red v pojavnem meniju s videoposodbami v posodbah</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Povratna informacija o dotiku</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Onemogoči dotik za poglavja</string>
@@ -810,6 +815,8 @@ Za dostop do nastavitev omogočite gumb za nastavitve prek:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"To popolnoma skrije navigacijsko vrstico, vključno z zavihkom »Vi«.
 
 Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vrstica → Prikaži gumb Nastavitve"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Skrij gumb Sporočila</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Skrij piko za novo vsebino</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Skrij gumb Obvestila</string>
@@ -2932,6 +2939,9 @@ Samodejno beleženje se prekine v inkognito načinu, ko identiteta računa ni na
   <string name="morphe_restore_old_speed_menu_title">Obnovi stari meni hitrosti predvajanja</string>
   <string name="morphe_speed_tap_and_hold_title">Tapnite in pridržite hitrost predvajanja</string>
   <string name="morphe_speed_tap_and_hold_summary">Nastavite množitelj hitrosti, ko pritisnete in pridržite zaslon, nastavite na 0, da onemogočite</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Prikaži preostali čas</string>
+  <string name="morphe_show_remaining_time_summary">Poleg dolžine videa prikaže preostali čas ob trenutni hitrosti predvajanja</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Uporabi normalno hitrost za glasbo</string>
   <string name="morphe_disable_playback_speed_music_summary">Vedno predvajaj glasbene videospote s hitrostjo 1,0x</string>

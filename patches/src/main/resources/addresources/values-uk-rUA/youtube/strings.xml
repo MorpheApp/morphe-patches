@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Найвища якість надсилається на пристрій Cast. За повільної мережі відтворюються нижчі якості</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Попередня буферизація під час трансляції</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Завантажує до 20 секунд наперед, щоб зменшити зниження якості на з\'єднаннях із високою затримкою. Перемотування може використовувати додаткові дані</string>
+  <string name="morphe_cast_ad_free_speakers_title">Показувати динаміки в меню Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Також відображаються динаміки Cast, стереопари та групи динаміків. Вибір одного з них відтворює лише аудіодоріжку відео</string>
   <string name="morphe_cast_ad_free_stop">Зупинити трансляцію</string>
   <string name="morphe_disable_tv_autoconnect_title">Вимкнути автоматичне підключення до ТВ</string>
   <string name="morphe_disable_tv_autoconnect_summary">Застосунок не підключатиметься автоматично до ТВ, на якому відтворюється відео з того самого облікового запису, і не відкриватиме пульт керування ТВ</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">Натискання та утримування будь-де на відео в стрічці відкриває його меню</string>
   <string name="morphe_feed_watch_later_button_title">Показувати кнопку \"Дивитися пізніше\" на мініатюрах</string>
   <string name="morphe_feed_watch_later_button_summary">Кнопка \"Дивитися пізніше\" показується на мініатюрах відео в стрічці, із галочкою, якщо відео збережено. Натискання зберігає або видаляє відео, а натискання та утримування відкриває \"Зберегти в список відтворення\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Порядок пунктів меню відео у стрічці</string>
+  <string name="morphe_feed_flyout_order_summary">Перетягуйте пункти, щоб змінити їхній порядок у контекстному меню відео у стрічках</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Тактильний відгук</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Вимкнути вібрацію між розділами</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Це повністю приховує панель навігації, включно з вкладкою \"Ви\".
 
 Щоб отримати доступ до налаштувань, увімкніть кнопку налаштувань через Навігація → Панель інструментів → Показувати кнопку \"Налаштування\""</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Приховати кнопку \"Повідомлення\"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Приховати крапку нового контенту</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Приховати кнопку \"Сповіщення\"</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">Відновити старе меню швидкості відтворення</string>
   <string name="morphe_speed_tap_and_hold_title">Швидкість відтворення під час натискання й утримання</string>
   <string name="morphe_speed_tap_and_hold_summary">Встановлює множник швидкості під час натискання та утримання екрана, встановіть 0 для вимкнення</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Показувати час, що залишився</string>
+  <string name="morphe_show_remaining_time_summary">Показує час, що залишився за поточної швидкості відтворення, поруч із тривалістю відео</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Використовувати звичайну швидкість для музики</string>
   <string name="morphe_disable_playback_speed_music_summary">Завжди відтворювати музичні відео зі швидкістю 1.0x</string>

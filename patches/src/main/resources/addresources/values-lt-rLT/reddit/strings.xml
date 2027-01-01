@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Matinis</string>
   <string name="morphe_post_card_buttons_entry_clear">Valyti</string>
   <string name="morphe_post_card_buttons_entry_color">Spalva</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Figūrų ir pavadinimų peržiūra</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Kampų stilius</string>
+  <string name="morphe_corner_style_summary">Kokia apvalus langai, nuotraukos, lapai ir meniu. Apvalūs apskritimai ir kapsulės pavidalo mygtukai lieka tokie pat</string>
+  <string name="morphe_corner_style_entry_reddit">„Reddit“ numatytasis</string>
+  <string name="morphe_corner_style_entry_rounder">Apvalgus</string>
+  <string name="morphe_corner_style_entry_expressive">Ekspresyvus</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Avatarų forma</string>
+  <string name="morphe_avatar_shape_summary">Apvalgių vartotojų ir bendruomenių nuotraukų forma</string>
+  <string name="morphe_avatar_shape_entry_reddit">Reddit numatytasis</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Švelnus kvadratas</string>
+  <string name="morphe_avatar_shape_entry_square">Kvadratas</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Antraštės stilius</string>
+  <string name="morphe_title_style_summary">Puslapių pavadinimų ir antraščių dydis bei storis. Įrašų pavadinimai išlieka nepakitti</string>
+  <string name="morphe_title_style_entry_reddit">Reddit numatytasis</string>
+  <string name="morphe_title_style_entry_larger">Didesnis</string>
+  <string name="morphe_title_style_entry_expressive">Išraiškingas</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Aukštos kokybės avatarai</string>
   <string name="morphe_high_quality_avatars_summary">Rodo vartotojų avatarus pilna raiška</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Plotis</string>
   <string name="morphe_glass_navigation_bar_width_summary">Navigacijos juostos ir jos mygtukų plotis telefone</string>
   <string name="morphe_navigation_bar_preview">Navigacijos juostos peržiūra</string>
+  <string name="morphe_top_bar_preview_home">Viršutinės juostos peržiūra</string>
+  <string name="morphe_top_bar_preview_scrolling">Būsenos juostos peržiūra</string>
+  <string name="morphe_top_bar_preview_community">Bendruomenės antraštės peržiūra</string>
+  <string name="morphe_home_tabs_preview">Pagrindinės naujienų sagių skirtukėlių peržiūra</string>
+  <string name="morphe_search_bar_preview">Paieškos juostos peržiūra</string>
+  <string name="morphe_home_tab_for_you">Jums</string>
+  <string name="morphe_home_tab_following">Sekami</string>
+  <string name="morphe_search_bar_preview_ask">Paklausti</string>
+  <string name="morphe_post_buttons_preview">Įrašo mygtukų peržiūra</string>
+  <string name="morphe_post_details_preview">Įrašų peržiūra naujienų sraute</string>
+  <string name="morphe_comment_preview">Komentarų peržiūra</string>
+  <string name="morphe_preview_flair">Žyma</string>
+  <string name="morphe_preview_views">1,2 tūkst. peržiūrų</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Visada rodyti „Slėpti“</string>
   <string name="morphe_always_show_hide_summary">Rodo „Slėpti“ nuorodą srauto įrašų meniu, taip pat kai „Reddit“ rodo rekomendacijų parinktį, pavyzdžiui, „Rodyti mažiau tokių įrašų“</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Bendruomenėse rodo mygtuką „Kurti įrašą“, kai parinktis „Kurti“ pašalinta iš navigacijos juostos</string>
   <string name="morphe_subreddit_create_button_label">Kurti įrašą</string>
   <string name="morphe_subreddit_create_button_description">Kurti įrašą r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Slėpti skiltį \"Žmonės taip pat ieško\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Slėpia skiltį \"Žmonės taip pat ieško\" iš paieškos rezultatų</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Slėpti „Jums“ paieškos pasiūlymus</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Slėpia skiltį „Jums“, atidarant paiešką</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Slėpti pritvirtintus įrašus</string>
   <string name="morphe_hide_pinned_posts_summary">Slėpia pritvirtintus įrašus subreddit srauto</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Išjungti ekrano nuotraukos išokantį langą</string>
   <string name="morphe_disable_screenshot_popup_summary">Išjungia išokanį langą kuris pasirodo kai padarai ekrano nuotrauką</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Pradžios ekrano paieškos juostos aukštis</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (numatytas)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Pagrindinės paieškos juostos kontūras</string>
+  <string name="morphe_search_bar_outline_entry_original">Originalus</string>
+  <string name="morphe_search_bar_outline_entry_gray">Pilka</string>
+  <string name="morphe_search_bar_outline_entry_theme">Temos akcentinė spalva (pilka, jei akcentinė neseta)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Paslėpti paieškos juostos logotipą</string>
   <string name="morphe_hide_search_bar_logo_summary">Paslepia \"Reddit\" logotipą paieškos juostoje</string>
@@ -609,9 +654,9 @@ To programėlėje išjungti neįmanoma. Tai galima panaikinti tik išvalius prog
   <string name="morphe_theme_entry_light_orange">Šviesiai oranžinė</string>
   <string name="morphe_theme_entry_light_red">Šviesiai raudona</string>
   <string name="morphe_theme_accent_title">Akcento spalva</string>
-  <string name="morphe_theme_accent_summary">Nuorodos, išryškinimai, balsai ir užpildyti mygtukai</string>
+  <string name="morphe_theme_accent_summary">Nuorodos, išryškinimai ir užpildyti mygtukai</string>
   <string name="morphe_theme_accent_color_title">Pasirinktina akcentinė spalva</string>
-  <string name="morphe_theme_accent_color_summary">Nuorodų, išryškintojų, balsavimų oranžinės spalvos ir užpildytų mygtukų spalva</string>
+  <string name="morphe_theme_accent_color_summary">Nuorodų, išryškinimų ir užpildytų mygtukų spalva</string>
   <string name="morphe_theme_dark_title">Tamsi tema: pagrindinis fonas</string>
   <string name="morphe_theme_dark_ai_hint">Pakeiskite tamsaus režimo puslapio spalvą, įskaitant gryną juodą AMOLED arba Catppuccin</string>
   <string name="morphe_theme_dark_summary">Įrašų lapas, įrašai ir komentarai</string>
@@ -639,6 +684,8 @@ To programėlėje išjungti neįmanoma. Tai galima panaikinti tik išvalius prog
   <string name="morphe_theme_light_secondary_color_summary">Šviesios temos paieškos laukas, mygtukai ir iškilę langeliai</string>
   <string name="morphe_theme_logo_title">Dažyti \"Reddit\" logotipo</string>
   <string name="morphe_theme_logo_summary">„Reddit“ logotype vietoj oranžinės spalvos naudojama akcentinė spalva. Pasirinkus pasirinktinę akcentinę spalvą, naudojama jūsų fono paveikslėlio pagrindinė spalva</string>
+  <string name="morphe_theme_upvote_title">Teigiamų balsų spalva</string>
+  <string name="morphe_theme_upvote_summary">Teigiami balsai naudoja pagrindinę spalvą vietoj oranžinės</string>
   <string name="morphe_theme_cards_title">Temos</string>
   <string name="morphe_theme_cards_hint">Vienu bakstelėjimu nustatoma kiekviena spalva</string>
   <string name="morphe_theme_card_theme">%s tema</string>
@@ -658,7 +705,7 @@ To programėlėje išjungti neįmanoma. Tai galima panaikinti tik išvalius prog
   <string name="morphe_theme_role_canvas_hint">Viršutinė juosta, skirtukai ir sritis aplink įrašus</string>
   <string name="morphe_theme_role_background_hint">Įrašo lapas, įrašai ir komentarai</string>
   <string name="morphe_theme_role_boxes_hint">Paveikslėliai, avatarai, bendruomenės piktogramos ir užpildyti laukeliai</string>
-  <string name="morphe_theme_role_accent_hint">Nuorodos, \"Prisijungti\", balsai \"už\" ir pasirinktas skirtukas</string>
+  <string name="morphe_theme_role_accent_hint">Nuorodos, „Prisijungti“ ir pasirinkta skirtuvė</string>
   <string name="morphe_theme_picker_both">%s · šviesio ir tamsaus</string>
   <string name="morphe_theme_picker_light">%s · šviesio</string>
   <string name="morphe_theme_picker_dark">%s · tamsaus</string>
@@ -852,6 +899,8 @@ To programėlėje išjungti neįmanoma. Tai galima panaikinti tik išvalius prog
   <string name="morphe_appearance_section_icons_title">Piktogramos ir avatarai</string>
   <string name="morphe_appearance_section_post_cards_title">Srautas ir įrašų kortelės</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kortelių stilius, suapvalintos kortelės, medijos dydis ir planšetės tinklelis</string>
+  <string name="morphe_appearance_section_shapes_title">Formos ir tekstas</string>
+  <string name="morphe_appearance_shapes_screen_summary">Kampai, avatarai ir pavadinimai</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Temos, peržiūra ir spalvos</string>
   <string name="morphe_app_downgrade_dialog_message">"Ši „Reddit“ instaliacija buvo pakeista į žemesnį lygį iš &lt;b&gt;%1$s&lt;/b&gt; į &lt;b&gt;%2$s&lt;/b&gt;

@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Kalitate handieneko bideoa bidali da Cast gailura. Sareak motela dagoenean, kalitate baxuagoak erreproduzitzen ditu</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Prebuffer-a cast-ean ari zaren bitartean</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">20 segundu arte aurrerago karga egiten ditu, latentsia handiko konexioetan kalitate-beherak gutxitzeko. Aurreratzeak datu gehiago erabili ditzake</string>
+  <string name="morphe_cast_ad_free_speakers_title">Erakutsi bokalteak Cast menuan remercie</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Cast bokalteak, estere pareak eta bokalte taldeak ere zerrendatzen ditu. Bat aukeratzeak bideoko audioa soilik erreproduziko du</string>
   <string name="morphe_cast_ad_free_stop">Gelditu transmisioa</string>
   <string name="morphe_disable_tv_autoconnect_title">Desaktibu TV konexio automatikoa</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplikazioak ez da kontu berearekin bideo bat erreproduzitzen duen TV batean automatikoki konektatzen, eta ez du TVren urrutagailua irekitzen</string>
@@ -210,6 +212,9 @@ Esportazio karpeta: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Feed-eko bideo baten edozein lekuan sakatu eta mantentzeak bere menua irekiko du</string>
   <string name="morphe_feed_watch_later_button_title">Erakutsi Gero ikusteko botoia miniaturetan</string>
   <string name="morphe_feed_watch_later_button_summary">Feed bideoen miniaturetan \"Gero ikusi\" botoia erakusten da, bideoa gordeta badago marka batekin. Sakatuz bideoa gordetzen edo kentzen da, eta sakatuta mantenduz \"Zerrendan gorde\" irekitzen da</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Feed-eko bideo menuaren ordena</string>
+  <string name="morphe_feed_flyout_order_summary">Arrastatu elementuak feed-eko bideo menuaren ordena aldatzeko</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptic erantzuna</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Desaktibatu kapituluen haptikoa</string>
@@ -810,6 +815,8 @@ Konfigurazioan sartzeko, aktibatu Konfigurazio botoia honen bidez:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Honek nabigazio barra guztiz ezkutatzen du, 'Zu' fitxa barne.
 
 Konfigurazioa atzitzeko, gaitu Konfigurazio botoia Nabigazioa → Tresna-barra → Erakutsi Konfigurazio botoia bidez"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Ezkutatu Mezuen botoia</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Ezkutatu eduki berriaren puntua</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Ezkutatu Jakinarazpenak botoia</string>
@@ -2932,6 +2939,9 @@ Grabaketa automatikoa geldiarazten da inkognito moduan, kontuaren identitatea es
   <string name="morphe_restore_old_speed_menu_title">Berrezarri erreprodukzio abiadura menu zaharra</string>
   <string name="morphe_speed_tap_and_hold_title">Sakatu eta eutsi erreprodukzio abiadura</string>
   <string name="morphe_speed_tap_and_hold_summary">Ezarri abiadura biderkatzailea pantaila sakatu eta eusten denean; 0 jarri desaktibatzeko</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Erremainingen denbora erakutsi</string>
+  <string name="morphe_show_remaining_time_summary">Bideoaren luzaren ondoan, erreprodukzio-abiadura egungoan geratzen den denbora erakutsi</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Erabili abiadura normala musikarako</string>
   <string name="morphe_disable_playback_speed_music_summary">Erreproduzitu beti musika bideoak 1.0x abiaduran</string>

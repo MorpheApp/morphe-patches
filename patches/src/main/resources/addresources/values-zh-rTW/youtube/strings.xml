@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">將最高品質發送到投放裝置。當網路速度較慢時，將播放較低品質的影片</string>
   <string name="morphe_cast_ad_free_read_ahead_title">投放時預緩衝</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">最多提前載入 20 秒，以減少高延遲連線時的品質下降。尋找播放位置可能會使用額外數據</string>
+  <string name="morphe_cast_ad_free_speakers_title">在 Cast 選單中顯示播放設備</string>
+  <string name="morphe_cast_ad_free_speakers_summary">同時列出 Cast 播放設備、立體聲對和播放設備群組。選擇其中一個僅會播放影片的音訊</string>
   <string name="morphe_cast_ad_free_stop">停止投放</string>
   <string name="morphe_disable_tv_autoconnect_title">停用自動連線至電視</string>
   <string name="morphe_disable_tv_autoconnect_summary">應用程式不會自動連線至使用相同帳戶播放影片的電視，也不會開啟電視遙控器</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">在資訊流影片的任意位置輕觸並按住，即可開啟其選單</string>
   <string name="morphe_feed_watch_later_button_title">在縮圖上顯示稍後觀看按鈕</string>
   <string name="morphe_feed_watch_later_button_summary">在饋送影片的縮圖上會顯示「稍後觀看」按鈕，若影片已儲存則會顯示勾選標記。輕觸按鈕可儲存或移除影片，長按則可開啟「儲存至播放清單」</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Feed 影片選單順序</string>
+  <string name="morphe_feed_flyout_order_summary">拖曳項目以更改 Feed 中影片彈出選單的順序</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">觸覺回饋</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">停用章節觸覺回饋</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"這將完全隱藏導覽列，包括「您」分頁。
 
 若要存取設定，請透過「導覽」→「工具列」→「顯示設定按鈕」啟用設定按鈕"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">隱藏訊息按鈕</string>
   <string name="morphe_hide_navigation_new_content_dot_title">隱藏新內容圓點</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">隱藏通知按鈕</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">復原舊版播放速度選單</string>
   <string name="morphe_speed_tap_and_hold_title">點擊並按住播放速度</string>
   <string name="morphe_speed_tap_and_hold_summary">設定按住畫面時的速度倍數，設為 0 可停用</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">顯示剩餘時間</string>
+  <string name="morphe_show_remaining_time_summary">在影片長度旁邊顯示按目前播放速度計算的剩餘時間</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">使用正常速度播放音樂</string>
   <string name="morphe_disable_playback_speed_music_summary">總是使用 1.0 倍速播放音樂影片</string>

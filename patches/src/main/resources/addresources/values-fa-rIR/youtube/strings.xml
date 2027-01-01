@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">بالاترین کیفیت به دستگاه Cast ارسال می‌شود. در صورت کند بودن شبکه، کیفیت‌های پایین‌تر پخش می‌شوند</string>
   <string name="morphe_cast_ad_free_read_ahead_title">پیش‌بافر هنگام Cast</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">تا ۲۰ ثانیه جلوتر را بارگذاری می‌کند تا افت کیفیت در اتصالاتی با تأخیر بالا کاهش یابد. جابه‌جایی در زمان ویدیو ممکن است باعث مصرف داده اضافی شود</string>
+  <string name="morphe_cast_ad_free_speakers_title">نمایش بلندگوها در منوی Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">همچنین بلندگوهای Cast، جفت‌های استریو و گروه‌های بلندگو را فهرست می‌کند. با انتخاب یکی از آن‌ها، تنها صدای ویدیو پخش می‌شود</string>
   <string name="morphe_cast_ad_free_stop">توقف پخش</string>
   <string name="morphe_disable_tv_autoconnect_title">غیرفعال کردن اتصال خودکار به تلویزیون</string>
   <string name="morphe_disable_tv_autoconnect_summary">برنامه به‌طور خودکار به تلویزیونی که ویدئویی را با همان حساب کاربری پخش می‌کند متصل نمی‌شود و کنترل تلویزیون را باز نمی‌کند</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">ضربه زدن و نگه داشتن در هر جایی از یک ویدیوی فید، منوی آن را باز می‌کند</string>
   <string name="morphe_feed_watch_later_button_title">نمایش دکمه \"تماشا بعداً\" روی تصاویر بندانگشتی</string>
   <string name="morphe_feed_watch_later_button_summary">یک دکمهٔ «تماشای بعدی» روی تصاویر بندانگشتی ویدئوهای فید نمایش داده می‌شود و اگر ویدئو ذخیره شده باشد، یک علامت تیک دارد. ضربه زدن روی آن باعث ذخیره یا حذف ویدئو می‌شود و ضربه طولانی روی آن، گزینهٔ «ذخیره در فهرست پخش» را باز می‌کند</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">ترتیب منوی ویدیو در فید</string>
+  <string name="morphe_feed_flyout_order_summary">آیتم‌ها را بکشید تا ترتیب آن‌ها را در منوی ویدیو در فیدها تغییر دهید</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">بازخورد لمسی</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">غیرفعال‌کردن بازخورد لمسی فصل‌ها</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"این کار نوار پیمایش، از جمله برگهٔ «شما» را کاملاً پنهان می‌کند
 
 برای دسترسی به تنظیمات، دکمهٔ تنظیمات را از مسیر پیمایش → نوار ابزار → نمایش دکمهٔ تنظیمات فعال کنید"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">پنهان‌کردن دکمهٔ پیام‌ها</string>
   <string name="morphe_hide_navigation_new_content_dot_title">پنهان کردن نقطه محتوای جدید</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">پنهان‌کردن دکمهٔ اعلان‌ها</string>
@@ -2931,6 +2938,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">بازیابی منوی قدیمی سرعت پخش</string>
   <string name="morphe_speed_tap_and_hold_title">سرعت پخش با ضربه و نگه‌داشتن</string>
   <string name="morphe_speed_tap_and_hold_summary">ضریب سرعت را هنگام فشردن و نگه‌داشتن صفحه تنظیم کنید؛ برای غیرفعال‌کردن، مقدار ۰ را تنظیم کنید</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">نمایش زمان باقی‌مانده</string>
+  <string name="morphe_show_remaining_time_summary">زمان باقی‌مانده در سرعت پخش فعلی را در کنار مدت زمان ویدیو نمایش می‌دهد</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">استفاده از سرعت معمولی برای موسیقی</string>
   <string name="morphe_disable_playback_speed_music_summary">ویدئوهای موسیقی را همیشه با سرعت 1.0x پخش می‌کند</string>

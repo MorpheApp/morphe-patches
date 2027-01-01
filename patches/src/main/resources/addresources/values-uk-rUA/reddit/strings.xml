@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Матові</string>
   <string name="morphe_post_card_buttons_entry_clear">Прозорі</string>
   <string name="morphe_post_card_buttons_entry_color">Кольорові</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Попередній перегляд фігур і заголовків</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Стиль кутів</string>
+  <string name="morphe_corner_style_summary">Наскільки закругленими є блоки, зображення, аркуші та меню. Кола та кнопки-пігулки залишаються без змін</string>
+  <string name="morphe_corner_style_entry_reddit">Типовий для Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">Більш заокруглений</string>
+  <string name="morphe_corner_style_entry_expressive">Експресивний</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Форма аватара</string>
+  <string name="morphe_avatar_shape_summary">Форма круглих зображень користувачів і спільнот</string>
+  <string name="morphe_avatar_shape_entry_reddit">Типова для Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">М\'який квадрат</string>
+  <string name="morphe_avatar_shape_entry_square">Квадрат</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Стиль заголовка</string>
+  <string name="morphe_title_style_summary">Розмір і жирність заголовків сторінок і розділів. Заголовки дописів залишаються без змін</string>
+  <string name="morphe_title_style_entry_reddit">Типовий для Reddit</string>
+  <string name="morphe_title_style_entry_larger">Більший</string>
+  <string name="morphe_title_style_entry_expressive">Експресивний</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари високої якості</string>
   <string name="morphe_high_quality_avatars_summary">Показує аватари користувачів у повній роздільній здатності</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Ширина</string>
   <string name="morphe_glass_navigation_bar_width_summary">Ширина панелі навігації та її кнопок на телефонах</string>
   <string name="morphe_navigation_bar_preview">Попередній перегляд панелі навігації</string>
+  <string name="morphe_top_bar_preview_home">Попередній перегляд верхньої панелі</string>
+  <string name="morphe_top_bar_preview_scrolling">Попередній перегляд рядка стану</string>
+  <string name="morphe_top_bar_preview_community">Попередній перегляд заголовка спільноти</string>
+  <string name="morphe_home_tabs_preview">Попередній перегляд вкладок стрічки головної сторінки</string>
+  <string name="morphe_search_bar_preview">Попередній перегляд рядка пошуку</string>
+  <string name="morphe_home_tab_for_you">Для вас</string>
+  <string name="morphe_home_tab_following">Підписки</string>
+  <string name="morphe_search_bar_preview_ask">Запитати</string>
+  <string name="morphe_post_buttons_preview">Попередній перегляд кнопок допису</string>
+  <string name="morphe_post_details_preview">Попередній перегляд дописів у стрічці</string>
+  <string name="morphe_comment_preview">Попередній перегляд коментарів</string>
+  <string name="morphe_preview_flair">Мітка</string>
+  <string name="morphe_preview_views">1,2 тис. переглядів</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Завжди показувати \"Приховати\"</string>
   <string name="morphe_always_show_hide_summary">Показує \"Приховати\" в меню дописів стрічки, також коли Reddit показує варіанти рекомендацій, як-от \"Показувати менше таких дописів\"</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Показує кнопку \"Створити допис\" у спільнотах, коли кнопку \"Створити\" видалено з панелі навігації</string>
   <string name="morphe_subreddit_create_button_label">Створити допис</string>
   <string name="morphe_subreddit_create_button_description">Створити допис у r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Приховати розділ \"Люди також шукають\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Приховує розділ \"Люди також шукають\" у результатах пошуку</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Приховати пропозиції пошуку \"Для вас\"</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Приховує розділ \"Для вас\" під час відкриття пошуку</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Приховати закріплені дописи</string>
   <string name="morphe_hide_pinned_posts_summary">Приховує закріплені дописи в стрічках сабреддітів</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Вимкнути спливаюче вікно знімка екрана</string>
   <string name="morphe_disable_screenshot_popup_summary">Вимикає спливаюче вікно, яке з\'являється під час створення знімка екрана</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Висота рядка пошуку на головній сторінці</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (типова)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Контур рядка пошуку на головній сторінці</string>
+  <string name="morphe_search_bar_outline_entry_original">Оригінальний</string>
+  <string name="morphe_search_bar_outline_entry_gray">Сірий</string>
+  <string name="morphe_search_bar_outline_entry_theme">Акцентний колір теми (сірий, якщо акцент не встановлено)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Приховати логотип у рядку пошуку</string>
   <string name="morphe_hide_search_bar_logo_summary">Приховує логотип Reddit у рядку пошуку</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Світло-помаранчевий</string>
   <string name="morphe_theme_entry_light_red">Світло-червоний</string>
   <string name="morphe_theme_accent_title">Акцентний колір</string>
-  <string name="morphe_theme_accent_summary">Посилання, виділення, голоси \"за\" та заповнені кнопки</string>
+  <string name="morphe_theme_accent_summary">Посилання, виділення та заповнені кнопки</string>
   <string name="morphe_theme_accent_color_title">Власний акцентний колір</string>
-  <string name="morphe_theme_accent_color_summary">Колір посилань, виділення, помаранчевого кольору голосу \"за\" та заповнених кнопок</string>
+  <string name="morphe_theme_accent_color_summary">Колір посилань, виділення та заповнених кнопок</string>
   <string name="morphe_theme_dark_title">Темна тема: основний фон</string>
   <string name="morphe_theme_dark_ai_hint">Змініть колір сторінки в темному режимі, зокрема суцільно чорний AMOLED або Catppuccin</string>
   <string name="morphe_theme_dark_summary">Аркуш допису, дописи та коментарі</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">Поле пошуку, кнопки та виділені блоки світлої теми</string>
   <string name="morphe_theme_logo_title">Фарбувати логотип Reddit</string>
   <string name="morphe_theme_logo_summary">У логотипі Reddit замість помаранчевого використовується акцентний колір. Якщо встановлено власний акцентний колір, використовується основний колір ваших шпалер</string>
+  <string name="morphe_theme_upvote_title">Забарвлювати голоси \"за\"</string>
+  <string name="morphe_theme_upvote_summary">Для голосів \"за\" замість помаранчевого використовується акцентний колір</string>
   <string name="morphe_theme_cards_title">Теми</string>
   <string name="morphe_theme_cards_hint">Одне натискання задає всі кольори</string>
   <string name="morphe_theme_card_theme">Тема %s</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">Верхня панель, вкладки та область навколо дописів</string>
   <string name="morphe_theme_role_background_hint">Аркуш допису, дописи та коментарі</string>
   <string name="morphe_theme_role_boxes_hint">Зображення, аватари, іконки спільнот та заповнені поля</string>
-  <string name="morphe_theme_role_accent_hint">Посилання, Приєднатися, апвоути та вибрана вкладка</string>
+  <string name="morphe_theme_role_accent_hint">Посилання, кнопка \"Приєднатися\" та вибрана вкладка</string>
   <string name="morphe_theme_picker_both">%s · світла та темна</string>
   <string name="morphe_theme_picker_light">%s · світла</string>
   <string name="morphe_theme_picker_dark">%s · темна</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">Значки та аватари</string>
   <string name="morphe_appearance_section_post_cards_title">Стрічка та картки дописів</string>
   <string name="morphe_appearance_post_cards_screen_summary">Стиль карток, заокруглені картки, розмір медіа та сітка для планшетів</string>
+  <string name="morphe_appearance_section_shapes_title">Форми та текст</string>
+  <string name="morphe_appearance_shapes_screen_summary">Кути, аватари та заголовки</string>
   <string name="morphe_appearance_section_theme_title">Тема</string>
   <string name="morphe_appearance_theme_screen_summary">Теми, перегляд і кольори</string>
   <string name="morphe_app_downgrade_dialog_message">"Цей застосунок Reddit було понижено з версії &lt;b&gt;%1$s&lt;/b&gt; до &lt;b&gt;%2$s&lt;/b&gt;

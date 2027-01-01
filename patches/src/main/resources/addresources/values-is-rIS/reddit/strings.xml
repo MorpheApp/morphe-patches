@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Frostað</string>
   <string name="morphe_post_card_buttons_entry_clear">Gagnsætt</string>
   <string name="morphe_post_card_buttons_entry_color">Litur</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Forskoðun á lögunum og titlum</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Hornastíll</string>
+  <string name="morphe_corner_style_summary">Hversu runda rektningarnir, myndirnar, blöðin og valmyndirnar eru. Hringir og pillulaga hnappar breytast ekki</string>
+  <string name="morphe_corner_style_entry_reddit">Sjálfgefið hjá Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">Hringlóttari</string>
+  <string name="morphe_corner_style_entry_expressive">Lýsingaríkt</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Lögun mynds</string>
+  <string name="morphe_avatar_shape_summary">Lögun hringlóttrar notenda- og samfélagsmynda</string>
+  <string name="morphe_avatar_shape_entry_reddit">Sjálfgefið hjá Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Mjúkur ferningur</string>
+  <string name="morphe_avatar_shape_entry_square">Ferningur</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Stíll titla</string>
+  <string name="morphe_title_style_summary">Stærð og þykni síðtitla og fyrirsagna. Titlar færslna breytast ekki</string>
+  <string name="morphe_title_style_entry_reddit">Reddit sjálfgefið</string>
+  <string name="morphe_title_style_entry_larger">Stórra</string>
+  <string name="morphe_title_style_entry_expressive">Ljóðrænt</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hágæða myndavatör</string>
   <string name="morphe_high_quality_avatars_summary">Sýnir myndavatör notenda í fullri upplausn</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Breidd</string>
   <string name="morphe_glass_navigation_bar_width_summary">Breidd leiðsögustikunnar og hnappa hennar á símanum</string>
   <string name="morphe_navigation_bar_preview">Forskoðun á leiðsögustiku</string>
+  <string name="morphe_top_bar_preview_home">Forskoðun á efstu stiku</string>
+  <string name="morphe_top_bar_preview_scrolling">Forskoðun á stöðustiku</string>
+  <string name="morphe_top_bar_preview_community">Forskoðun á fyrirsögn samfélags</string>
+  <string name="morphe_home_tabs_preview">Forskoðun á flöppum heima-straums</string>
+  <string name="morphe_search_bar_preview">Forskoðun á leitastiku</string>
+  <string name="morphe_home_tab_for_you">Fyrir þig</string>
+  <string name="morphe_home_tab_following">Fylgi</string>
+  <string name="morphe_search_bar_preview_ask">Spyrja</string>
+  <string name="morphe_post_buttons_preview">Forskoðun á hnöppum færsluna</string>
+  <string name="morphe_post_details_preview">Forskoðun á færslum í gáttinni</string>
+  <string name="morphe_comment_preview">Forskoðun á athugasmdum</string>
+  <string name="morphe_preview_flair">Merki</string>
+  <string name="morphe_preview_views">1,2k skoðanir</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Sýna alltaf \"Fela\"</string>
   <string name="morphe_always_show_hide_summary">Sýnir \"Fela\" í valmynd færslna í straumnum, einnig þegar Reddit sýnir ráðleggingavalkosti eins og \"Sýna færri færslur eins og þessar\"</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Sýnir hnapp til að búa til færslu í samfélögum þegar \"Búa til\" er fjarlægð úr leiðsögustikunni</string>
   <string name="morphe_subreddit_create_button_label">Búa til færslu</string>
   <string name="morphe_subreddit_create_button_description">Búa til færslu í r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Felur hlutann \"Fólk leitar einnig að\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Felur hlutann \"Fólk leitar einnig að\" í leitarniðurstöðum</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Fela leituppástungur fyrir \"Þér\"</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Felur hlutann \"Fyrir þig\" þegar leit er opnuð</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Fela festar færslur</string>
   <string name="morphe_hide_pinned_posts_summary">Felur festar færslur í straumum subreddita</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Slökkva á sprettiglugga við skjámynd</string>
   <string name="morphe_disable_screenshot_popup_summary">Slekkur á sprettiglugganum sem birtist þegar skjámynd er tekin</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Hæð leitarstikar á heimasíðu</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (sjálfgefið)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Útlínur leitarstikar rásar</string>
+  <string name="morphe_search_bar_outline_entry_original">Upprunalegt</string>
+  <string name="morphe_search_bar_outline_entry_gray">Grátt</string>
+  <string name="morphe_search_bar_outline_entry_theme">Áherslufourðu þema (grátt ef engin áherslufourðu er valin)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Fela merki leitarstikunnar</string>
   <string name="morphe_hide_search_bar_logo_summary">Felur Reddit-merkið í leitarstikunni</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Ljósappelsínugult</string>
   <string name="morphe_theme_entry_light_red">Ljósrautt</string>
   <string name="morphe_theme_accent_title">Áherslulitur</string>
-  <string name="morphe_theme_accent_summary">Tenglar, hápunkta, upp-atkvæði og fylltar hnappar</string>
+  <string name="morphe_theme_accent_summary">Tenglar, hápunktar og fylltir hnappar</string>
   <string name="morphe_theme_accent_color_title">Sérsniðinn áherslulitur</string>
-  <string name="morphe_theme_accent_color_summary">Litur tengla, hápunkta, appelsínugula upvote-hnappa og fylltra hnappa</string>
+  <string name="morphe_theme_accent_color_summary">Litur tengla, hápunkta og fylltra hnappa</string>
   <string name="morphe_theme_dark_title">Dökkt þema: aðalbakgrunnur</string>
   <string name="morphe_theme_dark_ai_hint">Breyta lit síðu í dökkum ham, þar á meðal hreinn svartur AMOLED eða Catppuccin</string>
   <string name="morphe_theme_dark_summary">Póstablað, póstum og athugasemdum</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">Leitarfeltur, hnappar og upphæddar kassar í ljósaþema</string>
   <string name="morphe_theme_logo_title">Lita Reddit-lógóið</string>
   <string name="morphe_theme_logo_summary">Reddit-lógóið notar áherslulitinn í stað appelsínugula. Með sérsniðnum áhersluliti notar það aðallit veggpappírsins þíns</string>
+  <string name="morphe_theme_upvote_title">Litur upp-atkvæða</string>
+  <string name="morphe_theme_upvote_summary">Upp-atkvæði nota accent-litinn í stað appelsínuguls</string>
   <string name="morphe_theme_cards_title">Þemu</string>
   <string name="morphe_theme_cards_hint">Ein snerting stillir alla liti</string>
   <string name="morphe_theme_card_theme">%s þema</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">Efsta slá, flipar og svæðið í kringum færslur</string>
   <string name="morphe_theme_role_background_hint">Færslublaðið, færslur og athugasemdir</string>
   <string name="morphe_theme_role_boxes_hint">Myndir, avatars, samfélagstákn og fyllt reiti</string>
-  <string name="morphe_theme_role_accent_hint">Tengingar, Join, upvote og valinn flipi</string>
+  <string name="morphe_theme_role_accent_hint">Tenglar, Join og valinn flipi</string>
   <string name="morphe_theme_picker_both">%s · ljós og dimmur</string>
   <string name="morphe_theme_picker_light">%s · ljós</string>
   <string name="morphe_theme_picker_dark">%s · dökkur</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">Tákn og notandamyndir</string>
   <string name="morphe_appearance_section_post_cards_title">Straumur og færslukort</string>
   <string name="morphe_appearance_post_cards_screen_summary">Stíll korta, ávöl kort, stærð miðla og rist í spjaldtölvu</string>
+  <string name="morphe_appearance_section_shapes_title">Lögn og texti</string>
+  <string name="morphe_appearance_shapes_screen_summary">Horn, avatar og titlar</string>
   <string name="morphe_appearance_section_theme_title">Þema</string>
   <string name="morphe_appearance_theme_screen_summary">Þemu, forskoðun og litir</string>
   <string name="morphe_app_downgrade_dialog_message">"Þessi uppsetning á Reddit var færð niður úr &lt;b&gt;%1$s&lt;/b&gt; í &lt;b&gt;%2$s&lt;/b&gt;

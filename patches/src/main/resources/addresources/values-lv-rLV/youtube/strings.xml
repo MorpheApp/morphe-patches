@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast ierīcei tiek sūtīta augstākā kvalitāte. Ja tīkls darbojas lēni, tiek atskaņota zemāka kvalitāte</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Priekšbuferizēt straumēšanas laikā</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Ielādē līdz 20 sekundēm uz priekšu, lai samazinātu kvalitātes kritumus savienojumos ar augstu aizkavējumu. Pārlēkšana var patērēt papildu datus</string>
+  <string name="morphe_cast_ad_free_speakers_title">Rādīt skaļruņus Cast izvēlnē</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Tārpēc tiek uzskaitīti Cast skaļruņi, stereo pāri un skaļruņu grupas. Izvēloties vienu no tiem, tiks atskaņota tikai video audio daļa</string>
   <string name="morphe_cast_ad_free_stop">Pārtraukt pārraidīšanu</string>
   <string name="morphe_disable_tv_autoconnect_title">Aizliegt automātisku TV savienojumu</string>
   <string name="morphe_disable_tv_autoconnect_summary">Lietotne pati nesavienojas ar TV, kurā ar to pašu kontu tiek atskaņota video, un neatver TV tālvadību</string>
@@ -210,6 +212,9 @@ Eksportēšanas mappa: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Ilgi pieskaroties jebkurā plūsmas video vietā, tiek atvērta tā izvēlne</string>
   <string name="morphe_feed_watch_later_button_title">Rādīt pogu \"Skatīt vēlāk\" miniaturēs</string>
   <string name="morphe_feed_watch_later_button_summary">Plūsmas video miniatūrās tiek rādīta poga \"Skatīt vēlāk\", un, ja video ir saglabāts, tiek rādīta atzīme. Pieskaroties pogai, video tiek saglabāts vai noņemts, bet, turot nospiestu, tiek atvērta izvēle \"Saglabāt sarakstā\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Video plūsmas izlaiduma izvēlnes secība</string>
+  <string name="morphe_feed_flyout_order_summary">Velciet elementus, lai mainītu to secību video izlaiduma izvēlnē plūsmās</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptiskā atgriezeniskā saite</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Atslēgt nodaļu haptiku</string>
@@ -810,6 +815,8 @@ Lai piekļūtu iestatījumiem, iespējojiet iestatījumu pogu šeit:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Tas pilnībā slēpj navigācijas joslu, ieskaitot cilni \"Jūs\".
 
 Lai piekļūtu iestatījumiem, iespējojiet iestatījumu pogu sadaļā Navigācija → Rīkjosla → Rādīt iestatījumu pogu"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Slēpt ziņojumu pogu</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Slēpt jauna satura punktu</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Paslēpt paziņojumu pogu</string>
@@ -2932,6 +2939,9 @@ Automātiskā reģistrācija beidzas incognito režīmā, ja konta identitāte n
   <string name="morphe_restore_old_speed_menu_title">Atjaunot veco atskaņošanas ātruma izvēlni</string>
   <string name="morphe_speed_tap_and_hold_title">Pieskarieties un turiet atskaņošanas ātrumu</string>
   <string name="morphe_speed_tap_and_hold_summary">Iestatiet ātruma reizintāju, nospiežot un aizturot ekrānu; iestatiet 0, lai deaktivizētu</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Rādīt atlikušo laiku</string>
+  <string name="morphe_show_remaining_time_summary">Rāda atlikušo laiku pašsaistītajā atskaidrešanas ātrumā blakus video garumam</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Mūzikai izmantot normālu ātrumu</string>
   <string name="morphe_disable_playback_speed_music_summary">Mūzikas video vienmēr atskaņot ar 1.0x ātrumu</string>

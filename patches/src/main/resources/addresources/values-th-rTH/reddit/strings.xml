@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">แบบฝ้า</string>
   <string name="morphe_post_card_buttons_entry_clear">โปร่งใส</string>
   <string name="morphe_post_card_buttons_entry_color">สี</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">ตัวอย่างแสดงตัวอย่างของรูปทรงและชื่อ</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">สไตล์มุม</string>
+  <string name="morphe_corner_style_summary">ระดับความโค้งมนของกล่อง รูปภาพ แผ่นงาน และเมนู สำหรับวงกลมและปุ่มทรงแคปซูลจะยังคงเดิม</string>
+  <string name="morphe_corner_style_entry_reddit">ค่าเริ่มต้นของ Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">มน</string>
+  <string name="morphe_corner_style_entry_expressive">โดดเด่น</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">รูปทรงอวตาร</string>
+  <string name="morphe_avatar_shape_summary">รูปทรงของรูปโปรไฟล์ผู้ใช้และคอมมูนิตี้</string>
+  <string name="morphe_avatar_shape_entry_reddit">ค่าเริ่มต้นของ Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">สี่เหลี่ยมมุมมน</string>
+  <string name="morphe_avatar_shape_entry_square">สี่เหลี่ยม</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">สไตล์ชื่อเรื่อง</string>
+  <string name="morphe_title_style_summary">ขนาดและความหนาของชื่อหน้าและหัวข้อ ส่วนชื่อโพสต์จะยังคงเดิม</string>
+  <string name="morphe_title_style_entry_reddit">ค่าเริ่มต้นของ Reddit</string>
+  <string name="morphe_title_style_entry_larger">ใหญ่ขึ้น</string>
+  <string name="morphe_title_style_entry_expressive">สื่ออารมณ์</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">อวตารคุณภาพสูง</string>
   <string name="morphe_high_quality_avatars_summary">แสดงอวตารของผู้ใช้ด้วยความละเอียดเต็ม</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">ความกว้าง</string>
   <string name="morphe_glass_navigation_bar_width_summary">ความกว้างของแถบนำทางและปุ่มต่างๆ บนโทรศัพท์</string>
   <string name="morphe_navigation_bar_preview">ตัวอย่างของแถบนำทาง</string>
+  <string name="morphe_top_bar_preview_home">ตัวอย่างของแถบด้านบน</string>
+  <string name="morphe_top_bar_preview_scrolling">ตัวอย่างของแถบสถานะ</string>
+  <string name="morphe_top_bar_preview_community">ตัวอย่างของส่วนหัวชุมชน</string>
+  <string name="morphe_home_tabs_preview">ตัวอย่างของแท็บฟีดหน้าหลัก</string>
+  <string name="morphe_search_bar_preview">ตัวอย่างของแถบค้นหา</string>
+  <string name="morphe_home_tab_for_you">สำหรับคุณ</string>
+  <string name="morphe_home_tab_following">กำลังติดตาม</string>
+  <string name="morphe_search_bar_preview_ask">ถาม</string>
+  <string name="morphe_post_buttons_preview">ตัวอย่างของปุ่มโพสต์</string>
+  <string name="morphe_post_details_preview">ตัวอย่างโพสต์ในฟีด</string>
+  <string name="morphe_comment_preview">ตัวอย่างความคิดเห็น</string>
+  <string name="morphe_preview_flair">แฟลร์</string>
+  <string name="morphe_preview_views">การเข้าชม 1.2k ครั้ง</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">แสดง \'ซ่อน\' เสมอ</string>
   <string name="morphe_always_show_hide_summary">แสดง \'ซ่อน\' ในเมนูของโพสต์ในฟีด รวมถึงเมื่อ Reddit แสดงตัวเลือกการแนะนำ เช่น \'แสดงโพสต์แบบนี้ให้น้อยลง\'</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">แสดงปุ่มสร้างโพสต์ในชุมชนเมื่อนำ \"สร้าง\" ออกจากแถบนำทาง</string>
   <string name="morphe_subreddit_create_button_label">สร้างโพสต์</string>
   <string name="morphe_subreddit_create_button_description">สร้างโพสต์ใน r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">ซ่อนส่วน \'ผู้คนยังค้นหา\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">ซ่อนส่วน \'ผู้คนยังค้นหา\' จากผลการค้นหา</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">ซ่อนคำแนะนำในการค้นหา \'สำหรับคุณ\'</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">ซ่อนส่วน \'สำหรับคุณ\' เมื่อเปิดการค้นหา</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">ซ่อนโพสต์ที่ปักหมุดไว้</string>
   <string name="morphe_hide_pinned_posts_summary">ซ่อนโพสต์ที่ปักหมุดไว้ในฟีดของ subreddit</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">ปิดใช้งานหน้าต่างป๊อปอัพการจับภาพหน้าจอ</string>
   <string name="morphe_disable_screenshot_popup_summary">ปิดใช้งานหน้าต่างป๊อปอัพที่ปรากฏเมื่อถ่ายภาพหน้าจอ</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">ความสูงของแถบค้นหาหน้าหลัก</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (ค่าเริ่มต้น)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">เส้นขอบแถบค้นหาหน้าหลัก</string>
+  <string name="morphe_search_bar_outline_entry_original">ต้นฉบับ</string>
+  <string name="morphe_search_bar_outline_entry_gray">สีเทา</string>
+  <string name="morphe_search_bar_outline_entry_theme">สีเน้นของธีม (สีเทาหากไม่ได้ตั้งค่าสีเน้น)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">ซ่อนโลโก้ในแถบค้นหา</string>
   <string name="morphe_hide_search_bar_logo_summary">ซ่อนโลโก้ Reddit ในแถบค้นหา</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">สีส้มอ่อน</string>
   <string name="morphe_theme_entry_light_red">สีแดงอ่อน</string>
   <string name="morphe_theme_accent_title">สีเน้น</string>
-  <string name="morphe_theme_accent_summary">ลิงก์, ไฮไลต์, การโหวตขึ้น และปุ่มแบบเติมสี</string>
+  <string name="morphe_theme_accent_summary">ลิงก์ ส่วนที่เน้น และปุ่มแบบเติมสี</string>
   <string name="morphe_theme_accent_color_title">สีเน้นแบบกำหนดเอง</string>
-  <string name="morphe_theme_accent_color_summary">สีของลิงก์ จุดไฮไลต์ สีส้มของการโหวตขึ้น และปุ่มแบบเติมสี</string>
+  <string name="morphe_theme_accent_color_summary">สีของลิงก์ ส่วนที่เน้น และปุ่มแบบเติมสี</string>
   <string name="morphe_theme_dark_title">ธีมมืด: พื้นหลังหลัก</string>
   <string name="morphe_theme_dark_ai_hint">เปลี่ยนสีหน้าโหมดมืด รวมถึง AMOLED สีดำสนิท หรือ Catppuccin</string>
   <string name="morphe_theme_dark_summary">แผ่นโพสต์ โพสต์ และความคิดเห็น</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">ช่องค้นหา ปุ่ม และกล่องยกระดับของธีมสว่าง</string>
   <string name="morphe_theme_logo_title">ระบายสีโลโก้ Reddit</string>
   <string name="morphe_theme_logo_summary">โลโก้ Reddit จะใช้สีเน้นแทนสีส้ม หากใช้สีเน้นแบบกำหนดเอง จะใช้สีหลักของวอลเปเปอร์ของคุณ</string>
+  <string name="morphe_theme_upvote_title">สีของคะแนนโหวตขึ้น</string>
+  <string name="morphe_theme_upvote_summary">คะแนนโหวตขึ้นใช้สีเน้นแทนสีส้ม</string>
   <string name="morphe_theme_cards_title">ธีม</string>
   <string name="morphe_theme_cards_hint">แตะครั้งเดียวเพื่อตั้งค่าทุกสี</string>
   <string name="morphe_theme_card_theme">ธีม %s</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">แถบด้านบน แท็บ และพื้นที่รอบโพสต์</string>
   <string name="morphe_theme_role_background_hint">แผ่นโพสต์ โพสต์ และความคิดเห็น</string>
   <string name="morphe_theme_role_boxes_hint">รูปภาพ อวตาร ไอคอนชุมชน และฟิลด์ที่กรอกข้อมูล</string>
-  <string name="morphe_theme_role_accent_hint">ลิงก์ เข้าร่วม โหวตขึ้น และแท็บที่เลือก</string>
+  <string name="morphe_theme_role_accent_hint">ลิงก์ ปุ่มเข้าร่วม และแท็บที่เลือก</string>
   <string name="morphe_theme_picker_both">%s · สว่างและมืด</string>
   <string name="morphe_theme_picker_light">%s · สว่าง</string>
   <string name="morphe_theme_picker_dark">%s · มืด</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">ไอคอนและอวาตาร์</string>
   <string name="morphe_appearance_section_post_cards_title">ฟีดและการ์ดโพสต์</string>
   <string name="morphe_appearance_post_cards_screen_summary">รูปแบบการ์ด, การ์ดมุมโค้ง, ขนาดสื่อ และตารางบนแท็บเล็ต</string>
+  <string name="morphe_appearance_section_shapes_title">รูปร่างและข้อความ</string>
+  <string name="morphe_appearance_shapes_screen_summary">มุม, รูปโปรไฟล์ และชื่อเรื่อง</string>
   <string name="morphe_appearance_section_theme_title">ธีม</string>
   <string name="morphe_appearance_theme_screen_summary">ธีม, การแสดงตัวอย่าง และสี</string>
   <string name="morphe_app_downgrade_dialog_message">"การติดตั้ง Reddit นี้ถูกลดเวอร์ชันจาก &lt;b&gt;%1$s&lt;/b&gt; เป็น &lt;b&gt;%2$s&lt;/b&gt;

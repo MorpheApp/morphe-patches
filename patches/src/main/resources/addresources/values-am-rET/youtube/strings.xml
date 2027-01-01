@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">ከፍተኛው ጥራት ወደ Cast መሣሪያው ይላካል። የኔትወርክ ፍጥነት ዝቅተኛ በሚሆንበት ጊዜ ዝቅተኛ ጥራቶችን ያጫውታል</string>
   <string name="morphe_cast_ad_free_read_ahead_title">በካስት ወቅት ቅድመ-በፈሳሽነት ማድረግ</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">ከፍተኛ የዘግይቶ መድረስ ባላቸው ግንኙነቶች ላይ የጥራት መቀነስን ለመቀነስ እስከ 20 ሰከንድ ድረስ ቀድሞ ይጫናል። ወደ ኋላ ወይም ወደ ፊት መፈለግ ተጨማሪ ዳታ ሊያጠፋ ይችላል</string>
+  <string name="morphe_cast_ad_free_speakers_title">በካስት ዝርዝር ውስጥ ስፒከሮችን አሳይ</string>
+  <string name="morphe_cast_ad_free_speakers_summary">እንዲሁም የካስት ስፒከሮችን፣ ስቴሪዮ ጥንዶችን እና የስፒከር ቡድኖችን ይዘረዝራል። አንዱን ሲመርጡ የቪዲዮው ኦዲዮ ብቻ ይጫወታል</string>
   <string name="morphe_cast_ad_free_stop">ላክ ማድረግን አቁም</string>
   <string name="morphe_disable_tv_autoconnect_title">ራስ-ሰር የቲቪ ግንኙነትን አጥፋ</string>
   <string name="morphe_disable_tv_autoconnect_summary">መተግበሪያው በዚያው አካውንት ቪዲዮ በሚያጫውት ቲቪ ላይ በራሱ አይገናኝም፣ እንዲሁም የቲቪውን የርቀት መቆጣጠሪያ አይከፍትም</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">በፊድ ቪዲዮ ላይ የትኛውም ቦታ ተጭነው በመያዝ ሜኑውን መክፈት ይቻላል</string>
   <string name="morphe_feed_watch_later_button_title">በጥቃቅን ምስሎች ላይ \"በኋላ ይመልከቱ\" የሚለውን ቁልፍ አሳይ</string>
   <string name="morphe_feed_watch_later_button_summary">በፊድ ቪዲዮዎች ታምብናይሎች ላይ \"በኋላ ይመልከቱ\" የሚል ቁልፍ ይታያል፣ ቪዲዮው ከተቀመጠ የቼክ ምልክት ይኖረዋል። እሱን በመጫን ቪዲዮውን ማስቀመጥ ወይም ማስወገድ ይቻላል፣ በመጫን እና በመያዝ ደግሞ \"ወደ መጫወቻ ዝርዝር ያስቀምጡ\" የሚለው ይከፈታል</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">የፊድ ቪዲዮ ሜኑ ቅደም ተከተል</string>
+  <string name="morphe_feed_flyout_order_summary">በፊዶች ውስጥ ባለው የቪዲዮ ፍላይአውት ሜኑ ውስጥ የንጥሎቹን ቅደም ተከተል ለመቀየር ንጥሎቹን ይጎትቱ</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">ሃፕቲክ ፊድባክ</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">የምዕራፎችን ሃፕቲክ አጥፋ</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"ይህ 'እርስዎ' የሚለውን ታብ ጨምሮ የናቪጌሽን ባሩን ሙሉ በሙሉ ይደብቃል።
 
 ቅንብሮችን ለማግኘት፣ Navigation → Toolbar → Show Settings button በኩል የቅንብሮች ቁልፉን ያብሩ"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">የመልእክቶች ቁልፍን ደብቅ</string>
   <string name="morphe_hide_navigation_new_content_dot_title">የአዲስ ይዘት ነጥብን ደብቅ</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">የማሳወቂያዎች ቁልፍን ደብቅ</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">የድሮውን የማጫወቻ ፍጥነት ሜኑ መልስ</string>
   <string name="morphe_speed_tap_and_hold_title">የማጫወቻ ፍጥነትን ተጭነው ይያዙ</string>
   <string name="morphe_speed_tap_and_hold_summary">ስክሪኑን ተጭነው በሚይዙበት ጊዜ እንዲሠራ የሚያደርገውን የፍጥነት መጠን ይወስኑ፤ ለማጥፋት 0 ያድርጉ</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">ቀሪውን ጊዜ አሳይ</string>
+  <string name="morphe_show_remaining_time_summary">በአሁኑ የቪዲዮ ማጫወቻ ፍጥነት የቀረውን ጊዜ ከቪዲዮው ርዝመት አጠገብ ያሳያል</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">ለሙዚቃ መደበኛ ፍጥነትን ይጠቀሙ</string>
   <string name="morphe_disable_playback_speed_music_summary">የሙዚቃ ቪዲዮዎችን ሁልጊዜ በ 1.0x ፍጥነት ያጫውቱ</string>

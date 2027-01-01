@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Huurre</string>
   <string name="morphe_post_card_buttons_entry_clear">Kirkas</string>
   <string name="morphe_post_card_buttons_entry_color">Väri</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Muotojen ja otsikoiden esikatselu</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Kulman tyyli</string>
+  <string name="morphe_corner_style_summary">Kuinka pyöreitä laatikot, kuvat, arkit ja valikot ovat. Ympyrät ja pilleripainikkeet pysyvät ennallaan</string>
+  <string name="morphe_corner_style_entry_reddit">Redditin oletus</string>
+  <string name="morphe_corner_style_entry_rounder">Pyöristetty</string>
+  <string name="morphe_corner_style_entry_expressive">Ilmeikäs</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Avaattarin muoto</string>
+  <string name="morphe_avatar_shape_summary">Pyöreiden käyttäjä- ja yhteisökuvien muoto</string>
+  <string name="morphe_avatar_shape_entry_reddit">Redditin oletus</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Pehmeä neliö</string>
+  <string name="morphe_avatar_shape_entry_square">Neliö</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Otsikkotyyli</string>
+  <string name="morphe_title_style_summary">Sivujen otsikoiden ja alaotsikoiden koko ja lihavointi. Postausten otsikot pysyvät ennallaan</string>
+  <string name="morphe_title_style_entry_reddit">Redditin oletus</string>
+  <string name="morphe_title_style_entry_larger">Suurempi</string>
+  <string name="morphe_title_style_entry_expressive">Ilmeikäs</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Korkealaatuiset avatarit</string>
   <string name="morphe_high_quality_avatars_summary">Näyttää käyttäjien avatarit täydellä resoluutiolla</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Leveys</string>
   <string name="morphe_glass_navigation_bar_width_summary">Navigointipalkin ja sen painikkeiden leveys puhelimissa</string>
   <string name="morphe_navigation_bar_preview">Navigointipalkin esikatselu</string>
+  <string name="morphe_top_bar_preview_home">Yläpalkin esikatselu</string>
+  <string name="morphe_top_bar_preview_scrolling">Tilapalkin esikatselu</string>
+  <string name="morphe_top_bar_preview_community">Yhteisön otsikon esikatselu</string>
+  <string name="morphe_home_tabs_preview">Kotisyötteen välilehtien esikatselu</string>
+  <string name="morphe_search_bar_preview">Hakupalkin esikatselu</string>
+  <string name="morphe_home_tab_for_you">Sinulle</string>
+  <string name="morphe_home_tab_following">Seurataan</string>
+  <string name="morphe_search_bar_preview_ask">Kysy</string>
+  <string name="morphe_post_buttons_preview">Julkaisun painikkeiden esikatselu</string>
+  <string name="morphe_post_details_preview">Syötteen julkaisujen esikatselu</string>
+  <string name="morphe_comment_preview">Kommenttien esikatselu</string>
+  <string name="morphe_preview_flair">Tunniste</string>
+  <string name="morphe_preview_views">1,2 tkt näyttökertaa</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Näytä aina Piilota</string>
   <string name="morphe_always_show_hide_summary">Näyttää Piilota-vaihtoehdon syötteen postausten valikossa, myös silloin kun Reddit näyttää suositusvaihtoehtoja, kuten \"Näytä vähemmän tämän kaltaisia postauksia\"</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Näyttää Luo-painikkeen yhteisöissä, kun Luo on poistettu navigointipalkista</string>
   <string name="morphe_subreddit_create_button_label">Luo julkaisu</string>
   <string name="morphe_subreddit_create_button_description">Luo julkaisu r/%s-yhteisöön</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Piilota \"Muut etsivät myös\" -osio</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Piilottaa \"Muut etsivät myös\" -osion hakutuloksista</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Piilota \"Sinulle\"-hakuehdotukset</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Piilottaa \"Sinulle\"-osion haun avaamisessa</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Piilota kiinnitetyt postaukset</string>
   <string name="morphe_hide_pinned_posts_summary">Piilottaa kiinnitetyt postaukset subreddit-syötteistä</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Poista näyttökuvapop-up käytöstä</string>
   <string name="morphe_disable_screenshot_popup_summary">Poistaa näyttökuvan ottamisen yhteydessä näkyvän pop-upin käytöstä</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Kotihakupalkin korkeus</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (oletus)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Kotihaku-hakupalkin reunaviiva</string>
+  <string name="morphe_search_bar_outline_entry_original">Alkuperäinen</string>
+  <string name="morphe_search_bar_outline_entry_gray">Harmaa</string>
+  <string name="morphe_search_bar_outline_entry_theme">Teeman korostusväri (harmaa, jos korostusväriä ei ole määritetty)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Piilota hakupalkin logo</string>
   <string name="morphe_hide_search_bar_logo_summary">Piilottaa Reddit-logon hakupalkista</string>
@@ -609,9 +654,9 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_theme_entry_light_orange">Vaalea oranssi</string>
   <string name="morphe_theme_entry_light_red">Vaalea punainen</string>
   <string name="morphe_theme_accent_title">Korostusväri</string>
-  <string name="morphe_theme_accent_summary">Linkit, korostukset, ylääänet ja täytetyt painikkeet</string>
+  <string name="morphe_theme_accent_summary">Linkit, korostukset ja täytetyt painikkeet</string>
   <string name="morphe_theme_accent_color_title">Mukautettu korostusväri</string>
-  <string name="morphe_theme_accent_color_summary">Linkkien, korostusten, ylääänten oranssin ja täytettyjen painikkeiden väri</string>
+  <string name="morphe_theme_accent_color_summary">Linkkien, korostusten ja täytettyjen painikkeiden väri</string>
   <string name="morphe_theme_dark_title">Tumma teema: päätausta</string>
   <string name="morphe_theme_dark_ai_hint">Muuta tumman tilan sivun väriä, mukaan lukien täysin musta AMOLED tai Catppuccin</string>
   <string name="morphe_theme_dark_summary">Postausnäkymä, postaukset ja kommentit</string>
@@ -639,6 +684,8 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_theme_light_secondary_color_summary">Vaalean teeman hakukenttä, painikkeet ja kohotetut laatikot</string>
   <string name="morphe_theme_logo_title">Värjää Reddit-logo</string>
   <string name="morphe_theme_logo_summary">Reddit-logo käyttää korostusväriä oranssin sijasta. Mukautetun korostusvärin kanssa se käyttää taustakuvasi pääväriä</string>
+  <string name="morphe_theme_upvote_title">Ylääänten väri</string>
+  <string name="morphe_theme_upvote_summary">Ylääänet käyttävät korostusväriä oranssin sijaan</string>
   <string name="morphe_theme_cards_title">Teemat</string>
   <string name="morphe_theme_cards_hint">Yhdellä napautuksella määritetään kaikki värit</string>
   <string name="morphe_theme_card_theme">%s-teema</string>
@@ -658,7 +705,7 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_theme_role_canvas_hint">Yläpalkki, välilehdet ja julkaisujen ympärillä oleva alue</string>
   <string name="morphe_theme_role_background_hint">Julkaisunäkymä, julkaisut ja kommentit</string>
   <string name="morphe_theme_role_boxes_hint">Kuvat, avatarit, yhteisökuvakkeet ja täytetyt kentät</string>
-  <string name="morphe_theme_role_accent_hint">Linkit, Liity, yläääni ja valittu välilehti</string>
+  <string name="morphe_theme_role_accent_hint">Linkit, Liity ja valittu välilehti</string>
   <string name="morphe_theme_picker_both">%s · vaalea ja tumma</string>
   <string name="morphe_theme_picker_light">%s · vaalea</string>
   <string name="morphe_theme_picker_dark">%s · tumma</string>
@@ -852,6 +899,8 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_appearance_section_icons_title">Kuvakkeet ja profiilikuvat</string>
   <string name="morphe_appearance_section_post_cards_title">Syötteet ja julkaisukortit</string>
   <string name="morphe_appearance_post_cards_screen_summary">Korttityyli, pyöristetyt kortit, median koko ja tablettiruudukko</string>
+  <string name="morphe_appearance_section_shapes_title">Muodot ja teksti</string>
+  <string name="morphe_appearance_shapes_screen_summary">Kulmat, avatarit ja otsikot</string>
   <string name="morphe_appearance_section_theme_title">Teema</string>
   <string name="morphe_appearance_theme_screen_summary">Teemat, esikatselu ja värit</string>
   <string name="morphe_app_downgrade_dialog_message">"Tämä Reddit-asennus on palautettu vanhempaan versioon &lt;b&gt;%1$s&lt;/b&gt; → &lt;b&gt;%2$s&lt;/b&gt;

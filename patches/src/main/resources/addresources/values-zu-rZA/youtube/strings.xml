@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Ikhwalithi ephakeme ithunyelwa kudivayisi ye-Cast. Idlala ikhwalithi ephansi lapho inethiwekhi ihamba kancane</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Prebuffer ngenkathi usakaza</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Iloda imizuzwana engu-20 phambili, ukuze kuncishiswe ukwehla kwezinga kuzoxhumana ezine-latency ephezulu. Ukufuna kungasebenzisa idatha eyengeziwe</string>
+  <string name="morphe_cast_ad_free_speakers_title">Khombisa izikhulumi ku-menu ye-Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Kufuphi nezikhulumi ze-Cast, amapheya e-stereo namaqembu ezikhulumi. Uma ukhetha eyodwa, idlalela umsindo kuphela wevidiyo</string>
   <string name="morphe_cast_ad_free_stop">Yema ukuthumela</string>
   <string name="morphe_disable_tv_autoconnect_title">Vala uxhumano lwe-TV oluzenzakalelayo</string>
   <string name="morphe_disable_tv_autoconnect_summary">I-app ayizixhumi yodwa ku-TV edlala ividiyo ngakhawunti efanayo, futhi ayivuli irimothi le-TV</string>
@@ -210,6 +212,9 @@ Ifolda yokuthumela: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Ukuchofoza nokubamba noma kuphi ku-feed yevidiyo kuvula imenyu yayo</string>
   <string name="morphe_feed_watch_later_button_title">Khombisa inkinobho ethi Buka kamuva kuma-thumbnail</string>
   <string name="morphe_feed_watch_later_button_summary">Inkinobho ye-Watch later ibonakala kuma-thumbnails e-feed yama-video, nenothi elikhombisa ukuthi i-video yongelele. Ukuyithinta kuyonga noma kuyisuse i-video, futhi ukuthinta ukubamba kuvula i-Save to playlist</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Ukuhleleka kwe-menu yevidiyo yefeed</string>
+  <string name="morphe_feed_flyout_order_summary">Kwejesha izinto ukuze ushintshe ukuhleleka kwazo ku-menu yevidiyo eku-feed</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Impendulo ye-haptic</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Vala ama-haptics ezigaba</string>
@@ -810,6 +815,8 @@ Ukuze ungene ku-Settings, vula inkinobho ye-Settings ngokusebenzisa:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Lokhu kufihla ngokuphelele ibha yokuzulazula, kuhlanganise nethebhu ethi 'Wena'.
 
 Ukuze ufike ku-Settings, vula inkinobho ye-Settings nge-Navigation → Toolbar → Show Settings button"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Fihla inkinobho yezimiyalezo</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Fihla ichashana lokuqukethwe okusha</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Fihla inkinobho yeZaziso</string>
@@ -2932,6 +2939,9 @@ Ukuqopha ngokuzenzakalelayo kuyama ku-incognito, lapho ubunikazi be-account lung
   <string name="morphe_restore_old_speed_menu_title">Buyisela imenyu yakudala yesivinini sokudlala</string>
   <string name="morphe_speed_tap_and_hold_title">Thinta ubambe isivinini sokudlala</string>
   <string name="morphe_speed_tap_and_hold_summary">Setha isivinini lapho ucindezela ubambe isikrini, setha ku-0 ukuze ukhubaze</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Khombisa isikhathi esisele</string>
+  <string name="morphe_show_remaining_time_summary">Ikhombisa isikhathi esisele ngesivinywa sokudlala samanje eduze nobude bevidiyo</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Sebenzisa isivinini esijwayelekile emusicweni</string>
   <string name="morphe_disable_playback_speed_music_summary">Dlala njalo amavidiyo omculo ngesivinini sika 1.0x</string>

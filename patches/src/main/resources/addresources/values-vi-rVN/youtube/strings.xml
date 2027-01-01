@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Chất lượng cao nhất được gửi đến thiết bị Cast. Video sẽ phát ở chất lượng thấp hơn khi mạng chậm</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Đệm trước khi truyền</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Tải trước tối đa 20 giây để giảm tình trạng giảm chất lượng trên các kết nối có độ trễ cao. Việc tua có thể sử dụng thêm dữ liệu</string>
+  <string name="morphe_cast_ad_free_speakers_title">Hiển thị loa trong menu Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Đồng thời liệt kê các loa Cast, cặp loa stereo và nhóm loa. Khi chọn một thiết bị, chỉ có âm thanh của video được phát</string>
   <string name="morphe_cast_ad_free_stop">Dừng truyền</string>
   <string name="morphe_disable_tv_autoconnect_title">Tắt tự động kết nối TV</string>
   <string name="morphe_disable_tv_autoconnect_summary">Ứng dụng sẽ không tự động kết nối với TV đang phát video bằng cùng một tài khoản, và không mở điều khiển từ xa của TV</string>
@@ -210,6 +212,9 @@ Thư mục xuất: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Chạm và giữ ở bất kỳ đâu trên video nguồn sẽ mở menu của video đó</string>
   <string name="morphe_feed_watch_later_button_title">Hiển thị nút Xem sau trên hình thu nhỏ</string>
   <string name="morphe_feed_watch_later_button_summary">Nút Xem sau được hiển thị trên hình thu nhỏ của các video trong nguồn cấp dữ liệu, với dấu kiểm nếu video đã được lưu. Nhấn vào nút này để lưu hoặc xóa video, và nhấn giữ để mở Lưu vào danh sách phát</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Thứ tự menu video trong nguồn cấp dữ liệu</string>
+  <string name="morphe_feed_flyout_order_summary">Kéo các mục để thay đổi thứ tự của chúng trong menu video dạng flyout trong nguồn cấp dữ liệu</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Phản hồi xúc giác</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Tắt phản hồi xúc giác chương</string>
@@ -810,6 +815,8 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Điều này sẽ ẩn hoàn toàn thanh điều hướng, bao gồm cả tab 'Bạn'.
 
 Để truy cập Cài đặt, hãy bật nút Cài đặt thông qua Điều hướng → Thanh công cụ → Hiện nút Cài đặt"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Ẩn nút Tin nhắn</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Ẩn dấu chấm nội dung mới</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Ẩn nút Thông báo</string>
@@ -2932,6 +2939,9 @@ Ghi tự động dừng ở chế độ ẩn danh, khi danh tính tài khoản k
   <string name="morphe_restore_old_speed_menu_title">Khôi phục menu tốc độ phát cũ</string>
   <string name="morphe_speed_tap_and_hold_title">Bấm giữ tốc độ phát</string>
   <string name="morphe_speed_tap_and_hold_summary">Đặt tốc độ tua khi bấm giữ màn hình, đặt 0 để tắt</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Hiển thị thời gian còn lại</string>
+  <string name="morphe_show_remaining_time_summary">Hiển thị thời gian còn lại ở tốc độ phát hiện tại bên cạnh độ dài video</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Sử dụng tốc độ phát bình thường đối với nhạc</string>
   <string name="morphe_disable_playback_speed_music_summary">Luôn phát video nhạc với tốc độ 1.0x</string>

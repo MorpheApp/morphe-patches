@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Yayım cihazına ən yüksək keyfiyyət göndərilir. Şəbəkə zəif olduqda daha aşağı keyfiyyətlərdə oynadılır</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Yayımlanarkən önbuferizasiya</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Yüksək gecikməli bağlantılarda keyfiyyət azalmasını azaltmaq üçün 20 saniyəyə qədər öncədən yükləyir. Keçidlərin edilməsi əlavə məlumat istifadə edə bilər</string>
+  <string name="morphe_cast_ad_free_speakers_title">Cast menyusunda dinamikləri göstər</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Həmçinin Cast dinamikləri, stereo cütlüklər və dinamik qrupları da siyahıya alınır. Birini seçdikdə yalnız videonun audiosu səsləndirilir</string>
   <string name="morphe_cast_ad_free_stop">Yayımı dayandır</string>
   <string name="morphe_disable_tv_autoconnect_title">TV-yə avtomatik qoşulmanı söndür</string>
   <string name="morphe_disable_tv_autoconnect_summary">Tətbiq, eyni hesabla video oxudan TV-yə avtomatik qoşulmur və TV-nin məsafədən idarəetmə pultunu açmır</string>
@@ -210,6 +212,9 @@ Discord hesabınıza daxil olmağınızı tələb edir"</string>
   <string name="morphe_feed_long_press_menu_summary">Axında videonun istənilən yerinə toxunub saxlamaq onun menyusunu açır</string>
   <string name="morphe_feed_watch_later_button_title">Miniatürlərdə Sonra izləyin düyməsini göstər</string>
   <string name="morphe_feed_watch_later_button_summary">Sonra izləyin düyməsi axın videolarının miniatürlərində göstərilir, əgər video saxlanılıbsa işarələnir. Ona toxunmaq videonu saxlayır və ya silir, basıb saxlamaq isə Pleylistdə saxlayını açır</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Lent video menyusunun sırası</string>
+  <string name="morphe_feed_flyout_order_summary">Lentlərdəki video sürüşürmə menyusunda sıralarını dəyişdirmək üçün elementləri sürüklə</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Əks-əlaqə reaksiyası</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Fəsillər reaksiyasın qapat</string>
@@ -810,6 +815,8 @@ Ayarlara daxil olmaq üçün Ayarlar düyməsini aşağıdakı yolla aktivləşd
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Bu, \"Siz\" tabeli də daxil olmaqla fəaliyyət cərgəsini tamamilə gizlədir.
 
 Tənzimləmələrə daxil olmaq üçün Naviqasiya → Alət Cərgəsi → Tənzimləmələr düyməsini göstər vasitəsilə Tənzimləmələr düyməsini aktivləşdirin"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Mesajlar düyməsini gizlət</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Yeni məzmun nöqtəsini gizlət</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Bildirişlər düyməsin gizlət</string>
@@ -2932,6 +2939,9 @@ Avtomatik qeydəalma gizli rejimdə, hesab kimliyi əlçatmaz olduqda və ya ba�
   <string name="morphe_restore_old_speed_menu_title">Köhnə oynatma sürəti menyusunu bərpa et</string>
   <string name="morphe_speed_tap_and_hold_title">Toxunub saxlamaqla oynatma sürəti</string>
   <string name="morphe_speed_tap_and_hold_summary">Ekranı basıb saxlayarkən sürət mislini təyin et, qapatmaq üçün 0-a təyin et</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Qalan vaxtı göstər</string>
+  <string name="morphe_show_remaining_time_summary">Hazırkı oxutma sürəti ilə qalan vaxtı videonun uzunluğunun yanında göstərir</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Musiqi üçün normal sürət istifadə et</string>
   <string name="morphe_disable_playback_speed_music_summary">Musiqi videolarını həmişə 1.0x sürətlə oynat</string>

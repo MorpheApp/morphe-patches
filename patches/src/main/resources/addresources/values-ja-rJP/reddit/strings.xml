@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">フロスト</string>
   <string name="morphe_post_card_buttons_entry_clear">解除</string>
   <string name="morphe_post_card_buttons_entry_color">カラー</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">シェイプとタイトルのプレビュー</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">コーナースタイル</string>
+  <string name="morphe_corner_style_summary">ボックス、写真、シート、メニューの角の丸みの設定です。円やピル型ボタンはそのままになります</string>
+  <string name="morphe_corner_style_entry_reddit">Redditデフォルト</string>
+  <string name="morphe_corner_style_entry_rounder">丸みあり</string>
+  <string name="morphe_corner_style_entry_expressive">エクスプレッシブ</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">アバターの形状</string>
+  <string name="morphe_avatar_shape_summary">ユーザーとコミュニティの丸い写真の形状</string>
+  <string name="morphe_avatar_shape_entry_reddit">Redditデフォルト</string>
+  <string name="morphe_avatar_shape_entry_soft_square">ソフトスクエア</string>
+  <string name="morphe_avatar_shape_entry_square">スクエア</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">タイトルのスタイル</string>
+  <string name="morphe_title_style_summary">ページタイトルと見出しのサイズと太さ。投稿タイトルは変更されません</string>
+  <string name="morphe_title_style_entry_reddit">Redditのデフォルト</string>
+  <string name="morphe_title_style_entry_larger">大きめ</string>
+  <string name="morphe_title_style_entry_expressive">エクスプレッシブ</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">高品質なアバター</string>
   <string name="morphe_high_quality_avatars_summary">ユーザーのアバターをフル解像度で表示します</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">幅</string>
   <string name="morphe_glass_navigation_bar_width_summary">電話でのナビゲーションバーとそのボタンの幅</string>
   <string name="morphe_navigation_bar_preview">ナビゲーションバーのプレビュー</string>
+  <string name="morphe_top_bar_preview_home">トップバーのプレビュー</string>
+  <string name="morphe_top_bar_preview_scrolling">ステータスバーのプレビュー</string>
+  <string name="morphe_top_bar_preview_community">コミュニティヘッダーのプレビュー</string>
+  <string name="morphe_home_tabs_preview">ホームフィードタブのプレビュー</string>
+  <string name="morphe_search_bar_preview">検索バーのプレビュー</string>
+  <string name="morphe_home_tab_for_you">おすすめ</string>
+  <string name="morphe_home_tab_following">フォロー中</string>
+  <string name="morphe_search_bar_preview_ask">質問</string>
+  <string name="morphe_post_buttons_preview">投稿ボタンのプレビュー</string>
+  <string name="morphe_post_details_preview">フィード内の投稿のプレビュー</string>
+  <string name="morphe_comment_preview">コメントのプレビュー</string>
+  <string name="morphe_preview_flair">フレア</string>
+  <string name="morphe_preview_views">1.2k 回の閲覧</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">常に「非表示」を表示</string>
   <string name="morphe_always_show_hide_summary">フィード投稿のメニューに「非表示」を表示します。また、Redditが「この投稿に似た投稿を減らす」などの推奨オプションを表示する場合にも適用されます</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">ナビゲーションバーから「作成」が削除された際に、コミュニティに投稿作成ボタンを表示します</string>
   <string name="morphe_subreddit_create_button_label">投稿を作成</string>
   <string name="morphe_subreddit_create_button_description">r/%sに投稿を作成</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">「他の人はこちらも検索」セクションを非表示</string>
   <string name="morphe_hide_people_also_search_for_section_summary">検索結果から「他の人はこちらも検索」セクションを非表示にします</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">「おすすめ」の検索候補を非表示</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">検索を開いたときに「おすすめ」セクションを非表示にします</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">固定投稿を非表示</string>
   <string name="morphe_hide_pinned_posts_summary">subreddit フィードで固定投稿を非表示にします</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">スクリーンショットポップアップを無効化</string>
   <string name="morphe_disable_screenshot_popup_summary">スクリーンショットを撮影したときに表示されるポップアップを無効にします</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">ホーム検索バーの高さ</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (デフォルト)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">ホーム検索バーのアウトライン</string>
+  <string name="morphe_search_bar_outline_entry_original">原文</string>
+  <string name="morphe_search_bar_outline_entry_gray">グレー</string>
+  <string name="morphe_search_bar_outline_entry_theme">テーマのアクセントカラー（アクセントが設定されていない場合はグレー）</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">検索バーのロゴを非表示</string>
   <string name="morphe_hide_search_bar_logo_summary">検索バー内のRedditロゴを非表示にします</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">ライトオレンジ</string>
   <string name="morphe_theme_entry_light_red">ライトレッド</string>
   <string name="morphe_theme_accent_title">アクセント カラー</string>
-  <string name="morphe_theme_accent_summary">リンク、ハイライト、アップボート、塗りつぶしボタン</string>
+  <string name="morphe_theme_accent_summary">リンク、ハイライト、塗りつぶしボタン</string>
   <string name="morphe_theme_accent_color_title">カスタム アクセント カラー</string>
-  <string name="morphe_theme_accent_color_summary">リンク、ハイライト、アップボートのオレンジ、および塗りつぶしボタンの色</string>
+  <string name="morphe_theme_accent_color_summary">リンク、ハイライト、塗りつぶしボタンの色</string>
   <string name="morphe_theme_dark_title">ダークテーマ：メイン背景</string>
   <string name="morphe_theme_dark_ai_hint">純粋な黒のAMOLEDやCatppuccinを含む、ダークモードのページカラーを変更します</string>
   <string name="morphe_theme_dark_summary">投稿シート、投稿、コメント</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">ライトテーマの検索フィールド、ボタン、およびレイズドボックス</string>
   <string name="morphe_theme_logo_title">Redditロゴに色を付ける</string>
   <string name="morphe_theme_logo_summary">Redditロゴにオレンジ色の代わりにアクセントカラーが使用されます。カスタムアクセントカラーを使用している場合は、壁紙のプライマリカラーが使用されます</string>
+  <string name="morphe_theme_upvote_title">アップボートの色</string>
+  <string name="morphe_theme_upvote_summary">アップボートにオレンジ色の代わりにアクセントカラーを使用します</string>
   <string name="morphe_theme_cards_title">テーマ</string>
   <string name="morphe_theme_cards_hint">ワンタップですべての色を設定</string>
   <string name="morphe_theme_card_theme">%s テーマ</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">トップバー、タブ、および投稿周辺のエリア</string>
   <string name="morphe_theme_role_background_hint">投稿シート、投稿、およびコメント</string>
   <string name="morphe_theme_role_boxes_hint">画像、アバター、コミュニティアイコン、および入力済みフィールド</string>
-  <string name="morphe_theme_role_accent_hint">リンク、参加、アップボート、および選択されたタブ</string>
+  <string name="morphe_theme_role_accent_hint">リンク、参加、および選択されたタブ</string>
   <string name="morphe_theme_picker_both">%s · ライトとダーク</string>
   <string name="morphe_theme_picker_light">%s · ライト</string>
   <string name="morphe_theme_picker_dark">%s · ダーク</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">アイコンとアバター</string>
   <string name="morphe_appearance_section_post_cards_title">フィードと投稿カード</string>
   <string name="morphe_appearance_post_cards_screen_summary">カードのスタイル、角丸のカード、メディアのサイズ、タブレットのグリッド</string>
+  <string name="morphe_appearance_section_shapes_title">シェイプとテキスト</string>
+  <string name="morphe_appearance_shapes_screen_summary">コーナー、アバター、およびタイトル</string>
   <string name="morphe_appearance_section_theme_title">テーマ</string>
   <string name="morphe_appearance_theme_screen_summary">テーマ、プレビュー、色</string>
   <string name="morphe_app_downgrade_dialog_message">"このRedditのインストールバージョンが &lt;b&gt;%1$s&lt;/b&gt; から &lt;b&gt;%2$s&lt;/b&gt; にダウングレードされました

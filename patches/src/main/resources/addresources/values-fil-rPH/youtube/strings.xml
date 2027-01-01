@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Pinakamataas na kalidad ang ipinapadala sa Cast device. Nagpe-play ito ng mas mababang kalidad kapag mabagal ang network</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Mag-prebuffer habang nagka-cast</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Naglo-load nang hanggang 20 segundo nang maaga, upang mabawasan ang pagbagsak ng kalidad sa mga koneksyong may mataas na latency. Ang pag-seek ay maaaring gumamit ng extra na data</string>
+  <string name="morphe_cast_ad_free_speakers_title">Ipakita ang mga speaker sa menu ng Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Inililista rin ang mga Cast speaker, stereo pair at mga grupo ng speaker. Kapag pumili ng isa, audio lang ng video ang tutugtog</string>
   <string name="morphe_cast_ad_free_stop">Itigil ang pag-cast</string>
   <string name="morphe_disable_tv_autoconnect_title">I-disable ang automatic na koneksyon sa TV</string>
   <string name="morphe_disable_tv_autoconnect_summary">Hindi kusa na kumokonekta ang app sa TV na nagpapatugtog ng video gamit ang parehong account, at hindi rin binubuksan ang remote ng TV</string>
@@ -210,6 +212,9 @@ Folder ng export: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Ang pag-tap at pagpindot nang matagal sa kahit saan sa isang feed video ay nagbubukas ng menu nito</string>
   <string name="morphe_feed_watch_later_button_title">Ipakita ang Watch later button sa mga thumbnail</string>
   <string name="morphe_feed_watch_later_button_summary">Isang button na Watch later ang ipinapakita sa mga thumbnail ng mga video sa feed, na may check mark kung naka-save ang video. Ang pagtap dito ay mag-save o mag-aalis ng video, at ang pagtap at pagpigil dito ay magbubukas ng Save to playlist</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Pagkakasunod-sunod ng menu ng video sa feed</string>
+  <string name="morphe_feed_flyout_order_summary">I-drag ang mga item para baguhin ang pagkakasunod-sunod ng mga ito sa video flyout menu sa mga feed</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptic feedback</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">I-disable ang haptics ng chapters</string>
@@ -810,6 +815,8 @@ Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Lubos nitong itinatago ang navigation bar, kabilang ang tab na 'Ikaw'.
 
 Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng Navigation → Toolbar → Ipakita ang Settings button"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Itago ang Messages button</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Itago ang tuldok ng bagong nilalaman</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Itago ang Notifications button</string>
@@ -2932,6 +2939,9 @@ Humihinto ang automatic recording sa incognito, kapag hindi available ang identi
   <string name="morphe_restore_old_speed_menu_title">Ibalik ang lumang menu ng bilis ng playback</string>
   <string name="morphe_speed_tap_and_hold_title">I-tap at pindutin ang bilis ng playback</string>
   <string name="morphe_speed_tap_and_hold_summary">Itakda ang multiplier ng bilis kapag pinindot at pinipindot ang screen, itakda sa 0 upang i-disable</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Ipakita ang natitirang oras</string>
+  <string name="morphe_show_remaining_time_summary">Ipinapakita ang natitirang oras sa kasalukuyang bilis ng playback sa tabi ng haba ng video</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Gamitin ang normal na bilis para sa musika</string>
   <string name="morphe_disable_playback_speed_music_summary">Laging patugtugin ang mga music video sa bilis na 1.0x</string>

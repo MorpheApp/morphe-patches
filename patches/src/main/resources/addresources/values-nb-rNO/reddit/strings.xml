@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Frostet</string>
   <string name="morphe_post_card_buttons_entry_clear">Klar</string>
   <string name="morphe_post_card_buttons_entry_color">Farge</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Forhåndsvisning av former og titler</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Hjørnestil</string>
+  <string name="morphe_corner_style_summary">Hvor avrundede bokser, bilder, ark og menyer er. Sirkler og pilleformede knapper forblir uendret</string>
+  <string name="morphe_corner_style_entry_reddit">Reddit-standard</string>
+  <string name="morphe_corner_style_entry_rounder">Avrundet</string>
+  <string name="morphe_corner_style_entry_expressive">Ekspressiv</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Avatarform</string>
+  <string name="morphe_avatar_shape_summary">Form på runde bruker- og fellesskapsbilder</string>
+  <string name="morphe_avatar_shape_entry_reddit">Reddit-standard</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Myk firkant</string>
+  <string name="morphe_avatar_shape_entry_square">Firkant</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Tittelstil</string>
+  <string name="morphe_title_style_summary">Størrelse og vekt på sidetitler og overskrifter. Innleggstitler forblir uendret</string>
+  <string name="morphe_title_style_entry_reddit">Reddit-standard</string>
+  <string name="morphe_title_style_entry_larger">Større</string>
+  <string name="morphe_title_style_entry_expressive">Ekspressiv</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Høykvalitetsavatarer</string>
   <string name="morphe_high_quality_avatars_summary">Viser brukeravatarer i full oppløsning</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Bredde</string>
   <string name="morphe_glass_navigation_bar_width_summary">Bredden på navigasjonslinjen og knappene på telefoner</string>
   <string name="morphe_navigation_bar_preview">Forhåndsvisning av navigasjonslinjen</string>
+  <string name="morphe_top_bar_preview_home">Forhåndsvisning av topplinjen</string>
+  <string name="morphe_top_bar_preview_scrolling">Forhåndsvisning av statuslinjen</string>
+  <string name="morphe_top_bar_preview_community">Forhåndsvisning av et fellesskapshode</string>
+  <string name="morphe_home_tabs_preview">Forhåndsvisning av fanene i feeden på hjemmeskjermen</string>
+  <string name="morphe_search_bar_preview">Forhåndsvisning av søkefeltet</string>
+  <string name="morphe_home_tab_for_you">For deg</string>
+  <string name="morphe_home_tab_following">Følger</string>
+  <string name="morphe_search_bar_preview_ask">Spør</string>
+  <string name="morphe_post_buttons_preview">Forhåndsvisning av innleggsknappene</string>
+  <string name="morphe_post_details_preview">Forhåndsvisning av innlegg i feeden</string>
+  <string name="morphe_comment_preview">Forhåndsvisning av kommentarer</string>
+  <string name="morphe_preview_flair">Flair</string>
+  <string name="morphe_preview_views">1,2k visninger</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Vis alltid Skjul</string>
   <string name="morphe_always_show_hide_summary">Viser Skjul i menyen for feed-innlegg, også når Reddit viser anbefalingsalternativer som \"Vis færre innlegg som dette\"</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Viser en knapp for å opprette innlegg i fellesskap når Opprett er fjernet fra navigasjonsfeltet</string>
   <string name="morphe_subreddit_create_button_label">Opprett innlegg</string>
   <string name="morphe_subreddit_create_button_description">Opprett innlegg i r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Skjul seksjonen \"Folk søker også etter\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Skjuler seksjonen \"Folk søker også etter\" fra søkeresultatene</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Skjul søkeforslag for \"For deg\"</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Skjuler seksjonen \"For deg\" når søk åpnes</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Skjul fastlåste innlegg</string>
   <string name="morphe_hide_pinned_posts_summary">Skjuler fastlåste innlegg i subreddit-feeder</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Deaktiver skjermbilde-popup</string>
   <string name="morphe_disable_screenshot_popup_summary">Deaktiverer popup-vinduet som vises når du tar et skjermbilde</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Høyde på søkefelt på hjemskjerm</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (standard)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Omriss av søkefelt på hjemmeskjermen</string>
+  <string name="morphe_search_bar_outline_entry_original">Original</string>
+  <string name="morphe_search_bar_outline_entry_gray">Grå</string>
+  <string name="morphe_search_bar_outline_entry_theme">Temafarge (grå hvis ingen farge er valgt)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Skjul logo i søkefeltet</string>
   <string name="morphe_hide_search_bar_logo_summary">Skjuler Reddit-logoen i søkefeltet</string>
@@ -609,9 +654,9 @@ Dette kan ikke slås av i appen. Kun sletting av appdata ophever dette"</string>
   <string name="morphe_theme_entry_light_orange">Lys oransje</string>
   <string name="morphe_theme_entry_light_red">Lys rød</string>
   <string name="morphe_theme_accent_title">Aksentfarge</string>
-  <string name="morphe_theme_accent_summary">Lenker, uthevinger, oppstemminger og fylte knapper</string>
+  <string name="morphe_theme_accent_summary">Lenker, uthevinger og fylte knapper</string>
   <string name="morphe_theme_accent_color_title">Egendefinert aksentfarge</string>
-  <string name="morphe_theme_accent_color_summary">Farge på lenker, uthevinger, den oransje oppstemmingsfargen og utfylte knapper</string>
+  <string name="morphe_theme_accent_color_summary">Farge på lenker, uthevinger og fylte knapper</string>
   <string name="morphe_theme_dark_title">Mørkt tema: hovedbakgrunn</string>
   <string name="morphe_theme_dark_ai_hint">Endre sidefargen for mørk modus, inkludert ren svart AMOLED eller Catppuccin</string>
   <string name="morphe_theme_dark_summary">Innleggsark, innlegg og kommentarer</string>
@@ -639,6 +684,8 @@ Dette kan ikke slås av i appen. Kun sletting av appdata ophever dette"</string>
   <string name="morphe_theme_light_secondary_color_summary">Søkefelt, knapper og opphøyde bokser i det lyse temaet</string>
   <string name="morphe_theme_logo_title">Fargelegg Reddit-logoen</string>
   <string name="morphe_theme_logo_summary">Reddit-logoen bruker aksentfargen i stedet for oransje. Med en egendefinert aksentfarge bruker den primærfargen til bakgrunnsbildet ditt</string>
+  <string name="morphe_theme_upvote_title">Farge på oppstemmer</string>
+  <string name="morphe_theme_upvote_summary">Oppstemmer bruker aksentfargen i stedet for oransje</string>
   <string name="morphe_theme_cards_title">Temaer</string>
   <string name="morphe_theme_cards_hint">Ett trykk angir alle farger</string>
   <string name="morphe_theme_card_theme">%s-tema</string>
@@ -658,7 +705,7 @@ Dette kan ikke slås av i appen. Kun sletting av appdata ophever dette"</string>
   <string name="morphe_theme_role_canvas_hint">Topplinje, faner og området rundt innleggene</string>
   <string name="morphe_theme_role_background_hint">Innleggsarket, innlegg og kommentarer</string>
   <string name="morphe_theme_role_boxes_hint">Bilder, avatarer, samfunnsikoner og utfylte felt</string>
-  <string name="morphe_theme_role_accent_hint">Lenker, Bli med, oppstemme og valgt fane</string>
+  <string name="morphe_theme_role_accent_hint">Lenker, Bli med og den valgte fanen</string>
   <string name="morphe_theme_picker_both">%s · lys og mørk</string>
   <string name="morphe_theme_picker_light">%s · lys</string>
   <string name="morphe_theme_picker_dark">%s · mørk</string>
@@ -852,6 +899,8 @@ Dette kan ikke slås av i appen. Kun sletting av appdata ophever dette"</string>
   <string name="morphe_appearance_section_icons_title">Ikoner og avatarer</string>
   <string name="morphe_appearance_section_post_cards_title">Feed og innleggskort</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kortstil, avrundede kort, mediestørrelse og nettbrettrutenett</string>
+  <string name="morphe_appearance_section_shapes_title">Former og tekst</string>
+  <string name="morphe_appearance_shapes_screen_summary">Hjørner, avatarer og titler</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Temaer, forhåndsvisning og farger</string>
   <string name="morphe_app_downgrade_dialog_message">"Denne Reddit-installasjonen ble nedgradert fra &lt;b&gt;%1$s&lt;/b&gt; til &lt;b&gt;%2$s&lt;/b&gt;

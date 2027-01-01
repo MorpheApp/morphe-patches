@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">მქრალი</string>
   <string name="morphe_post_card_buttons_entry_clear">გამჭვირვალე</string>
   <string name="morphe_post_card_buttons_entry_color">ფერი</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">ფიგურებისა და სათაურების წინასწარი ნახვა</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">კუთხის სტილი</string>
+  <string name="morphe_corner_style_summary">რამდენად მომრგვალებულია ჩარჩოები, სურათები, ფურცლები და მენივები. წრეები და კაფსულის ფორმის ღილაკები უცვლელი რჩება</string>
+  <string name="morphe_corner_style_entry_reddit">Reddit-ის სტანდარტი</string>
+  <string name="morphe_corner_style_entry_rounder">მრგვალი</string>
+  <string name="morphe_corner_style_entry_expressive">ექსპრესიული</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">ავატარის ფორმა</string>
+  <string name="morphe_avatar_shape_summary">მომხმარებლისა და საზოგადოების მრგვალი სურათების ფორმა</string>
+  <string name="morphe_avatar_shape_entry_reddit">Reddit-ის სტანდარტი</string>
+  <string name="morphe_avatar_shape_entry_soft_square">რბილი კვადრატი</string>
+  <string name="morphe_avatar_shape_entry_square">კვადრატი</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">სათაურის სტილი</string>
+  <string name="morphe_title_style_summary">გვერდის სათაურებისა და ქვესათაურების ზომა და სისქე. პოსტების სათაურები რჩება უცვლელად</string>
+  <string name="morphe_title_style_entry_reddit">Reddit-ის სტანდარტი</string>
+  <string name="morphe_title_style_entry_larger">უფრო დიდი</string>
+  <string name="morphe_title_style_entry_expressive">ექსპრესიული logarithms</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">მაღალი ხარისხის ავატარები</string>
   <string name="morphe_high_quality_avatars_summary">აჩვენებს მომხმარებლის ავატარებს სრული რეზოლუციით</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">სიგანე</string>
   <string name="morphe_glass_navigation_bar_width_summary">ნავიგაციის პანელისა და მისი ღილაკების სიგანე ტელეფონებზე</string>
   <string name="morphe_navigation_bar_preview">ნავიგაციის პანელის წინასწარი ნახვა</string>
+  <string name="morphe_top_bar_preview_home">ზედა პანელის წინასწარი ნახვა</string>
+  <string name="morphe_top_bar_preview_scrolling">სტატუსის პანელის წინასწარი ნახვა</string>
+  <string name="morphe_top_bar_preview_community">კომუნიტეტის ჰედერის წინასწარი ნახვა</string>
+  <string name="morphe_home_tabs_preview">მთავარი ფიდის ტაბების წინასწარი ნახვა</string>
+  <string name="morphe_search_bar_preview">ძებნის პანელის წინასწარი ნახვა</string>
+  <string name="morphe_home_tab_for_you">შენთვის</string>
+  <string name="morphe_home_tab_following">გამოწერები</string>
+  <string name="morphe_search_bar_preview_ask">ჰკითხე</string>
+  <string name="morphe_post_buttons_preview">პოსტის ღილაკების წინასწარი ნახვა</string>
+  <string name="morphe_post_details_preview">ფიდში პოსტების წინასწარი ნახვა</string>
+  <string name="morphe_comment_preview">კომენტარების წინასწარი ნახვა</string>
+  <string name="morphe_preview_flair">ფლეირი</string>
+  <string name="morphe_preview_views">1.2ათ ნახვა</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">ყოველთვის აჩვენე დამალვა</string>
   <string name="morphe_always_show_hide_summary">აჩვენებს \"დამალვას\" ფიდის პოსტების მენიუში, ასევე მაშინ, როდესაც Reddit აჩვენებს რეკომენდაციის ოფციებს, როგორიცაა \"აჩვენეთ ნაკლები მსგავსი პოსტი\"</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">აჩვენებს პოსტის შექმნის ღილაკს კომუნიტეტებში, როდესაც \"შექმნა\" ამოღებულია ნავიგაციის პანელიდან</string>
   <string name="morphe_subreddit_create_button_label">პოსტის შექმნა</string>
   <string name="morphe_subreddit_create_button_description">პოსტის შექმნა r/%s-ში</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">დამალეთ სექცია \"ხალხი ასევე ეძებს\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">მალავს სექციას \"ხალხი ასევე ეძებს\" საძიებო შედეგებიდან</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">დამალეთ „შენთვის“ ძებნის რეკომენდაციები</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">მალავს „შენთვის“ სექციას ძებნის გახსნისას</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">მიმაგრებული პოსტების დამალვა</string>
   <string name="morphe_hide_pinned_posts_summary">მალავს მიმაგრებულ პოსტებს subreddit-ის ფიდებში</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">სქრინშოთის ფანჯრის გამორთვა</string>
   <string name="morphe_disable_screenshot_popup_summary">გამორთავს ფანჯარას, რომელიც ჩნდება სქრინშოთის გადაღებისას</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">მთავარი გვერდის ძიების ზოლის სიმაღლე</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (ნაგულისხმევი)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">მთავარი გვერდის ძებნის ზოლის კონტური</string>
+  <string name="morphe_search_bar_outline_entry_original">ორიგინალი</string>
+  <string name="morphe_search_bar_outline_entry_gray">ნაცრისფერი</string>
+  <string name="morphe_search_bar_outline_entry_theme">თემის აქცენტი (ნაცრისფერი, თუ აქცენტი არ არის განსაზღვრული)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">საძიებო პანელის ლოგოს დამალვა</string>
   <string name="morphe_hide_search_bar_logo_summary">მალავს Reddit-ის ლოგოს საძიებო პანელში</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">ღია ნარინჯისფერი</string>
   <string name="morphe_theme_entry_light_red">ღია წითელი</string>
   <string name="morphe_theme_accent_title">აქცენტის ფერი</string>
-  <string name="morphe_theme_accent_summary">ბმულები, გამოკვეთილები, ხმები და შევსებული ღილაკები</string>
+  <string name="morphe_theme_accent_summary">ბმულები, გამოკვეთილობები და შევსებული ღილაკები</string>
   <string name="morphe_theme_accent_color_title">აქცენტის პერსონალური ფერი</string>
-  <string name="morphe_theme_accent_color_summary">ბმულების, გამორჩეული ელემენტების, დაფიქსირებული ნარინჯისფრისა და შევსებული ღილაკების ფერი</string>
+  <string name="morphe_theme_accent_color_summary">ბმულების, გამოკვეთილობებისა და შევსებული ღილაკების ფერი</string>
   <string name="morphe_theme_dark_title">ბნელი თემა: მთავარი ფონი</string>
   <string name="morphe_theme_dark_ai_hint">შეცვალეთ ღამის რეჟიმის გვერდის ფერი, მათ შორის სუფთა შავი AMOLED ან Catppuccin</string>
   <string name="morphe_theme_dark_summary">პოსტების ფურცელი, პოსტები და კომენტარები</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">სინათლის თემის ძებნის ველი, ღილაკები და ამაღლებული ბლოკები</string>
   <string name="morphe_theme_logo_title">შეფერილი Reddit-ის ლოგო</string>
   <string name="morphe_theme_logo_summary">Reddit-ის ლოგო იყენებს აქცენტის ფერს ნარინჯისფრის ნაცვლად. პერსონალური აქცენტის ფერის შემთხვევაში, იგი იყენებს თქვენი შპალერის ძირითად ფერს</string>
+  <string name="morphe_theme_upvote_title">დადებითი ხმების ფერი</string>
+  <string name="morphe_theme_upvote_summary">დადებითი ხმებისთვის გამოიყენება აქცენტის ფერი ნარინჯის ნაცვლად</string>
   <string name="morphe_theme_cards_title">თემები</string>
   <string name="morphe_theme_cards_hint">ერთი შეხებით ყველა ფერის დაყენება</string>
   <string name="morphe_theme_card_theme">%s თემა</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">ზედა პანელი, ჩანართები და პოსტების გარშემო არსებული არეალი</string>
   <string name="morphe_theme_role_background_hint">პოსტის ფურცელი, პოსტები და კომენტარები</string>
   <string name="morphe_theme_role_boxes_hint">სურათები, ავატარები, საზოგადოებების ხატულები და შევსებული ველები</string>
-  <string name="morphe_theme_role_accent_hint">ბმულები, შეერთება, ხმების მიცემა და არჩეული ჩანართი</string>
+  <string name="morphe_theme_role_accent_hint">ბმულები, შეერთება და არჩეული ჩანართი</string>
   <string name="morphe_theme_picker_both">%s · ღია და მუქი</string>
   <string name="morphe_theme_picker_light">%s · ღია</string>
   <string name="morphe_theme_picker_dark">%s · მუქი</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">ხატულები და ავატარები</string>
   <string name="morphe_appearance_section_post_cards_title">ლენტა და პოსტის ბარათები</string>
   <string name="morphe_appearance_post_cards_screen_summary">ბარათის სტილი, მომრგვალებული ბარათები, მედიის ზომა და ტაბლეტის ბადე</string>
+  <string name="morphe_appearance_section_shapes_title">ფორმები და ტექსტი</string>
+  <string name="morphe_appearance_shapes_screen_summary">კუთხეები, ავატარები და სათაურები</string>
   <string name="morphe_appearance_section_theme_title">თემა</string>
   <string name="morphe_appearance_theme_screen_summary">თემები, გადახედვა და ფერები</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit-ის ეს ინსტალაცია დაქვეითებულია ვერსიიდან &lt;b&gt;%1$s&lt;/b&gt; ვერსიამდე &lt;b&gt;%2$s&lt;/b&gt;

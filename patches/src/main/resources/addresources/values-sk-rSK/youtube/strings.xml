@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Na Cast zariadenie sa posiela najvyššia kvalita. Pri pomalšej sieti sa prehrávajú nižšie kvality</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Predpufrovanie počas streamovania</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Načítava až 20 sekúnd vopred, aby sa znížili poklesy kvality pri pripojeniach s vysokou latenciou. Presúvanie v časovej osi môže spotrebiť viac dát</string>
+  <string name="morphe_cast_ad_free_speakers_title">Zobrazovať reproduktory v menu Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Zobrazuje aj reproduktory Cast, stereo páry a skupiny reproduktorov. Po výbere jedného z nich sa prehrá len zvuk z videa</string>
   <string name="morphe_cast_ad_free_stop">Zastaviť prenos</string>
   <string name="morphe_disable_tv_autoconnect_title">Zakázať automatické pripojenie k TV</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplikácia sa automaticky nepripojí k televízoru, ktorý prehráva video s rovnakým účtom, a neotvorí diaľkový ovladač televízora</string>
@@ -210,6 +212,9 @@ Priečinok na export: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Klepnutím a podržaním kdekoľvek na videu v kanáli sa otvorí jeho ponuka</string>
   <string name="morphe_feed_watch_later_button_title">Zobraziť tlačidlo „Pozrieť neskôr“ na miniatúrach</string>
   <string name="morphe_feed_watch_later_button_summary">Na miniatúrach videí vo feede sa zobrazuje tlačidlo Pozrieť neskôr, pričom video, ak je uložené, je označené zaškrtávacím políčkom. Klepnutím naň sa video uloží alebo odstráni a dlhým stlačením sa otvorí ponuka Uložiť do playlistu</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Poradie menu videa vo feede</string>
+  <string name="morphe_feed_flyout_order_summary">Prelistujte položky, aby ste zmenili ich poradie v menu videa vo feedoch</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptická spätná väzba</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Zakázať haptickú spätnú väzbu pre kapitoly</string>
@@ -810,6 +815,8 @@ Ak chcete prístup k Nastaveniam získať, zapnite tlačidlo Nastavenia prostred
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Tým sa úplne skryje navigačný panel, vrátane karty \"Vy\".
 
 Ak chcete pristúpiť k Nastaveniam, povoľte tlačidlo Nastavenia cez Navigácia → Nástrojný panel → Zobraziť tlačidlo Nastavenia"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Skryť tlačidlo Správy</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Skryť bodku nového obsahu</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Skryť tlačidlo Upozornenia</string>
@@ -2932,6 +2939,9 @@ Automatické zaznamenávanie sa zastaví v režime inkognito, keď nie je dostup
   <string name="morphe_restore_old_speed_menu_title">Obnoviť staré menu rýchlosti prehrávania</string>
   <string name="morphe_speed_tap_and_hold_title">Ťuknite a podržte rýchlosť prehrávania</string>
   <string name="morphe_speed_tap_and_hold_summary">Nastavte multiplikátor rýchlosti pri podržaní obrazovky, nastavte na 0, aby ste ho zakázali</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Zobraziť zostavajúci čas</string>
+  <string name="morphe_show_remaining_time_summary">Vedľa dĺžky videa zobrazí čas, ktorý zostáva pri aktuálnej rýchlosti prehrávania</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Použite normálnu rýchlosť pre hudbu</string>
   <string name="morphe_disable_playback_speed_music_summary">Hudobné videá vždy prehrajte rýchlosťou 1.0x</string>

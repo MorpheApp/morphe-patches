@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Սառցապատ</string>
   <string name="morphe_post_card_buttons_entry_clear">Թափանցիկ</string>
   <string name="morphe_post_card_buttons_entry_color">Գույն</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Պատկերների և վերնագրերի նախադիտում</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Անկյունների ոճը</string>
+  <string name="morphe_corner_style_summary">Թե որքան կլոր լինեն տուփերը, նկարները, թերթիկները և մենյուները: Շրջանները և կլորացված կոճակները մնում են նույնը</string>
+  <string name="morphe_corner_style_entry_reddit">Reddit-ի լռելյայն տարբերակը</string>
+  <string name="morphe_corner_style_entry_rounder">Կլորավուն</string>
+  <string name="morphe_corner_style_entry_expressive">Արտահայտիչ</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Ավատարի ձևը</string>
+  <string name="morphe_avatar_shape_summary">Օգտատերերի և համայնքների կլոր նկարների ձևը</string>
+  <string name="morphe_avatar_shape_entry_reddit">Reddit-ի լռելյայն տարբերակը</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Փափուկ քառակուսի</string>
+  <string name="morphe_avatar_shape_entry_square">Քառակուսի</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Վերնագրի ոճը</string>
+  <string name="morphe_title_style_summary">Էջերի վերնագրերի և խորագրերի չափսն ու հաստությունը: Հրապարակումների վերնագրերը մնում են նույնը</string>
+  <string name="morphe_title_style_entry_reddit">Reddit-ի լռելյայն տարբերակը</string>
+  <string name="morphe_title_style_entry_larger">Ավելի մեծ</string>
+  <string name="morphe_title_style_entry_expressive">Էքսպրեսիվ</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Բարձրորակ ավատարներ</string>
   <string name="morphe_high_quality_avatars_summary">Ցուցադրում է օգտատերերի ավատարները լիարժեք լուծաչափով</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Լայնություն</string>
   <string name="morphe_glass_navigation_bar_width_summary">Նավիգացիոն վահանակի և դրա կոճակների լայնությունը հեռախոսների վրա</string>
   <string name="morphe_navigation_bar_preview">Նավիգացիայի վահանակի նախադիտում</string>
+  <string name="morphe_top_bar_preview_home">Վերին գիծի նախադիտում</string>
+  <string name="morphe_top_bar_preview_scrolling">Կարգավիճակի գծի նախադիտում</string>
+  <string name="morphe_top_bar_preview_community">Համայնքի վերնագրի նախադիտում</string>
+  <string name="morphe_home_tabs_preview">Գլխավոր լրահոսի ներդիրների նախադիտում</string>
+  <string name="morphe_search_bar_preview">Որոնման տողի նախադիտում</string>
+  <string name="morphe_home_tab_for_you">Ձեզ համար</string>
+  <string name="morphe_home_tab_following">Հետևում եմ</string>
+  <string name="morphe_search_bar_preview_ask">Հարցնել</string>
+  <string name="morphe_post_buttons_preview">Հրապարակման կոճակների նախադիտում</string>
+  <string name="morphe_post_details_preview">Հրապարակումների նախադիտում լրահոսում</string>
+  <string name="morphe_comment_preview">Մեկնաբանությունների նախադիտում</string>
+  <string name="morphe_preview_flair">Պիտակ</string>
+  <string name="morphe_preview_views">1.2հ դիտում</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Միշտ ցույց տալ «Թաքցնել»-ը</string>
   <string name="morphe_always_show_hide_summary">Ցույց է տալիս «Թաքցնել»-ը հոսքի գրառումների մենյուում, ինչպես նաև երբ Reddit-ը ցույց է տալիս առաջարկի տարբերակներ, օրինակ՝ «Ցույց տալ նմանատիպ ավելի քիչ գրառումներ»</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Ցույց է տալիս գրառում ստեղծելու կոճակը համայնքներում, երբ «Ստեղծել»-ը հեռացված է նավիգացիայի տողից</string>
   <string name="morphe_subreddit_create_button_label">Ստեղծել գրառում</string>
   <string name="morphe_subreddit_create_button_description">Ստեղծել գրառում r/%s-ում</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Թաքցնել \"Մարդիկ նաև փնտրում են\" բաժինը</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Թաքցնում է \"Մարդիկ նաև փնտրում են\" բաժինը որոնման արդյունքներից</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Թաքցնել \"Ձեզ համար\" որոնման առաջարկները</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Թաքցնում է \"Ձեզ համար\" բաժինը որոնումը բացելիս</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Թաքցնել ամրացված գրառումները</string>
   <string name="morphe_hide_pinned_posts_summary">Թաքցնում է ամրացված գրառումները subreddit-ների լենտաներում</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Անջատել սքրինշոթի պատուհանը</string>
   <string name="morphe_disable_screenshot_popup_summary">Անջատում է պատուհանը, որը հայտնվում է սքրինշոթ անելիս</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Գլխավոր էջի որոնման տողի բարձրությունը</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (լռելյայն)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Գլխավոր էջի որոնման տողի կոնտուրը</string>
+  <string name="morphe_search_bar_outline_entry_original">Օրիգինալ</string>
+  <string name="morphe_search_bar_outline_entry_gray">Մոխրագույն</string>
+  <string name="morphe_search_bar_outline_entry_theme">Թեմայի շեշտադրման գույնը (մոխրագույն, եթե շեշտադրումը սահմանված չէ)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Թաքցնել որոնման տողի լոգոն</string>
   <string name="morphe_hide_search_bar_logo_summary">Թաքցնում է Reddit-ի լոգոն որոնման տողում</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Բաց նարնջագույն</string>
   <string name="morphe_theme_entry_light_red">Բաց կարմիր</string>
   <string name="morphe_theme_accent_title">Շեշտադրվող գույն</string>
-  <string name="morphe_theme_accent_summary">Հղումներ, ընդգծումներ, ձայներ և լրացված կոճակներ</string>
+  <string name="morphe_theme_accent_summary">Հղումներ, ընդգծումներ և լրացված կոճակներ</string>
   <string name="morphe_theme_accent_color_title">Անհատական շեշտադրվող գույն</string>
-  <string name="morphe_theme_accent_color_summary">Հղումների, ընդգծումների, դրական ձայների նարնջագույնի և լցված կոճակների գույնը</string>
+  <string name="morphe_theme_accent_color_summary">Հղումների, ընդգծումների և լրացված կոճակների գույնը</string>
   <string name="morphe_theme_dark_title">Մութ թեմա. հիմնական ֆոն</string>
   <string name="morphe_theme_dark_ai_hint">Փոխեք մութ ռեժիմի էջի գույնը, ներառյալ մաքուր սև AMOLED-ը կամ Catppuccin-ը</string>
   <string name="morphe_theme_dark_summary">Հրապարակման էջ, հրապարակումներ և մեկնաբանություններ</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">Լուսավոր թեմայի որոնման դաշտը, կոճակները և բարձրացված վանդակները</string>
   <string name="morphe_theme_logo_title">Գունավորել Reddit-ի լոգոն</string>
   <string name="morphe_theme_logo_summary">Reddit-ի լոգոն օգտագործում է շեշտադրվող գույնը՝ նարնջագույնի փոխարեն: Անհատական շեշտադրվող գույնի դեպքում այն օգտագործում է ձեր պաստառի հիմնական գույնը</string>
+  <string name="morphe_theme_upvote_title">Դրական ձայների գույնը</string>
+  <string name="morphe_theme_upvote_summary">Դրական ձայները օգտագործում են շեշտադրման գույնը նարնջագույնի փոխարեն</string>
   <string name="morphe_theme_cards_title">Թեմաներ</string>
   <string name="morphe_theme_cards_hint">Մեկ հպումով սահմանվում են բոլոր գույները</string>
   <string name="morphe_theme_card_theme">%s թեմա</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">Վերևի տողը, ներդիրները և գրառումների շուրջը գտնվող տարածքը</string>
   <string name="morphe_theme_role_background_hint">Գրառման թերթիկը, գրառումները և մեկնաբանությունները</string>
   <string name="morphe_theme_role_boxes_hint">Պատկերներ, ավատարներ, համայնքի սիկոններ և լրացված դաշտեր</string>
-  <string name="morphe_theme_role_accent_hint">Հղումներ, Միանալ, ձայնարկում և ընտրված ներդիրը</string>
+  <string name="morphe_theme_role_accent_hint">Հղումներ, Միանալ և ընտրված ներդիրը</string>
   <string name="morphe_theme_picker_both">%s · լուսավոր և մութ</string>
   <string name="morphe_theme_picker_light">%s · լուսավոր</string>
   <string name="morphe_theme_picker_dark">%s · մութ</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">Պատկերակներ և ավատարներ</string>
   <string name="morphe_appearance_section_post_cards_title">Հոսքի և գրառումների քարտեր</string>
   <string name="morphe_appearance_post_cards_screen_summary">Քարտերի ոճ, կլորացված քարտեր, մեդիայի չափս և պլանշետի ցանց</string>
+  <string name="morphe_appearance_section_shapes_title">Ձևեր և տեքստ</string>
+  <string name="morphe_appearance_shapes_screen_summary">Անկյուններ, ավատարներ և վերնագրեր</string>
   <string name="morphe_appearance_section_theme_title">Թեմա</string>
   <string name="morphe_appearance_theme_screen_summary">Թեմաներ, նախադիտում և գույներ</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit-ի այս տեղադրումը նվազեցվել է &lt;b&gt;%1$s&lt;/b&gt; տարբերակից &lt;b&gt;%2$s&lt;/b&gt; տարբերակի

@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Kualiti tertinggi dihantar ke peranti Cast. Ia memainkan kualiti yang lebih rendah apabila rangkaian perlahan</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Prapenimbal semasa casting</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Memuatkan sehingga 20 saat lebih awal, untuk mengurangkan penurunan kualiti pada sambungan dengan kependaman tinggi. Mencari mungkin menggunakan data tambahan</string>
+  <string name="morphe_cast_ad_free_speakers_title">Tunjukkan pembesar suara dalam menu Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Juga menyenaraikan pembesar suara Cast, pasangan stereo dan kumpulan pembesar suara. Memilih satu daripadanya hanya memainkan audio video tersebut</string>
   <string name="morphe_cast_ad_free_stop">Hentikan penghantaran</string>
   <string name="morphe_disable_tv_autoconnect_title">Nyahaktifkan sambungan TV automatik</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplikasi tidak akan menyambung sendiri ke TV yang memainkan video dengan akaun yang sama, dan tidak akan membuka alat kawalan jauh TV</string>
@@ -210,6 +212,9 @@ Folder eksport: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Mengetik dan menahan di mana-mana pada video suapan akan membuka menunya</string>
   <string name="morphe_feed_watch_later_button_title">Tunjukkan butang Tonton kemudian pada imej kenit</string>
   <string name="morphe_feed_watch_later_button_summary">Butang Tonton kemudian dipaparkan pada imej kecil video feed, dengan tanda semak jika video disimpan. Mengetiknya akan menyimpan atau mengeluarkan video, dan mengetik serta menahannya akan membuka Simpan ke senarai main</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Susunan menu video suapan</string>
+  <string name="morphe_feed_flyout_order_summary">Seret item untuk mengubah susunannya dalam menu flyout video dalam suapan</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Maklum balas sentuhan</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Matikan haptik bab</string>
@@ -810,6 +815,8 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ini akan menyembunyikan bar navigasi sepenuhnya, termasuk tab 'Anda'.
 
 Untuk mengakses Tetapan, dayakan butang Tetapan melalui Navigasi → Bar alat → Tunjukkan butang Tetapan"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Sorokkan butang Mesej</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Sorokkan titik kandungan baharu</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Sorokkan butang Pemberitahuan</string>
@@ -2932,6 +2939,9 @@ Rakaman automatik terhenti dalam mod inkognito, apabila identiti akaun tidak ter
   <string name="morphe_restore_old_speed_menu_title">Pulihkan menu kelajuan main balik lama</string>
   <string name="morphe_speed_tap_and_hold_title">Ketik dan tahan kelajuan main balik</string>
   <string name="morphe_speed_tap_and_hold_summary">Tetapkan pengganda kelajuan apabila menekan dan menahan skrin, tetapkan kepada 0 untuk menyahaktifkan</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Tunjukkan masa yang tinggal</string>
+  <string name="morphe_show_remaining_time_summary">Menunjukkan masa yang tinggal pada kelajuan main balik semasa bersebelahan dengan panjang video</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Gunakan kelajuan biasa untuk muzik</string>
   <string name="morphe_disable_playback_speed_music_summary">Sentiasa mainkan video muzik pada kelajuan 1.0x</string>

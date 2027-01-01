@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Höchste Qualität wird an das Cast-Gerät gesendet. Bei langsamer Netzwerkverbindung werden niedrigere Qualitäten abgespielt</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Vorabpuffern während des Castens</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Lädt bis zu 20 Sekunden im Voraus, um Qualitätsabfälle bei Verbindungen mit hoher Latenz zu reduzieren. Das Springen in Videos kann zusätzliche Daten verbrauchen</string>
+  <string name="morphe_cast_ad_free_speakers_title">Lautsprecher im Cast-Menü anzeigen</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Listet außerdem Cast-Lautsprecher, Stereo-Paare und Lautsprechergruppen auf. Bei Auswahl eines Elements wird nur der Ton des Videos wiedergegeben</string>
   <string name="morphe_cast_ad_free_stop">Übertragung stoppen</string>
   <string name="morphe_disable_tv_autoconnect_title">Automatische TV-Verbindung deaktivieren</string>
   <string name="morphe_disable_tv_autoconnect_summary">Die App verbindet sich nicht automatisch mit einem Fernseher, auf dem ein Video mit demselben Konto abgespielt wird, und öffnet nicht die Fernbedienung des Fernsehers</string>
@@ -210,6 +212,9 @@ Exportordner: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Das Tippen und Gedrückthalten irgendwo auf einem Feed-Video öffnet dessen Menü</string>
   <string name="morphe_feed_watch_later_button_title">Schaltfläche \"Später ansehen\" auf Vorschaubildern anzeigen</string>
   <string name="morphe_feed_watch_later_button_summary">Eine „Später ansehen“-Schaltfläche wird auf den Thumbnails von Feed-Videos angezeigt, mit einem Häkchen, wenn das Video gespeichert ist. Durch Tippen wird das Video gespeichert oder entfernt, und durch Tippen und Halten wird „Zur Playlist hinzufügen“ geöffnet</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Reihenfolge des Feed-Videomenüs</string>
+  <string name="morphe_feed_flyout_order_summary">Ziehe die Elemente, um deren Reihenfolge im Video-Flyout-Menü in Feeds zu ändern</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptisches Feedback</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Kapitelhaptik deaktivieren</string>
@@ -810,6 +815,8 @@ Um auf die Einstellungen zuzugreifen, aktivieren Sie die Einstellungen-Schaltfl�
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Diese Einstellung blendet die Navigationsleiste vollständig aus, einschließlich des Tabs \"Du\".
 
 Um auf die Einstellungen zuzugreifen, aktiviere den Einstellungen-Button über Navigation → Toolbar → Einstellungen-Button anzeigen"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Nachrichten-Button ausblenden</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Punkt für neue Inhalte ausblenden</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Schaltfläche „Benachrichtigungen“ ausblenden</string>
@@ -2932,6 +2939,9 @@ Die automatische Aufzeichnung stoppt im Inkognito-Modus, wenn die Kontoidentitä
   <string name="morphe_restore_old_speed_menu_title">Altes Wiedergabegeschwindigkeitsmenü wiederherstellen</string>
   <string name="morphe_speed_tap_and_hold_title">Wiedergabegeschwindigkeit durch Tippen und Halten</string>
   <string name="morphe_speed_tap_and_hold_summary">Lege den Geschwindigkeitsmultiplikator beim Drücken und Halten des Bildschirms fest. Setze ihn auf 0, um ihn zu deaktivieren</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Verbleibende Zeit anzeigen</string>
+  <string name="morphe_show_remaining_time_summary">Zeigt die verbleibende Zeit bei der aktuellen Wiedergabegeschwindigkeit neben der Videolänge an</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Verwende normale Geschwindigkeit für Musik</string>
   <string name="morphe_disable_playback_speed_music_summary">Spiele Musikvideos immer mit 1,0-facher Geschwindigkeit ab</string>

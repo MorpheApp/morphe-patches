@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Matēts</string>
   <string name="morphe_post_card_buttons_entry_clear">Tīrs</string>
   <string name="morphe_post_card_buttons_entry_color">Krāsa</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Figūru un virsrakstu priekšskats</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Stūru stils</string>
+  <string name="morphe_corner_style_summary">Cik noapaļas ir kastes, attēli, lapas un izvēlnes. Apļi un kapsulasveida pogas paliek nemainīti</string>
+  <string name="morphe_corner_style_entry_reddit">Reddit noklusējums</string>
+  <string name="morphe_corner_style_entry_rounder">Apaļāks</string>
+  <string name="morphe_corner_style_entry_expressive">Ekspresīvs</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Avatāra forma</string>
+  <string name="morphe_avatar_shape_summary">Apaļo lietotāju un kopienas attēlu forma</string>
+  <string name="morphe_avatar_shape_entry_reddit">Reddit noklusējums</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Mīksts kvadrāts</string>
+  <string name="morphe_avatar_shape_entry_square">Kvadrāts</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Virsraksta stils</string>
+  <string name="morphe_title_style_summary">Lapas virsrakstu un galveno virsrakstu izmērs un biezums. ierakstu virsraksti paliek nemainīti</string>
+  <string name="morphe_title_style_entry_reddit">Reddit noklusējums</string>
+  <string name="morphe_title_style_entry_larger">Lielāks</string>
+  <string name="morphe_title_style_entry_expressive">Izteiksmīgs</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Augstas kvalitātes avatari</string>
   <string name="morphe_high_quality_avatars_summary">Rāda lietotāju avatarus pilnā izšķirtspējā</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Platums</string>
   <string name="morphe_glass_navigation_bar_width_summary">Navigācijas joslas un tās pogu platums tālruņos</string>
   <string name="morphe_navigation_bar_preview">Navigācijas joslas priekšskats</string>
+  <string name="morphe_top_bar_preview_home">Augšējās joslas priekšskatījums</string>
+  <string name="morphe_top_bar_preview_scrolling">Statusslāņa priekšskatījums</string>
+  <string name="morphe_top_bar_preview_community">Kopienas galvene priekšskatījums</string>
+  <string name="morphe_home_tabs_preview">Sākuma plūsmas cilneņu priekšskatījums</string>
+  <string name="morphe_search_bar_preview">Meklēšanas joslas priekšskatījums</string>
+  <string name="morphe_home_tab_for_you">Tev</string>
+  <string name="morphe_home_tab_following">Sekot</string>
+  <string name="morphe_search_bar_preview_ask">Prasīt</string>
+  <string name="morphe_post_buttons_preview">Ieraksta pogu priekšskatījums</string>
+  <string name="morphe_post_details_preview">Ierakstu priekšskatījums plūsmā</string>
+  <string name="morphe_comment_preview">Komentāru priekšskatījums</string>
+  <string name="morphe_preview_flair">Flair</string>
+  <string name="morphe_preview_views">1,2k skatījumi</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Vienmēr rādīt \"Slēpt\"</string>
   <string name="morphe_always_show_hide_summary">Rāda \"Slēpt\" plūsmas ierakstu izvēlnē, kā arī gadījumos, kad Reddit rāda rekomendācijas, piemēram, \"Rādīt mazāk šādu ierakstu\"</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Kopienās rāda pogu \"Izveidot ierakstu\", ja vienums \"Izveidot\" ir noņemts no navigācijas joslas</string>
   <string name="morphe_subreddit_create_button_label">Izveidot ierakstu</string>
   <string name="morphe_subreddit_create_button_description">Izveidot ierakstu r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Slēpt sadaļu \"Citi meklē arī\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Slēpj sadaļu \"Citi meklē arī\" no meklēšanas rezultātiem</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Slēpt meklēšanas ieteikumus \"Tev\"</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Slēpj sadaļu \"Tev\", atverot meklēšanu</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Slēpt piespraustos ierakstus</string>
   <string name="morphe_hide_pinned_posts_summary">Slēpj piespraustos ierakstus subredditu plūsmēs</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Atslēgt ekrānuzņēmuma uznirstošo logu</string>
   <string name="morphe_disable_screenshot_popup_summary">Atslēgt uznirstošo logu, kas parādās, veicot ekrānuzņēmumu</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Sākuma meklēšanas joslas augstums</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (noklusējums)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Sākuma meklēšanas joslas kontūra</string>
+  <string name="morphe_search_bar_outline_entry_original">Oriģināls</string>
+  <string name="morphe_search_bar_outline_entry_gray">Pelēks</string>
+  <string name="morphe_search_bar_outline_entry_theme">Tēmas akcenta krāsa (pelēka, ja akcents nav iestatīts)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Slēpt meklēšanas joslas logo</string>
   <string name="morphe_hide_search_bar_logo_summary">Slēpj Reddit logo meklēšanas joslā</string>
@@ -609,9 +654,9 @@ To nevar izslēgt lietotnē. To var atsaukt, tikai izdzēšot lietotnes datus"</
   <string name="morphe_theme_entry_light_orange">Gaiši oranžs</string>
   <string name="morphe_theme_entry_light_red">Gaiši sarkans</string>
   <string name="morphe_theme_accent_title">Akcentkrāsa</string>
-  <string name="morphe_theme_accent_summary">Saites, izceltumi, balsošanas \"par\" un aizpildītas pogas</string>
+  <string name="morphe_theme_accent_summary">Saites, izceltumi un aizpildītas pogas</string>
   <string name="morphe_theme_accent_color_title">Pielāgota akcentkrāsa</string>
-  <string name="morphe_theme_accent_color_summary">Saites, izceltumu, balsošanas oranžās krāsas un aizpildīto pogu krāsa</string>
+  <string name="morphe_theme_accent_color_summary">Saišu, izceltumu un aizpildīto pogu krāsa</string>
   <string name="morphe_theme_dark_title">Tumšā tēma: galvenais fons</string>
   <string name="morphe_theme_dark_ai_hint">Mainīt tumšā režīma lapas krāsu, ieskaitot tīru melnu AMOLED vai Catppuccin</string>
   <string name="morphe_theme_dark_summary">Ierakstu lapa, ieraksti un komentāri</string>
@@ -639,6 +684,8 @@ To nevar izslēgt lietotnē. To var atsaukt, tikai izdzēšot lietotnes datus"</
   <string name="morphe_theme_light_secondary_color_summary">Gaišās tēmas meklēšanas lauks, pogas un izceltie laukumi</string>
   <string name="morphe_theme_logo_title">Krāsojiet Reddit logotipu</string>
   <string name="morphe_theme_logo_summary">Reddit logotipā tiek izmantota akcenta krāsa oranžās krāsas vietā. Izmantojot pielāgotu akcenta krāsu, tiek izmantota jūsu tapetes galvenā krāsa</string>
+  <string name="morphe_theme_upvote_title">Balsošanas \"par\" krāsa</string>
+  <string name="morphe_theme_upvote_summary">Balsošanai \"par\" tiek izmantota akcenta krāsa vietā oranžās</string>
   <string name="morphe_theme_cards_title">Tēmas</string>
   <string name="morphe_theme_cards_hint">Viens pieskarums iestatīs visas krāsas</string>
   <string name="morphe_theme_card_theme">%s tēma</string>
@@ -658,7 +705,7 @@ To nevar izslēgt lietotnē. To var atsaukt, tikai izdzēšot lietotnes datus"</
   <string name="morphe_theme_role_canvas_hint">Augšējā josla, cilnes un zona ap ierakstiem</string>
   <string name="morphe_theme_role_background_hint">Ierakstu lapa, ieraksti un komentāri</string>
   <string name="morphe_theme_role_boxes_hint">Attēli, avatari, kopienas ikonas un aizpildīti lauki</string>
-  <string name="morphe_theme_role_accent_hint">Saites, Pievienoties, pozitīvās vērtēšanas un atlasītā cilne</string>
+  <string name="morphe_theme_role_accent_hint">Saites, \"Pievienoties\" un atlasītā cilne</string>
   <string name="morphe_theme_picker_both">%s · gaišs un tumšs</string>
   <string name="morphe_theme_picker_light">%s · gaišs</string>
   <string name="morphe_theme_picker_dark">%s · tumšs</string>
@@ -852,6 +899,8 @@ To nevar izslēgt lietotnē. To var atsaukt, tikai izdzēšot lietotnes datus"</
   <string name="morphe_appearance_section_icons_title">Ikonas un avatāri</string>
   <string name="morphe_appearance_section_post_cards_title">Plūsmas un ierakstu kartītes</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kartītes stils, noapaļotas kartītes, multivides izmērs un planšetdatora režģis</string>
+  <string name="morphe_appearance_section_shapes_title">Formas un teksts</string>
+  <string name="morphe_appearance_shapes_screen_summary">Stūri, avatari un virsraksti</string>
   <string name="morphe_appearance_section_theme_title">Motīvs</string>
   <string name="morphe_appearance_theme_screen_summary">Motīvi, priekšskatījums un krāsas</string>
   <string name="morphe_app_downgrade_dialog_message">"Šī Reddit instalācija tika pazemināta no &lt;b&gt;%1$s&lt;/b&gt; uz &lt;b&gt;%2$s&lt;/b&gt;

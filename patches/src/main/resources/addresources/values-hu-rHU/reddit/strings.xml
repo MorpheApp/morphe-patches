@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Matt</string>
   <string name="morphe_post_card_buttons_entry_clear">Átlátszó</string>
   <string name="morphe_post_card_buttons_entry_color">Színes</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Az alakok és a címek előnézete</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Sarkok stílusa</string>
+  <string name="morphe_corner_style_summary">Hogy mennyire legyenek lekerekítve a dobozok, képek, lapok és menük. A körök és a kapszul alakú gombok változatlanok maradnak</string>
+  <string name="morphe_corner_style_entry_reddit">Reddit alapértelmezett</string>
+  <string name="morphe_corner_style_entry_rounder">Lekerekített</string>
+  <string name="morphe_corner_style_entry_expressive">Kifejezleyici</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Avatár alakja</string>
+  <string name="morphe_avatar_shape_summary">A kerek felhasználói és közösségi képek alakja</string>
+  <string name="morphe_avatar_shape_entry_reddit">Reddit alapértelmezett</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Lágy négyzet</string>
+  <string name="morphe_avatar_shape_entry_square">Négyzet</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Címstílus</string>
+  <string name="morphe_title_style_summary">Az oldalcímek és fejlécek mérete és súlya. A bejegyzések címei változatlanok maradnak</string>
+  <string name="morphe_title_style_entry_reddit">Reddit alapértelmezett</string>
+  <string name="morphe_title_style_entry_larger">Nagyobb</string>
+  <string name="morphe_title_style_entry_expressive">Kifejező</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kiváló minőségű avatarok</string>
   <string name="morphe_high_quality_avatars_summary">A felhasználói avatarokat teljes felbontásban jeleníti meg</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Szélesség</string>
   <string name="morphe_glass_navigation_bar_width_summary">A navigációs sáv és annak gombjainak szélessége telefonokon</string>
   <string name="morphe_navigation_bar_preview">A navigációs sáv előnézete</string>
+  <string name="morphe_top_bar_preview_home">A felső sáv előnézete</string>
+  <string name="morphe_top_bar_preview_scrolling">Az állapotjelző sáv előnézete</string>
+  <string name="morphe_top_bar_preview_community">Egy közösségi fejléc előnézete</string>
+  <string name="morphe_home_tabs_preview">A kezdőoldal feed füleinek előnézete</string>
+  <string name="morphe_search_bar_preview">A keresősáv előnézete</string>
+  <string name="morphe_home_tab_for_you">Neked</string>
+  <string name="morphe_home_tab_following">Követett</string>
+  <string name="morphe_search_bar_preview_ask">Kérdés</string>
+  <string name="morphe_post_buttons_preview">A bejegyzés gombjai előnézete</string>
+  <string name="morphe_post_details_preview">A feed bejegyzéseinek előnézete</string>
+  <string name="morphe_comment_preview">Hozzászólások előnézete</string>
+  <string name="morphe_preview_flair">Flair</string>
+  <string name="morphe_preview_views">1,2 ezer megtekintés</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Mindig mutasd az Elrejtést</string>
   <string name="morphe_always_show_hide_summary">Megjeleníti a „Elrejtés” opciót a feed bejegyzések menüjében, valamint akkor is, amikor a Reddit ajánlási lehetőségeket mutat, például a „Kevesebb ilyen bejegyzés” lehetőséget</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Bejegyzés létrehozása gombot jelenít meg a közösségekben, ha a Létrehozás eltávolítva van a navigációs sávból</string>
   <string name="morphe_subreddit_create_button_label">Bejegyzés létrehozása</string>
   <string name="morphe_subreddit_create_button_description">Bejegyzés létrehozása az r/%s közösségben</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">„Ezt is keresték mások” szakasz elrejtése</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Elrejti a „Ezt is keresték mások” szakaszt a keresési eredményekből</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">\"Neked\" keresési javaslatok elrejtése</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Elrejti a \"Neked\" szekciót a keresés megnyitásakor</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Rögzített bejegyzések elrejtése</string>
   <string name="morphe_hide_pinned_posts_summary">Elrejti a rögzített bejegyzéseket a subreddit feedekben</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Képernyőfotó-felugró párbeszéd letiltása</string>
   <string name="morphe_disable_screenshot_popup_summary">Letiltja a képernyőfotó készítésekor megjelenő felugró párbeszédet</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Kezdőoldal keresősáv magassága</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (alapértelmezett)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Kezdőlap keresősáv körvonal</string>
+  <string name="morphe_search_bar_outline_entry_original">Eredeti</string>
+  <string name="morphe_search_bar_outline_entry_gray">Szürke</string>
+  <string name="morphe_search_bar_outline_entry_theme">Téma hangsúlyszín (szürke, ha nincs beállítva hangsúlyszín)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Keresősáv logójának elrejtése</string>
   <string name="morphe_hide_search_bar_logo_summary">Elrejti a Reddit logót a keresősávban</string>
@@ -609,9 +654,9 @@ Ez az alkalmazáson belül nem kapcsolható ki. Csak az alkalmazás adatainak t�
   <string name="morphe_theme_entry_light_orange">Világosnarancs</string>
   <string name="morphe_theme_entry_light_red">Világospiros</string>
   <string name="morphe_theme_accent_title">Kiemelőszín</string>
-  <string name="morphe_theme_accent_summary">Linkek, kiemelések, upvote-ok és kitöltött gombok</string>
+  <string name="morphe_theme_accent_summary">Linkek, kiemelések és kitöltött gombok</string>
   <string name="morphe_theme_accent_color_title">Egyéni kiemelő szín</string>
-  <string name="morphe_theme_accent_color_summary">A linkek, kiemelések, az upvote narancssárgája és a kitöltött gombok színe</string>
+  <string name="morphe_theme_accent_color_summary">Linkek, kiemelések és kitöltött gombok színe</string>
   <string name="morphe_theme_dark_title">Sötét téma: fő háttér</string>
   <string name="morphe_theme_dark_ai_hint">Módosítsa a sötét mód oldalszínét, beleértve a tiszta fekete AMOLED-et vagy a Catppuccint</string>
   <string name="morphe_theme_dark_summary">Bejegyzéslap, bejegyzések és hozzászólások</string>
@@ -639,6 +684,8 @@ Ez az alkalmazáson belül nem kapcsolható ki. Csak az alkalmazás adatainak t�
   <string name="morphe_theme_light_secondary_color_summary">A világos téma keresőmezője, gombjai és emelt dobozai</string>
   <string name="morphe_theme_logo_title">Színezd a Reddit logóját</string>
   <string name="morphe_theme_logo_summary">A Reddit logó a narancssárga helyett a kiemelő színt használja. Egyéni kiemelő szín esetén a háttérképed elsődleges színét használja</string>
+  <string name="morphe_theme_upvote_title">Upvote-ok színe</string>
+  <string name="morphe_theme_upvote_summary">A lájkolásoknál a kiemelt szín kerül használatra a narancs helyett</string>
   <string name="morphe_theme_cards_title">Témák</string>
   <string name="morphe_theme_cards_hint">Egy érintéssel minden szín beállítható</string>
   <string name="morphe_theme_card_theme">%s téma</string>
@@ -658,7 +705,7 @@ Ez az alkalmazáson belül nem kapcsolható ki. Csak az alkalmazás adatainak t�
   <string name="morphe_theme_role_canvas_hint">Felső sáv, lapok és a posztok körüli terület</string>
   <string name="morphe_theme_role_background_hint">A posztlap, a posztok és a kommentek</string>
   <string name="morphe_theme_role_boxes_hint">Képek, avatarok, közösségi ikonok és kitöltött mezők</string>
-  <string name="morphe_theme_role_accent_hint">Linkek, csatlakozás, upvote és a kijelölt lap</string>
+  <string name="morphe_theme_role_accent_hint">Linkek, csatlakozás és a kijelölt lap</string>
   <string name="morphe_theme_picker_both">%s · világos és sötét</string>
   <string name="morphe_theme_picker_light">%s · világos</string>
   <string name="morphe_theme_picker_dark">%s · sötét</string>
@@ -852,6 +899,8 @@ Ez az alkalmazáson belül nem kapcsolható ki. Csak az alkalmazás adatainak t�
   <string name="morphe_appearance_section_icons_title">Ikonok és profilképek</string>
   <string name="morphe_appearance_section_post_cards_title">Hírfolyam és bejegyzéskártyák</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kártyastílus, lekerekített kártyák, médiaméret és táblagép-rács</string>
+  <string name="morphe_appearance_section_shapes_title">Alakzatok és szöveg</string>
+  <string name="morphe_appearance_shapes_screen_summary">Sarkok, avatarok és címek</string>
   <string name="morphe_appearance_section_theme_title">Téma</string>
   <string name="morphe_appearance_theme_screen_summary">Témák, előnézet és színek</string>
   <string name="morphe_app_downgrade_dialog_message">"Ez a Reddit-telepítés a(z) &lt;b&gt;%1$s&lt;/b&gt; verzióról a(z) &lt;b&gt;%2$s&lt;/b&gt; verzióra lett visszaállítva

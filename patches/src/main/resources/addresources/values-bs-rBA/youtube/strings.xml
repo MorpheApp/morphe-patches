@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Najviši kvalitet se šalje na Cast uređaj. Reprodukuje se niži kvalitet kada je mreža spora</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Prebaferovanje tokom cast-a</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Učitava do 20 sekundi unaprijed kako bi se smanjio pad kvalitete na vezama sa visokom latencijom. Premotavanje može trošiti dodatne podatke</string>
+  <string name="morphe_cast_ad_free_speakers_title">Prikaži zvučnike u Cast meniju</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Također izlistava Cast zvučnike, stereo parove i grupe zvučnika. Odabirom jednog pušta se samo audio zapis videa</string>
   <string name="morphe_cast_ad_free_stop">Zaustavi castanje</string>
   <string name="morphe_disable_tv_autoconnect_title">Onemogući automatsko povezivanje na TV</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplikacija se neće sama povezivati na TV koji reproducira video s istim računom i neće otvarati daljinski upravljač TV-a</string>
@@ -210,6 +212,9 @@ Folder za izvoz: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Dodirivanjem i držanjem bilo gdje na videu u feed-u otvara se njegov meni</string>
   <string name="morphe_feed_watch_later_button_title">Prikaži dugme Gledaj kasnije na sličicama</string>
   <string name="morphe_feed_watch_later_button_summary">Dugme \"Pogledaj kasnije\" prikazuje se na sličicama videa u feedu, sa kvačicom ako je video sačuvan. Dodirivanjem se video čuva ili uklanja, a držanjem se otvara opcija \"Sačuvaj u plejlistu\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Redoslijed menija za videozapise u feedu</string>
+  <string name="morphe_feed_flyout_order_summary">Povucite stavke kako biste promijenili njihov redoslijed u flyout meniju za videozapise u feedovima</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptički povratni signal</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Onemogući haptiku za poglavlja</string>
@@ -810,6 +815,8 @@ Da biste pristupili Postavkama, omogućite dugme Postavke putem:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ovo potpuno sakriva navigacijsku traku, uključujući karticu \"Vi\".
 
 Da biste pristupili Postavkama, omogućite gumb Postavke putem Navigacija → Alatna traka → Prikaži gumb Postavke"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Sakrij dugme Poruke</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Sakrij tačku za novi sadržaj</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Sakrij dugme Obavještenja</string>
@@ -2932,6 +2939,9 @@ Automatsko snimanje prestaje u inkognito modu, kada identitet računa nije dostu
   <string name="morphe_restore_old_speed_menu_title">Vrati stari meni brzine reprodukcije</string>
   <string name="morphe_speed_tap_and_hold_title">Dodirnite i zadržite brzinu reprodukcije</string>
   <string name="morphe_speed_tap_and_hold_summary">Postavite množilac brzine pri pritiskanju i držanju ekrana, postavite na 0 da onemogućite</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Prikaži preostalo vrijeme</string>
+  <string name="morphe_show_remaining_time_summary">Prikazuje preostalo vrijeme pri trenutnoj brzini reprodukcije pored dužine videa</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Koristi normalnu brzinu za muziku</string>
   <string name="morphe_disable_playback_speed_music_summary">Uvijek puštaj muzičke spotove brzinom 1.0x</string>

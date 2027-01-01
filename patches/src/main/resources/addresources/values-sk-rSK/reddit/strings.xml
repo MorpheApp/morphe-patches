@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Zmrazené</string>
   <string name="morphe_post_card_buttons_entry_clear">Vyčistiť</string>
   <string name="morphe_post_card_buttons_entry_color">Farebná</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Náhľad tvarov a nadpisov</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Štýl rohov</string>
+  <string name="morphe_corner_style_summary">Nastavenie zaoblenia okenníkov, obrázkov, listov a menu. Kruhy a kapsulovité tlačidlá zostávajú nezmenené</string>
+  <string name="morphe_corner_style_entry_reddit">Predvolené nastavenie Redditu</string>
+  <string name="morphe_corner_style_entry_rounder">Zaoblený</string>
+  <string name="morphe_corner_style_entry_expressive">Ekspresívny</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Tvar avatara</string>
+  <string name="morphe_avatar_shape_summary">Tvar okrúhlych obrázkov používateľov a komunít</string>
+  <string name="morphe_avatar_shape_entry_reddit">Predvolené nastavenie Redditu</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Zjemnený štvorec</string>
+  <string name="morphe_avatar_shape_entry_square">Štvorec</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Štýl nadpisov</string>
+  <string name="morphe_title_style_summary">Veľkosť a hrúbka nadpisov stránok a hlavičiek. Názvy príspevkov zostanú beznámeny</string>
+  <string name="morphe_title_style_entry_reddit">Predvolené nastavenie Redditu</string>
+  <string name="morphe_title_style_entry_larger">Veľšie</string>
+  <string name="morphe_title_style_entry_expressive">Ekspresívne</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatary vo vysokej kvalite</string>
   <string name="morphe_high_quality_avatars_summary">Zobrazuje avatary používateľov v plnom rozlíšení</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Šírka</string>
   <string name="morphe_glass_navigation_bar_width_summary">Šírka navigačnej lišty a jej tlačidiel v telefónoch</string>
   <string name="morphe_navigation_bar_preview">Náhľad navigačnej lišty</string>
+  <string name="morphe_top_bar_preview_home">Náhľad horného panela</string>
+  <string name="morphe_top_bar_preview_scrolling">Náhľad status baru</string>
+  <string name="morphe_top_bar_preview_community">Náhľad hlavičky komunity</string>
+  <string name="morphe_home_tabs_preview">Náhľad zásahov domovského feedu</string>
+  <string name="morphe_search_bar_preview">Náhľad vyhľadávacieho panela</string>
+  <string name="morphe_home_tab_for_you">Pre vás</string>
+  <string name="morphe_home_tab_following">Sledované</string>
+  <string name="morphe_search_bar_preview_ask">Opýtať sa</string>
+  <string name="morphe_post_buttons_preview">Náhľad tlačidiel príspevku</string>
+  <string name="morphe_post_details_preview">Náhľad príspevkov vo feede</string>
+  <string name="morphe_comment_preview">Náhľad komentárov</string>
+  <string name="morphe_preview_flair">Flair</string>
+  <string name="morphe_preview_views">1,2 tis. videní</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Vždy zobraziť Skryť</string>
   <string name="morphe_always_show_hide_summary">Zobrazuje Skryť v menu príspevkov vo feede, takisto keď Reddit zobrazuje možnosti odporúčaní, ako napríklad \"Zobrazovať menej podobných príspevkov\"</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">V komunitách zobrazí tlačidlo Vytvoriť príspevok, keď je možnosť Vytvoriť odstránená z navigačného panela</string>
   <string name="morphe_subreddit_create_button_label">Vytvoriť príspevok</string>
   <string name="morphe_subreddit_create_button_description">Vytvoriť príspevok v r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Skryť sekciu \"Ľudia hľadajú tiež\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Skryje sekciu \"Ľudia hľadajú tiež\" z výsledkov vyhľadávania</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Skryť návrhy vyhľadávania „Pre vás“</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Pri otváraní vyhľadávania skryje sekciu „Pre vás“</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Skryť pripnuté príspevky</string>
   <string name="morphe_hide_pinned_posts_summary">Skryje pripnuté príspevky v feedoch subredditov</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Vypnúť zobrazovanie upozornenia na snímku obrazovky</string>
   <string name="morphe_disable_screenshot_popup_summary">Vypne upozornenie, ktoré sa zobrazí pri vytváraní snímky obrazovky</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Výška vyhľadávacieho panela na domovskej stránke</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (predvolené)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Obrys vyhľadávacieho panela domovskej obrazovky</string>
+  <string name="morphe_search_bar_outline_entry_original">Pôvodná</string>
+  <string name="morphe_search_bar_outline_entry_gray">Šedá</string>
+  <string name="morphe_search_bar_outline_entry_theme">Akcent témy (šedá, ak nie je nastavený akcent)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Skryť logo vo vyhľadávacom paneli</string>
   <string name="morphe_hide_search_bar_logo_summary">Skryje logo Reddit vo vyhľadávacom paneli</string>
@@ -609,9 +654,9 @@ V aplikácii sa to nedá vypnúť. Zvrátiť to môžete len vymazaním údajov 
   <string name="morphe_theme_entry_light_orange">Svetlooranžová</string>
   <string name="morphe_theme_entry_light_red">Svetločervená</string>
   <string name="morphe_theme_accent_title">Akcentová farba</string>
-  <string name="morphe_theme_accent_summary">Odkazy, zvýraznenia, hlasy nahor a vyplnené tlačidlá</string>
+  <string name="morphe_theme_accent_summary">Odkazy, zvýraznenia a vyplnené tlačidlá</string>
   <string name="morphe_theme_accent_color_title">Vlastná akcentová farba</string>
-  <string name="morphe_theme_accent_color_summary">Farba odkazov, zvýraznení, oranžovej farby hlasovania nahor a vyplnených tlačidiel</string>
+  <string name="morphe_theme_accent_color_summary">Farba odkazov, zvýraznení a vyplnených tlačidiel</string>
   <string name="morphe_theme_dark_title">Tmavá téma: hlavné pozadie</string>
   <string name="morphe_theme_dark_ai_hint">Zmeňte farbu stránky v tmavom režime, vrátane čistej čiernej AMOLED alebo Catppuccin</string>
   <string name="morphe_theme_dark_summary">List príspevkov, príspevky a komentáre</string>
@@ -639,6 +684,8 @@ V aplikácii sa to nedá vypnúť. Zvrátiť to môžete len vymazaním údajov 
   <string name="morphe_theme_light_secondary_color_summary">Vyhľadávacie pole, tlačidlá a vyvýšené boxy svetlej témy</string>
   <string name="morphe_theme_logo_title">Farebne upraviť logo Redditu</string>
   <string name="morphe_theme_logo_summary">Logo Redditu využíva akcentovú farbu namiesto oranžovej. V prípade vlastnej akcentovej farby využíva primárnu farbu vašej tapety</string>
+  <string name="morphe_theme_upvote_title">Farba hlasov nahor</string>
+  <string name="morphe_theme_upvote_summary">Hlasy nahor používajú akcentovú farbu namiesto oranžovej</string>
   <string name="morphe_theme_cards_title">Motívy</string>
   <string name="morphe_theme_cards_hint">Jedným klepnutím nastavíte každú farbu</string>
   <string name="morphe_theme_card_theme">Téma %s</string>
@@ -658,7 +705,7 @@ V aplikácii sa to nedá vypnúť. Zvrátiť to môžete len vymazaním údajov 
   <string name="morphe_theme_role_canvas_hint">Horná lišta, karty a oblasť okolo príspevkov</string>
   <string name="morphe_theme_role_background_hint">Vrstva príspevkov, príspevky a komentáre</string>
   <string name="morphe_theme_role_boxes_hint">Obrázky, avatary, ikony komunity a vyplnené polia</string>
-  <string name="morphe_theme_role_accent_hint">Odkazy, Pripojiť sa, hlasovať nahor a vybraná karta</string>
+  <string name="morphe_theme_role_accent_hint">Odkazy, Pripojiť sa a vybraná karta</string>
   <string name="morphe_theme_picker_both">%s · svetlá a tmavá</string>
   <string name="morphe_theme_picker_light">%s · svetlá</string>
   <string name="morphe_theme_picker_dark">%s · tmavá</string>
@@ -852,6 +899,8 @@ V aplikácii sa to nedá vypnúť. Zvrátiť to môžete len vymazaním údajov 
   <string name="morphe_appearance_section_icons_title">Ikony a avatary</string>
   <string name="morphe_appearance_section_post_cards_title">Kanál a karty príspevkov</string>
   <string name="morphe_appearance_post_cards_screen_summary">Štýl kariet, zaoblené karty, veľkosť médií a mriežka na tablete</string>
+  <string name="morphe_appearance_section_shapes_title">Tvary a text</string>
+  <string name="morphe_appearance_shapes_screen_summary">Rohy, avatary a nadpisy</string>
   <string name="morphe_appearance_section_theme_title">Motív</string>
   <string name="morphe_appearance_theme_screen_summary">Témy, náhľad a farby</string>
   <string name="morphe_app_downgrade_dialog_message">"Táto inštalácia Redditu bola znížená z &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;

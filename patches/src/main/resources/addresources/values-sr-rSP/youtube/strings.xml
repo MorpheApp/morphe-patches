@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Највиши квалитет се шаље на Cast уређај. Пуштају се нижи квалитети када је мрежа спора</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Пуферизација унапред током стримовања</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Учитава до 20 секунда унапред како би се смањило падање квалитета на везама са високим кашњењем. Премотавање може потрошити додатне податке</string>
+  <string name="morphe_cast_ad_free_speakers_title">Прикажи знимнике у Cast менију</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Такође излистава Cast знимнике, стерео парове и групе знимника. Избором једног пушта се само аудио звук видео записнка</string>
   <string name="morphe_cast_ad_free_stop">Заустави стримовање</string>
   <string name="morphe_disable_tv_autoconnect_title">Онемогући аутоматско повезивање на ТВ</string>
   <string name="morphe_disable_tv_autoconnect_summary">Апликација се не повезује самостално на ТВ који пушта видео са истим налогом и не отвара даљински управљач за ТВ</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">Додиривање и држање било где на видео снимку у фиду отвара његов мени</string>
   <string name="morphe_feed_watch_later_button_title">Прикажи дугме „Гледај касније“ на сличицима</string>
   <string name="morphe_feed_watch_later_button_summary">Дугме „Гледај касније“ се приказује на сличицама видео снимака у фиду, са знаком за потврду ако је видео сачуван. Додиром га чувате или уклањате видео, а додиром и држањем отвара се „Сачувај у плејлисту“</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Редослед менија за видео снимке у фиду</string>
+  <string name="morphe_feed_flyout_order_summary">Превуците ставке да промените њихов редослед у искакујућем менију за видео снимке у фидовима</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Вибрација при додиру</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Онемогући вибрацију поглавља</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ово потпуно скрива навигациону траку, укључујући картицу „Ви“.
 
 Да бисте приступили подешавањима, омогућите дугме за подешавања путем Навигација → Алатна трака → Прикажи дугме за подешавања"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Сакриј дугме „Поруке“</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Сакриј тачку новог садржаја</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Сакриј дугме „Обавештења“</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">Врати стари мени брзине репродукције</string>
   <string name="morphe_speed_tap_and_hold_title">Додирните и задржите брзину репродукције</string>
   <string name="morphe_speed_tap_and_hold_summary">Подесите помножилац брзине када притиснете и задржите екран, подесите на 0 да бисте деактивисали</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Прикажи преостало време</string>
+  <string name="morphe_show_remaining_time_summary">Приказује преостало време при тренутној брзини пуштања поред дужине видео записа</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Користите нормалну брзину за музику</string>
   <string name="morphe_disable_playback_speed_music_summary">Увек пуштај музичке спотове брзином 1,0x</string>

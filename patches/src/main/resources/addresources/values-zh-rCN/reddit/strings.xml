@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">磨砂</string>
   <string name="morphe_post_card_buttons_entry_clear">清除</string>
   <string name="morphe_post_card_buttons_entry_color">颜色</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">形状和标题的预览</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">圆角样式</string>
+  <string name="morphe_corner_style_summary">设置方框、图片、表格和菜单的圆角程度。圆形和药丸形按钮保持不变</string>
+  <string name="morphe_corner_style_entry_reddit">Reddit 默认值</string>
+  <string name="morphe_corner_style_entry_rounder">圆角</string>
+  <string name="morphe_corner_style_entry_expressive">富有表现力</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">头像形状</string>
+  <string name="morphe_avatar_shape_summary">圆形用户和社区图片的形状</string>
+  <string name="morphe_avatar_shape_entry_reddit">Reddit 默认</string>
+  <string name="morphe_avatar_shape_entry_soft_square">圆角矩形</string>
+  <string name="morphe_avatar_shape_entry_square">正方形</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">标题样式</string>
+  <string name="morphe_title_style_summary">页面标题和标题的大小和粗细。帖子标题保持不变</string>
+  <string name="morphe_title_style_entry_reddit">Reddit 默认</string>
+  <string name="morphe_title_style_entry_larger">更大</string>
+  <string name="morphe_title_style_entry_expressive">富有表现力</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">高质量头像</string>
   <string name="morphe_high_quality_avatars_summary">以全分辨率显示用户头像</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">宽度</string>
   <string name="morphe_glass_navigation_bar_width_summary">手机上导航栏及其按钮的宽度</string>
   <string name="morphe_navigation_bar_preview">导航栏预览</string>
+  <string name="morphe_top_bar_preview_home">顶部栏预览</string>
+  <string name="morphe_top_bar_preview_scrolling">状态栏预览</string>
+  <string name="morphe_top_bar_preview_community">社区页眉预览</string>
+  <string name="morphe_home_tabs_preview">首页 feed 标签页预览</string>
+  <string name="morphe_search_bar_preview">搜索栏预览</string>
+  <string name="morphe_home_tab_for_you">为您推荐</string>
+  <string name="morphe_home_tab_following">关注中</string>
+  <string name="morphe_search_bar_preview_ask">提问</string>
+  <string name="morphe_post_buttons_preview">帖子按钮预览</string>
+  <string name="morphe_post_details_preview">Feed 中帖子的预览</string>
+  <string name="morphe_comment_preview">评论预览</string>
+  <string name="morphe_preview_flair">标签</string>
+  <string name="morphe_preview_views">1.2k 次查看</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">始终显示“隐藏”</string>
   <string name="morphe_always_show_hide_summary">在动态帖子菜单中显示“隐藏”，以及在 Reddit 显示诸如“减少显示此类帖子”等推荐选项时显示</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">当导航栏中移除“创建”时，在社区中显示“创建帖子”按钮</string>
   <string name="morphe_subreddit_create_button_label">创建帖子</string>
   <string name="morphe_subreddit_create_button_description">在 r/%s 中创建帖子</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">隐藏“其他人还在搜索”板块</string>
   <string name="morphe_hide_people_also_search_for_section_summary">从搜索结果中隐藏“其他人还在搜索”板块</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">隐藏“为你推荐”搜索建议</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">打开搜索时隐藏“为你推荐”部分</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">隐藏置顶帖子</string>
   <string name="morphe_hide_pinned_posts_summary">在 subreddit 馈送中隐藏置顶帖子</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">禁用截图弹窗</string>
   <string name="morphe_disable_screenshot_popup_summary">禁用在截屏时出现的弹窗</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">首页搜索栏高度</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (默认)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">主页搜索栏轮廓</string>
+  <string name="morphe_search_bar_outline_entry_original">原始</string>
+  <string name="morphe_search_bar_outline_entry_gray">灰色</string>
+  <string name="morphe_search_bar_outline_entry_theme">主题强调色（未设置强调色时为灰色）</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">隐藏搜索栏徽标</string>
   <string name="morphe_hide_search_bar_logo_summary">隐藏搜索栏中的 Reddit 徽标</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">浅橙色</string>
   <string name="morphe_theme_entry_light_red">浅红色</string>
   <string name="morphe_theme_accent_title">强调色</string>
-  <string name="morphe_theme_accent_summary">链接、高亮、赞成票和填充按钮</string>
+  <string name="morphe_theme_accent_summary">链接、高亮和填充按钮</string>
   <string name="morphe_theme_accent_color_title">自定义强调色</string>
-  <string name="morphe_theme_accent_color_summary">链接、高亮、点赞橙色和填充按钮的颜色</string>
+  <string name="morphe_theme_accent_color_summary">链接、高亮和填充按钮的颜色</string>
   <string name="morphe_theme_dark_title">深色主题：主背景</string>
   <string name="morphe_theme_dark_ai_hint">更改深色模式的页面颜色，包括纯黑 AMOLED 或 Catppuccin</string>
   <string name="morphe_theme_dark_summary">帖子面板、帖子和评论</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">浅色主题的搜索字段、按钮和凸起框</string>
   <string name="morphe_theme_logo_title">为 Reddit 标志着色</string>
   <string name="morphe_theme_logo_summary">Reddit 标志将使用强调色而非橙色。使用自定义强调色时，它将使用壁纸的主色</string>
+  <string name="morphe_theme_upvote_title">点赞颜色</string>
+  <string name="morphe_theme_upvote_summary">点赞使用强调色而非橙色</string>
   <string name="morphe_theme_cards_title">主题</string>
   <string name="morphe_theme_cards_hint">一键设置所有颜色</string>
   <string name="morphe_theme_card_theme">%s 主题</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">顶栏、标签页以及帖子周围的区域</string>
   <string name="morphe_theme_role_background_hint">帖子页、帖子和评论</string>
   <string name="morphe_theme_role_boxes_hint">图片、头像、社区图标和已填充字段</string>
-  <string name="morphe_theme_role_accent_hint">链接、“加入”、顶赞和所选标签页</string>
+  <string name="morphe_theme_role_accent_hint">链接、“加入”和选中的标签页</string>
   <string name="morphe_theme_picker_both">%s · 浅色和深色</string>
   <string name="morphe_theme_picker_light">%s · 浅色</string>
   <string name="morphe_theme_picker_dark">%s · 深色</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">图标和头像</string>
   <string name="morphe_appearance_section_post_cards_title">信息流和帖子卡片</string>
   <string name="morphe_appearance_post_cards_screen_summary">卡片样式、圆角卡片、媒体大小和平板网格</string>
+  <string name="morphe_appearance_section_shapes_title">形状与文本</string>
+  <string name="morphe_appearance_shapes_screen_summary">圆角、头像与标题</string>
   <string name="morphe_appearance_section_theme_title">主题</string>
   <string name="morphe_appearance_theme_screen_summary">主题、预览和颜色</string>
   <string name="morphe_app_downgrade_dialog_message">"此 Reddit 安装版本已从 &lt;b&gt;%1$s&lt;/b&gt; 降级至 &lt;b&gt;%2$s&lt;/b&gt;

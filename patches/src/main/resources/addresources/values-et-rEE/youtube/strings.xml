@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast-seadmele saadetakse kõrgeim kvaliteet. Kui võrk on aeglane, esitatakse madalamad kvaliteed</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Eelpuhverdamine voimustamise ajal</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Laadib kuni 20 sekundit ette, et vähendada kvaliteedi langust kõrge viivusega ühendustel. Kerimine võib kasutada lisandandmeid</string>
+  <string name="morphe_cast_ad_free_speakers_title">Kuva kõlarid Cast-menüüs</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Loetleb ka Cast-kõlareid, stereopaare ja kõlarigruppe. Ühe valimine esitab ainult video heli</string>
   <string name="morphe_cast_ad_free_stop">Lõpeta castimine</string>
   <string name="morphe_disable_tv_autoconnect_title">Lülita automaatset TV-ühendust välja</string>
   <string name="morphe_disable_tv_autoconnect_summary">Rakendus ei ühendu automaatselt TV-ga, kus esitatakse videot sama kontoga, ega ava TV-kaugjuhatsut</string>
@@ -210,6 +212,9 @@ Ekspordikaust: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Video feedil puudutamine ja hoidmine avab selle menüü</string>
   <string name="morphe_feed_watch_later_button_title">Kuva \"Hiljem vaatamiseks\" nupp pisipiltedel</string>
   <string name="morphe_feed_watch_later_button_summary">Vooguvideode pisipiltidel on nähtav nupp \"Hiljem vaatamiseks\", mis on märgitud linnuks, kui video on salvestatud. Nupu vajutamine salvestab või eemaldab video ning nupu vajutamine ja hoidmine avab valiku \"Salvesta esitusloendisse\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Voo videomenüü järjestus</string>
+  <string name="morphe_feed_flyout_order_summary">Lohige üksusi, et muuta nende järjestust voode videoriputmenüüs</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptiline tagasiside</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Haptilise tagasiside keelamine peatükkide puhul</string>
@@ -810,6 +815,8 @@ Seadetele pääsemiseks aktiveerige seadete nupp järgmiselt:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"See peidab navigeerimisriba täielikult, sealhulgas vahekaardi \"Teie\".
 
 Seadetele ligipääsemiseks luba seadete nupp menüüs: Navigeerimine → Tööriistariba → Kuva seadete nupp"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Peida sõnumite nupp</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Peida uue sisu märk</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Peida nupu \"Teavitused\"</string>
@@ -863,7 +870,7 @@ Seadetele pääsemiseks aktiveerige seadete nupp järgmiselt:
   <string name="morphe_you_button_account_switcher_title">Konto vahetamise otsetee</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Konto vahetamise avamiseks hoia nuppu \"Teie\" pikka</string>
-  <string name="morphe_you_tab_icon_title">Nuunu nupu ikoon</string>
+  <string name="morphe_you_tab_icon_title">Teie nupu ikoon</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Konto pilt</string>
   <string name="morphe_you_tab_icon_entry_generic">Üldine kontoikoon</string>
   <string name="morphe_you_tab_icon_entry_library">Videokoogu ikoon ja nupu nimi on Kogu</string>
@@ -2932,6 +2939,9 @@ Automaatne salvestamine peatub incognito režiimis, kui konto identiteet pole sa
   <string name="morphe_restore_old_speed_menu_title">Taasta vana taasesitamise kiiruste menüü</string>
   <string name="morphe_speed_tap_and_hold_title">Puudutage ja hoidke all taasesitamise kiirus</string>
   <string name="morphe_speed_tap_and_hold_summary">Määrake kiiruse kordistaja ekraani vajutamisel ja all hoidmisel; keelamiseks määrake 0</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Kuvajäljueganik</string>
+  <string name="morphe_show_remaining_time_summary">Kuvab praeguse taasestuskiirusega jäänud aja video pikkuse kõrval</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Kasuta muusika puhul tavakiirust</string>
   <string name="morphe_disable_playback_speed_music_summary">Esita muusikavideoid alati kiirusega 1.0x</string>

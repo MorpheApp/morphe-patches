@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Seoltar an caighdeán is airde chuig an bhfeiste Cast. Má bhíonn an líonra mall, seinntear caighdeán níos ísle.</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Prebuffer le linn teilgthe</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Luchtaíonn sé go dtí 20 soicind chun tosaigh, chun turasanna cáilíochta a laghdú ar na nascanna le moill ard. Seans go n-úsáidfear sonraí breise nuair a bhíonn tú ag lorg</string>
+  <string name="morphe_cast_ad_free_speakers_title">Taispeáin cainteoirí sa roghchlár Cast असिस्टेंट</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Liostaíonn sé cainteoirí Cast, péireanna steario agus grúpaí cainteoirí freisin. Má roghnaítear ceann amháin, seilnítear audio an físeáin amháin</string>
   <string name="morphe_cast_ad_free_stop">Stop an teilgean</string>
   <string name="morphe_disable_tv_autoconnect_title">Díchumasaigh nasc uathoibríoch leis an teilifís</string>
   <string name="morphe_disable_tv_autoconnect_summary">Ní nascann an aip go huathoibríoch le teilifís a bhfuil físeán á sheinm uirthi tríd an gcuntas céanna, agus ní osclaíonn sí cianrialtán na teilifíse</string>
@@ -210,6 +212,9 @@ Fillteán easpórtála: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Má dhéanann tú sconadh agus coinneáil in áit ar bith ar fhíseán sa bhfotha, osclófar a roghchlár</string>
   <string name="morphe_feed_watch_later_button_title">Taispeáin an cnaipe \'Féach níos déanaí\' ar mhionsamhla</string>
   <string name="morphe_feed_watch_later_button_summary">Tá cnaipe ‘Féach níos déanaí’ le feiceáil ar mhionsamhla físeán sa bhfotha; bíonn marc seiceála air má tá an físeán sábháilte. Má dhéantar sconna air, sábhálfar an físeán nó bainfear é; má dhéantar sconna air agus é a choinneáil brúite, osclófar an rogha ‘Sábháil chuig seinmliosta’.</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Ordú roghchlár anuas físeáin i bhfothaí</string>
+  <string name="morphe_feed_flyout_order_summary">Tarraing na hítreima chun a n-ordú a athrú sa roghchlár anuas físeáin i bhfothaí</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Aiseolas haptaic</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Díchumasaigh haptaic caibidlí</string>
@@ -810,6 +815,8 @@ Chun rochtain a fháil ar na Socruithe, cuir an cnaipe Socruithe ar chumas trí:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Folaíonn sé seo an barra nascleanúna go hiomlán, an cluaisín 'Tú' san áireamh.
 
 Chun rochtain a fháil ar na Socruithe, cuir an cnaipe Socruithe ar fáil trí Nascleanúint → Barra Uirlisí → Taispeáin an cnaipe Socruithe"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Folaigh cnaipe Teachtaireachtaí</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Folaigh ponc ábhair nua</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Folaigh cnaipe Fógraí</string>
@@ -2932,6 +2939,9 @@ Stopann an taifeadadh uathoibríoch i mód incognito, nuair nach bhfuil sonraí 
   <string name="morphe_restore_old_speed_menu_title">Athchóirigh an sean-roghchlár luas athsheinm</string>
   <string name="morphe_speed_tap_and_hold_title">Tapáil agus coinnigh luas athsheinm</string>
   <string name="morphe_speed_tap_and_hold_summary">Socraigh an t-iolraitheoir luais agus an scáileán á bhrú agus á choinneáil, socraigh go 0 chun é a dhíchumasú</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Taispeáin an t-am atá fágtha</string>
+  <string name="morphe_show_remaining_time_summary">Taispeánann sé an t-am atá fágtha ag an luas seirbhíse current in aice le fad an fhíseáin</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Úsáid gnáthluas don cheol</string>
   <string name="morphe_disable_playback_speed_music_summary">Seinn físeáin cheoil i gcónaí ag luas 1.0x</string>

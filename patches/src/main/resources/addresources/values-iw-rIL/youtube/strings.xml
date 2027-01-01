@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">האיכות הגבוהה ביותר נשלחת למכשיר ה-Cast. במקרים של רשת איטית, יופעלו איכויות נמוכות יותר</string>
   <string name="morphe_cast_ad_free_read_ahead_title">טעינה מוקדמת בזמן שידור</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">טוען עד 20 שניות קדימה, כדי להפחית ירידות באיכות בחיבורים עם השהיה גבוהה. דילוגים עשויים להשתמש בנתונים נוספים</string>
+  <string name="morphe_cast_ad_free_speakers_title">הצג רמקולים בתפריט ההקרנה</string>
+  <string name="morphe_cast_ad_free_speakers_summary">מציג גם רמקולים להקרנה, זוגות סטריאו וקבוצות רמקולים. בחירת רמקול תפעיל רק את השמע של הסרטון</string>
   <string name="morphe_cast_ad_free_stop">הפסק שידור</string>
   <string name="morphe_disable_tv_autoconnect_title">ביטול חיבור אוטומטי לטלוויזיה</string>
   <string name="morphe_disable_tv_autoconnect_summary">האפליקציה לא תתחבר באופן עצמאי לטלוויזיה המריצה וידאו עם אותו חשבון, ולא תפתח את השלט של הטלוויזיה</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">הקשה והחזקה בכל מקום על סרטון בפיד פותחת את התפריט שלו</string>
   <string name="morphe_feed_watch_later_button_title">הצג כפתור \'צפייה מאוחרת\' בתמונות ממוזערות</string>
   <string name="morphe_feed_watch_later_button_summary">לחצן \"צפייה מאוחר יותר\" מופיע על התמונות הממוזערות של סרטוני הפיד, עם סימן וי אם הסרטון נשמר. לחיצה עליו שומרת או מסירה את הסרטון, ולחיצה ארוכה פותחת את \"שמירה לרשימת השמעה\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">סדר תפריט סרטוני הפיד</string>
+  <string name="morphe_feed_flyout_order_summary">גרור את הפריטים כדי לשנות את הסדר שלהם בתפריט הצף של הסרטונים בפידים</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">משוב ברטט</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">השבת משוב ברטט עבור פרקים</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"פעולה זו מסתירה לחלוטין את סרגל הניווט, כולל את לשונית \"אתה\".
 
 כדי לגשת להגדרות, הפעל את כפתור ההגדרות דרך ניווט ← סרגל כלים ← הצג כפתור הגדרות"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">הסתר לחצן הודעות</string>
   <string name="morphe_hide_navigation_new_content_dot_title">הסתר נקודת תוכן חדש</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">הסתר כפתור התראות</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">שחזר תפריט מהירות השמעה ישן</string>
   <string name="morphe_speed_tap_and_hold_title">הקש והחזק על מהירות ההפעלה</string>
   <string name="morphe_speed_tap_and_hold_summary">הגדר את מכפיל המהירות בעת לחיצה והחזקה על המסך, הגדר ל-0 כדי לבטל</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">הצג זמן שנותר</string>
+  <string name="morphe_show_remaining_time_summary">מציג את הזמן שנותר במהירות הניגון הנוכחית לצד אורך הסרטון</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">השתמש במהירות רגילה למוזיקה</string>
   <string name="morphe_disable_playback_speed_music_summary">נגן תמיד סרטוני מוזיקה במהירות 1.0x</string>

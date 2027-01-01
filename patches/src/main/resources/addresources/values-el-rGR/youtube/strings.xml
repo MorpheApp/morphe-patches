@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Αποστολή της υψηλότερης ποιότητας στη συσκευή Cast. Αναπαραγωγή χαμηλότερης ποιότητας όταν το δίκτυο είναι αργό</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Προφόρτωση κατά τη μετάδοση</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Φορτώνει έως και 20 δευτερόλεπτα μπροστά, για να μειώσει τις πτώσεις ποιότητας σε συνδέσεις με υψηλή καθυστέρηση. Η αναζήτηση ενδέχεται να χρησιμοποιήσει επιπλέον δεδομένα</string>
+  <string name="morphe_cast_ad_free_speakers_title">Εμφάνιση ηχείων στο μενού Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Εμφανίζει επίσης ηχεία Cast, στερεοφωνικά ζεύγη και ομάδες ηχείων. Η επιλογή ενός από αυτά αναπαράγει μόνο τον ήχο του βίντεο</string>
   <string name="morphe_cast_ad_free_stop">Διακοπή μεταφοράς</string>
   <string name="morphe_disable_tv_autoconnect_title">Απενεργοποίηση αυτόματης σύνδεσης με την τηλεόραση</string>
   <string name="morphe_disable_tv_autoconnect_summary">Η εφαρμογή δεν συνδέεται αυτόματα σε μια τηλεόραση που αναπαράγει ένα βίντεο με τον ίδιο λογαριασμό και δεν ανοίγει το τηλεχειριστήριο της τηλεόρασης</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">Το πάτημα παρατεταμένα οπουδήποτε σε ένα βίντεο της ροής ανοίγει το μενού του</string>
   <string name="morphe_feed_watch_later_button_title">Εμφάνιση κουμπιού Παρακολούθηση αργότερα στις μικρογραφίες</string>
   <string name="morphe_feed_watch_later_button_summary">Ένα κουμπί «Παρακολούθηση αργότερα» εμφανίζεται στις μικρογραφίες των βίντεο της ροής, με ένα σημάδι ελέγχου εάν το βίντεο έχει αποθηκευτεί. Πατώντας το, το βίντεο αποθηκεύεται ή αφαιρείται, και πατώντας και κρατώντας το, ανοίγει η επιλογή Αποθήκευση σε λίστα αναπαραγωγής</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Διάταξη μενού βίντεο στο feed</string>
+  <string name="morphe_feed_flyout_order_summary">Σύρετε τα στοιχεία για να αλλάξετε τη διάταξή τους στο αναδυόμενο μενού βίντεο στα feed</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Απόκριση δόνησης</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Απενεργοποίηση απόκρισης δόνησης κατά την αλλαγή κεφαλαίων</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Αυτό κρύβει πλήρως τη γραμμή πλοήγησης, συμπεριλαμβανομένης της καρτέλας \"Εσείς\".
 
 Για να έχετε πρόσβαση στις Ρυθμίσεις, ενεργοποιήστε το κουμπί Ρυθμίσεις μέσω Πλοήγηση → Γραμμή εργαλείων → Εμφάνιση κουμπιού Ρυθμίσεις"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Απόκρυψη κουμπιού \"Μηνύματα\"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Απόκρυψη κουκκίδας νέου περιεχομένου</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Απόκρυψη κουμπιού «Ειδοποιήσεις»</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">Επαναφορά παλιού μενού ταχύτητας αναπαραγωγής</string>
   <string name="morphe_speed_tap_and_hold_title">Πατήστε και κρατήστε την ταχύτητα αναπαραγωγής</string>
   <string name="morphe_speed_tap_and_hold_summary">Ορίστε τον πολλαπλασιαστή ταχύτητας όταν πατάτε και κρατάτε την οθόνη, ορίστε το σε 0 για να το απενεργοποιήσετε</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Εμφάνιση εναπομείναντος χρόνου</string>
+  <string name="morphe_show_remaining_time_summary">Εμφανίζει τον χρόνο που απομένει στην τρέχουσα ταχύτητα αναπαραγωγής δίπλα στη διάρκεια του βίντεο</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Χρήση κανονικής ταχύτητας για μουσική</string>
   <string name="morphe_disable_playback_speed_music_summary">Αναπαραγωγή μουσικών βίντεο πάντα σε ταχύτητα 1.0x</string>

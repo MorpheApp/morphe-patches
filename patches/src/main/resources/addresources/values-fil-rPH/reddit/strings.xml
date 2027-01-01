@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Frosted</string>
   <string name="morphe_post_card_buttons_entry_clear">Alisin</string>
   <string name="morphe_post_card_buttons_entry_color">Kulay</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Preview ng mga hugis at pamagat</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Estilo ng kanto</string>
+  <string name="morphe_corner_style_summary">Kung gaano kabilog ang mga box, larawan, sheet at menu. Mananatiling pareho ang mga bilog at pill button</string>
+  <string name="morphe_corner_style_entry_reddit">Default ng Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">Mas pabilog</string>
+  <string name="morphe_corner_style_entry_expressive">Expressive</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Hugis ng avatar</string>
+  <string name="morphe_avatar_shape_summary">Hugis ng mga bilog na larawan ng user at community</string>
+  <string name="morphe_avatar_shape_entry_reddit">Default ng Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Soft square</string>
+  <string name="morphe_avatar_shape_entry_square">Square</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Istilo ng pamagat</string>
+  <string name="morphe_title_style_summary">Laki at bigat ng mga pamagat at heading ng pahina. Mananatiling pareho ang mga pamagat ng post</string>
+  <string name="morphe_title_style_entry_reddit">Default ng Reddit</string>
+  <string name="morphe_title_style_entry_larger">Mas malaki</string>
+  <string name="morphe_title_style_entry_expressive">Expressive</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Mataas na kalidad na mga avatar</string>
   <string name="morphe_high_quality_avatars_summary">Nagpapakita ng mga avatar ng user sa full resolution</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Lapad</string>
   <string name="morphe_glass_navigation_bar_width_summary">Lapad ng navigation bar at ng mga button nito sa mga phone</string>
   <string name="morphe_navigation_bar_preview">Preview ng navigation bar</string>
+  <string name="morphe_top_bar_preview_home">Preview ng top bar</string>
+  <string name="morphe_top_bar_preview_scrolling">Preview ng status bar</string>
+  <string name="morphe_top_bar_preview_community">Preview ng community header</string>
+  <string name="morphe_home_tabs_preview">Preview ng mga tab ng home feed</string>
+  <string name="morphe_search_bar_preview">Preview ng search bar</string>
+  <string name="morphe_home_tab_for_you">Para sa Iyo</string>
+  <string name="morphe_home_tab_following">Sinusunod</string>
+  <string name="morphe_search_bar_preview_ask">Magtanong</string>
+  <string name="morphe_post_buttons_preview">Preview ng mga button ng post</string>
+  <string name="morphe_post_details_preview">Preview ng mga post sa feed</string>
+  <string name="morphe_comment_preview">Preview ng mga komento</string>
+  <string name="morphe_preview_flair">Flair</string>
+  <string name="morphe_preview_views">1.2k na view</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Laging ipakita ang Hide</string>
   <string name="morphe_always_show_hide_summary">Nagpapakita ng Hide sa menu ng mga feed post, pati na rin kapag nagpapakita ang Reddit ng mga opsyon sa rekomendasyon gaya ng \'Show fewer posts like this\'</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Nagpapakita ng button na Gumawa ng post sa mga community kapag tinanggal ang Gumawa mula sa navigation bar</string>
   <string name="morphe_subreddit_create_button_label">Gumawa ng post</string>
   <string name="morphe_subreddit_create_button_description">Gumawa ng post sa r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Itago ang seksyong \'People also search for\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Itinatago ang seksyong \'People also search for\' mula sa mga resulta ng paghahanap</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Itago ang mga mungkahi sa paghahanap na \'Para sa Iyo\'</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Itinatago ang seksyong \'Para sa Iyo\' kapag binubuksan ang paghahanap</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Itago ang mga pinned post</string>
   <string name="morphe_hide_pinned_posts_summary">Itinatago ang mga pinned post sa mga feed ng subreddit</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">I-disable ang screenshot popup</string>
   <string name="morphe_disable_screenshot_popup_summary">Hindi pinapagana ang popup na lumalabas kapag kumukuha ng screenshot</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Taas ng search bar sa Home</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (default)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Balangkas ng search bar sa Home</string>
+  <string name="morphe_search_bar_outline_entry_original">Orihinal</string>
+  <string name="morphe_search_bar_outline_entry_gray">Abuhin</string>
+  <string name="morphe_search_bar_outline_entry_theme">Theme accent (abuhin kung walang nakatakdang accent)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Itago ang logo ng search bar</string>
   <string name="morphe_hide_search_bar_logo_summary">Itinatago ang logo ng Reddit sa search bar</string>
@@ -609,9 +654,9 @@ Hindi ito maaaring i-off sa app. Ang pag-clear lamang ng app data ang makakapag-
   <string name="morphe_theme_entry_light_orange">Maliwanag na orange</string>
   <string name="morphe_theme_entry_light_red">Maliwanag na pula</string>
   <string name="morphe_theme_accent_title">Accent na kulay</string>
-  <string name="morphe_theme_accent_summary">Mga link, highlight, upvote at mga filled button</string>
+  <string name="morphe_theme_accent_summary">Mga link, highlight at mga filled button</string>
   <string name="morphe_theme_accent_color_title">Pasadyang accent color</string>
-  <string name="morphe_theme_accent_color_summary">Kulay ng mga link, highlight, orange ng upvote at mga filled button</string>
+  <string name="morphe_theme_accent_color_summary">Kulay ng mga link, highlight at mga filled button</string>
   <string name="morphe_theme_dark_title">Madilim na tema: pangunahing background</string>
   <string name="morphe_theme_dark_ai_hint">Baguhin ang kulay ng pahina sa dark mode, kabilang ang pure black AMOLED o Catppuccin</string>
   <string name="morphe_theme_dark_summary">Post sheet, mga post at mga comment</string>
@@ -639,6 +684,8 @@ Hindi ito maaaring i-off sa app. Ang pag-clear lamang ng app data ang makakapag-
   <string name="morphe_theme_light_secondary_color_summary">Search field, mga button at mga raised box ng light theme</string>
   <string name="morphe_theme_logo_title">Kulayan ang Reddit logo</string>
   <string name="morphe_theme_logo_summary">Ginagamit ng Reddit logo ang accent color sa halip na orange. Sa pasadyang accent color, ginagamit nito ang primary color ng iyong wallpaper</string>
+  <string name="morphe_theme_upvote_title">Kulay ng mga upvote</string>
+  <string name="morphe_theme_upvote_summary">Ang mga upvote ay gumagamit ng accent color sa halip na orange</string>
   <string name="morphe_theme_cards_title">Mga Tema</string>
   <string name="morphe_theme_cards_hint">Isang tap lang para i-set ang bawat kulay</string>
   <string name="morphe_theme_card_theme">temang %s</string>
@@ -658,7 +705,7 @@ Hindi ito maaaring i-off sa app. Ang pag-clear lamang ng app data ang makakapag-
   <string name="morphe_theme_role_canvas_hint">Top bar, mga tab at ang area sa paligid ng mga post</string>
   <string name="morphe_theme_role_background_hint">Ang post sheet, mga post at mga comment</string>
   <string name="morphe_theme_role_boxes_hint">Mga imahe, avatar, mga icon ng community at mga filled field</string>
-  <string name="morphe_theme_role_accent_hint">Mga link, Join, upvote at ang napiling tab</string>
+  <string name="morphe_theme_role_accent_hint">Mga link, Join at ang napiling tab</string>
   <string name="morphe_theme_picker_both">%s · light at dark</string>
   <string name="morphe_theme_picker_light">%s · light</string>
   <string name="morphe_theme_picker_dark">%s · dark</string>
@@ -852,6 +899,8 @@ Hindi ito maaaring i-off sa app. Ang pag-clear lamang ng app data ang makakapag-
   <string name="morphe_appearance_section_icons_title">Mga icon at avatar</string>
   <string name="morphe_appearance_section_post_cards_title">Feed at post card</string>
   <string name="morphe_appearance_post_cards_screen_summary">Istilo ng card, bilugang card, laki ng media, at tablet grid</string>
+  <string name="morphe_appearance_section_shapes_title">Mga hugis at teksto</string>
+  <string name="morphe_appearance_shapes_screen_summary">Mga kanto, avatar at titulo</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Mga tema, preview, at kulay</string>
   <string name="morphe_app_downgrade_dialog_message">"Ang installation na ito ng Reddit ay na-downgrade mula &lt;b&gt;%1$s&lt;/b&gt; patungong &lt;b&gt;%2$s&lt;/b&gt;

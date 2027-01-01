@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast ডিভাইচলৈ সৰ্বোচ্চ মানত পঠিয়াই দিয়া হয়। নেটৱৰ্ক লেহৰীয়া হ’লে ই কম মানত চলে</string>
   <string name="morphe_cast_ad_free_read_ahead_title">কাস্টিং কৰাৰ সময়ত প্ৰিবাফৰ কৰক</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">উচ্চ লেটেন্সী থকা সংযোগত কোৱালিটি হ্ৰাস কৰিবলৈ ২০ ছেকেণ্ড পৰ্যন্ত আগতীয়াকৈ লোড কৰে। চিকিং কৰিলে অধিক ডাটা ব্যৱহাৰ হ\'ব পাৰে</string>
+  <string name="morphe_cast_ad_free_speakers_title">Cast মেনুতোত স্পীকাৰসমূহ দেখুৱাওক</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Cast স্পীকাৰ, ষ্টেৰিয়ো পেয়াৰ আৰু স্পীকাৰ গ্ৰুপৰ তালিকাও ইয়াত থাকে। এটা বাছনি কৰিলে কেৱল ভিডিঅ\'টোৰ অডিঅ\'টো চলিব</string>
   <string name="morphe_cast_ad_free_stop">Cast কৰা বন্ধ কৰক</string>
   <string name="morphe_disable_tv_autoconnect_title">স্বয়ংক্ৰিয় TV সংযোগ নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_disable_tv_autoconnect_summary">একেটা একাউণ্টৰে ভিডিঅ\' প্লে কৰা TV-ৰ সৈতে এই এপটোৱে নিজে সংযোগ নকৰে আৰু TV-ৰ ৰিমোটটো খোল নকৰে</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">ফিড ভিডিঅ’ৰ যিকোনো ঠাইত টেপ কৰি ধৰি ৰাখিলে ইয়াৰ মেনু খোলে</string>
   <string name="morphe_feed_watch_later_button_title">থাম্বনেইলত \'পাছত চাম\' বুটামটো দেখুৱাওক</string>
   <string name="morphe_feed_watch_later_button_summary">ফিড ভিডিঅ\'ৰ থাম্বনেইলত এটা \'পাছত চাম\' বুটাম দেখুৱা হয়, আৰু ভিডিঅ\'টো সংৰক্ষণ কৰিলে এটা চেক মাৰ্ক দেখা যায়। ইয়াত ট্যাপ কৰিলে ভিডিঅ\'টো সংৰক্ষণ বা আঁতৰ কৰা হয়, আৰু ট্যাপ কৰি ধৰি ৰাখিলে \'প্লেলিষ্টলৈ সংৰক্ষণ কৰক\' খোলা হয়</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">ফীড ভিডিঅ\' মেনুৰ ক্ৰম</string>
+  <string name="morphe_feed_flyout_order_summary">ফীডৰ ভিডিঅ\' ফ্লাইআউট মেনুত বস্তুৰ ক্ৰম সলনি কৰিবলৈ সেইবোৰ টানি লৈ যাওক</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">হেপটিক ফিডবেক</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">অধ্যায়ৰ হেপটিক বন্ধ কৰক</string>
@@ -303,7 +308,7 @@ Second \"item\" text"</string>
   <!-- interaction.livecalendar.liveStreamCalendarPatch -->
   <string name="morphe_live_stream_calendar_title">লাইভ স্ট্ৰীমসমূহ কেলেণ্ডাৰত যোগ কৰক</string>
   <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
-  <string name="morphe_live_stream_calendar_summary">আহুকাললৈ থকা লাইভ স্ট্ৰীমত \'মোক জনাওক\' টিপিলে সেইটো কেলেণ্ডাৰত যোগ কৰাৰ প্ৰস্তাৱ দিয়া হয়, আৰু স্মাৰক বন্ধ কৰিলে আঁতৰাবলৈ প্ৰস্তাৱ দিয়া হয়</string>
+  <string name="morphe_live_stream_calendar_summary">আহি থকা লাইভ স্ট্ৰীমত \'মোক জনাওক\' টিপিলে সেইটো কেলেণ্ডাৰত যোগ কৰাৰ প্ৰস্তাৱ দিয়া হয়, আৰু স্মাৰক বন্ধ কৰিলে আঁতৰাবলৈ প্ৰস্তাৱ দিয়া হয়</string>
   <string name="morphe_live_stream_calendar_access_allow">অনুমতি দিয়ক</string>
   <string name="morphe_live_stream_calendar_access_first">প্ৰথমে কেলেণ্ডাৰৰ অনুমতি দিয়ক</string>
   <string name="morphe_live_stream_calendar_access_message">তাৰ পিছত আপুনি কেলেণ্ডাৰ বাছনি কৰিব</string>
@@ -320,7 +325,7 @@ Second \"item\" text"</string>
   <string name="morphe_live_stream_calendar_choose_title">কেলেণ্ডাৰ বাছনি কৰক</string>
   <string name="morphe_live_stream_calendar_duplicate_message">এই স্ট্ৰীমটো পুনৰ যোগ কৰিলে এটা নকল ইভেণ্ট সৃষ্টি হ\'ব</string>
   <string name="morphe_live_stream_calendar_duplicate_title">ইতিমধ্যে এই কেলেণ্ডাৰত আছে</string>
-  <string name="morphe_live_stream_calendar_edited_message">YouTube ৰ পৰা যোগ কৰাৰ পিছত এই ইভেণ্টটো সম্পাদনা কৰা হৈছে। এইটো আৰু প্ৰয়োজন নাই নে নাই পৰীক্ষা কৰক</string>
+  <string name="morphe_live_stream_calendar_edited_message">YouTube-ৰ পৰা যোগ কৰাৰ পিছত এই ইভেণ্টটো সম্পাদনা কৰা হৈছে। এইটো আৰু প্ৰয়োজন নে নাই পৰীক্ষা কৰক</string>
   <string name="morphe_live_stream_calendar_failed">কেলেণ্ডাৰ সলনি কৰিব পৰা নগ\'ল</string>
   <string name="morphe_live_stream_calendar_linked_message">এই ইভেণ্টটো স্ট্ৰীমৰ সৈতে সংযুক্ত, কিন্তু সেইটো আপুনি নিজে সৃষ্টি কৰা হ\'ব পাৰে। আঁতৰোৱাৰ আগতে পৰীক্ষা কৰক</string>
   <string name="morphe_live_stream_calendar_no_calendar">যোগ কৰিবলৈ কোনো কেলেণ্ডাৰ পোৱা নগ\'ল</string>
@@ -810,6 +815,8 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_hide_navigation_bar_user_dialog_message">"এয়া 'You' টেবৰো অন্তৰ্ভুক্ত কৰি নেভিগেচন বাৰটো সম্পূৰ্ণৰূপে লুকুৱাই ৰাখে।
 
 ছেটিংছত যাবলৈ, Navigation → Toolbar → Show Settings button-ৰ জৰিয়তে ছেটিংছ বুটামটো সক্ৰিয় কৰক"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">মেচেজ বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_navigation_new_content_dot_title">নতুন বিষয়বস্তু ডট লুকুৱাওক</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">নটিফিকেচন বুটামটো লুকুৱাওক</string>
@@ -997,7 +1004,7 @@ CC বুটনে বৰ্তমানৰ ভিডিঅ’টোৰ দৃ�
   <string name="morphe_captions_about_bilingual_title">দ্বিভাষিক কেপচন</string>
   <string name="morphe_captions_about_bilingual_summary">"দ্বিতীয় ভাষা বাছক। ভিডিঅ' প্লেয়াৰৰ মেনুত দ্বিভাষিক ক্যাপশ্বন ইতিমধ্যে সক্ৰিয় হৈ থাকিলে, পুনৰ আৰম্ভ কৰাৰ পিছত এই সুবিধাই অনুবাদ সক্ৰিয় কৰিব পাৰে।
 
-আপলোড কৰা ট্ৰেকসমূহে নিজৰ সময় আৰু শৈলী ৰাখে। কোনো ট্ৰেক উপলব্ধ নহ'লে বা লোড হ'বলৈ লেতেৰা হ'লে, যিকোনো ভাষা Google বা Microsoftএ অনুবাদ কৰিব পাৰে। এইটোৱে ক্যাপশ্বনৰ লিখনি সেই সেৱালৈ পঠায়।
+আপলোড কৰা ট্ৰেকসমূহে নিজৰ সময় আৰু শৈলী ৰাখে। কোনো ট্ৰেক উপলব্ধ নহ'লে বা লোড হ'বলৈ লেতেৰা হ'লে, যিকোনো ভাষা Google বা Microsoft-এ অনুবাদ কৰিব পাৰে। এইটোৱে ক্যাপশ্বনৰ লিখনি সেই সেৱালৈ পঠায়।
 
 চেনেল অনুসৰি দ্বিভাষিক ক্যাপশ্বন মনত ৰাখক সক্ৰিয় থাকিলে, ভিডিঅ' প্লেয়াৰ মেনুৰ দ্বিভাষিক ক্যাপশ্বন সুইচটো কেৱল সেই চেনেলৰ বাবেই ছেভ হয়, আন চেনেলৰ ডিফল্ট মান সলনি নহয়। ছেভ কৰা পছন্দ নথকা চেনেলবোৰে ডিফল্ট মান ৰাখে।
 
@@ -2295,7 +2302,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_hide_status_bar_title">ষ্টেটাচ বাৰ লুকুৱাই ৰাখক</string>
   <string name="morphe_hide_status_bar_mode_ai_hint">ওপৰত থকা ঘড়ী, বেটাৰী আৰু জাননীসহ ছিষ্টেম বাৰ লুকুৱাওক</string>
-  <string name="morphe_hide_status_bar_mode_summary">অলপ সময়ৰ বাবে স্টেটাছ বাৰ দেখুৱাবলৈ ওপৰৰ কিনাৰৰ পৰা তললৈ ছোৱাইপ কৰক। টেবলটপ মোড হ\'ল যেতিয়া ডিভাইচটো আধা ভাঁজ কৰা থাকে, ওপৰৰ অংশত ভিডিঅ\' আৰু তললৰ অংশত নিয়ন্ত্ৰণ থাকে</string>
+  <string name="morphe_hide_status_bar_mode_summary">অলপ সময়ৰ বাবে স্ট্যাটাছ বাৰ দেখুৱাবলৈ ওপৰৰ কিনাৰৰ পৰা তললৈ ছোৱাইপ কৰক। টেবলটপ মোড হ\'ল যেতিয়া ডিভাইচটো আধা ভাঁজ কৰা থাকে, ওপৰৰ অংশত ভিডিঅ\' আৰু তললৰ অংশত নিয়ন্ত্ৰণ থাকে</string>
   <string name="morphe_hide_status_bar_mode_entry_never">কেতিয়াও নহয়</string>
   <string name="morphe_hide_status_bar_mode_entry_tabletop">টেবলটপ মোডত</string>
   <string name="morphe_hide_status_bar_mode_entry_always">সদায়</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">পুৰণি প্লেবেক স্পীড মেনু পুনৰুদ্ধাৰ কৰক</string>
   <string name="morphe_speed_tap_and_hold_title">প্লে’বেক স্পীড টিপি ধৰি ৰাখক</string>
   <string name="morphe_speed_tap_and_hold_summary">স্ক্ৰীনটো টিপি ধৰি ৰখাৰ সময়ত স্পীড মাল্টিপ্লায়াৰটো নিৰ্ধাৰণ কৰক, নিষ্ক্ৰিয় কৰিবলৈ 0 কৰক</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">বাকী সময় দেখুওক</string>
+  <string name="morphe_show_remaining_time_summary">ভিডিঅ\'ৰ দৈৰ্ঘ্যৰ কাষত বৰ্তমানৰ প্লেবেক স্পিডত বাকী থকা সময়টো দেখুৱায়</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">সংগীতৰ বাবে স্বাভাৱিক গতি ব্যৱহাৰ কৰক</string>
   <string name="morphe_disable_playback_speed_music_summary">সংগীতৰ ভিডিঅ\'বোৰ সদায় 1.0x গতিত চলাওক</string>
@@ -3060,7 +3070,7 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_vot_yandex_ready">অনুবাদ সাজু হৈছে</string>
   <string name="morphe_vot_yandex_remaining">প্ৰায় %s ছেকেণ্ড বাকী আছে</string>
   <string name="morphe_vot_yandex_server_title">Yandex প্ৰক্সি ছাৰ্ভাৰ</string>
-  <string name="morphe_vot_yandex_server_direct">ছিধা সংযোগ</string>
+  <string name="morphe_vot_yandex_server_direct">সৰাসৰি সংযোগ</string>
   <string name="morphe_vot_yandex_server_user_dialog_message">"আপোনাৰ নেটৱৰ্কত Yandex ব্লক হৈ থাকিলে প্ৰক্সি ছাৰ্ভাৰে সহায় কৰে। তালিকাভুক্ত ছাৰ্ভাৰবোৰ স্বেচ্ছাসেৱকে চলায়, Yandex বা Morphe-এ নহয়, আৰু যিকোনো সময়তে কাম বন্ধ হ'ব পাৰে।
 
 ছাৰ্ভাৰৰ মালিকে আপোনাৰ IP ঠিকনা, আপুনি অনুবাদ কৰা ভিডিঅ'বোৰ, আৰু Yandex-লৈ পঠোৱা অডিঅ' দেখিব পাৰে।
@@ -3081,7 +3091,7 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_vot_yandex_track_downloading">অনুবাদ ডাউনলোড কৰি আছে: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex অনুবাদ কৰি আছে</string>
   <string name="morphe_vot_yandex_uploading">অডিঅ\' Yandex-লৈ পঠাই আছে</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, লাইভ কণ্ঠস্বৰ</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, লাইভ ভইচ</string>
   <string name="morphe_vot_yandex_voice_live_summary">মূল ভইচটো যথাসম্ভৱ ওচৰাওচৰিকৈ ক্লোন কৰে। Yandex একাউণ্টৰ প্ৰয়োজন</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

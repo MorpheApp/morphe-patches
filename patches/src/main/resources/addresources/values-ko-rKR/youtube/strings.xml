@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">캐스트 기기로 최고 화질이 전송됩니다. 네트워크 속도가 느리면 더 낮은 화질로 재생됩니다</string>
   <string name="morphe_cast_ad_free_read_ahead_title">캐스팅 중 프리버퍼링</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">지연 시간이 긴 연결에서 화질 저하를 줄이기 위해 최대 20초 앞까지 로드합니다. 탐색 시 추가 데이터가 사용될 수 있습니다</string>
+  <string name="morphe_cast_ad_free_speakers_title">Cast 메뉴에 스피커 표시</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Cast 스피커, 스테레오 쌍 및 스피커 그룹도 목록에 표시됩니다. 하나를 선택하면 동영상의 오디오만 재생됩니다</string>
   <string name="morphe_cast_ad_free_stop">캐스팅 중지</string>
   <string name="morphe_disable_tv_autoconnect_title">TV 자동 연결 비활성화</string>
   <string name="morphe_disable_tv_autoconnect_summary">동일한 계정으로 동영상을 재생 중인 TV에 앱이 자동으로 연결되지 않으며, TV 리모컨이 열리지 않습니다</string>
@@ -210,6 +212,9 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_feed_long_press_menu_summary">피드 동영상에서 아무 곳이나 길게 탭하면 해당 동영상 메뉴가 열립니다</string>
   <string name="morphe_feed_watch_later_button_title">썸네일에 \'나중에 볼 동영상에 저장\' 버튼 표시하기</string>
   <string name="morphe_feed_watch_later_button_summary">피드 동영상의 썸네일에 \'나중에 보기\' 버튼이 표시되며, 동영상이 저장된 경우 체크 표시가 나타납니다. 이 버튼을 탭하면 동영상을 저장하거나 제거하며, 길게 누르면 \'재생목록에 저장\' 메뉴가 열립니다</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">피드 동영상 메뉴 순서</string>
+  <string name="morphe_feed_flyout_order_summary">항목을 드래그하여 피드의 동영상 플라이아웃 메뉴 순서를 변경하세요</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">진동 피드백</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">챕터 진동 피드백 비활성화하기</string>
@@ -812,6 +817,8 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"'내 페이지' 탭을 포함한 하단바 메뉴가 완전히 숨겨집니다
 
 설정에 접근하려면, '탐색 → 툴바 → 설정 버튼 표시하기'를 통해 설정 버튼을 활성화하세요"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">메시지 버튼 숨기기</string>
   <string name="morphe_hide_navigation_new_content_dot_title">새 콘텐츠 알림점 숨기기</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">알림 버튼 숨기기</string>
@@ -2934,6 +2941,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">이전 동영상 재생 속도 메뉴 복원하기</string>
   <string name="morphe_speed_tap_and_hold_title">길게 탭하여 동영상 재생 속도</string>
   <string name="morphe_speed_tap_and_hold_summary">화면을 길게 탭하는 동안에 변경되는 동영상 재생 속도를 설정할 수 있습니다. 0으로 설정하면 비활성화됩니다</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">남은 시간 표시</string>
+  <string name="morphe_show_remaining_time_summary">현재 재생 속도로 남은 시간을 동영상 길이 옆에 표시합니다</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">음악 일반 동영상 재생 속도 사용하기</string>
   <string name="morphe_disable_playback_speed_music_summary">음악 동영상을 항상 1.0 배속으로 재생합니다</string>

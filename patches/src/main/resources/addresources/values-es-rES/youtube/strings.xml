@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Se envía la calidad más alta al dispositivo Cast. Se reproducen calidades más bajas cuando la red es lenta</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Prebuffer durante la transmisión</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Carga hasta 20 segundos adelantados para reducir las caídas de calidad en conexiones con alta latencia. El desplazamiento puede consumir datos adicionales</string>
+  <string name="morphe_cast_ad_free_speakers_title">Mostrar altavoces en el menú de Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">También enumera altavoces de Cast, pares estéreo y grupos de altavoces. Al elegir uno, solo se reproduce el audio del vídeo</string>
   <string name="morphe_cast_ad_free_stop">Detener transmisión</string>
   <string name="morphe_disable_tv_autoconnect_title">Desactivar conexión automática a la TV</string>
   <string name="morphe_disable_tv_autoconnect_summary">La aplicación no se conecta automáticamente a una TV que reproduzca un video con la misma cuenta, ni abre el control remoto de la TV</string>
@@ -210,6 +212,9 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Tocar y mantener pulsado en cualquier parte de un vídeo del feed abre su menú</string>
   <string name="morphe_feed_watch_later_button_title">Mostrar botón \'Ver más tarde\' en las miniaturas</string>
   <string name="morphe_feed_watch_later_button_summary">Se muestra un botón \'Ver más tarde\' en las miniaturas de los vídeos del feed, con una marca de verificación si el vídeo está guardado. Al pulsarlo, se guarda o se quita el vídeo; al mantenerlo pulsado, se abre Guardar en la lista de reproducción</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Orden del menú de videos del feed</string>
+  <string name="morphe_feed_flyout_order_summary">Arrastra los elementos para cambiar su orden en el menú desplegable de videos en los feeds</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Vibración</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Desactivar vibración de los capítulos</string>
@@ -810,6 +815,8 @@ Para acceder a los Ajustes, activa el botón de Ajustes a través de:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Esto oculta por completo la barra de navegación, incluida la pestaña 'Tú'.
 
 Para acceder a los ajustes, activa el botón de ajustes a través de Navegación → Barra de herramientas → Mostrar botón de Ajustes"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Ocultar botón de Mensajes</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Ocultar punto de contenido nuevo</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Ocultar botón Notificaciones</string>
@@ -2932,6 +2939,9 @@ La grabación automática se detiene en modo incógnito, cuando la identidad de 
   <string name="morphe_restore_old_speed_menu_title">Restaurar menú antiguo de velocidad de reproducción</string>
   <string name="morphe_speed_tap_and_hold_title">Toca y mantén pulsada la velocidad de reproducción</string>
   <string name="morphe_speed_tap_and_hold_summary">Establece el multiplicador de velocidad al tocar y mantener pulsada la pantalla, establece a 0 para desactivar</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Mostrar tiempo restante</string>
+  <string name="morphe_show_remaining_time_summary">Muestra el tiempo restante a la velocidad de reproducción actual junto a la duración del video</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Usar velocidad normal para la música</string>
   <string name="morphe_disable_playback_speed_music_summary">Reproduce siempre los vídeos musicales a una velocidad de 1.0x</string>

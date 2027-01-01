@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Matowe</string>
   <string name="morphe_post_card_buttons_entry_clear">Przezroczyste</string>
   <string name="morphe_post_card_buttons_entry_color">Kolorowe</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Podgląd kształtów i tytułów</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Styl narożników</string>
+  <string name="morphe_corner_style_summary">Stopień zaokrąglenia pól, obrazów, arkuszy i menu. Okręgi i przyciski w kształcie pigułki pozostają bez zmian</string>
+  <string name="morphe_corner_style_entry_reddit">Domyślny z Reddita</string>
+  <string name="morphe_corner_style_entry_rounder">Zaokrąglony</string>
+  <string name="morphe_corner_style_entry_expressive">Wyrazisty</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Kształt awatara</string>
+  <string name="morphe_avatar_shape_summary">Kształt okrągłych zdjęć użytkowników i społeczności</string>
+  <string name="morphe_avatar_shape_entry_reddit">Domyślny z Reddita</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Zaokrąglony kwadrat</string>
+  <string name="morphe_avatar_shape_entry_square">Kwadrat</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Styl tytułów</string>
+  <string name="morphe_title_style_summary">Rozmiar i grubość tytułów stron oraz nagłówków. Tytuły postów pozostają bez zmian</string>
+  <string name="morphe_title_style_entry_reddit">Domyślny z Reddita</string>
+  <string name="morphe_title_style_entry_larger">Większy</string>
+  <string name="morphe_title_style_entry_expressive">Wyrazisty</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Awatary w wysokiej jakości</string>
   <string name="morphe_high_quality_avatars_summary">Wyświetla awatary użytkowników w pełnej rozdzielczości</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Szerokość</string>
   <string name="morphe_glass_navigation_bar_width_summary">Szerokość paska nawigacji i jego przycisków na telefonach</string>
   <string name="morphe_navigation_bar_preview">Podgląd paska nawigacji</string>
+  <string name="morphe_top_bar_preview_home">Podgląd górnego paska</string>
+  <string name="morphe_top_bar_preview_scrolling">Podgląd paska stanu</string>
+  <string name="morphe_top_bar_preview_community">Podgląd nagłówka społeczności</string>
+  <string name="morphe_home_tabs_preview">Podgląd zakładek strony głównej</string>
+  <string name="morphe_search_bar_preview">Podgląd paska wyszukiwania</string>
+  <string name="morphe_home_tab_for_you">Dla Ciebie</string>
+  <string name="morphe_home_tab_following">Obserwujesz</string>
+  <string name="morphe_search_bar_preview_ask">Zapytaj</string>
+  <string name="morphe_post_buttons_preview">Podgląd przycisków postu</string>
+  <string name="morphe_post_details_preview">Podgląd postów na stronie</string>
+  <string name="morphe_comment_preview">Podgląd komentarzy</string>
+  <string name="morphe_preview_flair">Wyróżnik</string>
+  <string name="morphe_preview_views">1,2 tys. wyświetleń</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Zawsze pokazuj Ukryj</string>
   <string name="morphe_always_show_hide_summary">Wyświetla opcję Ukryj w menu postów na stronie, również, gdy Reddit pokazuje opcje rekomendacji, takie jak \"Pokaż mniej takich postów\"</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Wyświetla przycisk \"Utwórz post\" w społecznościach, gdy opcja Utwórz jest usunięta z paska nawigacji</string>
   <string name="morphe_subreddit_create_button_label">Utwórz post</string>
   <string name="morphe_subreddit_create_button_description">Utwórz post w r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Ukryj sekcję \"Ludzie wyszukują również\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Ukrywa sekcję \"Ludzie wyszukują również\" w wynikach wyszukiwania</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Ukryj sugestie wyszukiwania \"Dla Ciebie\"</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Ukrywa sekcję \"Dla Ciebie\" po otwarciu wyszukiwania</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Ukryj przypięte posty</string>
   <string name="morphe_hide_pinned_posts_summary">Ukrywa przypięte posty na kanałach subredditów</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Wyłącz okienko zrzutu ekranu</string>
   <string name="morphe_disable_screenshot_popup_summary">Wyłącza okienko pojawiające się po zrobieniu zrzutu ekranu</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Wysokość paska wyszukiwania na stronie głównej</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (domyślnie)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Obramowanie paska wyszukiwania na stronie głównej</string>
+  <string name="morphe_search_bar_outline_entry_original">Oryginalne</string>
+  <string name="morphe_search_bar_outline_entry_gray">Szare</string>
+  <string name="morphe_search_bar_outline_entry_theme">Akcent motywu (szare, jeśli nie ustawiono akcentu)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Ukryj logo paska wyszukiwania</string>
   <string name="morphe_hide_search_bar_logo_summary">Ukrywa logo Reddita na pasku wyszukiwania</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Jasnopomarańczowy</string>
   <string name="morphe_theme_entry_light_red">Jasnoczerwony</string>
   <string name="morphe_theme_accent_title">Kolor akcentu</string>
-  <string name="morphe_theme_accent_summary">Linki, wyróżnienia, głosy w górę i wypełnione przyciski</string>
+  <string name="morphe_theme_accent_summary">Linki, wyróżnienia i wypełnione przyciski</string>
   <string name="morphe_theme_accent_color_title">Własny kolor akcentu</string>
-  <string name="morphe_theme_accent_color_summary">Kolor linków, wyróżnień, pomarańczowego głosu w górę i wypełnionych przycisków</string>
+  <string name="morphe_theme_accent_color_summary">Kolor linków, wyróżnień i wypełnionych przycisków</string>
   <string name="morphe_theme_dark_title">Ciemny motyw: główne tło</string>
   <string name="morphe_theme_dark_ai_hint">Zmień kolor strony w trybie ciemnym, w tym głęboką czerń AMOLED lub Catppuccin</string>
   <string name="morphe_theme_dark_summary">Arkusz posta, posty i komentarze</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">Pole wyszukiwania, przyciski i wyróżnione pola jasnego motywu</string>
   <string name="morphe_theme_logo_title">Pokoloruj logo Reddita</string>
   <string name="morphe_theme_logo_summary">Logo Reddita używa koloru akcentu zamiast pomarańczowego. Przy własnym kolorze akcentu używa podstawowego koloru tapety</string>
+  <string name="morphe_theme_upvote_title">Koloruj głosy w górę</string>
+  <string name="morphe_theme_upvote_summary">Głosy w górę używają koloru akcentu zamiast pomarańczowego</string>
   <string name="morphe_theme_cards_title">Motywy</string>
   <string name="morphe_theme_cards_hint">Jedno dotknięcie ustawia wszystkie kolory</string>
   <string name="morphe_theme_card_theme">Motyw %s</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">Górny pasek, zakładki i obszar wokół postów</string>
   <string name="morphe_theme_role_background_hint">Arkusz posta, posty i komentarze</string>
   <string name="morphe_theme_role_boxes_hint">Obrazy, awatary, ikony społeczności i wypełnione pola</string>
-  <string name="morphe_theme_role_accent_hint">Linki, przycisk \"Dołącz\", głos w górę i wybrana zakładka</string>
+  <string name="morphe_theme_role_accent_hint">Linki, przycisk \"Dołącz\" i wybrana zakładka</string>
   <string name="morphe_theme_picker_both">%s · jasny i ciemny</string>
   <string name="morphe_theme_picker_light">%s · jasny</string>
   <string name="morphe_theme_picker_dark">%s · ciemny</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">Ikony i awatary</string>
   <string name="morphe_appearance_section_post_cards_title">Strona i karty postów</string>
   <string name="morphe_appearance_post_cards_screen_summary">Styl kart, zaokrąglone karty, rozmiar multimediów i siatka na tabletach</string>
+  <string name="morphe_appearance_section_shapes_title">Kształty i tekst</string>
+  <string name="morphe_appearance_shapes_screen_summary">Narożniki, awatary i tytuły</string>
   <string name="morphe_appearance_section_theme_title">Motyw</string>
   <string name="morphe_appearance_theme_screen_summary">Motywy, podgląd i kolory</string>
   <string name="morphe_app_downgrade_dialog_message">"Ta instalacja aplikacji Reddit została cofnięta z wersji &lt;b&gt;%1$s&lt;/b&gt; do &lt;b&gt;%2$s&lt;/b&gt;

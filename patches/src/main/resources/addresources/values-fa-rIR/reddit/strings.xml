@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">مات</string>
   <string name="morphe_post_card_buttons_entry_clear">پاک‌کردن</string>
   <string name="morphe_post_card_buttons_entry_color">رنگی</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">پیش‌نمایش اشکال و عناوین</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">سبک گوشه</string>
+  <string name="morphe_corner_style_summary">میزان گردی باکس‌ها، تصاویر، صفحات و منوها. دایره‌ها و دکمه‌های کپسولی بدون تغییر می‌مانند</string>
+  <string name="morphe_corner_style_entry_reddit">پیش‌فرض ردیت</string>
+  <string name="morphe_corner_style_entry_rounder">گردتر</string>
+  <string name="morphe_corner_style_entry_expressive">بیانگر</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">شکل آواتار</string>
+  <string name="morphe_avatar_shape_summary">شکل تصاویر گرد کاربر و انجمن‌ها</string>
+  <string name="morphe_avatar_shape_entry_reddit">پیش‌فرض ردیت</string>
+  <string name="morphe_avatar_shape_entry_soft_square">مربع نرم</string>
+  <string name="morphe_avatar_shape_entry_square">مربع</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">سبک عنوان</string>
+  <string name="morphe_title_style_summary">اندازه و ضخامت عناوین صفحه و سرتیترها. عناوین پست‌ها بدون تغییر می‌مانند</string>
+  <string name="morphe_title_style_entry_reddit">پیش‌فرض ردیت</string>
+  <string name="morphe_title_style_entry_larger">بزرگ‌تر</string>
+  <string name="morphe_title_style_entry_expressive">بیانگر</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">آواتارهای با کیفیت بالا</string>
   <string name="morphe_high_quality_avatars_summary">آواتارهای کاربران را با رزولوشن کامل نمایش می‌دهد</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">عرض</string>
   <string name="morphe_glass_navigation_bar_width_summary">عرض نوار ناوبری و دکمه‌های آن در گوشی‌ها</string>
   <string name="morphe_navigation_bar_preview">پیش‌نمایش نوار ناوبری</string>
+  <string name="morphe_top_bar_preview_home">پیش‌نمایش نوار بالا</string>
+  <string name="morphe_top_bar_preview_scrolling">پیش‌نمایش نوار وضعیت</string>
+  <string name="morphe_top_bar_preview_community">پیش‌نمایش سربرگ جامعه</string>
+  <string name="morphe_home_tabs_preview">پیش‌نمایش برگه های فید خانه</string>
+  <string name="morphe_search_bar_preview">پیش‌نمایش نوار جستجو</string>
+  <string name="morphe_home_tab_for_you">برای شما</string>
+  <string name="morphe_home_tab_following">دنبال‌شونده‌ها</string>
+  <string name="morphe_search_bar_preview_ask">پرسیدن</string>
+  <string name="morphe_post_buttons_preview">پیش‌نمایش دکمه‌های پست</string>
+  <string name="morphe_post_details_preview">پیش‌نمایش پست‌ها در فید</string>
+  <string name="morphe_comment_preview">پیش‌نمایش نظرات</string>
+  <string name="morphe_preview_flair">فلیر</string>
+  <string name="morphe_preview_views">۱.۲ هزار بازدید</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">همیشه نمایش بده پنهان کردن</string>
   <string name="morphe_always_show_hide_summary">گزینه پنهان کردن را در منوی پست‌های فید نمایش می‌دهد، همچنین زمانی که ردیت گزینه‌های پیشنهادی مانند \'پست‌های کمتری شبیه به این نمایش بده\' را نشان می‌دهد</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">زمانی که گزینه ساخت از نوار پیمایش حذف شود، دکمه ساخت پست را در انجمن‌ها نمایش می‌دهد</string>
   <string name="morphe_subreddit_create_button_label">ایجاد پست</string>
   <string name="morphe_subreddit_create_button_description">ایجاد پست در r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">پنهان کردن بخش «مردم همچنین جست‌وجو می‌کنند»</string>
   <string name="morphe_hide_people_also_search_for_section_summary">بخش «مردم همچنین جست‌وجو می‌کنند» را از نتایج جست‌وجو پنهان می‌کند</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">پنهان‌کردن پیشنهادهای جست‌وجوی \"برای شما\"</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">بخش \"برای شما\" را هنگام باز کردن جست‌وجو پنهان می‌کند</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">پنهان‌کردن پست‌های سنجاق‌شده</string>
   <string name="morphe_hide_pinned_posts_summary">پنهان‌کردن پست‌های سنجاق‌شده در فیدهای subreddit</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">غیرفعال‌کردن پنجرهٔ بازشوی عکس صفحه</string>
   <string name="morphe_disable_screenshot_popup_summary">پنجرهٔ بازشویی را که هنگام گرفتن عکس صفحه ظاهر می‌شود غیرفعال می‌کند</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">ارتفاع نوار جستجوی صفحه اصلی</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (پیش‌فرض)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">خط دور نوار جستجوی صفحه اصلی</string>
+  <string name="morphe_search_bar_outline_entry_original">اصلی</string>
+  <string name="morphe_search_bar_outline_entry_gray">خاکستری</string>
+  <string name="morphe_search_bar_outline_entry_theme">رنگ تأکیدی تم (اگر رنگ تأکیدی تنظیم نشده باشد، خاکستری)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">پنهان‌کردن لوگوی نوار جست‌وجو</string>
   <string name="morphe_hide_search_bar_logo_summary">لوگوی ردیت را در نوار جست‌وجو پنهان می‌کند</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">نارنجی روشن</string>
   <string name="morphe_theme_entry_light_red">قرمز روشن</string>
   <string name="morphe_theme_accent_title">رنگ تأکیدی</string>
-  <string name="morphe_theme_accent_summary">لینک‌ها، هایلایت‌ها، رای‌های مثبت و دکمه‌های پُر</string>
+  <string name="morphe_theme_accent_summary">لینک‌ها، هایلایت‌ها و دکمه‌های توپر</string>
   <string name="morphe_theme_accent_color_title">رنگ تأکیدی سفارشی</string>
-  <string name="morphe_theme_accent_color_summary">رنگ لینک‌ها، هایلایت‌ها، نارنجیِ رای مثبت و دکمه‌های توپر</string>
+  <string name="morphe_theme_accent_color_summary">رنگ لینک‌ها، هایلایت‌ها و دکمه‌های توپر</string>
   <string name="morphe_theme_dark_title">طرح تاریک: پس‌زمینه اصلی</string>
   <string name="morphe_theme_dark_ai_hint">تغییر رنگ صفحه در حالت تاریک، از جمله AMOLED مشکی خالص یا Catppuccin</string>
   <string name="morphe_theme_dark_summary">برگه پست، پست‌ها و نظرات</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">فیلد جست‌وجو، دکمه‌ها و کادرهای برجسته‌ی تم روشن</string>
   <string name="morphe_theme_logo_title">رنگ‌آمیزی لوگوی Reddit</string>
   <string name="morphe_theme_logo_summary">لوگوی ردیت به جای رنگ نارنجی از رنگ تأکیدی استفاده می‌کند. در صورت انتخاب رنگ تأکیدی سفارشی، از رنگ اصلی تصویر پس‌زمینه‌ی شما استفاده می‌شود</string>
+  <string name="morphe_theme_upvote_title">رنگ رای‌های مثبت</string>
+  <string name="morphe_theme_upvote_summary">رای‌های مثبت به جای نارنجی از رنگ تأکیدی استفاده می‌کنند</string>
   <string name="morphe_theme_cards_title">پوسته‌ها</string>
   <string name="morphe_theme_cards_hint">یک ضربه هر رنگی را تنظیم می‌کند</string>
   <string name="morphe_theme_card_theme">پوسته %s</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">نوار بالا، تب‌ها و محیط اطراف پست‌ها</string>
   <string name="morphe_theme_role_background_hint">شیت پست، پست‌ها و نظرات</string>
   <string name="morphe_theme_role_boxes_hint">تصاویر، آواتارها، آیکون‌های انجمن و فیلدهای پرشده</string>
-  <string name="morphe_theme_role_accent_hint">لینک‌ها، عضویت، رای مثبت و تب انتخاب‌شده</string>
+  <string name="morphe_theme_role_accent_hint">لینک‌ها، عضویت و زبانه انتخاب‌شده</string>
   <string name="morphe_theme_picker_both">%s · روشن و تاریک</string>
   <string name="morphe_theme_picker_light">%s · روشن</string>
   <string name="morphe_theme_picker_dark">%s · تیره</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">آیکون‌ها و آواتارها</string>
   <string name="morphe_appearance_section_post_cards_title">فید و کارت‌های پست</string>
   <string name="morphe_appearance_post_cards_screen_summary">سبک کارت، کارت‌های گرد، اندازه رسانه و شبکه تبلت</string>
+  <string name="morphe_appearance_section_shapes_title">اشکال و متن</string>
+  <string name="morphe_appearance_shapes_screen_summary">گوشه‌ها، آواتارها و عناوین</string>
   <string name="morphe_appearance_section_theme_title">پوسته</string>
   <string name="morphe_appearance_theme_screen_summary">پوسته‌ها، پیش‌نمایش و رنگ‌ها</string>
   <string name="morphe_app_downgrade_dialog_message">"این نسخه از Reddit از &lt;b&gt;%1$s&lt;/b&gt; به &lt;b&gt;%2$s&lt;/b&gt; کاهش یافته است

@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Qualidade máxima enviada para o dispositivo de transmissão. Ele reproduz qualidades inferiores quando a rede está lenta</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Pré-carregamento durante a transmissão</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Carrega até 20 segundos adiantado, para reduzir quedas de qualidade em conexões com alta latência. A busca pode consumir dados extras</string>
+  <string name="morphe_cast_ad_free_speakers_title">Mostrar alto-falantes no menu do Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Também lista alto-falantes do Cast, pares estéreo e grupos de alto-falantes. Ao escolher um, será reproduzido apenas o áudio do vídeo</string>
   <string name="morphe_cast_ad_free_stop">Parar transmissão</string>
   <string name="morphe_disable_tv_autoconnect_title">Desativar conexão automática com a TV</string>
   <string name="morphe_disable_tv_autoconnect_summary">O aplicativo não se conecta sozinho a uma TV que esteja reproduzindo um vídeo com a mesma conta, nem abre o controle remoto da TV</string>
@@ -208,6 +210,9 @@ Requer login com sua conta do Discord"</string>
   <string name="morphe_feed_long_press_menu_summary">Tocar e segurar em qualquer lugar de um vídeo do feed abre o menu</string>
   <string name="morphe_feed_watch_later_button_title">Mostrar botão \"Assistir mais tarde\" nas miniaturas</string>
   <string name="morphe_feed_watch_later_button_summary">Um botão \"Assistir mais tarde\" é exibido nas miniaturas dos vídeos do feed, com um visto se o vídeo estiver salvo. Tocar nele salva ou remove o vídeo, e tocar e segurar abre \"Salvar na playlist\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Ordem do menu de vídeo do feed</string>
+  <string name="morphe_feed_flyout_order_summary">Arraste os itens para alterar a ordem no menu suspenso de vídeo nos feeds</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Resposta tátil</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Desativar resposta tátil de capítulos</string>
@@ -808,6 +813,8 @@ Para acessar as Configurações, ative o botão de Configurações via:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Isso oculta completamente a barra de navegação, incluindo a aba 'Você'.
 
 Para acessar as Configurações, ative o botão Configurações via Navegação → Barra de ferramentas → Mostrar botão Configurações"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Ocultar botão Mensagens</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Ocultar ponto de conteúdo novo</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Ocultar botão Notificações</string>
@@ -2930,6 +2937,9 @@ O registro automático para no modo anônimo, quando a identidade da conta não 
   <string name="morphe_restore_old_speed_menu_title">Restaurar menu antigo de velocidade de reprodução</string>
   <string name="morphe_speed_tap_and_hold_title">Toque e segure na velocidade de reprodução</string>
   <string name="morphe_speed_tap_and_hold_summary">Defina o multiplicador de velocidade ao pressionar e segurar a tela, defina como 0 para desativar</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Mostrar tempo restante</string>
+  <string name="morphe_show_remaining_time_summary">Mostra o tempo restante na velocidade de reprodução atual ao lado da duração do vídeo</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Usar velocidade normal para música</string>
   <string name="morphe_disable_playback_speed_music_summary">Sempre reproduzir videoclipes de música na velocidade de 1.0x</string>

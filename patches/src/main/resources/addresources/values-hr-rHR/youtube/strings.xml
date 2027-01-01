@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Najviša kvaliteta šalje se na Cast uređaj. Reproducira se niža kvaliteta kada je mreža spora</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Predbuffer tijekom emitiranja</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Učitava do 20 sekundi unaprijed kako bi se smanjio pad kvalitete na vezama s visokom latencijom. Pretraživanje može trošiti dodatne podatke</string>
+  <string name="morphe_cast_ad_free_speakers_title">Prikaži zvučnike u izborniku Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Također navodi Cast zvučnike, stereo parove i skupine zvučnika. Odabirom jednog reproducira se samo audio zapis videozapisa</string>
   <string name="morphe_cast_ad_free_stop">Zaustavi castanje</string>
   <string name="morphe_disable_tv_autoconnect_title">Onemogući automatsko povezivanje na TV</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplikacija se neće automatski povezati na TV koji reproducira video s istim računom i neće otvoriti daljinski upravljač za TV</string>
@@ -210,6 +212,9 @@ Mapa za izvoz: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Dodirivanjem i pritiskom bilo gdje na videu u pretoku otvara se njegov izbornik</string>
   <string name="morphe_feed_watch_later_button_title">Prikaži gumb Gledaj kasnije na sličicama</string>
   <string name="morphe_feed_watch_later_button_summary">Gumb Gledaj kasnije prikazuje se na sličicama videozapisa u feedu, s kvačicom ako je videozapis spremljen. Dodirivanje sprema ili uklanja videozapis, a dodirivanje i držanje otvara Spremi u playlistu</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Redoslijek izbornika videozapisa u feedu</string>
+  <string name="morphe_feed_flyout_order_summary">Povucite stavke kako biste promijenili njihov redoslijed u izborniku videozapisa u feedovima</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptičke povratne reakcije</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Onemogući haptiku za poglavlja</string>
@@ -810,6 +815,8 @@ Za pristup Postavkama omogućite gumb Postavke putem:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ovo potpuno skriva navigacijsku traku, uključujući karticu \"Vi\".
 
 Za pristup Postavkama, omogućite gumb Postavke putem Navigacija → Traka s alatima → Prikaži gumb Postavke"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Sakrij tipku Poruke</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Sakrij točku novog sadržaja</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Sakrij gumb Obavijesti</string>
@@ -2934,6 +2941,9 @@ Automatsko snimanje se zaustavlja u incognito načinu rada, kada identitet raču
   <string name="morphe_restore_old_speed_menu_title">Vrati stari izbornik brzine reprodukcije</string>
   <string name="morphe_speed_tap_and_hold_title">Dodirnite i držite brzinu reprodukcije</string>
   <string name="morphe_speed_tap_and_hold_summary">Postavite množitelj brzine pri pritiskanju i držanju zaslona, postavite na 0 za onemogućivanje</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Prikaži preostalo vrijeme</string>
+  <string name="morphe_show_remaining_time_summary">Prikazuje preostalo vrijeme pri trenutnoj brzini reprodukcije pokraj duljine videozapisa</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Koristi normalnu brzinu za glazbu</string>
   <string name="morphe_disable_playback_speed_music_summary">Uvijek reproduciraj glazbene videozapise brzinom 1.0x</string>

@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">फ्रॉस्टेड</string>
   <string name="morphe_post_card_buttons_entry_clear">क्लिअर</string>
   <string name="morphe_post_card_buttons_entry_color">रंग</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">आकार आणि शीर्षकांचा पूर्वावलोकन</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">कोन शैली</string>
+  <string name="morphe_corner_style_summary">बॉक्स, चित्रे, शीट्स आणि मेनू किती गोल आहेत. वर्तुळे आणि पिल बटणे तसेच राहतात</string>
+  <string name="morphe_corner_style_entry_reddit">Reddit डिफॉल्ट</string>
+  <string name="morphe_corner_style_entry_rounder">राउंडर</string>
+  <string name="morphe_corner_style_entry_expressive">एक्स्प्रेसिव</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">अवतारचा आकार</string>
+  <string name="morphe_avatar_shape_summary">वापरकर्त्याचे आणि समुदायाचे गोल चित्रांचा आकार</string>
+  <string name="morphe_avatar_shape_entry_reddit">Reddit डिफॉल्ट</string>
+  <string name="morphe_avatar_shape_entry_soft_square">सॉफ्ट स्क्वेअर</string>
+  <string name="morphe_avatar_shape_entry_square">स्क्वेअर</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">टायटल स्टाईल</string>
+  <string name="morphe_title_style_summary">पेज टायटल्स आणि हेडिंग्सचा आकार आणि वजन. पोस्ट टायटल्स तसेच राहतील</string>
+  <string name="morphe_title_style_entry_reddit">Reddit डिफॉल्ट</string>
+  <string name="morphe_title_style_entry_larger">मोठे</string>
+  <string name="morphe_title_style_entry_expressive">अभिव्यक्तीपूर्ण</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">उच्च दर्जाचे अवतार</string>
   <string name="morphe_high_quality_avatars_summary">वापरकर्त्याचे अवतार पूर्ण रिझोल्यूशनमध्ये दाखवते</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">रुंदी</string>
   <string name="morphe_glass_navigation_bar_width_summary">फोनवरील नेव्हिगेशन बार आणि त्याच्या बटणांची रुंदी</string>
   <string name="morphe_navigation_bar_preview">नेव्हिगेशन बारचे पूर्वावलोकन</string>
+  <string name="morphe_top_bar_preview_home">टॉप बारचे पूर्वावलोकन</string>
+  <string name="morphe_top_bar_preview_scrolling">स्टेटस बारचे पूर्वावलोकन</string>
+  <string name="morphe_top_bar_preview_community">कम्युनिटी हेडरचे पूर्वावलोकन</string>
+  <string name="morphe_home_tabs_preview">होम फीड टॅब्सचे पूर्वावलोकन</string>
+  <string name="morphe_search_bar_preview">सर्च बारचे पूर्वावलोकन</string>
+  <string name="morphe_home_tab_for_you">तुमच्यासाठी</string>
+  <string name="morphe_home_tab_following">फॉलोइंग</string>
+  <string name="morphe_search_bar_preview_ask">विचारा</string>
+  <string name="morphe_post_buttons_preview">पोस्ट बटणांचा पूर्वावलोकन</string>
+  <string name="morphe_post_details_preview">फीडमधील पोस्टचे पूर्वावलोकन</string>
+  <string name="morphe_comment_preview">कमेंट्सचे पूर्वावलोकन</string>
+  <string name="morphe_preview_flair">फ्लेअर</string>
+  <string name="morphe_preview_views">१.२k व्ह्यूज</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">\'लपा\' नेहमी दाखवा</string>
   <string name="morphe_always_show_hide_summary">फीड पोस्टच्या मेनूमध्ये \'लपवा\' दाखवते, तसेच जेव्हा Reddit \'यासारख्या कमी पोस्ट दाखवा\' सारखे शिफारस पर्याय दाखवते तेव्हा देखील</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">जेव्हा नेव्हिगेशन बारमधून \'तयार करा\' काढून टाकले जाते, तेव्हा समुदायांमध्ये \'पोस्ट तयार करा\' बटण दिसते</string>
   <string name="morphe_subreddit_create_button_label">पोस्ट तयार करा</string>
   <string name="morphe_subreddit_create_button_description">r/%s मध्ये पोस्ट तयार करा</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">\'लोक हे देखील शोधतात\' विभाग लपवा</string>
   <string name="morphe_hide_people_also_search_for_section_summary">शोध निकालांमधून \'लोक हे देखील शोधतात\' विभाग लपवते</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">\'तुमच्यासाठी\' शोध सूचना लपवा</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">शोध उघडताना \'तुमच्यासाठी\' विभाग लपवते</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">पिन केलेल्या पोस्ट लपवा</string>
   <string name="morphe_hide_pinned_posts_summary">सबरेडिट फीडमधील पिन केलेल्या पोस्ट लपवते</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">स्क्रीनशॉट पॉपअप अक्षम करा</string>
   <string name="morphe_disable_screenshot_popup_summary">स्क्रीनशॉट काढताना दिसणारा पॉपअप अक्षम करते</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">होम सर्च बारची उंची</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (डीफॉल्ट)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">होम सर्च बार आउटलाईन</string>
+  <string name="morphe_search_bar_outline_entry_original">मूळ</string>
+  <string name="morphe_search_bar_outline_entry_gray">राखाडी</string>
+  <string name="morphe_search_bar_outline_entry_theme">थीम एक्सेंट (जर एक्सेंट सेट नसेल तर राखाडी)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">सर्च बार लोगो लपवा</string>
   <string name="morphe_hide_search_bar_logo_summary">सर्च बारमधील Reddit लोगो लपवते</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">फिकट नारंगी</string>
   <string name="morphe_theme_entry_light_red">फिकट लाल</string>
   <string name="morphe_theme_accent_title">ॲक्सेंट रंग</string>
-  <string name="morphe_theme_accent_summary">लिंक्स, हायलाइट्स, अपव्होट्स आणि भरलेली बटणे</string>
+  <string name="morphe_theme_accent_summary">लिंक्स, हायलाइट्स आणि भरलेले बटणे</string>
   <string name="morphe_theme_accent_color_title">कस्टम ॲक्सेंट रंग</string>
-  <string name="morphe_theme_accent_color_summary">लिंक्स, हायलाइट्स, अपवोट ऑरेंज आणि भरलेल्या बटणांचा रंग</string>
+  <string name="morphe_theme_accent_color_summary">लिंक्स, हायलाइट्स आणि भरलेल्या बटणांचा रंग</string>
   <string name="morphe_theme_dark_title">डार्क थीम: मुख्य बॅकग्राउंड</string>
   <string name="morphe_theme_dark_ai_hint">डार्क मोड पेजचा रंग बदला, ज्यामध्ये प्युअर ब्लॅक AMOLED किंवा Catppuccin चा समावेश आहे</string>
   <string name="morphe_theme_dark_summary">पोस्ट शीट, पोस्ट्स आणि कमेंट्स</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">लाईट थीमचे सर्च फील्ड, बटणे आणि उंचावलेले बॉक्सेस</string>
   <string name="morphe_theme_logo_title">Reddit लोगोला रंग द्या</string>
   <string name="morphe_theme_logo_summary">Reddit लोगो नारंगी रंगाऐवजी ॲक्सेंट रंगाचा वापर करतो. कस्टम ॲक्सेंट रंगासह, तो तुमच्या वॉलपेपरच्या प्राथमिक रंगाचा वापर करतो</string>
+  <string name="morphe_theme_upvote_title">अपव्होट्सचा रंग</string>
+  <string name="morphe_theme_upvote_summary">अपव्होट्ससाठी नारंगी रंगाऐवजी एक्सेंट कलर वापरला जाईल</string>
   <string name="morphe_theme_cards_title">थीम्स</string>
   <string name="morphe_theme_cards_hint">एका टॅपमध्ये सर्व रंग सेट करा</string>
   <string name="morphe_theme_card_theme">%s थीम</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">टॉप बार, टॅब्स आणि पोस्ट्सच्या आजूबाजूचा परिसर</string>
   <string name="morphe_theme_role_background_hint">पोस्ट शीट, पोस्ट्स आणि कमेंट्स</string>
   <string name="morphe_theme_role_boxes_hint">प्रतिमा, अवतार, कम्युनिटी आयकॉन्स आणि भरलेली फील्ड्स</string>
-  <string name="morphe_theme_role_accent_hint">लिंक्स, जॉईन, अपवोट आणि निवडलेला टॅब</string>
+  <string name="morphe_theme_role_accent_hint">लिंक्स, जॉइन आणि निवडलेला टॅब</string>
   <string name="morphe_theme_picker_both">%s · लाईट आणि डार्क</string>
   <string name="morphe_theme_picker_light">%s · लाईट</string>
   <string name="morphe_theme_picker_dark">%s · डार्क</string>
@@ -852,6 +899,8 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">आयकॉन आणि अवतार</string>
   <string name="morphe_appearance_section_post_cards_title">फीड आणि पोस्ट कार्ड्स</string>
   <string name="morphe_appearance_post_cards_screen_summary">कार्ड शैली, गोलाकार कार्ड्स, मीडिया आकार आणि टॅब्लेट ग्रिड</string>
+  <string name="morphe_appearance_section_shapes_title">आकार आणि मजकूर</string>
+  <string name="morphe_appearance_shapes_screen_summary">कोपरे, अवतार आणि शीर्षके</string>
   <string name="morphe_appearance_section_theme_title">थीम</string>
   <string name="morphe_appearance_theme_screen_summary">थीम, पूर्वावलोकन आणि रंग</string>
   <string name="morphe_app_downgrade_dialog_message">"या Reddit इंस्टॉलेशनची आवृत्ती &lt;b&gt;%1$s&lt;/b&gt; वरून &lt;b&gt;%2$s&lt;/b&gt; पर्यंत डाऊनग्रेड करण्यात आली आहे

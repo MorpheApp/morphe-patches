@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Frosted</string>
   <string name="morphe_post_card_buttons_entry_clear">Garbia</string>
   <string name="morphe_post_card_buttons_entry_color">Kolorea</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Figura eta izenburuen aurbitzina</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Txokoen estiloa</string>
+  <string name="morphe_corner_style_summary">Kutxak, irudiak, orriak eta menuak zein birbilak diren. Zirkuluak eta pildora-botoiak berdin jarraitzen dute</string>
+  <string name="morphe_corner_style_entry_reddit">Reddit lehenetsia</string>
+  <string name="morphe_corner_style_entry_rounder">Irudunagoa</string>
+  <string name="morphe_corner_style_entry_expressive">Ekspresiboa</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Avatarren forma</string>
+  <string name="morphe_avatar_shape_summary">Erabiltzaile eta komunitateen irudien forma</string>
+  <string name="morphe_avatar_shape_entry_reddit">Redditren lehenetsia</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Karratu leuna</string>
+  <string name="morphe_avatar_shape_entry_square">Karratua</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Izenburuko estiloa</string>
+  <string name="morphe_title_style_summary">Orrialde-izenburuen eta gainezkoen neurria eta pisua. Postuen izenburuak ez dira aldatuko</string>
+  <string name="morphe_title_style_entry_reddit">Reddit lehenetsia</string>
+  <string name="morphe_title_style_entry_larger">Handiagoa</string>
+  <string name="morphe_title_style_entry_expressive">Ekspresioa</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kalitate handiko avatarrak</string>
   <string name="morphe_high_quality_avatars_summary">Erabiltzaileen avatarrak ebazpen osoan erakusten ditu</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Zabalera</string>
   <string name="morphe_glass_navigation_bar_width_summary">Nabigazio-barraren eta haren botoien zabalera telefonoetan</string>
   <string name="morphe_navigation_bar_preview">Nabigazio-barraren aurrebista</string>
+  <string name="morphe_top_bar_preview_home">Goiko barraren aurrebista</string>
+  <string name="morphe_top_bar_preview_scrolling">Itsasbarraren aurrebista</string>
+  <string name="morphe_top_bar_preview_community">Komunitate-headerren aurrebista</string>
+  <string name="morphe_home_tabs_preview">Home feed-eko fitxen aurrebista</string>
+  <string name="morphe_search_bar_preview">Bilaketa-barraren aurrebista</string>
+  <string name="morphe_home_tab_for_you">Zuretzat</string>
+  <string name="morphe_home_tab_following">Jarraitzen dituzuenak</string>
+  <string name="morphe_search_bar_preview_ask">Galdetu</string>
+  <string name="morphe_post_buttons_preview">Post-botoien aurrebista</string>
+  <string name="morphe_post_details_preview">Feed-eko posten aurrebista</string>
+  <string name="morphe_comment_preview">Komentarioen aurrebista</string>
+  <string name="morphe_preview_flair">Flair</string>
+  <string name="morphe_preview_views">1,2k ikustaldi</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Erakutsi beti Ezkutatu</string>
   <string name="morphe_always_show_hide_summary">Ezkutatu aukera erakutsi feed-eko postuen menuan, Reddit-ek \'Haren bezalako postu gutxiago erakutsi\' bezalako gomendapen aukerak erakusten dituenean ere</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Komunitateetan \"Posta sortu\" botoia erakutsi nabigazio barran \"Sortu\" ez dagoenean</string>
   <string name="morphe_subreddit_create_button_label">Sortu posta</string>
   <string name="morphe_subreddit_create_button_description">Sortu posta r/%s-en</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Ezkutatu \'Jendeak honi ere bilatzen du\' atala</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Bilaketa emaitzetako \'Jendeak honi ere bilatzen du\' atala ezkutatzen du</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Ezkutatu \'Zuretzat\' bilaketa iradokizunak</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Ezkutatzen du \'Zuretzat\' atala bilaketa irekitzean</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Ezkutatu finkatutako postak</string>
   <string name="morphe_hide_pinned_posts_summary">Ezkutatzen ditu subreddit feed-etako finkatutako postak</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Desaktibu pantaila-argazkiaren popup-a</string>
   <string name="morphe_disable_screenshot_popup_summary">Pantaila-argazkia egitean agertzen den popup-a desaktibatzen du</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Hemeneko bilaketa-barraren altura</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (lehenetsia)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Etxeeko bilaketa-barraren outlinea</string>
+  <string name="morphe_search_bar_outline_entry_original">Jatorrizkoa</string>
+  <string name="morphe_search_bar_outline_entry_gray">Gris</string>
+  <string name="morphe_search_bar_outline_entry_theme">Temaren accent-a (grisa accentik ez badago)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Ezkutatu bilaketa-barrari logotipoa</string>
   <string name="morphe_hide_search_bar_logo_summary">Bilaketa-barran dagoen Reddit logotipoa ezkutatzen du</string>
@@ -609,9 +654,9 @@ Ezin da aplikazioan desaktibatu. Aplikazioaren datuak garbitzeak bakarrik desegi
   <string name="morphe_theme_entry_light_orange">Laranja argia</string>
   <string name="morphe_theme_entry_light_red">Gorri argia</string>
   <string name="morphe_theme_accent_title">Azentu kolorea</string>
-  <string name="morphe_theme_accent_summary">Estekak, nabarmenduak, botoi positiboak eta botoi betetakoak</string>
+  <string name="morphe_theme_accent_summary">Estekak, nabarmenduak eta botoi betetuek</string>
   <string name="morphe_theme_accent_color_title">Azentu-kolore pertsonalizatua</string>
-  <string name="morphe_theme_accent_color_summary">Estekien, nabarmenen, botoi positiboen laranja kolorearen eta botoi betetuen kolorea</string>
+  <string name="morphe_theme_accent_color_summary">Esteken, nabarmenduen eta botoi betetuen kolorea</string>
   <string name="morphe_theme_dark_title">Gaia iluna: atzeko plano nagusia</string>
   <string name="morphe_theme_dark_ai_hint">Aldatu modu iluneko orrian kolorea, AMOLED beltz purua edo Catppuccin barne</string>
   <string name="morphe_theme_dark_summary">Postu-orria, postuak eta iruzkinak</string>
@@ -639,6 +684,8 @@ Ezin da aplikazioan desaktibatu. Aplikazioaren datuak garbitzeak bakarrik desegi
   <string name="morphe_theme_light_secondary_color_summary">Tema argiko bilatzaile-eremua, botoiak eta kaxa nabarmenak</string>
   <string name="morphe_theme_logo_title">Koloreztatu Reddit logoa</string>
   <string name="morphe_theme_logo_summary">Reddit logoak laranja kolorearen ordez azentu-kolorea erabiltzen du. Azentu-kolore pertsonalizatu batekin, zure horma-paperaren kolore primarioa erabiltzen du</string>
+  <string name="morphe_theme_upvote_title">Botoi positiboen kolorea</string>
+  <string name="morphe_theme_upvote_summary">Botoi positiboek accent kolorea erabiltzen dute laranja kolorearen ordez</string>
   <string name="morphe_theme_cards_title">Gaiak</string>
   <string name="morphe_theme_cards_hint">Ukitze bakar batekin kolore guztiak ezartzen dira</string>
   <string name="morphe_theme_card_theme">%s gaia</string>
@@ -658,7 +705,7 @@ Ezin da aplikazioan desaktibatu. Aplikazioaren datuak garbitzeak bakarrik desegi
   <string name="morphe_theme_role_canvas_hint">Goiko barra, fitxak eta postuen inguruko area</string>
   <string name="morphe_theme_role_background_hint">Postuen orria, postuak eta komentarioak</string>
   <string name="morphe_theme_role_boxes_hint">Irudiak, avatarrak, komunitate-ikonoak eta betetako eremuak</string>
-  <string name="morphe_theme_role_accent_hint">Estekak, Join, botoi positiboak eta hautatutako fitxak</string>
+  <string name="morphe_theme_role_accent_hint">Estekak, Join eta hautatutako fitxa</string>
   <string name="morphe_theme_picker_both">%s · argia eta iluna</string>
   <string name="morphe_theme_picker_light">%s · argia</string>
   <string name="morphe_theme_picker_dark">%s · iluna</string>
@@ -852,6 +899,8 @@ Ezin da aplikazioan desaktibatu. Aplikazioaren datuak garbitzeak bakarrik desegi
   <string name="morphe_appearance_section_icons_title">Ikonoak eta avatarrak</string>
   <string name="morphe_appearance_section_post_cards_title">Jarioa eta argitalpen-txartelak</string>
   <string name="morphe_appearance_post_cards_screen_summary">Txartelen estiloa, txartel biribilduak, multimedia-tamaina eta tableta-sareta</string>
+  <string name="morphe_appearance_section_shapes_title">Formak eta testua</string>
+  <string name="morphe_appearance_shapes_screen_summary">txokoak, avatarrak eta izburuak</string>
   <string name="morphe_appearance_section_theme_title">Gaia</string>
   <string name="morphe_appearance_theme_screen_summary">Gaiak, aurrebista eta koloreak</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit instalazio hau &lt;b&gt;%1$s&lt;/b&gt; bertsiotik &lt;b&gt;%2$s&lt;/b&gt; bertsiora jaitsi da

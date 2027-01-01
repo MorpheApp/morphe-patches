@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Buram</string>
   <string name="morphe_post_card_buttons_entry_clear">Bening</string>
   <string name="morphe_post_card_buttons_entry_color">Berwarna</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Pratinjau bentuk dan judul</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Gaya sudut</string>
+  <string name="morphe_corner_style_summary">Seberapa bulat kotak, gambar, lembar, dan menu. Lingkaran dan tombol pil tetap sama</string>
+  <string name="morphe_corner_style_entry_reddit">Bawaan Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">Lebih bulat</string>
+  <string name="morphe_corner_style_entry_expressive">Ekspresif</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Bentuk avatar</string>
+  <string name="morphe_avatar_shape_summary">Bentuk gambar pengguna dan komunitas yang bulat</string>
+  <string name="morphe_avatar_shape_entry_reddit">Bawaan Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Kotak lembut</string>
+  <string name="morphe_avatar_shape_entry_square">Kotak</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Gaya judul</string>
+  <string name="morphe_title_style_summary">Ukuran dan ketebalan judul halaman dan tajuk. Judul postingan tetap sama</string>
+  <string name="morphe_title_style_entry_reddit">Bawaan Reddit</string>
+  <string name="morphe_title_style_entry_larger">Lebih besar</string>
+  <string name="morphe_title_style_entry_expressive">Ekspresif</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar berkualitas tinggi</string>
   <string name="morphe_high_quality_avatars_summary">Menampilkan avatar pengguna dalam resolusi penuh</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Lebar</string>
   <string name="morphe_glass_navigation_bar_width_summary">Lebar bilah navigasi dan tombolnya pada ponsel</string>
   <string name="morphe_navigation_bar_preview">Pratinjau bilah navigasi</string>
+  <string name="morphe_top_bar_preview_home">Pratinjau bilah atas</string>
+  <string name="morphe_top_bar_preview_scrolling">Pratinjau bilah status</string>
+  <string name="morphe_top_bar_preview_community">Pratinjau header komunitas</string>
+  <string name="morphe_home_tabs_preview">Pratinjau tab feed beranda</string>
+  <string name="morphe_search_bar_preview">Pratinjau bilah pencarian</string>
+  <string name="morphe_home_tab_for_you">Untuk Anda</string>
+  <string name="morphe_home_tab_following">Mengikuti</string>
+  <string name="morphe_search_bar_preview_ask">Tanya</string>
+  <string name="morphe_post_buttons_preview">Pratinjau tombol postingan</string>
+  <string name="morphe_post_details_preview">Pratinjau postingan di feed</string>
+  <string name="morphe_comment_preview">Pratinjau komentar</string>
+  <string name="morphe_preview_flair">Flair</string>
+  <string name="morphe_preview_views">1,2rb tayangan</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Selalu tampilkan Sembunyikan</string>
   <string name="morphe_always_show_hide_summary">Menampilkan Sembunyikan di menu postingan feed, juga saat Reddit menampilkan opsi rekomendasi seperti \'Tampilkan lebih sedikit postingan seperti ini\'</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Menampilkan tombol Buat postingan di komunitas saat Buat dihapus dari bilah navigasi</string>
   <string name="morphe_subreddit_create_button_label">Buat postingan</string>
   <string name="morphe_subreddit_create_button_description">Buat postingan di r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Sembunyikan bagian \'Orang juga mencari\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Menyembunyikan bagian \'Orang juga mencari\' dari hasil pencarian</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Sembunyikan saran pencarian \'Untuk Anda\'</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Menyembunyikan bagian \'Untuk Anda\' saat membuka pencarian</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Sembunyikan postingan yang disematkan</string>
   <string name="morphe_hide_pinned_posts_summary">Menyembunyikan postingan yang disematkan di feed subreddit</string>
@@ -493,6 +528,16 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Nonaktifkan kotak dialog tangkapan layar</string>
   <string name="morphe_disable_screenshot_popup_summary">Menonaktifkan kotak dialog yang muncul saat mengambil tangkapan layar</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Tinggi bilah pencarian Beranda</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (bawaan)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Garis luar bilah pencarian Beranda</string>
+  <string name="morphe_search_bar_outline_entry_original">Asli</string>
+  <string name="morphe_search_bar_outline_entry_gray">Abu-abu</string>
+  <string name="morphe_search_bar_outline_entry_theme">Aksen tema (abu-abu jika tidak ada aksen yang diatur)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Sembunyikan logo bilah pencarian</string>
   <string name="morphe_hide_search_bar_logo_summary">Menyembunyikan logo Reddit di bilah pencarian</string>
@@ -609,9 +654,9 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_theme_entry_light_orange">Oranye cerah</string>
   <string name="morphe_theme_entry_light_red">Merah cerah</string>
   <string name="morphe_theme_accent_title">Warna aksen</string>
-  <string name="morphe_theme_accent_summary">Tautan, sorotan, upvote, dan tombol terisi</string>
+  <string name="morphe_theme_accent_summary">Tautan, sorotan, dan tombol terisi</string>
   <string name="morphe_theme_accent_color_title">Warna aksen khusus</string>
-  <string name="morphe_theme_accent_color_summary">Warna tautan, sorotan, warna oranye upvote, dan tombol terisi</string>
+  <string name="morphe_theme_accent_color_summary">Warna tautan, sorotan, dan tombol terisi</string>
   <string name="morphe_theme_dark_title">Tema gelap: latar belakang utama</string>
   <string name="morphe_theme_dark_ai_hint">Ubah warna halaman mode gelap, termasuk AMOLED hitam pekat atau Catppuccin</string>
   <string name="morphe_theme_dark_summary">Lembar pos, pos, dan komentar</string>
@@ -639,6 +684,8 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_theme_light_secondary_color_summary">Kolom pencarian, tombol, dan kotak timbul dari tema terang</string>
   <string name="morphe_theme_logo_title">Warnai logo Reddit</string>
   <string name="morphe_theme_logo_summary">Logo Reddit menggunakan warna aksen alih-alih warna oranye. Dengan warna aksen khusus, logo akan menggunakan warna utama wallpaper Anda</string>
+  <string name="morphe_theme_upvote_title">Warna upvote</string>
+  <string name="morphe_theme_upvote_summary">Upvote menggunakan warna aksen alih-alih oranye</string>
   <string name="morphe_theme_cards_title">Tema</string>
   <string name="morphe_theme_cards_hint">Satu ketukan mengatur setiap warna</string>
   <string name="morphe_theme_card_theme">Tema %s</string>
@@ -658,7 +705,7 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_theme_role_canvas_hint">Bilah atas, tab, dan area di sekitar postingan</string>
   <string name="morphe_theme_role_background_hint">Lembar postingan, postingan, dan komentar</string>
   <string name="morphe_theme_role_boxes_hint">Gambar, avatar, ikon komunitas, dan bidang yang terisi</string>
-  <string name="morphe_theme_role_accent_hint">Tautan, Gabung, upvote, dan tab yang dipilih</string>
+  <string name="morphe_theme_role_accent_hint">Tautan, Gabung, dan tab yang dipilih</string>
   <string name="morphe_theme_picker_both">%s · terang dan gelap</string>
   <string name="morphe_theme_picker_light">%s · terang</string>
   <string name="morphe_theme_picker_dark">%s · gelap</string>
@@ -852,6 +899,8 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_appearance_section_icons_title">Ikon dan avatar</string>
   <string name="morphe_appearance_section_post_cards_title">Feed dan kartu postingan</string>
   <string name="morphe_appearance_post_cards_screen_summary">Gaya kartu, kartu membulat, ukuran media, dan grid tablet</string>
+  <string name="morphe_appearance_section_shapes_title">Bentuk dan teks</string>
+  <string name="morphe_appearance_shapes_screen_summary">Sudut, avatar, dan judul</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Tema, pratinjau, dan warna</string>
   <string name="morphe_app_downgrade_dialog_message">"Instalasi Reddit ini diturunkan versinya dari &lt;b&gt;%1$s&lt;/b&gt; ke &lt;b&gt;%2$s&lt;/b&gt;

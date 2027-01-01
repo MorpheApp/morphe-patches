@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Изпраща се най-високо качество към Cast устройството. Възпроизвежда се по-ниско качество, когато мрежата е бавна</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Предварително буфериране при стрийминг</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Зарежда до 20 секунди предварително, за да намали спадовете в качеството при връзки с висока латентност. Превъртането може да използва допълнителни данни</string>
+  <string name="morphe_cast_ad_free_speakers_title">Показване на говорители в менюто Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Изброява също и Cast говорители, стерео двойки и групи от говорители. При избор на един от тях се възпроизвежда само аудиото на видеото</string>
   <string name="morphe_cast_ad_free_stop">Спри изпращането</string>
   <string name="morphe_disable_tv_autoconnect_title">Деактивиране на автоматично свързване с ТВ</string>
   <string name="morphe_disable_tv_autoconnect_summary">Приложението не се свързва автоматично с ТВ, което възпроизвежда видео със същия акаунт, и не отваря дистанционното на ТВ</string>
@@ -210,6 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_summary">Докосването и задържането навсякъде върху видео в емисията отваря менюто му</string>
   <string name="morphe_feed_watch_later_button_title">Показване на бутона „Гледай по-късно“ върху миниатюрите</string>
   <string name="morphe_feed_watch_later_button_summary">Бутонът „Гледай по-късно“ се показва върху миниатюрите на видеоклиповете в емисията, с отметка, ако видеото е запазено. Докосването му запазва или премахва видеото, а докосването и задържането му отваря „Запази в плейлист“</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Ред на менюто с видеоклипове във фийда</string>
+  <string name="morphe_feed_flyout_order_summary">Плъзгайте елементите, за да промените реда им в изскачащото меню с видеоклипове във фийдовете</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Тактилна обратна връзка</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Изключване на вибрациите при глави</string>
@@ -810,6 +815,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Това напълно скрива навигационния панел, включително раздела \"Вие\".
 
 За достъп до Настройки, активирайте бутона Настройки чрез Навигация → Инструментариум → Показване на бутона Настройки"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Скриване на бутона „Съобщения“</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Скриване на точката за ново съдържание</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Скриване на бутона „Известия“</string>
@@ -2932,6 +2939,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">Възстановяване на старото меню за скорост на възпроизвеждане</string>
   <string name="morphe_speed_tap_and_hold_title">Докоснете и задръжте скоростта на възпроизвеждане</string>
   <string name="morphe_speed_tap_and_hold_summary">Задайте множителя на скоростта при натискане и задържане на екрана, задайте на 0, за да деактивирате</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Показване на оставащото време</string>
+  <string name="morphe_show_remaining_time_summary">Показва оставащото време при текущата скорост на възпроизвеждане до продължителността на видеото</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Използвайте нормална скорост за музика</string>
   <string name="morphe_disable_playback_speed_music_summary">Винаги пускайте музикални видеа на скорост 1.0x</string>

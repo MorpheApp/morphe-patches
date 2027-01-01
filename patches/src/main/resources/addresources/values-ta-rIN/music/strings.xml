@@ -23,19 +23,102 @@ Second \"item\" text"</string>
 -->
 <resources>
   <!-- misc.androidauto.androidAutoPatch -->
+  <string name="morphe_music_android_auto_last_played">கடைசியாக இயக்கியது</string>
+  <string name="morphe_music_android_auto_subscriptions">சந்தாக்கள்</string>
+  <string name="morphe_music_android_auto_other_results">பிற முடிவுகள்</string>
+  <string name="morphe_music_android_auto_uploaded_songs">பதிவேற்றிய பாடல்கள்</string>
+  <string name="morphe_music_android_auto_uploaded_albums">பதிவேற்றிய ஆல்பங்கள்</string>
+  <string name="morphe_music_android_auto_uploaded_artists">பதிவேற்றிய கலைஞர்கள்</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">நிறுத்த மற்றும் மீண்டும் தொடங்க பயன்படுத்த ஹோஸ்டின் Jam பேட்சை மேம்படுத்தவும்</string>
+  <string name="morphe_music_jam_probe_title">Jam வரிசைப் பகிர்வு</string>
+  <string name="morphe_music_jam_probe_summary">அருகிலுள்ள Jam-ஐ ஹோஸ்ட் செய்யவும் அல்லது அதில் சேரவும்; Jam Layer வழியாக அதன் வரிசையைத் திருத்தவும்</string>
+  <string name="morphe_music_jam_enabled_title">Jam வரிசைப் பகிர்வை இயக்கு</string>
   <string name="morphe_music_jam_enabled_ai_hint">அருகிலுள்ள சாதனங்களில் உள்ள நண்பர்களுடன் இணைந்து இசையைக் கேளுங்கள் மற்றும் Wi-Fi மூலம் ஒரே பிளேபேக் பிளேலிஸ்ட்டைப் பகிருங்கள்</string>
+  <string name="morphe_music_jam_enabled_summary">YouTube Music மறுதொடக்கம் செய்த பிறகு Jam ஒருங்கிணைப்பை இயக்கும்</string>
+  <string name="morphe_music_jam_download_title">வேலை செய்ய Jam Layer-ஐப் பதிவிறக்கவும்</string>
+  <string name="morphe_music_jam_download_summary">உங்கள் உலாவியில் சமீபத்திய Jam Layer வெளியீட்டைத் திறக்கவும்</string>
+  <string name="morphe_music_jam_controls_title">Jam கட்டுப்பாடுகள்</string>
+  <string name="morphe_music_jam_controls_summary">அருகிலுள்ள Jam-ஐ ஹோஸ்ட் செய்யவும் அல்லது அதில் சேரவும்; அமர்வை நிர்வகிக்கவும்</string>
+  <string name="morphe_music_jam_companion_package_title">Jam Layer தொகுப்பு</string>
+  <string name="morphe_music_jam_companion_package_summary">அருகிலுள்ள வரிசைப் பகிர்வுக்குப் பயன்படும் நிறுவப்பட்ட துணை ஆப்பைத் தேர்ந்தெடு</string>
+  <string name="morphe_music_jam_package_message">நிறுவப்பட்ட துணைத் தொகுப்பைப் பயன்படுத்தவும். இணைப்புக்கு உங்கள் ஒப்புதலும் உள்ளூர் திறன் டோக்கனும் தேவை</string>
+  <string name="morphe_music_jam_use_package">தொகுப்பைப் பயன்படுத்து</string>
+  <string name="morphe_music_jam_invalid_package">சரியான Android தொகுப்புப் பெயரை உள்ளிடவும்</string>
+  <string name="morphe_music_jam_package_saved">தொகுப்பு சேமிக்கப்பட்டது. இணைக்க Jam Layer-ஐ அமைக்கவும்</string>
+  <string name="morphe_music_jam_disconnected">Jam துண்டிக்கப்பட்டது</string>
+  <string name="morphe_music_jam_enable_patch_first">அமைப்புகளில் Jam வரிசைப் பகிர்வை இயக்கி, பின்னர் YouTube Music-ஐ மறுதொடக்கம் செய்யவும்</string>
+  <string name="morphe_music_jam_install_layer_first">முதலில் தேர்ந்தெடுக்கப்பட்ட Jam Layer தொகுப்பை நிறுவவும்</string>
+  <string name="morphe_music_jam_join_hint">ஹோஸ்ட்டில் காட்டப்படும் குறியீட்டை உள்ளிடவும். LAN வெவ்வேறாக இருந்தாலும் Wi-Fi Aware அருகிலுள்ள சாதனங்களை இணைக்க முடியும்</string>
+  <string name="morphe_music_jam_join_with_code">குறியீட்டுடன் சேரவும்</string>
+  <string name="morphe_music_jam_join">சேர்</string>
+  <string name="morphe_music_jam_scan_qr">QR ஸ்கேன் செய்</string>
+  <string name="morphe_music_jam_invalid_invite">எட்டு எழுத்துக்குறிகள் கொண்ட குறியீட்டை உள்ளிடவும் அல்லது அழைப்பை ஒட்டவும்</string>
+  <string name="morphe_music_jam_join_your_jam">உங்கள் Jam-இல் சேரவும்</string>
+  <string name="morphe_music_jam_show_qr">QR-ஐக் காட்டு</string>
   <string name="morphe_music_jam_done">முடிந்தது</string>
+  <string name="morphe_music_jam_invite_title">உங்கள் Jam-க்கு அழை</string>
+  <string name="morphe_music_jam_invite_message">இந்த வரிசையில் சேரவும் திருத்தவும் ஸ்கேன் செய்யவும். Jam-ஐ முடித்தால் அழைப்பு ரத்தாகும்</string>
   <string name="morphe_music_jam_copy_link">இணைப்பை நகலெடு</string>
+  <string name="morphe_music_jam_reconnecting_toast">Jam மீண்டும் இணைகிறது; சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்</string>
+  <string name="morphe_music_jam_added_to_jam">Jam-இல் சேர்க்கப்பட்டது</string>
+  <string name="morphe_music_jam_unavailable_toast">Jam கிடைக்கவில்லை; டிராக் சேர்க்கப்படவில்லை</string>
+  <string name="morphe_music_jam_your_jam">உங்கள் Jam</string>
+  <string name="morphe_music_jam_listening_together">சேர்ந்து கேட்கிறது</string>
+  <string name="morphe_music_jam_joining_jam">Jam-இல் இணைகிறது</string>
+  <string name="morphe_music_jam_listen_together">ஒன்றாகக் கேள்</string>
+  <string name="morphe_music_jam_updating">Jam புதுப்பிக்கப்படுகிறது…</string>
+  <string name="morphe_music_jam_finding_host">Wi-Fi-இல் உங்கள் ஹோஸ்ட்டைத் தேடுகிறது…</string>
+  <string name="morphe_music_jam_waiting_people">நபர்களுக்காகக் காத்திருக்கிறது</string>
+  <string name="morphe_music_jam_one_connected">%s நபர் இணைக்கப்பட்டுள்ளார்</string>
+  <string name="morphe_music_jam_many_connected">%s பேர் இணைக்கப்பட்டுள்ளனர்</string>
+  <string name="morphe_music_jam_code_expires">அருகிலுள்ள சாதனத்தில் இந்தக் குறியீட்டை உள்ளிடவும். ஆதரிக்கப்பட்டால் Wi-Fi Aware தனித்தனி LAN-களிலும் செயல்படும். %s நிமிடங்களில் காலாவதியாகும்</string>
+  <string name="morphe_music_jam_seek_to">%s-க்குச் செல்லவா?</string>
+  <string name="morphe_music_jam_edits_open">திருத்தங்கள் திறந்துள்ளன</string>
+  <string name="morphe_music_jam_edits_locked">திருத்தங்கள் பூட்டப்பட்டுள்ளன</string>
+  <string name="morphe_music_jam_connected_aware">Wi-Fi Aware வழியாக இணைக்கப்பட்டது</string>
+  <string name="morphe_music_jam_connected_wifi">Wi-Fi வழியாக இணைக்கப்பட்டது</string>
+  <string name="morphe_music_jam_connected_bluetooth">Bluetooth வழியாக இணைக்கப்பட்டது</string>
+  <string name="morphe_music_jam_unsupported">Jam-இன்போது ஆதரிக்கப்படவில்லை</string>
+  <string name="morphe_music_jam_cancelled">இணைதல் ரத்து செய்யப்பட்டது</string>
+  <string name="morphe_music_jam_reconnecting_host">உங்கள் ஹோஸ்ட்டுடன் மீண்டும் இணைகிறது…</string>
+  <string name="morphe_music_jam_share_prompt">ஒரு வரிசையைப் பகிரவும். அனைவரும் பாடல்களைச் சேர்க்கலாம்</string>
+  <string name="morphe_music_jam_invite_people">நபர்களை அழை</string>
+  <string name="morphe_music_jam_guest_edits">விருந்தினர்கள் வரிசையைத் திருத்தலாம்</string>
+  <string name="morphe_music_jam_end_jam">Jam-ஐ முடி</string>
+  <string name="morphe_music_jam_participant_help">ஹோஸ்ட் இசையை இயக்குவார். YouTube Music வரிசையிலேயே பாடல்களைச் சேர், நகர்த்து அல்லது நீக்கு</string>
+  <string name="morphe_music_jam_joining_help">இரண்டு சாதனங்களையும் அருகில் வைத்திருக்கவும். ஹோஸ்ட்டைத் தேடும்போது ரத்துசெய்யலாம்</string>
+  <string name="morphe_music_jam_cancel_joining">இணைவதை ரத்துசெய்</string>
+  <string name="morphe_music_jam_leave_jam">Jam-இலிருந்து வெளியேறு</string>
+  <string name="morphe_music_jam_start_jam">Jam-ஐத் தொடங்கு</string>
+  <string name="morphe_music_jam_setup_layer">Jam Layer-ஐ அமை</string>
+  <string name="morphe_music_jam_details">விவரங்கள்</string>
   <string name="morphe_music_jam_open">திற</string>
+  <string name="morphe_music_jam_loading_song_options">பாடல் விருப்பங்கள் ஏற்றப்படுகின்றன…</string>
+  <string name="morphe_music_jam_song_options_unavailable">பாடல் விருப்பங்கள் கிடைக்கவில்லை; மீண்டும் முயலவும்</string>
+  <string name="morphe_music_jam_song_options_failed">பாடல் விருப்பங்களைத் திறக்க முடியவில்லை</string>
+  <string name="morphe_music_jam_no_browser">Jam Layer-ஐப் பதிவிறக்க உலாவி எதுவும் இல்லை</string>
+  <string name="morphe_music_jam_waiting_host_queue">ஹோஸ்ட்டின் வரிசைக்காகக் காத்திருக்கிறது</string>
+  <string name="morphe_music_jam_open_song_first">முதலில் YouTube Music-இல் ஒரு பாடலைத் திறக்கவும்</string>
+  <string name="morphe_music_jam_play_on_host">ஹோஸ்ட்டில் இயக்கு</string>
+  <string name="morphe_music_jam_quit_and_play">Jam-இலிருந்து வெளியேறி உள்ளூரில் இயக்கு</string>
+  <string name="morphe_music_jam_play_next">Jam-இல் அடுத்ததாக இயக்கு</string>
+  <string name="morphe_music_jam_add_to_queue">Jam வரிசையில் சேர்</string>
+  <string name="morphe_music_jam_play_track">இந்த Jam டிராக்கை இயக்கு</string>
+  <string name="morphe_music_jam_choose_playback">எங்கே இயக்குவது என்பதைத் தேர்ந்தெடு</string>
+  <string name="morphe_music_jam_move_host_here">ஹோஸ்ட்டை இங்கே நகர்த்து</string>
+  <string name="morphe_music_jam_seek_not_ready">முன்னோக்கித் தேட பாடல் தயாராகவில்லை</string>
+  <string name="morphe_music_jam_queue_changed_gesture">வரிசை மாறியது; சைகையை மீண்டும் முயலவும்</string>
   <!-- layout.branding.customBrandingPatch -->
   <!-- layout.branding.header.changeHeaderPatch -->
   <string name="morphe_header_logo_entry_1">இயல்புநிலை</string>
   <string name="morphe_header_logo_entry_3">தனிப்பயன்</string>
   <!-- misc.album.albumMusicVideoPatch -->
+  <string name="morphe_music_play_album_songs_title">ஆல்பத்தின் ஆடியோ டிராக்குகளை இயக்கு</string>
   <string name="morphe_music_play_album_songs_summary">இசை வீடியோக்களுக்குப் பதிலாக ஒரு ஆல்பத்தின் பாடல்களை இயக்கவும்</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
+  <string name="morphe_music_enable_audio_video_switch_title">ஆடியோ/வீடியோ மாற்றியை இயக்கு</string>
+  <string name="morphe_music_enable_audio_video_switch_summary">ஆடியோ டிராக் பதிப்புக்கும் அதிகாரப்பூர்வ மியூசிக் வீடியோவுக்கும் இடையே மாற முயலும்</string>
   <string name="morphe_music_manual_replacement_title">பாடல்களை கைமுறையாக மாற்றுதல்</string>
   <string name="morphe_music_manual_replacement_summary">பிளேலிஸ்ட் பாடல்களின் மெனுவில் \'பாடலை மாற்றவும்\' என்பதைச் சேர்க்கிறது. மாற்றப்பட்ட பாடல், தேர்ந்தெடுக்கப்பட்ட பாடல் அல்லது வீடியோவாகக் காட்டப்பட்டு இயங்கும். மாற்றங்கள் இந்த சாதனத்தில் மட்டுமே சேமிக்கப்படும்</string>
   <string name="morphe_music_clear_replacements_title">அனைத்து பாடல் மாற்றங்களையும் நீக்கவும்</string>
@@ -57,6 +140,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_summary">வரிசையில் உள்ள அதிகாரப்பூர்வ இசை வீடியோக்களை அதற்குப் பொருத்தமான பாடலால் மாற்றும். இதற்கு செயலியின் அமைப்பில் \'இசை வீடியோக்களை இயக்காதே\' என்பது ஆன் செய்யப்பட வேண்டும். சரியான பொருத்தம் இல்லாத பாடல்கள் மாற்றப்படாமல் இருக்கும்</string>
   <!-- interaction.downloads.downloadsPatch -->
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_external_downloader_menu_title">பதிவிறக்கு மெனுவிற்கு வெளிப்புறப் பதிவிறக்கியைப் பயன்படுத்து</string>
+  <string name="morphe_external_downloader_menu_summary">மெனுக்களின் பதிவிறக்கு விருப்பம் அதற்குப் பதிலாக உங்கள் வெளிப்புறப் பதிவிறக்கியைத் திறக்கும்</string>
+  <string name="morphe_download_force_1080p_title">1080p பதிவிறக்கத்தைக் கட்டாயப்படுத்து</string>
+  <string name="morphe_download_force_1080p_summary">YouTube Music குறைந்த தரத்தைத் தேர்ந்தெடுத்தாலும், இந்தச் சாதனத்தால் டீகோட் செய்ய முடிந்தால் 1080p பதிவிறக்கங்களைச் சேமிக்கும்</string>
   <string name="morphe_download_force_4k_summary">இந்த சாதனத்தில் இயங்காது என்று YouTube Music முடிவு செய்தாலும், 1440p மற்றும் 4K பதிவிறக்கங்களைச் சேமிக்கிறது</string>
   <string name="morphe_music_sync_in_app_downloads_title">பதிவிறக்கம் செய்யப்பட்ட பாடல்களைக் காட்டவும்</string>
   <string name="morphe_music_sync_in_app_downloads_summary">பாடல் மெனுக்கள் பதிவிறக்கம் செய்யப்பட்ட பாடல்களுக்கு \"பதிவிறக்கம் செய்யப்பட்டது\" என்பதைக் காட்டும், மேலும் பதிவிறக்கம் செய்யப்பட்ட பாடலை நீக்க \"பதிவிறக்கத்தை நீக்கு\" என்று கேட்கும்</string>
@@ -88,10 +175,15 @@ Second \"item\" text"</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">பாடல் வரிகள்</string>
   <string name="morphe_advanced_screen_title">மேம்பட்ட</string>
+  <string name="morphe_music_app_language_title">YouTube Music மொழி</string>
+  <string name="morphe_music_app_language_summary_default">கணினி மொழி</string>
+  <string name="morphe_music_app_language_summary_unsupported">Android 13 அல்லது அதற்குப் பிந்தையது தேவை</string>
   <!-- ad.hideAdsPatch -->
   <string name="morphe_music_hide_get_premium_label_title">\'Get Music Premium\' லேபிளை மறை</string>
+  <string name="morphe_music_hide_music_premium_promotions_title">Music Premium விளம்பரங்களை மறை</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
   <string name="morphe_music_hide_ask_for_music_shelf_title">\'இசையைக் கேள்\' அலமாரியை மறைக்கவும்</string>
+  <string name="morphe_music_hide_podcast_episode_download_button_summary">பாட்காஸ்ட் நிகழ்ச்சியில் பதிவிறக்கு பொத்தானை மறைக்கும்</string>
   <string name="morphe_music_hide_explore_shelf_title">ஆராய்ந்திடு பிரிவை மறை</string>
   <string name="morphe_music_hide_filter_bar_title">வடிகட்டிப் பட்டியை மறை</string>
   <string name="morphe_music_hide_filter_bar_ai_hint">ஹோம் ஃபீடின் மேற்பகுதியில் உள்ள மனநிலை மற்றும் செயல்பாட்டு சிப் வரிசையை நீக்குகிறது</string>
@@ -110,14 +202,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_no_connection_bar_title">\'இணைய இணைப்பு இல்லை\' பட்டையை மறைக்கவும்</string>
   <string name="morphe_music_hide_no_connection_bar_summary">திரையின் அடிப்பகுதியில் உள்ள இணைப்பு நிலை பட்டை மற்றும் ஆஃப்லைன் அறிவிப்பை மறைக்கிறது</string>
   <string name="morphe_music_hide_no_connection_bar_ai_hint">இணைய இணைப்பு இல்லை, மோசமான இணைப்பு அல்லது மீண்டும் ஆன்லைனில் உள்ளது என்பதைக் காட்டும் அடிப்பகுதி பட்டையையும், பதிவிறக்கங்களுடன் இணைக்கப்பட்டுள்ள ஆஃப்லைன் அறிவிப்பையும் நீக்குகிறது</string>
+  <string name="morphe_music_hide_list_shelves_title">பட்டியல் பிரிவுகளை மறை</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">ஹோம் மற்றும் பிரவுஸ் ஃபீடுகளில் இருந்து செங்குத்தான பாடல் மற்றும் பிளேலிஸ்ட் வரிசைகளை நீக்குகிறது</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">பாடல் வரிகள் பலகம்</string>
+  <string name="morphe_music_hide_new_from_shelf_title">\'இதிலிருந்து புதியவை\' பிரிவை மறை</string>
+  <string name="morphe_music_hide_playlist_shelves_title">பிளேலிஸ்ட் பிரிவுகளை மறை</string>
+  <string name="morphe_music_hide_speed_dial_shelf_title">\'விரைவு டயல்\' பிரிவை மறை</string>
   <string name="morphe_music_hide_speed_dial_shelf_ai_hint">ஹோம் பக்கத்தின் மேற்பகுதியில் உள்ள விருப்பமான பாடல்கள் மற்றும் கலைஞர்களின் விரைவு-தேர்வு கிரிடை நீக்குகிறது</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'உங்களுக்கு இதுவும் பிடிக்கலாம்\' பகுதியை மறைக்கவும்</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\'உங்கள் பதிவிறக்கங்கள்\' அலமாரியை மறைக்கவும்</string>
   <string name="morphe_music_hide_audio_video_toggle_title">ஆடியோ / வீடியோ மாற்றியை மறை</string>
   <string name="morphe_music_hide_player_arrows_title">பிளேயர் அம்புகளை மறைக்கவும்</string>
   <string name="morphe_music_hide_player_arrows_summary">சுருக்க பொத்தானின் அம்புகள், பாடல் தலைப்பு மற்றும் நேரடி வரிகளை மறைக்கும். அவற்றைத் தட்டுவது இன்னும் வேலை செய்யும்</string>
+  <string name="morphe_music_hide_repeat_button_title">மீண்டும் இயக்கு பொத்தானை மறை</string>
+  <string name="morphe_music_hide_shuffle_button_title">கலந்து இயக்கு பொத்தானை மறை</string>
+  <string name="morphe_music_hide_comments_context_title">சூழல் செய்தியை மறை</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">கிராஸ்ஃபேட்</string>
   <string name="morphe_music_crossfade_screen_summary">டிராக்குகளை ஒன்றுக்கொன்று மென்மையாகக் கலக்கவும்</string>
@@ -136,20 +235,35 @@ Second \"item\" text"</string>
   <string name="morphe_crossfade_duration_750ms">750 மில்லி விநாடிகள்</string>
   <string name="morphe_crossfade_duration_11000ms">11 விநாடிகள்</string>
   <string name="morphe_crossfade_duration_12000ms">12 விநாடிகள்</string>
+  <string name="morphe_music_crossfade_when_title">கிராஸ்ஃபேட் எப்போது செய்வது</string>
   <string name="morphe_music_crossfade_on_skip_title">கைமுறையாக தவிர்க்கும்போது கிராஸ்ஃபேட்</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">தானாக அடுத்ததற்குச் செல்லும்போது கிராஸ்ஃபேட்</string>
   <string name="morphe_music_crossfade_session_control_title">அமர்வுக் கட்டுப்பாடு</string>
-  <string name="morphe_music_crossfade_session_control_summary">கிராஸ்ஃபேடை இடைநிறுத்த அல்லது மீண்டும் தொடங்க, கலவை பொத்தானை நீண்ட நேரம் அழுத்தவும்</string>
+  <string name="morphe_music_crossfade_session_control_summary">கிராஸ்ஃபேடை இடைநிறுத்த அல்லது மீண்டும் தொடங்க, கலந்து இயக்கு பொத்தானை நீண்ட நேரம் அழுத்தவும்</string>
   <string name="morphe_music_crossfade_paused_toast">இந்த அமர்வுக்கு கிராஸ்ஃபேட் இடைநிறுத்தப்பட்டது</string>
   <string name="morphe_music_crossfade_resumed_toast">கிராஸ்ஃபேட் மீண்டும் தொடங்கியது</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">கிராஸ்ஃபேட் இயக்கத்தில் இருக்கும்போது வீடியோ பயன்முறை கிடைக்காது</string>
+  <string name="morphe_music_crossfade_cast_unstable_toast">காஸ்ட் செய்யும்போது கிராஸ்ஃபேட் முடக்கப்பட்டுள்ளது</string>
   <string name="morphe_music_crossfade_about_how_title">இது எவ்வாறு செயல்படுகிறது</string>
   <string name="morphe_music_crossfade_about_how_summary">"Crossfade ஒரு பாடலின் முடிவை அடுத்த பாடலின் தொடக்கத்துடன், உங்கள் கால அளவு மற்றும் வளைவைப் பயன்படுத்தி இணைக்கிறது
 
 இது தானியங்கி முன்னேற்றம் மற்றும் கைமுறை தவிர்த்தல் ஆகியவற்றில் இயங்குகிறது, ஒவ்வொன்றிற்கும் தனித்தனி மாற்றும் பொத்தான்கள் உள்ளன. தானியங்கி முன்னேற்றத்தில், பாடல் முடிவதற்கு சில வினாடிகளுக்கு முன்னரே கலவை தொடங்குகிறது"</string>
+  <string name="morphe_music_crossfade_about_quirks_title">வரம்புகள்</string>
+  <string name="morphe_music_crossfade_about_quirks_summary">"கிராஸ்ஃபேட் இயக்கத்தில் இருக்கும்போது இசை வீடியோக்கள் ஆடியோவாக மட்டுமே இயங்கும். வீடியோவைப் பார்க்க கிராஸ்ஃபேடை நிறுத்த, ஷஃபிளை நீண்ட நேரம் அழுத்தவும்
+
+இயக்கத்தைத் தொடங்கும் இசை வீடியோ, அடுத்த பாடல் வரும் வரை வீடியோ பயன்முறையிலேயே இருக்கும்
+
+ஃபேட் கால அளவை விடக் குறுகிய பாடல்களுக்குக் கிராஸ்ஃபேட் செய்யப்படாது
+
+மாற்றத்தின்போது பூட்டுத் திரை அல்லது அறிவிப்பு சிறிது நேரம் பழைய நிலையைக் காட்டலாம்
+
+இசை வீடியோவைப் பார்ப்பதற்காகக் கிராஸ்ஃபேடை நிறுத்தினால் சில வீடியோக்கள் கருப்பாகத் தோன்றலாம். பாடலைத் தேர்ந்தெடுப்பதற்கு முன் கிராஸ்ஃபேடை நிறுத்தினால் இது தவிர்க்கப்படும்"</string>
+  <string name="morphe_music_crossfade_about_unsupported_title">ஆதரிக்கப்படவில்லை</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">ஆடியோவை காஸ்ட் செய்தல் அல்லது மிர்ரரிங் செய்தல் (Chromecast, ஸ்கிரீன் அல்லது ஆடியோ மிர்ரரிங்)</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
+  <string name="morphe_music_remember_repeat_state_title">மீண்டும் இயக்கும் நிலையை நினைவில் கொள்</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
+  <string name="morphe_music_remember_shuffle_state_title">கலந்து இயக்கும் நிலையை நினைவில் கொள்</string>
   <!-- interaction.remember.shufflestate.albumShufflePatch -->
   <string name="morphe_music_shuffle_unplayed_albums_title">விளையாடப்படாத ஆல்பம் பாடல்களை மட்டும் ஷஃபிள் செய்</string>
   <string name="morphe_music_shuffle_unplayed_albums_summary">ஒரு ஆல்பத்தின் போது ஷஃபிளை ஆன் செய்வது, தற்போதைய பாடலுக்கு முன் ஏற்கனவே விளையாடிய பாடல்களை அப்படியே வைத்துக்கொண்டு, மற்றவற்றை மட்டும் ஷஃபிள் செய்யும்</string>
@@ -159,6 +273,17 @@ Second \"item\" text"</string>
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">காஸ்டிங்</string>
   <string name="morphe_music_casting_summary">Cast பொத்தானைப் பயன்படுத்தி விளம்பரங்கள் இல்லாமல் Cast சாதனங்களுக்கு அனுப்பலாம், மேலும் உங்கள் Wi-Fi நெட்வொர்க்கில் உள்ள Sonos மற்றும் பிற UPnP ஸ்பீக்கர்களுக்கு ஸ்ட்ரீம் செய்யலாம்</string>
+  <string name="morphe_music_casting_upnp_track_change_title">UPnP ஸ்பீக்கர்களில் டிராக் மாற்றம்</string>
+  <string name="morphe_music_casting_cast_track_change_title">விளம்பரங்கள் இல்லாத Cast சாதனங்களில் டிராக் மாற்றம்</string>
+  <string name="morphe_music_casting_track_change_entry_queue">அடுத்த டிராக்கை முன்கூட்டியே ஏற்று</string>
+  <string name="morphe_music_casting_track_change_entry_load">முந்தைய டிராக்கிற்குப் பிறகு அடுத்த டிராக்கை ஏற்று</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">ஒவ்வொரு டிராக்கிற்கும் அதே ஸ்ட்ரீமை மீண்டும் ஏற்று</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">ஒரே ஸ்ட்ரீமை இயக்கி முதல் டிராக்கை மட்டும் காட்டு</string>
+  <string name="morphe_music_casting_track_start_correction_title">காஸ்ட் செய்யும்போது டிராக்குகளுக்கு இடையில் பிரி</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">தானியங்கி</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0.25 வினாடிகள் முன்னதாக</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0.5 வினாடிகள் முன்னதாக</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 வினாடி முன்னதாக</string>
   <string name="morphe_music_casting_sheet_title">ஒரு சாதனத்துடன் இணைக்கவும்</string>
   <string name="morphe_music_casting_searching">உங்கள் Wi-Fi நெட்வொர்க்கில் ஸ்பீக்கர்களுக்காகத் தேடுகிறது…</string>
   <string name="morphe_music_casting_choose_speaker">உங்கள் Wi-Fi நெட்வொர்க்கில் ஒரு ஸ்பீக்கரைத் தேர்ந்தெடுக்கவும்</string>
@@ -177,6 +302,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_playback_speed_sheet_title">இயக்க வேகம் &amp; பிட்ச்</string>
   <string name="morphe_music_playback_speed_factor_title">இயக்க வேகம்</string>
   <string name="morphe_music_playback_pitch_factor_title">சுருதி</string>
+  <string name="morphe_music_playback_speed_change_pitch_title">வேகத்துடன் பிட்ச்சை மாற்று</string>
   <string name="morphe_music_playback_speed_apply">பயன்படுத்து</string>
   <string name="morphe_music_playback_factor_error">0.25x முதல் 3.00x வரையிலான மதிப்பை உள்ளிடவும்</string>
   <string name="morphe_music_playback_factor_default">1.00x இல், பாட்காஸ்ட் பிளேபேக் வேகத்தைப் போல, செயலியின் வேகமும் பிட்சும் பயன்படுத்தப்படும்</string>
@@ -210,6 +336,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_queue_like_filter_minimum_likes_summary">குறைவான விருப்பங்கள் கொண்ட பாடல்கள் வரிசையிலிருந்து நீக்கப்படுகின்றன</string>
   <!-- interaction.dislikeredirection.disableDislikeRedirectionPatch -->
   <string name="morphe_music_disable_dislike_redirection_title">விருப்பமின்மை திசைதிருப்பலை முடக்கு</string>
+  <string name="morphe_music_disable_dislike_redirection_summary">விருப்பமின்மை பொத்தானை அழுத்தும்போது அடுத்த டிராக்கிற்குத் தாவுவதைத் தடுக்கும்</string>
   <!-- interaction.trackswipe.disableSwipeToChangeTrackPatch -->
   <string name="morphe_music_disable_player_swipe_to_change_track_title">பாட்டை மாற்ற ஸ்வைப் செய்வதை முடக்கவும்</string>
   <string name="morphe_music_disable_player_swipe_to_change_track_summary">பிளேயரில் இடது அல்லது வலதுபுறமாக ஸ்வைப் செய்வதன் மூலம் அடுத்த அல்லது முந்தைய பாட்டிற்குச் செல்வதைத் தடுக்கிறது</string>
@@ -234,8 +361,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_no_automatic_mix_title">தானியங்கி மிக்ஸ் இல்லை</string>
   <string name="morphe_music_no_automatic_mix_summary">மிக்ஸைத் தொடங்குவதற்குப் பதிலாக ஒரு ஒற்றை பாடலை மட்டும் இயக்கும். ஆட்டோப்ளே ஆன் செய்யப்பட்டிருந்தால் மட்டுமே அதற்குப் பிறகு மிக்ஸ் இயங்கும்</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
+  <string name="morphe_music_playlist_track_tap_action_title">பிளேலிஸ்ட் டிராக்கைத் தட்டும் செயல்</string>
+  <string name="morphe_music_playlist_track_tap_action_entry_default">பிளேலிஸ்ட்டை இயக்கு</string>
+  <string name="morphe_music_playlist_track_tap_action_entry_play_single_track">தேர்ந்தெடுத்த டிராக்கை மட்டும் இயக்கு</string>
+  <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">தேர்ந்தெடுத்த டிராக்கை வரிசையில் சேர்</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
+  <string name="morphe_music_playlist_track_tap_added_to_queue">வரிசையில் சேர்க்கப்பட்டது</string>
   <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">பதிவேற்றிய தேதியைக் காட்டு</string>
+  <string name="morphe_music_upload_date_summary">கலைஞரின் பெயருக்குக் கீழே, பிளேயரிலும் பாடல் மெனுவிலும் காட்டப்படும்</string>
+  <string name="morphe_music_upload_date_entry_off">முடக்கு</string>
+  <string name="morphe_music_upload_date_entry_relative">எவ்வளவு முன்பு</string>
+  <string name="morphe_music_upload_date_entry_exact">சரியான தேதி</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">பிளேலிஸ்ட் குறிச்சொற்கள்</string>
   <string name="morphe_music_playlist_tags_screen_summary">பிளேலிஸ்ட்களுக்குக் குறிச்சொற்களை இடுங்கள் மற்றும் குறிச்சொற்களைக் கொண்டு லைப்ரரியை வடிகட்டுங்கள்</string>
@@ -268,6 +405,7 @@ Second \"item\" text"</string>
   <!-- layout.hide.actionbuttons.hideActionButtonsPatch -->
   <string name="morphe_music_action_buttons_screen_summary">பிளேயருக்குக் கீழே எந்தச் செயல் பொத்தான்கள் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடு</string>
   <!-- 'Live chat replay' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <string name="morphe_music_hide_live_chat_replay_button_title">\'நேரடி அரட்டை மறுஒளிபரப்பு\' பொத்தானை மறை</string>
   <!-- 'Lyrics' should be translated using the same localized wording YouTube Music displays for the button. -->
   <string name="morphe_music_hide_lyrics_button_title">பாடல் வரிகள் பொத்தானை மறை</string>
   <!-- 'Share' should be translated using the same localized wording YouTube Music displays for the button. -->
@@ -277,6 +415,7 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube Music displays for the button. -->
   <string name="morphe_music_hide_download_button_title">பதிவிறக்கம் பொத்தானை மறை</string>
   <!-- 'Start radio' should be translated using the same localized wording YouTube Music displays for the button. -->
+  <string name="morphe_music_hide_radio_button_title">\'ரேடியோவைத் தொடங்கு\' பொத்தானை மறை</string>
   <!-- layout.viewcount.playerViewCountPatch -->
   <string name="morphe_music_player_view_count_title">காட்சிப்படுத்தல் எண்ணிக்கையைக் காட்டு</string>
   <string name="morphe_music_player_view_count_summary">பாடல் அல்லது வீடியோ எத்தனை முறை இயக்கப்பட்டது என்பதை, பிளேயரின் லைக் பொத்தானுக்கு முன்னால் காண்பிக்கிறது</string>
@@ -303,10 +442,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_pin_to_speed_dial_title">\'விரைவு டயலில் பின் செய்\' மெனுவை மறை</string>
   <string name="morphe_music_hide_flyout_menu_play_next_title">\'அடுத்ததை இயக்கு\' மெனுவை மறை</string>
   <string name="morphe_music_hide_flyout_menu_quality_title">தரம் மெனுவை மறை</string>
+  <string name="morphe_music_hide_flyout_menu_remove_from_library_title">\'நூலகத்திலிருந்து நீக்கு\' மெனுவை மறை</string>
   <string name="morphe_music_hide_flyout_menu_remove_from_playlist_title">\'பிளேலிஸ்ட்டிலிருந்து நீக்கு\' மெனுவை மறை</string>
   <string name="morphe_music_hide_flyout_menu_report_title">புகார் மெனுவை மறை</string>
+  <string name="morphe_music_hide_flyout_menu_save_episode_for_later_save_to_library_title">\'எபிசோடைப் பின்னர் சேமி\' / \'நூலகத்தில் சேமி\' மெனுவை மறை</string>
   <string name="morphe_music_hide_flyout_menu_save_to_playlist_title">\'பிளேலிஸ்ட்டில் சேமி\' மெனுவை மறை</string>
   <string name="morphe_music_hide_flyout_menu_share_title">பகிர் மெனுவை மறை</string>
+  <string name="morphe_music_hide_flyout_menu_shuffle_play_title">\'கலந்து இயக்கு\' மெனுவை மறை</string>
   <string name="morphe_music_hide_flyout_menu_sleep_timer_title">\'தூக்க டைமர்\' மெனுவை மறை</string>
   <string name="morphe_music_hide_flyout_menu_start_radio_title">\'ரேடியோவைத் தொடங்கு\' மெனுவை மறை</string>
   <string name="morphe_music_hide_flyout_menu_stats_for_nerds_title">\'நிபுணர்களுக்கான புள்ளிவிவரங்கள்\' மெனுவை மறை</string>
@@ -325,11 +467,14 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_new_releases_videos">புதிய வெளியீடுகள் (வீடியோக்கள்)</string>
   <string name="morphe_change_start_page_entry_uploads">பதிவேற்றங்கள்</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
+  <string name="morphe_music_force_portrait_orientation_title">போர்ட்ரெய்ட் திசையமைவை கட்டாயப்படுத்து</string>
+  <string name="morphe_music_force_portrait_orientation_summary">சாதனம் சுழற்றப்படும்போதும் செயலியைப் போர்ட்ரெய்ட் திசையமைவில் வைத்திருக்கும்</string>
   <!-- layout.theme.lightThemePatch -->
   <string name="morphe_music_light_theme_title">லைட் தீம்</string>
   <string name="morphe_music_theme_colors_summary">ஆப்பின் லைட் தீம், பின்னணி, உரை மற்றும் ஆக்சென்ட் வண்ணங்கள்</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_miniplayer_color_entry_default">இயல்புநிலை</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">முழுத்திரை பிளேயருடன் பொருத்து</string>
   <string name="morphe_music_custom_miniplayer_color_title">தனிப்பயன் நிறம்</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">குறைக்கப்பட்ட பிளேயர் வண்ணம்</string>
   <string name="morphe_music_change_navigation_bar_color_title">வழிசெலுத்தல் பட்டியின் நிறத்தை மாற்று</string>
@@ -338,18 +483,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_next_button_title">அடுத்த பொத்தானைக் காட்டு</string>
   <string name="morphe_music_miniplayer_previous_button_title">முந்தைய பொத்தானைக் காட்டு</string>
   <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">மேலே முன்னேற்றப் பட்டியைக் காட்டு</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">மினிப்ளேயர் திரையின் மேற்பகுதியில் இருக்கும்போது, உதாரணமாக பாடல் வரிகள் அல்லது வரிசைப் பட்டியல் திறந்திருக்கும்போது, மினிப்ளேயரின் முன்னேற்றப் பட்டியைக் காட்டுகிறது</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">கட்டாய மினி பிளேயரை இயக்கு</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">புதிய டிராக் தொடங்கும்போது பிளேயர் தானாக முழுத்திரைக்கு விரிவடைவதைத் தடுக்கும்</string>
   <!-- layout.miniplayer.enableSwipeToDismissMiniplayerPatch -->
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">ஸ்வைப் செய்து மூடும் வசதியை இயக்கு</string>
-  <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">கீழே ஸ்வைப் செய்வதன் மூலம் மினி பிளேயரை நிராகரிக்க அனுமதிக்கும்</string>
+  <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">கீழே ஸ்வைப் செய்வதன் மூலம் மினி பிளேயரை மூட அனுமதிக்கும்</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_back_action_title">ஒரு டேபிலிருந்து பின்செல்லுதல்</string>
   <string name="morphe_music_back_action_entry_close_app">செயலியை மூடவும்</string>
   <string name="morphe_music_back_action_entry_open_home_close_twice">முகப்புப் பக்கத்தைத் திறக்கவும், மூட இரண்டு முறை பின்செல்லவும்</string>
   <string name="morphe_music_back_action_entry_open_home_close_once">முகப்புப் பக்கத்தைத் திறக்கவும், மூட ஒரு முறை பின்செல்லவும்</string>
+  <string name="morphe_music_back_opens_home_toast">செயலியை மூட மீண்டும் பின் செல்லவும்</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">முகப்பு பொத்தானை மறை</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -366,6 +514,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">YouTube Music நீக்கிய Samples தாவலை, முகப்பு மற்றும் தேடலுக்கு இடையில் மீண்டும் கொண்டுவருகிறது</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">கீழ் பட்டையில் உள்ள குறுகிய இசை துண்டுகளின் தாவலை மீண்டும் கொண்டுவருகிறது</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">சந்தாக்கள் பொத்தானைக் காட்டு</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">நீங்கள் சந்தா செலுத்திய கலைஞர்கள் மற்றும் சேனல்களின் புதிய வீடியோக்கள், ஆல்பங்கள் மற்றும் சிங்கிள்களை, புதியவை முதலில் வரும் வகையில் காட்டும் பக்கத்தைத் திறக்கும்</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">பதிவிறக்கங்கள் பொத்தானைக் காட்டவும்</string>
   <string name="morphe_music_navigation_bar_glass_summary">வழிசெலுத்தல் பட்டையை மிதக்கும், உருண்டையான, ஒளிபுகும் கேப்சூலாகக் காட்டுகிறது</string>
@@ -429,6 +579,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_enabled_title">scrobbling-ஐ இயக்கு</string>
   <string name="morphe_music_listenbrainz_enabled_ai_hint">நீங்கள் இயக்கும் பாடல்களை தானாகவே ListenBrainz-இல் பதிவு செய்யவும்</string>
   <string name="morphe_music_lastfm_enabled_ai_hint">நீங்கள் இயக்கும் பாடல்களை தானாகவே Last.fm-இல் பதிவு செய்யவும்</string>
+  <string name="morphe_music_scrobbling_now_playing_title">\'இப்போது இயங்குகிறது\' நிலையைச் சமர்ப்பி</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">குறைந்தபட்ச பாடல் கால அளவு</string>
   <!-- 'scrobbled' must be kept untranslated -->
   <string name="morphe_music_scrobbling_min_song_duration_summary">இதைவிடக் குறுகிய பாடல்கள் scrobbled ஆகாது</string>
@@ -467,6 +618,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lastfm_token_dialog_password_hint">கடவுச்சொல்</string>
   <string name="morphe_music_lastfm_token_dialog_login">உள்நுழைக</string>
   <string name="morphe_music_lastfm_token_status_empty">பயனர் பெயரையும் கடவுச்சொல்லையும் உள்ளிடவும்</string>
+  <string name="morphe_music_lastfm_token_status_logging_in">உள்நுழைகிறது…</string>
   <string name="morphe_music_lastfm_token_status_success">வெற்றிகரமாக உள்நுழைந்தது!</string>
   <string name="morphe_music_lastfm_token_status_no_session">Last.fm-இலிருந்து அமர்வைப் பெற முடியவில்லை</string>
   <string name="morphe_music_lastfm_token_status_failed">உள்நுழைவு தோல்வியடைந்தது: %s</string>
@@ -479,12 +631,24 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_custom_regex_title">தனிப்பயன் regex சுத்தம்</string>
   <string name="morphe_music_scrobbling_custom_regex_summary">பாடல் தலைப்புகள், கலைஞர்கள் அல்லது ஆல்பங்களில் இருந்து கூடுதல் உரையை நீக்க ஒரு தனிப்பயன் regular expression-ஐ உள்ளிடவும். எடுத்துக்காட்டு: (?i)\\s*\\((clean|explicit)\\)</string>
   <string name="morphe_music_scrobbling_parse_title_title">தலைப்பிலிருந்து கலைஞர் மற்றும் டிராக்கைப் பிரித்தெடு</string>
+  <string name="morphe_music_scrobbling_parse_title_summary">வீடியோத் தலைப்பிலிருந்து \" - \" பிரிப்பானைப் பயன்படுத்திக் கலைஞர் மற்றும் டிராக் பெயரைப் பிரித்தெடுக்கும். சேனல் பெயர் கலைஞராகப் பயன்படுத்தப்படும் மீண்டும் பதிவேற்றப்பட்ட உள்ளடக்கத்திற்கு உதவியாக இருக்கும்</string>
+  <string name="morphe_music_scrobbling_guess_album_title">காணாமல் போன ஆல்பத்தை நிரப்பு</string>
+  <string name="morphe_music_scrobbling_guess_album_summary">இசையில் ஆல்பம் இல்லாதபோது, உங்கள் scrobble முழுமையாக இருக்க Last.fm-இல் தேடு</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_about_summary">"scrobbling தானாகவே உங்கள் YouTube Music பயன்பாட்டை உங்கள் Last.fm அல்லது ListenBrainz சுயவிவரத்துடன் ஒத்திசைக்கிறது
 
 பின்னணி இயக்கத்தின்போது scrobbling ஒத்திசைக்கப்படுவதை உறுதிசெய்ய, YouTube Music-இன் ஆப் பேட்டரி பயன்பாடு \"Unrestricted\" என அமைக்கப்பட்டிருப்பதை உறுதிசெய்யவும்"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">நீங்கள் கேட்டுக்கொண்டிருக்கும் பாடலை உங்கள் Discord பயனர் சுயவிவர நிலைமையில் காட்டுகிறது</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence உங்கள் Discord சுயவிவரத்தில் இயக்கப்படும் பாடலைக் காட்டுகிறது
+
+இந்தச் சாதனத்தில் Discord ஆப் நிறுவப்பட்டிருந்தால், அது உள்நுழைந்துள்ள கணக்கில் பாடலைக் காட்டும். இல்லையெனில், உங்கள் Discord கணக்கில் உள்நுழையவும்
+
+சாதனக் கோப்பின் அட்டைப் படம், நீங்கள் உங்கள் Discord கணக்கில் உள்நுழைந்திருந்தால் மட்டுமே காட்டப்படும்
+
+பாடல் காட்டப்படவில்லை என்றால், Discord-இன் Activity Privacy அமைப்புகளில் \"Share your detected activities with others\" விருப்பத்தை இயக்கவும்
+
+பின்னணி இயக்கத்தின்போதும் இது வேலை செய்ய, YouTube Music-இன் பேட்டரி பயன்பாட்டை \"Unrestricted\" என அமைக்கவும்"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">கலைஞர்</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">பாடலின் தலைப்பு</string>
   <string name="morphe_discord_rpc_button_label_summary">பாடலைத் திறக்கும் பொத்தானின் உரை</string>
@@ -492,6 +656,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">இயக்கம் நிறுத்தப்பட்டிருக்கும்போது உங்கள் சுயவிவரத்திலிருந்து பாடலை நீக்கவும்</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">மெட்டாடேட்டாவைச் சுத்தப்படுத்து</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" மற்றும் \"- Topic\" போன்ற தேவையற்றவற்றை நீக்கவும்</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">அனிமேஷன் கலைப்படைப்பைக் காட்டு</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"அனிமேஷன் கலைப்படைப்பு இயக்கத்தில் இருந்தால் பாடலின் அனிமேஷன் கலைப்படைப்பையும், வீடியோ இயங்கினால் குறுகிய அனிமேஷன் முன்னோட்டத்தையும் காட்டும்
+
+உங்கள் Discord கணக்கில் உள்நுழைய வேண்டும்"</string>
   <string name="morphe_discord_rpc_show_album_title">ஆல்பம் பெயரைக் காட்டு</string>
   <string name="morphe_discord_rpc_show_album_summary">ஆல்பம் கலைப்படைப்புடன் ஆல்பம் பெயரைக் காட்டு</string>
   <string name="morphe_discord_rpc_show_buttons_summary">YouTube Music-இல் பாடலைத் திறக்கும் பொத்தானைக் காட்டு</string>
@@ -542,9 +710,13 @@ Second \"item\" text"</string>
 
 தரவுத்தளம் ODC Open Database License (ODbL)-ன் கீழ் உரிமம் பெற்றது. xoundbyte-ன் Soul Over AI-லிருந்து பெறப்பட்ட பதிவுகள் CC BY 4.0-ன் கீழ் உரிமம் பெற்றவை. SoundProof அல்லது Soul Over AI உடன் இணைக்கப்படவில்லை அல்லது அங்கீகரிக்கப்படவில்லை"</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">நீங்கள் சந்தா செலுத்தும் கலைஞர்கள் மற்றும் சேனல்களின் புதிய வீடியோக்கள், ஆல்பங்கள் மற்றும் சிங்கிள்கள் இங்கே தோன்றும்</string>
+  <string name="morphe_music_subscriptions_loading">உங்கள் மற்ற சந்தாக்களை ஏற்றுகிறது</string>
   <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
   <string name="morphe_music_subscriptions_filter_all">அனைத்தும்</string>
+  <string name="morphe_music_subscriptions_filter_releases">ஆல்பங்கள் மற்றும் சிங்கிள்கள்</string>
   <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">கலைஞரிடம் செல்</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">அனிமேட்டட் கலைப்படைப்பு</string>
   <string name="morphe_music_animated_artwork_screen_summary">பிளேயரில் Spotify, Apple Music மற்றும் Yandex Music-ன் அனிமேட்டட் கலைப்படைப்புகளைக் காட்டவும்</string>
@@ -567,18 +739,32 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">பிடித்தவை மற்றும் பகிர்வு போன்ற பிளேயரின் செயல் பொத்தான்களை கண்ணாடி வடிவத்தில் காண்பிக்கும், இதனால் அவை அனிமேட்டட் கலைப்படைப்புகளின் மீதும் தெளிவாகத் தெரியும்</string>
   <string name="morphe_music_sharp_album_art_corners_title">கூர்மையான ஆல்பம் கலை மூலைகள்</string>
   <string name="morphe_music_sharp_album_art_corners_summary">வட்ட வடிவ மூலைகளுக்குப் பதிலாக சதுர வடிவ மூலைகளுடன் பிளேயரின் ஆல்பம் கலையைக் காட்டுகிறது</string>
+  <string name="morphe_music_fullscreen_animated_player_title">முழுத்திரை பிளேயர்</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">அனைத்து அனிமேஷன் கலைப்படைப்புகளையும் பிளேயரின் பின்னணியாகக் காட்டும்; 5 வினாடிகளுக்குப் பிறகு அல்லது கலைப்படைப்பைத் தட்டும்போது பிளேயர் கட்டுப்பாடுகளை மறைக்கும்</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">முழுத்திரை பிளேயரிலிருந்து Apple Music கலைப்படைப்புகளைத் தவிர்க்கவும்</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">பிளேயர் பின்னணியில் பெரும்பகுதி வெட்டப்படுவதற்குப் பதிலாக, பிளேயர் கலைப்படைப்பின் மேல் சதுர வடிவ Apple Music கலைப்படைப்பையோ அல்லது Apple Music பிளேயர் பாணியையோ காட்டுகிறது</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">முழுத்திரை பிளேயரில் நிலைப் பட்டையை மறை</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">பிளேயர் கட்டுப்பாடுகள் மறைக்கப்பட்டிருக்கும்போது நிலைப் பட்டையை மறைக்கும்</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;லூப்பிங் (looping) Canvas வீடியோவை பிளேயர் பின்னணியாகக் காண்பிக்கும். இது Spotify பாடல் வரிகளைப் போலவே உங்கள் Spotify டோக்கனைப் பயன்படுத்துகிறது.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;பிளேயர் ஆர்ட்வொர்க்கிற்கு மேல் அனிமேட்டட் ஆல்பம் ஆர்ட்வொர்க்கைக் காண்பிக்கும்.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;லூப்பிங் வீடியோ ஷாட்டை பிளேயர் பின்னணியாகக் காண்பிக்கும். கணக்கு எதுவும் தேவையில்லை, ஆனால் Yandex Music அனைத்து நாடுகளிலும் கிடைப்பதில்லை.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;ஒன்றிற்கும் மேற்பட்டவை செயல்படுத்தப்பட்டிருந்தால், பாடலில் அது இருக்கும்போது விரும்பிய ஆர்ட்வொர்க் பயன்படுத்தப்படும். பிளேயர் வீடியோவைக் காண்பிக்கும்போது அனிமேட்டட் ஆர்ட்வொர்க் காட்டப்படாது.&lt;br&gt;&lt;br&gt;&lt;b&gt;Full-screen player&lt;/b&gt;&lt;br&gt;அனைத்து ஆதாரங்களின் அனிமேட்டட் ஆர்ட்வொர்க்கை பிளேயர் பின்னணியாகக் காண்பிக்கும். 5 விநாடிகளுக்குப் பிறகு அல்லது ஆர்ட்வொர்க்கைத் தொடும்போது பிளேயர் கட்டுப்பாடுகள் மறைக்கப்படும், மேலும் ஒரு பார் பாடல், நேரடி வரிகள் மற்றும் முன்னேற்றத்தைக் காண்பிக்கும். கட்டுப்பாடுகளை மீண்டும் காட்டத் தட்டவும், அல்லது வரிகளைத் திறக்க வரிகளைத் தட்டவும்.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;பிளேயரின் like மற்றும் share போன்ற ஆக்ஷன் பட்டன்களை கண்ணாடி கேப்சூல்களாக வரையும். இது அனிமேட்டட் ஆர்ட்வொர்க் இருந்தாலும் இல்லாவிட்டாலும் வேலை செய்யும்.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas உங்கள் Spotify கணக்கைப் பயன்படுத்தி அதிகாரப்பூர்வமற்ற Spotify API-ஐப் பயன்படுத்துகிறது. எச்சரிக்கையுடன் பயன்படுத்தவும்</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Apple Music பிளேயர்</string>
   <string name="morphe_music_apple_music_player_summary">பிளேயரின் மேற்பகுதியில் பாடலின் கலைப்படைப்பை விளிம்பிலிருந்து விளிம்பு வரை பின்னணியுடன் கலந்து காண்பிக்கும். இசை வீடியோக்களில் மாற்றம் செய்யப்படாது</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">இந்த சாதனக் கோப்பிற்கு பாடல் வரிகள் கிடைக்கவில்லை</string>
+  <string name="morphe_music_lyrics_enabled_title">மூன்றாம் தரப்பு பாடல் வரிகளைப் பயன்படுத்து</string>
+  <string name="morphe_music_lyrics_enabled_summary">மூன்றாம் தரப்பு சேவையிலிருந்து பாடல் வரிகளைக் காட்டும்; எதுவும் கிடைக்காவிட்டால் உள்ளமைந்த பாடல் வரிகளுக்கு மாறும்</string>
+  <string name="morphe_music_lyrics_keep_screen_on_title">பாடல் வரிகளைப் பார்க்கும்போது திரையை இயக்கத்திலேயே வை</string>
+  <string name="morphe_music_lyrics_keep_screen_on_summary">பாடல் வரிகள் பலகம் திறந்திருக்கும்போது திரை அணைவதைத் தடுக்கும்</string>
+  <string name="morphe_music_lyrics_section_service_title">பாடல் வரிகள் சேவை</string>
   <string name="morphe_music_lyrics_section_font_animation_title">எழுத்துரு மற்றும் அனிமேஷன்</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">உரை வடிவமைப்பு</string>
   <string name="morphe_music_lyrics_section_visibility_title">காட்சித்தன்மை</string>
   <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">கார்டுகள் மற்றும் முழுத்திரை</string>
+  <string name="morphe_music_lyrics_section_sync_title">ஒத்திசைவு</string>
+  <string name="morphe_music_lyrics_section_panel_title">பேனல்</string>
+  <string name="morphe_music_lyrics_source_all_disabled">அனைத்து வழங்குநர்களும் முடக்கப்பட்டுள்ளன - உள்ளமைந்த பாடல் வரிகள் மற்றும் இணைக்கப்பட்ட பாடல் வரிகள் மட்டும்</string>
+  <string name="morphe_music_lyrics_source_reset_title">வழங்குநர் வரிசையை மீட்டமைக்கவா?</string>
+  <string name="morphe_music_lyrics_source_reset_message">வழங்குநர்களை இயல்புநிலை முன்னுரிமை வரிசைக்கு மீட்டெடு</string>
   <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist-க்கு UniDict-ம் தேவை: ஆஃப்லைன் அகராதி வழங்குநரில், \"Chinese and Cantonese characters (UniDict)\"-ஐ டிக் செய்து, அது பதிவிறக்கம் செய்து முடிக்கும் வரை காத்திருக்கவும். இது இல்லையென்றால், எழுத்துக்களை வாசிக்கும் பட்டியல் எதையும் வழங்காது.
 
 Rime Wordlist வாசிக்க வேண்டிய பட்டியல்களை டிக் செய்து, பின்னர் அவற்றை பதிவிறக்கம் செய்ய சேமிக்கவும் (Save). நீங்கள் டிக் செய்த பட்டியலை நீக்கும்போது அது நீக்கப்படும்.
@@ -613,6 +799,7 @@ Rime Wordlist வாசிக்க வேண்டிய பட்டியல�
   <string name="morphe_music_lyrics_rime_dict_building">சொல் பட்டியலைப் படிக்கிறது: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">சொல் பட்டியல் பதிவிறக்கம் தோல்வியடைந்தது - மீண்டும் முயற்சிக்க சேமிக்க மீண்டும் தட்டவும்</string>
   <string name="morphe_music_lyrics_rime_dict_partial">வார்த்தைப் பட்டியல்கள் தயாராக உள்ளன (%1$s பதிவுகள்), %2$s தோல்வியுற்றது - மீண்டும் முயற்சிக்க சேமிக்கவும் (Save) என்பதைத் தட்டவும்</string>
+  <string name="morphe_music_lyrics_clear_cache_title">சேமிக்கப்பட்ட பாடல் வரிகளை அழி</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s MB நீக்கப்பட்டது</string>
   <string name="morphe_music_lyrics_cache_loading_summary">தேக்க நினைவக அளவு கணக்கிடப்படுகிறது…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">பாடல்களின் தேக்க நினைவகம்</string>
@@ -650,9 +837,21 @@ Rime Wordlist வாசிக்க வேண்டிய பட்டியல�
   <string name="morphe_music_lyrics_download_notif_finding">ஆஃப்லைன் பாடல்களுக்கான வரிகளைக் கண்டறிகிறது…</string>
   <string name="morphe_music_lyrics_download_notif_progress">ஆஃப்லைன் வரிகளைச் சேமிக்கிறது (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">ஆஃப்லைன் வரிகள் சேமிக்கப்பட்டன (%1$s/%2$s)</string>
+  <string name="morphe_music_token_dialog_get_token">டோக்கனைப் பெறு</string>
   <string name="morphe_music_token_dialog_log_in">உள்நுழைக</string>
   <string name="morphe_music_cookie_login_continue">தொடரவும்</string>
   <string name="morphe_music_cookie_login_no_webview">Android System WebView கிடைக்கவில்லை. உள்நுழைய அதை நிறுவவும் அல்லது செயல்படுத்தவும்</string>
+  <string name="morphe_music_apple_music_token_title">Apple Music Media-user-token</string>
+  <string name="morphe_music_apple_music_token_dialog_instruction">"music.apple.com-இலிருந்து media-user-token குக்கீயை ஒட்டவும்
+
+படிகள்:
+1. music.apple.com-இல் உறுப்பினர் பயனராக உள்நுழையவும்
+2. DevTools → Application → Cookies → music.apple.com ஐத் திறக்கவும்
+3. \"media-user-token\" இன் மதிப்பை நகலெடுக்கவும்"</string>
+  <string name="morphe_music_apple_music_token_toast_saved">Apple Music: media-user-token சேமிக்கப்பட்டது</string>
+  <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token அழிக்கப்பட்டது</string>
+  <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: தவறான media-user-token - சரிபார்த்து மீண்டும் முயலவும்</string>
+  <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
   <string name="morphe_music_spotify_token_dialog_instruction">"Spotify-இல் உள்நுழைய Log in என்பதைத் தட்டவும், அல்லது Spotify-லிருந்து sp_dc குக்கீயை ஒட்டவும்.
 
 குக்கீயை ஒட்டுவதற்கான வழிமுறைகள்:
@@ -665,7 +864,11 @@ Rime Wordlist வாசிக்க வேண்டிய பட்டியல�
 Spotify கணக்கை இந்த வழியில் பயன்படுத்துவது Spotify பயன்பாட்டு விதிமுறைகளால் அங்கீகரிக்கப்படவில்லை, மேலும் Spotify கணக்கைத் தடுக்கலாம் அல்லது முடக்கலாம்
 
 மின்னஞ்சல் மற்றும் கடவுச்சொல் அல்லது உள்நுழைவுக் குறியீட்டைப் பயன்படுத்தி உள்நுழையவும். Google, Facebook அல்லது Apple மூலம் உள்நுழைவது இங்கே வேலை செய்யாமல் போகலாம்"</string>
+  <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc சேமிக்கப்பட்டது</string>
+  <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc அழிக்கப்பட்டது</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc இனி வேலை செய்யாது. அமைப்புகளில் புதிய ஒன்றை ஒட்டவும்</string>
+  <string name="morphe_music_spotify_token_toast_invalid">Spotify: தவறான sp_dc - சரிபார்த்து மீண்டும் முயலவும்</string>
+  <string name="morphe_music_apple_token_optional_hint">Apple Music டோக்கன் விருப்பத்தேர்வு. இல்லையென்றால், மாற்றாக Lyrically பயன்படுத்தப்படும்</string>
   <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics கிளையண்ட் சாவி</string>
   <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics செயலியின் பட்டியலிலிருந்து Morphe-ஐச் சேர்க்கவும், பின்னர் நீங்கள் பெறும் கிளையன்ட் விசையை ஒட்டவும்.
 
@@ -674,7 +877,39 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: கிளையண்ட் சாவி நீக்கப்பட்டது</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: தவறான கிளையண்ட் கீ - sl_pk_ உடன் தொடங்கும் publishable கீ-யைப் பயன்படுத்தவும்</string>
   <string name="morphe_music_spicylyrics_key_optional_hint">இந்த கீ விருப்பமானது. இது இல்லையெனில், RMM Revival மாற்று வழியாகப் பயன்படுத்தப்படும்</string>
+  <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
+  <string name="morphe_music_deezer_arl_dialog_instruction">"Deezer-இலிருந்து arl குக்கீயை ஒட்டவும்
+
+படிகள்:
+1. deezer.com-இல் உள்நுழையவும்
+2. DevTools → Application → Cookies → deezer.com ஐத் திறக்கவும்
+3. \"arl\" இன் மதிப்பை நகலெடுக்கவும்"</string>
+  <string name="morphe_music_deezer_arl_toast_saved">Deezer: arl சேமிக்கப்பட்டது</string>
+  <string name="morphe_music_deezer_arl_toast_cleared">Deezer: arl அழிக்கப்பட்டது</string>
+  <string name="morphe_music_deezer_arl_toast_invalid">Deezer: தவறான arl - சரிபார்த்து மீண்டும் முயலவும்</string>
+  <string name="morphe_music_musixmatch_token_title">Musixmatch டோக்கன்</string>
+  <string name="morphe_music_musixmatch_token_dialog_instruction">உங்கள் சொந்தக் கணக்கை மட்டும் பயன்படுத்த டோக்கனைச் சேர்க்கவும். அது Musixmatch Android செயலியிலிருந்து வர வேண்டும்: musixmatch.com-இலிருந்து நகலெடுக்கப்பட்ட டோக்கன்கள் நிறுத்தப்பட்ட டெஸ்க்டாப் கிளையண்டுக்கு உரியவை, API அவற்றை ஏற்காது</string>
+  <string name="morphe_music_musixmatch_token_optional_hint">Musixmatch டோக்கன் இல்லாமலும் வேலை செய்யும், எனவே இந்தப் புலத்தைக் காலியாக விடலாம்</string>
+  <string name="morphe_music_musixmatch_token_dialog_hint">பயனர் டோக்கன்</string>
+  <string name="morphe_music_musixmatch_token_toast_saved">Musixmatch: பயனர் டோக்கன் சேமிக்கப்பட்டது</string>
+  <string name="morphe_music_musixmatch_token_toast_cleared">Musixmatch: பயனர் டோக்கன் அழிக்கப்பட்டது</string>
+  <string name="morphe_music_musixmatch_token_toast_invalid">Musixmatch: தவறான பயனர் டோக்கன் - சரிபார்த்து மீண்டும் முயலவும்</string>
+  <string name="morphe_music_youtube_cookies_title">YouTube குக்கீகள்</string>
+  <string name="morphe_music_youtube_cookies_dialog_instruction">"வசனங்கள் மற்றும் நேர உரையைப் பெற உங்கள் YouTube குக்கீகளை ஒட்டவும்.
+
+படிகள்:
+1. உலாவியில் youtube.com ஐத் திறந்து உள்நுழையவும்
+2. DevTools (F12) → Application → Cookies → youtube.com ஐத் திறக்கவும்
+3. முழு குக்கீ சரத்தை நகலெடுக்கவும் (அரைப்புள்ளிகளால் பிரிக்கப்பட்ட key=value இணைகள்)
+
+தேவையான குக்கீகள்: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID, LOGIN_INFO"</string>
+  <string name="morphe_music_youtube_cookies_toast_saved">YouTube: குக்கீகள் சேமிக்கப்பட்டன</string>
+  <string name="morphe_music_youtube_cookies_toast_cleared">YouTube: குக்கீகள் அழிக்கப்பட்டன</string>
+  <string name="morphe_music_youtube_cookies_toast_invalid">YouTube: தவறான குக்கீகள் - சரிபார்த்து மீண்டும் முயலவும்</string>
+  <string name="morphe_music_lyrics_tap_to_seek_title">ஒரு வரியைத் தட்டிப் பிடி</string>
   <string name="morphe_music_lyrics_tap_to_seek_summary">பாடலின் அந்த குறிப்பிட்ட பகுதிக்குச் செல்ல ஒரு வரியைத் தட்டுங்கள். நீண்ட நேரம் அழுத்தினால் உங்கள் விரலுக்குக் கீழ் உள்ள வார்த்தை, அல்லது வார்த்தை இல்லாத இடத்தில் அழுத்தினால் முழு வரியும் நகலெடுக்கப்படும்; அல்லது \'பாடல் வரிகளைத் தேர்ந்தெடுக்க நீண்ட நேரம் அழுத்தவும்\' வசதி ஆன் செய்யப்பட்டிருந்தால் வரித் தேர்வுத் திரை திறக்கும். ஆஃப் செய்தால் இந்த இரண்டு செயல்களும் நீக்கப்படும்</string>
+  <string name="morphe_music_lyrics_show_section_title">பிரிவுக் குறிச்சொற்களைக் காட்டு</string>
+  <string name="morphe_music_lyrics_show_section_summary">பாடல் வரிகளின் ஒவ்வொரு புதிய பிரிவுக்கும் Verse அல்லது Chorus போன்ற சிறிய குறிச்சொல்லைச் சேர்க்கும்</string>
   <string name="morphe_music_lyrics_show_copy_button_title">நகல் பொத்தானைக் காட்டு</string>
   <string name="morphe_music_lyrics_show_copy_button_summary">காட்டப்படும் பாடல் வரிகளை நகலெடுக்கத் தட்டவும், பாடல் வரிக் கோப்புகளைச் சேமிக்க நீண்ட நேரம் அழுத்தவும்</string>
   <string name="morphe_music_lyrics_save_format_title">பாடல் வரிக் கோப்புகளைச் சேமிக்கவும்</string>
@@ -687,6 +922,7 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_save_lrc_summary">நகல் பொத்தானை நீண்ட நேரம் அழுத்தினால், TTML கோப்பிற்குப் பதிலாக LRC கோப்பு சேமிக்கப்படும். LRC கோப்புகள் மொழிபெயர்ப்புகள் அல்லது ரோமனிசேஷன் இல்லாமல் அசல் பாடல்களின் வரிகளை மட்டுமே கொண்டிருக்கும்</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">பாடல் வரிகளைத் தேர்ந்தெடுக்க நீண்ட நேரம் அழுத்தவும்</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">வார்த்தையை அல்லது வரியை நகலெடுப்பதற்குப் பதிலாக, பகிர்வதற்காக 1-5 வரிகளைத் தேர்ந்தெடுக்க பாடல் வரிகளின் வரியை நீண்ட நேரம் அழுத்தவும்</string>
+  <string name="morphe_music_lyrics_show_translate_button_title">மொழிபெயர் பொத்தானைக் காட்டு</string>
   <string name="morphe_music_lyrics_show_translate_button_summary">மொழிபெயர்ப்பை மாற்ற தட்டவும்; மொழிபெயர்ப்புக்கு மட்டும் நீண்ட நேரம் அழுத்தவும். பட்டியலிடப்பட்ட வரிசையில் செயல்படுத்தப்பட்ட மொழிபெயர்ப்பு வழங்குநர்களைப் பயன்படுத்துகிறது</string>
   <string name="morphe_music_lyrics_show_romanize_button_title">ரோமமயமாக்கல் அல்லது ஒலிபெயர்ப்பு பொத்தானைக் காட்டவும்</string>
   <string name="morphe_music_lyrics_show_romanize_button_summary">ரோமமயமாக்கல் அல்லது ஒலிபெயர்ப்பை மாற்ற தட்டவும்; ரோமமயமாக்கல் அல்லது ஒலிபெயர்ப்புக்கு மட்டும் நீண்ட நேரம் அழுத்தவும். பட்டியலிடப்பட்ட வரிசையில் செயல்படுத்தப்பட்ட ரோமமயமாக்கல் வழங்குநர்களைப் பயன்படுத்துகிறது</string>
@@ -705,6 +941,7 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_local_romanization_summary">நேரம் கணக்கிடப்பட்ட பாடலின் ஒவ்வொரு வார்த்தையையும் படிக்கிறது (word sync ஆன் உள்ளது); கொரிய மொழிக்கு பதிவிறக்கம் தேவையில்லை; இருபத்தி மூன்று ஸ்கிரிப்ட்கள் ஒரு CLDR பதிவிறக்கத்தைப் பகிர்ந்து கொள்கின்றன; Rime Wordlist-ன் வார்த்தை அட்டவணை அந்த மொழியை உள்ளடக்கியிருக்கும் போது Han எழுத்துக்கள் படிக்கப்படும்</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">வாசிப்பு அகராதிகள் பதிவிறக்கப்படுகின்றன…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">வாசிப்புகள் தயாராக உள்ளன (%s பதிவுகள்)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_failed">பதிவிறக்கம் தோல்வியடைந்தது - மீண்டும் முயல இதை முடக்கி மீண்டும் இயக்கவும்</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ja_parent">ஜப்பானிய மொழி</string>
   <string name="morphe_music_lyrics_local_romanization_dict_zh_parent">சீனம்</string>
   <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB), வேகமான உருவவியல் பகுப்பாய்வி &amp; ரூபி</string>
@@ -802,7 +1039,14 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">சிறப்புப் பெயர்ச்சொற்கள்: 400+ மொழிகளில் உள்ள நபர், இடம் மற்றும் நிறுவனப் பெயர்கள், வார்த்தை மேகத்தால் பயன்படுத்தப்படுகின்றன (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_thai">உள்ளூர் பிரித்தெடுத்தலுக்கான தாய் வார்த்தைகள் + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">வாசிக்கப்படுகிறது %1$s: %2$s%%</string>
+  <string name="morphe_music_lyrics_show_refresh_button_title">புதுப்பி பொத்தானைக் காட்டு</string>
+  <string name="morphe_music_lyrics_show_refresh_button_summary">அடுத்த பாடல் வரி விருப்பத்திற்கு மாற தட்டவும்; பாடல் தலைப்பு மற்றும் கலைஞர் மூலம் பாடல் வரிகளைத் தேட நீண்ட நேரம் அழுத்தவும்</string>
+  <string name="morphe_music_lyrics_search_dialog_title">பாடல் வரிகளைத் தேடு</string>
+  <string name="morphe_music_lyrics_search_title_hint">பாடலின் தலைப்பு</string>
+  <string name="morphe_music_lyrics_search_artist_hint">கலைஞர்</string>
+  <string name="morphe_music_lyrics_search_empty">பாடலின் தலைப்பையும் கலைஞரையும் உள்ளிடவும்</string>
   <string name="morphe_music_lyrics_search_google">Google மூலம் தேடுங்கள்</string>
+  <string name="morphe_music_lyrics_search_no_providers">இயக்கப்பட்ட வழங்குநர்கள் எவராலும் பிற பாடல்களைத் தேட முடியாது</string>
   <string name="morphe_music_lyrics_import_ttml">LRC அல்லது TTML கோப்பை இறக்குமதி செய்யவும்</string>
   <string name="morphe_music_lyrics_import_ttml_success">கோப்பிலிருந்து பாடல் வரிகள் இறக்குமதி செய்யப்பட்டன</string>
   <string name="morphe_music_lyrics_import_ttml_invalid">இந்தக் கோப்பில் பாடல்களின் வரிகள் இல்லை</string>
@@ -811,6 +1055,8 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_import_ttml_stale">கோப்பை இறக்குமதி செய்யும் போது பாடல் மாறியது</string>
   <string name="morphe_music_lyrics_saved">சேமிக்கப்பட்டது</string>
   <string name="morphe_music_lyrics_written_by">எழுதியவர்: %s</string>
+  <string name="morphe_music_lyrics_word_sync_title">ஒத்திசைக்கப்பட்ட சொற்களை அல்லது அசைகளைச் சிறப்பிக்கவும்</string>
+  <string name="morphe_music_lyrics_word_sync_summary">முடிந்தால் சொல்-சொல்லாக பாடல் வரிகளுக்கு முன்னுரிமை அளி. சொல் நேரம் உள்ள வரிகளில், இசையுடன் ஒத்துப்போகும் ஒவ்வொரு சொல்லையோ அசையையோ சிறப்பிக்கும்</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">வார்த்தை சிறப்பம்ச நடை</string>
   <string name="morphe_music_lyrics_word_anim_smooth">மென்மையான மாற்றம் மற்றும் ஒளிர்வு</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">நீடிக்கும் வார்த்தைகளில் மென்மையான கிரேடியன்ட் ஸ்வீப், நுட்பமான லிப்ட், ஸ்கேல் மற்றும் க்ளோ இருக்கும்</string>
@@ -823,6 +1069,13 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_animation_style_title">அனிமேஷன் ஸ்டைல்</string>
   <string name="morphe_music_lyrics_animation_style_summary">சொல் ஹைலைட் மற்றும் ஸ்க்ரோல் அனிமேஷன்</string>
   <string name="morphe_music_lyrics_animation_word_sync_off_hint">ஹைலைட் ஸ்டைலைத் தேர்ந்தெடுக்க சொல்-வாரியான பாடல் வரிகளை ஆன் செய்யவும்</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">ஸ்க்ரோல் அனிமேஷன்</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">எளிய</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">ஸ்பிரிங்</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">தளர்வான</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">எல்லா வரிகளையும் ஒன்றாக நேரடியாக நகர்த்தும்; மெதுவான சாதனங்களில் பேட்டரியைச் சேமிக்கும்</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">ஒவ்வொரு வரியும் அதற்கு மேலுள்ள வரிக்குப் பின் சற்று தாமதித்து, மென்மையான ஸ்பிரிங் வளைவுடன் நகரும்</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">மென்மையான அலையுடன் மெதுவாக ஸ்க்ரோல் செய்யும்; செயலற்ற வரிகளை முழு அளவிலேயே வைத்திருக்கும்</string>
   <string name="morphe_music_lyrics_blur_inactive_title">செயலில் இல்லாத வரிகளை மங்கலாக்கு</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">தற்போது பாடப்படாத ஒவ்வொரு வரியையும் மென்மையாக மங்கலாக்கும், தூரமாக இருக்கும் வரிகள் இன்னும் அதிகமாக மங்கலாக இருக்கும் (Android 12 மற்றும் அதற்குப் பிறகு). வரம்பு மற்றும் வலிமையை காட்சி சரிசெய்தல் அளவுருக்களில் மாற்றலாம். Android 12-க்கு முன்பு, செயலில் இல்லாத வரிகள் தெளிவாக இருக்கும்</string>
   <string name="morphe_music_lyrics_gap_dots_title">இசை இடைவெளிப் புள்ளிகளைக் காட்டு</string>
@@ -833,6 +1086,13 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_line_scale_summary">தற்போது பாடப்படாத ஒவ்வொரு வரியையும் சற்று சிறியதாக வரைந்து, அதே சமயம் மங்கலாகக் காட்டும்</string>
   <string name="morphe_music_lyrics_split_background_title">பின்னணி குரல்களைத் தனியாகக் காட்டவும்</string>
   <string name="morphe_music_lyrics_split_background_summary">முக்கிய வரியிலிருந்து பின்னணி குரல்கள் மற்றும் ஹார்மோனியைப் பிரிக்கும். \"(Oh) I want you\" என்பது போல அடைப்புக்குறிக்குள் எழுதப்பட்ட பின்னணி குரலை, பாடப்படும் வரியிலிருந்து நீக்கி அதற்குரிய மங்கலான வரியில் வைக்கும்</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">பின்னணிக் குரல்களில் அடைப்புக்குறிகளை வைத்திரு</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">\"(Oh)\" போன்ற அடைப்புக்குறிகளை பின்னணிக் குரல்களைச் சுற்றி, அவற்றின் மொழிபெயர்ப்புகள் மற்றும் ரோமனைசேஷனுடன் சேர்த்து வைத்திருக்கும்</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">பாடல் வரிகளை மறை</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">முடக்கு</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">இசைக்கப்பட்ட வரிகள்</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">இசைக்கப்படாத வரிகள்</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">இசைக்கப்பட்ட மற்றும் இசைக்கப்படாத வரிகள்</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">டைனமிக் பின்னணியை அனிமேட் செய்யவும்</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">இயங்கும்போது பின்னணியை நகர்த்தவும், YouTube Music-க்கு மைக்ரோஃபோன் அனுமதி இருந்தால் இசையுடன் அதை துடிக்கச் செய்யவும். குறைந்த பேட்டரியைப் பயன்படுத்தும் நிலையான பின்னணிக்கு இதை ஆஃப் செய்யவும்</string>
   <string name="morphe_music_lyrics_panel_bg_title">பாடலின் பின்னணி</string>
@@ -868,6 +1128,9 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_text_color_preset_5">லாவெண்டர்</string>
   <string name="morphe_music_lyrics_text_color_preset_6">வெதுவெதுப்பான வெள்ளை</string>
   <string name="morphe_music_lyrics_text_color_preset_7">கருப்பு</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">அடர் ஊதா</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">பர்கண்டி</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">அடர் டீல்</string>
   <string name="morphe_music_lyrics_bg_color_preset_6">வெள்ளை</string>
   <string name="morphe_music_lyrics_duet_palette">டூயட் நிறங்களைத் தொகுக்கவும்</string>
   <string name="morphe_music_lyrics_duet_palette_flash">குரல் வண்ணங்களை வேறுபடுத்திக் காட்டுங்கள்</string>
@@ -878,9 +1141,12 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_preview_line_next">வரவிருக்கும் பாடல் வரி</string>
   <string name="morphe_music_lyrics_preview_line_background">பின்னணி குரல்</string>
   <string name="morphe_music_lyrics_preview_line_background_translation">பின்னணி மொழிபெயர்ப்பு அல்லது இரண்டாம் நிலை வரி</string>
+  <string name="morphe_music_lyrics_mediasession_title">பூட்டுத்திரையில் MediaSession பாடல் வரிகளைக் காட்டு</string>
   <string name="morphe_music_lyrics_mediasession_summary">லாக் ஸ்கிரீன், Android Auto மற்றும் ப்ளூடூத்தில் தற்போதைய வரியைக் காட்டுகிறது</string>
   <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">லாக் ஸ்கிரீனில் lyricInfo வரிகளைக் காட்டவும்</string>
   <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">ColorOS (OPPO சிஸ்டம்கள்) லாக்-ஸ்கிரீன் வரிகள் மற்றும் lyricInfo-வை வாசிக்கும் பிற செயலிகள் அல்லது மாட்யூல்களுக்காக lyricInfo மெட்டாடேட்டாவில் காலநேரம் குறிப்பிடப்பட்ட வரிகளை வெளியிடுகிறது; சில சிஸ்டம்களுக்கு குறிப்பிட்ட பேக்கேஜ் பெயருக்கு இதை இயக்குவது அவசியம்</string>
+  <string name="morphe_music_lyrics_miniplayer_title">மினிபிளேயர் பாடல் வரிகளைக் காட்டு</string>
+  <string name="morphe_music_lyrics_miniplayer_summary">தற்போதைய வரியை மினிபிளேயரில் காட்டும்; டிராக் துணைத்தலைப்புக்கு நகர்த்தப்படும்</string>
   <string name="morphe_music_lyrics_player_live_title">பாடல் தலைப்பிற்கு கீழே நேரடி வரிகளைக் காட்டு</string>
   <string name="morphe_music_lyrics_player_live_summary">பாடல் தலைப்பு மற்றும் கலைஞருக்கு கீழே ஒத்திசைக்கப்பட்ட ஒற்றை வரி காரோக்கி முன்னோட்டத்தைக் காட்டுகிறது. செயலில் உள்ள மொழிபெயர்ப்பை மட்டும், ரோமானைசேஷனை மட்டும் அல்லது இரட்டை பயன்முறையைப் பின்பற்றுகிறது</string>
   <string name="morphe_music_lyrics_player_live_hide_artist_title">கலைஞர் பெயரை மறைக்கவும்</string>
@@ -898,9 +1164,17 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_player_live_gap_outro_2">பாடல் வரிகளின் முடிவு</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_3">இசைக்கருவி முடிவு</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_4">முடிவு</string>
+  <string name="morphe_music_lyrics_mini_track_format_title">பாடல் தலைப்பு/கலைஞர் வடிவம்</string>
+  <string name="morphe_music_lyrics_mini_track_format_summary">மினிபிளேயர் மற்றும் MediaSession-இல் பாடல் வரிகளுடன் காட்டப்படும் டிராக்கின் வடிவம். {t} என்பது தலைப்பு, {a} என்பது கலைஞர், {v} என்பது பாடல் வரிகள் மூலம் தரும்போது Acoustic போன்ற பதிப்பு. இரண்டு முக்காற்புள்ளிகளுக்கு இடையிலான உரை, அதில் உள்ள ஒவ்வொரு மாறிக்கும் மதிப்பு இருந்தால் மட்டுமே காட்டப்படும்; சாதாரண முக்காற்புள்ளிக்கு \\: என எழுதவும். ஒவ்வொரு வரியும் முறைவரிசையில் காட்டப்படும், பாடல் வரி மாறும்போது அடுத்ததுக்கு நகரும்</string>
+  <string name="morphe_music_lyrics_mini_encapsulation_title">பாடல் வரி வடிவம்</string>
+  <string name="morphe_music_lyrics_mini_encapsulation_summary">மினிபிளேயர் மற்றும் MediaSession-இல் பாடல் வரியின் வடிவம். {lrc} என்பது வரி, {n} என்பது அது தொடர்ச்சியாக எத்தனை முறை பாடப்படுகிறது என்பது. முக்காற்புள்ளிகளுக்கு இடையிலான உரை வரி மீண்டும் வரும்போது மட்டுமே காட்டப்படும். முக்காற்புள்ளிக்கு \\: எனப் பயன்படுத்தவும்</string>
+  <string name="morphe_music_lyrics_mini_encapsulation_invalid">வடிவத்தில் {lrc} இருக்க வேண்டும்</string>
   <string name="morphe_music_lyrics_mini_track_format_menu_summary">மினிபிளேயர் மற்றும் மீடியாசெஷனில் டிராக் தலைப்பு மற்றும் கலைஞர் வரி வடிவம், மற்றும் அனிமேஷன் நேரம்</string>
+  <string name="morphe_music_lyrics_mini_artist_min_label">குறைந்தபட்சத் திரை நேரம் (ms)</string>
+  <string name="morphe_music_lyrics_mini_artist_max_label">அதிகபட்சத் திரை நேரம் (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">பலவரி அனிமேஷன்களுக்கு மட்டுமே. ஒவ்வொரு பிரேமையும் குறைந்தபட்ச நேரத்திற்கு வைத்திருங்கள். அதிகபட்சமாக, பாடல் வரிகள் மாறாமல் இருந்தாலும் கலைஞரின் வரியை முன்னேற்றவும்</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">குறைந்தபட்சம் 0 அல்லது அதற்கு மேலாக இருக்க வேண்டும். அதிகபட்சம் 0-வை விட அதிகமாகவும், குறைந்தபட்ச மதிப்பை விடவும் அதிகமாக இருக்க வேண்டும்</string>
+  <string name="morphe_music_lyrics_mini_line_limits_title">வரி நீள வரம்புகள்</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">மினிபிளேயர் மற்றும் MediaSession-க்கான வரிகள் மற்றும் கலைஞர் வரி வரம்புகள், மற்றும் முழு அகல எழுத்து எடை</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"பாடலின் வரி வரம்பு
 நீளமான பாடல் வரிகளை சமமான பாதிகளாகப் பிரிக்கவும். 0 என அமைத்தால் பிரித்தல் செயலிழக்கும்"</string>
@@ -908,10 +1182,24 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
 நிரப்பப்பட்ட ட்ராக் வடிவத்தை சுழலும் பிரேம்களாகப் பிரிக்கவும். 0 என அமைத்தால் பிரித்தல் செயலிழக்கும்"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"முழு-அகர எழுத்து எடை
 இரண்டு வரம்புகளுக்கும் பொருந்தும். 1.75-ல், நான்கு முழு-அகர எழுத்துக்கள் 7 ஆகக் கணக்கிடப்படும்"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_invalid">0 முதல் 10000 வரையிலான முழு எண் வரம்புகளையும், 0-ஐ விடப் பெரிய எழுத்து எடையையும் உள்ளிடவும்</string>
+  <string name="morphe_music_lyrics_mini_instrumental_title">இசைக்கருவி இடைவேளை</string>
+  <string name="morphe_music_lyrics_mini_instrumental_summary">இசைக்கருவி இடைவேளையின்போது மினிபிளேயர் மற்றும் MediaSession-இல் காட்டப்படும். ஒவ்வொரு வரியும் ஓர் அனிமேஷன் சட்டம். {t} என்பது தலைப்பு, {a} என்பது கலைஞர், {lrc} என்பது கடைசிப் பாடல் வரி</string>
+  <string name="morphe_music_lyrics_mini_next_offset_ms_title">மினிபிளேயர் மற்றும் MediaSession நேர ஈடுசெய்தல்</string>
+  <string name="morphe_music_lyrics_mini_next_offset_ms_summary">மினிபிளேயர் மற்றும் MediaSession-இல் அடுத்த வரி காட்டப்படும் நேரத்தை மாற்றும். வரிகள் தாமதமாகத் தோன்றினால், எடுத்துக்காட்டாகப் பூட்டுத் திரையில், எதிர்மறை மதிப்பைப் பயன்படுத்தவும்</string>
+  <string name="morphe_settings_music_lyrics_metadata_title">வடிகட்டிகள்</string>
   <string name="morphe_music_lyrics_embedding_filter_title">LiteRT-LM ஒற்றுமை வடிகட்டியைப் பயன்படுத்தவும்</string>
   <string name="morphe_music_lyrics_embedding_filter_summary">பதிவிறக்கம் செய்யப்பட்ட சாதன உள்-உட்பொதிப்பு மாதிரியைப் பயன்படுத்தி, நீங்கள் சேமித்த வடிகட்டிகளுடன் பொருந்தும் வரிகளையும் மற்றும் தலைப்பு அலங்காரங்களையும் இது நீக்குகிறது. முறையான பெயர்ச்சொற்களும் நிறுத்தச் சொற்களும் மட்டுமே உரையை பாதுகாக்கும். இதற்கு AI தேடல் மாதிரி தேவை; அது பதிவிறக்கம் செய்யப்படும் வரை இதை இயக்க முடியாது</string>
+  <string name="morphe_music_lyrics_custom_regex_title">மெட்டாடேட்டா regex</string>
+  <string name="morphe_music_lyrics_custom_regex_summary">பாடல் வரிகளைத் தேடுவதற்கு முன்பும், இரண்டு தலைப்புகள் பொருந்துகின்றனவா என மதிப்பிடும்போதும், தலைப்புகள், கலைஞர்கள் மற்றும் ஆல்பங்களுக்குப் பயன்படுத்தப்படும் வழக்கமான வெளிப்பாடு. இரண்டையும் முடக்க காலியாக விடவும். இயல்புநிலை \"Official Video\", \"Remaster\", \"【插曲】\", \"- Topic\" போன்ற பொதுவான குப்பைகளை நீக்கும்</string>
+  <string name="morphe_music_lyrics_text_filter_title">பாடல் வரிகள் வடிகட்டி regex</string>
+  <string name="morphe_music_lyrics_text_filter_summary">அசல் பாடல் வரி உரைக்கு மட்டும் பயன்படுத்தப்படும் வழக்கமான வெளிப்பாடு (மொழிபெயர்ப்புகள் அல்லது ரோமனைசேஷனுக்கு அல்ல). முடக்க காலியாக விடவும்</string>
+  <string name="morphe_music_lyrics_credit_line_regex_title">தகவல் வரி குறிகள்</string>
+  <string name="morphe_music_lyrics_credit_line_regex_summary">பாடல் வரிகள் தவறாகக் கீழே வடிகட்டப்பட்டால், இதை மாற்றவும் அல்லது அழிக்கவும். காற்புள்ளியால் பிரிக்கப்பட்ட குறிகள்: குறிக்குப் பின் காற்புள்ளி வரும் வரிகள் கீழே பங்களிப்புத் தகவலாகக் காட்டப்படும். முடக்க காலியாக விடவும்</string>
   <string name="morphe_music_lyrics_force_capitalize_title">உரை இயல்பாக்கம்</string>
   <string name="morphe_music_lyrics_force_capitalize_summary">பாடல் வரிகளின் பெரிய எழுத்துகளை இயல்பாக்குகிறது: ஒவ்வொரு வரியின் முதல் எழுத்து, \"I\" பிரதிபெயர் மற்றும் பொதுவான லத்தீன், சிரிலிக் மற்றும் கிரேக்க சுருக்கங்கள், அதே நேரத்தில் i.e./e.g./т.д./π.χ. ஆகியவற்றை சிறிய எழுத்துகளாக வைத்துக்கொண்டு, வேண்டுமென்றே கலப்பு-பெரிய எழுத்துகளாக உள்ள வார்த்தைகளை மாற்றாமல் அப்படியே விட்டுவிடும்</string>
+  <string name="morphe_music_lyrics_strip_trailing_punctuation_title">இறுதி நிறுத்தற்குறிகளை நீக்கு</string>
+  <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">பாடல் வரிகளின் இறுதியில் உள்ள முற்றுப்புள்ளி, கமா, முக்காற்புள்ளி மற்றும் அரைப்புள்ளிகளை நீக்கும். கேள்விக்குறி, ஆச்சரியக்குறி, நீள்வட்டம், மேற்கோள்கள் மற்றும் அடைப்புக்குறிகள் வைக்கப்படும்</string>
   <string name="morphe_music_lyrics_han_form_title">சீன வடிவ மாற்றம்</string>
   <string name="morphe_music_lyrics_han_form_summary">இதை ஆன் செய்யும் போது, பாடல்களை எளிய மற்றும் பாரம்பரிய எழுத்துக்களுக்கு இடையே மாற்ற உங்கள் மொழிபெயர்ப்பு இலக்கு மொழியைப் பின்பற்றுகிறது</string>
   <string name="morphe_music_lyrics_text_size_title">உரை நடை</string>
@@ -926,31 +1214,76 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_device_offset_none">தற்போதைய வெளியீடு: அறியப்படவில்லை அல்லது நெட்வொர்க் ஸ்பீக்கர்</string>
   <string name="morphe_music_lyrics_device_offset_speaker">போன் ஸ்பீக்கர்</string>
   <string name="morphe_music_lyrics_device_offset_wired">வயர்டு ஹெட்போன்கள்</string>
+  <string name="morphe_music_lyrics_offset_ms_title">உலகளாவிய நேர ஈடுசெய்தல்</string>
+  <string name="morphe_music_lyrics_offset_ms_summary">ஒத்திசைக்கப்பட்ட பாடல் வரிகள் இயக்கத்தைப் பின்தொடரும். விலகினால், நேர ஈடுசெய்தலைச் சரிசெய். ஒத்திசைக்கப்பட்ட பாடல் வரிகளை முன்னோக்கியோ பின்னோக்கியோ நகர்த்து. பாடல் வரிகள் பாடலுக்கு முன்னால் ஓடினால் நேர்மறை மதிப்பைப் பயன்படுத்து</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"தற்காலிக ஆஃப்செட்டை அமைக்க கிடைமட்டமாக ஸ்வைப் செய்யவும்
 SponsorBlock பகுதியை பதிவு செய்ய கீழே இருமுறை தட்டுங்கள்"</string>
+  <string name="morphe_music_lyrics_sb_matching_title">பாடல் வரி நேர ஈடுசெய்தலுக்கு SponsorBlock பிரிவுகளைப் பயன்படுத்து</string>
+  <string name="morphe_music_lyrics_sb_matching_summary">SponsorBlock தவிர்க்கும் பிரிவுகளைத் தவிர்த்துப் பொருத்தி, வெளியிடப்பட்ட ஆடியோவுடன் பாடல் வரிகளைச் சீரமைக்கும். முடக்கப்பட்டிருந்தால் SponsorBlock முற்றிலும் புறக்கணிக்கப்படும்</string>
+  <string name="morphe_music_lyrics_sb_no_video">இந்த டிராக்கிற்குச் சமர்ப்பிக்க வீடியோ ஐடி இல்லை</string>
   <!-- Shown under the lyrics. The placeholder is a service name such as LRCLIB. -->
+  <string name="morphe_music_lyrics_source_label">மூலம்: %s</string>
+  <string name="morphe_music_lyrics_contribute_credit">இந்த LRC-ஐச் சேமிக்க நகல் பொத்தானை நீண்ட நேரம் அழுத்தவும்; நேரங்களைச் செம்மைப்படுத்தி சமூக வழங்குநர்களுடன் பகிர முடிந்தால் நன்றியுடையோம்</string>
+  <string name="morphe_music_lyrics_translated_by_google">Google மூலம் மொழிபெயர்க்கப்பட்டது</string>
+  <string name="morphe_music_lyrics_romanized_by_google">Google மூலம் ரோமனைஸ் செய்யப்பட்டது</string>
+  <string name="morphe_music_lyrics_translated_by_ai">%s மூலம் மொழிபெயர்க்கப்பட்டது</string>
   <string name="morphe_music_lyrics_romanized_by">%s என்பவரால் ரோமதாக்கம் செய்யப்பட்டது</string>
   <string name="morphe_music_lyrics_with_ruby_provider">%1$s (%2$s உடன்)</string>
   <!-- Tappable label under the lyrics that turns the translation on. -->
+  <string name="morphe_music_lyrics_translate_hide">மொழிபெயர்க்கப்பட்டது</string>
   <string name="morphe_music_lyrics_romanize_language_title">ரோமமயமாக்கல் அல்லது ஒலிபெயர்ப்பு மொழி</string>
   <string name="morphe_music_lyrics_translation_target_language">"மொழிபெயர்ப்பு இலக்கு மொழி:
 %s"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"ரோமமயமாக்கல் அல்லது ஒலிபெயர்ப்பு இலக்கு மொழி:
 %s"</string>
+  <string name="morphe_music_lyrics_translate_failed">பாடல் வரிகளை மொழிபெயர்க்க முடியவில்லை</string>
   <string name="morphe_music_lyrics_translate_failed_reason">பாடல்களை மொழிபெயர்க்க முடியவில்லை: %s</string>
+  <string name="morphe_music_lyrics_romanize_hide">ரோமனைஸ் செய்யப்பட்டது</string>
+  <string name="morphe_romanize_language_DEFAULT">தானியங்கி</string>
+  <string name="morphe_music_lyrics_romanizing">ரோமனைஸ் செய்யப்படுகிறது…</string>
+  <string name="morphe_music_lyrics_romanize_failed">பாடல் வரிகளை ரோமனைஸ் செய்ய முடியவில்லை</string>
   <string name="morphe_music_lyrics_romanize_language_none">எதுவுமில்லை</string>
   <string name="morphe_music_lyrics_ruby_language_title">ரூபி இலக்கு</string>
+  <string name="morphe_music_lyrics_romanize_only">ரோமனைஸ் செய்யப்பட்டது மட்டும்</string>
+  <string name="morphe_music_lyrics_dual_only">இரட்டைப் பயன்முறை</string>
   <string name="morphe_music_lyrics_copied">கிளிப்போர்டில் நகல் செய்யப்பட்டது</string>
   <string name="morphe_music_lyrics_current">தற்போதைய</string>
+  <string name="morphe_music_lyrics_refreshing">புதுப்பிக்கப்படுகிறது</string>
+  <string name="morphe_music_lyrics_refreshed">புதுப்பிக்கப்பட்டது</string>
+  <string name="morphe_music_lyrics_transcribe_key_title">QuickLRC API விசை</string>
   <string name="morphe_music_lyrics_transcribe_key_summary">QuickLRC தற்போதைய பாடலுக்கான வரிகளைப் பிரதி எடுக்கிறது அல்லது நேரத்துடன் சீரமைக்கிறது</string>
+  <string name="morphe_music_lyrics_transcribe_key_set_summary">QuickLRC விசை சேமிக்கப்பட்டது. பாடல் வரித் தேடல் உரையாடலில் உள்ள சீரமைப்பு பொத்தானை அல்லது டிராக்கில் பாடல் வரிகள் இல்லாதபோது பேனல் கேட்பதைப் பயன்படுத்தவும்</string>
+  <string name="morphe_music_lyrics_transcribe_key_saved">QuickLRC API விசை சேமிக்கப்பட்டது</string>
+  <string name="morphe_music_lyrics_transcribe_key_rejected">இந்த விசையை QuickLRC ஏற்கவில்லை</string>
+  <string name="morphe_music_lyrics_transcribe_key_cleared">QuickLRC API விசை அழிக்கப்பட்டது</string>
+  <string name="morphe_music_lyrics_transcribe_key_dialog_instruction">பாடல் வரிகள் இல்லாதவற்றுக்கு QuickLRC நேரம் குறிக்கும் அல்லது டிராக்கிலிருந்து படியெடுக்கும், இதற்குக் கிரெடிட்கள் செலவாகும். விசை அமைக்கப்பட்டிருந்தால், பாடல் வரிகள் இல்லாத டிராக்குகளுக்குப் படியெடுப்பு வழங்கப்படும், மேலும் தேடல் உரையாடலில் சீரமைப்பு பொத்தான் சேரும்</string>
+  <string name="morphe_music_lyrics_transcribe_align">QuickLRC சீரமைப்பைக் கோரு</string>
+  <string name="morphe_music_lyrics_transcribe_aligning">சீரமைக்கிறது</string>
+  <string name="morphe_music_lyrics_transcribe_apply_align">சீரமைப்பைப் பயன்படுத்து</string>
+  <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC படியெடுப்பைக் கோரு</string>
   <string name="morphe_music_lyrics_none_available">பாடல் வரிகள் கிடைக்கவில்லை</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">பாடல் வரிகளைத் தேட அல்லது இறக்குமதி செய்ய, கீழே உள்ள புதுப்பி பொத்தானை நீண்ட நேரம் அழுத்தவும்</string>
   <string name="morphe_music_lyrics_instrumental">இசைக்கருவி இசை</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">இசையுடன் லயித்து மகிழுங்கள்</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">இங்கு குரல் இல்லை, இசை மட்டுமே</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">அமர்ந்து மெல்லிசையை ரசியுங்கள்</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">தூய இசை, வார்த்தைகள் தேவையில்லை</string>
   <string name="morphe_music_lyrics_show_instrumental_title">இன்ஸ்ட்ரூமெண்டல் காட்டு</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">இன்ஸ்ட்ரூமெண்டல் டிராக்குகளுக்கு வரிகளுக்குப் பதிலாக பாடல் வரிகள் பக்கத்தில் \"இன்ஸ்ட்ரூமெண்டல்\" என்று காண்பிக்கும்</string>
+  <string name="morphe_music_lyrics_transcribe_working">படியெடுக்கிறது</string>
+  <string name="morphe_music_lyrics_transcribe_cancelled">படியெடுப்பு ரத்து செய்யப்பட்டது</string>
+  <string name="morphe_music_lyrics_transcribe_local_unsupported">YouTube-இலிருந்து இயக்கப்படும் டிராக்குகளை மட்டுமே படியெடுக்க முடியும்</string>
+  <string name="morphe_music_lyrics_transcribe_no_text">சீரமைக்க பாடல் வரிகள் இல்லை - அதற்குப் பதிலாகப் படியெடுக்கிறது</string>
+  <string name="morphe_music_lyrics_transcribe_failed">இந்த டிராக்கை QuickLRC செயலாக்க முடியவில்லை</string>
+  <string name="morphe_music_lyrics_transcribe_out_of_credits">இந்த டிராக்கிற்கான QuickLRC கிரெடிட்கள் தீர்ந்துவிட்டன</string>
   <string name="morphe_music_lyrics_about_summary">"பாடல் வரிகள் தலைப்பு மற்றும் கலைஞரை வைத்துப் பொருத்தப்படுகின்றன, வழக்கத்திற்கு மாறான மெட்டாடேட்டா எதுவும் கிடைக்காமல் போகலாம் அல்லது தவறான பதிப்பைக் கண்டறியலாம். பதிப்புகளை மாற்ற refresh-ஐப் பயன்படுத்தவும். * குறியிடப்பட்ட வழங்குநர்களுக்கு டோக்கன் தேவை. இயக்கத்தில் உள்ள அனைத்து வழங்குநர்களும் எப்போதும் உங்கள் வரிசைப்படி கோரப்படுவதில்லை, அவர்களின் வேகத்தைப் பொறுத்து பதிலளிக்கிறார்கள்.
 
 பாடல் வரிகள் Morphe உடன் இணைக்கப்படாத, ஸ்பான்சர் செய்யப்படாத அல்லது அங்கீகரிக்கப்படாத மூன்றாம் தரப்பு சேவைகளிலிருந்து வருகின்றன. ஒவ்வொன்றும் அப்படியே பயன்படுத்தப்படுகிறது: பாடல் வரிகள், அவற்றின் கிடைக்கும் தன்மை மற்றும் உரிமம் அந்தச் சேவைகள் மற்றும் அவற்றின் உரிமையாளர்களிடமே இருக்கும், அவற்றைப் பயன்படுத்துவது அவர்களின் சேவை விதிமுறைகளுக்கு உட்பட்டிருக்கலாம். ஒரு இயக்கத்தில் உள்ள சேவைக்கு நீங்கள் கேட்ட தேடல் மட்டுமே சென்றடையும் - தலைப்பு, கலைஞர் மற்றும் அந்த சேவைக்குத் தேவைப்படும் இடத்தில் வீடியோ ஐடி (video ID). விருப்பத்தேர்வு AI எண்ட்பாயிண்ட் மற்றும் QuickLRC டிரான்ஸ்கிரிப்ஷன் நீங்கள் அவற்றை உள்ளமைத்த பின்னரே இயங்கும், மேலும் பாடல் வரிகளின் உரை அல்லது டிராக்கின் வீடியோ URL-ஐப் பெறும்."</string>
+  <string name="morphe_music_lyrics_source_advice_summary">நீங்கள் பயன்படுத்தும் வழங்குநர்களை மட்டும் இயக்கவும், அல்லது இயல்புநிலையை வைத்திருக்கவும். தொடர்ச்சியான கோரிக்கைகள் சிறிய சமூகப் பாடல் வரி தளங்களை முடக்கிவிடலாம்</string>
+  <string name="morphe_music_lyrics_hide_info_title">பங்களிப்பு வரியை மறை</string>
+  <string name="morphe_music_lyrics_hide_info_summary">பாடல் வரிகளுக்குக் கீழே காட்டப்படும் பங்களிப்பு வரியை மறை</string>
   <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics பாடல் வரிகளை கோப்புகளுக்கு ஏற்றுமதி செய்ய அனுமதிக்கவில்லை</string>
+  <string name="morphe_music_lyrics_swap_trans_roma_title">மொழிபெயர்ப்பையும் ரோமனைசேஷனையும் மாற்று</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">மொழிபெயர்ப்பைப் பாடல்களுக்கு மேலே நகர்த்துகிறது; வாசிப்பு மற்றும் ரோமானியமயமாக்கல் கீழே இருக்கும்</string>
   <string name="morphe_music_lyrics_alignment_mode_title">பாடல் வரிகள் சீரமைப்பு</string>
   <string name="morphe_music_lyrics_alignment_default">இயல்பானது (TTML-ஐப் பின்பற்றவும்)</string>
@@ -983,29 +1316,41 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">அமைப்புகள் சேமிக்கப்பட்டன, ஆனால் AI எண்ட் பாயிண்ட் இன்னும் பயன்படுத்தக்கூடியதாக இல்லை</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">அமைப்புகள் சேமிக்கப்பட்டன</string>
   <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%s ஸ்லாட்டில் சேமிக்கப்பட்டது</string>
+  <string name="morphe_music_lyrics_ai_config_toast_reset">அமைப்புகள் இயல்புநிலைக்கு மீட்டமைக்கப்பட்டன</string>
+  <string name="morphe_music_lyrics_ai_config_status_invalid_url">அடிப்படை URL http:// அல்லது https:// உடன் தொடங்க வேண்டும்</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">அமைப்புகள் முழுமையற்றவை அல்லது வழங்குநரால் நிராகரிக்கப்பட்டன</string>
+  <string name="morphe_music_lyrics_ai_config_status_validating">இணைப்பு சரிபார்க்கப்படுகிறது…</string>
   <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano இந்த சாதனத்தில் நிறுவப்படவில்லை அல்லது கிடைக்கவில்லை</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: இணைக்கப்பட்டது! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">இணைப்பு தோல்வியுற்றது: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">இணைப்பைச் சோதிக்கவும்</string>
+  <string name="morphe_music_lyrics_ai_config_fetching_models">மாதிரிகளைப் பெறுகிறது…</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models">மாடல்களைப் பெறவும்</string>
+  <string name="morphe_music_lyrics_ai_config_fetch_models_success">ஒரு மாதிரியைத் தேர்ந்தெடு</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models_failed">மாதிரிகளைப் பெறுவதில் தோல்வி. API விசை அல்லது இணைப்பைச் சரிபார்க்கவும்</string>
   <string name="morphe_music_lyrics_ai_config_search_models_hint">மாடல்களைத் தேடுங்கள்</string>
   <string name="morphe_music_lyrics_ai_config_prompt_label">தூண்டுதல்</string>
   <string name="morphe_music_lyrics_ai_config_ruby_prompt_label">ரூபி பிராம்ப்ட் (கானா)</string>
+  <string name="morphe_music_lyrics_ai_config_model_label">மாதிரி</string>
+  <string name="morphe_music_lyrics_ai_config_base_url_label">அடிப்படை URL</string>
   <string name="morphe_music_lyrics_ai_config_base_url_presets">சேவை முன்கூட்டியமைப்புகள்</string>
   <string name="morphe_music_lyrics_ai_config_base_url_presets_title">ஒரு சேவையைத் தேர்ந்தெடுக்கவும்</string>
+  <string name="morphe_music_lyrics_ai_config_api_token_label">API விசை (விருப்பத்தேர்வு)</string>
+  <string name="morphe_music_lyrics_ai_config_extra_body_label">கூடுதல் கோரிக்கை உடல் (விருப்பத்தேர்வு JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">கூடுதல் கோரிக்கை தலைப்புகள் (விருப்பமான JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">பெயர்கள் மற்றும் மதிப்புகளை மேற்கோள் குறிக்குள் இடவும், எ.கா. {\"api-key\": \"abc\"}. / : அல்லது எண்ணைக் கொண்ட மேற்கோள் இல்லாத மதிப்பு நிராகரிக்கப்படும். காலியான மதிப்பு ஒரு தலைப்பை நீக்கும்</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">பெயர்கள் மற்றும் மதிப்புகளை மேற்கோள் குறிக்குள் இடவும், எ.கா. {\"temperature\": 0.3}. / அல்லது : கொண்ட மேற்கோள் இல்லாத மதிப்பு நிராகரிக்கப்படும். மாதிரி மற்றும் செய்திகளை இங்கே அமைக்க முடியாது</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">தருக்க முயற்சி</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">இயல்பானது</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">மிகவும் அதிகம்</string>
+  <string name="morphe_music_lyrics_ai_config_deepl_key_label">அங்கீகார விசை (இலவசம் அல்லது Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">இந்தப் பாடலுக்கான பிரிவுகளை AI-ஆல் கண்டறிய முடியவில்லை</string>
   <string name="morphe_music_lyrics_ai_section_detecting">கண்டறிகிறது</string>
   <string name="morphe_music_lyrics_ai_section_apply">பிரிவுகளைப் பயன்படுத்து</string>
   <string name="morphe_music_lyrics_ai_section_no_text">பகுதிகளைக் கண்டறிய பாடல் வரிகள் இல்லை</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - தடித்த ஐகான்களை முடக்கு</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Player-இல் அடுத்தது, பாடல் வரிகள் மற்றும் தொடர்புடையவை தாவல்களை மீட்டெடு</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">நிர்வகி</string>
   <string name="morphe_music_opacity_title">மங்கலான தன்மை</string>
@@ -1020,6 +1365,7 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">காஸ்டிங் செய்யும்போது கிராஸ்ஃபேடு</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">காஸ்டிங் செய்யும்போது கிராஸ்ஃபேட் ஆதரிக்கப்படாது. நீங்கள் தொடர்ந்து காஸ்ட் செய்யலாம், ஆனால் நீங்கள் காஸ்டிங்கை நிறுத்தும் வரை பாடல்கள் கிராஸ்ஃபேட் இல்லாமல் மாறும்</string>
   <string name="morphe_music_crossfade_on_seek_title">தேடலின் போது Crossfade</string>
+  <string name="morphe_music_crossfade_pause_resume_title">இடைநிறுத்தும்போதும் மீண்டும் தொடங்கும்போதும் மங்கச் செய்</string>
   <string name="morphe_music_crossfade_pause_fade_title">இடைநிறுத்தும்போது ஃபேட் அவுட்</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">இடைநிறுத்தம் மற்றும் மீளத் தொடங்கும் ஃபேடு கால அளவு</string>
   <string name="morphe_music_crossfade_resume_fade_title">மீளத் தொடங்கும் போது ஃபேட் இன்</string>
@@ -1235,16 +1581,79 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
   <string name="morphe_music_smart_downloads_confirm_clear_msg">பின் செய்யப்பட்ட மற்றும் பாதுகாக்கப்பட்ட பாடல்கள் அப்படியே இருக்கும்</string>
   <string name="morphe_music_smart_downloads_clear_btn">நீக்கு</string>
   <string name="morphe_music_smart_downloads_cleared_toast">பாடல்கள் நீக்கப்பட்டன</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">பாடல் பரிந்துரைகள்</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">நீங்கள் அடிக்கடி இயக்கும் பாடல்களைப் போன்ற பாடல்களைப் பரிந்துரை</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">ஸ்மார்ட் பதிவிறக்கங்கள் பொத்தானைக் காட்டு</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">ஸ்மார்ட் பதிவிறக்கங்களைத் திறக்கும் பொத்தான் மேல் பட்டியில் காட்டப்படும்</string>
   <string name="morphe_music_smart_downloads_back">பின் செல்</string>
   <string name="morphe_music_smart_downloads_more">மேலும் விருப்பங்கள்</string>
+  <string name="morphe_music_smart_downloads_see_all">அனைத்தையும் பார்</string>
   <string name="morphe_music_smart_downloads_refresh">புதுப்பிக்கவும்</string>
   <string name="morphe_music_smart_downloads_settings">அமைப்புகள்</string>
+  <string name="morphe_music_smart_downloads_recent">சமீபத்திய செயல்பாடு</string>
+  <string name="morphe_music_smart_downloads_sync">YouTube Music பதிவிறக்கங்களுடன் ஒத்திசை</string>
+  <string name="morphe_music_smart_downloads_toast_synced">பதிவிறக்கங்கள் ஒத்திசைக்கப்பட்டன</string>
+  <string name="morphe_music_smart_downloads_action_play">இயக்கு</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">ஸ்மார்ட் பதிவிறக்கங்களை இயக்கவா?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">ஸ்மார்ட் பதிவிறக்கங்கள் முடக்கப்பட்டுள்ளது. இது இயக்கத்தில் இருக்கும்போது மட்டுமே பாடல்கள் பதிவிறக்கப்படும்</string>
+  <string name="morphe_music_smart_downloads_turn_on">இயக்கி பதிவிறக்கு</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">ஸ்மார்ட் பதிவிறக்கங்கள் இயக்கத்தில் உள்ளது</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">ஸ்மார்ட் பதிவிறக்கங்கள் முடக்கத்தில் உள்ளது</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s பாடல்கள் வரிசையில் சேர்க்கப்பட்டன</string>
   <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">பரிந்துரைகள்</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">பாடல்களைத் தேடுகிறது…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">பரிந்துரைகளைப் பெற சில பாடல்களை இயக்கு</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">பரிந்துரைகளைப் புதுப்பி</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">பரிந்துரைகளை மீட்டமை</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">பரிந்துரைகள் மீட்டமைக்கப்பட்டன</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% பொருத்தம்</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">%s-ஐப் போன்றது</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">உங்கள் சமீபத்திய இயக்கங்களிலிருந்து</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">உங்களுக்காக பரிந்துரைக்கப்பட்டது</string>
   <string name="morphe_music_smart_downloads_action_download">பதிவிறக்கு</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">ஆர்வமில்லை</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">இது போன்றவற்றை குறைவாகக் காட்டு</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">பரிந்துரை மறைக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">இது போன்ற பாடல்கள் குறைவாகப் பரிந்துரைக்கப்படும்</string>
   <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">பதிவிறக்கிய பாடல்கள்</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s பாடல்கள்</string>
+  <string name="morphe_music_smart_downloads_library_empty">பாடல்கள் எதுவும் கிடைக்கவில்லை</string>
+  <string name="morphe_music_smart_downloads_sort_title">தலைப்பு</string>
+  <string name="morphe_music_smart_downloads_sort_artist">கலைஞர்</string>
   <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">ஸ்மார்ட் பதிவிறக்கங்கள் பயன்படுத்தக்கூடிய %s-இல்</string>
+  <string name="morphe_music_smart_downloads_storage_used">இந்தச் சாதனத்தில் பயன்படுத்தப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_storage_free">இந்தச் சாதனத்தில் காலியாக உள்ளது</string>
+  <string name="morphe_music_smart_downloads_storage_total">இந்தச் சாதனத்தில் மொத்தம்</string>
+  <string name="morphe_music_smart_downloads_storage_songs">அளவின்படி பாடல்கள்</string>
   <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">பின் செய்யப்பட்ட பாடல்கள்</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">பின் செய்யப்பட்ட பாடல்கள் ஒருபோதும் அழிக்கப்படாது</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">இதுவரை பாடல்கள் எதுவும் பின் செய்யப்படவில்லை</string>
+  <string name="morphe_music_smart_downloads_pin_songs">பாடல்களைப் பின் செய்</string>
   <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">வரிசை</string>
+  <string name="morphe_music_smart_downloads_queue_empty">வரிசை காலியாக உள்ளது</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">எந்தப் பாடலும் பதிவிறக்கப்படவில்லை</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">காத்திருக்கிறது</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">ஸ்மார்ட் பதிவிறக்கங்கள் முடக்கத்தில் உள்ளது</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Wi-Fi-க்காகக் காத்திருக்கிறது</string>
+  <string name="morphe_music_smart_downloads_queue_battery">இடைநிறுத்தப்பட்டது, பேட்டரி குறைவாக உள்ளது</string>
+  <string name="morphe_music_smart_downloads_queue_storage">இடைநிறுத்தப்பட்டது, போதுமான இலவச சேமிப்பிடம் இல்லை</string>
+  <string name="morphe_music_smart_downloads_queue_remove">வரிசையிலிருந்து நீக்கு</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">வரிசையிலிருந்து நீக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_action_cancel">பதிவிறக்கத்தை ரத்துசெய்</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">பதிவிறக்கம் ரத்து செய்யப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">பதிவிறக்கத்தை இனி ரத்து செய்ய முடியாது</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">நீங்கள் ரத்து செய்தது</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">பதிவிறக்கம் செய்யப்படவில்லை</string>
+  <string name="morphe_music_smart_downloads_enough_plays">பதிவிறக்கம் செய்யும் அளவுக்கு இயக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_missing_plays">மேலும் இயக்கங்கள் தேவை: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">திறக்கப்பட்டது மட்டும், இன்றுக்குப் பிறகு மறக்கப்படும்</string>
+  <string name="morphe_music_smart_downloads_clear_opened">இயக்கப்படாததை அழி</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">இயக்கப்படாத %s பாடல்கள் அழிக்கப்பட்டன</string>
   <string name="morphe_music_smart_downloads_sync_category_title">கிளவுட் பேக்கப் &amp; ஒத்திசைவு</string>
   <string name="morphe_music_smart_downloads_cloud_sync_title">Google கணக்கு ஒத்திசைவு</string>
   <string name="morphe_music_smart_downloads_cloud_sync_summary">ஸ்மார்ட் டவுன்லோட்ஸின் பாடல்கள், அவற்றின் பெயர்கள், விருப்பங்கள் மற்றும் ப்ளே ஹிஸ்டரி ஆகியவற்றை உங்கள் YouTube கணக்கின் தனிப்பட்ட பிளேலிஸ்டின் விளக்கத்தில் தானாகவே பேக்கப் செய்து மீட்டெடுக்கவும்</string>
@@ -1451,8 +1860,28 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
   <string name="morphe_music_ask_music_saved">%s சேமிக்கப்பட்டது மற்றும் M3U-வாக நகலெடுக்கப்பட்டது</string>
   <string name="morphe_music_ask_music_replace_message">%s-க்கு பதிலாக மற்றொரு பாடலை மாற்றவும்</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">ஸ்பெக்ட்ரோகிராம்</string>
   <string name="morphe_music_spectrogram_button_summary">பாடலின் நேரடி ஸ்பெக்ட்ரோகிராம்-ஐக் காட்டுகிறது</string>
   <string name="morphe_music_spectrogram_button_entry_player_menu">பிளேயர் மெனுவில்</string>
   <string name="morphe_music_spectrogram_button_entry_top_bar">பிளேயரின் மேல் பட்டியில்</string>
   <string name="morphe_music_spectrogram_settings">அமைப்புகள்</string>
+  <string name="morphe_music_spectrogram_now">இப்போது</string>
+  <string name="morphe_music_spectrogram_waiting">இங்கே பார்க்க ஒரு பாடலை இயக்கு</string>
+  <string name="morphe_music_spectrogram_colors">நிறங்கள்</string>
+  <string name="morphe_music_spectrogram_colors_fire">நெருப்பு</string>
+  <string name="morphe_music_spectrogram_colors_gray">சாம்பல்</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">நீலம்-மஞ்சள்</string>
+  <string name="morphe_music_spectrogram_spacing">பிட்ச் இடைவெளி</string>
+  <string name="morphe_music_spectrogram_spacing_musical">இசை சார்ந்த</string>
+  <string name="morphe_music_spectrogram_spacing_even">சீரான</string>
+  <string name="morphe_music_spectrogram_quality">தரம்</string>
+  <string name="morphe_music_spectrogram_quality_low">குறைந்த</string>
+  <string name="morphe_music_spectrogram_quality_medium">நடுத்தரம்</string>
+  <string name="morphe_music_spectrogram_quality_high">அதிக</string>
+  <string name="morphe_music_spectrogram_quality_maximum">அதிகபட்சம்</string>
+  <string name="morphe_music_spectrogram_quiet">மெல்லிய ஒலிகள்: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">மறைக்கப்பட்டது</string>
+  <string name="morphe_music_spectrogram_quiet_normal">சாதாரணம்</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">அதிகரிக்கப்பட்டது</string>
+  <string name="morphe_music_spectrogram_sync">ஒத்திசைவு: %s ms</string>
 </resources>

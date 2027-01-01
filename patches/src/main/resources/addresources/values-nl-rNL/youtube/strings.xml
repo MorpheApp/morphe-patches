@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Hoogste kwaliteit verzonden naar het Cast-apparaat. Er worden lagere kwaliteiten afgespeeld wanneer het netwerk traag is</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Voorbufferen tijdens casten</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Laadt tot 20 seconden vooruit om kwaliteitsverlies bij verbindingen met een hoge latentie te verminderen. Zoeken kan extra data verbruiken</string>
+  <string name="morphe_cast_ad_free_speakers_title">Toon luidsprekers in het Cast-menu</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Vermeldt ook Cast-luidsprekers, stereoparen en luidsprekergroepen. Als u er een kiest, wordt alleen de audio van de video afgespeeld</string>
   <string name="morphe_cast_ad_free_stop">Stoppen met casten</string>
   <string name="morphe_disable_tv_autoconnect_title">Automatische tv-verbinding uitschakelen</string>
   <string name="morphe_disable_tv_autoconnect_summary">De app maakt niet automatisch verbinding met een tv waarop een video met hetzelfde account wordt afgespeeld, en opent de afstandsbediening van de tv niet</string>
@@ -210,6 +212,9 @@ Exportmap: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Tikken en vasthouden ergens op een feedvideo opent het menu</string>
   <string name="morphe_feed_watch_later_button_title">Knop \"Later bekijken\" weergeven op miniaturen</string>
   <string name="morphe_feed_watch_later_button_summary">Er wordt een knop \"Later bekijken\" getoond op de miniaturen van feed-video\'s, met een vinkje als de video is opgeslagen. Tikken op de knop slaat de video op of verwijdert deze, en lang drukken opent \"Opslaan in afspeellijst\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Volgorde videomenu in feed</string>
+  <string name="morphe_feed_flyout_order_summary">Sleep de items om hun volgorde in het videomenu in feeds te wijzigen</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptische feedback</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Hoofdstuk-haptiek uitschakelen</string>
@@ -810,6 +815,8 @@ Voor toegang tot Instellingen activeert u de knop Instellingen via:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Dit verbergt de navigatiebalk volledig, inclusief het tabblad 'Jij'.
 
 Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navigatie → Werkbalk → Toon Instellingen-knop"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Verberg Berichten-knop</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Verberg nieuwe contentstip</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Verberg Meldingen-knop</string>
@@ -2932,6 +2939,9 @@ Automatische registratie stopt in de incognitomodus, wanneer de accountidentitei
   <string name="morphe_restore_old_speed_menu_title">Oud afspeelsnelheidsmenu herstellen</string>
   <string name="morphe_speed_tap_and_hold_title">Tik en houd vast afspeelsnelheid</string>
   <string name="morphe_speed_tap_and_hold_summary">Stel de vermenigvuldigingsfactor van de snelheid in wanneer je op het scherm drukt en ingedrukt houdt, stel in op 0 om uit te schakelen</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Toon resterende tijd</string>
+  <string name="morphe_show_remaining_time_summary">Toont de resterende tijd bij de huidige afspeelsnelheid naast de videolengte</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Gebruik normale snelheid voor muziek</string>
   <string name="morphe_disable_playback_speed_music_summary">Speel muziekvideo\'s altijd af op 1.0x snelheid</string>

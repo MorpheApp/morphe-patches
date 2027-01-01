@@ -78,6 +78,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_quality_summary">Kualitas tertinggi dikirim ke perangkat Cast. Kualitas yang lebih rendah akan diputar saat jaringan lambat</string>
   <string name="morphe_cast_ad_free_read_ahead_title">Prebuffer saat casting</string>
   <string name="morphe_cast_ad_free_read_ahead_summary">Memuat hingga 20 detik ke depan, untuk mengurangi penurunan kualitas pada koneksi dengan latensi tinggi. Pencarian mungkin menggunakan data tambahan</string>
+  <string name="morphe_cast_ad_free_speakers_title">Tampilkan speaker di menu Cast</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Juga mencantumkan speaker Cast, pasangan stereo, dan grup speaker. Memilih salah satunya hanya akan memutar audio dari video</string>
   <string name="morphe_cast_ad_free_stop">Hentikan casting</string>
   <string name="morphe_disable_tv_autoconnect_title">Nonaktifkan koneksi TV otomatis</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplikasi tidak akan terhubung secara otomatis ke TV yang memutar video dengan akun yang sama, dan tidak akan membuka remote TV</string>
@@ -210,6 +212,9 @@ Folder ekspor: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Mengetuk dan menahan di mana saja pada video feed membuka menunya</string>
   <string name="morphe_feed_watch_later_button_title">Tampilkan tombol Tonton nanti pada thumbnail</string>
   <string name="morphe_feed_watch_later_button_summary">Tombol Tonton nanti ditampilkan pada thumbnail video feed, dengan tanda centang jika video disimpan. Mengetuk tombol ini akan menyimpan atau menghapus video, dan mengetuk serta menahannya akan membuka Simpan ke daftar putar</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Urutan menu video feed</string>
+  <string name="morphe_feed_flyout_order_summary">Seret item untuk mengubah urutannya di menu flyout video dalam feed</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Umpan balik sentuh getar</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Nonaktifkan sentuh getar bab</string>
@@ -810,6 +815,8 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui:
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ini sepenuhnya menyembunyikan bilah navigasi, termasuk tab 'Anda'.
 
 Untuk mengakses Setelan, aktifkan tombol Setelan melalui Navigasi → Bilah Alat → Tampilkan tombol Setelan"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Sembunyikan tombol Pesan</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Sembunyikan titik konten baru</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Sembunyikan tombol Notifikasi</string>
@@ -2932,6 +2939,9 @@ Perekaman otomatis berhenti dalam mode penyamaran, saat identitas akun tidak ter
   <string name="morphe_restore_old_speed_menu_title">Kembalikan menu kecepatan pemutaran lama</string>
   <string name="morphe_speed_tap_and_hold_title">Ketuk dan tahan kecepatan pemutaran</string>
   <string name="morphe_speed_tap_and_hold_summary">Atur pengganda kecepatan saat menekan dan menahan layar, atur ke 0 untuk menonaktifkan</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Tampilkan sisa waktu</string>
+  <string name="morphe_show_remaining_time_summary">Menampilkan sisa waktu pada kecepatan pemutaran saat ini di samping durasi video</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Gunakan kecepatan normal untuk musik</string>
   <string name="morphe_disable_playback_speed_music_summary">Selalu putar video musik dengan kecepatan 1.0x</string>
