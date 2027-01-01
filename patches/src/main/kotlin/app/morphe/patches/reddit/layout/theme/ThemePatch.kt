@@ -280,6 +280,17 @@ val themePatch = patch(
                 }
             }
 
+            val upvoteHooks = (1..19 step 2).joinToString("\n") { register ->
+                """
+                    invoke-static { p$register, p${register + 1} }, $EXTENSION_CLASS->upvoteColor(J)J
+                    move-result-wide p$register
+                """.trimIndent()
+            }
+            UpvotePaletteToStringFingerprint.matchAll(1..2).forEach { paletteMatch ->
+                UpvotePaletteConstructorFingerprint(paletteMatch.originalClassDef.type).method
+                    .addInstructions(0, upvoteHooks)
+            }
+
             PrimaryColorsToStringFingerprint.instructionMatches.first().getMethodCalled().apply {
                 findInstructionIndicesReversedOrThrow(Opcode.RETURN_WIDE).forEach { index ->
                     hookReturnWide(index, "primaryColor")

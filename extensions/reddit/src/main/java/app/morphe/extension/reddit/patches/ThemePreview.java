@@ -347,7 +347,7 @@ public final class ThemePreview extends View {
      * @return White or black, whichever is easier to read on the background.
      */
     @ColorInt
-    private static int getContentColor(@ColorInt int background) {
+    static int getContentColor(@ColorInt int background) {
         return ColorUtils.calculateLuminance(background) < DARK_LUMINANCE ? Color.WHITE : Color.BLACK;
     }
 
@@ -367,14 +367,14 @@ public final class ThemePreview extends View {
         }
     }
 
-    private static String redditString(String redditKey, String fallbackKey) {
+    static String redditString(String redditKey, String fallbackKey) {
         return ResourceUtils.getStringIdentifier(redditKey) != 0
                 ? ResourceUtils.getString(redditKey)
                 : str(fallbackKey);
     }
 
     @Nullable
-    private static Drawable loadIcon(Context context, String drawableName) {
+    static Drawable loadIcon(Context context, String drawableName) {
         final int id = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, drawableName);
         if (id == 0) {
             return null;
@@ -475,7 +475,7 @@ public final class ThemePreview extends View {
         final float avatarSize = 32 * density;
         final float avatarRight = sceneWidth - pad;
         avatarRingRect.set(avatarRight - avatarSize, 12 * density, avatarRight, 44 * density);
-        final float ring = 2 * density;
+        final float ring = AvatarShapePatch.getPreviewRingInset(avatarSize, 2 * density);
         avatarFillRect.set(avatarRingRect.left + ring, avatarRingRect.top + ring,
                 avatarRingRect.right - ring, avatarRingRect.bottom - ring);
 
@@ -755,7 +755,7 @@ public final class ThemePreview extends View {
         fillPaint.setColor(s.colors.accentContent());
         canvas.drawOval(avatarRingRect, fillPaint);
         fillPaint.setColor(s.colors.boxes());
-        canvas.drawOval(avatarFillRect, fillPaint);
+        AvatarShapePatch.drawPreviewAvatar(canvas, avatarFillRect, fillPaint);
     }
 
     private void drawTopTabs(Canvas canvas, Style s) {
@@ -775,7 +775,7 @@ public final class ThemePreview extends View {
 
     private void drawPost(Canvas canvas, Style s) {
         fillPaint.setColor(s.colors.boxes());
-        canvas.drawOval(communityIconRect, fillPaint);
+        AvatarShapePatch.drawPreviewAvatar(canvas, communityIconRect, fillPaint);
 
         textPaint.setTextSize(13 * density);
         textPaint.setTypeface(Typeface.DEFAULT_BOLD);

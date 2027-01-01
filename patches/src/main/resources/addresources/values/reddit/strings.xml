@@ -107,6 +107,30 @@ Second \"item\" text"</string>
     <string name="morphe_post_card_buttons_entry_clear">Clear</string>
     <string name="morphe_post_card_buttons_entry_color">Color</string>
 
+    <!-- layout.shapes.customizeShapesAndTextPatch -->
+    <string name="morphe_shapes_preview">Preview of the shapes and titles</string>
+
+    <!-- layout.cornerstyle.cornerStylePatch -->
+    <string name="morphe_corner_style_title">Corner style</string>
+    <string name="morphe_corner_style_summary">How round boxes, pictures, sheets and menus are. Circles and pill buttons stay the same</string>
+    <string name="morphe_corner_style_entry_reddit">Reddit default</string>
+    <string name="morphe_corner_style_entry_rounder">Rounder</string>
+    <string name="morphe_corner_style_entry_expressive">Expressive</string>
+
+    <!-- layout.avatarshape.avatarShapePatch -->
+    <string name="morphe_avatar_shape_title">Avatar shape</string>
+    <string name="morphe_avatar_shape_summary">Shape of round user and community pictures</string>
+    <string name="morphe_avatar_shape_entry_reddit">Reddit default</string>
+    <string name="morphe_avatar_shape_entry_soft_square">Soft square</string>
+    <string name="morphe_avatar_shape_entry_square">Square</string>
+
+    <!-- layout.titlestyle.titleStylePatch -->
+    <string name="morphe_title_style_title">Title style</string>
+    <string name="morphe_title_style_summary">Size and weight of page titles and headings. Post titles stay the same</string>
+    <string name="morphe_title_style_entry_reddit">Reddit default</string>
+    <string name="morphe_title_style_entry_larger">Larger</string>
+    <string name="morphe_title_style_entry_expressive">Expressive</string>
+
     <!-- layout.avatars.highQualityAvatarsPatch -->
     <string name="morphe_high_quality_avatars_title">High quality avatars</string>
     <string name="morphe_high_quality_avatars_summary">Shows user avatars in full resolution</string>
@@ -336,6 +360,19 @@ Second \"item\" text"</string>
     <string name="morphe_glass_navigation_bar_width_title">Width</string>
     <string name="morphe_glass_navigation_bar_width_summary">Width of the navigation bar and its buttons on phones</string>
     <string name="morphe_navigation_bar_preview">Preview of the navigation bar</string>
+    <string name="morphe_top_bar_preview_home">Preview of the top bar</string>
+    <string name="morphe_top_bar_preview_scrolling">Preview of the status bar</string>
+    <string name="morphe_top_bar_preview_community">Preview of a community header</string>
+    <string name="morphe_home_tabs_preview">Preview of the home feed tabs</string>
+    <string name="morphe_search_bar_preview">Preview of the search bar</string>
+    <string name="morphe_home_tab_for_you">For You</string>
+    <string name="morphe_home_tab_following">Following</string>
+    <string name="morphe_search_bar_preview_ask">Ask</string>
+    <string name="morphe_post_buttons_preview">Preview of the post buttons</string>
+    <string name="morphe_post_details_preview">Preview of posts in the feed</string>
+    <string name="morphe_comment_preview">Preview of comments</string>
+    <string name="morphe_preview_flair">Flair</string>
+    <string name="morphe_preview_views">1.2k views</string>
 
     <!-- layout.hidepost.alwaysShowHidePatch -->
     <string name="morphe_always_show_hide_title">Always show Hide</string>
@@ -699,9 +736,9 @@ This cannot be turned off in the app. Only clearing the app data undoes it"</str
     <string name="morphe_theme_entry_light_orange">Light orange</string>
     <string name="morphe_theme_entry_light_red">Light red</string>
     <string name="morphe_theme_accent_title">Accent color</string>
-    <string name="morphe_theme_accent_summary">Links, highlights, upvotes and filled buttons</string>
+    <string name="morphe_theme_accent_summary">Links, highlights and filled buttons</string>
     <string name="morphe_theme_accent_color_title">Custom accent color</string>
-    <string name="morphe_theme_accent_color_summary">Color of links, highlights, the upvote orange and filled buttons</string>
+    <string name="morphe_theme_accent_color_summary">Color of links, highlights and filled buttons</string>
     <string name="morphe_theme_dark_title">Dark theme: main background</string>
     <string name="morphe_theme_dark_ai_hint">Change the dark mode page color, including pure black AMOLED or Catppuccin</string>
     <string name="morphe_theme_dark_summary">Post sheet, posts and comments</string>
@@ -729,6 +766,8 @@ This cannot be turned off in the app. Only clearing the app data undoes it"</str
     <string name="morphe_theme_light_secondary_color_summary">Search field, buttons and raised boxes of the light theme</string>
     <string name="morphe_theme_logo_title">Color the Reddit logo</string>
     <string name="morphe_theme_logo_summary">The Reddit logo uses the accent color instead of orange. With a custom accent color, it uses your wallpaper\'s primary color</string>
+    <string name="morphe_theme_upvote_title">Color upvotes</string>
+    <string name="morphe_theme_upvote_summary">Upvotes use the accent color instead of orange</string>
     <string name="morphe_theme_cards_title">Themes</string>
     <string name="morphe_theme_cards_hint">One tap sets every color</string>
     <string name="morphe_theme_card_theme">%s theme</string>
@@ -749,7 +788,7 @@ This cannot be turned off in the app. Only clearing the app data undoes it"</str
     <string name="morphe_theme_role_canvas_hint">Top bar, tabs and the area around the posts</string>
     <string name="morphe_theme_role_background_hint">The post sheet, posts and comments</string>
     <string name="morphe_theme_role_boxes_hint">Images, avatars, community icons and filled fields</string>
-    <string name="morphe_theme_role_accent_hint">Links, Join, upvote and the selected tab</string>
+    <string name="morphe_theme_role_accent_hint">Links, Join and the selected tab</string>
     <string name="morphe_theme_picker_both">%s · light and dark</string>
     <string name="morphe_theme_picker_light">%s · light</string>
     <string name="morphe_theme_picker_dark">%s · dark</string>
@@ -964,6 +1003,8 @@ This cannot be turned off in the app. Only clearing the app data undoes it"</str
     <string name="morphe_appearance_section_icons_title">Icons and avatars</string>
     <string name="morphe_appearance_section_post_cards_title">Feed and post cards</string>
     <string name="morphe_appearance_post_cards_screen_summary">Card style, rounded cards, media size and tablet grid</string>
+    <string name="morphe_appearance_section_shapes_title">Shapes and text</string>
+    <string name="morphe_appearance_shapes_screen_summary">Corners, avatars and titles</string>
     <string name="morphe_appearance_section_theme_title">Theme</string>
     <string name="morphe_appearance_theme_screen_summary">Themes, preview and colors</string>
     <string name="morphe_app_downgrade_dialog_message">"This Reddit installation was downgraded from &lt;b>%1$s&lt;/b> to &lt;b>%2$s&lt;/b>

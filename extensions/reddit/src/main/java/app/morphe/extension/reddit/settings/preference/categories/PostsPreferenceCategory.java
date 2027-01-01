@@ -20,6 +20,8 @@ import app.morphe.extension.reddit.patches.HidePostButtonsPatch;
 import app.morphe.extension.reddit.patches.HidePostHeaderElementsPatch;
 import app.morphe.extension.reddit.patches.HidePostMenuButtonPatch;
 import app.morphe.extension.reddit.patches.HideRelatedPostsSectionPatch;
+import app.morphe.extension.reddit.patches.PostPreview;
+import app.morphe.extension.reddit.patches.PostPreview.Scene;
 import app.morphe.extension.reddit.patches.PostSidePanelPatch;
 import app.morphe.extension.reddit.patches.QuickButtonsPatch;
 import app.morphe.extension.reddit.patches.ShowFlairsInHomeFeedPatch;
@@ -28,8 +30,9 @@ import app.morphe.extension.reddit.patches.ShowViewCountPatch;
 import app.morphe.extension.reddit.patches.SwipePostsPatch;
 import app.morphe.extension.reddit.patches.VolumeKeyNavigationPatch;
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.settings.preference.LivePreviewPreference;
 import app.morphe.extension.reddit.settings.preference.PostSidePanelWidthPreference;
-import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
+import app.morphe.extension.reddit.settings.preference.PreviewSeekBarPreference;
 
 @SuppressWarnings("deprecation")
 public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
@@ -62,7 +65,7 @@ public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
     public void addPreferences(Context context) {
         addSubPage(context, "morphe_posts_buttons_screen",
                 "morphe_posts_section_buttons_title", "morphe_posts_buttons_screen_summary",
-                this::addButtonsPreferences);
+                group -> addButtonsPreferences(context, group));
         addSubPage(context, "morphe_posts_details_screen",
                 "morphe_posts_section_details_title", "morphe_posts_details_screen_summary",
                 group -> addDetailsPreferences(context, group));
@@ -71,7 +74,16 @@ public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
                 group -> addReadingPreferences(context, group));
     }
 
-    private void addButtonsPreferences(PreferenceGroup group) {
+    private void addButtonsPreferences(Context context, PreferenceGroup group) {
+        if (HidePostButtonsPatch.isPatchIncluded() ||
+                QuickButtonsPatch.isPatchIncluded() ||
+                FlipPostActionBarPatch.isPatchIncluded() ||
+                HidePostMenuButtonPatch.isPatchIncluded()) {
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_post_buttons_preview",
+                    ctx -> new PostPreview(ctx, Scene.BUTTONS)));
+        }
+
         if (HidePostButtonsPatch.isPatchIncluded()) {
             addSwitches(group,
                     Settings.HIDE_POST_AWARD_BUTTON,
@@ -109,6 +121,15 @@ public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
     }
 
     private void addDetailsPreferences(Context context, PreferenceGroup group) {
+        if (ShowViewCountPatch.isPatchIncluded() ||
+                HidePostHeaderElementsPatch.isPatchIncluded() ||
+                ShowFlairsInHomeFeedPatch.isPatchIncluded() ||
+                ShowPostTextInFeedPatch.isPatchIncluded()) {
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_post_details_preview",
+                    ctx -> new PostPreview(ctx, Scene.DETAILS)));
+        }
+
         if (ShowViewCountPatch.isPatchIncluded()) {
             addList(group, Settings.VIEW_COUNT);
         }
@@ -128,9 +149,10 @@ public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (ShowPostTextInFeedPatch.isPatchIncluded()) {
             addSwitches(group, Settings.SHOW_POST_TEXT_IN_FEED);
-            addIndentedPreference(group, new SeekBarSettingPreference(
+            addIndentedPreference(group, new PreviewSeekBarPreference(
                     context,
-                    Settings.POST_TEXT_IN_FEED_MAX_LINES
+                    Settings.POST_TEXT_IN_FEED_MAX_LINES,
+                    ctx -> new PostPreview(ctx, Scene.DETAILS)
             ));
         }
     }

@@ -303,6 +303,42 @@
         <item>COLOR</item>
     </string-array>
 
+    <!-- layout.cornerstyle.cornerStylePatch -->
+    <string-array name="morphe_corner_style_entries">
+        <item>@string/morphe_corner_style_entry_reddit</item>
+        <item>@string/morphe_corner_style_entry_rounder</item>
+        <item>@string/morphe_corner_style_entry_expressive</item>
+    </string-array>
+    <string-array name="morphe_corner_style_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>ROUNDER</item>
+        <item>EXPRESSIVE</item>
+    </string-array>
+
+    <!-- layout.avatarshape.avatarShapePatch -->
+    <string-array name="morphe_avatar_shape_entries">
+        <item>@string/morphe_avatar_shape_entry_reddit</item>
+        <item>@string/morphe_avatar_shape_entry_soft_square</item>
+        <item>@string/morphe_avatar_shape_entry_square</item>
+    </string-array>
+    <string-array name="morphe_avatar_shape_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>SOFT_SQUARE</item>
+        <item>SQUARE</item>
+    </string-array>
+
+    <!-- layout.titlestyle.titleStylePatch -->
+    <string-array name="morphe_title_style_entries">
+        <item>@string/morphe_title_style_entry_reddit</item>
+        <item>@string/morphe_title_style_entry_larger</item>
+        <item>@string/morphe_title_style_entry_expressive</item>
+    </string-array>
+    <string-array name="morphe_title_style_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>LARGER</item>
+        <item>EXPRESSIVE</item>
+    </string-array>
+
     <!-- layout.theme.themePatch -->
     <string-array name="morphe_theme_material_you_strength_entries">
         <item>@string/morphe_theme_material_you_strength_entry_light</item>

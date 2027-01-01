@@ -32,7 +32,7 @@ public final class CustomizeSearchBarPatch {
      */
     private static final long TEXT_UNIT_TYPE_MASK = 0xFFFFFFFF00000000L;
     @ColorInt
-    private static final int GRAY = 0xFF888888;
+    static final int GRAY = 0xFF888888;
 
     /**
      * Read once, because both are used inside a composable. Changing a setting without

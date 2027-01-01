@@ -188,7 +188,7 @@ internal object WeightElementFingerprint : Fingerprint(
     )
 )
 
-private object RoundedCornerShapeToStringFingerprint : Fingerprint(
+internal object RoundedCornerShapeToStringFingerprint : Fingerprint(
     name = "toString",
     returnType = "Ljava/lang/String;",
     parameters = listOf(),
@@ -198,7 +198,7 @@ private object RoundedCornerShapeToStringFingerprint : Fingerprint(
 )
 
 /**
- * RoundedCornerShape(size: Dp), 2026.40.0+
+ * RoundedCornerShape(size: Dp).
  */
 internal object RoundedCornerShapeFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
@@ -211,6 +211,19 @@ internal object RoundedCornerShapeFingerprint : Fingerprint(
             name = "<init>",
             parameters = listOf("F")
         )
+    )
+)
+
+/**
+ * RoundedCornerShape(percent: Int).
+ */
+internal object RoundedCornerShapePercentFingerprint : Fingerprint(
+    definingClass = { RoundedCornerShapeFingerprint.originalMethod.definingClass },
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = { RoundedCornerShapeToStringFingerprint.originalClassDef.type },
+    parameters = { listOf("I") },
+    filters = listOf(
+        opcode(Opcode.INT_TO_FLOAT)
     )
 )
 

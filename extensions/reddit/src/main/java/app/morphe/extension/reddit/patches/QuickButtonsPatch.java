@@ -83,6 +83,11 @@ public final class QuickButtonsPatch {
             this.menuLabelNames = menuLabelNames;
         }
 
+        @Nullable
+        String getIconName() {
+            return iconName;
+        }
+
         private boolean isPostMenuAction() {
             return menuLabelNames.length > 0;
         }
@@ -479,6 +484,38 @@ public final class QuickButtonsPatch {
             Logger.printException(() -> "getButton failure", ex);
             return stock;
         }
+    }
+
+    /**
+     * @param hasRepost If the Repost button is not removed by {@link HidePostButtonsPatch}.
+     * @param hasShare  If the Share button is not removed by {@link HidePostButtonsPatch}.
+     * @return The button that the current settings show in place of the Repost button.
+     */
+    static QuickButton getShownFirstButton(boolean hasRepost, boolean hasShare) {
+        return getShownButton(isPatchIncluded() ? Settings.QUICK_BUTTON_1.get() : QuickButton.REPOST,
+                hasRepost ? QuickButton.REPOST : QuickButton.NONE, hasRepost, hasShare);
+    }
+
+    /**
+     * @return The button that the current settings show in place of the Share button.
+     * @see #getShownFirstButton(boolean, boolean)
+     */
+    static QuickButton getShownSecondButton(boolean hasRepost, boolean hasShare) {
+        return getShownButton(isPatchIncluded() ? Settings.QUICK_BUTTON_2.get() : QuickButton.SHARE,
+                hasShare ? QuickButton.SHARE : QuickButton.NONE, hasRepost, hasShare);
+    }
+
+    /**
+     * Same choice as {@link #getButton}, for a post in a feed.
+     */
+    static QuickButton getShownButton(QuickButton button, QuickButton stock, boolean hasRepost, boolean hasShare) {
+        return switch (button) {
+            case NONE -> QuickButton.NONE;
+            case REPOST -> hasRepost ? QuickButton.REPOST : QuickButton.NONE;
+            case SHARE -> hasShare ? QuickButton.SHARE : QuickButton.NONE;
+            // Post menu actions run from the click of either button, and the others need the share sheet.
+            default -> hasShare || (hasRepost && button.isPostMenuAction()) ? button : stock;
+        };
     }
 
     /**

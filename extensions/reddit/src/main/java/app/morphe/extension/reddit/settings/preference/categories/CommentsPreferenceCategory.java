@@ -15,11 +15,13 @@ import app.morphe.extension.reddit.patches.AutoModeratorCommentsPatch;
 import app.morphe.extension.reddit.patches.CollapseAllCommentsPatch;
 import app.morphe.extension.reddit.patches.ColorizeCommentIndentLinesPatch;
 import app.morphe.extension.reddit.patches.CommentEmojiReplyPatch;
+import app.morphe.extension.reddit.patches.CommentPreview;
 import app.morphe.extension.reddit.patches.FullScreenReplyPatch;
 import app.morphe.extension.reddit.patches.HideCommentFlairsAndBadgesPatch;
 import app.morphe.extension.reddit.patches.RememberCollapsedCommentsPatch;
 import app.morphe.extension.reddit.patches.ShowBlockedCommentsPatch;
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.settings.preference.LivePreviewPreference;
 
 @SuppressWarnings("deprecation")
 public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
@@ -42,12 +44,19 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
 
     @Override
     public void addPreferences(Context context) {
-        addSection(context, "morphe_comments_section_display_title", this::addDisplayPreferences);
+        addSection(context, "morphe_comments_section_display_title",
+                group -> addDisplayPreferences(context, group));
         addSection(context, "morphe_comments_section_collapsing_title", this::addCollapsingPreferences);
         addSection(context, "morphe_comments_section_replying_title", this::addReplyingPreferences);
     }
 
-    private void addDisplayPreferences(PreferenceGroup group) {
+    private void addDisplayPreferences(Context context, PreferenceGroup group) {
+        if (HideCommentFlairsAndBadgesPatch.isPatchIncluded() ||
+                ColorizeCommentIndentLinesPatch.isPatchIncluded()) {
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_comment_preview", CommentPreview::new));
+        }
+
         if (ShowBlockedCommentsPatch.isPatchIncluded()) {
             addSwitches(group,
                     Settings.SHOW_BLOCKED_COMMENTS,

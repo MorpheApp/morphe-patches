@@ -28,7 +28,6 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.MotionEvent;
-import android.view.View;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
@@ -49,8 +48,6 @@ import app.morphe.extension.reddit.utils.RenderNodeUtils;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.IntegerSetting;
-import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.ui.ViewDirection;
 
 /**
@@ -59,7 +56,7 @@ import app.morphe.extension.shared.ui.ViewDirection;
  * <p>
  * Nothing is shown until {@link #refresh()}, {@link #setPendingValue} or {@link #setTabs} is called.
  */
-public final class GlassNavigationBarPreview extends View {
+public final class GlassNavigationBarPreview extends LivePreview {
 
     private static final float VIEW_CORNER_DP = 16;
 
@@ -259,13 +256,6 @@ public final class GlassNavigationBarPreview extends View {
     private final float density = ComposeUtils.getDensity();
 
     /**
-     * Setting of a slider that is not saved yet, and its value.
-     */
-    @Nullable
-    private IntegerSetting pendingSetting;
-    private int pendingValue;
-
-    /**
      * Tabs and shortcut names that are not saved yet, or null to use the saved ones.
      */
     @Nullable
@@ -333,15 +323,6 @@ public final class GlassNavigationBarPreview extends View {
     }
 
     /**
-     * Shows the value of a slider that is not saved yet.
-     */
-    public void setPendingValue(IntegerSetting setting, int value) {
-        pendingSetting = setting;
-        pendingValue = value;
-        refresh();
-    }
-
-    /**
      * Shows tabs that are not saved yet.
      *
      * @param favoriteSubreddit Subreddit of the Favorite shortcut, or null if none is chosen.
@@ -354,9 +335,7 @@ public final class GlassNavigationBarPreview extends View {
         refresh();
     }
 
-    /**
-     * Reads the settings again.
-     */
+    @Override
     public void refresh() {
         try {
             isRail = GlassNavigationBarPatch.isWideWindow();
@@ -381,8 +360,13 @@ public final class GlassNavigationBarPreview extends View {
         }
     }
 
-    private int getValue(IntegerSetting setting) {
-        return SeekBarPreference.clampToRange(setting, setting == pendingSetting ? pendingValue : setting.get());
+    static GlassLook readGlassLook(LivePreview preview, boolean frosted) {
+        return new GlassLook(
+                Settings.GLASS_NAVIGATION_BAR_STRENGTH.get(),
+                frosted,
+                preview.getValue(Settings.GLASS_NAVIGATION_BAR_OPACITY),
+                preview.getValue(Settings.GLASS_NAVIGATION_BAR_SHINE),
+                preview.getValue(Settings.GLASS_NAVIGATION_BAR_GRAIN));
     }
 
     private int getIconSizePercent() {
@@ -410,12 +394,7 @@ public final class GlassNavigationBarPreview extends View {
         final boolean frosted = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && glass
                 && Settings.GLASS_NAVIGATION_BAR_STYLE.get() == GlassStyle.FROSTED
                 && blurPercent > 0;
-        GlassLook look = new GlassLook(
-                Settings.GLASS_NAVIGATION_BAR_STRENGTH.get(),
-                frosted,
-                getValue(Settings.GLASS_NAVIGATION_BAR_OPACITY),
-                getValue(Settings.GLASS_NAVIGATION_BAR_SHINE),
-                getValue(Settings.GLASS_NAVIGATION_BAR_GRAIN));
+        GlassLook look = readGlassLook(this, frosted);
 
         final int heightPercent = getValue(Settings.GLASS_NAVIGATION_BAR_HEIGHT);
         final float rowHeightDp = glass
@@ -466,11 +445,6 @@ public final class GlassNavigationBarPreview extends View {
                                 showLabels, labelBesideIcon, heightPercent)
                         : 1
         );
-    }
-
-    @ColorInt
-    private static int toArgb(long composeColor) {
-        return (int) (composeColor >>> 32);
     }
 
     // region Tabs.
@@ -859,7 +833,7 @@ public final class GlassNavigationBarPreview extends View {
             // The middle line has the other color, so the glass is seen over light and dark content.
             fillPaint.setColor((i < SHAPES_PER_CARD) == (shape != 2) ? CARD_SHAPE_LIGHT : CARD_SHAPE_DARK);
             if (shape == 0) {
-                canvas.drawOval(cardShapes[i], fillPaint);
+                AvatarShapePatch.drawPreviewAvatar(canvas, cardShapes[i], fillPaint);
             } else {
                 canvas.drawRoundRect(cardShapes[i], lineRadius, lineRadius, fillPaint);
             }

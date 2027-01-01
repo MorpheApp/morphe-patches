@@ -33,7 +33,10 @@ import app.morphe.extension.reddit.patches.KeepFeedPositionPatch;
 import app.morphe.extension.reddit.patches.SavedHomeTabPatch;
 import app.morphe.extension.reddit.patches.SnapFeedScrollPatch;
 import app.morphe.extension.reddit.patches.ThemePatch;
+import app.morphe.extension.reddit.patches.TopBarPreview;
+import app.morphe.extension.reddit.patches.TopBarPreview.Scene;
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.settings.preference.LivePreviewPreference;
 
 @SuppressWarnings("deprecation")
 public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
@@ -68,13 +71,24 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
 
     @Override
     public void addPreferences(Context context) {
-        addSection(context, "morphe_feed_section_tabs_title", this::addTabsPreferences);
+        addSection(context, "morphe_feed_section_tabs_title",
+                group -> addTabsPreferences(context, group));
         addSection(context, "morphe_feed_section_refresh_title", this::addRefreshPreferences);
         addSection(context, "morphe_feed_section_shelves_title", this::addShelvesPreferences);
-        addSection(context, "morphe_feed_section_search_title", this::addSearchPreferences);
+        addSection(context, "morphe_feed_section_search_title",
+                group -> addSearchPreferences(context, group));
     }
 
-    private void addTabsPreferences(PreferenceGroup group) {
+    private void addTabsPreferences(Context context, PreferenceGroup group) {
+        if (DisableModernHomePatch.isPatchIncluded() ||
+                HomeFeedTabsPatch.isPatchIncluded() ||
+                SavedHomeTabPatch.isPatchIncluded() ||
+                HideHomeTabsPatch.isPatchIncluded()) {
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_home_tabs_preview",
+                    ctx -> new TopBarPreview(ctx, Scene.HOME, "morphe_home_tabs_preview")));
+        }
+
         if (DisableModernHomePatch.isPatchIncluded()) {
             addSwitches(group, Settings.DISABLE_MODERN_HOME);
         }
@@ -146,7 +160,15 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
         }
     }
 
-    private void addSearchPreferences(PreferenceGroup group) {
+    private void addSearchPreferences(Context context, PreferenceGroup group) {
+        if (HideAskButtonPatch.isPatchIncluded() ||
+                HideSearchBarLogoPatch.isPatchIncluded() ||
+                CustomizeSearchBarPatch.isPatchIncluded()) {
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_search_bar_preview",
+                    ctx -> new TopBarPreview(ctx, Scene.SEARCH)));
+        }
+
         if (HideAskButtonPatch.isPatchIncluded()) {
             addSwitches(group, Settings.HIDE_ASK_BUTTON);
         }

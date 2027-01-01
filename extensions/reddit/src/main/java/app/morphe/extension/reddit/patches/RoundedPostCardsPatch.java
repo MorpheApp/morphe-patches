@@ -116,6 +116,7 @@ public final class RoundedPostCardsPatch {
     private static final String POST_DETAIL_FEED_TYPE = "PDP";
 
     private static final float DENSITY = Resources.getSystem().getDisplayMetrics().density;
+    private static final float CORNER_RADIUS = CornerStylePatch.getCornerSize(CORNER_DP) * DENSITY;
 
     private static final float CARD_ELEVATION_DP = 6;
     /**
@@ -157,11 +158,11 @@ public final class RoundedPostCardsPatch {
     private static final float MIN_PROGRESS_CHANGE = 0.002f;
     private static final float MIN_SHIFT_CHANGE_PX = 0.5f;
 
-    private static final float SHADOW_BLUR_DP = 10;
-    private static final float SHADOW_OFFSET_DP = 3;
-    private static final float SHADOW_SIDE_INSET_DP = 2;
-    private static final int SHADOW_ALPHA_LIGHT = 70;
-    private static final int SHADOW_ALPHA_DARK = 170;
+    static final float SHADOW_BLUR_DP = 10;
+    static final float SHADOW_OFFSET_DP = 3;
+    static final float SHADOW_SIDE_INSET_DP = 2;
+    static final int SHADOW_ALPHA_LIGHT = 70;
+    static final int SHADOW_ALPHA_DARK = 170;
 
     private static final long SCROLL_DURATION_MS = 350;
 
@@ -305,28 +306,24 @@ public final class RoundedPostCardsPatch {
         }
     }
 
-    /**
-     * Injection point.
-     *
-     * @param color Background color of the post unit, as a Compose Color.
-     */
-    public static long getCardColor(long color) {
-        if (!ENABLED || (color & COLOR_SPACE_MASK) != 0) {
-            return color;
-        }
+    static boolean isDarkCardColor(@ColorInt int argb) {
+        final double luminance = (0.2126 * Color.red(argb)
+                + 0.7152 * Color.green(argb)
+                + 0.0722 * Color.blue(argb)) / 255.0;
+        return luminance <= DARK_LUMINANCE;
+    }
 
-        final int argb = (int) (color >>> 32);
+    @ColorInt
+    static int getCardColor(@ColorInt int argb) {
         final int alpha = Color.alpha(argb);
         if (alpha == 0) {
-            return color;
+            return argb;
         }
 
         int red = Color.red(argb);
         int green = Color.green(argb);
         int blue = Color.blue(argb);
-        final double luminance = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255.0;
-        isDarkTheme = luminance <= DARK_LUMINANCE;
-        if (isDarkTheme) {
+        if (isDarkCardColor(argb)) {
             // Pure black cards of the AMOLED theme stay black instead of becoming gray.
             if (red != 0 || green != 0 || blue != 0) {
                 red = Math.round(red + (255 - red) * DARK_CARD_LIFT);
@@ -338,7 +335,32 @@ public final class RoundedPostCardsPatch {
             green = Math.round(green * LIGHT_CARD_FACTOR);
             blue = Math.round(blue * LIGHT_CARD_FACTOR);
         }
-        return toComposeColor(Color.argb(alpha, red, green, blue));
+        return Color.argb(alpha, red, green, blue);
+    }
+
+    @ColorInt
+    static int getStackDimColor(boolean darkTheme, float dimFraction, float depth) {
+        final int dimRgb = darkTheme ? Color.BLACK : Color.WHITE;
+        return ColorUtils.setAlphaComponent(dimRgb, Math.round(255 * dimFraction * depth));
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param color Background color of the post unit, as a Compose Color.
+     */
+    public static long getCardColor(long color) {
+        if (!ENABLED || (color & COLOR_SPACE_MASK) != 0) {
+            return color;
+        }
+
+        final int argb = (int) (color >>> 32);
+        if (Color.alpha(argb) == 0) {
+            return color;
+        }
+
+        isDarkTheme = isDarkCardColor(argb);
+        return toComposeColor(getCardColor(argb));
     }
 
     /**
@@ -716,11 +738,9 @@ public final class RoundedPostCardsPatch {
                     // The depth is read even if it is 0, so the card is drawn again when it changes.
                     final float depth = getFloat(card.depthState);
                     if (depth > 0) {
-                        final int dimRgb = isDarkTheme ? Color.BLACK : Color.WHITE;
-                        final int dimColor = ColorUtils.setAlphaComponent(dimRgb, Math.round(255 * STACK_DIM * depth));
-                        final float radius = CORNER_DP * DENSITY;
+                        final int dimColor = getStackDimColor(isDarkTheme, STACK_DIM, depth);
                         scope.patch_drawRoundRect(toComposeColor(dimColor), 0,
-                                scope.patch_getSize(), ComposeUtils.pack(radius, radius));
+                                scope.patch_getSize(), ComposeUtils.pack(CORNER_RADIUS, CORNER_RADIUS));
                     }
                 }
             } catch (Exception ex) {
@@ -740,7 +760,7 @@ public final class RoundedPostCardsPatch {
         }
 
         Canvas canvas = scope.patch_getCanvas().patch_getNativeCanvas();
-        final float radius = CORNER_DP * DENSITY;
+        final float radius = CORNER_RADIUS;
         final float blur = SHADOW_BLUR_DP * DENSITY;
         final float offset = SHADOW_OFFSET_DP * DENSITY;
         SHADOW_PAINT.setAlpha(isDarkTheme ? SHADOW_ALPHA_DARK : SHADOW_ALPHA_LIGHT);
