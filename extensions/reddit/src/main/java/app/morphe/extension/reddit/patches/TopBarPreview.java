@@ -87,7 +87,8 @@ public final class TopBarPreview extends ScenePreview {
     private static final int MAX_TABS = 4;
 
     private final Scene scene;
-    private final String searchLabel;
+    private final String defaultSearchLabel;
+    private String searchLabel;
     private final String askLabel;
     private final String joinLabel;
     private final String forYouLabel;
@@ -178,7 +179,8 @@ public final class TopBarPreview extends ScenePreview {
         super(context, contentDescriptionKey);
         this.scene = scene;
 
-        searchLabel = ThemePreview.redditString("search_hint", "morphe_navigation_bar_tab_search");
+        defaultSearchLabel = ThemePreview.redditString("search_hint", "morphe_navigation_bar_tab_search");
+        searchLabel = defaultSearchLabel;
         ellipsizedSearchLabel = searchLabel;
         askLabel = ThemePreview.redditString("action_ask", "morphe_search_bar_preview_ask");
         joinLabel = ThemePreview.redditString("action_join", "morphe_theme_preview_join");
@@ -259,9 +261,12 @@ public final class TopBarPreview extends ScenePreview {
         if (!CustomizeSearchBarPatch.isPatchIncluded()) {
             searchBarScale = 1f;
             searchBarOutlineColor = outlineColor;
+            searchLabel = defaultSearchLabel;
             return;
         }
 
+        final String text = CustomizeSearchBarPatch.getHintText();
+        searchLabel = text.isEmpty() ? defaultSearchLabel : text;
         searchBarScale = (float) Settings.SEARCH_BAR_HEIGHT.get().dp / SearchBarHeight.DEFAULT.dp;
         searchBarOutlineColor = switch (Settings.SEARCH_BAR_OUTLINE.get()) {
             case ORIGINAL -> outlineColor;

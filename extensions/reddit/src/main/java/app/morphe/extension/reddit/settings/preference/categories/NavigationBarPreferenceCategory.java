@@ -50,6 +50,7 @@ import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.PreviewSeekBarPreference;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.StartPagePreference;
+import app.morphe.extension.reddit.settings.preference.StringSettingPreference;
 import app.morphe.extension.reddit.settings.preference.TabStylePreference;
 import app.morphe.extension.shared.Utils;
 
@@ -291,6 +292,12 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
         }
 
         if (CustomizeSearchBarPatch.isPatchIncluded()) {
+            StringSettingPreference textPreference = new StringSettingPreference(
+                    context,
+                    Settings.SEARCH_BAR_TEXT
+            );
+            textPreference.getEditText().setSingleLine();
+            group.addPreference(textPreference);
             addList(group, Settings.SEARCH_BAR_HEIGHT);
             if (ThemePatch.isAccentSupported()) {
                 addList(group, Settings.SEARCH_BAR_OUTLINE);

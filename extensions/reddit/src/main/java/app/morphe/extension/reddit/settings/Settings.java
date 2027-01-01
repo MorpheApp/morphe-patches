@@ -210,6 +210,7 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting REMOVE_NSFW_DIALOG = new BooleanSetting("morphe_remove_nsfw_dialog", FALSE, true, NSFW_NOT_PERMANENTLY_DISABLED);
     public static final EnumSetting<SearchBarHeight> SEARCH_BAR_HEIGHT = new EnumSetting<>("morphe_search_bar_height", SearchBarHeight.DEFAULT, true);
     public static final EnumSetting<SearchBarOutline> SEARCH_BAR_OUTLINE = new EnumSetting<>("morphe_search_bar_outline", SearchBarOutline.ORIGINAL, true);
+    public static final StringSetting SEARCH_BAR_TEXT = new StringSetting("morphe_search_bar_text", "", true);
     public static final BooleanSetting SEARCH_HIDDEN_PROFILES = new BooleanSetting("morphe_search_hidden_profiles", FALSE);
     public static final BooleanSetting SHOW_HIDDEN_PROFILE_ACTIVITY = new BooleanSetting("morphe_show_hidden_profile_activity", FALSE);
     public static final BooleanSetting SHOW_HIDDEN_PROFILE_NOTICE = new BooleanSetting("morphe_show_hidden_profile_notice", TRUE, parent(SHOW_HIDDEN_PROFILE_ACTIVITY));
