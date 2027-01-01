@@ -18,8 +18,10 @@ import org.junit.Test;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
+import java.util.List;
 
 import app.morphe.extension.shared.innertube.utils.ProtoFields;
+import app.morphe.extension.youtube.innertube.ClientAbrStateOuterClass.ClientAbrState;
 import app.morphe.extension.youtube.patches.PlaybackBufferPatch.BufferedMedia;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 
@@ -65,36 +67,41 @@ public class PlaybackBufferPatchTest {
                 ProtoNode.encode(output -> output.writeInt32(23, AUDIO)));
     }
 
+    private static BufferedMedia readBufferedMedia(byte[] request) throws IOException {
+        return PlaybackBufferPatch.readBufferedMedia(ProtoNode.parseShallow(request),
+                ClientAbrState.parseFrom(ProtoFields.readBytes(request, 1)));
+    }
+
     @Test
     public void trackThatEndsFirstIsUsed() throws IOException {
-        BufferedMedia media = PlaybackBufferPatch.readBufferedMedia(request(2,
+        BufferedMedia media = readBufferedMedia(request(2,
                 range(VIDEO_480P, 0, 22.1, false), range(AUDIO, 0, 20, false)));
-        assertEquals(new BufferedMedia(2000, 77, 20_000, 20), media);
+        assertEquals(new BufferedMedia(20_000, 20), media);
     }
 
     @Test
     public void autoQualityIsNotBuffered() throws IOException {
-        assertNull(PlaybackBufferPatch.readBufferedMedia(request(0, 2,
+        assertNull(readBufferedMedia(request(0, 2,
                 range(VIDEO_480P, 0, 22.1, false), range(AUDIO, 0, 20, false))));
     }
 
     @Test
     public void diskCacheOfThePreviousQualityIsNotUsed() throws IOException {
         // 240p was selected while 1080p was playing. The player has dropped the 1080p after the playing segment.
-        BufferedMedia media = PlaybackBufferPatch.readBufferedMedia(request(37.2,
+        BufferedMedia media = readBufferedMedia(request(37.2,
                 range(VIDEO_1080P, 33.7, 39.2, false), range(AUDIO, 0, 120, false),
                 range(VIDEO_1080P, 22.1, 110.3, true), range(AUDIO, 0, 120, true),
                 range(VIDEO_480P, 0, 104.8, true)));
         assertEquals(39_200, media.endMs());
 
-        media = PlaybackBufferPatch.readBufferedMedia(request(37.7, range(VIDEO_1080P, 33.7, 39.2, false),
+        media = readBufferedMedia(request(37.7, range(VIDEO_1080P, 33.7, 39.2, false),
                 range(VIDEO_240P, 39.2, 50.1, false), range(AUDIO, 0, 120, false)));
         assertEquals("The qualities play one after the other", 50_100, media.endMs());
     }
 
     @Test
     public void mediaAfterAGapIsNotUsed() throws IOException {
-        BufferedMedia media = PlaybackBufferPatch.readBufferedMedia(request(10,
+        BufferedMedia media = readBufferedMedia(request(10,
                 range(VIDEO_480P, 183.8, 266.8, false), range(AUDIO, 0, 30, false),
                 range(AUDIO, 180, 270, false), range(VIDEO_480P, 6.8, 34, false)));
         assertEquals(30_000, media.endMs());
@@ -102,9 +109,9 @@ public class PlaybackBufferPatchTest {
 
     @Test
     public void nothingIsUsedWithoutBothTracksAtThePosition() throws IOException {
-        assertNull("First request", PlaybackBufferPatch.readBufferedMedia(request(0)));
-        assertNull("Only audio", PlaybackBufferPatch.readBufferedMedia(request(5, range(AUDIO, 0, 30, false))));
-        assertNull("After seeking", PlaybackBufferPatch.readBufferedMedia(request(186,
+        assertNull("First request", readBufferedMedia(request(0)));
+        assertNull("Only audio", readBufferedMedia(request(5, range(AUDIO, 0, 30, false))));
+        assertNull("After seeking", readBufferedMedia(request(186,
                 range(VIDEO_480P, 0, 137, false), range(AUDIO, 0, 140, false))));
     }
 
@@ -145,15 +152,15 @@ public class PlaybackBufferPatchTest {
         byte[] video = format(137, 1777863435793642L);
         byte[] request = request(702.38, rangeWithoutSize(audio, time(690_001, 20_000, 1000)),
                 rangeWithoutSize(video, time(16_797_781, 267_267, 24_000)));
-        assertNull("Nothing was received", PlaybackBufferPatch.readBufferedMedia(request));
+        assertNull("Nothing was received", readBufferedMedia(request));
 
         PlaybackBufferPatch.onMediaHeader(mediaHeader(audio, 183_474, time(690_001, 10_000, 1000)));
         PlaybackBufferPatch.onMediaHeader(mediaHeader(format(137, 5), 1_000_000, time(0, 24_000, 24_000)));
-        assertNull("Same itag of another video", PlaybackBufferPatch.readBufferedMedia(request));
+        assertNull("Same itag of another video", readBufferedMedia(request));
 
         PlaybackBufferPatch.onMediaHeader(mediaHeader(video, 3_369_405, time(17_364_347, 149_149, 24_000)));
         PlaybackBufferPatch.onMediaHeader(mediaHeader(video, 163_612, time(17_513_496, 74_074, 24_000)));
-        BufferedMedia media = PlaybackBufferPatch.readBufferedMedia(request);
+        BufferedMedia media = readBufferedMedia(request);
         assertEquals(710_001, media.endMs());
         assertEquals("Largest segment after one smaller", 18.35 + 542.2 * 0.9, media.bytesPerMs(), 0.1);
     }
@@ -161,9 +168,10 @@ public class PlaybackBufferPatchTest {
     @Test
     public void onlyThePlayerTimeIsReplaced() throws IOException {
         byte[] message = request(2, range(AUDIO, 0, 20, false));
-        byte[] newMessage = PlaybackBufferPatch.replacePlayerTime(message, 1_000_000);
+        List<ProtoNode> fields = ProtoNode.parseShallow(message);
+        byte[] newMessage = PlaybackBufferPatch.replacePlayerTime(fields, 1_000_000);
         assertEquals(1_000_000, ProtoFields.readVarint(ProtoFields.readBytes(newMessage, 1), 28, -1));
-        assertArrayEquals(message, PlaybackBufferPatch.replacePlayerTime(newMessage, 2000));
+        assertArrayEquals(message, PlaybackBufferPatch.replacePlayerTime(fields, 2000));
     }
 
     @Test
