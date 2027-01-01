@@ -293,6 +293,11 @@ public final class GlassTopBarPatch {
      */
     private static int glassBelowTopBar;
 
+    /**
+     * If the top bar last ended above the end of the status bar. Only used to log when it changes.
+     */
+    private static boolean topBarScrolledAway;
+
     private static final int TINT_ALPHA = Math.round(
             SeekBarPreference.clampToRange(Settings.TOP_BAR_GLASS_OPACITY) * 255 / 100f);
 
@@ -372,10 +377,25 @@ public final class GlassTopBarPatch {
     /**
      * Injection point.
      *
-     * @param original Where the top bar ends.
+     * @param original     Where the glass ends, which is never above the end of the status bar.
+     * @param topBarBottom Where the top bar ends. 0 if it is scrolled away.
      */
-    public static int getGlassBottom(int original) {
+    public static int getGlassBottom(int original, int topBarBottom) {
         // Without a status bar above it, the top bar is scrolled away completely, and no glass can stay behind.
+        // The app still keeps the glass behind the display cutout, which the top bar is laid out below.
+        final int glassBottom = original;
+        final boolean scrolledAway = topBarBottom < glassBottom;
+        final boolean statusBarHidden = scrolledAway && HideStatusBarPatch.isStatusBarHidden();
+        if (statusBarHidden) original = Math.max(0, topBarBottom);
+
+        if (topBarScrolledAway != scrolledAway) {
+            topBarScrolledAway = scrolledAway;
+            final int newGlassBottom = original;
+            Logger.printDebug(() -> "Glass top bar scrolled away: " + scrolledAway + " top bar bottom: " + topBarBottom
+                    + " glass bottom: " + glassBottom + " -> " + newGlassBottom
+                    + " status bar hidden: " + statusBarHidden);
+        }
+
         glassBelowTopBar = FADE ? Math.min(original, FADE_BELOW_TOP_BAR) : 0;
         return original + glassBelowTopBar;
     }

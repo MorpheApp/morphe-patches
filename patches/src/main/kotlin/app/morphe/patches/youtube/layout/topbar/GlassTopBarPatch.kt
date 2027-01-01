@@ -126,11 +126,13 @@ val glassTopBarPatch = patch(
             it.method.apply {
                 val index = it.instructionMatches.last().index
                 val bottomRegister = getInstruction<OneRegisterInstruction>(index).registerA
+                val topBarBottomRegister = it.instructionMatches[1]
+                    .getInstruction<OneRegisterInstruction>().registerA
 
                 addInstructions(
                     index + 1,
                     """
-                        invoke-static { v$bottomRegister }, $EXTENSION_CLASS->getGlassBottom(I)I
+                        invoke-static { v$bottomRegister, v$topBarBottomRegister }, $EXTENSION_CLASS->getGlassBottom(II)I
                         move-result v$bottomRegister
                     """
                 )

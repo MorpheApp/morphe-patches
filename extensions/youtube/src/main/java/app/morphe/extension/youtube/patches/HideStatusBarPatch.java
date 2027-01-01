@@ -240,6 +240,18 @@ public final class HideStatusBarPatch {
     }
 
     /**
+     * @return If the status bar of the main window is hidden on all pages. It can still be shown,
+     *         such as in multi-window.
+     */
+    static boolean isStatusBarHidden() {
+        if (!HIDE_STATUS_BAR || !isPatchIncluded()) {
+            return false;
+        }
+        Activity activity = mainActivity.get();
+        return activity != null && !isStatusBarVisible(activity.getWindow().getDecorView());
+    }
+
+    /**
      * Injection point.
      * <p>
      * Called before {@link #useEdgeToEdgeTopBar(boolean)} with the feature flag that lays out the Shorts player
