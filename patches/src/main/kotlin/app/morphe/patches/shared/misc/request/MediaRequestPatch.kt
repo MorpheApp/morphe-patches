@@ -131,10 +131,26 @@ internal fun hookMediaRequest(
  * Calls the extension with each chunk of a media response, before native code reads it.
  *
  * @param descriptor Static method that takes the callbacks of the request and the chunk.
+ * @param replacesChunk If the method returns the chunk that native code reads instead.
  */
-internal fun hookMediaResponseChunk(descriptor: String) {
-    NetFetchResponseChunkFingerprint.method.addInstruction(
-        0,
-        "invoke-static { p0, p1 }, $descriptor(Ljava/lang/Object;Ljava/nio/ByteBuffer;)V"
-    )
+internal fun hookMediaResponseChunk(
+    descriptor: String,
+    replacesChunk: Boolean = false
+) {
+    NetFetchResponseChunkFingerprint.method.apply {
+        if (replacesChunk) {
+            addInstructions(
+                0,
+                """
+                    invoke-static { p0, p1 }, $descriptor(Ljava/lang/Object;Ljava/nio/ByteBuffer;)Ljava/nio/ByteBuffer;
+                    move-result-object p1
+                """
+            )
+        } else {
+            addInstruction(
+                0,
+                "invoke-static { p0, p1 }, $descriptor(Ljava/lang/Object;Ljava/nio/ByteBuffer;)V"
+            )
+        }
+    }
 }

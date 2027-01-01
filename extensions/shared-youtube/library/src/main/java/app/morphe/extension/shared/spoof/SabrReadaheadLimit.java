@@ -32,25 +32,25 @@ import app.morphe.extension.shared.Logger;
  * The target is lowered so the media buffered ahead fits in a part of the heap, using the bitrate of
  * the media that is received, and is never more than the readahead of the player config of the app.
  */
-final class SabrReadaheadLimit {
-    static final int PART_MEDIA_HEADER = 20;
-    static final int PART_NEXT_REQUEST_POLICY = 35;
+public final class SabrReadaheadLimit {
+    public static final int PART_MEDIA_HEADER = 20;
+    public static final int PART_NEXT_REQUEST_POLICY = 35;
 
     static final int MEDIA_HEADER_ITAG_FIELD = 3;
     static final int MEDIA_HEADER_START_MS_FIELD = 11;
     static final int MEDIA_HEADER_DURATION_MS_FIELD = 12;
-    private static final int MEDIA_HEADER_CONTENT_LENGTH_FIELD = 14;
+    public static final int MEDIA_HEADER_CONTENT_LENGTH_FIELD = 14;
 
-    static final int POLICY_TARGET_AUDIO_READAHEAD_MS_FIELD = 1;
-    static final int POLICY_TARGET_VIDEO_READAHEAD_MS_FIELD = 2;
-    static final int POLICY_BACKOFF_TIME_MS_FIELD = 4;
+    public static final int POLICY_TARGET_AUDIO_READAHEAD_MS_FIELD = 1;
+    public static final int POLICY_TARGET_VIDEO_READAHEAD_MS_FIELD = 2;
+    public static final int POLICY_BACKOFF_TIME_MS_FIELD = 4;
 
     /**
      * Memory that the media buffered ahead can use: a part of the maximum heap size, up to 100 MB,
      * which is about 30 seconds of 4K video at 60 fps.
      * The media behind the playback position and the rest of the app need the remaining heap.
      */
-    private static final long MAX_BUFFERED_BYTES = Math.min(100L * 1024 * 1024, Runtime.getRuntime().maxMemory() / 5);
+    public static final long MAX_BUFFERED_BYTES = Math.min(100L * 1024 * 1024, Runtime.getRuntime().maxMemory() / 5);
     private static final long MIN_READAHEAD_MS = 10_000;
     /**
      * Max readahead of the player config of the app (exoPlayerConfig maxReadAheadMediaTimeMs).
@@ -66,7 +66,7 @@ final class SabrReadaheadLimit {
     /**
      * The bitrate of a format follows the largest segments, and lowers slowly after them.
      */
-    private static final double BITRATE_DECAY = 0.9;
+    public static final double BITRATE_DECAY = 0.9;
 
     /**
      * Readers of the responses, by the native callbacks of their request.

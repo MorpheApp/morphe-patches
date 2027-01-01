@@ -5,7 +5,7 @@ package app.morphe.extension.youtube.innertube;
 option optimize_for = LITE_RUNTIME;
 option java_package = "app.morphe.extension.youtube.innertube";
 
-// Client ABR state sent with the SABR requests. Only the fields related to the video quality.
+// Client ABR state sent with the SABR requests. Only the fields that are used.
 message ClientAbrState {
     optional int64 timeSinceLastManualFormatSelectionMs = 13;
     optional sint32 lastManualDirection = 14;
@@ -14,6 +14,9 @@ message ClientAbrState {
     optional int32 clientViewportHeight = 19;
     optional int32 stickyResolution = 21;
     optional int32 videoQualitySetting = 26;
+    optional int64 playerTimeMs = 28;
+    // Time since the playback was started or the user sought.
+    optional int64 timeSinceSeekMs = 29;
     optional bool powerSaveMode = 30;
 }
 
