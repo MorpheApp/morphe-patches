@@ -309,6 +309,17 @@ internal object FeedBottomPaddingFingerprint : Fingerprint(
     )
 )
 
+internal object ToastBottomPaddingFingerprint : Fingerprint(
+    filters = listOf(
+        string("Toast bottom padding"),
+        methodCall(
+            definingClass = "Landroidx/compose/animation/core/",
+            parameters = listOf("F", "L", "Ljava/lang/String;", "L", "I", "I"),
+            returnType = "L"
+        )
+    )
+)
+
 /**
  * Places the bottom navigation bar of screens where it hides while scrolling.
  */

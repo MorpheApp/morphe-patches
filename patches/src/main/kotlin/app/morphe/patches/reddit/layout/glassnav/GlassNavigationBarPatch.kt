@@ -322,6 +322,18 @@ val glassNavigationBarPatch = patch(
                 """
             )
 
+            ToastBottomPaddingFingerprint.let {
+                val animation = it.instructionMatches.last()
+                val paddingRegister = animation.instruction.registersUsed.first()
+                it.method.addInstructions(
+                    animation.index,
+                    """
+                        invoke-static/range { v$paddingRegister .. v$paddingRegister }, $EXTENSION_CLASS->getToastBottomPadding(F)F
+                        move-result v$paddingRegister
+                    """
+                )
+            }
+
             // Content is not padded for the bar, so the create chat button is moved above it.
             CreateChatButtonFingerprint.method.addInstructions(
                 0,
