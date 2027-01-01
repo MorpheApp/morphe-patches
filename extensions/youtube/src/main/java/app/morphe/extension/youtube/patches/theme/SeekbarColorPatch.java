@@ -34,6 +34,10 @@ public final class SeekbarColorPatch {
         CUSTOM(0, 0),
         RED(0xFFF44336, 0xFFFF7043),
         BLUE(0xFF2196F3, 0xFF03A9F4),
+        /**
+         * Morphe logo colors.
+         */
+        BLUE_TEAL(0xFF1E5AA8, 0xFF00AFAE),
         TEAL(0xFF009688, 0xFF4DB6AC),
         PURPLE(0xFF9C27B0, 0xFFBA68C8),
         AMBER(0xFFFFC107, 0xFFFF9800),
