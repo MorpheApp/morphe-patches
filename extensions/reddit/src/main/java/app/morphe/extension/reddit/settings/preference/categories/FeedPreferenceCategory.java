@@ -22,13 +22,12 @@ import app.morphe.extension.reddit.patches.HideAnswersPreviewPatch;
 import app.morphe.extension.reddit.patches.HideAskButtonPatch;
 import app.morphe.extension.reddit.patches.HideCommunitiesShelfPatch;
 import app.morphe.extension.reddit.patches.HideCommunityHighlightsPatch;
-import app.morphe.extension.reddit.patches.HideEndOfFeedPromptPatch;
+import app.morphe.extension.reddit.patches.HideFeedSectionsPatch;
 import app.morphe.extension.reddit.patches.HideHomeTabsPatch;
 import app.morphe.extension.reddit.patches.HidePinnedPostsPatch;
 import app.morphe.extension.reddit.patches.HideSearchBarLogoPatch;
 import app.morphe.extension.reddit.patches.HideSearchSectionsPatch;
 import app.morphe.extension.reddit.patches.HideTrendingShelvesPatch;
-import app.morphe.extension.reddit.patches.HideVideosForYouShelfPatch;
 import app.morphe.extension.reddit.patches.HomeFeedTabsPatch;
 import app.morphe.extension.reddit.patches.KeepFeedPositionPatch;
 import app.morphe.extension.reddit.patches.SavedHomeTabPatch;
@@ -59,9 +58,8 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 FeedAutoScrollPatch.isPatchIncluded() ||
                 SnapFeedScrollPatch.isPatchIncluded() ||
                 HideCommunitiesShelfPatch.isPatchIncluded() ||
-                HideEndOfFeedPromptPatch.isPatchIncluded() ||
                 HideTrendingShelvesPatch.isPatchIncluded() ||
-                HideVideosForYouShelfPatch.isPatchIncluded() ||
+                HideFeedSectionsPatch.isPatchIncluded() ||
                 HideCommunityHighlightsPatch.isPatchIncluded() ||
                 HidePinnedPostsPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
@@ -145,16 +143,14 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
             addSwitches(group, Settings.HIDE_COMMUNITIES_SHELF);
         }
 
-        if (HideEndOfFeedPromptPatch.isPatchIncluded()) {
-            addSwitches(group, Settings.HIDE_END_OF_FEED_PROMPT);
-        }
-
         if (HideTrendingShelvesPatch.isPatchIncluded()) {
             addSwitches(group, Settings.HIDE_TRENDING_SHELVES);
         }
 
-        if (HideVideosForYouShelfPatch.isPatchIncluded()) {
-            addSwitches(group, Settings.HIDE_VIDEOS_FOR_YOU_SHELF);
+        if (HideFeedSectionsPatch.isPatchIncluded()) {
+            addSwitches(group,
+                    Settings.HIDE_VIDEOS_FOR_YOU_SHELF,
+                    Settings.HIDE_END_OF_FEED_PROMPT);
         }
 
         if (HideCommunityHighlightsPatch.isPatchIncluded()) {
