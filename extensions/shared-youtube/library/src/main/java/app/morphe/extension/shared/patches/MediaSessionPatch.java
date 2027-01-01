@@ -38,6 +38,16 @@ public final class MediaSessionPatch {
         if (sessionRef.get() != session) {
             sessionRef = new WeakReference<>(session);
         }
+        // The media notification shows no time and no seekbar without a duration.
+        Logger.printDebug(() -> "Media session metadata duration: "
+                + (metadata == null ? null : metadata.getLong(MediaMetadata.METADATA_KEY_DURATION)));
+    }
+
+    /**
+     * Injection point. Called right before the app runs {@code MediaSession.setPlaybackState}.
+     */
+    public static void onSetPlaybackState(@Nullable PlaybackState state) {
+        Logger.printDebug(() -> "Media session playback state: " + state);
     }
 
     /**

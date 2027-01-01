@@ -62,7 +62,10 @@ internal val mediaSessionHookPatch = patch(
             passSession = true
         )
         MediaSessionSetMetadataFingerprint.addHooks(listOf(sessionHook) + setMetadataHooks)
-        MediaSessionSetPlaybackStateFingerprint.addHooks(setPlaybackStateHooks)
+        val playbackStateHook = Hook(
+            "$EXTENSION_CLASS->onSetPlaybackState(Landroid/media/session/PlaybackState;)V"
+        )
+        MediaSessionSetPlaybackStateFingerprint.addHooks(listOf(playbackStateHook) + setPlaybackStateHooks)
 
         setMetadataHooks.clear()
         setPlaybackStateHooks.clear()

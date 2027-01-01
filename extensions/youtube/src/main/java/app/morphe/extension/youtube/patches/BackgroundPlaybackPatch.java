@@ -590,9 +590,15 @@ public class BackgroundPlaybackPatch {
      *
      * @param original If the object that updates the information of a media session uses the events of its own player,
      *                 instead of the event bus of the app, that only has the events of the watch player.
+     *                 Some accounts have it turned on. The media session then gets no duration if the updates are not
+     *                 collected, see {@link #isMediaSessionUpdateBatchingAllowed(boolean)}, and the media notification
+     *                 shows no time, so the watch player uses the event bus if that is turned off.
      */
     public static boolean isMediaSessionUpdaterUsingPlayerEvents(boolean original) {
-        return original || creatingShortsMediaSessionUpdater;
+        final boolean usePlayerEvents = KEEP_PLAYING_SHORTS ? creatingShortsMediaSessionUpdater : original;
+        Logger.printDebug(() -> "Media session updater uses player events: " + usePlayerEvents
+                + " original: " + original + " keep playing Shorts: " + KEEP_PLAYING_SHORTS);
+        return usePlayerEvents;
     }
 
     /**
