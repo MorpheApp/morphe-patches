@@ -39,6 +39,7 @@ import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStrength
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStyle;
 import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.HideViewedPostsPatch.ViewedPosts;
+import app.morphe.extension.reddit.patches.LoadingStylePatch.LoadingStyle;
 import app.morphe.extension.reddit.patches.PermanentNsfwPatch;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.ButtonsAvailability;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardButtons;
@@ -133,6 +134,7 @@ public class Settings extends BaseSettings {
     public static final EnumSetting<CornerStyle> CORNER_STYLE = new EnumSetting<>("morphe_corner_style", CornerStyle.REDDIT, true);
     public static final EnumSetting<AvatarShape> AVATAR_SHAPE = new EnumSetting<>("morphe_avatar_shape", AvatarShape.REDDIT, true);
     public static final EnumSetting<TitleStyle> TITLE_STYLE = new EnumSetting<>("morphe_title_style", TitleStyle.REDDIT, true);
+    public static final EnumSetting<LoadingStyle> LOADING_STYLE = new EnumSetting<>("morphe_loading_style", LoadingStyle.REDDIT, true);
     public static final BooleanSetting FEED_FOLLOWS_SWIPE = new BooleanSetting("morphe_feed_follows_swipe", TRUE);
     public static final FloatSetting FEED_MEDIA_MAX_HEIGHT = new FloatSetting("morphe_feed_media_max_height", 1.33f);
     public static final BooleanSetting FINER_TEXT_SIZE = new BooleanSetting("morphe_finer_text_size", FALSE, true);

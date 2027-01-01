@@ -108,7 +108,7 @@ Second \"item\" text"</string>
     <string name="morphe_post_card_buttons_entry_color">Color</string>
 
     <!-- layout.shapes.customizeShapesAndTextPatch -->
-    <string name="morphe_shapes_preview">Preview of the shapes and titles</string>
+    <string name="morphe_shapes_preview">Preview of the shapes, titles and loading animation</string>
 
     <!-- layout.cornerstyle.cornerStylePatch -->
     <string name="morphe_corner_style_title">Corner style</string>
@@ -130,6 +130,13 @@ Second \"item\" text"</string>
     <string name="morphe_title_style_entry_reddit">Reddit default</string>
     <string name="morphe_title_style_entry_larger">Larger</string>
     <string name="morphe_title_style_entry_expressive">Expressive</string>
+
+    <!-- layout.loadingstyle.loadingStylePatch -->
+    <string name="morphe_loading_style_title">Loading style</string>
+    <string name="morphe_loading_style_summary">The animation shown while pages load or refresh</string>
+    <string name="morphe_loading_style_entry_reddit">Reddit default</string>
+    <string name="morphe_loading_style_entry_expressive">Expressive</string>
+
 
     <!-- layout.avatars.highQualityAvatarsPatch -->
     <string name="morphe_high_quality_avatars_title">High quality avatars</string>
@@ -1006,7 +1013,7 @@ This cannot be turned off in the app. Only clearing the app data undoes it"</str
     <string name="morphe_appearance_section_post_cards_title">Feed and post cards</string>
     <string name="morphe_appearance_post_cards_screen_summary">Card style, rounded cards, media size and tablet grid</string>
     <string name="morphe_appearance_section_shapes_title">Shapes and text</string>
-    <string name="morphe_appearance_shapes_screen_summary">Corners, avatars and titles</string>
+    <string name="morphe_appearance_shapes_screen_summary">Corners, avatars, titles and loading</string>
     <string name="morphe_appearance_section_theme_title">Theme</string>
     <string name="morphe_appearance_theme_screen_summary">Themes, preview and colors</string>
     <string name="morphe_app_downgrade_dialog_message">"This Reddit installation was downgraded from &lt;b>%1$s&lt;/b> to &lt;b>%2$s&lt;/b>

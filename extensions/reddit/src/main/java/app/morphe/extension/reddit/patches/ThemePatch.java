@@ -135,6 +135,10 @@ public final class ThemePatch {
      * Stock orange fill of a cast upvote in both themes.
      */
     private static final int STOCK_UPVOTE = 0xFFD93900;
+    /**
+     * Stock orange fill of the loading animation.
+     */
+    private static final int STOCK_LOADING = 0xFFFF4500;
 
     /**
      * Lightness of each step of the ramp built from a custom accent color.
@@ -1494,6 +1498,27 @@ public final class ThemePatch {
             }
         }
         return false;
+    }
+
+    /**
+     * @return The loading animation color for the active startup accent ramp.
+     */
+    @ColorInt
+    static int getLoadingColor() {
+        return getLoadingColor(accentLab);
+    }
+
+    /**
+     * @return The loading animation color for the currently saved accent setting.
+     */
+    @ColorInt
+    static int getPreviewLoadingColor() {
+        return getLoadingColor(readAccentLab());
+    }
+
+    @ColorInt
+    private static int getLoadingColor(@Nullable double[][] ramp) {
+        return ramp == null ? STOCK_LOADING : getRampAccentColor(STOCK_LOADING, ramp);
     }
 
     /**
