@@ -1121,6 +1121,8 @@ public class RestoreOldVideoActionBarPatch {
             if (FORCE_RENDERNEXT && !likeButton.getLikeRiveAnimation().isEmpty()) {
                 // RenderNext leaves the space of the Rive animation of the classic layout empty,
                 // so the button gets its icon. Litho and the minimal layout show the animation.
+                Logger.printDebug(() -> "Like Rive animation replaced with the icon, animation bytes: "
+                        + likeButton.getLikeRiveAnimation().size() + " shown layout: " + DISPLAY_LAYOUT);
                 content = content.toBuilder().setLikeDislikeButtons(likeDislike.toBuilder()
                         .setLikeButton(likeDislike.getLikeButton().toBuilder()
                                 .setLikeButton(likeButton.toBuilder().clearLikeRiveAnimation()))).build();
