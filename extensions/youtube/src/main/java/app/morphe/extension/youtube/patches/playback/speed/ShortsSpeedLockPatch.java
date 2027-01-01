@@ -45,7 +45,10 @@ import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.ui.WindowTouchInterceptor;
+import app.morphe.extension.youtube.patches.ShortsActionButtonsPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
@@ -55,6 +58,7 @@ import app.morphe.extension.youtube.shared.ShortsPlayerState;
 /**
  * Plays a Short at the tap and hold speed while its left or right side is held.
  * <ul>
+ *     <li>The buttons and the texts of the Short do their own action when they are held.</li>
  *     <li>A slide down before the release keeps the speed for the following Shorts.</li>
  *     <li>While the speed is kept, a swipe down on either side (or a hold and a slide down),
  *         or a tap on the hint at the bottom, goes back to the normal speed.
@@ -303,12 +307,23 @@ public final class ShortsSpeedLockPatch {
         downTime = event.getDownTime();
         pointerId = event.getPointerId(0);
 
+        // A held button does its own action, such as the Save button that shows the playlists.
+        View button = findButton(window.getDecorView(), startX, startY, false);
+        Logger.printDebug(() -> "Side of the Short touched at: " + startX + ',' + startY + " state: " + state
+                + (button == null ? " no button" : " button: " + button
+                + " element: " + RenderNextElementsPatch.getElementKeyPath(button)));
+
         if (state == State.NORMAL) {
-            holdTimerArmed = true;
-            handler.postDelayed(onHoldDelay, HOLD_DELAY_MS);
+            if (button == null) {
+                holdTimerArmed = true;
+                handler.postDelayed(onHoldDelay, HOLD_DELAY_MS);
+            }
         } else if (state == State.LOCKED) {
+            // A swipe down that starts on a button still unlocks the speed.
             unlockCandidate = true;
-            handler.postDelayed(onUnlockHoldDelay, HOLD_DELAY_MS);
+            if (button == null) {
+                handler.postDelayed(onUnlockHoldDelay, HOLD_DELAY_MS);
+            }
         }
     }
 
@@ -379,6 +394,52 @@ public final class ShortsSpeedLockPatch {
 
         final boolean onSide = x <= width * EDGE_FRACTION || x >= width * (1 - EDGE_FRACTION);
         return onSide && y >= height * TOP_EXCLUDE_FRACTION && y <= height * BOTTOM_EXCLUDE_FRACTION;
+    }
+
+    /**
+     * Litho and the added buttons use a clickable view for each button. RenderNext handles the touches
+     * of its elements in its root view, so its buttons are found by what it draws.
+     *
+     * @param x         Position in the view.
+     * @param inOverlay If the view is in the overlay of a Short. The other views are not buttons of the Short.
+     * @return The view of the button or the text of the Short at the position, or null if only the video is there.
+     */
+    @Nullable
+    private static View findButton(View view, float x, float y, boolean inOverlay) {
+        if (view.getVisibility() != View.VISIBLE || view.getAlpha() == 0
+                || x < 0 || y < 0 || x >= view.getWidth() || y >= view.getHeight()) {
+            return null;
+        }
+
+        if (inOverlay) {
+            if (view.isClickable() || view.isLongClickable()) {
+                return view;
+            }
+            if (RenderNextElementsPatch.isRenderNextView(view)) {
+                String keyPath = RenderNextElementsPatch.getElementKeyPath(view);
+                if (keyPath != null && keyPath.contains(ShortsActionButtonsPatch.ACTION_BAR_KEY)) {
+                    return view;
+                }
+                for (Rect bounds : ElementHostsPatch.getDrawnBounds(view)) {
+                    if (bounds.contains((int) x, (int) y)) {
+                        return view;
+                    }
+                }
+            }
+        }
+
+        if (view instanceof ViewGroup group) {
+            final boolean childInOverlay = inOverlay || view.getId() == ShortsActionButtonsPatch.OVERLAY_CONTAINER_ID;
+            for (int i = group.getChildCount() - 1; i >= 0; i--) {
+                View child = group.getChildAt(i);
+                View button = findButton(child, x + group.getScrollX() - child.getX(),
+                        y + group.getScrollY() - child.getY(), childInOverlay);
+                if (button != null) {
+                    return button;
+                }
+            }
+        }
+        return null;
     }
 
     // endregion

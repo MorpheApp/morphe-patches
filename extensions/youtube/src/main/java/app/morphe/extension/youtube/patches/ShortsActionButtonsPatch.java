@@ -180,7 +180,7 @@ public final class ShortsActionButtonsPatch {
     private static final String ANIMATED_ICON_KEY = "reel_action_button.leading_asset_animated_asset";
 
     /** Element key of the RenderNext node with all action buttons. */
-    private static final String ACTION_BAR_KEY = "reel_player_overlay.reel_action_bar_key";
+    public static final String ACTION_BAR_KEY = "reel_player_overlay.reel_action_bar_key";
 
     /** The action buttons are also found again after each layout, when the app adds or replaces them. */
     private static final long SCAN_INTERVAL_MILLISECONDS = 250;
@@ -206,7 +206,7 @@ public final class ShortsActionButtonsPatch {
     private static String playingVideoId = "";
     private static WeakReference<Column> playingColumnRef = new WeakReference<>(null);
 
-    private static final int OVERLAY_CONTAINER_ID = ResourceUtils.getIdIdentifier("reel_player_overlay_container");
+    public static final int OVERLAY_CONTAINER_ID = ResourceUtils.getIdIdentifier("reel_player_overlay_container");
     /** The bottom of the overlay with the channel, title and action buttons of the Short. */
     private static final int FOOTER_CONTAINER_ID = ResourceUtils.getIdIdentifier("reel_player_footer_container");
 
