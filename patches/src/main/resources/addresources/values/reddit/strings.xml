@@ -137,6 +137,15 @@ Second \"item\" text"</string>
     <string name="morphe_loading_style_entry_reddit">Reddit default</string>
     <string name="morphe_loading_style_entry_expressive">Expressive</string>
 
+    <!-- layout.tabstyle.tabStylePatch -->
+    <string name="morphe_tab_style_title">Tab style</string>
+    <string name="morphe_tab_style_summary">How tabs look, such as on Home, in Inbox and on profiles. Filled puts the selected tab in a solid pill and the others in soft boxes. Glass tabs puts the Home tabs on a glass capsule when they are in the top bar</string>
+    <string name="morphe_tab_style_entry_reddit">Reddit default</string>
+    <string name="morphe_tab_style_entry_filled">Filled</string>
+    <string name="morphe_tab_style_entry_glass">Glass tabs</string>
+    <string name="morphe_tab_style_entry_glass_filled">Glass tabs, filled</string>
+    <string name="morphe_tab_style_glass_note">Shows with Home tabs in top bar. The glass itself, such as its color, effect and shine, is set in Bar style</string>
+
     <!-- layout.postbuttonstyle.postButtonStylePatch -->
     <string name="morphe_post_button_style_title">Post button style</string>
     <string name="morphe_post_button_style_summary">How the buttons below posts look. Joined groups them with small gaps. Tonal also fills them with a soft accent color, also over pictures</string>
@@ -290,8 +299,7 @@ Second \"item\" text"</string>
     <string name="morphe_collapsed_page_headers_summary">Communities, custom feeds and profiles open with the header collapsed into the top bar. Scroll up to show it</string>
 
     <!-- layout.glassnav.glassNavigationBarPatch -->
-    <string name="morphe_glass_navigation_bar_screen_summary_on">On</string>
-    <string name="morphe_glass_navigation_bar_screen_summary_off">Off</string>
+    <string name="morphe_glass_navigation_bar_screen_summary">Look, size and buttons</string>
     <string name="morphe_glass_navigation_bar_category_look">Look</string>
     <string name="morphe_glass_navigation_bar_category_size">Size and position</string>
     <string name="morphe_glass_navigation_bar_category_buttons">Buttons</string>
@@ -361,13 +369,10 @@ Second \"item\" text"</string>
     <string name="morphe_glass_navigation_bar_style_entry_tinted">Tinted</string>
     <string name="morphe_glass_navigation_bar_style_entry_frosted">Frosted</string>
     <string name="morphe_glass_navigation_bar_top_tabs_title">Home tabs in top bar</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_summary_on">The Home feed tabs are on a capsule between the menu and the avatar</string>
+    <string name="morphe_glass_navigation_bar_top_tabs_summary_on">The Home feed tabs are between the menu and the avatar</string>
     <string name="morphe_glass_navigation_bar_top_tabs_summary_off">The Home feed tabs are below the top bar</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Glass tabs</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">The Home tabs are on a glass capsule with a pill on the selected tab</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">The Home tabs are plain, with a line under the selected tab</string>
     <string name="morphe_glass_navigation_bar_top_tabs_height_title">Top tabs height</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Makes the glass around the Home tabs taller or shorter</string>
+    <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Makes the Home tabs taller or shorter. They stay high enough for their labels</string>
     <string name="morphe_glass_navigation_bar_top_tabs_width_title">Top tabs width</string>
     <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Narrows the Home tabs towards the middle</string>
     <string name="morphe_glass_navigation_bar_width_title">Width</string>

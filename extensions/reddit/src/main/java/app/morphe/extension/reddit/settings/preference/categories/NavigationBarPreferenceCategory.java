@@ -10,9 +10,7 @@ package app.morphe.extension.reddit.settings.preference.categories;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Build;
-import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
@@ -32,6 +30,7 @@ import app.morphe.extension.reddit.patches.NavigationProfileButtonPatch;
 import app.morphe.extension.reddit.patches.RecentlyVisitedLimitPatch;
 import app.morphe.extension.reddit.patches.SettingsInSidebarPatch;
 import app.morphe.extension.reddit.patches.SubredditCreateButtonPatch;
+import app.morphe.extension.reddit.patches.TabStylePatch;
 import app.morphe.extension.reddit.patches.TopBarPreview;
 import app.morphe.extension.reddit.patches.TopBarPreview.Scene;
 import app.morphe.extension.reddit.settings.Settings;
@@ -46,17 +45,11 @@ import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.PreviewSeekBarPreference;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.StartPagePreference;
+import app.morphe.extension.reddit.settings.preference.TabStylePreference;
 import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("deprecation")
 public class NavigationBarPreferenceCategory extends ConditionalPreferenceCategory {
-    /**
-     * Updates the On/Off summary of the glass navigation bar page.
-     * Assigned in {@link #addPreferences(Context)}, which runs in the super constructor before
-     * field initializers, and kept here because SharedPreferences holds its listeners weakly.
-     */
-    private SharedPreferences.OnSharedPreferenceChangeListener glassPageSummaryListener;
-
     public NavigationBarPreferenceCategory(Context context, PreferenceScreen screen) {
         super(context, screen, "morphe_navigation_bar_screen",
                 "morphe_navigation_screen_title", "morphe_navigation_screen_summary");
@@ -72,6 +65,7 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 NavigationIconSizePatch.isPatchIncluded() ||
                 NavigationLabelSizePatch.isPatchIncluded() ||
                 CollapsedHeadersPatch.isPatchIncluded() ||
+                TabStylePatch.isPatchIncluded() ||
                 SettingsInSidebarPatch.isPatchIncluded() ||
                 CustomFeedsSidebarRowPatch.isPatchIncluded() ||
                 RecentlyVisitedLimitPatch.isPatchIncluded() ||
@@ -93,6 +87,8 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 group -> addButtonsPreferences(context, group));
         addSection(context, "morphe_navigation_bar_category_behavior",
                 group -> addBehaviorPreferences(context, group));
+        addSection(context, "morphe_glass_navigation_bar_category_search_tabs",
+                group -> addSearchAndTabsPreferences(context, group));
         addSection(context, "morphe_navigation_section_top_bar_title",
                 group -> addTopBarPreferences(context, group));
         addSubPage(context, "morphe_navigation_sidebar_screen",
@@ -103,7 +99,6 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
     private void addGlassPreferences(Context context) {
         // The modern style shows the settings on their own page, the legacy settings a flat list.
         PreferenceGroup glassPage = null;
-        SharedPreferences sharedPreferences = getSharedPreferences();
 
         if (page != null) {
             PreferenceScreen subPage = RedditSettingsStyle.createSubPage(
@@ -111,18 +106,9 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                     context,
                     "morphe_glass_navigation_bar_screen",
                     str("morphe_navigation_bar_style_screen_title"),
-                    null
+                    str("morphe_glass_navigation_bar_screen_summary")
             );
             addPreference(subPage);
-            updateGlassPageSummary(subPage);
-            glassPageSummaryListener = (prefs, key) -> {
-                if (Settings.GLASS_NAVIGATION_BAR.key.equals(key)) {
-                    updateGlassPageSummary(subPage);
-                }
-            };
-            if (sharedPreferences != null) {
-                sharedPreferences.registerOnSharedPreferenceChangeListener(glassPageSummaryListener);
-            }
             glassPage = subPage;
         }
 
@@ -190,31 +176,29 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             ));
         });
 
-        if (GlassNavigationBarPatch.isSearchButtonSupported()) {
-            addSection(context, glassPage, "morphe_glass_navigation_bar_category_search_tabs", searchAndTabs -> {
-                searchAndTabs.addPreference(new LivePreviewPreference(
-                        context, "morphe_top_bar_preview_home",
-                        ctx -> new TopBarPreview(ctx, Scene.HOME)));
-                addSwitches(searchAndTabs, Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON);
-                addList(searchAndTabs, Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE);
-                addSwitches(searchAndTabs,
-                        Settings.GLASS_NAVIGATION_BAR_TOP_TABS,
-                        Settings.GLASS_NAVIGATION_BAR_TOP_TABS_GLASS);
-                searchAndTabs.addPreference(new PreviewSeekBarPreference(
-                        context,
-                        Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT,
-                        ctx -> new TopBarPreview(ctx, Scene.HOME)
-                ));
-                searchAndTabs.addPreference(new PreviewSeekBarPreference(
-                        context,
-                        Settings.GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH,
-                        ctx -> new TopBarPreview(ctx, Scene.HOME)
-                ));
-            });
+        if (glassPage != null) {
+            addSection(context, glassPage, "morphe_glass_navigation_bar_category_buttons",
+                    group -> addButtonLookPreferences(context, group));
         }
     }
 
     private void addButtonsPreferences(Context context, PreferenceGroup group) {
+        if (!GlassNavigationBarPatch.isPatchIncluded() || page == null) {
+            addButtonLookPreferences(context, group);
+        }
+
+        if (HideNavigationButtonsPatch.isPatchIncluded()) {
+            group.addPreference(new NavigationBarTabsPreference(context));
+            if (NavigationProfileButtonPatch.isPatchIncluded()) {
+                group.addPreference(new NavigationProfileButtonPreference(context));
+            }
+            if (SubredditCreateButtonPatch.isPatchIncluded()) {
+                addSwitches(group, Settings.SUBREDDIT_CREATE_BUTTON);
+            }
+        }
+    }
+
+    private void addButtonLookPreferences(Context context, PreferenceGroup group) {
         if (HighContrastNavigationButtonsPatch.isPatchIncluded()) {
             addSwitches(group, Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS);
         }
@@ -232,16 +216,6 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                     Settings.NAVIGATION_LABEL_SIZE
             ));
         }
-
-        if (HideNavigationButtonsPatch.isPatchIncluded()) {
-            group.addPreference(new NavigationBarTabsPreference(context));
-            if (NavigationProfileButtonPatch.isPatchIncluded()) {
-                group.addPreference(new NavigationProfileButtonPreference(context));
-            }
-            if (SubredditCreateButtonPatch.isPatchIncluded()) {
-                addSwitches(group, Settings.SUBREDDIT_CREATE_BUTTON);
-            }
-        }
     }
 
     private void addBehaviorPreferences(Context context, PreferenceGroup group) {
@@ -253,6 +227,41 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             addSwitches(group,
                     Settings.DISABLE_BOTTOM_BAR_AUTO_HIDE,
                     Settings.SWIPE_BOTTOM_BAR);
+        }
+    }
+
+    private void addSearchAndTabsPreferences(Context context, PreferenceGroup group) {
+        final boolean searchIncluded = GlassNavigationBarPatch.isPatchIncluded()
+                && GlassNavigationBarPatch.isSearchButtonSupported();
+        final boolean tabStyleIncluded = TabStylePatch.isPatchIncluded();
+
+        if (searchIncluded || tabStyleIncluded) {
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_top_bar_preview_home",
+                    ctx -> new TopBarPreview(ctx, Scene.HOME)));
+        }
+
+        if (searchIncluded) {
+            addSwitches(group, Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON);
+            addList(group, Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE);
+            addSwitches(group, Settings.GLASS_NAVIGATION_BAR_TOP_TABS);
+            group.addPreference(new PreviewSeekBarPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH,
+                    ctx -> new TopBarPreview(ctx, Scene.HOME)
+            ));
+        }
+
+        if (searchIncluded || tabStyleIncluded) {
+            group.addPreference(new TabStylePreference(context));
+        }
+
+        if (searchIncluded) {
+            group.addPreference(new PreviewSeekBarPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT,
+                    ctx -> new TopBarPreview(ctx, Scene.HOME)
+            ));
         }
     }
 
@@ -313,11 +322,5 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                     Settings.HIDE_RESOURCES_SHELF,
                     Settings.HIDE_ABOUT_SHELF);
         }
-    }
-
-    private static void updateGlassPageSummary(Preference glassPage) {
-        glassPage.setSummary(str(Settings.GLASS_NAVIGATION_BAR.get()
-                ? "morphe_glass_navigation_bar_screen_summary_on"
-                : "morphe_glass_navigation_bar_screen_summary_off"));
     }
 }

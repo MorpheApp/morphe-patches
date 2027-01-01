@@ -23,6 +23,7 @@ import app.morphe.extension.reddit.patches.GlassNavigationBarPatch;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStrength;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStyle;
 import app.morphe.extension.reddit.patches.HighContrastNavigationButtonsPatch;
+import app.morphe.extension.reddit.patches.TabStylePatch.TabStyle;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -138,6 +139,11 @@ public final class GlassNavigationBarPresetPreference extends SelfUpdatingPrefer
         void apply() {
             for (Setting<?> setting : PRESET_SETTINGS) {
                 save(setting);
+            }
+            if (GlassNavigationBarPatch.isSearchButtonSupported()
+                    && valueFor(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON)
+                    && Settings.TAB_STYLE.get() == TabStyle.REDDIT) {
+                Settings.TAB_STYLE.save(TabStyle.GLASS);
             }
             AbstractPreferenceFragment.setRestartNeeded();
         }

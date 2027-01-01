@@ -55,6 +55,7 @@ import app.morphe.extension.reddit.patches.SanitizeSharingLinksPatch.ShareLinkDo
 import app.morphe.extension.reddit.patches.ShowViewCountPatch.ViewCount;
 import app.morphe.extension.reddit.patches.SwipePostsPatch.SwipeAction;
 import app.morphe.extension.reddit.patches.SwipePostsPatch.SwipePostsAvailability;
+import app.morphe.extension.reddit.patches.TabStylePatch.TabStyle;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch.GridColumns;
 import app.morphe.extension.reddit.patches.ThemePatch.CustomColorAvailability;
 import app.morphe.extension.reddit.patches.ThemePatch.MaterialYouStrengthAvailability;
@@ -137,6 +138,7 @@ public class Settings extends BaseSettings {
     public static final EnumSetting<AvatarShape> AVATAR_SHAPE = new EnumSetting<>("morphe_avatar_shape", AvatarShape.REDDIT, true);
     public static final EnumSetting<TitleStyle> TITLE_STYLE = new EnumSetting<>("morphe_title_style", TitleStyle.REDDIT, true);
     public static final EnumSetting<LoadingStyle> LOADING_STYLE = new EnumSetting<>("morphe_loading_style", LoadingStyle.REDDIT, true);
+    public static final EnumSetting<TabStyle> TAB_STYLE = new EnumSetting<>("morphe_tab_style", TabStyle.REDDIT, true);
     public static final BooleanSetting FEED_FOLLOWS_SWIPE = new BooleanSetting("morphe_feed_follows_swipe", TRUE);
     public static final FloatSetting FEED_MEDIA_MAX_HEIGHT = new FloatSetting("morphe_feed_media_max_height", 1.33f);
     public static final BooleanSetting FINER_TEXT_SIZE = new BooleanSetting("morphe_finer_text_size", FALSE, true);
@@ -313,10 +315,7 @@ public class Settings extends BaseSettings {
     public static final EnumSetting<GlassSearchButtonSide> GLASS_NAVIGATION_BAR_SEARCH_SIDE = new EnumSetting<>("morphe_glass_navigation_bar_search_side", GlassSearchButtonSide.END, true,
             parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON)));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_TOP_TABS = new BooleanSetting("morphe_glass_navigation_bar_top_tabs", TRUE, true, parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON)));
-    public static final BooleanSetting GLASS_NAVIGATION_BAR_TOP_TABS_GLASS = new BooleanSetting("morphe_glass_navigation_bar_top_tabs_glass", TRUE, true,
-            parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON), parent(GLASS_NAVIGATION_BAR_TOP_TABS)));
-    public static final IntegerSetting GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT = new IntegerSetting("morphe_glass_navigation_bar_top_tabs_height", 100, true,
-            parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON), parent(GLASS_NAVIGATION_BAR_TOP_TABS), parent(GLASS_NAVIGATION_BAR_TOP_TABS_GLASS)));
+    public static final IntegerSetting GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT = new IntegerSetting("morphe_glass_navigation_bar_top_tabs_height", 100, true);
     public static final IntegerSetting GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH = new IntegerSetting("morphe_glass_navigation_bar_top_tabs_width", 100, true,
             parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON), parent(GLASS_NAVIGATION_BAR_TOP_TABS)));
     public static final StringSetting GLASS_NAVIGATION_BAR_MY_PRESET = new StringSetting("morphe_glass_navigation_bar_my_preset", "");
@@ -370,6 +369,7 @@ public class Settings extends BaseSettings {
     public static final IntegerSetting RECENTLY_VISITED_LIMIT = new IntegerSetting("morphe_recently_visited_limit", RecentlyVisitedLimitPatch.DEFAULT_LIMIT, true);
     public static final BooleanSetting SETTINGS_IN_SIDEBAR = new BooleanSetting("morphe_settings_in_sidebar", TRUE, true);
 
+    private static final BooleanSetting DEPRECATED_GLASS_NAVIGATION_BAR_TOP_TABS_GLASS = new BooleanSetting("morphe_glass_navigation_bar_top_tabs_glass", TRUE, true);
     private static final BooleanSetting DEPRECATED_HIDE_ANSWERS_BUTTON = new BooleanSetting("morphe_hide_answers_button", FALSE, true);
     private static final BooleanSetting DEPRECATED_HIDE_CHAT_BUTTON = new BooleanSetting("morphe_hide_chat_button", FALSE, true);
     private static final BooleanSetting DEPRECATED_HIDE_CREATE_BUTTON = new BooleanSetting("morphe_hide_create_button", FALSE, true);
@@ -453,6 +453,15 @@ public class Settings extends BaseSettings {
             DEPRECATED_HIDE_CREATE_BUTTON.resetToDefault();
             DEPRECATED_HIDE_DISCOVER_BUTTON.resetToDefault();
             DEPRECATED_HIDE_GAMES_BUTTON.resetToDefault();
+        }
+
+        // Released with the default on, so only setups that show the glass tabs now keep them.
+        if (DEPRECATED_GLASS_NAVIGATION_BAR_TOP_TABS_GLASS.get()) {
+            if (GLASS_NAVIGATION_BAR.get() && GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get()
+                    && GLASS_NAVIGATION_BAR_TOP_TABS.get() && TAB_STYLE.get() == TabStyle.REDDIT) {
+                TAB_STYLE.save(TabStyle.GLASS);
+            }
+            DEPRECATED_GLASS_NAVIGATION_BAR_TOP_TABS_GLASS.save(FALSE);
         }
 
         // endregion

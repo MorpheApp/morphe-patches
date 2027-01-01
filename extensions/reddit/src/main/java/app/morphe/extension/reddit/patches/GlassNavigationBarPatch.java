@@ -1765,8 +1765,13 @@ public final class GlassNavigationBarPatch {
      */
     static void drawPill(ContentDrawScope scope, float left, float top,
                          float width, float height, float radius) {
+        drawPill(scope, left, top, width, height, radius, getPillColor(isGlassDark()));
+    }
+
+    static void drawPill(ContentDrawScope scope, float left, float top,
+                         float width, float height, float radius, long color) {
         scope.patch_drawRoundRect(
-                getPillColor(isGlassDark()),
+                color,
                 pack(left, top),
                 pack(width, height),
                 pack(radius, radius)

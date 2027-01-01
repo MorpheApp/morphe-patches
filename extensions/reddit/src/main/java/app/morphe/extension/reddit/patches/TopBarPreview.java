@@ -26,6 +26,7 @@ import androidx.annotation.Nullable;
 
 import app.morphe.extension.reddit.patches.CustomizeSearchBarPatch.SearchBarHeight;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassLook;
+import app.morphe.extension.reddit.patches.TabStylePatch.TabStyle;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Utils;
 
@@ -52,6 +53,9 @@ public final class TopBarPreview extends ScenePreview {
     private static final float GLASS_BUTTON_DP = 48f;
     private static final float NORMAL_TOP_BAR_H_DP = 48f;
     private static final float NORMAL_TABS_H_DP = 40f;
+    private static final float FILLED_TABS_H_DP = 48f;
+    private static final float FILLED_PLAIN_PAD_MAX_DP = 9f;
+    private static final float FILLED_PLAIN_BOX_GAP_DP = 6f;
     private static final float SEARCH_FIELD_H_DP = 36f;
     private static final float SEARCH_LOGO_DP = 28f;
     private static final float SEARCH_LOGO_INSET_DP = 4f;
@@ -128,6 +132,8 @@ public final class TopBarPreview extends ScenePreview {
     private final RectF pillRect = new RectF();
     private final RectF underlineRect = new RectF();
     private final RectF[] tabRects = {new RectF(), new RectF(), new RectF(), new RectF()};
+    private final RectF[] filledTabRects = {new RectF(), new RectF(), new RectF(), new RectF()};
+    private final float[] boundsBuffer = new float[4];
 
     private final RectF backRect = new RectF();
     private final RectF commSearchRect = new RectF();
@@ -142,6 +148,7 @@ public final class TopBarPreview extends ScenePreview {
     private boolean searchButtonActive;
     private boolean topTabsInBar;
     private boolean glassTopTabs;
+    private boolean filledTabs;
     private int topTabsHeightPercent = 100;
     private int topTabsWidthPercent = 100;
     private boolean glassDark;
@@ -219,8 +226,10 @@ public final class TopBarPreview extends ScenePreview {
         immersive = ImmersiveModePatch.isPatchIncluded() && Settings.IMMERSIVE_MODE.get();
         searchButtonActive = GlassNavigationBarPatch.isSearchButtonConfigured();
         topTabsInBar = searchButtonActive && Settings.GLASS_NAVIGATION_BAR_TOP_TABS.get();
-        glassTopTabs = topTabsInBar && Settings.GLASS_NAVIGATION_BAR_TOP_TABS_GLASS.get();
-        topTabsHeightPercent = glassTopTabs ? getValue(Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT) : 100;
+        TabStyle tabStyle = Settings.TAB_STYLE.get();
+        glassTopTabs = topTabsInBar && (tabStyle == TabStyle.GLASS || tabStyle == TabStyle.GLASS_FILLED);
+        filledTabs = TabStylePatch.isPreviewFilled();
+        topTabsHeightPercent = getValue(Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT);
         topTabsWidthPercent = getValue(Settings.GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH);
         glassDark = GlassNavigationBarPatch.isGlassDark(Settings.GLASS_NAVIGATION_BAR_COLOR.get(), darkMode);
         glassLook = GlassNavigationBarPreview.readGlassLook(this, false);
@@ -363,12 +372,28 @@ public final class TopBarPreview extends ScenePreview {
         }
     }
 
+    private float getPlainTabsHeightDp() {
+        final float baseDp = filledTabs ? FILLED_TABS_H_DP : NORMAL_TABS_H_DP;
+        return GlassNavigationBarTopTabs.scaleTabRowHeight(
+                baseDp, topTabsHeightPercent, false, filledTabs,
+                getResources().getConfiguration().fontScale);
+    }
+
+    private float getBarTabsHeightDp() {
+        if (glassTopTabs) {
+            return GLASS_BUTTON_DP * topTabsHeightPercent / 100f;
+        }
+        return GlassNavigationBarTopTabs.scaleTabRowHeight(
+                NORMAL_TABS_H_DP, topTabsHeightPercent, true, filledTabs,
+                getResources().getConfiguration().fontScale);
+    }
+
     private float getGlassRowHeight() {
         final float base = GLASS_ROW_H_DP * density;
         if (!topTabsInBar) {
             return base;
         }
-        return Math.max(base, GLASS_BUTTON_DP * density * topTabsHeightPercent / 100f);
+        return Math.max(base, getBarTabsHeightDp() * density);
     }
 
     private void layoutHomeScene() {
@@ -392,7 +417,7 @@ public final class TopBarPreview extends ScenePreview {
                     final float freeWidth = Math.max(0f, freeRight - freeLeft);
                     final float capsuleWidth = freeWidth * Math.min(topTabsWidthPercent, 100) / 100f;
                     final float capsuleLeft = freeLeft + (freeWidth - capsuleWidth) / 2f;
-                    final float capsuleHeight = buttonSize * topTabsHeightPercent / 100f;
+                    final float capsuleHeight = getBarTabsHeightDp() * density;
                     final float capsuleTop = statusH + (rowH - capsuleHeight) / 2f;
                     capsuleRect.set(capsuleLeft, capsuleTop, capsuleLeft + capsuleWidth, capsuleTop + capsuleHeight);
 
@@ -417,6 +442,10 @@ public final class TopBarPreview extends ScenePreview {
                     underlineRect.set(tabRects[0].left + 6f * density, ulTop,
                             Math.max(tabRects[0].left + 6f * density, tabRects[0].right - 6f * density),
                             tabRects[0].bottom);
+
+                    if (filledTabs && !glassTopTabs) {
+                        layoutFilledBarTabRects();
+                    }
 
                     fittedTabTextSize = computeFittedTabTextSize();
                     textPaint.setTextSize(fittedTabTextSize);
@@ -446,6 +475,9 @@ public final class TopBarPreview extends ScenePreview {
                 mirror(underlineRect);
                 for (int i = 0; i < tabCount; i++) {
                     mirror(tabRects[i]);
+                    if (filledTabs && !glassTopTabs) {
+                        mirror(filledTabRects[i]);
+                    }
                 }
             }
         } else {
@@ -482,6 +514,9 @@ public final class TopBarPreview extends ScenePreview {
                 mirror(underlineRect);
                 for (int i = 0; i < tabCount; i++) {
                     mirror(tabRects[i]);
+                    if (filledTabs && !glassTopTabs) {
+                        mirror(filledTabRects[i]);
+                    }
                 }
             }
         }
@@ -539,30 +574,61 @@ public final class TopBarPreview extends ScenePreview {
                 searchLabel, textPaint, maxHalfW * 2f, TextUtils.TruncateAt.END);
     }
 
+    private void layoutFilledBarTabRects() {
+        final float insetX = TabStylePatch.BOX_INSET_X_DP * density;
+        final float fontScale = getResources().getConfiguration().fontScale;
+        for (int i = 0; i < tabCount; i++) {
+            RectF tab = tabRects[i];
+            RectF target = filledTabRects[i];
+            if (TabStylePatch.computeBounds(tab.width(), tab.height(), density, fontScale, boundsBuffer)) {
+                target.set(
+                        tab.left + boundsBuffer[0],
+                        tab.top + boundsBuffer[1],
+                        tab.left + boundsBuffer[2],
+                        tab.top + boundsBuffer[3]);
+            } else {
+                target.set(tab);
+                target.inset(Math.min(insetX, Math.max(0f, target.width() / 2f - 1f)), 0f);
+            }
+        }
+    }
+
+    private float computeFilledPlainPadX(float gapPx) {
+        return Math.max(0f, Math.min(FILLED_PLAIN_PAD_MAX_DP * density,
+                (gapPx - FILLED_PLAIN_BOX_GAP_DP * density) / 2f));
+    }
+
     private void layoutPlainTabRow(float top) {
-        final float bottom = top + NORMAL_TABS_H_DP * density;
+        final float bottom = top + getPlainTabsHeightDp() * density;
         final float pad = PADDING_DP * density;
         final float availableW = Math.max(0f, virtualWidth - 2f * pad);
 
         float textSize = PLAIN_TAB_TEXT_SIZE_DP * density;
         float gap = PLAIN_TAB_GAP_DP * density;
         float totalLabelsW = measurePlainTabLabels(textSize);
+        float padX = filledTabs ? computeFilledPlainPadX(gap) : 0f;
 
-        if (tabCount > 1 && totalLabelsW + gap * (tabCount - 1) > availableW) {
+        if (tabCount > 1 && totalLabelsW + gap * (tabCount - 1) + 2f * padX > availableW) {
             gap = PLAIN_TAB_MIN_GAP_DP * density;
+            padX = filledTabs ? computeFilledPlainPadX(gap) : 0f;
         }
-        final float maxLabelsW = Math.max(0f, availableW - gap * Math.max(0, tabCount - 1));
+        final float maxLabelsW = Math.max(0f, availableW - gap * Math.max(0, tabCount - 1) - 2f * padX);
         if (totalLabelsW > maxLabelsW && totalLabelsW > 0f) {
             textSize = Math.max(MIN_TAB_TEXT_SIZE_DP * density, textSize * maxLabelsW / totalLabelsW);
         }
         plainTabTextSize = textSize;
 
+        final float pillH = (bottom - top) * TabStylePatch.SHAPE_HEIGHT_FRACTION;
+        final float pillTop = top + (bottom - top - pillH) / 2f;
         textPaint.setTextSize(plainTabTextSize);
-        float x = pad;
+        float x = pad + padX;
         for (int i = 0; i < tabCount; i++) {
             textPaint.setTypeface(i == 0 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
             final float w = textPaint.measureText(shownTabLabels[i]);
             tabRects[i].set(x, top, x + w, bottom);
+            if (filledTabs) {
+                filledTabRects[i].set(x - padX, pillTop, x + w + padX, pillTop + pillH);
+            }
             if (i == 0) {
                 underlineRect.set(x, bottom - UNDERLINE_HEIGHT_DP * density, x + w, bottom);
             }
@@ -664,7 +730,7 @@ public final class TopBarPreview extends ScenePreview {
         canvas.drawRect(sceneRect, fillPaint);
 
         final float statusH = getStatusBarHeight();
-        final float tabsH = tabCount > 0 ? NORMAL_TABS_H_DP * density : 0f;
+        final float tabsH = tabCount > 0 ? getPlainTabsHeightDp() * density : 0f;
         final float headerHeight = searchButtonActive
                 ? getGlassRowHeight() + (topTabsInBar ? 0f : tabsH)
                 : NORMAL_TOP_BAR_H_DP * density + tabsH;
@@ -745,7 +811,7 @@ public final class TopBarPreview extends ScenePreview {
             return;
         }
         final float rowH = getGlassRowHeight();
-        final float tabsH = !topTabsInBar && tabCount > 0 ? NORMAL_TABS_H_DP * density : 0f;
+        final float tabsH = !topTabsInBar && tabCount > 0 ? getPlainTabsHeightDp() * density : 0f;
         final float barBottom = statusH + rowH + tabsH;
         fillPaint.setColor(backgroundColor);
         canvas.drawRect(0f, statusH, virtualWidth, barBottom, fillPaint);
@@ -772,10 +838,14 @@ public final class TopBarPreview extends ScenePreview {
             if (glassTopTabs) {
                 drawGlassShape(canvas, capsuleRect, capsuleRect.height() / 2f);
                 if (!pillRect.isEmpty()) {
-                    fillPaint.setColor(toArgb(GlassNavigationBarPatch.getPillColor(glassDark)));
+                    fillPaint.setColor(filledTabs
+                            ? accentContentColor
+                            : toArgb(GlassNavigationBarPatch.getPillColor(glassDark)));
                     final float pillR = Math.min(pillRect.width(), pillRect.height()) / 2f;
                     canvas.drawRoundRect(pillRect, pillR, pillR, fillPaint);
                 }
+            } else if (filledTabs) {
+                drawFilledTabShapes(canvas);
             } else {
                 fillPaint.setColor(accentContentColor);
                 canvas.drawRoundRect(underlineRect, 1.5f * density, 1.5f * density, fillPaint);
@@ -784,7 +854,9 @@ public final class TopBarPreview extends ScenePreview {
             textPaint.setTextSize(fittedTabTextSize);
             textPaint.setTextAlign(Paint.Align.CENTER);
             final float baseline = getTextBaseline(capsuleRect.centerY());
-            final int selectedColor = glassTopTabs ? glassAccentColor : accentContentColor;
+            final int selectedColor = filledTabs
+                    ? TabStylePatch.getContrastingLabelColor(accentContentColor)
+                    : (glassTopTabs ? glassAccentColor : accentContentColor);
             final int unselectedColor = glassTopTabs ? Utils.withAlpha(glassIconColor, 0xB8) : mutedColor;
 
             for (int i = 0; i < tabCount; i++) {
@@ -801,8 +873,11 @@ public final class TopBarPreview extends ScenePreview {
     private float computeFittedTabTextSize() {
         float size = GlassNavigationBarTopTabs.LABEL_FONT_SIZE_SP * density;
         final float minSize = MIN_TAB_TEXT_SIZE_DP * density;
+        final float insetX = filledTabs && !glassTopTabs
+                ? TabStylePatch.BOX_INSET_X_DP
+                : GlassNavigationBarTopTabs.SELECTED_PILL_INSET_X_DP;
         final float maxLabelW = Math.max(0f, tabRects[0].width()
-                - 2f * GlassNavigationBarTopTabs.SELECTED_PILL_INSET_X_DP * density
+                - 2f * insetX * density
                 - TAB_LABEL_PADDING_DP * density);
         if (maxLabelW <= 0f) {
             return minSize;
@@ -833,7 +908,7 @@ public final class TopBarPreview extends ScenePreview {
     }
 
     private void drawNormalHomeTopBar(Canvas canvas, float statusH) {
-        final float tabsH = tabCount > 0 ? NORMAL_TABS_H_DP * density : 0f;
+        final float tabsH = tabCount > 0 ? getPlainTabsHeightDp() * density : 0f;
         fillPaint.setColor(canvasColor);
         canvas.drawRect(0f, statusH, virtualWidth,
                 statusH + NORMAL_TOP_BAR_H_DP * density + tabsH, fillPaint);
@@ -860,18 +935,43 @@ public final class TopBarPreview extends ScenePreview {
         }
     }
 
+    private void drawFilledTabShapes(Canvas canvas) {
+        final int boxColor = TabStylePatch.getBoxColor(darkMode);
+        final float boxR = TabStylePatch.BOX_CORNER_DP * density;
+        for (int i = 0; i < tabCount; i++) {
+            RectF rect = filledTabRects[i];
+            if (rect.isEmpty()) {
+                continue;
+            }
+            if (i == 0) {
+                drawRoundedBar(canvas, rect, accentContentColor);
+            } else {
+                fillPaint.setColor(boxColor);
+                canvas.drawRoundRect(rect, boxR, boxR, fillPaint);
+            }
+        }
+    }
+
     private void drawPlainTabs(Canvas canvas) {
+        if (filledTabs) {
+            drawFilledTabShapes(canvas);
+        }
         textPaint.setTextSize(plainTabTextSize);
         textPaint.setTextAlign(Paint.Align.CENTER);
         final float baseline = getTextBaseline(tabRects[0].centerY());
+        final int selectedColor = filledTabs
+                ? TabStylePatch.getContrastingLabelColor(accentContentColor)
+                : accentContentColor;
 
         for (int i = 0; i < tabCount; i++) {
             textPaint.setTypeface(i == 0 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-            textPaint.setColor(i == 0 ? accentContentColor : mutedColor);
+            textPaint.setColor(i == 0 ? selectedColor : mutedColor);
             canvas.drawText(shownTabLabels[i], tabRects[i].centerX(), baseline, textPaint);
         }
-        fillPaint.setColor(accentContentColor);
-        canvas.drawRoundRect(underlineRect, 1.5f * density, 1.5f * density, fillPaint);
+        if (!filledTabs) {
+            fillPaint.setColor(accentContentColor);
+            canvas.drawRoundRect(underlineRect, 1.5f * density, 1.5f * density, fillPaint);
+        }
     }
 
     private void drawScrollingScene(Canvas canvas) {
