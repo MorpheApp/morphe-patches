@@ -137,6 +137,9 @@ public class RestoreOldVideoActionBarPatch {
     private static final boolean FIX_VIDEO_ACTION_BAR = LAYOUT == VideoActionBarLayout.CLASSIC
             || LAYOUT == VideoActionBarLayout.CLASSIC_TWO_ROWS;
 
+    private static final boolean FORCE_RENDERNEXT = ForceRenderNextPatch.isPatchIncluded()
+            && Settings.FORCE_RENDERNEXT.get();
+
     private static final String VIDEO_ACTION_BAR_TEMPLATE = "compactify_video_action_bar.e";
     /**
      * Template of the action bar of the large screens, such as tablets, whose layout is not changed.
@@ -628,7 +631,8 @@ public class RestoreOldVideoActionBarPatch {
             VideoActionBarViewModel actionBar = lockupModel.getViewModel().getVideoActionBarViewModel();
             Logger.printDebug(() -> {
                 StringBuilder message = new StringBuilder("Action bar style: ").append(actionBar.getLayoutStyle())
-                        .append(" shown layout: ").append(DISPLAY_LAYOUT);
+                        .append(" shown layout: ").append(DISPLAY_LAYOUT)
+                        .append(" forced RenderNext: ").append(FORCE_RENDERNEXT);
                 for (VideoActionBarItem action : actionBar.getActionsList()) {
                     VideoActionBarItemContent content = action.getContent();
                     VideoActionBarLikeDislike likeDislike = content.getLikeDislikeButtons();
@@ -1112,6 +1116,15 @@ public class RestoreOldVideoActionBarPatch {
      */
     private static VideoActionBarItemContent mapButtons(VideoActionBarItemContent content, ButtonMapper mapper) {
         if (VideoActionBarItems.hasNested(content)) {
+            VideoActionBarLikeDislike likeDislike = content.getLikeDislikeButtons();
+            LikeButtonViewModel likeButton = likeDislike.getLikeButton().getLikeButton();
+            if (FORCE_RENDERNEXT && !likeButton.getLikeRiveAnimation().isEmpty()) {
+                // RenderNext leaves the space of the Rive animation of the classic layout empty,
+                // so the button gets its icon. Litho and the minimal layout show the animation.
+                content = content.toBuilder().setLikeDislikeButtons(likeDislike.toBuilder()
+                        .setLikeButton(likeDislike.getLikeButton().toBuilder()
+                                .setLikeButton(likeButton.toBuilder().clearLikeRiveAnimation()))).build();
+            }
             return VideoActionBarItems.mapNested(content, item -> mapButtons(item, mapper));
         }
 
