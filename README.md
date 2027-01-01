@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.9.0-dev.8](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.8)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;351 patches total
+> **[v2.9.0-dev.9](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.9)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;354 patches total
 <details>
 <summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;83 patches</summary>
 <br>
@@ -134,7 +134,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;155 patches</summary>
+<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;156 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -168,6 +168,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Custom branding](#custom-branding) | Adds options to change the app icon and app name. For mounted (root) installations the branding is applied while patching, because it cannot be changed from the app settings. | • App name<br>• Custom icon<br>• App icon |
 | [Custom font](#custom-font) | Adds an option to show the app with the device system font or a custom TTF or OTF font file instead of YouTube Sans. |  |
 | [Custom player overlay opacity](#custom-player-overlay-opacity) | Adds an option to change the opacity of the video player background when player controls are visible. |  |
+| [Customize feed video menu order](#customize-feed-video-menu-order) | Adds a setting to change the order of the items in the menu of a video in the feed. |  |
 | [Daily video limit](#daily-video-limit) | Adds an option to hide the Home and Subscriptions feeds once a number of videos is watched in a day. |  |
 | [DeArrow](#dearrow) | Adds options to replace video thumbnails and titles using the DeArrow API, or replace video thumbnails with image captures from the video. |  |
 | [Disable DRC audio](#disable-drc-audio) | Adds options to disable DRC (Dynamic Range Compression) audio and loudness normalization. |  |
@@ -251,7 +252,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Play all](#play-all) | Adds an option to play all the videos from a channel and to display play all button in the video player. |  |
 | [Playback buffer](#playback-buffer) | Adds an option to change the video playback buffer size. |  |
 | [Playback in feeds](#playback-in-feeds) | Adds the 'Playback in feeds' setting of YouTube to the Morphe settings, where it is always available even if YouTube hides it, and an option to show the seek buttons of the videos that play in feeds. |  |
-| [Playback speed](#playback-speed) | Adds options to customize available playback speeds, set a default playback speed, and show a speed dialog button in the video player. |  |
+| [Playback speed](#playback-speed) | Adds options to customize available playback speeds, set a default playback speed, show a speed dialog button in the video player, and show the remaining time at the current playback speed. |  |
 | [Player icon style](#player-icon-style) | Adds options to change the style and the color of the player button icons. | • Custom icons |
 | [Playlist button](#playlist-button) | Adds an option to display a button in the video player that opens the playlist panel. |  |
 | [Playlist cleanup](#playlist-cleanup) | Adds an item to the menus of playlists and to the settings that removes many videos of a playlist at once. |  |
@@ -303,7 +304,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;108 patches</summary>
+<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;110 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -330,6 +331,8 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Custom font](#custom-font) | Adds an option to replace Reddit Sans / Roboto with a custom TTF or OTF font file at runtime. |  |
 | [Customize navigation bar](#customize-navigation-bar) | Adds options to restyle the bottom navigation bar, or the side rail on tablets, as a floating translucent or solid capsule. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Customize post layout](#customize-post-layout) | Adds options to show or hide the view count of posts, to move the vote and comment buttons of posts to the right side, to swap the vote and comment buttons, to hide the username, user avatar, subreddit icon and mod badges in the header of posts in the feeds, to hide the whole header of posts that show the author, and to hide the menu button of posts in the feeds. Moving and swapping the buttons works with Reddit 2026.39.0 and newer, and the header options work with Reddit 2026.24.0 and newer. While a header option is on, Reddit 2026.47.0 and newer show the header layout of the home feed in feeds that would use the newer credit bar layout. |  |
+| [Customize search bar](#customize-search-bar) | Adds options to change the height and outline of the home search bar. |  |
+| [Customize shapes and text](#customize-shapes-and-text) | Adds options to make the corners of boxes, pictures, sheets and menus rounder, to show round user and community pictures as soft squares or squares, and to make page titles and headings larger and bolder. Changing the shape of the pictures works with Reddit 2026.24.0 and newer. |  |
 | [Default video quality](#default-video-quality) | Adds options to set the default video quality on Wi-Fi and mobile networks. |  |
 | [Disable bottom bar auto-hide](#disable-bottom-bar-auto-hide) | Adds options to keep the bottom navigation bar visible while scrolling, and to turn this on or off by swiping up or down on the bar. |  |
 | [Disable home feed auto-refresh](#disable-home-feed-auto-refresh) | Adds an option to stop the home feed from reloading and jumping to the top when you return to the app. |  |
@@ -353,7 +356,6 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Full-screen reply](#full-screen-reply) | Adds an option to write replies in the older full-screen editor, which shows the comment you are replying to with a button to quote it. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Hide Answers preview](#hide-answers-preview) | Adds an option to hide the Reddit Answers preview at the top of search results. |  |
 | [Hide Ask button](#hide-ask-button) | Adds an option to hide Ask button in the search bar. |  |
-| [Hide People also search for section](#hide-people-also-search-for-section) | Adds an option to hide the 'People also search for' section from search results. |  |
 | [Hide Reddit search](#hide-reddit-search) | Permanently hides the Reddit search in the contextual menu. This patch does not work with root mounting |  |
 | [Hide Related Posts section](#hide-related-posts-section) | Adds an option to hide the 'Related Posts' section below the comments of a post. |  |
 | [Hide Trending shelves](#hide-trending-shelves) | Adds an option to hide the Trending shelves from feed and search suggestions. |  |
@@ -372,6 +374,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hide pinned posts](#hide-pinned-posts) | Adds an option to hide pinned posts in subreddit feeds. |  |
 | [Hide post buttons](#hide-post-buttons) | Adds options to hide the buttons of posts in the feeds, the post detail screen and the media viewer, such as the Join, vote, comment, award, repost and share buttons. Hiding the buttons below posts works with Reddit 2026.24.0 and newer. |  |
 | [Hide search bar logo](#hide-search-bar-logo) | Adds an option to hide the Reddit logo in the search bar. |  |
+| [Hide search sections](#hide-search-sections) | Adds options to hide the 'People also search for' section from search results, and the 'For You' section from search suggestions. |  |
 | [Hide sidebar components](#hide-sidebar-components) | Adds options to hide the sidebar components. |  |
 | [Hide suspension banner](#hide-suspension-banner) | Adds an option to hide the banner shown while your account is suspended or banned. |  |
 | [Hide viewed posts](#hide-viewed-posts) | Adds an option to hide posts you have already viewed from the Home, Following and Popular feeds. |  |
