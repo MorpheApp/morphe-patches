@@ -17,6 +17,8 @@ import app.morphe.patches.shared.misc.request.hookMediaResponseChunk
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_17_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.request.mediaRequestPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -38,7 +40,8 @@ val playbackBufferPatch = patch( // TODO: Make this an internal patch of "Video 
         mediaRequestPatch,
         videoInformationPatch,
         playerTypeHookPatch,
-        fixProtoLibraryPatch
+        fixProtoLibraryPatch,
+        versionCheckPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -49,9 +52,12 @@ val playbackBufferPatch = patch( // TODO: Make this an internal patch of "Video 
         )
 
         // The native code of SABR streams does not use the limits below,
-        // and buffers what the server tells it to.
-        hookMediaRequest("$PLAYBACK_BUFFER_CLASS_DESCRIPTOR->onMediaRequest", replacesRequest = true)
-        hookMediaResponseChunk("$PLAYBACK_BUFFER_CLASS_DESCRIPTOR->onMediaResponseChunk", replacesChunk = true)
+        // and buffers what the server tells it to. Older versions do not clear the buffered media
+        // when the quality is changed, so the new quality would play only after all of it.
+        if (is_21_17_or_greater) {
+            hookMediaRequest("$PLAYBACK_BUFFER_CLASS_DESCRIPTOR->onMediaRequest", replacesRequest = true)
+            hookMediaResponseChunk("$PLAYBACK_BUFFER_CLASS_DESCRIPTOR->onMediaResponseChunk", replacesChunk = true)
+        }
 
         ShouldContinueLoadingFingerprint.let {
             it.method.apply {

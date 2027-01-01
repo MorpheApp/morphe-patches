@@ -108,6 +108,56 @@ public class PlaybackBufferPatchTest {
                 range(VIDEO_480P, 0, 137, false), range(AUDIO, 0, 140, false))));
     }
 
+    private static byte[] format(int itag, long lastModified) throws IOException {
+        return ProtoNode.encode(output -> {
+            output.writeInt32(1, itag);
+            output.writeInt64(2, lastModified);
+        });
+    }
+
+    private static byte[] time(long start, long duration, long timescale) throws IOException {
+        return ProtoNode.encode(output -> {
+            output.writeInt64(1, start);
+            output.writeInt64(2, duration);
+            output.writeInt64(3, timescale);
+        });
+    }
+
+    private static byte[] rangeWithoutSize(byte[] format, byte[] time) throws IOException {
+        return ProtoNode.encodeMessage(3, ProtoNode.encode(output -> {
+            output.writeByteArray(1, format);
+            output.writeByteArray(6, time);
+        }));
+    }
+
+    private static byte[] mediaHeader(byte[] format, long bytes, byte[] time) throws IOException {
+        return ProtoNode.encode(output -> {
+            output.writeByteArray(13, format);
+            output.writeInt64(14, bytes);
+            output.writeByteArray(15, time);
+        });
+    }
+
+    @Test
+    public void bitrateOfTheResponseIsUsedWithoutTheSizeOfTheRanges() throws IOException {
+        // Values of a request and its responses in 21.28.
+        byte[] audio = format(AUDIO, 1726292440635339L);
+        byte[] video = format(137, 1777863435793642L);
+        byte[] request = request(702.38, rangeWithoutSize(audio, time(690_001, 20_000, 1000)),
+                rangeWithoutSize(video, time(16_797_781, 267_267, 24_000)));
+        assertNull("Nothing was received", PlaybackBufferPatch.readBufferedMedia(request));
+
+        PlaybackBufferPatch.onMediaHeader(mediaHeader(audio, 183_474, time(690_001, 10_000, 1000)));
+        PlaybackBufferPatch.onMediaHeader(mediaHeader(format(137, 5), 1_000_000, time(0, 24_000, 24_000)));
+        assertNull("Same itag of another video", PlaybackBufferPatch.readBufferedMedia(request));
+
+        PlaybackBufferPatch.onMediaHeader(mediaHeader(video, 3_369_405, time(17_364_347, 149_149, 24_000)));
+        PlaybackBufferPatch.onMediaHeader(mediaHeader(video, 163_612, time(17_513_496, 74_074, 24_000)));
+        BufferedMedia media = PlaybackBufferPatch.readBufferedMedia(request);
+        assertEquals(710_001, media.endMs());
+        assertEquals("Largest segment after one smaller", 18.35 + 542.2 * 0.9, media.bytesPerMs(), 0.1);
+    }
+
     @Test
     public void onlyThePlayerTimeIsReplaced() throws IOException {
         byte[] message = request(2, range(AUDIO, 0, 20, false));
