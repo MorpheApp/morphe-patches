@@ -1674,4 +1674,22 @@
         <item>EXPAND</item>
         <item>FULL</item>
     </string-array>
+    <string-array name="morphe_seekbar_color_preset_entries">
+        <item>@string/morphe_seekbar_color_preset_entry_custom</item>
+        <item>@string/morphe_seekbar_color_preset_entry_red</item>
+        <item>@string/morphe_seekbar_color_preset_entry_blue</item>
+        <item>@string/morphe_seekbar_color_preset_entry_teal</item>
+        <item>@string/morphe_seekbar_color_preset_entry_purple</item>
+        <item>@string/morphe_seekbar_color_preset_entry_amber</item>
+        <item>@string/morphe_seekbar_color_preset_entry_white</item>
+    </string-array>
+    <string-array name="morphe_seekbar_color_preset_entry_values" translatable="false">
+        <item>CUSTOM</item>
+        <item>RED</item>
+        <item>BLUE</item>
+        <item>TEAL</item>
+        <item>PURPLE</item>
+        <item>AMBER</item>
+        <item>WHITE</item>
+    </string-array>
 </resources>

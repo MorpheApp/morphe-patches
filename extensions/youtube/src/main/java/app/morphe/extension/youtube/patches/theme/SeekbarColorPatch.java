@@ -26,6 +26,8 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public final class SeekbarColorPatch {
 
+    public enum Preset { CUSTOM, RED, BLUE, TEAL, PURPLE, AMBER, WHITE }
+
     private static final boolean SEEKBAR_CUSTOM_COLOR_ENABLED = Settings.SEEKBAR_CUSTOM_COLOR.get();
 
     private static final boolean HIDE_SEEKBAR_THUMBNAIL_ENABLED = Settings.HIDE_SEEKBAR_THUMBNAIL.get();
@@ -91,9 +93,19 @@ public final class SeekbarColorPatch {
 
     private static int loadCustomSeekbarColor() {
         try {
-            final int color = Color.parseColor(Settings.SEEKBAR_CUSTOM_COLOR_PRIMARY.get());
+            Preset preset = Settings.SEEKBAR_COLOR_PRESET.get();
+            int[] colors = switch (preset) {
+                case RED -> new int[] {0xFFF44336, 0xFFFF7043};
+                case BLUE -> new int[] {0xFF2196F3, 0xFF03A9F4};
+                case TEAL -> new int[] {0xFF009688, 0xFF4DB6AC};
+                case PURPLE -> new int[] {0xFF9C27B0, 0xFFBA68C8};
+                case AMBER -> new int[] {0xFFFFC107, 0xFFFF9800};
+                case WHITE -> new int[] {0xFFFFFFFF, 0xFFFFFFFF};
+                case CUSTOM -> null;
+            };
+            final int color = colors == null ? Color.parseColor(Settings.SEEKBAR_CUSTOM_COLOR_PRIMARY.get()) : colors[0];
             customSeekbarColorGradient[0] = color;
-            customSeekbarColorGradient[1] = Color.parseColor(Settings.SEEKBAR_CUSTOM_COLOR_ACCENT.get());
+            customSeekbarColorGradient[1] = colors == null ? Color.parseColor(Settings.SEEKBAR_CUSTOM_COLOR_ACCENT.get()) : colors[1];
 
             return color;
         } catch (Exception ex) {

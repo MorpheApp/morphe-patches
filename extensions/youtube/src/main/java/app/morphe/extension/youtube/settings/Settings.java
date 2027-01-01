@@ -81,6 +81,7 @@ import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
 import app.morphe.extension.youtube.patches.CommunityShelfPostsPatch.PostTextMode;
 import app.morphe.extension.youtube.patches.ControlShape;
 import app.morphe.extension.youtube.patches.CustomSeekbarThumbPatch.ThumbScaleType;
+import app.morphe.extension.youtube.patches.theme.SeekbarColorPatch.Preset;
 import app.morphe.extension.youtube.patches.DisableContinueWatchingPromptPatch.ContinueWatchingPromptMode;
 import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch.HdrVideo;
 import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch;
@@ -1134,6 +1135,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_TIMESTAMP = new BooleanSetting("morphe_hide_timestamp", FALSE);
     public static final BooleanSetting LIVE_STREAM_DVR = new BooleanSetting("morphe_live_stream_dvr", FALSE);
     public static final BooleanSetting SEEKBAR_CUSTOM_COLOR = new BooleanSetting("morphe_seekbar_custom_color", FALSE, true);
+    public static final EnumSetting<Preset> SEEKBAR_COLOR_PRESET = new EnumSetting<>("morphe_seekbar_color_preset", Preset.CUSTOM, true, parent(SEEKBAR_CUSTOM_COLOR));
     public static final StringSetting SEEKBAR_CUSTOM_COLOR_PRIMARY = new StringSetting("morphe_seekbar_custom_color_primary", "#FF0033", true, parent(SEEKBAR_CUSTOM_COLOR));
     public static final StringSetting SEEKBAR_CUSTOM_COLOR_ACCENT = new StringSetting("morphe_seekbar_custom_color_accent", "#FF2791", true, parent(SEEKBAR_CUSTOM_COLOR));
     public static final BooleanSetting SLIDE_TO_SEEK = new BooleanSetting("morphe_slide_to_seek", FALSE, true);

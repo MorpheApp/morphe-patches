@@ -43,6 +43,7 @@ import app.morphe.patches.shared.layout.theme.patchedThemeColorLight
 import app.morphe.patches.shared.layout.theme.themeColorsPreference
 import app.morphe.patches.shared.layout.theme.usePatchedThemeColor
 import app.morphe.patches.shared.misc.settings.preference.InputType
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
@@ -513,6 +514,7 @@ val themePatch = baseThemePatch(
 
         val preferences = mutableSetOf(
             SwitchPreference("morphe_seekbar_custom_color"),
+            ListPreference("morphe_seekbar_color_preset"),
             TextPreference(
                 "morphe_seekbar_custom_color_primary",
                 tag = "app.morphe.extension.shared.settings.preference.ColorPickerPreference",
