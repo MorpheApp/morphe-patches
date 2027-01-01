@@ -5,27 +5,32 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.patches.reddit.layout.peoplealsosearchfor
+package app.morphe.patches.reddit.layout.searchsections
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.reddit.layout.searchsections.foryou.hideForYouSearchSuggestionsPatch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/reddit/patches/HidePeopleAlsoSearchForSectionPatch;"
+    "Lapp/morphe/extension/reddit/patches/HideSearchSectionsPatch;"
 
 @Suppress("unused")
-val hidePeopleAlsoSearchForSectionPatch = patch(
-    name = "Hide People also search for section",
-    description = "Adds an option to hide the 'People also search for' section from search results."
+val hideSearchSectionsPatch = patch(
+    name = "Hide search sections",
+    description = "Adds options to hide the 'People also search for' section from search results, " +
+            "and the 'For You' section from search suggestions."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch)
+    dependsOn(
+        settingsPatch,
+        hideForYouSearchSuggestionsPatch
+    )
 
     execute {
         SearchRowMapperFingerprint.let {
