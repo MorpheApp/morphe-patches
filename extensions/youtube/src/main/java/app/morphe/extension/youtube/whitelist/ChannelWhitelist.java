@@ -99,6 +99,7 @@ public final class ChannelWhitelist {
         return FlyoutUtils.addFlyoutButton(
                 flyoutPanel,
                 icon,
+                type.setting.key + "_flyout_add",
                 type.getFlyoutTitle(false),
                 v -> {
                     // The button is only enabled once the request is done, so this does not wait.

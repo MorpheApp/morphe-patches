@@ -294,6 +294,14 @@ public final class LayoutComponentsFilter extends Filter {
      */
     private static final String MEMBERS_ONLY_BADGE_LEGACY_ICON = "yt_fill_memberships_black";
 
+    private static final String HORIZONTAL_SHELF_TEMPLATE = "horizontal_shelf.e";
+
+    /**
+     * Field path of the header of a horizontal shelf: shelf model, its data, header.
+     * The videos of the shelf are in another field of the data.
+     */
+    private static final int[] HORIZONTAL_SHELF_HEADER_PATH = {312131490, 20, 1};
+
     /**
      * ID of the 'Members only' chip of the channel filter bar.
      */
@@ -1457,12 +1465,32 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         List<ProtoNode> element = ProtoNode.parse(buffer);
+        return element != null && hasMembersOnlyBadge(element);
+    }
+
+    private static boolean hasMembersOnlyBadge(List<ProtoNode> message) {
+        for (ProtoNode node : ProtoNode.textNodes(message)) {
+            if (node.getFieldNumber() == BADGE_ICON_FIELD && isMembersOnlyBadge(node.getText())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * A shelf of the feed, such as 'Get more from your memberships', has the badge in its header.
+     * A shelf with the badge only in some of its videos also has other videos, and is not hidden.
+     *
+     * @param buffer Buffer of a whole horizontal shelf.
+     * @return If the header of the shelf has the 'Members only' badge.
+     */
+    private static boolean isMembersOnlyShelf(byte[] buffer) {
+        List<ProtoNode> element = ProtoNode.parse(buffer);
         if (element == null) {
             return false;
         }
-        for (ProtoNode node : ProtoNode.textNodes(element)) {
-            if (node.getFieldNumber() == BADGE_ICON_FIELD && Utils.startsWithAny(node.getText(),
-                    MEMBERS_ONLY_BADGE_ICON, MEMBERS_ONLY_BADGE_LEGACY_ICON)) {
+        for (ProtoNode header : ProtoNode.findMessages(element, HORIZONTAL_SHELF_HEADER_PATH)) {
+            if (hasMembersOnlyBadge(header.children)) {
                 return true;
             }
         }
@@ -2714,7 +2742,8 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Injection point.
      * Hides the videos with the 'Members only' badge by their element, for the elements that RenderNext draws
-     * without calling the filter. The bytes of the element are removed, as with {@link #hidePlaylistCards(byte[])}.
+     * without calling the filter, and the shelves with the badge in their header.
+     * The bytes of the element are removed, as with {@link #hidePlaylistCards(byte[])}.
      */
     public static byte[] hideMembersOnlyVideo(byte[] bytes) {
         try {
@@ -2722,9 +2751,10 @@ public final class LayoutComponentsFilter extends Filter {
             if (Settings.HIDE_MEMBERS_ONLY_VIDEOS.get() && membersOnlyVideoBuffer.check(bytes).isFiltered()) {
                 // Only the template of the element itself, as a shelf can have other videos too.
                 String identifier = RenderNextElementsPatch.findElementIdentifier(bytes);
-                if (identifier != null && Utils.containsAny(identifier, MEMBERS_ONLY_VIDEO_TEMPLATES)
-                        && hasMembersOnlyBadge(bytes)) {
-                    Logger.printDebug(() -> "Hiding members-only video: " + identifier);
+                if (identifier != null && (identifier.contains(HORIZONTAL_SHELF_TEMPLATE)
+                        ? isMembersOnlyShelf(bytes)
+                        : Utils.containsAny(identifier, MEMBERS_ONLY_VIDEO_TEMPLATES) && hasMembersOnlyBadge(bytes))) {
+                    Logger.printDebug(() -> "Hiding members-only element: " + identifier);
                     return EMPTY_BYTE_ARRAY;
                 }
             }
@@ -3194,6 +3224,19 @@ public final class LayoutComponentsFilter extends Filter {
             }
         }
         return true;
+    }
+
+    /**
+     * The filter also has the items Morphe adds to the menus of feed videos.
+     *
+     * @param menuTitle Name of the item, without a changing part such as the size of the queue.
+     */
+    public static boolean shouldHideInjectedFeedFlyoutItem(String menuTitle) {
+        if (!isPatchIncluded() || !Settings.HIDE_FEED_FLYOUT_MENU.get()) {
+            return false;
+        }
+        flyoutMenuNames.add(menuTitle);
+        return isFlyoutMenuFiltered(menuTitle);
     }
 
     /**

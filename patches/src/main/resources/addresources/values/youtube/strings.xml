@@ -233,6 +233,10 @@ Export folder: %s"</string>
     <string name="morphe_feed_watch_later_button_title">Show Watch later button on thumbnails</string>
     <string name="morphe_feed_watch_later_button_summary">A Watch later button is shown on the thumbnails of feed videos, with a check mark if the video is saved. Tapping it saves or removes the video, and tapping and holding it opens Save to playlist</string>
 
+    <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+    <string name="morphe_feed_flyout_order_title">Feed video menu order</string>
+    <string name="morphe_feed_flyout_order_summary">Drag the items to change their order in the video flyout menu in feeds</string>
+
     <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
     <string name="morphe_disable_haptic_feedback_title">Haptic feedback</string>
     <string name="morphe_disable_haptic_feedback_chapters_title">Disable chapters haptics</string>
@@ -878,6 +882,8 @@ To access Settings, enable the Settings button via:
     <string name="morphe_hide_navigation_bar_user_dialog_message">"This completely hides the navigation bar, including the \'You\' tab.
 
 To access Settings, enable the Settings button via Navigation → Toolbar → Show Settings button"</string>
+    <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+    <string name="morphe_hide_messages_button_title">Hide Messages button</string>
     <string name="morphe_hide_navigation_new_content_dot_title">Hide new content dot</string>
     <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
     <string name="morphe_hide_notifications_button_title">Hide Notifications button</string>
@@ -3133,6 +3139,10 @@ Automatic recording stops in incognito, when account identity is unavailable, or
     <string name="morphe_restore_old_speed_menu_title">Restore old playback speed menu</string>
     <string name="morphe_speed_tap_and_hold_title">Tap and hold playback speed</string>
     <string name="morphe_speed_tap_and_hold_summary">Set the speed multiplier when pressing and holding the screen, set to 0 to disable</string>
+
+    <!-- video.speed.remainingtime.remainingTimePatch -->
+    <string name="morphe_show_remaining_time_title">Show remaining time</string>
+    <string name="morphe_show_remaining_time_summary">Shows the time left at the current playback speed next to the video length</string>
 
     <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
     <string name="morphe_disable_playback_speed_music_title">Use normal speed for music</string>

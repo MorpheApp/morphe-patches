@@ -931,6 +931,10 @@ public final class NavigationBar {
          */
         NOTIFICATIONS("TAB_ACTIVITY", "TAB_ACTIVITY_CAIRO"),
         /**
+         * Messages tab of an A/B test. Has the 'CHAT' icon, or the icon of the Chat button of the toolbar.
+         */
+        MESSAGES("CHAT", "MESSAGE_BUBBLE_OVERLAP"),
+        /**
          * Library tab, including if the user is in incognito mode or when logged out.
          */
         LIBRARY(
@@ -959,7 +963,7 @@ public final class NavigationBar {
          */
         boolean closesSearch() {
             return this == HOME || this == SHORTS || this == SUBSCRIPTIONS
-                    || this == NOTIFICATIONS || this == SERIES || this == WATCH_LATER
+                    || this == NOTIFICATIONS || this == MESSAGES || this == SERIES || this == WATCH_LATER
                     || this == DOWNLOADS || this == HISTORY || this == LIBRARY;
         }
 

@@ -423,7 +423,7 @@ class QueueRuntimeBoundaryTest {
                     public static void resetCurrentButtonIndex() {}
                     public static void dismissFlyout() {}
                     public static int addFlyoutButton(Object panel, android.graphics.drawable.Drawable icon,
-                            String text, android.view.View.OnClickListener action, int index) {
+                            String id, String text, android.view.View.OnClickListener action, int index) {
                         return index + 1;
                     }
                 }

@@ -135,6 +135,7 @@ public final class NavigationBarPatch {
             put(NavigationBar.NavigationButton.HOME, Settings.HIDE_HOME_BUTTON.get());
             put(NavigationBar.NavigationButton.CREATE, Settings.HIDE_CREATE_BUTTON.get());
             put(NavigationBar.NavigationButton.NOTIFICATIONS, Settings.HIDE_NOTIFICATIONS_BUTTON.get());
+            put(NavigationBar.NavigationButton.MESSAGES, Settings.HIDE_MESSAGES_BUTTON.get());
             put(NavigationBar.NavigationButton.SHORTS, Settings.HIDE_SHORTS_BUTTON.get());
             put(NavigationBar.NavigationButton.SUBSCRIPTIONS, Settings.HIDE_SUBSCRIPTIONS_BUTTON.get());
             put(NavigationBar.NavigationButton.LIBRARY, Settings.HIDE_YOU_BUTTON.get() || MOVE_YOU_BUTTON_TO_TOOLBAR);

@@ -100,6 +100,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWith
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextStyle;
 import app.morphe.extension.youtube.innertube.PlaylistEdit;
+import app.morphe.extension.youtube.patches.components.AdsFilter;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter;
 import app.morphe.extension.youtube.patches.theme.SeekbarColorPatch;
 import app.morphe.extension.youtube.patches.utils.ElementTemplate;
@@ -550,7 +551,8 @@ public class FeedCardLayoutPatch {
         return (Settings.HIDE_LIVE_STREAMS.get() && thumbnail.getBadgeStyle() == THUMBNAIL_BADGE_STYLE_LIVE)
                 || LayoutComponentsFilter.filterMixPlaylists(bytes)
                 || (Settings.HIDE_MEMBERS_ONLY_VIDEOS.get() && LayoutComponentsFilter.hasMembersOnlyBadge(bytes))
-                || (Settings.HIDE_MOVIES_SECTION.get() && moviesPageSearch.matches(bytes))
+                || (Settings.HIDE_MOVIES_SECTION.get()
+                    && (moviesPageSearch.matches(bytes) || AdsFilter.isPaidMovie(bytes)))
                 || (hidesShortsOfCurrentFeed() && shortsThumbnailSearch.matches(thumbnail.getImage().toByteArray()));
     }
 

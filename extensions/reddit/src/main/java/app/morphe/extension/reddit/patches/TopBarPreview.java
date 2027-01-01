@@ -24,6 +24,7 @@ import android.text.TextUtils;
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.reddit.patches.CustomizeSearchBarPatch.SearchBarHeight;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassLook;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Utils;
@@ -152,6 +153,9 @@ public final class TopBarPreview extends ScenePreview {
     private boolean showCreateButton;
     private boolean hideSearchBarLogo;
     private boolean hideAskButton;
+    private float searchBarScale = 1f;
+    @ColorInt
+    private int searchBarOutlineColor;
 
     private float cachedFadeHeight = -1f;
     @ColorInt
@@ -236,9 +240,28 @@ public final class TopBarPreview extends ScenePreview {
                 && Settings.HIDE_SEARCH_BAR_LOGO.get();
         hideAskButton = HideAskButtonPatch.isPatchIncluded()
                 && Settings.HIDE_ASK_BUTTON.get();
+        readSearchBarStyle();
 
         updateLogoDrawable();
         readHomeTabs();
+    }
+
+    private void readSearchBarStyle() {
+        if (!CustomizeSearchBarPatch.isPatchIncluded()) {
+            searchBarScale = 1f;
+            searchBarOutlineColor = outlineColor;
+            return;
+        }
+
+        searchBarScale = (float) Settings.SEARCH_BAR_HEIGHT.get().dp / SearchBarHeight.DEFAULT.dp;
+        searchBarOutlineColor = switch (Settings.SEARCH_BAR_OUTLINE.get()) {
+            case ORIGINAL -> outlineColor;
+            case GRAY -> CustomizeSearchBarPatch.GRAY;
+            // The accent is the text color if no accent is set.
+            case THEME -> accentContentColor == foregroundColor
+                    ? CustomizeSearchBarPatch.GRAY
+                    : accentContentColor;
+        };
     }
 
     private void updateLogoDrawable() {
@@ -437,7 +460,7 @@ public final class TopBarPreview extends ScenePreview {
                     avatarRect.right - ring, avatarRect.bottom - ring);
 
             final float gap = 8f * density;
-            final float fieldH = SEARCH_FIELD_H_DP * density;
+            final float fieldH = SEARCH_FIELD_H_DP * searchBarScale * density;
             final float fieldTop = statusH + (topBarH - fieldH) / 2f;
             searchFieldRect.set(48f * density, fieldTop, avatarRect.left - gap, fieldTop + fieldH);
 
@@ -470,14 +493,14 @@ public final class TopBarPreview extends ScenePreview {
 
     private void layoutSearchScene() {
         final float pad = PADDING_DP * density;
-        final float fieldH = SEARCH_FIELD_H_DP * density;
+        final float fieldH = SEARCH_FIELD_H_DP * searchBarScale * density;
         final float fieldTop = (virtualHeight - fieldH) / 2f;
         searchFieldRect.set(pad, fieldTop, virtualWidth - pad, fieldTop + fieldH);
 
         layoutSearchFieldLogo();
 
-        final float askInset = ASK_PILL_INSET_DP * density;
-        final float askH = ASK_PILL_H_DP * density;
+        final float askInset = ASK_PILL_INSET_DP * searchBarScale * density;
+        final float askH = ASK_PILL_H_DP * searchBarScale * density;
         final float askTop = searchFieldRect.centerY() - askH / 2f;
         setTextStyle(12f, Typeface.DEFAULT_BOLD);
         final float askW = Math.max(46f * density, textPaint.measureText(askLabel) + 20f * density);
@@ -494,8 +517,8 @@ public final class TopBarPreview extends ScenePreview {
     }
 
     private void layoutSearchFieldLogo() {
-        final float logoSize = SEARCH_LOGO_DP * density;
-        final float inset = SEARCH_LOGO_INSET_DP * density;
+        final float logoSize = SEARCH_LOGO_DP * searchBarScale * density;
+        final float inset = SEARCH_LOGO_INSET_DP * searchBarScale * density;
         final float logoTop = searchFieldRect.centerY() - logoSize / 2f;
         logoRect.set(searchFieldRect.left + inset, logoTop,
                 searchFieldRect.left + inset + logoSize, logoTop + logoSize);
@@ -511,7 +534,7 @@ public final class TopBarPreview extends ScenePreview {
                 : searchFieldRect.right - pad;
         final float center = searchFieldRect.centerX();
         final float maxHalfW = Math.max(0f, Math.min(center - leftLimit, rightLimit - center));
-        setTextStyle(14f, Typeface.DEFAULT);
+        setTextStyle(14f * searchBarScale, Typeface.DEFAULT);
         ellipsizedSearchLabel = TextUtils.ellipsize(
                 searchLabel, textPaint, maxHalfW * 2f, TextUtils.TruncateAt.END);
     }
@@ -678,7 +701,7 @@ public final class TopBarPreview extends ScenePreview {
     }
 
     private void drawSearchField(Canvas canvas, boolean withAskPill) {
-        strokePaint.setColor(outlineColor);
+        strokePaint.setColor(searchBarOutlineColor);
         strokePaint.setStrokeWidth(density);
         final float searchR = searchFieldRect.height() / 2f;
         canvas.drawRoundRect(searchFieldRect, searchR, searchR, strokePaint);
@@ -709,7 +732,7 @@ public final class TopBarPreview extends ScenePreview {
             drawCenteredText(canvas, askLabel, askRect);
         }
 
-        setTextStyle(14f, Typeface.DEFAULT);
+        setTextStyle(14f * searchBarScale, Typeface.DEFAULT);
         textPaint.setColor(mutedColor);
         textPaint.setTextAlign(Paint.Align.CENTER);
         final float baseline = getTextBaseline(searchFieldRect.centerY());

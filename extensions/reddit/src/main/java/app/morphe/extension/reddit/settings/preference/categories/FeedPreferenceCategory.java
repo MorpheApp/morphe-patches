@@ -11,6 +11,8 @@ import android.content.Context;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
+import app.morphe.extension.reddit.patches.CustomizeSearchBarPatch;
+import app.morphe.extension.reddit.patches.CustomizeSearchBarPatch.SearchBarOutline;
 import app.morphe.extension.reddit.patches.DisableHomeFeedAutoRefreshPatch;
 import app.morphe.extension.reddit.patches.DisableModernHomePatch;
 import app.morphe.extension.reddit.patches.DisableRefreshOnBackPatch;
@@ -30,6 +32,7 @@ import app.morphe.extension.reddit.patches.HomeFeedTabsPatch;
 import app.morphe.extension.reddit.patches.KeepFeedPositionPatch;
 import app.morphe.extension.reddit.patches.SavedHomeTabPatch;
 import app.morphe.extension.reddit.patches.SnapFeedScrollPatch;
+import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.patches.TopBarPreview;
 import app.morphe.extension.reddit.patches.TopBarPreview.Scene;
 import app.morphe.extension.reddit.settings.Settings;
@@ -61,6 +64,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 HidePinnedPostsPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
                 HideSearchBarLogoPatch.isPatchIncluded() ||
+                CustomizeSearchBarPatch.isPatchIncluded() ||
                 HidePeopleAlsoSearchForSectionPatch.isPatchIncluded() ||
                 HideAnswersPreviewPatch.isPatchIncluded();
     }
@@ -158,7 +162,8 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
 
     private void addSearchPreferences(Context context, PreferenceGroup group) {
         if (HideAskButtonPatch.isPatchIncluded() ||
-                HideSearchBarLogoPatch.isPatchIncluded()) {
+                HideSearchBarLogoPatch.isPatchIncluded() ||
+                CustomizeSearchBarPatch.isPatchIncluded()) {
             group.addPreference(new LivePreviewPreference(
                     context, "morphe_search_bar_preview",
                     ctx -> new TopBarPreview(ctx, Scene.SEARCH)));
@@ -170,6 +175,17 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (HideSearchBarLogoPatch.isPatchIncluded()) {
             addSwitches(group, Settings.HIDE_SEARCH_BAR_LOGO);
+        }
+
+        if (CustomizeSearchBarPatch.isPatchIncluded()) {
+            addList(group, Settings.SEARCH_BAR_HEIGHT);
+            if (ThemePatch.isAccentSupported()) {
+                addList(group, Settings.SEARCH_BAR_OUTLINE);
+            } else {
+                // Without an accent, the theme outline is gray.
+                addListWithout(group, Settings.SEARCH_BAR_OUTLINE,
+                        SearchBarOutline.THEME, SearchBarOutline.GRAY);
+            }
         }
 
         if (HidePeopleAlsoSearchForSectionPatch.isPatchIncluded()) {

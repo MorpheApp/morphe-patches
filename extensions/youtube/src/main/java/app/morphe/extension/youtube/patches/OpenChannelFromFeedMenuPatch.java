@@ -50,6 +50,7 @@ public final class OpenChannelFromFeedMenuPatch {
                     ResourceUtils.getDrawable(Utils.appIsUsingBoldIcons()
                             ? "yt_outline_experimental_person_circle_vd_theme_24"
                             : "yt_outline_person_circle_black_24"),
+                    "morphe_feed_menu_open_channel_item",
                     str("morphe_feed_menu_open_channel_item"),
                     v -> {
                         FlyoutUtils.dismissFlyout();

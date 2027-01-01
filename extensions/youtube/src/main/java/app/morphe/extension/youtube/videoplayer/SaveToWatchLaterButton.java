@@ -111,6 +111,7 @@ public class SaveToWatchLaterButton {
             nextButtonIndex = FlyoutUtils.addFlyoutSaveButton(
                     flyoutPanel,
                     saveToWatchLaterDrawable,
+                    "ADD_TO_WATCH_LATER",
                     saveToWatchLaterButtonName,
                     v -> {
                         SaveToWatchLaterPatch.saveVideo(saveToWatchLaterButtonVideoId);
