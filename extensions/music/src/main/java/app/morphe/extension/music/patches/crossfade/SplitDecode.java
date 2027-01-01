@@ -141,6 +141,12 @@ final class SplitDecode {
         for (int k = 0; k < PARTS; k++) {
             features[k] = p[k].analyzer.snapshot();
             r.paused = Math.max(r.paused, p[k].paused);
+            r.feedNanos += p[k].feedNanos;
+            if (p[k].wallNanos > r.slowestNanos) {
+                r.slowestNanos = p[k].wallNanos;
+                r.slowestFeedNanos = p[k].feedNanos;
+                r.slowestWaitNanos = p[k].waitNanos;
+            }
         }
         r.features = TrackAnalyzer.join(features, from);
         r.sampleRate = rate;
@@ -216,7 +222,7 @@ final class SplitDecode {
         Window head, tail;
         int to;
         long end;
-        long paused;
+        long paused, feedNanos, waitNanos, wallNanos;
 
         Part(int index, FixedRateAnalyzer analyzer) {
             this.index = index;
@@ -228,6 +234,7 @@ final class SplitDecode {
         }
 
         void run(Shared s, MediaCodec given) throws Exception {
+            long wallStart = System.nanoTime();
             MediaExtractor extractor = null;
             MediaCodec codec = given;
             try {
@@ -258,6 +265,7 @@ final class SplitDecode {
             } finally {
                 TailRender.release(codec);
                 if (extractor != null) extractor.release();
+                wallNanos = System.nanoTime() - wallStart;
             }
         }
 
@@ -289,7 +297,9 @@ final class SplitDecode {
                         extractor.advance();
                     }
                 }
+                long waitStart = System.nanoTime();
                 int out = codec.dequeueOutputBuffer(info, 10_000);
+                waitNanos += System.nanoTime() - waitStart;
                 if (out == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
                     MediaFormat output = codec.getOutputFormat();
                     if (output.getInteger(MediaFormat.KEY_SAMPLE_RATE) != s.rate
@@ -316,7 +326,9 @@ final class SplitDecode {
                 codec.releaseOutputBuffer(out, false);
                 if ((info.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) {
                     if (!last()) throw new Refused("the track ended in part " + index);
+                    long feedStart = System.nanoTime();
                     analyzer.finish();
+                    feedNanos += System.nanoTime() - feedStart;
                     return;
                 }
                 if (done) return;
@@ -347,7 +359,9 @@ final class SplitDecode {
             long from = Math.max(at, first);
             if (from < at + frames) {
                 int skip = (int) (from - at);
+                long feedStart = System.nanoTime();
                 analyzer.feed(pcm, skip * s.channels, frames - skip);
+                feedNanos += System.nanoTime() - feedStart;
                 s.hooks.decoded(s.decoded.addAndGet(frames - skip));
             }
             return !last() && tail.full() && analyzer.reached(to);

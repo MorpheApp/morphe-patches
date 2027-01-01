@@ -284,6 +284,9 @@ public final class TrackLibrary {
         String[] queue = QueueReader.currentAndNext(playing);
         String current = queue != null && queue[0] != null ? queue[0] : playing;
         if (current == null || current.isEmpty()) return;
+        if (queue != null && queue[0] != null && !playing.isEmpty() && !queue[0].equals(playing)) {
+            CrossfadeLog.info("queue says " + queue[0] + ", player says " + playing);
+        }
         String next = following(AdaptiveCrossfadePatch.repeatsSong() || QueueReader.wrapsOnto(current), current, queue == null ? null : queue[2]);
         boolean moved = !current.equals(currentId) || !Objects.equals(next, nextId);
         if (moved) {
@@ -297,6 +300,7 @@ public final class TrackLibrary {
         readFor = playing;
         if (queue != null) CacheScan.queueRead(QueueReader.upcoming());
 
+        boolean sabr = PlaybackStreams.isSabr(current);
         if (current.equals(playing)) {
             long played = VideoInformation.getVideoTime();
             long length = VideoInformation.getVideoLength();
@@ -316,6 +320,13 @@ public final class TrackLibrary {
             awaiting = null;
             if (moved) {
                 CrossfadeLog.info("not analyzing: the queue's current track is not the one playing");
+            }
+        }
+        if (sabr && CrossfadeLog.enabled()) {
+            long now = SystemClock.uptimeMillis();
+            if (moved || now - lastStatusMs >= STATUS_MS) {
+                lastStatusMs = now;
+                CrossfadeLog.info("SABR tap: " + MediaTap.describe(current));
             }
         }
         prepareIfReady();
@@ -377,6 +388,7 @@ public final class TrackLibrary {
         if ((isNext ? startKnown(videoId) : endKnown(videoId)) || skipped.containsKey(videoId) || failedRecently(videoId)
                 || running.putIfAbsent(videoId, Boolean.TRUE) != null) return;
         states.put(videoId, "queued");
+        CrossfadeLog.info("queued " + (isNext ? "next " : "current ") + describe(videoId, title));
         waiting.put(videoId, () -> {
             try {
                 pace(videoId);
@@ -406,6 +418,7 @@ public final class TrackLibrary {
     private static void hurry(String videoId) {
         if (videoId.equals(hurried) || !running.containsKey(videoId)) return;
         hurried = videoId;
+        CrossfadeLog.info("analysis of " + videoId + " hurries, its end is close");
         if (waiting.containsKey(videoId)) hurriedAnalysis.execute(() -> runWaiting(videoId));
     }
 
@@ -522,6 +535,7 @@ public final class TrackLibrary {
             String source = audio.description;
             audio = null;
             long done = SystemClock.uptimeMillis();
+            long storeStart = System.nanoTime();
             if (d.complete) {
                 if (d.paused == 0 && d.seconds > 30) {
                     double cost = (done - fetched) / 1000.0 / d.seconds;
@@ -540,6 +554,13 @@ public final class TrackLibrary {
             CrossfadeLog.info(String.format(Locale.US, "analyzed %s %s: %s, %d Hz x%d, %.1f of %.1f s, fetch %.1f s, decode+analyze %.1f s",
                     d.complete ? "whole" : "start of", describe(videoId, title), source, d.sampleRate, d.channels,
                     d.features.durationSeconds(), d.seconds, (fetched - start) / 1000.0, (done - fetched) / 1000.0));
+            boolean split = d.parts > 1;
+            double wall = split ? d.slowestNanos / 1e9 : (done - fetched) / 1000.0;
+            double feed = (split ? d.slowestFeedNanos : d.feedNanos) / 1e9, wait = d.slowestWaitNanos / 1e9, pausedSeconds = d.paused / 1000.0;
+            CrossfadeLog.info(String.format(Locale.US, "analysis timing %s: %d part%s, feed %.2f s in all (%.0fx real time), store %.2f s; %s %.2f s = feed %.2f s, %spaused %.2f s, rest %.2f s",
+                    videoId, d.parts, split ? "s" : "", d.feedNanos / 1e9, d.features.durationSeconds() / Math.max(1e-9, d.feedNanos / 1e9),
+                    (System.nanoTime() - storeStart) / 1e9, split ? "slowest part" : "all", wall, feed,
+                    split ? String.format(Locale.US, "waiting for the decoder %.2f s, ", wait) : "", pausedSeconds, wall - feed - wait - pausedSeconds));
             forgetTrouble(videoId);
         } catch (TrackStream.Skipped t) {
             skipped.put(videoId, Boolean.TRUE);
@@ -652,7 +673,7 @@ public final class TrackLibrary {
     @Nullable
     private static Audio whole(TrackStream stream) throws Exception {
         String id = stream.videoId;
-        long lastGrowth = SystemClock.uptimeMillis(), seen = -1;
+        long lastGrowth = SystemClock.uptimeMillis(), seen = -1, lastLog = 0;
         while (true) {
             MediaTap.Stream tapped = MediaTap.get(id, stream.itag, stream.lastModified);
             long have = tapped == null ? 0 : stream.length - missingBytes(tapped.missing(stream.length));
@@ -670,8 +691,18 @@ public final class TrackLibrary {
                 lastGrowth = now;
             }
             boolean stillPlaying = id.equals(VideoInformation.getVideoId());
-            if (!stillPlaying || now - lastGrowth > TAP_STALL_MS) break;
+            if (!stillPlaying || now - lastGrowth > TAP_STALL_MS) {
+                CrossfadeLog.info(String.format(Locale.US, "%s: the player has %d of %d KB, %s",
+                        id, have / 1024, stream.length / 1024, !stillPlaying ? "it moved on"
+                                : "it stopped downloading"));
+                break;
+            }
             states.put(id, String.format(Locale.US, "player downloading %d%%", have * 100 / stream.length));
+            if (now - lastLog >= 5000) {
+                lastLog = now;
+                CrossfadeLog.info(String.format(Locale.US, "%s: waiting for the player, %d of %d KB",
+                        id, have / 1024, stream.length / 1024));
+            }
             Thread.sleep(1000);
         }
         return assemble(stream, stream.length, true);
@@ -786,6 +817,8 @@ public final class TrackLibrary {
         CrossfadeLog.info(String.format(Locale.US, "prepared %s -> %s in %d ms: %s out %.2f+%.2f in %.2f tempo %.4f%s",
                 outId, inId, SystemClock.uptimeMillis() - start, plan.kind, plan.outStart, plan.duration,
                 plan.inStart, plan.tempoRatio, plan.notes.isEmpty() ? "" : " | " + String.join(" | ", plan.notes)));
+        if (!prepared.enters()) CrossfadeLog.info(String.format(Locale.US, "plan not used: it enters %s %.1f s in, over %.0f s, a simple crossfade instead",
+                inId, plan.inStart - entry, GaplessTransition.MAX_ENTRY_SECONDS));
         CrossfadeLog.info(String.format(Locale.US, "next: %s at %s for %.0f s, into %s",
                 plan.kind.toString().toLowerCase(Locale.US), clock(plan.outStart), plan.duration,
                 clock(plan.inStart)));
@@ -951,6 +984,8 @@ public final class TrackLibrary {
         boolean complete;
         boolean abandoned;
         long paused;
+        long feedNanos;
+        long slowestNanos, slowestFeedNanos, slowestWaitNanos;
         int parts = 1;
     }
 
@@ -1077,7 +1112,9 @@ public final class TrackLibrary {
                         int count = info.size / (encoding == AudioFormat.ENCODING_PCM_FLOAT ? 4 : 2);
                         samples = TailRender.toFloats(buffer, info, encoding, samples);
                         int n = count / d.channels;
+                        long feedStart = System.nanoTime();
                         analyzer.feed(samples, 0, n);
+                        d.feedNanos += System.nanoTime() - feedStart;
                         frames += n;
                         if (checkpoint != null && !pastStart && frames >= startSeconds(videoId) * d.sampleRate) {
                             pastStart = true;

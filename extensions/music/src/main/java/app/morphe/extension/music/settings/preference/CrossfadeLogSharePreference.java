@@ -19,7 +19,6 @@ import android.util.AttributeSet;
 import android.view.View;
 
 import java.io.File;
-import java.util.ArrayList;
 
 import app.morphe.extension.music.patches.crossfade.CrossfadeLog;
 import app.morphe.extension.music.patches.crossfade.CrossfadeLogProvider;
@@ -45,24 +44,27 @@ public final class CrossfadeLogSharePreference extends Preference {
 
     @Override
     protected void onClick() {
-        File[] files = CrossfadeLog.saved();
-        if (files.length == 0) {
+        if (!CrossfadeLog.isSaved()) {
             Utils.showToastShort(str("morphe_music_crossfade_debug_log_share_empty"));
             setEnabled(false);
             return;
         }
+        CrossfadeLog.forShare(this::share);
+    }
+
+    private void share(File file) {
+        if (file == null) {
+            Utils.showToastShort(str("morphe_music_crossfade_debug_log_share_empty"));
+            return;
+        }
         Context context = getContext();
         try {
-            ArrayList<Uri> uris = new ArrayList<>();
-            for (File file : files) uris.add(CrossfadeLogProvider.uriFor(context, file));
-            Intent send = new Intent(uris.size() == 1 ? Intent.ACTION_SEND : Intent.ACTION_SEND_MULTIPLE);
+            Uri uri = CrossfadeLogProvider.uriFor(context, file);
+            Intent send = new Intent(Intent.ACTION_SEND);
             send.setType("text/plain");
-            if (uris.size() == 1) send.putExtra(Intent.EXTRA_STREAM, uris.get(0));
-            else send.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+            send.putExtra(Intent.EXTRA_STREAM, uri);
             // the grant only reaches the receiving app through the clip
-            ClipData clip = ClipData.newRawUri("crossfade_log", uris.get(0));
-            for (int i = 1; i < uris.size(); i++) clip.addItem(new ClipData.Item(uris.get(i)));
-            send.setClipData(clip);
+            send.setClipData(ClipData.newRawUri("crossfade_log", uri));
             send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
             Intent chooser = Intent.createChooser(send, str("morphe_music_crossfade_debug_log_share_title"));

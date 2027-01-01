@@ -452,6 +452,7 @@ public final class PlayerOverlay {
         try {
             Hold h = current();
             if (h == null || !view.getClass().getName().endsWith("AudioVideoSwitcherToggleView")) return false;
+            CrossfadeLog.info("overlay: switch tapped in a hold, at " + (switchVideo ? "video" : "song") + (switchActive() ? "" : ", locked"));
             Switch s = modeSwitch.get();
             if (s == null) return true;
             if (!s.patch_overlayCanSwitch() && !Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()) return false;
@@ -496,6 +497,7 @@ public final class PlayerOverlay {
         try {
             Object mode = backMode;
             boolean back = mode != null && song == backSong;
+            if (mode != null) CrossfadeLog.info("overlay: the queue is at " + (back ? "the outgoing again, its mode " + mode : "another song than the one to go back to"));
             backSong = backMode = null;
             if (back && keeper instanceof ModeKeeper k) k.patch_overlayRemember(mode);
         } catch (Exception e) {
@@ -528,6 +530,7 @@ public final class PlayerOverlay {
         Object drawn = artworkMode(mode);
         // OMV_PREFERRED and OMV_PREFERRED_USER_TRIGGERED
         if (drawn instanceof Enum<?> e) switchVideo = e.ordinal() == 1 || e.ordinal() == 4;
+        CrossfadeLog.info("overlay: switch to " + drawn + ", state " + switchState + ", hold " + (current() != null));
         return drawn;
     }
 
@@ -621,6 +624,7 @@ public final class PlayerOverlay {
         picture = new WeakReference<>(p);
         // till the outgoing's other one loads the one before stays, or the last frame
         if (image != null || current() == null || lastFrame != null) artwork = image;
+        CrossfadeLog.info("overlay: picture takes " + (image == null ? "nothing" : image.getWidth() + "x" + image.getHeight()) + ", hold " + (current() != null));
     }
 
     /** Injection point. */
@@ -640,6 +644,7 @@ public final class PlayerOverlay {
             picture = new WeakReference<>(p);
             Hold h = current();
             if (h == null || isReplaying()) return false;
+            CrossfadeLog.info("overlay: picture to video held, frame " + (lastFrame != null) + ", artwork " + (artwork != null));
             showHeld(h);
             return true;
         } catch (Exception e) {
@@ -651,6 +656,7 @@ public final class PlayerOverlay {
     /** Injection point. */
     public static void onArtworkShown(Object player) {
         try {
+            CrossfadeLog.info("overlay: picture to artwork, hold " + (current() != null) + ", ours " + isReplaying() + ", frame " + (lastFrame != null) + ", artwork " + (artwork != null));
             if (!Engine.ENABLED || !(player instanceof Artwork p)) return;
             picture = new WeakReference<>(p);
             Hold h = current();

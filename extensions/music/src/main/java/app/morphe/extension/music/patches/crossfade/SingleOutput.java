@@ -720,7 +720,10 @@ public final class SingleOutput {
                         }
                     }
                     if (idle) {
-                        if (closeIfIdle()) return;
+                        if (closeIfIdle()) {
+                            CrossfadeLog.info("SingleOutput: output closed, no track for " + GRACE_MS + " ms");
+                            return;
+                        }
                         continue;
                     }
                     if (waitsForLate()) continue;

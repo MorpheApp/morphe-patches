@@ -189,11 +189,16 @@ public final class GaplessTransition {
         clippedId = null;
         clippedAtMs = -1;
         appEndMs = -1;
+        CrossfadeLog.info(() -> "gapless source @" + Integer.toHexString(System.identityHashCode(created)));
     }
 
     /** Injection point. */
     public static void onQueueNext(Object queuing, Object next, long endMs, long startMs) {
-        if (!Engine.ENABLED || queuing != source.get()) return;
+        if (!Engine.ENABLED) return;
+        CrossfadeLog.info(() -> String.format(Locale.US, "queued next on @%s: current ends at %s, next starts at %s",
+                Integer.toHexString(System.identityHashCode(queuing)), endMs < 0 ? "its end" : endMs + " ms",
+                startMs < 0 ? "its default" : startMs + " ms"));
+        if (queuing != source.get()) return;
         try {
             appEndMs = endMs;
             // queueing again like after a seek gives the current track the app's end back and drops the clip

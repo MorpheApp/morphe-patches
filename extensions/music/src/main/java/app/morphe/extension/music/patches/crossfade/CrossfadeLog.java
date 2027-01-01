@@ -12,16 +12,23 @@ import android.os.SystemClock;
 import android.util.Log;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.FileWriter;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.Writer;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ExecutorService;
+import java.util.function.Consumer;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -31,7 +38,9 @@ import app.morphe.extension.shared.Utils;
 /** crossfade debug log */
 public final class CrossfadeLog {
     public static final String TAG = "Crossfade";
-    private static final long MAX_FILE_BYTES = 1_000_000;
+    private static final long MAX_FILE_BYTES = 2_000_000;
+    private static final int FILES = 5;
+    private static final String SHARED = "crossfade-log.txt";
     static final boolean TITLES = false;
 
     private static volatile Boolean announced;
@@ -105,9 +114,43 @@ public final class CrossfadeLog {
                 ? videoId : videoId + " \"" + title + "\"";
     }
 
+    public static void forShare(Consumer<File> then) {
+        writer.execute(() -> {
+            File shared = null;
+            try {
+                File[] files = saved();
+                if (files.length > 0) {
+                    shared = shared(files[0]);
+                    try (OutputStream out = new FileOutputStream(shared)) {
+                        byte[] buffer = new byte[64 * 1024];
+                        for (File file : files) {
+                            try (InputStream in = new FileInputStream(file)) {
+                                for (int n; (n = in.read(buffer)) > 0; ) out.write(buffer, 0, n);
+                            }
+                        }
+                        out.write(("\n===== app log =====\n" + Logger.getFilteredLogs() + "\n").getBytes(StandardCharsets.UTF_8));
+                    }
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "Crossfade: debug log not put together", ex);
+                shared = null;
+            }
+            File result = shared;
+            Utils.runOnMainThread(() -> then.accept(result));
+        });
+    }
+
+    public static File shared(File saved) {
+        return new File(saved.getParentFile(), SHARED);
+    }
+
     public static void delete() {
         writer.execute(() -> {
-            for (File file : files()) {
+            File[] files = files();
+            if (files.length == 0) return;
+            List<File> all = new ArrayList<>(Arrays.asList(files));
+            all.add(shared(files[0]));
+            for (File file : all) {
                 if (file.isFile() && !file.delete()) Logger.printInfo(() -> "Could not delete " + file.getName());
             }
         });
@@ -126,11 +169,12 @@ public final class CrossfadeLog {
                 File dir = file.getParentFile();
                 if (!dir.isDirectory() && !dir.mkdirs()) return;
                 if (file.length() > MAX_FILE_BYTES) {
-                    File old = files[1];
                     //noinspection ResultOfMethodCallIgnored
-                    old.delete();
-                    //noinspection ResultOfMethodCallIgnored
-                    file.renameTo(old);
+                    files[files.length - 1].delete();
+                    for (int i = files.length - 1; i > 0; i--) {
+                        //noinspection ResultOfMethodCallIgnored
+                        files[i - 1].renameTo(files[i]);
+                    }
                 }
                 try (Writer w = new FileWriter(file, true)) {
                     String time;
@@ -152,6 +196,9 @@ public final class CrossfadeLog {
         File base = context.getExternalFilesDir(null);
         if (base == null) base = context.getFilesDir();
         File dir = new File(base, "crossfade");
-        return new File[]{new File(dir, "log.txt"), new File(dir, "log.1.txt")};
+        File[] files = new File[FILES];
+        files[0] = new File(dir, "log.txt");
+        for (int i = 1; i < FILES; i++) files[i] = new File(dir, "log." + i + ".txt");
+        return files;
     }
 }

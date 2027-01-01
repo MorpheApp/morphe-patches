@@ -31,8 +31,10 @@ public final class CrossfadeLogProvider extends ReadOnlyFileProvider {
 
     @Override
     protected File getSharedFile(String name) throws FileNotFoundException {
-        for (File file : CrossfadeLog.saved()) {
-            if (file.getName().equals(name)) return file;
+        File[] saved = CrossfadeLog.saved();
+        if (saved.length > 0) {
+            File shared = CrossfadeLog.shared(saved[0]);
+            if (shared.getName().equals(name) && shared.isFile()) return shared;
         }
         throw new FileNotFoundException("No debug log file: " + name);
     }

@@ -175,6 +175,7 @@ public final class MediaTap {
     // by cache key without its xtags, least recently opened first
     private static final LinkedHashMap<String, Stream> streams = new LinkedHashMap<>(8, 0.75f, true);
     private static volatile boolean enabled;
+    private static final java.util.Set<String> skippedKeys = Collections.synchronizedSet(new java.util.HashSet<>());
 
     private MediaTap() {
     }
@@ -214,10 +215,17 @@ public final class MediaTap {
             Stream s = key == null ? null : streamOf(key, true);
             if (s == null) {
                 cursors.remove(owner);
+                if (CrossfadeLog.enabled() && skippedKeys.size() < 200 && skippedKeys.add(String.valueOf(key))) {
+                    CrossfadeLog.info("media tap: not audio, key " + key + (read ? " (cache read)" : " (download)"));
+                }
             } else {
                 cursors.put(owner, new Cursor(s, read, position));
                 s.key = key;
                 if (read && s.claimCacheRead()) readFromCache(s, key, position);
+                if (CrossfadeLog.enabled()) {
+                    CrossfadeLog.info(String.format(Locale.US, "media tap: %s %s itag %d at %d KB, %d KB so far",
+                            read ? "cache read" : "download", s.videoId, s.itag, position / 1024, s.contiguous() / 1024));
+                }
             }
         } catch (Throwable t) {
             CrossfadeLog.warn("media tap open failed for " + key, t);
@@ -266,6 +274,7 @@ public final class MediaTap {
                 Stream eldest = it.next();
                 it.remove();
                 StreamPackets.Headers.keepLater(eldest);
+                CrossfadeLog.info("media tap let go of " + eldest.describe());
             }
             return s;
         }

@@ -609,6 +609,7 @@ public final class SkipBridge {
         private volatile String endWhy;
         private volatile boolean done;
         private volatile long cutNanos;
+        private boolean holdLogged;
 
         final boolean atEnd;
         volatile TailRender tail;
@@ -1326,7 +1327,11 @@ public final class SkipBridge {
                         id, TrackLibrary.clock(from)));
                 return;
             }
-            join(d, at[0], d.length / channels);
+            double end = join(d, at[0], d.length / channels, "lookahead");
+            if (!Double.isNaN(end)) {
+                CrossfadeLog.info(() -> String.format(Locale.US, "skip bridge: %s decoded ahead to %s", id,
+                        TrackLibrary.clock(end)));
+            }
         }
 
         private double decodeFrom() {
@@ -1337,9 +1342,9 @@ public final class SkipBridge {
         }
 
         // joins d onto what the bridge has where both are the same audio
-        private double join(float[] d, double from, int count) {
+        private double join(float[] d, double from, int count, String what) {
             int at = (int) Math.round((from - base) * rate);
-            at += shiftOf(d, at, count);
+            at += shiftOf(d, at, count, what);
             applyMaster(d, base + (double) at / rate, count);
             synchronized (this) {
                 if (pcm == null) return Double.NaN;
@@ -1362,14 +1367,18 @@ public final class SkipBridge {
             }
         }
 
-        private int shiftOf(float[] d, int at, int count) {
+        private int shiftOf(float[] d, int at, int count, String what) {
             int n = (int) Math.round(PLACE_WINDOW_SECONDS * rate), max = (int) Math.round(PLACE_SHIFT_SECONDS * rate);
             float[] ref, dec;
             int refAt;
             synchronized (this) {
                 if (pcm == null) return 0;
                 refAt = validTo - (int) Math.round(OVERLAP_SECONDS * rate) - n;
-                if (refAt < 0 || refAt - at - max < 0 || refAt - at + max + n > count) return 0;
+                if (refAt < 0 || refAt - at - max < 0 || refAt - at + max + n > count) {
+                    CrossfadeLog.info(() -> String.format(Locale.US,
+                            "skip bridge: %s %s placed by its time stamps, too little of it to check", id, what));
+                    return 0;
+                }
                 ref = mono(pcm, refAt, n);
             }
             // decode at shift s against ref, dec from index max minus s
@@ -1394,7 +1403,14 @@ public final class SkipBridge {
                     best = s;
                 }
             }
-            return match >= PLACE_MATCH ? best : 0;
+            int shift = best;
+            double found = match;
+            boolean same = match >= PLACE_MATCH;
+            CrossfadeLog.info(() -> String.format(Locale.US, same
+                            ? "skip bridge: %s %s placed %+.2f ms from its time stamps, the same audio (match %.4f)"
+                            : "skip bridge: %s %s placed by its time stamps, nothing the same within %.2f ms (best %.4f)",
+                    id, what, (same ? shift : max) * 1000.0 / rate, found));
+            return same ? shift : 0;
         }
 
         private void applyMaster(float[] d, double from, int count) {
@@ -1414,6 +1430,10 @@ public final class SkipBridge {
             synchronized (this) {
                 if (complete) return false;
                 if (validTo - playFrom >= HOLD_FOR_SECONDS * rate) return false;
+            }
+            if (!holdLogged) {
+                holdLogged = true;
+                CrossfadeLog.info(() -> "skip bridge: " + id + " waits for its stream to decode");
             }
             return true;
         }
@@ -1506,11 +1526,15 @@ public final class SkipBridge {
                 TailRender.Decoded d = TailRender.decode(packets, from, frames, rate, channels);
                 int count = d.frames;
                 boolean ended = count < frames;
-                join(d.pcm, from, count);
+                double end = join(d.pcm, from, count, "decode");
                 synchronized (this) {
                     streamOver |= ended;
                     if (ended || last) complete = true;
                 }
+                if (Double.isNaN(end)) return;
+                CrossfadeLog.info(() -> String.format(Locale.US, "skip bridge: decoded %s %s to %s%s", id,
+                        TrackLibrary.clock(next), TrackLibrary.clock(end),
+                        !ended ? "" : d.ended ? ", all there is of it" : ", all that was downloaded"));
             } catch (Throwable t) {
                 synchronized (this) {
                     streamOver = true;
@@ -1633,6 +1657,11 @@ public final class SkipBridge {
                 int mode = deck.performanceMode();
                 if (mode >= 0) builder.setPerformanceMode(mode);
                 track = builder.build();
+                int got = track.getPerformanceMode();
+                if (mode >= 0 && got != mode) {
+                    CrossfadeLog.info(() -> "skip bridge: " + id + " plays in performance mode " + got
+                            + ", the player's is " + mode + ": the effects may sound on one of them only");
+                }
                 followVolume(track);
                 track.play();
                 outcome = play(track, 0);

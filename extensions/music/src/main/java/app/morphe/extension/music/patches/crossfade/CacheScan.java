@@ -85,7 +85,9 @@ public final class CacheScan {
         while ((reason = TrackLibrary.busyReason()) != null) {
             Thread.sleep(POLL_MS);
         }
-        return SystemClock.uptimeMillis() - start;
+        long waited = SystemClock.uptimeMillis() - start;
+        CrossfadeLog.info(String.format(Locale.US, "cache scan: %s goes on after %.1f s", videoId, waited / 1000.0));
+        return waited;
     }
 
     static long pauseParts() throws InterruptedException {
@@ -144,7 +146,9 @@ public final class CacheScan {
             try {
                 if (bytes.length > MAX_BYTES) throw new IllegalStateException("larger than a song");
                 String found = analyze(videoId, bytes, key);
-                if (found != null) {
+                if (found == null) {
+                    CrossfadeLog.info("cache scan: " + videoId + " was analyzed for the queue meanwhile");
+                } else {
                     analyzed++;
                     CrossfadeLog.info(String.format(Locale.US, "cache scan: analyzed %s from the app's cache: %s, read %d KB in %d ms",
                             key, found, bytes.length / 1024, readMs));

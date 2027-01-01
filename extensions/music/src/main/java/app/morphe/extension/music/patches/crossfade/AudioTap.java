@@ -600,6 +600,7 @@ public final class AudioTap {
                     synchronized (startMuted) {
                         startMuted.add(this);
                     }
+                    CrossfadeLog.info(() -> "AudioTap: deck " + id + " held from its start");
                 }
             } else if (!held && startMuteTracks && now < startMuteUntilMs && expectedUs != Long.MIN_VALUE
                     && mediaUs < 1_000_000 && expectedUs - mediaUs >= ANALYSIS_GAP_US && jumpHeldFromUs != expectedUs) {
@@ -608,6 +609,8 @@ public final class AudioTap {
                 synchronized (startMuted) {
                     startMuted.add(this);
                 }
+                final long was = expectedUs;
+                CrossfadeLog.info(() -> "AudioTap: deck " + id + " held at the next track's start, from " + was / 1000 + " ms");
             }
             if (held && now - heldSinceMs > HOLD_LIMIT_MS) {
                 CrossfadeLog.info(() -> "AudioTap: deck " + id + " held too long, opened");
@@ -642,6 +645,10 @@ public final class AudioTap {
                     boolean unknown = offSpeed && before > 0;
                     offSpeed = unknown;
                     startContent(unknown ? Double.NaN : mediaUs / 1e6 - (double) (before + latencyFrames) / sampleRate);
+                    if (before > 0) {
+                        CrossfadeLog.info(() -> String.format(java.util.Locale.US,
+                                "AudioTap: deck %d new track on the playing output, %.3f s of it before", id, (double) before / sampleRate));
+                    }
                     trackEpoch++;
                     SkipLookahead.wake();
                 } else {
@@ -947,6 +954,8 @@ public final class AudioTap {
             cueSetDelay = (double) delayFrames / sampleRate;
             cueTrack = null;
             cueMeasuring = true;
+            CrossfadeLog.info(() -> String.format(java.util.Locale.US,
+                    "AudioTap: deck %d cued, delay %.0f ms (wanted %.0f)", id, set * 1000, delay * 1000));
         }
 
         private void delay(float[] pcm, int frames) {
@@ -1145,6 +1154,7 @@ public final class AudioTap {
         if (deck == null) return;
         deck.pendingOffsetUs = offsetUs;
         deck.playbacks++;
+        CrossfadeLog.info(() -> "AudioTap: deck " + deck.id + " stream offset " + offsetUs);
     }
 
     /** Injection point. */
