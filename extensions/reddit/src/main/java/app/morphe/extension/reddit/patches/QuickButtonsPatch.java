@@ -360,9 +360,10 @@ public final class QuickButtonsPatch {
 
     /**
      * Event handlers of the share sheets that were opened, with the click that opened the share sheet
-     * or null if it was not opened by a quick button. Only used on the main thread.
+     * or null if it was not opened by a quick button. The screen init event can run on another thread.
      */
-    private static final Map<Object, ShareSheetClick> shareSheetClicks = new WeakHashMap<>();
+    private static final Map<Object, ShareSheetClick> shareSheetClicks =
+            Collections.synchronizedMap(new WeakHashMap<>());
 
     private static final PendingAction<FeedMenuRequest> pendingFeedMenuAction = new PendingAction<>();
     private static final PendingAction<QuickButton> pendingPostDetailAction = new PendingAction<>();
@@ -695,6 +696,10 @@ public final class QuickButtonsPatch {
      */
     public static boolean useNewShareSheet(boolean original) {
         return original || !pendingShareSheetClicks.isEmpty();
+    }
+
+    static boolean isQuickButtonShareSheet(Object eventHandler) {
+        return isPatchIncluded() && isEnabled() && shareSheetClicks.get(eventHandler) != null;
     }
 
     /**
