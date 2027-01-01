@@ -560,6 +560,7 @@ public final class GhostPlayPatch {
         return FlyoutUtils.addFlyoutButton(
                 flyoutPanel,
                 icon,
+                "morphe_ghost_play_flyout_action",
                 str("morphe_ghost_play_flyout_action"),
                 v -> {
                     FlyoutUtils.dismissFlyout();

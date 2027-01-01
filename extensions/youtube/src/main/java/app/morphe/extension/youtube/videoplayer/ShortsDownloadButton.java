@@ -40,6 +40,11 @@ public final class ShortsDownloadButton {
             : "yt_outline_download_black_24";
 
     /**
+     * Id of the download item, which has the same place in the order of the menu items as the download item of the app.
+     */
+    public static final String ITEM_ID = "morphe_download";
+
+    /**
      * Duration of a video, such as 6:01 or 1:02:03, at the start of a text of the card.
      */
     private static final Pattern DURATION_PATTERN = Pattern.compile("(?:^|❙)\\d{1,2}(?::[0-5]\\d){1,2}");
@@ -94,7 +99,7 @@ public final class ShortsDownloadButton {
 
             // The menus leave out the download item of the app when its text is hidden
             // by "Hide feed flyout menu", so this item is left out as well.
-            String text = str("morphe_download");
+            String text = str(ITEM_ID);
             if (!isShort && Settings.HIDE_FEED_FLYOUT_MENU.get()) {
                 if (LayoutComponentsFilter.isFlyoutMenuFiltered(text)) {
                     return nextButtonIndex;
@@ -120,8 +125,8 @@ public final class ShortsDownloadButton {
             };
             // The app can bind its download item after this item is added.
             return isShort
-                    ? FlyoutUtils.addFlyoutButton(flyoutPanel, downloadIcon, text, onClick, nextButtonIndex)
-                    : FlyoutUtils.addFlyoutSaveButton(flyoutPanel, downloadIcon, text, onClick, nextButtonIndex, true);
+                    ? FlyoutUtils.addFlyoutButton(flyoutPanel, downloadIcon, ITEM_ID, text, onClick, nextButtonIndex)
+                    : FlyoutUtils.addFlyoutSaveButton(flyoutPanel, downloadIcon, ITEM_ID, text, onClick, nextButtonIndex, true);
         } catch (Exception ex) {
             Logger.printException(() -> "addFlyoutButton failure", ex);
             return nextButtonIndex;

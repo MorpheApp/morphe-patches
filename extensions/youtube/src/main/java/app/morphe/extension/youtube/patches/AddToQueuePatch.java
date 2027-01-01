@@ -128,6 +128,7 @@ public final class AddToQueuePatch {
         return FlyoutUtils.addFlyoutButton(
                 flyoutPanel,
                 queueButtonDrawable,
+                "morphe_queue_flyout_title",
                 queueButtonName,
                 // Added to the end of the queue, as the item does not say otherwise.
                 v -> flyoutButtonClickLogic(
@@ -206,6 +207,7 @@ public final class AddToQueuePatch {
         return FlyoutUtils.addFlyoutButton(
                 flyoutPanel,
                 queueButtonDrawable,
+                originalName,
                 text,
                 v -> flyoutButtonClickLogic(originalName, videoId),
                 index
@@ -226,6 +228,7 @@ public final class AddToQueuePatch {
             index = FlyoutUtils.addFlyoutButton(
                     flyoutPanel,
                     queueButtonDrawable,
+                    "morphe_queue_title",
                     str("morphe_local_queue_open", size),
                     v -> {
                         FlyoutUtils.dismissFlyout();

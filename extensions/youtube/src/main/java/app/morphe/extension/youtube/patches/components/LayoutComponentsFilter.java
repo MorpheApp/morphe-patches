@@ -3227,6 +3227,19 @@ public final class LayoutComponentsFilter extends Filter {
     }
 
     /**
+     * The filter also has the items Morphe adds to the menus of feed videos.
+     *
+     * @param menuTitle Name of the item, without a changing part such as the size of the queue.
+     */
+    public static boolean shouldHideInjectedFeedFlyoutItem(String menuTitle) {
+        if (!isPatchIncluded() || !Settings.HIDE_FEED_FLYOUT_MENU.get()) {
+            return false;
+        }
+        flyoutMenuNames.add(menuTitle);
+        return isFlyoutMenuFiltered(menuTitle);
+    }
+
+    /**
      * The download item shows a placeholder while the state of the download is loaded in the background,
      * and the app then replaces the placeholder with the items of that state, such as the download item
      * or the items of a downloaded video. The placeholder is therefore never filtered, otherwise the menu

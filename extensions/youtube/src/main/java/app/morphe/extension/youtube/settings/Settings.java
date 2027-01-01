@@ -299,6 +299,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<QueueButtonMode> NATIVE_QUEUE_THUMBNAIL = new EnumSetting<>("morphe_native_queue_thumbnail", QueueButtonMode.OFF, true, new NativeQueueAvailability());
     public static final StringSetting QUEUE_PLAYLIST_ID = new StringSetting("morphe_queue_playlist_id", "");
     public static final BooleanSetting OPEN_CHANNEL_OF_LIVE_AVATAR = new BooleanSetting("morphe_open_channel_of_live_avatar", FALSE);
+    public static final StringSetting FEED_FLYOUT_ORDER = new StringSetting("morphe_feed_flyout_order", "", true);
+    public static final StringSetting FEED_FLYOUT_ORDER_DISCOVERED = new StringSetting("morphe_feed_flyout_order_discovered", "", false, ImportExport.EXCLUDE);
     public static final BooleanSetting FEED_MENU_OPEN_CHANNEL = new BooleanSetting("morphe_feed_menu_open_channel", FALSE);
     public static final BooleanSetting FEED_LONG_PRESS_MENU = new BooleanSetting("morphe_feed_long_press_menu", FALSE, true);
     public static final BooleanSetting FEED_WATCH_LATER_BUTTON = new BooleanSetting("morphe_feed_watch_later_button", FALSE, true);
