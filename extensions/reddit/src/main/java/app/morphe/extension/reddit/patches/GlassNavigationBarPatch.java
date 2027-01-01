@@ -718,6 +718,28 @@ public final class GlassNavigationBarPatch {
     /**
      * Injection point.
      *
+     * @param original Bottom padding of the toast in dp.
+     */
+    public static float getToastBottomPadding(float original) {
+        if (!GLASS_ENABLED) {
+            return original;
+        }
+
+        try {
+            // The bar can scroll back into view before the toast disappears.
+            if (isBarPillActive() && GlassNavigationBarSearchButton.canShowBottomNav()) {
+                return Math.max(original, (barHeightPx - barCapsuleTopPx + getLift()) / getDensity());
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getToastBottomPadding failure", ex);
+        }
+
+        return original;
+    }
+
+    /**
+     * Injection point.
+     *
      * @param modifier Modifier of the create chat button, which is at the bottom of its screen.
      * @param source   Chat view source of the screen of the button.
      */
@@ -1144,7 +1166,7 @@ public final class GlassNavigationBarPatch {
      * Injection point.
      */
     public static void onScreenAttached(Object screen, @Nullable View view) {
-        if (!SEARCH_BUTTON_ENABLED) {
+        if (!GLASS_ENABLED) {
             return;
         }
 
@@ -1165,7 +1187,7 @@ public final class GlassNavigationBarPatch {
      * Injection point.
      */
     public static void onScreenDetached(Object screen, @Nullable View view) {
-        if (!SEARCH_BUTTON_ENABLED) {
+        if (!GLASS_ENABLED) {
             return;
         }
 
@@ -1189,7 +1211,7 @@ public final class GlassNavigationBarPatch {
      *               before {@link #setShowBottomNav(boolean)} is called with its state.
      */
     public static void setComposingScreen(Object screen) {
-        if (!SEARCH_BUTTON_ENABLED) {
+        if (!GLASS_ENABLED) {
             return;
         }
 
@@ -1206,7 +1228,7 @@ public final class GlassNavigationBarPatch {
      * @param show If the current screen shows the bottom navigation bar.
      */
     public static void setShowBottomNav(boolean show) {
-        if (!SEARCH_BUTTON_ENABLED) {
+        if (!GLASS_ENABLED) {
             return;
         }
 
