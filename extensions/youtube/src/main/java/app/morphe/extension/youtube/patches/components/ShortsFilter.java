@@ -41,6 +41,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
@@ -162,6 +163,12 @@ public final class ShortsFilter extends Filter {
     private static final int VIDEO_TITLE_MODEL = 1080;
     private static final int AUTO_DUBBED_LABEL_MODEL = 1147;
     private static final int SUGGESTED_ACTION_MODEL = 1209;
+    /**
+     * Icon of the prompts to remix the Short, such as "Remix this scene". It can be an icon of the app,
+     * or an image such as the icons of the effects.
+     */
+    private static final Pattern REMIX_ICON = Pattern.compile(
+            "(?:yt_[a-z_]*|ic_)remix_|gstatic\\.com/youtube/[\\w./-]*(?:remix|reimagine)");
     private static final int CHANNEL_BAR_MODEL = 1213;
     private static final int CHANNEL_BAR_SUBSCRIBE_FIELD = 3;
     private static final int CHANNEL_BAR_JOIN_FIELD = 4;
@@ -1638,8 +1645,15 @@ public final class ShortsFilter extends Filter {
         } else if (ProtoNode.field(model, AUTO_DUBBED_LABEL_MODEL) != null) {
             hide = Settings.HIDE_SHORTS_AUTO_DUBBED_LABEL.get();
         } else if (ProtoNode.field(model, SUGGESTED_ACTION_MODEL) != null) {
+            // The element of the overlay also has the icon of the Remix action button,
+            // so the prompts to remix the Short are only searched in the suggested action.
+            String strings = new BufferAsciiStrings(item.getPayload()).getStrings();
+            final boolean remixPrompt = REMIX_ICON.matcher(strings).find();
             hide = isEverySuggestedActionFilterEnabled()
+                    || (remixPrompt && Settings.HIDE_SHORTS_REMIX_BUTTON.get())
                     || suggestedActionsBuffer.check(item.getPayload()).isFiltered();
+            Logger.printDebug(() -> "Suggested action of the Short hidden: " + hide
+                    + " remix prompt: " + remixPrompt + " strings: " + strings);
         } else if (ProtoNode.field(model, CAROUSEL_MODEL) != null) {
             List<ProtoNode> labels = getItems(getFields(model, CAROUSEL_MODEL));
             int hidden = 0;
