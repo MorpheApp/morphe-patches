@@ -269,6 +269,11 @@ public final class RenderNextElementsPatch {
     private static final String SHORTS_CELL_IDENTIFIER = "shorts_video_cell.e";
 
     /**
+     * The start of the identifier of a video shown as a card, whose title is below the thumbnail.
+     */
+    private static final String CARD_IDENTIFIER = "lockup.e";
+
+    /**
      * The sizes RenderNext first measured the Shorts of a grid with, mapped to the height it measured them with again,
      * see {@link #onShortHeightSettled(Size, int)}. Used only on the main thread.
      */
@@ -768,7 +773,7 @@ public final class RenderNextElementsPatch {
      * Measures a RenderNext text again, and resizes its element if the text size changed.
      * RenderNext sometimes also adds the position of a text over an image to the height of the element, such as
      * the title over the thumbnail of a Short, which leaves an empty space below it. The element keeps its height then,
-     * as the number of lines of such a text does not change it.
+     * as the number of lines of such a text does not change it. The cards always change their height.
      * Must be called on the main thread.
      *
      * @param view The view that draws the text paint unit.
@@ -779,7 +784,12 @@ public final class RenderNextElementsPatch {
                 && unit instanceof PaintUnitInterface paintUnit) {
             ElementSize size = measuredSizes.get(tree);
             byte[] element = processorElements.get(tree);
-            final boolean overImage = isOverImage(root, getBoundsInRoot(root, view, getBounds(view, unit)));
+            Rect textBounds = getBoundsInRoot(root, view, getBounds(view, unit));
+            // The cards can have an image behind the texts below the thumbnail, such as the avatar glow or the blurred
+            // thumbnail of an A/B test. The lines of these texts change the height of the card.
+            String identifier = findElementIdentifier(element);
+            final boolean isCard = identifier != null && identifier.startsWith(CARD_IDENTIFIER);
+            final boolean overImage = !isCard && isOverImage(root, textBounds);
             // The list can pass the same element again.
             final boolean measured = size != null && Arrays.equals(size.element, element);
             if (overImage && measured && getRelayoutSize(element) == null) {
@@ -787,7 +797,8 @@ public final class RenderNextElementsPatch {
             }
             Logger.printDebug(() -> "Measuring text again of RenderNext element: " + describeElement(element)
                     + " size: " + root.getMeasuredWidth() + 'x' + root.getMeasuredHeight()
-                    + " over image: " + overImage + " size known: " + measured);
+                    + " over image: " + overImage + " size known: " + measured + " text: " + textBounds
+                    + " images: " + getImageBounds(root));
             tree.patch_relayoutNode(paintUnit.patch_getNodeId());
         }
     }
@@ -823,6 +834,22 @@ public final class RenderNextElementsPatch {
             }
         }
         return false;
+    }
+
+    /**
+     * @return Where the view and its child views draw images, each relative to the view that draws it, for the logs.
+     */
+    private static String getImageBounds(View view) {
+        StringBuilder bounds = new StringBuilder();
+        for (DrawnImage image : getDrawnImages(view)) {
+            bounds.append(image.bounds().toShortString()).append(image.drawable() == null ? "empty " : " ");
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                bounds.append(getImageBounds(group.getChildAt(i)));
+            }
+        }
+        return bounds.toString();
     }
 
     /**
