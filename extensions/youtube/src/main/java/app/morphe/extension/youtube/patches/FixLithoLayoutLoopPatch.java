@@ -8,6 +8,7 @@
 package app.morphe.extension.youtube.patches;
 
 import android.annotation.SuppressLint;
+import android.content.res.Configuration;
 import android.os.SystemClock;
 import android.support.v7.widget.RecyclerView;
 import android.view.MotionEvent;
@@ -71,6 +72,49 @@ public final class FixLithoLayoutLoopPatch {
      * When the main thread started to wait for a layout. Accessed only on the main thread.
      */
     private static long layoutWaitStartTime;
+
+    /**
+     * Screen size the Litho elements are laid out with. Accessed only on the main thread.
+     */
+    private static int elementsScreenWidthDp;
+    private static int elementsScreenHeightDp;
+
+    /**
+     * Injection point.
+     * Called when the app updates the screen size of the Litho elements.
+     */
+    public static void onElementsScreenSizeUpdated(Configuration configuration) {
+        final int width = configuration.screenWidthDp;
+        final int height = configuration.screenHeightDp;
+        if (elementsScreenWidthDp == width && elementsScreenHeightDp == height) return;
+
+        final int previousWidth = elementsScreenWidthDp;
+        final int previousHeight = elementsScreenHeightDp;
+        Logger.printDebug(() -> "Screen size of the elements updated from: " + previousWidth + "x" + previousHeight
+                + "dp to: " + width + "x" + height + "dp");
+
+        elementsScreenWidthDp = width;
+        elementsScreenHeightDp = height;
+    }
+
+    /**
+     * Injection point.
+     * The app updates the screen size of the Litho elements only if the orientation is not the last orientation,
+     * and the app is not in picture-in-picture.
+     *
+     * @return The last orientation, or an undefined orientation if the elements have another screen size.
+     */
+    public static int getLastOrientation(Configuration configuration, int lastOrientation) {
+        final int width = configuration.screenWidthDp;
+        final int height = configuration.screenHeightDp;
+        if (elementsScreenWidthDp == width && elementsScreenHeightDp == height) return lastOrientation;
+
+        Logger.printDebug(() -> "Screen size changed to: " + width + "x" + height + "dp orientation: "
+                + configuration.orientation + " last orientation: " + lastOrientation
+                + " size of the elements: " + elementsScreenWidthDp + "x" + elementsScreenHeightDp + "dp");
+
+        return Configuration.ORIENTATION_UNDEFINED;
+    }
 
     /**
      * Injection point.

@@ -22,6 +22,7 @@ import app.morphe.patches.shared.misc.litho.context.conversionContextPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_21_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_28_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_34_or_greater
@@ -234,6 +235,33 @@ val fixLithoLayoutLoopPatch = patch(
                     it.instructionMatches.first().index,
                     "invoke-static { }, $EXTENSION_CLASS->onLayoutWaitStarted()V"
                 )
+            }
+        }
+
+        // The elements keep the screen size of the last orientation change. A small floating window in landscape
+        // that is restored on a tablet in landscape does not change the orientation, and the pages opened
+        // from then on are laid out for the small window until the app is restarted.
+        if (is_21_21_or_greater) {
+            ActivityConfigurationChangedFingerprint.let {
+                it.instructionMatches.last().getMethodCalled().addInstruction(
+                    0,
+                    "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->" +
+                            "onElementsScreenSizeUpdated(Landroid/content/res/Configuration;)V"
+                )
+
+                it.method.apply {
+                    val orientationIndex = it.instructionMatches[1].index
+                    val orientationRegister =
+                        getInstruction<TwoRegisterInstruction>(orientationIndex).registerA
+
+                    addInstructions(
+                        orientationIndex + 1,
+                        """
+                            invoke-static { p1, v$orientationRegister }, $EXTENSION_CLASS->getLastOrientation(Landroid/content/res/Configuration;I)I
+                            move-result v$orientationRegister
+                        """
+                    )
+                }
             }
         }
 

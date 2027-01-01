@@ -256,3 +256,29 @@ internal object PressLightMountFingerprint : Fingerprint(
         )
     )
 )
+
+/**
+ * Updates the screen size of the Litho elements only after an orientation change, and not in picture-in-picture.
+ * YouTube 21.21+.
+ */
+internal const val UPDATE_SCREEN_SIZE_ONLY_AFTER_ORIENTATION_CHANGE_FLAG = 45789086L
+
+/**
+ * Updates the screen size and the orientation that the Litho elements are laid out with.
+ */
+internal object ActivityConfigurationChangedFingerprint : Fingerprint(
+    name = "onConfigurationChanged",
+    returnType = "V",
+    parameters = listOf("Landroid/content/res/Configuration;"),
+    filters = listOf(
+        literal(UPDATE_SCREEN_SIZE_ONLY_AFTER_ORIENTATION_CHANGE_FLAG),
+        // Orientation of the last update.
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I"),
+        opcode(Opcode.IF_EQ, location = MatchAfterImmediately()),
+        // Updates the elements.
+        methodCall(
+            parameters = listOf("Landroid/content/res/Configuration;", "Landroid/content/Context;"),
+            returnType = "V"
+        )
+    )
+)

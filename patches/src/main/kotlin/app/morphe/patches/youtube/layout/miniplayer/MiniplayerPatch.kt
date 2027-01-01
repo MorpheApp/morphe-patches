@@ -569,6 +569,43 @@ val miniplayerPatch = patch(
 
         // endregion
 
+        // region Width after the window gets larger.
+
+        // The miniplayer gets smaller if it does not fit in the window, such as a floating window or
+        // split screen, but it stays small after the window gets larger again.
+        MiniplayerLayoutWidthFingerprint.let {
+            it.instructionMatches[3].getMethodCalled().apply {
+                findReturnIndicesReversed().forEach { index ->
+                    val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                    addInstructionsAtControlFlowLabel(
+                        index,
+                        "invoke-static { v$register }, $EXTENSION_CLASS->onDefaultWidthCalculated(I)V"
+                    )
+                }
+            }
+
+            it.method.apply {
+                val widthIndex = it.instructionMatches.first().index
+                val widthRegister = getInstruction<TwoRegisterInstruction>(widthIndex).registerA
+
+                addInstructions(
+                    widthIndex + 1,
+                    """
+                        invoke-static { v$widthRegister }, $EXTENSION_CLASS->getMiniplayerWidthToFit(I)I
+                        move-result v$widthRegister
+                    """
+                )
+
+                addInstruction(
+                    0,
+                    "invoke-static { p1, p2 }, $EXTENSION_CLASS->onMiniplayerLayout(II)V"
+                )
+            }
+        }
+
+        // endregion
+
         // region List rebuilt after exiting fullscreen.
 
         // After an orientation change a list is detached and attached again the next time its
