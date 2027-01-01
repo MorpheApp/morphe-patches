@@ -1657,7 +1657,7 @@ public final class SkipBridge {
                 int mode = deck.performanceMode();
                 if (mode >= 0) builder.setPerformanceMode(mode);
                 track = builder.build();
-                int got = track.getPerformanceMode();
+                int got = CrossfadeLog.enabled() ? track.getPerformanceMode() : mode;
                 if (mode >= 0 && got != mode) {
                     CrossfadeLog.info(() -> "skip bridge: " + id + " plays in performance mode " + got
                             + ", the player's is " + mode + ": the effects may sound on one of them only");

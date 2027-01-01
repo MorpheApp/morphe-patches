@@ -274,7 +274,7 @@ public final class MediaTap {
                 Stream eldest = it.next();
                 it.remove();
                 StreamPackets.Headers.keepLater(eldest);
-                CrossfadeLog.info("media tap let go of " + eldest.describe());
+                CrossfadeLog.info(() -> "media tap let go of " + eldest.describe());
             }
             return s;
         }
