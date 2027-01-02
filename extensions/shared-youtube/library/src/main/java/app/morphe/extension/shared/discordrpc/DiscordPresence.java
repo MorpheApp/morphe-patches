@@ -84,7 +84,7 @@ final class DiscordPresence {
         putIfNotBlank(activity, "state", renderTemplate(
                 SharedYouTubeSettings.DISCORD_RPC_STATE_TEMPLATE, track));
 
-        if ((playing || SharedYouTubeSettings.DISCORD_RPC_FREEZE_WHEN_PAUSED.get())
+        if ((playing || (SharedYouTubeSettings.DISCORD_RPC_FREEZE_WHEN_PAUSED.get() && track.durationMs > 0))
                 && SharedYouTubeSettings.DISCORD_RPC_SHOW_TIMESTAMPS.get()) {
             JSONObject timestamps = new JSONObject().put("start", startTimeMs);
             if (track.durationMs > 0) {
