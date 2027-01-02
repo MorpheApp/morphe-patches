@@ -35,6 +35,8 @@ public class DiscordPresenceTest {
         SharedYouTubeSettings.DISCORD_RPC_STATE_TEMPLATE.resetToDefault();
         SharedYouTubeSettings.DISCORD_RPC_BUTTON_LABEL.resetToDefault();
         SharedYouTubeSettings.DISCORD_RPC_SHOW_ALBUM.resetToDefault();
+        SharedYouTubeSettings.DISCORD_RPC_LINK_AUTHOR.resetToDefault();
+        SharedYouTubeSettings.DISCORD_RPC_TIMESTAMPS_WHEN_PAUSED.resetToDefault();
     }
 
     @Test
@@ -69,6 +71,28 @@ public class DiscordPresenceTest {
         for (String key : new String[]{"timestamps", "details_url", "buttons", "metadata", "state"}) {
             assertFalse(key, activity.has(key));
         }
+    }
+
+    @Test
+    public void pausedTrackWithTime() throws JSONException {
+        assertFalse(DiscordPresence.activity(TRACK, false, 5000, null, false).has("timestamps"));
+
+        SharedYouTubeSettings.DISCORD_RPC_TIMESTAMPS_WHEN_PAUSED.save(true);
+        assertTrue(DiscordPresence.activity(TRACK, false, 5000, null, false).has("timestamps"));
+        Track liveStream = new Track("Title", "Artist", "", "aqz-KE-bpKQ", 0);
+        assertFalse(DiscordPresence.activity(liveStream, false, 5000, null, false).has("timestamps"));
+    }
+
+    @Test
+    public void authorLinkFitsTheLimit() throws JSONException {
+        assertFalse(DiscordPresence.activity(TRACK, true, 0, null, false).has("state_url"));
+
+        SharedYouTubeSettings.DISCORD_RPC_LINK_AUTHOR.save(true);
+        Track track = new Track("Title", "A & B", "", "", 0);
+        assertTrue(DiscordPresence.activity(track, true, 0, null, false)
+                .getString("state_url").endsWith("=A+%26+B"));
+        Track longAuthor = new Track("Title", "あ".repeat(40), "", "", 0);
+        assertFalse(DiscordPresence.activity(longAuthor, true, 0, null, false).has("state_url"));
     }
 
     @Test

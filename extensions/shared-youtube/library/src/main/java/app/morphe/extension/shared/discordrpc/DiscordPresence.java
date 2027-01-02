@@ -15,6 +15,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import app.morphe.extension.shared.requests.UrlEncoding;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.StringSetting;
 
@@ -36,10 +37,14 @@ final class DiscordPresence {
     private static final String TRACK_URL = IS_YOUTUBE_MUSIC
             ? "https://music.youtube.com/watch?v="
             : "https://www.youtube.com/watch?v=";
+    private static final String SEARCH_URL = IS_YOUTUBE_MUSIC
+            ? "https://music.youtube.com/search?q="
+            : "https://www.youtube.com/results?search_query=";
 
     // Field limits of Discord activities.
     private static final int MAX_TEXT_LENGTH = 128;
     private static final int MAX_BUTTON_LABEL_LENGTH = 32;
+    private static final int MAX_URL_LENGTH = 256;
 
     private DiscordPresence() {
     }
@@ -60,10 +65,18 @@ final class DiscordPresence {
         }
         JSONObject activity = new JSONObject()
                 .put("name", truncate(name, MAX_TEXT_LENGTH))
-                .put("type", ACTIVITY_TYPE);
-        if (trackUrl != null) {
+                .put("type", ACTIVITY_TYPE)
+                .put("status_display_type", SharedYouTubeSettings.DISCORD_RPC_STATUS_TEXT.get().displayType);
+        if (trackUrl != null && SharedYouTubeSettings.DISCORD_RPC_LINK_TITLE.get()) {
             // Makes the first line a link to the track.
             activity.put("details_url", trackUrl);
+        }
+        if (SharedYouTubeSettings.DISCORD_RPC_LINK_AUTHOR.get() && !track.author.isBlank()) {
+            // Makes the second line a link to a search for the author.
+            String searchUrl = SEARCH_URL + UrlEncoding.encode(track.author);
+            if (searchUrl.length() <= MAX_URL_LENGTH) {
+                activity.put("state_url", searchUrl);
+            }
         }
         if (!local) {
             // The local Discord app knows the application from the connection.
@@ -75,7 +88,10 @@ final class DiscordPresence {
         putIfNotBlank(activity, "state", renderTemplate(
                 SharedYouTubeSettings.DISCORD_RPC_STATE_TEMPLATE, track));
 
-        if (playing && SharedYouTubeSettings.DISCORD_RPC_SHOW_TIMESTAMPS.get()) {
+        // Discord always keeps counting. Without an end, the time of a paused track would never stop.
+        final boolean showTime = playing || (track.durationMs > 0
+                && SharedYouTubeSettings.DISCORD_RPC_TIMESTAMPS_WHEN_PAUSED.get());
+        if (showTime && SharedYouTubeSettings.DISCORD_RPC_SHOW_TIMESTAMPS.get()) {
             JSONObject timestamps = new JSONObject().put("start", startTimeMs);
             if (track.durationMs > 0) {
                 timestamps.put("end", startTimeMs + track.durationMs);

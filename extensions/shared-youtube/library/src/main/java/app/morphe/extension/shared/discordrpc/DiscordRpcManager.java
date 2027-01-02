@@ -7,6 +7,8 @@
 
 package app.morphe.extension.shared.discordrpc;
 
+import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC;
+
 import android.media.session.PlaybackState;
 import android.os.SystemClock;
 
@@ -17,6 +19,7 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
@@ -60,7 +63,19 @@ final class DiscordRpcManager {
      * A playback position that differs more than this from the expected one is a seek.
      */
     private static final long SEEK_TOLERANCE_MS = 2_000;
+    /**
+     * Longest time a new track waits for the other half of its metadata.
+     */
+    private static final long INCOMPLETE_TRACK_DELAY_MS = 2_000;
+    /**
+     * Time before the channel of a track is checked again, if the check failed.
+     */
+    private static final long EXCLUDED_RETRY_MS = 30_000;
     private static final int MAX_CACHED_ARTWORK = 64;
+    /**
+     * Longest time the previous track stays on the profile while the artwork is looked up.
+     */
+    private static final long MAX_ARTWORK_WAIT_MS = 3_000;
     /**
      * Creating the animated artwork takes a few seconds, so it is not done for skipped tracks.
      */
@@ -106,6 +121,11 @@ final class DiscordRpcManager {
     // Main thread.
     @Nullable
     private Track track;
+    /**
+     * New track that waits for the other half of its metadata, or null.
+     */
+    @Nullable
+    private Track incompleteTrack;
     private boolean playing;
     private long startTimeMs;
     /**
@@ -138,6 +158,10 @@ final class DiscordRpcManager {
             = Utils.createSizeRestrictedMap(MAX_CACHED_ARTWORK, true);
     @Nullable
     private String artworkLookupId;
+    /**
+     * If the running lookup takes too long, and the track is shown without artwork meanwhile.
+     */
+    private boolean artworkLookupSlow;
     @Nullable
     private String failedArtworkId;
     /**
@@ -170,13 +194,44 @@ final class DiscordRpcManager {
      * so a refused new token does not refresh again and again.
      */
     private boolean refreshedAfterRefusal;
+    /**
+     * Video id and excluded channels of the last check, or null if there is none.
+     */
+    @Nullable
+    private String excludedCheck;
+    /**
+     * Result of the last check, or null while it runs.
+     */
+    @Nullable
+    private Boolean excludedCheckResult;
 
+    /**
+     * The app sets the title and the video id of a new track one after the other. Until both have
+     * changed, the track has the link, artwork and channel of another track and is not shown.
+     */
     void onTrackChanged(Track newTrack) {
         Utils.verifyOnMainThread();
-        if (!newTrack.equals(track)) {
-            track = newTrack;
-            publish();
+        if (newTrack.equals(incompleteTrack)) return;
+        incompleteTrack = null;
+        if (newTrack.equals(track)) return;
+
+        if (track != null && track.videoId.equals(newTrack.videoId) != track.hasSameTitle(newTrack)) {
+            incompleteTrack = newTrack;
+            // Also shown if nothing else changes, such as for the next local file, which has no video id.
+            Utils.runOnMainThreadDelayed(() -> {
+                if (newTrack == incompleteTrack) {
+                    setTrack(newTrack);
+                }
+            }, INCOMPLETE_TRACK_DELAY_MS);
+        } else {
+            setTrack(newTrack);
         }
+    }
+
+    private void setTrack(Track newTrack) {
+        incompleteTrack = null;
+        track = newTrack;
+        publish();
     }
 
     void setAnimatedArtwork(String videoId, @Nullable AnimatedArtworkSource source) {
@@ -195,6 +250,7 @@ final class DiscordRpcManager {
 
     void clearPresence() {
         Utils.verifyOnMainThread();
+        incompleteTrack = null;
         if (track != null) {
             track = null;
             executor.execute(this::cancelAnimatedArtworkTask);
@@ -240,9 +296,11 @@ final class DiscordRpcManager {
      */
     void disconnect() {
         Utils.verifyOnMainThread();
+        incompleteTrack = null;
         if (!active) return;
         active = false;
         executor.execute(() -> {
+            excludedCheck = null;
             cancelPendingUpdate();
             cancelAnimatedArtworkTask();
             lastPayload = null;
@@ -253,6 +311,8 @@ final class DiscordRpcManager {
 
     private void publish() {
         active = true;
+        // The new track is shown soon, and an update now would delay it because of the rate limit.
+        if (incompleteTrack != null) return;
         state = new State(track, playing, startTimeMs);
         executor.execute(this::requestUpdate);
     }
@@ -345,7 +405,17 @@ final class DiscordRpcManager {
             State current = state;
             Track currentTrack = current.track;
             JSONObject activity = null;
-            if (currentTrack != null && (current.playing || !SharedYouTubeSettings.DISCORD_RPC_HIDE_WHEN_PAUSED.get())) {
+            if (currentTrack != null && (current.playing
+                    || SharedYouTubeSettings.DISCORD_RPC_FREEZE_WHEN_PAUSED.get()
+                    || !SharedYouTubeSettings.DISCORD_RPC_HIDE_WHEN_PAUSED.get())) {
+                Boolean excluded = isExcluded(currentTrack);
+                // Updates again when the check is done.
+                if (excluded == null) return;
+                if (excluded) currentTrack = null;
+            } else {
+                currentTrack = null;
+            }
+            if (currentTrack != null) {
                 String artworkId = currentTrack.getArtworkId();
                 // Only a login can upload the animated artwork, and the cover of a local file.
                 String image = token == null ? null : getAnimatedArtwork(currentTrack.videoId, token);
@@ -360,7 +430,7 @@ final class DiscordRpcManager {
                 if (image == null && canLookUp && !artworkId.equals(failedArtworkId)) {
                     // Updates again when the artwork is found.
                     lookUpArtwork(currentTrack, token);
-                    return;
+                    if (!artworkLookupSlow) return;
                 }
                 activity = DiscordPresence.activity(currentTrack, current.playing,
                         current.startTimeMs, image, useApp);
@@ -381,6 +451,61 @@ final class DiscordRpcManager {
     }
 
     /**
+     * @return If the artist or channel of the track is excluded, or null if it is not known yet
+     *         and the presence updates again when it is.
+     */
+    @Nullable
+    private Boolean isExcluded(Track track) {
+        String excludedAuthors = SharedYouTubeSettings.DISCORD_RPC_EXCLUDED_AUTHORS.get();
+        if (ExcludedAuthors.isNameExcluded(excludedAuthors, track.author, IS_YOUTUBE_MUSIC)) {
+            return true;
+        }
+        Set<String> channels = ExcludedAuthors.parseChannels(excludedAuthors);
+        // A local file has no channel.
+        if (channels.isEmpty() || track.videoId.isEmpty()) return false;
+
+        String check = track.videoId + channels;
+        if (!check.equals(excludedCheck)) {
+            excludedCheck = check;
+            excludedCheckResult = null;
+            Utils.runOnBackgroundThread(() -> {
+                Boolean result = null;
+                try {
+                    result = ExcludedAuthors.isVideoExcluded(track.videoId, channels);
+                } catch (IOException ex) {
+                    Logger.printInfo(() -> "Could not check the channel of: " + track.videoId, ex);
+                } catch (Exception ex) {
+                    Logger.printException(() -> "Could not check the channel of: " + track.videoId, ex);
+                }
+                Boolean excluded = result;
+                executor.execute(() -> onExcludedChecked(check, excluded));
+            });
+        }
+        return excludedCheckResult;
+    }
+
+    /**
+     * @param excluded Null if the check failed.
+     */
+    private void onExcludedChecked(String check, @Nullable Boolean excluded) {
+        // The track changed, or the presence was disconnected.
+        if (!check.equals(excludedCheck)) return;
+
+        // Not shown if the check failed, since the channel can be an excluded one.
+        excludedCheckResult = excluded == null || excluded;
+        requestUpdate();
+
+        if (excluded == null) {
+            executor.schedule(() -> {
+                if (check.equals(excludedCheck)) {
+                    excludedCheck = null;
+                    requestUpdate();
+                }
+            }, EXCLUDED_RETRY_MS, TimeUnit.MILLISECONDS);
+        }
+    }
+
+    /**
      * @param token Access token to also look up the asset key for the gateway,
      *              or null to only look up the URL for the Discord app. Never null for a local file.
      */
@@ -389,6 +514,13 @@ final class DiscordRpcManager {
         if (artworkLookupId != null) return;
         String artworkId = track.getArtworkId();
         artworkLookupId = artworkId;
+        artworkLookupSlow = false;
+        executor.schedule(() -> {
+            if (artworkId.equals(artworkLookupId)) {
+                artworkLookupSlow = true;
+                requestUpdate();
+            }
+        }, MAX_ARTWORK_WAIT_MS, TimeUnit.MILLISECONDS);
 
         Utils.runOnBackgroundThread(() -> {
             String url = null;
@@ -414,6 +546,7 @@ final class DiscordRpcManager {
             UploadedImage foundCover = cover;
             executor.execute(() -> {
                 artworkLookupId = null;
+                artworkLookupSlow = false;
                 if (foundUrl != null) {
                     artworkUrls.put(artworkId, foundUrl);
                 }

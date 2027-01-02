@@ -160,11 +160,15 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_discord_rpc_activity_name_entry_title">Video title</string>
     <string name="morphe_discord_rpc_button_label_summary">Text of the button that opens the video</string>
     <string name="morphe_discord_rpc_placeholders_summary">Placeholders: {video.name}, {channel.name}</string>
+    <string name="morphe_discord_rpc_excluded_authors_title">Excluded channels</string>
+    <string name="morphe_discord_rpc_excluded_authors_summary">Videos of these channels are not shown on your profile. Enter exact names, links, handles or channel IDs, separated by new lines</string>
     <string name="morphe_discord_rpc_hide_when_paused_summary">Remove the video from your profile while playback is paused</string>
     <string name="morphe_discord_rpc_animated_artwork_title">Show animated preview</string>
     <string name="morphe_discord_rpc_animated_artwork_summary">"Show a short animated preview of the video instead of its thumbnail, if the video has one
 
 Requires logging in with your Discord account"</string>
+    <string name="morphe_discord_rpc_link_author_summary">The second line on your profile opens a search for the channel</string>
+    <string name="morphe_discord_rpc_link_title_summary">The first line on your profile opens the video</string>
     <string name="morphe_discord_rpc_show_buttons_summary">Show a button that opens the video in YouTube</string>
     <string name="morphe_discord_rpc_show_timestamps_summary">Show the elapsed and remaining time of the video</string>
 

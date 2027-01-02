@@ -71,6 +71,21 @@ public final class DiscordRpcPatch {
     }
 
     /**
+     * Text of the presence that Discord shows below the user name in the member list.
+     */
+    public enum StatusText {
+        ACTIVITY_NAME(0),
+        FIRST_LINE(2),
+        SECOND_LINE(1);
+
+        final int displayType;
+
+        StatusText(int displayType) {
+            this.displayType = displayType;
+        }
+    }
+
+    /**
      * The custom activity name is only used if it is the chosen activity name.
      */
     public static final class CustomActivityNameAvailability implements Setting.Availability {

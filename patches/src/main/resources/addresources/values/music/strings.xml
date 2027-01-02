@@ -715,6 +715,8 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_discord_rpc_activity_name_entry_title">Song title</string>
     <string name="morphe_discord_rpc_button_label_summary">Text of the button that opens the track</string>
     <string name="morphe_discord_rpc_placeholders_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
+    <string name="morphe_discord_rpc_excluded_authors_title">Excluded artists</string>
+    <string name="morphe_discord_rpc_excluded_authors_summary">Tracks of these artists are not shown on your profile. Enter exact names, links of artist pages, handles or channel IDs, separated by new lines. Links, handles and IDs only match the first artist of a track</string>
     <string name="morphe_discord_rpc_hide_when_paused_summary">Remove the track from your profile while playback is paused</string>
     <string name="morphe_music_discord_rpc_metadata_cleanup_title">Clean up metadata</string>
     <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Remove clutter such as \"Official Video\", \"Remastered\" and \"- Topic\"</string>
@@ -724,6 +726,8 @@ To keep it working during background playback, set the battery usage of YouTube 
 Requires logging in with your Discord account"</string>
     <string name="morphe_discord_rpc_show_album_title">Show album name</string>
     <string name="morphe_discord_rpc_show_album_summary">Show the album name with the artwork</string>
+    <string name="morphe_discord_rpc_link_author_summary">The second line on your profile opens a search for the artist</string>
+    <string name="morphe_discord_rpc_link_title_summary">The first line on your profile opens the track</string>
     <string name="morphe_discord_rpc_show_buttons_summary">Show a button that opens the track in YouTube Music</string>
     <string name="morphe_discord_rpc_show_timestamps_summary">Show the elapsed and remaining time of the track</string>
 

@@ -9,7 +9,6 @@
 package app.morphe.extension.shared.discordrpc;
 
 import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC;
-import static app.morphe.extension.shared.spoof.ClientType.WEB;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -29,7 +28,6 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.nio.charset.StandardCharsets;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -43,14 +41,11 @@ import app.morphe.extension.shared.utils.JsonUtils;
 final class TrackArtwork {
 
     private static final String PLAYER_URL = "https://music.youtube.com/youtubei/v1/player?prettyPrint=false";
-    private static final String CLIENT_NAME = "WEB_REMIX";
-    private static final String CLIENT_VERSION = "1.20260914.01.00";
     private static final String PREVIEW_VIDEO_FIELD = "contents.twoColumnSearchResultsRenderer.primaryContents"
             + ".sectionListRenderer.contents.itemSectionRenderer.contents.videoRenderer";
     private static final String PREVIEW_URL = "https://www.youtube.com/youtubei/v1/search?prettyPrint=false"
             + "&fields=" + PREVIEW_VIDEO_FIELD + ".videoId"
             + "," + PREVIEW_VIDEO_FIELD + ".richThumbnail.movingThumbnailRenderer.movingThumbnailDetails.thumbnails.url";
-    private static final int TIMEOUT_MS = 8_000;
     private static final int COVER_SIZE = 512;
     private static final int COVER_QUALITY = 80;
 
@@ -68,8 +63,7 @@ final class TrackArtwork {
         if (!IS_YOUTUBE_MUSIC) return "https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg";
 
         try {
-            JSONObject response = request(openConnection(PLAYER_URL), CLIENT_NAME, CLIENT_VERSION,
-                    new JSONObject().put("videoId", videoId));
+            JSONObject response = YouTubeApi.requestMusic(PLAYER_URL, new JSONObject().put("videoId", videoId));
             // The video does not have to be playable with this client, the details are still there.
             JSONObject details = JsonUtils.findObject(response, "videoDetails");
             String url = details == null ? null : getLargestSquareThumbnail(details);
@@ -109,10 +103,8 @@ final class TrackArtwork {
     @Nullable
     static byte[] fetchAnimatedPreview(String videoId) throws IOException, JSONException {
         Utils.verifyOffMainThread();
-        HttpURLConnection searchConnection = openConnection(PREVIEW_URL);
-        searchConnection.setRequestProperty("User-Agent", WEB.getUserAgent());
         // Without the quotes a video id that starts with a dash is excluded from the results.
-        JSONObject response = request(searchConnection, WEB.clientName, WEB.getClientVersion(),
+        JSONObject response = YouTubeApi.requestYouTube(PREVIEW_URL,
                 new JSONObject().put("query", '"' + videoId + '"'));
         String url = response == null ? null : findPreviewUrl(response, videoId);
         if (url == null) {
@@ -120,7 +112,7 @@ final class TrackArtwork {
             return null;
         }
 
-        HttpURLConnection connection = openConnection(url);
+        HttpURLConnection connection = YouTubeApi.openConnection(url);
         final int status = connection.getResponseCode();
         if (status != Requester.HTTP_STATUS_CODE_SUCCESS) {
             // Some videos have a link but no preview.
@@ -193,37 +185,5 @@ final class TrackArtwork {
         } finally {
             retriever.release();
         }
-    }
-
-    private static HttpURLConnection openConnection(String url) throws IOException {
-        HttpURLConnection connection = Requester.openConnection(url);
-        connection.setConnectTimeout(TIMEOUT_MS);
-        connection.setReadTimeout(TIMEOUT_MS);
-        return connection;
-    }
-
-    /**
-     * @param body Body of the request, without the context.
-     * @return The response, or null if the server did not accept the request.
-     */
-    @Nullable
-    private static JSONObject request(HttpURLConnection connection, String clientName, String clientVersion,
-                                      JSONObject body) throws IOException, JSONException {
-        connection.setRequestMethod("POST");
-        connection.setDoOutput(true);
-        connection.setRequestProperty("Content-Type", "application/json");
-        JSONObject client = new JSONObject()
-                .put("clientName", clientName)
-                .put("clientVersion", clientVersion);
-        body.put("context", new JSONObject().put("client", client));
-        Requester.writeBody(connection, body.toString().getBytes(StandardCharsets.UTF_8));
-
-        final int status = connection.getResponseCode();
-        if (status != Requester.HTTP_STATUS_CODE_SUCCESS) {
-            Logger.printDebug(() -> connection.getURL().getPath() + " request failed with HTTP " + status);
-            connection.disconnect();
-            return null;
-        }
-        return Requester.parseJSONObjectAndDisconnect(connection);
     }
 }

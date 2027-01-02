@@ -400,4 +400,14 @@
         <item>MORPHE_SETTINGS</item>
         <item>APP_SETTINGS</item>
     </string-array>
+    <string-array name="morphe_discord_rpc_status_text_entries">
+        <item>@string/morphe_discord_rpc_activity_name_title</item>
+        <item>@string/morphe_discord_rpc_details_template_title</item>
+        <item>@string/morphe_discord_rpc_state_template_title</item>
+    </string-array>
+    <string-array name="morphe_discord_rpc_status_text_entry_values">
+        <item>ACTIVITY_NAME</item>
+        <item>FIRST_LINE</item>
+        <item>SECOND_LINE</item>
+    </string-array>
 </resources>

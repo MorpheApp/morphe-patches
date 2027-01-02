@@ -16,6 +16,7 @@ import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
+import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
@@ -65,7 +66,14 @@ internal fun discordRpcPatch(
                 preferences = setOf(
                     SwitchPreference("morphe_discord_rpc_show_timestamps", summary = true),
                     SwitchPreference("morphe_discord_rpc_show_buttons", summary = true),
+                    SwitchPreference("morphe_discord_rpc_link_title", summary = true),
+                    SwitchPreference("morphe_discord_rpc_link_author", summary = true),
                     SwitchPreference("morphe_discord_rpc_hide_when_paused", summary = true),
+                    SwitchPreference("morphe_discord_rpc_timestamps_when_paused", summary = true),
+                    TextPreference(
+                        "morphe_discord_rpc_excluded_authors",
+                        inputType = InputType.TEXT_MULTI_LINE
+                    ),
                     SwitchPreference("morphe_discord_rpc_animated_artwork", summary = true),
                 ) + extraDisplayPreferences,
                 sorting = Sorting.UNSORTED
@@ -86,6 +94,7 @@ internal fun discordRpcPatch(
                         "morphe_discord_rpc_state_template",
                         summaryKey = "morphe_discord_rpc_placeholders_summary"
                     ),
+                    ListPreference("morphe_discord_rpc_status_text"),
                     TextPreference("morphe_discord_rpc_button_label")
                 ),
                 sorting = Sorting.UNSORTED

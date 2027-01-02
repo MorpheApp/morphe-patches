@@ -66,6 +66,10 @@ public final class Track {
         return localFile == null ? videoId : localFile.toString();
     }
 
+    boolean hasSameTitle(Track other) {
+        return title.equals(other.title) && author.equals(other.author);
+    }
+
     @Override
     public boolean equals(Object other) {
         if (!(other instanceof Track track)) return false;
