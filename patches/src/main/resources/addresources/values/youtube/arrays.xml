@@ -437,6 +437,26 @@
     </string-array>
 
     <!-- layout.theme.themePatch -->
+    <string-array name="morphe_seekbar_color_preset_entries">
+        <item>@string/morphe_seekbar_color_preset_entry_custom</item>
+        <item>@string/morphe_seekbar_color_preset_entry_red</item>
+        <item>@string/morphe_seekbar_color_preset_entry_blue</item>
+        <item>@string/morphe_seekbar_color_preset_entry_blue_teal</item>
+        <item>@string/morphe_seekbar_color_preset_entry_teal</item>
+        <item>@string/morphe_seekbar_color_preset_entry_purple</item>
+        <item>@string/morphe_seekbar_color_preset_entry_amber</item>
+        <item>@string/morphe_seekbar_color_preset_entry_white</item>
+    </string-array>
+    <string-array name="morphe_seekbar_color_preset_entry_values" translatable="false">
+        <item>CUSTOM</item>
+        <item>RED</item>
+        <item>BLUE</item>
+        <item>BLUE_TEAL</item>
+        <item>TEAL</item>
+        <item>PURPLE</item>
+        <item>AMBER</item>
+        <item>WHITE</item>
+    </string-array>
     <!-- 21.30+ also has the Morphe glow Rive animation, and 21.39+ the glow Rive animation.
          Older versions and YT Music use the shared arrays without them. -->
     <string-array name="morphe_splash_screen_style_21_30_entries">

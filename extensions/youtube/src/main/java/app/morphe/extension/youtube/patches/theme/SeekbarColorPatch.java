@@ -26,6 +26,32 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public final class SeekbarColorPatch {
 
+    public enum SeekbarColorPreset {
+        /**
+         * Uses the colors of {@link Settings#SEEKBAR_CUSTOM_COLOR_PRIMARY}
+         * and {@link Settings#SEEKBAR_CUSTOM_COLOR_ACCENT}.
+         */
+        CUSTOM(0, 0),
+        RED(0xFFF44336, 0xFFFF7043),
+        BLUE(0xFF2196F3, 0xFF03A9F4),
+        /**
+         * Morphe logo colors.
+         */
+        BLUE_TEAL(0xFF1E5AA8, 0xFF00AFAE),
+        TEAL(0xFF009688, 0xFF4DB6AC),
+        PURPLE(0xFF9C27B0, 0xFFBA68C8),
+        AMBER(0xFFFFC107, 0xFFFF9800),
+        WHITE(0xFFFFFFFF, 0xFFFFFFFF);
+
+        final int primaryColor;
+        final int accentColor;
+
+        SeekbarColorPreset(int primaryColor, int accentColor) {
+            this.primaryColor = primaryColor;
+            this.accentColor = accentColor;
+        }
+    }
+
     private static final boolean SEEKBAR_CUSTOM_COLOR_ENABLED = Settings.SEEKBAR_CUSTOM_COLOR.get();
 
     private static final boolean HIDE_SEEKBAR_THUMBNAIL_ENABLED = Settings.HIDE_SEEKBAR_THUMBNAIL.get();
@@ -63,7 +89,8 @@ public final class SeekbarColorPatch {
 
     /**
      * If {@link Settings#SEEKBAR_CUSTOM_COLOR} is enabled,
-     * this is the color value of {@link Settings#SEEKBAR_CUSTOM_COLOR_PRIMARY}.
+     * this is the primary color of {@link Settings#SEEKBAR_COLOR_PRESET},
+     * or the color value of {@link Settings#SEEKBAR_CUSTOM_COLOR_PRIMARY} if no preset is used.
      * Otherwise, this is {@link #ORIGINAL_SEEKBAR_COLOR}.
      */
     private static final int customSeekbarColor;
@@ -90,6 +117,14 @@ public final class SeekbarColorPatch {
     }
 
     private static int loadCustomSeekbarColor() {
+        SeekbarColorPreset preset = Settings.SEEKBAR_COLOR_PRESET.get();
+        if (preset != SeekbarColorPreset.CUSTOM) {
+            customSeekbarColorGradient[0] = preset.primaryColor;
+            customSeekbarColorGradient[1] = preset.accentColor;
+
+            return preset.primaryColor;
+        }
+
         try {
             final int color = Color.parseColor(Settings.SEEKBAR_CUSTOM_COLOR_PRIMARY.get());
             customSeekbarColorGradient[0] = color;
