@@ -9,6 +9,7 @@
 package app.morphe.patches.shared.interaction.discordrpc
 
 import app.morphe.patcher.patch.PatchDefinition
+import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataHook
@@ -87,6 +88,8 @@ internal fun discordRpcPatch(
                         summaryKey = "morphe_discord_rpc_placeholders_summary"
                     ),
                     TextPreference("morphe_discord_rpc_button_label")
+                    TextPreference("morphe_discord_rpc_excluded_authors", inputType = InputType.TEXT_MULTI_LINE),
+                    TextPreference("morphe_discord_rpc_excluded_author_ids", inputType = InputType.TEXT_MULTI_LINE),
                 ),
                 sorting = Sorting.UNSORTED
             ),

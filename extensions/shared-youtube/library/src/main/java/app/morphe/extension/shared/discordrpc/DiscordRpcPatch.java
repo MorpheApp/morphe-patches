@@ -7,6 +7,9 @@
 
 package app.morphe.extension.shared.discordrpc;
 
+import android.os.Handler;
+import android.os.Looper;
+
 import android.media.session.PlaybackState;
 
 import androidx.annotation.Nullable;
@@ -141,7 +144,31 @@ public final class DiscordRpcPatch {
         Utils.verifyOnMainThread();
         DiscordRpcManager current = getManager();
         if (current != null) {
-            current.onTrackChanged(track);
+            if (isExcludedAuthor(track.author)) {
+                current.clearPresence();
+                return;
+            }
+            java.util.Set<String> excludedIds = ExcludedAuthors.parseIds(
+                    SharedYouTubeSettings.DISCORD_RPC_EXCLUDED_AUTHOR_IDS.get());
+            if (excludedIds.isEmpty() || track.videoId == null || track.videoId.isEmpty()) {
+                current.onTrackChanged(track);
+                return;
+            }
+            // Hold the presence until the author ID check finishes, so an excluded
+            // artist never flashes on the profile.
+            new Thread(() -> {
+                boolean excluded = ExcludedAuthors.matches(excludedIds,
+                        ExcludedAuthors.authorForVideo(track.videoId), track.author);
+                new Handler(Looper.getMainLooper()).post(() -> {
+                    DiscordRpcManager manager = getManager();
+                    if (manager == null) return;
+                    if (excluded) {
+                        manager.clearPresence();
+                    } else {
+                        manager.onTrackChanged(track);
+                    }
+                });
+            }, "discord-rpc-excluded-check").start();
         }
     }
 
@@ -225,5 +252,14 @@ public final class DiscordRpcPatch {
             manager.disconnect();
         }
         return null;
+    }
+
+    private static boolean isExcludedAuthor(String author) {
+        if (author == null || author.isBlank()) return false;
+        String excluded = SharedYouTubeSettings.DISCORD_RPC_EXCLUDED_AUTHORS.get();
+        for (String name : excluded.split("\\R")) {
+            if (!name.isBlank() && name.strip().equalsIgnoreCase(author.strip())) return true;
+        }
+        return false;
     }
 }

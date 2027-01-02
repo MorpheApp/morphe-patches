@@ -702,6 +702,10 @@ To ensure scrobbling is synced during background playback, ensure that YouTube M
 
     <!-- interaction.discordrpc.discordRpcPatch -->
     <string name="morphe_discord_rpc_enabled_ai_hint">Shows the song you are listening to on your Discord user profile status</string>
+    <string name="morphe_discord_rpc_excluded_authors_title">Excluded artists</string>
+    <string name="morphe_discord_rpc_excluded_authors_summary">Enter one exact artist name per line. Matching tracks are not displayed in Discord. Changes apply on the next track.</string>
+    <string name="morphe_discord_rpc_excluded_author_ids_title">Excluded artist IDs</string>
+    <string name="morphe_discord_rpc_excluded_author_ids_summary">Paste an artist ID or artist page link, one per line</string>
     <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence shows the playing track on your Discord profile
 
 If the Discord app is installed on this device, it shows the track on the account it is logged in to. Otherwise, log in with your Discord account

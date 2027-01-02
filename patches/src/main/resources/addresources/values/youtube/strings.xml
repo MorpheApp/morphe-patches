@@ -149,6 +149,10 @@ Second \"item\" text"</string>
 
     <!-- interaction.discordrpc.discordRpcPatch -->
     <string name="morphe_discord_rpc_enabled_ai_hint">Shows the video you are watching on your Discord user profile status</string>
+    <string name="morphe_discord_rpc_excluded_authors_title">Excluded channels</string>
+    <string name="morphe_discord_rpc_excluded_authors_summary">Enter one exact channel name per line. Matching videos are not displayed in Discord. Changes apply on the next video.</string>
+    <string name="morphe_discord_rpc_excluded_author_ids_title">Excluded channel IDs</string>
+    <string name="morphe_discord_rpc_excluded_author_ids_summary">Paste a channel ID or channel page link, one per line</string>
     <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence shows the playing video on your Discord profile
 
 If the Discord app is installed on this device, it shows the video on the account it is logged in to. Otherwise, log in with your Discord account

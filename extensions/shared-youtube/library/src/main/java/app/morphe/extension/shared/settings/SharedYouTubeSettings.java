@@ -341,6 +341,8 @@ public class SharedYouTubeSettings extends BaseSettings {
         migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_REFRESH_TOKEN, DISCORD_RPC_REFRESH_TOKEN);
         migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_TOKEN_EXPIRY, DISCORD_RPC_TOKEN_EXPIRY);
         migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_USER_NAME, DISCORD_RPC_USER_NAME);
+    public static final StringSetting DISCORD_RPC_EXCLUDED_AUTHORS = new StringSetting("morphe_discord_rpc_excluded_authors", "", false, parent(DISCORD_RPC_ENABLED));
+    public static final StringSetting DISCORD_RPC_EXCLUDED_AUTHOR_IDS = new StringSetting("morphe_discord_rpc_excluded_author_ids", "", false, parent(DISCORD_RPC_ENABLED));
     }
 
     /**

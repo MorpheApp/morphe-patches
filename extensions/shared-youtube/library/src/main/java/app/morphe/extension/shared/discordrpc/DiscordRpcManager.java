@@ -140,6 +140,7 @@ final class DiscordRpcManager {
     private String artworkLookupId;
     @Nullable
     private String failedArtworkId;
+    private String lastArtworkTrackKey;
     /**
      * Animated artwork of the tracks for the gateway, shown instead of the still artwork.
      */
@@ -347,6 +348,18 @@ final class DiscordRpcManager {
             JSONObject activity = null;
             if (currentTrack != null && (current.playing || !SharedYouTubeSettings.DISCORD_RPC_HIDE_WHEN_PAUSED.get())) {
                 String artworkId = currentTrack.getArtworkId();
+                // The video id can lag the metadata on a track change, pairing the
+                // new title with the previous track's artwork. When the title or
+                // author changes, drop cached artwork so it is looked up again.
+                String trackKey = currentTrack.title + "\n" + currentTrack.author;
+                if (!trackKey.equals(lastArtworkTrackKey)) {
+                    lastArtworkTrackKey = trackKey;
+                    artworkUrls.remove(artworkId);
+                    artworkAssets.remove(artworkId);
+                    animatedArtwork.remove(currentTrack.videoId);
+                    animatedPreviews.remove(currentTrack.videoId);
+                    if (artworkId.equals(failedArtworkId)) failedArtworkId = null;
+                }
                 // Only a login can upload the animated artwork, and the cover of a local file.
                 String image = token == null ? null : getAnimatedArtwork(currentTrack.videoId, token);
                 if (image == null) {
@@ -358,9 +371,10 @@ final class DiscordRpcManager {
                 final boolean canLookUp = !artworkId.isEmpty()
                         && (token != null || currentTrack.localFile == null);
                 if (image == null && canLookUp && !artworkId.equals(failedArtworkId)) {
-                    // Updates again when the artwork is found.
+                    // Show the new track without artwork right away instead of
+                    // leaving the previous track's presence up, then update
+                    // again when the artwork is found.
                     lookUpArtwork(currentTrack, token);
-                    return;
                 }
                 activity = DiscordPresence.activity(currentTrack, current.playing,
                         current.startTimeMs, image, useApp);
