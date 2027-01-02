@@ -15,6 +15,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.reddit.misc.version.is_2026_53_0_or_greater
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -45,7 +46,13 @@ private fun screenInitFilters(viewModelClass: String) = listOf(
  * and before that by the "shareSheetOverhaulM2" experiment.
  */
 internal object ActionSheetScreenInitFingerprint : Fingerprint(
-    definingClass = $$"Lcom/reddit/sharing/actions/ActionsViewModel$viewState$2$1;",
+    definingClass = {
+        if (is_2026_53_0_or_greater) {
+            $$"Lcom/reddit/sharing/actions/ActionsViewModel$viewState$3$1;"
+        } else {
+            $$"Lcom/reddit/sharing/actions/ActionsViewModel$viewState$2$1;"
+        }
+    },
     name = "invokeSuspend",
     returnType = "Ljava/lang/Object;",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),

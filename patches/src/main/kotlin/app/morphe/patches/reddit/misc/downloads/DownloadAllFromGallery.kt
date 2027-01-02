@@ -30,8 +30,9 @@ internal fun hookDownloadAllFromGallery() {
         val castIndex = it.instructionMatches.first().index
         val linkRegister = it.method.getInstruction<OneRegisterInstruction>(castIndex).registerA
 
+        // Keep the cast and the field read adjacent, because other patches match this fingerprint again.
         it.method.addInstruction(
-            castIndex + 1,
+            it.instructionMatches.last().index + 1,
             "invoke-static { v$linkRegister }, " +
                     "$EXTENSION_DOWNLOAD_ALL_CLASS->setShareSheetLink(Lcom/reddit/domain/model/Link;)V"
         )

@@ -22,8 +22,8 @@ import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
@@ -106,11 +106,11 @@ val videoPipPatch = patch(
 
             // Keep the player active while in picture-in-picture or in the background.
             FullBleedUpdateActiveFingerprint.let {
-                // The combined result of the conditions is stored in the register of the second to last condition.
-                val activeRegister = it.instructionMatches[2].getInstruction<OneRegisterInstruction>().registerA
+                // The last call gets the combined result of the conditions as its first argument.
+                val activeRegister = it.instructionMatches.last().getInstruction<FiveRegisterInstruction>().registerC
 
                 it.method.addInstructions(
-                    it.instructionMatches.last().index + 1,
+                    it.instructionMatches[3].index,
                     """
                         invoke-static { p0, v$activeRegister }, $EXTENSION_CLASS->resolveActive(${PLAYER_INTERFACE}Z)Z
                         move-result v$activeRegister

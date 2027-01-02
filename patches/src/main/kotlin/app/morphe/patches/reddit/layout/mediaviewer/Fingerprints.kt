@@ -198,7 +198,11 @@ internal val mediaViewerBackgroundCallFilter = methodCall(
 internal object MediaViewerBottomSheetMenuFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        newInstance($$"Lcom/reddit/fullbleedplayer/ui/composables/BottomSheetMenuKt$BottomSheetMenu$2$1;"),
+        anyInstruction(
+            newInstance($$"Lcom/reddit/fullbleedplayer/ui/composables/BottomSheetMenuKt$BottomSheetMenu$2$1;"),
+            // Renamed in 2026.53.0.
+            newInstance($$"Lcom/reddit/fullbleedplayer/ui/composables/BottomSheetMenuKt$FbpOverflowSheet$2$1;")
+        ),
         mediaViewerBackgroundCallFilter
     )
 )
