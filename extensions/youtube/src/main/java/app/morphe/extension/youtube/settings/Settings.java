@@ -1184,6 +1184,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_SHORTS_CHANNEL_BAR = new BooleanSetting("morphe_hide_shorts_channel_bar", FALSE);
     public static final BooleanSetting HIDE_SHORTS_CHAT_BUTTON = new BooleanSetting("morphe_hide_shorts_chat_button", FALSE);
     public static final BooleanSetting HIDE_SHORTS_COMMENTS_BUTTON = new BooleanSetting("morphe_hide_shorts_comments_button", FALSE);
+    public static final BooleanSetting HIDE_SHORTS_COMMISSION_LABEL = new BooleanSetting("morphe_hide_shorts_commission_label", FALSE);
     public static final BooleanSetting HIDE_SHORTS_EFFECT_BUTTON = new BooleanSetting("morphe_hide_shorts_effect_button", TRUE);
     public static final BooleanSetting HIDE_SHORTS_FULL_VIDEO_LINK_LABEL = new BooleanSetting("morphe_hide_shorts_full_video_link_label", FALSE);
     public static final BooleanSetting HIDE_SHORTS_GEMINI_BUTTON = new BooleanSetting("morphe_hide_shorts_gemini_button", FALSE);
@@ -1204,6 +1205,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting SHORTS_LIKE_PHOTO_HEART_SHAPE = new BooleanSetting("morphe_shorts_like_photo_heart_shape", TRUE, parent(SHORTS_LIKE_PHOTO_ENABLED));
     public static final IntegerSetting SHORTS_LIKE_PHOTO_SIZE = new IntegerSetting("morphe_shorts_like_photo_size", 112, parent(SHORTS_LIKE_PHOTO_ENABLED));
     public static final BooleanSetting SHORTS_LIKE_PHOTO_RIM = new BooleanSetting("morphe_shorts_like_photo_rim", FALSE, parentsAll(SHORTS_LIKE_PHOTO_ENABLED, SHORTS_LIKE_PHOTO_HEART_SHAPE));
+    public static final BooleanSetting HIDE_SHORTS_NEW_LABEL = new BooleanSetting("morphe_hide_shorts_new_label", FALSE);
     public static final BooleanSetting HIDE_SHORTS_NEW_POSTS_BUTTON = new BooleanSetting("morphe_hide_shorts_new_posts_button", TRUE);
     public static final BooleanSetting HIDE_SHORTS_PAUSED_OVERLAY_BUTTONS = new BooleanSetting("morphe_hide_shorts_paused_overlay_buttons", FALSE);
     public static final BooleanSetting HIDE_SHORTS_PREVIEW_COMMENT = new BooleanSetting("morphe_hide_shorts_preview_comment", TRUE);
@@ -1218,6 +1220,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_SHORTS_SUBSCRIBE_BUTTON = new BooleanSetting("morphe_hide_shorts_subscribe_button", TRUE);
     public static final BooleanSetting HIDE_SHORTS_SUPER_THANKS_BUTTON = new BooleanSetting("morphe_hide_shorts_super_thanks_button", TRUE);
     public static final BooleanSetting HIDE_SHORTS_TAGGED_PRODUCTS = new BooleanSetting("morphe_hide_shorts_tagged_products", TRUE);
+    public static final BooleanSetting HIDE_SHORTS_TRENDING_LABEL = new BooleanSetting("morphe_hide_shorts_trending_label", FALSE);
     public static final BooleanSetting HIDE_SHORTS_UPCOMING_BUTTON = new BooleanSetting("morphe_hide_shorts_upcoming_button", TRUE);
     public static final BooleanSetting HIDE_SHORTS_USE_SOUND_BUTTON = new BooleanSetting("morphe_hide_shorts_use_sound_button", TRUE);
     public static final BooleanSetting HIDE_SHORTS_USE_TEMPLATE_BUTTON = new BooleanSetting("morphe_hide_shorts_use_template_button", TRUE);

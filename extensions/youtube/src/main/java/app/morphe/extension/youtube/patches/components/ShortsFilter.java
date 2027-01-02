@@ -183,6 +183,15 @@ public final class ShortsFilter extends Filter {
     private static final int SOUND_BUTTON_MODEL = 462463609;
     private static final int SAVE_BUTTON_MODEL = 479644279;
     private static final int LIKE_BUTTON_MODEL = 484585818;
+    /**
+     * Text of the label of the carousel, which is only known in English.
+     */
+    private static final String COMMISSION_LABEL = "Earns commission";
+    /**
+     * Visual element type 340745 in the logging data of the 'New' label of the carousel, as a Protobuf field.
+     * The label has no icon and no command, and its text is localized.
+     */
+    private static final byte[] NEW_LABEL_TYPE = {0x10, (byte) 0x89, (byte) 0xE6, 0x14};
     private static final ByteTrieSearch PAID_PROMOTION_LABEL = new ByteTrieSearch(
             ByteTrieSearch.convertStringsToBytes(AdsFilter.PAID_PROMOTION_HELP_PAGE));
     /**
@@ -445,9 +454,18 @@ public final class ShortsFilter extends Filter {
                         "yt_outline_experimental_info_circle_"
                 ),
                 new ByteArrayFilterGroup(
+                        Settings.HIDE_SHORTS_COMMISSION_LABEL,
+                        // Length-prefixed Protobuf string, to not match the title of a linked video with this text.
+                        (char) COMMISSION_LABEL.length() + COMMISSION_LABEL
+                ),
+                new ByteArrayFilterGroup(
                         Settings.HIDE_SHORTS_FULL_VIDEO_LINK_LABEL,
                         "yt_fill_play_",
                         "yt_fill_experimental_play_"
+                ),
+                new ByteArrayFilterGroup(
+                        Settings.HIDE_SHORTS_NEW_LABEL,
+                        NEW_LABEL_TYPE
                 ),
                 new ByteArrayFilterGroup(
                         Settings.HIDE_SHORTS_SOUND_METADATA_LABEL,
@@ -455,6 +473,11 @@ public final class ShortsFilter extends Filter {
                         "yt_outline_experimental_audio_",
                         // The label of a trending sound has no bundled icon, only the page of the sound.
                         SOUND_PAGE_BROWSE_ID
+                ),
+                new ByteArrayFilterGroup(
+                        Settings.HIDE_SHORTS_TRENDING_LABEL,
+                        "yt_outline_trending_",
+                        "yt_outline_experimental_trending_"
                 )
         );
 
