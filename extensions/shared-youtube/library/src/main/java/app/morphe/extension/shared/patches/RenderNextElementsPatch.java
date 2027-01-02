@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
@@ -163,6 +164,11 @@ public final class RenderNextElementsPatch {
          * Goes on with the animation of the size of the element, if it did not end.
          */
         void patch_resumeAnimation();
+
+        /**
+         * @return The pointer of the processor in the native code of RenderNext.
+         */
+        long patch_getNativePointer();
     }
 
     /**
@@ -290,8 +296,15 @@ public final class RenderNextElementsPatch {
     private static final Map<Object, byte[]> processorElements = Collections.synchronizedMap(new WeakHashMap<>());
 
     /**
+     * The RenderNext node tree processor of each native pointer. The native code can use the pointer
+     * of a deleted processor again for a new one, which then replaces it here.
+     */
+    private static final Map<Long, WeakReference<Object>> nativeProcessors = new ConcurrentHashMap<>();
+
+    /**
      * The RenderNext node tree processor whose method runs on the thread, such as the one that lays out the texts
      * of its element. Not cleared when the method ends, as RenderNext lays out texts only for a processor.
+     * The native code can also lay out an element by itself, see {@link #onNodeMeasured(long)}.
      */
     private static final ThreadLocal<Object> runningProcessor = new ThreadLocal<>();
 
@@ -336,6 +349,9 @@ public final class RenderNextElementsPatch {
      */
     public static void setProcessorElement(Object processor, byte[] element) {
         processorElements.put(processor, element);
+        if (processor instanceof NodeTreeProcessorInterface tree) {
+            nativeProcessors.put(tree.patch_getNativePointer(), new WeakReference<>(processor));
+        }
     }
 
     /**
@@ -407,6 +423,21 @@ public final class RenderNextElementsPatch {
      */
     public static void setRunningProcessor(Object processor) {
         runningProcessor.set(processor);
+    }
+
+    /**
+     * Injection point.
+     * Called before the native code of RenderNext measures a node, such as a text, with the Java code of the app.
+     * If the data of an element changes, such as the vote of the user, the native code lays out the element
+     * from the thread that changed the data, without a method of its processor. That thread has no processor,
+     * or the one of another element, so the processor is found by its native pointer.
+     */
+    public static void onNodeMeasured(long nativePointer) {
+        WeakReference<Object> reference = nativeProcessors.get(nativePointer);
+        Object processor = reference == null ? null : reference.get();
+        if (processor != null) {
+            runningProcessor.set(processor);
+        }
     }
 
     /**

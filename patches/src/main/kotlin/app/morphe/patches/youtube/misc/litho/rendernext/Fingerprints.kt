@@ -503,6 +503,29 @@ internal object NodeTreeProcessorNativeCallFingerprint : Fingerprint(
 )
 
 /**
+ * Called by the native code of RenderNext to measure a node, such as a text, with the Java code of the app.
+ * 21.35+ also has measureV2, which returns the width and height as a long, and not as an array.
+ */
+internal object RenderNextMeasureNodeFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    parameters = listOf(
+        "I", // Type of the node.
+        "J",
+        "J",
+        "[J",
+        "[J",
+        "I", // Width and height measure specs.
+        "I",
+        "Z",
+        "J", // Native pointer of the node tree processor.
+        "I" // Id of the node.
+    ),
+    custom = { method, _ ->
+        method.name == "measure" || method.name == "measureV2"
+    }
+)
+
+/**
  * Converts an element of a list, such as the feed, and checks if RenderNext draws it.
  * The check reads an input stream of the bytes of the element. Matches every converter, in 20.51 and later.
  */

@@ -505,6 +505,14 @@ val renderNextHookPatch = patch(
                         return-void
                     """
                 )
+                it.classDef.addPatchInterface(
+                    EXTENSION_NODE_TREE_PROCESSOR_INTERFACE,
+                    "patch_getNativePointer",
+                    """
+                        iget-wide v0, p0, ${it.instructionMatches[1].fieldReference}
+                        return-wide v0
+                    """
+                )
                 it.method.apply {
                     addInstruction(
                         it.instructionMatches.last().index + 1,
@@ -528,6 +536,15 @@ val renderNextHookPatch = patch(
                 it.method.addInstruction(
                     0,
                     "invoke-static { p0 }, $EXTENSION_CLASS->setRunningProcessor(Ljava/lang/Object;)V"
+                )
+            }
+
+            // The native code also lays out an element without a method of its processor,
+            // such as after a vote of the user, but always tells which processor it measures a node for.
+            RenderNextMeasureNodeFingerprint.matchAll().forEach {
+                it.method.addInstructions(
+                    0,
+                    "invoke-static/range { p11 .. p12 }, $EXTENSION_CLASS->onNodeMeasured(J)V"
                 )
             }
         }

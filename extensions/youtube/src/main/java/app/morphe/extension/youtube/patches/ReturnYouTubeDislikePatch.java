@@ -390,11 +390,17 @@ public class ReturnYouTubeDislikePatch {
                     }
                 }
             }
-            Object processor = isLikeCount ? RenderNextElementsPatch.getRunningProcessor() : null;
-            if (processor != null) {
-                addedNumberWidth.set(RenderNextDislikeCount.measureRoom(processor, paint,
-                        isOpenedVideo ? getOpenedVideoDislikes() : null));
+            if (!isLikeCount) {
+                return;
             }
+            Object processor = RenderNextElementsPatch.getRunningProcessor();
+            String dislikes = isOpenedVideo ? getOpenedVideoDislikes() : null;
+            if (processor != null) {
+                addedNumberWidth.set(RenderNextDislikeCount.measureRoom(processor, paint, dislikes));
+            }
+            // Without the added width, the dislike button is drawn over the like count.
+            Logger.printDebug(() -> "Measured like count: " + number + " dislikes: " + dislikes
+                    + " added width: " + addedNumberWidth.get() + " processor: " + processor);
         } catch (Exception ex) {
             Logger.printException(() -> "onNumberMeasured failure", ex);
         }
