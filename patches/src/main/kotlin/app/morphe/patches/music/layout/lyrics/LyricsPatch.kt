@@ -38,6 +38,7 @@ import app.morphe.patches.music.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.music.shared.addFileProvider
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.shared.misc.assistant.settingsAssistantManifestPatch
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
@@ -673,25 +674,6 @@ val lyricsPatch = patch(
 
     finalize {
         // Run in finalize so MicroG / package transforms have already updated manifest@package.
-        resourceXml("AndroidManifest.xml").use { manifest ->
-            val packageName = manifest.root.attribute("package")
-                ?: "com.google.android.apps.youtube.music"
-            val authority = "$packageName.morphe.lyricsshare"
-            val providerName = "app.morphe.extension.music.patches.lyrics.ui.LyricsShareImageProvider"
-            val application = manifest.elements("application").first()
-            val existing = application.elements("provider").firstOrNull {
-                it.attribute("android:name") == providerName
-            }
-            if (existing != null) {
-                existing.setAttribute("android:authorities", authority)
-            } else {
-                application.appendChild("provider") {
-                    setAttribute("android:name", providerName)
-                    setAttribute("android:authorities", authority)
-                    setAttribute("android:exported", "false")
-                    setAttribute("android:grantUriPermissions", "true")
-                }
-            }
-        }
+        addFileProvider("app.morphe.extension.music.patches.lyrics.ui.LyricsShareImageProvider", "morphe.lyricsshare")
     }
 }

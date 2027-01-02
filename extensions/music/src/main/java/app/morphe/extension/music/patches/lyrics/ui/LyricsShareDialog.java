@@ -53,6 +53,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BooleanSupplier;
 
+import app.morphe.extension.music.patches.crossfade.PlayerOverlay;
 import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig;
 import app.morphe.extension.music.patches.lyrics.derive.OpenAIClient;
@@ -78,7 +79,6 @@ import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.Shar
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.preference.LyricsAppearanceUi;
 import app.morphe.extension.music.shared.SheetButtons;
-import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -289,7 +289,7 @@ final class LyricsShareDialog {
         this.storyAvailable = isStoryAvailable(track, rawTitle, allLyricLines, aiEnabled);
         this.displayTitle = displayText(track == null ? null : track.title(), rawTitle);
         this.displayArtist = displayText(track == null ? null : track.artist(), rawArtist);
-        this.videoId = VideoInformation.getVideoId();
+        this.videoId = PlayerOverlay.shownId();
 
         this.bgMode = LyricsBackgroundStyle.savedMode();
         int savedSlot = LyricsBackgroundStyle.savedColorSlot();

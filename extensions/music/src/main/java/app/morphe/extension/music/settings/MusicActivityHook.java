@@ -72,6 +72,21 @@ public class MusicActivityHook extends BaseActivityHook {
 
     /**
      * Injection point.
+     * <p>
+     * If the settings are left with the home button and the app is opened again from the launcher,
+     * the system closes the settings without {@code handleFinish}, which shows the restart dialog.
+     */
+    @SuppressWarnings("unused")
+    public static void onMainActivityResume(Activity activity) {
+        try {
+            AbstractPreferenceFragment.showRestartDialogIfStillNeeded(activity);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onMainActivityResume failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
      */
     @SuppressWarnings("unused")
     public static void initialize(Activity parentActivity) {

@@ -24,6 +24,13 @@ internal object MusicActivityOnCreateFingerprint : Fingerprint(
     parameters = listOf("Landroid/os/Bundle;")
 )
 
+internal object MusicActivityOnResumeFingerprint : Fingerprint(
+    definingClass = YOUTUBE_MUSIC_MAIN_ACTIVITY_CLASS_TYPE,
+    name = "onResume",
+    returnType = "V",
+    parameters = listOf()
+)
+
 /**
  * MedialibPlayer.seekTo(positionMillis, ...), for seeks from the app and from the media session.
  */

@@ -7,17 +7,24 @@
 
 package app.morphe.extension.music.patches.jam;
 
+import androidx.annotation.Nullable;
+
 import java.lang.ref.WeakReference;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Future;
+
+import app.morphe.extension.music.settings.Settings;
 
 /** Native operations run only on YouTube Music's own queue executor. */
 @SuppressWarnings("ALL")
 public final class YouTubeMusicBridge {
 
     public interface QueueAccess {
-        void patch_jamEnqueue(byte[] command);
         Executor patch_jamExecutor();
+
+        default void patch_jamEnqueue(byte[] command) {
+            throw new UnsupportedOperationException();
+        }
 
         default Object[] patch_jamItems() {
             return patch_jamLaneItems(0);
@@ -165,6 +172,10 @@ public final class YouTubeMusicBridge {
     private static volatile WeakReference<QueueAccess> queue =
         new WeakReference<>(null);
 
+    // For readers other than jam. Kept apart, so jam has no queue while it is off.
+    private static volatile WeakReference<QueueAccess> readable =
+        new WeakReference<>(null);
+
     private YouTubeMusicBridge() {}
 
     static QueueAccess access() {
@@ -173,6 +184,11 @@ public final class YouTubeMusicBridge {
             "Start a song in YouTube Music first"
         );
         return access;
+    }
+
+    @Nullable
+    public static QueueAccess current() {
+        return readable.get();
     }
 
     static String thumbnail(Object item) {
@@ -194,7 +210,8 @@ public final class YouTubeMusicBridge {
 
     // Called only after the native operations-manager constructor finishes.
     public static void capture(QueueAccess access) {
-        if (!JamUI.enabled()) return;
-        queue = new WeakReference<>(access);
+        WeakReference<QueueAccess> captured = new WeakReference<>(access);
+        if (Settings.CROSSFADE_ENABLED.get() && Settings.CROSSFADE_ADAPT.get()) readable = captured;
+        if (JamUI.enabled()) queue = captured;
     }
 }

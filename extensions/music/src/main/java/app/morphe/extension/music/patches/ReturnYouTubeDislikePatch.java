@@ -18,6 +18,7 @@ import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.music.patches.crossfade.PlayerOverlay;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -115,6 +116,9 @@ public class ReturnYouTubeDislikePatch {
                 return;
             }
             if (ReturnYouTubeDislikeButtons.isCurrentVideo(videoId)) {
+                return;
+            }
+            if (PlayerOverlay.holdVideoChange(ReturnYouTubeDislikePatch.class, () -> newVideoLoaded(videoId))) {
                 return;
             }
             if (!Utils.isNetworkConnected()) {

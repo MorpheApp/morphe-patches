@@ -448,6 +448,27 @@ public final class SmartLoudnessPatch {
         return Math.min(1.0f, ceiling / sum);
     }
 
+    /** Volume the last changed track has, as a share of the volume the app gave it. */
+    private static volatile float volumeScale = 1.0f;
+    private static volatile float sessionGain = 1.0f;
+
+    /** For crossfade, which plays the end of a song on a track of its own. */
+    public static float volumeScale() {
+        return volumeScale;
+    }
+
+    static float volumeScale(float applied, float nativeVolume) {
+        return nativeVolume > 0.0f && Float.isFinite(applied) ? applied / nativeVolume : 1.0f;
+    }
+
+    /**
+     * Applies to all audio of the session. For crossfade, which still plays the end of a song
+     * after the gain changed to the one of the next song.
+     */
+    public static float sessionGain() {
+        return sessionGain;
+    }
+
     private static final class Output {
         @Nullable
         Float loudness;
@@ -496,6 +517,7 @@ public final class SmartLoudnessPatch {
         boolean writeVolume() {
             if (CastingPatch.setVolume(track, pendingVolume) != AudioTrack.SUCCESS) return false;
             appliedVolume = pendingVolume;
+            SmartLoudnessPatch.volumeScale = volumeScale(appliedVolume, nativeVolume);
             return true;
         }
 
@@ -609,7 +631,7 @@ public final class SmartLoudnessPatch {
                     ((LoudnessEnhancer) effect).setTargetGain(gainMb);
                     if (effect.setEnabled(true) == AudioEffect.SUCCESS) {
                         effectGainMb = gainMb;
-                        effectMultiplier = dbToLinear(gainMb / 100.0f);
+                        sessionGain = effectMultiplier = dbToLinear(gainMb / 100.0f);
                         return true;
                     }
                 }
@@ -643,7 +665,7 @@ public final class SmartLoudnessPatch {
                     if ((!checkGain || hasExpectedPostGain(dynamics, gainDb))
                             && (dynamics.getEnabled() || dynamics.setEnabled(true) == AudioEffect.SUCCESS)) {
                         effectGainMb = gainMb;
-                        effectMultiplier = dbToLinear(gainDb);
+                        sessionGain = effectMultiplier = dbToLinear(gainDb);
                         return true;
                     }
                 }
@@ -684,7 +706,7 @@ public final class SmartLoudnessPatch {
             }
             effect = null;
             effectGainMb = 0;
-            effectMultiplier = 1.0f;
+            sessionGain = effectMultiplier = 1.0f;
             return true;
         }
     }

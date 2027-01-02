@@ -25,6 +25,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.music.patches.SoundFxEngine;
 import app.morphe.extension.music.patches.SpectrogramPatch;
+import app.morphe.extension.music.patches.crossfade.AudioTap;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsOutputDeviceMonitor;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -192,10 +193,10 @@ public final class CastingPatch {
      */
     public static int setVolume(AudioTrack track, float volume) {
         if (!Settings.CASTING.get()) {
-            return track.setVolume(volume);
+            return AudioTap.onTrackVolume(track, volume);
         }
 
-        return track.setVolume(SpeakerManager.onPlayerVolume(track, volume));
+        return AudioTap.onTrackVolume(track, SpeakerManager.onPlayerVolume(track, volume));
     }
 
     /**

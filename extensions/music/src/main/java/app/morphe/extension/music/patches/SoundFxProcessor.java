@@ -216,6 +216,25 @@ final class SoundFxProcessor {
         return angle;
     }
 
+    /**
+     * @return A new processor without the audio this one still holds, but with the same 8D position.
+     */
+    SoundFxProcessor successor() {
+        SoundFxProcessor next = new SoundFxProcessor(sampleRate);
+        next.deviceCategory = deviceCategory;
+        next.angle = angle;
+        return next;
+    }
+
+    /**
+     * Sets the 8D position to where the angle is after the time.
+     */
+    void turnFrom(double radians, double seconds, SoundFxProfile profile) {
+        final double turns = profile.eightDTurnsPerMin / 60.0 * seconds * (profile.eightDReverse ? -1.0 : 1.0);
+        final double full = Math.PI * 2.0, at = (radians + turns * full) % full;
+        angle = at < 0.0 ? at + full : at;
+    }
+
     // region Processing a write.
 
     /**

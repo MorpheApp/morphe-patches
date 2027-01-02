@@ -8,11 +8,13 @@
 package app.morphe.extension.music.patches;
 
 import android.media.AudioDeviceInfo;
+import android.media.AudioFormat;
 import android.media.AudioTrack;
 
 import androidx.annotation.Nullable;
 
 import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -47,6 +49,7 @@ public final class SoundFxEngine {
      */
     private static volatile int resetCount;
     private static volatile double liveEightDAngleRad;
+    private static volatile int deviceCategory = SoundFxProcessor.DEVICE_HEADPHONES;
 
     /**
      * Processor of each AudioTrack. Each processor is only used on the thread that writes to its
@@ -201,7 +204,10 @@ public final class SoundFxEngine {
 
         if (track.getPlayState() != AudioTrack.PLAYSTATE_PLAYING) return;
         AudioDeviceInfo device = track.getRoutedDevice();
-        if (device != null) processor.setDeviceCategory(classifyDevice(device.getType()));
+        if (device != null) {
+            deviceCategory = classifyDevice(device.getType());
+            processor.setDeviceCategory(deviceCategory);
+        }
     }
 
     /**
@@ -269,6 +275,87 @@ public final class SoundFxEngine {
             // The processor was cleared after an exception.
             buffer.position(buffer.position() + written);
         }
+    }
+
+    /**
+     * Effects for the end of a song that crossfade plays on a track of its own,
+     * after the player let go of the song.
+     */
+    public static final class Voice {
+        private final SoundFxProcessor processor;
+        private ByteBuffer source = ByteBuffer.allocateDirect(0);
+
+        Voice(int sampleRate) {
+            this(new SoundFxProcessor(Math.max(MIN_SAMPLE_RATE, sampleRate)));
+        }
+
+        private Voice(SoundFxProcessor processor) {
+            this.processor = processor;
+        }
+
+        /**
+         * Runs the audio heard right before through the effects, so they continue like the
+         * effects of the player did.
+         *
+         * @param angle   8D angle of the player, in radians.
+         * @param seconds How long ago the player had the angle.
+         */
+        public void warmUp(float[] pcm, int frames, double angle, double seconds) {
+            warmUp(pcm, frames, angle, seconds, profile());
+        }
+
+        void warmUp(float[] pcm, int frames, double angle, double seconds, SoundFxProfile profile) {
+            process(pcm, frames, profile);
+            processor.turnFrom(angle, seconds, profile);
+        }
+
+        public void process(float[] pcm, int frames) {
+            process(pcm, frames, profile());
+        }
+
+        void process(float[] pcm, int frames, SoundFxProfile profile) {
+            if (failed || frames <= 0 || !profile.changesAudio()) return;
+
+            try {
+                final int samples = frames * 2;
+                final int size = samples * 4;
+                if (source.capacity() < size) {
+                    source = ByteBuffer.allocateDirect(size).order(ByteOrder.LITTLE_ENDIAN);
+                }
+                source.clear();
+                source.asFloatBuffer().put(pcm, 0, samples);
+                source.limit(size);
+                processor.setDeviceCategory(deviceCategory);
+                ByteBuffer processed = processor.process(source, size, AudioFormat.ENCODING_PCM_FLOAT, profile, resetCount);
+                processed.slice().order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer().get(pcm, 0, samples);
+                processor.onWritten(source, size);
+            } catch (Exception ex) {
+                failed = true;
+                Logger.printException(() -> "Voice process failure, playing without Sound Studio effects", ex);
+            }
+        }
+    }
+
+    /**
+     * @return The effects the track used so far, or null if it has none. The track continues with new ones.
+     */
+    @Nullable
+    public static Voice takeOver(@Nullable AudioTrack track, int sampleRate) {
+        if (track == null || !isAvailable()) return null;
+        synchronized (processors) {
+            SoundFxProcessor processor = processors.get(track);
+            if (processor == null || processor.sampleRate != sampleRate) return null;
+            processors.put(track, processor.successor());
+            return new Voice(processor);
+        }
+    }
+
+    /**
+     * @return New effects, or null if the effects cannot be used.
+     */
+    @Nullable
+    public static Voice voice(int sampleRate, int channels) {
+        return isAvailable() && channels == 2 ? new Voice(sampleRate) : null;
     }
 
     // endregion

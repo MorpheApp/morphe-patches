@@ -20,7 +20,8 @@ import org.junit.Test;
 import java.util.List;
 import java.util.Set;
 
-import app.morphe.extension.music.patches.CrossfadePatch.FadeCurve;
+import app.morphe.extension.music.crossfade.plan.TransitionSettings;
+import app.morphe.extension.music.crossfade.plan.TransitionSettings.FadeCurve;
 import app.morphe.extension.music.patches.casting.CastingPatch;
 import app.morphe.extension.music.settings.Settings;
 
@@ -187,13 +188,43 @@ public class CrossfadeBehaviorTest {
 
     // region Fade curves
 
+    private static float out(FadeCurve curve, float t) {
+        return (float) fade(curve).fadeOutLevel(t);
+    }
+
+    private static float in(FadeCurve curve, float t) {
+        return (float) fade(curve).fadeInLevel(t);
+    }
+
+    private static TransitionSettings fade(FadeCurve curve) {
+        TransitionSettings fade = new TransitionSettings();
+        fade.curve = curve;
+        return fade;
+    }
+
+    @Test
+    public void theCurvesThisEngineAlwaysHadAreUnchanged() {
+        for (int i = 0; i <= 100; i++) {
+            float t = i / 100f;
+            float sine = (float) Math.sin(t * Math.PI / 2.0), smooth = 3.0f * t * t - 2.0f * t * t * t;
+            assertEquals((float) Math.cos(t * Math.PI / 2.0), out(FadeCurve.EQUAL_POWER, t), EPSILON);
+            assertEquals(1.0f - t * t * t, out(FadeCurve.EASE_OUT_CUBIC, t), EPSILON);
+            assertEquals((1.0f - t) * (1.0f - t), out(FadeCurve.EASE_OUT_QUAD, t), EPSILON);
+            assertEquals(1.0f - smooth, out(FadeCurve.SMOOTHSTEP, t), EPSILON);
+            assertEquals(sine, in(FadeCurve.EQUAL_POWER, t), EPSILON);
+            assertEquals(sine, in(FadeCurve.EASE_OUT_CUBIC, t), EPSILON);
+            assertEquals(sine, in(FadeCurve.EASE_OUT_QUAD, t), EPSILON);
+            assertEquals(smooth, in(FadeCurve.SMOOTHSTEP, t), EPSILON);
+        }
+    }
+
     @Test
     public void everyCurveStartsAtFullAndEndsSilentForTheOutgoingTrack() {
         for (FadeCurve curve : FadeCurve.values()) {
-            assertEquals(curve + " out(0)", 1.0f, curve.out(0), EPSILON);
-            assertEquals(curve + " out(1)", 0.0f, curve.out(1), EPSILON);
-            assertEquals(curve + " in(0)", 0.0f, curve.in(0), EPSILON);
-            assertEquals(curve + " in(1)", 1.0f, curve.in(1), EPSILON);
+            assertEquals(curve + " out(0)", 1.0f, out(curve, 0), EPSILON);
+            assertEquals(curve + " out(1)", 0.0f, out(curve, 1), EPSILON);
+            assertEquals(curve + " in(0)", 0.0f, in(curve, 0), EPSILON);
+            assertEquals(curve + " in(1)", 1.0f, in(curve, 1), EPSILON);
         }
     }
 
@@ -204,10 +235,10 @@ public class CrossfadeBehaviorTest {
             float previousIn = 0.0f;
             for (int i = 1; i <= 100; i++) {
                 float t = i / 100f;
-                assertTrue(curve + " out rose at " + t, curve.out(t) <= previousOut + EPSILON);
-                assertTrue(curve + " in fell at " + t, curve.in(t) >= previousIn - EPSILON);
-                previousOut = curve.out(t);
-                previousIn = curve.in(t);
+                assertTrue(curve + " out rose at " + t, out(curve, t) <= previousOut + EPSILON);
+                assertTrue(curve + " in fell at " + t, in(curve, t) >= previousIn - EPSILON);
+                previousOut = out(curve, t);
+                previousIn = in(curve, t);
             }
         }
     }
@@ -217,8 +248,8 @@ public class CrossfadeBehaviorTest {
         // No dip or bump in loudness halfway through the crossfade.
         for (int i = 0; i <= 100; i++) {
             float t = i / 100f;
-            float out = FadeCurve.EQUAL_POWER.out(t);
-            float in = FadeCurve.EQUAL_POWER.in(t);
+            float out = out(FadeCurve.EQUAL_POWER, t);
+            float in = in(FadeCurve.EQUAL_POWER, t);
             assertEquals("At " + t, 1.0f, out * out + in * in, 0.001f);
         }
     }

@@ -23,6 +23,7 @@ import androidx.annotation.Nullable;
 
 import java.util.List;
 
+import app.morphe.extension.music.patches.crossfade.PlayerOverlay;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.derive.QuickLRCClient;
 import app.morphe.extension.music.patches.lyrics.derive.SectionDetector;
@@ -32,7 +33,6 @@ import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.storage.ImportedLyricsStore;
 import app.morphe.extension.music.settings.preference.ThemedInput;
 import app.morphe.extension.music.shared.SheetButtons;
-import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseSettings;
@@ -141,7 +141,7 @@ final class LyricsSearchDialog {
         SlideDialog[] dialogRef = new SlideDialog[1];
 
         // Imported lyrics are kept by video id and shown before any provider on later loads.
-        String importVideoId = VideoInformation.getVideoId();
+        String importVideoId = PlayerOverlay.shownId();
         if (!importVideoId.isEmpty()) {
             Button importButton = CustomDialog.createButton(context, str("morphe_music_lyrics_import_ttml"), null);
             addTallButton(content, importButton);
@@ -168,7 +168,7 @@ final class LyricsSearchDialog {
         // button follows the key on disk rather than whatever was there when the class loaded.
         // Transcribe needs a video id to align against.
         if (canSearch && QuickLRCClient.isConfigured()
-                && !VideoInformation.getVideoId().isEmpty()) {
+                && !PlayerOverlay.shownId().isEmpty()) {
             Button transcribeButton = CustomDialog.createButton(context, "", null);
             addTallButton(content, transcribeButton);
 

@@ -28,6 +28,7 @@ import app.morphe.patches.music.misc.gms.Constants.MUSIC_PACKAGE_NAME
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.shared.MusicActivityOnCreateFingerprint
+import app.morphe.patches.music.shared.MusicActivityOnResumeFingerprint
 import app.morphe.patches.shared.BoldIconsFeatureFlagFingerprint
 import app.morphe.patches.shared.GoogleApiActivityOnCreateFingerprint
 import app.morphe.patches.shared.misc.announcements.patchesUpdateNoticePatch
@@ -198,6 +199,11 @@ val settingsPatch = patch(
         youTubeMusicApplicationInitOnCreateHook.fingerprint.method.addInstruction(
             0,
             "invoke-static {}, $MUSIC_ACTIVITY_HOOK_CLASS->onMainActivityCreate()V"
+        )
+
+        MusicActivityOnResumeFingerprint.method.addInstruction(
+            0,
+            "invoke-static { p0 }, $MUSIC_ACTIVITY_HOOK_CLASS->onMainActivityResume(Landroid/app/Activity;)V"
         )
 
         BoldIconsFeatureFlagFingerprint.matchAll().forEach {

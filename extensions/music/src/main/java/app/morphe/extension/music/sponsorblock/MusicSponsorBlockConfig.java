@@ -14,6 +14,7 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.music.patches.crossfade.SkippedParts;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
@@ -46,6 +47,11 @@ public final class MusicSponsorBlockConfig implements Configuration {
     private static final MusicSponsorBlockConfig INSTANCE = new MusicSponsorBlockConfig();
 
     private static volatile boolean installed;
+
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
 
     /** Idempotent. Configures {@link SponsorBlockApi} on first call. */
     public static void install() {
@@ -85,7 +91,8 @@ public final class MusicSponsorBlockConfig implements Configuration {
     /** Injection point. Draws in the stored rect (no posY argument). */
     @SuppressWarnings("unused")
     public static void drawSegmentTimeBars(Canvas canvas) {
-        SegmentPlaybackController.drawSegmentTimeBars(canvas);
+        // through a transition the bar still shows the song before
+        if (!SkippedParts.drawHeld(canvas)) SegmentPlaybackController.drawSegmentTimeBars(canvas);
     }
 
     /**
@@ -162,7 +169,7 @@ public final class MusicSponsorBlockConfig implements Configuration {
         @Override public long  getVideoTime()     { return VideoInformation.getVideoTime(); }
         @Override public long  getVideoLength()   { return VideoInformation.getVideoLength(); }
         @Override public float getPlaybackSpeed() { return 1.0f; } // Music has no playback-speed hook.
-        @Override public boolean seekTo(long pos) { return VideoInformation.seekTo(pos); }
+        @Override public boolean seekTo(long pos) { return VideoInformation.seekAutomatically(pos); }
     };
 
     private static final SettingsAdapter MUSIC_SETTINGS = new SettingsAdapter() {

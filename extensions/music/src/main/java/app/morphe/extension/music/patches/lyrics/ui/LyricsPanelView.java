@@ -88,6 +88,7 @@ import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
 import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch;
+import app.morphe.extension.music.patches.crossfade.PlayerOverlay;
 import app.morphe.extension.music.patches.lyrics.DownloadLyricsSync;
 import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
 import app.morphe.extension.music.patches.lyrics.LyricsDisplayState;
@@ -1650,7 +1651,7 @@ public final class LyricsPanelView extends FrameLayout
 
             switch (state) {
                 case LOADING:
-                    dynamicBackgroundView.setVideoId(VideoInformation.getVideoId());
+                    dynamicBackgroundView.setVideoId(PlayerOverlay.shownId());
                     if (newLyrics == null || newLyrics.isEmpty()) {
                         showLoading();
                     } else {
@@ -1666,7 +1667,7 @@ public final class LyricsPanelView extends FrameLayout
                             updateRefreshLabel();
                         }
                     } else {
-                        dynamicBackgroundView.setVideoId(VideoInformation.getVideoId());
+                        dynamicBackgroundView.setVideoId(PlayerOverlay.shownId());
                         // Ruby follows the romanization, so readings are only made when one is on.
                         if (LyricsAvailability.ruby()
                                 && (Settings.LYRICS_ROMANIZE.get() || Settings.LYRICS_ROMANIZE_ONLY.get())) {
@@ -5006,7 +5007,7 @@ public final class LyricsPanelView extends FrameLayout
     @Override
     public void startTranscription(@Nullable String lyrics) {
         TrackInfo track = LyricsManager.getInstance().getCurrentTrack();
-        String videoId = VideoInformation.getVideoId();
+        String videoId = PlayerOverlay.shownId();
         if (track == null || videoId == null || videoId.isEmpty()) {
             Utils.showToastShort(str("morphe_music_lyrics_transcribe_local_unsupported"));
             return;
@@ -5757,7 +5758,7 @@ public final class LyricsPanelView extends FrameLayout
      */
     private void seekToLyricsTime(long lyricsTimeMs, int mainIndex) {
         exitBrowsing();
-        final long videoLength = VideoInformation.getVideoLength();
+        final long videoLength = PlayerOverlay.shownLength();
         LyricsManager manager = LyricsManager.getInstance();
         long target = manager.toVideoTimeMs(lyricsTimeMs + manager.getSyncedOffsetMs());
         if (target < 0) {

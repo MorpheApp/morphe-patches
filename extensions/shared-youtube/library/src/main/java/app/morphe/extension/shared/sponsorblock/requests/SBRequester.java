@@ -84,7 +84,11 @@ public class SBRequester {
     }
 
     private static void handleConnectionError(String toastMessage, @Nullable Exception ex) {
-        if (settings().toastOnConnectionError().get()) {
+        handleConnectionError(toastMessage, ex, false);
+    }
+
+    private static void handleConnectionError(String toastMessage, @Nullable Exception ex, boolean quiet) {
+        if (!quiet && settings().toastOnConnectionError().get()) {
             Utils.showToastShort(toastMessage);
         }
         if (ex != null) {
@@ -100,7 +104,20 @@ public class SBRequester {
      * @param chapters If not null, chapters of the video are also fetched and added to this list.
      */
     public static SponsorSegment[] getSegments(String videoId, @Nullable List<SponsorChapter> chapters) {
+        SponsorSegment[] segments = fetchSegments(videoId, chapters, false);
+        return segments == null ? new SponsorSegment[0] : segments;
+    }
+
+    /**
+     * Same as {@link #getSegments}, but tells a video without segments from a failed fetch.
+     *
+     * @param quiet If connection errors are only logged, and not shown to the user.
+     * @return Null if the segments could not be fetched.
+     */
+    @Nullable
+    public static SponsorSegment[] fetchSegments(String videoId, @Nullable List<SponsorChapter> chapters, boolean quiet) {
         Utils.verifyOffMainThread();
+        boolean fetched = false;
         List<SponsorSegment> segments = new ArrayList<>();
         try {
             HttpURLConnection connection = chapters == null
@@ -110,6 +127,7 @@ public class SBRequester {
 
             if (responseCode == HTTP_STATUS_CODE_SUCCESS) {
                 JSONArray responseArray = Requester.parseJSONArray(connection);
+                fetched = true;
                 FloatSetting minDurationSetting = settings().segmentMinDurationSeconds();
                 final long minSegmentDuration = minDurationSetting == null
                         ? 0
@@ -155,15 +173,16 @@ public class SBRequester {
                 runVipCheckInBackgroundIfNeeded();
             } else if (responseCode == HTTP_STATUS_CODE_NOT_FOUND) {
                 // no segments are found.  a normal response
+                fetched = true;
                 Logger.printDebug(() -> "No segments found for video: " + videoId);
             } else {
-                handleConnectionError(str("morphe_sb_sponsorblock_connection_failure_status", responseCode), null);
+                handleConnectionError(str("morphe_sb_sponsorblock_connection_failure_status", responseCode), null, quiet);
                 connection.disconnect(); // something went wrong, might as well disconnect
             }
         } catch (SocketTimeoutException ex) {
-            handleConnectionError(str("morphe_sb_sponsorblock_connection_failure_timeout"), ex);
+            handleConnectionError(str("morphe_sb_sponsorblock_connection_failure_timeout"), ex, quiet);
         } catch (IOException ex) {
-            handleConnectionError(str("morphe_sb_sponsorblock_connection_failure_generic"), ex);
+            handleConnectionError(str("morphe_sb_sponsorblock_connection_failure_generic"), ex, quiet);
         } catch (Exception ex) {
             // Should never happen
             Logger.printException(() -> "getSegments failure", ex);
@@ -216,6 +235,7 @@ public class SBRequester {
             segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 22000, 23000, false, 0));
         }
 
+        if (!fetched && segments.isEmpty()) return null;
         return segments.toArray(new SponsorSegment[0]);
     }
 

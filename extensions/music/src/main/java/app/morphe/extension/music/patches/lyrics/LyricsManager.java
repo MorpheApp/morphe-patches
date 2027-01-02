@@ -41,6 +41,7 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 import app.morphe.extension.assistant.LyricsEmbeddingBridge;
+import app.morphe.extension.music.patches.crossfade.PlayerOverlay;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsOutputDevice;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsOutputDeviceMonitor;
 import app.morphe.extension.music.patches.lyrics.derive.SectionDetector;
@@ -63,6 +64,8 @@ import app.morphe.extension.music.patches.lyrics.requests.LocalLyricsFetcher;
 import app.morphe.extension.music.patches.lyrics.requests.LunaBeatProvider;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsProvider;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
+import app.morphe.extension.music.patches.lyrics.session.LockScreenLyrics;
+import app.morphe.extension.music.patches.lyrics.session.MiniplayerLyrics;
 import app.morphe.extension.music.patches.lyrics.storage.DownloadedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.ImportedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache;
@@ -239,6 +242,14 @@ public final class LyricsManager {
 
     private LyricsManager() {
         VideoInformation.addVideoIdListener(videoId -> reloadCurrentTrack());
+        PlayerOverlay.addShownListener((session, metadata, state) -> {
+            if (metadata != null) {
+                onSetMetadata(metadata);
+                MiniplayerLyrics.onMediaSessionSetMetadata(session, metadata);
+                LockScreenLyrics.onMediaSessionSetMetadata(session, metadata);
+            }
+            onSetPlaybackState(state);
+        });
         LyricsPanelInstaller.registerSettingsListener();
         LyricsOutputDeviceMonitor.setEnabled(Settings.LYRICS_ENABLED.get());
         runOnFetchThread(LunaBeatProvider::preloadIndex);
@@ -420,7 +431,7 @@ public final class LyricsManager {
     }
 
     private long computeExpectedPositionMs() {
-        return computeExpectedPositionAt(VideoInformation.getVideoTime(), SystemClock.uptimeMillis());
+        return computeExpectedPositionAt(PlayerOverlay.shownTime(), SystemClock.uptimeMillis());
     }
 
     long computeExpectedPositionAt(long videoTime, long now) {
@@ -569,7 +580,7 @@ public final class LyricsManager {
 
         Uri mediaUri = LocalMedia.getMediaUri(metadata);
         String mediaId = metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_ID);
-        String videoId = resolveBindingVideoId(mediaId, VideoInformation.getVideoId());
+        String videoId = resolveBindingVideoId(mediaId, PlayerOverlay.shownId());
         if (Settings.LYRICS_SB_MATCHING.get()
                 && !LocalMedia.isLocalUri(mediaUri) && durationSeconds > 0) {
             SkipSegments.prefetch(videoId);
@@ -635,7 +646,7 @@ public final class LyricsManager {
                 || unconfirmedVideoId != null) {
             return;
         }
-        String videoId = VideoInformation.getVideoId();
+        String videoId = PlayerOverlay.shownId();
         if (videoId.isEmpty() || videoId.equals(loadedForVideoId)) {
             return;
         }
@@ -668,7 +679,7 @@ public final class LyricsManager {
         }
         String target = unconfirmedVideoId;
         unconfirmedVideoId = null;
-        if (!target.equals(VideoInformation.getVideoId())) {
+        if (!target.equals(PlayerOverlay.shownId())) {
             return;
         }
         TrackInfo track = currentTrack;
@@ -679,7 +690,7 @@ public final class LyricsManager {
     }
 
     private void dropStaleLyrics() {
-        String videoId = VideoInformation.getVideoId();
+        String videoId = PlayerOverlay.shownId();
         if (videoId.isEmpty()) {
             return;
         }
@@ -798,7 +809,7 @@ public final class LyricsManager {
                 playbackState.getState(),
                 playbackState.getPosition(),
                 playbackState.getPlaybackSpeed(),
-                VideoInformation.getVideoTime(),
+                PlayerOverlay.shownTime(),
                 SystemClock.uptimeMillis()
         );
         ensureLoadedForCurrentVideo();
@@ -895,13 +906,13 @@ public final class LyricsManager {
                 previous == null ? 0 : previous.durationSeconds());
         if (previous == null) {
             commitTrackChange(track, title, artist, mediaUri,
-                    VideoInformation.getVideoId(), false);
+                    PlayerOverlay.shownId(), false);
             return;
         }
         if (pendingTrack != null && track.equals(pendingTrack.track())) {
             return;
         }
-        setPendingTrack(track, title, artist, mediaUri, VideoInformation.getVideoId());
+        setPendingTrack(track, title, artist, mediaUri, PlayerOverlay.shownId());
     }
 
     private void load(TrackInfo track, boolean keepLyrics) {
@@ -951,12 +962,12 @@ public final class LyricsManager {
     private LyricsProvider.RequestContext captureLookupContext() {
         String videoId = currentVideoId;
         if (!VideoInformation.isVideoId(videoId)) {
-            videoId = VideoInformation.getVideoId();
+            videoId = PlayerOverlay.shownId();
         }
         if (!VideoInformation.isVideoId(videoId)) {
             return LyricsProvider.RequestContext.none();
         }
-        final long lengthMs = VideoInformation.getVideoLength();
+        final long lengthMs = PlayerOverlay.shownLength();
         return new LyricsProvider.RequestContext(videoId, lengthMs);
     }
 

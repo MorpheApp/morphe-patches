@@ -16,6 +16,8 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import app.morphe.extension.music.patches.crossfade.GaplessTransition;
+import app.morphe.extension.music.patches.crossfade.PlayerOverlay;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.BaseVideoInformation;
@@ -129,6 +131,20 @@ public final class VideoInformation extends BaseVideoInformation {
     }
 
     /**
+     * Same as {@link #seekTo(long)}, for a seek the user did not ask for, such as past a segment.
+     * Does nothing during a crossfade, because it plays the current song together with the next one.
+     *
+     * @return true if the seek was dispatched, false if it can be tried again later
+     */
+    public static boolean seekAutomatically(final long seekTime) {
+        if (GaplessTransition.automaticSeekWaits()) {
+            Logger.printDebug(() -> "seekAutomatically: a transition plays, not to " + seekTime + "ms now");
+            return false;
+        }
+        return seekTo(seekTime);
+    }
+
+    /**
      * Seeks the player to the given position in milliseconds.
      *
      * @return true if the seek was dispatched successfully
@@ -136,7 +152,8 @@ public final class VideoInformation extends BaseVideoInformation {
     public static boolean seekTo(final long seekTime) {
         Utils.verifyOnMainThread();
         try {
-            final long len = getVideoLength();
+            // During a crossfade the seek is in the song that is still on screen.
+            final long len = PlayerOverlay.shownLength();
             final long time = getVideoTime();
             // Zero is a valid, ready position (especially right after seeking to the start).
             // Only the uninitialized -1 means the player has not reported a time yet.

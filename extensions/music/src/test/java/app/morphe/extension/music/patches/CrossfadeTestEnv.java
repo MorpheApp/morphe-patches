@@ -272,6 +272,7 @@ final class CrossfadeTestEnv {
         set("skipWithoutCrossfadeUntilMs", 0L);
         // Crossfade itself and the seek crossfade, off unless a test turns them on.
         set("CROSSFADE_ENABLED", false);
+        set("ADAPTIVE", false);
         set("crossfadeInProgress", false);
         set("isCrossfadePaused", false);
         set("playerIsPlaying", true);

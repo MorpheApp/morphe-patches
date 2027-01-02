@@ -21,14 +21,18 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patches.music.interaction.casting.audioSinkVolumeHookPatch
+import app.morphe.patches.music.interaction.jam.queueAccessPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.playservice.is_9_32_or_greater
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.shared.MdxMediaRouteButtonPerformClickFingerprint
 import app.morphe.patches.music.shared.MedialibPlayerSeekToFingerprint
+import app.morphe.patches.music.shared.addFileProvider
 import app.morphe.patches.music.video.mode.AudioVideoToggleFingerprint
 import app.morphe.patches.music.video.mode.audioVideoModePatch
 import app.morphe.patches.music.video.playerresponse.Hook
@@ -37,7 +41,9 @@ import app.morphe.patches.music.video.playerresponse.musicPlayerResponseMethodHo
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
@@ -46,6 +52,8 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+
+private const val PREFERENCE_PACKAGE = "app.morphe.extension.music.settings.preference"
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/CrossfadePatch;"
@@ -97,7 +105,7 @@ private fun MutableMethod.addReturnEarlyHook(registers: String, extensionMethod:
 
 val crossfadePatch = patch(
     name = "Crossfade",
-    description = "Adds a true dual-player crossfade between consecutive tracks.",
+    description = "Adds options to crossfade between songs, with smart transitions that follow their beats, phrases and vocals.",
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -106,6 +114,9 @@ val crossfadePatch = patch(
         audioVideoModePatch,
         mediaSessionHookPatch,
         musicPlayerResponseMethodHookPatch,
+        queueAccessPatch,
+        musicVideoInformationPatch,
+        audioSinkVolumeHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -114,41 +125,89 @@ val crossfadePatch = patch(
         PreferenceScreen.AUDIO.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_music_crossfade_screen",
-                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
+                sorting = Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_music_crossfade_enabled"),
-                    ListPreference("morphe_music_crossfade_curve"),
-                    NonInteractivePreference(
-                        key = "morphe_music_crossfade_curve_preview",
-                        titleKey = null,
-                        summaryKey = null,
-                        tag = "app.morphe.extension.music.settings.preference.CrossfadeCurvePreference",
+                    SwitchPreference("morphe_music_crossfade_adapt", summary = true),
+                    SwitchPreference(
+                        key = "morphe_music_crossfade_skip_intros",
+                        tag = "$PREFERENCE_PACKAGE.CrossfadeOptionPreference",
                     ),
-                    ListPreference("morphe_music_crossfade_duration"),
-                    switchesDialogPreference(
-                        key = "morphe_music_crossfade_when",
+                    SwitchPreference(
+                        key = "morphe_music_crossfade_beat_match",
+                        tag = "$PREFERENCE_PACKAGE.CrossfadeOptionPreference",
+                    ),
+                    PreferenceCategory(
+                        key = "morphe_music_crossfade_simple_category",
+                        sorting = Sorting.UNSORTED,
                         preferences = setOf(
-                            SwitchPreference("morphe_music_crossfade_on_skip"),
-                            SwitchPreference("morphe_music_crossfade_on_auto_advance"),
-                            SwitchPreference("morphe_music_crossfade_on_seek")
+                            ListPreference("morphe_music_crossfade_duration"),
+                            ListPreference(
+                                key = "morphe_music_crossfade_curve",
+                                tag = "$PREFERENCE_PACKAGE.CrossfadeCurveListPreference",
+                            ),
+                            NonInteractivePreference(
+                                key = "morphe_music_crossfade_curve_preview",
+                                titleKey = null,
+                                summaryKey = null,
+                                tag = "$PREFERENCE_PACKAGE.CrossfadeCurvePreference",
+                            ),
                         )
                     ),
-                    ListPreference("morphe_music_crossfade_seek_duration"),
-                    SwitchPreference("morphe_music_crossfade_session_control", summary = true),
-                    switchesDialogPreference(
-                        key = "morphe_music_crossfade_pause_resume",
+                    PreferenceCategory(
+                        key = "morphe_music_crossfade_behavior_category",
+                        sorting = Sorting.UNSORTED,
                         preferences = setOf(
-                            SwitchPreference("morphe_music_crossfade_pause_fade"),
-                            SwitchPreference("morphe_music_crossfade_resume_fade")
+                            switchesDialogPreference(
+                                key = "morphe_music_crossfade_when",
+                                preferences = setOf(
+                                    SwitchPreference("morphe_music_crossfade_on_skip"),
+                                    SwitchPreference("morphe_music_crossfade_on_auto_advance"),
+                                    SwitchPreference("morphe_music_crossfade_on_seek"),
+                                )
+                            ),
+                            ListPreference("morphe_music_crossfade_seek_duration"),
+                            SwitchPreference("morphe_music_crossfade_session_control", summary = true),
+                            // pause and resume fades work with the crossfade off too
+                            switchesDialogPreference(
+                                key = "morphe_music_crossfade_pause_resume",
+                                preferences = setOf(
+                                    SwitchPreference("morphe_music_crossfade_pause_fade"),
+                                    SwitchPreference("morphe_music_crossfade_resume_fade"),
+                                )
+                            ),
+                            ListPreference("morphe_music_crossfade_pause_fade_duration"),
                         )
                     ),
-                    ListPreference("morphe_music_crossfade_pause_fade_duration"),
+                    PreferenceCategory(
+                        key = "morphe_music_crossfade_maintenance_category",
+                        sorting = Sorting.UNSORTED,
+                        preferences = setOf(
+                            NonInteractivePreference(
+                                key = "morphe_music_crossfade_cache",
+                                summaryKey = null,
+                                tag = "$PREFERENCE_PACKAGE.CrossfadeCachePreference",
+                                selectable = true,
+                            ),
+                            SwitchPreference(
+                                key = "morphe_music_crossfade_debug_log",
+                                summary = true,
+                                tag = "$PREFERENCE_PACKAGE.CrossfadeLogPreference",
+                            ),
+                            NonInteractivePreference(
+                                key = "morphe_music_crossfade_debug_log_share",
+                                tag = "$PREFERENCE_PACKAGE.CrossfadeLogSharePreference",
+                                selectable = true,
+                            ),
+                        )
+                    ),
                     screenInfoPreferenceCategory(
                         key = "morphe_music_crossfade_about",
                         preferences = setOf(
-                            NonInteractivePreference("morphe_music_crossfade_about_how"),
-                            NonInteractivePreference("morphe_music_crossfade_about_quirks"),
-                            NonInteractivePreference("morphe_music_crossfade_about_unsupported")
+                            NonInteractivePreference("morphe_music_crossfade_about_none"),
+                            NonInteractivePreference("morphe_music_crossfade_about_video"),
+                            NonInteractivePreference("morphe_music_crossfade_about_problem"),
+                            NonInteractivePreference("morphe_music_crossfade_about_credit")
                         )
                     )
                 )
@@ -658,5 +717,12 @@ val crossfadePatch = patch(
             )
 
         // endregion
+
+        hookAdaptiveEngine()
+    }
+
+    finalize {
+        // after the package name changes, so the authority fits the patched app
+        addFileProvider("app.morphe.extension.music.patches.crossfade.CrossfadeLogProvider", "morphe.crossfadelog")
     }
 }
