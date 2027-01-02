@@ -75,6 +75,7 @@ internal fun discordRpcPatch(
                 key = "morphe_discord_rpc_templates_category",
                 preferences = setOf(
                     ListPreference("morphe_discord_rpc_activity_name"),
+                    ListPreference("morphe_discord_rpc_display_text"),
                     TextPreference(
                         "morphe_discord_rpc_custom_activity_name",
                         summaryKey = "morphe_discord_rpc_placeholders_summary"
@@ -88,6 +89,9 @@ internal fun discordRpcPatch(
                         summaryKey = "morphe_discord_rpc_placeholders_summary"
                     ),
                     TextPreference("morphe_discord_rpc_button_label"),
+                    SwitchPreference("morphe_discord_rpc_freeze_when_paused", summary = true),
+                    SwitchPreference("morphe_discord_rpc_link_title", summary = true),
+                    SwitchPreference("morphe_discord_rpc_link_artist", summary = true),
                     TextPreference("morphe_discord_rpc_excluded_authors"),
                     TextPreference("morphe_discord_rpc_excluded_author_ids"),
                 ),

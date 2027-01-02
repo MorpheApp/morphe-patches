@@ -61,9 +61,18 @@ final class DiscordPresence {
         JSONObject activity = new JSONObject()
                 .put("name", truncate(name, MAX_TEXT_LENGTH))
                 .put("type", ACTIVITY_TYPE);
-        if (trackUrl != null) {
-            // Makes the first line a link to the track.
+        activity.put("status_display_type", switch (SharedYouTubeSettings.DISCORD_RPC_DISPLAY_TEXT.get()) {
+            case PLAYER_NAME -> 0;
+            case ARTIST_LINE -> 1;
+            case TITLE_LINE -> 2;
+        });
+        if (trackUrl != null && SharedYouTubeSettings.DISCORD_RPC_LINK_TITLE.get()) {
             activity.put("details_url", trackUrl);
+        }
+        if (SharedYouTubeSettings.DISCORD_RPC_LINK_ARTIST.get() && !track.author.isBlank()) {
+            activity.put("state_url", (IS_YOUTUBE_MUSIC
+                    ? "https://music.youtube.com/search?q=" : "https://www.youtube.com/results?search_query=")
+                    + java.net.URLEncoder.encode(track.author, java.nio.charset.StandardCharsets.UTF_8));
         }
         if (!local) {
             // The local Discord app knows the application from the connection.
@@ -75,7 +84,8 @@ final class DiscordPresence {
         putIfNotBlank(activity, "state", renderTemplate(
                 SharedYouTubeSettings.DISCORD_RPC_STATE_TEMPLATE, track));
 
-        if (playing && SharedYouTubeSettings.DISCORD_RPC_SHOW_TIMESTAMPS.get()) {
+        if ((playing || SharedYouTubeSettings.DISCORD_RPC_FREEZE_WHEN_PAUSED.get())
+                && SharedYouTubeSettings.DISCORD_RPC_SHOW_TIMESTAMPS.get()) {
             JSONObject timestamps = new JSONObject().put("start", startTimeMs);
             if (track.durationMs > 0) {
                 timestamps.put("end", startTimeMs + track.durationMs);
