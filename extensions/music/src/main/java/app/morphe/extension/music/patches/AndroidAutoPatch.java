@@ -963,12 +963,19 @@ public final class AndroidAutoPatch {
     /**
      * Injection point before YTM delivers Home results to Android Auto.
      * Starts {@link HomeLoad} to combine phone recommendations with YTM's podcast folders.
+     * Also loads the items for Google Maps if YTM has none.
      *
      * @return true if HomeLoad takes over delivery; false to continue YTM's delivery.
      */
     public static synchronized boolean loadHome(BrowseRequest request,
             @Nullable List<MediaBrowserCompat.MediaItem> nativeItems) {
         try {
+            GoogleMapsMediaControlsPatch.onBrowseRequest(request.patch_getRequestedMediaId());
+            if (phoneBrowseClient != null
+                    && GoogleMapsMediaControlsPatch.needsItems(request.patch_getRequestedMediaId(), nativeItems)) {
+                new HomeLoad(request, HomeLoad.Mode.GOOGLE_MAPS, "", Collections.emptyList()).start();
+                return true;
+            }
             if (phoneBrowseClient == null || homeMediaId == null || nativeItems == null
                     || nativeItems instanceof PreparedItems
                     || !homeMediaId.equals(request.patch_getRequestedMediaId())) return false;
@@ -1145,7 +1152,7 @@ public final class AndroidAutoPatch {
     }
 
     private static final class HomeLoad extends Load {
-        private enum Mode { HOME, SHELF, SPEED_DIAL }
+        private enum Mode { HOME, SHELF, SPEED_DIAL, GOOGLE_MAPS }
 
         @Nullable
         private final FolderSubscription subscription;
@@ -1181,8 +1188,13 @@ public final class AndroidAutoPatch {
         private void requestPage(String continuation) {
             requestPage(browseId, continuation, response -> {
                 HomePage page = homePage(response);
-                synchronized (this) { collected.addAll(page.items()); }
-                if (page.continuation().isEmpty() || !continuations.add(page.continuation())) {
+                final boolean hasEnoughItems;
+                synchronized (this) {
+                    collected.addAll(page.items());
+                    hasEnoughItems = mode == Mode.GOOGLE_MAPS && homePlayableItems(collected, CONTENT_STYLE_GRID)
+                            .size() >= GoogleMapsMediaControlsPatch.MAX_ITEMS;
+                }
+                if (hasEnoughItems || page.continuation().isEmpty() || !continuations.add(page.continuation())) {
                     finishCollected();
                 } else {
                     if (continuation.isEmpty() && previewAllowed) showFirstPage(page);
@@ -1247,10 +1259,22 @@ public final class AndroidAutoPatch {
                     yield homePlayableItems(items, CONTENT_STYLE_GRID);
                 }
                 case SPEED_DIAL -> homePlayableItems(items, CONTENT_STYLE_LIST);
+                case GOOGLE_MAPS -> {
+                    PreparedItems playable = homePlayableItems(items, CONTENT_STYLE_GRID);
+                    if (playable.size() > GoogleMapsMediaControlsPatch.MAX_ITEMS) {
+                        playable.subList(GoogleMapsMediaControlsPatch.MAX_ITEMS, playable.size()).clear();
+                    }
+                    yield playable;
+                }
             };
         }
 
         @Override void deliver(List<MediaBrowserCompat.MediaItem> items) {
+            if (mode == Mode.GOOGLE_MAPS && items.isEmpty()) {
+                // Marks the empty list as final, so loadHome() does not load the items again.
+                super.deliver(new PreparedItems());
+                return;
+            }
             if (mode != Mode.HOME) {
                 super.deliver(items);
                 return;
