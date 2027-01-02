@@ -95,6 +95,41 @@ public class ExportLyricsProviderTest {
     }
 
     @Test
+    public void exportedTagsCarryTheBackgroundBracketsOfTheModel() {
+        Lyrics kept = new Lyrics(List.of(
+                new LyricsLine(1000, 2000, "hello world", List.of()),
+                new LyricsLine(2000, 3000, "(oh yeah)", List.of(), null, false, true, null)),
+                "TestProvider", true, null, null, null, null, null, null, "lrc", null, null, null);
+        ExportLyricsTags keptTags = ExportLyricsProvider.playingSongTags(
+                kept, null, new LyricsDisplayState().snapshot(), LyricsFileFormat.UNCHANGED);
+        assertNotNull(keptTags);
+        assertNotNull(keptTags.ttml());
+        assertTrue(keptTags.ttml().contains("x-bg"));
+        assertTrue(keptTags.ttml().contains("(oh yeah)"));
+        assertNotNull(keptTags.lrc());
+        assertTrue(keptTags.lrc().contains("(oh yeah)"));
+
+        Lyrics stripped = new Lyrics(List.of(
+                new LyricsLine(1000, 2000, "hello world", List.of()),
+                new LyricsLine(2000, 3000, "oh yeah", List.of(), null, false, true, null)),
+                "TestProvider", true, null, null, null, null, null, null, "lrc", null, null, null);
+        ExportLyricsTags strippedTags = ExportLyricsProvider.playingSongTags(
+                stripped, null, new LyricsDisplayState().snapshot(), LyricsFileFormat.UNCHANGED);
+        assertNotNull(strippedTags);
+        assertNotNull(strippedTags.ttml());
+        assertFalse(strippedTags.ttml().contains("(oh yeah)"));
+
+        // The formatted export capitalizes inside the brackets, like the panel shows.
+        ExportLyricsTags formattedTags = ExportLyricsProvider.playingSongTags(
+                kept, null, new LyricsDisplayState().snapshot(), FORMATTED);
+        assertNotNull(formattedTags);
+        assertNotNull(formattedTags.ttml());
+        assertTrue(formattedTags.ttml().contains("(Oh yeah)"));
+        assertNotNull(formattedTags.lrc());
+        assertTrue(formattedTags.lrc().contains("(Oh yeah)"));
+    }
+
+    @Test
     public void savedSectionsAreAttachedOnExport() {
         Lyrics lyrics = new Lyrics(List.of(
                 new LyricsLine(1000, 2000, "line one", List.of()),

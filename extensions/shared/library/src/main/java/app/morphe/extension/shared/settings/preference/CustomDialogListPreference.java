@@ -299,6 +299,21 @@ public class CustomDialogListPreference extends ListPreference implements Settin
         setEntryValues(ResourceUtils.getStringArray(key + "_entry_values"));
     }
 
+    /**
+     * Removes an entry that is not supported by this app version or the included patches.
+     */
+    public void removeEntry(String value) {
+        final int index = findIndexOfValue(value);
+        if (index < 0) return;
+
+        List<CharSequence> entries = new ArrayList<>(Arrays.asList(getEntries()));
+        List<CharSequence> values = new ArrayList<>(Arrays.asList(getEntryValues()));
+        entries.remove(index);
+        values.remove(index);
+        setEntries(entries.toArray(new CharSequence[0]));
+        setEntryValues(values.toArray(new CharSequence[0]));
+    }
+
     @Nullable
     public Setting<?> getSetting() {
         return setting;

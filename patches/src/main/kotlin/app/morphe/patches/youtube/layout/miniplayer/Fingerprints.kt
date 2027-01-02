@@ -434,6 +434,43 @@ internal object MiniplayerLayoutFingerprint : Fingerprint(
 )
 
 /**
+ * Same method as [MiniplayerLayoutFingerprint]. The width of the miniplayer is calculated again
+ * only if the miniplayer is too wide for the new size of the area.
+ */
+internal object MiniplayerLayoutWidthFingerprint : Fingerprint(
+    definingClass = { miniplayerControllerType() },
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I", "I"),
+    filters = listOf(
+        // Width of the miniplayer.
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I"),
+        // Maximum width.
+        methodCall(
+            definingClass = "this",
+            parameters = listOf(),
+            returnType = "I",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.IF_GT, location = MatchAfterWithin(2)),
+        // Default width. 21.43 also has a virtual method for another width before it.
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            definingClass = "this",
+            parameters = listOf(),
+            returnType = "I",
+            location = MatchAfterWithin(30)
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT,
+            definingClass = "this",
+            type = "I",
+            location = MatchAfterWithin(2)
+        )
+    )
+)
+
+/**
  * Moves the miniplayer to its corner again, such as after the navigation bar
  * hides or shows while scrolling.
  */
@@ -469,6 +506,12 @@ internal object NextGenWatchLayoutOnInterceptTouchEventFingerprint : Fingerprint
     definingClass = "Lcom/google/android/apps/youtube/app/watch/nextgenwatch/ui/NextGenWatchLayout;",
     name = "onInterceptTouchEvent",
     parameters = listOf("Landroid/view/MotionEvent;")
+)
+
+internal object NextGenWatchLayoutOnLayoutFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/apps/youtube/app/watch/nextgenwatch/ui/NextGenWatchLayout;",
+    name = "onLayout",
+    parameters = listOf("Z", "I", "I", "I", "I")
 )
 
 private const val RECYCLER_VIEW_CLASS_TYPE = "Landroid/support/v7/widget/RecyclerView;"

@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">ऊपर ले जाएं</string>
   <string name="morphe_settings_move_down">नीचे ले जाएं</string>
   <string name="morphe_settings_color_invalid">अमान्य रंग</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">संख्या नहीं है: %s</string>
   <string name="morphe_settings_restart_title">रीस्टार्ट करना ज़रूरी है</string>
   <string name="morphe_settings_restart_dialog_message">इस परिवर्तन को लागू करने के लिए ऐप को रीस्टार्ट करें।</string>
   <string name="morphe_settings_restart">रीस्टार्ट करें</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">सेटिंग्स खोजें</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%2$s में से %1$s चालू हैं</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">निर्भर करता है: %s</string>
+  <string name="morphe_settings_depends_on_title">निर्भर करता है</string>
   <string name="morphe_settings_search_bar_hint">%s खोजें</string>
   <string name="morphe_settings_search_idle_description">Morphe सेटिंग्स खोजें</string>
   <string name="morphe_settings_screen_info_title">इसके बारे में</string>
@@ -100,7 +105,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_too_large_title">कॉपी करने के लिए सेटिंग्स बहुत बड़ी हैं</string>
   <string name="morphe_settings_copy_too_large_message">"आपकी सेटिंग्स कुछ कीबोर्ड के लिए कॉपी करने हेतु बहुत बड़ी हैं, और सेटिंग्स का कुछ हिस्सा खो सकता है।
 
-सभी सेटिंग्स को सहेजने के लिए उन्हें फ़ाइल में एक्सपोर्ट करें, या सबसे बड़ी सेटिंग्स के बिना कॉपी करें।"</string>
+सभी सेटिंग्स को सहेजने के लिए उन्हें फ़ाइल में एक्सपोर्ट करें, या सबसे बड़ी सेटिंग्स के बिना कॉपी करें"</string>
   <string name="morphe_settings_copy_without_large">सबसे बड़ी सेटिंग्स के बिना कॉपी करें</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">सेटिंग्स कॉपी कर ली गईं, इन्हें छोड़कर: %s</string>
@@ -165,7 +170,7 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_debug">डीबग</string>
   <string name="morphe_debug_level_entry_verbose">वर्बोस</string>
   <string name="morphe_debug_toast_on_error_title">Morphe त्रुटि पर टोस्ट दिखाएं</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"चुकी हुई गलती टोस्ट से Morphe की सभी त्रुटि सूचनाएं छिप जाती हैं।
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"त्रुटि टोस्ट बंद करने से Morphe की सभी त्रुटि सूचनाएं छिप जाती हैं।
 
 आपको किसी भी अप्रत्याशित घटना की सूचना नहीं मिलेगी"</string>
   <string name="morphe_debug_export_logs_title">डीबग लॉग एक्सपोर्ट करें</string>
@@ -248,14 +253,14 @@ Second \"item\" text"</string>
 
 कृपया MicroG को नवीनतम वर्ज़न v%2$s पर अपडेट करें"</string>
   <string name="microg_dialog_ignore_text">अनदेखा करें</string>
-  <string name="microg_dialog_conflict_message">"इंस्टॉल किए गए MicroG को Morphe द्वारा रिकमेंड नहीं किया गया है:
+  <string name="microg_dialog_conflict_message">"इंस्टॉल किया गया MicroG, Morphe द्वारा अनुशंसित नहीं है:
 
 %s
 
-इसे अनइंस्टॉल करने के लिए टैप करें, फिर इस ऐप को फिर से खोलें और MicroG RE इंस्टॉल करें"</string>
+इसे अनइंस्टॉल करने के लिए टैप करें, फिर इस ऐप को फिर से खोलें और Morphe MicroG इंस्टॉल करें"</string>
   <string name="microg_dialog_uninstall_text">अनइंस्टॉल करें</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG को बैकग्राउंड में चलने का अनुमत नहीं है।
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG को बैकग्राउंड में चलने की अनुमति नहीं है।
 
 अपने फोन के लिए \"Don't kill my app\" गाइड का पालन करें, और अपने MicroG इंस्टॉलेशन के निर्देश लागू करें।
 
@@ -376,7 +381,7 @@ MicroG के लिए बैटरी ऑप्टिमाइजेशन क
   <string name="morphe_settings_assistant_model_download_failed">डाउनलोड विफल रहा। अपना कनेक्शन जांचें और फिर से प्रयास करें</string>
   <string name="morphe_settings_assistant_model_no_space">पर्याप्त स्टोरेज नहीं है। डाउनलोड के लिए %s खाली जगह की आवश्यकता है</string>
   <string name="morphe_settings_assistant_no_match">Morphe अभी ऐसा नहीं कर सकता</string>
-  <string name="morphe_settings_assistant_reason_match">“%s” से मेल खाता है</string>
+  <string name="morphe_settings_assistant_reason_match">\"%s\" से मेल खाता है</string>
   <string name="morphe_settings_assistant_linked_reason">ऊपर %s द्वारा उल्लेख किया गया</string>
   <string name="morphe_settings_assistant_more">अन्य सेटिंग्स जो मदद कर सकती हैं</string>
   <string name="morphe_settings_assistant_builtin_header">%s की अपनी सेटिंग्स में</string>

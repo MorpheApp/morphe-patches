@@ -239,7 +239,7 @@ internal object ProfileTabAvatarIconFingerprint : Fingerprint(
             opcode = Opcode.INVOKE_DIRECT,
             name = "<init>",
             parameters = listOf("Ljava/lang/Object;", "Z", "I"),
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(5)
         ),
         // Compose group key.
         intConstant(MatchAfterImmediately()),
@@ -283,6 +283,7 @@ internal object BottomNavProfileLongClickFingerprint : Fingerprint(
 
 /**
  * Content of the design system button, which makes the button clickable.
+ * 2026.52.0+ has 2 classes of it. Use with matchAll().
  */
 internal object ButtonClickableFingerprint : Fingerprint(
     name = "invoke",
@@ -314,7 +315,9 @@ internal object ButtonClickableFingerprint : Fingerprint(
  * click and the default flags.
  */
 internal object CombinedClickableFingerprint : Fingerprint(
-    definingClass = { ButtonClickableFingerprint.instructionMatches.first().methodReference.definingClass },
+    definingClass = {
+        ButtonClickableFingerprint.matchAll(1..2).first().instructionMatches.first().methodReference.definingClass
+    },
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "L",
     parameters = listOf(

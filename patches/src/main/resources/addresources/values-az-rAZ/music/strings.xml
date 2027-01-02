@@ -30,7 +30,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_android_auto_uploaded_albums">Yüklənmiş albomlar</string>
   <string name="morphe_music_android_auto_uploaded_artists">Yüklənmiş sənətçilər</string>
   <!-- app.morphe.patches.music.interaction.jam -->
-  <string name="morphe_music_jam_update_host_controls">Fasilə veri və davam eti istifadə etmək üçün ev sahibinin Jam yamağını yenilə</string>
+  <string name="morphe_music_jam_update_host_controls">Fasilə ver və davam et istifadə etmək üçün ev sahibinin Jam yamağını yenilə</string>
   <string name="morphe_music_jam_probe_title">Jam növbəsinin paylaşılması</string>
   <string name="morphe_music_jam_probe_summary">Yaxınlıqdakı Jam-ə ev sahibliyi et yaxud qoşul və onun növbəsinə Jam Layer vasitəsilə düzəliş et</string>
   <string name="morphe_music_jam_enabled_title">Jam növbəsinin paylaşılmasını aktivləşdir</string>
@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Yükləmə menyusu üçün xarici yükləyicini istifadə et</string>
   <string name="morphe_external_downloader_menu_summary">Menyuların Yükləmə seçimi xarici yükləyicinizi açır</string>
+  <string name="morphe_download_force_1080p_title">1080p yükləməni məcburi et</string>
+  <string name="morphe_download_force_1080p_summary">Bu cihaz deşifrə edə bildikdə, YouTube Music aşağı keyfiyyəti seçsə belə 1080p yükləmələri saxlayır</string>
   <string name="morphe_download_force_4k_summary">YouTube Music bu cihazın oynatmadığını bildirsə belə, 1440p və 4K yükləmələri saxlayır</string>
   <string name="morphe_music_sync_in_app_downloads_title">Yüklənilmiş mahnıları göstər</string>
   <string name="morphe_music_sync_in_app_downloads_summary">Mahnı menyuları yüklənilmiş mahnılar üçün Yüklənildi göstərir və Yüklə yüklənilmiş mahnını silməyi soruşur</string>
@@ -210,6 +212,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\"Bunu da bəyənə bilərsiniz\" bölməsini gizlət</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\"Yükləmələriniz\" bölməsini gizlət</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Səs / Video keçiricisini gizlət</string>
+  <string name="morphe_music_hide_player_arrows_title">Oynadıcı oxlarını gizlət</string>
+  <string name="morphe_music_hide_player_arrows_summary">Yığışdırma düyməsinin oxlarını, mahnı adını və canlı sözləri gizlədir. Onlara toxunmaq hələ də işləyir</string>
   <string name="morphe_music_hide_repeat_button_title">Təkrarlama düyməsini gizlət</string>
   <string name="morphe_music_hide_shuffle_button_title">Qarışdır düyməsini gizlət</string>
   <string name="morphe_music_hide_comments_context_title">Məzmun mesajını gizlət</string>
@@ -217,8 +221,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">Çarpaz solma</string>
   <string name="morphe_music_crossfade_screen_summary">Parçaları bir-birinə hamarca qarışdır</string>
   <string name="morphe_music_crossfade_enabled_title">Çarpaz solmanı aktivləşdir</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Çarpaz soldurma istifadə etmək üçün \'Video yayımlarını saxtalaşdırın\' \"İlkin qəbuledicisini\" \'TV Simply\' və ya \'visionOS\' olaraq dəyişdir</string>
   <string name="morphe_music_crossfade_curve_title">Soldurma əyrisi</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Bərabər güc</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">İncə saxlanma</string>
@@ -233,18 +235,14 @@ Second \"item\" text"</string>
   <string name="morphe_crossfade_duration_750ms">750 millisaniyə</string>
   <string name="morphe_crossfade_duration_11000ms">11 saniyə</string>
   <string name="morphe_crossfade_duration_12000ms">12 saniyə</string>
+  <string name="morphe_music_crossfade_when_title">Keçid effektinin tətbiq olunma vaxtı</string>
   <string name="morphe_music_crossfade_on_skip_title">Əl ilə ötürmədə çarpaz soldurma</string>
-  <string name="morphe_music_crossfade_on_skip_summary">Növbəti trekə əl ilə keçdiyinizdə çarpaz solma effektin tətbiq edir</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">Birbaşa irəliləmədə çarpaz soldurma</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">Bir trek təbii şəkildə bitdikdə çarpaz solma effektini tətbiq edir</string>
   <string name="morphe_music_crossfade_session_control_title">Sessiya nəzarəti</string>
   <string name="morphe_music_crossfade_session_control_summary">Çarpaz Soldurmanı dayandırmaq və ya davam etdirmək üçün qarışdırma düyməsini uzun basın</string>
   <string name="morphe_music_crossfade_paused_toast">Bu sessiya üçün Çarpaz Solma dayandırıldı</string>
   <string name="morphe_music_crossfade_resumed_toast">Çarpaz Soldurma yenidən başladı</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Çarpaz Soldurma işlək olduqda video rejimi əlçatan deyil</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Çarpaz soldurma \'visionOS\' ilə işləmir. \'Video yayımlarını saxtalaşdırın\' \"İlkin qəbuledicisini\" \'TV Simply\' olaraq dəyişdir\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Çarpaz soldurma bu saxta yayım qəbuledicisi ilə işləmir</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Yayımlanarkən çarpaz soldurma qapadılır</string>
   <string name="morphe_music_crossfade_about_how_title">Bu necə işləyir</string>
   <string name="morphe_music_crossfade_about_how_summary">"Çarpaz soldurma müddətinizə və əyriyə əsasən bir mahnının sonunu növbəti mahnının əvvəli ilə üst-üstə salır
@@ -275,6 +273,17 @@ Second \"item\" text"</string>
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">Yayımlama</string>
   <string name="morphe_music_casting_summary">Yayımla düyməsi həmçinin Yayımla cihazlarına reklamsız yayımlaya, həmçinin Wi-Fi şəbəkənizdəki Sonos və digər UPnP dinamiklərə axın ötürə bilər</string>
+  <string name="morphe_music_casting_upnp_track_change_title">UPnP dinamiklərində trekin dəyişdirilməsi</string>
+  <string name="morphe_music_casting_cast_track_change_title">Reklamsız Cast cihazlarında trekin dəyişdirilməsi</string>
+  <string name="morphe_music_casting_track_change_entry_queue">Növbəti treki əvvəlcədən yüklə</string>
+  <string name="morphe_music_casting_track_change_entry_load">Növbəti treki əvvəlki trekdən sonra yüklə</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Hər trek üçün eyni yayımı yenidən yüklə</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">Bir yayımı oynat və yalnız birinci treki göstər</string>
+  <string name="morphe_music_casting_track_start_correction_title">Yayım zamanı treklər arasında bölünmə</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">Avtomatik</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0,25 saniyə əvvəl</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0,5 saniyə əvvəl</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 saniyə əvvəl</string>
   <string name="morphe_music_casting_sheet_title">Cihaza qoşul</string>
   <string name="morphe_music_casting_searching">Wi-Fi şəbəkənizdəki dinamikləri axtarır...</string>
   <string name="morphe_music_casting_choose_speaker">Wi-Fi şəbəkənizdəki dinamiki seç</string>
@@ -350,7 +359,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_start_time_cleared">Başlama vaxtı təmizləndi</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <string name="morphe_music_no_automatic_mix_title">Avtomatik miks yoxdur</string>
-  <string name="morphe_music_no_automatic_mix_summary">Miks başlatmaq əvəzinə tək bir mahnı oxudur. Avtopaly aktivdirsə, miks ondan sonra başlayır</string>
+  <string name="morphe_music_no_automatic_mix_summary">Miks başlatmaq əvəzinə tək bir mahnı oxudur. Avtomatik oxutma aktivdirsə, miks ondan sonra başlayır</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Pleylist treki toxunma hərəkəti</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Pleylisti səsləndir</string>
@@ -358,6 +367,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">Seçilmiş treki növbəyə əlavə et</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">Növbəyə əlavə edildi</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">Yüklənmə tarixini göstər</string>
+  <string name="morphe_music_upload_date_summary">İfaçının adının altında, pleyerdə və mahnı menyusunda göstərilir</string>
+  <string name="morphe_music_upload_date_entry_off">Qapalı</string>
+  <string name="morphe_music_upload_date_entry_relative">Nə qədər əvvəl</string>
+  <string name="morphe_music_upload_date_entry_exact">Dəqiq tarix</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">Pleylist etiketləri</string>
   <string name="morphe_music_playlist_tags_screen_summary">Pleylistləri etiketlə və Kitabxananı etiketə görə filtrlə</string>
@@ -458,17 +473,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_light_theme_title">Açıq mövzu</string>
   <string name="morphe_music_theme_colors_summary">Açıq mövzu, tətbiqin fonu, mətni və vurğu rəngləri</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">Rəngi dəyiş</string>
-  <string name="morphe_music_change_miniplayer_color_summary">Kiçik səsləndirici rəngini tam ekran səsləndiriciyə uyuşdurur</string>
+  <string name="morphe_music_miniplayer_color_entry_default">Varsayılan</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">Tam ekran pleyerinə uyğunlaşdır</string>
   <string name="morphe_music_custom_miniplayer_color_title">Fərdi rəng</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">Albom şəkli rəngləri əvəzinə xüsusi rəngdən istifadə edir</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Kiçik oynadıcı rəngi</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">Kiçik oynadıcının fon rəngi</string>
   <string name="morphe_music_change_navigation_bar_color_title">Fəaliyyət cərgəsi rəngini dəyişdir</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Fəaliyyət cərgəsi rəngini tam ekran səsləndiriciyə uyuşdurur</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">Növbəti düyməsini göstər</string>
   <string name="morphe_music_miniplayer_previous_button_title">Əvvəlki düyməsini göstər</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">Yuxarıda gedişat zolağını göstər</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">Mini pleyer ekranın yuxarısında olduqda, məsələn, mahnı sözləri və ya növbə səhifəsi açıq olduqda, mini pleyerin gedişat zolağını göstərir</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">Məcburi kiçik səsləndiricini aktivləşdir</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">Yeni trek başlayanda səsləndiricini birbaşa tam ekrana genişləndirməsin əngəlləyir</string>
@@ -476,6 +492,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">Sürüşdürməklə bağlamağı aktivləşdir</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Kiçik səsləndirici üzərində aşağı sürüşdürərək onu ləğv etməyə imkan verir</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_action_title">Tabdan geri qayıtmaq</string>
+  <string name="morphe_music_back_action_entry_close_app">Tətbiqi bağla</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Ana səhifəni aç, bağlamaq üçün iki dəfə geri qayıt</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Ana səhifəni aç, bağlamaq üçün bir dəfə geri qayıt</string>
+  <string name="morphe_music_back_opens_home_toast">Tətbiqi bağlamaq üçün yenidən geri qayıdın</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Ev düyməsini gizlət</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +513,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">Nümunələr tabını bərpa et</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">YouTube Music-in Ana səhifə və Axtarış arasında sildiyi Nümunələr tabını geri qaytarır</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Aşağıdakı paneldə qısa musiqi klipləri tabını geri qaytarır</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Abunəliklər düyməsini göstər</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Abunə olduğunuz ifaçıların və kanalların yeni videolarını, albomlarını və singlərini ən yenidən başlayaraq göstərən səhifəni açır</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Yükləmələr düyməsini göstər</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">İşə salındıqda, toxunma Morphe tənzimləmələrin açır və uzun basma YouTube Music tənzimləmələrin açır, dəyişdirmək üçün qapat</string>
   <string name="morphe_music_navigation_bar_glass_summary">Fəaliyyət zolağını üzən, yuvarlaq, yarımşəffaf kapsul kimi göstərir</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Şüşə fəaliyyət zolağının ölçüsü və üslubu</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Şüşə fəaliyyət zolağının hündürlüyünü, enini, düymə boşluğunu, qeyri-şəffaflıq və çərçivənin parlaqlığını önizləmə ilə tənzimlə. Ekranın eninə uyuşmayan düymələr gizlədilir</string>
@@ -512,7 +536,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_screen_summary">Kiçik oynadıcı üslubunu, düymələrini və jestlərini dəyişdir</string>
   <string name="morphe_music_animated_artwork_sources_category_title">Mənbələr</string>
   <string name="morphe_music_animated_artwork_fullscreen_category_title">Tam ekran</string>
-  <string name="morphe_music_smart_downloads_storage_category_title">Saxlanc</string>
+  <string name="morphe_music_smart_downloads_storage_category_title">Yaddaş</string>
   <string name="morphe_music_hide_flyout_menu_library_category_title">Kitabxana və pleylistlər</string>
   <string name="morphe_music_hide_flyout_menu_go_to_category_title">Getmək</string>
   <string name="morphe_music_miniplayer_glass_title">Şüşə effektini aktivləşdir</string>
@@ -531,6 +555,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Şüşə kiçik oynadıcının üzlüyünü dairəvi edir və mahnı səslənərkən onu val kimi fırladır</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Gedişat zolağını gizlət</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Şüşə kiçik oynadıcı altındakı irəliləmə zolağını gizlədir</string>
+  <string name="morphe_music_liquid_glass_tint_title">Çalar</string>
+  <string name="morphe_music_liquid_glass_tint_summary">İkonların və mətnlərin parlaq məzmun üzərində oxunaqlı qalması üçün yumşaq təbəqə əlavə edir</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Əsas səhifə</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Nümunələr</string>
@@ -614,13 +640,15 @@ Second \"item\" text"</string>
 Fon səsləndirmə zamanı analiz sinxronlaşdırılmasına əmin olmaq üçün YouTube Music tətbiqinin batareya istifadəsini \"Məhdudiyyətsiz\" olaraq təyin etdiyinizə əmin olun"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Discord istifadəçi profil statusunuzda dinlədiyiniz mahnını göstərir</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence oynadılan treki Discord profilinizdə göstərir
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence YouTube Music-də oxunan treki Discord profilinizdə göstərir
 
-​Discord tətbiqi bu cihazda quraşdırılıbsa, daxil olduğu hesabda treki göstərir. Əks halda, Discord hesabınıza daxil olun
+Əgər Discord tətbiqi bu cihazda quraşdırılıbsa, trek həmin hesabda göstərilir. Əks halda Discord hesabınızla daxil olun
 
-​Trek görünmürsə, Discord-un Fəaliyyət Məxfiliyi tənzimləmələrində \"Aşkar edilmiş fəaliyyətlərinizi başqaları ilə paylaşını\" aktiv edin
+Cihaz faylının üz qabığı yalnız Discord hesabınızla daxil olduqda göstərilir
 
-​Fonda oynatma zamanı işləməyə davam etməsi üçün YouTube Music-in batareya istifadəsini \"Məhdudiyyətsiz\" olaraq təyin edin"</string>
+Trek göstərilmirsə, Discord-un Fəaliyyət Məxfiliyi parametrlərində \"Aşkarlanmış fəaliyyətlərinizi başqaları ilə paylaşın\" seçimini aktivləşdirin
+
+Arxa planda oxunma zamanı işləməsini davam etdirmək üçün YouTube Music-in batareya istifadəsini \"Məhdudiyyətsiz\" olaraq təyin edin"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">İfaçı</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Mahnı başlığı</string>
   <string name="morphe_discord_rpc_button_label_summary">Treki açan düymənin mətni</string>
@@ -678,9 +706,17 @@ Discord hesabınızla daxil olmağı tələb edir"</string>
   <string name="morphe_music_soundproof_sheet_live_failed">SoundProof-a qoşulmaq olmadı. Səsvermələr gündəlik məlumat bazasındandır və səsvermə əlçatmazdır</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof səsverməsi uğursuz oldu</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <string name="morphe_music_soundproof_about_summary">"​Sənətçi məlumatları gündə bir dəfə yüklənilmiş SoundProof-Dumps-dan (github.com/NuclearBlox/SoundProof-Dumps) götürülür. Ötürmə səsləndirdiyiniz haqqında heçnə göndərmir. SoundProof vərəqini açdıqda yenilənmiş səsləri görmək və səs vermək üçün cari sənətçinin adı SoundProof serverinə göndərilir. Server səsverənləri IP ünvanına görə fərqləndirir, buna görə də səsverməniz başqa şəbəkədə fərqli görünə bilər.
+  <string name="morphe_music_soundproof_about_summary">"Sənətçi məlumatları gündə bir dəfə yüklənən SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) mənbəyindən gəlir. Keçid etmək, nə dinlədiyiniz haqqında heç bir məlumat göndərmir. SoundProof cədvəlini açmaq, yeni səsvermələri göstərmək və səs vermək üçün cari sənətçi adını SoundProof serverinə göndərir. Server səs verənləri IP ünvanına görə fərqləndirir, buna görə də səsverməniz başqa şəbəkədə fərqli görünə bilər
 
-Məlumat bazası ODC Open Database License (ODbL) lisenziyası altındadır. xoundbyte tərəfindən hazırlanmış Soul Over AI daxilolmaları CC BY 4.0 lisenziyasına tabedir. SoundProof və ya Soul Over AI ilə heç bir əlaqəsi yoxdur və ya onlar tərəfindən təsdiqlənmir."</string>
+Verilənlər bazası ODC Open Database License (ODbL) lisenziyası ilə təmin edilmişdir. xoundbyte tərəfindən Soul Over AI-dan götürülən məlumatlar CC BY 4.0 lisenziyası ilə təmin edilmişdir. SoundProof və ya Soul Over AI ilə əlaqəli deyil və onlar tərəfindən təsdiqlənməyib"</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">Abunə olduğunuz ifaçıların və kanalların yeni videoları, albomları və singlləri burada görünür</string>
+  <string name="morphe_music_subscriptions_loading">Qalan abunəliklər yüklənir</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">Hamısı</string>
+  <string name="morphe_music_subscriptions_filter_releases">Albomlar və singllər</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">İfaçıya keç</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Animasiyalı sənət əsəri</string>
   <string name="morphe_music_animated_artwork_screen_summary">Spotify, Apple Music və Yandex Music-in animasiyalı üz qabıqlarını pleyerdə göstər</string>
@@ -692,13 +728,14 @@ Məlumat bazası ODC Open Database License (ODbL) lisenziyası altındadır. xou
   <string name="morphe_music_yandex_music_video_shot_title">Yandex Music video kadrları</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Mahnının Yandex Music video kadru varsa, onu pleyerin fonunda göstərir. Bütün ölkələrdə mövcud deyil</string>
   <string name="morphe_music_artwork_background_brightness_title">Fon videosunun parlaqlığı</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Aşağıdakı qradiyenti gizlət</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">Arxa fon videosunu pleyerin aşağı hissəsinə qədər, aşağı hissəni gizlədən qradiyent olmadan göstərir</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music animasiyalı cildi</string>
   <string name="morphe_music_apple_music_artwork_summary">Alboma aid varsa, Apple Music-in animasiyalı albom üz qabıqlarını pleyerdə göstərir</string>
   <string name="morphe_music_animated_artwork_priority_title">Üstünlük verilən sənət əsəri</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">Şüşə fəaliyyət düymələri</string>
   <string name="morphe_music_glass_action_buttons_summary">Pleyerin bəyənmə və paylaşma kimi fəaliyyət düymələrini şüşə üslubunda göstərir, beləliklə, onlar animasiyalı albom üzərində oxunaqlı qalır</string>
   <string name="morphe_music_sharp_album_art_corners_title">Albom şəklinin iti küncləri</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Pleyerin albom şəklini dairəvi künclər əvəzinə kvadrat künclərlə göstərir</string>
@@ -728,17 +765,17 @@ Məlumat bazası ODC Open Database License (ODbL) lisenziyası altındadır. xou
   <string name="morphe_music_lyrics_source_all_disabled">Bütün təminatçılar qapadılıb - daxili mahnı sözləri və yerləşdirilən mahnı sözləri</string>
   <string name="morphe_music_lyrics_source_reset_title">Təminatçı sırası sıfırlansın?</string>
   <string name="morphe_music_lyrics_source_reset_message">Təminatçıları ilkin prioritet sırasına qaytar</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Söz Siyahısı da UniDict tələb edir: Oflayn Lüğət təminatçısında \"Çin və Kanton simvollarını (UniDict)\" işarələyin və əvvəlcə yüklənilib bitməsini gözləyin. O olmadan, simvolları oxuyan siyahı heç bir oxunuş verməyəcək.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist həmçinin UniDict tələb edir: Oflayn Lüğət təminatçısında \"Çin və Kanton simvolları (UniDict)\" seçimini işarələyin və yükləmənin tamamlanmasını gözləyin. Bu olmadan, simvollar oxunan siyahı heç bir oxunuş verməyəcək
 
-​Rime Söz Siyahısının oxumalı olduğu siyahıları işarələyin, sonra onları yükləmək üçün Saxlaya toxunun. Əlavə etdiyiniz siyahı işarəsini götürdükdə silinir.
+Rime Wordlist-in oxumalı olduğu siyahıları işarələyin, sonra onları yükləmək üçün Yadda saxla düyməsini sıxın. İşarəsini götürdüyünüz əlavə etdiyiniz siyahı silinir
 
-​Hər bir siyahı sizin öz sözdən-oxunuşa cədvəlinizdir, bunun kimi sətirləri olan .dict.yaml faylıdır:
+Hər bir siyahı sizin öz söz-oxunuş cədvəlinizdir, aşağıdakı kimi sətirləri olan .dict.yaml faylıdır:
 字 ham
 典 din2
-Birinci sütun söz, ikincisi isə onun oxunuşudur; əlavə sütunlar və səhifə olmayan sətirlər nəzərə alınmır."</string>
+Sütunları tablar ayırır: söz, onun oxunuşu və istəyə bağlı olaraq həmin oxunuşun çəkisi. # ilə başlayan sətirlər nəzərə alınmır. Başlıq tərəfindən idxal edilən siyahılar da yüklənir"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Yuxarıdakı dil üçün heç bir Rime söz siyahısı işarələnməyib. Birini işarələmək üçün bu ada toxunun və ya siyahısı olan dil seçin</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Rime Söz Siyahısı Əlavə Et</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">字 ham və 典 din2 kimi sətirləri olan .dict.yaml faylı və ya onu ehtiva edən zip arxivi. Siyahı siz onu işarələyib Saxlaya toxunduqda əldə edilir və lisenziyasını yoxlamaq sizə aiddir</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">Sətirləri 字 ham və 典 din2 kimi olan .dict.yaml faylı və ya belə birini ehtiva edən zip arxivi. Tablar sözü, onun oxunuşunu və istəyə bağlı olaraq həmin oxunuşun çəkisini ayırır. Başlıqda idxal edilən siyahılar da yüklənir. Siyahı qeyd edildikdə və Saxla düyməsinə toxunduqda yüklənir, lisenziyasını yoxlamaq sizin öhdənizdədir</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Dil kodu</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">İki və ya üç hərf, hak və ya wuu kimi</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Oxunuş altında göstərilir, Hakka (Meixian) kimi</string>
@@ -761,6 +798,7 @@ Birinci sütun söz, ikincisi isə onun oxunuşudur; əlavə sütunlar və səhi
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Söz siyahıları hazırdır (%s daxilolma)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Oxunan söz siyahısı: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Söz siyahısının yüklənməsi uğursuz oldu - yenidən cəhd etmək üçün təkrar saxlaya toxun</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Söz siyahıları hazırdır (%1$s giriş), %2$s uğursuz oldu - yenidən cəhd etmək üçün Saxla düyməsinə yenidən toxunun</string>
   <string name="morphe_music_lyrics_clear_cache_title">Saxlanılmış mahnı sözlərini təmizlə</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s MB Təmizləndi</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Keş həcmini hesablayır…</string>
@@ -796,8 +834,8 @@ Birinci sütun söz, ikincisi isə onun oxunuşudur; əlavə sütunlar və səhi
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Yükləmə zamanı sözləri avtomatik əldə et</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Yüklənmiş mahnılar və pleylistlər üçün mahnı sözlərini ayrıca saxla, mövcud yükləmələr daxil olmaqla, yükləmə silindikdə onları da sil və ixrac edilmiş audio fayllara əlavə et</string>
   <string name="morphe_music_lyrics_download_notif_title">Oflayn mahnı sözləri</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Oflayn mahnı sözləri üçün mahnılar axtarılır...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Oflayn mahnı sözləri yadda saxlanılır (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Oflayn sözlər üçün mahnılar axtarılır…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Oflayn sözlər yadda saxlanılır (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Oflayn mahnı sözləri yadda saxlanıldı (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Tokeni əldə et</string>
   <string name="morphe_music_token_dialog_log_in">Daxil ol</string>
@@ -821,20 +859,20 @@ Kukini yapışdırmaq üçün mərhələlər:
 2. DevTools → Application → Cookies → open.spotify.com bölməsini açın
 3. \"sp_dc\" dəyərini köçürün"</string>
   <string name="morphe_music_spotify_login_title">Spotify-a daxil olun</string>
-  <string name="morphe_music_spotify_login_confirm">"Spotify giriş səhifəsi bu tətbiqdə açılır və daxil olduqdan sonra sp_dc kukisi yadda saxlanılır.
+  <string name="morphe_music_spotify_login_confirm">"Spotify giriş səhifəsi bu tətbiqdə açılır və daxil olduqdan sonra sp_dc kuki faylı yadda saxlanılır
 
-Spotify hesabından bu şəkildə istifadə etmək Spotify-ın istifadə şərtləri ilə təsdiqlənmir və Spotify hesabı bloklaya və ya deaktiv edə bilər.
+Spotify hesabından bu şəkildə istifadə etmək Spotify-ın istifadə şərtləri ilə təsdiqlənmir və Spotify hesabı bloklaya və ya deaktiv edə bilər
 
-E-poçt və şifrə və ya giriş kodu ilə daxil olun. Google, Facebook və ya Apple ilə giriş burada işləməyə bilər."</string>
+E-poçt və şifrə və ya giriş kodu ilə daxil olun. Google, Facebook və ya Apple ilə giriş burada işləməyə bilər"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc saxlanıldı</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc təmizləndi</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc artıq işləmir. Ayarlarda yenisini daxil edin</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: etibarsız sp_dc - xahiş olunur, yoxla və təkrar cəhd et</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music tokeni məcburi deyil. O olmadıqda, ehtiyat keçid kimi Lyrically istifadə ediləcək</string>
   <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics klient açarı</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics tətbiq kataloqundan Morphe-ni əlavə edin, sonra aldığınız klient açarını yerləşdirin.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics tətbiq kataloqundan Morphe-ni əlavə edin, sonra aldığınız müştəri açarını yapışdırın
 
-Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (sl_sk_...) daxil etməyin - gizli açarlar serverdə qalmalıdır."</string>
+Paylaşıla bilən açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (sl_sk_...) daxil etməyin - gizli açarlar serverdə qalmalıdır"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: klient açarı yadda saxlanıldı</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: klient açarı silindi</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: yanlış müştəri açarı - sl_pk_ ilə başlayan nəşr edilə bilən açardan istifadə edin</string>
@@ -892,8 +930,10 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_show_current_button_summary">Mahnı sözlərini əl ilə sürüşdürərkən oxunan sətirə qayıdan düyməni göstərir</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Tam ekran düyməsini göstər</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Mahnı sözlərini əl ilə sürüşdürərkən sözləri tam ekrana genişləndirən düymə göstərir</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Albom rejimində tam ekran sözləri</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">Planşetlərdə albom rejimində \"Sözlər\" düyməsi sözləri tam ekranda açır</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Üfüqi tam ekranda örtük</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Üfüqi rejimdə mahnı sözlərinin yanında albom örtüyünü göstərir; sözlərin tam genişlik istifadə etməsi üçün bağla</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Landşaft rejimində mahnı örtüyünü mahnı sözlərinin yanında göstərir; mahnı sözlərinin tam eni istifadə etməsi üçün söndürün. Örtük sadə pleyer idarəetmələri kimi də işləyir: treklər keçmək üçün sola və ya sağa sürüşdürün, başlığı və ifaçını dəyişmək üçün yuxarı və ya aşağı sürüşdürün, oxutmaq və ya dayandırmaq üçün toxunun, örtük üslublarını dəyişmək üçün uzun basın</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Tam ekran mahnı sözləri</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Tam ekrandan çıx</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Transliterasiyanı aktivləşdir</string>
@@ -915,7 +955,6 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_custom_font_title">Fərdi mahnı sözləri şrifti</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">İlkin sistem şrifti (.ttf və ya .otf şrift faylını yükləmək üçün toxun)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktiv şrift: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Mahnı sözləri görünüşündə istifadə etmək üçün cihaz yaddaşınızdan .ttf və ya .otf şrift faylı (məsələn, SF Pro Bold, Inter Bold və ya Inter ExtraBold) yükləyin</string>
   <string name="morphe_music_lyrics_custom_font_choose">Şrifti yüklə</string>
   <string name="morphe_music_lyrics_custom_font_reset">Standarta qaytar</string>
   <string name="morphe_music_lyrics_custom_font_applied">Fərdi mahnı sözü şrifti tətbiq edildi: %s</string>
@@ -975,9 +1014,10 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Söz Buludu Xüsusi İsimlər</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Yerli söz buludundan kənarda qalan adlar. Düzəliş etmək üçün toxun</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Xüsusi isimlər (vergül, boşluq və ya sətirlə ayrılmış)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Vizual tənzimləmə parametrləri</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Mahnı sözlərinin animasiyasını, ölçüsünü və aralığını incə tənzimləyin</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Örtük Üslubu Parametrləri</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Bütün örtük təyinetmə parametrləri bir JSON-da. Düzəliş etmək üçün toxun</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">Parametrlər JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Hər örtük üslubunun görünüşünü incə tənzimləyin</string>
   <string name="morphe_music_lyrics_share_story_loading">Hekayəni hazırlayır…</string>
   <string name="morphe_music_lyrics_share_story_failed">Hekayəni hazırlamaq olmadı</string>
   <string name="morphe_music_lyrics_share_source_line">%s \'dən yaradılıb</string>
@@ -987,8 +1027,8 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_share_photo_failed">Seçilmiş şəkli yükləmək olmadı</string>
   <string name="morphe_music_lyrics_share_card_cta">Kartı paylaş</string>
   <string name="morphe_music_lyrics_copy_text_cta">Mətni köçür</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Şəkili yükləyir...</string>
-  <string name="morphe_music_lyrics_share_preparing">Kartı yaradır...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Şəkili yükləyir…</string>
+  <string name="morphe_music_lyrics_share_preparing">Kart yaradılır…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Rəng nümunəsi %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Bilinməyən Trek</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Çincə və Kantonca simvolları (UniDict, ~8 MB)</string>
@@ -1018,7 +1058,6 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_word_sync_title">Sinxronlaşdırılmış sözləri və ya hecaları vurğula</string>
   <string name="morphe_music_lyrics_word_sync_summary">Mümkün olduqda sözbəsöz sözlərə üstünlük verir. Sözlərdə zamanlama olduqda, musiqi ilə eyni vaxtda hər bir sözü və ya hecanı vurğulayır</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Söz vurğulama üslubu</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Vurğulama üslubu</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Hamar keçid və parıltı</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Səsləndirilən sözlərdə yüngül qalxma, miqyas və parlaqlıqla müşayiət olunan yumşaq qradiyent keçidi</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Kəskin keçid</string>
@@ -1027,12 +1066,18 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_word_anim_character_desc">Vaxt möhürü başlayan kimi hər bir sözü və ya vahidi eyni anda işıqlandırır</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Yalnız aktiv sözü vurğulayır və əvvəlki sözləri yenidən soldurur</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">Yaylı sürüşdürmə istifadə et</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">Mahnı sözlərini yay fizikası ilə sürüşdürür və hər sətri yuxarıdakından bir qədər sonra hərəkət etdirir. Zəif cihazlarda batareyaya qənaət etmək üçün qapadın</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">Sərbəst sürüşdürmə</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">Mahnı sözünü sürüşdürmə animasiyasını azaldır və qeyri-aktiv sətirləri tam ölçüdə saxlayır</string>
+  <string name="morphe_music_lyrics_animation_style_title">Animasiya üslubu</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Sözün vurğulanması və sürüşmə animasiyası</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Söz-söz mahnı sözlərini aktivləşdirin ki, vurğulama üslubunu seçəsiniz</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">Sürüşmə animasiyası</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Sadə</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Rahat</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Bütün sətirləri birbaşa sürüşdürərək hərəkət etdirir, yavaş cihazlarda batareyanı qoruyur</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Hər sətir özündən əvvəlki sətirdən bir az sonra, yumşaq yay əyrisi ilə hərəkət edir</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Yumşaq dalğa ilə daha yavaş sürüşür və qeyri-aktiv sətirləri tam ölçüdə saxlayır</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Qeyri-aktiv sətirləri bulanıqlaşdır</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Hazırda oxunmayan hər bir sətri yavaşca, uzaqlaşdıqca daha çox bulanıqlaşdırır (Android 12 və sonrakı). Android 12-dən əvvəldə qeyri-aktiv sətirlər kəskin qalır</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Hazırda oxunmayan hər sətri yumşaq bulanıqlaşdırır, uzaqda olanları daha çox (Android 12 və sonrakı versiyalar). Diapazon və güc Vizual tənzimləmə parametrlərində dəyişdirilə bilər. Android 12-dən əvvəl aktiv olmayan sətirlər kəskin qalır</string>
   <string name="morphe_music_lyrics_gap_dots_title">İnstrumental fasilə nöqtələrini göstər</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Uzun instrumental fasilə zamanı sətirlər arasında fasilə bitdikcə dolan üç nöqtə göstərir</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Uzaq sətirləri daha çox solğunlaşdır</string>
@@ -1041,38 +1086,39 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_line_scale_summary">Aktiv oxunmayan hər sətiri tutqunlaşdırmaqla yanaşı, bir qədər kiçik göstərir</string>
   <string name="morphe_music_lyrics_split_background_title">Fon vokallarını ayrıca göstər</string>
   <string name="morphe_music_lyrics_split_background_summary">Fon vokallarını və harmoniyanı əsas sətirdən ayırır. Məsələn, \"(Oh) I want you\" kimi mötərizədə yazılmış fon vokalını oxunan sətirdən çıxararaq özünə məxsus daha tutqun sətirə keçirir</string>
-  <string name="morphe_music_lyrics_hide_played_title">Oxudulan sözləri gizlət</string>
-  <string name="morphe_music_lyrics_hide_played_summary">Mövcud oxunan sətirdən yuxarıdakı söz sətirlərini gizlət</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">Oxudulmamış sözləri gizlət</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">Mövcud oxunan sətirdən aşağıdakı söz sətirlərini gizlət</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Arxa fon vokallarında mötərizələri saxlayın</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Arxa fon vokallarının tərcümə və romanizasiyası daxil olmaqla, onların ətrafında \"(Oh)\" kimi mötərizələri saxlayır</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">Mahnı sözlərinin sətirlərini gizlət</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">Qapalı</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">İfa olunmuş sətirlər</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">İfa olunmamış sətirlər</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">İfa olunmuş və olunmamış sətirlər</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Dinamik fonu animasiya et</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Oynatma zamanı fonu hərəkət etdir və YouTube Music mikrofon icazəsinə malikdirsə, onu musiqi ilə birlikdə nəbzvari döyündür. Daha az batareya sərf edən sabit fon üçün qapat</string>
   <string name="morphe_music_lyrics_panel_bg_title">Mahnı sözlərinin fonu</string>
   <string name="morphe_music_lyrics_panel_bg_summary">Default fonu, dinamik fonu, albom üzlüyünü, tək rəngi, fotonu və ya animasiyalı sənət əsərini konfiqurasiya edin</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Arxa plan stili</string>
-  <string name="morphe_music_lyrics_panel_bg_default">Defolt (Tətbiqin arxa planı)</string>
+  <string name="morphe_music_lyrics_panel_bg_default">İlkin (Tətbiqin arxa planı)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dinamik</string>
   <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animasiyalı sənət əsəri</string>
-  <string name="morphe_music_lyrics_panel_bg_default_hint">Dinamik arxa plan və ya fərdi örtüklər olmadan YouTube Music-in sadə defolt arxa planından istifadə edir</string>
+  <string name="morphe_music_lyrics_panel_bg_default_hint">Dinamik arxa plan və ya fərdi örtüklər olmadan YouTube Music-in sadə ilkin arxa planını istifadə edir</string>
   <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Əgər Animasiyalı örtük aktivdirsə və mahnının belə bir örtüyü varsa, mahnının animasiyalı örtüyünü oynadır. Əks halda dinamik fondan istifadə edir</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Mətnlərin arxasında tünd oxunabilənlik örtüyü ilə aktiv trek albomunun şəklinə istifadə edir</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Fon rəngi</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Fərdi foto</string>
   <string name="morphe_music_lyrics_panel_bg_photo_saved">Yadda saxlanılan fərdi foto hazırdır</string>
-  <string name="morphe_music_lyrics_panel_bg_photo_empty">Foto seçilməyib (Defolt seçiminə qayıdır)</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_empty">Foto seçilməyib (Standarta qayıdır)</string>
   <string name="morphe_music_lyrics_panel_bg_choose_photo">Şəkil seçin</string>
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Xüsusi sözlər fon şəkli yadda saxlanıldı</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Panel və tam ekranı ayır</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Sözlər paneli və tam ekran üçün fərqli fon stillərindən istifadə et</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Sözlər paneli və tam ekran üçün fərqli mətn ölçüsü və rəngindən istifadə edin</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Mahnı sözləri panelində və tam ekran mahnı sözləri üçün fərqli mətn üslubundan istifadə edin</string>
   <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Tam ekran</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Tam ekran: %2$s</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both_short">Hər ikisi</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamik (Animasiyalı)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamik (Statik)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Sönülü (Tətbiq standartı)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Tam ekran &amp; panel</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Mətn rəngi</string>
   <string name="morphe_music_lyrics_text_color_auto">Alboma uyğun rəng</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Kəhrəba</string>
@@ -1082,6 +1128,10 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_text_color_preset_5">Lavanda</string>
   <string name="morphe_music_lyrics_text_color_preset_6">İsti ağ</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Qara</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Tünd bənövşəyi</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Bordo</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Tünd firuzəyi</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Ağ</string>
   <string name="morphe_music_lyrics_duet_palette">Duet rənglərini redaktə edin</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Vokal rənglərini fərqləndirin</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duet vokal rəngləri</string>
@@ -1119,7 +1169,7 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_mini_encapsulation_title">Mahnı sözləri sətir formatı</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Kiçik oynadıcı və MediaSession-da sətir sözlərinin formatı. {lrc} sətrdir, {n} isə onun ardıcıl olaraq neçə dəfə oxunduğudur. Qoşa nöqtələr arasındakı mətn yalnız sətir təkrarlandıqda göstərilir. Qoşa nöqtə üçün \\: istifadə et</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Format {lrc} ehtiva etməlidir</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">İfaçı-sətir şablonu və animasiya müddəti</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Mini pleyerdə və MediaSession-da trek başlığı və ifaçı sətrinin formatı, üstəgəl animasiya vaxtlaması</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Ən az ekran vaxtı (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Ən çox ekran vaxtı (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Yalnız çox sətirli animasiyalar üçün. Hər bir kadrı ən azı minimum müddət saxla. Maksimumda isə sözlər eyni qalsa belə, ifaçı sətrini irəli apar</string>
@@ -1127,11 +1177,11 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_mini_line_limits_title">Sətir uzunluğu limitləri</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">Mini pleyer və MediaSession üçün söz və ifaçı sətri limitləri və tam enli simvolun ağırlığı</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Söz sətri limiti
-Daha uzun sözləri balansı qorumaqla iki bərabər hissəyə böl. 0 bölünməni qapadır."</string>
+Daha uzun sözləri balansı qorumaqla iki bərabər hissəyə böl. 0 bölünməni qapadır"</string>
   <string name="morphe_music_lyrics_mini_line_limits_artist">"İfaçı sətri limiti
-Doldurulmuş trek formatını dövr edən kadrlara böl. 0 bölünməni qapadır."</string>
+Doldurulmuş trek formatını dövr edən kadrlara böl. 0 bölünməni qapadır"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"Tam enli simvol ağırlığı
-Hər iki limitə tətbiq olunur. 1.75-də dörd tam enli simvol 7 kimi sayılır."</string>
+Hər iki limitə tətbiq olunur. 1.75-də dörd tam enli simvol 7 kimi sayılır"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">0-dan 10000-dək tam ədəddən ibarət limitlər və 0-dan böyük simvol ağırlığı daxil et</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">İnstrumental fasilə</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">İnstrumental fasilə zamanı Kiçik oynadıcı və MediaSession-da göstərilir. Hər bir sətir bir animasiya kadrıdır. {t} başlıq, {a} ifaçı, {lrc} isə sonuncu sözlər sətridir</string>
@@ -1152,9 +1202,18 @@ Hər iki limitə tətbiq olunur. 1.75-də dörd tam enli simvol 7 kimi sayılır
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Mahnı sözləri sətirlərinin sonundakı nöqtə, vergül, qoşa nöqtə və nöqtəli vergülü silir. Sual işarələri, nida işarələri, üç nöqtə, dırnaqlar və mötərizələr saxlanılır</string>
   <string name="morphe_music_lyrics_han_form_title">Çincə formasına çevrilmə</string>
   <string name="morphe_music_lyrics_han_form_summary">Aktiv olduqda, mahnı sözlərini Sadələşdirilmiş və Ənənəvi yazı arasında çevirmək üçün tərcümə hədəf dilinizi izləyir</string>
-  <string name="morphe_music_lyrics_text_size_title">Mətn ölçüsü və rəngi</string>
-  <string name="morphe_music_lyrics_text_size_summary">Mahnı sözlərinin mətn ölçüsü və rəngi</string>
+  <string name="morphe_music_lyrics_text_size_title">Mətn üslubu</string>
+  <string name="morphe_music_lyrics_text_size_summary">Mahnı sözlərinin şrifti, ölçüsü və rəngi</string>
   <string name="morphe_music_lyrics_text_size_section_label">Mətn ölçüsü</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Vaxt dəyişikliyi</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Qlobal, mini pleyer və çıxış cihazı üçün vaxt sürüşməsi</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Yalnız cari mahnı üçün sürüşmə təyin etmək üçün mahnı sözləri panelinin altındakı düymələr üzərində üfüqi sürüşdürün</string>
+  <string name="morphe_music_lyrics_device_offset_title">Çıxış cihazının vaxt sürüşməsi</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Cari çıxış: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Hər audio çıxış üçün saxlanılır və çıxış qoşulduqda yenidən istifadə olunur. Bu çıxışda mahnı sözləri mahnıdan qabaqdadırsa müsbət dəyər istifadə edin</string>
+  <string name="morphe_music_lyrics_device_offset_none">Cari çıxış: Naməlum və ya şəbəkə dinamiki</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Telefon dinamiki</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Simli qulaqlıqlar</string>
   <string name="morphe_music_lyrics_offset_ms_title">Ümumi vaxt sürüşməsi</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Sinxronlaşdırılmış mahnı sözləri səsləndirməni izləyir. Uyğunsuzluq yarandıqda, zamanlama sürüşməsini tənzimlə. Sinxronlaşdırılmış sözləri irəli və ya geri çək. Mahnı sözləri mahnını qabaqlayırsa, müsbət dəyəri istifadə et</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Müvəqqəti sürüşmə təyin etmək üçün üfüqi sürüşdür SponsorBlock bölümünü qeydə almaq üçün aşağıya iki dəfə toxun"</string>
@@ -1202,7 +1261,12 @@ Hər iki limitə tətbiq olunur. 1.75-də dörd tam enli simvol 7 kimi sayılır
   <string name="morphe_music_lyrics_transcribe_apply_align">Uyğunlaşdırmanı tətbiq et</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC transkripsiyasını tələb et</string>
   <string name="morphe_music_lyrics_none_available">Mahnı sözləri mövcud deyil</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Mahnı sözlərini axtarmaq və ya idxal etmək üçün aşağıda yenilə düyməsini uzun basın</string>
   <string name="morphe_music_lyrics_instrumental">İnstrumental</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Qoy axsın və musiqidən həzz alın</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Burada vokal yoxdur, yalnız musiqi</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Arxalanın və melodiyanın çalmasına qulaq asın</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Təmiz musiqi, sözlərə ehtiyac yoxdur</string>
   <string name="morphe_music_lyrics_show_instrumental_title">İnstrumentalı göstər</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">İnstrumental treklər üçün sözlər səhifəsində sözlər əvəzinə \"İnstrumental\" göstərir</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkripsiya edilir</string>
@@ -1211,9 +1275,9 @@ Hər iki limitə tətbiq olunur. 1.75-də dörd tam enli simvol 7 kimi sayılır
   <string name="morphe_music_lyrics_transcribe_no_text">Uyğunlaşdırmaq üçün söz yoxdur - əvəzində transkripsiya edilir</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC bu treki emal edə bilmədi</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">QuickLRC kreditləri bu trek üçün bitib</string>
-  <string name="morphe_music_lyrics_about_summary">"Mahnı sözləri başlığa və ifaçıya görə uyğunlaşdırılır, qeyri-adi şərhi məlumatlar heç nə tapmaya və ya səhv versiyanı tapa bilər. Versiyaları dəyişmək üçün yeniləməni istifadə edin. * ilə işarələnmiş təminatçılar token tələb edir. Aktiv edilmiş bütün təminatçılar həmişə sizin ardıcıllığınızla sorğulanmır, öz sürətləri əsasında cavab qaytarır.
+  <string name="morphe_music_lyrics_about_summary">"Mahnı sözləri başlıq və ifaçıya görə uyğunlaşdırılır, qeyri-adi metadata heç nə tapmaya və ya yanlış versiyanı tapmağa səbəb ola bilər. Versiyaları dəyişmək üçün yeniləmədən istifadə edin. * ilə işarələnmiş provayderlər üçün token tələb olunur. Aktiv edilmiş bütün provayderlərə həmişə sizin ardıcıllığınızla sorğu göndərilmir, onlar sürətlərinə uyğun olaraq cavab verirlər.
 
-Mahnı sözləri Morphe ilə əlaqəsi, sponsorluğu və ya təsdiqi olmayan üçüncü tərəf xidmətlərindən gəlir. Hər biri olduğu kimi istifadə olunur: mahnı sözləri, onların əlçatanlığı və lisenziyalaşdırılması həmin xidmətlərin və onların lisenziyaçılarının mülkiyyətində qalır və onların istifadəsi həmin xidmətin şərtlərinə tabe ola bilər. Aktiv edilmiş xidmətə yalnız istədiyiniz axtarış çatır - başlıq, ifaçı və həmin xidmətin ehtiyacı olduqda video ID-si. Seçimə bağlı Sİ son nöqtəsi və QuickLRC transkripsiyası yalnız siz onları tənzimlədikdən sonra işləyir və mahnı sözləri mətnini və ya trekin video URL-ni qəbul edir."</string>
+Mahnı sözləri Morphe ilə əlaqəsi olmayan, onun tərəfindən sponsor edilməyən və ya təsdiqlənməyən üçüncü tərəf xidmətlərindən gəlir. Hər biri olduğu kimi istifadə olunur: mahnı sözləri, onların mövcudluğu və lisenziyaları həmin xidmətlərdə və onların lisenziya verənlərində qalır və onlardan istifadə xidmət şərtlərinə tabe ola bilər. Aktiv edilmiş xidmətə yalnız sizin sorğu etdiyiniz məlumatlar - başlıq, ifaçı və xidmətin tələb etdiyi hallarda video ID göndərilir. Köməkçi AI son nöqtəsi və QuickLRC transkripsiyası yalnız siz onları konfiqurasiya etdikdən sonra işə düşür və mahnı sözlərinin mətnini və ya treyin video URL-ni qəbul edir"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Yalnız istifadə etdiyiniz təminatçıları aktivləşdirin və ya standartı saxlayın - fasiləsiz sorğular kiçik icma mahnı sözləri saytlarını həddindən artıq yükləyə bilər</string>
   <string name="morphe_music_lyrics_hide_info_title">Müəllif sətrini gizlət</string>
   <string name="morphe_music_lyrics_hide_info_summary">Mahnı sözlərinin altında göstərilən müəllif sətrini gizlət</string>
@@ -1228,6 +1292,15 @@ Mahnı sözləri Morphe ilə əlaqəsi, sponsorluğu və ya təsdiqi olmayan ü�
   <string name="morphe_music_lyrics_translation_provider_title">Tərcümə</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Transkripsiya və ya transliterasiya</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Simvolların üzərində furigana və ya tələffüz bələdçilərinin hansı dildə olacağını seçin</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Mahnı sözlərinin mətn üslubu: sp ilə şrift ölçüsü, mətn rəngi (standart ağ, albom rəngi, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, fərdi rəng) və fərdi yüklənmiş ttf və ya otf şrifti, panel və tam ekran üçün ayrıca və ya birlikdə</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Mahnı sözlərinin fon üslubu: standart, dinamik bulanıqlıq (animasiyalı və ya statik), albom örtüyü, bircins rəng, fərdi şəkil və ya animasiyalı rəsm; dinamik fonun animasiyası; fon rəngi şablonları və fərdi rəng; panel və tam ekran üçün ayrıca fon</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Sözün vurğulanma üslubu (Smooth, Sharp, Character, Karaoke) və sürüşmə animasiyası (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Mahnı sözlərini saxlayanda hansı fayllar yazılır: yalnız orijinal mənbə faylı, TTML, LRC və ya bütün formatlar</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Mini pleyerdə mahnı sözlərinin limitləri: hər mahnı sözü sətrində maksimum simvol, ifaçının adının uzunluğu və sətir eni çəkisi</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Mini pleyerdə trek şablonu və ifaçı adının minimum və maksimum göstərilmə müddəti millisaniyə ilə</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Mahnı sözlərinin tərcüməsi üçün hədəf dil, o cümlədən Yapon ruby furigana və yerli lüğətlər Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Mahnı sözlərinin romanizasiyası və tələffüz təlimatları üçün dil, o cümlədən Yapon ruby, Kuromoji, Sudachi və CLDR oxunuş üslubu</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Sinxronlaşdırılmış mahnı sözləri üçün qlobal vaxt sürüşməsi, mini pleyer və MediaSession növbəti sətir sürüşməsi, audio marşrut dəyişdikdə avtomatik tətbiq olunan hər çıxış cihazı üçün vaxt sürüşməsi və mahnı sözlərində sürüşdürməklə təyin olunan müvəqqəti hər mahnı üçün sürüşmə</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Oflayn Lüğət</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime Söz Siyahısı</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU Transliterator</string>
@@ -1291,21 +1364,11 @@ Mahnı sözləri Morphe ilə əlaqəsi, sponsorluğu və ya təsdiqi olmayan ü�
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Yayımlanarkən çarpaz soldurma</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">Çarpaz soldurma yayımlama zamanı dəstəklənmir. Yenə də yayımlaya bilərsiniz və siz yayımı dayandırana qədər mahnılar çarpaz soldurma olmadan dəyişəcək</string>
   <string name="morphe_music_crossfade_on_seek_title">Çevirmədə çarpaz soldurma</string>
-  <string name="morphe_music_crossfade_on_seek_summary">Çevirmə etdiyiniz zaman hoppanmaq əvəzinə yeni mövqeyə qarışır</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Pauza və davam zamanı solma</string>
   <string name="morphe_music_crossfade_pause_fade_title">Fasilədə solduraraq bitir</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">Fasilə verməzdən əvvəl, həmçinin başqa tətbiq səs oynatmağa başladıqda səsi hamarca azaldır</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Fasilə və davametmə soldurma müddəti</string>
   <string name="morphe_music_crossfade_resume_fade_title">Davametmədə artıraraq soldur</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">Fasilədən sonra oynatma bərpa olunduqda səsi hamarca artırır</string>
   <string name="morphe_music_crossfade_seek_duration_title">Çevirmə çarpaz soldurma müddəti</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Çarpaz soldurma eyni anda iki mahnını oynadır ki, mövcud yayımlama bunu edə bilmir. Bu 'Video yayımlarını saxtalaşdırın' 'TV Simply' qəbuledicisi ilə aktiv olmasını tələb edir.
-
-​Çarpaz soldurma açmaq bu tənzimləmələri sizin üçün dəyişdirir. Tənzimləmələrdən çıxdıqda tətbiq yenidən başladılır."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Aktivləşdir</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG axın saxtakarlığı\" söndürüləcək</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Çarpaz soldurmanı tənzimlə</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Çarpaz soldurma \'Spoof video streams\' yamağı tələb edir. Tətbiqi bu daxil olmaqla təkrar yamaqla</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music-də Oynat</string>
@@ -1329,9 +1392,9 @@ Mahnı sözləri Morphe ilə əlaqəsi, sponsorluğu və ya təsdiqi olmayan ü�
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Bu mahnı üçün %s linki tapılmadı</string>
   <string name="morphe_music_background_audio_video_search_title">Fonda axtarış</string>
-  <string name="morphe_music_background_audio_video_search_summary">Hər bir trek oynadılan zaman onun digər versiyasını axtarır, beləliklə keçid daha sürətli olur və keçid düyməsindəki nöqtə musiqi videosunun tapıldığını göstərir. Daha çox data və batareya istifadə edir</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Yalnız Wi-Fi üzərindən axtar</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">Mobil data ilə fonda axtarış dayandırılıb. Keçid düyməsinə toxunmaq yenə də axtarış edir</string>
+  <string name="morphe_music_audio_video_search_summary">Hər bir trek oxudularkən onun digər versiyasını axtarır, beləliklə keçid daha sürətli olur və keçid düyməsindəki nöqtə musiqi videosunun tapıldığını göstərir. Daha çox məlumat və batareya sərf edir</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Yalnız Wi-Fi</string>
+  <string name="morphe_music_audio_video_search_entry_always">Həmişə</string>
   <string name="morphe_music_audio_video_switch_versions">Versiyanı seç</string>
   <string name="morphe_music_audio_video_switch_search_again">Yenidən axtar</string>
   <string name="morphe_music_audio_video_switch_current_picture">Cari videonu göstər</string>
@@ -1363,7 +1426,7 @@ Mahnı sözləri Morphe ilə əlaqəsi, sponsorluğu və ya təsdiqi olmayan ü�
   <string name="morphe_music_sound_studio_percent">%s%%</string>
   <string name="morphe_music_sound_studio_speed_value">%sx</string>
   <string name="morphe_music_sound_studio_presets">İlkin təyinetmə</string>
-  <string name="morphe_music_sound_studio_preset_flat">Hamsız</string>
+  <string name="morphe_music_sound_studio_preset_flat">Düz</string>
   <string name="morphe_music_sound_studio_preset_custom">Fərdi</string>
   <string name="morphe_music_sound_studio_preset_beat_blast">Bit partlayışı</string>
   <string name="morphe_music_sound_studio_preset_panoramic_360">Panoramik 360°</string>
@@ -1444,8 +1507,8 @@ Mahnı sözləri Morphe ilə əlaqəsi, sponsorluğu və ya təsdiqi olmayan ü�
   <string name="morphe_music_smart_downloads_status_title">Vəziyyət</string>
   <string name="morphe_music_smart_downloads_status_summary">Ağıllı yükləmələrin mahnılarını və aktivliyini göstər</string>
   <string name="morphe_music_smart_downloads_cleanup_title">Təmizlə</string>
-  <string name="morphe_music_smart_downloads_cleanup_summary">Mahnıları silin və ya qoruyun, yaxud şnayelanmamış və ya qorunmayan bütün mahnıları silin</string>
-  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s mahnı - %3$s/%4$s MB - %5$s şnayelanmış</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Mahnıları silin və ya qoruyun, yaxud bərkidilməmiş və ya qorunmayan bütün mahnıları silin</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s mahnı - %3$s/%4$s MB - %5$s bərkidilmiş</string>
   <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music yükləməni başlada bilmədi</string>
   <string name="morphe_music_smart_downloads_remove_unavailable">Mahnıları hələ silmək olmur. Bir mahnı oxudun və ya yükləmələrinizi açın, sonra yenidən cəhd edin</string>
   <string name="morphe_music_smart_downloads_activity_score">Hesab %s</string>
@@ -1466,26 +1529,20 @@ Mahnı sözləri Morphe ilə əlaqəsi, sponsorluğu və ya təsdiqi olmayan ü�
   <string name="morphe_music_smart_downloads_toast_pinned">Ağıllı yükləmələrə əlavə edildi</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Ağıllı yükləmələrdən çıxarıldı</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Ağıllı yükləmələr</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s növbədədir</string>
   <string name="morphe_music_smart_downloads_search_hint">Başlığı və ya ifaçını axtarın</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Sıralama: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Hesab</string>
   <string name="morphe_music_smart_downloads_sort_plays">Dinləmələr</string>
   <string name="morphe_music_smart_downloads_sort_recent">Sonuncular</string>
   <string name="morphe_music_smart_downloads_sort_size">Həcm</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Mahnılar</string>
-  <string name="morphe_music_smart_downloads_tab_overview">İcmal</string>
   <string name="morphe_music_smart_downloads_tab_activity">Fəallıq</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Analitika</string>
   <string name="morphe_music_smart_downloads_btn_backup">Nüsxələ</string>
   <string name="morphe_music_smart_downloads_btn_restore">Bərpa et</string>
-  <string name="morphe_music_smart_downloads_btn_close">Bağla</string>
   <string name="morphe_music_smart_downloads_backup_saved">Ehtiyat nüsxə %s-də saxlanıldı</string>
   <string name="morphe_music_smart_downloads_backup_failed">Ehtiyat nüsxə saxlanılmadı</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s mahnı bərpa edildi, %2$s növbəyə əlavə edildi</string>
   <string name="morphe_music_smart_downloads_restore_none">Ehtiyat nüsxə tapılmadı</string>
   <string name="morphe_music_smart_downloads_action_pin">Pinlə</string>
-  <string name="morphe_music_smart_downloads_action_unpin">Şifrəni götür</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Pinləmədən çıxar</string>
   <string name="morphe_music_smart_downloads_action_protect">Qoru</string>
   <string name="morphe_music_smart_downloads_action_unprotect">Qorumadan çıxar</string>
   <string name="morphe_music_smart_downloads_action_cache_now">İndi yüklə</string>
@@ -1502,33 +1559,12 @@ Mahnı sözləri Morphe ilə əlaqəsi, sponsorluğu və ya təsdiqi olmayan ü�
   <string name="morphe_music_smart_downloads_tag_pinned">Bərkidilmiş</string>
   <string name="morphe_music_smart_downloads_tag_protected">Qorunur</string>
   <string name="morphe_music_smart_downloads_tag_liked">Bəyənilib</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Mahnılar
-- Yüklənib: %1$s / %2$s
-- Yüklənir: %3$s
-- Səbtə əlavə edilib: %4$s
-- Qorunur: %5$s
-- Bəyənilib: %6$s
-- Növbədədir: %7$s
-- Xəta baş verdi: %8$s
-
-Yaddaş
-- İstifadə olunan (təxmini): %9$s MB
-- Maksimum: %10$s MB (%11$s)
-- Qalan: %12$s MB
-- Cihazda boş yer: %13$s MB
-- Təmizləmə: %14$s
-- Təmizləniləcək mahnılar: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Hələ ki, heç bir fəaliyyət yoxdur</string>
-  <string name="morphe_music_smart_downloads_insights_top">Ən çox oynadılanlar</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Kifayət qədər oynadılmağa az qalıb</string>
-  <string name="morphe_music_smart_downloads_insights_none">Heç biri</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Növbə</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">Növbə boşdur</string>
   <string name="morphe_music_smart_downloads_clear_title">Təmizlə</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Təmizlənəcək mahnıları göstər</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Mahnıları sil</string>
   <string name="morphe_music_smart_downloads_clear_opt_protect">Mahnıları qoru</string>
-  <string name="morphe_music_smart_downloads_clear_opt_all">Səbtə əlavə edilməmiş və ya qorunmayan bütün mahnıları sil</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Bərkidilməmiş və ya qorunmayan bütün mahnıları sil</string>
   <string name="morphe_music_smart_downloads_preview_title">Təmizlə</string>
   <string name="morphe_music_smart_downloads_preview_empty">Təmizləniləcək mahnı yoxdur</string>
   <string name="morphe_music_smart_downloads_preview_candidates_title">Təmizləniləcək mahnılar (%s)</string>
@@ -1544,6 +1580,118 @@ Yaddaş
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Sabitlənmiş və qorunan mahnılar saxlanılır</string>
   <string name="morphe_music_smart_downloads_clear_btn">Sil</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Mahnılar silindi</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Mahnı tövsiyələri</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Tez-tez çaldığınız mahnılara oxşar mahnılar təklif edin</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Ağıllı yükləmələr düyməsini göstər</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Ağıllı yükləmələri açan düymə yuxarı paneldə göstərilir</string>
+  <string name="morphe_music_smart_downloads_back">Geri</string>
+  <string name="morphe_music_smart_downloads_more">Daha çox seçim</string>
+  <string name="morphe_music_smart_downloads_see_all">Hamısına bax</string>
+  <string name="morphe_music_smart_downloads_refresh">Yenilə</string>
+  <string name="morphe_music_smart_downloads_settings">Tənzimləmələr</string>
+  <string name="morphe_music_smart_downloads_recent">Son fəaliyyət</string>
+  <string name="morphe_music_smart_downloads_sync">YouTube Music yükləmələri ilə sinxronlaşdır</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Yükləmələr sinxronlaşdırıldı</string>
+  <string name="morphe_music_smart_downloads_action_play">Oynat</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Ağıllı yükləmələr aktivləşdirilsin?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Ağıllı yükləmələr deaktivdir. Mahnılar yalnız o aktiv olduqda yüklənir</string>
+  <string name="morphe_music_smart_downloads_turn_on">Aktivləşdir və yüklə</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Ağıllı yükləmələr aktivdir</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Ağıllı yükləmələr deaktivdir</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">Növbəyə %s mahnı əlavə edildi</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Tövsiyələr</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Mahnılar axtarılır…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Tövsiyələr almaq üçün bir neçə mahnı çalın</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Tövsiyələri yenilə</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Tövsiyələri sıfırla</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Tövsiyələr sıfırlandı</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% uyğunluq</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">%s-ə oxşar</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">Son çalınmalarınıza görə</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Sizin üçün tövsiyə olunub</string>
+  <string name="morphe_music_smart_downloads_action_download">Yüklə</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Maraqlı deyil</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Buna oxşarı az göstər</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Tövsiyə gizlədildi</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Buna oxşar daha az mahnı tövsiyə olunacaq</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Yüklənmiş mahnılar</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s mahnı</string>
+  <string name="morphe_music_smart_downloads_library_empty">Mahnı tapılmadı</string>
+  <string name="morphe_music_smart_downloads_sort_title">Başlıq</string>
+  <string name="morphe_music_smart_downloads_sort_artist">İfaçı</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">Ağıllı yükləmələrin istifadə edə biləcəyi %s</string>
+  <string name="morphe_music_smart_downloads_storage_used">Bu cihazda istifadə olunub</string>
+  <string name="morphe_music_smart_downloads_storage_free">Bu cihazda boşdur</string>
+  <string name="morphe_music_smart_downloads_storage_total">Bu cihazda cəmi</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Mahnılar ölçüyə görə</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Bərkidilmiş mahnılar</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Bərkidilmiş mahnılar heç vaxt təmizlənmir</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Hələ heç bir mahnı bərkidilməyib</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Mahnıları bərkit</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Növbə</string>
+  <string name="morphe_music_smart_downloads_queue_empty">Növbə boşdur</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Heç bir mahnı yüklənmir</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Gözlənilir</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Ağıllı yükləmələr deaktivdir</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Wi-Fi gözlənilir</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Dayandırıldı, batareya azdır</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Dayandırıldı, boş yaddaş kifayət deyil</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Növbədən silin</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Növbədən silindi</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Yüklənməni ləğv et</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Yükləmə ləğv edildi</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">Yükləmə artıq ləğv edilə bilməz</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Siz tərəfindən ləğv edildi</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Yüklənilməyib</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Yükləmək üçün kifayət qədər çalınıb</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Daha çox çalınma lazımdır: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Yalnız açılıb, bu gündən sonra unudulur</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Çalınmayanları təmizlə</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s çalınmamış mahnı təmizləndi</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Bulud ehtiyat nüsxəsi &amp; sinxronizasiya</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Google hesabı sinxronizasiyası</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Ağıllı yükləmələrin mahnılarını, adlarını, bəyənmələrini və oxutma tarixçəsini YouTube hesabınızdakı gizli siyahının təsvirində avtomatik olaraq ehtiyat nüsxəyə köçürün və bərpa edin</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Avtomatik nüsxələmə</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Gündəlik</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Həftəlik</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Aylıq</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Yalnız əl ilə</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">İndi nüsxələ</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Ağıllı yükləmələrin mahnılarını hesabınıza yadda saxlayın</string>
+  <string name="morphe_music_smart_downloads_sync_never">Son nüsxələmə: Heç vaxt</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Son nüsxələmə: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Google hesabından bərpa edin</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Ehtiyat nüsxədəki mahnıları bu cihazdakı mahnılara əlavə edin</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Ağıllı yükləmələr nüsxələnir…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Hesabınızda ehtiyat nüsxə yoxlanılır…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Daxil olun və Əsas səhifəni açın və ya əvvəlcə mahnı çalın, sonra yenidən cəhd edin</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">Smart yükləmələrin %s mahnısı hesabınıza nüsxələndi</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Nüsxələmə uğursuz oldu. Bağlantını yoxlayın və yenidən cəhd edin</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Bərpa uğursuz oldu. Bağlantını yoxlayın və yenidən cəhd edin</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Smart yükləmələrdə nüsxələnəcək mahnı yoxdur</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Bu hesabda nüsxə tapılmadı</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Ehtiyat nüsxə tapılmadı</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Bu hesabda bu cihazın ehtiyat pleylisti tapılmadı. O, dəyişdirilib və ya silinib, ya da başqa hesab daxil edilib.
+
+Bu gündən etibarən ehtiyat nüsxə üçün bu hesabdan istifadə edilsin?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Salam, Sevimlilərinizlə geri qayıtdım! %1$s mahnı bərpa edildi (%2$s yükləmə növbəsindədir)</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Salam, Sevimlilərinizlə qayıtdım!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Mən də sizi darıxmışdım! Sevimli Smart yükləmələriniz yenidən buradadır</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">Şərhləri tərcümə etmək üçün istifadə olunan dil və xidmət</string>
+  <string name="morphe_live_chat_translate_exclude_title">İstisna edilmiş dillər</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Bu dillərdə olan şərhlər tərcümə edilmir</string>
+  <string name="morphe_caption_language_search">Dilləri axtarın</string>
+  <string name="morphe_caption_language_no_matches">Uyğun dillər tapılmadı</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Tərcümə təminatçısı</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API açarı</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">DeepL API açarınız. Google Tərcümə, DeepL uğursuz olduqda, məsələn, açarın aylıq limitinə çatıldıqda istifadə olunur</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">məs. yeniləmə düyməsini gizlət, sözləri göstər, sponsorlu seqmentləri ötür</string>
   <string name="morphe_settings_assistant_offtopic_note">Mən yalnız YouTube Music tətbiqini fərdiləşdirmək və modifikasiya etmək üçün tənzimləmələri tapıram. \"yeniləmə düyməsini gizlə\" və ya \"mətnləri göstər\" kimi bir şeyləri yoxlayın</string>
@@ -1677,7 +1825,7 @@ Yaddaş
   <string name="morphe_music_ask_music_thinking">Axtarılır və düşünülür…</string>
   <string name="morphe_music_ask_music_thinking_seconds">Axtarılır və düşünülür… (%ss)</string>
   <string name="morphe_music_ask_music_error">Cavab ala bilmədi: %s</string>
-  <string name="morphe_music_ask_music_retry">Təkrar yoxla</string>
+  <string name="morphe_music_ask_music_retry">Təkrar cəhd et</string>
   <string name="morphe_music_ask_music_questions">Sürətli ipucuları</string>
   <string name="morphe_music_ask_music_questions_hint">Bunları xatırlamırsınızsa, xatırladıqlarınızı aşağıya yazın</string>
   <string name="morphe_music_ask_music_questions_submit">İpuclarını təqdim et</string>
@@ -1710,4 +1858,29 @@ Yaddaş
   <string name="morphe_music_ask_music_save">Yadda saxla</string>
   <string name="morphe_music_ask_music_saved">%s yadda saxlanıldı və M3U formatında kopyalandı</string>
   <string name="morphe_music_ask_music_replace_message">%s mahnısını başqa bir mahnı ilə əvəz edin</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">Spektroqram</string>
+  <string name="morphe_music_spectrogram_button_summary">Mahnının canlı spektroqramını göstərir</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">Pleyer menyusunda</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">Pleyerin yuxarı panelində</string>
+  <string name="morphe_music_spectrogram_settings">Tənzimləmələr</string>
+  <string name="morphe_music_spectrogram_now">indi</string>
+  <string name="morphe_music_spectrogram_waiting">Burada görmək üçün mahnı ifa edin</string>
+  <string name="morphe_music_spectrogram_colors">Rənglər</string>
+  <string name="morphe_music_spectrogram_colors_fire">Od</string>
+  <string name="morphe_music_spectrogram_colors_gray">Boz</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">Mavi-sarı</string>
+  <string name="morphe_music_spectrogram_spacing">Ton intervalı</string>
+  <string name="morphe_music_spectrogram_spacing_musical">Musiqi</string>
+  <string name="morphe_music_spectrogram_spacing_even">Bərabər</string>
+  <string name="morphe_music_spectrogram_quality">Keyfiyyət</string>
+  <string name="morphe_music_spectrogram_quality_low">Aşağı</string>
+  <string name="morphe_music_spectrogram_quality_medium">Orta</string>
+  <string name="morphe_music_spectrogram_quality_high">Yüksək</string>
+  <string name="morphe_music_spectrogram_quality_maximum">Maks</string>
+  <string name="morphe_music_spectrogram_quiet">Səssiz səslər: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">gizlədildi</string>
+  <string name="morphe_music_spectrogram_quiet_normal">normal</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">gücləndirilmiş</string>
+  <string name="morphe_music_spectrogram_sync">Sinxronizasiya: %s ms</string>
 </resources>

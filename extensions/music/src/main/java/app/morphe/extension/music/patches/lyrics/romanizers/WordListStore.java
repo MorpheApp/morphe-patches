@@ -139,7 +139,7 @@ public enum WordListStore {
     private void build() throws IOException {
         File directory = RomanizationDictionary.requireDirectory();
 
-        file.build(directory, url, archiveName, this::addWords, build.channel, maxArchiveBytes);
+        file.build(directory, url, archiveName, this::addWords, build.channel, maxArchiveBytes, () -> true);
         WordReadingTable table = table();
         build.channel.onReady(table == null ? 0 : table.size());
     }

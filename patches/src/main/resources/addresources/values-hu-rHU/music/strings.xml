@@ -30,11 +30,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_android_auto_uploaded_albums">Feltöltött albumok</string>
   <string name="morphe_music_android_auto_uploaded_artists">Feltöltött előadók</string>
   <!-- app.morphe.patches.music.interaction.jam -->
-  <string name="morphe_music_jam_update_host_controls">A gazdaalkalmazás Jam patch-jének frissítése a szüneteltetés és a folytatás használatához</string>
+  <string name="morphe_music_jam_update_host_controls">Frissítse a házigazdának a Jam-patchét a szüneteltetés és a folytatás használatához</string>
   <string name="morphe_music_jam_probe_title">Jam-várólista-megosztás</string>
   <string name="morphe_music_jam_probe_summary">Hozz létre vagy csatlakozz egy közeli Jamhez, és szerkeszd a várólistáját a Jam Layer segítségével</string>
   <string name="morphe_music_jam_enabled_title">Jam-várólista-megosztás engedélyezése</string>
-  <string name="morphe_music_jam_enabled_ai_hint">Hallgassátok együtt barátokkal a közeli eszközökön, és osszátok meg egy lejátszási listát Wi-Fi przez</string>
+  <string name="morphe_music_jam_enabled_ai_hint">Hallgassátok együtt barátokkal a közeli eszközökön, és osszátok meg egy lejátszási listát Wi-Fi-n keresztül</string>
   <string name="morphe_music_jam_enabled_summary">Engedélyezi a Jam-integrációt a YouTube Music újraindítása után</string>
   <string name="morphe_music_jam_download_title">A működéshez töltsd le a Jam Layert.</string>
   <string name="morphe_music_jam_download_summary">Nyisd meg a legújabb Jam Layer-kiadást a böngésződben</string>
@@ -115,7 +115,7 @@ Second \"item\" text"</string>
   <string name="morphe_header_logo_entry_3">Egyedi</string>
   <!-- misc.album.albumMusicVideoPatch -->
   <string name="morphe_music_play_album_songs_title">Album hangszámok lejátszása</string>
-  <string name="morphe_music_play_album_songs_summary">Szaladjonak le egy album dalai a videóklipjeik helyett</string>
+  <string name="morphe_music_play_album_songs_summary">Játsszák le egy album dalai a videóklipjeik helyett</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Hang/videó váltás engedélyezése</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Próbálja meg átváltani az audioverzió és a hivatalos videóklip között</string>
@@ -137,14 +137,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_song_restore">Eredeti visszaállítása</string>
   <string name="morphe_music_replace_song_restored">Eredeti dal visszaállítva</string>
   <string name="morphe_music_auto_song_version_title">Mindig a dal verzióját játssza le</string>
-  <string name="morphe_music_auto_song_version_summary">A sorban lévő hivatalos videóklipeket a megfelelő dalszámmal cseréli. Ehhez az alkalmazásbeállításban a „Ne játsszon videóklipeket” opciójának be kell swimmerne. Azok a számok, amelyeknek nincs pontos egyezése, változatlanok maradnak</string>
+  <string name="morphe_music_auto_song_version_summary">A sorban lévő hivatalos videóklipeket a megfelelő dalszámmal cseréli. Ehhez az alkalmazásbeállításban a „Ne játsszon videóklipeket” opciójának be kell kapcsolva lennie. Azok a számok, amelyeknek nincs pontos egyezése, változatlanok maradnak</string>
   <!-- interaction.downloads.downloadsPatch -->
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Külső letöltő használata a Letöltés menüben</string>
   <string name="morphe_external_downloader_menu_summary">A menük Letöltés lehetősége a külső letöltőt nyitja meg</string>
+  <string name="morphe_download_force_1080p_title">1080p letöltés kényszerítése</string>
+  <string name="morphe_download_force_1080p_summary">1080p-s letöltések mentése akkor is, ha a YouTube Music alacsonyabb minőséget választ, feltéve, hogy ez az eszköz képes dekódolni őket</string>
   <string name="morphe_download_force_4k_summary">Menti a 1440p és 4K letöltéseket akkor is, ha a YouTube Music úgy dönti, hogy ez az eszköz nem képes lejátszani őket</string>
-  <string name="morphe_music_sync_in_app_downloads_title">Letltöltött dalok megjelenítése</string>
-  <string name="morphe_music_sync_in_app_downloads_summary">A dalok menüje Letltöltve feliratot mutat a letöltött daloknál, a Letöltés opció pedig a letöltött dal törlését kéri</string>
+  <string name="morphe_music_sync_in_app_downloads_title">Letöltött dalok megjelenítése</string>
+  <string name="morphe_music_sync_in_app_downloads_summary">A dalok menüje Letöltve feliratot mutat a letöltött daloknál, a Letöltés opció pedig a letöltött dal törlését kéri</string>
   <string name="morphe_export_download_folder_title">Letöltések exportálása</string>
   <string name="morphe_export_download_folder_summary">"Exportálja az alkalmazáson belül mentett dalokat és videókat a készülék tárolójába a letöltések legördülő menüjével. Koppintson a mappa módosításához
 
@@ -160,7 +162,7 @@ Export mappa: %s"</string>
   <string name="morphe_export_video_download_progress">Letöltés: %s%%</string>
   <string name="morphe_export_video_download_canceled">Letöltés törölve</string>
   <string name="morphe_export_video_download_failed">Nem sikerült letölteni</string>
-  <string name="morphe_export_video_download_playlist_unsupported">Az albumok és lejátszási listák nem exportálhatók dokumentumokba. Kérjük, töltse le külön each dalt</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Az albumok és lejátszási listák nem exportálhatók dokumentumokba. Kérjük, töltse le egyenként a dalokat</string>
   <string name="morphe_export_download_all_flyout_title">Összes letöltés exportálása a készülékre</string>
   <string name="morphe_export_download_all_started">Összes letöltés exportálása</string>
   <string name="morphe_export_download_all_title">Összes letöltés</string>
@@ -204,12 +206,14 @@ Export mappa: %s"</string>
   <string name="morphe_music_hide_list_shelves_ai_hint">Eltávolítja a függőleges dal- és lejátszilista-sorokat a kezdőoldal és a böngésző feedjeiből</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Szövegpanelek</string>
   <string name="morphe_music_hide_new_from_shelf_title">\"Új\" polc elrejtése</string>
-  <string name="morphe_music_hide_playlist_shelves_title">Lejálisták polcai elrejtése</string>
+  <string name="morphe_music_hide_playlist_shelves_title">Lejátszási lista polcai elrejtése</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">\"Gyorshívó\" polc elrejtése</string>
   <string name="morphe_music_hide_speed_dial_shelf_ai_hint">Eltávolítja a kedvenc dalok és művészek gyorsválasztó rácsát a kezdőoldal tetejéről</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">„Ezek is érdekelhetnek” szakasz elrejtése</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\"Letöltéseim\" polc elrejtése</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Hang / Videó be- és kikapcsolása elrejtése</string>
+  <string name="morphe_music_hide_player_arrows_title">Lejátszó nyilainak elrejtése</string>
+  <string name="morphe_music_hide_player_arrows_summary">Elrejti az összehajtó gomb nyilait, a dal címét és az élő dalszöveget. A rájuk koppintás továbbra is működik</string>
   <string name="morphe_music_hide_repeat_button_title">Ismétlés gomb elrejtése</string>
   <string name="morphe_music_hide_shuffle_button_title">Véletlenszerű lejátszás gomb elrejtése</string>
   <string name="morphe_music_hide_comments_context_title">Rejtse el a kontextus üzenetet</string>
@@ -217,8 +221,6 @@ Export mappa: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Áttűnés</string>
   <string name="morphe_music_crossfade_screen_summary">Zökkenőmentesen keverd össze a számokat</string>
   <string name="morphe_music_crossfade_enabled_title">Áttűnés engedélyezése</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">A crossfade használatához módosítsa a \"Spoof video streams\" \"Default client\" beállítását \"TV Simply\" vagy \"visionOS\" értékre</string>
   <string name="morphe_music_crossfade_curve_title">Áttűnési görbe</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Egyenletes teljesítmény</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Enyhe kitartás</string>
@@ -233,21 +235,17 @@ Export mappa: %s"</string>
   <string name="morphe_crossfade_duration_750ms">750 ezredmásodperc</string>
   <string name="morphe_crossfade_duration_11000ms">11 másodperc</string>
   <string name="morphe_crossfade_duration_12000ms">12 másodperc</string>
+  <string name="morphe_music_crossfade_when_title">Mikor legyen átfedéses átmenet</string>
   <string name="morphe_music_crossfade_on_skip_title">Áttűnés kézi léptetéskor</string>
-  <string name="morphe_music_crossfade_on_skip_summary">Alkalmazza az áttűnés effektust, amikor kézzel léptetsz a következő számra</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">Áttűnés automatikus léptetéskor</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">Alkalmazza az áttűnés effektust, amikor egy szám magától véget ér</string>
   <string name="morphe_music_crossfade_session_control_title">Lejátszás kezelése</string>
   <string name="morphe_music_crossfade_session_control_summary">Az áttűnés megállításához vagy indításához tartsd nyomva a véletlenszerű lejátszás gombot</string>
   <string name="morphe_music_crossfade_paused_toast">Az áttűnés szünetel ebben a munkamenetben</string>
   <string name="morphe_music_crossfade_resumed_toast">Áttűnés folytatva</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Bekapcsolt áttűnés mellett a videómód nem használható</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">A crossfade nem működik a „visionOS” rendszerrel. Változtasd a „Spoof video streams” „Default client” beállítást „TV Simply” értékre</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">A crossfade nem működik ezzel a spoof streaming kliensevel</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">A crossfade ki van kapcsolva casting közben</string>
   <string name="morphe_music_crossfade_about_how_title">A működése</string>
-  <string name="morphe_music_crossfade_about_how_summary">"A crossfade overlapping egy dal végét a következő kezdetevel, a beállított időtartam és görbe alapján
+  <string name="morphe_music_crossfade_about_how_summary">"A crossfade átfedi egy dal végét a következő kezdetével, a beállított időtartam és görbe alapján
 
 Az automatikus továbbhaladásnál és a manuális átugrásnál is működik, mindkettőnek külön kapcsolója van. Automatikus továbbhaladás esetén a keverés néhány másodperccel végez az adott dal előtt"</string>
   <string name="morphe_music_crossfade_about_quirks_title">Korlátok</string>
@@ -273,8 +271,19 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_pause_when_muted_title">Szüneteltetés némításkor</string>
   <string name="morphe_music_pause_when_muted_summary">Szünetelteti a lejátszást, ha a rendszerhangerő némítva van, és újraindítja azt, ha a hangerőt növelik</string>
   <!-- interaction.casting.castingPatch -->
-  <string name="morphe_music_casting_title">Kicsípés</string>
+  <string name="morphe_music_casting_title">Továbbküldés</string>
   <string name="morphe_music_casting_summary">A Cast gombbal hirdetések nélkül is tovább lehet küldeni a tartalmat Cast eszközökre, valamint streamelni Sonos és egyéb UPnP hangszórókra a Wi-Fi hálózatán</string>
+  <string name="morphe_music_casting_upnp_track_change_title">Számváltás UPnP-hangszórókon</string>
+  <string name="morphe_music_casting_cast_track_change_title">Számváltás hirdetések nélküli Cast-eszközökön</string>
+  <string name="morphe_music_casting_track_change_entry_queue">A következő szám előtöltése</string>
+  <string name="morphe_music_casting_track_change_entry_load">A következő szám betöltése az előző szám után</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Ugyanazon folyam újratöltése minden számnál</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">Egy folyam lejátszása, és csak az első szám megjelenítése</string>
+  <string name="morphe_music_casting_track_start_correction_title">Felosztás számok között közvetítés közben</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">Automatikus</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0,25 másodperccel korábban</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0,5 másodperccel korábban</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 másodperccel korábban</string>
   <string name="morphe_music_casting_sheet_title">Csatlakozás egy eszközhöz</string>
   <string name="morphe_music_casting_searching">Hangszórók keresése a Wi-Fi hálózatán…</string>
   <string name="morphe_music_casting_choose_speaker">Válasszon egy hangszórót a Wi-Fi hálózatán</string>
@@ -315,8 +324,8 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_disable_player_background_gradient_summary">A lejátszó háttere az alkalmazás háttérszíne lesz az albumborítás színeiből álló gradiéns helyett</string>
   <string name="morphe_music_disable_home_tab_gradient_title">Kezdőlap fül gradiénsának letiltása</string>
   <string name="morphe_music_disable_home_tab_gradient_summary">A Kezdőlap fül tetején található színes gradiéns elrejtve lesz</string>
-  <string name="morphe_music_disable_header_gradient_title">Leltározás és albumfejesz gradients ki kapcsolása</string>
-  <string name="morphe_music_disable_header_gradient_summary">A lejátszási lista és az albumfejek mögötti elmosódott borítókép és gradient elrejtve marad</string>
+  <string name="morphe_music_disable_header_gradient_title">Lejátszási lista és albumfejléc gradiens letiltása</string>
+  <string name="morphe_music_disable_header_gradient_summary">A lejátszási lista és az albumfejek mögötti elmosódott borítókép és gradiens elrejtve marad</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Audio ducking letiltása</string>
   <string name="morphe_music_disable_audio_ducking_summary">A hangerő nem csökken, amikor egy másik alkalmazás rövid hangot, például értesítést játszik le</string>
@@ -324,7 +333,7 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_queue_like_filter_title">Sor sorrend likes szűrés</string>
   <string name="morphe_music_queue_like_filter_summary">Eltávolítja a kevés like-kel rendelkező dalokat a mixekből és a rádióból. A sorba tett lejátszólisták, albumok és dalok nem változnak. A like-számok a Return YouTube Dislike adataiból származnak</string>
   <string name="morphe_music_queue_like_filter_minimum_likes_title">Minimum like-szám</string>
-  <string name="morphe_music_queue_like_filter_minimum_likes_summary">A kisebb like-számmal rendelkező dalok eltávolítást erfolgen a sorból</string>
+  <string name="morphe_music_queue_like_filter_minimum_likes_summary">A kisebb like-számmal rendelkező dalok eltávolításra kerülnek a sorból</string>
   <!-- interaction.dislikeredirection.disableDislikeRedirectionPatch -->
   <string name="morphe_music_disable_dislike_redirection_title">A nemtetszés-átirányítás letiltása</string>
   <string name="morphe_music_disable_dislike_redirection_summary">Megakadályozza, hogy a nemtetszés gomb megnyomása esetén a következő számra ugorjon</string>
@@ -358,6 +367,12 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">A kiválasztott szám hozzáadása a várólistához</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">Hozzáadva a várólistához</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">Feltöltési dátum megjelenítése</string>
+  <string name="morphe_music_upload_date_summary">Az előadó neve alatt jelenik meg a lejátszóban és a dal menüjében</string>
+  <string name="morphe_music_upload_date_entry_off">Ki</string>
+  <string name="morphe_music_upload_date_entry_relative">Mennyi ideje</string>
+  <string name="morphe_music_upload_date_entry_exact">Pontos dátum</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">Lejátszási lista címkék</string>
   <string name="morphe_music_playlist_tags_screen_summary">Címkézze a lejátszási listákat, és szűrje a könyvtárat címke alapján</string>
@@ -412,11 +427,11 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">Rejtse el a \"Hozzáadás a \"Később hallgatni\" lejátszási listához\" menüt</string>
   <string name="morphe_music_hide_flyout_menu_add_to_queue_title">Rejtse el a \"Hozzáadás a sorhoz\" menüt</string>
   <string name="morphe_music_hide_flyout_menu_captions_title">Feliratok menü elrejtése</string>
-  <string name="morphe_music_hide_flyout_menu_delete_playlist_title">Lejálisták törlése menü elrejtése</string>
+  <string name="morphe_music_hide_flyout_menu_delete_playlist_title">Lejátszási lista törlése menü elrejtése</string>
   <string name="morphe_music_hide_flyout_menu_dismiss_queue_title">A sor elvetése menü elrejtése</string>
   <string name="morphe_music_hide_flyout_menu_dont_recommend_artist_title">Ne ajánld ezt a művészt menü elrejtése</string>
   <string name="morphe_music_hide_flyout_menu_download_title">Letöltés menü elrejtése</string>
-  <string name="morphe_music_hide_flyout_menu_edit_playlist_title">Lejálista szerkesztése menü elrejtése</string>
+  <string name="morphe_music_hide_flyout_menu_edit_playlist_title">Lejátszási lista szerkesztése menü elrejtése</string>
   <string name="morphe_music_hide_flyout_menu_go_to_album_title">Menj a zeneszámok albumához menü elrejtése</string>
   <string name="morphe_music_hide_flyout_menu_go_to_artist_title">Menj a művészhez menü elrejtése</string>
   <string name="morphe_music_hide_flyout_menu_go_to_episode_title">Menj az epizódhoz menü elrejtése</string>
@@ -428,10 +443,10 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_hide_flyout_menu_play_next_title">Következő lejátszás menü elrejtése</string>
   <string name="morphe_music_hide_flyout_menu_quality_title">Minőség menü elrejtése</string>
   <string name="morphe_music_hide_flyout_menu_remove_from_library_title">Eltávolítás a könyvtárból menü elrejtése</string>
-  <string name="morphe_music_hide_flyout_menu_remove_from_playlist_title">Eltávolítás a lejálistából menü elrejtése</string>
+  <string name="morphe_music_hide_flyout_menu_remove_from_playlist_title">Eltávolítás a lejátszási listából menü elrejtése</string>
   <string name="morphe_music_hide_flyout_menu_report_title">Bejelentés menü elrejtése</string>
   <string name="morphe_music_hide_flyout_menu_save_episode_for_later_save_to_library_title">Epizód mentése későbbre / Mentés a könyvtárba menü elrejtése</string>
-  <string name="morphe_music_hide_flyout_menu_save_to_playlist_title">Mentés lejálistába menü elrejtése</string>
+  <string name="morphe_music_hide_flyout_menu_save_to_playlist_title">Mentés lejátszási listába menü elrejtése</string>
   <string name="morphe_music_hide_flyout_menu_share_title">Megosztás menü elrejtése</string>
   <string name="morphe_music_hide_flyout_menu_shuffle_play_title">Kevert lejátszás menü elrejtése</string>
   <string name="morphe_music_hide_flyout_menu_sleep_timer_title">Alvás időzítő menü elrejtése</string>
@@ -442,7 +457,7 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Dal kreditjeinek megtekintése menü elrejtése</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Sikerlisták</string>
-  <string name="morphe_change_start_page_entry_device_files">Eszköz fájjai</string>
+  <string name="morphe_change_start_page_entry_device_files">Eszközfájlok</string>
   <string name="morphe_change_start_page_entry_downloads">Letöltések</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Epizódok későbbre</string>
   <string name="morphe_change_start_page_entry_liked_music">Kedvelt dalok</string>
@@ -458,17 +473,18 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_light_theme_title">Világos téma</string>
   <string name="morphe_music_theme_colors_summary">Világos téma, az alkalmazás háttér-, szöveg- és kiemelő színei</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">Szín megváltoztatása</string>
-  <string name="morphe_music_change_miniplayer_color_summary">A minilejátszó színe illeszkedjen a teljes képernyős lejátszóhoz</string>
+  <string name="morphe_music_miniplayer_color_entry_default">Alapértelmezett</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">Igazodjon a teljes képernyős lejátszóhoz</string>
   <string name="morphe_music_custom_miniplayer_color_title">Egyedi szín</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">Egy egyedi színt használ az albumborítás színei helyett</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Minilejátszó színe</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">A minilejátszó háttérszíne</string>
   <string name="morphe_music_change_navigation_bar_color_title">Változtassa meg a navigációs sáv színét</string>
   <string name="morphe_music_change_navigation_bar_color_summary">A navigációs sáv színe igazodik a teljes képernyős lejátszóhoz</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">Következő gomb megjelenítése</string>
   <string name="morphe_music_miniplayer_previous_button_title">Előző gomb megjelenítése</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">Folyamatjelző sáv megjelenítése felül</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">A minilejátszó folyamatjelző sávját mutatja, amikor a minilejátszó a képernyő tetején van, például dalszöveg vagy várólap megnyitásakor</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">Kényszerített minilejátszó bekapcsolása</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">Ne váltson automatikusan teljes képernyőre új szám indításakor</string>
@@ -476,6 +492,12 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">Csúsztatással történő bezárás engedélyezése</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Lehetővé teszi a miniplayer bezárását a rajta végzett lefelé húzással</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_action_title">Visszalépés egy fülről</string>
+  <string name="morphe_music_back_action_entry_close_app">Alkalmazás bezárása</string>
+  <string name="morphe_music_back_action_entry_open_home_close_twice">Kezdőlap megnyitása, két alkalommal való visszalépéssel zárás</string>
+  <string name="morphe_music_back_action_entry_open_home_close_once">Kezdőlap megnyitása, egy alkalommal való visszalépéssel zárás</string>
+  <string name="morphe_music_back_opens_home_toast">Lépj vissza még egyszer az alkalmazás bezárásához</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Kezdőképernyő gomb elrejtése</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -490,24 +512,26 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">Minták fül visszaállítása</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Visszahozza a YouTube Music által eltávolított Minták fület a Kezdőlap és a Keresés közé</string>
-  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Visszahozza a rövid zenesznizetek fülét az alsó sávban</string>
+  <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Visszahozza a rövid zenei klipek fülét az alsó sávban</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Feliratkozások gomb megjelenítése</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Megnyit egy oldalt az általad követett előadók és csatornák új videóival, albumaival és kislemezeivel, a legújabbak elöl</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Letöltések gomb megjelenítése</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Ha engedélyezve van, egy koppintás megnyitja a Morphe beállításait, egy hosszú nyomás pedig a YouTube Music beállításait; a felcseregeléshez kapcsolja ki</string>
   <string name="morphe_music_navigation_bar_glass_summary">Úgy jeleníti meg a navigációs sávot, mint egy lebegő, lekerekített, áttetsző kapszulát</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Üveg navigációs sáv mérete és stílusa</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Állítsa be az üveg navigációs sáv magasságát, szélességét, a gombok közötti távolságot, az átlátszóságot és a szegély fényerőjét, előnézettel. A képernyő szélességébe nem férő gombok el lesznek rejtve</string>
   <string name="morphe_music_navigation_bar_glass_full_width_title">Teljes szélességű üvegszerű navigációs sáv</string>
-  <string name="morphe_music_navigation_bar_glass_full_width_summary">Kiszintezi az üvegszerű navigációs sávot a méretben beállított szélességre, ami 100%-on olyan széles, mint a miniplayer, néhány gombbal együtt</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Kiterjeszti az üvegszerű navigációs sávot a méretben beállított szélességre, ami 100%-on olyan széles, mint a miniplayer, néhány gombbal együtt</string>
   <string name="morphe_music_navigation_bar_glass_round_title">Kerek üvegszerű navigációs sáv</string>
-  <string name="morphe_music_navigation_bar_glass_round_summary">Légyégy kerek végzet ad a régi navigációs sávnak, a glass miniplayer sarkai helyett</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Kerek végeket ad az üveges navigációs sávnak, a glass miniplayer sarkai helyett</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Üveg elmosódás</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Mennyire legyen homályos az üveg navigációs sáv mögött lévő oldal (Android 12 és újabb). A 0 értékénél az oldal élesen látszik át, Android 12 előtt az oldal takarva marad</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Világos üveg</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">Fehérre színezi az üveg navigációs sávot a sötét helyett, egy világosabb és tisztább üvegérzet érdekében</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">Albumborító árnyalása</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_summary">Az üveg navigációs sávot a lejárzó dal albumborítójának színével árnyalja</string>
-  <string name="morphe_music_navigation_bar_glass_hide_indicator_title">Kijelölt gomb indikátoránakrejtése</string>
+  <string name="morphe_music_navigation_bar_glass_hide_indicator_title">Kijelölt gomb indikátorának elrejtése</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">Elrejti a kerekletű kiemelést az üveg navigációs sáv kijelölt gombja mögött</string>
   <string name="morphe_music_miniplayer_screen_summary">A minilejátszó stílusának, gombjainak és gesztusainak módosítása</string>
   <string name="morphe_music_animated_artwork_sources_category_title">Források</string>
@@ -522,15 +546,17 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_miniplayer_glass_normal_in_panels_title">Normál miniplayer használata a dalszövegekben és a kommentekben</string>
   <string name="morphe_music_miniplayer_glass_normal_in_panels_summary">A standard miniplayert jeleníti meg a glass kártya helyett, amíg a dalszövegek, a kommentek vagy a sorrend lista nyitva van</string>
   <string name="morphe_music_miniplayer_glass_style_title">Üveg minilejátszó stílusa</string>
-  <string name="morphe_music_miniplayer_glass_style_summary">Állítsa be az üveg minilejátszó sarkainak gömöléset, a borítók paddingjét, a szegély fényerőjét és az átlátszóságot, előnézettel</string>
+  <string name="morphe_music_miniplayer_glass_style_summary">Állítsa be az üveg minilejátszó sarkainak lekerekítését, a borítók paddingjét, a szegély fényerőjét és az átlátszóságot, előnézettel</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Borítók paddingje</string>
   <string name="morphe_music_miniplayer_glass_blur_summary">Mennyire legyen homályos az üveg minimalizált lejátszó mögött lévő oldal (Android 12 és újabb). A 0 értékénél az oldal élesen látszik át, Android 12 előtt az oldal takarva marad</string>
-  <string name="morphe_music_miniplayer_glass_light_summary">Az üveg minilejátsót fehérre árnyalja a sötétszín helyett, egy világosabb és tisztább üveghatás érdekében</string>
-  <string name="morphe_music_miniplayer_glass_album_tint_summary">Az üveg minilejáts sót a lejárzó dal albumborítójának színével árnyalja</string>
+  <string name="morphe_music_miniplayer_glass_light_summary">Az üveg minilejátszót fehérre árnyalja a sötétszín helyett, egy világosabb és tisztább üveghatás érdekében</string>
+  <string name="morphe_music_miniplayer_glass_album_tint_summary">Az üveg minilejátszót a lejátszódó dal albumborítójának színével árnyalja</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">Forgó albumborító</string>
-  <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Az üveg minilejátszó borítóját körre teszi, és egy lemez처럼 forgatja a dal lejátszása közben</string>
+  <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">Az üveg minilejátszó borítóját körre teszi, és egy lemezként forgatja a dal lejátszása közben</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">Haladási sáv elrejtése</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">Elrejti az üveg minilejátszó alján található haladási sávot</string>
+  <string name="morphe_music_liquid_glass_tint_title">Színárnyalat</string>
+  <string name="morphe_music_liquid_glass_tint_summary">Puha réteget ad hozzá, így az ikonok és a szövegek könnyen olvashatóak maradnak a világos tartalmon</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">Főoldal</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">Minták</string>
@@ -560,11 +586,11 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <!-- 'scrobble' must be kept untranslated -->
   <string name="morphe_music_scrobbling_delay_percent_title">Scrobble késleltetés százalékban</string>
   <!-- 'scrobble' must be kept untranslated -->
-  <string name="morphe_music_scrobbling_delay_percent_summary">Indítsa el a scrobble-t, miután a számot a zene X százalékát meghallgatta</string>
+  <string name="morphe_music_scrobbling_delay_percent_summary">Indítsa el a scrobble-t, miután a számot a szám beállított százalékát meghallgatta</string>
   <!-- 'scrobble' must be kept untranslated -->
   <string name="morphe_music_scrobbling_delay_seconds_title">Scrobble késleltetés másodpercben</string>
   <!-- 'scrobble' must be kept untranslated -->
-  <string name="morphe_music_scrobbling_delay_seconds_summary">Indítsa el a scrobble-t, miután X másodpercig hallgatta a számot</string>
+  <string name="morphe_music_scrobbling_delay_seconds_summary">Indítsa el a scrobble-t, miután a beállított számú másodpercig hallgatta a számot</string>
   <string name="morphe_music_listenbrainz_token_title">ListenBrainz fiók</string>
   <string name="morphe_music_listenbrainz_token_summary_logged_in">Bejelentkezett. A fiók kezeléséhez koppintson ide.</string>
   <!-- 'scrobbling' must be kept untranslated -->
@@ -614,13 +640,15 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
 A háttérlejátszás közbeni szinkronizálás biztosításához győződjön meg róla, hogy a YouTube Music alkalmazás akkumulátorhasználata \"Korlátozatlan\" értékre van állítva."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Megjeleníti a jelenleg hallgatott dalt a Discord felhasználói profil állapotában</string>
-  <string name="morphe_discord_rpc_about_summary">"A Discord Rich Presence megjeleníti a lejátszási számot a Discord profilodon
+  <string name="morphe_discord_rpc_about_summary">"A Discord Rich Presence megjeleníti a lejátszott számot a Discord profilodon
 
-Ha a Discord alkalmazás telepítve van ezen a készüléken, a bejelentkezett fiókban jeleníti meg a számot. Ellenkező esetben jelentkezz be a Discord fiókoddal
+Ha a Discord alkalmazás telepítve van ezen az eszközön, a szám megjelenik annak a fióknak, amelybe be vagy jelentkezve. Ellenkező esetben jelentkezz be a Discord-fiókodba
 
-Ha a szám nem jelenik meg, kapcsold be a \"Osztom meg az észlelt tevékenységeimet másokkal\" opciót a Discord tevékenységi adatvédelmi beállításai között
+Az eszközön lévő fájl borítója csak akkor jelenik meg, ha a Discord-fiókodba be vagy jelentkezve
 
-A háttérben történő lejátszás során történő működéshez állítsd a YouTube Music akkumulátor-használatát \"Korlátlan\" értékre"</string>
+Ha a szám nem jelenik meg, kapcsold be a \"Felismert tevékenységek megosztása másokkal\" opciót a Discord Tevékenységadatvédelmi beállításaiban
+
+Ahhoz, hogy háttérlejátszás közben is működjön, állítsd a YouTube Music akkumulátor-használatát \"Korlátlan\" értékre"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Művész</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Dal címe</string>
   <string name="morphe_discord_rpc_button_label_summary">A számot megnyitó gomb szövege</string>
@@ -643,9 +671,9 @@ Bejelentkezés szükséges a Discord-fiókjával"</string>
   <string name="morphe_music_soundproof_show_button_summary">Közösségi szavazatok megtekintése és leadása az aktuális előadóra a lejátszó felső sávjában</string>
   <string name="morphe_music_soundproof_skip_ai_artists_title">AI művészek átugralása</string>
   <string name="morphe_music_soundproof_skip_ai_artists_summary">Automatikusan átugorja azokat a számokat, amelyek előadója eléri az alul megadott AI-küszöböt</string>
-  <string name="morphe_music_soundproof_toast_on_skip_summary">Értesítést mutat, amikor egy számot automatikusan átugornak</string>
+  <string name="morphe_music_soundproof_toast_on_skip_summary">Értesítést mutat, amikor egy számot automatikusan átugorják</string>
   <string name="morphe_music_soundproof_artist_whitelist_title">Művész fehérlista</string>
-  <string name="morphe_music_soundproof_artist_whitelist_summary">Ezek a művészek számai soha nem lesznek átugorálva, még akkor sem, ha a közösség AI-ként jelzi őket. Addja meg a művészek nevét, új sorokkal elválasztva</string>
+  <string name="morphe_music_soundproof_artist_whitelist_summary">Ezek a művészek számai soha nem lesznek átugorálva, még akkor sem, ha a közösség AI-ként jelzi őket. Adja meg a művészek nevét, új sorokkal elválasztva</string>
   <string name="morphe_music_soundproof_threshold_title">Detektálási küszöb</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_title">Minimum AI szavazatok</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_summary">Egy előadót AI-nak tekintünk, ha szavazatainak legalább ennyi része AI-t jelöl</string>
@@ -680,32 +708,41 @@ Bejelentkezés szükséges a Discord-fiókjával"</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
   <string name="morphe_music_soundproof_about_summary">"A művészadatok a SoundProof-Dumps-ból (github.com/NuclearBlox/SoundProof-Dumps) származnak, és naponta egyszer töltődnek le. A számok kihagyása nem küld semmit arról, mit játszol le. A SoundProof lap megnyitásakor az aktuális előadó neve elküldésre kerül a SoundProof szerverének a friss szavazatok megjelenítéséhez és a szavazáshoz. A szerver IP-cím alapján különbözteti meg a szavazókat, így a szavazatod másik hálózaton eltérően jelenhet meg.
 
-Az adatbázis az ODC Open Database License (ODbL) licenc alatt áll. Az xoundbyte által készített Soul Over AI bejegyzések CC BY 4.0 licenc alatt vannak. Nem áll kapcsolatban a SoundProof-fal vagy a Soul Over AI-jal, és nem is támogatják őket."</string>
+Az adatbázis az ODC Open Database License (ODbL) licenc alatt áll. Az xoundbyte által készített Soul Over AI bejegyzések CC BY 4.0 licenc alatt vannak. Nem áll kapcsolatban a SoundProof-fal vagy a Soul Over AI-jal, és nem is támogatják őket"</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">Itt jelennek meg a feliratkozott előadók és csatornák új videói, albumai és kislemezei</string>
+  <string name="morphe_music_subscriptions_loading">A többi feliratkozásod betöltése</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">Összes</string>
+  <string name="morphe_music_subscriptions_filter_releases">Albumok és kislemezek</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">Ugrás az előadóhoz</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Animált borítókép</string>
   <string name="morphe_music_animated_artwork_screen_summary">Mutassa a Spotify, az Apple Music és a Yandex Music animált borítását a lejátszóban</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
   <string name="morphe_music_spotify_canvas_summary">Megjeleníti a dal Spotify Canvasját a lejátszó háttereként, ha a dal rendelkezik vele. Spotify tokent igényel</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify token</string>
-  <string name="morphe_music_animated_artwork_spotify_token_summary">A Spotify sp_dc sütije. A Spotify dalszövegek ugyan सरफेस tokenjét használják</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary">A Spotify sp_dc sütije. A Spotify dalszövegek ugyanazt a tokent használják</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">A Spotify már nem fogadja ezt a tokent. Koppints a beillesztéshez egy új sp_dc sütihez</string>
-  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music videócszletek</string>
-  <string name="morphe_music_yandex_music_video_shot_summary">Megjeleníti a Yandex Music videócszletét a lejátszó háttereként, ha a dal rendelkezik vele. Nem minden országban érhető el</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music videófelvételek</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Megjeleníti a Yandex Music videófelvételét a lejátszó háttereként, ha a dal rendelkezik vele. Nem minden országban érhető el</string>
   <string name="morphe_music_artwork_background_brightness_title">Háttérvideó fényerője</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_title">Alsó gradiens elrejtése</string>
+  <string name="morphe_music_artwork_background_hide_bottom_gradient_summary">A háttérvideót a lejátszó aljáig megjelenítja, anélkül a gradiens nélkül, amely elrejtené annak alsó részét</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music animált albumborítók</string>
   <string name="morphe_music_apple_music_artwork_summary">Megjeleníti az Apple Music animált albumborítását a lejátszóban, ha az album rendelkezik vele</string>
   <string name="morphe_music_animated_artwork_priority_title">Preferált borítókép</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_glass_action_buttons_title">Üveges műveletgombok</string>
   <string name="morphe_music_glass_action_buttons_summary">Üveges stílusban jeleníti meg a lejátszó műveletgombjait, például a kedvelést és a megosztást, hogy azok olvashatóak maradjanak az animált borítók felett</string>
   <string name="morphe_music_sharp_album_art_corners_title">Éles albumborító sarkok</string>
-  <string name="morphe_music_sharp_album_art_corners_summary">A lejátszó albumborítóját négyzet szarlakkal jeleníti meg a lekerekített sarkok helyett</string>
+  <string name="morphe_music_sharp_album_art_corners_summary">A lejátszó albumborítóját négyzetes sarkokkal jeleníti meg a lekerekített sarkok helyett</string>
   <string name="morphe_music_fullscreen_animated_player_title">Teljes képernyős lejátszó</string>
-  <string name="morphe_music_fullscreen_animated_player_summary">Megjeleníti az összes animált grafikát lejátszó háttérként, és az lejátszóvezérlőket 5 másodperc után vagy a grafika megérintésekor elrejti</string>
-  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Apple Music borítókék 제외ása a teljes képernyős lejátszóból</string>
-  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Négyzet alakú Apple Music borítóképet jelenít meg a lejátszó borítóképén, vagy az Apple Music lejátszó stílusában, بدلاً того hogy lejátszó háttérként szerepelne, ahol nagy része levágódna</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Megjeleníti az összes animált grafikát lejátszó háttérként, és a lejátszóvezérlőket 5 másodperc után vagy a grafika megérintésekor elrejti</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Apple Music borítóképek kizárása a teljes képernyős lejátszóból</string>
+  <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Négyzet alakú Apple Music borítóképet jelenít meg a lejátszó borítóképén, vagy az Apple Music lejátszó stílusában, ahelyett, hogy lejátszó háttérként szerepelne, ahol nagy része levágódna</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">Állapotsor elrejtése teljesképernyős módban</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">Állapotsor elrejtése, amíg a vezérlők rejtve vannak</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;A lejátszó háttérében megjeleníti az ismétlődő Canvas videót. A Spotify tokent használja, ugyanúgy, mint a Spotify dalszövegek.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music borítóképek&lt;/b&gt;&lt;br&gt;A lejátszó borítóképe felett megjeleníti az animált albumborítót.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videófelvételek&lt;/b&gt;&lt;br&gt;A lejátszó háttérében megjeleníti az ismétlődő videófelvételt. Fiók nem szükséges, de a Yandex Music nem minden országban érhető el.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferált borítókép&lt;/b&gt;&lt;br&gt;Ha több is engedélyezve van, a preferált borítóképet használja, ha a dal rendelkezik vele. Az animált borítóképek nem jelennek meg, amíg a lejátszó videót mutat.&lt;br&gt;&lt;br&gt;&lt;b&gt;Teljes képernyős lejátszó&lt;/b&gt;&lt;br&gt;Minden forrás animált borítóképét megjeleníti a lejátszó háttérében. A lejátszó vezérlései 5 másodperc után, vagy a borítókép érintése után eltűnnek, és egy sáv mutatja a dalt, az élő dalszövegeket és a haladást. Koppints a vezérlések újra megjelenítéséhez, vagy koppints a dalszövegekre a megnyitásukhoz.&lt;br&gt;&lt;br&gt;&lt;b&gt;Üveges műveletgombok&lt;/b&gt;&lt;br&gt;A lejátszó műveletgombjait, például a kedvelést és a megosztást, üvegkapszulákként rajzolja. Animált borítóképpel vagy annak nélkül is működik.&lt;br&gt;&lt;br&gt;&lt;b&gt;Jogi nyilatkozat&lt;/b&gt;&lt;br&gt;A Spotify Canvas egy nem hivatalos Spotify API-t használ a Spotify fiókjával. Használja óvatosan!</string>
@@ -728,17 +765,17 @@ Az adatbázis az ODC Open Database License (ODbL) licenc alatt áll. Az xoundbyt
   <string name="morphe_music_lyrics_source_all_disabled">Az összes szolgáltató letiltva – beépített és beágyazott dalszövegek</string>
   <string name="morphe_music_lyrics_source_reset_title">Visszaállítja a szolgáltatók sorrendjét?</string>
   <string name="morphe_music_lyrics_source_reset_message">Szolgáltatók visszaállítása az alapértelmezett prioritási sorrendre.</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"A Rime szótárlistához az UniDict is szükséges: az Offline szótár szolgáltatónál pipálja be a \"Kínai és kantoni karakterek (UniDict)\" opciót, és várja meg a letöltés befejezését. Enélkül a karaktereket olvasó lista nem ad hangzást.
+  <string name="morphe_music_lyrics_rime_dict_empty">"A Rime szólistához UniDict is szükséges: az Offline szótár szolgáltatóban jelölje be a \"Kínai és kantonai karakterek (UniDict)\" opciót, és várja meg a letöltés befejezését. Ez nélkül a karaktereket olvasó lista nem szolgáltat kiejtést
 
-Jelölje ki azokat a szótárlistákat, amelyeket a Rime szótárlistának fel kell olvasnia, majd koppintson a Mentés gombra a letöltéshez. A hozzáadott lista eltávolításra kerül, amikor kiveszi a pipát.
+Jelölje be azokat a listákat, amelyeket a Rime szólistának be kell olvasnia, majd koppintson a Mentésre a letöltéshez. Az Ön által hozzáadott lista eltávolításra kerül, ha lehúzza a jelölést
 
-Minden lista önálló szó-hangzás táblázat, egy .dict.yaml fájl olyan sorokkal:
+Minden lista egy saját szó-kiejtés táblázata, egy .dict.yaml fájl az alábbi sorokkal:
 字 ham
 典 din2
-Az első oszlop a szó, a második a hangzása; a további oszlopok és a tabulátor nélküli sorok figyelmen kívül maradnak."</string>
+Tabulátorok választják el az oszlopokat: a szót, annak kiejtését és opcionálisan a kiejtés súlyát. A # jellel kezdődő sorokat a rendszer figyelmen kívül hagyja. A fejlécben importált listák szintén letöltésre kerülnek"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">A fenti nyelvhez nincs kijelölve Rime szótárlista. Koppintson erre a névre egy lista kijelöléséhez, vagy válasszon olyan nyelvet, amelyhez rendelkezik listával</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Rime szótárlista hozzáadása</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">Egy .dict.yaml fájl, vagy egy ilyen fájlt tartalmazó zip fájl, olyan sorokkal, mint a 字 ham és a 典 din2. A lista akkor kerül betöltésre, amikor bepipálja és megnyomja a Mentés gombot, a licencét pedig önnek kell ellenőriznie</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">Egy .dict.yaml fájl vagy egy azt tartalmazó zip-fájl, ilyen sorokkal: 字 ham és 典 din2. A tabulátorok választják el a szót, annak olvasatát és opcionálisan az olvasat súlyát. A fejléc által importált listák is letöltésre kerülnek. A lista a bejelölésekor és a Mentés gomb megnyomásakor töltődik le, licencének ellenőrzése pedig a te feladatod</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Nyelvkód</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Két vagy három betű, például hak vagy wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Megjelenik a kiejtés alatt, például Hakka (Meixian)</string>
@@ -754,13 +791,14 @@ Az első oszlop a szó, a második a hangzása; a további oszlopok és a tabul�
   <string name="morphe_music_lyrics_rime_dict_bad_url">A címnek https:// kezdetűnek kell lennie</string>
   <string name="morphe_music_lyrics_rime_dict_bad_field">A név és a cím nem tartalmazhat függőleges vonalat</string>
   <string name="morphe_music_lyrics_rime_dict_duplicate">A(z) %s már rendelkezik szótáblázattal</string>
-  <string name="morphe_music_lyrics_rime_dict_reserved">A(z) %s a beépített romanizáló olvassa, ezért nem kaphat szótárlistát</string>
+  <string name="morphe_music_lyrics_rime_dict_reserved">A(z) %s-t a beépített romanizáló olvassa, ezért nem kaphat szótárlistát</string>
   <string name="morphe_music_lyrics_rime_dict_reserved_row">Nem használatos: ennek a nyelvnek már megvan a saját kiejtése, ezért pipálja ki, hogy eltávolítsa</string>
   <string name="morphe_music_lyrics_rime_dict_added">Hozzáadva: %s - jelölje be, majd koppintson a Mentés gombra a letöltéshez</string>
   <string name="morphe_music_lyrics_rime_dict_ready">Szótárak készen állnak</string>
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Szótárlisták készen állnak (%s bejegyzés)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Szótárlista beolvasása: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Szótár letöltése sikertelen – próbálja újra a Mentés gombbal</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Szólisták készek (%1$s bejegyzés), %2$s sikertelen – újrapróbálkozáshoz koppints ismét a Mentés gombra</string>
   <string name="morphe_music_lyrics_clear_cache_title">Tárolt dalszövegek törlése</string>
   <string name="morphe_music_lyrics_clear_cache_done">Törölve: %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">A gyorsítótár mérete számítása…</string>
@@ -779,25 +817,25 @@ Az első oszlop a szó, a második a hangzása; a további oszlopok és a tabul�
   <string name="morphe_music_lyrics_cache_card_ai_category_title">Kártya AI gyorsítótár</string>
   <string name="morphe_music_lyrics_cache_clear_card_ai_title">Kártya AI gyorsítótár törlése</string>
   <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$s elem)</string>
-  <string name="morphe_music_lyrics_cache_confirm_card_ai">Törlje a készüléken tárolt %1$s MB (%2$s elem) méretű gyorsít anzirban tárolt történet- és kulcsszó kártyákat?</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Törlje a készüléken tárolt %1$s MB (%2$s elem) méretű gyorsítótárban tárolt történet- és kulcsszó kártyákat?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Ideiglenes eltolási gyorsítótár</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Ideiglenes eltolási gyorsítótár törlése</string>
   <string name="morphe_music_lyrics_cache_offset_summary">%2$s mentett számfutás eltolás</string>
   <string name="morphe_music_lyrics_cache_total_category_title">Összes gyorsítőtár használata</string>
   <string name="morphe_music_lyrics_cache_clear_all_title">Minden gyorsítőtár törlése</string>
   <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$s elem)</string>
-  <string name="morphe_music_lyrics_cache_confirm_lyrics">Törlje a készüléken tárolt %1$s MB (%2$s dal) méretű gyorsít anzirban tárolt dalszövegeket?</string>
-  <string name="morphe_music_lyrics_cache_confirm_translation">Töröljük a ezen a készüléken tárolt %1$s MB (%2$s fordítás) gyorsít anzi fordításokat?</string>
-  <string name="morphe_music_lyrics_cache_confirm_transliteration">Töröljük a ezen a készüléken tárolt %1$s MB (%2$s átírás) gyorsít anzi átírásokat?</string>
-  <string name="morphe_music_lyrics_cache_confirm_ai_section">Töröljük a ezen a készüléken tárolt %1$s MB (%2$s szekciókészlet) gyorsít anzi AI szekciócímkéket?</string>
-  <string name="morphe_music_lyrics_cache_confirm_offset">Töröljük a ezen a készüléken tárolt %2$s mentett számidő-eltolást?</string>
+  <string name="morphe_music_lyrics_cache_confirm_lyrics">Törlje a készüléken tárolt %1$s MB (%2$s dal) méretű gyorsítótárban tárolt dalszövegeket?</string>
+  <string name="morphe_music_lyrics_cache_confirm_translation">TöTöröljük az ezen a készüléken tárolt %1$s MB (%2$s fordítás) gyorsítótárazott fordításokat?</string>
+  <string name="morphe_music_lyrics_cache_confirm_transliteration">TöTöröljük az ezen a készüléken tárolt %1$s MB (%2$s átírás) gyorsítótárazott átírásokat?</string>
+  <string name="morphe_music_lyrics_cache_confirm_ai_section">TöTöröljük az ezen a készüléken tárolt %1$s MB (%2$s szekciókészlet) gyorsítótárazott AI szekciócímkéket?</string>
+  <string name="morphe_music_lyrics_cache_confirm_offset">TöTöröljük az ezen a készüléken tárolt %2$s mentett számidő-eltolást?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Ideiglenes eltolások törölve</string>
-  <string name="morphe_music_lyrics_cache_confirm_all">Töröljük a ezen a készüléken tárolt összes %1$s MB (%2$s elem) gyorsít anzi dalszövegadatot?</string>
+  <string name="morphe_music_lyrics_cache_confirm_all">TöTöröljük az ezen a készüléken tárolt összes %1$s MB (%2$s elem) gyorsítótárazott dalszövegadatot?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Szövegek automatikus letöltése letöltéskor</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Külön mentse a dalszövegeket a letöltött dalokhoz és lejátszási listákhoz, beleértve a meglévő letöltéseket, törölje őket a letöltés törlésekor, és adja hozzá őket a exportált audio fájlokhoz</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Külön mentse a dalszövegeket a letöltött dalokhoz és lejátszási listákhoz, beleértve a meglévő letöltéseket, törölje őket a letöltés törlésekor, és adja hozzá őket az exportált audio fájlokhoz</string>
   <string name="morphe_music_lyrics_download_notif_title">Offline dalszövegek</string>
-  <string name="morphe_music_lyrics_download_notif_finding">Dalok keresése az offline dalszövegekhez...</string>
-  <string name="morphe_music_lyrics_download_notif_progress">Offline dalszövegek mentése (%1$s/%2$s)...</string>
+  <string name="morphe_music_lyrics_download_notif_finding">Dalok keresése az offline dalszövegekhez…</string>
+  <string name="morphe_music_lyrics_download_notif_progress">Offline dalszövegek mentése (%1$s/%2$s)…</string>
   <string name="morphe_music_lyrics_download_notif_done">Offline dalszövegek mentve (%1$s/%2$s)</string>
   <string name="morphe_music_token_dialog_get_token">Token lekérése</string>
   <string name="morphe_music_token_dialog_log_in">Bejelentkezés</string>
@@ -821,24 +859,24 @@ A süti beillesztéséhez szükséges lépések:
 2. Nyissa meg a DevTools → Application → Cookies → open.spotify.com
 3. Másolja ki az \"sp_dc\" értéket"</string>
   <string name="morphe_music_spotify_login_title">Bejelentkezés a Spotifybe</string>
-  <string name="morphe_music_spotify_login_confirm">"A Spotify bejelentkezési oldala ebben az alkalmazásban nyílik meg, és a bejelentkezés után az sp_dc süti mentésre kerül.
+  <string name="morphe_music_spotify_login_confirm">"A Spotify bejelentkezési oldala ebben az alkalmazásban nyílik meg, és a sp_dc süti elmentésre kerül a bejelentkezés után
 
-A Spotify fiók így történő használatát a Spotify felhasználási feltételei nem támogatják, és a Spotify blokkolhatja vagy letilthatja a fiókot.
+A Spotify-fiók ilyen módon való használatát a Spotify felhasználási feltételei nem támogatják, és a Spotify blokkolhatja vagy letilthatja a fiókot
 
-Jelentkezzen be e-mail címmel és jelszóval vagy bejelentkezési kóddal. A Google, Facebook vagy Apple fiókkal történő bejelentkezés itt nem működhet."</string>
+Jelentkezzen be e-mail címmel és jelszóval, vagy bejelentkezési kóddal. A Google-lel, Facebookkal vagy Apple-lel történő bejelentkezés itt nem működhet"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc elmentve</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc törölve</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: az sp_dc már nem működik. Másoljon be egy újat a beállításokban</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: érvénytelen sp_dc – kérjük, ellenőrizze, majd próbálja újra</string>
   <string name="morphe_music_apple_token_optional_hint">Az Apple Music token opcionális. Enélkül a Lyrically szolgál tartalékként.</string>
   <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics klienskulcs</string>
-  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Adja hozzá a Morphe-t a Spicy Lyrics alkalmazás katalógusból, majd illessze be a kapott klienskulcsot.
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Adja hozzá a Morphe-t a Spicy Lyrics alkalmazás katalógusához, majd illessze be a kapott klienskulcsot
 
-Használja a közzétehető kulcsot (sl_pk_...). Soha ne adjon meg titkos kulcsot (sl_sk_...) - a titkos kulcsoknak szerveren kell maradni."</string>
+Használja a közzétehető kulcsot (sl_pk_...). Soha ne adjon meg titkos kulcsot (sl_sk_...) - a titkos kulcsoknak szerveren kell maradniuk"</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: klienskulcs mentve</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: klienskulcs törölve</string>
   <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: érvénytelen klienskulcs - használjon egy sl_pk_-vel kezdődő közzétehető kulcsot</string>
-  <string name="morphe_music_spicylyrics_key_optional_hint">A kulcs opcionális. Nélküle az RMM Revival kerül használatra visszaaláshoz</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">A kulcs opcionális. Nélküle az RMM Revival kerül használatra tartalékként</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Illeszd be a Deezer arl cookie-ját.
 
@@ -877,23 +915,25 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_save_format_title">Dalszöveg fájlok mentése</string>
   <string name="morphe_music_lyrics_save_format_summary">A Másolás gomb hosszú nyomása menti a következőt: %s</string>
   <string name="morphe_music_lyrics_save_format_source">Csak az eredeti fájl</string>
-  <string name="morphe_music_lyrics_save_format_ttml">Eredeti + TTML (fordításokkal, romanizálással és creditsokkal)</string>
+  <string name="morphe_music_lyrics_save_format_ttml">Eredeti + TTML (fordításokkal, romanizálással és közreműködőkkel)</string>
   <string name="morphe_music_lyrics_save_format_lrc">Eredeti + LRC (csak eredeti szöveg és időzítések)</string>
   <string name="morphe_music_lyrics_save_format_all">Eredeti + TTML + LRC</string>
   <string name="morphe_music_lyrics_save_lrc_title">Mentés LRC fájlként</string>
-  <string name="morphe_music_lyrics_save_lrc_summary">A Másolás gomb hosszú nyomása esetén TTML fájl helyett LRC fájl zostanie mentve. Az LRC fájlok csak az eredeti dalszöveget tartalmazzák, fordítások vagy romanizáció nélkül</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">A Másolás gomb hosszú nyomása esetén TTML fájl helyett LRC fájl kerül mentésre. Az LRC fájlok csak az eredeti dalszöveget tartalmazzák, fordítások vagy romanizáció nélkül</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Hosszú nyomás a dalszöveg kiválasztásához</string>
-  <string name="morphe_music_lyrics_long_press_share_mode_summary">Nyomja hosszan egy dalszövegsort, hogy 1-5 sort válthasson ki megosztáshoz a szó vagy sor másolása helyett</string>
+  <string name="morphe_music_lyrics_long_press_share_mode_summary">Nyomja hosszan egy dalszövegsort, hogy 1-5 sort válasszon ki megosztáshoz a szó vagy sor másolása helyett</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Fordítás gomb megjelenítése</string>
   <string name="morphe_music_lyrics_show_translate_button_summary">Koppintson a fordítás váltásához; hosszú érintés a fordítás kizárólagos megjelenítéséhez. Az engedélyezett fordítószolgáltatókat azok felsorolási sorrendjében használja</string>
   <string name="morphe_music_lyrics_show_romanize_button_title">Átirat vagy ábécésítési gomb megjelenítése</string>
   <string name="morphe_music_lyrics_show_romanize_button_summary">Koppintson az ábécésítés vagy átirat váltásához; hosszú érintés az ábécésítés vagy átirat kizárólagos megjelenítéséhez. Az engedélyezett ábécésítőszolgáltatókat azok felsorolási sorrendjében használja</string>
   <string name="morphe_music_lyrics_show_current_button_title">Aktuális sor gombjának megjelenítése</string>
-  <string name="morphe_music_lyrics_show_current_button_summary">A dalszöveg kézi görgetése közben megjelenít egy gombot, amely visszaugrat a éppen énekelt sorra</string>
+  <string name="morphe_music_lyrics_show_current_button_summary">A dalszöveg kézi görgetése közben megjelenít egy gombot, amely visszaugrat az éppen énekelt sorra</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Teljes képernyős gomb megjelenítése</string>
-  <string name="morphe_music_lyrics_show_fullscreen_button_summary">A dalszöveg kézzel való görgetése közben megjelenít egy gombot, amely teljes képernyőre expandable a szöveget</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Képező tájképezett teljes képernyőben</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Tájképben a dalszöveg mellett megjeleníti az albumborítót; kapcsolja ki, hogy a dalszöveg kihasználhassa a teljes szélességet</string>
+  <string name="morphe_music_lyrics_show_fullscreen_button_summary">A dalszöveg kézzel való görgetése közben megjelenít egy gombot, amely teljes képernyőre bővíti a szöveget</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_title">Teljes képernyős dalszöveg tájékú módban</string>
+  <string name="morphe_music_lyrics_open_fullscreen_landscape_summary">Táblagépeken, tájékú módban a Dalszöveg gomb teljes képernyőben nyitja meg a szöveget</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Borítókép fekvő teljes képernyőben</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Fekvő tájolásban a dalszöveg mellett megjeleníti az album borítóját; kikapcsolásával a dalszöveg a teljes szélességet használhatja. A borító egyszerű lejátszásvezérlőként is működik: balra vagy jobbra húzva ugorhatsz a számok között, felfelé vagy lefelé húzva át- és visszakapcsolhatod a címet és az előadót, koppintással lejátszhatod vagy szüneteltetheted, hosszan nyomva pedig körbeléphetsz a borítóstílusok között</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Teljes képernyős dalszöveg</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Kilépés a teljes képernyőből</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Átirat engedélyezése</string>
@@ -915,7 +955,6 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_custom_font_title">Egyedi dalszöveg betűtípusa</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Alapértelmezett rendszerbetűtípus (koppints a .ttf vagy .otf betűtípus fájl feltöltéséhez)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktív betűtípus: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Töltsön fel egy .ttf vagy .otf betűkészlet fájlt (például SF Pro Bold, Inter Bold vagy Inter ExtraBold) az eszköz tárolójából a dalszövegnézetben való használathoz</string>
   <string name="morphe_music_lyrics_custom_font_choose">Betűtípus feltöltése</string>
   <string name="morphe_music_lyrics_custom_font_reset">Visszaállítás alapértékre</string>
   <string name="morphe_music_lyrics_custom_font_applied">Egyedi dalszöveg betűtípus alkalmazva: %s</string>
@@ -937,7 +976,7 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_layer_date">Dátum</string>
   <string name="morphe_music_lyrics_share_layer_time">Idő</string>
   <string name="morphe_music_lyrics_share_time_clock">Órai idő</string>
-  <string name="morphe_music_lyrics_share_time_period">Napi időszak ( délután)</string>
+  <string name="morphe_music_lyrics_share_time_period">Napi időszak (délután)</string>
   <string name="morphe_music_lyrics_share_time_literary">Irodalmi idő</string>
   <string name="morphe_music_lyrics_share_time_literary_00_02">Éjféli</string>
   <string name="morphe_music_lyrics_share_time_literary_02_04">Kora hajnal</string>
@@ -950,11 +989,11 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_time_literary_17_18">Alkonyat</string>
   <string name="morphe_music_lyrics_share_time_literary_18_19">Este</string>
   <string name="morphe_music_lyrics_share_time_literary_19_21">Alkonyat</string>
-  <string name="morphe_music_lyrics_share_time_literary_21_00">Éjszaki csend</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">Éjszakai csend</string>
   <string name="morphe_music_lyrics_share_layer_weekday">Hétköznap</string>
-  <string name="morphe_music_lyrics_share_guess">Kiszámold</string>
-  <string name="morphe_music_lyrics_share_guess_prompt">Kiszámolod a dalt?</string>
-  <string name="morphe_music_lyrics_share_guess_caption">Kiszalold a dalt! A kérdés itt van</string>
+  <string name="morphe_music_lyrics_share_guess">Találd ki</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">Kitalálod a dalt?</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Találd ki a dalt! A kérdés itt van</string>
   <string name="morphe_music_lyrics_share_mode_lyrics">Szöveg</string>
   <string name="morphe_music_lyrics_share_mode_story">Történet</string>
   <string name="morphe_music_lyrics_share_mode_word_cloud">Szavak felhője</string>
@@ -970,14 +1009,15 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_word_cloud_loading">Szófelhő készítése…</string>
   <string name="morphe_music_lyrics_share_word_cloud_empty">Nincsenek szavak a felhőhöz</string>
   <string name="morphe_music_lyrics_word_cloud_stopwords_title">Szófelhő stop szavai</string>
-  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">A helyi szófelhő által figyelten szavak. Koppints a szerkesztéshez</string>
-  <string name="morphe_music_lyrics_word_cloud_stopwords_label">Kizárt szavak (vesszővel, szóköz believes vagy sorcsere által választva)</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">A helyi szófelhő által kihagyott szavak. Koppints a szerkesztéshez</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">Kizárt szavak (vesszővel, szóköz vagy sorcsere által választva)</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Szófelhő tulajdonnevei</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">A helyi szófelhőből kihagyott nevek. Koppints a szerkesztéshez</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Tulajdonnevek (vesszővel, szóköz vagy sorcsere által választva)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Vizuális hangolási paraméterek</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">A dalszöveg animációjának, méretének és térközének finomhangolása</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Kinézet stílusparaméterek</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Összes borító sablonparaméter egy JSON-ben. Koppintson a szerkesztéshez</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">Paraméterek JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Az egyes borítóstílusok megjelenésének finomhangolása</string>
   <string name="morphe_music_lyrics_share_story_loading">Történet készítése…</string>
   <string name="morphe_music_lyrics_share_story_failed">Nem sikerült elkészíteni a történetet</string>
   <string name="morphe_music_lyrics_share_source_line">Generálva a %s alapjából</string>
@@ -987,16 +1027,16 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_photo_failed">Nem sikerült betölteni a kiválasztott képet</string>
   <string name="morphe_music_lyrics_share_card_cta">Kártya megosztása</string>
   <string name="morphe_music_lyrics_copy_text_cta">Szöveg másolása</string>
-  <string name="morphe_music_lyrics_share_loading_photo">Fotó betöltése...</string>
-  <string name="morphe_music_lyrics_share_preparing">Kártya készítése...</string>
+  <string name="morphe_music_lyrics_share_loading_photo">Fotó betöltése…</string>
+  <string name="morphe_music_lyrics_share_preparing">Kártya létrehozása…</string>
   <string name="morphe_music_lyrics_share_color_swatch">Színminta %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Ismeretlen szám</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Kínai és kantoni karakterek (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Kínai szavak (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Kínai szótagolás (jieba, ~5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">Görög, szláv cirill (beleértve az orosz, ukrán, bolgár, szerb, fehérorosz, macedón), georgiai, örmény, héber, arab, amhara, sziriák és kilenc indik nyelvű írás (devanagari, bengáli, gujarati, gurmukhi, kannada, malayalmi, orija, tamil, telugu) átírása; opcionális BGN/PCGN olvasási stílus (CLDR, ~0,5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: funkcionális szavak 58 nyelvben, a szónapfelhő használja (~0,2 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Tulajdonnevek: személy-, hely- és szervezetnevek több mint 400 nyelvben, a szónapfelhő használja (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: funkcionális szavak 58 nyelvben, a szófelhő használja (~0,2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Tulajdonnevek: személy-, hely- és szervezetnevek több mint 400 nyelvben, a szófelhő használja (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_thai">Thai szavak a helyi szegmentáláshoz + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Olvasás %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Frissítés gomb megjelenítése</string>
@@ -1018,33 +1058,41 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_sync_title">Szinkronizált szavak vagy szótagok kiemelése</string>
   <string name="morphe_music_lyrics_word_sync_summary">Előnyben részesíti a szavankénti dalszövegeket, ha elérhetők. Ha a dalszöveg szószintű időzítést tartalmaz, a zene ütemére emeli ki az egyes szavakat vagy szótagokat.</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Szó kiemelés stílusa</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Kiemelési stílus</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Puha átmenet és ragyogás</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Puha gradiens sweep finom emelkedéssel, skálázással és ragyogással a tartott szavaknál</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Éles átmenet</string>
   <string name="morphe_music_lyrics_word_anim_sharp_desc">Progressziális sweep minden szavon, éles határoltsággal és ragyogás nélkül</string>
-  <string name="morphe_music_lyrics_word_anim_character">Szíves határok</string>
+  <string name="morphe_music_lyrics_word_anim_character">Karakterhatárok</string>
   <string name="morphe_music_lyrics_word_anim_character_desc">Egyszerre világítja meg minden szót vagy egységet, amint eljut a hozzájuk tartozó időbélyegzőhöz</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Csak az aktív szót emeli ki, és a korábbi szavakat ismét sötétíti</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">Rugós görgetés használata</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">Rugós fizikával görgeti a dalszöveget, és minden sort egy kicsivel eltolja a felette lévővel szemben. Kapcsolja ki a lassabb eszközökön az akkumulátor kímélése érdekében</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">Lax görgetés</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">Lelassítja a dalszöveg görgetési animációját, és az inaktív sorokat teljes méretben tartja</string>
+  <string name="morphe_music_lyrics_animation_style_title">Animációstílus</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Szó kiemelési és görgetési animáció</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Kapcsold be a szavankénti dalszöveget a kiemelési stílus kiválasztásához</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">Görgetési animáció</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Egyszerű</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Rugós</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Nyugodt</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Az összes sort egyszerre mozgatja közvetlen görgetéssel, kímélve az akkumulátort lassabb eszközökön</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Minden sort kissé a fölötte lévő után mozgat, sima, rugós ívvel</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Lassabban görget, enyhe hullámzással, és az inaktív sorokat teljes méretben tartja</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Inaktív sorok elmosítása</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Enyhén elmosítja azokat a sorokat, amelyeket éppen nem éneklik, távolabb egyre erősebben (Android 12 és újabb). Android 12 előtt az inaktív sorok élesek maradnak</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Enyhén elmosja az éppen nem énekelt sorokat, a távolabbiakat erősebben (Android 12 és újabb). A tartomány és az erősség a Vizuális hangolási paraméterekben módosítható. Android 12 előtt az inaktív sorok élesek maradnak</string>
   <string name="morphe_music_lyrics_gap_dots_title">Instrumentális szünet pontjainak megjelenítése</string>
-  <string name="morphe_music_lyrics_gap_dots_summary">Ház három pontot jelenít meg a sorok között egy hosszú instrumentális szünet során, amelyek töltődnek a szünet végéig</string>
-  <string name="morphe_music_lyrics_focus_spotlight_title">Távolabb lévő sorok erősebb Затемítése</string>
-  <string name="morphe_music_lyrics_focus_spotlight_summary">Minden inaktív sor csak egyre jobban lesz Затемítve, mintek távolabb kerülnek az éppen énekelt sortól. Ha ki van kapcsolva, minden inaktív sor egyformán lesz Затемítve</string>
-  <string name="morphe_music_lyrics_line_scale_title">Tükrözze a nem éneklő sorokat</string>
+  <string name="morphe_music_lyrics_gap_dots_summary">Három pontot jelenít meg a sorok között egy hosszú instrumentális szünet során, amelyek töltődnek a szünet végéig</string>
+  <string name="morphe_music_lyrics_focus_spotlight_title">Távolabb lévő sorok erősebb halványítása</string>
+  <string name="morphe_music_lyrics_focus_spotlight_summary">Minden inaktív sor annál jobban halványodik, minél távolabb kerül az éppen énekelt sortól. Ha ki van kapcsolva, minden inaktív sor egyformán halványodik</string>
+  <string name="morphe_music_lyrics_line_scale_title">Kicsinyítse a nem éneklő sorokat</string>
   <string name="morphe_music_lyrics_line_scale_summary">Minden nem éppen énekelt sort kicsinyebb méretben ábrázol, továbbá halványítja őket</string>
-  <string name="morphe_music_lyrics_split_background_title">Háttérénekelt külön jelenjen meg</string>
+  <string name="morphe_music_lyrics_split_background_title">Háttérének külön jelenjen meg</string>
   <string name="morphe_music_lyrics_split_background_summary">Elválasztja a háttérénekeket és a harmóniát a fő szólamtól. A zárójelben álló háttérének, például „(Ó) téged szeretek”, külön, halványabb sorba kerül</string>
-  <string name="morphe_music_lyrics_hide_played_title">A lejátszott sor elrejtése</string>
-  <string name="morphe_music_lyrics_hide_played_summary">Az aktuális sor feletti dalszövegsorok elrejtése</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">A még el nem hangzott dalszövegek elrejtése</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">Dalszövegsorok elrejtése a jelenleg lejátszott sor alatt</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Zárójelek megtartása a háttérénekeknél</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Megtartja a zárójeleket, például a \"(Oh)\" jelet a háttérénekek körül, beleértve a fordításaikat és a latin átírásukat</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">Dalszövegsorok elrejtése</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">Ki</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">Lejátszott sorok</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">Le nem játszott sorok</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">Lejátszott és le nem játszott sorok</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Dinamikus háttér animálása</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Mozgassa a hátteret lejátszás közben, és ha a YouTube Musicnak van mikrofon-engedélye, a zenéhez igazodva pulzáljon. Kapcsolja ki a kevésbé akkumulátort fogyasztó, álló háttérhez</string>
   <string name="morphe_music_lyrics_panel_bg_title">Szöveg háttér</string>
@@ -1054,7 +1102,7 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dinamikus</string>
   <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animált műalkotás</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">A YouTube Music egyszerű alapértelmezett hátterét használja, dinamikus háttér vagy egyedi rétegek nélkül</string>
-  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Lejátsza a dal animált borítóját, ha az Animált borító be van kapcsolva, és a dal rendelkezik azzal. Egyébként a dinamikus hátteret használja</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Lejátssza a dal animált borítóját, ha az Animált borító be van kapcsolva, és a dal rendelkezik azzal. Egyébként a dinamikus hátteret használja</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Az aktív szám albumborítóját használja, a dalszövegek mögött egy sötét, a olvashatóságot javító réteggel</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Háttérszín</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Egyedi fotó</string>
@@ -1064,31 +1112,33 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Az egyedi dalszöveg háttérfotó mentve</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Külön panel és teljes képernyő</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Különböző háttérstílusok használata a dalszöveg panelhez és a teljes képernyőhöz</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Különböző szövegméret és szín használata a dalszövegpanelhez és a teljes képernyőhöz</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Eltérő szövegstílus használata a dalszöveg panelhez és a teljes képernyős dalszöveghez</string>
   <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Teljes képernyő</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Teljes képernyő: %2$s</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both_short">Mindkettő</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamikus (Animált)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamikus (Statikus)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Ki (Alkalmazás alapértelmeze)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Teljes képernyő &amp; panel</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamikus (animált)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamikus (statikus)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Szövegszín</string>
   <string name="morphe_music_lyrics_text_color_auto">Album színe</string>
-  <string name="morphe_music_lyrics_text_color_preset_1">Kéhragyullal</string>
+  <string name="morphe_music_lyrics_text_color_preset_1">Borostyán</string>
   <string name="morphe_music_lyrics_text_color_preset_2">Korall</string>
   <string name="morphe_music_lyrics_text_color_preset_3">Menta</string>
   <string name="morphe_music_lyrics_text_color_preset_4">Ég</string>
   <string name="morphe_music_lyrics_text_color_preset_5">Levendula</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Meleg fehér</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Fekete</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Sötétlila</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Bordó</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Sötét pávakék</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Fehér</string>
   <string name="morphe_music_lyrics_duet_palette">Duett színek szerkesztése</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Énekhangok megkülönböztetése</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duett énekesek színei</string>
   <string name="morphe_music_lyrics_duet_colors_hint">Koppintson egy ügynökre az előre beállított színek váltásához. Tartsa hosszan nyomva egy egyedi szín beállításához</string>
-  <string name="morphe_music_lyrics_preview_line_active">Aktuális dalszabály sor</string>
+  <string name="morphe_music_lyrics_preview_line_active">Aktuális dalszöveg sor</string>
   <string name="morphe_music_lyrics_preview_line_translation">Fordított vagy másodlagos sor</string>
-  <string name="morphe_music_lyrics_preview_line_next">Következő dalszabály sor</string>
+  <string name="morphe_music_lyrics_preview_line_next">Következő dalszöveg sor</string>
   <string name="morphe_music_lyrics_preview_line_background">Háttérvokál</string>
   <string name="morphe_music_lyrics_preview_line_background_translation">Fordított vagy másodlagos háttérsor</string>
   <string name="morphe_music_lyrics_mediasession_title">MediaSession-dalszövegek megjelenítése a lezáróképernyőn</string>
@@ -1107,7 +1157,7 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_player_live_gap_intro_3">Bevezető</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_4">Hamarosan kezdődik</string>
   <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumentális</string>
-  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Instrumentális sz szak</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Instrumentális szakasz</string>
   <string name="morphe_music_lyrics_player_live_gap_interlude_3">Zenei szünet</string>
   <string name="morphe_music_lyrics_player_live_gap_interlude_4">Közjáték</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_1">A dalszöveg vége</string>
@@ -1119,19 +1169,19 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mini_encapsulation_title">Dalszöveg sor formátuma</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">A dalszöveg sor formátuma a Miniplayerben és a MediaSessionben. Az {lrc} a sor, az {n} pedig azt jelzi, hányszor ismétlődik egymás után. A kettőspontok közötti szöveg csak akkor jelenik meg, ha a sor ismétlődik. A kettőspont használatához használja a \\: jelet</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">A formátumnak tartalmaznia kell az {lrc} jelzést</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Művészsor-sablon és animációs időzítés</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">A cím és az előadó sorának formátuma a minilejátszóban és a MediaSessionben, valamint az animáció időzítése</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Minimum képernyőidő (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Maximum képernyőidő (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Csak több soros animációkhoz. Minden kép tartsa legalább a minimum időt. A maximumon az előadó sora halad tovább, még akkor is, ha a dalszöveg változatlan marad</string>
   <string name="morphe_music_lyrics_mini_artist_timing_invalid">A minimumnak 0 vagy annál nagyobb értéknek kell lennie. A maximumnak 0-nál nagyobbnak kell lennie, és legalább akkorának, mint a minimum</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">Sorhosszúság korlátok</string>
-  <string name="morphe_music_lyrics_mini_line_limits_summary">Dalszöveg és elővođa sorlimitek a minimalizált lejátszóhoz és a MediaSession-hez, valamint a teljes szélességű karakter súlya</string>
-  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Dalszöveg sorhosszúság korláta
-Bontsa a hosszabb dalszövegeket egyensúlyozott felekre. A 0 érték kikapcsolja a bontást."</string>
-  <string name="morphe_music_lyrics_mini_line_limits_artist">"Művész sorlimit
-Ossza fel a kitöltött számformát ciklikus keretekre. A 0 kapcsolja ki az osztást."</string>
+  <string name="morphe_music_lyrics_mini_line_limits_summary">Dalszöveg és előadó sorlimitek a minimalizált lejátszóhoz és a MediaSession-hez, valamint a teljes szélességű karakter súlya</string>
+  <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Szövegsorok korláta
+Ossza fel a hosszabb dalszövegeket egyensúlyozott felekre. A 0 kapcsolja ki az osztást"</string>
+  <string name="morphe_music_lyrics_mini_line_limits_artist">"Művész sorok korláta
+Ossza fel a kitöltött számformát ciklikus keretekre. A 0 kapcsolja ki az osztást"</string>
   <string name="morphe_music_lyrics_mini_line_limits_weight">"Teljes szélességű karakter súlya
-Mindkét limitre vonatkozik. 1,75 esetén négy teljes szélességű karakter 7-nek számít."</string>
+Mindkét korlátra vonatkozik. 1,75 esetén négy teljes szélességű karakter 7-nek számít"</string>
   <string name="morphe_music_lyrics_mini_line_limits_invalid">Adjon meg egész számú limiteket 0 és 10000 között, valamint 0-nál nagyobb karaktersúlyt</string>
   <string name="morphe_music_lyrics_mini_instrumental_title">Instrumentális szünet</string>
   <string name="morphe_music_lyrics_mini_instrumental_summary">A miniplayerben és a MediaSessionben megjelenítve instrumentális szünet alatt. Minden sor egy animációs keret. A {t} a cím, az {a} a művész és a {lrc} az utolsó dalszövegsor</string>
@@ -1152,9 +1202,18 @@ Mindkét limitre vonatkozik. 1,75 esetén négy teljes szélességű karakter 7-
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Eltávolítja a pontokat, vesszőket, kettőspontokat és pontosvesszőket a dalszövegsorok végéről. A kérdőjeleket, felkiáltójeleket, hárompontokat, idézőjeleket és zárójeleket megtartja</string>
   <string name="morphe_music_lyrics_han_form_title">Kínai írásmód váltás</string>
   <string name="morphe_music_lyrics_han_form_summary">Ha bekapcsolva van, a választott fordítási célnyelvvel összhangzva váltja a dalszövegeket egyszerűsített és hagyományos írásmód között</string>
-  <string name="morphe_music_lyrics_text_size_title">Szövegméret és szín</string>
-  <string name="morphe_music_lyrics_text_size_summary">A dalszöveg mérete és színe</string>
+  <string name="morphe_music_lyrics_text_size_title">Szövegstílus</string>
+  <string name="morphe_music_lyrics_text_size_summary">A dalszöveg betűtípusa, mérete és színe</string>
   <string name="morphe_music_lyrics_text_size_section_label">Szövegméret</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Időeltolás</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Globális, minilejátszó- és kimeneti eszköz időeltolása</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Egyetlen dal időeltolásának beállításához húzz vízszintesen a dalszöveg panel alsó gombjai felett</string>
+  <string name="morphe_music_lyrics_device_offset_title">Kimeneti eszköz időeltolása</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Aktuális kimenet: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Minden hangkimenethez külön mentve, és a kimenet csatlakoztatásakor újra alkalmazva. Pozitív értéket használj, ha a dalszöveg ezen a kimeneten megelőzi a dalt</string>
+  <string name="morphe_music_lyrics_device_offset_none">Aktuális kimenet: ismeretlen vagy hálózati hangszóró</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Telefon hangszórója</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Vezetékes fejhallgató</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globális időzítési eltolás</string>
   <string name="morphe_music_lyrics_offset_ms_summary">A szinkronizált dalszövegek a lejátszást követik. Ha elcsúsznak, módosítsd az időeltolást. Tolj előre vagy hátra a szinkronizált dalszövegeken. Használj pozitív értéket, ha a dalszöveg a szám előtt jár.</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Húzz vízszintesen az ideiglenes eltoltatás beállításához
@@ -1203,7 +1262,12 @@ Kattints kétszer alul egy SponsorBlock szegmens rögzítéséhez"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Igazítás alkalmazása</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC átírás kérése</string>
   <string name="morphe_music_lyrics_none_available">Nincsenek elérhető dalszövegek</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Tartsa lenyomva az alábbi frissítést a dalszöveg kereséséhez vagy importálásához</string>
   <string name="morphe_music_lyrics_instrumental">Instrumentális</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Engedje el magát, és élvezze a zenét</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Itt nincs ének, csak a zene</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Üljön kényelmesen, és hagyja szólni a dallamot</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Tiszta zene, szavak nélkül</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Instrumentális megjelenítése</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Az instrumentális számoknál a dalszöveg helyett \"Instrumentális\" feliratot jelenít meg a dalszöveg oldalon</string>
   <string name="morphe_music_lyrics_transcribe_working">Átírás folyamatban</string>
@@ -1212,9 +1276,9 @@ Kattints kétszer alul egy SponsorBlock szegmens rögzítéséhez"</string>
   <string name="morphe_music_lyrics_transcribe_no_text">Nincs dalszöveg az illesztéshez - inkább transzkribálunk</string>
   <string name="morphe_music_lyrics_transcribe_failed">QuickLRC nem tudta ezt a számot feldolgozni</string>
   <string name="morphe_music_lyrics_transcribe_out_of_credits">A QuickLRC kredit elfogyott ehhez a számhoz</string>
-  <string name="morphe_music_lyrics_about_summary">"A dalszövegeket cím és előadó alapján párosítjuk; szokatlan metaadatoknál előfordulhat, hogy nincs találat, vagy rossz verzió jelenik meg. A verziók váltásához használja a frissítést. A * jelű szolgáltatókhoz token szükséges. Az engedélyezett szolgáltatókat nem mindig a megadott sorrendben kérdezzük le, hanem a válaszsebességük alapján.
+  <string name="morphe_music_lyrics_about_summary">"A dalszövegek a cím és a művész alapján kerülnek egyezítésre; a szokatlan metaadatok esetében előfordulhat, hogy semmi nem található, vagy a rossz verzió kerül megjelenítésre. A verziók váltásához használja a frissítést. A * jellel jelölt szolgáltatók tokent igényelnek. A benyújtott kérések nem mindig a megadott sorrendben érkeznek a szolgáltatókhoz, hanem a válaszidőjük alapján érkeznek a válaszok
 
-A dalszövegek harmadik fél szolgáltatásaitól származnak, amelyekkel a Morphe nincs kapcsolatban, és amelyeket nem támogat vagy szponzorál. Mindegyik szolgáltatást úgy használjuk, ahogy van: a dalszöveg, annak elérhetősége és licencelése a szolgáltatóknál és a jogtulajdonosaiknál marad, használatuk pedig a feltételeikhez kötött. Az engedélyezett szolgáltatókhoz csak az Ön által kért keresés kerül továbbításra: a cím, az előadó, és ahol szükséges, a videóazonosító. Az opcionális AI-végpont és a QuickLRC-átírás csak akkor fut, ha beállította őket, és a dalszöveg szövegét vagy a szám videó URL-jét kapják meg."</string>
+A dalszövegek olyan harmadik féltől származnak, amelyek nem állnak kapcsolatban a Morphe-el, nem kapnak tőle szponzorálást és nem is ajánlják őket. Minden szolgáltatót úgy használjuk, ahogy van: a dalszövegek, azok elérhetősége és licencelése a szolgáltatóknál és licencadóiknál marad, és a használatuk a szolgáltatók felhasználási feltételeinek alanyai lehetnek. A szolgáltatónak csak azt a lekérdezést küldjük el, amelyet Ön kért – a címet, a művészt és, ha a szolgáltatás igényli, a videó azonosítóját. Az opcionális AI végpont és a QuickLRC transzkripció csak a konfigurálást követően fut le, és kapja meg a dalszöveg szövegét vagy a szám videó URL-jét"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Csak engedélyezze azokat a szolgáltatókat, amelyeket használ, vagy tartsa meg az alapértelmezettet – a folyamatos kérések túlterhelhetik a kis közösségi dalszövegoldalakokat</string>
   <string name="morphe_music_lyrics_hide_info_title">Forrásmegjelölés elrejtése</string>
   <string name="morphe_music_lyrics_hide_info_summary">A dalszöveg alatt látható forrásmegjelölés elrejtése</string>
@@ -1224,11 +1288,20 @@ A dalszövegek harmadik fél szolgáltatásaitól származnak, amelyekkel a Morp
   <string name="morphe_music_lyrics_alignment_mode_title">Szöveg igazítása</string>
   <string name="morphe_music_lyrics_alignment_default">Alapértelmezett (követi a TTML-t)</string>
   <string name="morphe_music_lyrics_alignment_same_side">Mindig ugyanazon az oldalon</string>
-  <string name="morphe_music_lyrics_alignment_center">Mindig középsz rendent</string>
+  <string name="morphe_music_lyrics_alignment_center">Mindig középen</string>
   <string name="morphe_music_lyrics_providers_keep_one">Legalább egy szolgáltatónak aktívnak kell maradnia</string>
   <string name="morphe_music_lyrics_translation_provider_title">Fordítás</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Ábécésítés vagy átirat</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Válassza ki, hogy melyik nyelvhez adjuk hozzá a furiganát vagy a kiejtési útmutatót a karakterek fölé</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">A dalszöveg szövegstílusa: betűméret sp-ben, szövegszín (alapértelmezett fehér, albumszín, Borostyán, Korall, Menta, Égkék, Levendula, Meleg fehér, Fekete, egyéni szín), valamint feltöltött egyéni ttf vagy otf betűtípus, külön a panelhez és a teljes képernyőhöz, vagy együtt mindkettőhöz</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">A dalszöveg háttérstílusa: alapértelmezett, dinamikus elmosás (animált vagy statikus), albumborító, egyszínű, egyéni fotó vagy animált műalkotás; dinamikus háttér animálása; háttérszín előre beállított és egyéni színei; külön panel- és teljes képernyős háttér</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Szókiemelési stílus (Sima, Éles, Karakter, Karaoke) és görgetési animáció (Egyszerű, Rugós, Nyugodt)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">A dalszöveg mentésekor írt fájlok: csak az eredeti forrásfájl, TTML, LRC vagy minden formátum</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Minilejátszó dalszövegkorlátai: a dalszöveg sorainak maximális karakterszáma, az előadó nevének hossza és a sorszélesség súlya</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Minilejátszó számsablonja és az előadó minimális és maximális megjelenítési ideje ezredmásodpercben</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">A dalszövegfordítások célnyelve, beleértve a japán ruby furiganát és a helyi szótárakat: Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">A dalszöveg átírásának és kiejtési útmutatóinak nyelve, beleértve a japán ruby-t, a Kuromoji-t, a Sudachit és a CLDR olvasási stílusát</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Szinkronizált dalszöveg globális időeltolása, a minilejátszó és a MediaSession következő sorának eltolása, a kimeneti eszközönkénti időeltolás, amely hangútváltáskor automatikusan alkalmazódik, és a dalszövegen húzással beállított, ideiglenes dalonkénti eltolás</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Offline szótár</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime szótár</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU transliterátor</string>
@@ -1271,13 +1344,13 @@ A dalszövegek harmadik fél szolgáltatásaitól származnak, amelyekkel a Morp
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Alapértelmezett</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Nagyon magas</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Hitelesítési kulcs (Ingyenes vagy Pro)</string>
-  <string name="morphe_music_lyrics_ai_section_failed">Az AI nem tudott szakzolatokat detektálni ehhez a számhoz</string>
+  <string name="morphe_music_lyrics_ai_section_failed">Az AI nem tudott szakaszokat detektálni ehhez a számhoz</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Detektálás</string>
-  <string name="morphe_music_lyrics_ai_section_apply">Szakzolatok alkalmazása</string>
-  <string name="morphe_music_lyrics_ai_section_no_text">Nincs olyan dalszöveg, amelyhez szakzolatok detektálhatók wären</string>
+  <string name="morphe_music_lyrics_ai_section_apply">Szakaszok alkalmazása</string>
+  <string name="morphe_music_lyrics_ai_section_no_text">Nincs olyan dalszöveg, amelyhez szakaszok detektálhatók</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Félkövér ikonok letiltása</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - A Lejátszó „Következő”, „Dalszövegek” és „Kapcsolódó” lapok visszaállítása</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - A lejátszó Következő, Dalszöveg és Kapcsolódó füleinek visszaállítása</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Kezelés</string>
   <string name="morphe_music_opacity_title">Áttetszőség</string>
@@ -1292,21 +1365,11 @@ A dalszövegek harmadik fél szolgáltatásaitól származnak, amelyekkel a Morp
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Áttűnés casts közben</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">A keresztátmenet nem támogatott casting közben. Továbbra is kasztolhat, és a számok keresztátmenet nélkül váltak, amíg meg nem állítja a kasztolást</string>
   <string name="morphe_music_crossfade_on_seek_title">Áttűnés keresés közben</string>
-  <string name="morphe_music_crossfade_on_seek_summary">Keresés közben beáttűnés történik az új pozícióba a hirtelen ugrás helyett</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Halkítás szüneteltetéskor és folytatáskor</string>
   <string name="morphe_music_crossfade_pause_fade_title">Kiáttűnés szüneteltetéskor</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">Sima hangcsökkentés a szünetelés előtt, beleértve az eseteket is, amikor egy másik alkalmazás kezd hangot lejátszani</string>
-  <string name="morphe_music_crossfade_pause_fade_duration_title">Szünetelés és újraindítás fadesz időtartama</string>
-  <string name="morphe_music_crossfade_resume_fade_title">Bele fadesz az újraindításkor</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">Sima hangemelés, amikor a lejátszás újraindul a szünetelés után</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">Szünetelés és újraindítás áttűnési időtartama</string>
+  <string name="morphe_music_crossfade_resume_fade_title">Beúszás folytatáskor</string>
   <string name="morphe_music_crossfade_seek_duration_title">Keresési áttűnés időtartama</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Az áttűnés két dalt játszít egyszerre, amire a jelenlegi streaming nem képes. Ehhez a \"Spoof video streams\" funkciónak be kell lennie a \"TV Simply\" kliensevel.
-
-Az áttűnés bekapcsolása ezeket a beállításokat módosítja helyetted. Az alkalmazás újraindul, amikor kilépsz a beállításokból."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Kapcsolás</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">A \"Morphe MicroG stream spoofing\" funkció ki lesz kapcsolva</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Áttűnés beállítása</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">A Crossfade-hez szükség van a \"Videófolyamok spoofolása\" patchre. Patchezd újra az alkalmazást ezzel együtt</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Lejátszás a YouTube Musicben</string>
@@ -1314,7 +1377,7 @@ Az áttűnés bekapcsolása ezeket a beállításokat módosítja helyetted. Az 
   <!-- Shown when the service lists only the first songs of a playlist. %1$s is the service, such as Spotify. For example: Spotify shares only the first 100 of the 138 songs of the playlist -->
   <string name="morphe_music_open_music_links_playlist_service_limit">%1$s csak az első %2$s dalát osztja meg a lejátszási lista %3$s dalából</string>
   <!-- Shown when the playlist has more than 500 songs. -->
-  <string name="morphe_music_open_music_links_playlist_partial">A lejátszási lista %2$s dalából csak az első %1$s lejtszhető</string>
+  <string name="morphe_music_open_music_links_playlist_partial">A lejátszási lista %2$s dalából csak az első %1$s lejátszható</string>
   <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
   <string name="morphe_music_open_music_links_playlist_progress">%1$s / %2$s dal betöltve</string>
   <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
@@ -1326,13 +1389,13 @@ Az áttűnés bekapcsolása ezeket a beállításokat módosítja helyetted. Az 
   <string name="morphe_music_share_music_service_link_share_button">Külső lejátszó</string>
   <string name="morphe_music_share_music_service_link_title">Másold el a következő linkjét</string>
   <!-- %s is the name of a music service, such as Spotify. -->
-  <string name="morphe_music_share_music_service_link_copied">%s linkjük másolva</string>
+  <string name="morphe_music_share_music_service_link_copied">%s link másolva</string>
   <!-- %s is the name of a music service, such as Spotify. -->
   <string name="morphe_music_share_music_service_link_not_found">Nem található %s link ehhez a dalhoz</string>
   <string name="morphe_music_background_audio_video_search_title">Keresés a háttérben</string>
-  <string name="morphe_music_background_audio_video_search_summary">Keresi minden szám egyéb verzióját a lejátszás alatt, így a váltás gyorsabb, és egy pont jelzi a kapcsolón, ha videó készült. Több adatot és akkumulátort fogyaszt</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Keresés csak Wi-Fi hálózaton</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">A háttérben történő keresés mobiladatok esetén szünetel. A kapcsolón való koppintás továbbra is elindítja a keresést</string>
+  <string name="morphe_music_audio_video_search_summary">A lejátszás közben keresi a számok egyéb verzióit, így a váltás gyorsabb, és egy pont jelzi a váltón, ha videó készült a számhoz. Több adatot és akkumulátort fogyaszt</string>
+  <string name="morphe_music_audio_video_search_entry_wifi">Csak Wi-Fi esetén</string>
+  <string name="morphe_music_audio_video_search_entry_always">Mindig</string>
   <string name="morphe_music_audio_video_switch_versions">Válasszon egy verziót</string>
   <string name="morphe_music_audio_video_switch_search_again">Keresés újra</string>
   <string name="morphe_music_audio_video_switch_current_picture">Aktuális videó megjelenítése</string>
@@ -1349,7 +1412,7 @@ Az áttűnés bekapcsolása ezeket a beállításokat módosítja helyetted. Az 
   <string name="morphe_music_smart_loudness_gain_warning">A +3 dB feletti erősítés torzítást okozhat. A jelenlegi maximális erősítés +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">Automatikus torzítás csökkentés</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Korlátozza az erősítést +2 dB-re. Enélkül a magasabb erősítés megerősítést igényel</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Emeljük a halk számok hangergét +%s dB-ig? A hangos részek tömörítve kerülnek, a Crossfade pedig korlátozza az átfedő számokat, de a hang még mindig lecsúcsozhat és torzulhat</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Emeljük a halk számok hangerejét +%s dB-ig? A hangos részek tömörítve kerülnek, a Crossfade pedig korlátozza az átfedő számokat, de a hang még mindig lecsúcsozhat és torzulhat</string>
   <string name="morphe_music_smart_loudness_song_boost">Dalok hangerősítése</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">Akár kétszeres jelszint- amplitúdót (+6 dB) kér</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">Minden dal erősítése %s-kal? A nagyobb hangerő szaggatást és torzítást eredményezhet. A nagy hangerő károsíthatja a hallást, a hangszórókat és fejhallgatókat.</string>
@@ -1451,7 +1514,7 @@ Az áttűnés bekapcsolása ezeket a beállításokat módosítja helyetted. Az 
   <string name="morphe_music_smart_downloads_remove_unavailable">A dalok még nem törölhetők. Játssz le egy dalt vagy nyisd meg a letöltéseket, majd próbáld újra</string>
   <string name="morphe_music_smart_downloads_activity_score">Pontszám: %s</string>
   <string name="morphe_music_smart_downloads_activity_verified">Letöltve</string>
-  <string name="morphe_music_smart_downloads_activity_removed_user">Öltöthiste</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Ön távolította el</string>
   <string name="morphe_music_smart_downloads_activity_excluded_user">Ön által kizárva</string>
   <string name="morphe_music_smart_downloads_activity_reset_title">Újrakezdve</string>
   <string name="morphe_music_smart_downloads_activity_reset_detail">Mindaz a dal törölve, amely nem rögzített vagy védett</string>
@@ -1467,20 +1530,14 @@ Az áttűnés bekapcsolása ezeket a beállításokat módosítja helyetted. Az 
   <string name="morphe_music_smart_downloads_toast_pinned">Rögzítve az intelligens letöltésekhez</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Kihúzva az intelligens letöltések közül</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Intelligens letöltések</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s sorban áll</string>
   <string name="morphe_music_smart_downloads_search_hint">Cím vagy előadó keresése</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Rendezés: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Pontszám</string>
   <string name="morphe_music_smart_downloads_sort_plays">Lejátszások</string>
   <string name="morphe_music_smart_downloads_sort_recent">Legutóbbi</string>
   <string name="morphe_music_smart_downloads_sort_size">Méret</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Dalok</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Áttekintés</string>
   <string name="morphe_music_smart_downloads_tab_activity">Aktivitás</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Elemzések</string>
   <string name="morphe_music_smart_downloads_btn_backup">Mentés</string>
   <string name="morphe_music_smart_downloads_btn_restore">Visszaállítás</string>
-  <string name="morphe_music_smart_downloads_btn_close">Bezárás</string>
   <string name="morphe_music_smart_downloads_backup_saved">Mentés elmentve: %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">Nem sikerült elmenteni a mentést</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s dal visszaállítva, %2$s sorban áll</string>
@@ -1503,33 +1560,12 @@ Az áttűnés bekapcsolása ezeket a beállításokat módosítja helyetted. Az 
   <string name="morphe_music_smart_downloads_tag_pinned">Rögzítve</string>
   <string name="morphe_music_smart_downloads_tag_protected">Védett</string>
   <string name="morphe_music_smart_downloads_tag_liked">Kedvelt</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Dalak
-- Letöltve: %1$s / %2$s
-- Letöltés alatt: %3$s
-- Rögzítve: %4$s
-- Védett: %5$s
-- Kedvenc: %6$s
-- Sorban: %7$s
-- Sikertetlen: %8$s
-
-Tárhely
-- Felhasznált (becsült): %9$s MB
-- Maximum: %10$s MB (%11$s)
-- Maradék: %12$s MB
-- Szabad hely a készüléken: %13$s MB
-- Tisztítás: %14$s
-- Törölhető dalok: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Még nincs aktivitás</string>
-  <string name="morphe_music_smart_downloads_insights_top">Leggyakrabban lejátszott</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Majdnem elég lejátszási alkalom</string>
-  <string name="morphe_music_smart_downloads_insights_none">Egyik sem</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Sor</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">A sor üres</string>
   <string name="morphe_music_smart_downloads_clear_title">Tisztítás</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Mutasd a törlendő dalokat</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Dalok törlése</string>
   <string name="morphe_music_smart_downloads_clear_opt_protect">Dalok védelme</string>
-  <string name="morphe_music_smart_downloads_clear_opt_all">Törle minden olyan dalt, amely nincs rögzítve vagy védve</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Törölje minden olyan dalt, amely nincs rögzítve vagy védve</string>
   <string name="morphe_music_smart_downloads_preview_title">Tisztítás</string>
   <string name="morphe_music_smart_downloads_preview_empty">Nincs törlendő dal</string>
   <string name="morphe_music_smart_downloads_preview_candidates_title">Törlendő dalok (%s)</string>
@@ -1545,6 +1581,118 @@ Tárhely
   <string name="morphe_music_smart_downloads_confirm_clear_msg">A rögzített és védett számok megmaradnak</string>
   <string name="morphe_music_smart_downloads_clear_btn">Eltávolítás</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Dalok eltávolítva</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Dalajánlások</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Olyan dalok javasolása, amelyek hasonlítanak a gyakran lejátszott dalaidra</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Okos letöltések gomb megjelenítése</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Az Okos letöltések megnyitására szolgáló gomb a felső sávban látható</string>
+  <string name="morphe_music_smart_downloads_back">Vissza</string>
+  <string name="morphe_music_smart_downloads_more">További lehetőségek</string>
+  <string name="morphe_music_smart_downloads_see_all">Összes megtekintése</string>
+  <string name="morphe_music_smart_downloads_refresh">Frissítés</string>
+  <string name="morphe_music_smart_downloads_settings">Beállítások</string>
+  <string name="morphe_music_smart_downloads_recent">Legutóbbi tevékenység</string>
+  <string name="morphe_music_smart_downloads_sync">Szinkronizálás a YouTube Music letöltéseivel</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Letöltések szinkronizálva</string>
+  <string name="morphe_music_smart_downloads_action_play">Lejátszás</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Bekapcsolja az Okos letöltéseket?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Az Okos letöltések ki vannak kapcsolva. A dalok csak bekapcsolt állapotban töltődnek le</string>
+  <string name="morphe_music_smart_downloads_turn_on">Bekapcsolás és letöltés</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Az Okos letöltések be vannak kapcsolva</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Az Okos letöltések ki vannak kapcsolva</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s dal került a várólistára</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Javaslatok</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Dalok keresése…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Játssz le néhány dalt, hogy javaslatokat kapj</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Javaslatok frissítése</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Javaslatok visszaállítása</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">A javaslatok visszaálltak</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% egyezés</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Hasonló ehhez: %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">A legutóbbi lejátszásaid alapján</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Neked ajánljuk</string>
+  <string name="morphe_music_smart_downloads_action_download">Letöltés</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Nem érdekel</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Kevesebb ehhez hasonló</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Javaslat elrejtve</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Ehhez hasonló dalokból kevesebb lesz javasolva</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Letöltött dalok</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s dal</string>
+  <string name="morphe_music_smart_downloads_library_empty">Nem található dal</string>
+  <string name="morphe_music_smart_downloads_sort_title">Cím</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Előadó</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">Az Okos letöltések számára elérhető %s közül</string>
+  <string name="morphe_music_smart_downloads_storage_used">Használatban az eszközön</string>
+  <string name="morphe_music_smart_downloads_storage_free">Szabad hely az eszközön</string>
+  <string name="morphe_music_smart_downloads_storage_total">Összesen az eszközön</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Dalok méret szerint</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Rögzített dalok</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">A rögzített dalok soha nem törlődnek automatikusan</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Még nincs rögzített dal</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Dalok rögzítése</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Várólista</string>
+  <string name="morphe_music_smart_downloads_queue_empty">A várólista üres</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Nincs folyamatban letöltés</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Várakozás</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Az Okos letöltések ki vannak kapcsolva</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Várakozás Wi-Fi-re</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Szüneteltetve, alacsony az akkumulátor töltöttsége</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Szüneteltetve, nincs elég szabad tárhely</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Eltávolítás a várólistáról</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Eltávolítva a várólistáról</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Letöltés megszakítása</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Letöltés megszakítva</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">A letöltés már nem szakítható meg</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Te szakítottad meg</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Nincs letöltve</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Elég sokszor lejátszva a letöltéshez</string>
+  <string name="morphe_music_smart_downloads_missing_plays">További lejátszások szükségesek: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Csak megnyitva, a mai nap után elfelejtve</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Le nem játszottak törlése</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s le nem játszott dal törölve</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Felhő alapú biztonsági mentés &amp; szinkronizálás</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Google-fiók szinkronizálása</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Automatikusan mentse vissza és állítsa vissza az Okos letöltések dalait, azok neveivel, kedvencjeivel és lejátszási előzményeivel együtt a YouTube-fiókjában egy privát lejátszási lista leírásában</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Automatikus biztonsági mentés</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Napi</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Heti</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Havi</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Csak kézi</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Biztonsági mentés most</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Az Okos letöltések dalainak mentése a fiókodba</string>
+  <string name="morphe_music_smart_downloads_sync_never">Utolsó mentés: soha</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Utolsó mentés: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Visszaállítás Google-fiókból</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">A mentés dalainak hozzáadása az eszközön lévő dalokhoz</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Okos letöltések mentése…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Mentés keresése a fiókodban…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Jelentkezz be, és nyisd meg a Kezdőlapot vagy játssz le először egy dalt, majd próbáld újra</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">Az Okos letöltések %s dala mentve a fiókodba</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">A mentés sikertelen. Ellenőrizd a kapcsolatot, és próbáld újra</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">A visszaállítás sikertelen. Ellenőrizd a kapcsolatot, és próbáld újra</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Az Okos letöltésekben nincs menthető dal</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Nincs mentés ebben a fiókban</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">A mentés nem található</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Ennek az eszköznek a biztonsági lejátszási listája nem található ebben a fiókban. Megváltozott vagy törölve lett, vagy másik fiók van bejelentkezve.
+
+Mostantól ezt a fiókot használja a biztonsági mentéshez?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Szia, visszatértem a Kedvencekkeled! %1$s dal lett visszaállítva (%2$s sorban áll a letöltésre)</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Itt vagyok újra a kedvenceiddel!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Én is gondoltam rád! A kedvenc Okos letöltéseid újra itt vannak</string>
+  <!-- misc.translation.translationProviderSettingsPatch -->
+  <string name="morphe_translation_screen_summary">A hozzászólások fordításához használt nyelv és szolgáltatás</string>
+  <string name="morphe_live_chat_translate_exclude_title">Kizárt nyelvek</string>
+  <string name="morphe_live_chat_translate_exclude_summary">Ezeken a nyelveken írt hozzászólások nem lesznek lefordítva</string>
+  <string name="morphe_caption_language_search">Nyelvek keresése</string>
+  <string name="morphe_caption_language_no_matches">Nincs egyező nyelv</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_vot_translation_service_title">Fordítási szolgáltató</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API kulcs</string>
+  <string name="morphe_live_chat_translate_deepl_api_key_summary">A DeepL API-kulcsa. Ha a DeepL hibát ad, például elérte a kulcs havi limitjét, a Google Fordítót használja</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">pl. rejtsd el a frissítési gombot, jeleníts meg dalszövegeket, ugorj át a szponzorált részeken</string>
   <string name="morphe_settings_assistant_offtopic_note">Csak olyan beállításokat találok, amelyekkel a YouTube Music alkalmazás testreszabható és módosítható. Próbálj ki olyasmit, mint a \"elrejtse a frissítési gombot\" vagy a \"mutassa a dalszöveget\"</string>
@@ -1575,8 +1723,8 @@ Tárhely
   <string name="morphe_music_builtin_limit_mobile_data_title">Mobiladat-használat korlátozása</string>
   <string name="morphe_music_builtin_limit_mobile_data_path">Beállítások &gt; Adatmegtakarítás &gt; Mobiladat-használat korlátozása</string>
   <string name="morphe_music_builtin_limit_mobile_data_does">Csak Wi-Fi kapcsolaton streamel HD videókat</string>
-  <string name="morphe_music_builtin_no_music_videos_title">Ne játsszon zen้วvideókat</string>
-  <string name="morphe_music_builtin_no_music_videos_path">Beállítások &gt; Adatmegtakarítás &gt; Ne játsszon zen้วideókat</string>
+  <string name="morphe_music_builtin_no_music_videos_title">Ne játsszon zenei videókat</string>
+  <string name="morphe_music_builtin_no_music_videos_path">Beállítások &gt; Adatmegtakarítás &gt; Ne játsszon zenei videókat</string>
   <string name="morphe_music_builtin_no_music_videos_does">Csak audióverziókat játszít a zenevideók helyett</string>
   <string name="morphe_music_builtin_no_podcast_videos_title">Ne játsszon podcast videókat</string>
   <string name="morphe_music_builtin_no_podcast_videos_path">Beállítások &gt; Adatmegtakarítás &gt; Ne játsszon podcast videókat</string>
@@ -1585,25 +1733,25 @@ Tárhely
   <string name="morphe_music_builtin_device_files_path">Beállítások &gt; Letöltések és tárhely &gt; Eszközfájlok megjelenítése</string>
   <string name="morphe_music_builtin_device_files_does">Megjeleníti a telefonon tárolt audiófájlokat</string>
   <string name="morphe_music_builtin_download_wifi_title">Letöltés csak Wi-Fi kapcsolaton</string>
-  <string name="morphe_music_builtin_download_wifi_path">Beállítások &gt; Letöltések és tárhely &gt; Csak Wi-Fi über letöltés</string>
-  <string name="morphe_music_builtin_download_wifi_does">Csak Wi-Fi kapcsolaton töltös le</string>
+  <string name="morphe_music_builtin_download_wifi_path">Beállítások &gt; Letöltések és tárhely &gt; Csak Wi-Fi kapcsolaton letöltés</string>
+  <string name="morphe_music_builtin_download_wifi_does">Csak Wi-Fi kapcsolaton tölt le</string>
   <string name="morphe_music_builtin_download_quality_title">Letöltési minőség</string>
   <string name="morphe_music_builtin_download_quality_path">Beállítások &gt; Letöltések és tárhely &gt; Audio minőség / Videó minőség</string>
   <string name="morphe_music_builtin_download_quality_does">Beállítja a letöltések minőségét</string>
   <string name="morphe_music_builtin_smart_downloads_title">Okos letöltések</string>
   <string name="morphe_music_builtin_smart_downloads_path">Beállítások &gt; Letöltések és tárhely &gt; Okos letöltések</string>
-  <string name="morphe_music_builtin_smart_downloads_does">Automatikusan letöltözi a nemrég játszott dalokat</string>
+  <string name="morphe_music_builtin_smart_downloads_does">Automatikusan letölti a nemrég játszott dalokat</string>
   <string name="morphe_music_builtin_notifications_title">Értesítések</string>
   <string name="morphe_music_builtin_notifications_path">Beállítások &gt; Értesítések</string>
   <string name="morphe_music_builtin_notifications_does">Beállítja, hogy milyen értesítéseket küldjön a YouTube Music</string>
   <string name="morphe_music_builtin_history_title">Nézési és keresési előzmények</string>
   <string name="morphe_music_builtin_history_path">Beállítások &gt; Adatvédelem és adatkezelés &gt; Nézési előzmények szüneteltetése / Keresési előzmények szüneteltetése</string>
-  <string name="morphe_music_builtin_history_does">Szünetelteti az óráját vagy a keresési előzményeit</string>
+  <string name="morphe_music_builtin_history_does">Szünetelteti a megtekintési vagy a keresési előzményeket</string>
   <!-- interaction.askmusic.askMusicPatch -->
   <string name="morphe_music_ask_music_screen_title">Kérdezd a Music Studiót</string>
   <string name="morphe_music_ask_music_screen_summary">Csevegj egy olyan MI-vel, amely keres dalokat, készít lejátszási listákat és elmagyarázza a dalszövegeket</string>
   <string name="morphe_music_ask_music_enabled_title">Kérdezd a Music Studiót gomb megjelenítése</string>
-  <string name="morphe_music_ask_music_enabled_summary">A eszköztárban található egy gomb, amely megnyitja a chatet. Tartsa hosszan nyomva a mentett lejátszási listákért</string>
+  <string name="morphe_music_ask_music_enabled_summary">Az eszköztárban található egy gomb, amely megnyitja a chatet. Tartsa hosszan nyomva a mentett lejátszási listákért</string>
   <string name="morphe_music_ask_music_open_studio_title">Ask Music Studio megnyitása</string>
   <string name="morphe_music_ask_music_open_studio_summary">Megnyitja a chatet</string>
   <string name="morphe_music_ask_music_ai_endpoint_title">AI végpont</string>
@@ -1661,19 +1809,19 @@ Tárhely
   <string name="morphe_music_ask_music_send">Küldés</string>
   <string name="morphe_music_ask_music_voice">Hang</string>
   <string name="morphe_music_ask_music_voice_prompt">Kérdezzen a zenéről</string>
-  <string name="morphe_music_ask_music_voice_unavailable">A hangbemenetel nem érhető el</string>
+  <string name="morphe_music_ask_music_voice_unavailable">A hangbevitel nem érhető el</string>
   <string name="morphe_music_ask_music_voice_listening">Figyelek…</string>
   <string name="morphe_music_ask_music_voice_stop">Leállítás</string>
   <string name="morphe_music_ask_music_voice_no_match">Nem értettem. Próbáld újra</string>
   <string name="morphe_music_ask_music_voice_permission">Engedélyezd a mikrofon használatát az Ask Music szolgáltatáshoz</string>
   <string name="morphe_music_ask_music_sound_badge">A hang megváltozott</string>
   <string name="morphe_music_ask_music_sound_undo">Visszavonás</string>
-  <string name="morphe_music_ask_music_sound_undone">A hangváltoztatások visszavették</string>
+  <string name="morphe_music_ask_music_sound_undone">A hangváltoztatások visszavonva</string>
   <string name="morphe_music_ask_music_sound_nothing_to_undo">Nincs visszaállítandó módosítás</string>
   <string name="morphe_music_ask_music_add_image">Kép hozzáadása</string>
   <string name="morphe_music_ask_music_remove_image">Kép eltávolítása</string>
   <string name="morphe_music_ask_music_image_attached">Kép csatolva</string>
-  <string name="morphe_music_ask_music_image_failed">A kép nem ruházható be</string>
+  <string name="morphe_music_ask_music_image_failed">A kép nem tölthető be</string>
   <string name="morphe_music_ask_music_image_message">Készíts egy lejátszási listát, amely illik ehhez a képhez</string>
   <string name="morphe_music_ask_music_thinking">Keresés és gondolkodás…</string>
   <string name="morphe_music_ask_music_thinking_seconds">Keresés és gondolkodás… (%ss)</string>
@@ -1711,4 +1859,29 @@ Tárhely
   <string name="morphe_music_ask_music_save">Mentés</string>
   <string name="morphe_music_ask_music_saved">%s mentve és M3U formátumban másolva</string>
   <string name="morphe_music_ask_music_replace_message">Cserélje %s számát egy másik dalra</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">Spektrogram</string>
+  <string name="morphe_music_spectrogram_button_summary">A dal élő spektrogramját jeleníti meg</string>
+  <string name="morphe_music_spectrogram_button_entry_player_menu">A lejátszó menüben</string>
+  <string name="morphe_music_spectrogram_button_entry_top_bar">A lejátszó felső sávjában</string>
+  <string name="morphe_music_spectrogram_settings">Beállítások</string>
+  <string name="morphe_music_spectrogram_now">most</string>
+  <string name="morphe_music_spectrogram_waiting">Játssz le egy dalt, hogy itt láthasd</string>
+  <string name="morphe_music_spectrogram_colors">Színek</string>
+  <string name="morphe_music_spectrogram_colors_fire">Tűz</string>
+  <string name="morphe_music_spectrogram_colors_gray">Szürke</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">Kék-sárga</string>
+  <string name="morphe_music_spectrogram_spacing">Hangmagasság-térköz</string>
+  <string name="morphe_music_spectrogram_spacing_musical">Zenei</string>
+  <string name="morphe_music_spectrogram_spacing_even">Egyenletes</string>
+  <string name="morphe_music_spectrogram_quality">Minőség</string>
+  <string name="morphe_music_spectrogram_quality_low">Alacsony</string>
+  <string name="morphe_music_spectrogram_quality_medium">Közepes</string>
+  <string name="morphe_music_spectrogram_quality_high">Magas</string>
+  <string name="morphe_music_spectrogram_quality_maximum">Maximális</string>
+  <string name="morphe_music_spectrogram_quiet">Halk hangok: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">elrejtve</string>
+  <string name="morphe_music_spectrogram_quiet_normal">normál</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">megnövelt</string>
+  <string name="morphe_music_spectrogram_sync">Szinkron: %s ms</string>
 </resources>

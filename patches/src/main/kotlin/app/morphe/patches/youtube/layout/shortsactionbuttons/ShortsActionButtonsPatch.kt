@@ -8,14 +8,17 @@
 package app.morphe.patches.youtube.layout.shortsactionbuttons
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.hide.shorts.ShortsPlayerViewCreatedFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -110,6 +113,27 @@ val shortsActionButtonsPatch = patch(
             )
 
             IsClearScreenIncludedFingerprint.method.returnEarly(true)
+        }
+
+        // endregion
+
+        // region Saved Shorts.
+
+        // Older versions do not show the saved Shorts this way.
+        if (is_21_23_or_greater) {
+            ShowSavedShortFingerprint.instructionMatches.first().methodReference
+                .getMutableMethod().addInstructionsWithLabels(
+                    0,
+                    """
+                        invoke-static { }, $EXTENSION_CLASS->hideSavedShort()Z
+                        move-result v0
+                        if-eqz v0, :show
+                        const/4 v0, 0x0
+                        return v0
+                        :show
+                        nop
+                    """
+                )
         }
 
         // endregion

@@ -23,7 +23,9 @@ Second \"item\" text"</string>
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
+  <!-- %s is the name of the value -->
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <!-- %s is the path of the folder the settings file is saved to -->
   <!-- %s is the name of the settings file -->
@@ -54,6 +56,6 @@ Second \"item\" text"</string>
   <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_settings_continue">Continue</string>
+  <string name="morphe_settings_continue">ಮುಂದುವರಿಸಿ</string>
   <!-- Settings assistant -->
 </resources>

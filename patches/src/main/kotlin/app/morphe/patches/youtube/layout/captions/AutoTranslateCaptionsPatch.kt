@@ -20,6 +20,7 @@ import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -40,6 +41,8 @@ internal val autoTranslateCaptionsPatch = patch(
     )
 
     execute {
+        setExtensionIsPatchIncluded(EXTENSION_CLASS)
+
         val labelField = CaptionTrackBuilderBuildFingerprint.instructionMatches[0]
             .fieldReference
         val urlField = CaptionTracksManagerAutoTranslateTracksFingerprint.instructionMatches[0]

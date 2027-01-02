@@ -27,9 +27,11 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Uložit</string>
   <string name="morphe_settings_reset">Výchozí</string>
   <string name="morphe_settings_reset_color">Obnovit barvu</string>
-  <string name="morphe_settings_move_up">Přesunít nahoru</string>
-  <string name="morphe_settings_move_down">Přesunýt dolů</string>
+  <string name="morphe_settings_move_up">Přesunout nahoru</string>
+  <string name="morphe_settings_move_down">Přesunout dolů</string>
   <string name="morphe_settings_color_invalid">Neplatná barva</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Není to číslo: %s</string>
   <string name="morphe_settings_restart_title">Je vyžadován restart</string>
   <string name="morphe_settings_restart_dialog_message">Aby se tato změna projevila, restartujte aplikaci</string>
   <string name="morphe_settings_restart">Restartovat</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Nastavení vyhledávání</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s z %2$s zapnuto</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Závisí na: %s</string>
+  <string name="morphe_settings_depends_on_title">Závisí na</string>
   <string name="morphe_settings_search_bar_hint">Vyhledat %s</string>
   <string name="morphe_settings_search_idle_description">Hledat nastavení Morphe</string>
   <string name="morphe_settings_screen_info_title">O aplikaci</string>
@@ -98,9 +103,9 @@ Chcete-li přeložit nové jazyky nebo zlepšit stávající překlady, navštiv
 
 Privátní data jsou jako heslo a nikdy by neměla být sdílena"</string>
   <string name="morphe_settings_copy_too_large_title">Nastavení je příliš rozsáhlé pro kopírování</string>
-  <string name="morphe_settings_copy_too_large_message">"Vaše nastavení je pro některé klávesnice příliš rozsáhlé a část dat může být ztracena.
+  <string name="morphe_settings_copy_too_large_message">"Vaše nastavení jsou příliš rozsáhlá na to, aby je některé klávesnice zkopírovaly, a část nastavení může být ztracena.
 
-Pro uložení všech dat exportujte nastavení do souboru, nebo kopírujte bez těch největších položek."</string>
+Exportujte nastavení do souboru, abyste je vše uložili, nebo kopírujte bez těch nejrozsáhlejších nastavení"</string>
   <string name="morphe_settings_copy_without_large">Kopírovat bez největších</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Nastavení bylo zkopírováno, s vynecháním: %s</string>
@@ -144,7 +149,7 @@ Pro uložení všech dat exportujte nastavení do souboru, nebo kopírujte bez t
   <string name="morphe_settings_about_contributor_commits">+%s commitů</string>
   <string name="morphe_settings_about_contributor_profile">Profil na GitHubu</string>
   <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Přispěvatelé</string>
+  <string name="morphe_settings_about_supporters">Podporovatelé</string>
   <string name="morphe_settings_about_supporters_summary">Podporovatelé na Open Collective</string>
   <string name="morphe_settings_about_supporters_become">Stát se přispěvatelem</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
@@ -179,7 +184,7 @@ Nebudete informováni o žádné neočekávané události"</string>
   <string name="morphe_debug_logs_failed_to_export">Nepodařilo se exportovat protokoly ladění: %s</string>
   <string name="morphe_debug_feature_flags_manager_title">Správce příznaků funkcí</string>
   <string name="morphe_debug_feature_flags_manager_summary">Spravovat logické příznaky funkcí</string>
-  <string name="morphe_debug_feature_flags_manager_search_hint">Hledat funkce…</string>
+  <string name="morphe_debug_feature_flags_manager_search_hint">Hledat příznaky funkcí…</string>
   <!-- Keep short, four of these are shown in one row. -->
   <string name="morphe_debug_feature_flags_manager_filter_inactive">Neaktivní (%s)</string>
   <!-- Keep short, four of these are shown in one row. -->
@@ -248,11 +253,11 @@ Starou verzi MicroG nejprve neodinstalujte, aby bylo možné vaše účty zkopí
 
 Aktualizujte prosím MicroG na nejnovější verzi v%2$s"</string>
   <string name="microg_dialog_ignore_text">Ignorovat</string>
-  <string name="microg_dialog_conflict_message">"Instalovaná verze MicroG není doporučována aplikací Morphe:
+  <string name="microg_dialog_conflict_message">"Nainstalovaný MicroG není doporučen aplikací Morphe:
 
 %s
 
-Klepnutím ji odinstalujte, poté tuto aplikaci znovu otevřete a nainstalujte MicroG RE"</string>
+Klepnutím jej odinstalujte, poté znovu otevřete tuto aplikaci a nainstalujte Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Odinstalovat</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG nemá oprávnění běžet na pozadí.
@@ -376,7 +381,7 @@ Pokud chcete mít co nejméně problémů, &lt;b&gt;odinstalujte&lt;/b&gt; tuto 
   <string name="morphe_settings_assistant_model_download_failed">Stahování se nezdařilo. Zkontrolujte připojení a zkuste to znovu</string>
   <string name="morphe_settings_assistant_model_no_space">Nedostatek úložného prostoru. Pro stahování je zapotřebí %s volného místa</string>
   <string name="morphe_settings_assistant_no_match">Morphe to zatím neumí</string>
-  <string name="morphe_settings_assistant_reason_match">Odpovídá výrazu „%s“</string>
+  <string name="morphe_settings_assistant_reason_match">Odpovídá \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Zmíněno výše uživatelem %s</string>
   <string name="morphe_settings_assistant_more">Další nastavení, které by mohlo pomoci</string>
   <string name="morphe_settings_assistant_builtin_header">V vlastním nastavení %s</string>

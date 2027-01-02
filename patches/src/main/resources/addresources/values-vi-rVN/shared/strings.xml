@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Lên trên</string>
   <string name="morphe_settings_move_down">Xuống dưới</string>
   <string name="morphe_settings_color_invalid">Màu không hợp lệ</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Không phải là số: %s</string>
   <string name="morphe_settings_restart_title">Yêu cầu khởi động lại</string>
   <string name="morphe_settings_restart_dialog_message">Khởi động lại ứng dụng để thay đổi này có hiệu lực</string>
   <string name="morphe_settings_restart">Khởi động lại</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Tìm kiếm cài đặt</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s trên %2$s đang bật</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Phụ thuộc vào: %s</string>
+  <string name="morphe_settings_depends_on_title">Phụ thuộc vào</string>
   <string name="morphe_settings_search_bar_hint">Tìm kiếm %s</string>
   <string name="morphe_settings_search_idle_description">Tìm kiếm cài đặt Morphe</string>
   <string name="morphe_settings_screen_info_title">Giới thiệu</string>
@@ -57,7 +62,7 @@ Second \"item\" text"</string>
 • Bấm giữ một cài đặt để đi đến đó
 • Bấm Enter để lưu từ khoá tìm kiếm vào lịch sử
 • Tìm kiếm bỏ qua chữ hoa/thường và dấu câu
-• Cài đặt lớn nằm phía trên cài đặt nhỏ bị vô hiệu hóa"</string>
+• Cài đặt cha nằm phía trên cài đặt con bị vô hiệu hóa"</string>
   <string name="morphe_settings_search_empty_history_title">Lịch sử tìm kiếm đang trống</string>
   <string name="morphe_settings_search_empty_history_summary">Để lưu lịch sử tìm kiếm, nhập từ khoá tìm kiếm và bấm Enter</string>
   <string name="morphe_settings_search_history_title">Hiện lịch sử tìm kiếm cài đặt</string>
@@ -100,7 +105,7 @@ Dữ liệu riêng tư giống như mật khẩu và không bao giờ được c
   <string name="morphe_settings_copy_too_large_title">Cài đặt quá lớn để sao chép</string>
   <string name="morphe_settings_copy_too_large_message">"Cài đặt của bạn quá lớn để một số bàn phím có thể sao chép, và một phần cài đặt có thể bị mất.
 
-Xuất cài đặt ra tệp để lưu tất cả, hoặc sao chép mà không bao gồm các cài đặt lớn nhất."</string>
+Xuất cài đặt ra tệp để lưu tất cả, hoặc sao chép mà không bao gồm các cài đặt lớn nhất"</string>
   <string name="morphe_settings_copy_without_large">Sao chép không bao gồm phần lớn nhất</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Đã sao chép cài đặt, ngoại trừ: %s</string>
@@ -248,11 +253,11 @@ MicroG cũ không thể cập nhật lên phiên bản mới. Nhấn để mở 
 
 Vui lòng cập nhật MicroG lên phiên bản mới nhất v%2$s"</string>
   <string name="microg_dialog_ignore_text">Bỏ qua</string>
-  <string name="microg_dialog_conflict_message">"Phiên bản MicroG đã cài đặt không được Morphe khuyến nghị:
+  <string name="microg_dialog_conflict_message">"MicroG đã cài đặt không được Morphe khuyên dùng:
 
 %s
 
-Nhấn để gỡ cài đặt, sau đó mở lại ứng dụng này và cài đặt MicroG RE"</string>
+Nhấn để gỡ cài đặt, sau đó mở lại ứng dụng này và cài đặt Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Gỡ</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"microG không có quyền chạy nền.
@@ -307,7 +312,7 @@ Nếu bạn muốn có trải nghiệm ổn định và ít lỗi, thì hãy &lt
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Sửa lỗi</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Các thay đổi khác</string>
   <string name="morphe_patches_update_notice_dialog_more">…và %s mục khác</string>
-  <string name="morphe_patches_update_notice_dialog_dismiss">Kệ</string>
+  <string name="morphe_patches_update_notice_dialog_dismiss">Đóng</string>
   <!-- misc.crashlog.crashLogPatch -->
   <string name="morphe_crash_log_saved_documents">Đã lưu nhật ký sự cố vào tài liệu người dùng: %s</string>
   <string name="morphe_crash_log_saved">Đã lưu nhật ký sự cố: %s</string>
@@ -330,7 +335,7 @@ Nếu bạn muốn có trải nghiệm ổn định và ít lỗi, thì hãy &lt
   <string name="morphe_hide_create_button_title">Ẩn nút Tạo</string>
   <string name="morphe_hide_post_comment_button_title">Ẩn nút Bình luận</string>
   <string name="morphe_sanitize_sharing_links_summary">Xóa các tham số theo dõi khỏi liên kết được chia sẻ</string>
-  <string name="morphe_sanitize_sharing_links_title">Rút gọn liên kết chia sẻ</string>
+  <string name="morphe_sanitize_sharing_links_title">Làm sạch liên kết chia sẻ</string>
   <string name="morphe_settings_add">Thêm</string>
   <string name="morphe_settings_clear">Xóa</string>
   <string name="morphe_settings_close">Đóng</string>
@@ -376,7 +381,7 @@ Nếu bạn muốn có trải nghiệm ổn định và ít lỗi, thì hãy &lt
   <string name="morphe_settings_assistant_model_download_failed">Tải xuống thất bại. Kiểm tra kết nối của bạn và thử lại</string>
   <string name="morphe_settings_assistant_model_no_space">Không đủ bộ nhớ lưu trữ. Việc tải xuống cần %s trống</string>
   <string name="morphe_settings_assistant_no_match">Morphe chưa thể thực hiện điều đó</string>
-  <string name="morphe_settings_assistant_reason_match">Khớp với “%s”</string>
+  <string name="morphe_settings_assistant_reason_match">Khớp với \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Được nhắc đến bởi %s ở trên</string>
   <string name="morphe_settings_assistant_more">Các cài đặt khác có thể hữu ích</string>
   <string name="morphe_settings_assistant_builtin_header">Trong cài đặt riêng của %s</string>

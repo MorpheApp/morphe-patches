@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.ConcurrentLinkedDeque;
+import java.util.function.Predicate;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -13,9 +14,28 @@ import app.morphe.extension.shared.Utils;
 public final class EngagementPanel {
 
     /**
-     * @param inShorts If the panel was opened in the Shorts player.
+     * A panel that was opened. Not a record, as each opening of a panel is a different panel,
+     * such as the replies of another comment, which have the same id.
      */
-    private record Panel(String id, boolean inShorts) {
+    public static final class Panel {
+        private final String id;
+        /**
+         * If the panel was opened in the Shorts player.
+         */
+        private final boolean inShorts;
+
+        private Panel(String id, boolean inShorts) {
+            this.id = id;
+            this.inShorts = inShorts;
+        }
+
+        public String id() {
+            return id;
+        }
+
+        private boolean inShorts() {
+            return inShorts;
+        }
     }
 
     private static final ConcurrentLinkedDeque<Panel> engagementPanels = new ConcurrentLinkedDeque<>();
@@ -112,8 +132,29 @@ public final class EngagementPanel {
      */
     @Nullable
     public static String getLastOpenedPanelId() {
-        Panel panel = engagementPanels.peekLast();
+        Panel panel = getLastOpenedPanel();
         return panel == null ? null : panel.id();
+    }
+
+    /**
+     * @return The panel opened last, or null if no panel is open.
+     */
+    @Nullable
+    public static Panel getLastOpenedPanel() {
+        return engagementPanels.peekLast();
+    }
+
+    /**
+     * @return The number of open panels that the test is true for.
+     */
+    public static int count(Predicate<Panel> test) {
+        int count = 0;
+        for (Panel panel : engagementPanels) {
+            if (test.test(panel)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     /**

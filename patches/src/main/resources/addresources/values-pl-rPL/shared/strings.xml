@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Przenieś w górę</string>
   <string name="morphe_settings_move_down">Przenieś w dół</string>
   <string name="morphe_settings_color_invalid">Nieprawidłowy kolor</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">To nie jest liczba: %s</string>
   <string name="morphe_settings_restart_title">Wymagane ponowne uruchomienie</string>
   <string name="morphe_settings_restart_dialog_message">Uruchom aplikację ponownie, aby zastosować zmiany</string>
   <string name="morphe_settings_restart">Uruchom ponownie</string>
@@ -41,11 +43,14 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Szukaj w ustawieniach</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">Włączono %1$s z %2$s</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Zależy od: %s</string>
+  <string name="morphe_settings_depends_on_title">Zależy od</string>
   <string name="morphe_settings_search_bar_hint">Szukaj w %s</string>
   <string name="morphe_settings_search_idle_description">Przeszukuj ustawienia Morphe</string>
   <string name="morphe_settings_screen_info_title">Informacje</string>
   <string name="morphe_settings_search_no_results_title">Brak wyników dla \"%s\"</string>
-  <string name="morphe_settings_search_no_results_summary">Spróbuj innego słowa</string>
+  <string name="morphe_settings_search_no_results_summary">Spróbuj innego słowa kluczowego</string>
   <string name="morphe_settings_search_recent_searches">Ostatnie wyszukiwania</string>
   <string name="morphe_settings_search_more_results">Więcej wyników</string>
   <string name="morphe_settings_search_remove_message">Usunąć z historii wyszukiwania?</string>
@@ -100,7 +105,7 @@ Aby przetłumaczyć aplikację na nowe języki lub poprawić istniejące tłumac
   <string name="morphe_settings_copy_too_large_title">Zbyt duże ustawienia do skopiowania</string>
   <string name="morphe_settings_copy_too_large_message">"Twoje ustawienia są zbyt duże dla niektórych klawiatur i część z nich może zostać utracona podczas kopiowania.
 
-Wyeksportuj ustawienia do pliku, aby zapisać je wszystkie, lub skopiuj bez największych ustawień."</string>
+Wyeksportuj ustawienia do pliku, aby zapisać je wszystkie, lub skopiuj bez największych ustawień"</string>
   <string name="morphe_settings_copy_without_large">Kopiuj bez największych</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Skopiowano ustawienia z wyłączeniem: %s</string>
@@ -145,7 +150,7 @@ Wyeksportuj ustawienia do pliku, aby zapisać je wszystkie, lub skopiuj bez najw
   <string name="morphe_settings_about_contributor_profile">Profil GitHub</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Wspierający</string>
-  <string name="morphe_settings_about_supporters_summary">Darczyńcy na Open Collective</string>
+  <string name="morphe_settings_about_supporters_summary">Wspierający na Open Collective</string>
   <string name="morphe_settings_about_supporters_become">Zostań wspierającym</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
   <string name="morphe_settings_about_people_more">Oraz %s więcej</string>
@@ -252,7 +257,7 @@ Zaktualizuj MicroG do najnowszej wersji v%2$s"</string>
 
 %s
 
-Dotknij, aby ją odinstalować, a następnie otwórz aplikację i zainstaluj MicroG RE"</string>
+Dotknij, aby ją odinstalować, a następnie otwórz aplikację i zainstaluj Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Odinstaluj</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG nie posiada uprawnień, aby działać w tle.

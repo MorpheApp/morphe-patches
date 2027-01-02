@@ -49,7 +49,7 @@ Second \"item\" text"</string>
 
     <!-- layout.ask.hideAskButtonPatch -->
     <string name="morphe_hide_ask_button_title">Hide Ask button</string>
-    <string name="morphe_hide_ask_button_summary">Hides the Ask button in the search bar</string>
+    <string name="morphe_hide_ask_button_summary">Hides the Ask button in the search bar and the Ask tab in search results</string>
 
     <!-- layout.automod.autoModeratorCommentsPatch -->
     <string name="morphe_automoderator_comments_title">AutoModerator, bot and pinned comments</string>
@@ -93,6 +93,66 @@ Second \"item\" text"</string>
     <string name="morphe_feed_cards_stack_blur_amount_title">Stack blur</string>
     <string name="morphe_feed_cards_stack_blur_amount_summary">How much cards in the stack are blurred. 0 turns it off</string>
 
+    <!-- layout.postcardstyle.postCardStylePatch -->
+    <string name="morphe_post_card_style_preview">Preview of a post card</string>
+    <string name="morphe_post_card_style_title">Post card style</string>
+    <string name="morphe_post_card_style_summary">How posts with a picture, gallery or video look in feeds</string>
+    <string name="morphe_post_card_style_entry_reddit">Reddit default</string>
+    <string name="morphe_post_card_style_entry_fade">Soft fade</string>
+    <string name="morphe_post_card_style_entry_match">Color match</string>
+    <string name="morphe_post_card_style_entry_full">Full picture</string>
+    <string name="morphe_post_card_buttons_title">Card buttons</string>
+    <string name="morphe_post_card_buttons_summary">Glass for the buttons floating over the picture. Frosted and Color blur what is behind them on Android 14 and newer</string>
+    <string name="morphe_post_card_buttons_entry_frosted">Frosted</string>
+    <string name="morphe_post_card_buttons_entry_clear">Clear</string>
+    <string name="morphe_post_card_buttons_entry_color">Color</string>
+
+    <!-- layout.shapes.customizeShapesAndTextPatch -->
+    <string name="morphe_shapes_preview">Preview of the shapes, titles and loading animation</string>
+
+    <!-- layout.cornerstyle.cornerStylePatch -->
+    <string name="morphe_corner_style_title">Corner style</string>
+    <string name="morphe_corner_style_summary">How round boxes, pictures, sheets and menus are. Circles and pill buttons stay the same</string>
+    <string name="morphe_corner_style_entry_reddit">Reddit default</string>
+    <string name="morphe_corner_style_entry_rounder">Rounder</string>
+    <string name="morphe_corner_style_entry_expressive">Expressive</string>
+
+    <!-- layout.avatarshape.avatarShapePatch -->
+    <string name="morphe_avatar_shape_title">Avatar shape</string>
+    <string name="morphe_avatar_shape_summary">Shape of round user and community pictures</string>
+    <string name="morphe_avatar_shape_entry_reddit">Reddit default</string>
+    <string name="morphe_avatar_shape_entry_soft_square">Soft square</string>
+    <string name="morphe_avatar_shape_entry_square">Square</string>
+
+    <!-- layout.titlestyle.titleStylePatch -->
+    <string name="morphe_title_style_title">Title style</string>
+    <string name="morphe_title_style_summary">Size and weight of page titles and headings. Post titles stay the same</string>
+    <string name="morphe_title_style_entry_reddit">Reddit default</string>
+    <string name="morphe_title_style_entry_larger">Larger</string>
+    <string name="morphe_title_style_entry_expressive">Expressive</string>
+
+    <!-- layout.loadingstyle.loadingStylePatch -->
+    <string name="morphe_loading_style_title">Loading style</string>
+    <string name="morphe_loading_style_summary">The animation shown while pages load or refresh</string>
+    <string name="morphe_loading_style_entry_reddit">Reddit default</string>
+    <string name="morphe_loading_style_entry_expressive">Expressive</string>
+
+    <!-- layout.tabstyle.tabStylePatch -->
+    <string name="morphe_tab_style_title">Tab style</string>
+    <string name="morphe_tab_style_summary">How tabs look, such as on Home, in Inbox and on profiles. Filled puts the selected tab in a solid pill and the others in soft boxes. Glass tabs puts the Home tabs on a glass capsule when they are in the top bar</string>
+    <string name="morphe_tab_style_entry_reddit">Reddit default</string>
+    <string name="morphe_tab_style_entry_filled">Filled</string>
+    <string name="morphe_tab_style_entry_glass">Glass tabs</string>
+    <string name="morphe_tab_style_entry_glass_filled">Glass tabs, filled</string>
+    <string name="morphe_tab_style_glass_note">Shows with Home tabs in top bar. The glass itself, such as its color, effect and shine, is set in Bar style</string>
+
+    <!-- layout.postbuttonstyle.postButtonStylePatch -->
+    <string name="morphe_post_button_style_title">Post button style</string>
+    <string name="morphe_post_button_style_summary">How the buttons below posts look. Joined groups them with small gaps. Tonal also fills them with a soft accent color, also over pictures</string>
+    <string name="morphe_post_button_style_entry_reddit">Reddit default</string>
+    <string name="morphe_post_button_style_entry_joined">Joined</string>
+    <string name="morphe_post_button_style_entry_joined_tonal">Joined, tonal</string>
+
     <!-- layout.avatars.highQualityAvatarsPatch -->
     <string name="morphe_high_quality_avatars_title">High quality avatars</string>
     <string name="morphe_high_quality_avatars_summary">Shows user avatars in full resolution</string>
@@ -109,6 +169,19 @@ Second \"item\" text"</string>
     <string name="morphe_change_start_page_title">Start page</string>
     <string name="morphe_change_start_page_entry_default">Home (default)</string>
     <string name="morphe_change_start_page_custom_feed">Custom feed…</string>
+
+    <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+    <string name="morphe_show_blocked_comments_title">Show comments from users who blocked you</string>
+    <string name="morphe_show_blocked_comments_summary">Comments that look deleted are looked up on reddit.com without your login. You still cannot reply to users who blocked you</string>
+    <string name="morphe_show_blocked_comments_on_tap_title">Load hidden comments only when tapped</string>
+    <string name="morphe_show_blocked_comments_on_tap_summary">Posts open faster. A button is shown in place of each comment that can be a hidden comment</string>
+    <string name="morphe_show_blocked_comments_label">u/%s - Blocked you</string>
+    <string name="morphe_show_blocked_comments_button">Show hidden comment</string>
+    <string name="morphe_show_blocked_comments_loading">Loading hidden comment</string>
+    <string name="morphe_show_blocked_comments_dialog_title">Hidden comment</string>
+    <string name="morphe_show_blocked_comments_refresh">Refresh the post to see it in place</string>
+    <string name="morphe_show_blocked_comments_not_found">Not found without your login either. The comment was deleted, or could not be matched</string>
+    <string name="morphe_show_blocked_comments_failed">Could not load the comment. Try again later</string>
 
     <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
     <string name="morphe_disable_bottom_bar_auto_hide_title">Keep bar visible while scrolling</string>
@@ -191,9 +264,18 @@ Second \"item\" text"</string>
     <string name="morphe_comment_emoji_reply_more">More emojis</string>
     <string name="morphe_comment_emoji_reply_sent">Replied %s</string>
 
+    <!-- layout.feedsections.hideFeedSectionsPatch -->
+    <string name="morphe_hide_videos_for_you_shelf_title">Hide \'Videos for you\' shelf</string>
+    <string name="morphe_hide_end_of_feed_prompt_title">Hide end of feed prompt</string>
+    <string name="morphe_hide_end_of_feed_prompt_summary">Hides the prompts to browse more posts at the end of the Following and News feeds</string>
+
     <!-- layout.feedscroll.keepFeedPositionPatch -->
     <string name="morphe_keep_feed_position_title">Keep feed position</string>
     <string name="morphe_keep_feed_position_summary">Keeps the feed at the same position after closing a post, image or video, instead of moving the opened post to the top</string>
+
+    <!-- layout.feedscroll.feedFollowSwipePatch -->
+    <string name="morphe_feed_follows_swipe_title">Feed follows swiped posts</string>
+    <string name="morphe_feed_follows_swipe_summary">After swiping between posts, the feed is at the last viewed post instead of the post that was opened first</string>
 
     <!-- layout.flair.flairFiltersPatch -->
     <string name="morphe_flair_filters_title">Flair filters</string>
@@ -222,8 +304,7 @@ Second \"item\" text"</string>
     <string name="morphe_collapsed_page_headers_summary">Communities, custom feeds and profiles open with the header collapsed into the top bar. Scroll up to show it</string>
 
     <!-- layout.glassnav.glassNavigationBarPatch -->
-    <string name="morphe_glass_navigation_bar_screen_summary_on">On</string>
-    <string name="morphe_glass_navigation_bar_screen_summary_off">Off</string>
+    <string name="morphe_glass_navigation_bar_screen_summary">Look, size and buttons</string>
     <string name="morphe_glass_navigation_bar_category_look">Look</string>
     <string name="morphe_glass_navigation_bar_category_size">Size and position</string>
     <string name="morphe_glass_navigation_bar_category_buttons">Buttons</string>
@@ -293,18 +374,28 @@ Second \"item\" text"</string>
     <string name="morphe_glass_navigation_bar_style_entry_tinted">Tinted</string>
     <string name="morphe_glass_navigation_bar_style_entry_frosted">Frosted</string>
     <string name="morphe_glass_navigation_bar_top_tabs_title">Home tabs in top bar</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_summary_on">The Home feed tabs are on a capsule between the menu and the avatar</string>
+    <string name="morphe_glass_navigation_bar_top_tabs_summary_on">The Home feed tabs are between the menu and the avatar</string>
     <string name="morphe_glass_navigation_bar_top_tabs_summary_off">The Home feed tabs are below the top bar</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Glass tabs</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">The Home tabs are on a glass capsule with a pill on the selected tab</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">The Home tabs are plain, with a line under the selected tab</string>
     <string name="morphe_glass_navigation_bar_top_tabs_height_title">Top tabs height</string>
-    <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Makes the glass around the Home tabs taller or shorter</string>
+    <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Makes the Home tabs taller or shorter. They stay high enough for their labels</string>
     <string name="morphe_glass_navigation_bar_top_tabs_width_title">Top tabs width</string>
     <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Narrows the Home tabs towards the middle</string>
     <string name="morphe_glass_navigation_bar_width_title">Width</string>
     <string name="morphe_glass_navigation_bar_width_summary">Width of the navigation bar and its buttons on phones</string>
     <string name="morphe_navigation_bar_preview">Preview of the navigation bar</string>
+    <string name="morphe_top_bar_preview_home">Preview of the top bar</string>
+    <string name="morphe_top_bar_preview_scrolling">Preview of the status bar</string>
+    <string name="morphe_top_bar_preview_community">Preview of a community header</string>
+    <string name="morphe_home_tabs_preview">Preview of the home feed tabs</string>
+    <string name="morphe_search_bar_preview">Preview of the search bar</string>
+    <string name="morphe_home_tab_for_you">For You</string>
+    <string name="morphe_home_tab_following">Following</string>
+    <string name="morphe_search_bar_preview_ask">Ask</string>
+    <string name="morphe_post_buttons_preview">Preview of the post buttons</string>
+    <string name="morphe_post_details_preview">Preview of posts in the feed</string>
+    <string name="morphe_comment_preview">Preview of comments</string>
+    <string name="morphe_preview_flair">Flair</string>
+    <string name="morphe_preview_views">1.2k views</string>
 
     <!-- layout.hidepost.alwaysShowHidePatch -->
     <string name="morphe_always_show_hide_title">Always show Hide</string>
@@ -422,9 +513,11 @@ Second \"item\" text"</string>
     <string name="morphe_subreddit_create_button_label">Create post</string>
     <string name="morphe_subreddit_create_button_description">Create post in r/%s</string>
 
-    <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+    <!-- layout.searchsections.hideSearchSectionsPatch -->
     <string name="morphe_hide_people_also_search_for_section_title">Hide \'People also search for\' section</string>
     <string name="morphe_hide_people_also_search_for_section_summary">Hides the \'People also search for\' section from search results</string>
+    <string name="morphe_hide_for_you_search_suggestions_title">Hide \'For You\' search suggestions</string>
+    <string name="morphe_hide_for_you_search_suggestions_summary">Hides the \'For You\' section when opening search</string>
 
     <!-- layout.pinnedposts.hidePinnedPostsPatch -->
     <string name="morphe_hide_pinned_posts_title">Hide pinned posts</string>
@@ -492,6 +585,12 @@ Second \"item\" text"</string>
     <string name="morphe_search_hidden_profiles_title">Search hidden profiles</string>
     <string name="morphe_search_hidden_profiles_summary">Makes the profile search find the posts of profiles that hide their posts or comments</string>
 
+    <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+    <string name="morphe_show_hidden_profile_activity_title">Show hidden profile activity</string>
+    <string name="morphe_show_hidden_profile_activity_summary">Shows the posts and comments of profiles that hide them, using Reddit search. Some may be missing</string>
+    <string name="morphe_show_hidden_profile_notice_title">Show hidden profile notice</string>
+    <string name="morphe_show_hidden_profile_notice_summary">Keeps Reddit\'s notice above the posts and comments of a hidden profile</string>
+
     <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
     <string name="morphe_hide_related_posts_section_title">Hide \'Related Posts\' section</string>
     <string name="morphe_hide_related_posts_section_summary">Hides the \'Related Posts\' section below the comments of a post</string>
@@ -515,10 +614,24 @@ Second \"item\" text"</string>
     <string name="morphe_quick_button_entry_save">Save</string>
     <string name="morphe_quick_button_entry_follow">Follow post</string>
     <string name="morphe_quick_button_entry_hide">Hide</string>
+    <string name="morphe_quick_buttons_action_failed">Could not run this action. Try the Share button</string>
 
     <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
     <string name="morphe_disable_screenshot_popup_title">Disable screenshot popup</string>
     <string name="morphe_disable_screenshot_popup_summary">Disables the popup that appears when taking a screenshot</string>
+
+    <!-- layout.search.customizeSearchBarPatch -->
+    <string name="morphe_search_bar_text_title">Home search bar text</string>
+    <string name="morphe_search_bar_text_summary">The text in the search bar at the top of Home. Leave it empty to use Reddit\'s text</string>
+    <string name="morphe_search_bar_height_title">Home search bar height</string>
+    <string name="morphe_search_bar_height_entry_default">48 dp (default)</string>
+    <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+    <string name="morphe_search_bar_height_entry_small">40 dp</string>
+    <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+    <string name="morphe_search_bar_outline_title">Home search bar outline</string>
+    <string name="morphe_search_bar_outline_entry_original">Original</string>
+    <string name="morphe_search_bar_outline_entry_gray">Gray</string>
+    <string name="morphe_search_bar_outline_entry_theme">Theme accent (gray if no accent is set)</string>
 
     <!-- layout.search.hideSearchBarLogoPatch -->
     <string name="morphe_hide_search_bar_logo_title">Hide search bar logo</string>
@@ -543,7 +656,7 @@ Second \"item\" text"</string>
 
     <!-- layout.sidebar.recentlyVisitedLimitPatch -->
     <string name="morphe_recently_visited_limit_title">Recently visited community limit</string>
-    <string name="morphe_recently_visited_limit_summary">Choose how many communities to keep (%1$s–%2$s). If you lower the limit, Reddit removes older entries the next time you visit a community</string>
+    <string name="morphe_recently_visited_limit_summary">Choose how many communities to keep (%1$s-%2$s). If you lower the limit, Reddit removes older entries the next time you visit a community</string>
     <string name="morphe_recently_visited_limit_invalid">Enter a whole number from %1$s to %2$s</string>
 
     <!-- layout.sidebar.settingsInSidebarPatch -->
@@ -590,7 +703,7 @@ Second \"item\" text"</string>
     <string name="morphe_permanently_disable_nsfw_summary">Disables NSFW content and NSFW search results for all accounts and anonymous browsing. This cannot be undone</string>
     <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW content and NSFW search results will be disabled for all accounts and anonymous browsing.
 
-This cannot be turned off in the app. Only clearing the app data undoes it."</string>
+This cannot be turned off in the app. Only clearing the app data undoes it"</string>
     <string name="morphe_nsfw_blocked_title">NSFW content is permanently disabled</string>
     <string name="morphe_nsfw_blocked_message">This content is unavailable because NSFW content is permanently disabled</string>
     <string name="morphe_remove_nsfw_dialog_title">Remove NSFW warning dialog</string>
@@ -650,9 +763,9 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <string name="morphe_theme_entry_light_orange">Light orange</string>
     <string name="morphe_theme_entry_light_red">Light red</string>
     <string name="morphe_theme_accent_title">Accent color</string>
-    <string name="morphe_theme_accent_summary">Links, highlights, upvotes and filled buttons</string>
+    <string name="morphe_theme_accent_summary">Links, highlights and filled buttons</string>
     <string name="morphe_theme_accent_color_title">Custom accent color</string>
-    <string name="morphe_theme_accent_color_summary">Color of links, highlights, the upvote orange and filled buttons</string>
+    <string name="morphe_theme_accent_color_summary">Color of links, highlights and filled buttons</string>
     <string name="morphe_theme_dark_title">Dark theme: main background</string>
     <string name="morphe_theme_dark_ai_hint">Change the dark mode page color, including pure black AMOLED or Catppuccin</string>
     <string name="morphe_theme_dark_summary">Post sheet, posts and comments</string>
@@ -680,6 +793,8 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <string name="morphe_theme_light_secondary_color_summary">Search field, buttons and raised boxes of the light theme</string>
     <string name="morphe_theme_logo_title">Color the Reddit logo</string>
     <string name="morphe_theme_logo_summary">The Reddit logo uses the accent color instead of orange. With a custom accent color, it uses your wallpaper\'s primary color</string>
+    <string name="morphe_theme_upvote_title">Color upvotes</string>
+    <string name="morphe_theme_upvote_summary">Upvotes use the accent color instead of orange</string>
     <string name="morphe_theme_cards_title">Themes</string>
     <string name="morphe_theme_cards_hint">One tap sets every color</string>
     <string name="morphe_theme_card_theme">%s theme</string>
@@ -700,7 +815,7 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <string name="morphe_theme_role_canvas_hint">Top bar, tabs and the area around the posts</string>
     <string name="morphe_theme_role_background_hint">The post sheet, posts and comments</string>
     <string name="morphe_theme_role_boxes_hint">Images, avatars, community icons and filled fields</string>
-    <string name="morphe_theme_role_accent_hint">Links, Join, upvote and the selected tab</string>
+    <string name="morphe_theme_role_accent_hint">Links, Join and the selected tab</string>
     <string name="morphe_theme_picker_both">%s · light and dark</string>
     <string name="morphe_theme_picker_light">%s · light</string>
     <string name="morphe_theme_picker_dark">%s · dark</string>
@@ -714,11 +829,11 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <string name="morphe_theme_contrast_bad_boxes">! Text may be hard to read (%s:1). The app keeps Reddit\'s color there</string>
     <string name="morphe_theme_reset_all">Reset all colors</string>
     <string name="morphe_theme_reset_all_title">Reset all colors?</string>
-    <string name="morphe_theme_reset_all_message">Every theme color goes back to Reddit\'s own. The logo and font settings stay.</string>
+    <string name="morphe_theme_reset_all_message">Every theme color goes back to Reddit\'s own. The logo and font settings stay</string>
     <string name="morphe_theme_apply">Apply</string>
     <string name="morphe_theme_apply_hint">Restart Reddit to use the new colors</string>
     <string name="morphe_theme_advanced_colors_title">Advanced colors</string>
-    <string name="morphe_theme_advanced_colors_summary">Each color on its own, Material You strength and the wallpaper button.</string>
+    <string name="morphe_theme_advanced_colors_summary">Each color on its own, Material You strength and the wallpaper button</string>
 
     <!-- layout.trending.hideTrendingShelvesPatch -->
     <string name="morphe_hide_trending_shelves_title">Hide Trending shelves</string>
@@ -739,9 +854,6 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <string name="morphe_video_background_title">Playing in the background</string>
     <string name="morphe_video_background_text">Tap to go back to the video</string>
     <string name="morphe_video_background_pause">Pause</string>
-
-    <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-    <string name="morphe_hide_videos_for_you_shelf_title">Hide \'Videos for you\' shelf</string>
 
     <!-- layout.viewedposts.hideViewedPostsPatch -->
     <string name="morphe_hide_viewed_posts_title">Hide viewed posts</string>
@@ -795,6 +907,21 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <string name="morphe_app_icon_choose_title">Choose app icon</string>
     <string name="morphe_app_icon_default">Default</string>
     <string name="morphe_app_icon_unknown">Unknown</string>
+
+    <!-- misc.autocaptions.autoCaptionsPatch -->
+    <string name="morphe_auto_captions_title">Auto captions</string>
+    <string name="morphe_auto_captions_summary">Shows captions over videos that have none. Your phone makes them, so the sound is not sent anywhere. Needs Android 13 or newer. Reddit asks for the microphone permission, but only the sound of the video is used</string>
+    <string name="morphe_auto_captions_ai_hint">Subtitles for videos, speech to text, watch without sound, hard of hearing</string>
+    <string name="morphe_auto_captions_engine_title">Caption engine</string>
+    <string name="morphe_auto_captions_engine_entry_android">Android</string>
+    <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+    <string name="morphe_auto_captions_button_title">CC button on videos</string>
+    <string name="morphe_auto_captions_button_summary">Tap CC on a video to hide or show captions</string>
+    <string name="morphe_auto_captions_button_show">Show captions</string>
+    <string name="morphe_auto_captions_button_hide">Hide captions</string>
+    <string name="morphe_auto_captions_downloading">Downloading the caption model…</string>
+    <string name="morphe_auto_captions_nano_unavailable">Gemini Nano is not available on this phone. Using Android</string>
+    <string name="morphe_auto_captions_unavailable">Captions are not available on this phone</string>
 
     <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
     <string name="morphe_disable_home_feed_auto_refresh_title">Disable home feed auto-refresh</string>
@@ -889,15 +1016,26 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
 
     <!-- misc.settings.settingsPatch -->
     <string name="morphe_screen_sidebar_title">Sidebar</string>
+    <string name="morphe_navigation_sidebar_screen_summary">Morphe settings, Custom Feeds and hidden shelves</string>
     <string name="morphe_screen_filters_title">Filters</string>
     <string name="morphe_about_summary">Patch version and official links</string>
     <string name="morphe_ads_and_filters_screen_title">Ads and filters</string>
-    <string name="morphe_ads_screen_summary">Ads, content filters, viewed posts and keyword filters</string>
+    <string name="morphe_ads_screen_summary">Ads, content filters, viewed posts and mature content</string>
+    <string name="morphe_ads_section_mature_title">Mature content</string>
+    <string name="morphe_appearance_screen_title">Appearance</string>
+    <string name="morphe_appearance_section_fonts_title">Fonts and text</string>
+    <string name="morphe_appearance_section_icons_title">Icons and avatars</string>
+    <string name="morphe_appearance_section_post_cards_title">Feed and post cards</string>
+    <string name="morphe_appearance_post_cards_screen_summary">Card style, rounded cards, media size and tablet grid</string>
+    <string name="morphe_appearance_section_shapes_title">Shapes and text</string>
+    <string name="morphe_appearance_shapes_screen_summary">Corners, avatars, titles and loading</string>
+    <string name="morphe_appearance_section_theme_title">Theme</string>
+    <string name="morphe_appearance_theme_screen_summary">Themes, preview and colors</string>
     <string name="morphe_app_downgrade_dialog_message">"This Reddit installation was downgraded from &lt;b>%1$s&lt;/b> to &lt;b>%2$s&lt;/b>
 &lt;br/>&lt;br/>
 App data from a newer version does not work with an older versions and the app may not work correctly.
 &lt;br/>&lt;br/>
-To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install the older version."</string>
+To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install the older version"</string>
     <string name="morphe_app_downgrade_dialog_open_app_info">Open app info</string>
     <string name="morphe_app_downgrade_dialog_title">Downgrade not supported</string>
     <string name="morphe_comments_screen_title">Comments</string>
@@ -906,24 +1044,21 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_comments_section_display_title">Display</string>
     <string name="morphe_comments_section_replying_title">Replying</string>
     <string name="morphe_feed_screen_title">Feed</string>
-    <string name="morphe_feed_screen_summary">Home tabs, refresh, layout, post cards, shelves and search</string>
-    <string name="morphe_feed_section_layout_title">Layout</string>
-    <string name="morphe_feed_section_post_card_title">Post card</string>
+    <string name="morphe_feed_screen_summary">Home tabs, refresh, scrolling, shelves and search</string>
     <string name="morphe_feed_section_refresh_title">Refresh and scrolling</string>
     <string name="morphe_feed_section_search_title">Search</string>
     <string name="morphe_feed_section_shelves_title">Shelves and highlights</string>
     <string name="morphe_feed_section_tabs_title">Home tabs</string>
-    <string name="morphe_general_screen_summary">Theme, fonts, app icon, screen and popups</string>
-    <string name="morphe_general_title">General</string>
+    <string name="morphe_general_screen_summary">Theme, post cards, fonts, app icon, screen and popups</string>
     <string name="morphe_general_section_screen_title">Screen</string>
     <string name="morphe_general_section_popups_banners_title">Popups and banners</string>
-    <string name="morphe_general_section_theme_fonts_title">Theme and fonts</string>
     <string name="morphe_google_signin_not_available_toast">Google login not available. Use email to login</string>
     <string name="morphe_layout_media_viewer_title">Media viewer</string>
     <string name="morphe_media_screen_title">Media</string>
     <string name="morphe_media_screen_summary">Media viewer, video and downloads</string>
     <string name="morphe_media_section_downloads_title">Downloads</string>
     <string name="morphe_media_section_video_title">Video</string>
+    <string name="morphe_media_video_screen_summary">Speed, quality, picture-in-picture and captions</string>
     <string name="morphe_misc_screen_summary">Settings, inbox, chat, links, sharing, privacy and debugging</string>
     <string name="morphe_misc_section_inbox_chat_title">Inbox and chat</string>
     <string name="morphe_misc_section_links_title">Links</string>
@@ -936,10 +1071,13 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_navigation_bar_style_screen_title">Bar style</string>
     <string name="morphe_navigation_section_top_bar_title">Top bar</string>
     <string name="morphe_posts_screen_title">Posts</string>
-    <string name="morphe_posts_screen_summary">Buttons, gestures, controls and reading</string>
+    <string name="morphe_posts_screen_summary">Buttons, post details, gestures and reading</string>
     <string name="morphe_posts_section_buttons_title">Buttons</string>
+    <string name="morphe_posts_buttons_screen_summary">Hide, replace and move the buttons of posts</string>
+    <string name="morphe_posts_section_details_title">Post details</string>
+    <string name="morphe_posts_details_screen_summary">Usernames, avatars, flairs, view count and post text</string>
     <string name="morphe_posts_section_gestures_title">Gestures and controls</string>
-    <string name="morphe_posts_section_reading_title">Reading</string>
+    <string name="morphe_posts_section_reading_title">Opening and reading</string>
     <string name="reddit_privacy_policy">Reddit privacy policy</string>
 
     <!-- misc.sharecontent.sharePostContentPatch -->

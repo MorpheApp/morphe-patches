@@ -15,12 +15,13 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.findAllRegisterSourcesOrNull
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
-import app.morphe.util.indexOfFirstInstructionReversed
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
@@ -93,9 +94,11 @@ internal val fixMediaSessionStopPatch = patch {
             methodCallFingerprint(definingClass, methodName, parameters).matchAll().forEach { match ->
                 match.method.apply {
                     // Several calls can use the object read once.
-                    findInstructionIndicesReversedOrThrow(call).map { callIndex ->
-                        indexOfFirstInstructionReversed(callIndex, playerField)
-                    }.filter { it >= 0 }.distinct().sortedDescending().forEach { fieldIndex ->
+                    findInstructionIndicesReversedOrThrow(call).flatMap { callIndex ->
+                        findAllRegisterSourcesOrNull(
+                            callIndex, getInstruction(callIndex).registersUsed[0], playerField
+                        ).orEmpty()
+                    }.map { it.index }.distinct().sortedDescending().forEach { fieldIndex ->
                         val playerRegister = getInstruction<TwoRegisterInstruction>(fieldIndex).registerB
 
                         // The field read can be a jump target.
@@ -206,6 +209,14 @@ internal val fixMediaSessionStopPatch = patch {
             )
             addPatchInterface(
                 EXTENSION_BACKGROUND_PLAYBACK_INTERFACE,
+                "patch_setPlaying",
+                """
+                    iput-boolean p1, p0, ${BackgroundPlaybackToForegroundFingerprint.instructionMatches[1].getFieldAccessed()}
+                    return-void
+                """
+            )
+            addPatchInterface(
+                EXTENSION_BACKGROUND_PLAYBACK_INTERFACE,
                 "patch_isIdle",
                 """
                     iget v0, p0, $transitionStateField
@@ -238,6 +249,23 @@ internal val fixMediaSessionStopPatch = patch {
         MainActivityOnPauseFingerprint.method.addInstruction(
             0,
             "invoke-static { p0 }, $EXTENSION_CLASS->onMainActivityPaused(Landroid/app/Activity;)V"
+        )
+
+        MainActivityOnResumeFingerprint.method.addInstruction(
+            0,
+            "invoke-static { }, $EXTENSION_CLASS->onMainActivityResumed()V"
+        )
+
+        BackgroundPlaybackPrepareFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { }, $EXTENSION_CLASS->isBackgroundPlaybackPrepareAllowed()Z
+                move-result v0
+                if-nez v0, :prepare
+                return-void
+                :prepare
+                nop
+            """
         )
 
         MainActivityOnStopFingerprint.method.apply {

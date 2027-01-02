@@ -77,17 +77,23 @@ public final class SeeThroughStatusBarPatch {
                 return;
             }
 
-            int[] colors = new int[FADE_STEPS + 1];
-            for (int i = 0; i <= FADE_STEPS; i++) {
-                final double remaining = 1 - (double) i / FADE_STEPS;
-                final int alpha = (int) Math.round(FADE_ALPHA * Math.pow(remaining, FADE_EXPONENT));
-                colors[i] = Utils.withAlpha(color, alpha);
-            }
-
-            paint.setShader(new LinearGradient(0, 0, 0, height, colors, null, Shader.TileMode.CLAMP));
+            paint.setShader(new LinearGradient(0, 0, 0, height, getFadeColors(color), null, Shader.TileMode.CLAMP));
             shaderHeight = height;
             shaderColor = color;
         }
+    }
+
+    /**
+     * @return Gradient color stops for the status bar fade over the given background color.
+     */
+    static int[] getFadeColors(@ColorInt int color) {
+        int[] colors = new int[FadeDraw.FADE_STEPS + 1];
+        for (int i = 0; i <= FadeDraw.FADE_STEPS; i++) {
+            final double remaining = 1 - (double) i / FadeDraw.FADE_STEPS;
+            final int alpha = (int) Math.round(FadeDraw.FADE_ALPHA * Math.pow(remaining, FadeDraw.FADE_EXPONENT));
+            colors[i] = Utils.withAlpha(color, alpha);
+        }
+        return colors;
     }
 
     /**

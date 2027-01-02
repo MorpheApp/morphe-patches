@@ -157,11 +157,15 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
      * Uses the title and summary declared for the setting key.
      */
     public ColorPickerPreference(Context context, StringSetting setting) {
+        this(context, setting, str(setting.key + "_title"));
+    }
+
+    ColorPickerPreference(Context context, StringSetting setting, CharSequence title) {
         super(context);
         setKey(setting.key);
         init();
 
-        setTitle(str(setting.key + "_title"));
+        setTitle(title);
         String summaryKey = setting.key + "_summary";
         if (ResourceUtils.getStringIdentifier(summaryKey) != 0) {
             setSummary(str(summaryKey));

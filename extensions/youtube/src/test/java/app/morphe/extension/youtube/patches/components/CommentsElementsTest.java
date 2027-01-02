@@ -241,6 +241,16 @@ public class CommentsElementsTest {
     }
 
     @Test
+    public void filtersTitlesByPartIgnoringCase() {
+        var result = CommentsElements.filterCarousel(carousel(new String[]{"Comments", "Name's Community"}, teaser(false)),
+                false, false, List.of("community"), null);
+
+        assertNotNull(result);
+        assertEquals(1, dataOf(result).getCarouselTitleDatasCount());
+        assertEquals("Comments", dataOf(result).getCarouselTitleDatas(0).getTitle());
+    }
+
+    @Test
     public void keepsTopicPreviewsWhenSettingIsOff() {
         var element = carousel(new String[]{"Comments"}, teaser(true), teaser(false));
 

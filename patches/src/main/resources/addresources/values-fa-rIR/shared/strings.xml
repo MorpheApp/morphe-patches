@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">حرکت به بالا</string>
   <string name="morphe_settings_move_down">حرکت به پایین</string>
   <string name="morphe_settings_color_invalid">رنگ نامعتبر است</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">عدد نیست: %s</string>
   <string name="morphe_settings_restart_title">راه‌اندازی مجدد لازم است</string>
   <string name="morphe_settings_restart_dialog_message">برای اعمال این تغییر، برنامه را راه‌اندازی مجدد کنید</string>
   <string name="morphe_settings_restart">راه‌اندازی مجدد</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">جست‌وجوی تنظیمات</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s از %2$s روشن</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">وابسته به: %s</string>
+  <string name="morphe_settings_depends_on_title">وابسته به</string>
   <string name="morphe_settings_search_bar_hint">جست‌وجوی %s</string>
   <string name="morphe_settings_search_idle_description">جستجوی تنظیمات Morphe</string>
   <string name="morphe_settings_screen_info_title">درباره</string>
@@ -98,9 +103,9 @@ Second \"item\" text"</string>
 
 داده‌های خصوصی مانند گذرواژه هستند و هرگز نباید به اشتراک گذاشته شوند"</string>
   <string name="morphe_settings_copy_too_large_title">تنظیمات برای کپی کردن بیش از حد بزرگ است</string>
-  <string name="morphe_settings_copy_too_large_message">"تنظیمات شما برای کپی شدن در برخی صفحه‌کلیدها بیش از حد بزرگ است و ممکن است بخشی از تنظیمات از دست برود.
+  <string name="morphe_settings_copy_too_large_message">"تنظیمات شما برای کپی شدن توسط برخی کیبوردها بیش از حد بزرگ است و ممکن است بخشی از تنظیمات از بین برود.
 
-برای ذخیره همه آن‌ها، تنظیمات را در یک فایل خروجی بگیرید یا بدون بزرگ‌ترین تنظیمات کپی کنید."</string>
+برای ذخیره همه تنظیمات، آن‌ها را در یک فایل صادر کنید، یا بدون تنظیمات حجیم کپی کنید"</string>
   <string name="morphe_settings_copy_without_large">کپی بدون موارد بزرگ</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">تنظیمات کپی شد، به استثنای: %s</string>
@@ -233,7 +238,7 @@ Second \"item\" text"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.microGSupportResourcePatch -->
   <string name="morphe_microg_screen_summary">پیکربندی گزینه‌های MicroG</string>
-  <string name="microg_settings_ai_hint">مدیریت ورود به حساب گوگل، GmsCore و تنظیمات اعلان‌های پوشه‌ای پس‌زمینه</string>
+  <string name="microg_settings_ai_hint">مدیریت ورود به حساب گوگل، GmsCore و تنظیمات اعلان‌های پوش پس‌زمینه</string>
   <string name="microg_settings_summary">بازکردن تنظیمات MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="microg_toast_not_installed_message">MicroG نصب نیست. آن را نصب کنید</string>
@@ -252,7 +257,7 @@ MicroG قدیمی نمی‌تواند به نسخه جدید به‌روزرسا
 
 %s
 
-برای حذف آن ضربه بزنید، سپس این برنامه را دوباره باز کنید و MicroG RE را نصب کنید"</string>
+برای حذف آن ضربه بزنید، سپس این برنامه را دوباره باز کنید و Morphe MicroG را نصب کنید"</string>
   <string name="microg_dialog_uninstall_text">حذف</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG اجازهٔ اجرا در پس‌زمینه را ندارد.
@@ -376,7 +381,7 @@ MicroG قدیمی نمی‌تواند به نسخه جدید به‌روزرسا
   <string name="morphe_settings_assistant_model_download_failed">دانلود ناموفق بود. اتصال خود را بررسی و دوباره تلاش کنید</string>
   <string name="morphe_settings_assistant_model_no_space">فضای ذخیره‌سازی کافی نیست. برای دانلود به %s فضای خالی نیاز است</string>
   <string name="morphe_settings_assistant_no_match">Morphe هنوز نمی‌تواند این کار را انجام دهد</string>
-  <string name="morphe_settings_assistant_reason_match">مطابق با «%s» است</string>
+  <string name="morphe_settings_assistant_reason_match">مطابق با \"%s\" است</string>
   <string name="morphe_settings_assistant_linked_reason">در بالا توسط %s ذکر شده است</string>
   <string name="morphe_settings_assistant_more">تنظیمات دیگری که ممکن است مفید باشد</string>
   <string name="morphe_settings_assistant_builtin_header">در تنظیمات خود %s</string>

@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">위로 이동</string>
   <string name="morphe_settings_move_down">아래로 이동</string>
   <string name="morphe_settings_color_invalid">잘못된 색상입니다</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">숫자가 아닙니다: %s</string>
   <string name="morphe_settings_restart_title">다시 시작 필요</string>
   <string name="morphe_settings_restart_dialog_message">이 변경 사항을 적용하려면 앱을 다시 시작하세요</string>
   <string name="morphe_settings_restart">다시 시작</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">설정 검색</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%2$s개 중 %1$s개 켜짐</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">의존 대상: %s</string>
+  <string name="morphe_settings_depends_on_title">의존 대상</string>
   <string name="morphe_settings_search_bar_hint">%s 검색</string>
   <string name="morphe_settings_search_idle_description">Morphe 설정 검색</string>
   <string name="morphe_settings_screen_info_title">정보</string>
@@ -98,9 +103,9 @@ Second \"item\" text"</string>
 
 개인 데이터는 비밀번호와 같으므로 절대 공유해서는 안 됩니다"</string>
   <string name="morphe_settings_copy_too_large_title">복사하기에 설정이 너무 큽니다</string>
-  <string name="morphe_settings_copy_too_large_message">"설정이 너무 커서 일부 키보드에서 복사할 수 없으며, 설정의 일부가 손실될 수 있습니다.
+  <string name="morphe_settings_copy_too_large_message">"설정 내용이 너무 많아 일부 키보드에서는 복사할 수 없으며, 설정의 일부가 누락될 수 있습니다
 
-모든 설정을 저장하려면 파일로 내보내거나, 가장 큰 설정을 제외하고 복사하십시오."</string>
+모든 설정을 저장하려면 파일로 내보내거나, 가장 큰 설정 항목을 제외하고 복사하십시오"</string>
   <string name="morphe_settings_copy_without_large">가장 큰 항목 제외하고 복사</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">다음 항목을 제외하고 설정을 복사했습니다: %s</string>
@@ -252,7 +257,7 @@ MicroG를 최신 %2$s 버전으로 업데이트하세요"</string>
 
 %s
 
-탭하여 제거한 다음 이 앱을 다시 열고 MicroG RE를 설치하세요"</string>
+탭하여 제거한 다음 이 앱을 다시 열고 Morphe MicroG를 설치하세요"</string>
   <string name="microg_dialog_uninstall_text">설치 제거</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG에는 백그라운드에서 실행할 수 있는 권한이 없습니다.
@@ -372,7 +377,7 @@ MicroG 앱 배터리 최적화를 비활성화(제한 없음)하더라도, 배�
   <string name="morphe_settings_assistant_model_download_failed">다운로드할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요</string>
   <string name="morphe_settings_assistant_model_no_space">저장 공간이 부족합니다. 다운로드를 위해 %s의 여유 공간이 필요합니다</string>
   <string name="morphe_settings_assistant_no_match">Morphe가 아직 이 작업을 수행할 수 없습니다</string>
-  <string name="morphe_settings_assistant_reason_match">\"%s\"와(과) 일치함</string>
+  <string name="morphe_settings_assistant_reason_match">\"%s\"와 일치함</string>
   <string name="morphe_settings_assistant_linked_reason">위에서 %s가 언급함</string>
   <string name="morphe_settings_assistant_more">도움이 될 수 있는 다른 설정</string>
   <string name="morphe_settings_assistant_builtin_header">%s 자체 설정에서</string>

@@ -8,414 +8,243 @@
 package app.morphe.extension.music.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
-import static app.morphe.extension.shared.ui.Dim.dp;
 
-import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.InsetDrawable;
 import android.text.InputType;
 import android.text.method.DigitsKeyListener;
 import android.view.Gravity;
 import android.view.View;
+import android.view.Window;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
+import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
-import java.math.BigDecimal;
+import java.lang.ref.WeakReference;
 import java.util.Locale;
-import java.util.function.Consumer;
 
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.shared.SheetButtons;
-import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.AfterTextChanged;
+import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
-import app.morphe.extension.shared.ui.TranslucentDrawable;
+import app.morphe.extension.shared.ui.SliderMoved;
 
 /** Shared player sheet for the overflow and native playback speed actions. */
 final class PlaybackSpeedSheet {
-    private static final BigDecimal STEP = new BigDecimal("0.01");
+    /**
+     * The slider and the buttons change a factor in hundredths, the precision it is shown with.
+     */
+    private static final int STEPS_PER_FACTOR = 100;
 
-    @Nullable
-    private static SheetBottomDialog.SlideDialog activeDialog;
+    private static WeakReference<SheetBottomDialog.SlideDialog> activeDialog = new WeakReference<>(null);
 
-    private final FactorPanel factors;
-    private final EditText speedInput;
-    private final EditText pitchInput;
+    private final FactorControls speed;
+    private final FactorControls pitch;
     private final Switch link;
     private final SheetBottomDialog.SlideDialog dialog;
-    private final ResetIcon resetIcon;
     private String independentPitch;
-    @Nullable
-    private ValueAnimator resetMotion;
 
     static void show(Activity activity) {
-        if (activeDialog != null && activeDialog.isShowing()) return;
+        SheetBottomDialog.SlideDialog shown = activeDialog.get();
+        if (shown != null && shown.isShowing()) return;
         PlaybackSpeedSheet sheet = new PlaybackSpeedSheet(activity);
         sheet.dialog.show();
-        activeDialog = sheet.dialog;
+        activeDialog = new WeakReference<>(sheet.dialog);
     }
 
+    // A dialog window is not drawn edge to edge, so resizing for the keyboard still applies to it.
+    @SuppressWarnings("deprecation")
     private PlaybackSpeedSheet(Activity activity) {
-        int textColor = ThemeUtils.getDialogTextColor();
-        LinearLayout sheet = SheetBottomDialog.createMainLayout(activity);
-        sheet.setPadding(dp(20), 0, dp(20), dp(16));
+        LinearLayout sheet = SheetBottomDialog.createMainLayout(activity,
+                str("morphe_music_playback_speed_sheet_title"));
         sheet.setFocusableInTouchMode(true);
-        sheet.addView(SheetBottomDialog.createTitle(activity,
-                str("morphe_music_playback_speed_sheet_title")));
 
-        ScrollView scroll = SheetBottomDialog.createCappedScrollView(activity, 55);
         LinearLayout controls = new LinearLayout(activity);
         controls.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(controls);
-        sheet.addView(scroll);
+        SheetBottomDialog.addScrollableContent(sheet, controls, 55);
 
-        factors = new FactorPanel(activity, textColor);
-        controls.addView(factors);
-        speedInput = factors.speed.input;
-        pitchInput = factors.pitch.input;
-        speedInput.setOnEditorActionListener((view, action, event) -> onEditorAction(action));
-        pitchInput.setOnEditorActionListener((view, action, event) -> onEditorAction(action));
-        independentPitch = pitchInput.getText().toString();
+        speed = new FactorControls(activity, str("morphe_music_playback_speed_factor_title"),
+                Settings.PLAYBACK_SPEED.get());
+        pitch = new FactorControls(activity, str("morphe_music_playback_pitch_factor_title"),
+                Settings.PLAYBACK_PITCH.get());
+        controls.addView(speed);
+        controls.addView(pitch);
+        independentPitch = pitch.input.getText().toString();
 
-        link = new Switch(activity);
-        link.setText(str("morphe_music_playback_speed_change_pitch_title"));
-        link.setTextColor(textColor);
-        link.setPaddingRelative(dp(4), 0, dp(4), 0);
-        link.setMinHeight(dp(48));
-        link.setChecked(Settings.PLAYBACK_SPEED_CHANGE_PITCH.get());
+        link = CustomDialog.createSwitch(activity,
+                str("morphe_music_playback_speed_change_pitch_title"), Settings.PLAYBACK_SPEED_CHANGE_PITCH.get());
         controls.addView(link);
-        updateLink(false);
+        updateLink();
         link.setOnCheckedChangeListener((button, linked) -> {
-            if (linked) independentPitch = pitchInput.getText().toString();
-            updateLink(true);
+            if (linked) independentPitch = pitch.input.getText().toString();
+            updateLink();
+        });
+        speed.input.addTextChangedListener((AfterTextChanged) text -> {
+            if (link.isChecked()) pitch.input.setText(text);
         });
 
-        TextView defaultNote = new TextView(activity);
-        defaultNote.setText(str("morphe_music_playback_factor_default"));
-        defaultNote.setTextSize(13);
-        defaultNote.setTextColor(textColor);
-        defaultNote.setPaddingRelative(dp(4), dp(4), dp(4), dp(12));
+        TextView defaultNote = CustomDialog.createSecondaryText(activity,
+                str("morphe_music_playback_factor_default"), 14);
+        defaultNote.setPadding(0, Dim.dp4, 0, 0);
         controls.addView(defaultNote);
 
-        onTextChange(speedInput, text -> {
-            if (link.isChecked()) pitchInput.setText(text);
-        });
-
-        int resetText = ThemeUtils.getCancelOrNeutralButtonTextColor();
-        Button resetButton = SheetButtons.create(activity, str("morphe_settings_reset"), resetText,
-                ThemeUtils.getCancelOrNeutralButtonBackgroundColor(), this::reset);
-        resetIcon = new ResetIcon(resetText);
-        resetIcon.setBounds(0, 0, dp(18), dp(18));
-        resetButton.setCompoundDrawablesRelative(resetIcon, null, null, null);
-        resetButton.setCompoundDrawablePadding(dp(6));
-        Button applyButton = SheetButtons.create(activity, str("morphe_music_playback_speed_apply"),
-                ThemeUtils.getOkButtonTextColor(), ThemeUtils.getOkButtonBackgroundColor(), this::apply);
-        SheetButtons.addRow(sheet, 0, resetButton, applyButton);
+        sheet.addView(CustomDialog.createButtonRow(activity,
+                CustomDialog.createButton(activity, str("morphe_settings_reset"), this::reset),
+                CustomDialog.createAccentButton(activity, str("morphe_music_playback_speed_apply"), this::apply)));
 
         dialog = SheetBottomDialog.createSlideDialog(activity, sheet);
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
                     | WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
         }
-        dialog.setOnDismissListener(closed -> {
-            if (activeDialog == dialog) activeDialog = null;
-            factors.stopMotion();
-            if (resetMotion != null) resetMotion.cancel();
-        });
         sheet.requestFocus();
-    }
-
-    private boolean onEditorAction(int action) {
-        if (action != EditorInfo.IME_ACTION_DONE) return false;
-        apply();
-        return true;
-    }
-
-    private static Button stepButton(Context context, String label, int textColor, Runnable action) {
-        Button button = SheetButtons.create(context, label, textColor, ThemeUtils.getDialogBackgroundColor(), action);
-        button.setBackground(new InsetDrawable(button.getBackground(), dp(4)));
-        button.setTextSize(22);
-        button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        return button;
-    }
-
-    private static void onTextChange(EditText input, Consumer<CharSequence> changed) {
-        input.addTextChangedListener((AfterTextChanged) text -> changed.accept(text));
     }
 
     private static String formatFactor(float factor) {
         return String.format(Locale.US, "%.2f", factor);
     }
 
-    private void updateLink(boolean animate) {
-        boolean linked = link.isChecked();
-        pitchInput.setError(null);
-        factors.pitch.setEditable(!linked);
-        pitchInput.setText(linked ? speedInput.getText().toString() : independentPitch);
-        factors.setLinked(linked, animate);
+    private void updateLink() {
+        final boolean linked = link.isChecked();
+        pitch.setEditable(!linked);
+        pitch.setText(linked ? speed.input.getText().toString() : independentPitch);
     }
 
     private void reset() {
         link.setChecked(false);
-        speedInput.setError(null);
-        speedInput.setText(formatFactor(PlaybackSpeedPatch.DEFAULT_FACTOR));
-        pitchInput.setError(null);
-        pitchInput.setText(formatFactor(PlaybackSpeedPatch.DEFAULT_FACTOR));
-        if (resetMotion != null) resetMotion.cancel();
-        if (!ValueAnimator.areAnimatorsEnabled()) return;
-        resetMotion = PlaybackSpeedGlyphs.timeline(460);
-        resetMotion.addUpdateListener(frame -> {
-            resetIcon.rotation = 360f * PlaybackSpeedGlyphs.ease(frame.getAnimatedFraction());
-            resetIcon.invalidateSelf();
-        });
-        resetMotion.start();
-    }
-
-    @Nullable
-    private static Float readFactor(EditText input) {
-        Float factor = PlaybackSpeedPatch.parseFactor(input.getText().toString());
-        if (factor == null) {
-            input.setError(str("morphe_music_playback_factor_error"));
-            input.requestFocus();
-        }
-        return factor;
+        speed.setText(formatFactor(PlaybackSpeedPatch.DEFAULT_FACTOR));
+        pitch.setText(formatFactor(PlaybackSpeedPatch.DEFAULT_FACTOR));
     }
 
     private void apply() {
-        Float speed = readFactor(speedInput);
-        if (speed == null) return;
+        Float speedFactor = speed.readFactor();
+        if (speedFactor == null) return;
 
-        boolean linked = link.isChecked();
-        Float pitch;
+        final boolean linked = link.isChecked();
+        Float pitchFactor;
         if (linked) {
             // Keep the pitch to use when the speed and pitch are not linked anymore.
-            pitch = PlaybackSpeedPatch.parseFactor(independentPitch);
-            if (pitch == null) pitch = Settings.PLAYBACK_PITCH.get();
+            pitchFactor = PlaybackSpeedPatch.parseFactor(independentPitch);
+            if (pitchFactor == null) pitchFactor = Settings.PLAYBACK_PITCH.get();
         } else {
-            pitch = readFactor(pitchInput);
-            if (pitch == null) return;
+            pitchFactor = pitch.readFactor();
+            if (pitchFactor == null) return;
         }
 
-        PlaybackSpeedPatch.saveSettings(speed, pitch, linked);
+        PlaybackSpeedPatch.saveSettings(speedFactor, pitchFactor, linked);
         dialog.dismissImmediately();
     }
 
-    private static final class FactorRow extends LinearLayout {
+    /**
+     * Name and value of a factor, above a slider between the buttons that change it by one step.
+     */
+    private final class FactorControls extends LinearLayout {
         final EditText input;
-        final FactorIcon icon;
-        final Button down;
-        final Button up;
+        private final SeekBar slider;
+        private final Button minus;
+        private final Button plus;
 
-        FactorRow(Context context, boolean speed, float value, int textColor) {
+        FactorControls(Context context, String title, float factor) {
             super(context);
-            setGravity(Gravity.CENTER_VERTICAL);
-            setPaddingRelative(dp(6), dp(8), dp(8), dp(8));
-            GradientDrawable surface = new GradientDrawable();
-            surface.setCornerRadius(dp(18));
-            surface.setColor(ThemeUtils.getCancelOrNeutralButtonBackgroundColor());
-            setBackground(surface);
+            setOrientation(VERTICAL);
+            setPadding(0, 0, 0, Dim.dp16);
 
-            icon = new FactorIcon(context, speed, value, textColor);
-            addView(icon, new LayoutParams(dp(42), dp(44)));
-            LinearLayout field = new LinearLayout(context);
-            field.setOrientation(VERTICAL);
-            addView(field, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
-
-            String title = str(speed ? "morphe_music_playback_speed_factor_title"
-                    : "morphe_music_playback_pitch_factor_title");
-            TextView label = new TextView(context);
-            label.setText(title);
-            label.setTextSize(14);
-            label.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-            label.setTextColor(textColor);
-            label.setPaddingRelative(dp(6), 0, 0, 0);
-
-            input = new EditText(context);
+            input = CustomDialog.createEditText(context);
             input.setId(View.generateViewId());
             input.setSingleLine(true);
             input.setKeyListener(DigitsKeyListener.getInstance("0123456789.,xX×"));
             input.setRawInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-            input.setTextColor(textColor);
-            input.setText(formatFactor(value));
-            input.setTextSize(17);
+            input.setText(formatFactor(factor));
             input.setGravity(Gravity.CENTER);
             input.setSelectAllOnFocus(true);
             input.setImeOptions(EditorInfo.IME_ACTION_DONE);
-            label.setLabelFor(input.getId());
-            field.addView(label);
-
-            LinearLayout values = new LinearLayout(context);
-            values.setGravity(Gravity.CENTER_VERTICAL);
-            field.addView(values);
-            down = stepButton(context, "−", textColor, () -> step(false));
-            up = stepButton(context, "+", textColor, () -> step(true));
-            down.setContentDescription(str("morphe_music_playback_step_down", title));
-            up.setContentDescription(str("morphe_music_playback_step_up", title));
-            values.addView(down, new LayoutParams(dp(48), dp(48)));
-            values.addView(input, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
-            values.addView(up, new LayoutParams(dp(48), dp(48)));
-            onTextChange(input, text -> {
-                // Keep the last valid preview while a partial value is typed.
-                Float factor = PlaybackSpeedPatch.parseFactor(text.toString());
-                if (factor != null) icon.update(factor);
+            input.setOnEditorActionListener((view, action, event) -> {
+                if (action != EditorInfo.IME_ACTION_DONE) return false;
+                apply();
+                return true;
             });
+
+            TextView label = CustomDialog.createBoldText(context, title, 16);
+            label.setLabelFor(input.getId());
+            LinearLayout header = new LinearLayout(context);
+            header.setGravity(Gravity.CENTER_VERTICAL);
+            header.addView(label, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
+            header.addView(input, new LayoutParams(Dim.dp(80), LayoutParams.WRAP_CONTENT));
+            addView(header);
+
+            slider = SheetBottomDialog.createSlider(context);
+            slider.setMax(toSteps(PlaybackSpeedPatch.MAX_FACTOR) - toSteps(PlaybackSpeedPatch.MIN_FACTOR));
+            slider.setContentDescription(title);
+            minus = SheetBottomDialog.createStepButton(context, false);
+            minus.setContentDescription(str("morphe_music_playback_step_down", title));
+            minus.setOnClickListener(view -> step(-1));
+            plus = SheetBottomDialog.createStepButton(context, true);
+            plus.setContentDescription(str("morphe_music_playback_step_up", title));
+            plus.setOnClickListener(view -> step(1));
+
+            LinearLayout sliderRow = SheetBottomDialog.createStepSliderRow(context, minus, slider, plus);
+            sliderRow.setPadding(0, Dim.dp8, 0, 0);
+            addView(sliderRow);
+
+            showOnSlider(factor);
+            slider.setOnSeekBarChangeListener((SliderMoved) (bar, progress, fromUser) -> {
+                if (fromUser) setSteps(progress + toSteps(PlaybackSpeedPatch.MIN_FACTOR));
+            });
+            input.addTextChangedListener((AfterTextChanged) text -> {
+                // The slider stays at the last valid value while a partial one is typed.
+                Float typed = PlaybackSpeedPatch.parseFactor(text.toString());
+                if (typed != null) showOnSlider(typed);
+            });
+        }
+
+        private static int toSteps(float factor) {
+            return Math.round(factor * STEPS_PER_FACTOR);
+        }
+
+        private void showOnSlider(float factor) {
+            slider.setProgress(toSteps(factor) - toSteps(PlaybackSpeedPatch.MIN_FACTOR));
+        }
+
+        private void setSteps(int steps) {
+            setText(formatFactor(Utils.clamp((float) steps / STEPS_PER_FACTOR,
+                    PlaybackSpeedPatch.MIN_FACTOR, PlaybackSpeedPatch.MAX_FACTOR)));
+        }
+
+        private void step(int steps) {
+            Float factor = readFactor();
+            if (factor != null) setSteps(toSteps(factor) + steps);
+        }
+
+        void setText(String text) {
+            input.setError(null);
+            input.setText(text);
+            input.setSelection(input.length());
         }
 
         void setEditable(boolean enabled) {
-            input.setEnabled(enabled);
-            down.setEnabled(enabled);
-            up.setEnabled(enabled);
-            down.setAlpha(enabled ? 1f : .4f);
-            up.setAlpha(enabled ? 1f : .4f);
-        }
-
-        private void step(boolean increase) {
-            Float current = readFactor(input);
-            if (current == null) return;
-            BigDecimal value = new BigDecimal(Float.toString(current))
-                    .add(increase ? STEP : STEP.negate())
-                    .max(new BigDecimal(Float.toString(PlaybackSpeedPatch.MIN_FACTOR)))
-                    .min(new BigDecimal(Float.toString(PlaybackSpeedPatch.MAX_FACTOR)));
-            input.setError(null);
-            input.setText(value.toPlainString());
-            input.setSelection(input.length());
-        }
-    }
-
-    private static final class FactorIcon extends View {
-        final boolean speed;
-        final int color;
-        final PlaybackSpeedGlyphs glyphs = new PlaybackSpeedGlyphs();
-        float factor;
-        float target;
-        float accent;
-        @Nullable ValueAnimator motion;
-
-        FactorIcon(Context context, boolean speed, float value, int color) {
-            super(context);
-            this.speed = speed;
-            this.color = color;
-            factor = target = value;
-            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
-        }
-
-        void update(float value) {
-            if (target == value) return;
-            if (motion != null) motion.cancel();
-            target = value;
-            float start = factor;
-            if (!ValueAnimator.areAnimatorsEnabled()) {
-                factor = value;
-                accent = 0f;
-                invalidate();
-                return;
+            for (View control : new View[]{input, slider, minus, plus}) {
+                CustomDialog.setEnabled(control, enabled);
             }
-            motion = PlaybackSpeedGlyphs.timeline(420);
-            float direction = value > start ? 1f : -1f;
-            motion.addUpdateListener(frame -> {
-                float progress = frame.getAnimatedFraction();
-                factor = PlaybackSpeedGlyphs.lerp(start, value, PlaybackSpeedGlyphs.ease(progress));
-                accent = direction * (float) Math.sin(progress * Math.PI);
-                invalidate();
-            });
-            motion.start();
         }
 
-        @Override protected void onDraw(Canvas canvas) {
-            glyphs.factor(canvas, getWidth() * .5f, getHeight() * .5f, dp(15), speed,
-                    factor, accent, color, 255);
-        }
-    }
-
-    private static final class FactorPanel extends LinearLayout {
-        final FactorRow speed;
-        final FactorRow pitch;
-        final PlaybackSpeedGlyphs glyphs = new PlaybackSpeedGlyphs();
-        final Rect speedBounds = new Rect();
-        final Rect pitchBounds = new Rect();
-        final int color;
-        float closure;
-        float flash;
-        @Nullable ValueAnimator motion;
-
-        FactorPanel(Context context, int color) {
-            super(context);
-            this.color = color;
-            setOrientation(VERTICAL);
-            speed = new FactorRow(context, true, Settings.PLAYBACK_SPEED.get(), color);
-            pitch = new FactorRow(context, false, Settings.PLAYBACK_PITCH.get(), color);
-            addView(speed);
-            LayoutParams pitchParams = new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
-            pitchParams.setMargins(0, dp(8), 0, 0);
-            addView(pitch, pitchParams);
-        }
-
-        void setLinked(boolean linked, boolean animate) {
-            if (motion != null) motion.cancel();
-            float end = linked ? 1f : 0f;
-            if (!animate || !ValueAnimator.areAnimatorsEnabled()) {
-                closure = end;
-                flash = 0f;
-                invalidate();
-                return;
+        @Nullable
+        Float readFactor() {
+            Float factor = PlaybackSpeedPatch.parseFactor(input.getText().toString());
+            if (factor == null) {
+                input.setError(str("morphe_music_playback_factor_error"));
+                input.requestFocus();
             }
-            float start = closure;
-            motion = PlaybackSpeedGlyphs.timeline(580);
-            motion.addUpdateListener(frame -> {
-                float progress = frame.getAnimatedFraction();
-                closure = PlaybackSpeedGlyphs.lerp(start, end, PlaybackSpeedGlyphs.ease(progress));
-                flash = linked ? Math.max(0f, 1f - Math.abs(progress - .73f) * 4f) : 0f;
-                invalidate();
-            });
-            motion.start();
-        }
-
-        void stopMotion() {
-            if (motion != null) motion.cancel();
-            if (speed.icon.motion != null) speed.icon.motion.cancel();
-            if (pitch.icon.motion != null) pitch.icon.motion.cancel();
-        }
-
-        @Override protected void dispatchDraw(Canvas canvas) {
-            super.dispatchDraw(canvas);
-            if (closure <= 0f) return;
-            speed.icon.getDrawingRect(speedBounds);
-            pitch.icon.getDrawingRect(pitchBounds);
-            offsetDescendantRectToMyCoords(speed.icon, speedBounds);
-            offsetDescendantRectToMyCoords(pitch.icon, pitchBounds);
-            int alpha = Math.round(closure * 205f);
-            glyphs.cuffs(canvas, speedBounds.exactCenterX(), speedBounds.exactCenterY(),
-                    pitchBounds.exactCenterX(), pitchBounds.exactCenterY(), dp(18), closure, color, alpha);
-            glyphs.sparkle(canvas, speedBounds.exactCenterX() + dp(14), speedBounds.exactCenterY() - dp(14),
-                    dp(7), color, Math.round(flash * 220f));
-        }
-    }
-
-    private static final class ResetIcon extends TranslucentDrawable {
-        final PlaybackSpeedGlyphs glyphs = new PlaybackSpeedGlyphs();
-        final int color;
-        float rotation;
-
-        ResetIcon(int color) {
-            this.color = color;
-        }
-
-        @Override public void draw(Canvas canvas) {
-            glyphs.reset(canvas, getBounds().exactCenterX(), getBounds().exactCenterY(),
-                    getBounds().width() * .35f, rotation, color);
+            return factor;
         }
     }
 }

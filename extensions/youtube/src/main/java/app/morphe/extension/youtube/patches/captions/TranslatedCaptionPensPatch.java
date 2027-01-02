@@ -71,14 +71,24 @@ public class TranslatedCaptionPensPatch {
      * @param request Caption request, or any other request handled by the same code.
      */
     public static void setParsedRequest(@Nullable Object request) {
-        setParsedRequest(request, "file-cache");
+        setParsedRequest(request, true);
+    }
+
+    // A file has no request URL. Its VSS identifies local formatting only, never a network source.
+    private static boolean downloadedAsr(String vss, @Nullable String language) {
+        if (language == null || !CaptionLanguage.isLanguageCode(language)) return false;
+        if (vss.startsWith("ta.") && vss.endsWith("." + language)) {
+            String source = vss.substring(1, vss.length() - language.length() - 1);
+            return source.startsWith("a.") && AutoTranslateCaptionsPatch.matchesVss(source, null);
+        }
+        return vss.startsWith("a.") && AutoTranslateCaptionsPatch.matchesVss(vss, language);
     }
 
     public static void setResponseParsedRequest(@Nullable Object request) {
-        setParsedRequest(request, "response");
+        setParsedRequest(request, false);
     }
 
-    private static void setParsedRequest(@Nullable Object request, String path) {
+    private static void setParsedRequest(@Nullable Object request, boolean fromFile) {
         if (!CaptionsActive.captions()) return;
         boolean translated = false;
         boolean automatic = false;
@@ -92,9 +102,14 @@ public class TranslatedCaptionPensPatch {
                 // Auto-translated vss ids are "t" + source vss id + "." + language code.
                 translated = vssId.startsWith("t");
                 if (StableCaptionBlocks.isEnabled()) source = CaptionTracks.track(track);
-                automatic = source != null ? source.automatic
-                        : track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface autoTrack
-                        && AutoTranslateCaptionsPatch.isAutomaticCaption(vssId, autoTrack.patch_getUrl());
+                if (source != null) {
+                    automatic = source.automatic;
+                } else if (track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface autoTrack) {
+                    String url = autoTrack.patch_getUrl();
+                    automatic = fromFile && "".equals(url)
+                            ? downloadedAsr(vssId, track.patch_getLanguageCode())
+                            : AutoTranslateCaptionsPatch.isAutomaticCaption(vssId, url);
+                }
                 publisher = translated && !automatic && vssId.startsWith("t.");
                 parsedTrack = track;
             }
@@ -111,7 +126,8 @@ public class TranslatedCaptionPensPatch {
         state.source = source;
         StableCaptionBlocks.setAutomaticTrack(automatic, state.source != null);
         if (CaptionWidthTrace.enabled()) {
-            CaptionWidthTrace.parser(request instanceof CaptionRequestInterface ? request : null, path, parsedTrack);
+            CaptionWidthTrace.parser(request instanceof CaptionRequestInterface ? request : null,
+                    fromFile ? "file-cache" : "response", parsedTrack);
             CaptionWidthTrace.log("track", "hasTrack=" + (parsedTrack != null)
                     + " automatic=" + automatic + " translated=" + translated);
         }

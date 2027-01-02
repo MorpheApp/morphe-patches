@@ -14,6 +14,7 @@ package app.morphe.patches.youtube.layout.niconicocomments
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
@@ -110,6 +111,13 @@ val niconicoCommentsPatch = patch(
                                 entriesKey = "morphe_live_chat_translate_style_entries",
                                 entryValuesKey = "morphe_live_chat_translate_style_entry_values",
                             ),
+                            ListPreference(
+                                "morphe_niconico_comments_translate_text_color",
+                                titleKey = "morphe_live_chat_translate_color_title",
+                                entriesKey = "morphe_live_chat_translate_text_color_entries",
+                                entryValuesKey = "morphe_live_chat_translate_text_color_entry_values",
+                                tag = "app.morphe.extension.youtube.settings.preference.NiconicoTranslateColorPreference",
+                            ),
                         )
                     ),
                     PreferenceCategory(
@@ -136,8 +144,11 @@ val niconicoCommentsPatch = patch(
                             SwitchPreference("morphe_niconico_comments_live_streams", summary = true),
                             SwitchPreference("morphe_niconico_comments_live_premieres", summary = true),
                             SwitchPreference("morphe_niconico_comments_ended_premieres", summary = true),
-                            SwitchPreference("morphe_niconico_comments_timed_comments", summary = true),
-                            SwitchPreference("morphe_niconico_comments_timed_comments_with_replay", summary = true)
+                            ListPreference(
+                                key = "morphe_niconico_comments_timed",
+                                titleKey = "morphe_niconico_comments_timed_comments_title",
+                                tag = EXPLAINED_LIST_PREFERENCE
+                            )
                         )
                     )
                 )

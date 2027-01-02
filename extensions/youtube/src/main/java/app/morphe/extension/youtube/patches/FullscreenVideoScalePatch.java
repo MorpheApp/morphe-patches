@@ -43,7 +43,7 @@ import app.morphe.extension.youtube.shared.ShortsPlayerState;
  * <p>
  * Stretch fills the screen for any source aspect ratio by distorting.
  * Zoom covers the screen uniformly (crops). Default leaves YouTube letterboxing,
- * which the vertical alignment can move to the top or bottom of the window.
+ * which the vertical alignment can move to the top or bottom of the window, or away from the camera.
  */
 @SuppressWarnings("unused")
 public class FullscreenVideoScalePatch {
@@ -75,7 +75,11 @@ public class FullscreenVideoScalePatch {
     public enum VideoVerticalAlignment {
         TOP("morphe_fullscreen_video_alignment_top", -1),
         CENTER("morphe_fullscreen_video_alignment_center", 0),
-        BOTTOM("morphe_fullscreen_video_alignment_bottom", 1);
+        BOTTOM("morphe_fullscreen_video_alignment_bottom", 1),
+        /**
+         * In the center, or as close to it as possible if the camera covers the video there.
+         */
+        AUTOMATIC("morphe_fullscreen_video_alignment_automatic", 0);
 
         public final String iconBaseName;
 
@@ -102,6 +106,19 @@ public class FullscreenVideoScalePatch {
         @Override
         public List<Setting<?>> getParentSettings() {
             return List.of(Settings.FULLSCREEN_VIDEO_SCALE);
+        }
+    }
+
+    public static final class AutomaticAlignmentAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return Settings.FULLSCREEN_VIDEO_ALIGNMENT.isAvailable()
+                    && Settings.FULLSCREEN_VIDEO_ALIGNMENT.get() == VideoVerticalAlignment.AUTOMATIC;
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.FULLSCREEN_VIDEO_SCALE, Settings.FULLSCREEN_VIDEO_ALIGNMENT);
         }
     }
 
@@ -280,11 +297,42 @@ public class FullscreenVideoScalePatch {
         float translationY = displayH / 2f - centerY;
 
         Rect videoBounds = getLaidOutVideoBounds(view);
-        switch (Settings.FULLSCREEN_VIDEO_SCALE.get()) {
+        CaptionViewportPolicy.Bounds content = videoBounds == null
+                ? CaptionViewportPolicy.fit(viewW, viewH, videoAR)
+                : CaptionViewportPolicy.fit(videoBounds.width(), videoBounds.height(), videoAR);
+        if (videoBounds != null && content != null) {
+            content = new CaptionViewportPolicy.Bounds(
+                    videoBounds.left + content.left(), videoBounds.top + content.top(),
+                    videoBounds.left + content.right(), videoBounds.top + content.bottom());
+        }
+
+        VideoScaleMode scaleMode = Settings.FULLSCREEN_VIDEO_SCALE.get();
+        VideoVerticalAlignment alignment = Settings.FULLSCREEN_VIDEO_ALIGNMENT.get();
+        final boolean automaticAlignment = scaleMode == VideoScaleMode.DEFAULT
+                && alignment == VideoVerticalAlignment.AUTOMATIC;
+        if (!automaticAlignment) {
+            FullscreenCutouts.stop();
+        }
+        switch (scaleMode) {
             case DEFAULT -> {
                 translationX = 0;
-                translationY = Settings.FULLSCREEN_VIDEO_ALIGNMENT.get().direction
-                        * getAlignmentSpace(view, videoBounds, centerY, displayH, videoAR, scaleY);
+                final float space = getAlignmentSpace(view, videoBounds, centerY, displayH, videoAR, scaleY);
+                if (automaticAlignment && content != null) {
+                    // Without the zoom, so the video does not jump back to the center while zooming in
+                    // when there is not enough space left to clear the camera. The app zooms by making
+                    // the video view larger than the player view.
+                    final float zoom = Math.max(1, (content.right() - content.left()) / viewW);
+                    final float halfWidth = (content.right() - content.left()) / zoom / 2;
+                    final float halfHeight = (content.bottom() - content.top()) / zoom / 2;
+                    final float videoX = centerX + (content.left() + content.right() - viewW) / 2;
+                    final float videoY = centerY + (content.top() + content.bottom() - viewH) / 2;
+                    final float offset = FullscreenCutouts.getOffset(view, new CaptionViewportPolicy.Bounds(
+                            videoX - halfWidth, videoY - halfHeight,
+                            videoX + halfWidth, videoY + halfHeight), displayW, displayH);
+                    translationY = Math.max(-space, Math.min(space, offset));
+                } else {
+                    translationY = alignment.direction * space;
+                }
             }
             case STRETCH -> {
                 scaleX *= displayW / contentW;
@@ -297,14 +345,6 @@ public class FullscreenVideoScalePatch {
             }
         }
 
-        CaptionViewportPolicy.Bounds content = videoBounds == null
-                ? CaptionViewportPolicy.fit(viewW, viewH, videoAR)
-                : CaptionViewportPolicy.fit(videoBounds.width(), videoBounds.height(), videoAR);
-        if (videoBounds != null && content != null) {
-            content = new CaptionViewportPolicy.Bounds(
-                    videoBounds.left + content.left(), videoBounds.top + content.top(),
-                    videoBounds.left + content.right(), videoBounds.top + content.bottom());
-        }
         applyTransform(view, viewW, viewH, scaleX, scaleY, translationX, translationY, content);
     }
 
@@ -477,6 +517,7 @@ public class FullscreenVideoScalePatch {
         resetViewTransform(scaledViewRef.get());
         scaledViewRef = new WeakReference<>(null);
         restoreClipping();
+        FullscreenCutouts.stop();
     }
 
     private static void resetViewTransform(@Nullable View view) {

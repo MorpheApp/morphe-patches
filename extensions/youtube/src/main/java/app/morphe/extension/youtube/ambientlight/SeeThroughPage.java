@@ -141,6 +141,7 @@ final class SeeThroughPage {
     private static boolean pageContentVisible = true;
     private static volatile float pageContentAlpha = 1f;
     private static float pageLightAlpha = 1f;
+    private static WeakReference<View> pageBackdropRef = new WeakReference<>(null);
     /** The light over the backdrop of the page, which keeps its own background. */
     private static WeakReference<LightDrawable> pageBackdropLightRef = new WeakReference<>(null);
     private static final List<WeakReference<View>> systemBarBackgrounds = new ArrayList<>(2);
@@ -220,7 +221,8 @@ final class SeeThroughPage {
         clearBackgrounds(page, player, page.getWidth() / 3, pageColor, 0);
         lightPageContent(page);
         lightPageInfoPanel(page);
-        lightPageBackdrop(page, player);
+        pageBackdropRef = new WeakReference<>(PAGE_BACKDROP_ID == 0 ? null : page.findViewById(PAGE_BACKDROP_ID));
+        lightPageBackdrop(page);
         lightPanels(true);
         View playlistBar = playlistBarRef.get();
         if (PLAYLIST_BAR_ID != 0 && (playlistBar == null || !playlistBar.isAttachedToWindow())) {
@@ -279,11 +281,11 @@ final class SeeThroughPage {
         pageInfoPanelBackground = null;
     }
 
-    private static void lightPageBackdrop(View page, View player) {
-        View backdrop = PAGE_BACKDROP_ID == 0 ? null : page.findViewById(PAGE_BACKDROP_ID);
+    private static void lightPageBackdrop(@Nullable View page) {
+        View backdrop = pageBackdropRef.get();
         // The light on the backdrop is under the views that are drawn after the backdrop. It
         // must not cover the player and the content of the page.
-        if (backdrop != null && !(page instanceof ViewGroup group && isChildBefore(group, backdrop, player)
+        if (backdrop != null && !(page instanceof ViewGroup group && isChildBefore(group, backdrop, playerRef.get())
                 && isChildBefore(group, backdrop, pageContentRef.get()))) {
             backdrop = null;
         }
@@ -853,6 +855,9 @@ final class SeeThroughPage {
             AmbientLightController.invalidateWindowLight();
         }
         View page = hostRef.get();
+        // The minimal miniplayer moves the backdrop over the player while the player slides, and back under it
+        // after that. The next slide can start before the page is cleared again.
+        lightPageBackdrop(page);
         final int minPageWidth = page == null ? 0 : page.getWidth() / 3;
         for (Iterator<Map.Entry<View, Saved>> iterator = cleared.entrySet().iterator(); iterator.hasNext(); ) {
             Map.Entry<View, Saved> entry = iterator.next();

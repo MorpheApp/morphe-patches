@@ -10,10 +10,12 @@ package app.morphe.patches.youtube.layout.playbackinfeeds
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.findRegisterSource
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -25,12 +27,8 @@ import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.indexOfFirstInstructionOrThrow
-import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val EXTENSION_CLASS =
@@ -70,12 +68,12 @@ val playbackInFeedsPatch = patch(
             // The field is found by the value appended after its name in the description of the video.
             SimpleAutoplayableToStringFingerprint.let {
                 it.method.apply {
-                    val appendIndex = it.instructionMatches.last().index
-                    val valueRegister = getInstruction<FiveRegisterInstruction>(appendIndex).registerD
-                    val fieldIndex = indexOfFirstInstructionReversedOrThrow(appendIndex) {
-                        opcode == Opcode.IGET_BOOLEAN && (this as TwoRegisterInstruction).registerA == valueRegister
-                    }
-                    val fieldName = getInstruction(fieldIndex).getReference<FieldReference>()!!.name
+                    val appendCall = it.instructionMatches.last()
+                    val fieldName = findRegisterSource(
+                        appendCall.index,
+                        appendCall.instruction.registersUsed[1],
+                        fieldAccess(opcode = Opcode.IGET_BOOLEAN)
+                    ).fieldReference.name
 
                     enableSeekingUiGetterFingerprint(fieldName).match(it.classDef).let { getter ->
                         getter.method.apply {

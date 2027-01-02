@@ -16,6 +16,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patches.reddit.misc.extension.sharedExtensionPatch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_36_0_or_greater
@@ -43,22 +44,15 @@ private const val EXTENSION_POST_CONTENT_PROPS_INTERFACE =
 private const val EXTENSION_VIDEO_CONTENT_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/FullWidthFeedMediaPatch$VideoContent;"
 
-@Suppress("unused")
-val fullWidthFeedMediaPatch = patch(
-    name = "Full width feed media",
-    description = "Adds an option to show images and videos edge to edge in the feed and post details, " +
-            "without side padding and rounded corners."
-) {
-    compatibleWith(COMPATIBILITY_REDDIT)
-
-    dependsOn(settingsPatch, versionCheckPatch)
+/**
+ * Lets the extension show images and videos of the feed edge to edge. Does nothing if Reddit is
+ * lower than 2026.24.0. Shared with "Post card style", so both patches can be used together.
+ */
+internal val feedMediaInsetPatch = patch {
+    dependsOn(sharedExtensionPatch, versionCheckPatch)
 
     execute {
-        if (!is_2026_24_0_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).info(
-                "'Full width feed media' requires Reddit 2026.24.0+"
-            )
-        }
+        if (!is_2026_24_0_or_greater) return@execute
 
         // Find which boolean getter of the feed post style is 'mediaInsetEnabled'.
         val styleClass = FeedPostStyleToStringFingerprint.classDef
@@ -73,7 +67,7 @@ val fullWidthFeedMediaPatch = patch(
                     addInstructions(
                         index,
                         """
-                            invoke-static { v$register }, $EXTENSION_CLASS->isMediaInsetEnabled(Z)Z
+                            invoke-static { v$register }, $EXTENSION_CLASS->isFeedMediaInsetEnabled(Z)Z
                             move-result v$register
                         """
                     )
@@ -96,7 +90,7 @@ val fullWidthFeedMediaPatch = patch(
                 addInstructions(
                     index + 1,
                     """
-                        invoke-static { v$register }, $EXTENSION_CLASS->getMediaInset(I)I
+                        invoke-static { v$register }, $EXTENSION_CLASS->getFeedMediaInset(I)I
                         move-result v$register
                     """
                 )
@@ -113,7 +107,7 @@ val fullWidthFeedMediaPatch = patch(
                 constructor.method.addInstructions(
                     index,
                     """
-                        invoke-static { v$register }, $EXTENSION_CLASS->isMediaInsetEnabled(Z)Z
+                        invoke-static { v$register }, $EXTENSION_CLASS->isFeedMediaInsetEnabled(Z)Z
                         move-result v$register
                     """
                 )
@@ -127,7 +121,7 @@ val fullWidthFeedMediaPatch = patch(
                     addInstructions(
                         insetIndex + 1,
                         """
-                            invoke-static { v$insetRegister }, $EXTENSION_CLASS->getMediaInset(I)I
+                            invoke-static { v$insetRegister }, $EXTENSION_CLASS->getFeedYouTubeInset(I)I
                             move-result v$insetRegister
                         """
                     )
@@ -162,12 +156,31 @@ val fullWidthFeedMediaPatch = patch(
                     addInstructions(
                         paddingIndex + 1,
                         """
-                            invoke-static { v$paddingRegister }, $EXTENSION_CLASS->getMediaSidePadding(F)F
+                            invoke-static { v$paddingRegister }, $EXTENSION_CLASS->getFeedYouTubeSidePadding(F)F
                             move-result v$paddingRegister
                         """
                     )
                 }
             }
+        }
+    }
+}
+
+@Suppress("unused")
+val fullWidthFeedMediaPatch = patch(
+    name = "Full width feed media",
+    description = "Adds an option to show images and videos edge to edge in the feed and post details, " +
+            "without side padding and rounded corners."
+) {
+    compatibleWith(COMPATIBILITY_REDDIT)
+
+    dependsOn(settingsPatch, versionCheckPatch, feedMediaInsetPatch)
+
+    execute {
+        if (!is_2026_24_0_or_greater) {
+            return@execute Logger.getLogger(this::class.java.name).info(
+                "'Full width feed media' requires Reddit 2026.24.0+"
+            )
         }
 
         // Images in the post details are inset by their own flag.

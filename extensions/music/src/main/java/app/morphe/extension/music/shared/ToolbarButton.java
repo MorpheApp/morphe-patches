@@ -29,6 +29,11 @@ public final class ToolbarButton {
      */
     private static final int TOOLBAR_MENU_ITEM_ORDER = 2;
 
+    /**
+     * Order of a menu item before the buttons of the app.
+     */
+    public static final int ORDER_FIRST = TOOLBAR_MENU_ITEM_ORDER - 1;
+
     private ToolbarButton() {
     }
 
@@ -40,9 +45,16 @@ public final class ToolbarButton {
      * @param createButton Creates the view of the button.
      */
     public static void show(Menu menu, int itemId, String label, Function<Activity, View> createButton) {
+        show(menu, itemId, TOOLBAR_MENU_ITEM_ORDER, label, createButton);
+    }
+
+    /**
+     * @param order The order the menu item was added with during patching, such as {@link #ORDER_FIRST}.
+     */
+    public static void show(Menu menu, int itemId, int order, String label, Function<Activity, View> createButton) {
         MenuItem item = menu.findItem(itemId);
         if (item == null) {
-            item = menu.add(Menu.NONE, itemId, TOOLBAR_MENU_ITEM_ORDER, label);
+            item = menu.add(Menu.NONE, itemId, order, label);
         }
         // Always keep the action view in the toolbar instead of letting it fall into
         // the overflow menu on pages that clear and rebuild the menu from server buttons.

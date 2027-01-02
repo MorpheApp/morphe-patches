@@ -82,10 +82,9 @@ public final class SongMenuFilter extends Filter {
                               FilterContentType contentType,
                               int contentIndex) {
         try {
-            // Nested components of the header have their own buffer.
             if (contentIndex == 0
                     && DownloadsPatch.isFlyoutMenuOverridden()
-                    && Utils.indexOf(path, ".e", identifier.length()) < 0) {
+                    && isRootComponent(identifier, path)) {
                 String videoId = findLikeButtonVideoId(buffer);
                 InAppDownloadState.onMenuHeader(videoId);
                 if (!Objects.equals(videoId, menuVideoId)) {
@@ -98,6 +97,13 @@ public final class SongMenuFilter extends Filter {
         }
 
         return false;
+    }
+
+    /**
+     * @return If the component is the header itself. Nested components of the header have their own buffer.
+     */
+    static boolean isRootComponent(String identifier, CharSequence path) {
+        return Utils.indexOf(path, ".e", identifier.length()) < 0;
     }
 
     /**

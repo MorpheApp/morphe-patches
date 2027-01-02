@@ -69,6 +69,7 @@ public final class ExportDownloadButton {
             return FlyoutUtils.addFlyoutButton(
                     flyoutPanel,
                     exportIcon,
+                    "morphe_export_download_flyout_title",
                     str("morphe_export_download_flyout_title"),
                     v -> {
                         FlyoutUtils.dismissFlyout();

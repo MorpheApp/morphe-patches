@@ -155,14 +155,19 @@ ID ຜູ້ໃຊ້ຂອງທ່ານປຽບດັ່ງລະຫັດ�
   <string name="morphe_sb_vote_failed_timeout">ບໍ່ສາມາດລົງຄະແນນໃຫ້ຊ່ວງວິດີໂອໄດ້ (API ໝົດເວລາ)</string>
   <string name="morphe_sb_vote_failed_unknown_error">ບໍ່ສາມາດລົງຄະແນນໃຫ້ສ່ວນຂອງວິດີໂອໄດ້ (ສະຖານະ: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">ບໍ່ສາມາດລົງຄະແນນໃຫ້ຊ່ວງວິດີໂອ: %s</string>
+  <string name="morphe_sb_vote_submitted">ສົ່ງການລົງຄະແນນໃຫ້ SponsorBlock ແລ້ວ</string>
+  <string name="morphe_sb_vote_downvote_submitted">ສົ່ງການລົງຄະແນນບໍ່ເຫັນດີໃຫ້ SponsorBlock ແລ້ວ</string>
+  <string name="morphe_sb_vote_undo_submitted">ສົ່ງການຍົກເລີກການລົງຄະແນນໃຫ້ SponsorBlock ແລ້ວ</string>
   <string name="morphe_sb_vote_category">ປ່ຽນໝວດໝູ່</string>
   <string name="morphe_sb_vote_no_segments">ບໍ່ມີຊ່ວງວິດີໂອໃຫ້ລົງຄະແນນ</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s ຫາ %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_votes">คะแนนໂຫວດ %s</string>
+  <string name="morphe_sb_vote_segment_votes">ຄະແນນໂຫວດ %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">ຖືກລັອກ</string>
+  <!-- Shown after the score of a segment that is hidden because the user downvoted it. -->
+  <string name="morphe_sb_vote_segment_hidden">ຖືກເຊື່ອງໄວ້</string>
   <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
   <string name="morphe_sb_vote_chapter_title">ບົດ: %s</string>
   <string name="morphe_sb_new_segment_choose_category">ເລືອກໝວດໝູ່ຂອງຊ່ວງວິດີໂອ</string>

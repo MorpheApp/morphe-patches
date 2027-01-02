@@ -23,10 +23,6 @@ import android.text.StaticLayout;
 import android.text.TextDirectionHeuristics;
 import android.text.TextUtils;
 import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.MetricAffectingSpan;
-import android.text.style.ReplacementSpan;
 import android.view.View;
 import android.view.ViewParent;
 import android.view.ViewGroup;
@@ -52,6 +48,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.LithoHostsPatch;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
+import app.morphe.extension.shared.patches.TextComponentPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.translation.TextTranslator;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -60,6 +57,8 @@ import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.patches.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
+import app.morphe.extension.youtube.patches.utils.LithoTextDrawables.ComponentHostInterface;
+import app.morphe.extension.youtube.patches.utils.LithoTextDrawables.TextDrawableInterface;
 import app.morphe.extension.youtube.patches.utils.PostTexts;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
@@ -153,31 +152,6 @@ public final class PostTranslatePatch {
      */
     private record TranslatedDrawable(Layout originalLayout, CharSequence originalText,
                                       Layout translatedLayout, String key) {
-    }
-
-    /**
-     * Interface added to the Litho component host class during patching.
-     */
-    public interface ComponentHostInterface {
-        /**
-         * @return The contents mounted in the host, such as its drawables and views.
-         */
-        List<Object> patch_getMountedContents();
-    }
-
-    /**
-     * Interface added to the Litho text drawable class during patching.
-     */
-    public interface TextDrawableInterface {
-        @Nullable
-        Layout patch_getLayout();
-
-        void patch_setLayout(Layout layout);
-
-        @Nullable
-        CharSequence patch_getText();
-
-        void patch_setText(CharSequence text);
     }
 
     @SuppressWarnings("SameReturnValue")
@@ -305,48 +279,17 @@ public final class PostTranslatePatch {
     }
 
     /**
-     * @return The translation with the styles of the original text, such as its color,
-     *         which the app gives to the text as spans and not to the paint.
-     *         Links and images are not used, as they are not in the translation.
+     * @return The translation with the styles of the original text, such as its color.
      */
     private static SpannableString createTranslationText(CharSequence original, String translation) {
         SpannableString text = new SpannableString(translation);
-        if (!(original instanceof Spanned spanned) || translation.isEmpty()) {
-            return text;
-        }
-        final int length = spanned.length();
         final int end = translation.length();
-        boolean hasColor = false;
-        boolean hasSize = false;
-        for (CharacterStyle span : spanned.getSpans(0, length, CharacterStyle.class)) {
-            if (isLinkOrImage(span) || spanned.getSpanStart(span) > 0 || spanned.getSpanEnd(span) < length) {
-                continue;
-            }
-            text.setSpan(span, 0, end, Spanned.SPAN_INCLUSIVE_INCLUSIVE);
-            hasColor |= span instanceof ForegroundColorSpan;
-            hasSize |= span instanceof MetricAffectingSpan;
-        }
-        if (!hasColor || !hasSize) {
-            // The color and the size of the first letter, if the text is made of many parts, such as
-            // a text with links, which has the size of the text in each part and not in the paint.
-            // Otherwise, the translation would have the smaller size of the paint.
-            for (int i = 0; i < length; i++) {
-                if (!Character.isLetter(spanned.charAt(i))) {
-                    continue;
-                }
-                for (CharacterStyle span : spanned.getSpans(i, i + 1, CharacterStyle.class)) {
-                    if (isLinkOrImage(span) || text.getSpanStart(span) >= 0) {
-                        continue;
-                    }
-                    if ((!hasColor && span instanceof ForegroundColorSpan)
-                            || (!hasSize && span instanceof MetricAffectingSpan)) {
-                        text.setSpan(span, 0, end, Spanned.SPAN_INCLUSIVE_INCLUSIVE);
-                    }
-                }
-                break;
-            }
-        }
+        TextComponentPatch.copyTextStyle(original, text, 0, end);
         Logger.printDebug(() -> {
+            if (!(original instanceof Spanned spanned)) {
+                return "Translation text has no spans";
+            }
+            final int length = spanned.length();
             List<String> spans = new ArrayList<>();
             for (CharacterStyle span : spanned.getSpans(0, length, CharacterStyle.class)) {
                 spans.add(span.getClass().getSimpleName() + "[" + spanned.getSpanStart(span)
@@ -356,10 +299,6 @@ public final class PostTranslatePatch {
                     + Arrays.toString(text.getSpans(0, end, CharacterStyle.class));
         });
         return text;
-    }
-
-    private static boolean isLinkOrImage(Object span) {
-        return span instanceof ClickableSpan || span instanceof ReplacementSpan;
     }
 
     @Nullable

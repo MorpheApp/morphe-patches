@@ -31,11 +31,16 @@ import app.morphe.patches.shared.MdxMediaRouteButtonPerformClickFingerprint
 import app.morphe.patches.music.shared.MedialibPlayerSeekToFingerprint
 import app.morphe.patches.music.video.mode.AudioVideoToggleFingerprint
 import app.morphe.patches.music.video.mode.audioVideoModePatch
+import app.morphe.patches.music.video.playerresponse.Hook
+import app.morphe.patches.music.video.playerresponse.addPlayerResponseMethodHook
+import app.morphe.patches.music.video.playerresponse.musicPlayerResponseMethodHookPatch
+import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -99,34 +104,44 @@ val crossfadePatch = patch(
         settingsPatch,
         versionCheckPatch,
         audioVideoModePatch,
+        mediaSessionHookPatch,
+        musicPlayerResponseMethodHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.AUDIO.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_music_crossfade_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
-                    SwitchPreference(
-                        key = "morphe_music_crossfade_enabled",
-                        tag = "app.morphe.extension.music.settings.preference.CrossfadeEnabledPreference"
-                    ),
+                    SwitchPreference("morphe_music_crossfade_enabled"),
                     ListPreference("morphe_music_crossfade_curve"),
                     NonInteractivePreference(
                         key = "morphe_music_crossfade_curve_preview",
+                        titleKey = null,
                         summaryKey = null,
                         tag = "app.morphe.extension.music.settings.preference.CrossfadeCurvePreference",
                     ),
                     ListPreference("morphe_music_crossfade_duration"),
-                    SwitchPreference("morphe_music_crossfade_on_skip", summary = true),
-                    SwitchPreference("morphe_music_crossfade_on_auto_advance", summary = true),
-                    SwitchPreference("morphe_music_crossfade_session_control", summary = true),
-                    SwitchPreference("morphe_music_crossfade_on_seek", summary = true),
+                    switchesDialogPreference(
+                        key = "morphe_music_crossfade_when",
+                        preferences = setOf(
+                            SwitchPreference("morphe_music_crossfade_on_skip"),
+                            SwitchPreference("morphe_music_crossfade_on_auto_advance"),
+                            SwitchPreference("morphe_music_crossfade_on_seek")
+                        )
+                    ),
                     ListPreference("morphe_music_crossfade_seek_duration"),
-                    SwitchPreference("morphe_music_crossfade_pause_fade", summary = true),
-                    SwitchPreference("morphe_music_crossfade_resume_fade", summary = true),
+                    SwitchPreference("morphe_music_crossfade_session_control", summary = true),
+                    switchesDialogPreference(
+                        key = "morphe_music_crossfade_pause_resume",
+                        preferences = setOf(
+                            SwitchPreference("morphe_music_crossfade_pause_fade"),
+                            SwitchPreference("morphe_music_crossfade_resume_fade")
+                        )
+                    ),
                     ListPreference("morphe_music_crossfade_pause_fade_duration"),
                     screenInfoPreferenceCategory(
                         key = "morphe_music_crossfade_about",
@@ -145,6 +160,16 @@ val crossfadePatch = patch(
         StopVideoFingerprint.method.addReturnEarlyHook(
             "p0, p1",
             "onBeforeStopVideo(Ljava/lang/Object;I)Z"
+        )
+
+        // Returns early for the playback of an outgoing player, the extension closes it later.
+        CloseSabrPlaybackFingerprint.method.addReturnEarlyHook(
+            "p0",
+            "onBeforeClosePlayback(Ljava/lang/Object;)Z"
+        )
+
+        addPlayerResponseMethodHook(
+            Hook.VideoId("$EXTENSION_CLASS->onPlayerRequest(Ljava/lang/String;)V")
         )
 
         // Runs before the dismissal's stopVideo(5), so that stop is let through instead of

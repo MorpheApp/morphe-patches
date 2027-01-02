@@ -10,10 +10,14 @@
 
 package app.morphe.extension.shared.patches;
 
+import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.Spanned;
+import android.text.style.CharacterStyle;
 import android.text.style.ClickableSpan;
 import android.text.style.ForegroundColorSpan;
+import android.text.style.MetricAffectingSpan;
+import android.text.style.ReplacementSpan;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.theme.ThemeColorPatch;
@@ -64,6 +68,82 @@ public final class TextComponentPatch {
         setSpanForegroundColor(destination);
 
         return destination;
+    }
+
+    /**
+     * Gives the range of a text the style of another text, such as the color and size of the original
+     * for its translation, which the app gives to the text as spans and not to the paint.
+     * Links and images are not used, as they are not in the new text.
+     */
+    public static void copyTextStyle(CharSequence source, Spannable destination, int start, int end) {
+        if (!(source instanceof Spanned spanned) || start >= end) {
+            return;
+        }
+        final int length = spanned.length();
+        boolean hasColor = false;
+        boolean hasSize = false;
+        for (CharacterStyle span : spanned.getSpans(0, length, CharacterStyle.class)) {
+            if (!isLinkOrImage(span) && isEntireTextSpan(spanned, span)) {
+                setTextStyleSpan(destination, span, start, end);
+                hasColor |= span instanceof ForegroundColorSpan;
+                hasSize |= span instanceof MetricAffectingSpan;
+            }
+        }
+        if (hasColor && hasSize) {
+            return;
+        }
+
+        // The color and the size of a letter, if the text is made of many parts, such as a text with links,
+        // which has the size of the text in each part and not in the paint. Otherwise, the new text
+        // would have the smaller size of the paint.
+        final int letter = findLetterOutsideOfLinks(spanned);
+        if (letter < 0) {
+            return;
+        }
+        for (CharacterStyle span : spanned.getSpans(letter, letter + 1, CharacterStyle.class)) {
+            if (isLinkOrImage(span) || isEntireTextSpan(spanned, span)) {
+                continue;
+            }
+            if ((!hasColor && span instanceof ForegroundColorSpan)
+                    || (!hasSize && span instanceof MetricAffectingSpan)) {
+                setTextStyleSpan(destination, span, start, end);
+            }
+        }
+    }
+
+    private static boolean isLinkOrImage(CharacterStyle span) {
+        return span instanceof ClickableSpan || span instanceof ReplacementSpan;
+    }
+
+    private static boolean isEntireTextSpan(Spanned text, CharacterStyle span) {
+        return text.getSpanStart(span) <= 0 && text.getSpanEnd(span) >= text.length();
+    }
+
+    /**
+     * @return The first letter that is not in a link, which has another color, such as the mention
+     *         at the start of a reply. The first letter if all are in links, or -1 if there is no letter.
+     */
+    private static int findLetterOutsideOfLinks(Spanned text) {
+        int firstLetter = -1;
+        for (int i = 0, length = text.length(); i < length; i++) {
+            if (Character.isLetter(text.charAt(i))) {
+                if (text.getSpans(i, i + 1, ClickableSpan.class).length == 0) {
+                    return i;
+                }
+                if (firstLetter < 0) {
+                    firstLetter = i;
+                }
+            }
+        }
+        return firstLetter;
+    }
+
+    /**
+     * A span has only one range in a text, so a span that the text already has is wrapped in another span.
+     */
+    private static void setTextStyleSpan(Spannable text, CharacterStyle span, int start, int end) {
+        text.setSpan(text.getSpanStart(span) >= 0 ? CharacterStyle.wrap(span) : span,
+                start, end, Spanned.SPAN_INCLUSIVE_INCLUSIVE);
     }
 
     /**

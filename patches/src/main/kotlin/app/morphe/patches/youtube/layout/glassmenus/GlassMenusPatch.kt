@@ -89,5 +89,5 @@ val glassMenusPatch = glassMenusPatch(
         }
     },
     useModernLithoColorHook = { is_21_30_or_greater },
-    preferenceScreen = PreferenceScreen.APPEARANCE,
+    preferenceScreen = PreferenceScreen.GLASS_MENUS,
 )

@@ -155,6 +155,9 @@ Esiste già"</string>
   <string name="morphe_sb_vote_failed_timeout">Impossibile votare il segmento (API scaduta)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Impossibile votare il segmento (stato: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Impossibile votare il segmento: %s</string>
+  <string name="morphe_sb_vote_submitted">Voto inviato a SponsorBlock</string>
+  <string name="morphe_sb_vote_downvote_submitted">Voto negativo inviato a SponsorBlock</string>
+  <string name="morphe_sb_vote_undo_submitted">Richiesta di rimozione voto inviata a SponsorBlock</string>
   <string name="morphe_sb_vote_category">Modifica categoria</string>
   <string name="morphe_sb_vote_no_segments">Non ci sono segmenti da votare</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -163,6 +166,8 @@ Esiste già"</string>
   <string name="morphe_sb_vote_segment_votes">Voti %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Bloccato</string>
+  <!-- Shown after the score of a segment that is hidden because the user downvoted it. -->
+  <string name="morphe_sb_vote_segment_hidden">Nascosto</string>
   <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
   <string name="morphe_sb_vote_chapter_title">Capitolo: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Scegli la categoria del segmento</string>

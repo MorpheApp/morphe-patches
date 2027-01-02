@@ -85,7 +85,8 @@ public final class OpenSystemShareSheetPatch {
         }
 
         try {
-            if (!handler.patch_isShareable()) {
+            // Quick buttons need the original event to load the post and run their action.
+            if (QuickButtonsPatch.isQuickButtonShareSheet(handler) || !handler.patch_isShareable()) {
                 return screenInitEvent;
             }
 

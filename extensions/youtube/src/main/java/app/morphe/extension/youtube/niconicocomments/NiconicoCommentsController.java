@@ -33,6 +33,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.shared.translation.ChatTranslator;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -48,6 +49,15 @@ public final class NiconicoCommentsController {
         ALL,
         TEXT_ONLY,
         EMOJI_ONLY,
+    }
+
+    /**
+     * The videos that comments with a time are shown on.
+     */
+    public enum TimedCommentsMode {
+        OFF,
+        WITHOUT_CHAT,
+        WITHOUT_CHAT_AND_REPLAY
     }
 
     private static final long SEEK_THRESHOLD_MS = 12_000;
@@ -436,6 +446,8 @@ public final class NiconicoCommentsController {
         view.setPictureInPicture(pictureInPicture);
         view.setCommentFontSizeSp(SeekBarPreference.clampToRange(getFontSizeSetting()));
         view.setCommentFontColor(getFontColor());
+        view.setTranslationColor(ChatTranslator.getTextColor(
+                Settings.NICONICO_COMMENTS_TRANSLATE_TEXT_COLOR, Settings.NICONICO_COMMENTS_TRANSLATE_COLOR));
         view.setCommentOpacityPercent(SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_OPACITY));
         view.setTravelDurationSeconds(SeekBarPreference.clampToRange(getTravelDurationSetting()));
         view.setDisplayAreaPercent(SeekBarPreference.clampToRange(getDisplayAreaSetting()));

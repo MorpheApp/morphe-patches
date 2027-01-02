@@ -98,7 +98,7 @@ internal object PostDetailPagerScreenConstructorFingerprint : Fingerprint(
 
 /**
  * Page selected callback of the post detail pager. The first field it reads is the id
- * of the selected post.
+ * of the selected post. If another post was selected, it updates the id and the page model.
  */
 internal object PostDetailPagerPageSelectedFingerprint : Fingerprint(
     definingClass = POST_DETAIL_PAGER_SCREEN_CLASS,
@@ -111,6 +111,15 @@ internal object PostDetailPagerPageSelectedFingerprint : Fingerprint(
             definingClass = POST_DETAIL_PAGER_SCREEN_CLASS,
             type = "Ljava/lang/String;",
             location = MatchFirst()
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = POST_DETAIL_PAGER_SCREEN_CLASS,
+            type = "Ljava/lang/String;"
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = POST_DETAIL_PAGER_SCREEN_CLASS
         ),
         fieldAccess(
             opcode = Opcode.SGET_OBJECT,

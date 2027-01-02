@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Перемістити вгору</string>
   <string name="morphe_settings_move_down">Перемістити вниз</string>
   <string name="morphe_settings_color_invalid">Недійсний колір</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Не є числом: %s</string>
   <string name="morphe_settings_restart_title">Потрібен перезапуск</string>
   <string name="morphe_settings_restart_dialog_message">Перезапустіть застосунок, щоб зміни набули чинності</string>
   <string name="morphe_settings_restart">Перезавантажити</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Пошук налаштувань</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s з %2$s увімкнено</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Залежить від: %s</string>
+  <string name="morphe_settings_depends_on_title">Залежить від</string>
   <string name="morphe_settings_search_bar_hint">Пошук %s</string>
   <string name="morphe_settings_search_idle_description">Пошук у налаштуваннях Morphe</string>
   <string name="morphe_settings_screen_info_title">Про Morphe</string>
@@ -100,7 +105,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_too_large_title">Налаштування занадто великі для копіювання</string>
   <string name="morphe_settings_copy_too_large_message">"Ваші налаштування занадто великі, щоб деякі клавіатури могли їх скопіювати, тому частина налаштувань може бути втрачена.
 
-Експортуйте налаштування у файл, щоб зберегти їх усі, або скопіюйте без найбільших налаштувань."</string>
+Експортуйте налаштування у файл, щоб зберегти їх усі, або скопіюйте без найбільших налаштувань"</string>
   <string name="morphe_settings_copy_without_large">Копіювати без найбільших</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Налаштування скопійовано, за винятком: %s</string>
@@ -248,11 +253,11 @@ Second \"item\" text"</string>
 
 Будь ласка, оновіть MicroG до найновішої версії v%2$s"</string>
   <string name="microg_dialog_ignore_text">Ігнорувати</string>
-  <string name="microg_dialog_conflict_message">"Встановлений MicroG не рекомендований Morphe:
+  <string name="microg_dialog_conflict_message">"Встановлений MicroG не рекомендується Morphe:
 
 %s
 
-Натисніть, щоб видалити його, потім знову відкрийте цей застосунок і встановіть MicroG RE"</string>
+Натисніть, щоб видалити його, потім знову відкрийте цей застосунок і встановіть Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Видалити</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG не має дозволу на роботу у фоновому режимі.

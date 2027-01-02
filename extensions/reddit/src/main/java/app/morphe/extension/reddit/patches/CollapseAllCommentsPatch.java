@@ -134,6 +134,20 @@ public final class CollapseAllCommentsPatch {
     /**
      * Injection point.
      */
+    public static void onButtonCreated(@Nullable Object action) {
+        PostButtonStylePatch.onCollapseButtonCreated(action);
+    }
+
+    /**
+     * Injection point.
+     */
+    public static float getButtonSpacing(float original) {
+        return PostButtonStylePatch.getButtonSpacing(original);
+    }
+
+    /**
+     * Injection point.
+     */
     public static int getCollapseAllIcon() {
         return ICON_CARET_UP_DOWN;
     }

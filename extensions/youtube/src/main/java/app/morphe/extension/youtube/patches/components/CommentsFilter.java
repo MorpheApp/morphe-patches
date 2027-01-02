@@ -10,6 +10,8 @@
 
 package app.morphe.extension.youtube.patches.components;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.net.Uri;
 import android.support.v7.widget.RecyclerView;
 import android.util.Base64;
@@ -74,6 +76,12 @@ public class CommentsFilter extends Filter {
      */
     private static final int COMMENT_THREAD_COMMANDS_ENTITY_TYPE = 79;
     private static final String COMMENT_THREAD_PATH = "comment_thread.e";
+    /** Texts that all comments use. */
+    private static final int COMMENT_SHARED_ENTITY_TYPE = 43;
+    private static final int COMMENT_SHARED_STRINGS_FIELD = 3;
+    private static final int COMMENT_SHARED_REPLY_FIELD = 20;
+    /** Menu and buttons of a comment. */
+    private static final int COMMENT_TOOLBAR_ENTITY_TYPE = 70;
     private static final int CONTINUATION_BASE64_FLAGS = Base64.URL_SAFE | Base64.NO_WRAP;
     private static final int ID_LIVE_CHAT_ACTION_PANEL =
             ResourceUtils.getIdentifierOrThrow(ResourceType.ID, "live_chat_action_panel");
@@ -100,6 +108,12 @@ public class CommentsFilter extends Filter {
             Utils.getFilterStrings(Settings.HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS);
     private static final DiscoveredNames commentsCarouselNames =
             new DiscoveredNames(Settings.HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS_DISCOVERED);
+
+    /**
+     * Text of the reply button in the app language, or null if the server did not send it yet.
+     */
+    @Nullable
+    private static volatile String commentReplyLabel;
 
     private final StringFilterGroup commentCardsIndicator;
     private final StringFilterGroup commentComposer;
@@ -689,6 +703,42 @@ public class CommentsFilter extends Filter {
     /**
      * Injection point.
      *
+     * @param entityType Field number of the payload in its mutation, the type of the entity.
+     */
+    public static byte[] addReplyToMenu(int entityType, byte[] payload) {
+        if ((entityType != COMMENT_SHARED_ENTITY_TYPE && entityType != COMMENT_TOOLBAR_ENTITY_TYPE)
+                || !Settings.SHOW_COMMENTS_MENU_REPLY.get()) {
+            return payload;
+        }
+
+        try {
+            if (entityType == COMMENT_SHARED_ENTITY_TYPE) {
+                List<ProtoNode> entity = ProtoNode.parse(payload);
+                ProtoNode reply = entity == null ? null : ProtoNode.field(
+                        ProtoNode.message(entity, COMMENT_SHARED_STRINGS_FIELD), COMMENT_SHARED_REPLY_FIELD);
+                if (reply != null && reply.isText()) {
+                    commentReplyLabel = reply.getText();
+                }
+                return payload;
+            }
+
+            String label = commentReplyLabel;
+            byte[] withReply = CommentsReplyMenuItem.add(payload,
+                    label == null ? str("morphe_comments_menu_reply_label") : label);
+            if (withReply != null) {
+                Logger.printDebug(() -> "Added Reply to the menu of a comment");
+                return withReply;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "addReplyToMenu failure", ex);
+        }
+
+        return payload;
+    }
+
+    /**
+     * Injection point.
+     *
      * @param continuation The continuation the live chat starts with.
      * @return The continuation of all messages, if the continuation is of top messages.
      */
@@ -711,6 +761,7 @@ public class CommentsFilter extends Filter {
                     CHAT_FILTER_MODE_FIELD
             );
             Long mode = filterMode == null ? null : filterMode.getVarint();
+            Logger.printInfo(() -> "Live chat initial filter mode: " + mode);
             if (mode == null || mode != CHAT_FILTER_MODE_TOP_MESSAGES) {
                 return continuation;
             }
@@ -722,12 +773,36 @@ public class CommentsFilter extends Filter {
                     ? CONTINUATION_BASE64_FLAGS
                     : CONTINUATION_BASE64_FLAGS | Base64.NO_PADDING;
             String allMessages = Base64.encodeToString(ProtoNode.write(message), flags);
-            Logger.printDebug(() -> "Live chat starts with all messages");
+            Logger.printInfo(() -> "Live chat starts with all messages");
             return urlEncoded ? Uri.encode(allMessages) : allMessages;
         } catch (Exception ex) {
             Logger.printException(() -> "setLiveChatInitialFilter failure", ex);
             return continuation;
         }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Logs the steps of the live chat, to find why it is blank. A request without a response means the
+     * response was dropped or never received. Uses {@link Logger#printInfo}, which keeps the log even if
+     * debugging is turned on after the chat was blank.
+     *
+     * @param event                 The step that starts now.
+     * @param state                 The state before the step: 0 = stopped, 1 = started, 2 = paused.
+     * @param awaitsFirstResponse   If the first response of the last request was not received yet.
+     * @param requester             The object that requests the messages. Its class depends on an A/B flag.
+     */
+    public static void logLiveChat(String event, int state, boolean awaitsFirstResponse, @Nullable Object requester) {
+        // A chat receives a response every few seconds. Only the first one tells if the chat is blank.
+        if (event.equals("response") && !awaitsFirstResponse) {
+            return;
+        }
+
+        Logger.printInfo(() -> "Live chat " + event + ", state: " + state
+                + ", awaits first response: " + awaitsFirstResponse
+                + ", requester: " + (requester == null ? null : requester.getClass().getName())
+                + ", player: " + PlayerType.getCurrent());
     }
 
     /**

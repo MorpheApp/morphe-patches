@@ -92,6 +92,7 @@ public final class RenderNextRelayoutPatch {
      */
     public static void onRenderNextTextDrawn(Object unit) {
         try {
+            LithoRelayoutPatch.notifyLithoViewMeasuredListener();
             if (LithoRelayoutPatch.isRelayoutScheduled()) {
                 return;
             }

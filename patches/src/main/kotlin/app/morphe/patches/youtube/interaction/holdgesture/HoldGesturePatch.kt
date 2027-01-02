@@ -73,7 +73,11 @@ val holdGesturePatch = patch(
                         titleKey = "morphe_swipe_zone_label_speed",
                         sorting = Sorting.UNSORTED,
                         preferences = setOf(
-                            SwitchPreference("morphe_hold_gesture_speed_swipe", summary = true),
+                            SwitchPreference(
+                                key = "morphe_hold_gesture_speed_swipe",
+                                summary = true,
+                                tag = "app.morphe.extension.youtube.settings.preference.HoldGestureSpeedSwipePreference"
+                            ),
                             ListPreference("morphe_hold_gesture_speed_step", titleKey = "morphe_speed_step_title"),
                             ListPreference("morphe_hold_gesture_speed_sensitivity"),
                             TextPreference("morphe_hold_gesture_speed_min", inputType = InputType.NUMBER_DECIMAL),

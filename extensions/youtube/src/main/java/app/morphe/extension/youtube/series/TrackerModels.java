@@ -10,8 +10,10 @@ package app.morphe.extension.youtube.series;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** Immutable read models shared by SQLite, planning and the UI. */
 public final class TrackerModels {
@@ -87,7 +89,9 @@ public final class TrackerModels {
             boolean hideWatched,
             boolean watchedOnAdvance,
             // Video to continue with if the saved episode was removed from the playlist, or empty.
-            String recoveryId) {
+            String recoveryId,
+            // Can contain videos that are no longer in the playlist.
+            Set<String> hiddenEpisodeIds) {
         public Series {
             List<Episode> ordered = new ArrayList<>(episodes);
             if (reverseOrder) Collections.reverse(ordered);
@@ -95,6 +99,29 @@ public final class TrackerModels {
             // Map.copyOf is API 30 and crashes lint's API check inside a compact constructor.
             //noinspection Java9CollectionFactory
             progress = Collections.unmodifiableMap(new HashMap<>(progress));
+            hiddenEpisodeIds = Collections.unmodifiableSet(new HashSet<>(hiddenEpisodeIds));
+        }
+
+        public boolean isHidden(String videoId) {
+            return hiddenEpisodeIds.contains(videoId);
+        }
+
+        /**
+         * @return If the episode is available and not hidden.
+         */
+        public boolean isPlayable(Episode e) {
+            return e.available && !isHidden(e.videoId);
+        }
+
+        /**
+         * @return The hidden episodes that can be restored. Hidden videos that are unavailable or no
+         *         longer in the playlist are not included, but stay hidden if they come back.
+         */
+        public List<Episode> hiddenEpisodes() {
+            List<Episode> hidden = new ArrayList<>();
+            for (Episode e : episodes)
+                if (e.available && isHidden(e.videoId)) hidden.add(e);
+            return hidden;
         }
 
         /**
@@ -107,7 +134,7 @@ public final class TrackerModels {
         public List<Episode> visibleEpisodes() {
             List<Episode> visible = new ArrayList<>();
             for (Episode e : episodes)
-                if (e.available && (!hideWatched || !progress(e.videoId).watched())) visible.add(e);
+                if (isPlayable(e) && (!hideWatched || !progress(e.videoId).watched())) visible.add(e);
             return visible;
         }
 
@@ -131,13 +158,13 @@ public final class TrackerModels {
 
         public int playableCount() {
             int count = 0;
-            for (Episode e : episodes) if (e.available) count++;
+            for (Episode e : episodes) if (isPlayable(e)) count++;
             return count;
         }
 
         public int watchedCount() {
             int count = 0;
-            for (Episode e : episodes) if (e.available && progress(e.videoId).watched()) count++;
+            for (Episode e : episodes) if (isPlayable(e) && progress(e.videoId).watched()) count++;
             return count;
         }
     }

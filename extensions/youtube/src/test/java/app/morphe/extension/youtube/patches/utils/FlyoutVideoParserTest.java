@@ -18,6 +18,7 @@ import org.junit.Test;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AccessibilityContext;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CollectionThumbnailViewModel;
@@ -313,10 +314,61 @@ public class FlyoutVideoParserTest {
         byte[] series = shelf(
                 "Space walk: episode 1", VIDEO_A,
                 "Space walk: episode 2", VIDEO_B);
-        assertEquals(VIDEO_A, FlyoutVideoParser.findVideoIdOfTitle(series, "Space walk: episode 1"));
-        assertEquals(VIDEO_B, FlyoutVideoParser.findVideoIdOfTitle(series, "Space walk: episode 2"));
+        assertEquals(VIDEO_A, FlyoutVideoParser.findVideoIdOfTitle(series, "Space walk: episode 1", List.of()));
+        assertEquals(VIDEO_B, FlyoutVideoParser.findVideoIdOfTitle(series, "Space walk: episode 2", List.of()));
         // The end of a title can be cut off or changed.
-        assertEquals(VIDEO_A, FlyoutVideoParser.findVideoIdOfTitle(series, "Space walk: episode one"));
+        assertEquals(VIDEO_A, FlyoutVideoParser.findVideoIdOfTitle(series, "Space walk: episode one", List.of()));
+    }
+
+    private static byte[] shelfCard(String title, String duration, String metadata, String videoId) throws Exception {
+        ByteArrayOutputStream texts = new ByteArrayOutputStream();
+        CodedOutputStream coded = CodedOutputStream.newInstance(texts);
+        coded.writeString(1, title);
+        coded.writeString(2, duration);
+        coded.writeString(3, metadata);
+        coded.flush();
+
+        ByteArrayOutputStream card = new ByteArrayOutputStream();
+        coded = CodedOutputStream.newInstance(card);
+        coded.writeByteArray(1, texts.toByteArray());
+        coded.writeString(2, title + " - " + duration + " - " + metadata);
+        coded.writeBytes(6, watchOnTap(videoId));
+        coded.flush();
+        return card.toByteArray();
+    }
+
+    private static byte[] shelfOfCards(byte[]... cards) throws Exception {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        CodedOutputStream coded = CodedOutputStream.newInstance(out);
+        for (byte[] card : cards) {
+            coded.writeByteArray(17, card);
+        }
+        coded.flush();
+        return out.toByteArray();
+    }
+
+    @Test
+    public void videosWithTheSameTitleFindTheirOwnVideo() throws Exception {
+        byte[] shelf = shelfOfCards(
+                shelfCard("Daily stream", "10:01", "1K views • 1 day ago", VIDEO_A),
+                shelfCard("Daily stream", "20:02", "1K views • 1 day ago", VIDEO_B));
+        assertEquals(VIDEO_A, FlyoutVideoParser.findVideoIdOfDescription(shelf,
+                "Daily stream - 10:01 - 1K views • 1 day ago"));
+        assertEquals(VIDEO_B, FlyoutVideoParser.findVideoIdOfDescription(shelf,
+                "Daily stream - 20:02 - 1K views • 1 day ago"));
+        assertEquals(VIDEO_A, FlyoutVideoParser.findVideoIdOfTitle(shelf, "Daily stream",
+                List.of("10:01", "Daily stream", "1K views • 1 day ago")));
+        assertEquals(VIDEO_B, FlyoutVideoParser.findVideoIdOfTitle(shelf, "Daily stream",
+                List.of("20:02", "Daily stream", "1K views • 1 day ago")));
+    }
+
+    @Test
+    public void descriptionsWithTheSameStartFindTheirOwnVideo() throws Exception {
+        byte[] shelf = shelfOfCards(
+                shelfCard("The big trip: part 1", "10:01", "1K views", VIDEO_A),
+                shelfCard("The big trip: part 2", "20:02", "2K views", VIDEO_B));
+        assertEquals(VIDEO_B, FlyoutVideoParser.findVideoIdOfDescription(shelf,
+                "The big trip: part 2 - 20:02 - 2K views"));
     }
 
     @Test
@@ -333,10 +385,10 @@ public class FlyoutVideoParserTest {
         byte[] shelf = shelf(
                 "宇宙の旅 (4K) [HDR]", VIDEO_A,
                 "C++ \\E .* étoiles", VIDEO_B);
-        assertEquals(VIDEO_A, FlyoutVideoParser.findVideoIdOfTitle(shelf, "宇宙の旅 (4K) [HDR]"));
-        assertEquals(VIDEO_B, FlyoutVideoParser.findVideoIdOfTitle(shelf, "C++ \\E .* étoiles"));
-        assertEquals("", FlyoutVideoParser.findVideoIdOfTitle(shelf, "• - "));
-        assertEquals("", FlyoutVideoParser.findVideoIdOfTitle(shelf, ""));
+        assertEquals(VIDEO_A, FlyoutVideoParser.findVideoIdOfTitle(shelf, "宇宙の旅 (4K) [HDR]", List.of()));
+        assertEquals(VIDEO_B, FlyoutVideoParser.findVideoIdOfTitle(shelf, "C++ \\E .* étoiles", List.of()));
+        assertEquals("", FlyoutVideoParser.findVideoIdOfTitle(shelf, "• - ", List.of()));
+        assertEquals("", FlyoutVideoParser.findVideoIdOfTitle(shelf, "", List.of()));
     }
 
     @Test

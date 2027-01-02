@@ -35,6 +35,7 @@ import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.shared.misc.videoformat.hookAdaptiveFormat
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
+import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
@@ -55,6 +56,7 @@ import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.SeekbarOnDrawFingerprint
+import app.morphe.patches.youtube.shared.hookVideoIntentInterceptor
 import app.morphe.patches.youtube.shared.openVideoIntentPatch
 import app.morphe.patches.youtube.shared.startVideoInformerPatch
 import app.morphe.patches.youtube.video.format.videoFormatPatch
@@ -96,6 +98,7 @@ val miniplayerPatch = patch(
         playerOverlayButtonsHookPatch,
         videoFormatPatch,
         openVideoIntentPatch,
+        commandRouterHookPatch,
         videoInformationPatch,
         fixProtoLibraryPatch,
     )
@@ -142,7 +145,6 @@ val miniplayerPatch = patch(
         preferences += SwitchPreference("morphe_miniplayer_hide_title")
         preferences += SwitchPreference("morphe_miniplayer_swipe_up_expand", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_docked", summary = true)
-        preferences += SwitchPreference("morphe_miniplayer_glass", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_disable_rounded_corners")
         preferences += SwitchPreference("morphe_miniplayer_hide_overlay_buttons")
         if (!is_21_32_or_greater) {
@@ -170,6 +172,10 @@ val miniplayerPatch = patch(
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = preferences
             )
+        )
+        PreferenceScreen.GLASS_PLACES.addPreferences(
+            SwitchPreference("morphe_miniplayer_glass", titleKey = "morphe_miniplayer_screen_title", summary = true),
+            SwitchPreference("morphe_miniplayer_tab_glass", summary = true)
         )
 
         fun MutableMethod.insertMiniplayerBooleanOverride(index: Int, methodName: String) {
@@ -199,6 +205,13 @@ val miniplayerPatch = patch(
             literal,
             "$EXTENSION_CLASS->$extensionMethod(Z)Z"
         )
+
+        // region Open videos after the player is dismissed.
+
+        // Without this the screen stays covered by the scrim of the dismissed player, which takes all the touches.
+        hookVideoIntentInterceptor("Lapp/morphe/extension/youtube/patches/LoadVideoPatch;", "openVideoAfterDismiss")
+
+        // endregion
 
         // region Disable resuming miniplayer (Continue watching)
 
@@ -556,6 +569,43 @@ val miniplayerPatch = patch(
 
         // endregion
 
+        // region Width after the window gets larger.
+
+        // The miniplayer gets smaller if it does not fit in the window, such as a floating window or
+        // split screen, but it stays small after the window gets larger again.
+        MiniplayerLayoutWidthFingerprint.let {
+            it.instructionMatches[3].getMethodCalled().apply {
+                findReturnIndicesReversed().forEach { index ->
+                    val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                    addInstructionsAtControlFlowLabel(
+                        index,
+                        "invoke-static { v$register }, $EXTENSION_CLASS->onDefaultWidthCalculated(I)V"
+                    )
+                }
+            }
+
+            it.method.apply {
+                val widthIndex = it.instructionMatches.first().index
+                val widthRegister = getInstruction<TwoRegisterInstruction>(widthIndex).registerA
+
+                addInstructions(
+                    widthIndex + 1,
+                    """
+                        invoke-static { v$widthRegister }, $EXTENSION_CLASS->getMiniplayerWidthToFit(I)I
+                        move-result v$widthRegister
+                    """
+                )
+
+                addInstruction(
+                    0,
+                    "invoke-static { p1, p2 }, $EXTENSION_CLASS->onMiniplayerLayout(II)V"
+                )
+            }
+        }
+
+        // endregion
+
         // region List rebuilt after exiting fullscreen.
 
         // After an orientation change a list is detached and attached again the next time its
@@ -686,6 +736,12 @@ val miniplayerPatch = patch(
             0,
             "invoke-static { p1 }, $EXTENSION_CLASS->" +
                     "enableOffScreenMiniplayerButtonPressed(Landroid/view/MotionEvent;)V"
+        )
+
+        NextGenWatchLayoutOnLayoutFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p0 .. p0 }, Lapp/morphe/extension/youtube/patches/MiniplayerTabGlassPatch;->" +
+                    "onWatchLayout(Landroid/view/ViewGroup;)V"
         )
 
         // endregion

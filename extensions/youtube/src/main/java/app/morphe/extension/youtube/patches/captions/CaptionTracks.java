@@ -192,6 +192,8 @@ public final class CaptionTracks {
     }
 
     @Nullable private static Delivery delivery;
+    /** If bilingual captions were on when the delivery was resolved. */
+    private static boolean deliveryDualEnabled;
     @Nullable
     private static NativeRequest nativeRequest;
 
@@ -388,7 +390,7 @@ public final class CaptionTracks {
             var policy = planned != null ? planned : track.automatic
                     ? StableCaptionBlockPolicy.parseSource(document) : StableCaptionBlockPolicy.parseManual(document);
             if (policy == null) return null;
-            if (!track.translated && dualEnabled()) {
+            if (!track.translated && dualEnabled(track.video)) {
                 // Parsing can precede selection. Matching explicit targets normally produce
                 // one provider role. Only warm that key here. intervals() always uses the
                 // installed delivery, including a manual override or an uploaded companion.
@@ -415,7 +417,11 @@ public final class CaptionTracks {
     }
 
     private static boolean dualEnabled() {
-        return hasSecondaryLanguage() && Settings.DUAL_CAPTIONS_ENABLED.get();
+        return dualEnabled(VideoInformation.getVideoId());
+    }
+
+    private static boolean dualEnabled(@Nullable String videoId) {
+        return hasSecondaryLanguage() && CaptionChannelMemory.isBilingualEnabledForVideo(videoId);
     }
 
     private static boolean ownsRendition(@Nullable PreferredCaptionLanguagePatch.NativeRendition selection) {
@@ -538,9 +544,9 @@ public final class CaptionTracks {
 
     static boolean dualCaptionEnabledForTrack(PreferredCaptionLanguagePatch.SubtitleManagerInterface manager,
                                               @Nullable Object track) {
-        if (!StableCaptionBlocks.isEnabled()) return false;
-        String video = CaptionOriginalLanguage.videoId(track);
+        if (!StableCaptionBlocks.isEnabled() || !CaptionChannelMemory.canEnableBilingual()) return false;
         String preference = Settings.SECONDARY_CAPTION_LANGUAGE.get();
+        String video = CaptionOriginalLanguage.secondaryVideoId(track, preference, manager);
         String secondary = secondaryLanguage(video, preference, manager);
         if (secondary == null) return false;
         if (!CaptionLanguage.isAppLanguage(preference) || CaptionLanguage.translationLanguage(secondary) != null)
@@ -553,7 +559,8 @@ public final class CaptionTracks {
     @Nullable
     private static String secondaryLanguage(@Nullable String videoId, String preference,
                                             @Nullable PreferredCaptionLanguagePatch.SubtitleManagerInterface manager) {
-        if (!Settings.DUAL_CAPTIONS_ENABLED.get() || !CaptionLanguage.hasSecondaryPreference(preference)) return null;
+        if (!CaptionChannelMemory.isBilingualEnabledForVideo(videoId)
+                || !CaptionLanguage.hasSecondaryPreference(preference)) return null;
         if (CaptionLanguage.isVideoLanguage(preference)) return CaptionOriginalLanguage.forSecondaryCaption(videoId, manager);
         // Preserve the actual tag until after native lookup. Providers support a smaller language set.
         return CaptionLanguage.isAppLanguage(preference) ? Requester.getAppLocale().stripExtensions().toLanguageTag() : preference;
@@ -564,21 +571,33 @@ public final class CaptionTracks {
      * The native selection is applied again, but a cached original track may not load again.
      */
     static void setDualCaptionsEnabled(boolean enabled) {
+        ChannelObserver.ensureRegistered();
         SelectionOwner owner;
         AcceptedSource previous;
         synchronized (CaptionTracks.class) {
             owner = installedSelection == null ? null : installedSelection.owner;
             if (!enabled) rememberPrimary();
-            Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
+            CaptionChannelMemory.saveBilingualChoice(installedSelection == null
+                    ? VideoInformation.getVideoId() : installedSelection.descriptor.video, enabled);
             previous = acceptedSource;
             // Revoke external work before native reselection, which may be delayed or reentrant.
-            if (!enabled && installedSelection != null) {
-                latestCapture = null;
-                invalidateTranslation();
-                resolveDelivery(installedSelection);
-            }
+            if (!enabled && installedSelection != null) revokeTranslation();
         }
 
+        applyDualCaptions(owner, previous, enabled);
+    }
+
+    private static void revokeTranslation() {
+        latestCapture = null;
+        invalidateTranslation();
+        resolveDelivery(installedSelection);
+    }
+
+    /**
+     * Selects the captions again after bilingual captions were turned on or off.
+     */
+    private static void applyDualCaptions(@Nullable SelectionOwner owner, @Nullable AcceptedSource previous,
+                                          boolean enabled) {
         refreshCaptionSelection(owner);
         // Never read a different player's position to resume a cached document.
         var player = owner == null ? null : owner.catalog.player;
@@ -598,6 +617,65 @@ public final class CaptionTracks {
         // A cached styled track may already be selected, including when both outputs are translations.
         if (enabled) reloadUploaded(owner, null);
         controlsChanged();
+    }
+
+    /**
+     * Registers the observer once, and only if it is needed. Unit tests cannot load VideoInformation.
+     */
+    private static final class ChannelObserver {
+        static {
+            VideoInformation.onChannelIdChange.addObserver(ignored -> {
+                if (CaptionChannelMemory.isBilingualMemoryEnabled()) {
+                    resumeSelection(VideoInformation.getLoadedVideoId());
+                }
+            });
+        }
+
+        static void ensureRegistered() {
+            // Triggers class initialization once.
+        }
+    }
+
+    /**
+     * YouTube can select the captions before the channel of the video is known. The track was then chosen
+     * for the default switch, so choose it again if the channel has another choice.
+     */
+    private static void applyChannelBilingualChoice() {
+        try {
+            SelectionOwner owner;
+            AcceptedSource previous;
+            final boolean enabled;
+            synchronized (CaptionTracks.class) {
+                var selection = installedSelection;
+                if (selection == null || !isSelectedVideo(VideoInformation.getLoadedVideoId())
+                        || !ownsSelection(selection.owner)) return;
+                owner = selection.owner;
+                var manager = owner.catalog.manager.get();
+                if (manager == null) return;
+
+                enabled = dualEnabled(selection.descriptor.video);
+                if (enabled == deliveryDualEnabled) {
+                    // The track can still be the one of the other choice. Bilingual captions select an original
+                    // track and translate it, and a single language selects the translation of YouTube.
+                    String target = requestedTarget(manager, selection.descriptor);
+                    final boolean suitable = enabled
+                            ? !selection.descriptor.translated
+                                    || !dualCaptionEnabledForTrack(manager, selection.nativeTrack)
+                            : target == null || target.equals(selection.descriptor.nativeLanguage);
+                    if (suitable) return;
+                }
+                if (selection != installedSelection) return;
+
+                previous = acceptedSource;
+                if (!enabled) {
+                    rememberPrimary();
+                    revokeTranslation();
+                }
+            }
+            applyDualCaptions(owner, previous, enabled);
+        } catch (Exception ex) {
+            Logger.printException(() -> "applyChannelBilingualChoice failure", ex);
+        }
     }
 
     @Nullable
@@ -666,15 +744,31 @@ public final class CaptionTracks {
      */
     public static void onVideoId(@Nullable String id) {
         if (!StableCaptionBlocks.isEnabled()) return;
+        ChannelObserver.ensureRegistered();
         try {
             synchronized (CaptionTracks.class) {
-                var waiting = waitingForForeground;
-                if (waiting != null && id != null) UploadQueue.main.post(() -> resumeForeground(waiting, id));
+                if (id != null) resumeSelection(id);
                 retireOtherVideo(id);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onVideoId failure", ex);
         }
+    }
+
+    /**
+     * Must be called when the video or the channel of the player in front becomes known.
+     */
+    private static synchronized void resumeSelection(String video) {
+        var waiting = waitingForForeground;
+        if (waiting == null && !CaptionChannelMemory.isBilingualMemoryEnabled()) return;
+        UploadQueue.main.post(() -> {
+            if (waiting != null) resumeForeground(waiting, video);
+            if (CaptionChannelMemory.isBilingualMemoryEnabled()) {
+                CaptionChannelMemory.savePendingBilingualChoice();
+                applyChannelBilingualChoice();
+                controlsChanged();
+            }
+        });
     }
 
     private static void resumeForeground(SelectionOwner waiting, String video) {
@@ -688,7 +782,7 @@ public final class CaptionTracks {
                 var committed = manager.patch_getSelectedCaptionTrack();
                 if (!video.equals(CaptionOriginalLanguage.videoId(committed)) || waiting != waitingForForeground) return;
                 waitingForForeground = null;
-                if (!dualEnabled()) {
+                if (!dualEnabled(video)) {
                     // Keep the handler for a later menu action. The native source is already loading.
                     select(handler, committed);
                     return;
@@ -719,6 +813,7 @@ public final class CaptionTracks {
      */
     public static void onSelectedTrack(Object owner, @Nullable Object object) {
         if (!StableCaptionBlocks.isEnabled() || !(owner instanceof CaptionTrackHandlerInterface handler)) return;
+        ChannelObserver.ensureRegistered();
         try {
             Delivery selected;
             synchronized (CaptionTracks.class) {
@@ -1242,6 +1337,7 @@ public final class CaptionTracks {
         var manager = selection.owner.catalog.manager.get();
         String preference = Settings.SECONDARY_CAPTION_LANGUAGE.get();
         String secondary = secondaryLanguage(track.video, preference, manager);
+        deliveryDualEnabled = dualEnabled(track.video);
         if (secondary == null || track.translated) {
             // Remembered intent may guide the native selector, but is never a single-lane provider grant.
             return installDelivery(track.nativeLanguage, null, false, null, null);
@@ -1267,7 +1363,7 @@ public final class CaptionTracks {
         if (catalog == null) catalog = List.of();
         var first = explicit || selected ? null : findUploadedTrack(catalog, target, app, track.video);
         var second = original ? findOriginalSecondaryTrack(catalog, track.video, secondary, target)
-                : findUploadedTrack(catalog, secondary, CaptionLanguage.isAppLanguage(preference), track.video);
+                : findUploadedTrack(catalog, secondary, CaptionLanguage.isAppLanguage(preference), track.video, primary);
         if (first != null && first.matches(track)) first = null;
         if (second != null && (second.matches(track)
                 || CaptionLanguage.sameLanguage(second.source.metadataLanguage, target))) second = null;
@@ -1304,6 +1400,13 @@ public final class CaptionTracks {
     static UploadedCandidate findUploadedTrack(
             List<PreferredCaptionLanguagePatch.CaptionTrackInterface> catalog, String language,
             boolean appLanguage, String video) {
+        return findUploadedTrack(catalog, language, appLanguage, video, null);
+    }
+
+    @Nullable
+    static UploadedCandidate findUploadedTrack(
+            List<PreferredCaptionLanguagePatch.CaptionTrackInterface> catalog, String language,
+            boolean appLanguage, String video, @Nullable String primary) {
         String target = CaptionLanguage.normalizeLanguageCode(language);
         String fallback = null;
         if (appLanguage && target.indexOf('-') >= 0) {
@@ -1312,6 +1415,8 @@ public final class CaptionTracks {
             if (script.isEmpty() || script.equals(Locale.forLanguageTag(key).getScript())) fallback = key;
         }
 
+        // Only a distinct companion can use a regional upload in place of provider translation.
+        boolean regional = primary != null && !primary.equals(target) && target.indexOf('-') < 0;
         // Retain the first qualified fallback, but let any exact file win.
         UploadedCandidate alternative = null;
         for (var item : catalog) {
@@ -1319,7 +1424,9 @@ public final class CaptionTracks {
             String metadata = track.patch_getLanguageCode();
             String tag = CaptionLanguage.normalizeLanguageCode(metadata);
             final boolean exact = tag.equals(target);
-            if (!exact && (alternative != null || !tag.equals(fallback) && !CaptionLanguage.sameLanguage(tag, target))) continue;
+            if (!exact && (alternative != null || !tag.equals(fallback)
+                    && !CaptionLanguage.sameLanguage(tag, target)
+                    && !(regional && CaptionLanguage.isRegionalVariant(tag, target)))) continue;
             var fields = AutoTranslateCaptionsPatch.captionParameters(track.patch_getUrl());
             if (fields == null || !video.equals(fields.get("v")) || fields.containsKey("tlang") || fields.containsKey("kind")) continue;
             String id = sourceIdentity(track, fields);

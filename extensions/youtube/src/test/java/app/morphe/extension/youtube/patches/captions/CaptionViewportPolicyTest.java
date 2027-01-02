@@ -282,6 +282,17 @@ public class CaptionViewportPolicyTest {
     }
 
     @Test
+    public void onlyAutomaticPlansCanBridgeAPixelOfRounding() {
+        assertTrue(CaptionViewportPolicy.compatiblePlanWidth(1884, 869, 1885, 869));
+        assertTrue(CaptionViewportPolicy.compatiblePlanWidth(1885, 869, 1884, 869));
+        assertFalse(CaptionViewportPolicy.compatiblePlanWidth(1884, 869, 1886, 869));
+        assertFalse(CaptionViewportPolicy.compatiblePlanWidth(1884, 869, 1884, 870));
+        assertTrue(CaptionViewportPolicy.compatiblePlanWidth(869, 869, 869, 869));
+        assertFalse(CaptionViewportPolicy.compatiblePlanWidth(870, 869, 869, 869));
+        assertFalse(CaptionViewportPolicy.compatiblePlanWidth(869, 869, 870, 869));
+    }
+
+    @Test
     public void measuredWindowFitsBothVideoEdgesAfterCentering() {
         var video = new CaptionViewportPolicy.Bounds(245.5f, 0, 1685.5f, 1080);
         int width = CaptionViewportPolicy.limitWindowWidth(1920, video.pixelWidth(), 42, 100);

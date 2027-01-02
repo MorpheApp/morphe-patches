@@ -47,8 +47,8 @@ import app.morphe.extension.youtube.settings.Settings;
  * "Unwatched" chip at the end of the sort chips of the Videos tab of a channel, such as "Latest" and "Popular".
  * <p>
  * The chip bar is a Litho view that can not have other views added, so the chip is drawn over the content
- * of the activity and follows the chip bar before every frame. The end padding of the chip bar
- * is increased so its last chips can scroll out from under the chip.
+ * of the page, below the player and the miniplayer, and follows the chip bar before every frame.
+ * The end padding of the chip bar is increased so its last chips can scroll out from under the chip.
  */
 public final class UnwatchedChannelButton {
 
@@ -58,6 +58,12 @@ public final class UnwatchedChannelButton {
     private static final long CHIP_BAR_SEARCH_INTERVAL_MS = 50;
 
     private static final int CHIP_BAR_MAX_HEIGHT = Dim.dp(96);
+
+    /**
+     * Holds the shown pages. The player is drawn over it.
+     */
+    private static final int PAGE_CONTAINER_ID =
+            ResourceUtils.getIdentifier(ResourceType.ID, "pane_fragment_container");
 
     private static final ByteArrayFilterGroup channelChipBarElement = new ByteArrayFilterGroup(
             null,
@@ -257,10 +263,19 @@ public final class UnwatchedChannelButton {
             return;
         }
 
+        ViewParent page = chipBar.getParent();
+        while (page != null && !(page instanceof FrameLayout layout && layout.getId() == PAGE_CONTAINER_ID)) {
+            page = page.getParent();
+        }
+        if (page == null) {
+            Logger.printDebug(() -> "Page container of the channel chip bar not found");
+            return;
+        }
+
         if (previous != null) {
             previous.remove();
         }
-        chips.put(chipBar, new Chip(root, chipBar, channelId));
+        chips.put(chipBar, new Chip(root, (FrameLayout) page, chipBar, channelId));
         // Hides the toolbar button.
         UnwatchedVideosButton.refresh();
     }
@@ -288,13 +303,15 @@ public final class UnwatchedChannelButton {
 
     private static final class Chip {
         final String channelId;
+        /** Has the listener of the frames, as it is attached for as long as the window. */
         final WeakReference<FrameLayout> rootRef;
+        final WeakReference<FrameLayout> pageRef;
         final WeakReference<ViewGroup> chipBarRef;
         final WeakReference<TextView> chipRef;
         final int originalPaddingEnd;
 
         final Rect visibleBounds = new Rect();
-        final int[] rootLocation = new int[2];
+        final int[] pageLocation = new int[2];
         final int[] chipBarLocation = new int[2];
 
         final ViewTreeObserver.OnPreDrawListener follower = () -> {
@@ -304,13 +321,14 @@ public final class UnwatchedChannelButton {
 
         final View.OnAttachStateChangeListener chipBarAttachListener;
 
-        Chip(FrameLayout root, ViewGroup chipBar, String channelId) {
+        Chip(FrameLayout root, FrameLayout page, ViewGroup chipBar, String channelId) {
             this.channelId = channelId;
             rootRef = new WeakReference<>(root);
+            pageRef = new WeakReference<>(page);
             chipBarRef = new WeakReference<>(chipBar);
             originalPaddingEnd = chipBar.getPaddingEnd();
 
-            TextView chip = new TextView(root.getContext());
+            TextView chip = new TextView(page.getContext());
             chipRef = new WeakReference<>(chip);
             chip.setTag(CHIP_TAG);
             chip.setText(str("morphe_unwatched_videos_chip"));
@@ -327,7 +345,7 @@ public final class UnwatchedChannelButton {
                     UnwatchedVideosButton.toggle(bar);
                 }
             });
-            root.addView(chip, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+            page.addView(chip, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                     Dim.dp(34), Gravity.TOP | Gravity.START));
             root.getViewTreeObserver().addOnPreDrawListener(follower);
 
@@ -367,10 +385,10 @@ public final class UnwatchedChannelButton {
         }
 
         void update() {
-            FrameLayout root = rootRef.get();
+            FrameLayout page = pageRef.get();
             ViewGroup chipBar = chipBarRef.get();
             TextView chip = chipRef.get();
-            if (root == null || chipBar == null || chip == null) {
+            if (page == null || chipBar == null || chip == null) {
                 remove();
                 return;
             }
@@ -389,13 +407,13 @@ public final class UnwatchedChannelButton {
             }
 
             chipBar.getLocationInWindow(chipBarLocation);
-            root.getLocationInWindow(rootLocation);
+            page.getLocationInWindow(pageLocation);
             final int width = chip.getWidth();
             final int x = ViewDirection.isRightToLeft(chipBar)
                     ? Dim.dp8
                     : chipBar.getWidth() - width - Dim.dp8;
-            chip.setX(chipBarLocation[0] - rootLocation[0] + x);
-            chip.setY(chipBarLocation[1] - rootLocation[1] + (chipBar.getHeight() - chip.getHeight()) / 2f);
+            chip.setX(chipBarLocation[0] - pageLocation[0] + x);
+            chip.setY(chipBarLocation[1] - pageLocation[1] + (chipBar.getHeight() - chip.getHeight()) / 2f);
 
             if (width > 0) {
                 setChipBarPaddingEnd(chipBar, originalPaddingEnd + width + Dim.dp16);
@@ -430,10 +448,12 @@ public final class UnwatchedChannelButton {
             FrameLayout root = rootRef.get();
             if (root != null) {
                 root.getViewTreeObserver().removeOnPreDrawListener(follower);
-                TextView chip = chipRef.get();
-                if (chip != null) {
-                    root.removeView(chip);
-                }
+            }
+
+            FrameLayout page = pageRef.get();
+            TextView chip = chipRef.get();
+            if (page != null && chip != null) {
+                page.removeView(chip);
             }
 
             ViewGroup chipBar = chipBarRef.get();

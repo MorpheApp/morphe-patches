@@ -10,6 +10,7 @@
 
 package app.morphe.extension.youtube.patches.components;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
@@ -31,6 +32,8 @@ public final class DescriptionComponentsFilter extends Filter {
 
     private final StringFilterGroup askGeminiButton;
     private final ByteArrayFilterGroup askGeminiButtonBuffer;
+    private final StringFilterGroup askLearnButton;
+    private final ByteArrayFilterGroup askLearnButtonBuffer;
     private final StringFilterGroup attributesSection;
     private final ByteArrayFilterGroup attributesSectionBuffer;
     private final ByteArrayFilterGroup podcastSectionBuffer;
@@ -64,6 +67,17 @@ public final class DescriptionComponentsFilter extends Filter {
         askGeminiButtonBuffer = new ByteArrayFilterGroup(
                 Settings.HIDE_ASK_GEMINI_BUTTON,
                 "com.google.android.apps.bard"
+        );
+
+        // Ask button at the bottom of the Learn panel. The component is a generic button,
+        // so only match the button that opens the Ask panel.
+        askLearnButton = new StringFilterGroup(
+                Settings.HIDE_ASK_SECTION,
+                "cell_button.e"
+        );
+        askLearnButtonBuffer = new ByteArrayFilterGroup(
+                null,
+                "PAyouchat"
         );
 
         StringFilterGroup askSection = new StringFilterGroup(
@@ -242,6 +256,7 @@ public final class DescriptionComponentsFilter extends Filter {
         addPathCallbacks(
                 aiGeneratedVideoSummarySection,
                 askGeminiButton,
+                askLearnButton,
                 askSection,
                 attributesSection,
                 correctionsSection,
@@ -283,6 +298,15 @@ public final class DescriptionComponentsFilter extends Filter {
         if (!EngagementPanel.isDescription() && !(PlayerType.getCurrent().isMaximizedOrFullscreen() ||
                 LayoutReloadObserverPatch.isActionBarVisible.get() || ShortsPlayerState.isOpen())) {
             return false;
+        }
+
+        if (matchedGroup == askLearnButton) {
+            final boolean opensAskPanel = askLearnButtonBuffer.check(buffer).isFiltered();
+            if (!opensAskPanel) {
+                Logger.printDebug(() -> "Button does not open the Ask panel, last opened panel: "
+                        + EngagementPanel.getLastOpenedPanelId() + " path: " + path);
+            }
+            return opensAskPanel;
         }
 
         if (matchedGroup == attributesSection) {

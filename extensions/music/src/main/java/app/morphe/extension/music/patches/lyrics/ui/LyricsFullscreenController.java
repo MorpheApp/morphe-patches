@@ -20,14 +20,12 @@ import android.graphics.PixelFormat;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
-import android.media.AudioManager;
 import android.os.Build;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.DisplayCutout;
 import android.view.Gravity;
-import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -52,6 +50,7 @@ import app.morphe.extension.music.patches.lyrics.derive.CoverStyleConfig;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.MediaSessionPatch;
 import app.morphe.extension.shared.ui.Dim;
 
 @SuppressWarnings("deprecation")
@@ -100,8 +99,8 @@ final class LyricsFullscreenController {
     private final AnimatedArtworkPatch.ArtworkFileListener artworkFileListener =
             this::onArtworkFileChanged;
     private final View.OnTouchListener coverTouchListener = (v, event) -> {
-        if (onCoverTouch(v, event) && !v.performClick()) {
-            dispatchMediaKey(v.getContext(), KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE);
+        if (onCoverTouch(event) && !v.performClick()) {
+            MediaSessionPatch.togglePlayPause();
         }
         return true;
     };
@@ -250,7 +249,7 @@ final class LyricsFullscreenController {
     void onLyricsChanged() {
         if (!isFullscreen) return;
         updateArtwork();
-        applyFullscreenBackground();
+        panel.applyBackground();
         if (splitActive && coverEnabled()) {
             refreshTrackInfo();
             File file = AnimatedArtworkPatch.currentArtworkFile();
@@ -274,7 +273,7 @@ final class LyricsFullscreenController {
         }
         if (manager.getCurrentArtworkBitmap() != shownArtwork) {
             updateArtwork();
-            applyFullscreenBackground();
+            panel.applyBackground();
         }
     }
 
@@ -289,31 +288,40 @@ final class LyricsFullscreenController {
 
     private void enter() {
         Activity activity = Utils.getActivity();
+        if (activity == null) return;
+        // Has no parent if the view was only created for fullscreen.
         ViewGroup parent = (ViewGroup) panel.getParent();
-        if (activity == null || parent == null) return;
         originalParent = parent;
-        originalIndex = parent.indexOfChild(panel);
         originalParams = panel.getLayoutParams();
         originalPanelBackground = panel.getBackground();
         entityPanelBackground = findEntityPanelBackground(parent);
-        parent.removeView(panel);
+        if (parent != null) {
+            originalIndex = parent.indexOfChild(panel);
+            parent.removeView(panel);
+        }
+        // Set before the panel is attached, because then it removes itself if another panel is open.
+        isFullscreen = true;
         ViewGroup content = activity.findViewById(android.R.id.content);
         content.addView(panel, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         panel.bringToFront();
-        panel.setFocusable(true);
-        panel.requestFocus();
         // Removing the panel from its old parent clears its keep-screen-on flag.
         LyricsPanelInstaller.updateKeepScreenOnAfterReparent(panel);
-        isFullscreen = true;
+        // The panel is hidden if the lyrics panel is closed, and a hidden view cannot take the
+        // focus that it needs to get the Back key.
+        panel.syncOverlay();
+        panel.setFocusable(true);
+        panel.requestFocus();
+        panel.updateBackCallback();
         applyTextColorOverride();
         panel.applyTextSize();
+        panel.applySurfaceFont();
         panel.applyLyricColors();
         applyCoverInfoColors();
         applyButtonLook();
         hideToolbar();
         setSystemBarsHidden(true);
-        applyFullscreenBackground();
+        panel.applyBackground();
         applyLayout();
         panel.recenterOnCurrentLineAfterLayout();
     }
@@ -344,6 +352,7 @@ final class LyricsFullscreenController {
     }
 
     private void restorePanelAfterFullscreen() {
+        panel.updateBackCallback();
         panel.setBackground(originalPanelBackground);
         originalPanelBackground = null;
         entityPanelBackground = null;
@@ -359,7 +368,7 @@ final class LyricsFullscreenController {
 
     /** Copies the entity-colored background of the app panel this view is installed into. */
     @Nullable
-    private static Drawable findEntityPanelBackground(View view) {
+    private static Drawable findEntityPanelBackground(@Nullable View view) {
         View current = view;
         while (current != null && current.getId() != android.R.id.content) {
             Drawable background = current.getBackground();
@@ -378,33 +387,15 @@ final class LyricsFullscreenController {
         return null;
     }
 
-    void applyFullscreenBackground() {
-        if (!isFullscreen) {
-            return;
-        }
-        panel.setDynamicBackgroundFullscreen(true);
-        boolean artworkShown = panel.syncAnimatedArtworkBackground();
-        Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
-        Bitmap photo = LyricsBackgroundStyle.getCachedSurfacePhoto(panel.getContext(), true);
-        boolean showBlurMesh = !artworkShown
-                && LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(true, artwork, photo);
-        if (artworkShown) {
-            panel.setBackground(null);
-            panel.setDynamicBackgroundVisibility(View.GONE);
-        } else if (showBlurMesh) {
-            // Fullscreen reparents the panel to the content view, losing the app panel that
-            // carried the entity color. Reuse the color captured on entry, not the Morphe
-            // theme color, which is black by default and was the reason this stayed black.
-            panel.setBackground(entityPanelBackground != null
-                    ? entityPanelBackground
-                    : LyricsBackgroundStyle.createThemeBackground());
-            panel.setDynamicBackgroundVisibility(
-                    LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(true, photo)
-                            ? View.VISIBLE : View.GONE);
-        } else {
-            panel.setBackground(LyricsBackgroundStyle.createSurfaceBackground(true, artwork, photo));
-            panel.setDynamicBackgroundVisibility(View.GONE);
-        }
+    /**
+     * @return The background below the dynamic one. Fullscreen reparents the panel to the content
+     * view, losing the app panel that carried the entity color, so this is the color captured on
+     * entry, and not the color of the theme, which is black by default.
+     */
+    Drawable dynamicBackgroundBase() {
+        return entityPanelBackground != null
+                ? entityPanelBackground
+                : LyricsBackgroundStyle.createThemeBackground();
     }
 
     /** Landscape cover labels follow the same text color as the lyrics. */
@@ -635,7 +626,7 @@ final class LyricsFullscreenController {
     /**
      * Handles cover touch gestures and returns {@code true} if the gesture was a tap.
      */
-    private boolean onCoverTouch(View v, MotionEvent event) {
+    private boolean onCoverTouch(MotionEvent event) {
         panel.requestDisallowInterceptTouchEvent(true);
         switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
@@ -652,8 +643,8 @@ final class LyricsFullscreenController {
                     return true;
                 }
                 if (Math.abs(dx) > Dim.dp(40) && Math.abs(dx) > Math.abs(dy) * 1.4f) {
-                    dispatchMediaKey(v.getContext(),
-                            dx < 0 ? KeyEvent.KEYCODE_MEDIA_NEXT : KeyEvent.KEYCODE_MEDIA_PREVIOUS);
+                    if (dx < 0) MediaSessionPatch.skipToNext();
+                    else MediaSessionPatch.skipToPrevious();
                 } else if (Math.abs(dy) > Dim.dp(40) && Math.abs(dy) > Math.abs(dx) * 1.4f) {
                     toggleTrackInfo();
                 } else return Math.abs(dx) < Dim.dp(12) && Math.abs(dy) < Dim.dp(12)
@@ -662,19 +653,6 @@ final class LyricsFullscreenController {
             }
             default:
                 return false;
-        }
-    }
-
-    private static void dispatchMediaKey(Context context, int keyCode) {
-        if (!(context.getSystemService(Context.AUDIO_SERVICE) instanceof AudioManager audio)) {
-            return;
-        }
-        try {
-            long now = SystemClock.uptimeMillis();
-            audio.dispatchMediaKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0));
-            audio.dispatchMediaKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0));
-        } catch (Exception ex) {
-            Logger.printException(() -> "Could not dispatch cover playback key", ex);
         }
     }
 
@@ -1070,7 +1048,7 @@ final class LyricsFullscreenController {
         @Override
         public boolean performClick() {
             super.performClick();
-            dispatchMediaKey(getContext(), KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE);
+            MediaSessionPatch.togglePlayPause();
             return true;
         }
     }

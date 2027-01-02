@@ -62,13 +62,20 @@ final class LyricsLineView extends TextView {
      * A background vocal opens over about this long when its lead line comes up, unless the
      * scroll sets its own time.
      */
-    private static final long SECONDARY_EXPAND_MILLISECONDS = 400;
+    static long SECONDARY_EXPAND_MILLISECONDS = 400;
     /** A closed background vocal is drawn this much smaller, so it grows out of its lead line. */
     private static final float SECONDARY_CLOSED_SCALE = 0.80f;
     /** Room between a background vocal and its lead line. */
-    private static final int SECONDARY_SPACING_PX = Dim.dp(8);
+    static int SECONDARY_SPACING_PX = Dim.dp(8);
     /** A line look change runs at least this long. */
-    public static final int LINE_VISIBILITY_MS = 250;
+    public static int LINE_VISIBILITY_MS = 250;
+
+    static void onTuningChanged() {
+        LyricsTuningConfig.Typography typo = LyricsTuningConfig.get().typography();
+        SECONDARY_EXPAND_MILLISECONDS = typo.secondaryExpandMs();
+        SECONDARY_SPACING_PX = Dim.dp(typo.secondarySpacingDp());
+        LINE_VISIBILITY_MS = (int) typo.lineVisibilityMs();
+    }
 
     private List<WordTiming> wordTimings = Collections.emptyList();
     private List<WordTiming> readingTimings = Collections.emptyList();
@@ -320,7 +327,7 @@ final class LyricsLineView extends TextView {
     /** Sung ahead of its lead line, so it sits above it and opens upwards. */
     private boolean bgBeforeMain;
     private boolean isRightAligned;
-    /** Apple's centred vocal, whose row ignores the duet alignment. */
+    /** Apple's centered vocal, whose row ignores the duet alignment. */
     private boolean isCentered;
     /** How far a background vocal is open. Its measured height follows this. */
     private float secondaryFraction = 1f;
@@ -959,7 +966,7 @@ final class LyricsLineView extends TextView {
         lookToScale = targetScale;
         fadeTargetAlpha = targetAlpha;
 
-        final boolean springScrollOn = Settings.LYRICS_SPRING_SCROLL.get();
+        final boolean springScrollOn = Settings.LYRICS_SCROLL_ANIMATION.get().isSpring();
         final int baseAlphaMs = springScrollOn ? 750 : 350;
         final int baseScaleMs = springScrollOn ? 800 : 350;
         final int alphaMs = Math.max(1, (int) (baseAlphaMs + staggerDelayMs));
@@ -1021,7 +1028,7 @@ final class LyricsLineView extends TextView {
     }
 
     /**
-     * Stops a look change where it is. Cleared first, or the cancelled animator's end listener
+     * Stops a look change where it is. Cleared first, or the canceled animator's end listener
      * settles the old target and the next change starts from there.
      */
     private void cancelLineLookAnimator() {
@@ -1828,7 +1835,8 @@ final class LyricsLineView extends TextView {
                     Math.max(layout.getPrimaryHorizontal(snappedStart), lineLeft), lineRight);
             final boolean isSmallRegion = (romaStart >= 0 && s >= romaStart && s < romaEnd)
                     || (transStart >= 0 && s >= transStart && s < transEnd);
-            final float sizeScale = isSmallRegion ? LyricsSpanBuilder.TRANSLATION_RELATIVE_SIZE : 1.0f;
+            final float sizeScale = isSmallRegion
+                    ? LyricsTuningConfig.get().typography().translationRelativeSize() : 1.0f;
             final boolean containsRtl = ScriptDetector.containsRtl(text.subSequence(s, e));
             final boolean isRtl = (!isSmallRegion || containsRtl) && (isRightToLeftLine(layout, line) || containsRtl);
             final int lineVisibleEnd = layout.getLineVisibleEnd(line);
@@ -2616,7 +2624,7 @@ final class LyricsLineView extends TextView {
                     (rtlRomaFullBrightness ? sungMainAlphaFactor : sungReadingAlphaFactor)
                             * romaReveal) << 24);
             // A main run holding none of the line's words has no word to light it, so it would sit in
-            // the unsung colour for the whole line and then jump white at the last word. Drawn while the
+            // the unsung color for the whole line and then jump white at the last word. Drawn while the
             // line is active instead, and kept once the words are past so it does not fall back.
             // Whether a run holds a word is a fact about the layout, not about how far the line has
             // been sung: a seek lands before the first word opens, and reading that as an empty run
@@ -2657,15 +2665,15 @@ final class LyricsLineView extends TextView {
                     continue;
                 }
                 // With no word being sung there is nothing to light; the base text already
-                // carries the unsung colour for everything already played.
+                // carries the unsung color for everything already played.
                 if (karaokeMode && Float.isNaN(lineKaraokeStartX[ln])) {
                     continue;
                 }
                 if (romaLine[ln] && romaReveal <= 0.001f) {
                     continue;
                 }
-                // A small run takes the reading's colour so it reads as a line of its own, and a
-                // wrapped one would otherwise come out in two colours mid-word. What makes a run small
+                // A small run takes the reading's color so it reads as a line of its own, and a
+                // wrapped one would otherwise come out in two colors mid-word. What makes a run small
                 // is the main run beside it, not whether it holds the words: a dual line hands those to
                 // the reading wherever the swap puts it, so a main run without them still reads as the
                 // lyric, as does a line with nothing beside it.
@@ -3043,7 +3051,6 @@ final class LyricsLineView extends TextView {
     private TextPaint createMainSweepPaint(float fontSizePx, float textSizeSp, String rawMainText) {
         TextPaint mainPaint = new TextPaint(getPaint());
         mainPaint.setTextSize(fontSizePx);
-        LyricsViewSupport.applyLyricsBoldPaint(mainPaint);
         mainPaint.setLetterSpacing(LyricsViewSupport.lineLetterSpacing(rawMainText, textSizeSp));
         mainPaint.setTextScaleX(1f);
         WordAnimationUtils.applyClusterFontFeatures(mainPaint, LyricsTextUtils.containsJoiningScript(rawMainText));
@@ -3081,8 +3088,7 @@ final class LyricsLineView extends TextView {
             boolean isRight,
             boolean isCentered) {
         TextPaint subPaint = new TextPaint(getPaint());
-        subPaint.setTextSize(baseFontSizePx * LyricsSpanBuilder.TRANSLATION_RELATIVE_SIZE);
-        LyricsViewSupport.applyLyricsBoldPaint(subPaint);
+        subPaint.setTextSize(baseFontSizePx * LyricsTuningConfig.get().typography().translationRelativeSize());
         subPaint.setLetterSpacing(0f);
         subPaint.setTextScaleX(1f);
         boolean isRtl = isTrans && LyricsSpanBuilder.isRtlText(text);

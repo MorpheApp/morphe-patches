@@ -30,7 +30,9 @@ import androidx.annotation.Nullable;
 import com.google.android.libraries.youtube.rendering.ui.pivotbar.PivotBar;
 import com.google.protobuf.MessageLite;
 
+import java.io.IOException;
 import java.lang.ref.WeakReference;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -39,6 +41,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
@@ -53,6 +56,7 @@ import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.patches.components.StringFilterGroupList;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.NavigationEndpoint;
+import app.morphe.extension.shared.innertube.PushNotification.NotificationThreadPayload;
 import app.morphe.extension.shared.innertube.PushNotification.PushNotificationSupportedRenderers;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.ui.WindowListeners;
@@ -109,9 +113,11 @@ public final class ShortsFilter extends Filter {
     private static final String MODERN_FEED_LOCKUP_PATH = "lockup.e";
     /**
      * Shorts of a channel, on its Home and Shorts tabs, whose Shorts lockup is also a match of
-     * {@link #MODERN_FEED_LOCKUP_PATH}. The Shorts of the search results can use it too.
+     * {@link #MODERN_FEED_LOCKUP_PATH}. The Shorts of the search results and of playlists,
+     * such as Saved Shorts, can use it too.
      */
     private static final String CHANNEL_SHORTS_IDENTIFIER = "shorts_pivot_item";
+    private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
     /**
      * Path from the ReelWatchEndpoint to the command that only promotions of YouTube itself have,
      * such as the 'Get Premium' page of the YouTube channel. The Shorts player runs the command
@@ -128,18 +134,28 @@ public final class ShortsFilter extends Filter {
      */
     private static final String REEL_PLAYER_OVERLAY_PATH = "reel_player_overlay.e";
     /**
-     * Field of an element that is set if RenderNext draws it.
+     * The same overlay with another template, which the server sends to some accounts.
      */
-    private static final int ELEMENT_RENDERNEXT_FIELD = 15;
+    private static final String REEL_PLAYER_OVERLAY_CSS_PATH = "reel_player_overlay_css.e";
     /**
-     * Path from an element to the model of the Shorts player overlay.
+     * Templates of the Shorts player overlay, and of its parts if the server sends them as elements of their own.
      */
-    private static final int[] PLAYER_OVERLAY_PATH = {1, 168777401, 5, 413471385, 1, 2041};
+    private static final String[] PLAYER_OVERLAY_TEMPLATES = {
+            REEL_PLAYER_OVERLAY_PATH, REEL_PLAYER_OVERLAY_CSS_PATH,
+            REEL_METAPANEL_PATH, REEL_CHANNEL_BAR_PATH, "reel_action_bar.e"
+    };
     /**
-     * Paths from the overlay to the lists with the channel, title and labels, and with the action buttons.
+     * Path from an element to its view model, which has the model of the Shorts player overlay or of a part of it.
      */
-    private static final int[] OVERLAY_METAPANEL_PATH = {1, 1198};
-    private static final int[] OVERLAY_ACTION_BAR_PATH = {3, 1092};
+    private static final int[] VIEW_MODEL_PATH = {1, 168777401, 5, 413471385, 1};
+    private static final int PLAYER_OVERLAY_MODEL = 2041;
+    /**
+     * Lists with the channel, title and labels, and with the action buttons, and their fields in the overlay.
+     */
+    private static final int METAPANEL_MODEL = 1198;
+    private static final int ACTION_BAR_MODEL = 1092;
+    private static final int OVERLAY_METAPANEL_FIELD = 1;
+    private static final int OVERLAY_ACTION_BAR_FIELD = 3;
     private static final int OVERLAY_INFO_PANEL_FIELD = 2;
     private static final int OVERLAY_ITEM_FIELD = 1;
     private static final int INFO_PANEL_MODEL = 457100856;
@@ -147,6 +163,12 @@ public final class ShortsFilter extends Filter {
     private static final int VIDEO_TITLE_MODEL = 1080;
     private static final int AUTO_DUBBED_LABEL_MODEL = 1147;
     private static final int SUGGESTED_ACTION_MODEL = 1209;
+    /**
+     * Icon of the prompts to remix the Short, such as "Remix this scene". It can be an icon of the app,
+     * or an image such as the icons of the effects.
+     */
+    private static final Pattern REMIX_ICON = Pattern.compile(
+            "(?:yt_[a-z_]*|ic_)remix_|gstatic\\.com/youtube/[\\w./-]*(?:remix|reimagine)");
     private static final int CHANNEL_BAR_MODEL = 1213;
     private static final int CHANNEL_BAR_SUBSCRIBE_FIELD = 3;
     private static final int CHANNEL_BAR_JOIN_FIELD = 4;
@@ -161,6 +183,15 @@ public final class ShortsFilter extends Filter {
     private static final int SOUND_BUTTON_MODEL = 462463609;
     private static final int SAVE_BUTTON_MODEL = 479644279;
     private static final int LIKE_BUTTON_MODEL = 484585818;
+    /**
+     * Text of the label of the carousel, which is only known in English.
+     */
+    private static final String COMMISSION_LABEL = "Earns commission";
+    /**
+     * Visual element type 340745 in the logging data of the 'New' label of the carousel, as a Protobuf field.
+     * The label has no icon and no command, and its text is localized.
+     */
+    private static final byte[] NEW_LABEL_TYPE = {0x10, (byte) 0x89, (byte) 0xE6, 0x14};
     private static final ByteTrieSearch PAID_PROMOTION_LABEL = new ByteTrieSearch(
             ByteTrieSearch.convertStringsToBytes(AdsFilter.PAID_PROMOTION_HELP_PAGE));
     /**
@@ -181,6 +212,25 @@ public final class ShortsFilter extends Filter {
      * Page of the sound of a Short, which the sound label and the sound button open.
      */
     private static final String SOUND_PAGE_BROWSE_ID = "FEsfv_audio_pivot";
+    /**
+     * Path from an element to the model of the top bar of the Shorts player.
+     */
+    private static final int[] TOP_BAR_PATH = {1, 168777401, 5, 413471385, 1, 2188};
+    /**
+     * Repeated field of the top bar with its buttons.
+     */
+    private static final int TOP_BAR_BUTTON_FIELD = 6;
+    /**
+     * Page that the Chat button of the top bar opens.
+     */
+    public static final ByteTrieSearch TOP_BAR_CHAT_BUTTON = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes("FEconnections_inbox"));
+    /**
+     * Panel that the Gemini button of the top bar opens, to ask about the Short,
+     * and the name in the label of the button.
+     */
+    private static final ByteTrieSearch TOP_BAR_GEMINI_BUTTON = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes("youchat", "Gemini"));
     /**
      * Videos of the feed and the search that can be Shorts.
      */
@@ -248,6 +298,10 @@ public final class ShortsFilter extends Filter {
      * If the Short whose page is created shows the bar below it, such as the comment bar.
      */
     private static volatile boolean shortShowsBottomActionBar;
+    /**
+     * If the last browse page shown is a playlist, such as Saved Shorts.
+     */
+    private static volatile boolean playlistPageShown;
     private static final FrameLayout.LayoutParams zeroLayoutParams = new FrameLayout.LayoutParams(0, 0);
 
     /**
@@ -400,9 +454,18 @@ public final class ShortsFilter extends Filter {
                         "yt_outline_experimental_info_circle_"
                 ),
                 new ByteArrayFilterGroup(
+                        Settings.HIDE_SHORTS_COMMISSION_LABEL,
+                        // Length-prefixed Protobuf string, to not match the title of a linked video with this text.
+                        (char) COMMISSION_LABEL.length() + COMMISSION_LABEL
+                ),
+                new ByteArrayFilterGroup(
                         Settings.HIDE_SHORTS_FULL_VIDEO_LINK_LABEL,
                         "yt_fill_play_",
                         "yt_fill_experimental_play_"
+                ),
+                new ByteArrayFilterGroup(
+                        Settings.HIDE_SHORTS_NEW_LABEL,
+                        NEW_LABEL_TYPE
                 ),
                 new ByteArrayFilterGroup(
                         Settings.HIDE_SHORTS_SOUND_METADATA_LABEL,
@@ -410,6 +473,11 @@ public final class ShortsFilter extends Filter {
                         "yt_outline_experimental_audio_",
                         // The label of a trending sound has no bundled icon, only the page of the sound.
                         SOUND_PAGE_BROWSE_ID
+                ),
+                new ByteArrayFilterGroup(
+                        Settings.HIDE_SHORTS_TRENDING_LABEL,
+                        "yt_outline_trending_",
+                        "yt_outline_experimental_trending_"
                 )
         );
 
@@ -576,6 +644,7 @@ public final class ShortsFilter extends Filter {
         useButtons = new StringFilterGroup(
                 null,
                 REEL_PLAYER_OVERLAY_PATH,
+                REEL_PLAYER_OVERLAY_CSS_PATH,
                 REEL_METAPANEL_PATH,
                 "floating_action_button.e"
         );
@@ -646,7 +715,7 @@ public final class ShortsFilter extends Filter {
                               int contentIndex) {
         if (contentType == FilterContentType.IDENTIFIER) {
             if (matchedGroup == channelProfile) {
-                return !NavigationBar.isSearchBarActive();
+                return !playlistPageShown && !NavigationBar.isSearchBarActive();
             } else if (matchedGroup == horizontalShelfIdentifier) {
                 // The Shorts of the shelf are hidden one by one as videos of the modern home feed layout,
                 // and the header of the shelf stays. A shelf with only Shorts is hidden as a whole,
@@ -681,7 +750,8 @@ public final class ShortsFilter extends Filter {
             if (matchedGroup == autoDubbedLabel || matchedGroup == joinButton || matchedGroup == subscribeButton) {
                 // Selectively filter to avoid false positive filtering of other subscribe/join buttons.
                 return Utils.startsWith(path, REEL_CHANNEL_BAR_PATH) || Utils.startsWith(path, REEL_METAPANEL_PATH)
-                        || Utils.startsWith(path, REEL_PLAYER_OVERLAY_PATH);
+                        || Utils.startsWith(path, REEL_PLAYER_OVERLAY_PATH)
+                        || Utils.startsWith(path, REEL_PLAYER_OVERLAY_CSS_PATH);
             }
 
             if (matchedGroup == reelCarousel) {
@@ -910,6 +980,13 @@ public final class ShortsFilter extends Filter {
             return message;
         });
         return hide;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void setBrowseId(@Nullable String browseId) {
+        playlistPageShown = browseId != null && browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX);
     }
 
     /**
@@ -1267,6 +1344,48 @@ public final class ShortsFilter extends Filter {
     /**
      * Injection point.
      * <p>
+     * The top bar of the Shorts player is an element and not a toolbar. The buttons are removed from
+     * the model of the element, which both Litho and RenderNext use.
+     */
+    public static byte[] hideTopBarButtons(byte[] bytes) {
+        try {
+            if (Settings.HIDE_SHORTS_GEMINI_BUTTON.get()) {
+                bytes = removeTopBarButton(bytes, TOP_BAR_GEMINI_BUTTON);
+            }
+            if (Settings.HIDE_SHORTS_CHAT_BUTTON.get()) {
+                bytes = removeTopBarButton(bytes, TOP_BAR_CHAT_BUTTON);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideTopBarButtons failure", ex);
+        }
+        return bytes;
+    }
+
+    /**
+     * @param button What the button to remove contains, such as {@link #TOP_BAR_CHAT_BUTTON}.
+     * @return The element without the button, or the same bytes if the element is not
+     *         the top bar of the Shorts player or does not have the button.
+     */
+    public static byte[] removeTopBarButton(byte[] bytes, ByteTrieSearch button) throws IOException {
+        if (!button.matches(bytes)) {
+            return bytes;
+        }
+        List<ProtoNode> element = ProtoNode.parseShallow(bytes);
+        List<ProtoNode> topBar = getFields(element, TOP_BAR_PATH);
+        if (topBar == null) {
+            return bytes;
+        }
+        for (ProtoNode field : new ArrayList<>(topBar)) {
+            if (field.getFieldNumber() == TOP_BAR_BUTTON_FIELD && field.payloadContains(button)) {
+                field.remove();
+            }
+        }
+        return ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * The header with the back button, title, search and menu buttons is hidden in the layout
      * until the app shows it. Without the header view the app does not set it up or show it.
      *
@@ -1364,15 +1483,54 @@ public final class ShortsFilter extends Filter {
             NavigationEndpoint endpoint = PushNotificationSupportedRenderers.parseFrom(renderers.toByteArray())
                     .getAndroidPushNotificationRenderer()
                     .getNavigationEndpoint();
-            if (endpoint.hasReelWatchEndpoint()) {
-                Logger.printDebug(() -> "Hiding Shorts push notification");
-                return true;
-            }
+            return opensShort(endpoint);
         } catch (Exception ex) {
             Logger.printException(() -> "hideShortsNotification failure", ex);
         }
 
         return false;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The notification library of Google can show the push notifications instead of the app,
+     * which then does not call {@link #hideShortsNotification(MessageLite)}.
+     *
+     * @param channelId ID of the notification channel. The library does not show a notification without one.
+     * @param payload   Payload of the notification (google.protobuf.Any).
+     * @return The channel ID, or an empty string if the notification opens a Short and is not shown.
+     */
+    @Nullable
+    public static String hideShortsNotificationThread(@Nullable String channelId, @Nullable MessageLite payload) {
+        if (!Settings.HIDE_SHORTS_NOTIFICATIONS.get() || payload == null) {
+            return channelId;
+        }
+
+        try {
+            if (opensShort(NotificationThreadPayload.parseFrom(payload.toByteArray())
+                    .getContent()
+                    .getNavigationEndpoint())) {
+                return "";
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideShortsNotificationThread failure", ex);
+        }
+
+        return channelId;
+    }
+
+    /**
+     * @param endpoint Opened when a push notification is tapped.
+     */
+    private static boolean opensShort(NavigationEndpoint endpoint) {
+        final boolean opensShort = endpoint.hasReelWatchEndpoint()
+                // The link of a Short that is opened with another endpoint.
+                || new String(endpoint.toByteArray(), StandardCharsets.ISO_8859_1).contains("/shorts/");
+        Logger.printDebug(() -> opensShort
+                ? "Hiding Shorts push notification"
+                : "Push notification does not open a Short");
+        return opensShort;
     }
 
     public static boolean isHideShortsActionButtonLabelsEnabled() {
@@ -1398,35 +1556,59 @@ public final class ShortsFilter extends Filter {
     }
 
     /**
+     * Label of the last action button while the labels are hidden. It is as high as the label it replaces.
+     */
+    private static final String BLANK_LABEL = " ";
+
+    /**
      * Injection point.
      * <p>
-     * Removes the hidden components from the element of the Shorts player overlay, if RenderNext draws it.
+     * Removes the hidden components from the element of the Shorts player overlay.
      * RenderNext keeps the components of an element in its native code, so the filter does not see them.
-     * With Litho the filter hides them.
+     * With Litho the filter also hides them. The element does not always tell what draws it:
+     * the server can turn on RenderNext in the renderer that has the element, which is not hooked.
      */
     public static byte[] hidePlayerOverlayComponents(byte[] bytes) {
         try {
             ShortsFilter filter = instance;
-            if (filter == null || !FeedVideoCardsPatch.getElementText(bytes).contains(REEL_PLAYER_OVERLAY_PATH)) {
+            if (filter == null || FeedVideoCardsPatch.lacksAll(
+                    FeedVideoCardsPatch.getElementText(bytes), PLAYER_OVERLAY_TEMPLATES)) {
                 return bytes;
             }
             List<ProtoNode> element = ProtoNode.parseShallow(bytes);
-            ProtoNode renderNext = ProtoNode.field(element, ELEMENT_RENDERNEXT_FIELD);
-            if ((renderNext == null || !Long.valueOf(1).equals(renderNext.getVarint()))
-                    && !Settings.FORCE_RENDERNEXT.get()) {
-                return bytes;
+            List<ProtoNode> viewModel = getFields(element, VIEW_MODEL_PATH);
+            ProtoNode channelBar = ProtoNode.field(viewModel, CHANNEL_BAR_MODEL);
+            if (channelBar != null) {
+                hideChannelBarButtons(channelBar.parseChildren());
             }
-            List<ProtoNode> overlay = getFields(element, PLAYER_OVERLAY_PATH);
+            // The parts of the overlay have the same models when each of them is an element.
+            ProtoNode playerOverlay = ProtoNode.field(viewModel, PLAYER_OVERLAY_MODEL);
+            List<ProtoNode> overlay = playerOverlay == null ? null : playerOverlay.parseChildren();
+            List<ProtoNode> metapanel = playerOverlay == null
+                    ? getFields(viewModel, METAPANEL_MODEL)
+                    : getFields(overlay, OVERLAY_METAPANEL_FIELD, METAPANEL_MODEL);
+            List<ProtoNode> actionBar = playerOverlay == null
+                    ? getFields(viewModel, ACTION_BAR_MODEL)
+                    : getFields(overlay, OVERLAY_ACTION_BAR_FIELD, ACTION_BAR_MODEL);
             ProtoNode infoPanel = ProtoNode.field(overlay, OVERLAY_INFO_PANEL_FIELD);
             if (infoPanel != null && Settings.HIDE_SHORTS_INFO_PANEL.get()
                     && ProtoNode.field(infoPanel.parseChildren(), INFO_PANEL_MODEL) != null) {
                 infoPanel.remove();
             }
-            for (ProtoNode item : getItems(getFields(overlay, OVERLAY_METAPANEL_PATH))) {
+            for (ProtoNode item : getItems(metapanel)) {
                 filter.hideMetapanelComponents(item);
             }
-            for (ProtoNode item : getItems(getFields(overlay, OVERLAY_ACTION_BAR_PATH))) {
-                hideActionBarComponents(item);
+            ProtoNode lastLabel = null;
+            for (ProtoNode item : getItems(actionBar)) {
+                if (hideActionBarComponents(item)) {
+                    continue;
+                }
+                lastLabel = HIDE_SHORTS_ACTION_BUTTON_LABELS ? hideActionButtonLabel(item) : null;
+            }
+            // The buttons are placed from the bottom of the player up. Without the line of its label,
+            // the last button would be lower than with it, and all buttons above it too.
+            if (lastLabel != null) {
+                lastLabel.setText(BLANK_LABEL);
             }
             return element != null && ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
         } catch (Exception ex) {
@@ -1469,14 +1651,8 @@ public final class ShortsFilter extends Filter {
         final boolean hide;
         if (ProtoNode.field(model, CHANNEL_BAR_MODEL) != null) {
             hide = Settings.HIDE_SHORTS_CHANNEL_BAR.get();
-            List<ProtoNode> channelBar = getFields(model, CHANNEL_BAR_MODEL);
-            ProtoNode subscribe = ProtoNode.field(channelBar, CHANNEL_BAR_SUBSCRIBE_FIELD);
-            if (!hide && subscribe != null && Settings.HIDE_SHORTS_SUBSCRIBE_BUTTON.get()) {
-                subscribe.remove();
-            }
-            ProtoNode join = ProtoNode.field(channelBar, CHANNEL_BAR_JOIN_FIELD);
-            if (!hide && join != null && Settings.HIDE_SHORTS_JOIN_BUTTON.get()) {
-                join.remove();
+            if (!hide) {
+                hideChannelBarButtons(getFields(model, CHANNEL_BAR_MODEL));
             }
         } else if (ProtoNode.field(model, PRODUCT_STICKER_MODEL) != null) {
             hide = AdsFilter.isPatchIncluded() && Settings.HIDE_PLAYER_POPUP_ADS.get();
@@ -1492,8 +1668,15 @@ public final class ShortsFilter extends Filter {
         } else if (ProtoNode.field(model, AUTO_DUBBED_LABEL_MODEL) != null) {
             hide = Settings.HIDE_SHORTS_AUTO_DUBBED_LABEL.get();
         } else if (ProtoNode.field(model, SUGGESTED_ACTION_MODEL) != null) {
+            // The element of the overlay also has the icon of the Remix action button,
+            // so the prompts to remix the Short are only searched in the suggested action.
+            String strings = new BufferAsciiStrings(item.getPayload()).getStrings();
+            final boolean remixPrompt = REMIX_ICON.matcher(strings).find();
             hide = isEverySuggestedActionFilterEnabled()
+                    || (remixPrompt && Settings.HIDE_SHORTS_REMIX_BUTTON.get())
                     || suggestedActionsBuffer.check(item.getPayload()).isFiltered();
+            Logger.printDebug(() -> "Suggested action of the Short hidden: " + hide
+                    + " remix prompt: " + remixPrompt + " strings: " + strings);
         } else if (ProtoNode.field(model, CAROUSEL_MODEL) != null) {
             List<ProtoNode> labels = getItems(getFields(model, CAROUSEL_MODEL));
             int hidden = 0;
@@ -1513,7 +1696,21 @@ public final class ShortsFilter extends Filter {
         }
     }
 
-    private static void hideActionBarComponents(ProtoNode item) {
+    private static void hideChannelBarButtons(@Nullable List<ProtoNode> channelBar) {
+        ProtoNode subscribe = ProtoNode.field(channelBar, CHANNEL_BAR_SUBSCRIBE_FIELD);
+        if (subscribe != null && Settings.HIDE_SHORTS_SUBSCRIBE_BUTTON.get()) {
+            subscribe.remove();
+        }
+        ProtoNode join = ProtoNode.field(channelBar, CHANNEL_BAR_JOIN_FIELD);
+        if (join != null && Settings.HIDE_SHORTS_JOIN_BUTTON.get()) {
+            join.remove();
+        }
+    }
+
+    /**
+     * @return If the action button is hidden.
+     */
+    private static boolean hideActionBarComponents(ProtoNode item) {
         List<ProtoNode> model = item.parseChildren();
         final boolean hide;
         if (ProtoNode.field(model, LIKE_BUTTON_MODEL) != null) {
@@ -1527,7 +1724,7 @@ public final class ShortsFilter extends Filter {
             ProtoNode id = ProtoNode.field(button, BUTTON_ID_FIELD);
             String buttonId = id == null ? null : id.decodeText();
             if (buttonId == null) {
-                return;
+                return false;
             }
             hide = switch (buttonId) {
                 case "id.reel_comment_button" -> Settings.HIDE_SHORTS_COMMENTS_BUTTON.get();
@@ -1535,14 +1732,26 @@ public final class ShortsFilter extends Filter {
                 case "id.reel_share_button" -> Settings.HIDE_SHORTS_SHARE_BUTTON.get();
                 default -> false;
             };
-            ProtoNode label = ProtoNode.field(button, BUTTON_LABEL_FIELD);
-            if (!hide && HIDE_SHORTS_ACTION_BUTTON_LABELS && label != null && isLabel(label.decodeUtf8())) {
-                label.setText("");
-            }
         }
         if (hide) {
             item.remove();
         }
+        return hide;
+    }
+
+    /**
+     * Removes the text of the label of an action button.
+     *
+     * @return The label, or null if the button has none or it is a count, which is kept.
+     */
+    @Nullable
+    private static ProtoNode hideActionButtonLabel(ProtoNode item) {
+        ProtoNode label = ProtoNode.field(getFields(item.parseChildren(), BUTTON_MODEL), BUTTON_LABEL_FIELD);
+        if (label == null || !isLabel(label.decodeUtf8())) {
+            return null;
+        }
+        label.setText("");
+        return label;
     }
 
     /**
@@ -1565,7 +1774,8 @@ public final class ShortsFilter extends Filter {
      */
     public static CharSequence onLithoTextLoaded(ContextInterface contextInterface, CharSequence text) {
         try {
-            if (!HIDE_SHORTS_ACTION_BUTTON_LABELS || Utils.isEmpty(text)) {
+            // The blank label keeps the place of the last button.
+            if (!HIDE_SHORTS_ACTION_BUTTON_LABELS || Utils.isEmpty(text) || BLANK_LABEL.contentEquals(text)) {
                 return text;
             }
             StringBuilder path = contextInterface.patch_getPathBuilder();

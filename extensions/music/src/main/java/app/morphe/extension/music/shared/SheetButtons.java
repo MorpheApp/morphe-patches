@@ -45,7 +45,7 @@ public final class SheetButtons {
         button.setPaddingRelative(Dim.dp8, 0, Dim.dp8, 0);
         button.setStateListAnimator(null);
         GradientDrawable shape = new GradientDrawable();
-        shape.setCornerRadius(Dim.dp(24));
+        shape.setCornerRadius(Dim.dp(18));
         shape.setColor(background);
         ColorStateList ripple = ColorStateList.valueOf(Utils.withAlpha(textColor, RIPPLE_ALPHA));
         button.setBackground(new RippleDrawable(ripple, shape, null));
@@ -60,7 +60,7 @@ public final class SheetButtons {
         LinearLayout row = new LinearLayout(sheet.getContext());
         row.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         for (int i = 0; i < buttons.length; i++) {
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Dim.dp(48), 1);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Dim.dp(36), 1);
             if (i < buttons.length - 1) {
                 params.setMarginEnd(Dim.dp8);
             }

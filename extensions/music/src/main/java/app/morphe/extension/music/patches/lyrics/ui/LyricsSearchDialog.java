@@ -325,11 +325,11 @@ final class LyricsSearchDialog {
         });
     }
 
-    /** Adds a full-width 48dp button below the other search controls. */
+    /** Adds a full-width button below the other search controls. */
     private static void addTallButton(LinearLayout content, Button button) {
         ThemedInput.addButton(content, button);
-        button.setMinHeight(Dim.dp(48));
-        ((LinearLayout.LayoutParams) button.getLayoutParams()).height = Dim.dp(48);
+        button.setMinHeight(Dim.dp(36));
+        ((LinearLayout.LayoutParams) button.getLayoutParams()).height = Dim.dp(36);
     }
 
     private static StringBuilder createJoined(Lyrics current, TrackInfo track) {

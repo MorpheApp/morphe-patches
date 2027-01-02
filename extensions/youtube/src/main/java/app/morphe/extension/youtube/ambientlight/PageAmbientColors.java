@@ -32,6 +32,7 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -73,9 +74,11 @@ import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.AmbientModePatch;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
+import app.morphe.extension.youtube.patches.GlassTopBarPatch.GlassTopBarDrawable;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.ChannelIds;
+import app.morphe.extension.youtube.shared.EngagementPanel;
 import app.morphe.extension.youtube.shared.InlinePlayerContainer;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -109,7 +112,9 @@ public final class PageAmbientColors {
          */
         FEED_COLORED,
         /** The content of the watch page below the player, which glows with the colors of the thumbnail. */
-        WATCH
+        WATCH,
+        /** The comments panel shown over a page, which glows with the colors of that page. */
+        PANEL
     }
 
     /** The settings need an app restart, so they are read once. */
@@ -218,7 +223,7 @@ public final class PageAmbientColors {
 
     /**
      * The blur behind the bar at the top of a page, shown once the page is scrolled. It blurs
-     * the list, but not the glow behind it.
+     * the list, but not the glow behind it, which {@link GlassTopBarDrawable} draws below the blur.
      */
     private static final int FROSTED_TOP_BAR_BACKDROP_ID = ResourceUtils.getIdentifier(ResourceType.ID, "frosted_top_bar_backdrop");
     /** The bar of the filter chips below the toolbar, which is part of the top bar whatever its color is. */
@@ -248,6 +253,14 @@ public final class PageAmbientColors {
     private static final int COLLAPSING_HEADER_CONTAINER_ID = ResourceUtils.getIdentifier(
             ResourceType.ID, "collapsing_header_container");
 
+    /**
+     * The panel shown over the page of any tab, such as the comments a feed card opens. It is as high as the window,
+     * and transparent above its header.
+     */
+    private static final int APP_PANEL_ID = ResourceUtils.getIdentifier(ResourceType.ID, "app_engagement_panel");
+    private static final int PANEL_HEADER_ID = ResourceUtils.getIdentifier(ResourceType.ID, "header_container");
+    private static WeakReference<View> appPanelRef = new WeakReference<>(null);
+
     /** Stands for the watch page, which is not a fragment, in the maps of the pages. */
     private static final Object WATCH_PAGE = new Object();
     /** Stands for the page below the watch page, if it is not known. */
@@ -256,6 +269,12 @@ public final class PageAmbientColors {
     private static final int WATCH_PLAYER_ID = ResourceUtils.getIdentifier(ResourceType.ID, "watch_player");
     /** Darkens the content of the watch page while a panel is open over it, and keeps its color. */
     private static final int WATCH_PANEL_SCRIM_ID = ResourceUtils.getIdentifier(ResourceType.ID, "watch_panel_scrim");
+    /** The status bar above the player, which YouTube's own Ambient mode lights. */
+    private static final int WATCH_STATUS_BAR_ID = ResourceUtils.getIdentifier(ResourceType.ID, "watch_status_bar_view");
+    /** The content of the watch page below the player. */
+    private static final int WATCH_PANEL_ID = ResourceUtils.getIdentifier(ResourceType.ID, "watch_panel");
+    private static WeakReference<View> watchStatusBarRef = new WeakReference<>(null);
+    private static WeakReference<View> watchPanelRef = new WeakReference<>(null);
     /** The page the watch page was opened over, which is shown again once the player leaves the watch page. */
     private static WeakReference<Object> pageBehindWatchRef = new WeakReference<>(null);
     /** The content of the watch page is made after the player is maximized, so it is looked for again a few times. */
@@ -579,6 +598,7 @@ public final class PageAmbientColors {
                 // The added buttons open the same lit pages as the 'You' tab.
                 final boolean away = !feed && button != NavigationBar.NavigationButton.LIBRARY
                         && button != NavigationBar.NavigationButton.NOTIFICATIONS
+                        && button != NavigationBar.NavigationButton.MESSAGES
                         && button != NavigationBar.NavigationButton.WATCH_LATER
                         && button != NavigationBar.NavigationButton.DOWNLOADS
                         && button != NavigationBar.NavigationButton.HISTORY;
@@ -588,6 +608,10 @@ public final class PageAmbientColors {
                     light.onCurrentChanged();
                 }
                 invalidateToolbar();
+            }));
+            PlayerType.getOnChange().addObserver(type -> Utils.runOnMainThreadNowOrLater(() -> {
+                View statusBar = watchStatusBarRef.get();
+                if (statusBar != null && isPlayerOnWatchPage()) statusBar.setAlpha(1);
             }));
         }
         if (WATCH_ENABLED) {
@@ -733,6 +757,30 @@ public final class PageAmbientColors {
         PlayerType type = PlayerType.getCurrent();
         return type == PlayerType.WATCH_WHILE_MAXIMIZED || type == PlayerType.WATCH_WHILE_FULLSCREEN
                 || type == PlayerType.WATCH_WHILE_SLIDING_MAXIMIZED_FULLSCREEN;
+    }
+
+    /**
+     * The content of the watch page fades out as soon as the player leaves for the miniplayer, but the app fades
+     * the light above the player only with the position of the player, so it would cover the glow of the page
+     * below it until the player is minimized. The app does not change the alpha of the view that holds the light.
+     */
+    private static void fadeWatchStatusBar(View root) {
+        if (isPlayerOnWatchPage() || WATCH_STATUS_BAR_ID == 0 || WATCH_PANEL_ID == 0) return;
+        View statusBar = watchStatusBarRef.get();
+        View panel = watchPanelRef.get();
+        if (statusBar == null || panel == null || !statusBar.isAttachedToWindow() || !panel.isAttachedToWindow()) {
+            View window = root.getRootView();
+            statusBar = window.findViewById(WATCH_STATUS_BAR_ID);
+            panel = window.findViewById(WATCH_PANEL_ID);
+            if (statusBar == null || panel == null) return;
+            watchStatusBarRef = new WeakReference<>(statusBar);
+            watchPanelRef = new WeakReference<>(panel);
+        }
+        float alpha = panel.isShown() ? 1 : 0;
+        for (View view = panel; alpha > 0 && view != null; view = view.getParent() instanceof View parent ? parent : null) {
+            alpha *= view.getAlpha();
+        }
+        if (statusBar.getAlpha() != alpha) statusBar.setAlpha(alpha);
     }
 
     /**
@@ -997,13 +1045,58 @@ public final class PageAmbientColors {
         return true;
     }
 
+    /**
+     * The comments panel of the feed cards glows with the page under it. The view can also show other panels, which
+     * keep their color. The comments of the watch page are in another view, which has the light of the video, and this
+     * panel does not glow over the watch page either.
+     */
+    private static void updatePanel(View root) {
+        View panel = appPanelRef.get();
+        if (panel == null || !panel.isAttachedToWindow()) {
+            panel = APP_PANEL_ID == 0 ? null : root.getRootView().findViewById(APP_PANEL_ID);
+            if (panel == null) return;
+            appPanelRef = new WeakReference<>(panel);
+        }
+        if (!panel.isShown()) return;
+        PageLight page = !PlayerType.getCurrent().isMaximizedOrFullscreen()
+                && FeedCardLayoutPatch.isCommentsPanel(EngagementPanel.getLastOpenedPanelId()) ? shownLight() : null;
+        PageLight light = lights.get(panel);
+        if (page == null || page.page == Page.WATCH) {
+            if (light != null && light.isLit()) light.setPage(Page.NONE);
+            return;
+        }
+        if (light == null) {
+            light = new PageLight(panel, false);
+            lights.put(panel, light);
+        }
+        light.setPanelColors(page);
+        if (!light.isLit()) light.setPage(Page.PANEL);
+    }
+
+    private static boolean isPanelGlowing() {
+        View panel = appPanelRef.get();
+        PageLight light = panel == null ? null : lights.get(panel);
+        return light != null && light.isLit() && panel.isShown();
+    }
+
+    /**
+     * @return The glow of the panel if the view is in it, or else of the page in view.
+     */
+    @Nullable
+    private static PageLight shownLight(@Nullable View view) {
+        View panel = appPanelRef.get();
+        if (view == null || panel == null || !ViewParents.isInside(view, panel)) return shownLight();
+        PageLight light = lights.get(panel);
+        return light != null && light.isLit() ? light : null;
+    }
+
     /** The glow of the page in view, which the toolbar continues. */
     @Nullable
     private static PageLight shownLight() {
         PageLight handover = null;
         for (PageLight light : lights.values()) {
             View root = light.rootRef.get();
-            if (root == null || !light.isLit() || !light.hasColors || !isDrawn(root)) continue;
+            if (root == null || !light.isLit() || light.page == Page.PANEL || !light.hasColors || !isDrawn(root)) continue;
             if (light.isCurrent()) return light;
             if (light.isHandingOver()) handover = light;
         }
@@ -1088,7 +1181,7 @@ public final class PageAmbientColors {
             // The page color, a darker one, and a slightly raised one, which is drawn as a
             // translucent fill, as the Enhanced ambient mode does on the watch page.
             int replacement = seeThroughColor(color);
-            if (Looper.myLooper() != Looper.getMainLooper()) {
+            if (!Utils.isCurrentlyOnMainThread()) {
                 if (replacement != color) {
                     Drawable pending = drawable;
                     handler.post(() -> lithoPending.put(pending, Boolean.TRUE));
@@ -1115,7 +1208,7 @@ public final class PageAmbientColors {
                 }
                 return color;
             }
-            PageLight light = shownLight();
+            PageLight light = shownLight(host);
             View root = light == null ? null : light.rootRef.get();
             if (host == null || !host.isAttachedToWindow() || root == null) {
                 // The color is often chosen before the drawable is mounted.
@@ -1256,7 +1349,7 @@ public final class PageAmbientColors {
             int replacement = seeThroughColor(color);
             if (replacement == color) {
                 keepRenderNextColor(unit);
-                if (Looper.myLooper() == Looper.getMainLooper()) {
+                if (Utils.isCurrentlyOnMainThread()) {
                     View view = RenderNextElementsPatch.getBackgroundView(unit);
                     if (view != null) {
                         Rect bounds = RenderNextElementsPatch.getBounds(view, unit);
@@ -1269,10 +1362,10 @@ public final class PageAmbientColors {
                 return color;
             }
             View view = RenderNextElementsPatch.getBackgroundView(unit);
-            if (view == null || Looper.myLooper() != Looper.getMainLooper()) return color;
+            if (view == null || !Utils.isCurrentlyOnMainThread()) return color;
 
             replacement = seeThroughColor(view, color, replacement);
-            PageLight light = shownLight();
+            PageLight light = shownLight(view);
             View root = light == null ? null : light.rootRef.get();
             final boolean inPage = root != null
                     && (ViewParents.isInside(view, root) || (isDrawn(view) && isInsideOtherPage(view, root)));
@@ -1843,7 +1936,7 @@ public final class PageAmbientColors {
         }
 
         boolean isCurrent() {
-            return PageAmbientColors.isCurrent(fragmentRef.get());
+            return page == Page.PANEL || PageAmbientColors.isCurrent(fragmentRef.get());
         }
 
         boolean isHandingOver() {
@@ -1896,8 +1989,8 @@ public final class PageAmbientColors {
                     invalidateSelf();
                     return;
                 }
-                if (page == Page.WATCH) {
-                    // The colors of the thumbnail are set once loaded.
+                if (page == Page.WATCH || page == Page.PANEL) {
+                    // The colors of the thumbnail are set once loaded, and those of a panel are already set.
                     invalidateSelf();
                     return;
                 }
@@ -1948,6 +2041,11 @@ public final class PageAmbientColors {
             if (root == null || !root.isShown() || !isCurrent()) return;
             handler.removeCallbacks(clearRunnable);
             clearPageBackgrounds();
+            try {
+                updatePanel(root);
+            } catch (Exception ex) {
+                Logger.printException(() -> "updatePanel failure", ex);
+            }
         }
 
         /**
@@ -1970,8 +2068,11 @@ public final class PageAmbientColors {
                     return;
                 }
                 // The status bar of the watch page is above the player.
-                if (page != Page.WATCH) updateStatusBar(true);
-                rewrapAroundViews(root);
+                if (page != Page.WATCH && page != Page.PANEL) {
+                    updateStatusBar(true);
+                    fadeWatchStatusBar(root);
+                }
+                if (page != Page.PANEL) rewrapAroundViews(root);
                 View paneBackground = paneBackgroundRef.get();
                 if (paneBackground != null && paneBackground.getVisibility() == View.VISIBLE
                         && ViewParents.isInside(paneBackground, root)) {
@@ -2060,7 +2161,7 @@ public final class PageAmbientColors {
                 clearPageBackgrounds(root, root, root.getWidth() / 2, ThemeUtils.getAppBackgroundColor(), 0);
                 updateStatusBarCover(root);
                 // Above the content of the watch page is the player.
-                if (isCurrent() && page != Page.WATCH) glowAroundPage(root);
+                if (isCurrent() && page != Page.WATCH && page != Page.PANEL) glowAroundPage(root);
             } catch (Exception ex) {
                 Logger.printException(() -> "clearPageBackgrounds failure", ex);
             }
@@ -2082,7 +2183,7 @@ public final class PageAmbientColors {
             if (view != root && hasId(view, PARENT_CONTAINER_ID) && view.getWidth() > 0) {
                 minWidth = Math.min(minWidth, view.getWidth() / 2);
             }
-            if (view instanceof ViewGroup && depth <= MAX_SCRIM_DEPTH && page != Page.WATCH) hideStatusBarScrims(view);
+            if (view instanceof ViewGroup && depth <= MAX_SCRIM_DEPTH && page != Page.WATCH && page != Page.PANEL) hideStatusBarScrims(view);
             final boolean channelToolbar = view != root && page == Page.CHANNEL && isTopToolbar(view, root, minWidth);
             if (channelToolbar || (view != root && hasId(view, FILTER_CONTAINER_ID) && view.getWidth() >= minWidth)
                     || promoBackgrounds.containsKey(view)) {
@@ -2138,6 +2239,11 @@ public final class PageAmbientColors {
 
         private void wrapBackground(View view, int pageColor, int minWidth) {
             Drawable background = view.getBackground();
+            if (background == null && hasId(view, COLLAPSING_HEADER_CONTAINER_ID)) {
+                // The app fills it with the page color once the playlist is left with back, which is then drawn
+                // with the glow before the frame is drawn, see rewrapOverlayViews.
+                overlayViews.put(view, Boolean.TRUE);
+            }
             if (background == null || background instanceof Overlay || background instanceof PageLight) return;
             final boolean overlayId = isOverlay(view);
             if (!overlayId && view.getWidth() < minWidth) return;
@@ -2186,10 +2292,13 @@ public final class PageAmbientColors {
             if (isAppBar(view)) {
                 return new ToolbarLight(view, background);
             }
-            if (background instanceof GradientDrawable) {
+            if (background instanceof GradientDrawable gradient) {
                 Integer color = solidColor(background);
                 if (color != null && Color.alpha(color) > 0 && distance(color, pageColor) <= PAGE_COLOR_DISTANCE) {
-                    return new ToolbarLight(view, background);
+                    View panel = appPanelRef.get();
+                    return panel != null && ViewParents.isInside(view, panel)
+                            ? new GradientLight(view, gradient)
+                            : new ToolbarLight(view, background);
                 }
             }
             // The touch feedback of the native rows, as those of the history, can be the solid
@@ -2516,7 +2625,7 @@ public final class PageAmbientColors {
             // page, instead of going at once when the page is hidden, or coming back at once.
             int alpha = 255;
             Animation animation = root.getAnimation();
-            if (animation != null && handoverFragmentRef.get() == null) {
+            if (animation != null && page != Page.PANEL && handoverFragmentRef.get() == null) {
                 // Between two lit pages, as a channel opened from the home page or left with back,
                 // each keeps its glow, also before the new page is given.
                 boolean litPageAnimates = false;
@@ -2582,11 +2691,17 @@ public final class PageAmbientColors {
         private final int[] playerLocation = new int[2];
 
         /**
-         * @return The window position the glow starts at: the top of the window, or below the
-         *         player of the watch page. The player is not above the content of the page in the
+         * @return The window position the glow starts at: the top of the window, the top of a panel, or below
+         *         the player of the watch page. The player is not above the content of the page in the
          *         layout of a tablet, and there it starts at the top of the content.
          */
         private int glowOrigin(View root, int rootX, int rootY) {
+            if (page == Page.PANEL) {
+                View header = PANEL_HEADER_ID == 0 ? null : root.findViewById(PANEL_HEADER_ID);
+                if (header == null) return rootY;
+                header.getLocationInWindow(playerLocation);
+                return playerLocation[1];
+            }
             if (page != Page.WATCH) return 0;
             View player = playerRef.get();
             if (player == null || !player.isAttachedToWindow()) {
@@ -2610,7 +2725,8 @@ public final class PageAmbientColors {
             // A page in a lit page shows the glow of that page.
             final boolean lit = root != null && isLit() && !isInsideLitPage(root);
             final boolean current = lit && isCurrent();
-            final boolean drawn = current || (lit && isHandingOver());
+            // The glow of a panel is drawn over the backgrounds in it, which have its shape.
+            final boolean drawn = page != Page.PANEL && (current || (lit && isHandingOver()));
             // While one lit page slides over the other, each is drawn with the page color below its
             // glow, so that the glow of the page below does not show through the one above.
             final boolean handingOver = drawn && handoverFragmentRef.get() != null;
@@ -2684,6 +2800,8 @@ public final class PageAmbientColors {
                 if (sampling) return;
                 View root = rootRef.get();
                 if (root == null || !isLit() || !isCurrent() || !root.isShown()) return;
+                // The page would take the colors of the panel that covers it, which glows with the colors of the page.
+                if (isPanelGlowing()) return;
                 if (PlayerType.getCurrent().isMaximizedOrFullscreen()) return;
                 Activity activity = Utils.getActivity();
                 if (activity == null) return;
@@ -2881,6 +2999,14 @@ public final class PageAmbientColors {
             invalidateToolbar();
         }
 
+        private void setPanelColors(PageLight light) {
+            if (hasColors && toPrimary == light.toPrimary && toAccent == light.toAccent) return;
+            fromPrimary = toPrimary = light.toPrimary;
+            fromAccent = toAccent = light.toAccent;
+            hasColors = true;
+            invalidateToolbar();
+        }
+
         private void setColors(int primary, int accent) {
             if (hasColors && Color.alpha(toPrimary) != 0 && distance(primary, toPrimary) < MIN_COLOR_CHANGE
                     && distance(accent, toAccent) < MIN_COLOR_CHANGE) {
@@ -2914,8 +3040,8 @@ public final class PageAmbientColors {
 
         /** The colors of the page shown, which a new page starts with. */
         private void rememberColors() {
-            // The colors of a video are not those of a page.
-            if (page == Page.WATCH) return;
+            // The colors of a video are not those of a page, and those of a panel are of the page under it.
+            if (page == Page.WATCH || page == Page.PANEL) return;
             hasSeedColors = true;
             seedPrimary = toPrimary;
             seedAccent = toAccent;
@@ -3169,7 +3295,7 @@ public final class PageAmbientColors {
     @Nullable
     private static PageLight lightOver(View view) {
         View watch = viewOf(WATCH_PAGE);
-        if (watch == null || !ViewParents.isInside(view, watch)) return shownLight();
+        if (watch == null || !ViewParents.isInside(view, watch)) return shownLight(view);
         PageLight light = lights.get(watch);
         return light != null && light.isLit() && light.hasColors && (light.isCurrent() || light.isHandingOver())
                 ? light : null;
@@ -3268,6 +3394,15 @@ public final class PageAmbientColors {
         // fills, as the bar that is filled when the page is scrolled, and not twice. Also
         // outside the page, where a background without a fill would show a cut glow.
         if (original == null) return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && original instanceof GlassTopBarDrawable glass) {
+            // Over the glass the glow would cover the blurred feed.
+            // The glass also draws views of the feed, which can change the shared location.
+            final int windowX = overlayLocation[0];
+            final int windowY = overlayLocation[1];
+            glass.draw(canvas, (glassCanvas, glassBounds) ->
+                    light.drawGlow(glassCanvas, glassBounds, windowX, windowY, false));
+            return;
+        }
         if (original instanceof ColorDrawable color) {
             final int alpha = Color.alpha(color.getColor()) * color.getAlpha() / 255;
             if (alpha == 0) return;
@@ -3438,6 +3573,88 @@ public final class PageAmbientColors {
                 }
             }
             drawOverlay(canvas, viewRef.get(), original, getBounds(), opaque, outsidePage);
+        }
+    }
+
+    /**
+     * The background of a part of a panel with the glow over it. The app casts it to a {@link GradientDrawable},
+     * to change its corners as the panel opens and is dragged.
+     */
+    private static final class GradientLight extends GradientDrawable implements Overlay {
+        private final WeakReference<View> viewRef;
+        private final GradientDrawable original;
+
+        GradientLight(View view, GradientDrawable original) {
+            viewRef = new WeakReference<>(view);
+            this.original = original;
+            super.setColor(original.getColor());
+            float[] radii = null;
+            try {
+                radii = original.getCornerRadii();
+            } catch (Exception ex) {
+                // Before Android 10 this fails for a drawable that has one radius for all corners.
+            }
+            if (radii == null) {
+                super.setCornerRadius(original.getCornerRadius());
+            } else {
+                super.setCornerRadii(radii);
+            }
+        }
+
+        @Override
+        public void setColor(int color) {
+            super.setColor(color);
+            original.setColor(color);
+        }
+
+        @Override
+        public void setColor(@Nullable ColorStateList color) {
+            super.setColor(color);
+            original.setColor(color);
+        }
+
+        @Override
+        public void setCornerRadius(float radius) {
+            super.setCornerRadius(radius);
+            original.setCornerRadius(radius);
+        }
+
+        @Override
+        public void setCornerRadii(@Nullable float[] radii) {
+            super.setCornerRadii(radii);
+            original.setCornerRadii(radii);
+        }
+
+        @Override
+        public Drawable original() {
+            return original;
+        }
+
+        @Override
+        public boolean isOpaque() {
+            return false;
+        }
+
+        @Override
+        public boolean drewUnlit() {
+            return false;
+        }
+
+        @Override
+        public void draw(@NonNull Canvas canvas) {
+            View view = viewRef.get();
+            PageLight light = view == null ? null : lightOver(view);
+            if (light == null) {
+                super.draw(canvas);
+                return;
+            }
+            view.getLocationInWindow(overlayLocation);
+            drawnLocations.put(view, packLocation(overlayLocation));
+            Rect bounds = getBounds();
+            final int layer = canvas.saveLayer(bounds.left, bounds.top, bounds.right, bounds.bottom, null);
+            super.draw(canvas);
+            light.drawGlow(canvas, bounds, overlayLocation[0], overlayLocation[1], false, true);
+            canvas.restoreToCount(layer);
         }
     }
 

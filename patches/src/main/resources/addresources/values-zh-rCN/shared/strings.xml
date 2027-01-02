@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">上移</string>
   <string name="morphe_settings_move_down">下移</string>
   <string name="morphe_settings_color_invalid">无效的颜色</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">不是数字：%s</string>
   <string name="morphe_settings_restart_title">需要重启</string>
   <string name="morphe_settings_restart_dialog_message">重启应用使更改生效</string>
   <string name="morphe_settings_restart">重启</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">搜索设置</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%2$s 个中的 %1$s 个已开启</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">依赖于：%s</string>
+  <string name="morphe_settings_depends_on_title">依赖于</string>
   <string name="morphe_settings_search_bar_hint">%s 搜索</string>
   <string name="morphe_settings_search_idle_description">搜索 Morphe 设置</string>
   <string name="morphe_settings_screen_info_title">关于</string>
@@ -98,9 +103,9 @@ Second \"item\" text"</string>
 
 私密数据就和密码一样，绝不应分享"</string>
   <string name="morphe_settings_copy_too_large_title">设置内容过多，无法复制</string>
-  <string name="morphe_settings_copy_too_large_message">"您的设置内容过多，部分键盘可能无法复制，导致部分设置丢失。
+  <string name="morphe_settings_copy_too_large_message">"您的设置内容过大，某些键盘无法复制，部分设置可能会丢失。
 
-请将设置导出为文件以保存所有内容，或在不包含最大设置项的情况下进行复制。"</string>
+请将设置导出到文件以保存全部内容，或在不包含最大设置的情况下进行复制"</string>
   <string name="morphe_settings_copy_without_large">不包含最大项复制</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">设置已复制，排除项：%s</string>
@@ -248,11 +253,11 @@ Second \"item\" text"</string>
 
 请将 MicroG 更新至最新版本 v%2$s"</string>
   <string name="microg_dialog_ignore_text">忽略</string>
-  <string name="microg_dialog_conflict_message">"已安装的 MicroG 不被 Morphe 推荐：
+  <string name="microg_dialog_conflict_message">"安装的 MicroG 不是 Morphe 推荐的版本：
 
 %s
 
-点击卸载它，然后重新打开此应用并安装 MicroG RE"</string>
+点击卸载，然后重新打开此应用并安装 Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">卸载</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG 没有权限在后台运行。
@@ -293,7 +298,7 @@ Second \"item\" text"</string>
 &lt;br/&gt;&lt;br/&gt;
 🔧 预计会出现一些奇怪的应用行为或未识别的错误，因为我们正在调整此应用版本的补丁。
 &lt;br/&gt;&lt;br/&gt;
-如果您想要最无忧无虑的体验，请&lt;b&gt;卸载&lt;/b&gt;此应用，并更新 ✅ &lt;b&gt;%2$s&lt;/b&gt;的推荐应用版本。"</string>
+如果您想要最无忧无虑的体验，请&lt;b&gt;卸载&lt;/b&gt;此应用，并修补 ✅ &lt;b&gt;%2$s&lt;/b&gt;的推荐应用版本。"</string>
   <string name="morphe_experimental_app_version_dialog_confirm">⚠️ 我想要实验</string>
   <string name="morphe_experimental_app_version_dialog_open_homepage">✅ 我想要稳定</string>
   <!-- misc.announcements.patchesUpdateNoticePatch -->
@@ -376,7 +381,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_download_failed">下载失败。请检查网络连接后重试</string>
   <string name="morphe_settings_assistant_model_no_space">存储空间不足。下载需要 %s 的可用空间</string>
   <string name="morphe_settings_assistant_no_match">Morphe 尚不支持此操作</string>
-  <string name="morphe_settings_assistant_reason_match">匹配 “%s”</string>
+  <string name="morphe_settings_assistant_reason_match">匹配 \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">由上方的 %s 提及</string>
   <string name="morphe_settings_assistant_more">其他可能有所帮助的设置</string>
   <string name="morphe_settings_assistant_builtin_header">在 %s 的自有设置中</string>

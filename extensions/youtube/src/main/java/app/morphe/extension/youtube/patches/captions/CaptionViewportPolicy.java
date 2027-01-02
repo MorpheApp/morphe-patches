@@ -190,6 +190,12 @@ public final class CaptionViewportPolicy {
         return Math.min(cap - reserve, Math.max(1, Math.round(40 * typicalGlyphWidth)));
     }
 
+    /** A stream switch can round the picture width by one pixel. Manual widths require an exact match. */
+    static boolean compatiblePlanWidth(int width, int preferred, int plannedWidth, int plannedPreferred) {
+        return preferred == plannedPreferred && (width == plannedWidth
+                || preferred < Math.min(width, plannedWidth) && Math.abs(width - plannedWidth) == 1);
+    }
+
     /** Automatic stable pages use a fixed share of the visible picture, independent of speech density. */
     static int stableReadingWidth(int nativeCap, int pictureWidth, int preferred) {
         final int picture = pictureWidth > 0 ? pictureWidth : nativeCap;

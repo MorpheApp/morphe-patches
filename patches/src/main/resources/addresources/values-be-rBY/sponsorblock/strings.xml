@@ -155,6 +155,9 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">Не ўдаецца прагаласаваць за сегмент (тайм-аут API)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Не ўдалося прагаласаваць за сегмент (статус: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Не ўдалося прагаласаваць за сегмент: %s</string>
+  <string name="morphe_sb_vote_submitted">Голас адпраўлены ў SponsorBlock</string>
+  <string name="morphe_sb_vote_downvote_submitted">Негатыўны голас адпраўлены ў SponsorBlock</string>
+  <string name="morphe_sb_vote_undo_submitted">Запыт на выдаленне голаса адпраўлены ў SponsorBlock</string>
   <string name="morphe_sb_vote_category">Змяніць катэгорыю</string>
   <string name="morphe_sb_vote_no_segments">Няма сегментаў для галасавання</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -163,6 +166,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_segment_votes">Галасаў %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Заблакавана</string>
+  <!-- Shown after the score of a segment that is hidden because the user downvoted it. -->
+  <string name="morphe_sb_vote_segment_hidden">Схавана</string>
   <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
   <string name="morphe_sb_vote_chapter_title">Глава: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Выберыце катэгорыю сегмента</string>

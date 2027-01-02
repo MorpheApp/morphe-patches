@@ -58,6 +58,7 @@ class LicensesDialog extends AboutWebViewDialog {
             new License("libunibreak", LicenseContent.LIBUNIBREAK),
             new License("LiteRT-LM", LicenseContent.APACHE_2),
             new License("Lucide", LicenseContent.LUCIDE),
+            new License("ML Kit", LicenseContent.ML_KIT),
             new License("Morphe", List.of(LicenseContent.MORPHE_NOTICE, LicenseContent.GPL_3)),
             new License("Phosphor Icons", LicenseContent.PHOSPHOR_ICONS),
             new License("pinyin-pro-data", LicenseContent.PINYIN_PRO_DATA),
@@ -71,7 +72,9 @@ class LicensesDialog extends AboutWebViewDialog {
             new License("rime-cantonese", LicenseContent.RIME_CANTONESE),
             new License("SudachiDict", List.of(LicenseContent.SUDACHI_NOTICE, LicenseContent.APACHE_2)),
             new License("Tabler Icons", LicenseContent.TABLER_ICONS),
-            new License("Unicode Han Database", List.of(LicenseContent.UNIHAN_NOTICE, LicenseContent.UNICODE_3))
+            new License("Unicode Han Database", List.of(LicenseContent.UNIHAN_NOTICE, LicenseContent.UNICODE_3)),
+            new License("Voice Over Translation (browser extension)", LicenseContent.VOICE_OVER_TRANSLATION),
+            new License("vot.js", LicenseContent.VOT_JS)
     );
 
     record License(String name, List<LicenseContent> staticContent) {
@@ -116,7 +119,7 @@ class LicensesDialog extends AboutWebViewDialog {
                     .append("</a>");
         }
         html.append("</div></div>")
-                .append(AboutDialogStyle.pageEnd(str("morphe_settings_close"), null))
+                .append(AboutDialogStyle.pageEnd(str("morphe_settings_close")))
                 .append(AboutDialogStyle.DOCUMENT_END);
 
         return html.toString();
@@ -211,6 +214,25 @@ class LicensesDialog extends AboutWebViewDialog {
         private static LicenseContent mitWithNotes(String header, String notes) {
             return new LicenseContent("MIT License", header + "\n" + MIT_TERMS + "\n" + notes);
         }
+
+        static final LicenseContent ML_KIT = new LicenseContent("NOTICE", """
+                ML Kit GenAI Prompt API
+                ML Kit GenAI Speech Recognition API
+                ML Kit Text Recognition
+                
+                https://developers.google.com/ml-kit
+                
+                Provided by Google under the ML Kit Terms of Service:
+                https://developers.google.com/ml-kit/terms
+                
+                
+                Google Play services client libraries, which ML Kit uses
+                
+                https://developers.google.com/android/guides/setup
+                
+                Provided by Google under the Android Software Development Kit License:
+                https://developer.android.com/studio/terms.html
+                """);
 
         static final LicenseContent MORPHE_NOTICE = new LicenseContent("NOTICE", """
                 Morphe NOTICE
@@ -1167,6 +1189,25 @@ class LicensesDialog extends AboutWebViewDialog {
                 MIT License
 
                 Copyright (c) 2020-2026 Paweł Kuna
+                """);
+
+        static final LicenseContent VOICE_OVER_TRANSLATION = mit("MIT License", """
+                Voice Over Translation (browser extension)
+                https://github.com/ilyhalight/voice-over-translation
+
+                MIT License
+
+                Copyright (c) 2021 [sodapng](https://github.com/sodapng/voice-over-translation)
+                Copyright (c) 2022-present ilyhalight
+                """);
+
+        static final LicenseContent VOT_JS = mit("MIT License", """
+                vot.js
+                https://github.com/FOSWLY/vot.js
+
+                MIT License
+
+                Copyright (c) 2024 FOSWLY
                 """);
 
         static final LicenseContent PINYIN_PRO_DATA = mitWithNotes("""

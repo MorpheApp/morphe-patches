@@ -14,6 +14,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 import app.morphe.extension.shared.Utils;
 
@@ -41,9 +43,8 @@ public final class AtomicFiles {
             try (OutputStream output = new FileOutputStream(partial)) {
                 writer.write(output);
             }
-            if (!partial.renameTo(file)) {
-                throw new IOException("Could not rename " + partial);
-            }
+            // Unlike File.renameTo() this also replaces a file on Windows, where the unit tests can run.
+            Files.move(partial.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE);
         } finally {
             Utils.deleteQuietly(partial);
         }

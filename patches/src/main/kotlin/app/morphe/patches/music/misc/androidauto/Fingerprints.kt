@@ -22,6 +22,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.music.misc.browse.BrowseResponseTabsFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -134,7 +135,6 @@ internal object StockSettingsTemplateFingerprint : Fingerprint(
 
 // Android Auto browse requests, media items, and folder refresh
 
-private const val SINGLE_COLUMN_BROWSE = 58_173_949L
 private const val GRID_PHONE_BROWSE_ITEM_PRESENT_FLAG = 0x40000L
 private const val NEXT_COMMAND_PRESENT_FLAG = 0x1L
 private const val RELOAD_COMMAND_PRESENT_FLAG = 0x2L
@@ -339,71 +339,7 @@ internal object CreatePhoneBrowseRequestFingerprint : Fingerprint(
     custom = { method, _ -> method.returnType != "Ljava/lang/Object;" }
 )
 
-/**
- * Playlist search creates a browse request, sets its browse ID and empty tracking data, then sends it.
- * The phone browse bridge reuses these four methods with the requested browse ID.
- */
-internal object PhoneBrowseRequestCallsFingerprint : Fingerprint(
-    filters = listOf(
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            parameters = emptyList(),
-            returnType = "L"
-        ),
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-        string("FEplaylist_filter_search", location = MatchAfterImmediately()),
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            parameters = listOf("Ljava/lang/String;"),
-            returnType = "V",
-            location = MatchAfterImmediately()
-        ),
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            parameters = emptyList(),
-            returnType = "V",
-            location = MatchAfterImmediately()
-        ),
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            parameters = listOf("L", "Ljava/util/concurrent/Executor;"),
-            returnType = "Lcom/google/common/util/concurrent/ListenableFuture;"
-        )
-    )
-)
-
-/**
- * Identifies the continuation token field in the phone browse request's diagnostic string.
- * The request is the one [PhoneBrowseRequestCallsFingerprint] creates.
- */
-internal object PhoneBrowseContinuationFingerprint : Fingerprint(
-    definingClass = { PhoneBrowseRequestCallsFingerprint.instructionMatches.first().methodReference.returnType },
-    returnType = "Ljava/lang/String;",
-    parameters = emptyList(),
-    strings = listOf("browseId"),
-    filters = listOf(
-        string("continuation"),
-        fieldAccess(
-            opcode = Opcode.IGET_OBJECT,
-            type = "Ljava/lang/String;",
-            location = MatchAfterWithin(2)
-        )
-    )
-)
-
 // Read the initial Library response; pagination has a separate parser.
-
-/** Returns TabRenderer wrappers for phone page content, such as Library collections or playlist songs. */
-internal object PhoneBrowseResponseTabsFingerprint : Fingerprint(
-    accessFlags = listOf(
-        AccessFlags.PUBLIC,
-        AccessFlags.FINAL,
-        AccessFlags.DECLARED_SYNCHRONIZED
-    ),
-    returnType = "L",
-    parameters = emptyList(),
-    filters = listOf(literal(SINGLE_COLUMN_BROWSE))
-)
 
 /** Finds readers for a phone tab's section container and its decoded renderers. */
 internal object PhoneBrowseTabContentsFingerprint : Fingerprint(
@@ -482,10 +418,10 @@ internal object LibraryPaginationDecoderFingerprint : Fingerprint(
 
 /**
  * Gets the proto of the Library pagination response from the phone browse response
- * ([PhoneBrowseResponseTabsFingerprint]). It returns the type [LibraryPaginationDecoderFingerprint] decodes.
+ * ([BrowseResponseTabsFingerprint]). It returns the type [LibraryPaginationDecoderFingerprint] decodes.
  */
 internal object PhoneBrowseResponsePaginationProtoFingerprint : Fingerprint(
-    definingClass = { PhoneBrowseResponseTabsFingerprint.originalMethod.definingClass },
+    definingClass = { BrowseResponseTabsFingerprint.originalMethod.definingClass },
     isStatic = false,
     returnType = { LibraryPaginationDecoderFingerprint.originalMethod.parameterTypes.single() },
     parameters = { emptyList() }

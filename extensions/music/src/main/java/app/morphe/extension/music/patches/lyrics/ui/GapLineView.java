@@ -24,6 +24,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.ui.Dim;
 
@@ -62,12 +63,20 @@ final class GapLineView extends View {
 
     static final TimeInterpolator GAP_EASE = LyricsViewSupport.EASE;
     static final TimeInterpolator GAP_ENTER_EASE = new android.view.animation.PathInterpolator(0.22f, 1.0f, 0.36f, 1.0f);
-    private static final float INTERVAL_DOT_RADIUS_DP = 5.0f;
-    private static final float INTERVAL_DOT_GAP_DP = 8.5f;
+    private static float INTERVAL_DOT_RADIUS_DP = 5.0f;
+    private static float INTERVAL_DOT_GAP_DP = 8.5f;
     static final int INTERVAL_SECONDARY_ALPHA = 0x52;
     static final int INTERVAL_PRIMARY_ALPHA = 0xFF;
-    static final float TARGET_HEIGHT_DP = 44f;
-    static final float EXTRA_SECTION_CLEARANCE_DP = 10f;
+    static float TARGET_HEIGHT_DP = 44f;
+    static float EXTRA_SECTION_CLEARANCE_DP = 10f;
+
+    static void onTuningChanged() {
+        LyricsTuningConfig.Layout l = LyricsTuningConfig.get().layout();
+        INTERVAL_DOT_RADIUS_DP = l.gapDotRadiusDp();
+        INTERVAL_DOT_GAP_DP = l.gapDotGapDp();
+        TARGET_HEIGHT_DP = l.gapTargetHeightDp();
+        EXTRA_SECTION_CLEARANCE_DP = l.sectionClearanceDp();
+    }
 
     private final GapInterval interval;
     @Nullable
@@ -118,6 +127,10 @@ final class GapLineView extends View {
     @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
+        if (expandAnimator != null) {
+            // Fullscreen moves the lines to another parent. The next update shows the dots again.
+            isActive = false;
+        }
         destroy();
     }
 
@@ -245,17 +258,17 @@ final class GapLineView extends View {
             invalidate();
         });
         expandAnimator.addListener(new AnimatorListenerAdapter() {
-            private boolean cancelled;
+            private boolean canceled;
 
             @Override
             public void onAnimationCancel(Animator animation) {
-                cancelled = true;
+                canceled = true;
             }
 
             @Override
             public void onAnimationEnd(Animator animation) {
                 expandAnimator = null;
-                if (!cancelled) {
+                if (!canceled) {
                     groupScale = 1.0f;
                     groupAlpha = 1.0f;
                     enterProgress = 1.0f;
@@ -336,17 +349,17 @@ final class GapLineView extends View {
             invalidate();
         });
         exitAnimator.addListener(new AnimatorListenerAdapter() {
-            private boolean cancelled;
+            private boolean canceled;
 
             @Override
             public void onAnimationCancel(Animator animation) {
-                cancelled = true;
+                canceled = true;
             }
 
             @Override
             public void onAnimationEnd(Animator animation) {
                 exitAnimator = null;
-                if (!cancelled) {
+                if (!canceled) {
                     finishSeamlessCollapse();
                 }
             }
@@ -361,7 +374,7 @@ final class GapLineView extends View {
         groupScale = 0f;
         groupAlpha = 0f;
         lastRenderedScale = 0f;
-        final boolean springOn = Settings.LYRICS_SPRING_SCROLL.get();
+        final boolean springOn = Settings.LYRICS_SCROLL_ANIMATION.get().isSpring();
         if (springOn || getHeight() <= 0 || !isAttachedToWindow()) {
             animatedCollapseH = -1;
             updateLayoutState();

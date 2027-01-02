@@ -22,6 +22,15 @@ import app.morphe.extension.youtube.shared.PlayerType;
 @SuppressWarnings("unused")
 public class FullscreenVideoScaleButton {
 
+    /**
+     * Where the button is shown.
+     */
+    public enum ScaleButtonMode {
+        OFF,
+        FULLSCREEN,
+        ALWAYS
+    }
+
     private static WeakReference<ImageView> overlayButtonRef = new WeakReference<>(null);
 
     /**
@@ -29,7 +38,7 @@ public class FullscreenVideoScaleButton {
      */
     public static void initializeButton(View controlsView) {
         try {
-            if (!Settings.FULLSCREEN_VIDEO_SCALE_BUTTON.get()) {
+            if (Settings.FULLSCREEN_VIDEO_SCALE_BUTTON.get() == ScaleButtonMode.OFF) {
                 return;
             }
 
@@ -47,11 +56,9 @@ public class FullscreenVideoScaleButton {
     }
 
     private static boolean isOverlayButtonEnabled() {
-        if (!Settings.FULLSCREEN_VIDEO_SCALE_BUTTON.get()) {
-            return false;
-        }
-        if (!Settings.FULLSCREEN_VIDEO_SCALE_BUTTON_FULLSCREEN_ONLY.get()) {
-            return true;
+        ScaleButtonMode mode = Settings.FULLSCREEN_VIDEO_SCALE_BUTTON.get();
+        if (mode != ScaleButtonMode.FULLSCREEN) {
+            return mode == ScaleButtonMode.ALWAYS;
         }
         PlayerType type = PlayerType.getCurrent();
         return type == PlayerType.WATCH_WHILE_FULLSCREEN

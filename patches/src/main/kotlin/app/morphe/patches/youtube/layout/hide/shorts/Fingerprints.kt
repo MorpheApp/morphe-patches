@@ -446,3 +446,38 @@ internal object SwipeRefreshLayoutCanChildScrollUpFingerprint : Fingerprint(
         methodCall(smali = "Landroid/view/View;->canScrollVertically(I)Z")
     )
 )
+
+/**
+ * Checks if a push notification of the notification library of Google (Chime) can be shown. The second instruction
+ * match is the ID of its notification channel, read from the notification, the only parameter of the call before it.
+ */
+internal object NotificationThreadChannelFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = listOf("L"),
+            returnType = "Ljava/lang/String;"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        methodCall(
+            smali = "Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z",
+            location = MatchAfterImmediately()
+        ),
+        string("Skipping thread [%s]. Channel not found error.")
+    )
+)
+
+/**
+ * The last instruction match is the payload of a push notification of the notification library of Google.
+ */
+internal object NotificationThreadToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("ChimeSystemTrayThread(id="),
+        string(", payload="),
+        fieldAccess(opcode = Opcode.IGET_OBJECT)
+    )
+)

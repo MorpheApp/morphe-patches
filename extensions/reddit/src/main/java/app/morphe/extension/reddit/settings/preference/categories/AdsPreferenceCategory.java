@@ -17,6 +17,8 @@ import app.morphe.extension.reddit.patches.HideAdsPatch;
 import app.morphe.extension.reddit.patches.HideInteractivePostsPatch;
 import app.morphe.extension.reddit.patches.HideViewedPostsPatch;
 import app.morphe.extension.reddit.patches.KeywordFiltersPatch;
+import app.morphe.extension.reddit.patches.PermanentNsfwPatch;
+import app.morphe.extension.reddit.patches.RemoveSubRedditDialogPatch;
 import app.morphe.extension.reddit.patches.SubredditFiltersPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.FlairFiltersPreference;
@@ -40,7 +42,9 @@ public class AdsPreferenceCategory extends ConditionalPreferenceCategory {
                 HideViewedPostsPatch.isPatchIncluded() ||
                 KeywordFiltersPatch.isPatchIncluded() ||
                 SubredditFiltersPatch.isPatchIncluded() ||
-                HideInteractivePostsPatch.isPatchIncluded();
+                HideInteractivePostsPatch.isPatchIncluded() ||
+                PermanentNsfwPatch.isPatchIncluded() ||
+                RemoveSubRedditDialogPatch.isPatchIncluded();
     }
 
     @Override
@@ -48,6 +52,7 @@ public class AdsPreferenceCategory extends ConditionalPreferenceCategory {
         addSection(context, "morphe_ads_screen_title", this::addAdsPreferences);
         addSection(context, "morphe_screen_filters_title",
                 group -> addFiltersPreferences(context, group));
+        addSection(context, "morphe_ads_section_mature_title", this::addMaturePreferences);
     }
 
     private void addAdsPreferences(PreferenceGroup group) {
@@ -84,6 +89,18 @@ public class AdsPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (HideInteractivePostsPatch.isPatchIncluded()) {
             addSwitches(group, Settings.HIDE_INTERACTIVE_POSTS);
+        }
+    }
+
+    private void addMaturePreferences(PreferenceGroup group) {
+        if (PermanentNsfwPatch.isPatchIncluded()) {
+            addSwitches(group, Settings.PERMANENTLY_DISABLE_NSFW);
+        }
+
+        if (RemoveSubRedditDialogPatch.isPatchIncluded()) {
+            addSwitches(group,
+                    Settings.REMOVE_NSFW_DIALOG,
+                    Settings.REMOVE_MATURE_POST_DIALOG);
         }
     }
 }

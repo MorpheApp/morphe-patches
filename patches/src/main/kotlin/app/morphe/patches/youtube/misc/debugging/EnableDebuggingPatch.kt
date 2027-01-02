@@ -9,6 +9,7 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.forceRenderNextPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextLayout
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
+import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_40_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_20_41_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
@@ -18,11 +19,17 @@ import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.PushNotificationReceivedFingerprint
+import app.morphe.patches.youtube.shared.hookMediaCodecCalls
+import app.morphe.patches.youtube.video.information.videoInformationPatch
+import app.morphe.patches.youtube.video.information.videoTimeHook
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/SavePushNotificationsPatch;"
 
 private const val EXTENSION_RENDER_NEXT_LOGGING_CLASS =
     "Lapp/morphe/extension/youtube/patches/RenderNextLoggingPatch;"
+
+private const val EXTENSION_BLACK_VIDEO_LOGGING_CLASS =
+    "Lapp/morphe/extension/youtube/patches/BlackVideoLoggingPatch;"
 
 val enableDebuggingPatch = enableDebuggingPatch(
     block = {
@@ -31,7 +38,9 @@ val enableDebuggingPatch = enableDebuggingPatch(
             settingsPatch,
             versionCheckPatch,
             renderNextHookPatch,
-            forceRenderNextPatch
+            forceRenderNextPatch,
+            playerTypeHookPatch,
+            videoInformationPatch
         )
 
         compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -47,6 +56,21 @@ val enableDebuggingPatch = enableDebuggingPatch(
     },
     executeBlock = {
         hookRenderNextLayout("$EXTENSION_RENDER_NEXT_LOGGING_CLASS->onRenderNextLayout(Landroid/view/ViewGroup;)V")
+
+        videoTimeHook(EXTENSION_BLACK_VIDEO_LOGGING_CLASS, "setVideoTime")
+
+        listOf(
+            "configure(Landroid/media/MediaFormat;Landroid/view/Surface;Landroid/media/MediaCrypto;I)V" to
+                    "onDecoderConfigured(Landroid/media/MediaCodec;Landroid/media/MediaFormat;" +
+                    "Landroid/view/Surface;Landroid/media/MediaCrypto;I)V",
+            "setOutputSurface(Landroid/view/Surface;)V" to
+                    "onDecoderSurfaceChanged(Landroid/media/MediaCodec;Landroid/view/Surface;)V",
+            "releaseOutputBuffer(IZ)V" to "onDecoderFrame(Landroid/media/MediaCodec;IZ)V",
+            "releaseOutputBuffer(IJ)V" to "onDecoderFrame(Landroid/media/MediaCodec;IJ)V",
+            "release()V" to "onDecoderReleased(Landroid/media/MediaCodec;)V"
+        ).forEach { (call, extensionMethod) ->
+            hookMediaCodecCalls(call, "$EXTENSION_BLACK_VIDEO_LOGGING_CLASS->$extensionMethod", afterCall = true)
+        }
     },
     hookIndexedBooleanFeatureFlag = { is_21_42_or_greater },
     hookStringFeatureFlag = { true },
@@ -58,6 +82,7 @@ val enableDebuggingPatch = enableDebuggingPatch(
     additionalDebugPreferences = listOf(
         ListPreference("morphe_debug_litho"),
         SwitchPreference("morphe_debug_render_next", summary = true),
+        SwitchPreference("morphe_force_rendernext", summary = true),
         SwitchPreference("morphe_debug_save_push_notifications", summary = true),
         NonInteractivePreference(
             "morphe_debug_saved_push_notifications",

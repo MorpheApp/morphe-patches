@@ -12,10 +12,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.medianotification.EXTENSION_CLASS
 import app.morphe.patches.shared.misc.medianotification.mediaNotificationControlsPatch
+import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
 import app.morphe.patches.shared.misc.settings.preference.InputType
-import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
-import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -31,12 +31,10 @@ val mediaNotificationControlsPatchYouTube = mediaNotificationControlsPatch(
         compatibleWith(COMPATIBILITY_YOUTUBE)
     },
     preferenceScreen = PreferenceScreen.PLAYER_BACKGROUND,
-    additionalPreferences = setOf(
-        noTitleUnsortedPreferenceCategory(
-            SwitchPreference("morphe_seek_notification_media_prev_next", summary = true),
-            TextPreference("morphe_seek_notification_media_rewind_length", inputType = InputType.NUMBER),
-            TextPreference("morphe_seek_notification_media_fast_forward_length", inputType = InputType.NUMBER)
-        )
+    prevNextPreferences = setOf(
+        ListPreference("morphe_notification_media_prev_next", tag = EXPLAINED_LIST_PREFERENCE),
+        TextPreference("morphe_seek_notification_media_rewind_length", inputType = InputType.NUMBER),
+        TextPreference("morphe_seek_notification_media_fast_forward_length", inputType = InputType.NUMBER)
     ),
     executeBlock = {
         // Android 12 and lower show the notification actions as the media buttons.

@@ -228,6 +228,29 @@ internal object PaneNavigatorShowPaneWithEndpointFingerprint : Fingerprint(
 )
 
 /**
+ * The pane navigator adds the first page of a tab to the end of the back stack of the tab.
+ * The first field read is the back stack of the tab, the second one its list of entries.
+ */
+internal object PaneNavigatorBackStackFingerprint : Fingerprint(
+    classFingerprint = PaneNavigatorShowPaneFingerprint,
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Ljava/util/LinkedList;",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        opcode(Opcode.NEW_INSTANCE, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(name = "<init>", location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            definingClass = "Ljava/util/LinkedList;",
+            name = "addLast",
+            location = InstructionLocation.MatchAfterImmediately()
+        )
+    )
+)
+
+/**
  * The back stack of the navigator is read to find the tag of the last entry, before the page is shown.
  */
 internal object FragmentNavigatorBackStackFingerprint : Fingerprint(
@@ -279,6 +302,31 @@ internal object FragmentNavigatorBackStackLegacyFingerprint : Fingerprint(
             returnType = "Ljava/lang/Object;",
             parameters = listOf(),
             location = InstructionLocation.MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * The fragment navigator saves the back stack of the tab that is left, by the id of the tab.
+ * The first field read is the map of the saved back stacks, the second one the back stack.
+ */
+internal object FragmentNavigatorSavedBackStacksFingerprint : Fingerprint(
+    classFingerprint = Fingerprint(
+        filters = listOf(string("restore must be preceded by emptying the backstack"))
+    ),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/Object;"),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Ljava/lang/Object;",
+            location = InstructionLocation.MatchAfterWithin(3)
+        ),
+        methodCall(
+            definingClass = "Ljava/util/Map;",
+            name = "put",
+            location = InstructionLocation.MatchAfterWithin(3)
         )
     )
 )

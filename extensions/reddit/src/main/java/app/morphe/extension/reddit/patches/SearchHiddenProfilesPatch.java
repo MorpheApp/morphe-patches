@@ -42,6 +42,14 @@ public final class SearchHiddenProfilesPatch {
     }
 
     /**
+     * @return Search query for everything the user posted.
+     */
+    static String getAuthorQuery(String username) {
+        // Search ignores the author filter if the name is not quoted.
+        return "author:\"" + username + "\"";
+    }
+
+    /**
      * Injection point.
      * Reddit search scoped to a profile finds nothing if the profile hides its posts,
      * but a search for the author of the posts still finds them.
@@ -67,12 +75,11 @@ public final class SearchHiddenProfilesPatch {
             }
 
             // Reddit opens its own search results screen for search links.
-            // Search ignores the author filter if the name is not quoted.
             Uri uri = new Uri.Builder()
                     .scheme("https")
                     .authority("www.reddit.com")
                     .path("/search/")
-                    .appendQueryParameter("q", "author:\"" + username + "\"")
+                    .appendQueryParameter("q", getAuthorQuery(username))
                     .appendQueryParameter("sort", "new")
                     .build();
             Intent intent = new Intent(Intent.ACTION_VIEW, uri);

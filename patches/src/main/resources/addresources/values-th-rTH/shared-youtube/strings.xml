@@ -137,14 +137,14 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">การปิดการตั้งค่านี้อาจทำให้เกิดปัญหาในการเล่น</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView ถูกปิดอยู่หรือไม่ได้ติดตั้ง
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView ถูกปิดใช้งานหรือไม่ได้ติดตั้ง
 
-การเล่นวิดีโอจำเป็นต้องใช้ Android System WebView โปรดเปิดใช้งานและอัปเดตให้เป็นเวอร์ชันล่าสุด
+การเล่นวิดีโอจำเป็นต้องใช้ Android System WebView โปรดเปิดใช้งานและอัปเดตเป็นเวอร์ชันล่าสุด
 
 แตะ ตกลง เพื่อเปิด Android System WebView"</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView ล้าสมัย (เวอร์ชัน %s)
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView เป็นเวอร์ชันเก่า (เวอร์ชัน %s)
 
-การเล่นวิดีโออาจล้มเหลวจนกว่า Android System WebView จะได้รับการอัปเดตเป็นเวอร์ชันล่าสุด
+การเล่นวิดีโออาจล้มเหลว จนกว่า Android System WebView จะได้รับการอัปเดตเป็นเวอร์ชันล่าสุด
 
 แตะ ตกลง เพื่อเปิด Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">ไม่ได้ติดตั้ง Android System WebView โปรดติดตั้งเพื่อแก้ไขการเล่นวิดีโอ</string>
@@ -183,7 +183,7 @@ JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// รันโค้ดเมื่อหน้าเว็บโหลดเสร็จแล้ว console.error จะแสดงในบันทึกการดีบั็ก
+// รันโค้ดเมื่อหน้าเว็บโหลดเสร็จแล้ว console.error จะแสดงในบันทึกการดีบัก
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
@@ -258,9 +258,12 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_hide_notification_media_prev_next_summary">ซ่อนปุ่มก่อนหน้าและถัดไปในการแจ้งเตือนสื่อ หน้าจอล็อก และตัวควบคุมหูฟัง</string>
   <string name="morphe_disable_notification_media_seekbar_title">ปิดใช้งานแถบเลื่อน</string>
   <string name="morphe_disable_notification_media_seekbar_summary">ป้องกันการลากแถบเลื่อนบนหน้าจอล็อกและแผงการแจ้งเตือน</string>
-  <string name="morphe_seek_notification_media_prev_next_title">เลื่อนเวลาด้วยปุ่มก่อนหน้า &amp; ถัดไป</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">ทำให้ปุ่มในการแจ้งเตือนและหน้าจอล็อกเป็นการเลื่อนไปข้างหน้าและย้อนกลับแทนการเปลี่ยนแทร็ก</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">เปลี่ยนการควบคุมสำหรับการแจ้งเตือนสื่อ หน้าจอล็อก และหูฟังให้เป็นการเลื่อนแทนที่จะเปลี่ยนวิดีโอ</string>
+  <string name="morphe_notification_media_prev_next_title">ปุ่มก่อนหน้า &amp; ถัดไป</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">ให้ปุ่มในการแจ้งเตือนและหน้าจอล็อกข้ามไปข้างหน้าและย้อนกลับแทนการเปลี่ยนแทร็ก</string>
+  <string name="morphe_notification_media_prev_next_summary">สำหรับการแจ้งเตือนสื่อ หน้าจอล็อก และการควบคุมหูฟัง</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">เปลี่ยนวิดีโอ</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">ย้อนกลับและเร่งไปข้างหน้า</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">ซ่อน</string>
   <string name="morphe_seek_notification_media_rewind_length_title">ความยาวของการย้อนกลับ</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">จำนวนวินาทีเพื่อย้อนกลับเมื่อใช้ปุ่มก่อนหน้า</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">ความยาวของการเลื่อนไปข้างหน้า</string>
@@ -277,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">เล่นเสียงต้นฉบับแทนเวอร์ชันที่มีช่วงไดนามิกถูกบีบอัด</string>
   <string name="morphe_disable_loudness_normalization_title">ปิดการปรับระดับความดังให้เท่ากัน</string>
   <string name="morphe_disable_loudness_normalization_summary">เล่นเสียงที่ดังด้วยระดับเสียงเดิม แทนที่จะลดลงให้เป็นระดับมาตรฐาน</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">ละเว้นโฟกัสเสียง</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">ผสมเสียงเข้ากับเพลง เกม พอดแคสต์ หรือสตรีมจากแอปอื่นโดยที่ไม่มีแอปใดหยุดทำงาน</string>
+  <string name="morphe_ignore_audio_focus_summary">เล่นพร้อมกับแอปอื่นที่เล่นหรือบันทึกเสียง นอกจากนี้การเล่นจะไม่หยุดเมื่อมีการโทรศัพท์หรือมีการแจ้งเตือนนาฬิกาปลุก</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">บังคับใช้ภาษาเสียงต้นฉบับ</string>
   <string name="morphe_force_original_audio_summary">เล่นแทร็กเสียงต้นฉบับของวิดีโอเสมอแทนที่จะเป็นฉบับพากย์</string>
@@ -302,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"วิดีโอจะแสดงโดยไม่มีเอฟเฟกต์จนกว่าโค้ดจะได้รับการแก้ไข โปรดส่งข้อผิดพลาดนี้ให้กับ AI ที่เขียนโค้ด:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"โค้ดสิ้นสุดภายในฟังก์ชันหรือคอมเมนต์ ดังนั้นจึงอาจถูกตัดออกในขณะที่คัดลอกหรือวาง ข้อความที่วางอาจถูกตัดออกที่ %s ตัวอักษร
+  <string name="morphe_video_effects_custom_cut_off_message">"โค้ดสิ้นสุดภายในฟังก์ชันหรือคำอธิบาย ซึ่งอาจถูกตัดออกในขณะที่คัดลอกหรือวาง ข้อความที่วางอาจถูกตัดที่ %s ตัวอักษร
 
-ขอให้ AI เขียนโค้ดให้สั้นลง หรือวางโค้ดแยกเป็นส่วนๆ"</string>
+ขอให้ AI เขียนโค้ดให้สั้นลง หรือวางโค้ดเป็นส่วนๆ"</string>
   <string name="morphe_video_effects_custom_copy_error">คัดลอกข้อผิดพลาด</string>
   <string name="morphe_video_effects_custom_save_anyway">บันทึกต่อไป</string>
   <string name="morphe_video_effects_custom_delete_title">ลบเอฟเฟกต์หรือไม่?</string>
@@ -386,11 +393,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_app_version_title">ปลอมแปลงเวอร์ชันแอป</string>
   <string name="morphe_spoof_app_version_ai_hint">นำรูปลักษณ์และเลย์เอาต์แบบเก่าของแอปกลับมาใช้</string>
   <string name="morphe_spoof_app_version_summary">หลอกให้เซิร์ฟเวอร์คิดว่าคุณกำลังใช้แอปเวอร์ชันเก่าเพื่อเรียกคืนคุณสมบัติ UI แบบเดิม</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"เวอร์ชันแอปจะถูกปลอมแปลงเป็นเวอร์ชันที่เก่ากว่า
+  <string name="morphe_spoof_app_version_user_dialog_message">"เวอร์ชันแอปจะถูกปลอมแปลงเป็นเวอร์ชันเก่ากว่า
 
-ตัวเลือกนี้จะเปลี่ยนรูปลักษณ์และคุณสมบัติของแอป แต่ผลข้างเคียงที่ไม่คาดคิดอาจเกิดขึ้น
+การดำเนินการนี้จะเปลี่ยนรูปลักษณ์และฟีเจอร์ของแอป แต่คุณอาจพบข้อผิดพลาดและปัญหาอื่น ๆ ของแอป
 
-ถ้าปิดในภายหลัง แนะนําให้ล้างข้อมูลแอปเพื่อป้องกันข้อผิดพลาดของ UI"</string>
+แทนที่จะใช้ฟีเจอร์นี้ ขอแนะนำอย่างยิ่งให้ใช้ Morphe Manager โหมดผู้เชี่ยวชาญ และแพตช์เวอร์ชันเก่าที่รองรับของแอปนี้แทน
+
+หากปิดฟีเจอร์ในภายหลัง ขอแนะนำให้ล้างข้อมูลแอปเพื่อป้องกันไม่ให้เกิดข้อผิดพลาดของ UI"</string>
   <string name="morphe_spoof_app_version_target_title">เป้าหมายการปลอมแปลงเวอร์ชันแอป</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">อัตราการรีเฟรชแอป</string>
@@ -409,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">เลือกไฟล์แบบอักษร TTF หรือ OTF</string>
   <string name="morphe_custom_font_file_invalid">ไฟล์ที่เลือกไม่ใช่แบบอักษร TTF หรือ OTF</string>
   <string name="morphe_custom_font_failed_to_load">ไม่สามารถโหลดแบบอักษรที่กำหนดเองได้ และถูกปิดใช้งาน</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">สไตล์กระจก</string>
+  <string name="morphe_glass_style_summary">กระจกฝ้าจะทำให้สิ่งที่อยู่ด้านหลังเบลอ ส่วนกระจกเหลวจะทำให้เกิดการหักเหด้วย การเลือก ปิด จะปิดการใช้งานกระจกในทุกที่ ไม่ว่าจะเลือกตัวเลือกใดด้านล่างก็ตาม</string>
+  <string name="morphe_glass_style_entry_frosted">กระจกฝ้า</string>
+  <string name="morphe_glass_style_entry_liquid">กระจกเหลว</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">เมนูแบบกระจก</string>
-  <string name="morphe_glass_menus_screen_summary">เมนูแบบกระจกฝ้าทับบนเนื้อหาที่เบลออยู่ด้านหลัง</string>
+  <string name="morphe_glass_menus_screen_title">เมนู</string>
   <string name="morphe_glass_menus_title">เปิดใช้งานเมนูกระจก</string>
-  <string name="morphe_glass_menus_summary">แสดงเมนูและแผ่นด้านล่างเป็นกระจกฝ้า โดยจะทำให้เนื้อหาด้านหลังเบลอ</string>
+  <string name="morphe_glass_menus_summary">แสดงเมนูและแผ่นด้านล่างเป็นแบบกระจก โดยจะทำให้เนื้อหาที่อยู่ด้านหลังเบลอ</string>
   <string name="morphe_glass_menus_opacity_summary">ระดับที่เมนูจะปกคลุมเนื้อหาที่เบลอ (0 คือใส, 100 คือทึบแสง)</string>
   <string name="morphe_glass_menus_blur_title">เบลอ</string>
   <string name="morphe_glass_menus_blur_summary">ระดับความเบลอของเนื้อหาที่อยู่ด้านหลังเมนู</string>
@@ -500,8 +513,14 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_appearance_title">หน้าตา</string>
   <string name="morphe_buttons_category_title">ปุ่ม</string>
   <string name="morphe_glass_category_title">กระจก</string>
+  <string name="morphe_glass_places_category_title">ตำแหน่งที่ใช้งาน</string>
+  <string name="morphe_glass_screen_summary">เอฟเฟกต์กระจกของแถบนำทาง, miniplayer, เมนู และส่วนอื่นๆ ของแอป</string>
   <string name="morphe_cancel">ยกเลิก</string>
   <string name="morphe_comments_screen_summary">เลือกส่วนประกอบที่จะปรากฏในส่วนความคิดเห็น</string>
+  <string name="morphe_comment_translate_title">แปลความคิดเห็น</string>
+  <string name="morphe_comment_translate_summary">แปลความคิดเห็นเมื่อปรากฏบนหน้าจอ</string>
+  <string name="morphe_comment_translate_style_title">รูปแบบการแปล</string>
+  <string name="morphe_comment_translate_style_original_and_translated">ต้นฉบับ (แปลแล้ว)</string>
   <string name="morphe_copy_code">คัดลอกรหัส</string>
   <string name="morphe_corner_radius_title">รัศมีมุม</string>
   <string name="morphe_do_not_show_again">อย่าแสดงอีก</string>
@@ -542,7 +561,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_private_user_id_title">รหัสผู้ใช้ส่วนตัวของคุณ</string>
   <string name="morphe_rename">เปลี่ยนชื่อ</string>
   <string name="morphe_show_settings_button_title">แสดงปุ่มการตั้งค่า</string>
-  <string name="morphe_show_settings_button_type_title">การดำเนินการของปุ่มการตั้งค่า</string>
+  <string name="morphe_settings_button_entry_off">ปิด</string>
+  <string name="morphe_settings_button_entry_morphe">แตะเพื่อเปิดการตั้งค่า Morphe กดค้างเพื่อเปิดการตั้งค่าแอป</string>
+  <string name="morphe_settings_button_entry_app">แตะเพื่อเปิดการตั้งค่าแอป กดค้างเพื่อเปิดการตั้งค่า Morphe</string>
   <string name="morphe_show_video_effect_menu_title">แสดงเมนูเอฟเฟกต์วิดีโอ</string>
   <string name="morphe_submit">ส่ง</string>
   <string name="morphe_time_adjustment_step_title">ขั้นตอนการปรับเวลา</string>

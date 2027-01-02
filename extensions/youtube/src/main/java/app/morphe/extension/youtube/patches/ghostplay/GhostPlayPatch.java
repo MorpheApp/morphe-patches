@@ -29,7 +29,6 @@ import java.util.Base64;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -206,6 +205,7 @@ public final class GhostPlayPatch {
      * Template of the buttons and texts over a Short of the Shorts player.
      */
     private static final String REEL_PLAYER_OVERLAY_TEMPLATE = "reel_player_overlay.e";
+    private static final String REEL_PLAYER_OVERLAY_CSS_TEMPLATE = "reel_player_overlay_css.e";
 
     /**
      * Standalone Shorts templates used on older YouTube versions instead of {@link #REEL_PLAYER_OVERLAY_TEMPLATE}.
@@ -263,12 +263,7 @@ public final class GhostPlayPatch {
      */
     private static Set<String> newVideoIdSet() {
         return Collections.newSetFromMap(
-                Collections.synchronizedMap(new LinkedHashMap<>(32, 0.75f, true) {
-                    @Override
-                    protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
-                        return size() > MAX_TRACKED_GHOST_VIDEOS;
-                    }
-                })
+                Collections.synchronizedMap(Utils.createSizeRestrictedMap(MAX_TRACKED_GHOST_VIDEOS, true))
         );
     }
 
@@ -565,6 +560,7 @@ public final class GhostPlayPatch {
         return FlyoutUtils.addFlyoutButton(
                 flyoutPanel,
                 icon,
+                "morphe_ghost_play_flyout_action",
                 str("morphe_ghost_play_flyout_action"),
                 v -> {
                     FlyoutUtils.dismissFlyout();
@@ -1093,6 +1089,7 @@ public final class GhostPlayPatch {
                 || elementText.contains(COMPACT_CHANNEL_BAR_TEMPLATE)
                 || elementText.contains(QUICK_ACTIONS_TEMPLATE)
                 || elementText.contains(REEL_PLAYER_OVERLAY_TEMPLATE)
+                || elementText.contains(REEL_PLAYER_OVERLAY_CSS_TEMPLATE)
                 || elementText.contains(SHORTS_ACTION_BAR_TEMPLATE)
                 || elementText.contains(REEL_ACTION_BAR_TEMPLATE)
                 || elementText.contains(REEL_METAPANEL_TEMPLATE);

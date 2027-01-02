@@ -137,16 +137,16 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">Выключение этой настройки может привести к возникновению проблем с воспроизведением</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView отключен или не установлен.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView выключен или не установлен.
 
-Для воспроизведения видео требуется Android System WebView. Включите его и обновите до последней версии.
+Для воспроизведения видео необходим Android System WebView. Включите его и обновите до последней версии.
 
-Нажмите ОК, чтобы открыть Android System WebView."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Версия Android System WebView устарела (%s).
+Нажмите ОК, чтобы открыть Android System WebView"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView устарел (версия %s).
 
 Воспроизведение видео может быть недоступно до обновления Android System WebView до последней версии.
 
-Нажмите ОК, чтобы открыть Android System WebView."</string>
+Нажмите ОК, чтобы открыть Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView не установлен. Установите его, чтобы исправить воспроизведение видео</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -251,16 +251,19 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_oauth2_connection_failure_auth_not_approved">Невозможно войти в VR, веб-авторизация не была одобрена</string>
   <string name="morphe_oauth2_connection_failure_auth_error">Не удается войти в VR: %s</string>
   <string name="morphe_oauth2_toast_reset">Выход из \"Android VR\" выполнен</string>
-  <string name="morphe_oauth2_toast_invalid">Недействительный токен входа в VR, попробуйте войти в VR еще раз</string>
+  <string name="morphe_oauth2_toast_invalid">Недействительный токен входа в VR, попробуйте войти в VR снова</string>
   <!-- misc.medianotification.mediaNotificationControlsPatch -->
   <string name="morphe_notification_media_screen_title">Элементы управления мультимедиа в уведомлении</string>
   <string name="morphe_notification_media_screen_summary">Настройте элементы управления воспроизведением, отображаемые на экране блокировки и в панели уведомлений</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Скрывает кнопки \"Предыдущий\" и \"Следующий\" в медиауведомлении, на экране блокировки и в элементах управления гарнитуры</string>
   <string name="morphe_disable_notification_media_seekbar_title">Отключить ползунок перемотки</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Предотвращает перетаскивание ползунка перемотки на экране блокировки и в панели уведомлений</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Перемотка кнопками \"Предыдущий\" и \"Следующий\"</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Заменяет переключение треков в уведомлениях и на экране блокировки на перемотку вперед и назад</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Изменяет управление в медиауведомлении, на экране блокировки и в наушниках: перемотка вместо переключения видео</string>
+  <string name="morphe_notification_media_prev_next_title">Кнопки «Предыдущий» и «Следующий»</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Кнопки в уведомлении и на экране блокировки перематывают назад и вперёд вместо переключения треков</string>
+  <string name="morphe_notification_media_prev_next_summary">Для уведомления о медиа, экрана блокировки и управления с наушников</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Смена видео</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Перемотка назад и вперёд</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Скрыть</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Длина перемотки назад</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Количество секунд для перемотки назад кнопкой \"Предыдущий\"</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Длина перемотки вперёд</string>
@@ -277,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">Воспроизводит оригинальное аудио вместо версии со сжатым динамическим диапазоном</string>
   <string name="morphe_disable_loudness_normalization_title">Отключить нормализацию громкости</string>
   <string name="morphe_disable_loudness_normalization_summary">Воспроизводит громкое аудио с оригинальной громкостью вместо ее снижения до стандартного уровня</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Игнорировать аудиофокус</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Смешивайте звук с музыкой, играми, подкастами или потоком из другого приложения, чтобы они не ставили друг друга на паузу</string>
+  <string name="morphe_ignore_audio_focus_summary">Воспроизведение происходит одновременно с другими приложениями, которые воспроизводят или записывают звук. Воспроизведение также не прерывается при телефонных звонках или срабатывании будильников</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Принудительно включать оригинальную аудиодорожку</string>
   <string name="morphe_force_original_audio_summary">Всегда воспроизводит оригинальную аудиодорожку видео вместо дублированной версии</string>
@@ -302,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Видео будут отображаться без эффекта, пока код не будет исправлен. Передайте эту ошибку ИИ, который написал код:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Код заканчивается внутри функции или комментария, поэтому он, вероятно, был обрезан при копировании или вставке. Вставленный текст может быть обрезан на отметке %s символов.
+  <string name="morphe_video_effects_custom_cut_off_message">"Код заканчивается внутри функции или комментария, поэтому он, вероятно, был обрезан при копировании или вставке. Вставленный текст может быть обрезан на %s символах.
 
-Попросите ИИ предоставить более короткий код или вставьте код частями."</string>
+Попросите ИИ сократить код или вставьте его по частям"</string>
   <string name="morphe_video_effects_custom_copy_error">Скопировать ошибку</string>
   <string name="morphe_video_effects_custom_save_anyway">Все равно сохранить</string>
   <string name="morphe_video_effects_custom_delete_title">Удалить эффект?</string>
@@ -386,11 +393,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_app_version_title">Подменить версию приложения</string>
   <string name="morphe_spoof_app_version_ai_hint">Вернуть прежний внешний вид и макет приложения</string>
   <string name="morphe_spoof_app_version_summary">Обманывает сервер, заставляя его думать, что вы используете более старую версию приложения, чтобы восстановить функции устаревшего интерфейса</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"Версия приложения будет подменена на более раннюю.
+  <string name="morphe_spoof_app_version_user_dialog_message">"Версия приложения будет подменена на более старую.
 
-Это изменит внешний вид и функции приложения, но могут возникнуть неизвестные побочные эффекты.
+Это изменит внешний вид и функции приложения, но могут возникнуть ошибки и другие сбои в работе приложения.
 
-Если позже функция будет отключена, рекомендуется очистить данные приложения, чтобы предотвратить ошибки интерфейса"</string>
+Вместо использования этой функции настоятельно рекомендуется использовать экспертный режим Morphe Manager и пропатчить более старую поддерживаемую версию этого приложения.
+
+Если позже её отключить, рекомендуется очистить данные приложения, чтобы предотвратить ошибки интерфейса"</string>
   <string name="morphe_spoof_app_version_target_title">Подменить версию приложения на</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">Частота обновления приложения</string>
@@ -409,11 +418,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">Выберите TTF или OTF файл шрифта</string>
   <string name="morphe_custom_font_file_invalid">Выбранный файл не является TTF или OTF шрифтом</string>
   <string name="morphe_custom_font_failed_to_load">Не удалось загрузить и применить пользовательский шрифт</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Стиль стекла</string>
+  <string name="morphe_glass_style_summary">Матовое стекло размывает то, что находится за ним, жидкое стекло также искажает изображение. «Выкл.» отключает эффект стекла везде, независимо от выбранного ниже варианта</string>
+  <string name="morphe_glass_style_entry_frosted">Матовое</string>
+  <string name="morphe_glass_style_entry_liquid">Жидкое</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Стеклянные меню</string>
-  <string name="morphe_glass_menus_screen_summary">Меню в виде матового стекла поверх размытого контента позади них</string>
+  <string name="morphe_glass_menus_screen_title">Меню</string>
   <string name="morphe_glass_menus_title">Включить стеклянные меню</string>
-  <string name="morphe_glass_menus_summary">Отображает меню и нижние панели в виде матового стекла с размытием контента за ними</string>
+  <string name="morphe_glass_menus_summary">Отображает меню и нижние панели в виде стекла с размытием контента за ними</string>
   <string name="morphe_glass_menus_opacity_summary">Насколько сильно меню перекрывает размытый контент (0 - прозрачно, 100 - непрозрачно)</string>
   <string name="morphe_glass_menus_blur_title">Размытие</string>
   <string name="morphe_glass_menus_blur_summary">Степень размытия контента за меню</string>
@@ -493,15 +506,21 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_search">Поиск</string>
   <string name="morphe_change_start_page_entry_subscriptions">Подписки</string>
   <string name="morphe_change_start_page_title">Стартовая страница</string>
-  <string name="morphe_change_start_page_ai_hint">Какая вкладка или страница открывается при запуске приложения, например, \"Подписки\", \"Обзор» или \"Библиотека\"</string>
+  <string name="morphe_change_start_page_ai_hint">Какая вкладка или страница открывается при запуске приложения, например, \"Подписки\", \"Обзор\" или \"Библиотека\"</string>
   <string name="morphe_action_buttons_screen_title">Кнопки действий</string>
   <string name="morphe_flyout_menu_screen_title">Всплывающее меню</string>
   <string name="morphe_miniplayer_screen_title">Мини-проигрыватель</string>
   <string name="morphe_appearance_title">Внешний вид</string>
   <string name="morphe_buttons_category_title">Кнопки</string>
   <string name="morphe_glass_category_title">Стекло</string>
+  <string name="morphe_glass_places_category_title">Где использовать</string>
+  <string name="morphe_glass_screen_summary">Стеклянный эффект панели навигации, миниплеера, меню и других частей приложения</string>
   <string name="morphe_cancel">Отмена</string>
   <string name="morphe_comments_screen_summary">Выберите, какие компоненты будут отображаться в разделе комментариев</string>
+  <string name="morphe_comment_translate_title">Переводить комментарии</string>
+  <string name="morphe_comment_translate_summary">Переводит комментарии, когда они появляются на экране</string>
+  <string name="morphe_comment_translate_style_title">Стиль перевода</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Оригинал (перевод)</string>
   <string name="morphe_copy_code">Копировать код</string>
   <string name="morphe_corner_radius_title">Радиус скругления углов</string>
   <string name="morphe_do_not_show_again">Не показывать снова</string>
@@ -538,11 +557,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_navigation_buttons_order_title">Порядок кнопок навигации</string>
   <string name="morphe_navigation_buttons_order_summary">Перетаскивайте кнопки, чтобы изменить их порядок на панели навигации</string>
   <string name="morphe_positive_number_invalid">Значение должно быть положительным числом</string>
-  <string name="morphe_private_user_id_invalid">Уникальный идентификатор пользователя должен содержать не менее 30 символов</string>
-  <string name="morphe_private_user_id_title">Ваш идентификатор пользователя</string>
+  <string name="morphe_private_user_id_invalid">Личный идентификатор пользователя должен содержать не менее 30 символов</string>
+  <string name="morphe_private_user_id_title">Ваш личный идентификатор пользователя</string>
   <string name="morphe_rename">Переименовать</string>
   <string name="morphe_show_settings_button_title">Показать кнопку настроек</string>
-  <string name="morphe_show_settings_button_type_title">Действие кнопки \"Настройки\"</string>
+  <string name="morphe_settings_button_entry_off">Выключено</string>
+  <string name="morphe_settings_button_entry_morphe">Нажатие открывает настройки Morphe, долгое нажатие — настройки приложения</string>
+  <string name="morphe_settings_button_entry_app">Нажатие открывает настройки приложения, долгое нажатие — настройки Morphe</string>
   <string name="morphe_show_video_effect_menu_title">Показать меню видеоэффектов</string>
   <string name="morphe_submit">Отправить</string>
   <string name="morphe_time_adjustment_step_title">Шаг регулировки времени</string>

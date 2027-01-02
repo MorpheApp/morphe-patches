@@ -10,19 +10,19 @@ package app.morphe.patches.youtube.misc.litho.rendernext
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.literal
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.findRegisterSourceOrNull
 import app.morphe.patcher.util.getReference
-import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.renderNextFilterPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_50_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
-import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
-import app.morphe.util.indexOfFirstInstructionReversed
 import app.morphe.util.insertLiteralOverride
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -30,7 +30,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
@@ -66,10 +65,6 @@ val forceRenderNextPatch = patch(
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
-
-        PreferenceScreen.MISC.addPreferences(
-            SwitchPreference("morphe_force_rendernext", summary = true)
-        )
 
         // The elements of the lists, such as the feed.
         RenderNextEnablementCheckResultFingerprint.matchAll().forEach { match ->
@@ -147,19 +142,10 @@ val forceRenderNextPatch = patch(
                 // A read of a flag: its id and its default value.
                 reference?.returnType == "Z" && reference.parameterTypes.takeLast(2) == listOf("J", "Z")
             }.map { (index, _) -> index }.reversed().forEach { index ->
-                val instruction = getInstruction(index)
                 // The register of the id of the flag, before the one of the default value.
-                val flagRegister = when (instruction) {
-                    is RegisterRangeInstruction -> instruction.startRegister + instruction.registerCount - 3
-                    else -> (instruction as FiveRegisterInstruction).let {
-                        listOf(it.registerC, it.registerD, it.registerE, it.registerF, it.registerG)[it.registerCount - 3]
-                    }
-                }
-                val flagIndex = indexOfFirstInstructionReversed(index) {
-                    this is WideLiteralInstruction && (this as OneRegisterInstruction).registerA == flagRegister
-                }
-                val isTextEngineFlag = flagIndex >= 0 &&
-                        getInstruction<WideLiteralInstruction>(flagIndex).wideLiteral == TEXT_ENGINE_FLAG
+                val flagRegister = getInstruction(index).registersUsed.let { it[it.size - 3] }
+                val isTextEngineFlag =
+                    findRegisterSourceOrNull(index, flagRegister, literal(TEXT_ENGINE_FLAG)) != null
                 val register = getInstruction<OneRegisterInstruction>(index + 1).registerA
 
                 addInstructions(
@@ -240,6 +226,26 @@ val forceRenderNextPatch = patch(
                     """
                         invoke-static { v$contextRegister }, $EXTENSION_CLASS->getThemedContext(Landroid/content/Context;)Landroid/content/Context;
                         move-result-object v$contextRegister
+                    """
+                )
+            }
+        }
+
+        // A touch can remove a touch listener of a list, but the lists read the number of listeners only
+        // once before the loop that calls them, and the app crashes. Read the number again each time.
+        RecyclerViewItemTouchListenersFingerprint.matchAll().forEach { match ->
+            match.method.apply {
+                val listRegister = getInstruction<FiveRegisterInstruction>(
+                    match.instructionMatches.first().index
+                ).registerC
+                val loopIndex = match.instructionMatches[2].index
+                val sizeRegister = getInstruction<TwoRegisterInstruction>(loopIndex).registerB
+
+                addInstructionsAtControlFlowLabel(
+                    loopIndex,
+                    """
+                        invoke-virtual { v$listRegister }, Ljava/util/ArrayList;->size()I
+                        move-result v$sizeRegister
                     """
                 )
             }

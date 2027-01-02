@@ -26,6 +26,7 @@ import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
+import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
@@ -108,6 +109,44 @@ public abstract class ConditionalPreferenceCategory extends PreferenceCategory {
         }
     }
 
+    /**
+     * Adds the settings of a section on its own sub-page with the modern style,
+     * otherwise to the flat list of the legacy settings.
+     * The row of the sub-page is above all sections, so the call order only matters for the flat list
+     * and between sub-pages.
+     */
+    protected void addSubPage(Context context, String pageKey, String titleKey, String summaryKey,
+                              Consumer<PreferenceGroup> populate) {
+        // This category is above all sections of the page.
+        addSubPage(context, this, pageKey, titleKey, summaryKey, populate);
+    }
+
+    /**
+     * Adds the settings of a section on a sub-page of {@code parent} with the modern style,
+     * otherwise to the flat list of the legacy settings.
+     */
+    protected void addSubPage(Context context, PreferenceGroup parent, String pageKey,
+                              String titleKey, String summaryKey, Consumer<PreferenceGroup> populate) {
+        if (page == null) {
+            populate.accept(parent);
+            return;
+        }
+
+        PreferenceScreen subPage = RedditSettingsStyle.createSubPage(
+                getPreferenceManager(),
+                context,
+                pageKey,
+                str(titleKey),
+                str(summaryKey)
+        );
+        // Add to the parent first so PreferenceManager is attached while child preferences are added.
+        parent.addPreference(subPage);
+        populate.accept(subPage);
+        if (subPage.getPreferenceCount() == 0) {
+            parent.removePreference(subPage);
+        }
+    }
+
     protected void addSwitches(PreferenceGroup group, BooleanSetting... settings) {
         for (BooleanSetting setting : settings) {
             group.addPreference(new BooleanSettingPreference(getContext(), setting));
@@ -123,6 +162,23 @@ public abstract class ConditionalPreferenceCategory extends PreferenceCategory {
 
     protected void addList(PreferenceGroup group, Setting<?> setting) {
         group.addPreference(new CustomDialogListPreference(getContext(), setting));
+    }
+
+    /**
+     * Adds a list without an entry that is not supported with this app version.
+     *
+     * @param replacement Saved if the unsupported value is selected, because a list
+     *                    cannot show a value that has no entry.
+     */
+    protected <T extends Enum<T>> void addListWithout(PreferenceGroup group, EnumSetting<T> setting,
+                                                      T unsupported, T replacement) {
+        if (setting.get() == unsupported) {
+            setting.save(replacement);
+        }
+
+        CustomDialogListPreference preference = new CustomDialogListPreference(getContext(), setting);
+        preference.removeEntry(unsupported.name());
+        group.addPreference(preference);
     }
 
     /**

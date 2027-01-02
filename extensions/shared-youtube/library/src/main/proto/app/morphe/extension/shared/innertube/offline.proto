@@ -1,5 +1,6 @@
 syntax = "proto3";
 
+import "app/morphe/extension/shared/innertube/guide_response.proto";
 import "app/morphe/extension/shared/innertube/player_response.proto";
 import "app/morphe/extension/shared/innertube/saved_video.proto";
 
@@ -158,11 +159,33 @@ message OfflineCaptions {
 
 message OfflineCaptionTracklist {
     repeated OfflineCaptionTrack captionTracks = 1;
+    repeated OfflineCaptionAudioTrack audioTracks = 2;
+    repeated OfflineTranslationLanguage translationLanguages = 3;
+    repeated int32 translationSourceIndices = 6 [packed = false];
+}
+
+message OfflineTranslationLanguage {
+    optional string languageCode = 1;
+    repeated int32 sourceIndices = 3 [packed = false];
+    repeated int32 excludedAudioIndices = 4 [packed = false];
+}
+
+message OfflineCaptionAudioTrack {
+    // Only the caption indices associated with the selected audio are downloaded.
+    repeated int32 captionTrackIndices = 2 [packed = false];
+    optional int32 defaultCaptionTrackIndex = 3;
+    optional int32 forcedCaptionTrackIndex = 4;
+    optional bool hasDefaultTrack = 6;
+    optional bool hasForcedTrack = 7;
 }
 
 message OfflineCaptionTrack {
     // Timedtext url the app saves the captions from.
     optional string baseUrl = 1;
+    optional FormattedString name = 2;
+    optional string vssId = 3;
+    optional string languageCode = 4;
+    optional string kind = 5;
 }
 
 message OfflineStreamingData {

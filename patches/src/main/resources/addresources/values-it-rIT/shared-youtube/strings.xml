@@ -141,12 +141,12 @@ Vuoi rendere %2$s il client predefinito?"</string>
 
 La riproduzione video richiede Android System WebView. Attivalo e aggiornalo all'ultima versione.
 
-Tocca OK per aprire Android System WebView."</string>
+Tocca OK per aprire Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView non è aggiornato (versione %s).
 
-La riproduzione video potrebbe non funzionare finché Android System WebView non sarà aggiornato all'ultima versione.
+La riproduzione video potrebbe fallire finché Android System WebView non sarà aggiornato all'ultima versione.
 
-Tocca OK per aprire Android System WebView."</string>
+Tocca OK per aprire Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView non è installato. Installalo per risolvere i problemi di riproduzione video</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -258,9 +258,12 @@ Per accedere, premi continua qui sotto"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Nasconde i pulsanti Precedente e Successivo nelle notifiche multimediali, nella schermata di blocco e per i controlli delle cuffie</string>
   <string name="morphe_disable_notification_media_seekbar_title">Disattiva barra di avanzamento</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Impedisce di trascinare la barra di avanzamento sulla schermata di blocco e nel pannello delle notifiche</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Cerca con pulsanti Precedente e Successivo</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Rendi i pulsanti delle notifiche e della schermata di blocco in grado di saltare avanti e indietro invece di cambiare traccia</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">I controlli della notifica multimediale, della schermata di blocco e delle cuffie cercano invece di cambiare video</string>
+  <string name="morphe_notification_media_prev_next_title">Pulsanti Precedente e Successivo</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Fai in modo che i pulsanti della notifica e della schermata di blocco saltino avanti e indietro invece di cambiare traccia</string>
+  <string name="morphe_notification_media_prev_next_summary">Per la notifica multimediale, la schermata di blocco e i controlli delle cuffie</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Cambia video</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Riavvolgi e avanza veloce</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Nascondi</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Durata riavvolgimento</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Secondi da retrocedere con il pulsante Precedente</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Durata avanzamento rapido</string>
@@ -277,6 +280,10 @@ Per accedere, premi continua qui sotto"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Riproduce l\'audio originale invece della versione con gamma dinamica compressa</string>
   <string name="morphe_disable_loudness_normalization_title">Disabilita normalizzazione volume</string>
   <string name="morphe_disable_loudness_normalization_summary">Riproduce l\'audio forte al suo volume originale invece di ridurlo a un livello standard</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignora il focus audio</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Mixa l\'audio con musica, giochi, podcast o lo streaming di un\'altra app senza che l\'una metta in pausa l\'altra</string>
+  <string name="morphe_ignore_audio_focus_summary">Riproduce contemporaneamente ad altre app che riproducono o registrano suoni. La riproduzione non si interrompe nemmeno per chiamate telefoniche o sveglie</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Forza la lingua audio originale</string>
   <string name="morphe_force_original_audio_summary">Riproduce sempre la traccia audio originale del video invece di una versione doppiata</string>
@@ -304,7 +311,7 @@ Per accedere, premi continua qui sotto"</string>
 %s"</string>
   <string name="morphe_video_effects_custom_cut_off_message">"Il codice termina all'interno di una funzione o di un commento, quindi è probabile che sia stato tagliato durante la copia o l'incollo. Il testo incollato può essere tagliato a %s caratteri.
 
-Chiedi all'IA un codice più breve o incolla il codice in più parti."</string>
+Chiedi all'IA un codice più breve o incolla il codice in più parti"</string>
   <string name="morphe_video_effects_custom_copy_error">Copia errore</string>
   <string name="morphe_video_effects_custom_save_anyway">Salva comunque</string>
   <string name="morphe_video_effects_custom_delete_title">Eliminare l\'effetto?</string>
@@ -386,11 +393,13 @@ Attiva 'Simula flussi video' per risolvere la riproduzione"</string>
   <string name="morphe_spoof_app_version_title">Simula la versione dell\'app</string>
   <string name="morphe_spoof_app_version_ai_hint">Ripristina un aspetto e un layout precedente dell\'app</string>
   <string name="morphe_spoof_app_version_summary">Inganna il server facendogli pensare di stare utilizzando una versione precedente dell\'app, per ripristinare le funzionalità dell\'interfaccia utente precedente</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"La versione dell'app sarà camuffata ad una versione precedente.
+  <string name="morphe_spoof_app_version_user_dialog_message">"La versione dell'app verrà falsificata con una versione precedente.
 
-Questo cambierà l'aspetto e le funzionalità dell'app, ma potrebbero verificarsi effetti collaterali sconosciuti.
+Questo cambierà l'aspetto e le funzionalità dell'app, ma potresti riscontrare bug e altri problemi di funzionamento dell'app.
 
-Se in seguito verrà disattivata, si consiglia di cancellare i dati dell'app per evitare bug dell'interfaccia"</string>
+Invece di usare questa funzione, si consiglia vivamente di utilizzare la modalità esperta di Morphe Manager e applicare le patch a una versione precedente supportata di questa app.
+
+Se in seguito la funzione viene disattivata, si consiglia di cancellare i dati dell'app per evitare bug nell'interfaccia utente"</string>
   <string name="morphe_spoof_app_version_target_title">Versione dell\'app di destinazione desiderata</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">Frequenza di aggiornamento dell\'app</string>
@@ -409,11 +418,15 @@ Se in seguito verrà disattivata, si consiglia di cancellare i dati dell'app per
   <string name="morphe_custom_font_file_summary">Scegli un file di font TTF o OTF</string>
   <string name="morphe_custom_font_file_invalid">Il file selezionato non è un font TTF o OTF</string>
   <string name="morphe_custom_font_failed_to_load">Non è stato possibile caricare il font personalizzato ed è stato disattivato</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Stile vetro</string>
+  <string name="morphe_glass_style_summary">Il vetro satinato sfoca ciò che sta dietro, il vetro liquido lo piega anche. L\'opzione Disattiva disabilita il vetro ovunque, indipendentemente da quanto scelto di seguito</string>
+  <string name="morphe_glass_style_entry_frosted">Satinato</string>
+  <string name="morphe_glass_style_entry_liquid">Liquido</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Menu in vetro</string>
-  <string name="morphe_glass_menus_screen_summary">Menu come vetro smerigliato sopra il contenuto sfocato sottostante</string>
+  <string name="morphe_glass_menus_screen_title">Menu</string>
   <string name="morphe_glass_menus_title">Abilita menu in vetro</string>
-  <string name="morphe_glass_menus_summary">Mostra i menu e i bottom sheet come vetro satinato, con il contenuto sottostante sfocato</string>
+  <string name="morphe_glass_menus_summary">Mostra menu e bottom sheet come vetro, con il contenuto retrostante sfocato</string>
   <string name="morphe_glass_menus_opacity_summary">Quanto il menu copre il contenuto sfocato (0 è trasparente, 100 è opaco)</string>
   <string name="morphe_glass_menus_blur_title">Sfocatura</string>
   <string name="morphe_glass_menus_blur_summary">Quanto il contenuto dietro il menu è sfocato</string>
@@ -500,8 +513,14 @@ L'ID del video che guardi viene inviato all'API di Return YouTube Dislike, e i t
   <string name="morphe_appearance_title">Aspetto</string>
   <string name="morphe_buttons_category_title">Pulsanti</string>
   <string name="morphe_glass_category_title">Vetro</string>
+  <string name="morphe_glass_places_category_title">Dove usarlo</string>
+  <string name="morphe_glass_screen_summary">Effetto vetro della barra di navigazione, del miniplayer, dei menu e di altre parti dell\'app</string>
   <string name="morphe_cancel">Annulla</string>
   <string name="morphe_comments_screen_summary">Scegli quali componenti mostrare nella sezione commenti</string>
+  <string name="morphe_comment_translate_title">Traduci commenti</string>
+  <string name="morphe_comment_translate_summary">Traduce i commenti una volta visualizzati sullo schermo</string>
+  <string name="morphe_comment_translate_style_title">Stile di traduzione</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Originale (tradotto)</string>
   <string name="morphe_copy_code">Copia codice</string>
   <string name="morphe_corner_radius_title">Raggio d\'angolo</string>
   <string name="morphe_do_not_show_again">Non mostrare più</string>
@@ -542,7 +561,9 @@ L'ID del video che guardi viene inviato all'API di Return YouTube Dislike, e i t
   <string name="morphe_private_user_id_title">Il tuo ID utente privato</string>
   <string name="morphe_rename">Rinomina</string>
   <string name="morphe_show_settings_button_title">Mostra il pulsante Impostazioni</string>
-  <string name="morphe_show_settings_button_type_title">Azione pulsante Impostazioni</string>
+  <string name="morphe_settings_button_entry_off">Spento</string>
+  <string name="morphe_settings_button_entry_morphe">Tocca per aprire le impostazioni di Morphe, tieni premuto per aprire le impostazioni dell\'app</string>
+  <string name="morphe_settings_button_entry_app">Tocca per aprire le impostazioni dell\'app, tieni premuto per aprire le impostazioni di Morphe</string>
   <string name="morphe_show_video_effect_menu_title">Mostra menu effetti video</string>
   <string name="morphe_submit">Invia</string>
   <string name="morphe_time_adjustment_step_title">Passo di regolazione del tempo</string>

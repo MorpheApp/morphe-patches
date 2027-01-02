@@ -55,9 +55,9 @@ public final class SnapFeedScrollPatch {
     private static final Map<Object, Object> snapBehaviors = new WeakHashMap<>();
     private static final Map<LazyListState, FeedLayout> feedLayouts = new WeakHashMap<>();
     /**
-     * List states of custom feeds, which are not tracked by 'Volume key navigation'.
+     * List states of custom feeds and community feeds, which are not tracked by 'Volume key navigation'.
      */
-    private static final Map<Object, Boolean> customFeedStates = new WeakHashMap<>();
+    private static final Map<Object, Boolean> untrackedFeedStates = new WeakHashMap<>();
     /**
      * List states of post screens, which show the comments in a feed list.
      */
@@ -75,15 +75,15 @@ public final class SnapFeedScrollPatch {
     }
 
     /**
-     * Injection point. Called when the feed of a custom feed is composed.
+     * Injection point. Called when a custom feed or community feed is shown.
      */
-    public static void onCustomFeedListState(Object state) {
+    public static void onUntrackedFeedListState(Object state) {
         try {
             if (Settings.SNAP_FEED_SCROLL.get()) {
-                customFeedStates.put(state, Boolean.TRUE);
+                untrackedFeedStates.put(state, Boolean.TRUE);
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "onCustomFeedListState failure", ex);
+            Logger.printException(() -> "onUntrackedFeedListState failure", ex);
         }
     }
 
@@ -139,15 +139,15 @@ public final class SnapFeedScrollPatch {
             FeedEntry feed = VolumeKeyNavigationPatch.getFeed(scrollableState);
             LazyListState state;
             final float contentOffsetTop;
-            final boolean customFeed;
+            final boolean topBarHides;
             if (feed != null) {
                 state = feed.get();
                 contentOffsetTop = feed.contentOffsetTop;
-                customFeed = false;
-            } else if (customFeedStates.containsKey(scrollableState)) {
+                topBarHides = true;
+            } else if (untrackedFeedStates.containsKey(scrollableState)) {
                 state = (LazyListState) scrollableState;
                 contentOffsetTop = 0;
-                customFeed = true;
+                topBarHides = false;
             } else {
                 return behavior;
             }
@@ -163,10 +163,10 @@ public final class SnapFeedScrollPatch {
             final int viewportStart = state.patch_getViewportStart();
             // Top of a post when the top bar is shown, and when it is hidden.
             final int shownTop = viewportStart + Math.round(contentOffsetTop * density);
-            // Top bar of a custom feed is above the feed and does not hide.
-            final int hiddenTop = customFeed
-                    ? shownTop
-                    : viewportStart + SeeThroughStatusBarPatch.getFeedTopInset();
+            // Top bar of a custom feed or community feed is above the feed and does not hide.
+            final int hiddenTop = topBarHides
+                    ? viewportStart + SeeThroughStatusBarPatch.getFeedTopInset()
+                    : shownTop;
 
             FeedLayout layout = feedLayouts.get(state);
             if (layout == null) {

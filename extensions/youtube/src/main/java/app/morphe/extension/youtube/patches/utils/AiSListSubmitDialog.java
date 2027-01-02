@@ -53,6 +53,7 @@ public final class AiSListSubmitDialog {
         return FlyoutUtils.addFlyoutButton(
                 flyoutPanel,
                 aiSListSubmitDrawable,
+                "morphe_aislist_submit_title",
                 aiSListSubmitButtonName,
                 v -> {
                     show(videoId);

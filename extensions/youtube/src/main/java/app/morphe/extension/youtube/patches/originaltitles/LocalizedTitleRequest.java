@@ -17,6 +17,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
@@ -237,7 +238,7 @@ final class LocalizedTitleRequest {
                 unsupportedRegionLanguages.add(language);
                 return fetchTitle(key, videoId, locale, searchQuery);
             }
-            if (RequestBackoff.isTemporaryError(responseCode)) {
+            if (RequestBackoff.isTemporaryApiError(responseCode)) {
                 // Fetched again later, as the server limits the requests or is unavailable.
                 RequestBackoff.onTemporaryError(connection, responseCode);
                 cache.remove(key);
@@ -245,7 +246,8 @@ final class LocalizedTitleRequest {
             }
             Logger.printDebug(() -> "Localized title request failed for: " + videoId
                     + " code: " + responseCode);
-        } catch (IOException ex) {
+        } catch (IOException | JSONException ex) {
+            // The response is not JSON if it's of another server, such as the login page of a public network.
             Logger.printInfo(() -> "Could not fetch localized title of: " + videoId, ex);
             cache.remove(key);
         } catch (Exception ex) {

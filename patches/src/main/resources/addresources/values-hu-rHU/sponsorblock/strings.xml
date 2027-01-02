@@ -22,9 +22,9 @@ Second \"item\" text"</string>
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlock bekapcsolása</string>
   <string name="morphe_sb_enabled_ai_hint">Szponzorok, bevezetők, záradékok és egyéb szegmensek automatikus átugrása</string>
-  <string name="morphe_sb_enabled_summary">A SponsorBlock egy közösségi finanszírozású rendszer, amellyel kihagyhatod a YouTube videók idegesítő részeit</string>
+  <string name="morphe_sb_enabled_summary">A SponsorBlock egy közösségi adatokra épülő rendszer, amellyel kihagyhatod a YouTube videók idegesítő részeit</string>
   <string name="morphe_sb_player_button_title">SponsorBlock gomb megjelenítése</string>
-  <string name="morphe_sb_player_button_summary">Gombot ad hozzá a videlejátszóhoz a SponsorBlock szegmensekre való szavazáshoz vagy újak beküldéséhez</string>
+  <string name="morphe_sb_player_button_summary">Gombot ad hozzá a videólejátszóhoz a SponsorBlock szegmensekre való szavazáshoz vagy újak beküldéséhez</string>
   <string name="morphe_sb_square_layout_title">Négyzetes elrendezés használata</string>
   <string name="morphe_sb_square_layout_summary">Négyzetes sarkokat használ a SponsorBlock gombokhoz és vezérlőelemekhez</string>
   <string name="morphe_sb_compact_skip_button_title">Kompakt Átugrás gomb használata</string>
@@ -103,7 +103,7 @@ A felhasználói azonosítója olyan, mint egy jelszó, és soha nem szabad mego
   <string name="morphe_sb_segments_preview">Előnézet / Összefoglaló</string>
   <string name="morphe_sb_segments_preview_summary">Klipek gyűjteménye, amelyek azt mutatják, mi következik, vagy mi történt a videóban vagy a sorozat más videóiban, ahol minden információ máshol is megismétlődik</string>
   <string name="morphe_sb_segments_filler">Kitérés / Viccek</string>
-  <string name="morphe_sb_segments_filler_summary">Nem tartoznak ide a kontextust vagy háttérinformációt nyújtó szakaszok</string>
+  <string name="morphe_sb_segments_filler_summary">Kitérő jelenetek vagy viccek, amelyek nem szükségesek a videó fő tartalmának megértéséhez. Nem tartoznak ide a kontextust vagy háttérinformációt nyújtó szakaszok</string>
   <string name="morphe_sb_segments_nomusic">Zene: zenementes rész</string>
   <string name="morphe_sb_segments_nomusic_summary">Csak zenei videókhoz használható. A zenei videók zene nélküli részei, amelyek még nem tartoznak más kategóriába</string>
   <string name="morphe_sb_skip_button_compact">Kihagyás</string>
@@ -155,6 +155,9 @@ Már létezik"</string>
   <string name="morphe_sb_vote_failed_timeout">Nem lehet szavazni a szegmensre (API időtúllépés)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Nem lehet szavazni a szegmensre (állapot: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Nem lehet szavazni a szegmensre: %s</string>
+  <string name="morphe_sb_vote_submitted">Szavazat küldve a SponsorBlock-nak</string>
+  <string name="morphe_sb_vote_downvote_submitted">Negatív szavazat küldve a SponsorBlock-nak</string>
+  <string name="morphe_sb_vote_undo_submitted">Szavazat törlés küldve a SponsorBlock-nak</string>
   <string name="morphe_sb_vote_category">Kategória megváltoztatása</string>
   <string name="morphe_sb_vote_no_segments">Nincsenek szakaszok, amikre szavazni lehet</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -163,6 +166,8 @@ Már létezik"</string>
   <string name="morphe_sb_vote_segment_votes">Szavazatok: %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Zárva</string>
+  <!-- Shown after the score of a segment that is hidden because the user downvoted it. -->
+  <string name="morphe_sb_vote_segment_hidden">Elrejtve</string>
   <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
   <string name="morphe_sb_vote_chapter_title">Fejezet: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Válassza ki a szakasz kategóriáját</string>

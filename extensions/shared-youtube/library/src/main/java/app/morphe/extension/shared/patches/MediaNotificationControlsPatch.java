@@ -9,6 +9,7 @@
 package app.morphe.extension.shared.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC;
 
 import android.media.session.PlaybackState;
 
@@ -22,10 +23,19 @@ import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 @SuppressWarnings("unused")
 public class MediaNotificationControlsPatch {
 
+    public enum PrevNextMode {
+        CHANGE_VIDEO,
+        SEEK,
+        HIDE
+    }
+
     public static final Boolean HIDE_NOTIFICATIONS_MEDIA_SEEKBAR = SharedYouTubeSettings.DISABLE_NOTIFICATION_MEDIA_SEEKBAR.get();
-    public static final Boolean HIDE_NOTIFICATION_MEDIA_PREV_NEXT = SharedYouTubeSettings.HIDE_NOTIFICATION_MEDIA_PREV_NEXT.get();
-    public static final Boolean SEEK_NOTIFICATION_MEDIA_PREV_NEXT = !HIDE_NOTIFICATION_MEDIA_PREV_NEXT
-            && SharedYouTubeSettings.SEEK_NOTIFICATION_MEDIA_PREV_NEXT.get();
+    // YouTube Music can only hide the buttons, so it has a switch and not the list.
+    public static final Boolean HIDE_NOTIFICATION_MEDIA_PREV_NEXT = IS_YOUTUBE_MUSIC
+            ? SharedYouTubeSettings.HIDE_NOTIFICATION_MEDIA_PREV_NEXT.get()
+            : SharedYouTubeSettings.NOTIFICATION_MEDIA_PREV_NEXT.get() == PrevNextMode.HIDE;
+    public static final Boolean SEEK_NOTIFICATION_MEDIA_PREV_NEXT = !IS_YOUTUBE_MUSIC
+            && SharedYouTubeSettings.NOTIFICATION_MEDIA_PREV_NEXT.get() == PrevNextMode.SEEK;
 
     /**
      * Maximum seek length, in seconds.

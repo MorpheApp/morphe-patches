@@ -340,7 +340,7 @@ public enum SegmentCategory {
      * @param opacity [0, 1] opacity value.
      */
     public void setOpacity(double opacity) {
-        setColor(Color.argb((int) (opacity * 255), Color.red(color), Color.green(color), Color.blue(color)));
+        setColor(Utils.withAlpha(color, (int) (opacity * 255)));
     }
 
     private void setColor(@ColorInt int colorWithOpacity) {

@@ -50,9 +50,12 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
+import app.morphe.patches.shared.misc.settings.preference.settingsButtonPreference
 import app.morphe.patches.youtube.layout.hide.general.MoreCommentsIconFingerprint
 import app.morphe.patches.youtube.layout.hide.shorts.ShortsPlayerViewCreatedFingerprint
 import app.morphe.patches.youtube.misc.auth.authHookPatch
+import app.morphe.patches.youtube.misc.commandrouter.CommandRouterExecuteCommandFingerprint
+import app.morphe.patches.youtube.misc.commandrouter.EXTENSION_COMMAND_ROUTER_INTERFACE
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.contexthook.Endpoint
 import app.morphe.patches.youtube.misc.contexthook.addOSNameHook
@@ -235,11 +238,6 @@ internal val translucentNavigationBarFeatureFlagsPatch = patch {
     }
 }
 
-/**
- * The glass settings of the navigation bar, which other patches can add to.
- */
-internal val navigationBarGlassPreferences = mutableSetOf<BasePreference>()
-
 val navigationBarPatch = patch(
     name = "Navigation bar",
     description = "Adds options to hide and change the bottom navigation bar (such as the Shorts button) "
@@ -272,16 +270,15 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_hide_create_button"),
             SwitchPreference("morphe_hide_subscriptions_button"),
             SwitchPreference("morphe_hide_notifications_button"),
+            SwitchPreference("morphe_hide_messages_button"),
             SwitchPreference("morphe_hide_you_button"),
             SwitchPreference("morphe_move_you_button_to_toolbar", summary = true),
-            SwitchPreference("morphe_hide_account_picture", summary = true),
-            SwitchPreference("morphe_hide_account_picture_as_library", summary = true),
+            ListPreference("morphe_you_tab_icon"),
             SwitchPreference("morphe_show_search_button"),
             SwitchPreference("morphe_show_watch_later_button"),
             SwitchPreference("morphe_show_downloads_button"),
             SwitchPreference("morphe_show_history_button"),
-            SwitchPreference("morphe_show_settings_button"),
-            SwitchPreference("morphe_show_settings_button_type", summary = true),
+            settingsButtonPreference("morphe_settings_button"),
             SwitchPreference("morphe_you_button_account_switcher", summary = true),
             NonInteractivePreference(
                 "morphe_navigation_buttons_order",
@@ -308,12 +305,12 @@ val navigationBarPatch = patch(
             appearancePreferences += SwitchPreference("morphe_disable_auto_hide_navigation_bar", summary = true)
         }
 
-        navigationBarGlassPreferences.clear()
-        navigationBarGlassPreferences += setOf(
+        PreferenceScreen.GLASS_NAVIGATION_BAR.addPreferences(
             SwitchPreference("morphe_navigation_bar_glass", summary = true),
             seekBarPreference("morphe_navigation_bar_glass_opacity", titleKey = "morphe_glass_opacity_title"),
             SwitchPreference("morphe_navigation_bar_glass_round", summary = true),
             SwitchPreference("morphe_navigation_bar_glass_edge", summary = true),
+            SwitchPreference("morphe_navigation_bar_glass_edge_match_player", summary = true),
             seekBarPreference("morphe_navigation_bar_glass_bottom_margin"),
             // Height, width and button spacing, with a preview.
             NonInteractivePreference(
@@ -341,12 +338,6 @@ val navigationBarPatch = patch(
                         titleKey = "morphe_appearance_title",
                         sorting = Sorting.UNSORTED,
                         preferences = appearancePreferences
-                    ),
-                    PreferenceCategory(
-                        key = "morphe_navigation_bar_glass_category",
-                        titleKey = "morphe_glass_category_title",
-                        sorting = Sorting.UNSORTED,
-                        preferences = navigationBarGlassPreferences
                     )
                 )
             )
@@ -1036,13 +1027,8 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_hide_toolbar_microphone_button"),
             SwitchPreference("morphe_hide_toolbar_notification_button", titleKey = "morphe_hide_notifications_button_title"),
             SwitchPreference("morphe_hide_toolbar_search_button", titleKey = "morphe_hide_search_button_title"),
+            settingsButtonPreference("morphe_toolbar_settings_button"),
             SwitchPreference("morphe_hide_toolbar_settings_button", summary = true),
-            SwitchPreference("morphe_show_toolbar_settings_button", titleKey = "morphe_show_settings_button_title"),
-            SwitchPreference(
-                "morphe_show_toolbar_settings_button_type",
-                titleKey = "morphe_show_settings_button_type_title",
-                summaryKey = "morphe_show_settings_button_type_summary"
-            ),
             NonInteractivePreference(
                 "morphe_toolbar_buttons_order",
                 tag = "app.morphe.extension.youtube.settings.preference.NavigationButtonsOrderPreference",
@@ -1118,6 +1104,19 @@ val navigationBarPatch = patch(
                 )
             }
         }
+
+        // The create buttons of the Android Automotive layout, which is used to swap the buttons.
+        CommandRouterExecuteCommandFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->onCommand(${EXTENSION_COMMAND_ROUTER_INTERFACE}Lcom/google/protobuf/MessageLite;Ljava/util/Map;)Z
+                move-result t0
+                if-eqz t0, :run_command
+                return-void
+                :run_command
+                nop
+            """
+        )
 
         hookToolBar("$EXTENSION_CLASS->hideChatButton")
         hookElement("$EXTENSION_CLASS->hideShortsChatButton")

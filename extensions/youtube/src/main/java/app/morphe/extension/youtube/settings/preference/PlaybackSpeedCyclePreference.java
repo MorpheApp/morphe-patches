@@ -21,6 +21,7 @@ import java.util.Set;
 
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog.Choice;
+import app.morphe.extension.shared.settings.preference.SummaryLabels;
 import app.morphe.extension.youtube.patches.playback.speed.CustomPlaybackSpeedPatch;
 import app.morphe.extension.youtube.settings.Settings;
 

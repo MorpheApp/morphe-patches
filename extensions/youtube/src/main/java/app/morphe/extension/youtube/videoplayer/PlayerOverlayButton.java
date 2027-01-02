@@ -167,12 +167,19 @@ public class PlayerOverlayButton {
      * which the mute and video scale buttons do when their state changes.
      */
     static void applyIconShadow(View button) {
-        if (OLD_STYLE || !IconShadow.isAvailable() || !(button instanceof ImageView imageView)) return;
+        if (OLD_STYLE || !(button instanceof ImageView imageView)) return;
 
         Drawable icon = imageView.getDrawable();
         if (icon != null && !(icon instanceof ShadowedIconDrawable)) {
-            imageView.setImageDrawable(new ShadowedIconDrawable(icon));
+            imageView.setImageDrawable(addIconShadow(icon));
         }
+    }
+
+    /**
+     * @return The icon with the shadow of the player icons, or the icon itself if the app has no such shadow.
+     */
+    public static Drawable addIconShadow(Drawable icon) {
+        return IconShadow.isAvailable() ? new ShadowedIconDrawable(icon) : icon;
     }
 
     private static boolean skipFirstExceptionLog = true;
@@ -647,6 +654,7 @@ public class PlayerOverlayButton {
         if (id != null && id.hasAppIcons()) {
             button.setImageTintList(ColorStateList.valueOf(Color.WHITE));
         }
+        PlayerIconTint.tint(button);
         PlayerIcons.setClickListeners(button, onClickListener, onLongClickListener);
         return placeButton(sourceButton, id, button, isEnabled) ? button : null;
     }

@@ -124,7 +124,7 @@ Simgeyi her yerde değiştirmek için uygulamayı tekrar yamalayın ve 'Uygulama
 
 YouTube Premium kullanıcısıysanız, bu ayar gerekli olmayabilir"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_spoof_video_streams_unavailable_summary">Bu özelliği kullanmak için \'Morphe MicroG akış sahteciliğini\' kapatın</string>
+  <string name="morphe_spoof_video_streams_unavailable_summary">Bu özelliği kullanmak için \'Morphe MicroG akış takliti\'ni kapatın</string>
   <string name="morphe_spoof_video_streams_ai_hint">Oynatılamayan, yüklenmeye devam eden veya tamponlanan ya da oynatma hatası veya \"içerik mevcut değil\" uyarısı veren videoları düzeltir</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Hiçbir istemci akışı alınamadı</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -138,14 +138,14 @@ YouTube Premium kullanıcısıysanız, bu ayar gerekli olmayabilir"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView kapalı veya yüklü değil.
 
-Video oynatma Android System WebView gerektirir. Lütfen bunu açın ve en son sürüme güncelleyin.
+Video oynatma için Android System WebView gereklidir. Lütfen açın ve en son sürüme güncelleyin.
 
-Android System WebView'u açmak için TAMAM'a dokunun."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView güncel değil (sürüm %s).
+Android System WebView'ı açmak için Tamam'a dokunun"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView sürümü eski (%s).
 
 Android System WebView en son sürüme güncellenene kadar video oynatma başarısız olabilir.
 
-Android System WebView'u açmak için TAMAM'a dokunun."</string>
+Android System WebView'ı açmak için Tamam'a dokunun"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView yüklü değil. Video oynatmayı düzeltmek için yükleyin</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -156,7 +156,7 @@ Android System WebView'u açmak için TAMAM'a dokunun."</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript motoru scriptlet\'leri</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Oynatıcı JavaScript'i yüklenmeden önce WebView'in (V8) JavaScript motorunda çalıştırılan JavaScript kodu
 
-Motor, yalnızca bunu gerektiren istemcilerin video akışlarını gizlemeden çıkarır"</string>
+Motor, yalnızca bunu gerektiren istemcilerin video akışlarının gizlemesini çözer"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript motoru scriptlet\'leri başarısız oldu: %s</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Web sitesi sayfa betikleri</string>
@@ -167,22 +167,22 @@ Bir hata, bu istemcilerin video akışlarını durdurabilir"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Sayfa yüklenmeye başladığında, sayfanın oynatıcısından önce her sayfada bir kez çalışır
 // Bir hata bildirimde gösterilir. Bir değişiklikten sonra uygulamayı yeniden başlatın
 
-// Set a value before the player of the page reads it
+// Sayfanın oynatıcısı okumadan önce bir değer ayarlar
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Wrap a function of the page, such as its network requests
+// Ağ istekleri gibi sayfanın bir işlevini sarmalar
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
 };
 
-// Change the data the page reads
+// Sayfanın okuduğu verileri değiştirir
 const parse = JSON.parse;
 JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Run code once the page is loaded. console.error is shown in the debug log
+// Sayfa yüklendikten sonra kodu bir kez çalıştırır. console.error hata ayıklama günlüğünde gösterilir
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
@@ -257,9 +257,12 @@ Oturum açmak için aşağıdan devam'a basın"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Medya bildirimi, kilit ekranı ve kulaklık kontrollerindeki Önceki ve Sonraki butonlarını gizler</string>
   <string name="morphe_disable_notification_media_seekbar_title">Sardırma çubuğunu devre dışı bırak</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Bildirim paneli ve kilit ekranındaki sardırma çubuğunu sürüklemeyi engeller</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Önceki &amp; Sonraki düğmeleriyle sardırma</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Bildirim ve kilit ekranı düğmelerinin parçaları değiştirmek yerine ileri ve geri sarmasını sağlar</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Medya bildirimi, kilit ekranı ve kulaklık kontrollerinin videoları değiştirmek yerine sardırma yapmasını sağlar</string>
+  <string name="morphe_notification_media_prev_next_title">Önceki &amp; Sonraki düğmeleri</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Bildirim ve kilit ekranı düğmelerinin parçaları değiştirmek yerine ileri ve geri atlamasını sağlayın</string>
+  <string name="morphe_notification_media_prev_next_summary">Medya bildirimi, kilit ekranı ve kulaklık denetimleri için</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Videoları değiştir</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Geri sarma ve ileri sarma</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Gizle</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Geri sarma süresi</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Önceki düğmesiyle geri sarılacak saniye sayısı</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">İleri sarma süresi</string>
@@ -276,6 +279,10 @@ Oturum açmak için aşağıdan devam'a basın"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Sıkıştırılmış dinamik aralığa sahip sürüm yerine orijinal sesi çalar</string>
   <string name="morphe_disable_loudness_normalization_title">Ses yüksekliği normalleştirmeyi devre dışı bırak</string>
   <string name="morphe_disable_loudness_normalization_summary">Yüksek sesi standart bir seviyeye düşürmek yerine orijinal ses seviyesinde çalar</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ses odağını yoksay</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Sesi müzik, oyunlar, podcast\'ler veya başka bir uygulamadan gelen bir yayınla, birbirini durdurmadan karıştırın</string>
+  <string name="morphe_ignore_audio_focus_summary">Ses çalan veya kaydeden diğer uygulamalarla aynı anda çalışır. Ayrıca telefon aramaları veya alarmlar için oynatma duraklatılmaz</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Orijinal ses dilini zorla</string>
   <string name="morphe_force_original_audio_summary">Videoda dublajlı versiyon yerine her zaman orijinal ses parçasını oynatır</string>
@@ -301,9 +308,9 @@ Oturum açmak için aşağıdan devam'a basın"</string>
   <string name="morphe_video_effects_custom_error_message">"Kod düzeltilene kadar videolar efekt olmadan gösterilir. Bu hatayı kodu yazan yapay zekaya iletin:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kod bir fonksiyonun veya yorumun içinde bitiyor, bu nedenle kopyalanırken veya yapıştırılırken muhtemelen kesilmiş. Yapıştırılan metin %s karakterde kesilebilir.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kod bir fonksiyon veya yorumun içinde bitiyor, bu nedenle kopyalanırken veya yapıştırılırken muhtemelen kesildi. Yapıştırılan metin %s karakterde kesilmiş olabilir.
 
-Yapay zekadan daha kısa bir kod isteyin veya kodu parçalar halinde yapıştırın."</string>
+Yapay zekadan daha kısa bir kod isteyin veya kodu parçalar halinde yapıştırın"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopyalama hatası</string>
   <string name="morphe_video_effects_custom_save_anyway">Yine de kaydet</string>
   <string name="morphe_video_effects_custom_delete_title">Efekt silinsin mi?</string>
@@ -370,26 +377,28 @@ Ancak bu işlem, IP adresiniz gibi bazı kullanıcı verilerini de günlüğe ka
   <string name="morphe_remove_viewer_discretion_dialog_title">İzleyici uyarısı iletişim kutusunu kaldır</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Bu, yaş kısıtlamasını kaldırmaz. Sadece otomatik olarak kabul eder</string>
   <!-- misc.spoof.microGStreamSpoofingPatch -->
-  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG akış sahteciliği</string>
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG akış taklidi</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Devre dışı</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG yerel yanıltma (önerilen)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API yanıltma</string>
-  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG\'yi güncelleyin. Yüklü sürüm akış sahteciliğini desteklemiyor</string>
-  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG akış sahteciliği çalışmıyor</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG yerel taklit (önerilen)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API taklidi</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG\'yi güncelleyin. Yüklü sürüm akış taklidini desteklemiyor</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG akış taklidi çalışmıyor</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
   <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG videoları oynatmak için gerekli olanı alamadı
 
-Oynatmayı düzeltmek için 'Video akışlarını sahtele' seçeneğini açın"</string>
+Oynatmayı düzeltmek için 'Video akışlarını taklit et' seçeneğini açın"</string>
   <string name="morphe_microg_stream_spoofing_dialog_turn_on">Aç</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Uygulama sürümünü taklit et</string>
   <string name="morphe_spoof_app_version_ai_hint">Uygulamanın eski bir görünümünü ve düzenini geri getirir</string>
   <string name="morphe_spoof_app_version_summary">Sunucuya daha eski bir uygulama sürümü kullandığınızı düşündürerek eski arayüz özelliklerini geri yükler</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"Uygulama sürümü, daha eski bir sürüm gibi gösterilecektir.
+  <string name="morphe_spoof_app_version_user_dialog_message">"Uygulama sürümü eski bir sürüme taklit edilecek.
 
-Bu işlem uygulamanın görünümünü ve özelliklerini değiştirecektir; ancak öngörülemeyen yan etkiler ortaya çıkabilir.
+Bu işlem uygulamanın görünümünü ve özelliklerini değiştirecek, ancak hatalar ve diğer uygulama aksaklıklarıyla karşılaşabilirsiniz.
 
-Daha sonra bu özellik kapatılırsa, arayüz hatalarını önlemek için uygulama verilerinin temizlenmesi önerilir."</string>
+Bu özelliği kullanmak yerine, Morphe Manager uzman modunu kullanarak bu uygulamanın eski, desteklenen bir sürümünü yamalamanız şiddetle önerilir.
+
+Daha sonra kapatılırsa, arayüz hatalarını önlemek için uygulama verilerinin temizlenmesi önerilir"</string>
   <string name="morphe_spoof_app_version_target_title">Hedef uygulama sürümü taklidi</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">Uygulama yenileme hızı</string>
@@ -408,11 +417,15 @@ Daha sonra bu özellik kapatılırsa, arayüz hatalarını önlemek için uygula
   <string name="morphe_custom_font_file_summary">Bir TTF veya OTF yazı tipi dosyası seçin</string>
   <string name="morphe_custom_font_file_invalid">Seçilen dosya bir TTF veya OTF yazı tipi değil.</string>
   <string name="morphe_custom_font_failed_to_load">Özel yazı tipi yüklenemedi ve devre dışı bırakıldı.</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Cam stili</string>
+  <string name="morphe_glass_style_summary">Buzlu cam arkasındakini bulanıklaştırır, sıvı cam ise aynı zamanda büker. Kapalı seçeneği, aşağıda ne seçilirse seçilsin cam efektini her yerde kapatır</string>
+  <string name="morphe_glass_style_entry_frosted">Buzlu</string>
+  <string name="morphe_glass_style_entry_liquid">Sıvı</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Cam menüler</string>
-  <string name="morphe_glass_menus_screen_summary">Arkalarındaki bulanık içeriğin üzerinde buzlu cam şeklinde menüler</string>
+  <string name="morphe_glass_menus_screen_title">Menüler</string>
   <string name="morphe_glass_menus_title">Cam menüleri etkinleştir</string>
-  <string name="morphe_glass_menus_summary">Menüleri ve alt sayfaları, arkalarındaki içerik bulanıklaştırılmış şekilde buzlu cam olarak gösterir</string>
+  <string name="morphe_glass_menus_summary">Menüleri ve alt sayfaları, arkalarındaki içerik bulanıklaştırılmış şekilde cam efektiyle gösterir</string>
   <string name="morphe_glass_menus_opacity_summary">Menünün bulanık içeriği ne kadar kapladığı (0 şeffaf, 100 opaktır)</string>
   <string name="morphe_glass_menus_blur_title">Bulanıklık</string>
   <string name="morphe_glass_menus_blur_summary">Menünün arkasındaki içeriğin ne kadar bulanıklaştırılacağı</string>
@@ -499,8 +512,14 @@ Daha sonra bu özellik kapatılırsa, arayüz hatalarını önlemek için uygula
   <string name="morphe_appearance_title">Görünüm</string>
   <string name="morphe_buttons_category_title">Butonlar</string>
   <string name="morphe_glass_category_title">Cam</string>
+  <string name="morphe_glass_places_category_title">Nerede kullanılır</string>
+  <string name="morphe_glass_screen_summary">Gezinti çubuğunun, mini oynatıcının, menülerin ve uygulamanın diğer bölümlerinin cam efekti</string>
   <string name="morphe_cancel">İptal</string>
   <string name="morphe_comments_screen_summary">Yorumlar bölümünde hangi bileşenlerin görüneceğini seçin</string>
+  <string name="morphe_comment_translate_title">Yorumları çevir</string>
+  <string name="morphe_comment_translate_summary">Yorumlar ekranda göründüğünde çevirir</string>
+  <string name="morphe_comment_translate_style_title">Çeviri stili</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Orijinal (çevrilmiş)</string>
   <string name="morphe_copy_code">Kodu kopyala</string>
   <string name="morphe_corner_radius_title">Köşe yarıçapı</string>
   <string name="morphe_do_not_show_again">Bir daha gösterme</string>
@@ -541,7 +560,9 @@ Daha sonra bu özellik kapatılırsa, arayüz hatalarını önlemek için uygula
   <string name="morphe_private_user_id_title">Özel kullanıcı kimliğiniz</string>
   <string name="morphe_rename">Yeniden adlandır</string>
   <string name="morphe_show_settings_button_title">Ayarlar düğmesini göster</string>
-  <string name="morphe_show_settings_button_type_title">Ayarlar düğmesi işlevi</string>
+  <string name="morphe_settings_button_entry_off">Kapalı</string>
+  <string name="morphe_settings_button_entry_morphe">Dokunmak Morphe ayarlarını açar, uzun basmak uygulama ayarlarını açar</string>
+  <string name="morphe_settings_button_entry_app">Dokunmak uygulama ayarlarını açar, uzun basmak Morphe ayarlarını açar</string>
   <string name="morphe_show_video_effect_menu_title">Video efekti menüsünü göster</string>
   <string name="morphe_submit">Gönder</string>
   <string name="morphe_time_adjustment_step_title">Zaman ayarlama adımı</string>

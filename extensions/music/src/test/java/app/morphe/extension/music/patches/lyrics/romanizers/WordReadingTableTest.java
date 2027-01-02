@@ -155,14 +155,52 @@ public class WordReadingTableTest {
         assertNull(WordReadingTable.open(file.toPath(), MAGIC));
     }
 
+    @Test
+    public void weightedBuilderKeepsTheHeaviestReading() throws Exception {
+        Path path = tempFile();
+        WordReadingTable.Builder builder = new WordReadingTable.Builder(path, MAGIC, 1 << 10, true);
+        builder.put("行", "hong4", 0.03f);
+        builder.put("行", "haang4", 1f);
+        builder.put("行", "hang4", 1f);
+        builder.put("行", "hang6", 0.5f);
+        builder.finish(0);
+        WordReadingTable table = WordReadingTable.open(path, MAGIC);
+        assertNotNull(table);
+        assertEquals(1, table.size());
+        assertEquals("haang4", table.reading("行"));
+        assertEquals(1f, table.weight("行"), 0);
+    }
+
+    @Test
+    public void fullTableKeepsItsWords() throws Exception {
+        Path path = tempFile();
+        WordReadingTable.Builder builder = new WordReadingTable.Builder(path, MAGIC, 1 << 2);
+        for (String word : new String[]{"a", "b", "c", "d", "e"}) {
+            builder.put(word, word);
+        }
+        builder.finish(0);
+        WordReadingTable table = WordReadingTable.open(path, MAGIC);
+        assertNotNull(table);
+        assertEquals(4, table.size());
+        for (String word : new String[]{"a", "b", "c", "d"}) {
+            assertEquals(word, table.reading(word));
+        }
+        assertNull(table.reading("e"));
+    }
+
+    private static Path tempFile() throws Exception {
+        Path path = Files.createTempFile("word-reading-test", ".bin");
+        path.toFile().deleteOnExit();
+        return path;
+    }
+
     @FunctionalInterface
     interface BuilderAction {
         void apply(WordReadingTable.Builder builder) throws Exception;
     }
 
     private static Path buildTable(BuilderAction action) throws Exception {
-        Path path = Files.createTempFile("word-reading-test", ".bin");
-        path.toFile().deleteOnExit();
+        Path path = tempFile();
         WordReadingTable.Builder builder = new WordReadingTable.Builder(path, WordReadingTableTest.MAGIC, 1 << 10);
         action.apply(builder);
         return path;

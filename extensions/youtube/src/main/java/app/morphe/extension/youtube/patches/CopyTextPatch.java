@@ -34,10 +34,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
-import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.CommentTranslatePatch;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
@@ -56,8 +56,9 @@ public final class CopyTextPatch {
 
     private static final boolean COPY_VIDEO_TITLE = Settings.COPY_VIDEO_TITLE.get();
     private static final boolean COPY_COMMENTS = Settings.COPY_COMMENTS.get();
+    private static final boolean COPY_POST_TEXT = Settings.COPY_POST_TEXT.get();
     private static final boolean SELECT_TEXT = Settings.COPY_SELECT_TEXT.get();
-    private static final boolean ENABLED = COPY_VIDEO_TITLE || COPY_COMMENTS || SELECT_TEXT;
+    private static final boolean ENABLED = COPY_VIDEO_TITLE || COPY_COMMENTS || COPY_POST_TEXT || SELECT_TEXT;
 
     /**
      * Element of the description panel, which is a list of segments: texts, and attachments
@@ -86,6 +87,7 @@ public final class CopyTextPatch {
      * Element of the overlay of the Shorts player drawn with RenderNext, and field path of its title.
      */
     private static final String SHORTS_OVERLAY_IDENTIFIER = "reel_player_overlay.e";
+    private static final String SHORTS_OVERLAY_CSS_IDENTIFIER = "reel_player_overlay_css.e";
     private static final int[] SHORTS_TITLE_PATH = {1, 168777401, 5, 413471385, 1, 2041, 1, 1198, 1, 1080, 1};
     private static final int TITLE_TEXT_FIELD = 1;
     /**
@@ -97,12 +99,6 @@ public final class CopyTextPatch {
      */
     private static final int MIN_POST_TEXT_LENGTH = 8;
     private static final int MAX_SELECTABLE_TEXTS = 300;
-
-    /**
-     * The comment text is nested deeper in the comment than the time and the "Pinned by" text.
-     */
-    private static final Pattern COMMENT_TEXT_PATH_PATTERN =
-            Pattern.compile("^(ContainerType\\|){7,}TextType\\|$");
 
     private static final int MAX_COMMENTS = 200;
     /**
@@ -132,7 +128,15 @@ public final class CopyTextPatch {
             Utils.createSizeRestrictedMap(MAX_SHORTS_TITLES, true);
 
     /**
-     * Normalized texts of the descriptions and posts laid out recently -> the texts.
+     * Normalized texts of the posts laid out recently -> the texts, if all of the text is copied.
+     */
+    @GuardedBy("itself")
+    private static final Map<String, String> postTexts =
+            Utils.createSizeRestrictedMap(MAX_SELECTABLE_TEXTS, true);
+
+    /**
+     * Normalized texts of the descriptions and posts laid out recently -> the texts,
+     * if a part of the text is selected to copy it.
      */
     @GuardedBy("itself")
     private static final Map<String, String> selectableTexts =
@@ -204,12 +208,11 @@ public final class CopyTextPatch {
                 return text;
             }
 
-            if (SELECT_TEXT && isSelectableText(contextInterface, trimmed)) {
-                String key = normalize(trimmed);
-                synchronized (selectableTexts) {
-                    selectableTexts.put(key, trimmed);
-                }
-            } else if (COPY_COMMENTS && isCommentText(contextInterface)) {
+            if (SELECT_TEXT && isDescription(contextInterface)) {
+                addFullText(selectableTexts, trimmed);
+            } else if ((COPY_POST_TEXT || SELECT_TEXT) && isPostText(contextInterface, trimmed)) {
+                addFullText(COPY_POST_TEXT ? postTexts : selectableTexts, trimmed);
+            } else if (COPY_COMMENTS && CommentTranslatePatch.isCommentTextPath(contextInterface.patch_getPathBuilder())) {
                 synchronized (commentTexts) {
                     commentTexts.put(trimmed, Boolean.TRUE);
                 }
@@ -249,18 +252,15 @@ public final class CopyTextPatch {
         return path != null && path.indexOf("|shorts_video_title.e") >= 0 && Utils.endsWith(path, "|TextType|");
     }
 
-    /**
-     * @return If the text is of a description or a post, which can be selected to copy a part of it.
-     */
-    private static boolean isSelectableText(ContextInterface contextInterface, String text) {
+    private static boolean isDescription(ContextInterface contextInterface) {
         String identifier = contextInterface.patch_getIdentifier();
-        if (identifier == null) {
-            return false;
-        }
-        if (identifier.startsWith(DESCRIPTION_IDENTIFIER) || identifier.startsWith(SHORTS_DESCRIPTION_IDENTIFIER)) {
-            return true;
-        }
-        if (text.length() < MIN_POST_TEXT_LENGTH) {
+        return identifier != null && (identifier.startsWith(DESCRIPTION_IDENTIFIER)
+                || identifier.startsWith(SHORTS_DESCRIPTION_IDENTIFIER));
+    }
+
+    private static boolean isPostText(ContextInterface contextInterface, String text) {
+        String identifier = contextInterface.patch_getIdentifier();
+        if (identifier == null || text.length() < MIN_POST_TEXT_LENGTH) {
             return false;
         }
         // Only the first element of the identifier is the post itself.
@@ -272,6 +272,16 @@ public final class CopyTextPatch {
         // The element of a post can include comments, such as when the post is opened.
         StringBuilder path = contextInterface.patch_getPathBuilder();
         return path != null && path.indexOf("|comment.e") < 0;
+    }
+
+    /**
+     * @param fullTexts {@link #postTexts} or {@link #selectableTexts}.
+     */
+    private static void addFullText(Map<String, String> fullTexts, String text) {
+        String key = normalize(text);
+        synchronized (fullTexts) {
+            fullTexts.put(key, text);
+        }
     }
 
     /**
@@ -298,24 +308,6 @@ public final class CopyTextPatch {
             builder.append(c);
         }
         return builder.toString();
-    }
-
-    /**
-     * Comments, replies and the comment above the replies all nest the same comment component.
-     */
-    private static boolean isCommentText(ContextInterface contextInterface) {
-        StringBuilder path = contextInterface.patch_getPathBuilder();
-        if (path == null) {
-            return false;
-        }
-        final int commentStart = path.lastIndexOf("|comment.e");
-        if (commentStart < 0) {
-            return false;
-        }
-        // Skip the name and the hash of the comment component.
-        final int nameEnd = path.indexOf("|", commentStart + 1);
-        final int hashEnd = nameEnd < 0 ? -1 : path.indexOf("|", nameEnd + 1);
-        return hashEnd >= 0 && COMMENT_TEXT_PATH_PATTERN.matcher(path.substring(hashEnd + 1)).matches();
     }
 
     /**
@@ -642,12 +634,10 @@ public final class CopyTextPatch {
     }
 
     private static void addSelectableTexts(List<CharSequence> texts) {
-        synchronized (selectableTexts) {
-            for (CharSequence text : texts) {
-                String trimmed = removeEllipsisPadding(text.toString()).trim();
-                if (!trimmed.isEmpty()) {
-                    selectableTexts.put(normalize(trimmed), trimmed);
-                }
+        for (CharSequence text : texts) {
+            String trimmed = removeEllipsisPadding(text.toString()).trim();
+            if (!trimmed.isEmpty()) {
+                addFullText(selectableTexts, trimmed);
             }
         }
     }
@@ -680,7 +670,8 @@ public final class CopyTextPatch {
         if (identifier != null) {
             if (identifier.startsWith(VIDEO_TITLE_IDENTIFIER)) {
                 type = RenderNextElementType.VIDEO_TITLE;
-            } else if (identifier.startsWith(SHORTS_OVERLAY_IDENTIFIER)) {
+            } else if (identifier.startsWith(SHORTS_OVERLAY_IDENTIFIER)
+                    || identifier.startsWith(SHORTS_OVERLAY_CSS_IDENTIFIER)) {
                 type = RenderNextElementType.SHORTS_OVERLAY;
             } else if (identifier.startsWith(DESCRIPTION_IDENTIFIER) || identifier.startsWith(SHORTS_DESCRIPTION_IDENTIFIER)) {
                 type = RenderNextElementType.DESCRIPTION;
@@ -688,13 +679,11 @@ public final class CopyTextPatch {
                 type = RenderNextElementType.COMMENT;
             } else if (identifier.contains(POST)) {
                 type = RenderNextElementType.POST;
-                if (SELECT_TEXT) {
-                    synchronized (selectableTexts) {
-                        for (String text : texts) {
-                            String trimmed = text.trim();
-                            if (trimmed.length() >= MIN_POST_TEXT_LENGTH && !FeedVideoCardsPatch.hasTemplate(trimmed)) {
-                                selectableTexts.put(normalize(trimmed), trimmed);
-                            }
+                if (COPY_POST_TEXT || SELECT_TEXT) {
+                    for (String text : texts) {
+                        String trimmed = text.trim();
+                        if (trimmed.length() >= MIN_POST_TEXT_LENGTH && !FeedVideoCardsPatch.hasTemplate(trimmed)) {
+                            addFullText(COPY_POST_TEXT ? postTexts : selectableTexts, trimmed);
                         }
                     }
                 }
@@ -705,10 +694,11 @@ public final class CopyTextPatch {
     }
 
     /**
-     * @param comments        If the texts can be of a comment.
-     * @param selectableTexts If the texts can be of a description or a post.
+     * @param comments            If the texts can be of a comment.
+     * @param descriptionsOrPosts If the texts can be of a description or a post.
      */
-    private static boolean findCopyableText(List<CharSequence> shownTexts, boolean comments, boolean selectableTexts) {
+    private static boolean findCopyableText(List<CharSequence> shownTexts, boolean comments,
+                                            boolean descriptionsOrPosts) {
         String shown = shownTitle;
         // Restore original titles replaces the shown title when its text hook runs after this one.
         String title = COPY_VIDEO_TITLE ? VideoInformation.getVideoTitle().trim() : "";
@@ -739,18 +729,28 @@ public final class CopyTextPatch {
                 }
             }
             if (COPY_COMMENTS && comments) {
-                // The full comment of the text, which can be a collapsed comment.
-                String comment;
-                synchronized (commentTexts) {
-                    comment = findShownText(itemText, commentTexts.keySet());
+                // The full comment of the text, which can be a collapsed comment. The text hook of
+                // the comment translation can run after the text hook of this patch.
+                String comment = CommentTranslatePatch.getTranslatedComment(text);
+                if (comment == null) {
+                    synchronized (commentTexts) {
+                        comment = findShownText(itemText, commentTexts.keySet());
+                    }
                 }
                 if (comment != null) {
                     setTouchedText(comment, "morphe_copy_comments_success", false);
                     return true;
                 }
             }
-            if (SELECT_TEXT && selectableTexts) {
-                String selectable = findSelectableText(itemText);
+            if (COPY_POST_TEXT && descriptionsOrPosts) {
+                String post = findFullText(postTexts, itemText);
+                if (post != null) {
+                    setTouchedText(post, "morphe_copy_select_text_success", false);
+                    return true;
+                }
+            }
+            if (SELECT_TEXT && descriptionsOrPosts) {
+                String selectable = findFullText(selectableTexts, itemText);
                 if (selectable != null) {
                     setTouchedText(selectable, "", true);
                     return true;
@@ -775,14 +775,16 @@ public final class CopyTextPatch {
     }
 
     /**
-     * @return The full text of a description or a post, which can be the start of a collapsed post.
+     * @param fullTexts {@link #postTexts} or {@link #selectableTexts}.
+     * @param text      The shown text, which can be the start of a collapsed post.
+     * @return The full text of a description or a post.
      */
     @Nullable
-    private static String findSelectableText(String text) {
+    private static String findFullText(Map<String, String> fullTexts, String text) {
         String shown = normalize(text);
-        synchronized (selectableTexts) {
-            String key = findShownText(shown, selectableTexts.keySet());
-            return key == null ? null : selectableTexts.get(key);
+        synchronized (fullTexts) {
+            String key = findShownText(shown, fullTexts.keySet());
+            return key == null ? null : fullTexts.get(key);
         }
     }
 

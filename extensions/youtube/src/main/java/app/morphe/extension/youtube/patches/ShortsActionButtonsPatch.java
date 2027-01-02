@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.BooleanSupplier;
+import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -56,6 +57,7 @@ import app.morphe.extension.youtube.patches.components.ShortsFilter;
 import app.morphe.extension.youtube.patches.shortslikephoto.ShortsCustomLikePatch;
 import app.morphe.extension.youtube.patches.utils.requests.VideoDetailsRequest;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.videoplayer.PlayerOverlayButton;
 import app.morphe.extension.youtube.videoplayer.ShortsDownloadButton;
 
 /**
@@ -164,13 +166,21 @@ public final class ShortsActionButtonsPatch {
      * Fewer action buttons, such as when the others are hidden, are only found in the footer.
      */
     private static final int MIN_ACTION_BUTTONS = 3;
+
+    /**
+     * Resource names of the icons with a shadow in the image, such as yt_delhi_heart_outline_shadow50_40dp.
+     * The image has room for the shadow around the 24dp icon, so it is 40dp large.
+     */
+    private static final Pattern SHADOW_ICON_NAME = Pattern.compile(".+_shadow\\d+_40dp");
+    private static final float SHADOW_ICON_MARGIN_FRACTION = (40 - 24) / 2f / 40;
+
     /** How far the centers of the icons of the action buttons can be apart, as their positions are rounded. */
     private static final int MAX_ICON_COLUMN_OFFSET = dp(1);
     /** Element key of the RenderNext view that draws the icon of an action button that can be animated (like). */
     private static final String ANIMATED_ICON_KEY = "reel_action_button.leading_asset_animated_asset";
 
     /** Element key of the RenderNext node with all action buttons. */
-    private static final String ACTION_BAR_KEY = "reel_player_overlay.reel_action_bar_key";
+    public static final String ACTION_BAR_KEY = "reel_player_overlay.reel_action_bar_key";
 
     /** The action buttons are also found again after each layout, when the app adds or replaces them. */
     private static final long SCAN_INTERVAL_MILLISECONDS = 250;
@@ -196,7 +206,7 @@ public final class ShortsActionButtonsPatch {
     private static String playingVideoId = "";
     private static WeakReference<Column> playingColumnRef = new WeakReference<>(null);
 
-    private static final int OVERLAY_CONTAINER_ID = ResourceUtils.getIdIdentifier("reel_player_overlay_container");
+    public static final int OVERLAY_CONTAINER_ID = ResourceUtils.getIdIdentifier("reel_player_overlay_container");
     /** The bottom of the overlay with the channel, title and action buttons of the Short. */
     private static final int FOOTER_CONTAINER_ID = ResourceUtils.getIdIdentifier("reel_player_footer_container");
 
@@ -279,6 +289,27 @@ public final class ShortsActionButtonsPatch {
      */
     public static void setReelWatchFragment(ReelWatchFragment fragment) {
         reelWatchFragmentRef = new WeakReference<>(fragment);
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * YouTube saves some Shorts by itself, and shows one in place of the next Short if the Short playing stays
+     * loading, such as after the quality is changed. The saved Short has the offline action buttons, which are
+     * larger and do not open the comments, the description or the remixes.
+     *
+     * @return If the saved Short is not shown. It is still shown without a network connection,
+     *         as no other Short can be loaded.
+     */
+    public static boolean hideSavedShort() {
+        try {
+            final boolean hide = Utils.isNetworkConnected();
+            Logger.printDebug(() -> "Saved Short in place of the next Short: " + (hide ? "not shown" : "shown"));
+            return hide;
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideSavedShort failure", ex);
+            return false;
+        }
     }
 
     /**
@@ -453,17 +484,37 @@ public final class ShortsActionButtonsPatch {
         RectF bounds = new RectF(RenderNextElementsPatch.getBounds(view, unit));
         if (isAnimation) {
             setAnimatedIconBounds(bounds);
+        } else {
+            for (String name : RenderNextElementsPatch.getImageResourceNames(unit)) {
+                if (SHADOW_ICON_NAME.matcher(name).matches()) {
+                    bounds.inset(bounds.width() * SHADOW_ICON_MARGIN_FRACTION,
+                            bounds.height() * SHADOW_ICON_MARGIN_FRACTION);
+                    break;
+                }
+            }
         }
         return bounds.isEmpty() ? null : bounds;
     }
 
     /**
      * @return Where the icon is drawn in its view, see {@link #findIcon(View)}. The whole view,
-     *         unless it is an animation, or a RenderNext view, which draws the icon in a part of it,
-     *         such as above the label.
+     *         unless it is an animation, or a view that draws the icon in a part of it, such as above the label:
+     *         a RenderNext view, or a text view of the Shorts the app keeps to play offline.
      */
     private static RectF getIconBounds(View icon) {
         RectF bounds = getDrawnIconBounds(icon);
+        if (bounds == null && icon instanceof TextView label) {
+            Drawable drawable = label.getCompoundDrawables()[1];
+            if (drawable != null && !drawable.getBounds().isEmpty()) {
+                // The text view draws it at its top padding, in the center of the room for the text.
+                Rect size = drawable.getBounds();
+                final int left = label.getCompoundPaddingLeft()
+                        + (label.getWidth() - label.getCompoundPaddingLeft() - label.getCompoundPaddingRight()
+                        - size.width()) / 2;
+                bounds = new RectF(left, label.getPaddingTop(),
+                        left + size.width(), label.getPaddingTop() + size.height());
+            }
+        }
         if (bounds == null) {
             bounds = new RectF(0, 0, icon.getWidth(), icon.getHeight());
             if (icon instanceof LottieAnimationView) {
@@ -652,7 +703,8 @@ public final class ShortsActionButtonsPatch {
             if (drawable != null) {
                 drawable = drawable.mutate();
                 drawable.setTint(Color.WHITE);
-                icon.setImageDrawable(drawable);
+                // Without a shadow the white icon is not visible on a white video.
+                icon.setImageDrawable(PlayerOverlayButton.addIconShadow(drawable));
             }
             icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
             return icon;

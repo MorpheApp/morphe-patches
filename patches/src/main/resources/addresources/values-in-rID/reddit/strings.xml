@@ -36,7 +36,7 @@ Second \"item\" text"</string>
   <string name="morphe_custom_font_selected_font">Font yang dipilih - %s</string>
   <!-- font.finerTextSizePatch -->
   <string name="morphe_finer_text_size_title">Ukuran teks yang lebih halus</string>
-  <string name="morphe_finer_text_size_summary">Pengaturan $\rightarrow$ Aksesibilitas $\rightarrow$ Tingkatkan ukuran teks berubah dari 85% menjadi 200% dengan langkah yang lebih halus</string>
+  <string name="morphe_finer_text_size_summary">Pengaturan → Aksesibilitas → Perbesar ukuran teks kini tersedia dari 85% hingga 200% dengan tahapan yang lebih halus</string>
   <!-- font.forceSystemFontPatch -->
   <string name="morphe_force_system_font_title">Paksa font sistem</string>
   <string name="morphe_force_system_font_summary">Gunakan font sistem perangkat, bukan Reddit Sans atau Roboto. Mengaktifkan ini juga menonaktifkan Font kustom.</string>
@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Menyembunyikan pratinjau Jawaban Reddit di bagian atas hasil pencarian</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Sembunyikan tombol Tanya</string>
-  <string name="morphe_hide_ask_button_summary">Menyembunyikan tombol Tanya di bilah pencarian</string>
+  <string name="morphe_hide_ask_button_summary">Menyembunyikan tombol Ask di bilah pencarian dan tab Ask di hasil pencarian</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bot dan komentar tersemat</string>
   <string name="morphe_automoderator_comments_entry_show">Tampilkan</string>
@@ -84,6 +84,58 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Seberapa banyak kartu dalam tumpukan memudar ke latar belakang. 0 untuk menonaktifkannya</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Blur tumpukan</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Seberapa banyak kartu dalam tumpukan yang diburamkan. 0 untuk menonaktifkannya</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Pratinjau kartu postingan</string>
+  <string name="morphe_post_card_style_title">Gaya kartu postingan</string>
+  <string name="morphe_post_card_style_summary">Tampilan postingan dengan gambar, galeri, atau video di feed</string>
+  <string name="morphe_post_card_style_entry_reddit">Bawaan Reddit</string>
+  <string name="morphe_post_card_style_entry_fade">Pudar lembut</string>
+  <string name="morphe_post_card_style_entry_match">Kesesuaian warna</string>
+  <string name="morphe_post_card_style_entry_full">Gambar penuh</string>
+  <string name="morphe_post_card_buttons_title">Tombol kartu</string>
+  <string name="morphe_post_card_buttons_summary">Kaca untuk tombol yang mengapung di atas gambar. Frosted dan Color blur akan mengaburkan apa yang ada di belakangnya pada Android 14 dan versi yang lebih baru</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Buram</string>
+  <string name="morphe_post_card_buttons_entry_clear">Bening</string>
+  <string name="morphe_post_card_buttons_entry_color">Berwarna</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Pratinjau bentuk, judul, dan animasi pemuatan</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Gaya sudut</string>
+  <string name="morphe_corner_style_summary">Seberapa bulat kotak, gambar, lembar, dan menu. Lingkaran dan tombol pil tetap sama</string>
+  <string name="morphe_corner_style_entry_reddit">Bawaan Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">Lebih bulat</string>
+  <string name="morphe_corner_style_entry_expressive">Ekspresif</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Bentuk avatar</string>
+  <string name="morphe_avatar_shape_summary">Bentuk gambar pengguna dan komunitas yang bulat</string>
+  <string name="morphe_avatar_shape_entry_reddit">Bawaan Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Kotak lembut</string>
+  <string name="morphe_avatar_shape_entry_square">Kotak</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Gaya judul</string>
+  <string name="morphe_title_style_summary">Ukuran dan ketebalan judul halaman dan tajuk. Judul postingan tetap sama</string>
+  <string name="morphe_title_style_entry_reddit">Bawaan Reddit</string>
+  <string name="morphe_title_style_entry_larger">Lebih besar</string>
+  <string name="morphe_title_style_entry_expressive">Ekspresif</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Gaya pemuatan</string>
+  <string name="morphe_loading_style_summary">Animasi yang ditampilkan saat halaman dimuat atau disegarkan</string>
+  <string name="morphe_loading_style_entry_reddit">Bawaan Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">Ekspresif</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Gaya tab</string>
+  <string name="morphe_tab_style_summary">Tampilan tab, seperti pada Beranda, di Kotak Masuk dan pada profil. \"Filled\" menempatkan tab yang dipilih dalam pil padat dan tab lainnya dalam kotak halus. \"Glass tabs\" menempatkan tab Beranda pada kapsul kaca saat berada di bilah atas</string>
+  <string name="morphe_tab_style_entry_reddit">Bawaan Reddit</string>
+  <string name="morphe_tab_style_entry_filled">Terisi</string>
+  <string name="morphe_tab_style_entry_glass">Tab kaca</string>
+  <string name="morphe_tab_style_entry_glass_filled">Tab kaca, terisi</string>
+  <string name="morphe_tab_style_glass_note">Ditampilkan dengan tab Beranda di bilah atas. Kaca itu sendiri, seperti warna, efek, dan kilaunya, diatur di Gaya Bilah</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Gaya tombol postingan</string>
+  <string name="morphe_post_button_style_summary">Tampilan tombol di bawah postingan. Joined mengelompokkan mereka dengan celah kecil. Tonal juga mengisinya dengan warna aksen lembut, termasuk di atas gambar</string>
+  <string name="morphe_post_button_style_entry_reddit">Bawaan Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">Bergabung</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Bergabung, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar berkualitas tinggi</string>
   <string name="morphe_high_quality_avatars_summary">Menampilkan avatar pengguna dalam resolusi penuh</string>
@@ -97,8 +149,20 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Halaman awal</string>
   <string name="morphe_change_start_page_entry_default">Beranda (bawaan)</string>
   <string name="morphe_change_start_page_custom_feed">Feed kustom…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Tampilkan komentar dari pengguna yang memblokir Anda</string>
+  <string name="morphe_show_blocked_comments_summary">Komentar yang terlihat terhapus dicari di reddit.com tanpa login Anda. Anda tetap tidak dapat membalas pengguna yang memblokir Anda</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Muat komentar tersembunyi hanya saat diketuk</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Postingan terbuka lebih cepat. Tombol ditampilkan di tempat setiap komentar yang mungkin merupakan komentar tersembunyi</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Memblokir Anda</string>
+  <string name="morphe_show_blocked_comments_button">Tampilkan komentar tersembunyi</string>
+  <string name="morphe_show_blocked_comments_loading">Memuat komentar tersembunyi</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Komentar tersembunyi</string>
+  <string name="morphe_show_blocked_comments_refresh">Segarkan postingan untuk melihatnya di tempatnya</string>
+  <string name="morphe_show_blocked_comments_not_found">Tetap tidak ditemukan tanpa login Anda. Komentar telah dihapus, atau tidak dapat dicocokkan</string>
+  <string name="morphe_show_blocked_comments_failed">Tidak dapat memuat komentar. Coba lagi nanti</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
-  <string name="morphe_disable_bottom_bar_auto_hide_title">Tetapkan bar tetap terlihat saat menggulir</string>
+  <string name="morphe_disable_bottom_bar_auto_hide_title">Biarkan bar tetap terlihat saat menggulir</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Menjaga bilah navigasi bawah tetap terlihat saat menggulir</string>
   <string name="morphe_swipe_bottom_bar_title">Geser bilah untuk mengubah visibilitas</string>
   <string name="morphe_swipe_bottom_bar_summary">Geser ke bawah pada bilah navigasi bawah agar tersembunyi saat menggulir, atau geser ke atas agar tetap terlihat</string>
@@ -164,9 +228,16 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Tidak dapat mengirim balasan</string>
   <string name="morphe_comment_emoji_reply_more">Emoji lainnya</string>
   <string name="morphe_comment_emoji_reply_sent">Dibalas %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Sembunyikan rak \'Video untuk Anda\'</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Sembunyikan perintah akhir feed</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Menyembunyikan perintah untuk menelusuri lebih banyak postingan di akhir feed Mengikuti dan Berita</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Pertahankan posisi feed</string>
   <string name="morphe_keep_feed_position_summary">Menjaga posisi feed tetap sama setelah menutup postingan, gambar, atau video, alih-alih memindahkan postingan yang dibuka ke atas</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">Feed mengikuti postingan yang digeser</string>
+  <string name="morphe_feed_follows_swipe_summary">Setelah menggeser antar postingan, feed berada di postingan yang terakhir dilihat, bukan pada postingan yang dibuka pertama kali</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Filter flair</string>
   <string name="morphe_flair_filters_ai_hint">Blokir atau bisukan postingan dengan tag topik tertentu di subreddit</string>
@@ -190,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Header halaman yang diciutkan</string>
   <string name="morphe_collapsed_page_headers_summary">Komunitas, feed kustom, dan profil terbuka dengan header yang diciutkan ke dalam bilah atas. Gulir ke atas untuk menampilkannya</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Aktif</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Nonaktif</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Tampilan, ukuran, dan tombol</string>
   <string name="morphe_glass_navigation_bar_category_look">Tampilan</string>
   <string name="morphe_glass_navigation_bar_category_size">Ukuran dan posisi</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Tombol</string>
@@ -232,7 +302,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_saved">Tersimpan sebagai Prasetelan Saya</string>
   <string name="morphe_glass_navigation_bar_preset_removed">Prasetelan Saya dihapus</string>
   <string name="morphe_glass_navigation_bar_readability_title">Keterbacaan</string>
-  <string name="morphe_glass_navigation_bar_readability_summary">Menerangkan halaman di belakang kaca Buram terang dan menggelapkannya di belakang kaca gelap, sehingga ikon dan label tetap jelas</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Mencerahkan halaman di belakang kaca Buram terang dan menggelapkannya di belakang kaca gelap, sehingga ikon dan label tetap jelas</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Refraksi</string>
   <string name="morphe_glass_navigation_bar_refraction_summary">Kaca buram membengkokkan halaman di belakang tepinya seperti lensa</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Ujung bulat</string>
@@ -261,18 +331,28 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Berwarna</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Buram</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Tab Beranda di bilah atas</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Tab feed Beranda berada di kapsul antara menu dan avatar</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Tab feed Beranda berada di antara menu dan avatar</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Tab feed Beranda berada di bawah bilah atas</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Tab kaca</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Tab Beranda berada pada kapsul kaca dengan pil pada tab yang dipilih</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Tab Beranda berbentuk polos, dengan garis di bawah tab yang dipilih</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Tinggi tab atas</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Membuat kaca di sekitar tab Beranda menjadi lebih tinggi atau lebih pendek</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Membuat tab Beranda lebih tinggi atau lebih pendek. Tab akan tetap cukup tinggi untuk labelnya</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Lebar tab atas</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Mempersempit tab Beranda ke arah tengah</string>
   <string name="morphe_glass_navigation_bar_width_title">Lebar</string>
   <string name="morphe_glass_navigation_bar_width_summary">Lebar bilah navigasi dan tombolnya pada ponsel</string>
   <string name="morphe_navigation_bar_preview">Pratinjau bilah navigasi</string>
+  <string name="morphe_top_bar_preview_home">Pratinjau bilah atas</string>
+  <string name="morphe_top_bar_preview_scrolling">Pratinjau bilah status</string>
+  <string name="morphe_top_bar_preview_community">Pratinjau header komunitas</string>
+  <string name="morphe_home_tabs_preview">Pratinjau tab feed beranda</string>
+  <string name="morphe_search_bar_preview">Pratinjau bilah pencarian</string>
+  <string name="morphe_home_tab_for_you">Untuk Anda</string>
+  <string name="morphe_home_tab_following">Mengikuti</string>
+  <string name="morphe_search_bar_preview_ask">Tanya</string>
+  <string name="morphe_post_buttons_preview">Pratinjau tombol postingan</string>
+  <string name="morphe_post_details_preview">Pratinjau postingan di feed</string>
+  <string name="morphe_comment_preview">Pratinjau komentar</string>
+  <string name="morphe_preview_flair">Flair</string>
+  <string name="morphe_preview_views">1,2rb tayangan</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Selalu tampilkan Sembunyikan</string>
   <string name="morphe_always_show_hide_summary">Menampilkan Sembunyikan di menu postingan feed, juga saat Reddit menampilkan opsi rekomendasi seperti \'Tampilkan lebih sedikit postingan seperti ini\'</string>
@@ -374,9 +454,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Menampilkan tombol Buat postingan di komunitas saat Buat dihapus dari bilah navigasi</string>
   <string name="morphe_subreddit_create_button_label">Buat postingan</string>
   <string name="morphe_subreddit_create_button_description">Buat postingan di r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Sembunyikan bagian \'Orang juga mencari\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Menyembunyikan bagian \'Orang juga mencari\' dari hasil pencarian</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Sembunyikan saran pencarian \'Untuk Anda\'</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Menyembunyikan bagian \'Untuk Anda\' saat membuka pencarian</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Sembunyikan postingan yang disematkan</string>
   <string name="morphe_hide_pinned_posts_summary">Menyembunyikan postingan yang disematkan di feed subreddit</string>
@@ -435,6 +517,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Cari profil tersembunyi</string>
   <string name="morphe_search_hidden_profiles_summary">Membuat pencarian profil menemukan postingan dari profil yang menyembunyikan postingan atau komentar mereka</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Tampilkan aktivitas profil tersembunyi</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Menampilkan postingan dan komentar dari profil yang menyembunyikannya, menggunakan pencarian Reddit. Beberapa mungkin hilang</string>
+  <string name="morphe_show_hidden_profile_notice_title">Tampilkan pemberitahuan profil tersembunyi</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Menampilkan pemberitahuan Reddit di atas postingan dan komentar profil tersembunyi</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Sembunyikan bagian \'Postingan Terkait\'</string>
   <string name="morphe_hide_related_posts_section_summary">Menyembunyikan bagian \'Postingan Terkait\' di bawah komentar sebuah postingan</string>
@@ -456,9 +543,22 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Simpan</string>
   <string name="morphe_quick_button_entry_follow">Ikuti postingan</string>
   <string name="morphe_quick_button_entry_hide">Sembunyikan</string>
+  <string name="morphe_quick_buttons_action_failed">Tidak dapat menjalankan tindakan ini. Coba tombol Bagikan</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Nonaktifkan kotak dialog tangkapan layar</string>
   <string name="morphe_disable_screenshot_popup_summary">Menonaktifkan kotak dialog yang muncul saat mengambil tangkapan layar</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Teks bilah pencarian Beranda</string>
+  <string name="morphe_search_bar_text_summary">Teks di bilah pencarian di bagian atas Beranda. Biarkan kosong untuk menggunakan teks Reddit</string>
+  <string name="morphe_search_bar_height_title">Tinggi bilah pencarian Beranda</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (bawaan)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Garis luar bilah pencarian Beranda</string>
+  <string name="morphe_search_bar_outline_entry_original">Asli</string>
+  <string name="morphe_search_bar_outline_entry_gray">Abu-abu</string>
+  <string name="morphe_search_bar_outline_entry_theme">Aksen tema (abu-abu jika tidak ada aksen yang diatur)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Sembunyikan logo bilah pencarian</string>
   <string name="morphe_hide_search_bar_logo_summary">Menyembunyikan logo Reddit di bilah pencarian</string>
@@ -521,7 +621,7 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">Menonaktifkan konten NSFW dan hasil pencarian NSFW untuk semua akun dan penjelajahan anonim. Hal ini tidak dapat dibatalkan</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Konten NSFW dan hasil pencarian NSFW akan dinonaktifkan untuk semua akun dan penjelajahan anonim.
 
-Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang dapat membatalkannya."</string>
+Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang dapat membatalkannya"</string>
   <string name="morphe_nsfw_blocked_title">Konten NSFW dinonaktifkan secara permanen</string>
   <string name="morphe_nsfw_blocked_message">Konten ini tidak tersedia karena konten NSFW dinonaktifkan secara permanen</string>
   <string name="morphe_remove_nsfw_dialog_title">Hapus dialog peringatan NSFW</string>
@@ -575,9 +675,9 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_theme_entry_light_orange">Oranye cerah</string>
   <string name="morphe_theme_entry_light_red">Merah cerah</string>
   <string name="morphe_theme_accent_title">Warna aksen</string>
-  <string name="morphe_theme_accent_summary">Tautan, sorotan, upvote, dan tombol terisi</string>
+  <string name="morphe_theme_accent_summary">Tautan, sorotan, dan tombol terisi</string>
   <string name="morphe_theme_accent_color_title">Warna aksen khusus</string>
-  <string name="morphe_theme_accent_color_summary">Warna tautan, sorotan, warna oranye upvote, dan tombol terisi</string>
+  <string name="morphe_theme_accent_color_summary">Warna tautan, sorotan, dan tombol terisi</string>
   <string name="morphe_theme_dark_title">Tema gelap: latar belakang utama</string>
   <string name="morphe_theme_dark_ai_hint">Ubah warna halaman mode gelap, termasuk AMOLED hitam pekat atau Catppuccin</string>
   <string name="morphe_theme_dark_summary">Lembar pos, pos, dan komentar</string>
@@ -605,6 +705,8 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_theme_light_secondary_color_summary">Kolom pencarian, tombol, dan kotak timbul dari tema terang</string>
   <string name="morphe_theme_logo_title">Warnai logo Reddit</string>
   <string name="morphe_theme_logo_summary">Logo Reddit menggunakan warna aksen alih-alih warna oranye. Dengan warna aksen khusus, logo akan menggunakan warna utama wallpaper Anda</string>
+  <string name="morphe_theme_upvote_title">Warna upvote</string>
+  <string name="morphe_theme_upvote_summary">Upvote menggunakan warna aksen alih-alih oranye</string>
   <string name="morphe_theme_cards_title">Tema</string>
   <string name="morphe_theme_cards_hint">Satu ketukan mengatur setiap warna</string>
   <string name="morphe_theme_card_theme">Tema %s</string>
@@ -624,7 +726,7 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_theme_role_canvas_hint">Bilah atas, tab, dan area di sekitar postingan</string>
   <string name="morphe_theme_role_background_hint">Lembar postingan, postingan, dan komentar</string>
   <string name="morphe_theme_role_boxes_hint">Gambar, avatar, ikon komunitas, dan bidang yang terisi</string>
-  <string name="morphe_theme_role_accent_hint">Tautan, Gabung, upvote, dan tab yang dipilih</string>
+  <string name="morphe_theme_role_accent_hint">Tautan, Gabung, dan tab yang dipilih</string>
   <string name="morphe_theme_picker_both">%s · terang dan gelap</string>
   <string name="morphe_theme_picker_light">%s · terang</string>
   <string name="morphe_theme_picker_dark">%s · gelap</string>
@@ -638,11 +740,11 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_theme_contrast_bad_boxes">! Teks mungkin sulit dibaca (%s:1). Aplikasi tetap menggunakan warna Reddit di sana</string>
   <string name="morphe_theme_reset_all">Setel ulang semua warna</string>
   <string name="morphe_theme_reset_all_title">Setel ulang semua warna?</string>
-  <string name="morphe_theme_reset_all_message">Setiap warna tema kembali ke warna asli Reddit. Pengaturan logo dan font tetap.</string>
+  <string name="morphe_theme_reset_all_message">Setiap warna tema kembali ke warna asli Reddit. Pengaturan logo dan font tetap ada</string>
   <string name="morphe_theme_apply">Terapkan</string>
   <string name="morphe_theme_apply_hint">Mulai ulang Reddit untuk menggunakan warna baru</string>
   <string name="morphe_theme_advanced_colors_title">Warna lanjutan</string>
-  <string name="morphe_theme_advanced_colors_summary">Setiap warna secara terpisah, kekuatan Material You, dan tombol wallpaper.</string>
+  <string name="morphe_theme_advanced_colors_summary">Setiap warna secara terpisah, kekuatan Material You, dan tombol wallpaper</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Sembunyikan rak-rak Trending</string>
   <string name="morphe_hide_trending_shelves_summary">Menyembunyikan rak-rak Trending dari feed dan saran pencarian</string>
@@ -661,8 +763,6 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_video_background_title">Memutar di latar belakang</string>
   <string name="morphe_video_background_text">Ketuk untuk kembali ke video</string>
   <string name="morphe_video_background_pause">Jeda</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Sembunyikan rak \'Video untuk Anda\'</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Sembunyikan postingan yang telah dilihat</string>
   <string name="morphe_hide_viewed_posts_summary">Postingan yang Anda lihat saat fitur ini aktif akan ditiadakan saat feed Beranda, Mengikuti, atau Populer dimuat berikutnya. Halaman tanpa postingan baru akan tetap menampilkan satu postingan agar feed tetap dapat dimuat. Daftar postingan yang telah dilihat tetap tersimpan di perangkat Anda, dan memilih Matikan akan menghapusnya</string>
@@ -712,12 +812,26 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_app_icon_choose_title">Pilih ikon aplikasi</string>
   <string name="morphe_app_icon_default">Bawaan</string>
   <string name="morphe_app_icon_unknown">Tidak diketahui</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Subtitle otomatis</string>
+  <string name="morphe_auto_captions_summary">Menampilkan teks pada video yang tidak memilikinya. Teks dibuat oleh ponsel Anda, jadi suaranya tidak dikirim ke mana pun. Memerlukan Android 13 atau yang lebih baru. Reddit akan meminta izin mikrofon, tetapi hanya suara dari video yang digunakan</string>
+  <string name="morphe_auto_captions_ai_hint">Subtitle untuk video, ucapan ke teks, tonton tanpa suara, gangguan pendengaran</string>
+  <string name="morphe_auto_captions_engine_title">Mesin subtitle</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Tombol CC pada video</string>
+  <string name="morphe_auto_captions_button_summary">Ketuk CC pada video untuk menyembunyikan atau menampilkan subtitle</string>
+  <string name="morphe_auto_captions_button_show">Tampilkan subtitle</string>
+  <string name="morphe_auto_captions_button_hide">Sembunyikan subtitle</string>
+  <string name="morphe_auto_captions_downloading">Mengunduh model subtitle…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano tidak tersedia di ponsel ini. Menggunakan Android</string>
+  <string name="morphe_auto_captions_unavailable">Subtitle tidak tersedia di ponsel ini</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Nonaktifkan penyegaran otomatis feed beranda</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Kembali ke aplikasi setelah beberapa saat tidak lagi memuat ulang feed beranda dan memindahkannya ke atas. Tarik untuk menyegarkan tetap berfungsi</string>
   <!-- misc.chatbubbles.chatBubblesPatch -->
   <string name="morphe_chat_bubbles_title">Buka chat sebagai gelembung</string>
-  <string name="morphe_chat_bubbles_summary">Tekan lama chat di Kotak Masuk $\rightarrow$ Chat dan ketuk Buka sebagai gelembung untuk menjaganya tetap dalam jendela mengambang di atas aplikasi lain. Untuk pertama kali, pilih Semua percakapan dapat menjadi gelembung di halaman Android yang terbuka</string>
+  <string name="morphe_chat_bubbles_summary">Tekan lama chat di Kotak Masuk → Chat dan ketuk Buka sebagai gelembung untuk menjaganya tetap dalam jendela mengambang di atas aplikasi lain. Untuk pertama kali, pilih Semua percakapan dapat menjadi gelembung di halaman Android yang terbuka</string>
   <string name="morphe_chat_bubbles_action">Buka sebagai gelembung</string>
   <string name="morphe_chat_bubbles_allow">Pilih Semua percakapan dapat menjadi gelembung, lalu ketuk Buka sebagai gelembung lagi</string>
   <string name="morphe_chat_bubbles_notifications">Aktifkan notifikasi Reddit untuk menggunakan gelembung chat</string>
@@ -740,7 +854,7 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_download_all_started">Mengunduh %s item</string>
   <string name="morphe_download_all_this_one">Yang ini</string>
   <string name="morphe_download_location_title">Lokasi unduhan</string>
-  <string name="morphe_download_location_account_anonymous">Anonim (masuk atau mode penyamaran)</string>
+  <string name="morphe_download_location_account_anonymous">Anonim (tidak masuk atau mode penyamaran)</string>
   <string name="morphe_download_location_account_current">%s (saat ini)</string>
   <string name="morphe_download_location_account_logged_out">%s (tidak masuk)</string>
   <string name="morphe_download_location_all_title">Semua akun</string>
@@ -788,20 +902,31 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_private_browsing_mode_entry_incognito">Incognito</string>
   <!-- misc.redgifs.redgifsAudioPatch -->
   <string name="morphe_redgifs_audio_title">Putar Redgifs dengan audio</string>
-  <string name="morphe_redgifs_audio_summary">Memutar video Redgifs asli alih-alin salinan Reddit, yang sering tidak memiliki audio</string>
+  <string name="morphe_redgifs_audio_summary">Memutar video Redgifs asli alih-alih salinan Reddit, yang sering tidak memiliki audio</string>
   <string name="morphe_redgifs_hd_title">Kualitas HD Redgifs</string>
   <string name="morphe_redgifs_hd_summary">Memutar video Redgifs HD. Video HD lebih besar dan mungkin jeda untuk memuat</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Sidebar</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Pengaturan Morphe, Feed Kustom, dan rak tersembunyi</string>
   <string name="morphe_screen_filters_title">Filter</string>
   <string name="morphe_about_summary">Versi tambalan dan tautan resmi</string>
   <string name="morphe_ads_and_filters_screen_title">Iklan dan filter</string>
-  <string name="morphe_ads_screen_summary">Iklan, filter konten, postingan yang dilihat, dan filter kata kunci</string>
+  <string name="morphe_ads_screen_summary">Iklan, filter konten, postingan yang telah dilihat, dan konten dewasa</string>
+  <string name="morphe_ads_section_mature_title">Konten dewasa</string>
+  <string name="morphe_appearance_screen_title">Tampilan</string>
+  <string name="morphe_appearance_section_fonts_title">Font dan teks</string>
+  <string name="morphe_appearance_section_icons_title">Ikon dan avatar</string>
+  <string name="morphe_appearance_section_post_cards_title">Feed dan kartu postingan</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Gaya kartu, kartu membulat, ukuran media, dan grid tablet</string>
+  <string name="morphe_appearance_section_shapes_title">Bentuk dan teks</string>
+  <string name="morphe_appearance_shapes_screen_summary">Sudut, avatar, judul, dan pemuatan</string>
+  <string name="morphe_appearance_section_theme_title">Tema</string>
+  <string name="morphe_appearance_theme_screen_summary">Tema, pratinjau, dan warna</string>
   <string name="morphe_app_downgrade_dialog_message">"Instalasi Reddit ini diturunkan versinya dari &lt;b&gt;%1$s&lt;/b&gt; ke &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-Data aplikasi dari versi yang lebih baru tidak berfungsi dengan versi yang lebih lama dan aplikasi mungkin tidak berjalan dengan benar.
+Data aplikasi dari versi yang lebih baru tidak berfungsi dengan versi yang lebih lama dan aplikasi mungkin tidak berfungsi dengan benar.
 &lt;br/&gt;&lt;br/&gt;
-Untuk menggunakan versi yang lebih lama, Anda harus &lt;b&gt;mencopot pemasangan&lt;/b&gt; Reddit lalu instal versi yang lebih lama tersebut."</string>
+Untuk menggunakan versi yang lebih lama, Anda harus &lt;b&gt;mencopot pemasangan&lt;/b&gt; Reddit dan kemudian menginstal versi yang lebih lama"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Buka info aplikasi</string>
   <string name="morphe_app_downgrade_dialog_title">Penurunan versi tidak didukung</string>
   <string name="morphe_comments_screen_title">Komentar</string>
@@ -810,24 +935,21 @@ Untuk menggunakan versi yang lebih lama, Anda harus &lt;b&gt;mencopot pemasangan
   <string name="morphe_comments_section_display_title">Tampilan</string>
   <string name="morphe_comments_section_replying_title">Membalas</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Tab beranda, refresh, tata letak, kartu postingan, rak, dan pencarian</string>
-  <string name="morphe_feed_section_layout_title">Tata letak</string>
-  <string name="morphe_feed_section_post_card_title">Kartu postingan</string>
+  <string name="morphe_feed_screen_summary">Tab beranda, penyegaran, pengguliran, rak, dan pencarian</string>
   <string name="morphe_feed_section_refresh_title">Refresh dan pengguliran</string>
   <string name="morphe_feed_section_search_title">Telusuri</string>
   <string name="morphe_feed_section_shelves_title">Rak dan sorotan</string>
   <string name="morphe_feed_section_tabs_title">Tab Beranda</string>
-  <string name="morphe_general_screen_summary">Tema, font, ikon aplikasi, layar dan popup</string>
-  <string name="morphe_general_title">Umum</string>
+  <string name="morphe_general_screen_summary">Tema, kartu postingan, font, ikon aplikasi, layar, dan pop-up</string>
   <string name="morphe_general_section_screen_title">Layar</string>
   <string name="morphe_general_section_popups_banners_title">Popup dan banner</string>
-  <string name="morphe_general_section_theme_fonts_title">Tema dan font</string>
   <string name="morphe_google_signin_not_available_toast">Masuk dengan Google tidak tersedia. Gunakan email untuk masuk</string>
   <string name="morphe_layout_media_viewer_title">Penampil media</string>
   <string name="morphe_media_screen_title">Media</string>
   <string name="morphe_media_screen_summary">Penampil media, video dan unduhan</string>
   <string name="morphe_media_section_downloads_title">Unduhan</string>
   <string name="morphe_media_section_video_title">Video</string>
+  <string name="morphe_media_video_screen_summary">Kecepatan, kualitas, picture-in-picture, dan keterangan</string>
   <string name="morphe_misc_screen_summary">Pengaturan, kotak masuk, obrolan, tautan, berbagi, privasi dan debugging</string>
   <string name="morphe_misc_section_inbox_chat_title">Kotak masuk dan obrolan</string>
   <string name="morphe_misc_section_links_title">Tautan</string>
@@ -840,10 +962,13 @@ Untuk menggunakan versi yang lebih lama, Anda harus &lt;b&gt;mencopot pemasangan
   <string name="morphe_navigation_bar_style_screen_title">Gaya bar</string>
   <string name="morphe_navigation_section_top_bar_title">Bilah atas</string>
   <string name="morphe_posts_screen_title">Postingan</string>
-  <string name="morphe_posts_screen_summary">Tombol, gestur, kontrol dan membaca</string>
+  <string name="morphe_posts_screen_summary">Tombol, detail postingan, gestur, dan membaca</string>
   <string name="morphe_posts_section_buttons_title">Tombol</string>
+  <string name="morphe_posts_buttons_screen_summary">Sembunyikan, ganti, dan pindahkan tombol postingan</string>
+  <string name="morphe_posts_section_details_title">Detail postingan</string>
+  <string name="morphe_posts_details_screen_summary">Nama pengguna, avatar, flair, jumlah tayangan, dan teks postingan</string>
   <string name="morphe_posts_section_gestures_title">Gestur dan kontrol</string>
-  <string name="morphe_posts_section_reading_title">Pembacaan</string>
+  <string name="morphe_posts_section_reading_title">Membuka dan membaca</string>
   <string name="reddit_privacy_policy">Kebijakan privasi Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Bagikan konten postingan</string>

@@ -8,6 +8,7 @@
 package app.morphe.extension.music.patches.animatedartwork;
 
 import android.content.res.ColorStateList;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -35,7 +36,11 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.theme.ThemeColorPatch;
+import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlass;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassNavBar;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassPlace;
 
 /**
  * Draws the action buttons of the full player, such as like and share, as glass capsules,
@@ -57,6 +62,12 @@ public final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListe
      */
     private static final float RIPPLE_CORNER_RADIUS = 10_000;
 
+    /**
+     * The buttons are inside the player page, whose background is behind them.
+     */
+    private static final LiquidGlassPlace LIQUID_GLASS =
+            new LiquidGlassPlace(LiquidGlassPlace.Kind.ACTION_BUTTON, 0, 0, true, null);
+
     private static final GlassCapsuleDrawable.Host GLASS_HOST = new GlassCapsuleDrawable.Host() {
         @Override
         public void getCapsule(Rect bounds, RectF capsule) {
@@ -71,7 +82,19 @@ public final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListe
 
         @Override
         public boolean isOverVideo() {
-            return true;
+            // The liquid glass bends the player background, the other glass lets it show through.
+            return !LiquidGlass.isBending();
+        }
+
+        @Nullable
+        @Override
+        public GlassBackdrop.SurfaceDrawer getSurfaceDrawer() {
+            return LiquidGlass.isBending() ? AnimatedArtworkPatch.PlayerBackgroundDrawer.INSTANCE : null;
+        }
+
+        @Override
+        public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsule) {
+            return LiquidGlassNavBar.draw(LIQUID_GLASS, drawable, this, canvas, capsule);
         }
     };
 
@@ -263,7 +286,8 @@ public final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListe
      */
     public static GlassCapsuleDrawable createGlass(View view) {
         GlassCapsuleDrawable glass = new GlassCapsuleDrawable(view, GLASS_HOST, GLASS_OPACITY_SCALE, true, GLASS_RIM_SCALE);
-        glass.setTintColor(Color.LTGRAY);
+        // The liquid glass is tinted dark, as it would hide the white icons with a light tint.
+        if (!LiquidGlass.isBending()) glass.setTintColor(Color.LTGRAY);
         return glass;
     }
 

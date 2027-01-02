@@ -7,6 +7,8 @@
 
 package app.morphe.extension.reddit.patches;
 
+import androidx.annotation.Nullable;
+
 import com.reddit.domain.model.Link;
 
 import java.lang.ref.WeakReference;
@@ -20,10 +22,11 @@ import app.morphe.extension.reddit.utils.PostIds;
 import app.morphe.extension.shared.Logger;
 
 /**
- * The home feed data has no flairs. After a feed page is shown, Reddit loads the full posts
- * of the page in the background, and creates a {@link Link} with the flair for each post.
+ * The home feed data has no flairs. Reddit creates a {@link Link} with the flair for each post
+ * when it loads the full posts of a feed page, which is after the page is shown.
+ * {@link PostDetailsPatch} loads them before the page is shown, and the page waits a limited time.
  * Feed posts shown before the flair data is available are kept, and the flair is added
- * when the Link is created. Nothing waits for the data, so loading the feed is not delayed.
+ * when the Link is created.
  */
 @SuppressWarnings("unused")
 public final class ShowFlairsInHomeFeedPatch {
@@ -106,10 +109,23 @@ public final class ShowFlairsInHomeFeedPatch {
 
     /**
      * Injection point for Reddit's common feed-element processor.
+     *
+     * @param feedType Reddit's FeedType enum.
+     * @param elements Feed elements of the page.
      */
-    public static List<?> showHomeFlairs(List<?> elements) {
+    public static List<?> showHomeFlairs(@Nullable Object feedType, List<?> elements) {
         if (!Settings.SHOW_FLAIRS_IN_HOME_FEED.get() || elements == null) return elements;
         try {
+            // A subreddit feed has the flairs of its posts.
+            if (!HidePinnedPostsPatch.isSubredditFeed(feedType)) {
+                PostDetailsPatch.load(elements, element -> {
+                    if (!(element instanceof CachedPost post)) return null;
+
+                    String postId = post.patch_getLinkId();
+                    return postId == null || FLAIRS.containsKey(PostIds.withPrefix(postId)) ? null : postId;
+                });
+            }
+
             for (Object element : elements) {
                 if (element instanceof CachedPost post) {
                     showFlair(post, "feed processor");

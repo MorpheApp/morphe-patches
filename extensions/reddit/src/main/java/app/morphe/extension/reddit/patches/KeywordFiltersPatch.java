@@ -36,7 +36,9 @@ import app.morphe.extension.shared.Utils;
  * Reddit opens a modern feed post from a list of {@link Link} that it creates after the feed
  * is processed. A post that the feed shows must stay in that list, or the post fails to open.
  * The links also have texts that the feed does not show, such as the text of NSFW posts.
- * These texts are saved by link id too, and hide the post the next time the feed is processed.
+ * These texts are saved by link id too. {@link PostDetailsPatch} loads the links of a feed page
+ * before the page is shown. A post whose link is loaded later is hidden the next time the feed
+ * is processed.
  */
 @SuppressWarnings("unused")
 public final class KeywordFiltersPatch {
@@ -248,6 +250,10 @@ public final class KeywordFiltersPatch {
         try {
             List<Pattern> patterns = FILTERS.getPatterns();
             if (patterns.isEmpty()) return elements;
+
+            // The full posts have the text that the feed does not show.
+            PostDetailsPatch.load(elements, element ->
+                    element instanceof FeedElement feedElement ? feedElement.getLinkId() : null);
 
             return ListFilters.removeIf(elements, element -> {
                 if (element instanceof FeedElement feedElement) {

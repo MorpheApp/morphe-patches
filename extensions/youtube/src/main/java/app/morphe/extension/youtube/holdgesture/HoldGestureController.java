@@ -18,23 +18,23 @@ import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
 
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 
 import java.lang.ref.WeakReference;
 import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.BackCallback;
 import app.morphe.extension.shared.ui.WindowTouchInterceptor;
 import app.morphe.extension.youtube.holdgesture.HoldGesture.Adjust;
 import app.morphe.extension.youtube.holdgesture.HoldGesture.Outcome;
 import app.morphe.extension.youtube.holdgesture.HoldGesture.State;
+import app.morphe.extension.youtube.patches.SlideToSeekPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.playback.speed.CustomPlaybackSpeedPatch;
 import app.morphe.extension.youtube.settings.Settings;
@@ -109,6 +109,16 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
 
     /** Set from the long press until the finger is lifted. The app gets no touches meanwhile. */
     private boolean ownsTouch;
+    /**
+     * Set from the long press until the finger picks a direction, if a sideways drag seeks the video:
+     * sideways the touch is left to the app, and up or down it is taken from the app.
+     */
+    private boolean sharesTouch;
+    /**
+     * If pressing alone does not change the speed of the gesture, because slide to seek is used instead of
+     * playing faster. The tap and hold speed is then only played while a drag down is about to lock it.
+     */
+    private boolean pressKeepsSpeed;
     @Nullable
     private HoldGesture gesture;
     private boolean lockArmed;
@@ -127,7 +137,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
     private boolean screenLocked;
     private boolean unlockPressed;
     @Nullable
-    private Object backBlocker;
+    private Runnable stopBackCallback;
     private final Runnable tickGesture = this::tickGesture;
 
     /** Speed to go back to when the hold ends without a lock. */
@@ -265,6 +275,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
             fingerX = event.getX();
             fingerY = event.getY();
             ownsTouch = false;
+            sharesTouch = false;
             badgePressed = isOnBadge();
             return badgePressed;
         }
@@ -291,6 +302,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
             }
             return true;
         }
+        if (sharesTouch) return handleSharedTouch(event, action, lifted);
         if (!ownsTouch) return false;
 
         if (gesture != null) {
@@ -305,6 +317,47 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         }
         if (ended) {
             ownsTouch = false;
+        }
+        return true;
+    }
+
+    /**
+     * @return Whether the app gets nothing of the event.
+     */
+    private boolean handleSharedTouch(MotionEvent event, int action, boolean lifted) {
+        HoldGesture current = gesture;
+        HoldGestureOverlayView overlay = overlayRef.get();
+        if (current == null || overlay == null || lifted || action == MotionEvent.ACTION_CANCEL) {
+            sharesTouch = false;
+            if (current != null) {
+                if (lifted) {
+                    current.release();
+                } else {
+                    current.cancel();
+                }
+            }
+            return false;
+        }
+        if (action != MotionEvent.ACTION_MOVE) return false;
+
+        final float density = density();
+        final float x = fingerX / density;
+        final float y = fingerY / density;
+        final float sideways = Math.abs(x - pressX);
+        if (sideways > Math.abs(y - pressY)
+                && sideways * density > ViewConfiguration.get(overlay.getContext()).getScaledTouchSlop()) {
+            Logger.printDebug(() -> "Sideways drag left to slide to seek");
+            sharesTouch = false;
+            // The app seeks at the speed from before the press.
+            current.cancel();
+            return false;
+        }
+
+        current.move(x, y, event.getEventTime());
+        if (current.state() != State.HOLD_SPEED) {
+            sharesTouch = false;
+            ownsTouch = true;
+            overlay.post(this::cancelTouchForApp);
         }
         return true;
     }
@@ -362,13 +415,14 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
             return false;
         }
 
+        final boolean slideToSeek = SlideToSeekPatch.isSlideToSeekEnabled();
         SpeedStep step = Settings.HOLD_GESTURE_SPEED_STEP.get();
         final float maxSpeed = Utils.clamp(Settings.HOLD_GESTURE_SPEED_MAX.get(),
                 SLOWEST_SPEED, VideoInformation.PLAYBACK_SPEED_MAXIMUM);
         final float minSpeed = Utils.clamp(Settings.HOLD_GESTURE_SPEED_MIN.get(), SLOWEST_SPEED, maxSpeed);
         launcherActions = launcherActions();
         HoldGesture.Config config = new HoldGesture.Config(
-                Settings.HOLD_GESTURE_SPEED_SWIPE.get(),
+                Settings.HOLD_GESTURE_SPEED_SWIPE.get() && !slideToSeek,
                 Settings.HOLD_GESTURE_LOCK.get(),
                 !launcherActions.isEmpty(),
                 step.speed, minSpeed, maxSpeed,
@@ -383,7 +437,9 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         HoldGesture.Room room = new HoldGesture.Room(fingerX / density,
                 (root.getWidth() - fingerX) / density, (root.getHeight() - fingerY) / density);
 
-        ownsTouch = true;
+        ownsTouch = !slideToSeek;
+        sharesTouch = slideToSeek;
+        pressKeepsSpeed = slideToSeek;
         lockArmed = false;
         flashUntil = 0;
         pressX = fingerX / density;
@@ -391,7 +447,9 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         launcherLayout = null;
         launcherSelected = -1;
         overlay.setSpeedRange(step.speed, minSpeed, maxSpeed);
-        overlay.post(this::cancelTouchForApp);
+        if (ownsTouch) {
+            overlay.post(this::cancelTouchForApp);
+        }
 
         Logger.printDebug(() -> "Hold begins at " + holdSpeed + "x, speed before: " + speedBeforeHold
                 + "x, locked: " + locked);
@@ -412,6 +470,13 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         // What the swipe controls use since the app started, which is what the setting was then.
         SwipeControlsConfigurationProvider config = host.getConfig();
         return config != null && config.shouldEnablePressToSwipe() && hasSwipeAction();
+    }
+
+    /**
+     * @return Whether a long press on the player begins the hold gesture.
+     */
+    public static boolean usesLongPress() {
+        return Settings.HOLD_GESTURE.get() && !pressToSwipeUsesLongPress();
     }
 
     private static boolean hasSwipeAction() {
@@ -438,19 +503,32 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
     }
 
     @Override
-    public void onStateChanged(State previous, State current) {
+    public void onStateChanged(State previous, State state) {
         HoldGestureOverlayView overlay = overlayRef.get();
         if (overlay == null) return;
 
-        switch (current) {
-            case HOLD_SPEED -> overlay.hideLockTarget();
+        switch (state) {
+            case HOLD_SPEED -> {
+                overlay.hideLockTarget();
+                if (pressKeepsSpeed && previous == State.LOCK_TARGET) {
+                    overlay.hidePill();
+                    applySpeed(speedBeforeHold);
+                }
+            }
             case SPEED_ADJUST -> {
                 overlay.showRuler();
                 overlay.hideLockTarget();
                 overlay.removeCallbacks(tickGesture);
                 overlay.postOnAnimation(tickGesture);
             }
-            case LOCK_TARGET -> overlay.showLockTarget();
+            case LOCK_TARGET -> {
+                overlay.showLockTarget();
+                HoldGesture current = gesture;
+                if (pressKeepsSpeed && current != null) {
+                    overlay.showPill(current.speed());
+                    applySpeed(current.speed());
+                }
+            }
             case LAUNCHER -> {
                 // The launcher is for the video as it plays without the hold.
                 overlay.hidePill();
@@ -500,6 +578,10 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
 
     @Override
     public void onSpeedChanged(float speed, boolean stepped) {
+        if (pressKeepsSpeed) {
+            haptic(HapticFeedbackConstants.LONG_PRESS);
+            return;
+        }
         applySpeed(speed);
         HoldGestureOverlayView overlay = overlayRef.get();
         if (overlay != null) {
@@ -650,16 +732,16 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
 
     private void blockBack(@Nullable Activity activity) {
         releaseBack();
-        if (activity != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            backBlocker = BackBlocker.block(activity, this::onBackWhileLocked);
+        if (activity != null) {
+            stopBackCallback = BackCallback.register(activity.getWindow(), this::onBackWhileLocked);
         }
     }
 
     private void releaseBack() {
-        if (backBlocker != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            BackBlocker.release(backBlocker);
+        if (stopBackCallback != null) {
+            stopBackCallback.run();
+            stopBackCallback = null;
         }
-        backBlocker = null;
     }
 
     private void unlockScreen() {
@@ -708,25 +790,6 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         HoldGestureOverlayView overlay = overlayRef.get();
         if (overlay != null) {
             overlay.showUnlock();
-        }
-    }
-
-    /**
-     * Keeps the back gesture from the app on Android versions where it does not come as a key.
-     */
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private record BackBlocker(OnBackInvokedDispatcher dispatcher, OnBackInvokedCallback callback) {
-        static Object block(Activity activity, Runnable onBack) {
-            OnBackInvokedDispatcher dispatcher = activity.getOnBackInvokedDispatcher();
-            OnBackInvokedCallback callback = onBack::run;
-            dispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_OVERLAY, callback);
-            return new BackBlocker(dispatcher, callback);
-        }
-
-        static void release(Object blocker) {
-            if (blocker instanceof BackBlocker backBlocker) {
-                backBlocker.dispatcher.unregisterOnBackInvokedCallback(backBlocker.callback);
-            }
         }
     }
 

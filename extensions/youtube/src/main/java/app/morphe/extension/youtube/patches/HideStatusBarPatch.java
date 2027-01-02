@@ -41,18 +41,28 @@ import app.morphe.extension.youtube.shared.ShortsPlayerState;
 @SuppressWarnings({"unused", "deprecation"})
 public final class HideStatusBarPatch {
 
+    public enum HideStatusBarMode {
+        NEVER,
+        /**
+         * Only in the tabletop layout of the player on foldable devices, see {@link TabletopStatusBar}.
+         */
+        TABLETOP,
+        ALWAYS
+    }
+
     /**
      * The settings are read once, so the edge to edge top bar and what follows it stay the same
      * until the app restarts, also if a setting is changed and the restart is postponed.
      */
-    private static final boolean HIDE_STATUS_BAR = Settings.HIDE_STATUS_BAR.get();
+    private static final boolean HIDE_STATUS_BAR =
+            Settings.HIDE_STATUS_BAR_MODE.get() == HideStatusBarMode.ALWAYS;
 
     /**
      * If the status bar is hidden only in the tabletop layout of the player on foldable devices,
      * see {@link TabletopStatusBar}.
      */
-    private static final boolean HIDE_STATUS_BAR_TABLETOP = !HIDE_STATUS_BAR
-            && Settings.HIDE_STATUS_BAR_TABLETOP.get();
+    private static final boolean HIDE_STATUS_BAR_TABLETOP =
+            Settings.HIDE_STATUS_BAR_MODE.get() == HideStatusBarMode.TABLETOP;
 
     /**
      * If the portrait player is kept below the display cutout instead of filling the screen
@@ -227,6 +237,18 @@ public final class HideStatusBarPatch {
      */
     static boolean isWindowAboveNavigationBar() {
         return isPatchIncluded() && WINDOW_ABOVE_NAVIGATION_BAR;
+    }
+
+    /**
+     * @return If the status bar of the main window is hidden on all pages. It can still be shown,
+     *         such as in multi-window.
+     */
+    static boolean isStatusBarHidden() {
+        if (!HIDE_STATUS_BAR || !isPatchIncluded()) {
+            return false;
+        }
+        Activity activity = mainActivity.get();
+        return activity != null && !isStatusBarVisible(activity.getWindow().getDecorView());
     }
 
     /**
@@ -673,6 +695,34 @@ public final class HideStatusBarPatch {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "hideStatusBar failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called before the dialog with the live chat input field is shown. On Android 16+ the app moves the field
+     * above the keyboard with the insets of the window. The window wraps its content, and Android measures such
+     * a window without the height of the status bar, also when the status bar is hidden. The window is then too
+     * short for the screen, and the field ends behind the keyboard by the height of the status bar
+     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/7320">issue 7320</a>).
+     * The content already fills the window, so the window can fill the screen. The window then also controls
+     * the status bar, so the status bar must be hidden in it.
+     */
+    public static void setLiveChatInputLayout(Dialog dialog) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.BAKLAVA
+                || (!HIDE_STATUS_BAR && getHiddenTabletopStatusBar() == null)) {
+            return;
+        }
+
+        try {
+            Window window = dialog.getWindow();
+            if (window != null) {
+                window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+                hideStatusBar(window);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setLiveChatInputLayout failure", ex);
         }
     }
 

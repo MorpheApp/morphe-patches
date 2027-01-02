@@ -10,7 +10,7 @@ package app.morphe.extension.music.patches.soundproof;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.media.MediaMetadata;
-import android.media.session.MediaSession;
+import android.media.session.MediaController;
 
 import androidx.annotation.Nullable;
 
@@ -40,6 +40,7 @@ import app.morphe.extension.music.patches.soundproof.domain.VoteTarget;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.MediaSessionPatch;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 
 /**
@@ -89,8 +90,6 @@ public final class SoundProofManager {
     @Nullable
     private String currentCredit;
 
-    @Nullable
-    private MediaSession currentSession;
     /** {@code MediaSession.setMetadata} runs several times per track, the track is assessed once. */
     @Nullable
     private String assessedTrackKey;
@@ -318,8 +317,7 @@ public final class SoundProofManager {
         listeners.remove(listener);
     }
 
-    public void onSetMetadata(MediaSession session, MediaMetadata metadata) {
-        currentSession = session;
+    public void onSetMetadata(MediaMetadata metadata) {
         databaseLoader.requestDatabase();
 
         String credit = metadata.getString(MediaMetadata.METADATA_KEY_ARTIST);
@@ -392,13 +390,14 @@ public final class SoundProofManager {
     }
 
     private void skipCurrentTrack(ArtistRecord aiArtist) {
-        if (currentSession == null) {
+        MediaController controller = MediaSessionPatch.getController();
+        if (controller == null) {
             return;
         }
         // A crossfade would play the skipped AI track for the whole fade.
         CrossfadePatch.skipNextWithoutCrossfade();
         // Going through the MediaSession is the only skip that advances the native queue on 9.x.
-        currentSession.getController().getTransportControls().skipToNext();
+        controller.getTransportControls().skipToNext();
         if (Settings.SOUNDPROOF_TOAST_ON_SKIP.get()) {
             Utils.showToastShort(str("morphe_music_soundproof_skipped_toast", aiArtist.name(), aiArtist.aiVotePercent()));
         }

@@ -40,3 +40,19 @@ class ListPreference(
             entryValuesKey?.let { setAttribute("android:entryValues", "@array/$it") }
         }
 }
+
+/**
+ * Tag of a list that shows its summary, declared for the key of the list, below the chosen entry.
+ */
+internal const val EXPLAINED_LIST_PREFERENCE =
+    "app.morphe.extension.shared.settings.preference.ExplainedListPreference"
+
+/**
+ * If a Settings button is shown, and what a tap on it opens.
+ */
+internal fun settingsButtonPreference(key: String) = ListPreference(
+    key = key,
+    titleKey = "morphe_show_settings_button_title",
+    entriesKey = "morphe_settings_button_entries",
+    entryValuesKey = "morphe_settings_button_entry_values"
+)

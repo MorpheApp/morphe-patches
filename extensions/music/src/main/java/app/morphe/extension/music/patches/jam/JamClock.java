@@ -29,7 +29,6 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import org.json.JSONArray;
@@ -109,6 +108,12 @@ public final class JamClock {
         );
     }
 
+    /** @return If the player of this device has a track, playing or paused. */
+    static boolean hasLocalTrack() {
+        MediaController current = controller;
+        return current != null && current.getMetadata() != null;
+    }
+
     /** YTM's MediaSession resolves this persistent ID in both native queue lanes. */
     static void playHost(long itemId) throws Exception {
         MediaController current = controller;
@@ -176,7 +181,7 @@ public final class JamClock {
 
     /** Resolve skip behavior on the host; a guest's local player must never advance. */
     static void skipHost(boolean next) throws Exception {
-        FutureTask<Void> task = new FutureTask<>(() -> {
+        JamUI.runOnMainThreadAndWait(() -> {
             MediaController current = controller;
             if (current == null) throw new IllegalStateException(
                     "Open the host player first"
@@ -194,14 +199,7 @@ public final class JamClock {
             );
             if (next) current.getTransportControls().skipToNext();
             else current.getTransportControls().skipToPrevious();
-            return null;
         });
-        Utils.runOnMainThread(task);
-        try {
-            task.get(5, TimeUnit.SECONDS);
-        } finally {
-            task.cancel(false);
-        }
     }
 
     private static Bitmap exportedArtwork;
@@ -371,7 +369,7 @@ public final class JamClock {
     /** Apply an explicit state to the current host item without selecting or restarting it. */
     static void setHostPlaying(String video, long itemId, boolean playing)
             throws Exception {
-        FutureTask<Void> task = new FutureTask<>(() -> {
+        JamUI.runOnMainThreadAndWait(() -> {
             MediaController current = controller;
             PlaybackState state =
                     current == null ? null : current.getPlaybackState();
@@ -387,7 +385,7 @@ public final class JamClock {
             int desired = playing
                     ? PlaybackState.STATE_PLAYING
                     : PlaybackState.STATE_PAUSED;
-            if (state.getState() == desired) return null;
+            if (state.getState() == desired) return;
             long action = playing
                     ? PlaybackState.ACTION_PLAY
                     : PlaybackState.ACTION_PAUSE;
@@ -402,14 +400,7 @@ public final class JamClock {
             }
             if (playing) current.getTransportControls().play();
             else current.getTransportControls().pause();
-            return null;
         });
-        Utils.runOnMainThread(task);
-        try {
-            task.get(5, TimeUnit.SECONDS);
-        } finally {
-            task.cancel(false);
-        }
     }
 
     @SuppressWarnings("unused")
@@ -512,7 +503,7 @@ public final class JamClock {
     }
 
     static void seekHost(String video, long position) throws Exception {
-        FutureTask<Void> task = new FutureTask<>(() -> {
+        JamUI.runOnMainThreadAndWait(() -> {
             MediaController c = controller;
             if (
                     c == null || !video.equals(VideoInformation.getVideoId())
@@ -528,14 +519,7 @@ public final class JamClock {
                     "Position is outside this song"
             );
             c.getTransportControls().seekTo(position);
-            return null;
         });
-        Utils.runOnMainThread(task);
-        try {
-            task.get(5, TimeUnit.SECONDS);
-        } finally {
-            task.cancel(false);
-        }
     }
 
     static void seekLocalWhenReady(String video, long position, int attempts) {

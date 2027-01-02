@@ -15,6 +15,7 @@ import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreferen
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -29,6 +30,7 @@ val customSeekbarThumbPatch = patch(
 ) {
     dependsOn(
         sharedExtensionPatch,
+        playerTypeHookPatch,
         settingsPatch
     )
 
@@ -45,7 +47,13 @@ val customSeekbarThumbPatch = patch(
                     tag = "app.morphe.extension.youtube.settings.preference.CustomSeekbarThumbPreference",
                     selectable = true
                 ),
-                ListPreference("morphe_custom_seekbar_thumb_scale_type")
+                ListPreference("morphe_custom_seekbar_thumb_scale_type"),
+                SwitchPreference("morphe_custom_seekbar_thumb_separate_fullscreen", summary = true),
+                ListPreference(
+                    key = "morphe_custom_seekbar_thumb_fullscreen_scale_type",
+                    entriesKey = "morphe_custom_seekbar_thumb_scale_type_entries",
+                    entryValuesKey = "morphe_custom_seekbar_thumb_scale_type_entry_values"
+                )
             )
         )
 

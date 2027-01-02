@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Pomeri nagore</string>
   <string name="morphe_settings_move_down">Pomeri nadole</string>
   <string name="morphe_settings_color_invalid">Nevažeća boja</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Nije broj: %s</string>
   <string name="morphe_settings_restart_title">Potrebno je restartovanje</string>
   <string name="morphe_settings_restart_dialog_message">Restartujte aplikaciju da bi ova promena stupila na snagu</string>
   <string name="morphe_settings_restart">Restartuj</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Pretraži podešavanja</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s od %2$s uključeno</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Zavisi od: %s</string>
+  <string name="morphe_settings_depends_on_title">Zavisi od</string>
   <string name="morphe_settings_search_bar_hint">%s Pretraži</string>
   <string name="morphe_settings_search_idle_description">Pretraži Morphe podešavanja</string>
   <string name="morphe_settings_screen_info_title">O programu</string>
@@ -100,7 +105,7 @@ Privatni podaci su kao lozinka i nikada ih ne treba deliti"</string>
   <string name="morphe_settings_copy_too_large_title">Podešavanja su prevelika za kopiranje</string>
   <string name="morphe_settings_copy_too_large_message">"Vaša podešavanja su prevelika da bi ih neke tastature kopirale, pa deo podešavanja može biti izgubljen.
 
-Izvezite podešavanja u datoteku da biste sačuvali sva, ili kopirajte bez najvećih podešavanja."</string>
+Izvezite podešavanja u datoteku da biste sačuvali sva, ili kopirajte bez najvećih podešavanja"</string>
   <string name="morphe_settings_copy_without_large">Kopiraj bez najvećih</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Podešavanja su kopirana, izuzimajući: %s</string>
@@ -114,7 +119,7 @@ Izvezite podešavanja u datoteku da biste sačuvali sva, ili kopirajte bez najve
   <!-- %s is the name of the settings file -->
   <string name="morphe_auto_export_existing_message">Uvezi podešavanja iz %s ili zameni datoteku trenutnim podešavanjima?</string>
   <!-- %s is the name of the settings file -->
-  <string name="morphe_auto_export_unreadable_message">Datoteka %s ne može biti uvezeno. Zameniti je trenutnim podešavanjima?</string>
+  <string name="morphe_auto_export_unreadable_message">Datoteka %s ne može biti uvezena. Zameniti je trenutnim podešavanjima?</string>
   <string name="morphe_auto_export_import">Uvoz</string>
   <string name="morphe_auto_export_overwrite">Prepiši</string>
   <string name="morphe_auto_export_write_failed">Nije bilo moguće sačuvati datoteku sa podešavanjima</string>
@@ -248,11 +253,11 @@ Nemojte prvo deinstalirati stari MicroG, kako bi se vaši nalozi mogli kopirati 
 
 Molimo ažurirajte MicroG na najnoviju verziju v%2$s"</string>
   <string name="microg_dialog_ignore_text">Ignoriši</string>
-  <string name="microg_dialog_conflict_message">"Instalirana MicroG nije preporučena od strane Morphe-a:
+  <string name="microg_dialog_conflict_message">"Instalirani MicroG nije preporučen od strane Morphe:
 
 %s
 
-Dodirnite da biste je deinstalirali, a zatim ponovo otvorite ovu aplikaciju i instalirajte MicroG RE"</string>
+Dodirnite da biste ga deinstalirali, zatim ponovo otvorite ovu aplikaciju i instalirajte Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Deinstaliraj</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG nema dozvolu za rad u pozadini.
@@ -311,8 +316,8 @@ Ako želite najmanje problema, &lt;b&gt;deinstalirajte&lt;/b&gt; ovu i popravite
   <!-- misc.crashlog.crashLogPatch -->
   <string name="morphe_crash_log_saved_documents">Dnevnik pada je sačuvan u korisničke dokumente: %s</string>
   <string name="morphe_crash_log_saved">Dnevnik pada je sačuvan: %s</string>
-  <string name="morphe_crash_log_native_saved_documents">Native crash log je sačuvan u korisničkim dokumentima: %s</string>
-  <string name="morphe_crash_log_native_saved">Native crash log je sačuvan: %s</string>
+  <string name="morphe_crash_log_native_saved_documents">Dnevnik nativnog pada je sačuvan u korisničkim dokumentima: %s</string>
+  <string name="morphe_crash_log_native_saved">Dnevnik nativnog pada je sačuvan: %s</string>
   <!-- Default video quality of YouTube, YouTube Music and Reddit -->
   <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
   <string name="morphe_video_quality_default_entry_1">Automatski</string>
@@ -320,17 +325,17 @@ Ako želite najmanje problema, &lt;b&gt;deinstalirajte&lt;/b&gt; ovu i popravite
   <string name="morphe_video_quality_default_mobile_title">Podrazumevani kvalitet videa na mobilnoj mreži</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">О програму</string>
-  <string name="morphe_ads_screen_title">Огласи</string>
-  <string name="morphe_misc_screen_title">Разно</string>
-  <string name="morphe_navigation_bar_screen_title">Трака за навигацију</string>
+  <string name="morphe_about_screen_title">O programu</string>
+  <string name="morphe_ads_screen_title">Oglasi</string>
+  <string name="morphe_misc_screen_title">Razno</string>
+  <string name="morphe_navigation_bar_screen_title">Traka za navigaciju</string>
   <string name="morphe_post_buttons_screen_title">Dugmad objave</string>
   <string name="morphe_custom_branding_icon_title">Ikonica aplikacije</string>
   <string name="morphe_download">Preuzmi</string>
-  <string name="morphe_hide_create_button_title">Sakrij dugme „Креирај”</string>
+  <string name="morphe_hide_create_button_title">Sakrij dugme „Kreiraj”</string>
   <string name="morphe_hide_post_comment_button_title">Sakrij dugme „Komentari”</string>
-  <string name="morphe_sanitize_sharing_links_summary">Уклања параметре упита за праћење из дељених линкова</string>
-  <string name="morphe_sanitize_sharing_links_title">Очисти дељене линкове</string>
+  <string name="morphe_sanitize_sharing_links_summary">Uklanja parametre upita za praćenje iz deljenih linkova</string>
+  <string name="morphe_sanitize_sharing_links_title">Očisti deljene linkove</string>
   <string name="morphe_settings_add">Dodaj</string>
   <string name="morphe_settings_clear">Obriši</string>
   <string name="morphe_settings_close">Zatvori</string>
@@ -376,7 +381,7 @@ Ako želite najmanje problema, &lt;b&gt;deinstalirajte&lt;/b&gt; ovu i popravite
   <string name="morphe_settings_assistant_model_download_failed">Preuzimanje nije uspelo. Proverite svoju vezu i pokušajte ponovo</string>
   <string name="morphe_settings_assistant_model_no_space">Nema dovoljno prostora. Za preuzimanje je potrebno %s slobodnog prostora</string>
   <string name="morphe_settings_assistant_no_match">Morphe to još uvek ne može</string>
-  <string name="morphe_settings_assistant_reason_match">Podudara se sa „%s”</string>
+  <string name="morphe_settings_assistant_reason_match">Podudara se sa \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Pomenuo je %s iznad</string>
   <string name="morphe_settings_assistant_more">Ostala podešavanja koja mogu pomoći</string>
   <string name="morphe_settings_assistant_builtin_header">U sopstvenim podešavanjima %s</string>

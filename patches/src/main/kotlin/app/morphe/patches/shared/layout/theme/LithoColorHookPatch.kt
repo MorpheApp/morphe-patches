@@ -13,6 +13,7 @@ package app.morphe.patches.shared.layout.theme
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchDefinition
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
@@ -20,6 +21,7 @@ import java.lang.ref.WeakReference
 
 private var lithoColorOverrideHookRef : WeakReference<MutableMethod>? = null
 private var lithoColorOverrideHookInsertIndex = -1
+private var lithoDrawableClassRef : WeakReference<MutableClass>? = null
 
 fun lithoColorOverrideHook(targetMethodClass: String, targetMethodName: String) {
     lithoColorOverrideHookRef!!.get()!!.addInstructions(
@@ -72,6 +74,29 @@ fun lithoDrawableDrawnColorHook(methodDescriptor: String) {
     )
 }
 
+/**
+ * Hooks the drawing of a Litho background drawable, whose color is otherwise only chosen when its bounds change.
+ * The patch that adds the hook must depend on [lithoColorHookPatch].
+ *
+ * @param methodDescriptor Method with the signature (Landroid/graphics/drawable/Drawable;)Z.
+ *                         If it returns true, the color is chosen again before it is drawn.
+ */
+fun lithoDrawableDrawHook(methodDescriptor: String) {
+    lithoDrawableClassRef!!.get()!!.methods.single { it.name == "draw" }.addInstructions(
+        0,
+        """
+            invoke-static { p0 }, $methodDescriptor
+            move-result t0
+            if-eqz t0, :draw
+            invoke-virtual { p0 }, Landroid/graphics/drawable/Drawable;->getBounds()Landroid/graphics/Rect;
+            move-result-object t0
+            invoke-virtual { p0, t0 }, Landroid/graphics/drawable/Drawable;->onBoundsChange(Landroid/graphics/Rect;)V
+            :draw
+            nop
+        """
+    )
+}
+
 internal fun lithoColorHookPatch(
     useModernHook: PatchDefinition.() -> Boolean
 ) = patch {
@@ -88,6 +113,7 @@ internal fun lithoColorHookPatch(
         }
 
         lithoColorOverrideHookRef = WeakReference(fingerprint.method)
+        lithoDrawableClassRef = WeakReference(fingerprint.classDef)
         lithoColorOverrideHookInsertIndex = fingerprint.instructionMatches.last().index - 1
     }
 }

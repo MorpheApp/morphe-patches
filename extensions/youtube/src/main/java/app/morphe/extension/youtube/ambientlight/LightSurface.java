@@ -66,13 +66,6 @@ public final class LightSurface extends SurfaceView implements SurfaceHolder.Cal
     }
 
     /**
-     * @return If this surface currently draws via OpenGL ES rather than hardware Canvas.
-     */
-    boolean usesGl() {
-        return renderer != null && !drawnByCanvas;
-    }
-
-    /**
      * @return If a frame can show a mix of the newest light and the one before it, which only the renderer can.
      */
     boolean mixesLights() {

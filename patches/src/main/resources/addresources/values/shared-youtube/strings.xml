@@ -151,12 +151,12 @@ Make %2$s the default client?"</string>
 
 Video playback needs Android System WebView. Turn it on and update it to the latest version.
 
-Tap OK to open Android System WebView."</string>
+Tap OK to open Android System WebView"</string>
     <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView is out of date (version %s).
 
 Video playback may fail until Android System WebView is updated to the latest version.
 
-Tap OK to open Android System WebView."</string>
+Tap OK to open Android System WebView"</string>
     <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView is not installed. Install it to fix video playback</string>
     <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -284,9 +284,12 @@ To sign in, press continue below"</string>
     <string name="morphe_hide_notification_media_prev_next_summary">Hides Previous and Next buttons in media notification, lock screen, and headphone controls</string>
     <string name="morphe_disable_notification_media_seekbar_title">Disable seekbar</string>
     <string name="morphe_disable_notification_media_seekbar_summary">Prevents dragging the seekbar on the lock screen and notification panel</string>
-    <string name="morphe_seek_notification_media_prev_next_title">Seek with Previous &amp; Next buttons</string>
-    <string name="morphe_seek_notification_media_prev_next_ai_hint">Make the notification and lock screen buttons skip forward and back instead of changing tracks</string>
-    <string name="morphe_seek_notification_media_prev_next_summary">Changes controls for media notification, lock screen, and headphone to seek instead of changing videos</string>
+    <string name="morphe_notification_media_prev_next_title">Previous &amp; Next buttons</string>
+    <string name="morphe_notification_media_prev_next_ai_hint">Make the notification and lock screen buttons skip forward and back instead of changing tracks</string>
+    <string name="morphe_notification_media_prev_next_summary">For the media notification, lock screen, and headphone controls</string>
+    <string name="morphe_notification_media_prev_next_entry_change_video">Change videos</string>
+    <string name="morphe_notification_media_prev_next_entry_seek">Rewind and fast-forward</string>
+    <string name="morphe_notification_media_prev_next_entry_hide">Hide</string>
     <string name="morphe_seek_notification_media_rewind_length_title">Rewind length</string>
     <string name="morphe_seek_notification_media_rewind_length_summary">Seconds to rewind with the Previous button</string>
     <string name="morphe_seek_notification_media_fast_forward_length_title">Fast forward length</string>
@@ -306,6 +309,11 @@ To sign in, press continue below"</string>
     <string name="morphe_disable_drc_audio_stream_summary">Plays the original audio instead of the version with compressed dynamic range</string>
     <string name="morphe_disable_loudness_normalization_title">Disable loudness normalization</string>
     <string name="morphe_disable_loudness_normalization_summary">Plays loud audio at its original volume instead of lowering it to a standard level</string>
+
+    <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+    <string name="morphe_ignore_audio_focus_title">Ignore audio focus</string>
+    <string name="morphe_ignore_audio_focus_ai_hint">Mix the sound with music, games, podcasts or a stream from another app without either one pausing the other</string>
+    <string name="morphe_ignore_audio_focus_summary">Plays at the same time as other apps that play or record sound. Playback also does not pause for phone calls or alarms</string>
 
     <!-- misc.audio.tracks.forceOriginalAudioPatch -->
     <string name="morphe_force_original_audio_title">Force original audio language</string>
@@ -336,7 +344,7 @@ To sign in, press continue below"</string>
 %s"</string>
     <string name="morphe_video_effects_custom_cut_off_message">"The code ends inside a function or comment, so it was probably cut off while it was copied or pasted. Pasted text can be cut off at %s characters.
 
-Ask the AI for shorter code, or paste the code in parts."</string>
+Ask the AI for shorter code, or paste the code in parts"</string>
     <string name="morphe_video_effects_custom_copy_error">Copy error</string>
     <string name="morphe_video_effects_custom_save_anyway">Save anyway</string>
     <string name="morphe_video_effects_custom_delete_title">Delete effect?</string>
@@ -431,7 +439,9 @@ Turn on \'Spoof video streams\' to fix playback"</string>
     <string name="morphe_spoof_app_version_summary">Tricks the server into thinking you are using an older app version to restore legacy UI features</string>
     <string name="morphe_spoof_app_version_user_dialog_message">"App version will be spoofed to an older version.
 
-This will change the appearance and features of the app, but unknown side effects may occur.
+This will change the appearance and features of the app, but you may experience bugs and other app glitches.
+
+Instead of using this feature, it is strongly recommended to instead use Morphe Manager expert mode and patch an older supported version of this app.
 
 If later turned off, it is recommended to clear the app data to prevent UI bugs"</string>
     <string name="morphe_spoof_app_version_target_title">Spoof app version target</string>
@@ -455,11 +465,16 @@ If later turned off, it is recommended to clear the app data to prevent UI bugs"
     <string name="morphe_custom_font_file_invalid">The picked file is not a TTF or OTF font</string>
     <string name="morphe_custom_font_failed_to_load">Custom font could not be loaded and is turned off</string>
 
+    <!-- layout.liquidglass.baseLiquidGlassPatch -->
+    <string name="morphe_glass_style_title">Glass style</string>
+    <string name="morphe_glass_style_summary">Frosted glass blurs what is behind it, liquid glass also bends it. Off turns off the glass everywhere, whatever is chosen below</string>
+    <string name="morphe_glass_style_entry_frosted">Frosted</string>
+    <string name="morphe_glass_style_entry_liquid">Liquid</string>
+
     <!-- layout.glassmenus.glassMenusPatch -->
-    <string name="morphe_glass_menus_screen_title">Glass menus</string>
-    <string name="morphe_glass_menus_screen_summary">Menus as frosted glass over the blurred content behind them</string>
+    <string name="morphe_glass_menus_screen_title">Menus</string>
     <string name="morphe_glass_menus_title">Enable glass menus</string>
-    <string name="morphe_glass_menus_summary">Shows menus and bottom sheets as frosted glass, with the content behind them blurred</string>
+    <string name="morphe_glass_menus_summary">Shows menus and bottom sheets as glass, with the content behind them blurred</string>
     <string name="morphe_glass_menus_opacity_summary">How much the menu covers the blurred content (0 is clear, 100 is opaque)</string>
     <string name="morphe_glass_menus_blur_title">Blur</string>
     <string name="morphe_glass_menus_blur_summary">How much the content behind the menu is blurred</string>
@@ -553,8 +568,14 @@ The ID of the video you watch is sent to the Return YouTube Dislike API, and you
     <string name="morphe_appearance_title">Appearance</string>
     <string name="morphe_buttons_category_title">Buttons</string>
     <string name="morphe_glass_category_title">Glass</string>
+    <string name="morphe_glass_places_category_title">Where to use it</string>
+    <string name="morphe_glass_screen_summary">Glass effect of the navigation bar, the miniplayer, menus and other parts of the app</string>
     <string name="morphe_cancel">Cancel</string>
     <string name="morphe_comments_screen_summary">Choose which components appear in the comments section</string>
+    <string name="morphe_comment_translate_title">Translate comments</string>
+    <string name="morphe_comment_translate_summary">Translates comments once they are on screen</string>
+    <string name="morphe_comment_translate_style_title">Translation style</string>
+    <string name="morphe_comment_translate_style_original_and_translated">Original (translated)</string>
     <string name="morphe_copy_code">Copy code</string>
     <string name="morphe_corner_radius_title">Corner radius</string>
     <string name="morphe_do_not_show_again">Do not show again</string>
@@ -595,7 +616,9 @@ The ID of the video you watch is sent to the Return YouTube Dislike API, and you
     <string name="morphe_private_user_id_title">Your private user ID</string>
     <string name="morphe_rename">Rename</string>
     <string name="morphe_show_settings_button_title">Show Settings button</string>
-    <string name="morphe_show_settings_button_type_title">Settings button action</string>
+    <string name="morphe_settings_button_entry_off">Off</string>
+    <string name="morphe_settings_button_entry_morphe">Tap opens Morphe settings, long press opens app settings</string>
+    <string name="morphe_settings_button_entry_app">Tap opens app settings, long press opens Morphe settings</string>
     <string name="morphe_show_video_effect_menu_title">Show Video effect menu</string>
     <string name="morphe_submit">Submit</string>
     <string name="morphe_time_adjustment_step_title">Time adjustment step</string>

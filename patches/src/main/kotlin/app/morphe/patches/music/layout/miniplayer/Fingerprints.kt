@@ -427,3 +427,23 @@ internal object WatchWhileDismissedFingerprint : Fingerprint(
         )
     )
 )
+
+/**
+ * Matches the method that moves the time bar between the miniplayer and the fullscreen player,
+ * or removes it, when the player state changes.
+ * The first instruction match calls the method that gives the placement of the time bar in a player state.
+ */
+internal object MiniplayerTimeBarPlacementFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = { listOf(WatchWhileLayoutSetPlayerStateFingerprint.originalMethod.parameterTypes.first()) },
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            definingClass = "this",
+            parameters = { listOf(WatchWhileLayoutSetPlayerStateFingerprint.originalMethod.parameterTypes.first()) },
+            returnType = "I"
+        ),
+        methodCall(smali = "Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V"),
+        methodCall(smali = "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V")
+    )
+)

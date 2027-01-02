@@ -23,7 +23,8 @@ public class SponsorSegment implements Comparable<SponsorSegment> {
 
     public enum SegmentVote {
         UPVOTE(1),
-        DOWNVOTE(0);
+        DOWNVOTE(0),
+        UNDO(20);
 
         public final int apiVoteType;
 

@@ -14,6 +14,7 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
 
 public final class JsonUtils {
@@ -117,5 +118,30 @@ public final class JsonUtils {
             }
         }
         return strings;
+    }
+
+    /**
+     * Removes the null entries of the object and of all objects in it, so they are the same as missing ones.
+     * Otherwise {@link JSONObject#optString(String)} has the text "null" for them on Android.
+     */
+    public static void removeNulls(JSONObject json) {
+        for (Iterator<String> keys = json.keys(); keys.hasNext(); ) {
+            String key = keys.next();
+            if (json.isNull(key)) {
+                keys.remove();
+            } else {
+                removeNestedNulls(json.opt(key));
+            }
+        }
+    }
+
+    private static void removeNestedNulls(@Nullable Object value) {
+        if (value instanceof JSONObject object) {
+            removeNulls(object);
+        } else if (value instanceof JSONArray array) {
+            for (int i = 0; i < array.length(); i++) {
+                removeNestedNulls(array.opt(i));
+            }
+        }
     }
 }

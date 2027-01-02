@@ -13,6 +13,7 @@ import static app.morphe.extension.shared.patches.BaseVideoInformation.isVideoId
 
 import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.WeakHashMap;
@@ -20,8 +21,10 @@ import java.util.function.BiPredicate;
 import java.util.function.Function;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory.Choice;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -173,9 +176,18 @@ public class PreferredCaptionLanguagePatch {
                 ? current : null;
     }
 
+    static boolean hasManualChoice(@Nullable SubtitleManagerInterface manager) {
+        return manualChoice(manager) != null;
+    }
+
     static ManualVisibility manualVisibility(SubtitleManagerInterface manager) {
+        return manualVisibility(manager, null);
+    }
+
+    static ManualVisibility manualVisibility(SubtitleManagerInterface manager,
+                                             @Nullable CaptionTrackInterface track) {
         Selection choice = manualChoice(manager);
-        return choice == null ? ManualVisibility.UNSET : choice.visibility;
+        return choice == null ? AutoCaptionsPatch.channelVisibility(manager, track) : choice.visibility;
     }
 
     static boolean hasUserSelectedTrack(@Nullable SubtitleManagerInterface manager) {
@@ -211,6 +223,12 @@ public class PreferredCaptionLanguagePatch {
                 final boolean explicit = (preferred && enabled) || hasUserSelectedTrack(manager);
                 selections.put(scope(manager), new Selection(owner, explicit,
                         enabled ? ManualVisibility.ON : ManualVisibility.OFF, isVideoId(video) ? video : null));
+            }
+            AutoCaptionsPatch.clearPendingChannelVisibility(manager);
+            if (CaptionChannelMemory.isVisibilityMemoryEnabled() && AutoCaptionsPatch.isRegularForeground(manager)) {
+                String captionVideo = trackVideo(enabled ? track : manager.patch_getSelectedCaptionTrack());
+                CaptionChannelMemory.set(Choice.VISIBILITY,
+                        CaptionChannelMemory.regularChannelId(captionVideo), enabled);
             }
             if (!enabled) {
                 CaptionTracks.onSelectionCleared(manager);
@@ -253,6 +271,7 @@ public class PreferredCaptionLanguagePatch {
             observeSelection(subtitleManager);
             CaptionTracks.controlsChanged();
             if (Boolean.TRUE.equals(replayingSelection.get()) || CaptionVisibility.isManualSelection(reason)) return track;
+            AutoCaptionsPatch.observeAutomaticEvent(subtitleManager, track, event);
             if (canDisplayTrack(track)) return track;
             if (!AutoCaptionsPatch.shouldRestoreCaptionTrack(reason, subtitleManager)) return track;
             CaptionTrackInterface fallback = subtitleManager.patch_getCurrentAudioCaptionSource();
@@ -342,16 +361,24 @@ public class PreferredCaptionLanguagePatch {
 
             if (targets.isEmpty()) return originalTrack;
 
-            List<CaptionTrackInterface> directTracks = subtitleManager.patch_getDirectCaptionTracks();
+            List<CaptionTrackInterface> directTracks = availableDirectTracks(subtitleManager);
             CaptionTrackInterface preferred = findOrderedTrack(targets,
                     target -> preferredDirectTrack(subtitleManager, originalTrack, directTracks, target),
                     target -> CaptionLanguage.isVideoLanguage(target) ? null : findAutoTranslatedTrack(
                             directTracks, subtitleManager.patch_getAutoTranslateCaptionTracks(),
                             subtitleManager.patch_getCaptionTranslationSource(), target, appLocale));
             if (preferred != null) {
-                if (CaptionWidthTrace.enabled() && preferred instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface input
+                if (preferred instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface input
                         && AutoTranslateCaptionsPatch.isTranslationTrack(input)) {
-                    CaptionWidthTrace.route(subtitleManager, "native-translation", preferred.patch_getLanguageCode(), preferred);
+                    // Offline catalogs can advertise online targets. Only direct tracks are saved, and the
+                    // player reads the captions of a download from its files even with a connection.
+                    if ((directTracks == null || !directTracks.contains(preferred)) && (!Utils.isNetworkConnected()
+                            || AutoTranslateCaptionsPatch.hasOfflineTranslation(subtitleManager.patch_getDirectCaptionTracks()))) {
+                        return originalTrack;
+                    }
+                    if (CaptionWidthTrace.enabled()) {
+                        CaptionWidthTrace.route(subtitleManager, "native-translation", preferred.patch_getLanguageCode(), preferred);
+                    }
                 }
                 return preferred;
             }
@@ -364,12 +391,24 @@ public class PreferredCaptionLanguagePatch {
         }
     }
 
+    /**
+     * @return The direct tracks, without the translation of a download if its file was not saved.
+     */
+    @Nullable
+    private static List<CaptionTrackInterface> availableDirectTracks(SubtitleManagerInterface manager) {
+        List<CaptionTrackInterface> tracks = manager.patch_getDirectCaptionTracks();
+        if (tracks == null) return null;
+        List<CaptionTrackInterface> available = new ArrayList<>(tracks);
+        available.removeIf(AutoTranslateCaptionsPatch::isUnsavedOfflineTranslation);
+        return available;
+    }
+
     @Nullable
     static CaptionTrackInterface preferredDualTrack(SubtitleManagerInterface manager,
             @Nullable CaptionTrackInterface originalTrack, List<String> targets, Locale locale,
             BiPredicate<AutoTranslateCaptionsPatch.CaptionTrackInterface, String> requestOutput) {
         if (targets.isEmpty()) return null;
-        List<CaptionTrackInterface> directTracks = manager.patch_getDirectCaptionTracks();
+        List<CaptionTrackInterface> directTracks = availableDirectTracks(manager);
         // Existing tracks in any preferred language take priority over translation.
         for (String target : targets) {
             CaptionTrackInterface direct = preferredDirectTrack(manager, originalTrack, directTracks, target);
@@ -548,7 +587,7 @@ public class PreferredCaptionLanguagePatch {
     }
 
     @Nullable
-    private static String trackVideo(@Nullable CaptionTrackInterface track) {
+    static String trackVideo(@Nullable CaptionTrackInterface track) {
         if (track == null) return null;
         String id = track.patch_getCaptionTrackVideoId();
         return isVideoId(id) ? id : CaptionOriginalLanguage.videoId(track);
@@ -646,10 +685,8 @@ public class PreferredCaptionLanguagePatch {
             int rank = 2 * match + (authored ? 1 : 0);
             // A generic preference (en) can use an uploaded regional track (en-US)
             // instead of automatic captions, without changing the order of uploaded tracks.
-            if (generic && authored && regionalUpload == null && !target.equals(language)
-                    && target.equals(CaptionLanguage.getLanguageKey(language))) {
-                Locale locale = Locale.forLanguageTag(CaptionLanguage.normalizeLanguageCode(language));
-                if (locale.getScript().isEmpty() && !locale.getCountry().isEmpty()) regionalUpload = track;
+            if (generic && authored && regionalUpload == null && CaptionLanguage.isRegionalVariant(language, target)) {
+                regionalUpload = track;
             }
             if (rank > bestRank) {
                 best = track;

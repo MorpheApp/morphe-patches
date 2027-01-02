@@ -10,7 +10,6 @@ package app.morphe.extension.shared.discordrpc;
 import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC;
 
 import android.net.Uri;
-import android.util.Base64;
 
 import androidx.annotation.Nullable;
 
@@ -20,14 +19,13 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
-import java.security.SecureRandom;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.requests.Pkce;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.UrlEncoding;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.shared.utils.HashUtils;
 
 /**
  * OAuth2 authorization of the Discord application, with PKCE since the app can not keep a client secret.
@@ -54,15 +52,12 @@ public final class DiscordAuth {
 
     private static final int VERIFIER_BYTES = 32;
     private static final int STATE_BYTES = 16;
-    private static final int BASE64_URL_FLAGS = Base64.URL_SAFE | Base64.NO_WRAP | Base64.NO_PADDING;
 
     /**
      * The access token is refreshed when it expires within this time, so it does not expire during a session.
      */
     private static final long REFRESH_BEFORE_EXPIRY_MS = 24 * 60 * 60 * 1000L;
     private static final int TIMEOUT_MS = 10_000;
-
-    private static final SecureRandom random = new SecureRandom();
 
     private DiscordAuth() {
     }
@@ -78,8 +73,8 @@ public final class DiscordAuth {
      * @return The URL of the Discord login page.
      */
     static String startAuthorization() {
-        String verifier = randomBase64(VERIFIER_BYTES);
-        String state = randomBase64(STATE_BYTES);
+        String verifier = Pkce.randomText(VERIFIER_BYTES);
+        String state = Pkce.randomText(STATE_BYTES);
         SharedYouTubeSettings.DISCORD_RPC_LOGIN_STATE.save(state);
         SharedYouTubeSettings.DISCORD_RPC_LOGIN_VERIFIER.save(verifier);
         String url = Uri.parse(AUTHORIZE_URL).buildUpon()
@@ -88,8 +83,8 @@ public final class DiscordAuth {
                 .appendQueryParameter("redirect_uri", REDIRECT_URI)
                 .appendQueryParameter("scope", SCOPES)
                 .appendQueryParameter("state", state)
-                .appendQueryParameter("code_challenge", codeChallenge(verifier))
-                .appendQueryParameter("code_challenge_method", "S256")
+                .appendQueryParameter("code_challenge", Pkce.challenge(verifier))
+                .appendQueryParameter("code_challenge_method", Pkce.CHALLENGE_METHOD)
                 .build()
                 .toString();
         return url;
@@ -247,15 +242,5 @@ public final class DiscordAuth {
         byte[] body = ("client_id=" + DiscordApi.APPLICATION_ID + "&" + form).getBytes(StandardCharsets.UTF_8);
         Requester.writeBody(connection, body);
         return connection;
-    }
-
-    private static String randomBase64(int byteCount) {
-        byte[] bytes = new byte[byteCount];
-        random.nextBytes(bytes);
-        return Base64.encodeToString(bytes, BASE64_URL_FLAGS);
-    }
-
-    private static String codeChallenge(String verifier) {
-        return Base64.encodeToString(HashUtils.hash(HashUtils.SHA_256, verifier), BASE64_URL_FLAGS);
     }
 }

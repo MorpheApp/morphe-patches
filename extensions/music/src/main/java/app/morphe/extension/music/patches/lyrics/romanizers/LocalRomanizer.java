@@ -855,10 +855,11 @@ public final class LocalRomanizer {
         return switch (script) {
             case HAN -> {
                 if (rime) {
-                    yield RimeDictionaryStore.isReady()
-                            ? new Read(RimeRomanizer.romanize(text),
-                            "UniDict, " + RimeDictionaryStore.dictionaryName())
-                            : new Read(text, null);
+                    if (!RimeDictionaryStore.isReady()) yield new Read(text, null);
+                    String contextual = line == null ? null
+                            : contextualPinyinSyllableReading(text, line, RimeDictionaryStore.word());
+                    yield new Read(contextual != null ? contextual : RimeRomanizer.romanize(text),
+                            "UniDict, " + RimeDictionaryStore.dictionaryName());
                 }
                 if (!PinyinDictionaryStore.isReady()) yield new Read(text, null);
                 // Read polyphones from the covering compound, whose reading can differ from the
@@ -1112,7 +1113,7 @@ public final class LocalRomanizer {
     @Nullable
     static String contextualPinyinSyllableReading(String word, String line,
                                                   @Nullable WordReadingTable table) {
-        if (word == null || line == null || table == null || RimeDictionaryStore.isActive()) {
+        if (word == null || line == null || table == null) {
             return null;
         }
         String clean = word.trim();

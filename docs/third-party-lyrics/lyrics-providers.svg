@@ -1,0 +1,584 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1475" height="1770" viewBox="0 0 1475 1770" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="1475" height="1770" fill="#0f0f11"/>
+<text x="40" y="52" font-size="22" fill="#f4f4f6">Morphe third-party lyrics patch</text>
+<text x="40" y="74" font-size="12" fill="#9a9aa6">Lyrics provider capability matrix &#183; 23 providers (+ Lyrically / RMM Revival fallbacks) + embedded local + QuickLRC &#183; shipped default priority order</text>
+<text x="40.0" y="106" font-size="12" fill="#9a9aa6"><tspan fill="#6f6f7c">Colour:</tspan></text>
+<circle cx="106.0" cy="102" r="5" fill="#3ddc97"/>
+<text x="120.0" y="106" font-size="12" fill="#9a9aa6">supported</text>
+<circle cx="203.0" cy="102" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="217.0" y="106" font-size="12" fill="#9a9aa6">not supported</text>
+<circle cx="322.0" cy="102" r="5" fill="#ffd166"/>
+<text x="336.0" y="106" font-size="12" fill="#ffd166">conditional</text>
+<text x="436.0" y="106" font-size="12" fill="#9a9aa6"><tspan fill="#6f6f7c">Candidates:</tspan></text>
+<circle cx="529.0" cy="102" r="5" fill="#3ddc97"/>
+<text x="543.0" y="106" font-size="12" fill="#9a9aa6">several</text>
+<circle cx="609.0" cy="102" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="623.0" y="106" font-size="12" fill="#9a9aa6">single</text>
+<text x="695.0" y="106" font-size="12" fill="#9a9aa6"><tspan fill="#6f6f7c">Credential:</tspan></text>
+<circle cx="782.0" cy="102" r="5" fill="#ff4b6e"/>
+<text x="796.0" y="106" font-size="12" fill="#ff4b6e">required</text>
+<circle cx="868.0" cy="102" r="5" fill="#ffd166"/>
+<text x="882.0" y="106" font-size="12" fill="#ffd166">optional</text>
+<text x="966.0" y="106" font-size="12" fill="#9a9aa6"><tspan fill="#6f6f7c">Info:</tspan></text>
+<text x="1011.0" y="106" font-size="12" fill="#9a9aa6"><tspan fill="#5aa9ff">file</tspan> / <tspan fill="#5aa9ff">api</tspan></text>
+<rect x="24" y="130" width="1417" height="894" rx="14" fill="#101014" stroke="#33333d"/>
+<text x="52.2" y="168" font-size="12" fill="#9a9aa6" text-anchor="middle">#</text>
+<text x="90.3" y="168" font-size="12" fill="#9a9aa6">Provider</text>
+<text x="262.1" y="168" font-size="12" fill="#9a9aa6">Match</text>
+<text x="431.9" y="168" font-size="12" fill="#9a9aa6">Word</text>
+<text x="551.4" y="168" font-size="12" fill="#9a9aa6">Line</text>
+<text x="677.8" y="168" font-size="12" fill="#9a9aa6">Plain</text>
+<text x="759.4" y="168" font-size="12" fill="#9a9aa6">Translation</text>
+<text x="863.4" y="168" font-size="12" fill="#9a9aa6">Romanisation</text>
+<text x="1055.7" y="168" font-size="12" fill="#9a9aa6">Info</text>
+<text x="1155.0" y="168" font-size="12" fill="#9a9aa6" text-anchor="middle">Link</text>
+<text x="1195.1" y="168" font-size="12" fill="#9a9aa6">Candidates</text>
+<text x="1285.5" y="168" font-size="12" fill="#9a9aa6">Credential</text>
+<line x1="40" y1="178" x2="1425" y2="178" stroke="#26262e" stroke-width="1"/>
+<rect x="40" y="233" width="1377" height="30" fill="#14141a"/>
+<rect x="40" y="293" width="1377" height="30" fill="#14141a"/>
+<rect x="40" y="353" width="1377" height="30" fill="#14141a"/>
+<rect x="40" y="413" width="1377" height="30" fill="#14141a"/>
+<rect x="40" y="473" width="1377" height="30" fill="#14141a"/>
+<rect x="40" y="533" width="1377" height="30" fill="#14141a"/>
+<rect x="40" y="683" width="1377" height="30" fill="#14141a"/>
+<rect x="40" y="743" width="1377" height="30" fill="#14141a"/>
+<rect x="40" y="803" width="1377" height="30" fill="#14141a"/>
+<rect x="40" y="863" width="1377" height="30" fill="#14141a"/>
+<rect x="40" y="923" width="1377" height="30" fill="#14141a"/>
+<text x="52.2" y="222" font-size="11" fill="#9a9aa6" text-anchor="middle">0</text>
+<text x="90.3" y="222" font-size="13" fill="#f4f4f6">Local (Embedded)</text>
+<text x="262.1" y="222" font-size="11.5" fill="#9a9aa6">device file tag</text>
+<circle cx="436.9" cy="218" r="5" fill="#3ddc97"/>
+<text x="450.9" y="222" font-size="11.0" fill="#9a9aa6">lrc, ttml</text>
+<circle cx="556.4" cy="218" r="5" fill="#3ddc97"/>
+<text x="570.4" y="222" font-size="11.0" fill="#9a9aa6">lrc, ttml</text>
+<circle cx="682.8" cy="218" r="5" fill="#3ddc97"/>
+<text x="696.8" y="222" font-size="11.0" fill="#9a9aa6">txt, ttml</text>
+<circle cx="764.4" cy="218" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="868.4" cy="218" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1060.7" cy="218" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="222" font-size="11.5" fill="#9a9aa6">file</text>
+<circle cx="1155.0" cy="218" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1200.1" cy="218" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1290.5" cy="218" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="252" font-size="11" fill="#9a9aa6" text-anchor="middle">1</text>
+<text x="90.3" y="252" font-size="13" fill="#f4f4f6">YouTube Music</text>
+<text x="262.1" y="252" font-size="11.5" fill="#9a9aa6">video ID → browseId</text>
+<circle cx="436.9" cy="248" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="556.4" cy="248" r="5" fill="#3ddc97"/>
+<text x="570.4" y="252" font-size="11.0" fill="#9a9aa6">ytm.json</text>
+<circle cx="682.8" cy="248" r="5" fill="#3ddc97"/>
+<text x="696.8" y="252" font-size="11.0" fill="#9a9aa6">txt</text>
+<circle cx="764.4" cy="248" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="868.4" cy="248" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1060.7" cy="248" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1155.0" cy="248" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1200.1" cy="248" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1290.5" cy="248" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="282" font-size="11" fill="#9a9aa6" text-anchor="middle">2</text>
+<text x="90.3" y="282" font-size="13" fill="#f4f4f6">YouTube Captions (Auto)</text>
+<text x="262.1" y="282" font-size="11.5" fill="#9a9aa6">video ID</text>
+<circle cx="436.9" cy="278" r="5" fill="#3ddc97"/>
+<text x="450.9" y="282" font-size="11.0" fill="#9a9aa6">json3</text>
+<circle cx="556.4" cy="278" r="5" fill="#3ddc97"/>
+<text x="570.4" y="282" font-size="11.0" fill="#9a9aa6">json3</text>
+<circle cx="682.8" cy="278" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="764.4" cy="278" r="5" fill="#ffd166"/>
+<text x="778.4" y="282" font-size="11.5" fill="#ffd166">device lang</text>
+<circle cx="868.4" cy="278" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1060.7" cy="278" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1155.0" cy="278" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1200.1" cy="278" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="282" font-size="11.5" fill="#9a9aa6">2</text>
+<circle cx="1290.5" cy="278" r="5" fill="#ff4b6e"/>
+<text x="1304.5" y="282" font-size="11.5" fill="#ff4b6e">youtube cookie string</text>
+<text x="52.2" y="312" font-size="11" fill="#9a9aa6" text-anchor="middle">3</text>
+<text x="90.3" y="312" font-size="13" fill="#f4f4f6">Apple Music</text>
+<text x="262.1" y="312" font-size="11.5" fill="#9a9aa6">catalog search, scored</text>
+<circle cx="436.9" cy="308" r="5" fill="#3ddc97"/>
+<text x="450.9" y="312" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="556.4" cy="308" r="5" fill="#3ddc97"/>
+<text x="570.4" y="312" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="682.8" cy="308" r="5" fill="#3ddc97"/>
+<text x="696.8" y="312" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="764.4" cy="308" r="5" fill="#3ddc97"/>
+<text x="778.4" y="312" font-size="11.5" fill="#9a9aa6">ttml</text>
+<circle cx="868.4" cy="308" r="5" fill="#ffd166"/>
+<text x="882.4" y="312" font-size="11.5" fill="#ffd166">ttml</text>
+<circle cx="1060.7" cy="308" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="312" font-size="11.5" fill="#9a9aa6">file</text>
+<circle cx="1155.0" cy="308" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="308" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="312" font-size="11.5" fill="#9a9aa6">5</text>
+<circle cx="1290.5" cy="308" r="5" fill="#ffd166"/>
+<text x="1304.5" y="312" font-size="11.5" fill="#ffd166">media-user-token</text>
+<text x="52.2" y="342" font-size="11" fill="#9a9aa6" text-anchor="middle">3</text>
+<text x="90.3" y="342" font-size="13" fill="#f4f4f6">Lyrically</text>
+<text x="262.1" y="342" font-size="11.5" fill="#9a9aa6">catalog search, scored</text>
+<circle cx="436.9" cy="338" r="5" fill="#3ddc97"/>
+<text x="450.9" y="342" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="556.4" cy="338" r="5" fill="#3ddc97"/>
+<text x="570.4" y="342" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="682.8" cy="338" r="5" fill="#3ddc97"/>
+<text x="696.8" y="342" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="764.4" cy="338" r="5" fill="#ffd166"/>
+<text x="778.4" y="342" font-size="11.5" fill="#ffd166">en only</text>
+<circle cx="868.4" cy="338" r="5" fill="#3ddc97"/>
+<text x="882.4" y="342" font-size="11.5" fill="#9a9aa6">ttml</text>
+<circle cx="968.4" cy="338" r="5" fill="#3ddc97"/>
+<text x="982.4" y="342" font-size="11.5" fill="#9a9aa6">ttml</text>
+<circle cx="1060.7" cy="338" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="342" font-size="11.5" fill="#9a9aa6">file</text>
+<circle cx="1155.0" cy="338" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1200.1" cy="338" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1290.5" cy="338" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="372" font-size="11" fill="#9a9aa6" text-anchor="middle">4</text>
+<text x="90.3" y="372" font-size="13" fill="#f4f4f6">LRCLIB</text>
+<text x="262.1" y="372" font-size="11.5" fill="#9a9aa6">title+artist+album+duration</text>
+<circle cx="436.9" cy="368" r="5" fill="#3ddc97"/>
+<text x="450.9" y="372" font-size="11.0" fill="#9a9aa6">lyricsfile.yaml</text>
+<circle cx="556.4" cy="368" r="5" fill="#3ddc97"/>
+<text x="570.4" y="372" font-size="11.0" fill="#9a9aa6">lrc</text>
+<circle cx="682.8" cy="368" r="5" fill="#3ddc97"/>
+<text x="696.8" y="372" font-size="11.0" fill="#9a9aa6">txt</text>
+<circle cx="764.4" cy="368" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="868.4" cy="368" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1060.7" cy="368" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="372" font-size="11.5" fill="#9a9aa6">file</text>
+<circle cx="1155.0" cy="368" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="368" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="372" font-size="11.5" fill="#9a9aa6">5</text>
+<circle cx="1290.5" cy="368" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="402" font-size="11" fill="#9a9aa6" text-anchor="middle">5</text>
+<text x="90.3" y="402" font-size="13" fill="#f4f4f6">QQ</text>
+<text x="262.1" y="402" font-size="11.5" fill="#9a9aa6">title+artist, scored</text>
+<circle cx="436.9" cy="398" r="5" fill="#3ddc97"/>
+<text x="450.9" y="402" font-size="11.0" fill="#9a9aa6">qrc</text>
+<circle cx="556.4" cy="398" r="5" fill="#3ddc97"/>
+<text x="570.4" y="402" font-size="11.0" fill="#9a9aa6">qrc → lrc</text>
+<circle cx="682.8" cy="398" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="764.4" cy="398" r="5" fill="#ffd166"/>
+<text x="778.4" y="402" font-size="11.5" fill="#ffd166">zh-Hans only</text>
+<circle cx="868.4" cy="398" r="5" fill="#3ddc97"/>
+<text x="882.4" y="402" font-size="11.5" fill="#9a9aa6">qrc</text>
+<circle cx="1060.7" cy="398" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="402" font-size="11.5" fill="#9a9aa6">file</text>
+<circle cx="1155.0" cy="398" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="398" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="402" font-size="11.5" fill="#9a9aa6">5</text>
+<circle cx="1290.5" cy="398" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="432" font-size="11" fill="#9a9aa6" text-anchor="middle">6</text>
+<text x="90.3" y="432" font-size="13" fill="#f4f4f6">NetEase</text>
+<text x="262.1" y="432" font-size="11.5" fill="#9a9aa6">title+artist, scored</text>
+<circle cx="436.9" cy="428" r="5" fill="#3ddc97"/>
+<text x="450.9" y="432" font-size="11.0" fill="#9a9aa6">yrc</text>
+<circle cx="556.4" cy="428" r="5" fill="#3ddc97"/>
+<text x="570.4" y="432" font-size="11.0" fill="#9a9aa6">yrc → lrc</text>
+<circle cx="682.8" cy="428" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="764.4" cy="428" r="5" fill="#ffd166"/>
+<text x="778.4" y="432" font-size="11.5" fill="#ffd166">zh-Hans only</text>
+<circle cx="868.4" cy="428" r="5" fill="#3ddc97"/>
+<text x="882.4" y="432" font-size="11.5" fill="#9a9aa6">sidecar</text>
+<circle cx="1060.7" cy="428" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="432" font-size="11.5" fill="#9a9aa6">file</text>
+<circle cx="1155.0" cy="428" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="428" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="432" font-size="11.5" fill="#9a9aa6">5</text>
+<circle cx="1290.5" cy="428" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="462" font-size="11" fill="#9a9aa6" text-anchor="middle">7</text>
+<text x="90.3" y="462" font-size="13" fill="#f4f4f6">KuGou</text>
+<text x="262.1" y="462" font-size="11.5" fill="#9a9aa6">title+artist → hash, scored</text>
+<circle cx="436.9" cy="458" r="5" fill="#3ddc97"/>
+<text x="450.9" y="462" font-size="11.0" fill="#9a9aa6">krc</text>
+<circle cx="556.4" cy="458" r="5" fill="#3ddc97"/>
+<text x="570.4" y="462" font-size="11.0" fill="#9a9aa6">krc → lrc</text>
+<circle cx="682.8" cy="458" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="764.4" cy="458" r="5" fill="#ffd166"/>
+<text x="778.4" y="462" font-size="11.5" fill="#ffd166">zh-Hans only</text>
+<circle cx="868.4" cy="458" r="5" fill="#ffd166"/>
+<text x="882.4" y="462" font-size="11.5" fill="#ffd166">zh-Hans only</text>
+<circle cx="1060.7" cy="458" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="462" font-size="11.5" fill="#9a9aa6">file</text>
+<circle cx="1155.0" cy="458" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="458" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="462" font-size="11.5" fill="#9a9aa6">5</text>
+<circle cx="1290.5" cy="458" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="492" font-size="11" fill="#9a9aa6" text-anchor="middle">8</text>
+<text x="90.3" y="492" font-size="13" fill="#f4f4f6">Soda (Luna)</text>
+<text x="262.1" y="492" font-size="11.5" fill="#9a9aa6">title+artist, scored</text>
+<circle cx="436.9" cy="488" r="5" fill="#3ddc97"/>
+<text x="450.9" y="492" font-size="11.0" fill="#9a9aa6">krc</text>
+<circle cx="556.4" cy="488" r="5" fill="#3ddc97"/>
+<text x="570.4" y="492" font-size="11.0" fill="#9a9aa6">krc → lrc</text>
+<circle cx="682.8" cy="488" r="5" fill="#3ddc97"/>
+<text x="696.8" y="492" font-size="11.0" fill="#9a9aa6">txt</text>
+<circle cx="764.4" cy="488" r="5" fill="#ffd166"/>
+<text x="778.4" y="492" font-size="11.5" fill="#ffd166">zh-Hans only</text>
+<circle cx="868.4" cy="488" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1060.7" cy="488" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="492" font-size="11.5" fill="#9a9aa6">api</text>
+<circle cx="1155.0" cy="488" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="488" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="492" font-size="11.5" fill="#9a9aa6">5</text>
+<circle cx="1290.5" cy="488" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="522" font-size="11" fill="#9a9aa6" text-anchor="middle">9</text>
+<text x="90.3" y="522" font-size="13" fill="#f4f4f6">Kuwo</text>
+<text x="262.1" y="522" font-size="11.5" fill="#9a9aa6">title+artist</text>
+<circle cx="436.9" cy="518" r="5" fill="#3ddc97"/>
+<text x="450.9" y="522" font-size="11.0" fill="#9a9aa6">kw</text>
+<circle cx="556.4" cy="518" r="5" fill="#3ddc97"/>
+<text x="570.4" y="522" font-size="11.0" fill="#9a9aa6">kw &#8594; lrc</text>
+<circle cx="682.8" cy="518" r="5" fill="#3ddc97"/>
+<text x="696.8" y="522" font-size="11.0" fill="#9a9aa6">txt</text>
+<circle cx="764.4" cy="518" r="5" fill="#ffd166"/>
+<text x="778.4" y="522" font-size="11.5" fill="#ffd166">zh-Hans only</text>
+<circle cx="868.4" cy="518" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="518" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1060.7" cy="518" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="522" font-size="11.5" fill="#9a9aa6">file</text>
+<circle cx="1155.0" cy="518" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="518" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="522" font-size="11.5" fill="#9a9aa6">5</text>
+<circle cx="1290.5" cy="518" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="552" font-size="11" fill="#9a9aa6" text-anchor="middle">10</text>
+<text x="52.2" y="582" font-size="11" fill="#9a9aa6" text-anchor="middle">10</text>
+<text x="90.3" y="552" font-size="13" fill="#f4f4f6">Spicy Lyrics</text>
+<text x="90.3" y="582" font-size="12" fill="#f4f4f6">RMM Revival</text>
+<text x="262.1" y="552" font-size="11.5" fill="#9a9aa6">iTunes title/artist, scored</text>
+<text x="262.1" y="582" font-size="11.5" fill="#9a9aa6">iTunes title/artist, scored</text>
+<circle cx="436.9" cy="548" r="5" fill="#3ddc97"/>
+<circle cx="436.9" cy="578" r="5" fill="#3ddc97"/>
+<text x="450.9" y="552" font-size="11.0" fill="#9a9aa6">json → ttml</text>
+<text x="450.9" y="582" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="556.4" cy="548" r="5" fill="#3ddc97"/>
+<circle cx="556.4" cy="578" r="5" fill="#3ddc97"/>
+<text x="570.4" y="552" font-size="11.0" fill="#9a9aa6">json → ttml</text>
+<text x="570.4" y="582" font-size="11.0" fill="#9a9aa6">lrc</text>
+<circle cx="682.8" cy="548" r="5" fill="#3ddc97"/>
+<circle cx="682.8" cy="578" r="5" fill="#3ddc97"/>
+<text x="696.8" y="552" font-size="11.0" fill="#9a9aa6">json → ttml</text>
+<text x="696.8" y="582" font-size="11.0" fill="#9a9aa6">txt</text>
+<circle cx="764.4" cy="548" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="764.4" cy="578" r="5" fill="#ff4b6e" opacity="0.30"/>
+
+<circle cx="868.4" cy="548" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="868.4" cy="578" r="5" fill="#ff4b6e" opacity="0.30"/>
+
+<circle cx="1060.7" cy="548" r="5" fill="#3ddc97"/>
+<circle cx="1060.7" cy="578" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="552" font-size="11.5" fill="#9a9aa6">file, api</text>
+<text x="1074.7" y="582" font-size="11.5" fill="#9a9aa6">file, api</text>
+<circle cx="1155.0" cy="548" r="5" fill="#ffd166"/>
+<circle cx="1155.0" cy="578" r="5" fill="#ffd166"/>
+<circle cx="1200.1" cy="548" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="578" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="552" font-size="11.5" fill="#9a9aa6">5</text>
+<text x="1214.1" y="582" font-size="11.5" fill="#9a9aa6">5</text>
+<circle cx="1290.5" cy="548" r="5" fill="#ffd166"/>
+<circle cx="1290.5" cy="578" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="1304.5" y="552" font-size="11.5" fill="#ffd166">sl_pk_ key</text>
+<text x="52.2" y="612" font-size="11" fill="#9a9aa6" text-anchor="middle">11</text>
+<text x="90.3" y="612" font-size="13" fill="#f4f4f6">PetitLyrics</text>
+<text x="262.1" y="612" font-size="11.5" fill="#9a9aa6">title+artist+album</text>
+<circle cx="436.9" cy="608" r="5" fill="#3ddc97"/>
+<text x="450.9" y="612" font-size="11.0" fill="#9a9aa6">wsy</text>
+<circle cx="556.4" cy="608" r="5" fill="#3ddc97"/>
+<text x="570.4" y="612" font-size="11.0" fill="#9a9aa6">wsy → lsy</text>
+<circle cx="682.8" cy="608" r="5" fill="#3ddc97"/>
+<text x="696.8" y="612" font-size="11.0" fill="#9a9aa6">txt</text>
+<circle cx="764.4" cy="608" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="868.4" cy="608" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1060.7" cy="608" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="612" font-size="11.5" fill="#9a9aa6">api</text>
+<circle cx="1155.0" cy="608" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="608" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1290.5" cy="608" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="642" font-size="11" fill="#9a9aa6" text-anchor="middle">12</text>
+<text x="90.3" y="642" font-size="13" fill="#f4f4f6">BetterLyrics (bLyrics)</text>
+<text x="262.1" y="642" font-size="11.5" fill="#9a9aa6">title+artist+album+duration</text>
+<circle cx="436.9" cy="638" r="5" fill="#3ddc97"/>
+<text x="450.9" y="642" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="556.4" cy="638" r="5" fill="#3ddc97"/>
+<text x="570.4" y="642" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="682.8" cy="638" r="5" fill="#3ddc97"/>
+<text x="696.8" y="642" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="764.4" cy="638" r="5" fill="#ffd166"/>
+<text x="778.4" y="642" font-size="11.5" fill="#ffd166">en only</text>
+<circle cx="868.4" cy="638" r="5" fill="#3ddc97"/>
+<text x="882.4" y="642" font-size="11.5" fill="#9a9aa6">ttml</text>
+<circle cx="1060.7" cy="638" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="642" font-size="11.5" fill="#9a9aa6">file</text>
+<circle cx="1155.0" cy="638" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1200.1" cy="638" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1290.5" cy="638" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="672" font-size="11" fill="#9a9aa6" text-anchor="middle">13</text>
+<text x="90.3" y="672" font-size="13" fill="#f4f4f6">LyricsPlus</text>
+<text x="262.1" y="672" font-size="11.5" fill="#9a9aa6">title+artist+album+duration</text>
+<circle cx="436.9" cy="668" r="5" fill="#3ddc97"/>
+<text x="450.9" y="672" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="556.4" cy="668" r="5" fill="#3ddc97"/>
+<text x="570.4" y="672" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="682.8" cy="668" r="5" fill="#3ddc97"/>
+<text x="696.8" y="672" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="764.4" cy="668" r="5" fill="#ffd166"/>
+<text x="778.4" y="672" font-size="11.5" fill="#ffd166">en only</text>
+<circle cx="868.4" cy="668" r="5" fill="#3ddc97"/>
+<text x="882.4" y="672" font-size="11.5" fill="#9a9aa6">ttml</text>
+<circle cx="1060.7" cy="668" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="672" font-size="11.5" fill="#9a9aa6">file, api</text>
+<circle cx="1155.0" cy="668" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1200.1" cy="668" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="672" font-size="11.5" fill="#9a9aa6">5</text>
+<circle cx="1290.5" cy="668" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="702" font-size="11" fill="#9a9aa6" text-anchor="middle">14</text>
+<text x="90.3" y="702" font-size="13" fill="#f4f4f6">lrc.red (LrcRed)</text>
+<text x="262.1" y="702" font-size="11.5" fill="#9a9aa6">title+artist+album+duration</text>
+<circle cx="436.9" cy="698" r="5" fill="#3ddc97"/>
+<text x="450.9" y="702" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="556.4" cy="698" r="5" fill="#3ddc97"/>
+<text x="570.4" y="702" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="682.8" cy="698" r="5" fill="#3ddc97"/>
+<text x="696.8" y="702" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="764.4" cy="698" r="5" fill="#ffd166"/>
+<text x="778.4" y="702" font-size="11.5" fill="#ffd166">en only</text>
+<circle cx="868.4" cy="698" r="5" fill="#3ddc97"/>
+<text x="882.4" y="702" font-size="11.5" fill="#9a9aa6">ttml</text>
+<circle cx="1060.7" cy="698" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="702" font-size="11.5" fill="#9a9aa6">file, api</text>
+<circle cx="1155.0" cy="698" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="698" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="702" font-size="11.5" fill="#9a9aa6">5</text>
+<circle cx="1290.5" cy="698" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="732" font-size="11" fill="#9a9aa6" text-anchor="middle">15</text>
+<text x="90.3" y="732" font-size="13" fill="#f4f4f6">Unison</text>
+<text x="262.1" y="732" font-size="11.5" fill="#9a9aa6">video ID, title+artist search</text>
+<circle cx="436.9" cy="728" r="5" fill="#3ddc97"/>
+<text x="450.9" y="732" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="556.4" cy="728" r="5" fill="#3ddc97"/>
+<text x="570.4" y="732" font-size="11.0" fill="#9a9aa6">ttml, lrc</text>
+<circle cx="682.8" cy="728" r="5" fill="#3ddc97"/>
+<text x="696.8" y="732" font-size="11.0" fill="#9a9aa6">txt</text>
+<circle cx="764.4" cy="728" r="5" fill="#ff4b6e" opacity="0.30"/>
+
+<circle cx="868.4" cy="728" r="5" fill="#ff4b6e" opacity="0.30"/>
+
+<circle cx="1060.7" cy="728" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="732" font-size="11.5" fill="#9a9aa6">file, api</text>
+<circle cx="1155.0" cy="728" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="728" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="732" font-size="11.5" fill="#9a9aa6">5</text>
+<circle cx="1290.5" cy="728" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="762" font-size="11" fill="#9a9aa6" text-anchor="middle">16</text>
+<text x="90.3" y="762" font-size="13" fill="#f4f4f6">SimpMusic</text>
+<text x="262.1" y="762" font-size="11.5" fill="#9a9aa6">video ID, title+artist search</text>
+<circle cx="436.9" cy="758" r="5" fill="#3ddc97"/>
+<text x="450.9" y="762" font-size="11.0" fill="#9a9aa6">lrc</text>
+<circle cx="556.4" cy="758" r="5" fill="#3ddc97"/>
+<text x="570.4" y="762" font-size="11.0" fill="#9a9aa6">lrc</text>
+<circle cx="682.8" cy="758" r="5" fill="#3ddc97"/>
+<text x="696.8" y="762" font-size="11.0" fill="#9a9aa6">txt</text>
+<circle cx="764.4" cy="758" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="868.4" cy="758" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1060.7" cy="758" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="762" font-size="11.5" fill="#9a9aa6">file, api</text>
+<circle cx="1155.0" cy="758" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="758" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="762" font-size="11.5" fill="#9a9aa6">5</text>
+<circle cx="1290.5" cy="758" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="792" font-size="11" fill="#9a9aa6" text-anchor="middle">17</text>
+<text x="90.3" y="792" font-size="13" fill="#f4f4f6">AMLL</text>
+<text x="262.1" y="792" font-size="11.5" fill="#9a9aa6">title+artist+album</text>
+<circle cx="436.9" cy="788" r="5" fill="#3ddc97"/>
+<text x="450.9" y="792" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="556.4" cy="788" r="5" fill="#3ddc97"/>
+<text x="570.4" y="792" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="682.8" cy="788" r="5" fill="#3ddc97"/>
+<text x="696.8" y="792" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="764.4" cy="788" r="5" fill="#ffd166"/>
+<text x="778.4" y="792" font-size="11.5" fill="#ffd166">zh-Hans only</text>
+<circle cx="868.4" cy="788" r="5" fill="#3ddc97"/>
+<text x="882.4" y="792" font-size="11.5" fill="#9a9aa6">ttml</text>
+<circle cx="1060.7" cy="788" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="792" font-size="11.5" fill="#9a9aa6">file</text>
+<circle cx="1155.0" cy="788" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="788" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1290.5" cy="788" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="822" font-size="11" fill="#9a9aa6" text-anchor="middle">18</text>
+<text x="90.3" y="822" font-size="13" fill="#f4f4f6">LunaBeat</text>
+<text x="262.1" y="822" font-size="11.5" fill="#9a9aa6">title+artist, scored</text>
+<circle cx="436.9" cy="818" r="5" fill="#3ddc97"/>
+<text x="450.9" y="822" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="556.4" cy="818" r="5" fill="#3ddc97"/>
+<text x="570.4" y="822" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="682.8" cy="818" r="5" fill="#3ddc97"/>
+<text x="696.8" y="822" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="764.4" cy="818" r="5" fill="#ffd166"/>
+<text x="778.4" y="822" font-size="11.5" fill="#ffd166">zh-Hans only</text>
+<circle cx="868.4" cy="818" r="5" fill="#3ddc97"/>
+<text x="882.4" y="822" font-size="11.5" fill="#9a9aa6">ttml</text>
+<circle cx="1060.7" cy="818" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="822" font-size="11.5" fill="#9a9aa6">file</text>
+<circle cx="1155.0" cy="818" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1200.1" cy="818" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="822" font-size="11.5" fill="#9a9aa6">5</text>
+<circle cx="1290.5" cy="818" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="852" font-size="11" fill="#9a9aa6" text-anchor="middle">19</text>
+<text x="90.3" y="852" font-size="13" fill="#f4f4f6">Lyricify</text>
+<text x="262.1" y="852" font-size="11.5" fill="#9a9aa6">ISRC via credits.fm</text>
+<circle cx="436.9" cy="848" r="5" fill="#3ddc97"/>
+<text x="450.9" y="852" font-size="11.0" fill="#9a9aa6">lys</text>
+<circle cx="556.4" cy="848" r="5" fill="#3ddc97"/>
+<text x="570.4" y="852" font-size="11.0" fill="#9a9aa6">lyl</text>
+<circle cx="682.8" cy="848" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="764.4" cy="848" r="5" fill="#ffd166"/>
+<text x="778.4" y="852" font-size="11.5" fill="#ffd166">zh-Hans only</text>
+<circle cx="868.4" cy="848" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1060.7" cy="848" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="852" font-size="11.5" fill="#9a9aa6">api</text>
+<circle cx="1155.0" cy="848" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1200.1" cy="848" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1290.5" cy="848" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="882" font-size="11" fill="#9a9aa6" text-anchor="middle">20</text>
+<text x="90.3" y="882" font-size="13" fill="#f4f4f6">Musixmatch</text>
+<text x="262.1" y="882" font-size="11.5" fill="#9a9aa6">title+artist, scored</text>
+<circle cx="436.9" cy="878" r="5" fill="#3ddc97"/>
+<text x="450.9" y="882" font-size="11.0" fill="#9a9aa6">mxm.json</text>
+<circle cx="556.4" cy="878" r="5" fill="#3ddc97"/>
+<text x="570.4" y="882" font-size="11.0" fill="#9a9aa6">mxm.json → lrc</text>
+<circle cx="682.8" cy="878" r="5" fill="#3ddc97"/>
+<text x="696.8" y="882" font-size="11.0" fill="#9a9aa6">txt</text>
+<circle cx="764.4" cy="878" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="868.4" cy="878" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1060.7" cy="878" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="882" font-size="11.5" fill="#9a9aa6">api</text>
+<circle cx="1155.0" cy="878" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="878" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1290.5" cy="878" r="5" fill="#ffd166"/>
+<text x="1304.5" y="882" font-size="11.5" fill="#ffd166">user token</text>
+<text x="52.2" y="912" font-size="11" fill="#9a9aa6" text-anchor="middle">21</text>
+<text x="90.3" y="912" font-size="13" fill="#f4f4f6">Spotify</text>
+<text x="262.1" y="912" font-size="11.5" fill="#9a9aa6">title+artist search</text>
+<circle cx="436.9" cy="908" r="5" fill="#3ddc97"/>
+<text x="450.9" y="912" font-size="11.0" fill="#9a9aa6">sp.json</text>
+<circle cx="556.4" cy="908" r="5" fill="#3ddc97"/>
+<text x="570.4" y="912" font-size="11.0" fill="#9a9aa6">sp.json</text>
+<circle cx="682.8" cy="908" r="5" fill="#3ddc97"/>
+<text x="696.8" y="912" font-size="11.0" fill="#9a9aa6">sp.json</text>
+<circle cx="764.4" cy="908" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="868.4" cy="908" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1060.7" cy="908" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1155.0" cy="908" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="908" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1290.5" cy="908" r="5" fill="#ff4b6e"/>
+<text x="1304.5" y="912" font-size="11.5" fill="#ff4b6e">sp_dc</text>
+<text x="52.2" y="942" font-size="11" fill="#9a9aa6" text-anchor="middle">22</text>
+<text x="90.3" y="942" font-size="13" fill="#f4f4f6">Deezer</text>
+<text x="262.1" y="942" font-size="11.5" fill="#9a9aa6">title+artist, scored</text>
+<circle cx="436.9" cy="938" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="556.4" cy="938" r="5" fill="#3ddc97"/>
+<text x="570.4" y="942" font-size="11.0" fill="#9a9aa6">dzr.json</text>
+<circle cx="682.8" cy="938" r="5" fill="#3ddc97"/>
+<text x="696.8" y="942" font-size="11.0" fill="#9a9aa6">txt</text>
+<circle cx="764.4" cy="938" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="868.4" cy="938" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1060.7" cy="938" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="942" font-size="11.5" fill="#9a9aa6">api</text>
+<circle cx="1155.0" cy="938" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="938" r="5" fill="#3ddc97"/>
+<text x="1214.1" y="942" font-size="11.5" fill="#9a9aa6">5</text>
+<circle cx="1290.5" cy="938" r="5" fill="#ff4b6e"/>
+<text x="1304.5" y="942" font-size="11.5" fill="#ff4b6e">arl</text>
+<text x="52.2" y="972" font-size="11" fill="#9a9aa6" text-anchor="middle">23</text>
+<text x="90.3" y="972" font-size="13" fill="#f4f4f6">Genius</text>
+<text x="262.1" y="972" font-size="11.5" fill="#9a9aa6">artist+title, first hit</text>
+<circle cx="436.9" cy="968" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="556.4" cy="968" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="682.8" cy="968" r="5" fill="#3ddc97"/>
+<text x="696.8" y="972" font-size="11.0" fill="#9a9aa6">txt</text>
+<circle cx="764.4" cy="968" r="5" fill="#3ddc97"/>
+<text x="778.4" y="972" font-size="11.5" fill="#9a9aa6">record</text>
+<circle cx="868.4" cy="968" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1060.7" cy="968" r="5" fill="#3ddc97"/>
+<text x="1074.7" y="972" font-size="11.5" fill="#9a9aa6">api</text>
+<circle cx="1155.0" cy="968" r="5" fill="#3ddc97"/>
+<circle cx="1200.1" cy="968" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1290.5" cy="968" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="52.2" y="1002" font-size="11" fill="#9a9aa6" text-anchor="middle">24</text>
+<text x="90.3" y="1002" font-size="13" fill="#f4f4f6">QuickLRC (Transcription)</text>
+<text x="262.1" y="1002" font-size="11.5" fill="#9a9aa6">video ID</text>
+<circle cx="436.9" cy="998" r="5" fill="#3ddc97"/>
+<text x="450.9" y="1002" font-size="11.0" fill="#9a9aa6">lrc</text>
+<circle cx="556.4" cy="998" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="682.8" cy="998" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="764.4" cy="998" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="868.4" cy="998" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1060.7" cy="998" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1155.0" cy="998" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1200.1" cy="998" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="1290.5" cy="998" r="5" fill="#ff4b6e"/>
+<text x="1304.5" y="1002" font-size="11.5" fill="#ff4b6e">api key</text>
+<text x="963.4" y="168" font-size="12" fill="#9a9aa6">Section</text>
+<circle cx="968.4" cy="218" r="5" fill="#ffd166"/>
+<text x="982.4" y="222" font-size="11.0" fill="#ffd166">lrc</text>
+<circle cx="968.4" cy="248" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="278" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="308" r="5" fill="#3ddc97"/>
+<circle cx="968.4" cy="338" r="5" fill="#3ddc97"/>
+<text x="982.4" y="312" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="968.4" cy="368" r="5" fill="#ffd166"/>
+<text x="982.4" y="372" font-size="11.0" fill="#ffd166">lrc</text>
+<circle cx="968.4" cy="398" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="428" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="458" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="488" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="548" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="578" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="608" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="638" r="5" fill="#3ddc97"/>
+<text x="982.4" y="642" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="968.4" cy="668" r="5" fill="#3ddc97"/>
+<text x="982.4" y="672" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="968.4" cy="698" r="5" fill="#3ddc97"/>
+<text x="982.4" y="702" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="968.4" cy="728" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="758" r="5" fill="#ffd166"/>
+<text x="982.4" y="762" font-size="11.0" fill="#ffd166">lrc</text>
+<circle cx="968.4" cy="788" r="5" fill="#3ddc97"/>
+<text x="982.4" y="792" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="968.4" cy="818" r="5" fill="#3ddc97"/>
+<text x="982.4" y="822" font-size="11.0" fill="#9a9aa6">ttml</text>
+<circle cx="968.4" cy="848" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="878" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="908" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="938" r="5" fill="#ff4b6e" opacity="0.30"/>
+<circle cx="968.4" cy="968" r="5" fill="#3ddc97"/>
+<text x="982.4" y="972" font-size="11.0" fill="#9a9aa6">txt</text>
+<circle cx="968.4" cy="998" r="5" fill="#ff4b6e" opacity="0.30"/>
+<text x="40" y="1067" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">Word</tspan> = per-word / per-syllable timings (karaoke highlight) &#183; <tspan fill="#f4f4f6">Line</tspan> = line-level sync &#183; <tspan fill="#f4f4f6">Plain</tspan> = unsynced text &#183; <tspan fill="#f4f4f6">Link</tspan> = tapping the source line opens the page</text>
+<text x="40" y="1094" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">Order</tspan>: <tspan fill="#5aa9ff">Settings.DEFAULT_LYRICS_ORDER</tspan> (LYRICS_SOURCE); six + entries enabled by default. Provider keys in <tspan fill="#5aa9ff">LyricsProviders.providerFor</tspan>.</text>
+<text x="40" y="1121" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">Local (embedded)</tspan> reads the playing file before providers; an imported TTML/LRC slot (max 8 MiB) outranks it on normal loads until cleared.</text>
+<text x="40" y="1148" font-size="11.5" fill="#9a9aa6">Refresh cycling and custom search bypass the imported slot. With word sync on, word-synced candidates are tried before line-synced ones and a user-picked lyric is kept.</text>
+<text x="40" y="1175" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">Candidates</tspan> capped at <tspan fill="#5aa9ff">MAX_CANDIDATES = 5</tspan>; hits below <tspan fill="#5aa9ff">SOFT_MIN</tspan> dropped first; videoId-keyed providers trust the matched ID instead of scoring.</text>
+<text x="40" y="1202" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">Unison and SimpMusic</tspan> match automatically by video ID only; their <tspan fill="#5aa9ff">title+artist</tspan> search runs for a manual search, which may name a different recording.</text>
+<text x="40" y="1229" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">Info</tspan> marks credits/description source: <tspan fill="#5aa9ff">file</tspan> = parsed from the payload (LRC [ar:]/[ti:], QRC metadata, YRC JSON lines, TTML songwriters); <tspan fill="#5aa9ff">api</tspan> = response field.</text>
+<text x="40" y="1256" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">Arrows</tspan> = fallback order; comma = formats the server may return. LRCLIB: <tspan fill="#5aa9ff">lyricsfile.yaml</tspan> &#8594; enhanced LRC &#8594; synced &#8594; plain.</text>
+<text x="40" y="1283" font-size="11.5" fill="#9a9aa6">Musixmatch: <tspan fill="#5aa9ff">richsync</tspan> &#8594; subtitles &#8594; plain. Spotify returns one <tspan fill="#5aa9ff">sp.json</tspan> whose <tspan fill="#5aa9ff">syncType</tspan> decides the level, so no chain.</text>
+<text x="40" y="1310" font-size="11.5" fill="#9a9aa6"><tspan fill="#ff4b6e">Captions, QQ, NetEase, KuGou and Lyricify never fall back to unsynced text</tspan>: when the timed format is missing they are treated as having no lyrics.</text>
+<text x="40" y="1337" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">Section labels</tspan>: TTML reads <tspan fill="#5aa9ff">itunes:songPart</tspan>; Genius reads a <tspan fill="#5aa9ff">[Verse]</tspan> header; LRC uses <tspan fill="#5aa9ff">[..]</tspan> tags when present.</text>
+<text x="40" y="1364" font-size="11.5" fill="#9a9aa6">A section label wrapped as [<tspan fill="#5aa9ff">mm:ss.xx</tspan>word ...] is a wrapper, so its synced words survive.</text>
+<text x="40" y="1391" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">Translations</tspan>: QQ/NetEase/KuGou/Luna attach <tspan fill="#5aa9ff">zh-Hans</tspan> for a simplified-Chinese target; Lyricify/LunaBeat key <tspan fill="#5aa9ff">zh</tspan> for a Chinese device;</text>
+<text x="40" y="1418" font-size="11.5" fill="#9a9aa6">Lyrically, BetterLyrics and LyricsPlus ship <tspan fill="#ffd166">en only</tspan>. Other sources: Soda <tspan fill="#5aa9ff">lang_translations</tspan>; TTML providers <tspan fill="#5aa9ff">ttm:translations</tspan> (Apple Music, BetterLyrics, LyricsPlus);</text>
+<text x="40" y="1445" font-size="11.5" fill="#9a9aa6">Genius the song record; Captions a device-language YouTube track. Translations show only when the language matches the target.</text>
+<text x="40" y="1472" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">Apple Music without a token</tspan> falls back to <tspan fill="#5aa9ff">Lyrically</tspan> (<tspan fill="#5aa9ff">lyrics.paxsenix.org</tspan>, iTunes search, 1 s throttle + shared</text>
+<text x="40" y="1499" font-size="11.5" fill="#9a9aa6"><tspan fill="#5aa9ff">LyricsRequests.openWithRetry</tspan>), labelled <tspan fill="#5aa9ff">Apple (via Lyrically)</tspan>. A blank Musixmatch user token just makes that provider anonymous.</text>
+<text x="40" y="1526" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">Spicy Lyrics</tspan>: official <tspan fill="#5aa9ff">api.spicylyrics.org/v1/lyrics/{id}</tspan> with <tspan fill="#ffd166">SPICY_LYRICS_KEY</tspan> (sl_pk_ + length &gt; 12) returns JSON (Body.Type Syllable/Line/Static),</text>
+<text x="40" y="1553" font-size="11.5" fill="#9a9aa6">serialized to TTML; else keyless RMM Revival (native TTML or line JSON → TTML, LRC/plain as served; same throttle/retry). Labels <tspan fill="#5aa9ff">Spicy Lyrics (via %s)</tspan> / <tspan fill="#5aa9ff">(via RMM Revival)</tspan>;</text>
+<text x="40" y="1580" font-size="11.5" fill="#9a9aa6">qualifier stays in the cache key (30-day TTL), file export disallowed.</text>
+<text x="40" y="1607" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">YouTube Music</tspan>: <tspan fill="#5aa9ff">Source: ...</tspan> footer &#8594; <tspan fill="#5aa9ff">YouTube Music (via &lt;provider&gt;)</tspan>. <tspan fill="#f4f4f6">Spotify</tspan>: provider field &#8594; <tspan fill="#5aa9ff">Spotify (via &lt;provider&gt;)</tspan>.</text>
+<text x="40" y="1634" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">LyricsPlus</tspan> aggregates Apple Music, Spotify, QQ, Deezer and Lyrics+ (no Musixmatch) &#8594; <tspan fill="#5aa9ff">LyricsPlus (via &lt;source&gt;)</tspan>.</text>
+<text x="40" y="1661" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">bLyrics</tspan> throws on non-200/404 so 401/429/503 are not cached as missing. <tspan fill="#f4f4f6">PetitLyrics</tspan> sends a desktop UA.</text>
+<text x="40" y="1688" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">lrc.red</tspan> re-times on-screen line-level songs to word level in the background &#8594; <tspan fill="#5aa9ff">Synced by lrc.red</tspan>. <tspan fill="#f4f4f6">QuickLRC</tspan> transcribes or aligns to word-timed LRC.</text>
+<text x="40" y="1715" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">Credentials</tspan> live in Settings next to the provider list: <tspan fill="#ff4b6e">QuickLRC api key, Spotify sp_dc, Deezer arl, YouTube Captions cookie string</tspan>, plus</text>
+<text x="40" y="1742" font-size="11.5" fill="#9a9aa6">media-user-token / user token / sl_pk_ as marked. Provider service endpoints are hidden settings rather than credentials.</text>
+</svg>

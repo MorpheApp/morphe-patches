@@ -705,6 +705,24 @@ public final class TrackerService {
                 error);
     }
 
+    public void setEpisodeHidden(Series s, Episode e, boolean hidden, Runnable done, Consumer<String> error) {
+        mutation(() -> {
+                    requireCurrent(s);
+                    repository.setEpisodeHidden(s.id(), e.videoId, hidden);
+                },
+                done,
+                error);
+    }
+
+    public void clearHiddenEpisodes(Series s, Runnable done, Consumer<String> error) {
+        mutation(() -> {
+                    requireCurrent(s);
+                    repository.clearHiddenEpisodes(s.id());
+                },
+                done,
+                error);
+    }
+
     public void rename(String id, String name, Runnable done, Consumer<String> error) {
         mutation(() -> repository.rename(id, name), done, error);
     }

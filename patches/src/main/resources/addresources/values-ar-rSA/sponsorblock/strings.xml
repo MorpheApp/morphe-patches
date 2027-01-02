@@ -157,6 +157,9 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">غير قادر على التصويت للمقطع (انتهت مهلة API)</string>
   <string name="morphe_sb_vote_failed_unknown_error">غير قادر على التصويت للمقطع (الحالة: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">غير قادر على التصويت للمقطع: %s</string>
+  <string name="morphe_sb_vote_submitted">تم إرسال التصويت إلى SponsorBlock</string>
+  <string name="morphe_sb_vote_downvote_submitted">تم إرسال التصويت السلبي إلى SponsorBlock</string>
+  <string name="morphe_sb_vote_undo_submitted">تم إرسال طلب إزالة التصويت إلى SponsorBlock</string>
   <string name="morphe_sb_vote_category">تغيير الفئة</string>
   <string name="morphe_sb_vote_no_segments">لا توجد مقاطع للتصويت عليها</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -165,6 +168,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_segment_votes">أصوات %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">مقفلة</string>
+  <!-- Shown after the score of a segment that is hidden because the user downvoted it. -->
+  <string name="morphe_sb_vote_segment_hidden">مخفي</string>
   <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
   <string name="morphe_sb_vote_chapter_title">الفصل: %s</string>
   <string name="morphe_sb_new_segment_choose_category">اختيار فئة المقطع</string>

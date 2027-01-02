@@ -125,6 +125,14 @@ internal object OriginalPackageNameExtensionFingerprint : Fingerprint(
     parameters = listOf()
 )
 
+internal object RomPackageNamesExtensionFingerprint : Fingerprint(
+    definingClass = EXTENSION_CLASS,
+    name = "getRomPackageNames",
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+    returnType = "Ljava/lang/String;",
+    parameters = listOf()
+)
+
 /**
  * The GNP request header filters. With an API key, X-Android-Package is set to
  * Context.getPackageName() and X-Android-Cert to the SHA-1 of the app signature.

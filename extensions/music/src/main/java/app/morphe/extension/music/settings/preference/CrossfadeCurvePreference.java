@@ -12,125 +12,46 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.os.Handler;
-import android.os.Looper;
-import android.preference.Preference;
-import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.util.Locale;
 
 import app.morphe.extension.music.patches.CrossfadePatch.FadeCurve;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
+import app.morphe.extension.shared.settings.preference.SettingsPreviewPreference;
 import app.morphe.extension.shared.ui.Dim;
 
-@SuppressWarnings({"unused", "deprecation"})
-public final class CrossfadeCurvePreference extends Preference
-        implements SharedPreferences.OnSharedPreferenceChangeListener {
+@SuppressWarnings("unused")
+public final class CrossfadeCurvePreference extends SettingsPreviewPreference {
 
+    @Nullable
     private CurveView curveView;
-    private final Handler handler = new Handler(Looper.getMainLooper());
-
-    private FadeCurve lastCurve = null;
-    private int lastDurationMs = -1;
-
-    private final Runnable pollRunnable = new Runnable() {
-        @Override
-        public void run() {
-            if (curveView == null || !curveView.isAttachedToWindow()) return;
-
-            FadeCurve currentCurve = Settings.CROSSFADE_CURVE.get();
-            final int currentDurationMs = Settings.CROSSFADE_DURATION.get().milliseconds;
-
-            if (currentCurve != lastCurve || currentDurationMs != lastDurationMs) {
-                lastCurve = currentCurve;
-                lastDurationMs = currentDurationMs;
-                curveView.invalidate();
-            }
-
-            handler.postDelayed(this, 500);
-        }
-    };
 
     public CrossfadeCurvePreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
-    }
-
-    private void init() {
-        setSelectable(false);
-        setPersistent(false);
-    }
-
-    @SuppressLint("MissingSuperCall")
-    @Override
-    protected View onCreateView(ViewGroup parent) {
-        LinearLayout layout = new LinearLayout(getContext());
-        layout.setOrientation(LinearLayout.VERTICAL);
-        final int padH = Dim.dp16;
-        final int padV = Dim.dp8;
-        layout.setPadding(padH, padV, padH, padV);
-
-        curveView = new CurveView(getContext());
-        layout.addView(curveView, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(160)));
-        updateCurveAlpha();
-
-        handler.postDelayed(pollRunnable, 500);
-
-        return layout;
     }
 
     @Override
-    protected void onBindView(View view) {
-        super.onBindView(view);
+    protected View createView(Context context) {
+        curveView = new CurveView(context);
+        return createRow(curveView, Dim.dp(160));
+    }
+
+    @Override
+    protected void refresh() {
         if (curveView != null) {
-            curveView.invalidate();
-        }
-    }
-
-    @Override
-    protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
-        super.onAttachedToHierarchy(preferenceManager);
-        try {
-            SharedPreferences prefs = preferenceManager.getSharedPreferences();
-            if (prefs != null) {
-                prefs.registerOnSharedPreferenceChangeListener(this);
-            }
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "onAttachedToHierarchy failure", ex);
-        }
-    }
-
-    @Override
-    public void onSharedPreferenceChanged(SharedPreferences sp, String key) {
-        // Crossfade and Spoof video streams settings both change the availability.
-        updateCurveAlpha();
-        if (key != null && key.startsWith("morphe_music_crossfade")) {
-            if (curveView != null) {
-                curveView.postInvalidate();
-            }
-        }
-    }
-
-    /**
-     * Dims the preview like the other crossfade settings while the curve setting is unavailable.
-     */
-    private void updateCurveAlpha() {
-        if (curveView != null) {
+            // Dimmed like the other crossfade settings while the curve setting is unavailable.
             curveView.setAlpha(Settings.CROSSFADE_CURVE.isAvailable() ? 1f : ColorPickerPreference.DISABLED_ALPHA);
+            curveView.invalidate();
         }
     }
 

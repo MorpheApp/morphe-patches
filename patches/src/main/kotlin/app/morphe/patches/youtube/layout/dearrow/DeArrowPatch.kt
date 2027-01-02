@@ -143,8 +143,7 @@ val deArrowPatch = patch(
                     thumbnailPreference("morphe_dearrow_thumbnail_player", "morphe_dearrow_titles_player_title"),
                     thumbnailPreference("morphe_dearrow_thumbnail_search", "morphe_dearrow_titles_search_title"),
                     NonInteractivePreference("morphe_dearrow_thumbnail_stills_about"),
-                    ListPreference("morphe_dearrow_thumbnail_stills_time"),
-                    SwitchPreference("morphe_dearrow_unblur_thumbnails", summary = true)
+                    ListPreference("morphe_dearrow_thumbnail_stills_time")
                 )
             ),
             PreferenceCategory(

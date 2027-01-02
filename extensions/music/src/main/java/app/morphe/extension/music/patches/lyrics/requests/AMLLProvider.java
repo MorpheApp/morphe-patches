@@ -10,9 +10,14 @@ package app.morphe.extension.music.patches.lyrics.requests;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.net.HttpURLConnection;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -20,7 +25,6 @@ import app.morphe.extension.music.patches.lyrics.model.MetadataCleaner;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.utils.JsonUtils;
 
@@ -80,13 +84,15 @@ public final class AMLLProvider implements LyricsProvider {
         String cleanArtist = MetadataCleaner.cleanArtist(track.artist());
         String artist = cleanArtist.isEmpty() ? track.artist().trim() : cleanArtist;
 
-        JSONObject best = searchBest(title, artist, track.album());
-        if (best == null && track.album() != null && !track.album().isEmpty()) {
-            best = searchBest(title, artist, null);
+        List<Callable<JSONObject>> searches = new ArrayList<>();
+        searches.add(() -> searchBest(title, artist, track.album()));
+        if (track.album() != null && !track.album().isEmpty()) {
+            searches.add(() -> searchBest(title, artist, null));
         }
-        if (best == null && !artist.equalsIgnoreCase(track.artist().trim())) {
-            best = searchBest(title, track.artist().trim(), null);
+        if (!artist.equalsIgnoreCase(track.artist().trim())) {
+            searches.add(() -> searchBest(title, track.artist().trim(), null));
         }
+        JSONObject best = LyricsRequests.firstResult(name(), searches, Callable::call);
         if (best == null) {
             return null;
         }
@@ -125,7 +131,8 @@ public final class AMLLProvider implements LyricsProvider {
     }
 
     @Nullable
-    private JSONObject searchBest(String title, String artist, String album) {
+    private JSONObject searchBest(String title, String artist, @Nullable String album)
+            throws IOException, JSONException {
         HttpURLConnection searchConnection = null;
         try {
             String searchUrl = String.format(
@@ -141,7 +148,7 @@ public final class AMLLProvider implements LyricsProvider {
 
             LyricsRequests.throttle(lastRequestTime, REQUEST_THROTTLE_MS);
             searchConnection = LyricsRequests.openConnection(searchUrl);
-            if (searchConnection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
+            if (LyricsRequests.hasFailed(name(), searchConnection)) {
                 return null;
             }
             JSONObject searchRoot = Requester.parseJSONObject(searchConnection);
@@ -158,9 +165,6 @@ public final class AMLLProvider implements LyricsProvider {
                 return null;
             }
             return best;
-        } catch (Exception ex) {
-            Logger.printInfo(() -> "Could not fetch lyrics", ex);
-            return null;
         } finally {
             if (searchConnection != null) {
                 searchConnection.disconnect();

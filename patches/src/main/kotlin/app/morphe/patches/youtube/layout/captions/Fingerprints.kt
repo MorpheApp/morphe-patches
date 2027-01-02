@@ -1898,10 +1898,10 @@ internal object CaptionAudioChangeFingerprint : Fingerprint(
     parameters = listOf("Ljava/lang/Object;"),
     filters = listOf(
         checkCast({ CurrentAudioVideoFormatToStringFingerprint.originalClassDef }),
+        // Some versions, such as 21.40, move this code to the end of the method.
         fieldAccess(
             reference = { SubtitleManagerSelectedTrackFingerprint.instructionMatches.last().fieldReference },
-            opcode = Opcode.IGET_OBJECT,
-            location = MatchAfterWithin(40)
+            opcode = Opcode.IGET_OBJECT
         ),
         methodCall(reference = { ForcedCaptionTrackFingerprint.originalMethod }, location = MatchAfterImmediately()),
         fieldAccess(

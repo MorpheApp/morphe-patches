@@ -141,6 +141,16 @@ fun setOrGetFallbackPackageName(fallbackPackageName: String): String {
 }
 
 /**
+ * If the app is installed by mounting (root).
+ *
+ * The installer type is not reported to patches, so it is inferred from the package name, which
+ * only a regular installation changes. Other patches change it while executing, so this is accurate
+ * only after all patches have executed.
+ */
+internal fun isMountedInstall(originalAppPackageName: String) =
+    setOrGetFallbackPackageName(originalAppPackageName) == originalAppPackageName
+
+/**
  * Changes the package name to use, for a patch that only works with certain package names.
  * Must be called when the patch executes, because other patches use the package name when they finalize.
  *

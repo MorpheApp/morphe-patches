@@ -125,8 +125,11 @@ public abstract class BaseSearchResultItem {
      * Search result item for group headers (navigation path only).
      */
     public static class GroupHeaderItem extends BaseSearchResultItem {
-        GroupHeaderItem(String navPath, List<String> navKeys) {
-            super(navPath, navKeys, ViewType.GROUP_HEADER);
+        final BaseSearchResultItem firstItem;
+
+        GroupHeaderItem(BaseSearchResultItem firstItem) {
+            super(firstItem.navigationPath, firstItem.navigationKeys, ViewType.GROUP_HEADER);
+            this.firstItem = firstItem;
         }
 
         @Override

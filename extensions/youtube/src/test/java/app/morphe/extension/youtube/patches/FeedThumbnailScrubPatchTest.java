@@ -12,14 +12,18 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.BeforeClass;
 import org.junit.Test;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -27,9 +31,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import app.morphe.extension.shared.TestEnvironment;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.requests.FakeHttpConnection;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.StreamUtils;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.Chapter;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.FrameLocation;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.MoveDecision;
@@ -47,9 +54,15 @@ public class FeedThumbnailScrubPatchTest {
     private static final String SAMPLE_HIRES_L3_SPEC = SAMPLE_SPEC
             + "|320#180#108#3#3#2000#M$M#rs$AOn4CLD444";
 
+    @BeforeClass
+    public static void setUpContext() {
+        TestEnvironment.bootstrap();
+    }
+
     @Before
     public void setUp() {
         FeedThumbnailStoryboard.clearCachesForTesting();
+        Utils.deleteQuietly(FeedThumbnailStoryboard.getSpecCacheFile());
     }
 
     @After
@@ -183,7 +196,7 @@ public class FeedThumbnailScrubPatchTest {
                 return mockConnection;
             });
 
-            SpecResult result = FeedThumbnailStoryboard.fetchSpecNetwork("dQw4w9WgXcQ", 1_000L);
+            SpecResult result = FeedThumbnailStoryboard.fetchSpecNetwork("dQw4w9WgXcQ", 1_000L, 0f);
             assertFalse(mockConnection.getInstanceFollowRedirects());
             assertNull(mockConnection.getRequestProperty("Authorization"));
             assertNull(mockConnection.getRequestProperty("X-Goog-Visitor-Id"));
@@ -219,8 +232,10 @@ public class FeedThumbnailScrubPatchTest {
                 return connection;
             });
 
-            SpecResult fallbackResult = FeedThumbnailStoryboard.fetchSpecNetwork("dQw4w9WgXcQ", 2_000L);
+            SpecResult fallbackResult = FeedThumbnailStoryboard.fetchSpecNetwork("dQw4w9WgXcQ", 2_000L, 0f);
             assertEquals(2, connections.size());
+            assertNull(connections.get(1).getRequestProperty("Authorization"));
+            assertNull(connections.get(1).getRequestProperty("X-Goog-Visitor-Id"));
             JSONObject androidSent = new JSONObject(connections.get(1).getSentBody());
             assertEquals("ANDROID", androidSent.getJSONObject("context").getJSONObject("client").getString("clientName"));
             assertTrue(fallbackResult.hasStoryboard());
@@ -229,6 +244,215 @@ public class FeedThumbnailScrubPatchTest {
             authorization.set(null, previous.get("Authorization"));
             visitor.set(null, previous.get("X-Goog-Visitor-Id"));
             AuthUtils.setPageId(previous.get("X-Goog-PageId"));
+            AuthUtils.setIncognitoStatus(previousIncognito);
+        }
+    }
+
+    private static final String ID = "dQw4w9WgXcQ";
+    private static final String OTHER_ID = "aqz-KE-bpKQ";
+    private static final String LOGIN_REQUIRED = "{\"playabilityStatus\":{\"status\":\"LOGIN_REQUIRED\"}}";
+    // Has no more frames than the public thumbnails.
+    private static final String SPARSE_SPEC = "https://i.ytimg.com/sb/x/$N.jpg|160#90#3#3#1#1000#M$M#sig";
+
+    private static String playerReply(String videoId, String status, int durationSeconds, String spec) throws Exception {
+        return new JSONObject()
+                .put("playabilityStatus", new JSONObject().put("status", status))
+                .put("videoDetails", new JSONObject()
+                        .put("videoId", videoId)
+                        .put("lengthSeconds", String.valueOf(durationSeconds))
+                        .put("shortDescription", "Private description"))
+                .put("storyboards", new JSONObject()
+                        .put("playerStoryboardSpecRenderer", new JSONObject().put("spec", spec)))
+                .toString();
+    }
+
+    /**
+     * Answers the player requests with each of the replies in order, and repeats the last one.
+     * A null reply is a server error. Images are answered with the given status.
+     *
+     * @return The URLs that were requested.
+     */
+    private static List<String> answer(int imageStatus, String... playerReplies) {
+        List<String> urls = new ArrayList<>();
+        AtomicInteger playerRequests = new AtomicInteger();
+        Requester.setConnectionProvider(url -> {
+            urls.add(url.toString());
+            if (!url.toString().equals(FeedThumbnailStoryboard.PLAYER_STORYBOARD_URL)) {
+                return new FakeHttpConnection(url, imageStatus, new byte[]{1, 2, 3});
+            }
+            String reply = playerReplies[Math.min(playerRequests.getAndIncrement(), playerReplies.length - 1)];
+            return reply == null ? new FakeHttpConnection(url, 503, "") : new FakeHttpConnection(url, 200, reply);
+        });
+        return urls;
+    }
+
+    private static SpecResult fetch(String videoId, long nowMs) throws Exception {
+        return FeedThumbnailStoryboard.fetchSpecNetwork(videoId, nowMs, 0.5f);
+    }
+
+    private static JSONArray savedSpecs() throws Exception {
+        File file = FeedThumbnailStoryboard.getSpecCacheFile();
+        return file.exists() ? new JSONArray(StreamUtils.readText(file)) : new JSONArray();
+    }
+
+    @Test
+    public void framesAreSpreadEvenlyIfDurationIsNotKnown() {
+        StoryboardLevel stills = StoryboardLevel.ofStills(ID);
+        StoryboardLevel timed = FeedThumbnailStoryboard.parseSpec(SAMPLE_SPEC);
+        for (int duration : new int[]{0, 213}) {
+            assertEquals("https://i.ytimg.com/vi/" + ID + "/mq1.jpg", stills.frameAtFraction(0.3f, duration).sheetUrl());
+            assertEquals("https://i.ytimg.com/vi/" + ID + "/mq2.jpg", stills.frameAtFraction(0.5f, duration).sheetUrl());
+            assertEquals("https://i.ytimg.com/vi/" + ID + "/mq3.jpg", stills.frameAtFraction(1f, duration).sheetUrl());
+            assertEquals(0, stills.frameAtFraction(1f, duration).column());
+        }
+        assertEquals(54, timed.frameAtFraction(0.5f, 0).frameIndex());
+        assertEquals(107, timed.frameAtFraction(1f, 0).frameIndex());
+        assertEquals(53, timed.frameAtFraction(0.5f, 213).frameIndex());
+    }
+
+    @Test
+    public void androidIsAskedIfWebHasNoStoryboard() throws Exception {
+        String webDetails = playerReply(ID, "OK", 214, "");
+        String android = playerReply(ID, "OK", 213, SAMPLE_SPEC);
+
+        for (String web : new String[]{webDetails, LOGIN_REQUIRED, "{", null}) {
+            answer(200, web, android);
+            SpecResult result = fetch(ID, 1_000L);
+            assertEquals(108, result.level().frameCount());
+            assertEquals(213, result.durationSeconds());
+        }
+
+        // The details of WEB are kept if ANDROID does not help.
+        for (String failedAndroid : new String[]{LOGIN_REQUIRED, "{", null}) {
+            answer(200, webDetails, failedAndroid);
+            SpecResult result = fetch(ID, 1_000L);
+            assertFalse(result.hasStoryboard());
+            assertEquals(214, result.durationSeconds());
+        }
+
+        answer(200, LOGIN_REQUIRED, null);
+        assertThrows(IOException.class, () -> fetch(ID, 1_000L));
+    }
+
+    @Test
+    public void stillsAreUsedOnlyIfBothClientsRequireLogin() throws Exception {
+        answer(200, LOGIN_REQUIRED);
+        SpecResult stills = fetch(ID, 1_000L);
+        assertTrue(stills.hasOnlyStills());
+
+        // They expire soon, so that the next hold asks for the storyboard again.
+        FeedThumbnailStoryboard.finishSpecFetch(ID, stills, 1_000L);
+        final long expiresMs = 1_000L + FeedThumbnailStoryboard.SPEC_FAILURE_COOLDOWN_MS;
+        assertEquals(stills, FeedThumbnailStoryboard.getCachedSpec(ID, expiresMs - 1));
+        assertNull(FeedThumbnailStoryboard.getCachedSpec(ID, expiresMs));
+
+        answer(200, LOGIN_REQUIRED, "{}");
+        assertFalse(fetch(ID, 1_000L).hasStoryboard());
+        answer(200, "{}", LOGIN_REQUIRED);
+        assertFalse(fetch(ID, 1_000L).hasStoryboard());
+    }
+
+    @Test
+    public void refreshReplacesStillsOnlyWithMoreFrames() throws Exception {
+        answer(200, LOGIN_REQUIRED);
+        SpecResult stills = fetch(ID, 1_000L);
+
+        for (String reply : List.of(LOGIN_REQUIRED, "{}", playerReply(ID, "OK", 213, SPARSE_SPEC))) {
+            List<String> requests = answer(200, reply);
+            assertSame(stills, FeedThumbnailStoryboard.refreshStills(ID, 2_500L, stills));
+            assertEquals(1, requests.size());
+        }
+
+        answer(200, playerReply(ID, "OK", 213, SAMPLE_SPEC));
+        SpecResult refreshed = FeedThumbnailStoryboard.refreshStills(ID, 2_500L, stills);
+        assertEquals(108, refreshed.level().frameCount());
+        assertEquals(2_500L, refreshed.fetchedAtMs());
+        assertEquals(1, savedSpecs().length());
+    }
+
+    @Test
+    public void savedStoryboardIsUsedWhileItsImagesAreAvailable() throws Exception {
+        answer(200, playerReply(ID, "OK", 213, SAMPLE_SPEC));
+        SpecResult original = fetch(ID, 1_000L);
+        assertFalse(savedSpecs().toString().contains("Private description"));
+        String selectedSheet = original.level().frameAtFraction(0.5f, 213).sheetUrl();
+        final long expiresMs = 1_000L + FeedThumbnailStoryboard.SPEC_TTL_MS;
+
+        List<String> requests = answer(200, LOGIN_REQUIRED);
+        assertEquals(original, fetch(ID, expiresMs - 1));
+        assertEquals(selectedSheet, requests.get(2));
+        assertArrayEquals(new byte[]{1, 2, 3}, FeedThumbnailStoryboard.getCachedSheet(selectedSheet));
+
+        assertTrue("expired", fetch(ID, expiresMs).hasOnlyStills());
+        assertTrue("clock was set back", fetch(ID, 999L).hasOnlyStills());
+        assertTrue("other video", fetch(OTHER_ID, 2_000L).hasOnlyStills());
+
+        FeedThumbnailStoryboard.clearCachesForTesting();
+        answer(403, LOGIN_REQUIRED);
+        assertTrue("signature expired", fetch(ID, 2_000L).hasOnlyStills());
+    }
+
+    @Test
+    public void onlyUsableStoryboardsOfRequestedVideoAreSaved() throws Exception {
+        for (String reply : List.of(
+                playerReply(OTHER_ID, "OK", 213, SAMPLE_SPEC),
+                playerReply(ID, "UNPLAYABLE", 213, SAMPLE_SPEC),
+                playerReply(ID, "OK", 0, SAMPLE_SPEC),
+                playerReply(ID, "OK", 213, SPARSE_SPEC))) {
+            answer(200, reply);
+            fetch(ID, 1_000L);
+            assertEquals(0, savedSpecs().length());
+        }
+    }
+
+    @Test
+    public void savedStoryboardsAreLimitedAndReplaceDamagedFile() throws Exception {
+        StreamUtils.writeText(FeedThumbnailStoryboard.getSpecCacheFile(), "damaged");
+        answer(200, playerReply(ID, "OK", 213, SAMPLE_SPEC));
+        fetch(ID, 2_000L);
+        // A request that started earlier can end later.
+        answer(200, playerReply(OTHER_ID, "OK", 213, SAMPLE_SPEC));
+        fetch(OTHER_ID, 1_000L);
+        fetch(OTHER_ID, 1_500L);
+        assertEquals(2, savedSpecs().length());
+
+        for (int i = 0; i < 15; i++) {
+            String videoId = "abcdefghij" + (char) ('A' + i);
+            answer(200, playerReply(videoId, "OK", 213, SAMPLE_SPEC));
+            fetch(videoId, 3_000L);
+        }
+        assertEquals(16, savedSpecs().length());
+        assertEquals("first saved video is removed", OTHER_ID, savedSpecs().getJSONObject(15).getString("id"));
+
+        answer(200, playerReply(ID, "OK", 213, SAMPLE_SPEC));
+        fetch(ID, 3_000L + FeedThumbnailStoryboard.SPEC_TTL_MS);
+        assertEquals("expired are removed", 1, savedSpecs().length());
+    }
+
+    @Test
+    public void incognitoDoesNotReadOrSaveStoryboards() throws Exception {
+        String reply = playerReply(ID, "OK", 213, SAMPLE_SPEC);
+        final boolean previousIncognito = AuthUtils.isIncognito();
+        try {
+            // Also if incognito is turned on or off while the request runs.
+            for (boolean incognitoAtStart : new boolean[]{true, false}) {
+                AuthUtils.setIncognitoStatus(incognitoAtStart);
+                Requester.setConnectionProvider(url -> {
+                    AuthUtils.setIncognitoStatus(!incognitoAtStart);
+                    return new FakeHttpConnection(url, 200, reply);
+                });
+                assertEquals(108, fetch(ID, 1_000L).level().frameCount());
+                AuthUtils.setIncognitoStatus(false);
+                assertEquals(0, savedSpecs().length());
+            }
+
+            answer(200, reply);
+            fetch(ID, 1_000L);
+            assertEquals(1, savedSpecs().length());
+            AuthUtils.setIncognitoStatus(true);
+            answer(200, LOGIN_REQUIRED);
+            assertTrue(fetch(ID, 2_000L).hasOnlyStills());
+        } finally {
             AuthUtils.setIncognitoStatus(previousIncognito);
         }
     }
@@ -249,6 +473,8 @@ public class FeedThumbnailScrubPatchTest {
         assertNotNull(cached);
         assertFalse(cached.hasStoryboard());
         assertEquals(19, cached.durationSeconds());
+        assertNotNull(FeedThumbnailStoryboard.getCachedSpec("jNQXAC9IVRw", 304_999L));
+        assertNull(FeedThumbnailStoryboard.getCachedSpec("jNQXAC9IVRw", 305_000L));
     }
 
     @Test

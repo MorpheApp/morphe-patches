@@ -38,6 +38,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AddToPlaylistButtonViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AnimationHints;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModelHolder;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactChannelBarModel;
@@ -128,8 +129,17 @@ public class RestoreOldVideoActionBarPatch {
             || Settings.DISABLE_LAYOUT_UPDATES.get()
             ? VideoActionBarLayout.DEFAULT
             : Settings.VIDEO_ACTION_BAR_LAYOUT.get();
+    // A separate row keeps the native channel name and subscription controls together.
+    // Do not opt into the classic layout's request header overrides just to show the count.
+    private static final VideoActionBarLayout DISPLAY_LAYOUT = !Utils.isTablet() && !Settings.DISABLE_LAYOUT_UPDATES.get()
+            ? PortraitActionButtonsPatch.SINGLE_ROW ? VideoActionBarLayout.CLASSIC
+            : PortraitActionButtonsPatch.SHOW_SUBSCRIBERS ? VideoActionBarLayout.CLASSIC_TWO_ROWS : LAYOUT
+            : LAYOUT;
     private static final boolean FIX_VIDEO_ACTION_BAR = LAYOUT == VideoActionBarLayout.CLASSIC
             || LAYOUT == VideoActionBarLayout.CLASSIC_TWO_ROWS;
+
+    private static final boolean FORCE_RENDERNEXT = ForceRenderNextPatch.isPatchIncluded()
+            && Settings.FORCE_RENDERNEXT.get();
 
     private static final String VIDEO_ACTION_BAR_TEMPLATE = "compactify_video_action_bar.e";
     /**
@@ -303,6 +313,11 @@ public class RestoreOldVideoActionBarPatch {
     private static final String OVERFLOW_BUTTON_ICON = "yt_outline_experimental_overflow_horizontal_black_24";
     private static final String MORE_ACTIONS_TEXT = "accessibility_more_actions_video";
     private static final int LIKE_COUNT_ENTITY_TYPE = 445;
+    /**
+     * Animations of the buttons that the user taps, such as the like icon of the classic layout.
+     */
+    private static final int ANIMATION_CATEGORY_ANIMATED_INTERACTION = 5;
+    private static final int ANIMATION_DECISION_OFF = 3;
     private static final int CLASSIC_BUTTON_TYPE = 5;
     private static final int CLASSIC_BUTTON_SIZE = 2;
     private static final int CLASSIC_DOWNLOAD_BUTTON_STYLE = 4;
@@ -404,7 +419,7 @@ public class RestoreOldVideoActionBarPatch {
 
             List<ProtoNode> metadataModel = ProtoNode.message(element, VIDEO_METADATA_MODEL_PATH);
             List<ProtoNode> viewModel = ProtoNode.message(metadataModel, VIDEO_METADATA_VIEW_MODEL_PATH);
-            removeFields(ProtoNode.message(viewModel, SUBTITLE_CHANNEL_NAME_PATH), TEXT_COMMAND_RUNS_FIELD);
+            ProtoNode.removeFields(ProtoNode.message(viewModel, SUBTITLE_CHANNEL_NAME_PATH), TEXT_COMMAND_RUNS_FIELD);
             if (Settings.SHOW_FULL_VIDEO_TITLE.get()) {
                 showFullTitle(metadataModel, viewModel);
             }
@@ -503,7 +518,7 @@ public class RestoreOldVideoActionBarPatch {
             child = ProtoNode.field(message.children, CONTEXT_EXPERIMENTS_PATH[depth]);
             if (child == null || child.children == null) {
                 // An empty message is replaced.
-                removeFields(message.children, CONTEXT_EXPERIMENTS_PATH[depth]);
+                ProtoNode.removeFields(message.children, CONTEXT_EXPERIMENTS_PATH[depth]);
                 break;
             }
         }
@@ -515,9 +530,9 @@ public class RestoreOldVideoActionBarPatch {
     }
 
     private static void showFullTitle(List<ProtoNode> metadataModel, List<ProtoNode> viewModel) {
-        removeFields(ProtoNode.message(metadataModel, COMPACT_TITLE_EXPERIMENTS_PATH),
+        ProtoNode.removeFields(ProtoNode.message(metadataModel, COMPACT_TITLE_EXPERIMENTS_PATH),
                 COMPACT_TITLE_EXPERIMENT_FIELDS);
-        removeFields(ProtoNode.message(metadataModel, COMPACT_TITLE_FLAGS_PATH),
+        ProtoNode.removeFields(ProtoNode.message(metadataModel, COMPACT_TITLE_FLAGS_PATH),
                 COMPACT_TITLE_FLAG_FIELDS);
 
         ProtoNode titleStyle = ProtoNode.field(viewModel, TITLE_STYLE_FIELD);
@@ -574,18 +589,6 @@ public class RestoreOldVideoActionBarPatch {
     }
 
     /**
-     * Removes all fields with the field numbers from a message that is not the root message.
-     */
-    private static void removeFields(List<ProtoNode> message, int... fieldNumbers) {
-        for (int fieldNumber : fieldNumbers) {
-            ProtoNode field;
-            while ((field = ProtoNode.field(message, fieldNumber)) != null) {
-                field.remove();
-            }
-        }
-    }
-
-    /**
      * Injection point.
      * <p>
      * Both layouts are the same element of the watch page with another style, and the server
@@ -611,7 +614,7 @@ public class RestoreOldVideoActionBarPatch {
                 VideoActionBarViewModel actionBar = VideoActionBarViewModel.newBuilder()
                         .addAllActions(data.getActionsList())
                         .build();
-                VideoActionBarViewModel newActionBar = withButtonIcons(actionBar);
+                VideoActionBarViewModel newActionBar = styleActionBar(actionBar);
                 if (newActionBar == actionBar) {
                     return bytes;
                 }
@@ -631,24 +634,61 @@ public class RestoreOldVideoActionBarPatch {
             }
 
             LockupModel lockupModel = model.getLockupModel();
+            AnimationHints animationHints = lockupModel.getContext().getAnimationHints();
             VideoActionBarViewModel actionBar = lockupModel.getViewModel().getVideoActionBarViewModel();
-            if (LAYOUT == VideoActionBarLayout.DEFAULT) {
+            Logger.printDebug(() -> {
+                StringBuilder message = new StringBuilder("Action bar style: ").append(actionBar.getLayoutStyle())
+                        .append(" shown layout: ").append(DISPLAY_LAYOUT)
+                        .append(" forced RenderNext: ").append(FORCE_RENDERNEXT)
+                        .append(" animation decisions: ")
+                        .append(animationHints.getDecisionsMap());
+                for (VideoActionBarItem action : actionBar.getActionsList()) {
+                    VideoActionBarItemContent content = action.getContent();
+                    VideoActionBarLikeDislike likeDislike = content.getLikeDislikeButtons();
+                    if (content.hasLikeButton() || content.hasLikeDislikeButtons()) {
+                        LikeButtonViewModel like = content.hasLikeButton()
+                                ? content.getLikeButton()
+                                : likeDislike.getLikeButton().getLikeButton();
+                        message.append(" like Rive animation bytes: ").append(like.getLikeRiveAnimation().size())
+                                .append(" like animation: ").append(like.getLikeAnimationUrl())
+                                .append(likeDislike.getLikeAnimationUrl());
+                    }
+                }
+                return message.toString();
+            });
+            final boolean showsClassic = DISPLAY_LAYOUT == VideoActionBarLayout.DEFAULT
+                    ? actionBar.getLayoutStyle() == LAYOUT_STYLE_CLASSIC
+                    : DISPLAY_LAYOUT != VideoActionBarLayout.MINIMAL;
+            if (FORCE_RENDERNEXT && showsClassic && model.hasLockupModel()
+                    && animationHints.getDecisionsOrDefault(ANIMATION_CATEGORY_ANIMATED_INTERACTION, 0) != ANIMATION_DECISION_OFF) {
+                // The template shows the like icon as a Lottie animation if the animations of the buttons are on.
+                // RenderNext no longer draws it after a tap, and its space is lost, so the dislike button moves over
+                // the count. The template shows the icon of the button instead if these animations are off.
+                Logger.printDebug(() -> "Like animation replaced with the icon, animation decision: "
+                        + animationHints.getDecisionsMap().get(ANIMATION_CATEGORY_ANIMATED_INTERACTION));
+                lockupModel = lockupModel.toBuilder()
+                        .setContext(lockupModel.getContext().toBuilder().setAnimationHints(animationHints.toBuilder()
+                                .putDecisions(ANIMATION_CATEGORY_ANIMATED_INTERACTION, ANIMATION_DECISION_OFF)))
+                        .build();
+                bytes = Elements.withModel(element, model.toBuilder().setLockupModel(lockupModel).build()).toByteArray();
+            }
+            if (DISPLAY_LAYOUT == VideoActionBarLayout.DEFAULT) {
                 // The layout of the server is kept, but the buttons that the server sends without an icon,
                 // such as the Save item of the More menu, get the icon of the button.
-                VideoActionBarViewModel newActionBar = withButtonIcons(actionBar);
+                VideoActionBarViewModel newActionBar = styleActionBar(actionBar);
                 return newActionBar == actionBar
                         ? bytes
                         : withActionBar(element, lockupModel, newActionBar).toByteArray();
             }
 
-            final boolean minimal = LAYOUT == VideoActionBarLayout.MINIMAL;
+            final boolean minimal = DISPLAY_LAYOUT == VideoActionBarLayout.MINIMAL;
             if (actionBar.getLayoutStyle() != (minimal ? LAYOUT_STYLE_CLASSIC : LAYOUT_STYLE_MINIMAL)) {
                 // The server sends the chosen layout, or a layout that is not changed.
                 if (actionBar.getLayoutStyle() != (minimal ? LAYOUT_STYLE_MINIMAL : LAYOUT_STYLE_CLASSIC)) {
                     return bytes;
                 }
 
-                VideoActionBarViewModel newActionBar = withButtonIcons(actionBar);
+                VideoActionBarViewModel newActionBar = styleActionBar(actionBar);
                 return newActionBar == actionBar
                         ? bytes
                         : withActionBar(element, lockupModel, newActionBar).toByteArray();
@@ -773,7 +813,9 @@ public class RestoreOldVideoActionBarPatch {
                                                                 .clearAnimationEnabled3()
                                                                 .clearLikeAnimationUrl()
                                                                 .clearLikedAnimationUrl()
-                                                                .clearLikeCountAnimationParams()))
+                                                                .clearLikeCountAnimationParams()
+                                                                // The icon stays empty with the animation of the minimal layout.
+                                                                .clearLikeRiveAnimation()))
                                                 .setDislikeButton(VideoActionBarItemContent.newBuilder()
                                                         .setDislikeButton(content.getDislikeButton().toBuilder()
                                                                 .setToggleButtonViewModel(layoutToggleButton(dislikeToggleButton, false))))
@@ -788,9 +830,10 @@ public class RestoreOldVideoActionBarPatch {
                         ToggleButtonViewModelHolder saveToggleButton = shownSaveButton.hasSaveButton()
                                 ? shownSaveButton.getSaveButton().getToggleButtonViewModel()
                                 : content.getSaveButton().getToggleButtonViewModel();
-                        newActionBar.addActions(action.toBuilder().setContent(content.toBuilder()
-                                .setSaveButton(content.getSaveButton().toBuilder()
-                                        .setToggleButtonViewModel(layoutToggleButton(saveToggleButton, false)))));
+                        newActionBar.addActions(action.toBuilder()
+                                .setContent(classicSaveButton(content, saveToggleButton)));
+                    } else if (content.hasDownloadButton()) {
+                        newActionBar.addActions(action.toBuilder().setContent(classicDownloadButton(content)));
                     } else if (SHARE_BUTTON_ID.equals(content.getButton().getTargetId())) {
                         newActionBar.addActions(action.toBuilder().setContent(content.toBuilder()
                                 .setButton(layoutButton(content.getButton(), false))));
@@ -798,12 +841,14 @@ public class RestoreOldVideoActionBarPatch {
                 }
 
                 // The items of the menu of the minimal layout are in the row of the classic layout.
+                // The server chooses per video if the Download or the Save button is in the menu.
                 for (VideoActionBarItemContent content : overflow.getMenuItemsList()) {
                     if (content.hasDownloadButton()) {
-                        newActionBar.addActions(VideoActionBarItem.newBuilder().setContent(content.toBuilder()
-                                .setDownloadButton(content.getDownloadButton().toBuilder()
-                                        .setStyle(CLASSIC_DOWNLOAD_BUTTON_STYLE)
-                                        .clearPremiumOfferText())));
+                        newActionBar.addActions(VideoActionBarItem.newBuilder()
+                                .setContent(classicDownloadButton(content)));
+                    } else if (content.hasSaveButton()) {
+                        newActionBar.addActions(VideoActionBarItem.newBuilder().setContent(
+                                classicSaveButton(content, content.getSaveButton().getToggleButtonViewModel())));
                     } else if (content.hasButton()) {
                         newActionBar.addActions(VideoActionBarItem.newBuilder().setContent(content.toBuilder()
                                 .setButton(layoutButton(content.getButton(), false))));
@@ -813,7 +858,7 @@ public class RestoreOldVideoActionBarPatch {
                 newActionBar.clearSubscribeButton().clearSize();
             }
 
-            return withActionBar(element, lockupModel, withButtonIcons(newActionBar
+            return withActionBar(element, lockupModel, styleActionBar(newActionBar
                     .setLayoutStyle(minimal ? LAYOUT_STYLE_MINIMAL : LAYOUT_STYLE_CLASSIC)
                     .setLayoutConfig(actionBar.getLayoutConfig().toBuilder().setIconButtons(minimal))
                     .build()))
@@ -834,7 +879,7 @@ public class RestoreOldVideoActionBarPatch {
      * @return The section with the two rows, or null if the section does not change.
      */
     public static byte[] getTwoRowsSection(MessageLite section) {
-        if (LAYOUT != VideoActionBarLayout.CLASSIC_TWO_ROWS) {
+        if (DISPLAY_LAYOUT != VideoActionBarLayout.CLASSIC_TWO_ROWS) {
             return null;
         }
 
@@ -918,7 +963,8 @@ public class RestoreOldVideoActionBarPatch {
                     VideoActionBarItem action = actionBar.getActions(i);
                     VideoActionBarItemContent content = action.getContent();
                     // The share button has its text, as there is enough room without the channel.
-                    buttons.addActions(SHARE_BUTTON_ID.equals(content.getButton().getTargetId())
+                    buttons.addActions(!PortraitActionButtonsPatch.ICONS_ONLY
+                            && SHARE_BUTTON_ID.equals(content.getButton().getTargetId())
                             ? action.toBuilder().setContent(content.toBuilder().setButton(content.getButton().toBuilder()
                                     .setTitle(content.getButton().getAccessibilityText()))).build()
                             : action);
@@ -1014,6 +1060,13 @@ public class RestoreOldVideoActionBarPatch {
                 .build();
     }
 
+    private static VideoActionBarViewModel styleActionBar(VideoActionBarViewModel bar) {
+        bar = withButtonIcons(bar);
+        if (!PortraitActionButtonsPatch.COMPACT && !PortraitActionButtonsPatch.ICONS_ONLY) return bar;
+        return PortraitButtonLayout.customize(bar, PortraitActionButtonsPatch.COMPACT,
+                PortraitActionButtonsPatch.ICONS_ONLY);
+    }
+
     private interface ButtonMapper {
         ButtonViewModel map(ButtonViewModel button, boolean toggled);
     }
@@ -1088,6 +1141,17 @@ public class RestoreOldVideoActionBarPatch {
      */
     private static VideoActionBarItemContent mapButtons(VideoActionBarItemContent content, ButtonMapper mapper) {
         if (VideoActionBarItems.hasNested(content)) {
+            VideoActionBarLikeDislike likeDislike = content.getLikeDislikeButtons();
+            LikeButtonViewModel likeButton = likeDislike.getLikeButton().getLikeButton();
+            if (FORCE_RENDERNEXT && !likeButton.getLikeRiveAnimation().isEmpty()) {
+                // RenderNext leaves the space of the Rive animation of the classic layout empty,
+                // so the button gets its icon. Litho and the minimal layout show the animation.
+                Logger.printDebug(() -> "Like Rive animation replaced with the icon, animation bytes: "
+                        + likeButton.getLikeRiveAnimation().size() + " shown layout: " + DISPLAY_LAYOUT);
+                content = content.toBuilder().setLikeDislikeButtons(likeDislike.toBuilder()
+                        .setLikeButton(likeDislike.getLikeButton().toBuilder()
+                                .setLikeButton(likeButton.toBuilder().clearLikeRiveAnimation()))).build();
+            }
             return VideoActionBarItems.mapNested(content, item -> mapButtons(item, mapper));
         }
 
@@ -1170,6 +1234,23 @@ public class RestoreOldVideoActionBarPatch {
                     .setButtonSize(CLASSIC_BUTTON_SIZE);
         }
         return builder.build();
+    }
+
+    private static VideoActionBarItemContent classicDownloadButton(VideoActionBarItemContent content) {
+        return content.toBuilder()
+                .setDownloadButton(content.getDownloadButton().toBuilder()
+                        .setStyle(CLASSIC_DOWNLOAD_BUTTON_STYLE)
+                        .clearPremiumOfferText())
+                .build();
+    }
+
+    private static VideoActionBarItemContent classicSaveButton(VideoActionBarItemContent content,
+                                                               ToggleButtonViewModelHolder toggleButton) {
+        return content.toBuilder()
+                .setSaveButton(content.getSaveButton().toBuilder()
+                        .clearStyle()
+                        .setToggleButtonViewModel(layoutToggleButton(toggleButton, false)))
+                .build();
     }
 
     private static ToggleButtonViewModelHolder layoutToggleButton(ToggleButtonViewModelHolder holder, boolean minimal) {
@@ -1300,5 +1381,14 @@ public class RestoreOldVideoActionBarPatch {
         }
 
         return original;
+    }
+
+    /**
+     * Injection point.
+     * Called with the flags that show a comment at the start of the fullscreen quick actions.
+     * The responses for the overridden config do not have the comment, and have the comments button instead.
+     */
+    public static boolean useFullscreenPivot(boolean original) {
+        return original && !FIX_VIDEO_ACTION_BAR;
     }
 }

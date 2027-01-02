@@ -13,6 +13,7 @@ import com.google.protobuf.InvalidProtocolBufferException;
 
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -226,20 +227,96 @@ final class FlyoutVideoParser {
 
     /**
      * @param description Accessibility label of a card, which starts with the title of the video.
-     * @return The first video after the title in the buffer, or empty if not found.
+     * @return The video of the card with the label, or the first video after the start of the title
+     *         if the buffer does not have the label. Empty if not found.
      */
     static String findVideoIdOfDescription(byte[] buffer, String description) {
-        return findVideoIdAfterWords(buffer, description, DESCRIPTION_WORDS);
+        String videoId = findVideoIdOfCard(buffer, description, List.of());
+        return videoId.isEmpty() ? findVideoIdAfterWords(buffer, description, DESCRIPTION_WORDS) : videoId;
     }
 
     /**
-     * @param title Title drawn by a card. Videos of a series can have titles with the same start,
-     *              so the start is used only if the buffer does not have the whole title.
-     * @return The first video after the title in the buffer, or empty if not found.
+     * @param title     Title drawn by a card. Videos of a series can have titles with the same start,
+     *                  so the start is used only if the buffer does not have the whole title.
+     * @param cardTexts All texts drawn by the card, which tell apart videos with the same title.
+     * @return The video of the card with the texts, or the first video after the title in the buffer
+     *         if the card is not known. Empty if not found.
      */
-    static String findVideoIdOfTitle(byte[] buffer, String title) {
-        String videoId = findVideoIdOfText(buffer, title);
-        return videoId.isEmpty() ? findVideoIdOfDescription(buffer, title) : videoId;
+    static String findVideoIdOfTitle(byte[] buffer, String title, List<String> cardTexts) {
+        String videoId = findVideoIdOfCard(buffer, title, cardTexts);
+        if (videoId.isEmpty()) {
+            videoId = findVideoIdOfText(buffer, title);
+        }
+        return videoId.isEmpty() ? findVideoIdAfterWords(buffer, title, DESCRIPTION_WORDS) : videoId;
+    }
+
+    /**
+     * @param text      Whole text that the card must have.
+     * @param cardTexts Texts that tell apart the cards that have the text.
+     * @return The video of the card that has the most texts, or empty if there is no such card
+     *         or if cards of different videos have as many.
+     */
+    private static String findVideoIdOfCard(byte[] buffer, String text, List<String> cardTexts) {
+        String textWords = getWords(text);
+        List<ProtoNode> root = textWords.isEmpty() ? null : ProtoNode.parse(buffer);
+        if (root == null) {
+            return "";
+        }
+        Set<String> cardWords = new HashSet<>();
+        for (String cardText : cardTexts) {
+            cardWords.add(getWords(cardText));
+        }
+
+        String bestVideoId = "";
+        int bestCount = -1;
+        Set<String> videoIds = new LinkedHashSet<>();
+        for (ProtoNode node : ProtoNode.textNodes(root)) {
+            if (!getWords(node.getText()).equals(textWords)) {
+                continue;
+            }
+            // The card is the largest message around the text that opens only one video.
+            String videoId = "";
+            List<ProtoNode> card = null;
+            for (ProtoNode parent = node.getParent(); parent != null; parent = parent.getParent()) {
+                String parentVideoId = findEndpointVideoId(parent.children);
+                if (!parentVideoId.isEmpty()) {
+                    videoId = parentVideoId;
+                    card = parent.children;
+                } else if (card != null) {
+                    break;
+                }
+            }
+            if (card == null) {
+                continue;
+            }
+
+            Set<String> foundWords = new HashSet<>();
+            for (ProtoNode cardNode : ProtoNode.textNodes(card)) {
+                foundWords.add(getWords(cardNode.getText()));
+            }
+            foundWords.retainAll(cardWords);
+            final int count = foundWords.size();
+            videoIds.add(videoId);
+            if (count > bestCount) {
+                bestCount = count;
+                bestVideoId = videoId;
+            } else if (count == bestCount && !videoId.equals(bestVideoId)) {
+                bestVideoId = "";
+            }
+        }
+        final int matchingTexts = bestCount;
+        String foundVideoId = bestVideoId;
+        Logger.printDebug(() -> "Flyout cards with the text: " + text + " videos: " + videoIds
+                + " matching texts: " + matchingTexts + " of: " + cardTexts
+                + " found: " + (foundVideoId.isEmpty() ? "none, using the first video after the text" : foundVideoId));
+        return bestVideoId;
+    }
+
+    /**
+     * @return The words of the text, without the punctuation, emojis and icons between them.
+     */
+    private static String getWords(String text) {
+        return WORD_DELIMITER_PATTERN.matcher(text).replaceAll(" ").trim();
     }
 
     /**

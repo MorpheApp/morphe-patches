@@ -34,6 +34,15 @@ class FixMicroGPackageNameTest {
     }
 
     @Test
+    fun packageNamesOfRomFeaturesAreUnchanged() {
+        listOf("com.spotify.music", "com.netflix.mediaclient").forEach { packageName ->
+            assertEquals(packageName, fixMicroGPackageName(packageName, youtube))
+            assertEquals(packageName, fixMicroGPackageName(packageName, music))
+        }
+        assertEquals("app.morphe.com.spotify.music.clone", fixMicroGPackageName("com.spotify.music.clone", music))
+    }
+
+    @Test
     fun prefixIsAddedToTheOriginalPackageNameOfAnotherApp() {
         assertEquals("app.morphe.$music", fixMicroGPackageName(music, youtube))
         assertEquals("app.morphe.$youtube", fixMicroGPackageName(youtube, music))

@@ -148,7 +148,7 @@ public final class PlaylistSearchPatch {
                     return;
                 }
                 // The rest of the playlist can still be searched.
-                sheet.showVideos(results.matches, playlistId, !isComplete);
+                sheet.showVideos(results.matches, results.matches.size(), playlistId, !isComplete);
             });
         }
     }

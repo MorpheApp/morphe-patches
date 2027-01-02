@@ -16,6 +16,7 @@ import android.graphics.Outline;
 import android.graphics.Point;
 import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.support.v7.widget.RecyclerView;
 import android.text.TextUtils;
@@ -35,7 +36,9 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.util.Locale;
+import java.util.function.Supplier;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -72,12 +75,23 @@ public class SeekbarThumbnailPreviewPatch {
             }
         };
     }
-    private static GradientDrawable labelBackground() {
+
+    /**
+     * @param behind What the label is over, see {@link GlassPlayerControlsPatch#toGlass(Drawable,
+     *               GlassPlayerControlsPatch.Surface, Supplier)}.
+     */
+    private static Drawable labelBackground(Supplier<View> behind) {
         GradientDrawable shape = new GradientDrawable();
-        shape.setColor(Color.argb(153, 0, 0, 0));
+        // As dark as the player buttons if it is glass, or the glass could hardly be seen.
+        shape.setColor(Color.argb(LABEL_GLASS.isGlass()
+                ? HidePlayerOverlayButtonsPatch.CONTROL_BUTTONS_BACKGROUND_OPACITY * 255 / 100 : 153, 0, 0, 0));
         shape.setCornerRadius(Dim.dp(100));
-        return shape;
+        return GlassPlayerControlsPatch.toGlass(shape, LABEL_GLASS, behind);
     }
+
+    /** The glass of the labels, which is the one of the player buttons. */
+    private static final GlassPlayerControlsPatch.Surface LABEL_GLASS =
+            GlassPlayerControlsPatch.Surface.PLAYER_BUTTONS;
 
     private static final int DIP15 = Dim.dp(15);
     private static final int DIP8 = Dim.dp8;
@@ -114,6 +128,8 @@ public class SeekbarThumbnailPreviewPatch {
     private static boolean preciseSeekingVisible = false;
     @SuppressLint("StaticFieldLeak")
     private static SeekbarViews seekbarViews;
+    /** The seekbar that was touched last. The labels are in a popup, and their glass finds the video from it. */
+    private static WeakReference<View> trackBallRef = new WeakReference<>(null);
     private static Bitmap fineScrubbingPreviewBitmap;
     private static boolean scalePreviewFrame = true;
     private static boolean isFineScrubbingStarted;
@@ -191,6 +207,9 @@ public class SeekbarThumbnailPreviewPatch {
     }
 
     private static SeekbarViews setThumbnailPreviewRef(View trackBall) {
+        if (trackBallRef.get() != trackBall) {
+            trackBallRef = new WeakReference<>(trackBall);
+        }
         Context context = trackBall.getRootView().getContext();
 
         if (seekbarViews != null &&
@@ -213,7 +232,7 @@ public class SeekbarThumbnailPreviewPatch {
         TextView timestampPreview = createLabel(context);
         containerLayout.addView(timestampPreview);
 
-        TextView heatMapPeakPoint = createHeatMapPeakPointPreview(context);
+        TextView heatMapPeakPoint = createHeatMapPeakPointPreview(context, thumbnailPreview);
         previewFrame.addView(heatMapPeakPoint);
 
         TextView chapterPreview = createChapterPreview(context);
@@ -283,7 +302,7 @@ public class SeekbarThumbnailPreviewPatch {
         return thumbnailPreview;
     }
 
-    private static TextView createHeatMapPeakPointPreview(Context context) {
+    private static TextView createHeatMapPeakPointPreview(Context context, ImageView thumbnailPreview) {
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT
@@ -301,7 +320,16 @@ public class SeekbarThumbnailPreviewPatch {
         heatMapPeakPoint.setHorizontallyScrolling(false);
         heatMapPeakPoint.setIncludeFontPadding(false);
         heatMapPeakPoint.setPadding(0, Dim.dp(2), 0, Dim.dp(2));
-        heatMapPeakPoint.setClipToOutline(true);
+        if (LABEL_GLASS.isGlass()) {
+            // A pill as the other labels, inside the thumbnail.
+            params.width = FrameLayout.LayoutParams.WRAP_CONTENT;
+            params.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+            params.bottomMargin = Dim.dp4;
+            heatMapPeakPoint.setPadding(Dim.dp6, Dim.dp2, Dim.dp6, Dim.dp2);
+            heatMapPeakPoint.setBackground(labelBackground(() -> thumbnailPreview));
+        } else {
+            heatMapPeakPoint.setClipToOutline(true);
+        }
         heatMapPeakPoint.setLayoutParams(params);
 
         return heatMapPeakPoint;
@@ -317,7 +345,7 @@ public class SeekbarThumbnailPreviewPatch {
         label.setTextColor(Color.WHITE);
         label.setTextSize(10);
         label.setPadding(Dim.dp6, Dim.dp2, Dim.dp6, Dim.dp2);
-        label.setBackground(labelBackground());
+        label.setBackground(labelBackground(() -> trackBallRef.get()));
         label.setLayoutParams(params);
 
         return label;

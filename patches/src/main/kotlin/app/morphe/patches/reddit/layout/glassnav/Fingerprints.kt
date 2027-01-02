@@ -246,7 +246,77 @@ internal object NavScreenContentFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
         checkCast("Lcom/reddit/screen/BaseScreen;"),
+        string("bottomNavAccessibilityFeatures"),
+        methodCall(definingClass = "Lcom/reddit/screen/BaseScreen;", parameters = emptyList(), returnType = "L"),
+        // If the content ends above the navigation bar.
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN),
         newInstance({ NavScreenContentStateToStringFingerprint.originalClassDef.type })
+    )
+)
+
+/**
+ * Same as [NavScreenContentFingerprint] before 2026.47.0, which pads the content of the screen itself.
+ */
+internal object NavScreenContentLegacyFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("bottomNavAccessibilityFeatures"),
+        checkCast("Lcom/reddit/screen/BaseScreen;"),
+        // If the navigation bar is shown.
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN),
+        methodCall(definingClass = "Lcom/reddit/screen/BaseScreen;", parameters = emptyList(), returnType = "L"),
+        // If the content ends above the navigation bar.
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN),
+        literal(50f)
+    )
+)
+
+internal object CustomFeedsListFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/screen/customfeed/mine/MyCustomFeedsScreen;",
+    returnType = "Landroid/view/View;",
+    filters = listOf(
+        methodCall(definingClass = "Landroidx/recyclerview/widget/RecyclerView;", name = "setLayoutManager")
+    )
+)
+
+/**
+ * Communities tab of a custom feed.
+ */
+internal object CustomFeedCommunitiesListFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/screen/customfeed/communitylist/CustomFeedCommunityListScreen;",
+    returnType = "Landroid/view/View;",
+    filters = listOf(
+        methodCall(definingClass = "Landroidx/recyclerview/widget/RecyclerView;", name = "setLayoutManager")
+    )
+)
+
+/**
+ * Composable that shows a feed as a list, with the height of the system navigation bar as the bottom padding.
+ */
+internal object FeedBottomPaddingFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/feeds/ui/composables/feed/",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    filters = listOf(
+        // Density.toDp
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = listOf("I"),
+            returnType = "F"
+        ),
+        opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+        methodCall(definingClass = "Lcom/google/accompanist/swiperefresh/")
+    )
+)
+
+internal object ToastBottomPaddingFingerprint : Fingerprint(
+    filters = listOf(
+        string("Toast bottom padding"),
+        methodCall(
+            definingClass = "Landroidx/compose/animation/core/",
+            parameters = listOf("F", "L", "Ljava/lang/String;", "L", "I", "I"),
+            returnType = "L"
+        )
     )
 )
 
@@ -472,7 +542,8 @@ internal object HomeTabBarHeightFingerprint : Fingerprint(
     classFingerprint = HomeTabBarFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "F",
-    parameters = { if (is_2026_50_0_or_greater) listOf("Z", "Z", "L") else listOf("Z", "L") }
+    parameters = { if (is_2026_50_0_or_greater) listOf("Z", "Z", "L") else listOf("Z", "L") },
+    filters = listOf(opcode(Opcode.RETURN))
 )
 
 /**
@@ -639,13 +710,11 @@ internal object NestedListTrackerFingerprint : Fingerprint(
     definingClass = $$"Lcom/reddit/feeds/ui/composables/NestedListTrackerKt$NestedListTracker$1$1;",
     name = "invokeSuspend",
     filters = listOf(
-        // Case number of the shared lambda class.
-        opcode(Opcode.CONST_4),
+        // Shared lambda class: list state, case number.
         methodCall(
             opcode = Opcode.INVOKE_DIRECT,
             name = "<init>",
-            parameters = listOf("Landroidx/compose/foundation/lazy/", "I"),
-            location = MatchAfterWithin(3)
+            parameters = listOf("Landroidx/compose/foundation/lazy/", "I")
         ),
         // derivedStateOf
         methodCall(

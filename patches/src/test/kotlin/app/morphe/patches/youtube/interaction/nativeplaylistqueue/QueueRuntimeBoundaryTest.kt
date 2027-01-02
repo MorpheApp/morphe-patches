@@ -423,7 +423,7 @@ class QueueRuntimeBoundaryTest {
                     public static void resetCurrentButtonIndex() {}
                     public static void dismissFlyout() {}
                     public static int addFlyoutButton(Object panel, android.graphics.drawable.Drawable icon,
-                            String text, android.view.View.OnClickListener action, int index) {
+                            String id, String text, android.view.View.OnClickListener action, int index) {
                         return index + 1;
                     }
                 }
@@ -652,6 +652,9 @@ class QueueRuntimeBoundaryTest {
                     public static int additions;
                     public static boolean next;
                     public static boolean isEnabled() { return app.morphe.extension.youtube.settings.Settings.QUEUE_TYPE.get() == AddToQueuePatch.QueueType.LOCAL; }
+                    public static boolean canNavigate(boolean next) { return false; }
+                    public static boolean onPlayerControlPressed(boolean next) { return false; }
+                    public static boolean hasPendingNotificationNext() { return false; }
                     public static void add(String video, boolean playNext) { additions++; next = playNext; }
                     public static int size() { return 0; }
                 }

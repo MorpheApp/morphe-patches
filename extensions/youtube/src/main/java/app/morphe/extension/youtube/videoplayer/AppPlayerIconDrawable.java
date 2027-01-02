@@ -41,6 +41,7 @@ import app.morphe.extension.youtube.patches.shortslikephoto.ShortsCustomLikePatc
  * <li>{@code styleIcon}: base name of the style icons.</li>
  * <li>{@code originalIcon}: the app icon under its new name, shown with the default style.</li>
  * <li>{@code shortsSize}: size in dp of a Shorts icon, left out for a player icon.</li>
+ * <li>{@code shortsMargin}: room in dp on each side of a Shorts icon, for the shadow in the image of the app icon.</li>
  * <li>{@code disabled}: draws the icon faded, for the disabled item of an app selector.</li>
  * <li>{@code likedHeart}: the liked heart of the Shorts player, which can be filled with a picked photo.</li>
  * </ul>
@@ -56,6 +57,9 @@ public final class AppPlayerIconDrawable extends DrawableWrapper {
     // The style icons are plain vectors, while the Shorts originals are bitmaps with a shadow.
     private boolean shortsStyled;
     private int shortsSize;
+    private int shortsMargin;
+    /** Where the icon is drawn, without the room around it. */
+    private final Rect iconBounds = new Rect();
     @Nullable
     private Bitmap shadow;
 
@@ -85,6 +89,7 @@ public final class AppPlayerIconDrawable extends DrawableWrapper {
             drawableName = PlayerIcons.shorts(styleIcon, originalIcon);
             shortsStyled = !drawableName.equals(originalIcon);
             shortsSize = Dim.dp(Float.parseFloat(shortsSizeDp));
+            shortsMargin = Dim.dp(attrs.getAttributeIntValue(null, "shortsMargin", 0));
         } else {
             drawableName = PlayerIcons.name(styleIcon, originalIcon, originalIcon);
         }
@@ -103,18 +108,28 @@ public final class AppPlayerIconDrawable extends DrawableWrapper {
 
     @Override
     public int getIntrinsicWidth() {
-        return shortsStyled ? shortsSize : super.getIntrinsicWidth();
+        return shortsStyled ? shortsSize + 2 * shortsMargin : super.getIntrinsicWidth();
     }
 
     @Override
     public int getIntrinsicHeight() {
-        return shortsStyled ? shortsSize : super.getIntrinsicHeight();
+        return shortsStyled ? shortsSize + 2 * shortsMargin : super.getIntrinsicHeight();
     }
 
     @Override
     protected void onBoundsChange(@NonNull Rect bounds) {
         super.onBoundsChange(bounds);
         shadow = null;
+
+        iconBounds.set(bounds);
+        if (shortsMargin > 0) {
+            // The app can draw the image in another size than its own.
+            final float margin = shortsMargin / (float) (shortsSize + 2 * shortsMargin);
+            iconBounds.inset(Math.round(bounds.width() * margin), Math.round(bounds.height() * margin));
+            Drawable icon = getDrawable();
+            // The app icon has the room in its image.
+            if (shortsStyled && icon != null) icon.setBounds(iconBounds);
+        }
     }
 
     @Override
@@ -128,18 +143,17 @@ public final class AppPlayerIconDrawable extends DrawableWrapper {
             return;
         }
 
-        if (likedHeart && ShortsCustomLikePatch.drawLikedHeart(canvas, getBounds())) {
+        if (likedHeart && ShortsCustomLikePatch.drawLikedHeart(canvas, iconBounds)) {
             return;
         }
 
         if (shortsStyled && IconShadow.isAvailable()) {
             Drawable icon = getDrawable();
-            Rect bounds = getBounds();
-            if (shadow == null && icon != null && !bounds.isEmpty()) {
-                shadow = IconShadow.build(icon, bounds.width(), bounds.height());
+            if (shadow == null && icon != null && !iconBounds.isEmpty()) {
+                shadow = IconShadow.build(icon, iconBounds.width(), iconBounds.height());
             }
             if (shadow != null) {
-                canvas.drawBitmap(shadow, bounds.left, bounds.top, null);
+                canvas.drawBitmap(shadow, iconBounds.left, iconBounds.top, null);
             }
         }
 

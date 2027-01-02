@@ -46,7 +46,7 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">प्रकरणे</string>
   <string name="morphe_sb_create_segment_category_title">नवीन सेगमेंट्स तयार करणे</string>
-  <string name="morphe_sb_create_new_segment_step_summary">वेळ समायोजन बटणांची शोध रक्कम (मिलिसेकंदात)</string>
+  <string name="morphe_sb_create_new_segment_step_summary">वेळ समायोजन बटणांची सीक रक्कम (मिलिसेकंदात)</string>
   <string name="morphe_sb_guidelines_title">सबमिशन मार्गदर्शक तत्त्वे</string>
   <string name="morphe_sb_guidelines_summary">मार्गदर्शक तत्त्वांमध्ये नवीन विभाग तयार करण्यासाठी नियम आणि टिप्स आहेत</string>
   <string name="morphe_sb_guidelines_popup_title">मार्गदर्शक तत्त्वांचे पालन करा</string>
@@ -72,7 +72,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_api_url_reset">API URL रिसेट केले</string>
   <string name="morphe_sb_api_url_invalid">API URL अवैध आहे</string>
   <string name="morphe_sb_api_url_changed">API URL बदलले</string>
-  <string name="morphe_sb_settings_ie_title">Import / Export सेटिंग्ज</string>
+  <string name="morphe_sb_settings_ie_title">आयात / निर्यात सेटिंग्ज</string>
   <string name="morphe_sb_settings_ie_summary">तुमचे SponsorBlock JSON कॉन्फिगरेशन जे Morphe आणि इतर SponsorBlock प्लॅटफॉर्मवर आयात / निर्यात केले जाऊ शकते</string>
   <string name="morphe_sb_settings_ie_summary_warning">"तुमचे SponsorBlock JSON कॉन्फिगरेशन जे Morphe आणि इतर SponsorBlock प्लॅटफॉर्मवर आयात / निर्यात केले जाऊ शकते
 
@@ -155,6 +155,9 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">सेगमेंटसाठी मतदान करण्यात अक्षम (API वेळ संपला)</string>
   <string name="morphe_sb_vote_failed_unknown_error">सेगमेंटसाठी मतदान करण्यात अक्षम (स्थिती: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">सेगमेंटसाठी मतदान करण्यात अक्षम: %s</string>
+  <string name="morphe_sb_vote_submitted">मत SponsorBlock ला सादर केले</string>
+  <string name="morphe_sb_vote_downvote_submitted">डाउनवोट SponsorBlock ला सादर केले</string>
+  <string name="morphe_sb_vote_undo_submitted">मत काढून टाकण्याची विनंती SponsorBlock ला सादर केली</string>
   <string name="morphe_sb_vote_category">श्रेणी बदला</string>
   <string name="morphe_sb_vote_no_segments">मतदान करण्यासाठी कोणतेही सेगमेंट नाहीत</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -163,6 +166,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_segment_votes">मतं %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">लॉक केलेले</string>
+  <!-- Shown after the score of a segment that is hidden because the user downvoted it. -->
+  <string name="morphe_sb_vote_segment_hidden">लपवलेला</string>
   <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
   <string name="morphe_sb_vote_chapter_title">प्रकरण: %s</string>
   <string name="morphe_sb_new_segment_choose_category">सेगमेंट श्रेणी निवडा</string>

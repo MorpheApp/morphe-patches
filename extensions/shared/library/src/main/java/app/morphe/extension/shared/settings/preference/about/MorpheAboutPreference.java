@@ -187,7 +187,7 @@ public class MorpheAboutPreference extends Preference {
         appendTile(html, SUPPORTERS_LINK_PLACEHOLDER_URL, getString("morphe_settings_about_supporters"),
                 AboutDialogStyle.linkIcon(SUPPORTERS_LINK_PLACEHOLDER_URL), false);
         html.append("</div></div>")
-                .append(AboutDialogStyle.pageEnd(getString("morphe_settings_close"), null))
+                .append(AboutDialogStyle.pageEnd(getString("morphe_settings_close")))
                 .append(AboutDialogStyle.DOCUMENT_END);
 
         return html.toString();

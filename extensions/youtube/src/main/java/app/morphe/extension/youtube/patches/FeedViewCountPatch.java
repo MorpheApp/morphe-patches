@@ -10,10 +10,8 @@ package app.morphe.extension.youtube.patches;
 
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
@@ -1178,6 +1176,14 @@ public final class FeedViewCountPatch {
                     // The duration is drawn by the view of the whole thumbnail.
                     info.thumbnail = new Rect(rect);
                     info.thumbnailShowsDuration = true;
+                    // The view can also hold the texts below the thumbnail, which is then the image below the duration.
+                    Rect textRect = FeedVideoCardsPatch.getTextBounds(view, drawnText);
+                    root.offsetDescendantRectToMyCoords(view, textRect);
+                    Rect image = FeedVideoCardsPatch.findBadgeImage(root, textRect);
+                    if (image != null && image.height() < rect.height()
+                            - TOLERANCE_DP * root.getResources().getDisplayMetrics().density) {
+                        info.thumbnail = new Rect(image);
+                    }
                 }
             }
         }
@@ -1824,7 +1830,6 @@ public final class FeedViewCountPatch {
         @Nullable
         private String videoId;
         private boolean added;
-        private int alpha = 255;
         /**
          * What the badge drew the last time the card was drawn, or null if it drew nothing.
          * The card is drawn again only if the badge would draw something else.
@@ -1942,6 +1947,7 @@ public final class FeedViewCountPatch {
             if (added) {
                 host.getOverlay().remove(this);
                 added = false;
+                glass.onBadgeRemoved();
             }
         }
 
@@ -1971,6 +1977,7 @@ public final class FeedViewCountPatch {
             }
             if (!confirmed) {
                 drawn = null;
+                glass.onBadgeRemoved();
                 return;
             }
             View host = hostRef.get();
@@ -1993,6 +2000,7 @@ public final class FeedViewCountPatch {
             radii[6] = radii[7] = left;
             rect.set(bounds);
             if (host == null || !glass.draw(canvas, host, rect, radii, 0, 0, alpha)) {
+                GlassThumbnailBadgesPatch.roundWithoutGlass(radii, rect.height());
                 backgroundPath.reset();
                 backgroundPath.addRoundRect(rect, radii, Path.Direction.CW);
                 canvas.drawPath(backgroundPath, backgroundPaint);
@@ -2014,22 +2022,6 @@ public final class FeedViewCountPatch {
             Paint.FontMetrics metrics = textPaint.getFontMetrics();
             final float baseline = centerY - (metrics.ascent + metrics.descent) / 2;
             canvas.drawText(viewCount, textX, baseline, textPaint);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-            this.alpha = alpha;
-            invalidateSelf();
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 }

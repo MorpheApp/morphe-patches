@@ -36,6 +36,7 @@ import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
 
 /**
  * Added to the player layout beside the action bar ({@code @id/video_action_bar}), and never shown itself.
@@ -181,7 +182,7 @@ public final class PlayerViewCountView extends View implements ViewTreeObserver.
          * The scroll position of right to left lists is computed from estimates, and can be off by one pixel.
          */
         private static final int SCROLL_ROUNDING = 1;
-        private static final boolean GLASS = Settings.GLASS_ACTION_BUTTONS.get();
+        private static final boolean GLASS = GlassStyle.isShown(Settings.GLASS_ACTION_BUTTONS);
 
         final RecyclerView list;
         private final Paint backgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);

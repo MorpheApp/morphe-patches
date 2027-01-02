@@ -40,11 +40,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
 
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
@@ -57,6 +54,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.misc.MediaTime;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.AfterDetached;
+import app.morphe.extension.shared.ui.BackCallback;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.RoundedCorners;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
@@ -185,11 +183,8 @@ final class OnTheGoSheet {
      */
     @Nullable
     private Drawable customThumb;
-    /**
-     * Back callback of Android 13 and later, or null if none is registered.
-     */
     @Nullable
-    private Object backCallback;
+    private Runnable stopBackCallback;
 
     private final Runnable updater = new Runnable() {
         @Override
@@ -424,9 +419,7 @@ final class OnTheGoSheet {
 
         current = new WeakReference<>(this);
         showing = true;
-        panel.addOnAttachStateChangeListener((AfterDetached) view -> {
-            onPanelRemoved(root);
-        });
+        panel.addOnAttachStateChangeListener((AfterDetached) view -> onPanelRemoved(root));
         root.addView(panel, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, root.getHeight(), Gravity.BOTTOM));
         root.addOnLayoutChangeListener(rootLayoutListener);
@@ -508,8 +501,9 @@ final class OnTheGoSheet {
         handler.removeCallbacks(updater);
         root.removeOnLayoutChangeListener(rootLayoutListener);
         PlayerType.getOnChange().removeObserver(playerTypeObserver);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            unregisterBackCallback();
+        if (stopBackCallback != null) {
+            stopBackCallback.run();
+            stopBackCallback = null;
         }
         if (customThumb instanceof Animatable animatable) {
             animatable.stop();
@@ -535,25 +529,7 @@ final class OnTheGoSheet {
             }
             return true;
         });
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerBackCallback();
-        }
-    }
-
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private void registerBackCallback() {
-        OnBackInvokedCallback callback = this::dismiss;
-        activity.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                OnBackInvokedDispatcher.PRIORITY_OVERLAY, callback);
-        backCallback = callback;
-    }
-
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private void unregisterBackCallback() {
-        if (backCallback instanceof OnBackInvokedCallback callback) {
-            activity.getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(callback);
-        }
-        backCallback = null;
+        stopBackCallback = BackCallback.register(activity.getWindow(), this::dismiss);
     }
 
     /**

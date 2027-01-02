@@ -54,6 +54,7 @@ import app.morphe.extension.shared.patches.DownloadMode;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.ExternalDownloaderPreference.ExternalDownloaderAvailability;
 import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
+import app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch;
 import app.morphe.extension.youtube.patches.utils.EntityKeys;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
@@ -63,6 +64,13 @@ import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings("unused")
 public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
+
+    /** Injection point. Let the native downloader save the preferred translation alongside the source. */
+    @Nullable
+    public static byte[] replaceDeclinedOfflinePlayerResponse(@Nullable Object playerResponse, boolean saveStoryboards) {
+        return replaceDeclinedOfflinePlayerResponse(playerResponse, saveStoryboards,
+                AutoTranslateCaptionsPatch::addOfflineTranslation);
+    }
 
     /**
      * Key of the interaction logger, in the context a command is run with.
@@ -591,8 +599,8 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
      */
     public interface OfflinePlaybackWorker {
         /**
-         * Sets the start time of a saved video played from Downloads
-         * to the position saved in its Downloads entry.
+         * Sets the start time of a saved video played from Downloads, or from a playlist saved
+         * in Downloads, to the position saved in its Downloads entry.
          *
          * @param descriptor     Playback start descriptor.
          * @param playerResponse Player response model of the saved video.

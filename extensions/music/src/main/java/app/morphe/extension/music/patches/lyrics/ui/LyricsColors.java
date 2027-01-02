@@ -7,12 +7,12 @@
 
 package app.morphe.extension.music.patches.lyrics.ui;
 
-import android.graphics.Color;
 
 import java.util.Objects;
 
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 
 final class LyricsColors {
@@ -38,7 +38,7 @@ final class LyricsColors {
     @androidx.annotation.Nullable
     private static Integer fullscreenOverride;
 
-    /** Applies the selected fullscreen text colour slot; null restores the app's own colours. */
+    /** Applies the selected fullscreen text color slot; null restores the app's own colors. */
     static void applyFullscreenOverride(@androidx.annotation.Nullable Integer color) {
         if (!Objects.equals(color, fullscreenOverride)) {
             fullscreenOverride = color;
@@ -56,17 +56,16 @@ final class LyricsColors {
         if (secondary != 0) {
             return secondary;
         }
-        return Color.argb(0x66, Color.red(base), Color.green(base), Color.blue(base));
+        return Utils.withAlpha(base, 0x66);
     }
 
     private static void ensureColorCache() {
         if (!colorCacheValid) {
             final int base = fullscreenOverride != null ? fullscreenOverride : computeLineColor();
             cachedLineColor = base;
-            cachedUnsungColor = Color.argb(Math.round(UNSUNG_ALPHA * 255f),
-                    Color.red(base), Color.green(base), Color.blue(base));
+            cachedUnsungColor = Utils.withAlpha(base, Math.round(UNSUNG_ALPHA * 255f));
             cachedSecondaryColor = fullscreenOverride != null
-                    ? Color.argb(0x66, Color.red(base), Color.green(base), Color.blue(base))
+                    ? Utils.withAlpha(base, 0x66)
                     : computeSecondaryColor(base);
             colorCacheValid = true;
         }

@@ -30,6 +30,12 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings({"unused", "deprecation", "RedundantSuppression"})
 public class DisableVideoCodecsPatch {
 
+    public enum HdrVideo {
+        DEFAULT,
+        DISABLE,
+        FORCE
+    }
+
     public enum VideoCodec {
         DEFAULT,
         VP9,
@@ -80,14 +86,15 @@ public class DisableVideoCodecsPatch {
      * Injection point.
      */
     public static int[] overrideSupportedHdrTypes(Display.HdrCapabilities capabilities) {
-        if (Settings.DISABLE_HDR_VIDEO.get()) {
+        HdrVideo hdrVideo = Settings.HDR_VIDEO.get();
+        if (hdrVideo == HdrVideo.DISABLE) {
             return EMPTY_ARRAY_INT;
         }
 
         int[] original = capabilities == null
                 ? EMPTY_ARRAY_INT
                 : capabilities.getSupportedHdrTypes();
-        if (!Settings.FORCE_HDR_VIDEO.get()) {
+        if (hdrVideo != HdrVideo.FORCE) {
             return original;
         }
 
@@ -154,7 +161,7 @@ public class DisableVideoCodecsPatch {
             return VideoCodec.VP9;
         }
 
-        if (hasHardwareDecoder(MIMETYPE_VIDEO_AV1)) {
+        if (hasHardwareAv1Decoder()) {
             return VideoCodec.DEFAULT;
         }
 
@@ -162,6 +169,13 @@ public class DisableVideoCodecsPatch {
         return hasHardwareDecoder(MediaFormat.MIMETYPE_VIDEO_VP9)
                 ? VideoCodec.VP9
                 : VideoCodec.DEFAULT;
+    }
+
+    /**
+     * @return If the device has a hardware AV1 decoder. Always false with Android 9 and older.
+     */
+    public static boolean hasHardwareAv1Decoder() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && hasHardwareDecoder(MIMETYPE_VIDEO_AV1);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.Q)

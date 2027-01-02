@@ -22,25 +22,20 @@ import android.preference.Preference;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import java.util.List;
 import java.util.function.Consumer;
-import java.util.stream.Collectors;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.EnumSetting;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
-import app.morphe.extension.shared.settings.preference.SelfUpdatingPreference;
+import app.morphe.extension.shared.settings.preference.SettingsPreviewPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.settings.Settings;
@@ -53,7 +48,7 @@ import app.morphe.extension.youtube.swipecontrols.SwipeControlsConfigurationProv
  * Adapts colors to the active light / dark theme.
  */
 @SuppressWarnings({"unused", "deprecation"})
-public final class SwipeZonePreference extends SelfUpdatingPreference {
+public final class SwipeZonePreference extends SettingsPreviewPreference {
 
     /**
      * A tappable zone of the preview, and the setting it edits.
@@ -70,40 +65,11 @@ public final class SwipeZonePreference extends SelfUpdatingPreference {
         }
     }
 
-    /**
-     * All settings the preview shows.
-     */
-    private static final List<Setting<?>> SHOWN_SETTINGS = List.of(
-            Settings.SWIPE_LEFT_ZONE,
-            Settings.SWIPE_RIGHT_ZONE,
-            Settings.SWIPE_TOP_ZONE,
-            Settings.SWIPE_ZONE_WIDTH,
-            Settings.SWIPE_SPEED_ZONE_HEIGHT,
-            Settings.SWIPE_OVERLAY_BRIGHTNESS_COLOR,
-            Settings.SWIPE_OVERLAY_VOLUME_COLOR,
-            Settings.SWIPE_OVERLAY_SPEED_COLOR
-    );
-
+    @Nullable
     private ZoneView zoneView;
-
-    private List<Object> shownValues = List.of();
-
-    @Override
-    protected void updateUI() {
-        if (zoneView == null || !zoneView.isAttachedToWindow()) return;
-        Logger.printDebug(() -> "updateUI");
-
-        List<Object> values = SHOWN_SETTINGS.stream().map(Setting::get).collect(Collectors.toList());
-        if (!values.equals(shownValues)) {
-            shownValues = values;
-            zoneView.invalidate();
-        }
-    }
 
     public SwipeZonePreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        setSelectable(false);
-        setPersistent(false);
     }
 
     /**
@@ -119,23 +85,14 @@ public final class SwipeZonePreference extends SelfUpdatingPreference {
         }
     }
 
-    @SuppressLint("MissingSuperCall")
     @Override
-    protected View onCreateView(ViewGroup parent) {
-        LinearLayout layout = new LinearLayout(getContext());
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(Dim.dp16, Dim.dp8, Dim.dp16, Dim.dp8);
-
-        zoneView = new ZoneView(getContext(), this::onZoneClick);
-        layout.addView(zoneView, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(130)));
-
-        return layout;
+    protected View createView(Context context) {
+        zoneView = new ZoneView(context, this::onZoneClick);
+        return createRow(zoneView, Dim.dp(130));
     }
 
     @Override
-    protected void onBindView(View view) {
-        super.onBindView(view);
+    protected void refresh() {
         if (zoneView != null) {
             zoneView.invalidate();
         }

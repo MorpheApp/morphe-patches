@@ -11,8 +11,11 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
+import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.shared.misc.videoformat.hookAdaptiveFormat
 import app.morphe.patches.youtube.layout.buttons.overlay.addPlayerOverlayPreferences
@@ -74,7 +77,7 @@ internal fun hookWatchPlayerViewLayout(extensionClass: String) {
 val fullscreenVideoScalePatch = patch(
     name = "Fullscreen video scale",
     description = "Adds options to stretch or zoom videos to fill the screen in fullscreen mode, " +
-            "or to align videos to the top or bottom of the screen.",
+            "or to align videos to the top or bottom of the screen or away from the camera cutout.",
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -96,18 +99,25 @@ val fullscreenVideoScalePatch = patch(
             "morphe_fullscreen_video_scale_zoom",
             "morphe_fullscreen_video_alignment_top",
             "morphe_fullscreen_video_alignment_center",
-            "morphe_fullscreen_video_alignment_bottom"
+            "morphe_fullscreen_video_alignment_bottom",
+            "morphe_fullscreen_video_alignment_automatic"
         )
 
         PreferenceScreen.VIDEO_PICTURE.addPreferences(
             ListPreference("morphe_fullscreen_video_scale"),
-            ListPreference("morphe_fullscreen_video_alignment")
+            noTitleUnsortedPreferenceCategory(
+                ListPreference("morphe_fullscreen_video_alignment"),
+                TextPreference("morphe_fullscreen_video_alignment_offset", inputType = InputType.NUMBER_SIGNED)
+            )
         )
 
         addPlayerOverlayPreferences(
             noTitleUnsortedPreferenceCategory(
-                SwitchPreference("morphe_fullscreen_video_scale_button", summary = true),
-                SwitchPreference("morphe_fullscreen_video_scale_button_fullscreen_only", summary = true),
+                ListPreference(
+                    key = "morphe_fullscreen_video_scale_button_mode",
+                    titleKey = "morphe_fullscreen_video_scale_button_title",
+                    tag = EXPLAINED_LIST_PREFERENCE
+                ),
                 SwitchPreference("morphe_fullscreen_video_alignment_button", summary = true)
             )
         )

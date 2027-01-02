@@ -7,7 +7,9 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.app.Activity;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -15,6 +17,7 @@ import android.graphics.drawable.Drawable;
 import android.text.Layout;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -36,9 +39,11 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.shared.ui.glass.GlassNavigationBarLayout;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassNavBar;
 import app.morphe.extension.youtube.ambientlight.ShortsAmbientColors;
 import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.NavigationBar.NavigationButton;
@@ -61,7 +66,7 @@ public final class YouTubeGlassNavigationBar {
     /**
      * The opaque style wins if both are turned on.
      */
-    private static final boolean ENABLED = Settings.NAVIGATION_BAR_GLASS.get()
+    private static final boolean ENABLED = GlassStyle.isShown(Settings.NAVIGATION_BAR_GLASS)
             && Settings.NAVIGATION_BAR_STYLE.get() != NavigationBarStyle.OPAQUE
             && !Settings.HIDE_NAVIGATION_BAR.get()
             && PIVOT_BAR != 0;
@@ -165,10 +170,17 @@ public final class YouTubeGlassNavigationBar {
     private static final float DARK_BLUR_TINT_ALPHA = 0.40f;
 
     /**
+     * Also used by the preview in the settings.
+     */
+    public static float getOpacityScale() {
+        return SeekBarPreference.clampToRange(Settings.NAVIGATION_BAR_GLASS_OPACITY) / 50f;
+    }
+
+    /**
      * How opaque the glass is, from the opacity slider. Every alpha is scaled by it: 50 keeps the
      * default alphas, 0 is fully clear and 100 doubles them. The slider is at 20 by default, a clear glass.
      */
-    private static final float OPACITY_SCALE = SeekBarPreference.clampToRange(Settings.NAVIGATION_BAR_GLASS_OPACITY) / 50f;
+    private static final float OPACITY_SCALE = getOpacityScale();
 
     /**
      * Height of the capsule, in percent of the height the app gives the bar
@@ -571,6 +583,7 @@ public final class YouTubeGlassNavigationBar {
 
         CapsuleHost capsuleHost = new CapsuleHost(pivotBar);
         GlassCapsuleDrawable glass = new GlassCapsuleDrawable(pivotBar, capsuleHost, OPACITY_SCALE, false, getRimScale());
+        glass.setUniformRim(Settings.NAVIGATION_BAR_GLASS_EDGE_MATCH_PLAYER.get());
         currentDrawable = new WeakReference<>(glass);
 
         // The height the app gives the bar, without the room below the buttons.
@@ -630,6 +643,7 @@ public final class YouTubeGlassNavigationBar {
                         }
                     }
                     glass.updateStyle();
+                    clearSystemNavigationBarColor(pivotBar);
 
                     // Without system navigation buttons, the app never sets the room below the buttons,
                     // so it is set here, for the capsule to float above the bottom of the screen.
@@ -742,6 +756,31 @@ public final class YouTubeGlassNavigationBar {
     }
 
     /**
+     * In the Shorts player, the app gives the system navigation buttons an opaque background, which until
+     * Android 15 is drawn over the bar covering them and cuts the bottom of the capsule off. The bar fills
+     * the room behind the buttons itself, so the background is cleared, as it is in the other pages.
+     * The app sets the color of the page again when another page is opened.
+     */
+    @SuppressWarnings("deprecation")
+    private static void clearSystemNavigationBarColor(View pivotBar) {
+        if (!ShortsPlayerState.isOpen()) return;
+
+        Activity activity = Utils.getActivity();
+        if (activity == null) return;
+        Window window = activity.getWindow();
+        View root = pivotBar.getRootView();
+        if (Color.alpha(window.getNavigationBarColor()) == 0 || window.peekDecorView() != root) return;
+
+        // The bar can also end above the buttons, and then does not fill the room behind them.
+        int[] location = new int[2];
+        pivotBar.getLocationInWindow(location);
+        if (location[1] + pivotBar.getHeight() < root.getHeight()) return;
+
+        Logger.printDebug(() -> "Clearing the system navigation bar color over the glass navigation bar");
+        window.setNavigationBarColor(Color.TRANSPARENT);
+    }
+
+    /**
      * Where the capsule is drawn in the navigation bar.
      */
     private static final class CapsuleHost implements GlassCapsuleDrawable.Host {
@@ -764,7 +803,7 @@ public final class YouTubeGlassNavigationBar {
 
         @Override
         public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsule) {
-            return LiquidGlassNavBar.drawNavigationBar(drawable, this, canvas, capsule);
+            return LiquidGlassNavBar.draw(LiquidGlassSettings.NAVIGATION_BAR, drawable, this, canvas, capsule);
         }
 
         @Override

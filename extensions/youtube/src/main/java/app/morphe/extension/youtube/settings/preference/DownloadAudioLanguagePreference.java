@@ -17,12 +17,14 @@ import java.util.Locale;
 import java.util.Map;
 
 import app.morphe.extension.shared.StringRef;
+import app.morphe.extension.shared.patches.BaseInAppDownloadsPatch;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch;
 
 /**
- * Localized list of the languages YouTube offers, for the audio track of in-app downloads.
+ * Localized list of the languages YouTube offers, for the audio track of in-app downloads,
+ * after the default and the original audio track of the video.
  * Audio tracks use the same language codes, sometimes with a region, such as "es-US" for "es".
  */
 @SuppressWarnings({"unused", "deprecation"})
@@ -41,13 +43,16 @@ public final class DownloadAudioLanguagePreference extends CustomDialogListPrefe
         Collator collator = Collator.getInstance(locale);
         Arrays.sort(codes, (first, second) -> collator.compare(names.get(first), names.get(second)));
 
-        CharSequence[] labels = new CharSequence[codes.length + 1];
-        CharSequence[] values = new CharSequence[codes.length + 1];
+        final int firstLanguageIndex = 2;
+        CharSequence[] labels = new CharSequence[codes.length + firstLanguageIndex];
+        CharSequence[] values = new CharSequence[codes.length + firstLanguageIndex];
         labels[0] = StringRef.str("morphe_download_audio_language_entry_default");
         values[0] = "";
+        labels[1] = StringRef.str("morphe_download_audio_language_entry_original");
+        values[1] = BaseInAppDownloadsPatch.ORIGINAL_AUDIO_LANGUAGE;
         for (int i = 0; i < codes.length; i++) {
-            labels[i + 1] = names.get(codes[i]);
-            values[i + 1] = codes[i];
+            labels[i + firstLanguageIndex] = names.get(codes[i]);
+            values[i + firstLanguageIndex] = codes[i];
         }
         setEntries(labels);
         setEntryValues(values);
@@ -58,6 +63,9 @@ public final class DownloadAudioLanguagePreference extends CustomDialogListPrefe
         CharSequence selected = getEntry();
         if (selected == null || getValue().isEmpty()) {
             return StringRef.str("morphe_download_audio_language_summary_default");
+        }
+        if (BaseInAppDownloadsPatch.ORIGINAL_AUDIO_LANGUAGE.equals(getValue())) {
+            return StringRef.str("morphe_download_audio_language_summary_original");
         }
         return selected + "\n" + StringRef.str("morphe_download_audio_language_summary");
     }

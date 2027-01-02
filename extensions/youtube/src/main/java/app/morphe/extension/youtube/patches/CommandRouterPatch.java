@@ -45,6 +45,17 @@ public final class CommandRouterPatch {
         return reference == null ? null : reference.get();
     }
 
+    /** Returns the activity a router runs commands in, or null if it is unknown. Must be called from the main thread. */
+    @Nullable
+    public static Activity getActivity(CommandRouter router) {
+        for (Map.Entry<Activity, WeakReference<CommandRouter>> entry : routers.entrySet()) {
+            if (entry.getValue().get() == router) {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
+
     /**
      * Runs a command in the activity that is shown, the same as a command of a server response.
      * Must be called from the main thread.

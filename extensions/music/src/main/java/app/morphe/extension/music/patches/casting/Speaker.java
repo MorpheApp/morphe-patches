@@ -50,9 +50,22 @@ interface Speaker {
      * @return If the stream is loaded again for each track, so the speaker shows the track. This cuts
      *         the audio the speaker still buffered, so the next track waits for the speaker to play it.
      *         Otherwise, the stream plays on through track changes, and the track shown is the one
-     *         playing when the stream was last loaded.
+     *         playing when the stream was last loaded. Only for {@link TrackChange#CONTINUOUS}.
      */
     boolean loadsEachTrack();
+
+    /**
+     * @return How the user wants this kind of speaker to change tracks.
+     */
+    TrackChange trackChange();
+
+    /**
+     * Makes the speaker play the stream after the one it plays now, which ends where this one begins.
+     * Blocks until the speaker answers, if it answers.
+     *
+     * @return If the speaker took the stream. Otherwise, it must be loaded with {@link #playStream}.
+     */
+    boolean playNextStream(String streamUrl, @Nullable TrackInfo track);
 
     /**
      * Makes the speaker play the stream, with the track shown on the speaker. Does not block.
@@ -80,7 +93,7 @@ interface Speaker {
     /**
      * Blocks until the speaker answers.
      */
-    Source getSource(String streamUrl);
+    Source getSource();
 
     /**
      * Blocks until the speaker answers.

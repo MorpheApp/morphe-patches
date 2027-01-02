@@ -168,7 +168,7 @@ public final class PlayerIcons {
     public static void styleText(TextView text) {
         // Fixed size regardless of the system font-size setting, since the button has no room to grow.
         text.setTextSize(TypedValue.COMPLEX_UNIT_PX, Dim.dp(14));
-        text.setTextColor(0xFFFFFFFF);
+        text.setTextColor(PlayerIconTint.color());
         text.setTypeface(TEXT_TYPEFACE);
         if (IconShadow.isAvailable()) {
             text.setShadowLayer(IconShadow.BLUR_RADIUS,

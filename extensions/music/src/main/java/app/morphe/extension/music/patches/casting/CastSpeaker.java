@@ -27,6 +27,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicReference;
 
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.cast.CastConnection;
@@ -43,7 +44,7 @@ final class CastSpeaker implements Speaker {
     private static final int MAX_VOLUME = 100;
 
     /**
-     * The Cast devices found, by their address.
+     * The Cast devices found, by their id.
      */
     private static final Map<String, CastSpeaker> found = new ConcurrentHashMap<>();
 
@@ -84,10 +85,37 @@ final class CastSpeaker implements Speaker {
     }
 
     /**
-     * Adds a device the Cast device finder found.
+     * Asks a device the Cast device finder found if it can play, and updates the devices found.
+     *
+     * @param onUpdated Called on the main thread once the device answered.
      */
-    static void onFound(CastDeviceFinder.CastDevice device) {
-        found.putIfAbsent(device.host().getHostAddress(), new CastSpeaker(device));
+    static void onFound(CastDeviceFinder.CastDevice device, Runnable onUpdated) {
+        Utils.runOnBackgroundThread(() -> {
+            @Nullable Boolean canPlay = device.canPlay();
+            Utils.runOnMainThread(() -> {
+                update(device, canPlay);
+                onUpdated.run();
+            });
+        });
+    }
+
+    /**
+     * Adds a device that can play, or replaces it if its name or address changed. Removes a device that
+     * no longer can play, such as after it was paired.
+     * If it is the active speaker, the replaced one keeps its connection until it is disconnected.
+     *
+     * @param canPlay Null if the device did not answer. It is listed, but replaces nothing, as this can be
+     *                the old address of a speaker group that moved, which times out after the new one answered.
+     */
+    static void update(CastDeviceFinder.CastDevice device, @Nullable Boolean canPlay) {
+        if (canPlay == null) {
+            found.putIfAbsent(device.id(), new CastSpeaker(device));
+        } else if (canPlay) {
+            found.compute(device.id(), (id, speaker) ->
+                    speaker != null && speaker.device.equals(device) ? speaker : new CastSpeaker(device));
+        } else {
+            found.remove(device.id());
+        }
     }
 
     static List<CastSpeaker> getFound() {
@@ -96,9 +124,12 @@ final class CastSpeaker implements Speaker {
         return speakers;
     }
 
+    /**
+     * Not the address, as a speaker group or stereo pair has the address of one of its speakers.
+     */
     @Override
     public String id() {
-        return "cast:" + ip();
+        return "cast:" + device.id();
     }
 
     @Override
@@ -126,6 +157,30 @@ final class CastSpeaker implements Speaker {
     }
 
     @Override
+    public TrackChange trackChange() {
+        return Settings.CASTING_CAST_TRACK_CHANGE.get();
+    }
+
+    /**
+     * Adds the stream to the queue of the receiver, which shows the track once it plays. Loading the
+     * stream instead would stop the audio the receiver still buffered.
+     */
+    @Override
+    public boolean playNextStream(String streamUrl, @Nullable TrackInfo track) {
+        CastConnection castConnection = connection;
+        // Without a loaded stream there is no queue to add to.
+        if (castConnection == null || !reading || contentId.isEmpty() || isStopped()) {
+            return false;
+        }
+        try {
+            return castConnection.queueNext(streamUrl, WAV_CONTENT_TYPE, media(track));
+        } catch (IOException | JSONException ex) {
+            Logger.printInfo(() -> "Could not queue the next track on " + this, ex);
+            return false;
+        }
+    }
+
+    @Override
     public void playStream(String streamUrl, @Nullable TrackInfo track) {
         stopped = false;
         pendingLoad.set(new Load(streamUrl, track));
@@ -137,8 +192,7 @@ final class CastSpeaker implements Speaker {
     }
 
     private void loadPending() {
-        @Nullable Load load = pendingLoad.getAndSet(null);
-        if (load == null || stopped) {
+        if (pendingLoad.get() == null || stopped) {
             return;
         }
         try {
@@ -147,6 +201,17 @@ final class CastSpeaker implements Speaker {
                 castConnection = new CastConnection(device.host(), device.port());
                 castConnection.launch();
                 connection = castConnection;
+                if (stopped) {
+                    // Stopped during the launch, when there was no connection to stop yet.
+                    closeReceiverApp();
+                    return;
+                }
+            }
+
+            // Taken after the launch, as a track change during it replaces the stream.
+            @Nullable Load load = pendingLoad.getAndSet(null);
+            if (load == null) {
+                return;
             }
 
             CastConnection.Listener listener = createListener();
@@ -155,7 +220,7 @@ final class CastSpeaker implements Speaker {
             statusPlayedSeconds = -1;
             reading = true;
             try {
-                if (!castConnection.loadAndWait(load.streamUrl(), WAV_CONTENT_TYPE, media(load), listener)) {
+                if (!castConnection.loadAndWait(load.streamUrl(), WAV_CONTENT_TYPE, media(load.track()), listener)) {
                     if (pendingLoad.get() == null && !stopped) {
                         onFailed();
                     }
@@ -182,18 +247,22 @@ final class CastSpeaker implements Speaker {
     }
 
     private void onFailed() {
-        closeConnection();
+        // Otherwise the worker connects again for it.
+        pendingLoad.set(null);
         Utils.showToastLong(str("morphe_music_casting_connection_failed", name()));
         SpeakerManager.onSpeakerLost(this, false);
+        closeReceiverApp();
     }
 
-    private static CastConnection.Media media(Load load) {
-        @Nullable TrackInfo track = load.track();
-        return track == null
-                ? new CastConnection.Media("", null, null, 0, true,
-                Collections.emptyList(), CastConnection.NO_TRACK)
-                : new CastConnection.Media(track.title(), track.artist(), track.albumArtUrl(), 0, true,
-                Collections.emptyList(), CastConnection.NO_TRACK);
+    private static CastConnection.Media media(@Nullable TrackInfo track) {
+        if (track == null) {
+            return new CastConnection.Media("", null, null, 0, true, 0,
+                    Collections.emptyList(), CastConnection.NO_TRACK);
+        }
+        // The receiver only loads the next track early if it knows when the current one ends.
+        final double duration = track.remainingSeconds();
+        return new CastConnection.Media(track.title(), track.artist(), track.albumArtUrl(), 0, duration <= 0,
+                duration, Collections.emptyList(), CastConnection.NO_TRACK);
     }
 
     private CastConnection.Listener createListener() {
@@ -219,6 +288,21 @@ final class CastSpeaker implements Speaker {
                 // Handled by the worker once the reader returns.
             }
         };
+    }
+
+    /**
+     * Closes the receiver app, which otherwise stays open on the device. Only used on the worker.
+     */
+    private void closeReceiverApp() {
+        CastConnection castConnection = connection;
+        if (castConnection != null && !castConnection.isClosed()) {
+            try {
+                castConnection.stopReceiverAppAndWait();
+            } catch (IOException | JSONException ex) {
+                Logger.printInfo(() -> "Could not stop the receiver app of " + this, ex);
+            }
+        }
+        closeConnection();
     }
 
     private void closeConnection() {
@@ -274,8 +358,8 @@ final class CastSpeaker implements Speaker {
      * Another sender that takes over the device closes the receiver app, which ends the cast.
      */
     @Override
-    public Source getSource(String streamUrl) {
-        return streamUrl.equals(contentId) ? Source.STREAM : Source.NONE;
+    public Source getSource() {
+        return LocalStreamServer.isStreamUrl(contentId) ? Source.STREAM : Source.NONE;
     }
 
     @Override

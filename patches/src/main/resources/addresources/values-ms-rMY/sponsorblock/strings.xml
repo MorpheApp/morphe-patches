@@ -99,7 +99,7 @@ ID pengguna anda adalah seperti kata laluan, dan ia tidak seharusnya dikongsi"</
   <string name="morphe_sb_segments_outro">Kad Akhir / Kredit</string>
   <string name="morphe_sb_segments_outro_summary">Kredit atau apabila kad akhir YouTube muncul. Bukan untuk kesimpulan yang mempunyai maklumat</string>
   <string name="morphe_sb_segments_hook">Hook / Sapaan</string>
-  <string name="morphe_sb_segments_hook_summary">Treler yang dinyaras untuk video akan datang, salam pembuka dan penutup. Tidak termasuk bahagian yang menambah kandungan tambahan</string>
+  <string name="morphe_sb_segments_hook_summary">Treler yang dinarasikan untuk video akan datang, salam pembuka dan penutup. Tidak termasuk bahagian yang menambah kandungan tambahan</string>
   <string name="morphe_sb_segments_preview">Pratonton / Ringkasan</string>
   <string name="morphe_sb_segments_preview_summary">Koleksi klip yang menunjukkan apa yang akan datang atau apa yang berlaku dalam video atau dalam video lain dalam satu siri, di mana semua maklumat diulang di tempat lain</string>
   <string name="morphe_sb_segments_filler">Sampingan / Jenaka</string>
@@ -155,6 +155,9 @@ Sudah wujud"</string>
   <string name="morphe_sb_vote_failed_timeout">Tidak dapat mengundi segmen (API tamat masa)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Tidak dapat mengundi segmen (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Tidak dapat mengundi segmen: %s</string>
+  <string name="morphe_sb_vote_submitted">Undian telah dihantar ke SponsorBlock</string>
+  <string name="morphe_sb_vote_downvote_submitted">Undian turun telah dihantar ke SponsorBlock</string>
+  <string name="morphe_sb_vote_undo_submitted">Permohonan pemadaman undian telah dihantar ke SponsorBlock</string>
   <string name="morphe_sb_vote_category">Tukar kategori</string>
   <string name="morphe_sb_vote_no_segments">Tiada segmen untuk diundi</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -163,6 +166,8 @@ Sudah wujud"</string>
   <string name="morphe_sb_vote_segment_votes">Undian %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Terkunci</string>
+  <!-- Shown after the score of a segment that is hidden because the user downvoted it. -->
+  <string name="morphe_sb_vote_segment_hidden">Disembunyikan</string>
   <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
   <string name="morphe_sb_vote_chapter_title">Bab: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Pilih kategori segmen</string>

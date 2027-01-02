@@ -18,12 +18,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
+import org.json.JSONException;
+
+import java.io.IOException;
 import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
@@ -34,7 +36,32 @@ import app.morphe.extension.shared.Utils;
  */
 public final class CastDeviceFinder {
 
-    public record CastDevice(String name, InetAddress host, int port) {
+    /**
+     * @param id Stays the same when the address or port changes, such as when a speaker group moves to
+     *           another one of its speakers.
+     * @param hasVideo If the device shows video. Speakers, stereo pairs and speaker groups do not.
+     */
+    public record CastDevice(String id, String name, InetAddress host, int port, boolean hasVideo) {
+        /**
+         * Asks the device if it can play. Blocks until it answers.
+         *
+         * @return False if the device answers that it cannot play, such as a speaker of a stereo pair.
+         *         Null if it does not answer.
+         */
+        @Nullable
+        public Boolean canPlay() {
+            try (CastConnection castConnection = new CastConnection(host, port)) {
+                final boolean canLaunch = castConnection.canLaunch();
+                if (!canLaunch) {
+                    Logger.printDebug(() -> "Cast device cannot play: " + this);
+                }
+                return canLaunch;
+            } catch (IOException | JSONException ex) {
+                Logger.printInfo(() -> "Could not ask if the Cast device can play: " + this, ex);
+                return null;
+            }
+        }
+
         @NonNull
         @Override
         public String toString() {
@@ -43,6 +70,10 @@ public final class CastDeviceFinder {
     }
 
     private static final String SERVICE_TYPE = "_googlecast._tcp";
+    /**
+     * TXT record key of the id of the device or speaker group.
+     */
+    private static final String ID_KEY = "id";
     /**
      * TXT record key of the name the user gave the device.
      */
@@ -317,8 +348,10 @@ public final class CastDeviceFinder {
      */
     private void onResolved(NsdServiceInfo service, @Nullable InetAddress host) {
         resolving = false;
-        if (!stopped && host != null && (includeSpeakers || hasVideoOutput(service))) {
-            onFound.accept(new CastDevice(getName(service), host, service.getPort()));
+        final boolean hasVideo = hasVideoOutput(service);
+        if (!stopped && host != null && (includeSpeakers || hasVideo)) {
+            onFound.accept(new CastDevice(getText(service, ID_KEY), getText(service, FRIENDLY_NAME_KEY),
+                    host, service.getPort(), hasVideo));
         }
         resolveNext();
     }
@@ -340,11 +373,13 @@ public final class CastDeviceFinder {
         }
     }
 
-    private static String getName(NsdServiceInfo service) {
-        Map<String, byte[]> attributes = service.getAttributes();
-        @Nullable byte[] name = attributes.get(FRIENDLY_NAME_KEY);
-        return name != null && name.length > 0
-                ? new String(name, StandardCharsets.UTF_8)
+    /**
+     * @return The value in the TXT record of the service, or the name of the service if there is none.
+     */
+    private static String getText(NsdServiceInfo service, String key) {
+        @Nullable byte[] value = service.getAttributes().get(key);
+        return value != null && value.length > 0
+                ? new String(value, StandardCharsets.UTF_8)
                 : service.getServiceName();
     }
 }

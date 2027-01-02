@@ -12,7 +12,7 @@ import android.graphics.Bitmap;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.shared.Utils;
 
-/** The album colour for the auto swatch, refreshed when the track changes. */
+/** The album color for the auto swatch, refreshed when the track changes. */
 public final class LyricsPaletteCache {
 
     private static volatile LyricsShareCardRenderer.CardPalette albumPalette =
@@ -27,7 +27,7 @@ public final class LyricsPaletteCache {
         return albumPalette;
     }
 
-    /** {@return whether a real cover colour is available for the auto swatch} */
+    /** {@return whether a real cover color is available for the auto swatch} */
     static boolean hasExtractedPalette() {
         return extracted;
     }

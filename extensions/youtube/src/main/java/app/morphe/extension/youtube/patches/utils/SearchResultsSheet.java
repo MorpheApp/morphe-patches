@@ -229,17 +229,30 @@ public final class SearchResultsSheet {
      * Shows the videos instead of the results that are shown. Only the first videos are shown,
      * followed by a button that shows more of them.
      *
+     * @param matchCount    Number of results that match the search. The results after them are shown
+     *                      under a header, unless no result matches.
      * @param playlistId    Playlist the picked video plays in, or null to play the video alone.
      * @param isLoadingMore Whether more results are still searched for, which shows a loading
      *                      animation after the results.
      */
-    public void showVideos(List<ChannelSearchResult> results, @Nullable String playlistId, boolean isLoadingMore) {
+    public void showVideos(List<ChannelSearchResult> results, int matchCount,
+                           @Nullable String playlistId, boolean isLoadingMore) {
         String listParameter = playlistId == null ? "" : "&list=" + playlistId;
         final int visibleCount = Math.min(visibleVideoCount, results.size());
         Map<String, View> existingRows = getRows();
-        List<View> rows = new ArrayList<>(visibleCount + 2);
+        List<View> rows = new ArrayList<>(visibleCount + 3);
 
         for (int i = 0; i < visibleCount; i++) {
+            if (i > 0 && i == matchCount) {
+                TextView header = new TextView(activity);
+                header.setText(str("morphe_search_results_other"));
+                header.setTextColor(ThemeUtils.getAppForegroundColor());
+                header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+                header.setTypeface(Typeface.DEFAULT_BOLD);
+                header.setPadding(Dim.dp16, Dim.dp16, Dim.dp16, Dim.dp8);
+                rows.add(header);
+            }
+
             ChannelSearchResult result = results.get(i);
             View row = existingRows.remove(result.videoId);
             if (row == null) {
@@ -258,7 +271,7 @@ public final class SearchResultsSheet {
             footer.setPadding(0, Dim.dp8, 0, Dim.dp8);
             Button showMore = CustomDialog.createButton(activity, str("morphe_search_results_show_more"), () -> {
                 visibleVideoCount += VIDEO_BATCH_SIZE;
-                showVideos(results, playlistId, isLoadingMore);
+                showVideos(results, matchCount, playlistId, isLoadingMore);
             });
             footer.addView(showMore);
             rows.add(footer);

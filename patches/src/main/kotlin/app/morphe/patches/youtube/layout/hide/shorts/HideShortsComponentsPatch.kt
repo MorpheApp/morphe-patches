@@ -25,6 +25,8 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.util.findFreeRegister
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.parseProtoWithRegistry
@@ -43,11 +45,13 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.litho.observer.layoutReloadObserverPatch
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
+import app.morphe.patches.youtube.misc.navigation.addBrowseIdHook
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_05_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_17_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_19_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_51_or_greater
@@ -65,6 +69,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 internal val hideShortsAppShortcutOption = booleanOption(
     key = "hideShortsAppShortcut",
@@ -96,9 +101,18 @@ private val hideShortsComponentsResourcePatch = patch {
                 preferences = buildSet {
                     // 20.26 has no horizontal carousels of Shorts.
                     if (is_20_51_or_greater) {
-                        add(SwitchPreference("morphe_disable_shorts_horizontal_swiping"))
+                        add(
+                            switchesDialogPreference(
+                                key = "morphe_disable_shorts_swiping",
+                                preferences = setOf(
+                                    SwitchPreference("morphe_disable_shorts_horizontal_swiping"),
+                                    SwitchPreference("morphe_disable_shorts_vertical_swiping")
+                                )
+                            )
+                        )
+                    } else {
+                        add(SwitchPreference("morphe_disable_shorts_vertical_swiping"))
                     }
-                    add(SwitchPreference("morphe_disable_shorts_vertical_swiping"))
                     add(SwitchPreference("morphe_hide_shorts_live_streams", titleKey = "morphe_hide_live_streams_title"))
                     // 20.26 receives no content type, so posts cannot be found.
                     if (is_20_51_or_greater) {
@@ -145,11 +159,23 @@ private val hideShortsComponentsResourcePatch = patch {
         )
 
         PreferenceScreen.SHORTS_PLAYER_VIDEO_DETAILS.addPreferences(
-            SwitchPreference("morphe_hide_shorts_header", summary = true),
+            SwitchPreference("morphe_hide_shorts_header", summary = true)
+        )
+        // Older versions receive the top bar as toolbar buttons, which are only Search and More.
+        if (is_21_19_or_greater) {
+            PreferenceScreen.SHORTS_PLAYER_VIDEO_DETAILS.addPreferences(
+                SwitchPreference("morphe_hide_shorts_gemini_button"),
+                SwitchPreference("morphe_hide_shorts_chat_button", titleKey = "morphe_hide_toolbar_chat_button_title")
+            )
+        }
+        PreferenceScreen.SHORTS_PLAYER_VIDEO_DETAILS.addPreferences(
             SwitchPreference("morphe_hide_shorts_join_button", titleKey = "morphe_hide_join_button_title"),
             SwitchPreference("morphe_hide_shorts_subscribe_button", titleKey = "morphe_hide_subscribe_button_title"),
             SwitchPreference("morphe_hide_shorts_ai_button"),
             SwitchPreference("morphe_hide_shorts_auto_dubbed_label"),
+            SwitchPreference("morphe_hide_shorts_new_label"),
+            SwitchPreference("morphe_hide_shorts_trending_label"),
+            SwitchPreference("morphe_hide_shorts_commission_label"),
             SwitchPreference("morphe_hide_shorts_location_label"),
             SwitchPreference("morphe_hide_shorts_channel_bar", titleKey = "morphe_hide_channel_bar_title"),
             SwitchPreference("morphe_hide_shorts_info_panel"),
@@ -224,6 +250,9 @@ val hideShortsComponentsPatch = patch(
         addLithoFilter(EXTENSION_FILTER)
         setExtensionIsPatchIncluded(EXTENSION_FILTER)
 
+        // The Shorts of a playlist use the same element as the Shorts of a channel.
+        addBrowseIdHook("$EXTENSION_FILTER->setBrowseId(Ljava/lang/String;)V")
+
         // region Hide the Shorts header.
 
         // The header is hidden in the layout, and the app shows it after looking it up.
@@ -253,6 +282,14 @@ val hideShortsComponentsPatch = patch(
                     "invoke-static { v$register }, $EXTENSION_FILTER->hideShortsHeaderElement(Landroid/view/View;)V"
                 )
             }
+        }
+
+        // endregion
+
+        // region Hide the buttons of the top bar.
+
+        if (is_21_19_or_greater) {
+            hookElement("$EXTENSION_FILTER->hideTopBarButtons")
         }
 
         // endregion
@@ -602,6 +639,29 @@ val hideShortsComponentsPatch = patch(
                 nop
             """
         )
+
+        // The notification library of Google shows most of the notifications, without calling the method above.
+        // It does not show a notification that has no notification channel.
+        val payloadField = NotificationThreadToStringFingerprint.instructionMatches.last()
+            .instruction.getReference<FieldReference>()!!
+
+        NotificationThreadChannelFingerprint.let {
+            it.method.apply {
+                val channelIndex = it.instructionMatches[1].index
+                val channelRegister = getInstruction<OneRegisterInstruction>(channelIndex).registerA
+                val threadRegister = getInstruction<FiveRegisterInstruction>(channelIndex - 1).registerD
+                val payloadRegister = findFreeRegister(channelIndex + 1, channelRegister, threadRegister)
+
+                addInstructions(
+                    channelIndex + 1,
+                    """
+                        iget-object v$payloadRegister, v$threadRegister, $payloadField
+                        invoke-static { v$channelRegister, v$payloadRegister }, $EXTENSION_FILTER->hideShortsNotificationThread(Ljava/lang/String;Lcom/google/protobuf/MessageLite;)Ljava/lang/String;
+                        move-result-object v$channelRegister
+                    """
+                )
+            }
+        }
 
         // endregion
 

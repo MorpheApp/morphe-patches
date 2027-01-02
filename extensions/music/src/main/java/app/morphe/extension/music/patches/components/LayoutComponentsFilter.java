@@ -8,10 +8,12 @@
 package app.morphe.extension.music.patches.components;
 
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncManager;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -39,6 +41,11 @@ public final class LayoutComponentsFilter extends Filter {
      * Resource id of the search box, resolved on first use.
      */
     private static int searchEditTextId;
+
+    /**
+     * Resource id of the button that collapses the player, resolved on first use.
+     */
+    private static int collapseButtonId;
 
     private final StringFilterGroup downloadButton;
     private final StringFilterGroup lyricsShareButton;
@@ -206,7 +213,8 @@ public final class LayoutComponentsFilter extends Filter {
     public static boolean isHideLibraryItemsEnabled() {
         return Settings.HIDE_LIBRARY_ARTISTS.get()
                 || Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get()
-                || Settings.HIDE_LIBRARY_LIKED_MUSIC.get();
+                || Settings.HIDE_LIBRARY_LIKED_MUSIC.get()
+                || SmartSyncManager.isHidingPlaylist();
     }
 
     /**
@@ -222,7 +230,8 @@ public final class LayoutComponentsFilter extends Filter {
             case EPISODES_FOR_LATER_BROWSE_ID -> Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get();
             case LIKED_MUSIC_BROWSE_ID -> Settings.HIDE_LIBRARY_LIKED_MUSIC.get();
             default -> browseId.startsWith(ARTIST_BROWSE_ID_PREFIX)
-                    && Settings.HIDE_LIBRARY_ARTISTS.get();
+                    ? Settings.HIDE_LIBRARY_ARTISTS.get()
+                    : SmartSyncManager.isHiddenPlaylist(browseId);
         };
         if (hide) {
             Logger.printDebug(() -> "Hiding Library item: " + browseId);
@@ -235,6 +244,36 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static void hideFloatingPlayButton(View view) {
         Utils.hideViewByRemovingFromParentUnderCondition(Settings.HIDE_FLOATING_PLAY_BUTTON, view);
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param view The collapse button, or a view that contains it.
+     */
+    public static void hideCollapseArrow(View view) {
+        if (!Settings.HIDE_PLAYER_ARROWS.get()) return;
+
+        try {
+            if (collapseButtonId == 0) {
+                collapseButtonId = ResourceUtils.getIdIdentifier("player_collapse_button");
+            }
+            // Only the image is hidden, so the button still takes taps and keeps its place.
+            if (view.findViewById(collapseButtonId) instanceof ImageView button) {
+                button.setImageAlpha(0);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideCollapseArrow failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If the arrow next to the song title should not be added.
+     */
+    public static boolean hideTitleArrow() {
+        return Settings.HIDE_PLAYER_ARROWS.get();
     }
 
     /**

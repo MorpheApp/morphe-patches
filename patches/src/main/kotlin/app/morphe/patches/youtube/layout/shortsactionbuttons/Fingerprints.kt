@@ -81,6 +81,20 @@ internal object SetClearScreenStateFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Shows a Short that the app saved by itself in place of the next Short, if the Short playing stays loading.
+ * The first method match checks if the saved Short can be shown.
+ * Only for YouTube 21.23 and newer.
+ */
+internal object ShowSavedShortFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        methodCall(definingClass = "this", parameters = listOf(), returnType = "Z"),
+        string("triggerInjection is not ok"),
+        string("triggerInjection is ok")
+    )
+)
+
 internal object IsClearScreenIncludedFingerprint : Fingerprint(
     definingClass = EXTENSION_CLASS,
     name = "isClearScreenIncluded",

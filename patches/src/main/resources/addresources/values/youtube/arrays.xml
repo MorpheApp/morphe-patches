@@ -212,6 +212,16 @@
     </string-array>
 
     <!-- layout.buttons.navigation.navigationBarPatch -->
+    <string-array name="morphe_you_tab_icon_entries">
+        <item>@string/morphe_you_tab_icon_entry_account_picture</item>
+        <item>@string/morphe_you_tab_icon_entry_generic</item>
+        <item>@string/morphe_you_tab_icon_entry_library</item>
+    </string-array>
+    <string-array name="morphe_you_tab_icon_entry_values">
+        <item>ACCOUNT_PICTURE</item>
+        <item>GENERIC</item>
+        <item>LIBRARY</item>
+    </string-array>
     <string-array name="morphe_navigation_bar_style_entries">
         <item>@string/morphe_navigation_bar_style_entry_1</item>
         <item>@string/morphe_navigation_bar_style_entry_2</item>
@@ -427,6 +437,26 @@
     </string-array>
 
     <!-- layout.theme.themePatch -->
+    <string-array name="morphe_seekbar_color_preset_entries">
+        <item>@string/morphe_seekbar_color_preset_entry_custom</item>
+        <item>@string/morphe_seekbar_color_preset_entry_red</item>
+        <item>@string/morphe_seekbar_color_preset_entry_blue</item>
+        <item>@string/morphe_seekbar_color_preset_entry_blue_teal</item>
+        <item>@string/morphe_seekbar_color_preset_entry_teal</item>
+        <item>@string/morphe_seekbar_color_preset_entry_purple</item>
+        <item>@string/morphe_seekbar_color_preset_entry_amber</item>
+        <item>@string/morphe_seekbar_color_preset_entry_white</item>
+    </string-array>
+    <string-array name="morphe_seekbar_color_preset_entry_values" translatable="false">
+        <item>CUSTOM</item>
+        <item>RED</item>
+        <item>BLUE</item>
+        <item>BLUE_TEAL</item>
+        <item>TEAL</item>
+        <item>PURPLE</item>
+        <item>AMBER</item>
+        <item>WHITE</item>
+    </string-array>
     <!-- 21.30+ also has the Morphe glow Rive animation, and 21.39+ the glow Rive animation.
          Older versions and YT Music use the shared arrays without them. -->
     <string-array name="morphe_splash_screen_style_21_30_entries">
@@ -503,6 +533,16 @@
     </string-array>
 
     <!-- layout.hide.ambientmode.ambientModePatch -->
+    <string-array name="morphe_disable_ambient_mode_where_entries">
+        <item>@string/morphe_disable_ambient_mode_where_entry_never</item>
+        <item>@string/morphe_disable_ambient_mode_where_entry_fullscreen</item>
+        <item>@string/morphe_disable_ambient_mode_where_entry_always</item>
+    </string-array>
+    <string-array name="morphe_disable_ambient_mode_where_entry_values">
+        <item>NEVER</item>
+        <item>FULLSCREEN</item>
+        <item>ALWAYS</item>
+    </string-array>
     <string-array name="morphe_enhanced_ambient_mode_placement_entries">
         <item>@string/morphe_enhanced_ambient_mode_placement_entry_1</item>
         <item>@string/morphe_enhanced_ambient_mode_placement_entry_2</item>
@@ -525,6 +565,26 @@
     </string-array>
 
     <!-- layout.hide.general.hideLayoutComponentsPatch -->
+    <string-array name="morphe_subscribed_channels_bar_entries">
+        <item>@string/morphe_subscribed_channels_bar_entry_show</item>
+        <item>@string/morphe_subscribed_channels_bar_entry_hide_names</item>
+        <item>@string/morphe_subscribed_channels_bar_entry_hide</item>
+    </string-array>
+    <string-array name="morphe_subscribed_channels_bar_entry_values">
+        <item>SHOW</item>
+        <item>HIDE_NAMES</item>
+        <item>HIDE</item>
+    </string-array>
+    <string-array name="morphe_post_like_dislike_buttons_entries">
+        <item>@string/morphe_post_like_dislike_buttons_entry_show</item>
+        <item>@string/morphe_post_like_dislike_buttons_entry_hide_dislike</item>
+        <item>@string/morphe_post_like_dislike_buttons_entry_hide</item>
+    </string-array>
+    <string-array name="morphe_post_like_dislike_buttons_entry_values">
+        <item>SHOW</item>
+        <item>HIDE_DISLIKE</item>
+        <item>HIDE</item>
+    </string-array>
     <string-array name="morphe_hide_expandable_card_entries">
         <item>@string/morphe_hide_expandable_card_entry_1</item>
         <item>@string/morphe_hide_expandable_card_entry_2</item>
@@ -557,6 +617,18 @@
     </string-array>
 
     <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+    <string-array name="morphe_ryd_feed_likes_entries">
+        <item>@string/morphe_ryd_feed_likes_entry_off</item>
+        <item>@string/morphe_ryd_feed_likes_entry_count</item>
+        <item>@string/morphe_ryd_feed_likes_entry_percentage</item>
+        <item>@string/morphe_ryd_feed_likes_entry_both</item>
+    </string-array>
+    <string-array name="morphe_ryd_feed_likes_entry_values">
+        <item>OFF</item>
+        <item>COUNT</item>
+        <item>PERCENTAGE</item>
+        <item>BOTH</item>
+    </string-array>
     <string-array name="morphe_ryd_feed_counts_position_entries">
         <item>@string/morphe_ryd_feed_counts_position_entry_1</item>
         <item>@string/morphe_ryd_feed_counts_position_entry_2</item>
@@ -566,6 +638,51 @@
         <item>NEXT_TO_VIEW_COUNT</item>
         <item>MIDDLE_RIGHT</item>
         <item>TOP_LEFT</item>
+    </string-array>
+
+    <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
+    <string-array name="morphe_portrait_button_shape_entries">
+        <item>@string/morphe_portrait_button_shape_entry_1</item>
+        <item>@string/morphe_portrait_button_shape_entry_2</item>
+        <item>@string/morphe_portrait_button_shape_entry_3</item>
+        <item>@string/morphe_portrait_button_shape_entry_4</item>
+    </string-array>
+    <string-array name="morphe_portrait_button_shape_entry_values">
+        <item>ORIGINAL</item>
+        <item>CIRCLE</item>
+        <item>ROUNDED_SQUARE</item>
+        <item>SQUARE</item>
+    </string-array>
+
+    <string-array name="morphe_portrait_subscriber_count_position_entries">
+        <item>@string/morphe_portrait_subscriber_count_position_name</item>
+        <item>@string/morphe_portrait_subscriber_count_position_side</item>
+        <item>@string/morphe_portrait_subscriber_count_position_under</item>
+    </string-array>
+    <string-array name="morphe_portrait_subscriber_count_position_entry_values">
+        <item>BESIDE_CHANNEL_NAME</item>
+        <item>BESIDE_SUBSCRIBE</item>
+        <item>UNDER_SUBSCRIBE</item>
+    </string-array>
+    <string-array name="morphe_portrait_rating_shape_entries">
+        <item>@string/morphe_portrait_button_shape_entry_1</item>
+        <item>@string/morphe_portrait_control_rounded</item>
+        <item>@string/morphe_portrait_control_rectangle</item>
+    </string-array>
+    <string-array name="morphe_portrait_rating_shape_entry_values">
+        <item>ORIGINAL</item>
+        <item>ROUNDED_RECTANGLE</item>
+        <item>RECTANGLE</item>
+    </string-array>
+    <string-array name="morphe_portrait_subscribe_shape_entries">
+        <item>@string/morphe_portrait_button_shape_entry_1</item>
+        <item>@string/morphe_portrait_control_rounded</item>
+        <item>@string/morphe_portrait_control_rectangle</item>
+    </string-array>
+    <string-array name="morphe_portrait_subscribe_shape_entry_values">
+        <item>ORIGINAL</item>
+        <item>ROUNDED_RECTANGLE</item>
+        <item>RECTANGLE</item>
     </string-array>
 
     <!-- layout.feedcards.feedCardLayoutPatch -->
@@ -624,6 +741,16 @@
         <item>MORPHE</item>
         <item>LOCAL</item>
     </string-array>
+    <string-array name="morphe_native_queue_thumbnail_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_native_queue_thumbnail_entry_play_last</item>
+        <item>@string/morphe_native_queue_thumbnail_entry_play_next</item>
+    </string-array>
+    <string-array name="morphe_native_queue_thumbnail_entry_values">
+        <item>OFF</item>
+        <item>PLAY_LAST</item>
+        <item>PLAY_NEXT</item>
+    </string-array>
 
     <!-- layout.captions.autoCaptionsPatch -->
     <string-array name="morphe_auto_captions_style_entries">
@@ -639,168 +766,6 @@
         <item>BOTH_DISABLED</item>
         <item>WITH_VOLUME_ONLY</item>
         <item>WITHOUT_VOLUME_ONLY</item>
-    </string-array>
-
-    <!-- interaction.posttranslate.postTranslatePatch -->
-    <string-array name="morphe_post_translate_language_entries">
-        <item>@string/morphe_language_DEFAULT</item>
-        <item>한국어</item>
-        <item>English</item>
-        <item>日本語</item>
-        <item>Afrikaans</item>
-        <item>Azərbaycan</item>
-        <item>Bahasa Melayu</item>
-        <item>Basa Jawa</item>
-        <item>Basa Sunda</item>
-        <item>Bokmål</item>
-        <item>Български</item>
-        <item>Bosanski</item>
-        <item>Català</item>
-        <item>Čeština</item>
-        <item>Српски</item>
-        <item>Cymraeg</item>
-        <item>Dansk</item>
-        <item>Deutsch</item>
-        <item>Eesti</item>
-        <item>Ελληνικά</item>
-        <item>Español</item>
-        <item>Filipino</item>
-        <item>Français</item>
-        <item>Gaeilge</item>
-        <item>Galego</item>
-        <item>Hrvatski</item>
-        <item>Indonesia</item>
-        <item>isiZulu</item>
-        <item>Íslenska</item>
-        <item>Italiano</item>
-        <item>Kiswahili</item>
-        <item>Қазақша</item>
-        <item>Latviešu</item>
-        <item>Lietuvių</item>
-        <item>Македонски</item>
-        <item>Magyar</item>
-        <item>Malti</item>
-        <item>Монгол</item>
-        <item>Nederlands</item>
-        <item>Oʻzbekcha</item>
-        <item>Polski</item>
-        <item>Português (Brasil)</item>
-        <item>Português (Portugal)</item>
-        <item>Română</item>
-        <item>Shqip</item>
-        <item>Slovenčina</item>
-        <item>Slovenščina</item>
-        <item>Soomaali</item>
-        <item>Suomi</item>
-        <item>Svenska</item>
-        <item>Tiếng Việt</item>
-        <item>Türkçe</item>
-        <item>Русский</item>
-        <item>Українська</item>
-        <item>አማርኛ</item>
-        <item>বাংলা</item>
-        <item>ગુજરાતી</item>
-        <item>हिन्दी</item>
-        <item>ᐃᓄᒃᑎᑐᑦ</item>
-        <item>ქართული</item>
-        <item>ភាសាខ្មែរ</item>
-        <item>ಕನ್ನಡ</item>
-        <item>ລາວ</item>
-        <item>മലയാളം</item>
-        <item>मराठी</item>
-        <item>မြန်မာစာ</item>
-        <item>नेपाली</item>
-        <item>සිංහල</item>
-        <item>தமிழ்</item>
-        <item>తెలుగు</item>
-        <item>ไทย</item>
-        <item>中文 (简体)</item>
-        <item>中文 (繁體)</item>
-        <item>العربية</item>
-        <item>فارسی</item>
-        <item>עברית</item>
-        <item>پښتو</item>
-        <item>اردو</item>
-    </string-array>
-    <string-array name="morphe_post_translate_language_entry_values">
-        <item>default</item>
-        <item>ko</item>
-        <item>en</item>
-        <item>ja</item>
-        <item>af</item>
-        <item>az</item>
-        <item>ms</item>
-        <item>jv</item>
-        <item>su</item>
-        <item>nb</item>
-        <item>bg</item>
-        <item>bs</item>
-        <item>ca</item>
-        <item>cs</item>
-        <item>sr</item>
-        <item>cy</item>
-        <item>da</item>
-        <item>de</item>
-        <item>et</item>
-        <item>el</item>
-        <item>es</item>
-        <item>fil</item>
-        <item>fr</item>
-        <item>ga</item>
-        <item>gl</item>
-        <item>hr</item>
-        <item>id</item>
-        <item>zu</item>
-        <item>is</item>
-        <item>it</item>
-        <item>sw</item>
-        <item>kk</item>
-        <item>lv</item>
-        <item>lt</item>
-        <item>mk</item>
-        <item>hu</item>
-        <item>mt</item>
-        <item>mn</item>
-        <item>nl</item>
-        <item>uz</item>
-        <item>pl</item>
-        <item>pt-BR</item>
-        <item>pt-PT</item>
-        <item>ro</item>
-        <item>sq</item>
-        <item>sk</item>
-        <item>sl</item>
-        <item>so</item>
-        <item>fi</item>
-        <item>sv</item>
-        <item>vi</item>
-        <item>tr</item>
-        <item>ru</item>
-        <item>uk</item>
-        <item>am</item>
-        <item>bn</item>
-        <item>gu</item>
-        <item>hi</item>
-        <item>iu</item>
-        <item>ka</item>
-        <item>km</item>
-        <item>kn</item>
-        <item>lo</item>
-        <item>ml</item>
-        <item>mr</item>
-        <item>my</item>
-        <item>ne</item>
-        <item>si</item>
-        <item>ta</item>
-        <item>te</item>
-        <item>th</item>
-        <item>zh-CN</item>
-        <item>zh-TW</item>
-        <item>ar</item>
-        <item>fa</item>
-        <item>he</item>
-        <item>ps</item>
-        <item>ur</item>
     </string-array>
 
     <!-- interaction.autoplay.autoplayControlPatch -->
@@ -842,11 +807,13 @@
         <item>@string/morphe_fullscreen_video_alignment_entry_top</item>
         <item>@string/morphe_fullscreen_video_alignment_entry_center</item>
         <item>@string/morphe_fullscreen_video_alignment_entry_bottom</item>
+        <item>@string/morphe_fullscreen_video_alignment_entry_automatic</item>
     </string-array>
     <string-array name="morphe_fullscreen_video_alignment_entry_values">
         <item>TOP</item>
         <item>CENTER</item>
         <item>BOTTOM</item>
+        <item>AUTOMATIC</item>
     </string-array>
 
     <!-- layout.player.fullscreen.exitFullscreenPatch -->
@@ -1105,6 +1072,16 @@
     </string-array>
 
     <!-- video.codecs.disableVideoCodecsPatch -->
+    <string-array name="morphe_hdr_video_entries">
+        <item>@string/morphe_hdr_video_entry_default</item>
+        <item>@string/morphe_hdr_video_entry_disable</item>
+        <item>@string/morphe_hdr_video_entry_force</item>
+    </string-array>
+    <string-array name="morphe_hdr_video_entry_values">
+        <item>DEFAULT</item>
+        <item>DISABLE</item>
+        <item>FORCE</item>
+    </string-array>
     <string-array name="morphe_video_codec_entries">
         <item>@string/morphe_video_codec_entry_default</item>
         <item>@string/morphe_video_codec_entry_vp9</item>
@@ -1309,6 +1286,44 @@
         <item>openrouter</item>
         <item>mymemory</item>
     </string-array>
+    <string-array name="morphe_vot_yandex_server_entries">
+        <item>@string/morphe_vot_yandex_server_direct</item>
+        <item>@string/morphe_vot_yandex_server_vtrans</item>
+        <item>@string/morphe_vot_yandex_server_toil_dump</item>
+        <item>@string/morphe_vot_openrouter_model_custom</item>
+    </string-array>
+    <string-array name="morphe_vot_yandex_server_entry_values">
+        <item>DIRECT</item>
+        <item>VTRANS</item>
+        <item>TOIL_DUMP</item>
+        <item>CUSTOM</item>
+    </string-array>
+    <string-array name="morphe_vot_yandex_source_language_entries">
+        <item>@string/morphe_video_quality_default_entry_1</item>
+        <item>Deutsch</item>
+        <item>English</item>
+        <item>Español</item>
+        <item>Français</item>
+        <item>Italiano</item>
+        <item>Русский</item>
+        <item>العربية</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>中文</item>
+    </string-array>
+    <string-array name="morphe_vot_yandex_source_language_entry_values">
+        <item>auto</item>
+        <item>de</item>
+        <item>en</item>
+        <item>es</item>
+        <item>fr</item>
+        <item>it</item>
+        <item>ru</item>
+        <item>ar</item>
+        <item>ja</item>
+        <item>ko</item>
+        <item>zh</item>
+    </string-array>
 
     <!-- layout.player.icons.playerIconStylePatch -->
     <string-array name="morphe_player_icon_style_entries">
@@ -1453,6 +1468,16 @@
         <item>TEXT_ONLY</item>
         <item>EMOJI_ONLY</item>
     </string-array>
+    <string-array name="morphe_niconico_comments_timed_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_niconico_comments_timed_entry_without_chat</item>
+        <item>@string/morphe_niconico_comments_timed_entry_replay</item>
+    </string-array>
+    <string-array name="morphe_niconico_comments_timed_entry_values">
+        <item>OFF</item>
+        <item>WITHOUT_CHAT</item>
+        <item>WITHOUT_CHAT_AND_REPLAY</item>
+    </string-array>
 
     <!-- interaction.pictureinpicture.changePipActionsPatch -->
     <string-array name="morphe_pip_action_entries">
@@ -1526,6 +1551,24 @@
         <item>VP9</item>
         <item>AV1</item>
     </string-array>
+    <string-array name="morphe_cast_ad_free_min_quality_entries">
+        <item>@string/morphe_cast_ad_free_min_quality_entry_none</item>
+        <item>360p</item>
+        <item>480p</item>
+        <item>720p</item>
+        <item>1080p</item>
+        <item>1440p</item>
+        <item>2160p (4K)</item>
+    </string-array>
+    <string-array name="morphe_cast_ad_free_min_quality_entry_values" translatable="false">
+        <item>NONE</item>
+        <item>P360</item>
+        <item>P480</item>
+        <item>P720</item>
+        <item>P1080</item>
+        <item>P1440</item>
+        <item>P2160</item>
+    </string-array>
     <string-array name="morphe_cast_ad_free_quality_entries">
         <item>2160p (4K)</item>
         <item>1440p</item>
@@ -1578,5 +1621,77 @@
         <item>#00D4E6</item>
         <item>custom</item>
         <item>ambient</item>
+    </string-array>
+
+    <!-- layout.statusbar.hideStatusBarPatch -->
+    <string-array name="morphe_hide_status_bar_mode_entries">
+        <item>@string/morphe_hide_status_bar_mode_entry_never</item>
+        <item>@string/morphe_hide_status_bar_mode_entry_tabletop</item>
+        <item>@string/morphe_hide_status_bar_mode_entry_always</item>
+    </string-array>
+    <string-array name="morphe_hide_status_bar_mode_entry_values">
+        <item>NEVER</item>
+        <item>TABLETOP</item>
+        <item>ALWAYS</item>
+    </string-array>
+
+    <!-- video.speed.button.playbackSpeedButtonPatch -->
+    <string-array name="morphe_playback_speed_button_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_playback_speed_button_entry_menu</item>
+        <item>@string/morphe_playback_speed_button_entry_cycle</item>
+    </string-array>
+    <string-array name="morphe_playback_speed_button_entry_values">
+        <item>OFF</item>
+        <item>MENU</item>
+        <item>CYCLE</item>
+    </string-array>
+
+    <!-- video.quality.videoQualityDialogButtonPatch -->
+    <string-array name="morphe_video_quality_button_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_video_quality_button_entry_label</item>
+        <item>@string/morphe_video_quality_button_entry_resolution</item>
+    </string-array>
+    <string-array name="morphe_video_quality_button_entry_values">
+        <item>OFF</item>
+        <item>LABEL</item>
+        <item>RESOLUTION</item>
+    </string-array>
+
+    <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+    <string-array name="morphe_feed_thumbnail_scrub_mode_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_feed_thumbnail_scrub_mode_entry_preview</item>
+        <item>@string/morphe_feed_thumbnail_scrub_mode_entry_open</item>
+    </string-array>
+    <string-array name="morphe_feed_thumbnail_scrub_mode_entry_values">
+        <item>OFF</item>
+        <item>PREVIEW</item>
+        <item>PREVIEW_AND_OPEN</item>
+    </string-array>
+
+    <!-- layout.player.fullscreen.fullscreenVideoScalePatch -->
+    <string-array name="morphe_fullscreen_video_scale_button_mode_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_disable_ambient_mode_where_entry_fullscreen</item>
+        <item>@string/morphe_disable_ambient_mode_where_entry_always</item>
+    </string-array>
+    <string-array name="morphe_fullscreen_video_scale_button_mode_entry_values">
+        <item>OFF</item>
+        <item>FULLSCREEN</item>
+        <item>ALWAYS</item>
+    </string-array>
+
+    <!-- interaction.postimages.openPostImagesFullscreenPatch -->
+    <string-array name="morphe_feed_post_text_entries">
+        <item>@string/morphe_feed_post_text_entry_default</item>
+        <item>@string/morphe_feed_post_text_entry_expand</item>
+        <item>@string/morphe_feed_post_text_entry_full</item>
+    </string-array>
+    <string-array name="morphe_feed_post_text_entry_values">
+        <item>DEFAULT</item>
+        <item>EXPAND</item>
+        <item>FULL</item>
     </string-array>
 </resources>

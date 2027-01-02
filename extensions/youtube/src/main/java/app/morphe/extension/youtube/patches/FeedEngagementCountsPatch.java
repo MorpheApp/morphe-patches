@@ -8,10 +8,8 @@
 package app.morphe.extension.youtube.patches;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
@@ -62,8 +60,9 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class FeedEngagementCountsPatch {
 
     private static final boolean RYD_ENABLED = Settings.RYD_ENABLED.get();
-    private static final boolean LIKE_COUNT = RYD_ENABLED && Settings.RYD_FEED_LIKE_COUNT.get();
-    private static final boolean LIKE_RATIO = RYD_ENABLED && Settings.RYD_FEED_LIKE_RATIO.get();
+    private static final FeedLikes FEED_LIKES = RYD_ENABLED ? Settings.RYD_FEED_LIKES.get() : FeedLikes.OFF;
+    private static final boolean LIKE_COUNT = FEED_LIKES == FeedLikes.COUNT || FEED_LIKES == FeedLikes.BOTH;
+    private static final boolean LIKE_RATIO = FEED_LIKES == FeedLikes.PERCENTAGE || FEED_LIKES == FeedLikes.BOTH;
     public static final boolean ENABLED = LIKE_COUNT || LIKE_RATIO;
     /**
      * If the counts are shown in one row at the bottom of the thumbnail, right after the view count badge,
@@ -84,6 +83,16 @@ public final class FeedEngagementCountsPatch {
     public static boolean isAtTopLeft(View view) {
         return ENABLED && !NEXT_TO_VIEW_COUNT && !MIDDLE_RIGHT
                 && !FeedViewCountPatch.isRtl(view);
+    }
+
+    /**
+     * What is shown on the thumbnails.
+     */
+    public enum FeedLikes {
+        OFF,
+        COUNT,
+        PERCENTAGE,
+        BOTH
     }
 
     /**
@@ -381,7 +390,6 @@ public final class FeedEngagementCountsPatch {
         @Nullable
         private Runnable failedFetchRetry;
         private int failedFetchRetries;
-        private int alpha = 255;
         /**
          * False after the card was detached, such as when the feed reuses it for another video.
          * Nothing is drawn until the card is checked again, so the counts of the previous video
@@ -1032,6 +1040,7 @@ public final class FeedEngagementCountsPatch {
             if (added) {
                 host.getOverlay().remove(this);
                 added = false;
+                glass.onBadgeRemoved();
             }
         }
 
@@ -1043,6 +1052,7 @@ public final class FeedEngagementCountsPatch {
             final boolean loading = isLoading();
             if (!confirmed || (!hasContent() && !loading)) {
                 drawn = null;
+                glass.onBadgeRemoved();
                 return;
             }
             drawn = getDrawn(loading);
@@ -1189,6 +1199,9 @@ public final class FeedEngagementCountsPatch {
         private void drawBackground(Canvas canvas) {
             View host = hostRef.get();
             if (host == null || !glass.draw(canvas, host, rect, radii, 0, 0, 255)) {
+                if (row) {
+                    GlassThumbnailBadgesPatch.roundWithoutGlass(radii, rect.height());
+                }
                 backgroundPath.reset();
                 backgroundPath.addRoundRect(rect, radii, Path.Direction.CW);
                 canvas.drawPath(backgroundPath, backgroundPaint);
@@ -1269,22 +1282,6 @@ public final class FeedEngagementCountsPatch {
 
                 canvas.drawText(ratioText, x, baseline, rowPaint);
             }
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-            this.alpha = alpha;
-            invalidateSelf();
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 }

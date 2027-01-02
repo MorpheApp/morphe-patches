@@ -42,6 +42,7 @@ import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
+import app.morphe.extension.music.patches.lyrics.model.LyricsScrollAnimation;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.preference.LyricsTargetLanguagePreference;
 import app.morphe.extension.shared.ui.Dim;
@@ -65,20 +66,31 @@ public final class LyricsViewSupport {
     static final TimeInterpolator EASE =
             new PathInterpolator(0.25f, 0.1f, 0.25f, 1f);
     private static final float FOOTER_ALPHA = 0.6f;
-    private static final long HIGHLIGHT_FADE_DURATION_MILLISECONDS = 320;
     private static final String LYRICS_SOURCE_KEY = "morphe_music_lyrics_source_label";
     private static final float FOOTER_TEXT_SIZE_SP = 16;
-    private static final float BACKGROUND_TEXT_SIZE_FACTOR = 0.7f;
-    private static final float SECTION_TAG_TEXT_SIZE_FACTOR = 0.42f;
-    private static final float SECTION_DOT_INSET_FACTOR = 0.18f;
+    static long HIGHLIGHT_FADE_DURATION_MILLISECONDS = 320;
+    static float BACKGROUND_TEXT_SIZE_FACTOR = 0.7f;
+    static float SECTION_TAG_TEXT_SIZE_FACTOR = 0.42f;
+    static float SECTION_DOT_INSET_FACTOR = 0.18f;
     private static final ArgbEvaluator BUTTON_COLOR_EVALUATOR = new ArgbEvaluator();
 
     static void onTuningChanged() {
-        LyricsTuningConfig.Scale sc = LyricsTuningConfig.get().scale();
+        LyricsTuningConfig config = LyricsTuningConfig.get();
+        LyricsTuningConfig.Scale sc = config.scale();
         ACTIVE_LINE_SCALE = sc.activeLine();
         INACTIVE_LINE_SCALE = sc.inactiveLine();
         INACTIVE_LINE_ALPHA = sc.inactiveAlpha();
         BROWSING_LINE_ALPHA = sc.browseAlpha();
+        LyricsTuningConfig.Typography typo = config.typography();
+        HIGHLIGHT_FADE_DURATION_MILLISECONDS = typo.highlightFadeMs();
+        BACKGROUND_TEXT_SIZE_FACTOR = typo.backgroundTextSizeFactor();
+        SECTION_TAG_TEXT_SIZE_FACTOR = typo.sectionTagTextSizeFactor();
+        SECTION_DOT_INSET_FACTOR = typo.sectionDotInsetFactor();
+        LyricsTuningConfig.Blur blur = config.blur();
+        BLUR_ANIMATION_DURATION_MS = blur.animationDurationMs();
+        NEAR_LINE_BLUR_EM = blur.nearBlurEm();
+        FAR_LINE_BLUR_EM = blur.farBlurEm();
+        BLUR_EFFECT_CACHE.clear();
     }
 
     private LyricsViewSupport() {
@@ -86,12 +98,16 @@ public final class LyricsViewSupport {
 
     /** Bolds a paint for lyrics (using the active custom lyrics font when set). */
     static void applyLyricsBoldPaint(Paint paint) {
-        paint.setTypeface(LyricsFontManager.mainTypeface());
+        applyLyricsBoldPaint(paint, false);
+    }
+
+    static void applyLyricsBoldPaint(Paint paint, boolean fullscreen) {
+        paint.setTypeface(LyricsFontManager.mainTypeface(fullscreen));
         paint.setFlags(paint.getFlags()
                 | Paint.ANTI_ALIAS_FLAG
                 | Paint.SUBPIXEL_TEXT_FLAG
                 | Paint.LINEAR_TEXT_FLAG);
-        paint.setFontVariationSettings(LyricsFontManager.mainFontVariation());
+        paint.setFontVariationSettings(LyricsFontManager.mainFontVariation(fullscreen));
         paint.setFakeBoldText(false);
     }
 
@@ -297,9 +313,8 @@ public final class LyricsViewSupport {
         return a[idx];
     }
 
-    /** Relaxed scrolling only applies on top of spring scrolling. */
     static boolean isRelaxScrollEnabled() {
-        return Settings.LYRICS_SPRING_SCROLL.get() && Settings.LYRICS_RELAX_SCROLL.get();
+        return Settings.LYRICS_SCROLL_ANIMATION.get() == LyricsScrollAnimation.RELAXED;
     }
 
     /** Relaxed scrolling keeps inactive lines full size. */
@@ -390,10 +405,10 @@ public final class LyricsViewSupport {
         view.setScaleY(scale);
     }
 
-    static void applyFooterStyle(TextView footer) {
+    static void applyFooterStyle(TextView footer, boolean fullscreen) {
         footer.setTextSize(TypedValue.COMPLEX_UNIT_SP, FOOTER_TEXT_SIZE_SP);
         footer.setTextColor(LyricsColors.secondaryTextColor());
-        footer.setTypeface(LyricsFontManager.regularOrMainTypeface());
+        footer.setTypeface(LyricsFontManager.regularOrMainTypeface(fullscreen));
         // The secondary color alone is brighter than the app draws this line, which
         // sits dimmer than even the inactive lyrics above it.
         footer.setAlpha(FOOTER_ALPHA);
@@ -449,17 +464,13 @@ public final class LyricsViewSupport {
                 : textSize;
     }
 
-    static int currentTextSizeSp(boolean fullscreen) {
+    public static int currentTextSizeSp(boolean fullscreen) {
         boolean separate = Settings.LYRICS_TEXT_COLOR_SEPARATE.get();
         return (fullscreen && separate ? Settings.LYRICS_FULLSCREEN_TEXT_SIZE : Settings.LYRICS_TEXT_SIZE).get();
     }
 
     static int sectionTagTextSizeSp(int textSizeSp) {
         return Math.round(textSizeSp * SECTION_TAG_TEXT_SIZE_FACTOR);
-    }
-
-    static int scaledPixels(Context context, float factor) {
-        return scaledPixels(context, factor, Settings.LYRICS_TEXT_SIZE.get());
     }
 
     static int scaledPixels(Context context, float factor, int textSizeSp) {
@@ -476,7 +487,7 @@ public final class LyricsViewSupport {
      * Trailing padding that puts the visible ink of a single-line label as far from the right
      * edge as its leading ink sits from the left. A TextView line is measured with the trailing
      * letter-spacing advance and with glyph bearings, so equal numeric paddings leave the text
-     * optically off centre. The caller supplies the measured advance and the paint's ink bounds.
+     * optically off center. The caller supplies the measured advance and the paint's ink bounds.
      */
     static int opticalTrailingPadding(int leadingPx, float advancePx,
                                       int inkLeftPx, int inkRightPx) {
@@ -484,7 +495,7 @@ public final class LyricsViewSupport {
     }
 
     static int sectionDotInset(Context context) {
-        return scaledPixels(context, SECTION_DOT_INSET_FACTOR);
+        return scaledPixels(context, SECTION_DOT_INSET_FACTOR, Settings.LYRICS_TEXT_SIZE.get());
     }
 
     static void fadeDualButtonOut(View button) {
@@ -672,11 +683,11 @@ public final class LyricsViewSupport {
         }
     }
 
-    private static final long BLUR_ANIMATION_DURATION_MS = 300L;
+    private static long BLUR_ANIMATION_DURATION_MS = 300L;
     /** Blur of the lines next to the sung one, relative to the text size. */
-    private static final float NEAR_LINE_BLUR_EM = 0.035f;
+    private static float NEAR_LINE_BLUR_EM = 0.035f;
     /** Blur of every line further away. */
-    private static final float FAR_LINE_BLUR_EM = 0.070f;
+    private static float FAR_LINE_BLUR_EM = 0.070f;
     private static final SparseArray<RenderEffect> BLUR_EFFECT_CACHE = new SparseArray<>(32);
 
     /** {@return the blur radius of an inactive line this many lines from the sung one} */

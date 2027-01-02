@@ -18,6 +18,7 @@ import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerTyp
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.MODERN_3;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.MODERN_4;
 
+import android.app.Activity;
 import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.graphics.Rect;
@@ -40,6 +41,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
 import app.morphe.extension.youtube.patches.playback.PlaybackSessionPatch;
 import app.morphe.extension.youtube.patches.playback.RestoredMiniplayerControls;
 import app.morphe.extension.youtube.settings.Settings;
@@ -151,6 +153,25 @@ public final class MiniplayerPatch {
      */
     @Nullable
     private static MiniplayerCorners lastCorners;
+
+    /**
+     * Size of the area the miniplayer was last laid out in, which the system bars and the navigation bar also change.
+     */
+    private static int lastAreaWidth;
+    private static int lastAreaHeight;
+    /**
+     * Smallest side of the window when the area last changed. The default width of the miniplayer
+     * depends on the smallest side, which a rotation does not change.
+     */
+    private static int lastWindowSmallestWidthDp;
+    /**
+     * If the window has a new smallest side since the area last changed.
+     */
+    private static boolean windowSizeChanged;
+    /**
+     * The last default width the app calculated. The user can set another width.
+     */
+    private static int defaultMiniplayerWidth;
 
     static {
         // YT appears to use the device screen dip width, plus an unknown fixed horizontal padding size.
@@ -362,6 +383,55 @@ public final class MiniplayerPatch {
 
     /**
      * Injection point.
+     */
+    public static void onDefaultWidthCalculated(int width) {
+        defaultMiniplayerWidth = width;
+    }
+
+    /**
+     * Injection point.
+     * Called before the miniplayer is laid out in an area that can have a new size.
+     */
+    public static void onMiniplayerLayout(int areaWidth, int areaHeight) {
+        try {
+            windowSizeChanged = false;
+            if (lastAreaWidth == areaWidth && lastAreaHeight == areaHeight) return;
+
+            Activity activity = Utils.getActivity();
+            if (activity == null) return;
+            final int smallestWidthDp = activity.getResources().getConfiguration().smallestScreenWidthDp;
+            windowSizeChanged = lastWindowSmallestWidthDp != smallestWidthDp;
+
+            final int previousWidth = lastAreaWidth;
+            final int previousHeight = lastAreaHeight;
+            final boolean changed = windowSizeChanged;
+            Logger.printDebug(() -> "Miniplayer area changed from: " + previousWidth + "x" + previousHeight
+                    + " to: " + areaWidth + "x" + areaHeight + " smallest side of the window: "
+                    + smallestWidthDp + "dp changed: " + changed + " default width: " + defaultMiniplayerWidth);
+
+            lastAreaWidth = areaWidth;
+            lastAreaHeight = areaHeight;
+            lastWindowSmallestWidthDp = smallestWidthDp;
+        } catch (Exception ex) {
+            Logger.printException(() -> "onMiniplayerLayout failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     * The app calculates the default width again only if the miniplayer does not fit in the area.
+     */
+    public static int getMiniplayerWidthToFit(int width) {
+        if (windowSizeChanged && width == defaultMiniplayerWidth) {
+            Logger.printDebug(() -> "Calculating the default miniplayer width again: " + width);
+            return Integer.MAX_VALUE;
+        }
+
+        return width;
+    }
+
+    /**
+     * Injection point.
      * Keeps the miniplayer at its height when the layout changes, such as when scrolling.
      *
      * @param bounds The new rect of the miniplayer.
@@ -567,12 +637,12 @@ public final class MiniplayerPatch {
 
         @Override
         public boolean isAvailable() {
-            return super.isAvailable() && Settings.NAVIGATION_BAR_GLASS.get();
+            return super.isAvailable() && GlassStyle.isShown(Settings.NAVIGATION_BAR_GLASS);
         }
 
         @Override
         public List<Setting<?>> getParentSettings() {
-            return List.of(Settings.MINIPLAYER_TYPE, Settings.NAVIGATION_BAR_GLASS);
+            return List.of(Settings.GLASS_STYLE, Settings.MINIPLAYER_TYPE, Settings.NAVIGATION_BAR_GLASS);
         }
     }
 

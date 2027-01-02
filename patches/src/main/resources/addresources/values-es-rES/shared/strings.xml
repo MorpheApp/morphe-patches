@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Subir</string>
   <string name="morphe_settings_move_down">Bajar</string>
   <string name="morphe_settings_color_invalid">Color no válido</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">No es un número: %s</string>
   <string name="morphe_settings_restart_title">Reinicio necesario</string>
   <string name="morphe_settings_restart_dialog_message">Reinicia la aplicación para que este cambio surta efecto</string>
   <string name="morphe_settings_restart">Reiniciar</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Buscar ajustes</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s de %2$s activados</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Depende de: %s</string>
+  <string name="morphe_settings_depends_on_title">Depende de</string>
   <string name="morphe_settings_search_bar_hint">Buscar %s</string>
   <string name="morphe_settings_search_idle_description">Buscar en los ajustes de Morphe</string>
   <string name="morphe_settings_screen_info_title">Acerca de</string>
@@ -98,9 +103,9 @@ Para traducir nuevos idiomas o mejorar las traducciones existentes, visita morph
 
 Los datos privados son como una contraseña y nunca deben compartirse"</string>
   <string name="morphe_settings_copy_too_large_title">Ajustes demasiado grandes para copiar</string>
-  <string name="morphe_settings_copy_too_large_message">"Tus ajustes son demasiado grandes para que algunos teclados los copien, y parte de los ajustes podrían perderse.
+  <string name="morphe_settings_copy_too_large_message">"Tus ajustes son demasiado extensos para que algunos teclados los copien y es posible que se pierda parte de la configuración.
 
-Exporta los ajustes a un archivo para guardarlos todos, o copia sin los ajustes más grandes."</string>
+Exporta los ajustes a un archivo para guardarlos todos, o cópialos sin los ajustes más extensos"</string>
   <string name="morphe_settings_copy_without_large">Copiar sin los más grandes</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Ajustes copiados, excluyendo: %s</string>
@@ -252,7 +257,7 @@ Por favor, actualiza MicroG a la última versión v%2$s"</string>
 
 %s
 
-Pulsa para desinstalarlo, luego vuelve a abrir esta aplicación e instala MicroG RE"</string>
+Pulsa para desinstalarlo, luego vuelve a abrir esta aplicación e instala Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Desinstalar</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG no tiene permiso para ejecutarse en segundo plano.
@@ -376,7 +381,7 @@ Si deseas disfrutar de una experiencia sin problemas, &lt;b&gt;desinstala&lt;/b&
   <string name="morphe_settings_assistant_model_download_failed">Error al descargar. Comprueba tu conexión e inténtalo de nuevo</string>
   <string name="morphe_settings_assistant_model_no_space">Almacenamiento insuficiente. La descarga requiere %s libres</string>
   <string name="morphe_settings_assistant_no_match">Morphe aún no puede hacer eso</string>
-  <string name="morphe_settings_assistant_reason_match">Coincide con “%s”</string>
+  <string name="morphe_settings_assistant_reason_match">Coincide con \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Mencionado por %s arriba</string>
   <string name="morphe_settings_assistant_more">Otros ajustes que podrían ayudar</string>
   <string name="morphe_settings_assistant_builtin_header">En los ajustes propios de %s</string>

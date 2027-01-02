@@ -62,7 +62,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_custom_entry">Tilpasset</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_title">Nedlastinger</string>
-  <string name="morphe_download_mode_title">Nedlastingmodus</string>
+  <string name="morphe_download_mode_title">Nedlastingsmodus</string>
   <string name="morphe_download_mode_entry_default">Standard</string>
   <string name="morphe_download_mode_entry_in_app">Nedlasting i appen</string>
   <string name="morphe_download_mode_entry_external">Ekstern nedlaster</string>
@@ -97,9 +97,9 @@ Verifiser at pakkenavnet er korrekt og appen er installert"</string>
   <string name="morphe_custom_branding_icon_entry_3">Morphe mørk</string>
   <string name="morphe_custom_branding_icon_entry_4">Morphe lys</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe lek lett</string>
+  <string name="morphe_custom_branding_icon_entry_5">Morphe spill lys</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe lek svart</string>
+  <string name="morphe_custom_branding_icon_entry_6">Morphe spill svart</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Tilpass</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Dette endrer ikonet som vises i appstarteren din.
@@ -117,7 +117,7 @@ For å endre ikonet overalt, må du patche på nytt og endre patch-alternativet 
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe spill</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
   <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe-varsel</string>
-  <string name="morphe_check_watch_history_domain_name_dialog_message">Tittelisten din blir ikke lagret.&lt;br&gt;&lt;br&gt;Dette skyldes mest sannsynlig en DNS-reklameblokker eller et nettverksproxy&lt;br&gt;&lt;br&gt;For å løse dette, legg til &lt;b&gt;s.youtube.com&lt;/b&gt; i hvitlisten eller skru av alle DNS-blokkerer og proxyer</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_message">Seerhistorikken din blir ikke lagret.&lt;br&gt;&lt;br&gt;Dette skyldes mest sannsynlig en DNS-reklameblokker eller et nettverksproxy&lt;br&gt;&lt;br&gt;For å løse dette, legg til &lt;b&gt;s.youtube.com&lt;/b&gt; i hvitlisten eller skru av alle DNS-blokkerer og proxyer</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Forfalske videostrømmer</string>
   <string name="morphe_spoof_video_streams_screen_summary">Konfigurer klient-spoofing for å unngå avspillingsproblemer</string>
@@ -139,14 +139,14 @@ Gjør %2$s til standardklient?"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView er slått av eller ikke installert.
 
-Videovilkåring krever Android System WebView. Slå det på og oppdater til nyeste versjon.
+Videoavspilling krever Android System WebView. Slå den på og oppdater den til nyeste versjon.
 
-Trykk OK for å åpne Android System WebView."</string>
+Trykk OK for å åpne Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView er utdatert (versjon %s).
 
 Videoavspilling kan feile frem til Android System WebView er oppdatert til nyeste versjon.
 
-Trykk OK for å åpne Android System WebView."</string>
+Trykk OK for å åpne Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView er ikke installert. Installer det for å fikse videoavspilling</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -157,7 +157,7 @@ Trykk OK for å åpne Android System WebView."</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Skriptletter for JavaScript-motor</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript-kode som kjøres i WebView-en sin JavaScript-motor (V8), før spillerens JavaScript lastes inn
 
-Motoren deobfuskere kun videostrømmene til klientene som krever det"</string>
+Motoren deobfuskerer kun videostrømmene til klientene som krever det"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Skriptletter for JavaScript-motor mislyktes: %s</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Skriptletter for nettsider</string>
@@ -168,7 +168,7 @@ En feil kan stoppe videostrømmene til disse klientene"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Kjøres én gang på hver side, når siden begynner å lastes, før spilleren på siden
 // En feil vises i et varsel. Start appen på nytt etter en endring
 
-// Set en verdi før spilleren på siden leser den
+// Angi en verdi før spilleren på siden leser den
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
 // Pakk inn en funksjon på siden, for eksempel nettverksforespørsler
@@ -258,9 +258,12 @@ Trykk fortsett nedenfor for å logge på"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Skjuler forrige- og neste-knappene i medievarslingen, på låseskjermen og i hodetelefonkontrollene.</string>
   <string name="morphe_disable_notification_media_seekbar_title">Deaktiver søkebjelken</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Forhindrer at søkebjelken kan dras på låseskjermen og i varslingspanelet.</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Søk med forrige &amp; neste-knapper</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Gjør knappene for varsler og låseskjerm slik at de spoler frem og tilbake i stedet for å bytte spor</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Endrer kontrollene for meldinger om medieavspilling, låseskjerm og hodetelefoner til å søke i stedet for å bytte videoer</string>
+  <string name="morphe_notification_media_prev_next_title">Forrige- og neste-knapper</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Får varslings- og låseskjermknappene til å hoppe fremover og bakover i stedet for å bytte spor</string>
+  <string name="morphe_notification_media_prev_next_summary">For mediavarslingen, låseskjermen og hodetelefonkontrollene</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Bytt videoer</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Spol tilbake og fremover</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Skjul</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Tilbakespolingslengde</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Antall sekunder å tilbakespole med Forrige-knappen</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Fremoverspolingslengde</string>
@@ -277,6 +280,10 @@ Trykk fortsett nedenfor for å logge på"</string>
   <string name="morphe_disable_drc_audio_stream_summary">Spiller originallyden i stedet for versjonen med komprimert dynamisk område</string>
   <string name="morphe_disable_loudness_normalization_title">Deaktiver lydstyrkenormalisering</string>
   <string name="morphe_disable_loudness_normalization_summary">Spiller høy lyd med originalt volum i stedet for å senke den til et standardnivå</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Ignorer lydfokus</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Miks lyden med musikk, spill, podcaster eller en strøm fra en annen app uten at den ene pauser den andre</string>
+  <string name="morphe_ignore_audio_focus_summary">Spilles samtidig som andre apper som spiller av eller tar opp lyd. Avspilling pauses heller ikke for telefonsamtaler eller alarmer</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Tving originalt lydspråk</string>
   <string name="morphe_force_original_audio_summary">Spiller alltid av videoens originale lydspor i stedet for en dubbet versjon</string>
@@ -302,9 +309,9 @@ Trykk fortsett nedenfor for å logge på"</string>
   <string name="morphe_video_effects_custom_error_message">"Videoer vises uten effekten til koden er rettet. Gi denne feilmeldingen til AI-en som skrev koden:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Koden slutter inne i en funksjon eller kommentar, så den ble sannsynligvis kuttet av da den ble kopiert eller limt inn. Limt inn tekst kan kuttes av ved %s tegn.
+  <string name="morphe_video_effects_custom_cut_off_message">"Koden slutter inne i en funksjon eller kommentar, så den ble sannsynligvis kuttet av under kopiering eller liming. Limt tekst kan bli kuttet ved %s tegn.
 
-Be AI-en om kortere kode, eller lim inn koden i deler."</string>
+Be AI-en om kortere kode, eller lim inn koden i deler"</string>
   <string name="morphe_video_effects_custom_copy_error">Kopier feilmelding</string>
   <string name="morphe_video_effects_custom_save_anyway">Lagre uansett</string>
   <string name="morphe_video_effects_custom_delete_title">Slett effekt?</string>
@@ -386,11 +393,13 @@ Slå på 'Forfalsk videostrømmer' for å fikse avspilling"</string>
   <string name="morphe_spoof_app_version_title">Forfalske app-versjon</string>
   <string name="morphe_spoof_app_version_ai_hint">Gjenopprett et eldre utseende og oppsett av appen</string>
   <string name="morphe_spoof_app_version_summary">Lurer serveren til å tro at du bruker en eldre app-versjon for å gjenopprette gamle brukergrensesnittfunksjoner</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"App-versjonen vil bli spoofet til en eldre versjon.
+  <string name="morphe_spoof_app_version_user_dialog_message">"Appversjonen vil bli forfalsket til en eldre versjon.
 
-Dette vil endre utseendet og funksjonene i appen, men ukjente bivirkninger kan oppstå.
+Dette vil endre utseendet og funksjonene i appen, men du kan oppleve feil og andre problemer i appen.
 
-Hvis det skrus av senere, anbefales det å slette appdata for å forhindre UI-bugger"</string>
+I stedet for å bruke denne funksjonen anbefales det sterkt å bruke ekspertmodus i Morphe Manager og patche en eldre, støttet versjon av denne appen.
+
+Hvis funksjonen senere slås av, anbefales det å tømme appdataene for å forhindre UI-feil"</string>
   <string name="morphe_spoof_app_version_target_title">Mål for å forfalske app-versjon</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">Appens oppdateringsfrekvens</string>
@@ -409,11 +418,15 @@ Hvis det skrus av senere, anbefales det å slette appdata for å forhindre UI-bu
   <string name="morphe_custom_font_file_summary">Velg en TTF- eller OTF-fontfil</string>
   <string name="morphe_custom_font_file_invalid">Den valgte filen er ikke en TTF- eller OTF-font</string>
   <string name="morphe_custom_font_failed_to_load">Egendefinert font kunne ikke lastes inn og er slått av</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Glass-stil</string>
+  <string name="morphe_glass_style_summary">Frostet glass slører det som er bak, flytende glass bøyer det også. Av slår av glasset overalt, uavhengig av hva som er valgt nedenfor</string>
+  <string name="morphe_glass_style_entry_frosted">Frostet</string>
+  <string name="morphe_glass_style_entry_liquid">Flytende</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Glassmenyer</string>
-  <string name="morphe_glass_menus_screen_summary">Menyer som frostet glass over det uklare innholdet bak dem</string>
+  <string name="morphe_glass_menus_screen_title">Menyer</string>
   <string name="morphe_glass_menus_title">Aktiver glassmenyer</string>
-  <string name="morphe_glass_menus_summary">Viser menyer og bunnark som frostet glass, med innholdet bak dem uskarp</string>
+  <string name="morphe_glass_menus_summary">Viser menyer og bunnark som glass, med innholdet bak dem i uskarp fokus</string>
   <string name="morphe_glass_menus_opacity_summary">Hvor mye menyen dekker det uskarpe innholdet (0 er gjennomsiktig, 100 er ugjennomsiktig)</string>
   <string name="morphe_glass_menus_blur_title">Uskarphet</string>
   <string name="morphe_glass_menus_blur_summary">Hvor mye innholdet bak menyen er uskarpt</string>
@@ -493,15 +506,21 @@ ID-en til videoen du ser, sendes til Return YouTube Dislike API, og liker og mis
   <string name="morphe_change_start_page_entry_search">Søk</string>
   <string name="morphe_change_start_page_entry_subscriptions">Abonnementer</string>
   <string name="morphe_change_start_page_title">Startside</string>
-  <string name="morphe_change_start_page_ai_hint">Hvilken fane eller side appen åpnes på, som for eksempel Abonnementer, Utforske eller Bibliotek</string>
+  <string name="morphe_change_start_page_ai_hint">Hvilken fane eller side appen åpnes på, som for eksempel Abonnementer, Utforsk eller Bibliotek</string>
   <string name="morphe_action_buttons_screen_title">Handlingsknapper</string>
   <string name="morphe_flyout_menu_screen_title">Utfellingsmeny</string>
   <string name="morphe_miniplayer_screen_title">Minispiller</string>
   <string name="morphe_appearance_title">Utseende</string>
   <string name="morphe_buttons_category_title">Knapper</string>
   <string name="morphe_glass_category_title">Glass</string>
+  <string name="morphe_glass_places_category_title">Hvor det skal brukes</string>
+  <string name="morphe_glass_screen_summary">Glasseffekt for navigasjonslinjen, miniplayeren, menyer og andre deler av appen</string>
   <string name="morphe_cancel">Avbryt</string>
   <string name="morphe_comments_screen_summary">Velg hvilke komponenter som vises i kommentarfeltet</string>
+  <string name="morphe_comment_translate_title">Oversett kommentarer</string>
+  <string name="morphe_comment_translate_summary">Oversetter kommentarer når de vises på skjermen</string>
+  <string name="morphe_comment_translate_style_title">Oversettelsesstil</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Original (oversatt)</string>
   <string name="morphe_copy_code">Kopier kode</string>
   <string name="morphe_corner_radius_title">Hjørneradius</string>
   <string name="morphe_do_not_show_again">Ikke vis igjen</string>
@@ -542,7 +561,9 @@ ID-en til videoen du ser, sendes til Return YouTube Dislike API, og liker og mis
   <string name="morphe_private_user_id_title">Din private bruker-ID</string>
   <string name="morphe_rename">Gi nytt navn</string>
   <string name="morphe_show_settings_button_title">Vis Innstillinger-knapp</string>
-  <string name="morphe_show_settings_button_type_title">Handling for innstillingsknapp</string>
+  <string name="morphe_settings_button_entry_off">Av</string>
+  <string name="morphe_settings_button_entry_morphe">Trykk åpner Morphe-innstillinger, langt trykk åpner appinnstillinger</string>
+  <string name="morphe_settings_button_entry_app">Trykk åpner appinnstillinger, langt trykk åpner Morphe-innstillinger</string>
   <string name="morphe_show_video_effect_menu_title">Vis meny for videoeffekter</string>
   <string name="morphe_submit">Send inn</string>
   <string name="morphe_time_adjustment_step_title">Trinn for tidsjustering</string>

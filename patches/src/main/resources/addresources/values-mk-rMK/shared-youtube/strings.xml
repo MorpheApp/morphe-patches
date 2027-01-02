@@ -132,26 +132,26 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Стандардниот клиент не работи</string>
   <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s не работеше неколку пати по ред, но %2$s работеше.
 
-Дали да го поставите %2$s како стандардни клиент?"</string>
+Дали да го поставите %2$s како стандарден клиент?"</string>
   <string name="morphe_spoof_video_streams_client_failing_dialog_switch">Префрли</string>
   <string name="morphe_spoof_video_streams_user_dialog_message">Исклучувањето на оваа поставка може да предизвика проблеми со репродукцијата</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView е исклучен или не е инсталиран.
 
-За репродукција на видеа е потребен Android System WebView. Вклучете го и ажурирајте го на најновата верзија.
+За репродукција на видео е потребен Android System WebView. Вклучете го и ажурирајте го на најновата верзија.
 
-Допрете OK за да го отворите Android System WebView."</string>
+Допрете OK за да го отворите Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView е застарен (верзија %s).
 
-Репродукцијата на видеата може да не успее додека Android System WebView не се ажурира на најновата верзија.
+Репродукцијата на видео може да не успее додека Android System WebView не се ажурира на најновата верзија.
 
-Допрете OK за да го отворите Android System WebView."</string>
+Допрете OK за да го отворите Android System WebView"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView не е инсталиран. Инсталирајте го за да ја поправите репродукцијата на видеата</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
   <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Обидете се да го овозможите: Лажирај видео стримови &gt; Пријава во Android VR</string>
-  <string name="morphe_spoof_video_streams_client_type_title">Подрачјуван клиент</string>
+  <string name="morphe_spoof_video_streams_client_type_title">Стандарден клиент</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Користете QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Користете QuackJS наместо yt-dlp-ejs (WebView) за деобфускација</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Скриплети за JavaScript моторот</string>
@@ -168,26 +168,26 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Се извршува еднаш во секоја страница, кога страницата почнува да се вчитува, пред плеерот на страницата
 // Грешката се прикажува во известување. Рестартирајте ја апликацијата по промена
 
-// Set a value before the player of the page reads it
+// Постави вредност пред плеерот на страницата да ја прочита
 Object.defineProperty(window, 'exampleFlag', { value: false });
 
-// Wrap a function of the page, such as its network requests
+// Обвиткај функција на страницата, како нејзините мрежни барања
 const pageFetch = window.fetch;
 window.fetch = function (input, init) {
   return pageFetch.apply(this, arguments);
 };
 
-// Change the data the page reads
+// Промени ги податоците што ги чита страницата
 const parse = JSON.parse;
 JSON.parse = function (text, reviver) {
   return parse.apply(this, arguments);
 };
 
-// Run code once the page is loaded. console.error is shown in the debug log
+// Извршете код откако ќе се вчита страницата. console.error се прикажува во дебаг дневникот
 document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
-  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Скриплетите на веб-страницата не успеале: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Скриплетите на веб-страницата не успеаа: %s</string>
   <string name="morphe_spoof_video_streams_website_unusual_traffic">Google ја блокира веб-страницата на клиентот поради необичен сообраќај (google.com/sorry). Ова не е проверка за бот на YouTube. Се користи друг клиент</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Најава за \"Android VR\"</string>
@@ -258,9 +258,12 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_hide_notification_media_prev_next_summary">Ги крие копчињата за Претходно и Следно во медиумското известување, заклучениот екран и контролите на слушалките</string>
   <string name="morphe_disable_notification_media_seekbar_title">Оневозможи ја лентата за премотување</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Спречува влечење на лентата за премотување на заклучениот екран и панелот за известувања</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Пребарувај со копчињата Претходно &amp; Следно</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Направете копчите на известувањето и заклучениот екран да прескокнуваат напред и назад наместо да ги менуваат траките</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Ги менува контролите за медиумско известување, заклучен екран и слушалки за да пребаруваат наместо да менуваат видеа</string>
+  <string name="morphe_notification_media_prev_next_title">Претходно &amp; Следно копчиња</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Направи копчињата за известувања и заклучен екран да прескокнуваат напред и назад наместо да менуваат нумери</string>
+  <string name="morphe_notification_media_prev_next_summary">За контролите на медиумското известување, заклучениот екран и слушалките</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Менување видеа</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Премотување назад и напред</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Сокриј</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Должина на навраќање</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Секунди за навраќање со копчето Претходно</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Должина на забрзување</string>
@@ -271,12 +274,16 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- video.quality.prioritizeVideoQualityPatch -->
   <string name="morphe_prioritize_video_quality_title">Дај приоритет на квалитетот на видеото</string>
   <string name="morphe_prioritize_video_quality_summary">Дава приоритет на највисокиот достапен квалитет на видеото пред ефикасноста на кодекот</string>
-  <string name="morphe_prioritize_video_quality_dialog">Ако оваа поставка е исклучена, поточните видеа може да не прикажат опции за квалитет на видеото</string>
+  <string name="morphe_prioritize_video_quality_dialog">Ако оваа поставка е исклучена, постарите видеа може да не прикажат опции за квалитет на видеото</string>
   <!-- misc.audio.drc.disableDRCAudioPatch  -->
   <string name="morphe_disable_drc_audio_stream_title">Оневозможи DRC аудио</string>
-  <string name="morphe_disable_drc_audio_stream_summary">Ја репродуцира оригиналната аудио запис наместо верзијата со компримиран динамички опсег</string>
+  <string name="morphe_disable_drc_audio_stream_summary">Го репродуцира оригиналниот аудио запис наместо верзијата со компримиран динамички опсег</string>
   <string name="morphe_disable_loudness_normalization_title">Оневозможи нормализација на гласноста</string>
-  <string name="morphe_disable_loudness_normalization_summary">Ја репродуцира гласната аудио запис со нејзиниот оригинален волумен наместо да го намали до стандардно ниво</string>
+  <string name="morphe_disable_loudness_normalization_summary">Го репродуцира гласниот аудио запис со неговиот оригинален волумен наместо да го намали до стандардно ниво</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">Игнорирај го аудио фокусирањето</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">Мешајте го звукот со музика, игри, подкасти или стрим од друга апликација без едната да ја паузира другата</string>
+  <string name="morphe_ignore_audio_focus_summary">Пушта звуци во исто време со други апликации што пуштаат или снимаат звук. Пуштањето исто така не се паузира за телефонски повици или аларми</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">Принудно оригинално аудио</string>
   <string name="morphe_force_original_audio_summary">Секогаш пуштај оригинален аудио трак за видеото наместо дублирана верзија</string>
@@ -302,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Видеата се прикажани без ефект додека кодот не се поправи. Испратете ја оваа грешка до ВИИ што го напиша кодот:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Кодот завршува во функција или коментар, па веројатно бил прекинат при копирањето или залепувањето. Залепениот текст може да биде прекинат на %s карактери.
+  <string name="morphe_video_effects_custom_cut_off_message">"Кодот завршува во функција или коментар, па веројатно бил прекинат при копирање или залепување. Залепениот текст може да биде прекинат на %s карактери.
 
-Побарајте од ВИ за пократок код или залепете го кодот во делови."</string>
+Побарајте од AI пократок код или залепете го кодот во делови"</string>
   <string name="morphe_video_effects_custom_copy_error">Копирај грешка</string>
   <string name="morphe_video_effects_custom_save_anyway">Зачувај секако</string>
   <string name="morphe_video_effects_custom_delete_title">Избриши го ефектот?</string>
@@ -329,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_proxy_allow_direct_fallback_title">Дозволи директно враќање</string>
   <string name="morphe_proxy_allow_direct_fallback_summary">Поврзи се директно ако проксито не успее</string>
   <!-- ad.hideFullscreenAdsPatch -->
-  <string name="morphe_hide_fullscreen_ads_title">Скриј реклами со целоцен екран</string>
+  <string name="morphe_hide_fullscreen_ads_title">Скриј реклами со цел екран</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
           'Android Studio' and 'Android VR Downgraded' must be kept untranslated. -->
   <string name="morphe_force_original_audio_not_available">За да ја користите оваа функција, променете го \"Spoof video streams\" во кој било клиент освен \"Android Studio\" и \"Android VR Downgraded\"</string>
@@ -349,11 +356,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_litho_title">Litho логгирање</string>
   <string name="morphe_debug_litho_entry_disabled">Оневозможено</string>
-  <string name="morphe_debug_litho_entry_path">Патка</string>
-  <string name="morphe_debug_litho_entry_path_and_buffer">Патка и бафер</string>
+  <string name="morphe_debug_litho_entry_path">Патека</string>
+  <string name="morphe_debug_litho_entry_path_and_buffer">Патека и бафер</string>
   <string name="morphe_debug_litho_user_dialog_message">"Ги запишува компонентите за распоред на апликацијата, вклучувајќи го текстот на екранот за некои UI компоненти.
 
-Ова може да помогне при идентификување на компоненти при креирање на прилагобени филтри.
+Ова може да помогне при идентификување на компоненти при креирање на прилагодени филтри.
 
 Сепак, со ова ќе се запишаат и некои кориснички податоци, како што е вашата IP адреса"</string>
   <!-- Custom filter -->
@@ -386,11 +393,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_app_version_title">Лажирај ја верзијата на апликацијата</string>
   <string name="morphe_spoof_app_version_ai_hint">Вратете го постариот изглед и распоред на апликацијата</string>
   <string name="morphe_spoof_app_version_summary">Го замамува серверот да мисли дека користите постара верзија на апликацијата за да ги врати застарените функции на корисничкиот интерфејс</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"Верзијата на апликацијата ќе биде имитирана како постара верзија.
+  <string name="morphe_spoof_app_version_user_dialog_message">"Верзијата на апликацијата ќе се имитира како постара верзија.
 
-Ова ќе го промени изгледот и функциите на апликацијата, но може да се појават непознати странични ефекти.
+Оваа функција ќе го промени изгледот и функциите на апликацијата, но може да се појават грешки и други проблеми во апликацијата.
 
-Ако подоцна се исклучи, се препорачува да се избришат податоците на апликацијата за да се спречат грешки во корисничкиот интерфејс"</string>
+Наместо да ја користите оваа функција, силно се препорачува да користите експертски режим во Morphe Manager и да ја патчирате постара поддржана верзија на апликацијата.
+
+Ако подоцна се исклучи, се препорачува да ги избришете податоците на апликацијата за да се спречат грешки во корисничкиот интерфејс"</string>
   <string name="morphe_spoof_app_version_target_title">Замамување на целната верзија на апликацијата</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">Стапка на освежување на апликацијата</string>
@@ -400,7 +409,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_app_refresh_rate_type_entry_1">Секогаш</string>
   <string name="morphe_app_refresh_rate_type_entry_2">Репродукција во портрет</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Репродукција во цел екран</string>
-  <string name="morphe_app_refresh_rate_type_entry_4">Воспроизведување во портретен режим и цел екран</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">Репродукција во портретен режим и цел екран</string>
   <!-- layout.font.baseCustomFontPatch -->
   <string name="morphe_custom_font_type_title">Фонт</string>
   <string name="morphe_custom_font_type_entry_default">Стандардно</string>
@@ -409,12 +418,16 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_custom_font_file_summary">Изберете TTF или OTF датотека со фонт</string>
   <string name="morphe_custom_font_file_invalid">Избраната датотека не е TTF или OTF фонт</string>
   <string name="morphe_custom_font_failed_to_load">Прилагодениот фонт не можеше да се вчита и е исклучен</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">Стил на стакло</string>
+  <string name="morphe_glass_style_summary">Млечното стакло го заматува она што е зад него, течното стакло исто така го искривува. Опцијата „Исклучено“ го исклучува стаклото насекаде, без оглед на тоа што е избрано подолу</string>
+  <string name="morphe_glass_style_entry_frosted">Млечно</string>
+  <string name="morphe_glass_style_entry_liquid">Течно</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">Стаклени менија</string>
-  <string name="morphe_glass_menus_screen_summary">Менија како матирано стакло над замаглената содржина зад нив</string>
+  <string name="morphe_glass_menus_screen_title">Менија</string>
   <string name="morphe_glass_menus_title">Овозможи стаклени менија</string>
-  <string name="morphe_glass_menus_summary">Прикажува менија и долни листови како матирано стакло, при што содржината зад нив е заматена</string>
-  <string name="morphe_glass_menus_opacity_summary">Колку менито ја покрива заматената содржина (0 е проѕирно, 100 е непроѕирно)</string>
+  <string name="morphe_glass_menus_summary">Прикажува менија и долни листови како стакло, со замаглена содржина зад нив</string>
+  <string name="morphe_glass_menus_opacity_summary">Колку го покрива менито заматената содржина (0 е проѕирно, 100 е непроѕирно)</string>
   <string name="morphe_glass_menus_blur_title">Заматување</string>
   <string name="morphe_glass_menus_blur_summary">Колку е заматена содржината зад менито</string>
   <string name="morphe_glass_menus_dim_title">Затемнување</string>
@@ -444,7 +457,7 @@ ID-то на видеото што го гледате се испраќа до 
   <string name="morphe_ryd_statistics_getFetchCallResponseTimeMin_title">Минимално време на одговор на API</string>
   <string name="morphe_ryd_statistics_getFetchCallResponseTimeMax_title">Максимално време на одговор на API</string>
   <string name="morphe_ryd_statistics_getFetchCallResponseTimeLast_title">Време на одговор на API, последна медија</string>
-  <string name="morphe_ryd_statistics_getFetchCallResponseTimeLast_rate_limit_summary">Неподобрувањата привремено не се достапни - во сила е ограничувањето на стапката на Client API</string>
+  <string name="morphe_ryd_statistics_getFetchCallResponseTimeLast_rate_limit_summary">Несимпатиите привремено не се достапни - во сила е ограничувањето на стапката на Client API</string>
   <string name="morphe_ryd_statistics_getFetchCallCount_title">API преземање гласови, број на повици</string>
   <string name="morphe_ryd_statistics_getFetchCallCount_zero_summary">Не се направиле мрежни повици</string>
   <string name="morphe_ryd_statistics_getFetchCallCount_non_zero_summary">Направени се %s мрежни повици</string>
@@ -460,7 +473,7 @@ ID-то на видеото што го гледате се испраќа до 
   <string name="morphe_toolbar_screen_summary">Изберете кои компоненти ќе се појавуваат во лентата со алатки</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_group_content_title">Содржина</string>
-  <string name="morphe_settings_group_playback_title">Воспроизведување</string>
+  <string name="morphe_settings_group_playback_title">Репродукција</string>
   <string name="morphe_settings_group_integrations_title">Интеграции</string>
   <string name="morphe_settings_group_app_title">Апликација</string>
   <string name="morphe_comments_screen_title">Коментари</string>
@@ -500,8 +513,14 @@ ID-то на видеото што го гледате се испраќа до 
   <string name="morphe_appearance_title">Изглед</string>
   <string name="morphe_buttons_category_title">Копчиња</string>
   <string name="morphe_glass_category_title">Стакло</string>
+  <string name="morphe_glass_places_category_title">Каде да се користи</string>
+  <string name="morphe_glass_screen_summary">Ефект на стакло за лентата за навигација, мини-плеерот, менијата и други делови од апликацијата</string>
   <string name="morphe_cancel">Откажи</string>
   <string name="morphe_comments_screen_summary">Изберете кои компоненти ќе се појавуваат во делот за коментари</string>
+  <string name="morphe_comment_translate_title">Преведи коментари</string>
+  <string name="morphe_comment_translate_summary">Ги преведува коментарите штом ќе се прикажат на екранот</string>
+  <string name="morphe_comment_translate_style_title">Стил на превод</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Оригинал (преведен)</string>
   <string name="morphe_copy_code">Копирај код</string>
   <string name="morphe_corner_radius_title">Радиус на аглите</string>
   <string name="morphe_do_not_show_again">Не ме прашувај повторно</string>
@@ -542,7 +561,9 @@ ID-то на видеото што го гледате се испраќа до 
   <string name="morphe_private_user_id_title">Вашата приватна корисничка ИД</string>
   <string name="morphe_rename">Преименувај</string>
   <string name="morphe_show_settings_button_title">Прикажи копче за Подесувања</string>
-  <string name="morphe_show_settings_button_type_title">Акција на копчето за Подесувања</string>
+  <string name="morphe_settings_button_entry_off">Исклучено</string>
+  <string name="morphe_settings_button_entry_morphe">Допир ги отвора поставките на Morphe, долг притисок ги отвора поставките на апликацијата</string>
+  <string name="morphe_settings_button_entry_app">Допир ги отвора поставките на апликацијата, долг притисок ги отвора поставките на Morphe</string>
   <string name="morphe_show_video_effect_menu_title">Прикажи мени за видео ефект</string>
   <string name="morphe_submit">Испрати</string>
   <string name="morphe_time_adjustment_step_title">Чекор за прилагодување на времето</string>

@@ -18,6 +18,11 @@ public final class MediaTime {
     private static final Pattern TIMESTAMP = Pattern.compile("[0-9]{1,6}(?::[0-5]?[0-9]){0,2}");
 
     /**
+     * Invisible characters, such as the text direction marks apps add for right to left languages.
+     */
+    private static final Pattern FORMAT_CHARACTERS = Pattern.compile("\\p{Cf}+");
+
+    /**
      * Enough for hh:mm:ss.
      */
     private static final int MAX_TYPED_DIGITS = 6;
@@ -42,7 +47,7 @@ public final class MediaTime {
      * @return The time in milliseconds, or -1 if the text is not a valid timestamp.
      */
     public static long parse(CharSequence text) {
-        String timestamp = text.toString().trim();
+        String timestamp = FORMAT_CHARACTERS.matcher(text).replaceAll("").trim();
         if (!TIMESTAMP.matcher(timestamp).matches()) return -1;
 
         long seconds = 0;

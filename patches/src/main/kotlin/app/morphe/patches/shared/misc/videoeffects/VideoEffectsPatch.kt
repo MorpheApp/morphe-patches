@@ -180,6 +180,33 @@ internal fun videoEffectsPatch(
             )
         }
 
+        // The video is zoomed for a moment if the size of the surface changes with the video quality.
+        VideoSizeFingerprint.let {
+            it.method.apply {
+                // Last call first, so the index of the first one stays the same.
+                listOf(
+                    it.instructionMatches[5].index to "",
+                    it.instructionMatches[1].index to
+                            "invoke-static { %s, %s }, $EXTENSION_CLASS->setVideoSize(II)V"
+                ).forEach { (index, setVideoSize) ->
+                    val instruction = getInstruction<FiveRegisterInstruction>(index)
+                    val widthRegister = "v${instruction.registerD}"
+                    val heightRegister = "v${instruction.registerE}"
+
+                    addInstructions(
+                        index,
+                        """
+                            ${setVideoSize.format(widthRegister, heightRegister)}
+                            invoke-static { }, $EXTENSION_CLASS->getSurfaceWidth()I
+                            move-result $widthRegister
+                            invoke-static { }, $EXTENSION_CLASS->getSurfaceHeight()I
+                            move-result $heightRegister
+                        """
+                    )
+                }
+            }
+        }
+
         EglChooseConfigFingerprint.let {
             it.method.apply {
                 val index = it.instructionMatches.first().index

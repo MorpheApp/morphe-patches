@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Det gick inte att öppna Ask för denna video</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Lägg till Ask-objekt i flyout-menyn</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Lägger till ett objekt för sammanfattning av video i flyout-menyn i flödet</string>
-  <string name="morphe_ask_summarize_loading">Sammanfattar videon...</string>
+  <string name="morphe_ask_summarize_loading">Sammanfattar videon…</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Ask finns inte tillgängligt för ditt konto eller för ditt nuvarande land</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 och VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 och AV1</string>
   <string name="morphe_cast_ad_free_failed">Kunde inte casta till %s</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Minsta cast-kvalitet</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Använder denna kvalitet eller högre när det är tillgängligt. Högre inställningar kan orsaka buffring</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Inget minimum</string>
   <string name="morphe_cast_ad_free_no_streams">Den här videon kan inte castas utan annonser. Liveströmmar stöds inte</string>
   <string name="morphe_cast_ad_free_notification_channel">Sänd utan annonser</string>
   <string name="morphe_cast_ad_free_pause">Pausa</string>
@@ -73,6 +76,10 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">Förbereder video för %s</string>
   <string name="morphe_cast_ad_free_quality_title">Videokvalitet</string>
   <string name="morphe_cast_ad_free_quality_summary">Högsta kvalitet skickas till Cast-enheten. Lägre kvaliteter spelas upp när nätverket är långsamt</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Förbuffra under castning</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Laddar upp till 20 sekunder i förväg för att minska kvalitetsförluster vid anslutningar med hög fördröjning. Sökning kan förbruka extra data</string>
+  <string name="morphe_cast_ad_free_speakers_title">Visa högtalare i Cast-menyn</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Listar även Cast-högtalare, stereopar och högtalargrupper. Om du väljer en spelas endast ljudet från videon upp</string>
   <string name="morphe_cast_ad_free_stop">Sluta casta</string>
   <string name="morphe_disable_tv_autoconnect_title">Inaktivera automatisk TV-anslutning</string>
   <string name="morphe_disable_tv_autoconnect_summary">Appen ansluter inte automatiskt till en TV som spelar en video med samma konto, och öppnar inte TV:ns fjärrkontroll</string>
@@ -95,6 +102,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_relevance">Relevans</string>
   <string name="morphe_channel_search_sort_shortest">Kortast</string>
   <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_other">Övriga resultat</string>
   <string name="morphe_search_results_show_more">Visa fler</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">Sök i kommentarer</string>
@@ -111,6 +119,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_title">Kopiera kommentarer</string>
   <string name="morphe_copy_comments_summary">Tryck och håll på en kommentar för att kopiera den</string>
   <string name="morphe_copy_comments_success">Kommentaren kopierad till urklipp</string>
+  <string name="morphe_copy_post_text_title">Kopiera inläggstext</string>
+  <string name="morphe_copy_post_text_summary">Tryck och håll på ett inlägg för att kopiera hela texten i stället för att markera en del av den</string>
   <string name="morphe_copy_select_text_title">Markera text i beskrivningar och inlägg</string>
   <string name="morphe_copy_select_text_summary">Tryck och håll kvar på en videobeskrivning eller ett inlägg för att markera och kopiera valfri del av texten</string>
   <string name="morphe_copy_select_text_copy_all">Kopiera alla</string>
@@ -160,7 +170,9 @@ Kräver inloggning med ditt Discord-konto"</string>
   <string name="morphe_download_audio_language_title">Föredraget språk för nedladdning av ljud</string>
   <string name="morphe_download_audio_language_summary">Videor utan ljudspår på det här språket sparar standardspåret</string>
   <string name="morphe_download_audio_language_summary_default">Nedladdningar sparar videons standardljudspår</string>
+  <string name="morphe_download_audio_language_summary_original">Nedladdningar sparar videons ursprungliga ljudspår istället för en dubbad version</string>
   <string name="morphe_download_audio_language_entry_default">Standardljudspår</string>
+  <string name="morphe_download_audio_language_entry_original">Originalspråk</string>
   <string name="morphe_download_quality_about_title">1080p är inte tillgängligt</string>
   <string name="morphe_download_quality_about_summary">Om nedladdningar i appen inte erbjuder 1080p, aktivera \"Härma enhetsdimensioner\" i Avancerade inställningar</string>
   <string name="morphe_export_video_download_load_failed">Kunde inte ladda videoformaten</string>
@@ -200,6 +212,9 @@ Exportmapp: %s"</string>
   <string name="morphe_feed_long_press_menu_summary">Genom att trycka och hålla någonstans på en flödesvideo öppnas dess meny</string>
   <string name="morphe_feed_watch_later_button_title">Visa knappen \"Titta senare\" på miniatyrbilder</string>
   <string name="morphe_feed_watch_later_button_summary">En knapp för \"Titta senare\" visas på miniatyrbilderna för videor i flödet, med en bock om videon är sparad. Genom att trycka på den sparas eller tas videon bort, och genom att trycka och hålla öppnas \"Spara i spellista\"</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">Menyordning för videor i flödet</string>
+  <string name="morphe_feed_flyout_order_summary">Dra objekten för att ändra deras ordning i videomenyn i flöden</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptisk återkoppling</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">Inaktivera haptik för kapitel</string>
@@ -239,6 +254,7 @@ Exportmapp: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Tryck för att svepa är aktiverat</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Stäng av tryck för att svepa</string>
   <string name="morphe_hold_gesture_screen_unlock">Tryck för att låsa upp</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Används inte när slide to seek är aktiverat</string>
   <string name="morphe_hold_gesture_speed_max_title">Högsta hastighet</string>
   <string name="morphe_hold_gesture_speed_max_summary">Den högsta hastighet som ett drag kan nå (upp till 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Lägsta hastighet</string>
@@ -270,7 +286,7 @@ Exportmapp: %s"</string>
   <string name="morphe_keyboard_shortcut_speed_summary">Varje tryck ändrar uppspelningshastigheten med en fjärdedel</string>
   <string name="morphe_keyboard_shortcut_step_title">, och . stegar genom videon</string>
   <string name="morphe_keyboard_shortcut_step_summary">Pauserar och flyttar ungefär en bildruta. Sökning sker via tid snarare än bildruta, så ett steg landar på en närliggande bildruta istället för exakt på nästa</string>
-  <string name="morphe_keyboard_shortcut_start_end_title">Home och End hoppar till sluten</string>
+  <string name="morphe_keyboard_shortcut_start_end_title">Home och End hoppar till ändarna</string>
   <string name="morphe_keyboard_shortcut_percentage_title">0 till 9 hoppar genom videon</string>
   <string name="morphe_keyboard_shortcut_percentage_summary">Hoppar till den tiondelen av videon, så 5 är halvvägs</string>
   <string name="morphe_keyboard_shortcut_volume_title">Pil upp och ned ändrar volymen</string>
@@ -289,6 +305,41 @@ Exportmapp: %s"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">Appen öppnar sin egen lista med kortkommandon när control trycks ned ensamt. Stäng av detta för att stoppa det. Control fungerar fortfarande som en del av ett kortkommando</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">Håll spelarkontrollerna dolda</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">Förhindrar att spelarkontrollerna visas när ett kortkommando pausar eller söker, eftersom du använde tangentbordet istället för knapparna</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <string name="morphe_live_stream_calendar_title">Lägg till livesändningar i kalendern</string>
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+  <string name="morphe_live_stream_calendar_summary">Tryck på \'Påminn mig\' för en kommande livesändning för att erbjudas att lägga till den i kalendern, och när påminnelsen stängs av erbjuds du att ta bort den</string>
+  <string name="morphe_live_stream_calendar_access_allow">Tillåt</string>
+  <string name="morphe_live_stream_calendar_access_first">Tillåt kalenderåtkomst först</string>
+  <string name="morphe_live_stream_calendar_access_message">Du väljer kalender härnäst</string>
+  <string name="morphe_live_stream_calendar_access_settings">Öppna Behörigheter och tillåt Kalender</string>
+  <string name="morphe_live_stream_calendar_access_title">Kalenderåtkomst krävs</string>
+  <string name="morphe_live_stream_calendar_add">Lägg till</string>
+  <string name="morphe_live_stream_calendar_add_duplicate">Lägg till dubblett</string>
+  <string name="morphe_live_stream_calendar_add_title">Lägg till i kalender</string>
+  <string name="morphe_live_stream_calendar_added">Tillagd i %s</string>
+  <string name="morphe_live_stream_calendar_already_added">Redan tillagd</string>
+  <string name="morphe_live_stream_calendar_another_message">Den här sändningen finns redan i %s</string>
+  <string name="morphe_live_stream_calendar_another_title">Lägga till i en annan kalender?</string>
+  <string name="morphe_live_stream_calendar_change">Ändra</string>
+  <string name="morphe_live_stream_calendar_choose_title">Välj kalender</string>
+  <string name="morphe_live_stream_calendar_duplicate_message">Om du lägger till den här sändningen igen skapas en dubblett av händelsen</string>
+  <string name="morphe_live_stream_calendar_duplicate_title">Redan i den här kalendern</string>
+  <string name="morphe_live_stream_calendar_edited_message">Händelsen redigerades efter att den lades till från YouTube. Kontrollera att du inte längre behöver den</string>
+  <string name="morphe_live_stream_calendar_failed">Kunde inte ändra kalendern</string>
+  <string name="morphe_live_stream_calendar_linked_message">Händelsen länkar till sändningen, men den kan vara en du skapade själv. Kontrollera den innan du tar bort den</string>
+  <string name="morphe_live_stream_calendar_no_calendar">Ingen kalender att lägga till i hittades</string>
+  <string name="morphe_live_stream_calendar_no_start_time">Kunde inte hitta när sändningen börjar</string>
+  <string name="morphe_live_stream_calendar_open_app">Öppna kalenderappen</string>
+  <string name="morphe_live_stream_calendar_original_time">Ursprunglig tid</string>
+  <string name="morphe_live_stream_calendar_original_title">Ursprunglig titel</string>
+  <string name="morphe_live_stream_calendar_remove">Ta bort</string>
+  <string name="morphe_live_stream_calendar_remove_another_title">Ta bort den andra också?</string>
+  <string name="morphe_live_stream_calendar_remove_title">Ta bort från kalender</string>
+  <string name="morphe_live_stream_calendar_remove_unsure_title">Ta bort händelsen?</string>
+  <string name="morphe_live_stream_calendar_removed">Borttagen från kalender</string>
+  <string name="morphe_live_stream_calendar_stream_time">Sändningstid</string>
+  <string name="morphe_live_stream_calendar_stream_title">Sändningens titel</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">Antal loopar</string>
   <string name="morphe_loop_count_screen_summary">Välj hur många gånger en video loopas innan nästa video spelas upp</string>
@@ -363,6 +414,10 @@ Exportmapp: %s"</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">På språng</string>
   <string name="morphe_on_the_go_video_mode">Byt till videoläge</string>
+  <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
+  <string name="morphe_feed_menu_open_channel_title">Visa Öppna kanal i videomenyn i flödet</string>
+  <string name="morphe_feed_menu_open_channel_summary">Lägger till ett alternativ för Öppna kanal i videomenyn i flöden</string>
+  <string name="morphe_feed_menu_open_channel_item">Öppna kanal</string>
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <string name="morphe_pip_actions_screen_title">Åtgärder för bild-i-bild</string>
   <string name="morphe_pip_actions_screen_summary">Ändra knapparna som visas i bild-i-bild</string>
@@ -459,7 +514,14 @@ Information: Kanske inte fungerar i livestreamar"</string>
   <string name="morphe_save_to_playlist_search_hint">Sök efter spellistor</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">Öppna inläggsbilder i fullskärm</string>
-  <string name="morphe_open_post_images_fullscreen_summary">Genom att trycka på en bild i ett inlägg öppnas den i fullskärm istället för i flödet</string>
+  <string name="morphe_open_post_images_fullscreen_summary">När du trycker på en bild i ett inlägg öppnas den i helskärm, i stället för i inläggsflödet eller gemenskapen</string>
+  <string name="morphe_open_post_images_fullscreen_failed">Kunde inte läsa in bilden</string>
+  <string name="morphe_feed_post_text_title">Text i inlägg på community-hyllan</string>
+  <string name="morphe_feed_post_text_entry_default">Standard</string>
+  <string name="morphe_feed_post_text_entry_expand">Tryck för att expandera eller fälla ihop texten istället för att öppna communityn</string>
+  <string name="morphe_feed_post_text_entry_full">Visa hela texten</string>
+  <string name="morphe_disable_post_card_community_navigation_title">Inaktivera tryck på gemenskapsinlägg</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">Att trycka på ett inlägg i ett gemenskapsavsnitt öppnar inte gemenskapen. Tryck på avsnittets rubrik för att öppna den</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">Ladda ned inläggsbilder</string>
   <string name="morphe_post_image_download_summary">En nedladdningsknapp visas bredvid Dela-knappen i inlägg med bilder eller GIF-bilder, och ett nedladdningsalternativ läggs till i deras meny</string>
@@ -522,14 +584,17 @@ Information: Kanske inte fungerar i livestreamar"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Markörstorlek</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Anpassa efter sökreglaget</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Ursprunglig storlek</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Separat storlek på reglageknapp i helskärm</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Använd en annan storlek på reglageknappen i helskärm</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Storlek på reglageknapp i helskärm</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Inaktivera gest för exakt sökning</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Inaktiverar läget för exakt sökning som aktiveras när du drar upp sökfältet</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Skrolla genom miniatyrbilder för att förhandsgranska</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">Håll kort på en miniatyrbild i ett flöde och dra åt sidan för att förhandsgranska videon och öppna den vid den valda tidpunkten. Svep uppåt eller nedåt utanför miniatyrbilden för att avbryta</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Snabba förhandsvisningar öppnar videon</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Öppna videon vid den valda tidpunkten när du släpper en snabb förhandsvisning. Stäng av för att endast förhandsgranska</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">Håll kort på en videominiatyr i flödet och dra åt sidan för att få en förhandsvisning av videon. Om videon öppnas när du släpper, svep uppåt eller nedåt utanför miniatyren för att avbryta</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">Endast förhandsvisning</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_open">Förhandsvisning och öppna videon vid den valda tidpunkten</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Släpp för att avbryta</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Aktivera Dra för att söka</string>
@@ -629,6 +694,8 @@ För att åtgärda detta, aktivera 'Spoofa videoströmmar' och ändra 'Standardk
   <string name="morphe_volume_boost_title">Volymförstärkning</string>
   <string name="morphe_volume_boost_summary">Sveper du uppåt förbi maxvolymen förstärks volymen, vilket kan förvränga högt ljud</string>
   <!-- layout.animations.forceAnimationsPatch -->
+  <string name="morphe_animate_search_cursor_title">Animera sökfältets markör</string>
+  <string name="morphe_animate_search_cursor_summary">Markören glider medan du skriver och tonas ut i stället för att blinka</string>
   <string name="morphe_force_animations_title">Tvinga animationer</string>
   <string name="morphe_force_animations_entry_default">Standard</string>
   <string name="morphe_force_animations_entry_always_on">Alltid på</string>
@@ -647,8 +714,39 @@ För att åtgärda detta, aktivera 'Spoofa videoströmmar' och ändra 'Standardk
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">Anpassad</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">Välj vilka åtgärdsknappar som visas i stående läge och helskärmsläge</string>
+  <string name="morphe_action_buttons_screen_summary">Anpassa knappar för stående läge och välj vilka knappar som visas i stående läge och helskärmsläge</string>
   <string name="morphe_portrait_buttons">Knappar i stående läge</string>
+  <string name="morphe_customize_portrait_buttons_title">Anpassa knappar för stående läge</string>
+  <string name="morphe_show_action_bar_subscribers_title">Visa antal prenumeranter</string>
+  <string name="morphe_show_action_bar_subscribers_summary">Visar kanalens antal prenumeranter, vilket laddas från YouTube om appen inte har informationen. Använder layouten Classic Two-Rows för videons åtgärdsfält, såvida inte knapparna hålls på en rad</string>
+  <!-- The placeholder is a short count, such as 1.25M. -->
+  <string name="morphe_action_button_subscribers">%s prenumeranter</string>
+  <string name="morphe_action_button_subscribers_one">%s prenumerant</string>
+  <string name="morphe_portrait_subscribers_suffix_title">Visa suffix för prenumeranter</string>
+  <string name="morphe_portrait_subscribers_suffix_summary">Lägger till ordet \"prenumeranter\" efter antalet prenumeranter, till exempel 1,25 M prenumeranter</string>
+  <string name="morphe_portrait_single_row_title">Behåll knappar i porträttläge på en rad</string>
+  <string name="morphe_portrait_single_row_summary">Visar kanalavatarn, knappen Prenumerera eller klockan och åtgärdsknapparna på en rad som kan rullas, med layouten Classic One-Row för videons åtgärdsfält. Antalet prenumeranter visas under knappen Prenumerera eller klockan</string>
+  <string name="morphe_compact_portrait_single_row_title">Minska avståndet på en rad</string>
+  <string name="morphe_compact_portrait_single_row_summary">Flyttar kanalavatarn, knappen Prenumerera eller klockan och åtgärdsknapparna närmare varandra</string>
+  <string name="morphe_portrait_subscriber_count_position_title">Position för antal prenumeranter (två rader)</string>
+  <string name="morphe_portrait_subscriber_count_position_name">Bredvid kanalnamnet</string>
+  <string name="morphe_portrait_subscriber_count_position_side">Bredvid Prenumerera eller klocka</string>
+  <string name="morphe_portrait_subscriber_count_position_under">Under Prenumerera eller klocka</string>
+  <string name="morphe_portrait_rating_shape_title">Form på behållare för Gilla och Ogilla</string>
+  <string name="morphe_portrait_subscribe_shape_title">Form på knapparna Prenumerera och klocka</string>
+  <string name="morphe_compact_portrait_bell_title">Kompakt aviseringsklocka</string>
+  <string name="morphe_compact_portrait_bell_summary">Gör aviseringsklockan smalare, med en större klockikon ovanför en bred pil</string>
+  <string name="morphe_portrait_control_rounded">Rundad rektangel</string>
+  <string name="morphe_portrait_control_rectangle">Rektangel</string>
+  <string name="morphe_compact_action_button_spacing_title">Minska knappavstånd</string>
+  <string name="morphe_compact_action_button_spacing_summary">Flyttar åtgärdsknapparna närmare varandra, inklusive avståndet efter Gilla och Ogilla</string>
+  <string name="morphe_hide_action_button_labels_title">Dölj etiketter för åtgärdsknappar</string>
+  <string name="morphe_hide_action_button_labels_summary">Visar endast ikonerna för knappar som Hämta, Spara och Rapportera. Antalet gillanden och etiketterna i menyer behålls</string>
+  <string name="morphe_portrait_button_shape_title">Knappform</string>
+  <string name="morphe_portrait_button_shape_entry_1">Original</string>
+  <string name="morphe_portrait_button_shape_entry_2">Cirkel</string>
+  <string name="morphe_portrait_button_shape_entry_3">Rundad kvadrat</string>
+  <string name="morphe_portrait_button_shape_entry_4">Kvadrat</string>
   <string name="morphe_disable_like_subscribe_glow_title">Inaktivera lysande knappar för Gilla och Prenumerera</string>
   <string name="morphe_disable_like_subscribe_glow_summary">Förhindrar att knapparna Gilla och Prenumerera lyser när en kreatör nämner dem</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
@@ -715,11 +813,13 @@ För att åtgärda detta, aktivera 'Spoofa videoströmmar' och ändra 'Standardk
   <string name="morphe_hide_you_button_user_dialog_message">"Detta döljer knappen \"Du\", som används för att komma åt Inställningar.
 
 För att komma åt Inställningar, aktivera knappen Inställningar via:
-• Navigering $\rightarrow$ Navigeringsfält $\rightarrow$ Visa knapp för inställningar
-• Navigering $\rightarrow$ Verktygsfält $\rightarrow$ Visa knapp för inställningar"</string>
+• Navigering → Navigeringsfält → Visa knapp för inställningar
+• Navigering → Verktygsfält → Visa knapp för inställningar"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Detta döljer navigeringsfältet helt, inklusive fliken \"Du\".
 
 För att komma åt Inställningar, aktivera knappen Inställningar via Navigering → Verktygsfält → Visa knapp för inställningar"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">Dölj knappen Meddelanden</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Dölj pricken för nytt innehåll</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Dölj knappen Aviseringar</string>
@@ -743,11 +843,13 @@ För att komma åt inställningarna, aktivera inställningsknappen via:
   <string name="morphe_navigation_bar_animations_summary">Animerar övergångarna när du byter mellan flikar</string>
   <string name="morphe_navigation_bar_glass_summary">Visar navigeringsfältet som en flytande, rundad och genomskinlig kapsel. Inte tillgänglig med stilen Ogenomskinlig för navigeringsfältet</string>
   <string name="morphe_navigation_bar_glass_bottom_margin_title">Nedre marginal för glasnavigeringsfältet</string>
-  <string name="morphe_navigation_bar_glass_bottom_margin_summary">Justera avståndet mellan den glidande navigeringsfältet och skärmens nederkant eller systemnavigeringen</string>
+  <string name="morphe_navigation_bar_glass_bottom_margin_summary">Justera avståndet mellan det glashaltiga navigeringsfältet och skärmens nederkant eller systemnavigeringen</string>
   <string name="morphe_navigation_bar_glass_edge_title">Kant på glasnavigeringsfältet</string>
   <string name="morphe_navigation_bar_glass_edge_summary">Ritar den ljusa kanten runt glasnavigeringsfältet</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_title">Matcha kanten till glasspelarens kontroller</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_summary">Ritar kanten runt det glasliknande navigeringsfältet med samma tunna, jämna linje som runt glaspelarens kontroller</string>
   <string name="morphe_navigation_bar_glass_opacity_summary">Justera genomskinlighetsnivån för glasnavigeringsfältet (0 är genomskinligt, 100 är ogenomskinligt)</string>
-  <string name="morphe_navigation_bar_glass_round_title">Rund glashaltig navigeringsfält</string>
+  <string name="morphe_navigation_bar_glass_round_title">Rundat glashaltigt navigeringsfält</string>
   <string name="morphe_navigation_bar_glass_round_summary">Ger det glashaltiga navigeringsfältet rundade ändar, istället för hörn som den glashaltiga miniplayern</string>
   <string name="morphe_navigation_bar_glass_size_title">Storlek på glasnavigeringsfältet</string>
   <string name="morphe_navigation_bar_glass_size_summary">Justera höjden, bredden och knappavståndet för glasnavigeringsfältet, med en förhandsvisning. Knappar som inte får plats inom skärmens bredd döljs</string>
@@ -761,8 +863,7 @@ För att komma åt inställningarna, aktivera inställningsknappen via:
   <string name="morphe_navigation_bar_style_user_dialog_message">Den här stilen stöds eventuellt inte av din enhet eller YouTube-version, vilket kan orsaka layoutproblem eller krascher</string>
   <string name="morphe_show_downloads_button_title">Visa knappen Ladda ned</string>
   <string name="morphe_show_history_button_title">Visa historikknappen</string>
-  <string name="morphe_show_search_button_title">Dölj knappen Sök</string>
-  <string name="morphe_show_settings_button_type_summary">När det här alternativet är aktiverat öppnar ett tryck Morphe-inställningarna och ett långt tryck YouTube-inställningarna. Inaktivera för att byta</string>
+  <string name="morphe_show_search_button_title">Visa knappen Sök</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Visa knappen Titta senare</string>
   <string name="morphe_swap_create_with_notifications_button_title">Byt knappen Skapa mot knappen Aviseringar</string>
@@ -772,10 +873,10 @@ För att komma åt inställningarna, aktivera inställningsknappen via:
   <string name="morphe_you_button_account_switcher_title">Genväg för byte av konto</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Håll knappen \"Du\" intryckt för att öppna kontoväljaren</string>
-  <string name="morphe_hide_account_picture_title">Dölj kontobild</string>
-  <string name="morphe_hide_account_picture_summary">Ersätter din profilbild i fliken \"Du\" med en generisk kontoikon</string>
-  <string name="morphe_hide_account_picture_as_library_title">Visa fliken som Bibliotek</string>
-  <string name="morphe_hide_account_picture_as_library_summary">Ersätter din profilbild i fliken \"Du\" med en ikon för videobibliotek och döper fliken till Bibliotek</string>
+  <string name="morphe_you_tab_icon_title">Ikon för knappen Du</string>
+  <string name="morphe_you_tab_icon_entry_account_picture">Kontofoto</string>
+  <string name="morphe_you_tab_icon_entry_generic">Generisk kontoikon</string>
+  <string name="morphe_you_tab_icon_entry_library">Ikon för videobibliotek, och knappen kallas Bibliotek</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Överläggsknappar</string>
   <string name="morphe_overlay_buttons_screen_summary">Välj vilka knappar som visas ovanpå videospelaren</string>
@@ -798,8 +899,21 @@ För att komma åt inställningarna, aktivera inställningsknappen via:
   <string name="morphe_player_top_buttons_background_title">Bakgrund för övre knappar</string>
   <string name="morphe_player_top_buttons_background_summary">Visar även bakgrunden för kontrollknapparna bakom knapparna längst upp i spelaren, så att de förblir läsbara över en ljus video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_controls_screen_title">Uppspelningskontroller</string>
   <string name="morphe_glass_player_control_buttons_title">Bakgrund för uppspelningens glaskontroller</string>
-  <string name="morphe_glass_player_control_buttons_summary">Ritar bakgrunden för spelarens kontrollknappar, videotiden, snabbåtgärder för helskärm, SponsorBlock-hoppknappar och överlägget för svepkontroller som frostat glas. Kräver Android 12 eller senare</string>
+  <string name="morphe_glass_player_control_buttons_summary">Ritar bakgrunden för spelarkontrollerna som glas. Välj nedan var den ska användas. Kräver Android 12 eller senare</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Spelarknappar</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Ritar spelarknapparna, videotiden och texterna i sökfältets miniatyrbilder som glas</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Knappar för minispelare</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Ritar knapparna för den minimalistiska minispelaren som glas, och möjliggör flytande glas för knapparna på alla minispelare</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Snabbåtgärder i helskärmsläge</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Ritar snabbåtgärder i helskärmsläge som glas</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock-hoppknappar</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Ritar SponsorBlock-hoppknappar som glas</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Overlay för svepgester</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Ritar overlay för svepgester som glas</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Heatmap för sökfältet</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Ritar värmekartan som visas vid sökning som glas</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Kant för glaspelarkontroller</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Ritar den ljusa kanten runt glaset för spelarkontrollerna</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Färgton för uppspelningens glaskontroller</string>
@@ -824,6 +938,16 @@ För att komma åt inställningarna, aktivera inställningsknappen via:
   <string name="morphe_auto_captions_style_entry_4">Visa när ljudet är avstängt</string>
   <string name="morphe_caption_known_audio_languages_title">Kända språk</string>
   <string name="morphe_caption_known_audio_languages_summary">Dölj automatiska undertexter för språk som du förstår</string>
+  <string name="morphe_caption_channel_memory_title">Kom ihåg undertexter per kanal</string>
+  <string name="morphe_caption_channel_memory_summary">Kommer ihåg ditt manuella val av undertexter på eller av för varje kanal i vanliga videor. Kanaler utan ett sparat val använder sin automatiska inställning</string>
+  <string name="morphe_caption_channel_memory_reset_title">Återställ val för kanalundertexter</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Glöm sparade val för undertexter för den aktuella kanalen eller alla kanaler</string>
+  <string name="morphe_caption_channel_memory_reset_message">Glöm det sparade valet för undertexter för den aktuella kanalen så att den följer automatiska inställningar igen, eller glöm val för alla kanaler?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Aktuell kanal</string>
+  <string name="morphe_caption_channel_memory_all_channels">Alla kanaler</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Val av bildtext för aktuell kanal har rensats</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Inga val av bildtext för kanaler har sparats</string>
+  <string name="morphe_caption_channel_memory_reset_done">Val av bildtext för kanaler har rensats</string>
   <string name="morphe_caption_regular_videos">Vanliga videor</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Samma som för vanliga videor</string>
   <string name="morphe_caption_link_shorts">Använd samma inställning för Shorts</string>
@@ -867,39 +991,41 @@ För att komma åt inställningarna, aktivera inställningsknappen via:
   <string name="morphe_community_captions_unsupported">NekoCap-undertexter kräver ett format som inte är tillgängligt</string>
   <string name="morphe_community_captions_off">Stäng av NekoCap</string>
   <string name="morphe_community_captions_loading">Laddar community-undertexter…</string>
-  <string name="morphe_community_captions_raw_format">Detta NekoCap-spår använder ett understötts undertextfilformat. De aktuella undertexterna behålls</string>
+  <string name="morphe_community_captions_raw_format">Detta NekoCap-spår använder ett undertextfilformat som inte stöds. De aktuella undertexterna behålls</string>
   <string name="morphe_community_captions_error">Kunde inte ladda community-undertexter. De aktuella undertexterna behålls</string>
   <string name="morphe_community_captions_ready">Community-undertexter har ställts in för den här videon</string>
   <string name="morphe_captions_about_automatic_visibility_title">Synlighet för automatisk textning</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Som standard följer inställningarna YouTube. För att välja ett annat läge för Shorts, öppna Automatisk textning och stäng av \"Använd samma inställning för Shorts\". Välj ett läge på varje flik och tryck sedan på Spara.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Som standard följs YouTube. För att välja ett annat läge för Shorts, öppna Automatiska undertexter och stäng av \"Använd samma inställning för Shorts\". Välj ett läge på varje flik och tryck sedan på Spara.
 
-CC-knappen ändrar synligheten för den aktuella videon. Nästa video använder sin automatiska inställning."</string>
+CC-knappen ändrar synligheten för den aktuella videon. När Kom ihåg undertexter per kanal är aktiverat sparas val för vanliga videor för den kanalen och åsidosätter dess automatiska inställning. Kanaler utan ett sparat val använder sin automatiska inställning. Om du ändrar läget för vanliga videor eller använder Återställ kanalens val för undertexter rensas sparade kanalval"</string>
   <string name="morphe_captions_about_languages_title">Språkinställningar</string>
   <string name="morphe_captions_about_languages_summary">"Ordna föredragna språk i prioritetsordning. Det första tillgängliga valet används. Appspråket följer ditt nuvarande appspråk; originalvideospråket följer videon snarare än ett fast språk.
 
-Kända språk döljer automatiskt aktiverade undertexter när det aktuella ljudspråket bekräftas som ett språk du förstår. Detta inkluderar utvalt dubbat ljud.
+Kända språk döljer automatiskt aktiverade undertexter när det aktuella ljudspråket bekräftats som ett språk du förstår. Detta inkluderar stödda dubbade ljud.
 
-Använd menyn för automatisk översättning för att ordna favoriter och välja om senaste eller ytterligare språk ska visas. Spara dina språkändringar innan du lämnar."</string>
+Använd menyn för automatisk översättning för att ordna favoriter och välja om nyligen använda eller ytterligare språk ska visas. Spara dina språkändringar innan du lämnar"</string>
   <string name="morphe_captions_about_bilingual_title">Tvåspråkiga undertexter</string>
-  <string name="morphe_captions_about_bilingual_summary">"Välj ett sekundärt språk. Om tvåspråkiga undertexter redan är aktiverade i spelarens meny kan detta aktivera översättning efter omstart.
+  <string name="morphe_captions_about_bilingual_summary">"Välj ett sekundärt språk. Om tvåspråkiga undertexter redan är aktiverade i spelarmenyn kan detta aktivera översättning efter omstart.
 
-Uppladdade spår behåller sin timing och sina stilar. Om ett spår är otillgängligt eller laddas långsamt kan något av språken översättas av Google eller Microsoft. Detta skickar undertextstexten till tjänsten.
+Uppladdade spår behåller sin tajming och sina stilar. Om ett spår inte är tillgängligt eller laddas långsamt kan något av språken översättas av Google eller Microsoft. Detta skickar undertextstexten till tjänsten.
 
-Statusmeddelanden meddelar dig när det andra språket förbereds eller är otillgängligt"</string>
+Om Kom ihåg tvåspråkiga undertexter per kanal är aktiverat, sparas omkopplaren för tvåspråkiga undertexter i spelarmenyn endast för den kanalen utan att ändra standardinställningen för andra kanaler. Kanaler utan ett sparat val behåller standardinställningen.
+
+Statusmeddelanden informerar dig när det andra språket förbereds eller är otillgängligt"</string>
   <string name="morphe_captions_about_stable_title">Stabila undertextblock</string>
-  <string name="morphe_captions_about_stable_summary">"Aktivera stabila textblock för att läsa stödda automatiska undertexter i kompletta block istället för fragment som ändras ofta. Blocken följer den ursprungliga timingen för undertexterna, även efter sökning.
+  <string name="morphe_captions_about_stable_summary">"Aktivera stabila textblock för att läsa stödda automatiska undertexter i kompletta block istället för fragment som ändras ofta. Blocken följer originalundertexternas timing, även efter en sökning
 
-Där timingen tillåter får blocken plats på två rader utan att text tas bort eller att den valda teckensnittsstorleken minskas. Uppladdade undertexter behåller sin ursprungliga layout."</string>
+Där timingen tillåter får blocken plats på två rader utan att text tas bort eller att din valda teckensnittsstorlek minskas. Uppladdade undertexter behåller sin ursprungliga layout"</string>
   <string name="morphe_captions_about_appearance_title">Utseende och layout</string>
-  <string name="morphe_captions_about_appearance_summary">"Öppna Anpassa texter, eller Storlek och stil i spelarmenyn. Ändringar sparas automatiskt. Profiler för enkel- och tvåspråkiga texter är oberoende. För tvåspråkiga texter, använd en gemensam stil eller anpassa primär och sekundär separat; avstånd och visningsordning förblir gemensamma.
+  <string name="morphe_captions_about_appearance_summary">"Öppna Anpassa undertexter eller Storlek och stil i spelarmenyn. Ändringar sparas automatiskt. Profiler för enskilda språk och tvåspråkiga profiler är oberoende. I tvåspråkigt läge kan du använda en gemensam stil eller anpassa primär och sekundär separat; avstånd och visningsordning förblir gemensamma
 
-Justera storlek, typsnitt, färger, opacitet, textkanter och bakgrunder. Automatisk bredd väljer en läsbar bredd för stödda stabila block; manuell bredd anger ett maximum. Automatisk position behåller spelarens placering. Manuell position flyttar vanliga texter inom spelarens säkra område, inklusive svarta fält i helskärmsläge. Om en automatisk kontroll stängs av återställs dess senaste manuella värde.
+Justera storlek, teckensnitt, färger, opacitet, textkanter och bakgrunder. Automatisk bredd väljer en läsbar bredd för stödda stabila block; manuell bredd anger ett maximum. Automatisk position behåller spelarens placering. Manuell position flyttar vanliga undertexter inom spelarens säkra område, inklusive svarta fält i fullskärm. Genom att stänga av en automatisk kontroll återställs dess senaste manuella värde
 
-Du kan istället använda Androids textstil för båda språken. Dina Morphe-profiler förblir sparade. Utgivarens placering kan prioriteras. Återställ låter dig välja lämpligt omfång för din profil"</string>
+Du kan istället använda Androids undertextsstil för båda språken. Dina Morphe-profiler förblir sparade. Utgivarens placering kan prioriteras. Återställ låter dig välja lämplig omfattning för din profil"</string>
   <string name="morphe_captions_about_publisher_title">Utgivarens formatering</string>
-  <string name="morphe_captions_about_publisher_summary">"Stödda uppladdade undertexter behåller sina teckensnitt, relativa textstorlekar, färger, transparens, bakgrunder, textkanter och placering, inklusive skillnader inom en rad. Ruby-tecken, vertikal text, roterade tecken och packad text bevaras för stödda kombinationer.
+  <string name="morphe_captions_about_publisher_summary">"Stödda uppladdade undertexter behåller sina typsnitt, relativa textstorlekar, färger, transparens, bakgrunder, textkanter och placering, inklusive skillnader inom en rad. Ruby-läsningar, vertikal text, roterade tecken och packad text bevaras för understödda kombinationer.
 
-Ändringar i karaoke och animationer följer timingen som tillhandahålls med undertexterna. Kombinationer som inte stöds använder spelarens ursprungliga rendering eller ett läsbart alternativ."</string>
+Karaoke- och animationsändringar följer tidpunkterna som tillhandahålls med undertexterna. Understödda kombinationer använder spelarens ursprungliga rendering eller ett läsbart alternativ"</string>
   <string name="morphe_captions_about_playback_title">Uppspelningslägen</string>
   <string name="morphe_captions_about_playback_summary">"Undertexter följer spelaren när du spolar eller byter till helskärm. Använd undertexter i bild-i-bild och undertexter i minispelaren för att hålla undertexterna synliga i varje kompakt spelare. De minimalistiska fälten döljer undertexterna tills du expanderar spelaren
 
@@ -907,18 +1033,18 @@ En kompakt spelare kan visa endast det primära språket om båda språken inte 
   <string name="morphe_captions_about_limitations_title">Begränsningar</string>
   <string name="morphe_captions_about_limitations_summary">"Tillgången till undertexter och översättningar beror på videon och den valda tjänsten. Det andra språket kan ta tid att visas eller kan vara otillgängligt.
 
-Stabila block kan överstiga två rader eller återgå till spelarens originalundertexter när timing, utrymme eller spårkapacitet förhindrar säker gruppering.
+Stabila block kan överstiga två rader eller återgå till spelarens ursprungliga undertexter när tidpunkt, utrymme eller spårkapacitet förhindrar säker gruppering.
 
-Vissa överlappande lager, kanteffekter, fönsterkanter och avancerad typografi stöds endast delvis. Tillgängliga funktioner beror också på YouTube-versionen och uppspelningsläget."</string>
+Vissa överlappande lager, kanteffekter, fönsterkanter och avancerad typografi stöds endast delvis. Tillgängliga funktioner beror också på YouTube-versionen och uppspelningsläget"</string>
   <string name="morphe_captions_about_community_title">Undertexter från communityn</string>
-  <string name="morphe_captions_about_community_summary">"Aktivera undertexter från communityn för att hitta publika spår på NekoCap med hjälp av det aktuella videoid-numret. När spår hittas visas NekoCap i videons meny för undertexter. Kontrollera språk och översättare, välj sedan ett spår för att ladda ner och spela upp det.
+  <string name="morphe_captions_about_community_summary">"Aktivera community-undertexter för att hitta publika spår på NekoCap med hjälp av det aktuella video-ID:t. När spår hittas visas NekoCap i videons meny för undertexter. Kontrollera språk och översättare, välj sedan ett spår för att ladda ner och spela upp det.
 
-Undertexter från communityn spelas upp i takt med videon även när YouTube CC är avstängt eller när inget YouTube-undertextspår finns tillgängligt. Använd Av eller Stäng av NekoCap för att stoppa dem.
+Community-undertexter spelas upp i takt med videon även när YouTube CC är avstängt eller inget YouTube-undertextspår finns tillgängligt. Använd Av eller Stäng av NekoCap för att stoppa dem.
 
-Sökningen skickar videoid-numret, inte YouTube-cookies eller kontouppgifter. Undertextsinnehåll laddas endast ner efter att du har valt ett spår. Denna experimentella funktion är avsedd för Watch-spelaren och beror på tillgängligheten hos NekoCap."</string>
+Sökningen skickar video-ID:t, inte YouTube-cookies eller kontouppgifter. Undertextsinnehåll laddas endast ner efter att du har valt ett spår. Denna experimentella funktion är avsedd för Watch-spelaren och beror på NekoCaps tillgänglighet"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">Använd Androids textstil</string>
-  <string name="morphe_caption_appearance_android_summary">Båda språken använder enhetens textstil</string>
+  <string name="morphe_caption_appearance_android_summary">Båda språken använder enhetens stil för undertexter</string>
   <string name="morphe_caption_appearance_android_settings">Androids inställningar för undertexter</string>
   <string name="morphe_caption_appearance_android_unavailable">Kunde inte öppna Androids inställningar för undertexter</string>
   <string name="morphe_caption_appearance_editor_title">Anpassa undertexter</string>
@@ -938,7 +1064,7 @@ Sökningen skickar videoid-numret, inte YouTube-cookies eller kontouppgifter. Un
   <string name="morphe_caption_appearance_independent">Anpassa varje språk</string>
   <string name="morphe_caption_appearance_match_primary">Matcha primär textning</string>
   <string name="morphe_caption_appearance_override_publisher_styles">Åsidosätt utgivarens stilar</string>
-  <string name="morphe_caption_appearance_override_publisher_styles_summary">Använd dina val för storlek och stil för enkelspråkiga och tvåspråkiga undertexter. Behåll skaparens placering och alla stilar som är inställda på Standard</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">Använd dina val för storlek och stil för enkla och tvåspråkiga undertexter. Behåll skaparens placering och låt eventuella stilar vara inställda på standard</string>
   <string name="morphe_caption_appearance_automatic_width">Automatisk bredd</string>
   <string name="morphe_caption_appearance_automatic_position">Automatisk position</string>
   <string name="morphe_caption_appearance_gap">Mellanrum mellan språk (dp)</string>
@@ -957,7 +1083,7 @@ Sökningen skickar videoid-numret, inte YouTube-cookies eller kontouppgifter. Un
   <string name="morphe_caption_appearance_preview_primary_only">Endast det primära får plats</string>
   <string name="morphe_caption_appearance_reset_primary">Återställ primär stil</string>
   <string name="morphe_caption_appearance_reset_secondary">Återställ sekundär stil</string>
-  <string name="morphe_caption_appearance_reset_bilingual">Återställ hela tvåspråkiga profil</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Återställ hela den tvåspråkiga profilen</string>
   <string name="morphe_caption_appearance_reset_single">Återställ enstaka profil</string>
   <string name="morphe_caption_appearance_reset_primary_detail">Återställ standardvärden för primär text, storlek, bakgrund för rad och kant. Delade inställningar och det sekundära utseendet förblir oförändrade</string>
   <string name="morphe_caption_appearance_reset_secondary_detail">Återställ standardvärden för sekundär text, storlek, bakgrund för rad och kant. Delade inställningar och det primära utseendet förblir oförändrade</string>
@@ -1004,12 +1130,12 @@ Sökningen skickar videoid-numret, inte YouTube-cookies eller kontouppgifter. Un
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Undertexter i bild-i-bild</string>
   <string name="morphe_captions_in_miniplayer_title">Undertexter i minispelaren</string>
-  <string name="morphe_hide_captions_on_fullscreen_drag_title">Dölj undertexter vid drakningsrörelse i fullskärm</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Dölj undertexter vid dragningsrörelse i fullskärm</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">Dra nedåt något i fullskärm för att dölja undertexterna tills du släpper</string>
   <string name="morphe_captions_about_export_title">Export av transkription</string>
-  <string name="morphe_captions_about_export_summary">"Aktivera Kopiera transkription under Avancerat, öppna sedan videons transkriptionspanel. Kopiera placerar texten i urklippet; Exportera sparar TXT, SRT eller WebVTT med Androids dokumentväljare.
+  <string name="morphe_captions_about_export_summary">"Aktivera Kopiera transkription under Avancerat, öppna sedan videons transkriptionspanel. Kopiera lägger texten i urklipp; Exportera sparar TXT, SRT eller WebVTT med Androids dokumentväljare.
 
-En transkription måste finnas tillgänglig. SRT och WebVTT använder tillgängliga tidsstämplar; exporterade filer återger inte alla visuella utgivareffekter."</string>
+En transkription måste finnas tillgänglig. SRT och WebVTT använder dess tillgängliga tidsstämplar; exporterade filer återskapar inte alla visuella effekter från utgivaren"</string>
   <string name="morphe_copy_transcript_title">Kopiera transkription</string>
   <string name="morphe_copy_transcript_ai_hint">Kopiera hela texten av allt som sägs i videon</string>
   <string name="morphe_copy_transcript_summary">Lägger till en knapp i transkriptionspanelen som kopierar transkriptionen på det språk som panelen öppnas med. Håll knappen nedtryckt för att ändra alternativ och språk för en kopia</string>
@@ -1019,7 +1145,7 @@ En transkription måste finnas tillgänglig. SRT och WebVTT använder tillgängl
   <string name="morphe_copy_transcript_shorts_flyout_title">Visa i Shorts-menyer</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Lägger till ett alternativ för att kopiera transkriptionen i menyerna för Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Inkludera tidsstämplar</string>
-  <string name="morphe_copy_transcript_timestamps_summary">Varje rad i en kopierad transkription börjar med sin tidstämpel</string>
+  <string name="morphe_copy_transcript_timestamps_summary">Varje rad i en kopierad transkription börjar med sin tidsstämpel</string>
   <string name="morphe_copy_transcript_chapters_title">Inkludera kapitel</string>
   <string name="morphe_copy_transcript_chapters_summary">En kopierad transkription har titeln för varje kapitel före dess rader</string>
   <string name="morphe_copy_transcript_chapter_number">Kapitel %s</string>
@@ -1078,6 +1204,14 @@ En transkription måste finnas tillgänglig. SRT och WebVTT använder tillgängl
   <string name="morphe_dual_captions_enabled_title">Tvåspråkig textning</string>
   <string name="morphe_secondary_caption_language_title">Sekundärt språk</string>
   <string name="morphe_secondary_caption_language_summary">Val av språk kan aktivera översättning om tvåspråkiga undertexter är påslaget. Uppladdade spår behåller sin timing och sina stilar. För leverantörsöversättning skickas textningen till Google eller Microsoft</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Kom ihåg tvåspråkiga undertexter per kanal</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Kommer ihåg omkopplaren för tvåspråkiga undertexter för varje kanal i vanliga videor. Kanaler utan ett sparat val, samt Shorts, använder standardomkopplaren</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Återställ tvåspråkiga val för kanaler</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Glöm sparade tvåspråkiga val för undertexter för den aktuella kanalen eller alla kanaler</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Glöm det sparade tvåspråkiga valet för undertexter för den aktuella kanalen så att den följer standardinställningen igen, eller glöm val för alla kanaler?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Tvåspråkigt val för aktuell kanal har rensats</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Inga tvåspråkiga val för kanaler är sparade</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Tvåspråkiga val för kanaler har rensats</string>
   <string name="morphe_stable_caption_blocks_title">Stabila bildtextblock</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Gruppera automatiskt genererade undertexter i block för att minska ord-för-ord-ändringar</string>
   <string name="morphe_stable_caption_blocks_summary">Visa automatiska undertexter i block när timing och utrymme tillåter</string>
@@ -1119,9 +1253,9 @@ Om en video saknar DeArrow-miniatyrbild visas originalet eller en stillbild"</st
   <string name="morphe_dearrow_anonymize_summary">Förfrågningar inkluderar andra videor, så DeArrow-servern kan inte veta vilken video du tittar på. Titlar och miniatyrbilder kan laddas långsammare</string>
   <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow är redan privat. Den använder inte spårning, cookies eller konton för att hämta titlar och miniatyrbilder.
 
-När den här inställningen är aktiverad begär varje anrop även många andra videor, så att själva anropet inte avslöjar vilken video du tittar på.
+När den här inställningen är på, begär varje anrop även många andra videor, så att själva anropet inte avslöjar vilken video du tittar på.
 
-Varje svar innehåller då mer data, vilket kan göra att titlar och miniatyrbilder laddas långsammare."</string>
+Varje svar innehåller då mer data, så titlar och miniatyrbilder kan laddas långsammare"</string>
   <string name="morphe_dearrow_api_url_title">API-slutpunkt</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow-miniatyrcachens slutpunktsadress</string>
   <string name="morphe_dearrow_casual_mode_title">Casual-läge</string>
@@ -1171,8 +1305,6 @@ Varje svar innehåller då mer data, vilket kan göra att titlar och miniatyrbil
   <string name="morphe_dearrow_titles_search_title">Sökresultat</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Fliken Prenumerationer</string>
-  <string name="morphe_dearrow_unblur_thumbnails_title">Visa oskärpta miniatyrbilder</string>
-  <string name="morphe_dearrow_unblur_thumbnails_summary">Ersätter även de miniatyrbilder som YouTube oskärpar som känsligt innehåll, så att de inte är oskärpta</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Visa DeArrow-knappen</string>
   <string name="morphe_dearrow_vote_button_summary">Lägger till en knapp högst upp i videospelaren för att rösta på DeArrow-titlar och miniatyrbilder, eller skicka in nya</string>
@@ -1201,7 +1333,7 @@ Varje svar innehåller då mer data, vilket kan göra att titlar och miniatyrbil
   <!-- %s is a time of the video, such as 10:14.19 -->
   <string name="morphe_dearrow_vote_thumbnail_time">Ruta vid %s</string>
   <string name="morphe_dearrow_vote_thumbnails">Miniatyrbilder</string>
-  <string name="morphe_dearrow_vote_time_step_summary">Sök belopp för knapparna för tidsjustering av böter när en miniatyrbild skickas in (i millisekunder)</string>
+  <string name="morphe_dearrow_vote_time_step_summary">Sökbelopp för knapparna för finjustering av tid när en miniatyrbild skickas in (i millisekunder)</string>
   <string name="morphe_dearrow_vote_titles">Titlar</string>
   <!-- Shown instead of the score of a title submitted by a user who is not yet verified. -->
   <string name="morphe_dearrow_vote_unverified">Overifierad</string>
@@ -1236,8 +1368,11 @@ Vissa serverbaserade layouts kanske inte återgår.
   <string name="morphe_feed_view_count_title">Visa antal visningar på miniatyrbilder</string>
   <string name="morphe_feed_view_count_summary">Antalet visningar för flödesvideor visas längst ner till vänster på deras miniatyrbilder istället för under titeln. Vissa videor, som i hyllor, kan inte visa ett visningsantal</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">Glasbrickor för miniatyrbilder</string>
-  <string name="morphe_feed_glass_badges_summary">Brickorna på miniatyrbilderna för videor i flödet, som varaktighet, antal visningar, antal gilla-markeringar och knappen Se senare, ritas som frostat glas. Kräver Android 12 eller senare</string>
+  <string name="morphe_feed_glass_badges_title">Miniatyrbildsmärken</string>
+  <string name="morphe_feed_glass_badges_summary">Märkena på miniatyrbilderna för videor i flödet, som varaktighet, antal visningar, antal gilla-markeringar och knappen Se senare, ritas som glas. Kräver Android 12 eller senare</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Visa längd på Shorts-miniatyrbilder</string>
+  <string name="morphe_feed_shorts_duration_summary">Längden på Shorts visas på deras miniatyrbilder i flödena. Om YouTube inte inkluderar det i flödet hämtas det för varje Short som visas på skärmen</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Inget i kön</string>
   <string name="morphe_local_queue_empty_hint">Använd Spela nästa i kön på valfri video</string>
@@ -1251,9 +1386,8 @@ Vissa serverbaserade layouts kanske inte återgår.
   <string name="morphe_native_queue_fetch_on_scroll_title">Ladda kösidor vid skrollning</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">Laddar fler videor från spellistan när du skrollar nära slutet av kön</string>
   <string name="morphe_native_queue_thumbnail_button_title">Visa köknapp på miniatyrbilder</string>
-  <string name="morphe_native_queue_thumbnail_button_summary">En köknapp visas på miniatyrbilderna för videor i flödet. Om du trycker på den läggs videon till i slutet av kön, och om du trycker och håller kvar spelas videon härnäst</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_title">Byt åtgärder för kö i miniatyrbild</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_summary">Om du trycker på köknappen spelas videon härnäst, och om du trycker och håller kvar läggs videon till i slutet av kön</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_last">Tryck för att lägga till videon sist i kön, tryck och håll kvar för att spela upp den näst</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_next">Tryck för att spela upp videon näst, tryck och håll kvar för att lägga till den sist i kön</string>
   <string name="morphe_queue_flyout_title">Lägg till i Morphe-kön</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Typ av Spela nästa i kö</string>
@@ -1277,8 +1411,8 @@ Surfplattlayout
 • Inställningen Uppspelning i flöden är inte tillgänglig
 • Knapparna \"Remixa\" och \"Ljud\" är inte tillgängliga i Shorts
 • Översikten \"Fler videor\" kanske inte är tillgänglig
-• Åtgärdsfältet för gamla videobeskrivningar visas inte komprimerat
-• Menyalternativ i flygmenyn fungerar kanske inte korrekt
+• Gamla videons åtgärdsfält visas inte komprimerat
+• Menyalternativ i flyout-menyn fungerar kanske inte korrekt
 
 Billayout
 • Flödet är indelat efter ämnen och kanaler
@@ -1286,7 +1420,7 @@ Billayout
 • Knapparna \"Remixa\" och \"Ljud\" är inte tillgängliga i Shorts
 • Översikten \"Fler videor\" kanske inte är tillgänglig
 • Shorts öppnas i vanliga spelaren
-• Åtgärdsfältet för gamla videobeskrivningar visas inte komprimerat"</string>
+• Gamla videons åtgärdsfält visas inte komprimerat"</string>
   <string name="morphe_change_form_factor_car_display_title">Billayout för bildskärmar i bilar</string>
   <string name="morphe_change_form_factor_car_display_any_title">Använd på alla externa bildskärmar</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Dölj navigeringsfältet automatiskt på bildskärmar i bilar</string>
@@ -1298,8 +1432,10 @@ Billayout
   <string name="morphe_bypass_ambient_mode_restrictions_title">Kringgå begränsningar för ambientljus</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Tillåter att ambientljus förblir aktivt i batterisparläget</string>
   <string name="morphe_disable_ambient_mode_title">Inaktivera Ambientljus</string>
-  <string name="morphe_disable_ambient_mode_ai_hint">Skenet av videofärger runt spelaren i mörkt läge</string>
-  <string name="morphe_disable_fullscreen_ambient_mode_title">Inaktivera Ambientljus i helskärm</string>
+  <string name="morphe_disable_ambient_mode_where_ai_hint">Videofärgernas glöd runt spelaren i mörkt läge</string>
+  <string name="morphe_disable_ambient_mode_where_entry_never">Aldrig</string>
+  <string name="morphe_disable_ambient_mode_where_entry_fullscreen">I helskärm</string>
+  <string name="morphe_disable_ambient_mode_where_entry_always">Alltid</string>
   <string name="morphe_enhanced_ambient_mode_title">Förbättrat Ambientljus</string>
   <string name="morphe_enhanced_ambient_mode_summary">Lyser upp hela visningssidan och svarta fält med videon, istället för Ambientljus</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_title">Batterisparläge</string>
@@ -1313,15 +1449,15 @@ Billayout
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Dämpa vid rullning</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Dämpar ljuset när sidan rullas eller vid beröring</string>
   <string name="morphe_enhanced_ambient_mode_placement_title">Visa ljus i</string>
-  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Klocksida och helskärm</string>
-  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Endast klocksida</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Visningssida och helskärm</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Endast visningssida</string>
   <string name="morphe_enhanced_ambient_mode_placement_entry_3">Endast helskärm</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Behåll texten läsbar</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Dämpar ljuset på ljusa videor så att texten på sidan förblir läsbar</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Utjämning av ljus</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Hur lång tid det tar för ljuset att följa videon. Med 0 följer det videon tätt</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Ljusstyrka</string>
-  <string name="morphe_enhanced_ambient_mode_strength_summary">Hur starkt ljuset är på urtavlan och de svarta fälten</string>
+  <string name="morphe_enhanced_ambient_mode_strength_summary">Hur starkt ljuset är på visningssidan och de svarta fälten</string>
   <string name="morphe_interface_ambient_colors_title">Gränssnittets omgivningsfärger</string>
   <string name="morphe_interface_ambient_colors_summary">Färgar toppen av startsidan och kanal-sidorna med ett mjukt sken från deras miniatyrbilder, banners eller avatarer</string>
   <string name="morphe_shorts_ambient_mode_title">Ambientläge för Shorts</string>
@@ -1345,11 +1481,13 @@ Inställningar → Uppspelning (eller Autouppspelning) → Autouppspela nästa v
   <string name="morphe_hide_account_menu_badges_title">Dölj märken</string>
   <string name="morphe_hide_account_menu_downloads_title">Dölj nedladdningar</string>
   <string name="morphe_hide_account_menu_filter_strings_title">Filter för nedre meny i Bibliotek/Ditt YouTube</string>
+  <string name="morphe_filter_names_add_text_hint">Del av ett namn att dölja</string>
   <string name="morphe_filter_names_discovered_hint">Objekt listas här när de väl har visats i appen</string>
   <string name="morphe_hide_account_menu_filter_strings_summary">Objekt i den nedre menyn för Bibliotek/Du som ska döljas</string>
   <string name="morphe_hide_account_menu_liked_videos_title">Dölj \"Gillade videor\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Dölj sidfot för \"Integritetspolicy\" och \"Användarvillkor\"</string>
   <string name="morphe_hide_account_menu_watch_later_title">Dölj \"Titta senare\"</string>
+  <string name="morphe_hide_account_menu_your_videos_title">Dölj \'Dina videor\'</string>
   <string name="morphe_hide_album_cards_title">Dölj albumkort</string>
   <string name="morphe_hide_album_cards_summary">Döljer albumkorten under artistbeskrivningen</string>
   <string name="morphe_hide_artist_cards_title">Dölj artistkort</string>
@@ -1368,7 +1506,7 @@ Inställningar → Uppspelning (eller Autouppspelning) → Autouppspela nästa v
   <string name="morphe_hide_compact_banner_summary">Döljer kompakta banners och avståndet mellan vissa komponenter</string>
   <string name="morphe_hide_crowdfunding_box_title">Dölj insamlingsrutan</string>
   <string name="morphe_hide_emergency_box_title">Dölj krisresurspaneler</string>
-  <string name="morphe_hide_emergency_box_ai_hint">Ta bort banners för krishjälplinjer och nöresurser ovanför sökning eller videor</string>
+  <string name="morphe_hide_emergency_box_ai_hint">Ta bort banners för krishjälplinjer och nödresurser ovanför sökning eller videor</string>
   <string name="morphe_hide_expandable_card_title">Expanderbara kort under videor</string>
   <string name="morphe_hide_expandable_card_ai_hint">Ta bort eller fäll ihop kort för ämnen, produkter och info under spelaren</string>
   <string name="morphe_hide_expandable_card_entry_1">Visa alla</string>
@@ -1384,7 +1522,7 @@ Inställningar → Uppspelning (eller Autouppspelning) → Autouppspela nästa v
   <string name="morphe_hide_handle_summary">Döljer ditt kanalhandtag på fliken \'Du\'</string>
   <string name="morphe_hide_help_feedback_menu_summary">Döljer menyn \'Hjälp &amp; feedback\' när du använder trepunktsknappen, till exempel i sökresultaten</string>
   <string name="morphe_hide_history_shelf_title">Dölj historikhyllan</string>
-  <string name="morphe_hide_horizontal_shelves_summary">Döljer horisontella hyllor som Senaste nytt, Community-inlägg du kanske gillar, Fortsätt titta, Utforska fler kanaler, Utforska fler ämnen, För dig, Senaste videorna, Mest relevanta, Inlägg från kreatörs community, Shopping och Titta igen</string>
+  <string name="morphe_hide_horizontal_shelves_summary">Döljer horisontella hyllor som Senaste nytt, Community-inlägg du kanske gillar, Fortsätt titta, Utforska fler kanaler, Utforska fler ämnen, För dig, Senaste videorna, Mest relevanta, Inlägg från kreatörens community, Shopping och Titta igen. Inlägg i fliken Prenumerationer har en egen inställning i \"Dölj community-inlägg\"</string>
   <string name="morphe_hide_image_shelf_title">Dölj bildhylla</string>
   <string name="morphe_hide_image_shelf_summary">Döljer bildhyllor i sökresultat</string>
   <string name="morphe_hide_in_this_video_button_title">Dölj knappen \"I den här videon\"</string>
@@ -1433,10 +1571,11 @@ Inställningar → Uppspelning (eller Autouppspelning) → Autouppspela nästa v
           This button usually appears when searching for a YouTube creator. -->
   <string name="morphe_hide_show_more_button_title">Dölj knappen Visa mer</string>
   <string name="morphe_hide_show_more_button_summary">Döljer expanderingsknappen under videor i sökresultaten</string>
-  <string name="morphe_hide_subscribed_channels_bar_title">Dölj fältet med kanaler du prenumererar på</string>
-  <string name="morphe_hide_subscribed_channels_bar_ai_hint">Ta bort den horisontella raden med kanalavatarer högst upp i Prenumerationer</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_title">Dölj prenumererade kanalnamn</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_summary">Döljer kanalnamnen i raden för prenumererade kanaler</string>
+  <string name="morphe_subscribed_channels_bar_title">Fält med prenumererade kanaler</string>
+  <string name="morphe_subscribed_channels_bar_ai_hint">Ta bort den horisontella raden med kanalavatarer överst i Prenumerationer</string>
+  <string name="morphe_subscribed_channels_bar_entry_show">Visa</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide_names">Dölj kanalnamn</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide">Dölj</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Dölj riktlinjer för prenumeranter</string>
   <string name="morphe_hide_surveys_title">Dölj enkäter</string>
   <string name="morphe_hide_surveys_summary">Dölj enkäter och puffar om hur korrekta rekommendationerna är i flödet</string>
@@ -1518,12 +1657,18 @@ Inställningar → Uppspelning (eller Autouppspelning) → Autouppspela nästa v
   <string name="morphe_hide_comments_preview_comment_cards_title">Dölj förhandsvisningskort för kommentarer</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Döljer de glidande korten och sidindikatorn som visas på kommentarsknappen</string>
   <string name="morphe_hide_comments_section_title">Dölj kommentarsfältet</string>
+  <string name="morphe_hide_comments_section_in_player_title">Dölj kommentarsektionen i videospelaren</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Dölj kommentarsfältet i hemflödet</string>
   <string name="morphe_hide_comments_topics_title">Dölj \"Ämnen\"</string>
   <string name="morphe_hide_comments_topics_summary">Döljer alternativet \"Ämnen\" i filterfältet och förhandsvisningar av kommentarer med ämnen under videon</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Dölj avsnittet \"Besök communityn\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Rensa markerade söklänkar</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Rensar markerade söklänkar och lämnar bara den ursprungliga vanliga texten</string>
+  <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_show_comments_menu_reply_title">Visa Svara i kommentarsmenyn</string>
+  <string name="morphe_show_comments_menu_reply_summary">Lägger till Svara i menyn med tre punkter för varje kommentar</string>
+  <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_comments_menu_reply_label">Svara</string>
   <string name="morphe_explore_menu_screen_title">Utforska-meny</string>
   <string name="morphe_explore_menu_screen_summary">Välj vilka komponenter som visas i utforska-menyn</string>
   <string name="morphe_hide_courses_menu_title">Dölj menyn Kurser</string>
@@ -1625,17 +1770,18 @@ Nyckelord kan vara vilken text som helst som visas i videotitlar. Nyckelordet @A
   <string name="morphe_watched_video_percentage_ai_hint">Hur stor del av en video du har sett, som visas som en stapel på miniatyrbilden</string>
   <string name="morphe_watched_video_percentage_summary">Minsta visningsförlopp för att en video ska räknas som sedd</string>
   <string name="morphe_unwatched_videos_button_title">Visa knapp för verktygsfältet</string>
-  <string name="morphe_unwatched_videos_button_summary">Växla mellan alla videor och osett videor från verktygsfältet</string>
+  <string name="morphe_unwatched_videos_button_summary">Växla mellan alla videor och osedda videor från verktygsfältet</string>
   <string name="morphe_unwatched_videos_screens_title">Visa knappen och aktivera filtret</string>
   <string name="morphe_unwatched_videos_home_title">Start</string>
   <string name="morphe_unwatched_videos_subscriptions_title">Prenumerationer</string>
   <string name="morphe_unwatched_videos_search_title">Sökresultat</string>
   <string name="morphe_unwatched_videos_channels_title">Kanalsidor</string>
+  <string name="morphe_unwatched_videos_related_title">Relaterade videor</string>
   <string name="morphe_unwatched_videos_about_category_title">Om osetta videor</string>
-  <string name="morphe_unwatched_videos_about_summary">"Videor döljs av visningsförloppet i deras miniatyrbild
+  <string name="morphe_unwatched_videos_about_summary">"Videor döljs av förloppsindikatorn för visning på deras miniatyrbild
 Videor utan förloppsindikator visas alltid. Shorts, spellistor och mixar döljs aldrig
-De valda skärmarna filtreras och visar knappen för verktygsfältet
-Knappen för verktygsfältet laddar om sidan. Efter att ha ändrat filtret här, uppdatera eller öppna sidan igen för att filtrera den på nytt"</string>
+De valda skärmarna filtreras och visar växlingsknappen i verktygsfältet. Relaterade videor filtreras, men har ingen växlingsknapp
+Växlingsknappen i verktygsfältet laddar om sidan. Efter att du ändrat filtret här, uppdatera eller öppna en sida igen för att filtrera den"</string>
   <string name="morphe_unwatched_videos_show_all">Visa alla videor</string>
   <string name="morphe_unwatched_videos_chip">Osedda</string>
   <string name="morphe_unwatched_videos_show_unwatched">Visa osedda videor</string>
@@ -1693,7 +1839,11 @@ Begränsningar:
   <string name="morphe_post_buttons_screen_summary">Välj layout för knapparna under communityinläggen och vilka knappar som ska döljas</string>
   <string name="morphe_hide_post_comments_preview_title">Dölj förhandsgranskning av kommentarer</string>
   <string name="morphe_hide_post_comments_preview_summary">Döljer förhandsgranskningen av kommentarerna under inläggen</string>
-  <string name="morphe_hide_post_dislike_button_summary">Med den forcerade layouten lämnas knappens utrymme kvar</string>
+  <string name="morphe_post_like_dislike_buttons_title">Gilla- och ogilla-knappar</string>
+  <string name="morphe_post_like_dislike_buttons_summary">Om endast Ogilla är dold lämnar den tvingande layouten sitt utrymme tomt</string>
+  <string name="morphe_post_like_dislike_buttons_entry_show">Visa</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide_dislike">Dölj ogilla</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide">Dölj båda</string>
   <string name="morphe_hide_post_share_button_summary">Nedladdningsknappen för inläggsbilder ritas bredvid Dela-knappen, så den döljs också</string>
   <string name="morphe_post_buttons_layout_title">Layout för inläggsknappar</string>
   <string name="morphe_post_buttons_layout_entry_1">Server</string>
@@ -1770,14 +1920,17 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Inaktivera dubbeltryck för att gilla</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Inaktivera horisontellt svepande</string>
+  <string name="morphe_disable_shorts_swiping_title">Inaktivera svepning</string>
   <string name="morphe_disable_shorts_vertical_swiping_title">Inaktivera vertikalt svepande</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Dölj etiketter för åtgärdsknappar</string>
   <string name="morphe_hide_shorts_ai_button_title">Dölj AI-knappen</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Dölj etiketten Automatiskt dubbad</string>
   <string name="morphe_hide_shorts_category_title">Dölj Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Dölj etiketten \"Tjänar kommission\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Dölj effektknapp</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Dölj etikett för videolänk</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Ta bort den relaterade knappen för fullängdsklipp ovanför Shorts-titeln</string>
+  <string name="morphe_hide_shorts_gemini_button_title">Dölj Gemini-knappen</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Dölj gesttips</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Dölj knappen Greenscreen</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Dölj hashtag-knapp</string>
@@ -1789,6 +1942,7 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Dölj fontäneffekt för knappen Gilla</string>
   <string name="morphe_hide_shorts_location_label_title">Dölj platsetikett</string>
+  <string name="morphe_hide_shorts_new_label_title">Dölj etiketten Ny</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Dölj knappen Nya inlägg</string>
   <string name="morphe_hide_shorts_notifications_title">Dölj i pushmeddelanden</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Dölj pausöverläggsknappar</string>
@@ -1801,6 +1955,7 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_hide_shorts_subscriptions_title">Dölj i prenumerationsflödet</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Dölj knappen Köp Super Thanks</string>
   <string name="morphe_hide_shorts_tagged_products_title">Dölj taggade produkter</string>
+  <string name="morphe_hide_shorts_trending_label_title">Dölj etiketten Trendande</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Dölj knappen Kommande</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Dölj knappen Använd det här ljudet</string>
   <string name="morphe_hide_shorts_use_template_button_title">Dölj knappen Använd den här mallen</string>
@@ -1812,41 +1967,13 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Dölj videotidsstämpel</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
-  <string name="morphe_liquid_glass_settings_title">Flytande glas</string>
-  <string name="morphe_liquid_glass_settings_summary">Ritar den glasklara navigeringsfältet, minispelaren, menyer, miniatyrbildsmärken samt knappar för spelaren och minispelaren som flytande glas</string>
-  <string name="morphe_liquid_glass_badges_summary">Använder flytande glas på miniatyrbildsmärken i glas</string>
-  <string name="morphe_liquid_glass_badges_title">Miniatyrbildsmärken</string>
-  <string name="morphe_liquid_glass_menus_summary">Använder flytande glas på glasark, menyer och popup-fönster</string>
-  <string name="morphe_liquid_glass_menus_title">Menyer och popup-fönster</string>
-  <string name="morphe_liquid_glass_miniplayer_summary">Applicerar liquid glass på den minimalistiska miniplayern i glas</string>
-  <string name="morphe_liquid_glass_miniplayer_title">Minispelare</string>
-  <string name="morphe_liquid_glass_navigation_bar_summary">Applicerar liquid glass på navigationsfältet i glas</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">Navigeringsfält</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Applicerar flytande glas på glasspelarens kontroller och på minispelarens knappar om glasspelarens kontroller är aktiverade</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Knappar för spelaren och minispelaren</string>
-  <string name="morphe_liquid_glass_settings_summary_none">På, men applicerad ingenstans</string>
-  <string name="morphe_liquid_glass_settings_summary_off">Av</string>
-  <string name="morphe_liquid_glass_settings_summary_on">På: %s</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Visar en sökknapp i sin egen glascirkel</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Frilagd sökknapp</string>
-  <string name="morphe_liquid_glass_studio_enabled_summary">Aktiverar eller inaktiverar effekten flytande glas överallt</string>
-  <string name="morphe_liquid_glass_studio_hint">Dra i förhandsgranskningen eller tryck på flikarna</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Håll och dra över flikarna med en lyft glaslins</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Håll och glid över flikar</string>
-  <string name="morphe_liquid_glass_studio_note">Flytande glas ritas över navigeringsfältet i glas, minispelaren i glas, menyer i glas, miniatyrbildsmärken i glas och glasspelarens kontroller. Aktivera dessa i deras egna inställningar. Minispelarens knappar använder inställningen för glasspelarens kontroller</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">Mörkt</string>
-  <string name="morphe_liquid_glass_studio_preview_light">Ljust</string>
-  <string name="morphe_liquid_glass_studio_preview_move">Flytta</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">Paus</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">Start</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Prenumerationer</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">Du</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigeringsfält</string>
-  <string name="morphe_liquid_glass_studio_section_where">Var man ska använda det</string>
   <string name="morphe_liquid_glass_studio_tint_summary">Lägger till ett mjukt lager så att ikoner och text förblir lätta att läsa över ljust innehåll</string>
   <string name="morphe_liquid_glass_studio_tint_title">Färgton</string>
-  <string name="morphe_liquid_glass_studio_title">Flytande glas</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Översättning av livechatt</string>
   <string name="morphe_live_chat_translate_screen_summary">Översätt meddelanden i livechatt och uppspelning av livechatt</string>
@@ -1890,8 +2017,9 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_miniplayer_disable_rounded_corners_title">Inaktivera rundade hörn</string>
   <string name="morphe_miniplayer_docked_title">Fastlåst minispelare</string>
   <string name="morphe_miniplayer_docked_summary">Fäster minispelaren vid navigeringsfältet och skärmens sidor, istället för att den svävar ovanför dem</string>
-  <string name="morphe_miniplayer_glass_title">Glashaltig miniplayer</string>
   <string name="morphe_miniplayer_glass_summary">Visar miniplayern som glashaltig och genomskinlig med rundade hörn, likt det glashaltiga navigeringsfältet. Kräver det glashaltiga navigeringsfältet</string>
+  <string name="morphe_miniplayer_tab_glass_title">Flik för dold minispelare</string>
+  <string name="morphe_miniplayer_tab_glass_summary">Fliken som visas när minispelaren är dold vid sidan av skärmen ritas som glas över sidan. Kräver Android 12 eller senare</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">Dölj överläggsknappar</string>
   <string name="morphe_miniplayer_hide_title_title">Dölj titel och kanal</string>
   <string name="morphe_miniplayer_not_available_title">Ytterligare minispelare</string>
@@ -1966,11 +2094,12 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_niconico_comments_separate_portrait_title">Separata inställningar för stående läge</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">Använd en annan teckenstorlek, rörelsetid och visningsområde i stående läge. När detta är aktiverat utgår de från de nuvarande värdena</string>
   <string name="morphe_niconico_comments_timed_comments_title">Visa tidskodade kommentarer</string>
-  <string name="morphe_niconico_comments_timed_comments_summary">För videor utan chatt visas toppkommentarer som innehåller en tidpunkt, till exempel 1:23, vid den tidpunkten</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_title">Visa tidsbestämda kommentarer med chattåtergivning</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Vid återgivningar av livestreams och premiärer visas även tidsbestämda kommentarer tillsammans med chatten</string>
+  <string name="morphe_niconico_comments_timed_summary">Toppkommentarer som innehåller en tid, till exempel 1:23, visas vid den tidpunkten</string>
+  <string name="morphe_niconico_comments_timed_entry_without_chat">På videor utan chatt</string>
+  <string name="morphe_niconico_comments_timed_entry_replay">Även med chattuppspelning av livestreams och premiärer</string>
   <string name="morphe_niconico_comments_translate_title">Översätt kommentarer</string>
   <string name="morphe_niconico_comments_translate_summary">Översätter kommentarer på främmande språk innan de visas på skärmen</string>
+  <string name="morphe_niconico_comments_translate_color_title">Färg för översatt text</string>
   <string name="morphe_niconico_comments_translation_title">Översättning</string>
   <string name="morphe_niconico_comments_travel_duration_title">Rörelsens varaktighet</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Hur många sekunder kommentarerna tar på sig att korsa skärmen. Lägre värden rör sig snabbare</string>
@@ -2014,17 +2143,19 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_fullscreen_video_alignment_entry_top">Överst</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Mitten</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Nederst</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Automatisk (undvik kamera)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Valfri 16:9-förskjutning</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Lämna på 0 om inte kameran fortfarande täcker videon. Flyttar 16:9-videor med detta antal pixlar i liggande läge, och videor med andra bildförhållanden därefter. Använd ett negativt tal för att flytta dem åt andra hållet. Har ingen effekt på skärmar där Android rapporterar kamerautskärning</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Om kameran täcker videon, ändra \"Valfri 16:9-förskjutning\" under Video → Bild</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Visa knapp för videojustering</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Tryck för att växla mellan Överst, Mitten och Nederst i helskärmsläge</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Tryck för att växla mellan Överst, Centrerat, Nederst och Automatiskt i helskärm</string>
   <string name="morphe_fullscreen_video_scale_title">Fullskärmsvideoskala</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Zooma eller beskär för att ta bort de svarta kanterna och fylla hela skärmen</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Standard</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">Töj (fyll skärmen)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Zooma (beskär för att fylla)</string>
   <string name="morphe_fullscreen_video_scale_button_title">Visa videons skalningsknapp</string>
-  <string name="morphe_fullscreen_video_scale_button_summary">Tryck för att växla mellan Standard, Töj och Zooma</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_title">Visa endast i helskärm</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Dölj videons skalningsknapp i porträttspelaren</string>
+  <string name="morphe_fullscreen_video_scale_button_mode_summary">Tryck för att växla mellan Standard, Sträck och Zooma</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Öppna videor i helskärmsläge</string>
   <string name="morphe_open_videos_fullscreen_ai_hint">Starta varje video i fullskärmsläge i liggande format</string>
@@ -2037,10 +2168,12 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_player_icon_style_entry_regular">Tunn</string>
   <string name="morphe_player_icon_style_entry_bold">Fet</string>
   <string name="morphe_player_icon_style_entry_custom">Eget</string>
+  <string name="morphe_tint_player_icons_title">Använd temafärg för spelarikoner</string>
+  <string name="morphe_tint_player_icons_summary">Spelarknappar använder temats text- och ikonfärg i stället för vitt. Färger som är för mörka för att synas över en video används inte</string>
   <!-- layout.player.overlay.customPlayerOverlayOpacityPatch -->
   <string name="morphe_player_overlay_opacity_title">Spelaröverläggets opacitet</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
-  <string name="morphe_fullscreen_playlist_panel_title">Visa spellistepanelen it helskärm</string>
+  <string name="morphe_fullscreen_playlist_panel_title">Visa spellistepanelen i helskärm</string>
   <string name="morphe_fullscreen_playlist_panel_summary">Öppnar spellistpanelen över helskärmsspelaren. När den är avstängd avbryts helskärmsläget på surfplattor när panelen öppnas</string>
   <!-- layout.playlistautoplay.disablePlaylistAutoplayPatch -->
   <string name="morphe_disable_playlist_autoplay_title">Inaktivera automatisk uppspelning av spellistor</string>
@@ -2060,8 +2193,13 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_ryd_feed_counts_position_entry_1">Bredvid antal visningar</string>
   <string name="morphe_ryd_feed_counts_position_entry_2">Mitten till höger</string>
   <string name="morphe_ryd_feed_counts_position_entry_3">Uppe till vänster</string>
-  <string name="morphe_ryd_feed_like_count_title">Visa antal gillningar för miniatyrbilder i flödet</string>
-  <string name="morphe_ryd_feed_like_ratio_title">Visa procentandel gillningar för miniatyrbilder i flödet</string>
+  <string name="morphe_ryd_feed_likes_title">Gilla-antal på flödesminiatyrer</string>
+  <string name="morphe_ryd_feed_likes_entry_off">Av</string>
+  <string name="morphe_ryd_feed_likes_entry_count">Antal gillningar</string>
+  <string name="morphe_ryd_feed_likes_entry_percentage">Gillningsprocent</string>
+  <string name="morphe_ryd_feed_likes_entry_both">Antal gillningar och procent</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Dölj ogilla-markeringar i videons åtgärdsfält</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Döljer antalet ogilla-markeringar för ogilla-knappen. Den minimala layouten döljer även antalet gilla-markeringar, eftersom YouTube inte visar några räknare där. Ogilla-markeringar visas fortfarande i videobeskrivningen</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Ogillningar</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2097,14 +2235,13 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_shorts_icon_style_title">Ikonstil för Shorts</string>
   <string name="morphe_shorts_like_photo_title">Hjärta för gilla-markeringar i Shorts</string>
   <string name="morphe_shorts_like_photo_summary">Välj en PNG-fil eller ett foto för att fylla hjärtat för gilla-markeringar i Shorts</string>
+  <string name="morphe_shorts_like_photo_heart_shape_summary">Beskär fotot till ett hjärta. Stäng av för att visa originalet i PNG</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">Fyller även det stora hjärtat som visas när man dubbelklickar på en Short</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_title">Fyll även det stora hjärtat</string>
   <string name="morphe_shorts_like_photo_studio_change">Ändra foto</string>
   <string name="morphe_shorts_like_photo_studio_enabled_summary">Ersätter det gillade hjärtat endast i Shorts</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">Visa i Shorts</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">Hjärtfyllning</string>
-  <string name="morphe_shorts_like_photo_studio_hint">Tryck på hjärtat för att testa</string>
-  <string name="morphe_shorts_like_photo_studio_original">Original-PNG</string>
   <string name="morphe_shorts_like_photo_studio_pick">Välj foto eller PNG</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Gilla-markerad med fotot. Tryck för att ta bort gilla-markering</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Gilla-markerad. Välj ett foto nedan</string>
@@ -2112,15 +2249,8 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_shorts_like_photo_studio_preview_unliked">Inte gilla-markerad. Tryck för att gilla</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">Lägger till en tunn kontur runt foton som fyller hjärtat</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">Tunn vit kant</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">Alternativ</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">Fyll form</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">Ett större foto täcker de röda kanterna helt</string>
   <string name="morphe_shorts_like_photo_studio_size_title">Fotostorlek</string>
-  <string name="morphe_shorts_like_photo_studio_title">Hjärta för gillade Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">Hjärtfyllning, endast på Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">Välj en PNG eller ett foto för att fylla det gillade hjärtat på Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_off">Avstängt. Foto sparat</string>
-  <string name="morphe_shorts_like_photo_summary_original">Original-PNG, endast på Shorts</string>
   <string name="morphe_shorts_like_photo_toast_invalid">Det gick inte att läsa in den bilden</string>
   <string name="morphe_shorts_like_photo_toast_updated">Hjärtat för gilla-markering av Shorts har uppdaterats</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -2137,19 +2267,14 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">Sökreglage för Shorts</string>
   <string name="morphe_shorts_seekbar_position_summary">Flytta sökreglaget i Shorts-spelaren och ändra dess sidmarginaler</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">Standardposition</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">Höjd %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">Flytta sökfältet från botten (0%) till toppen (100%)</string>
   <string name="morphe_shorts_seekbar_studio_height_title">Höjd</string>
-  <string name="morphe_shorts_seekbar_studio_note">Tryck och dra i förhandsvisningen ovan för att placera sökfältet på den höjden</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (cirka %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">Position</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">Håller ändarna av sökreglaget borta från skärmens rundade hörn. 0 behåller standardmarginalen</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Sidutrymme</string>
-  <string name="morphe_shorts_seekbar_studio_title">Sökreglage för Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
-  <string name="morphe_snackbar_screen_summary">Dölj snackbars eller ändra deras färger och form</string>
+  <string name="morphe_snackbar_screen_summary">Dölj snackbars, eller ändra deras färger och form</string>
   <string name="morphe_custom_snackbar_color_dark_title">Bakgrundsfärg för mörkt tema</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Bakgrundsfärg för snackbar-meddelanden i mörkt tema. Texten är svart eller vit, beroende på vad som är lättast att läsa</string>
   <string name="morphe_custom_snackbar_color_light_title">Bakgrundsfärg för ljust tema</string>
@@ -2159,6 +2284,7 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_custom_snackbar_stroke_color_summary">Färgen på kanten runt snackbar-meddelanden. En transparent färg visar ingen kant</string>
   <string name="morphe_custom_snackbar_theme_title">Anpassad snackbar</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbar-meddelanden använder färgerna och hörnradien nedan istället för färgerna i det motsatta temat</string>
+  <string name="morphe_snackbar_glass_summary">Snackbars ritas som glas över sidan. Anpassade färger används inte</string>
   <string name="morphe_hide_snackbar_title">Dölj snackbar-meddelanden</string>
   <string name="morphe_hide_snackbar_ai_hint">Den lilla meddelanderaden som dyker upp längst ner, till exempel \"Sparad i Se senare\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2183,15 +2309,35 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_change_start_page_entry_your_videos">Dina videor</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_hide_status_bar_title">Dölj statusfältet</string>
-  <string name="morphe_hide_status_bar_ai_hint">Dölj systemfältet högst upp med klockan, batteriet och aviseringar</string>
-  <string name="morphe_hide_status_bar_summary">Döljer systemets statusfält. Svep nedåt från överkanten för att visa det en stund</string>
+  <string name="morphe_hide_status_bar_mode_ai_hint">Dölj systemfältet överst med klockan, batteriet och aviseringar</string>
+  <string name="morphe_hide_status_bar_mode_summary">Svep nedåt från den övre kanten för att visa statusfältet en stund. Bordsläge är när en enhet är halvvikt, med videon på övre halvan och kontrollerna på nedre halvan</string>
+  <string name="morphe_hide_status_bar_mode_entry_never">Aldrig</string>
+  <string name="morphe_hide_status_bar_mode_entry_tabletop">I bordsläge</string>
+  <string name="morphe_hide_status_bar_mode_entry_always">Alltid</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Håll spelaren under skärmutskärningen</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Flyttar videospelaren i porträttläge under skärmutskärningen när statusfältet är dolt, vilket lämnar ett tomt fält högst upp. Stäng av detta för att låta videon fylla skärmen bakom utskärningen</string>
-  <string name="morphe_hide_status_bar_tabletop_title">Dölj statusfältet i bordsläge</string>
-  <string name="morphe_hide_status_bar_tabletop_summary">Döljer systemets statusfält när du tittar på en video i bordsläge på en halvvikbar enhet, med videon på den övre halvan och uppspelningskontrollerna på den nedre halvan</string>
+  <!-- layout.refresh.glassRefreshIndicatorPatch -->
+  <string name="morphe_refresh_indicator_glass_title">Indikator för uppdatering</string>
+  <string name="morphe_refresh_indicator_glass_summary">Cirkeln som visas när ett flöde dras nedåt för att uppdateras ritas som glas över flödet. Kräver Android 12 eller senare</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_glass_top_bar_screen_title">Översta fältet</string>
+  <string name="morphe_top_bar_glass_title">Översta glasfältet</string>
+  <string name="morphe_top_bar_glass_summary">På Hem rullar videorna bakom det översta fältet och statusfältet, och suddas ut genom dem som glas. Kräver Android 12 eller senare</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Justera genomskinlighetsnivån för det översta glasfältet (0 är genomskinligt, 100 är ogenomskinligt)</string>
+  <string name="morphe_top_bar_glass_fade_title">Tona ut översta glasfältet</string>
+  <string name="morphe_top_bar_glass_fade_summary">Glaset placeras lite under den översta listen och tonas ut där, istället för att avslutas med en kant</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Aktivera tonad inläsningsskärm</string>
   <string name="morphe_gradient_loading_screen_summary">Visar en tonad bakgrund på inläsningsskärmen istället för en enfärgad</string>
+  <string name="morphe_seekbar_color_preset_title">Förinställd färg för sökreglaget</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Anpassat</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Röd</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Blå</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Blå / Blågrön</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Blågrön</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Lila</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Bärnsten</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Vit</string>
   <string name="morphe_seekbar_custom_color_title">Aktivera anpassad färg på sökreglaget</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Färgen på videons förloppsindikator, som är röd som standard</string>
   <string name="morphe_seekbar_custom_color_invalid">Ogiltigt färgvärde för sökreglaget</string>
@@ -2216,6 +2362,9 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Kringgå regionsbegränsningar för bilder</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Omdirigerar förfrågningar om miniatyrbilder till en alternativ server för att åtgärda saknade bilder i begränsade länder</string>
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
+  <string name="morphe_uncensor_thumbnails_title">Avcensurera miniatyrer</string>
+  <string name="morphe_uncensor_thumbnails_summary">Visar miniatyrerna som YouTube suddar ut som känsligt innehåll, utan suddighet</string>
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">Sökfält</string>
   <string name="morphe_searchbar_type_entry_disabled">Inaktiverad</string>
@@ -2275,6 +2424,9 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">Av</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Pausa alltid när enheten är låst</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Pausa om trådlöst ljud inte är anslutet</string>
+  <string name="morphe_media_notification_only_in_background_title">Mediaavisering endast i bakgrunden</string>
+  <string name="morphe_media_notification_only_in_background_summary">Visa mediaaviseringen först när du lämnar appen, så att mediakontrollerna i en musikapp förblir synliga medan en video spelas</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Behåll Samsung Now Bar eller aviseringen från en annan musikspelare medan du tittar på en video</string>
   <string name="morphe_remove_background_playback_restrictions_title">Ta bort begränsningar för uppspelning i bakgrunden</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Fortsätt spela ljud med skärmen avstängd, medan telefonen är låst eller efter att ha bytt till en annan app</string>
   <string name="morphe_shorts_disable_background_playback_title">Inaktivera uppspelning i bakgrunden</string>
@@ -2321,6 +2473,16 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_external_browser_summary">Öppnar länkar i en extern webbläsare istället för webbläsaren i appen</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Ingen YouTube-länk i den delade texten</string>
+  <!-- misc.litho.filter.lithoThreadLimitPatch -->
+  <string name="morphe_disable_litho_thread_limit_title">Inaktivera Litho-trådgräns</string>
+  <string name="morphe_disable_litho_thread_limit_summary">Låter appen förbereda flera layoutkomponenter samtidigt i stället för en i taget, vilket kan göra att sidor laddas snabbare</string>
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe begränsar Litho, appens layout-renderer, till 1 tråd för att förhindra layoutproblem.
+
+Att inaktivera begränsningen kan orsaka:
+• Hyllor i fliken Du, såsom Historik och Spellistor, försvinner ibland
+• Komponenter som endast är dolda i vissa flikar visas ibland, eller är dolda i fel flik
+
+Om du märker dessa problem, stäng av den här inställningen"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Tvinga RenderNext</string>
   <string name="morphe_force_rendernext_summary">Ritar layoutkomponenter med RenderNext, appens nyare renderare. Komponenter som döljs av Morphe ritas fortfarande med Litho</string>
@@ -2489,10 +2651,10 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_shorts_player_screen_summary">Välj vilka komponenter som visas i Shorts-spelaren</string>
   <string name="morphe_translation_screen_summary">Språk och tjänst som används för att översätta livechatt, kommentarer och inlägg</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Återställ det gamla undertextbeteendet</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Återställ det gamla beteendet för undertexter</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 – Återställ gamla Spara i spellista</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 – Inaktivera ikoner i fet stil</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Återställ kanalnamnet nedanför videospelaren</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Återställ kanalnamnet under videospelaren</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Förfalska enhetens mått</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Falska en större skärmupplösning så att YouTube erbjuder uppspelningsalternativ för 1440p eller 4K</string>
@@ -2503,7 +2665,7 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_spoof_video_streams_about_failure">• Uppspelningen kan misslyckas efter 1 minut</string>
   <string name="morphe_spoof_video_streams_about_no_audio_tracks">• Menyn \'Ljudspår\' saknas</string>
   <string name="morphe_spoof_video_streams_about_no_av1">• Ingen AV1-videokodek</string>
-  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• 360° VR-integrerat läge is not available</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• 360° VR-integrerat läge är inte tillgängligt</string>
   <string name="morphe_spoof_video_streams_about_no_stable_volume">• Stabil volym är inte tillgänglig</string>
   <string name="morphe_spoof_video_streams_about_end_early">• Uppspelningen kan sluta 1 sekund tidigt</string>
   <string name="morphe_spoof_video_streams_about_js">• Om deobfuskering misslyckas kan uppspelningen misslyckas</string>
@@ -2515,11 +2677,21 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Inloggning i Android VR krävs</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• Kvaliteten kan vara begränsad till 720p</string>
-  <string name="morphe_spoof_video_streams_av1_title">Tillåt \"Android VR\" / \"visionOS\" AV1</string>
+  <string name="morphe_spoof_video_streams_av1_title">Tillåt \'Android VR\' / \'visionOS\' AV1</string>
   <string name="morphe_spoof_video_streams_av1_summary">Tillåter programvaruavkodning för AV1 när du använder klienten \"Android VR\" / \"visionOS\"</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Aktivering av denna inställning kan använda programvarubaserad AV1-avkodning.
 
 Videouppspelning med AV1 kan hacka eller tappa bildrutor"</string>
+  <string name="morphe_allow_software_av1_decoding_title">Tillåt programvaruavkodning för AV1</string>
+  <string name="morphe_allow_software_av1_decoding_summary">Använder processorn för att avkoda AV1 om enheten saknar hårdvaruavkodare för AV1. Batteritiden kan bli mycket dålig. Kräver att \"Videocodec\" är inställd på \"Standard\"</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"Varning: Batteritiden kan bli betydligt sämre
+
+Programvarudekodning av AV1 använder processorn för hela videon:
+• Batteriet kommer att laddas ur snabbare
+• Enheten kan överhettas och bli långsammare
+• Uppspelningen kan hacka, tappa bildrutor eller frysa
+
+Aktivera detta endast om du accepterar dessa problem. Om du märker av dem, stäng av den här inställningen"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">JavaScript-variant av spelaren</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">Visa förfalskningen i \'Statistik för nördar\'</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2552,16 +2724,20 @@ Videouppspelning med AV1 kan hacka eller tappa bildrutor"</string>
   <string name="morphe_playback_buffer_size_entry_medium">Medel</string>
   <string name="morphe_playback_buffer_size_entry_maximum">Maximal</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
-  <string name="morphe_disable_hdr_video_title">Inaktivera HDR-video</string>
-  <string name="morphe_disable_hdr_video_ai_hint">HDR-videor ser för ljusa ut, urtvättade eller så ser färgerna fel ut</string>
-  <string name="morphe_force_hdr_video_title">Tvinga HDR-video</string>
-  <string name="morphe_force_hdr_video_summary">Tvingar appen att känna igen enheten som HDR-kompatibel</string>
-  <string name="morphe_force_hdr_video_user_dialog_message">"Använd detta om HDR-avkodning fungerar men YouTube inte erbjuder HDR, till exempel vissa HyperOS-enheter som döljer HLG.
+  <string name="morphe_hdr_video_title">HDR-video</string>
+  <string name="morphe_hdr_video_ai_hint">HDR-videor ser för ljusa, urtvättade ut eller så ser färgerna fel ut</string>
+  <string name="morphe_hdr_video_entry_default">Standard</string>
+  <string name="morphe_hdr_video_entry_disable">Inaktivera</string>
+  <string name="morphe_hdr_video_entry_force">Tvinga</string>
+  <string name="morphe_hdr_video_user_dialog_message">"Inaktivera
+• Videor spelas upp utan HDR
 
-Begränsningar:
-• Färger kan se fel ut om skärmen inte faktiskt kan visa HDR
-• Uppspelning kan misslyckas om avkodaren inte kan hantera HDR
-• HDR beror fortfarande på spoofing av videoströmklienten"</string>
+Tvinga
+• Appen behandlar den här enheten som HDR-kapabel
+• Använd detta om HDR-avkodning fungerar men YouTube inte erbjuder HDR, till exempel på vissa HyperOS-enheter som döljer HLG
+• Färgerna kan se fel ut om skärmen inte faktiskt kan visa HDR
+• Uppspelning kan misslyckas om avkodaren inte klarar HDR
+• HDR beror fortfarande på den efterliknade videoströmmar-klienten"</string>
   <string name="morphe_video_codec_title">Videocodec</string>
   <string name="morphe_video_codec_ai_hint">Välj ett lättare videoformat för att spara batteri och minska värmeutvecklingen</string>
   <string name="morphe_video_codec_entry_default">Standard</string>
@@ -2606,9 +2782,9 @@ AVC (H.264)
   <string name="morphe_shorts_quality_default_wifi_title">Standardkvalitet för Shorts-videor på Wi-Fi-nätverk</string>
   <!-- video.quality.videoQualityDialogButtonPatch -->
   <string name="morphe_video_quality_dialog_button_title">Visa knappen Kvalitet</string>
-  <string name="morphe_video_quality_dialog_button_summary">Tryck länge för att återställa till standardkvaliteten</string>
-  <string name="morphe_video_quality_dialog_button_resolution_title">Visa upplösning på kvalitetsknappen</string>
-  <string name="morphe_video_quality_dialog_button_resolution_summary">Visa upplösningen, till exempel 1080, i stället för en etikett som FHD</string>
+  <string name="morphe_video_quality_button_summary">Tryck länge för att återställa till standardkvaliteten</string>
+  <string name="morphe_video_quality_button_entry_label">Etikett, till exempel FHD</string>
+  <string name="morphe_video_quality_button_entry_resolution">Upplösning, till exempel 1080</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">Serietrackning</string>
   <string name="morphe_series_tracker_screen_summary">Följ spellistor som serier och behåll din plats</string>
@@ -2664,6 +2840,7 @@ AVC (H.264)
 Automatisk inspelning är valfri. Den stoppas i inkognito-läge eller när kontot ändras"</string>
   <string name="morphe_series_tracker_follow_unavailable">Avsnitt kunde inte laddas. Du kan spara spellistan som ett bokmärke</string>
   <string name="morphe_series_tracker_followed">Följer serier</string>
+  <string name="morphe_series_tracker_hide_episode">Dölj avsnitt i den här serien</string>
   <string name="morphe_series_tracker_hide_watched">Dölj sedda</string>
   <string name="morphe_series_tracker_identity_unavailable">Spårning kan inte aktiveras i inkognito-läge eller innan YouTube har läst in aktuellt kontostatus. Gå tillbaka till Startsida och försök igen. Ingen inloggning krävs</string>
   <string name="morphe_series_tracker_marked">Avsnitt markerade som sedda</string>
@@ -2681,11 +2858,11 @@ Automatisk inspelning är valfri. Den stoppas i inkognito-läge eller när konto
   <string name="morphe_series_tracker_playback_changed">Denna spellista ändrades. Öppna serien för att välja var du ska fortsätta</string>
   <string name="morphe_series_tracker_playlist_failed">YouTube kunde inte öppna denna spellista</string>
   <string name="morphe_series_tracker_playlist_order">Spellisteordning</string>
-  <string name="morphe_series_tracker_record_consent">"Spela bara in framsteg för dina sparade serier och bokmärkta videor.
+  <string name="morphe_series_tracker_record_consent">"Registrera framsteg endast för dina sparade serier och bokmärkta videor.
 
-Detta bibliotek lagras på den här enheten och delas mellan YouTube-konton. YouTube:s kontroller för paus och rensa historik ändrar inte det. Använd Serien → Mer → Rensa lokalt framsteg för att radera det.
+Detta bibliotek lagras på den här enheten och delas mellan YouTube-konton. YouTubes kontroller för att pausa och rensa historik ändrar det inte. Använd Serier → Mer → Rensa lokala framsteg för att radera det.
 
-Automatisk inspelning stoppas i inkognito-läge, när kontots identitet inte är tillgänglig, eller när du byter till ett annat konto. Aktivera spårning igen för att använda det med det kontot"</string>
+Automatisk registrering stoppas i inkognitoläge, när kontoidentiteten inte är tillgänglig eller när du byter till ett annat konto. Aktivera spårning igen för att använda det med det kontot"</string>
   <string name="morphe_series_tracker_record_followed_progress_title">Registrera framsteg för följda serier</string>
   <string name="morphe_series_tracker_record_followed_progress_summary">Registrera uppspelning på den här telefonen för sparade serier och bokmärken</string>
   <string name="morphe_series_tracker_record_short">Registrera framsteg på den här enheten</string>
@@ -2694,12 +2871,15 @@ Automatisk inspelning stoppas i inkognito-läge, när kontots identitet inte är
   <string name="morphe_series_tracker_recovery_duplicate">Detta avsnitt visas nu fler än en gång. Välj vilket som ska fortsättas från</string>
   <string name="morphe_series_tracker_recovery_missing">Ditt sparade avsnitt finns inte längre i denna spellista. Din sparade position behålls</string>
   <string name="morphe_series_tracker_removed">Serie borttagen</string>
+  <string name="morphe_series_tracker_restore_all_episodes">Återställ alla dolda avsnitt</string>
+  <string name="morphe_series_tracker_restore_episode">Återställ dolt avsnitt</string>
   <string name="morphe_series_tracker_resume_at">Återuppta vid %s</string>
   <string name="morphe_series_tracker_reverse_order">Omvänd spellisteordning</string>
   <string name="morphe_series_tracker_saved_position">Sparad video · %s</string>
   <string name="morphe_series_tracker_search_series">Sök serier</string>
   <string name="morphe_series_tracker_show_button_title">Visa knappen för Seriespårare</string>
   <string name="morphe_series_tracker_show_button_summary">Lägger till en spelarknapp för att följa eller öppna serien med den aktuella videon</string>
+  <string name="morphe_series_tracker_show_hidden_episodes">Visa dolda avsnitt</string>
   <string name="morphe_series_tracker_show_navigation_button_title">Visa serier i navigeringsfältet</string>
   <string name="morphe_series_tracker_start_here">Börja här</string>
   <string name="morphe_series_tracker_start_saved">Startpunkt sparad</string>
@@ -2747,14 +2927,12 @@ Automatisk inspelning stoppas i inkognito-läge, när kontots identitet inte är
   <string name="morphe_series_tracker_view_series">Visa serie</string>
   <string name="morphe_series_tracker_watch_previous">Markera tidigare avsnitt som sedda</string>
   <string name="morphe_series_tracker_watched">Sedda</string>
-  <string name="morphe_series_tracker_watched_count">%1$s / %2$s avsnitt visade</string>
+  <string name="morphe_series_tracker_watched_count">%1$s / %2$s avsnitt sedda</string>
   <string name="morphe_series_tracker_watched_on_advance">Markera som sedd när du går till nästa avsnitt</string>
   <string name="morphe_series_tracker_watched_to_here">Tittat fram till här</string>
   <string name="morphe_series_tracker_youtube_progress_title">Använd YouTube-förlopp</string>
   <string name="morphe_series_tracker_youtube_progress_summary">Plocka upp följer-serier efter att ha tittat på en annan enhet</string>
   <!-- video.speed.button.playbackSpeedButtonPatch -->
-  <string name="morphe_playback_speed_button_cycle_title">Tryck på knappen Uppspelningshastighet för att växla mellan hastigheter</string>
-  <string name="morphe_playback_speed_button_cycle_summary">Ett tryck går till nästa hastighet i listan. Tryck och håll för att öppna hastighetsmenyn</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Hastigheter för knappen Uppspelningshastighet</string>
   <string name="morphe_playback_speed_button_cycle_speeds_summary">Hastigheter som växlas mellan vid tryck. Efter den sista hastigheten går ett tryck tillbaka till den första</string>
   <string name="morphe_playback_speed_button_cycle_speeds_picked">Knappens hastigheter</string>
@@ -2762,7 +2940,8 @@ Automatisk inspelning stoppas i inkognito-läge, när kontots identitet inte är
   <string name="morphe_playback_speed_button_cycle_speeds_empty">Välj de hastigheter som växlas mellan vid tryck</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Ogiltig lista för hastighetscykel, återställ till standard</string>
   <string name="morphe_playback_speed_dialog_button_title">Visa knappen Uppspelningshastighet</string>
-  <string name="morphe_playback_speed_dialog_button_summary">Tryck länge för att återställa till standardhastigheten</string>
+  <string name="morphe_playback_speed_button_entry_menu">Tryck för att öppna hastighetsmenyn, tryck och håll kvar för att återställa hastigheten</string>
+  <string name="morphe_playback_speed_button_entry_cycle">Tryck för att gå till nästa hastighet i listan, tryck och håll kvar för att öppna hastighetsmenyn</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">Anpassade uppspelningshastigheter</string>
   <string name="morphe_custom_playback_speeds_summary">Ange önskad uppspelningshastighet</string>
@@ -2777,6 +2956,9 @@ Automatisk inspelning stoppas i inkognito-läge, när kontots identitet inte är
   <string name="morphe_restore_old_speed_menu_title">Återställ gammal meny för uppspelningshastighet</string>
   <string name="morphe_speed_tap_and_hold_title">Uppspelningshastighet när du trycker länge</string>
   <string name="morphe_speed_tap_and_hold_summary">Ange hastighetsmultiplikatorn för när du trycker länge på skärmen. Ange som 0 för att inaktivera</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">Visa återstående tid</string>
+  <string name="morphe_show_remaining_time_summary">Visar den återstående tiden vid nuvarande uppspelningshastighet bredvid videolängden</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">Använd normal hastighet för musik</string>
   <string name="morphe_disable_playback_speed_music_summary">Spela alltid musikvideor i 1,0x hastighet</string>
@@ -2810,6 +2992,16 @@ Automatisk inspelning stoppas i inkognito-läge, när kontots identitet inte är
   <string name="morphe_shorts_playback_speed_flyout_title">Uppspelningshastighet · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">Visa uppspelningshastighet i menyn för Shorts</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Lägger till ett alternativ för uppspelningshastighet i menyn för Shorts-spelaren</string>
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
+  <string name="morphe_shorts_speed_lock_title">Håll ned på sidan av en Short för att spela upp snabbare</string>
+  <string name="morphe_shorts_speed_lock_summary">Om du håller ned på vänster eller höger sida spelas videon upp i hastigheten för tryck och håll. Dra nedåt medan du håller kvar för att behålla hastigheten, och svep nedåt igen för normal hastighet</string>
+  <string name="morphe_shorts_speed_lock_speed_pill">%s hastighet</string>
+  <string name="morphe_shorts_speed_lock_locked_pill">Låst på %s hastighet</string>
+  <string name="morphe_shorts_speed_lock_normal_pill">Tillbaka till normal hastighet</string>
+  <string name="morphe_shorts_speed_lock_slide_to_lock">Dra nedåt för att låsa %s</string>
+  <string name="morphe_shorts_speed_lock_release_to_lock">Släpp för att låsa %s</string>
+  <string name="morphe_shorts_speed_lock_slide_for_normal">Dra nedåt för normal hastighet</string>
+  <string name="morphe_shorts_speed_lock_release_for_normal">Släpp för normal hastighet</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Voice over-översättning</string>
   <string name="morphe_vot_enabled_ai_hint">Dubba utländska videor genom att läsa upp översatta undertexter med TTS</string>
@@ -2850,6 +3042,8 @@ Tryck här för att öppna OpenRouter.ai"</string>
   <string name="morphe_vot_openrouter_not_configured_message">Ange din OpenRouter API-nyckel i inställningarna innan du väljer den här leverantören</string>
   <string name="morphe_vot_openrouter_open_website">Öppna OpenRouter.ai</string>
   <string name="morphe_vot_original_audio_volume_title">Originalvolym för ljud</string>
+  <!-- Language that is spoken in the video. -->
+  <string name="morphe_vot_source_language">Källspråk</string>
   <string name="morphe_vot_translation_service_title">Översättningsleverantör</string>
   <string name="morphe_vot_translation_volume_title">Översättningsvolym</string>
   <string name="morphe_vot_tts_sample">Det är dags att morfa!</string>
@@ -2860,6 +3054,63 @@ Tryck här för att öppna OpenRouter.ai"</string>
   <string name="morphe_vot_voice_gender_male">Man</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Flerspråkig man</string>
   <string name="morphe_vot_voice_unavailable">Rösten %1$s svarar inte, använder %2$s</string>
+  <string name="morphe_vot_yandex_account_title">Yandex-konto</string>
+  <string name="morphe_vot_yandex_account_sign_out_message">Den levande rösten från Yandex kräver ett konto. För att även ta bort appens åtkomst, öppna inställningarna för ditt Yandex-konto</string>
+  <string name="morphe_vot_yandex_account_signed_in">Inloggad</string>
+  <string name="morphe_vot_yandex_account_signed_in_name">Inloggad som %s</string>
+  <string name="morphe_vot_yandex_account_signed_out">Inte inloggad. Endast den levande rösten från Yandex kräver ett konto</string>
+  <string name="morphe_vot_yandex_account_signed_out_toast">Utloggad från Yandex</string>
+  <string name="morphe_vot_yandex_almost_ready">Nästan klart</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <string name="morphe_vot_yandex_and_fallback">Yandex, sedan %s</string>
+  <string name="morphe_vot_yandex_checking">Söker efter en översättning</string>
+  <string name="morphe_vot_yandex_custom_server_title">Anpassad Yandex-proxyserver</string>
+  <string name="morphe_vot_yandex_custom_server_summary">Adress till en server som kör vot-worker, till exempel vot.example.com</string>
+  <string name="morphe_vot_yandex_downloading">Laddar ned videons ljud</string>
+  <string name="morphe_vot_yandex_failed_connection">Yandex är inte tillgängligt. Ett VPN kan behövas i ditt nätverk, eller en proxyserver i inställningarna</string>
+  <string name="morphe_vot_yandex_failed_no_speech">Yandex hittade inget tal i den här videon</string>
+  <string name="morphe_vot_yandex_failed_private_video">Privata videor skickas inte till Yandex</string>
+  <string name="morphe_vot_yandex_failed_same_language">Den här videon är redan på det valda språket</string>
+  <string name="morphe_vot_yandex_failed_server_address">Adressen till den anpassade Yandex-proxyservern saknas eller är ogiltig</string>
+  <string name="morphe_vot_yandex_failed_source_audio">Kunde inte hämta videons ljud för Yandex</string>
+  <string name="morphe_vot_yandex_failed_too_long">Yandex översätter inte videor som är längre än 4 timmar</string>
+  <string name="morphe_vot_yandex_failed_translation">Yandex kunde inte översätta den här videon</string>
+  <string name="morphe_vot_yandex_fallback_title">Reservröst för Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Använd en annan röst medan Yandex förbereder översättningen eller om den misslyckas. Stäng av för att höra originalljudet istället</string>
+  <string name="morphe_vot_yandex_intro_title">Yandex-röster</string>
+  <string name="morphe_vot_yandex_intro_message">"Yandex både översätter och talar, så översättningstjänsten används endast tills Yandex-rösten är klar.
+
+Yandex får länken och titeln för varje video du översätter, samt din IP-adress. Om ingen har översatt videon tidigare laddas dess ljud ned och skickas till Yandex. Detta använder cirka 0,7 MB för varje minut av videon, även på mobildata"</string>
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <string name="morphe_vot_yandex_part">Del %1$s av %2$s</string>
+  <string name="morphe_vot_yandex_partly_ready">Början är klar, resten översätts</string>
+  <string name="morphe_vot_yandex_ready">Översättningen är klar</string>
+  <string name="morphe_vot_yandex_remaining">Cirka %s sekunder kvar</string>
+  <string name="morphe_vot_yandex_server_title">Yandex-proxyserver</string>
+  <string name="morphe_vot_yandex_server_direct">Direktanslutning</string>
+  <string name="morphe_vot_yandex_server_user_dialog_message">"En proxyserver hjälper om Yandex är blockerat i ditt nätverk. De listade servrarna drivs av volontärer, inte av Yandex eller Morphe, och kan sluta fungera när som helst.
+
+Serverns ägare kan se din IP-adress, de videor du översätter och ljudet som skickas till Yandex.
+
+Den levande rösten fungerar bara direkt eller med en anpassad server, som också får åtkomst till ditt Yandex-konto"</string>
+  <string name="morphe_vot_yandex_sign_in">Logga in</string>
+  <string name="morphe_vot_yandex_sign_in_again">Logga in på Yandex igen för att använda den levande rösten</string>
+  <string name="morphe_vot_yandex_sign_in_failed">Det gick inte att logga in på Yandex</string>
+  <string name="morphe_vot_yandex_source_language_title">Yandex källspråk</string>
+  <string name="morphe_vot_yandex_source_language_summary">Språket som ska översättas från om en video har flera språk. Automatisk används för videor utan undertexter på det språket</string>
+  <!-- The placeholder is the name of a language, such as English. -->
+  <string name="morphe_vot_yandex_source_language_missing">Den här videon har inga undertexter på källspråket (%s), använder Automatisk</string>
+  <string name="morphe_vot_yandex_token_title">Ange token</string>
+  <string name="morphe_vot_yandex_token_message">"Använd detta om inloggningssidan inte fungerar. Klistra in Yandex-token för Voice Over Translation, till exempel från webbläsartillägget, eller adressen till sidan som innehåller token
+
+Dela aldrig token, eftersom den ger åtkomst till ditt Yandex-konto"</string>
+  <string name="morphe_vot_yandex_token_invalid">Yandex godkänner inte denna token</string>
+  <string name="morphe_vot_yandex_track_downloading">Laddar ned översättningen: %s%%</string>
+  <string name="morphe_vot_yandex_translating">Yandex översätter</string>
+  <string name="morphe_vot_yandex_uploading">Skickar ljudet till Yandex</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, livröst</string>
+  <string name="morphe_vot_yandex_voice_live_summary">Kopierar den ursprungliga rösten så nära som möjligt. Kräver ett Yandex-konto</string>
+  <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Alla inställningar</string>
   <string name="morphe_clear_all">Rensa alla</string>
@@ -2966,7 +3217,7 @@ Tryck här för att öppna OpenRouter.ai"</string>
   <string name="morphe_youtube_builtin_notifications_title">Aviseringar</string>
   <string name="morphe_youtube_builtin_notifications_path">Inställningar &gt; Aviseringar</string>
   <string name="morphe_youtube_builtin_notifications_does">Väljer vilka aviseringar YouTube skickar till dig</string>
-  <string name="morphe_youtube_builtin_watch_history_title">Kornhistorik</string>
+  <string name="morphe_youtube_builtin_watch_history_title">Visningshistorik</string>
   <string name="morphe_youtube_builtin_watch_history_path">Inställningar &gt; Historik &amp; integritet &gt; Pausa / Rensa visningshistorik</string>
   <string name="morphe_youtube_builtin_watch_history_does">Pausar eller rensar din visningshistorik</string>
   <string name="morphe_youtube_builtin_search_history_title">Sökhistorik</string>

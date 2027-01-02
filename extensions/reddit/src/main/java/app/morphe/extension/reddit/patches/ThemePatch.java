@@ -14,6 +14,8 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.util.TypedValue;
 import android.view.View;
@@ -52,6 +54,11 @@ public final class ThemePatch {
     private static final long WHITE = toComposeColor(Color.WHITE);
     private static final long TRANSPARENT = toComposeColor(Color.TRANSPARENT);
 
+    // Reddit's AMOLED palette uses black for the main background and its own neutral grays.
+    private static final long AMOLED_HOVERED_BACKGROUND = toComposeColor(0xFF1E1E1E);
+    private static final long AMOLED_STRONG_BACKGROUND = toComposeColor(0xFF161616);
+    private static final long AMOLED_WEAK_BACKGROUND = toComposeColor(0xFF121212);
+
     // Stock canvas, behind the feed.
     private static final int LIGHT_CANVAS = 0xFFEEF1F3;
     private static final int DARK_CANVAS = 0xFF181C1F;
@@ -63,6 +70,9 @@ public final class ThemePatch {
     private static final int DARK_SECONDARY = 0xFF2A3236;
     private static final int DARK_SECONDARY_HOVERED = 0xFF333D42;
     private static final int DARK_SECONDARY_SELECTED = 0xFF3D494E;
+    private static final int AMOLED_SECONDARY = 0xFF1E1E1E;
+    private static final int AMOLED_SECONDARY_HOVERED = 0xFF2A2A2A;
+    private static final int AMOLED_SECONDARY_SELECTED = 0xFF3A3A3A;
 
     /**
      * How much of black (light theme) or white (dark theme) is blended into
@@ -81,7 +91,7 @@ public final class ThemePatch {
     /**
      * Minimum contrast of text on a tinted fill (WCAG AA).
      */
-    private static final double MIN_TEXT_CONTRAST = 4.5;
+    static final double MIN_TEXT_CONTRAST = 4.5;
 
     /**
      * Colors darker than this are of the dark theme.
@@ -122,9 +132,13 @@ public final class ThemePatch {
             0xFFFF895D, 0xFFFF8864
     };
     /**
-     * Stock orange of the upvote button and the logo.
+     * Stock orange fill of a cast upvote in both themes.
      */
-    private static final int STOCK_UPVOTE = 0xFFFF4500;
+    private static final int STOCK_UPVOTE = 0xFFD93900;
+    /**
+     * Stock orange fill of the loading animation.
+     */
+    private static final int STOCK_LOADING = 0xFFFF4500;
 
     /**
      * Lightness of each step of the ramp built from a custom accent color.
@@ -459,6 +473,27 @@ public final class ThemePatch {
     }
 
     /**
+     * Available while an accent color other than the app default is selected.
+     */
+    public static final class UpvoteAvailability implements Setting.Availability {
+        private final EnumSetting<ThemeAccent> accent;
+
+        public UpvoteAvailability(EnumSetting<ThemeAccent> accent) {
+            this.accent = accent;
+        }
+
+        @Override
+        public boolean isAvailable() {
+            return accent.get() != ThemeAccent.APP_DEFAULT;
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(accent);
+        }
+    }
+
+    /**
      * A background color of the light and dark themes, set by a preset and a custom color setting.
      */
     public enum ThemeColorRole {
@@ -560,8 +595,25 @@ public final class ThemePatch {
      * Resolved on first use, which is after the app context is set.
      */
     private static final class LegacyThemeIds {
+        private static final int TOOLBAR = ResourceUtils.getIdentifier(ResourceType.ID, "toolbar");
         private static final int CANVAS_ATTR =
                 ResourceUtils.getIdentifier(ResourceType.ATTR, "rdt_ds_color_canvas");
+    }
+
+    private static final class ScheduledPostsIds {
+        private static final int RECYCLER_VIEW = ResourceUtils.getIdentifier(ResourceType.ID, "recycler_view");
+        private static final int MESSAGE_VIEW = ResourceUtils.getIdentifier(ResourceType.ID, "message_view");
+    }
+
+    private static final class FollowerListIds {
+        private static final int SEARCH_INPUT = ResourceUtils.getIdentifier(ResourceType.ID, "search_input");
+        private static final int SEARCH_BUTTON = ResourceUtils.getIdentifier(ResourceType.ID, "search_button");
+        private static final int SEARCH_RESULT = ResourceUtils.getIdentifier(ResourceType.ID, "search_result");
+    }
+
+    private static final class CommunityInfoIds {
+        private static final int QUARANTINE_INFO = ResourceUtils.getIdentifier(ResourceType.ID, "quarantine_info");
+        private static final int INFO_RICHTEXT = ResourceUtils.getIdentifier(ResourceType.ID, "info_richtext");
     }
 
     /**
@@ -587,6 +639,10 @@ public final class ThemePatch {
      * Logo setting at app startup, to tell if the settings need a restart.
      */
     private static volatile boolean startupLogo;
+    /**
+     * Upvote setting at app startup, to tell if the settings need a restart.
+     */
+    private static volatile boolean startupUpvote;
 
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
@@ -611,6 +667,7 @@ public final class ThemePatch {
             darkColors = readThemeColors(true);
             accentLab = readAccentLab();
             startupLogo = Settings.THEME_LOGO.get();
+            startupUpvote = Settings.THEME_UPVOTE.get();
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
         }
@@ -623,7 +680,8 @@ public final class ThemePatch {
         return !readThemeColors(false).equals(lightColors)
                 || !readThemeColors(true).equals(darkColors)
                 || !Arrays.deepEquals(readAccentLab(), accentLab)
-                || Settings.THEME_LOGO.get() != startupLogo;
+                || Settings.THEME_LOGO.get() != startupLogo
+                || Settings.THEME_UPVOTE.get() != startupUpvote;
     }
 
     private static ThemeColors readThemeColors(boolean dark) {
@@ -719,9 +777,9 @@ public final class ThemePatch {
      * @return The colors of the theme whose stock color is {@code color}, or null.
      */
     @Nullable
-    private static ThemeColors getColors(long color, long stockLight, long stockDark) {
+    private static ThemeColors getColors(long color, long stockLight, long stockDark, long stockAmoled) {
         if (color == stockLight) return lightColors;
-        if (color == stockDark) return darkColors;
+        if (color == stockDark || color == stockAmoled) return darkColors;
         return null;
     }
 
@@ -729,16 +787,15 @@ public final class ThemePatch {
      * @return The palette of the theme whose stock color is {@code color}, or null.
      */
     @Nullable
-    private static Palette getPalette(long color, long stockLight, long stockDark) {
-        ThemeColors colors = getColors(color, stockLight, stockDark);
+    private static Palette getPalette(long color, long stockLight, long stockDark, long stockAmoled) {
+        ThemeColors colors = getColors(color, stockLight, stockDark, stockAmoled);
         return colors == null ? null : colors.palette();
     }
 
     /**
      * @return The canvas of the theme whose stock color is {@code color}, or {@code original}.
      */
-    private static long getCanvas(long color, long stockLight, long stockDark, long original) {
-        ThemeColors colors = getColors(color, stockLight, stockDark);
+    private static long getCanvas(@Nullable ThemeColors colors, long original) {
         Integer canvas = colors == null ? null : colors.canvas();
         return canvas == null ? original : toComposeColor(canvas);
     }
@@ -747,7 +804,7 @@ public final class ThemePatch {
      * Injection point. Main background of the light and dark palettes.
      */
     public static long getBackgroundColor(long original) {
-        Palette palette = getPalette(original, LIGHT_BACKGROUND, DARK_BACKGROUND);
+        Palette palette = getPalette(original, LIGHT_BACKGROUND, DARK_BACKGROUND, BLACK);
         return palette == null ? original : toComposeColor(palette.background());
     }
 
@@ -755,7 +812,7 @@ public final class ThemePatch {
      * Injection point. Page canvas, identified by the stock background of the same palette.
      */
     public static long getCanvasColor(long originalBackground, long originalCanvas) {
-        return getCanvas(originalBackground, LIGHT_BACKGROUND, DARK_BACKGROUND, originalCanvas);
+        return getCanvas(getColors(originalBackground, LIGHT_BACKGROUND, DARK_BACKGROUND, BLACK), originalCanvas);
     }
 
     /**
@@ -776,18 +833,20 @@ public final class ThemePatch {
     }
 
     /**
-     * Injection point. Hovered neutral background, used by the sort bars of
-     * saved posts and communities, and the highlighted Mod Tools rows.
+     * Injection point. Containers of the Reddit settings pages, and hovered backgrounds
+     * such as sort bars and highlighted Mod Tools rows. Both have the same stock colors,
+     * except that the AMOLED palette has its own hovered background.
      */
-    public static long getHoveredBackgroundColor(long original) {
-        return getCanvas(original, LIGHT_WEAK_BACKGROUND, DARK_STRONG_BACKGROUND, original);
+    public static long getContainerBackgroundColor(long original) {
+        return getCanvas(getColors(original, LIGHT_WEAK_BACKGROUND, DARK_STRONG_BACKGROUND, AMOLED_HOVERED_BACKGROUND),
+                original);
     }
 
     /**
      * Injection point. Strong neutral background, used by Compose bottom sheets.
      */
     public static long getStrongBackgroundColor(long original) {
-        Palette palette = getPalette(original, LIGHT_BACKGROUND, DARK_STRONG_BACKGROUND);
+        Palette palette = getPalette(original, LIGHT_BACKGROUND, DARK_STRONG_BACKGROUND, AMOLED_STRONG_BACKGROUND);
         return palette == null ? original : toComposeColor(palette.background());
     }
 
@@ -795,7 +854,7 @@ public final class ThemePatch {
      * Injection point. Weak neutral background, used behind the rows of the Reddit settings pages.
      */
     public static long getWeakBackgroundColor(long original) {
-        Palette palette = getPalette(original, LIGHT_WEAK_BACKGROUND, DARK_WEAK_BACKGROUND);
+        Palette palette = getPalette(original, LIGHT_WEAK_BACKGROUND, DARK_WEAK_BACKGROUND, AMOLED_WEAK_BACKGROUND);
         return palette == null ? original : toComposeColor(palette.weakBackground());
     }
 
@@ -811,9 +870,12 @@ public final class ThemePatch {
             case LIGHT_SECONDARY -> tintBackground(color, false, LIGHT_SECONDARY_TINT);
             case LIGHT_SECONDARY_HOVERED -> tintBackground(color, false, LIGHT_SECONDARY_HOVERED_TINT);
             case LIGHT_SECONDARY_SELECTED -> tintBackground(color, false, LIGHT_SECONDARY_SELECTED_TINT);
-            case DARK_SECONDARY -> tintBackground(color, true, DARK_SECONDARY_TINT);
-            case DARK_SECONDARY_HOVERED -> tintBackground(color, true, DARK_SECONDARY_HOVERED_TINT);
-            case DARK_SECONDARY_SELECTED -> tintBackground(color, true, DARK_SECONDARY_SELECTED_TINT);
+            case DARK_SECONDARY, AMOLED_SECONDARY ->
+                    tintBackground(color, true, DARK_SECONDARY_TINT);
+            case DARK_SECONDARY_HOVERED, AMOLED_SECONDARY_HOVERED ->
+                    tintBackground(color, true, DARK_SECONDARY_HOVERED_TINT);
+            case DARK_SECONDARY_SELECTED, AMOLED_SECONDARY_SELECTED ->
+                    tintBackground(color, true, DARK_SECONDARY_SELECTED_TINT);
             default -> color;
         });
     }
@@ -858,7 +920,7 @@ public final class ThemePatch {
                 foreground,
                 ramp == null ? foreground : getPrimaryAccentColor(foreground, ramp),
                 ramp == null ? ThemeAccent.APP_DEFAULT.color : getRampAccentColor(ThemeAccent.APP_DEFAULT.color, ramp),
-                ramp == null ? STOCK_UPVOTE : getBrandAccentColor(STOCK_UPVOTE, dark, ramp));
+                ramp == null || !Settings.THEME_UPVOTE.get() ? STOCK_UPVOTE : getRampAccentColor(STOCK_UPVOTE, ramp));
     }
 
     /**
@@ -926,11 +988,151 @@ public final class ThemePatch {
     }
 
     /**
-     * Injection point. The community drawer and the widgets of the community About tab
-     * use XML backgrounds, outside the Compose palette.
+     * @return If both themes use the app default backgrounds, and XML backgrounds are left alone.
+     */
+    private static boolean areBackgroundsAppDefault() {
+        return lightColors.equals(ThemeColors.APP_DEFAULT) && darkColors.equals(ThemeColors.APP_DEFAULT);
+    }
+
+    /**
+     * Injection point. XML screen and row backgrounds outside the Compose palette.
      */
     public static void setLegacyBackground(View view) {
-        setLegacyViewBackground(view, false);
+        if (areBackgroundsAppDefault()) return;
+
+        try {
+            setLegacyViewBackground(view, false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setLegacyBackground failure", ex);
+        }
+    }
+
+    private static void setLegacyScreenBackground(View root, boolean canvas) {
+        setLegacyViewBackground(root, canvas);
+        setLegacyViewBackground(root.findViewById(LegacyThemeIds.TOOLBAR), false);
+    }
+
+    /**
+     * Injection point. Custom feeds and the message composer use a canvas behind the toolbar.
+     */
+    public static void setLegacyCanvasScreen(View root) {
+        if (areBackgroundsAppDefault()) return;
+
+        try {
+            setLegacyScreenBackground(root, true);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setLegacyCanvasScreen failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. The post editor uses the same background as its toolbar.
+     */
+    public static void setEditBackground(View root) {
+        if (areBackgroundsAppDefault()) return;
+
+        try {
+            setLegacyScreenBackground(root, false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setEditBackground failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. The scheduled posts list shows through the gaps between rows.
+     */
+    public static void setScheduledPostsBackground(View root) {
+        if (areBackgroundsAppDefault()) return;
+
+        try {
+            setLegacyScreenBackground(root, false);
+            setLegacyViewBackground(root.findViewById(ScheduledPostsIds.RECYCLER_VIEW), true);
+            setLegacyViewBackground(root.findViewById(ScheduledPostsIds.MESSAGE_VIEW), false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setScheduledPostsBackground failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. The search field has a rounded background inside the toolbar.
+     */
+    public static void setFollowerListBackground(View root) {
+        if (areBackgroundsAppDefault()) return;
+
+        try {
+            setLegacyScreenBackground(root, true);
+            setLegacyViewBackground(root.findViewById(FollowerListIds.SEARCH_BUTTON), false);
+            setLegacyViewBackground(root.findViewById(FollowerListIds.SEARCH_RESULT), false);
+            View input = root.findViewById(FollowerListIds.SEARCH_INPUT);
+            if (input != null) setSecondaryDrawableBackground(input.getBackground());
+        } catch (Exception ex) {
+            Logger.printException(() -> "setFollowerListBackground failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Community information and the quarantine notice have their own fills.
+     */
+    public static void setCommunityInfoBackground(View root) {
+        if (areBackgroundsAppDefault()) return;
+
+        try {
+            setLegacyScreenBackground(root, false);
+            setLegacyViewBackground(root.findViewById(CommunityInfoIds.QUARANTINE_INFO), false);
+            setLegacyViewBackground(root.findViewById(CommunityInfoIds.INFO_RICHTEXT), false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setCommunityInfoBackground failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Reddit applies the rounded alert background to the window.
+     */
+    public static void setAlertDialogBackground(View parentPanel) {
+        if (areBackgroundsAppDefault()) return;
+
+        try {
+            setDrawableBackground(parentPanel.getRootView().getBackground(), false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setAlertDialogBackground failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Background of the neutral and negative alert buttons,
+     * which is a ripple with a rounded fill.
+     */
+    public static void setAlertDialogButtonBackground(@Nullable Drawable drawable) {
+        if (areBackgroundsAppDefault()) return;
+
+        try {
+            if (drawable instanceof RippleDrawable ripple) {
+                // The layers are shared with the resource cache, and so with later buttons.
+                ripple.mutate();
+                setSecondaryDrawableBackground(ripple.getDrawable(0));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setAlertDialogButtonBackground failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Keep the selectable layer above the fill of the create row.
+     */
+    public static void setCreateCustomFeedBackground(View view) {
+        if (areBackgroundsAppDefault()) return;
+
+        try {
+            if (!(view.getBackground() instanceof LayerDrawable layers)) return;
+
+            // The layers are shared with the resource cache.
+            layers.mutate();
+            if (!(layers.getDrawable(0) instanceof ColorDrawable fill)) return;
+
+            fill.setColor(getLegacyBackgroundColor(fill.getColor()));
+        } catch (Exception ex) {
+            Logger.printException(() -> "setCreateCustomFeedBackground failure", ex);
+        }
     }
 
     /**
@@ -988,6 +1190,36 @@ public final class ThemePatch {
             background.mutate();
             background.setColor(color);
         }
+    }
+
+    /**
+     * Recolors the fill of a search field or button, and keeps the opacity of its disabled state.
+     */
+    private static void setSecondaryDrawableBackground(@Nullable Drawable drawable) {
+        if (!(drawable instanceof GradientDrawable background)) return;
+
+        ColorStateList fill = background.getColor();
+        if (fill == null) return;
+
+        final int original = fill.getDefaultColor();
+        final int color = getSecondaryBackgroundColor(original, isDark(original));
+        if (color != original) {
+            int[] disabled = {-android.R.attr.state_enabled};
+            final int disabledAlpha = Color.alpha(fill.getColorForState(disabled, original));
+            background.mutate();
+            background.setColor(new ColorStateList(
+                    new int[][]{disabled, {}},
+                    new int[]{ColorUtils.setAlphaComponent(color, disabledAlpha), color}
+            ));
+        }
+    }
+
+    /**
+     * Injection point. The item decoration above the first custom feed uses the row background.
+     */
+    @ColorInt
+    public static int getLegacyBackgroundColor(@ColorInt int original) {
+        return getLegacyBackgroundColor(original, false);
     }
 
     /**
@@ -1104,6 +1336,42 @@ public final class ThemePatch {
 
     /**
      * Injection point.
+     */
+    public static long upvoteColor(long original) {
+        try {
+            if (isNotSrgb(original)) {
+                return original;
+            }
+
+            final int color = toColor(original);
+            final int replaced = getUpvoteColor(color);
+            return replaced == color ? original : toComposeColor(replaced);
+        } catch (Exception ex) {
+            Logger.printException(() -> "upvoteColor failure", ex);
+        }
+
+        return original;
+    }
+
+    /**
+     * @return The accent color for a stock upvote orange, keeping its alpha, or {@code original}.
+     */
+    @ColorInt
+    static int getUpvoteColor(@ColorInt int original) {
+        double[][] ramp = accentLab;
+        if (ramp == null || !startupUpvote) {
+            return original;
+        }
+
+        // Disabled upvote colors are the same oranges with 30% alpha.
+        if (contains(BRAND_ORANGE, ColorUtils.setAlphaComponent(original, 255))) {
+            return getRampAccentColor(original, ramp);
+        }
+        return original;
+    }
+
+    /**
+     * Injection point.
      * Black and white filled buttons get a dark or light accent color.
      */
     public static long primaryColor(long original) {
@@ -1135,16 +1403,18 @@ public final class ThemePatch {
 
     /**
      * Injection point.
-     * Tint of the navigation icon of the top app bar.
+     * Tint of the navigation icon of the top app bar. Also used for the home search bar outline.
+     *
+     * @return The accent color, or {@code original} if the app default accent is used.
      */
-    public static long getMenuIconTint(long original) {
+    public static long getAccentTint(long original) {
         try {
             Long accent = getAccentContentColor();
             if (accent != null) {
                 return accent;
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "getMenuIconTint failure", ex);
+            Logger.printException(() -> "getAccentTint failure", ex);
         }
 
         return original;
@@ -1174,6 +1444,43 @@ public final class ThemePatch {
         }
 
         return original;
+    }
+
+    /**
+     * @return The soft accent color of tonal buttons, or the secondary fill without an accent color.
+     */
+    static long getTonalColor(boolean dark) {
+        double[][] ramp = accentLab;
+        if (ramp == null) {
+            return toComposeColor(getSecondaryBackgroundColor(
+                    dark ? DARK_SECONDARY : LIGHT_SECONDARY, dark));
+        }
+        final int accent = getPrimaryAccentColor(dark ? Color.WHITE : Color.BLACK, ramp);
+        final int base = toColor(getBackgroundColor(dark ? DARK_BACKGROUND : LIGHT_BACKGROUND));
+        final float ratio = (dark ? PILL_ALPHA_DARK : PILL_ALPHA_LIGHT) / 255f;
+        return toComposeColor(blendOpaque(base, accent, ratio));
+    }
+
+    /**
+     * @return The tonal button color of the current settings.
+     */
+    @ColorInt
+    static int getTonalPreviewColor(boolean dark) {
+        return isPatchIncluded()
+                ? getTonalPreviewColor(getPreviewColors(dark, false), false, dark)
+                : toColor(getTonalColor(dark));
+    }
+
+    /**
+     * @param stock If the app default colors are shown.
+     */
+    @ColorInt
+    static int getTonalPreviewColor(PreviewColors colors, boolean stock, boolean dark) {
+        if (stock || readAccentLab() == null) {
+            return colors.boxes();
+        }
+        final float ratio = (dark ? PILL_ALPHA_DARK : PILL_ALPHA_LIGHT) / 255f;
+        return blendOpaque(colors.background(), colors.accentContent(), ratio);
     }
 
     /**
@@ -1228,6 +1535,27 @@ public final class ThemePatch {
             }
         }
         return false;
+    }
+
+    /**
+     * @return The loading animation color for the active startup accent ramp.
+     */
+    @ColorInt
+    static int getLoadingColor() {
+        return getLoadingColor(accentLab);
+    }
+
+    /**
+     * @return The loading animation color for the currently saved accent setting.
+     */
+    @ColorInt
+    static int getPreviewLoadingColor() {
+        return getLoadingColor(readAccentLab());
+    }
+
+    @ColorInt
+    private static int getLoadingColor(@Nullable double[][] ramp) {
+        return ramp == null ? STOCK_LOADING : getRampAccentColor(STOCK_LOADING, ramp);
     }
 
     /**
@@ -1303,7 +1631,7 @@ public final class ThemePatch {
     /**
      * Compose keeps the lower 32 bits empty for sRGB colors and uses them for other color spaces.
      */
-    private static boolean isNotSrgb(long composeColor) {
+    static boolean isNotSrgb(long composeColor) {
         return (int) composeColor != 0;
     }
 
@@ -1312,7 +1640,7 @@ public final class ThemePatch {
         return (int) (composeColor >>> 32);
     }
 
-    private static long toComposeColor(@ColorInt int color) {
+    static long toComposeColor(@ColorInt int color) {
         // Compose stores an sRGB color in the upper 32 bits.
         return (long) color << 32;
     }

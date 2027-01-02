@@ -103,8 +103,6 @@ public class MicroGStreamSpoofingPatch {
         }
     }
 
-    private static final String MORPHE_PACKAGE_NAME_PREFIX = "app.morphe.";
-
     private static final String API_STATEMENT_KEY = "app.morphe.microg.api.statement";
     /**
      * Forks and derivative works must change this statement, because it is not true for them.
@@ -237,8 +235,7 @@ public class MicroGStreamSpoofingPatch {
     private static boolean isMicroGSpoofingSupported() {
         return isPatchIncluded()
                 && MicroGSupportPatch.isPatchIncluded()
-                && (MicroGSupportPatch.isPackageNameOriginal()
-                || Utils.getContext().getPackageName().startsWith(MORPHE_PACKAGE_NAME_PREFIX));
+                && MicroGSupportPatch.isPackageNameSupported();
     }
 
     public static boolean useMicroGSpoofing() {

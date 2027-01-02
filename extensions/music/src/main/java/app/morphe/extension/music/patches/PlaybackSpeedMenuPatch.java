@@ -35,7 +35,7 @@ public final class PlaybackSpeedMenuPatch {
     private static final int SPEED_ICON = ResourceUtils.getDrawableIdentifier("morphe_ic_sc_speed");
 
     private static final PlayerMenuItem MENU_ITEM = new PlayerMenuItem(
-            Settings.PLAYBACK_SPEED_ENABLED,
+            Settings.PLAYBACK_SPEED_ENABLED::get,
             "morphe_music_playback_speed_sheet_title",
             SPEED_1X_VALUE,
             item -> item.setMorphePlaybackSpeed(true),
@@ -62,15 +62,7 @@ public final class PlaybackSpeedMenuPatch {
      * Called after a native menu item has set its icon.
      */
     public static void setMenuItemIcon(@Nullable Object item, ImageView icon) {
-        if (!Settings.PLAYBACK_SPEED_ENABLED.get()) return;
-
-        try {
-            if (MENU_ITEM.isItem(item)) {
-                icon.setImageResource(SPEED_ICON);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "setMenuItemIcon failure", ex);
-        }
+        MENU_ITEM.setIcon(item, () -> icon.setImageResource(SPEED_ICON));
     }
 
     /**

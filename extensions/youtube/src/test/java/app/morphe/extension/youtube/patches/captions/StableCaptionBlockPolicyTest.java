@@ -615,6 +615,10 @@ public class StableCaptionBlockPolicyTest {
         assertEquals("hello world", blocks.get(0).text);
         assertEquals(0, blocks.get(0).start);
         assertEquals(1000, policy.templateTime(1100));
+
+        var spaced = policy(p(0, 4000, s(0, "  one  ") + s(500, "\t two") + s(1000, "  three\t ")));
+        assertEquals("one two three", display(spaced, 48).getFirst().text);
+        assertEquals("one two three", spaced.sourceBlocks("en", false).getFirst().text);
     }
 
     @Test
@@ -673,6 +677,21 @@ public class StableCaptionBlockPolicyTest {
             assertEquals(6800, end);
             assertSame(provider, policy.sourceBlocks("ar"));
         }
+    }
+
+    @Test
+    public void automaticWidthSplitsAWidePageOnlyWithReadingTimeOnBothSides() {
+        StableCaptionBlockPolicy.Measure measure = StableCaptionBlockPolicyTest::measureDisplayText;
+        String first = s(0, "Turn left here.");
+        var policy = policy(p(1000, 6000, first + s(3000, " Then turn back.")));
+        var pages = policy.planDisplay(20, 8, true, measure);
+        assertEquals(List.of("Turn left here.", "Then turn back."), pages.stream().map(b -> b.text).toList());
+        assertEquals(4000, pages.getFirst().end);
+        assertEquals(pages.getFirst().end, pages.getLast().start);
+        assertTrue(pages.stream().allMatch(b -> b.fits && b.layoutWidth <= 10));
+
+        var early = policy(p(1000, 6000, first + s(2999, " Then turn back.")));
+        assertEquals(1, early.planDisplay(20, 8, true, measure).size());
     }
 
     @Test
@@ -921,6 +940,10 @@ public class StableCaptionBlockPolicyTest {
         var blocks = p.plan(text -> text.length() <= 6);
         assertEquals(2500, blocks.get(0).end);
         assertEquals(0, p.templateTime(2000));
+        assertEquals(-1, p.templateTime(999, true));
+        assertEquals(0, p.templateTime(1000, true));
+        assertEquals(0, p.templateTime(2499, true));
+        assertEquals(-1, p.templateTime(2500, true));
         assertNotNull(StableCaptionBlockPolicy.at(blocks, 2000));
         var cleared = policy(p(0, 3000, "first") + p(1000, 1000, "") + p(2500, 1000, "second"));
         assertEquals(-1, cleared.templateTime(2000));
@@ -1421,7 +1444,10 @@ public class StableCaptionBlockPolicyTest {
         assertNull(StableCaptionBlockPolicy.at(display(clear, 100), 1300));
         var gap = policy(p(0, 1000, "Before") + p(3500, 1800, "."));
         assertEquals(-1, gap.templateTime(1300));
-        assertNull(StableCaptionBlockPolicy.at(display(gap, 100), 1300));
+        var pages = display(gap, 100);
+        assertEquals("Before", pages.getFirst().text);
+        assertNull(StableCaptionBlockPolicy.at(pages, 1300));
+        assertEquals(".", StableCaptionBlockPolicy.at(pages, 3500).text);
         var speaker = policy(p(0, 2500, "Ready") + p(1100, 3200,
                 s(0, "? ") + s(500, "&gt;&gt; Yes.")));
         var blocks = display(speaker, 100);

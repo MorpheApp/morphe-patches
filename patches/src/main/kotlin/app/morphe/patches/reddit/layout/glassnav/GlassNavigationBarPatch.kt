@@ -7,6 +7,7 @@
 
 package app.morphe.patches.reddit.layout.glassnav
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -36,6 +37,7 @@ import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
@@ -255,16 +257,82 @@ val glassNavigationBarPatch = patch(
             )
         }
 
+        // Use the screen being composed, since both screens can be drawn during a transition.
+        val contentFingerprint: Fingerprint
+        val screenMatchIndex: Int
+        val paddingMatchIndex: Int
         if (is_2026_47_0_or_greater) {
-            // Leave the content padding of each screen to Reddit. Screens that end their
-            // content above the navigation bar would otherwise draw lists and sliders
-            // behind the floating bar.
+            contentFingerprint = NavScreenContentFingerprint
+            screenMatchIndex = 0
+            paddingMatchIndex = 3
+        } else {
+            contentFingerprint = NavScreenContentLegacyFingerprint
+            screenMatchIndex = 1
+            paddingMatchIndex = 4
+        }
+        val screenMatch = contentFingerprint.instructionMatches[screenMatchIndex]
+        val screenRegister = screenMatch.instruction.registersUsed.first()
+        val paddingMatch = contentFingerprint.instructionMatches[paddingMatchIndex]
+        val paddingRegister = paddingMatch.getInstruction<TwoRegisterInstruction>().registerA
+        contentFingerprint.method.addInstructions(
+            paddingMatch.index + 1,
+            """
+                invoke-static { v$screenRegister, v$paddingRegister }, $EXTENSION_CLASS->padContentForBottomNav(Ljava/lang/Object;Z)Z
+                move-result v$paddingRegister
+            """
+        )
+
+        // The lists of these screens end behind the floating bar, so they need space after the last item.
+        mapOf(
+            CustomFeedsListFingerprint to "setCustomFeedsListPadding",
+            CustomFeedCommunitiesListFingerprint to "setCustomFeedCommunitiesListPadding"
+        ).forEach { (fingerprint, extensionMethod) ->
+            val layoutManagerMatch = fingerprint.instructionMatches.first()
+            val listRegister = layoutManagerMatch.instruction.registersUsed.first()
+            fingerprint.method.addInstruction(
+                layoutManagerMatch.index + 1,
+                "invoke-static { v$listRegister }, $EXTENSION_CLASS->$extensionMethod(Landroid/view/ViewGroup;)V"
+            )
+        }
+
+        FeedBottomPaddingFingerprint.let {
+            it.method.apply {
+                val bottomPaddingMatch = it.instructionMatches[1]
+                val bottomPaddingRegister = bottomPaddingMatch.getInstruction<OneRegisterInstruction>().registerA
+                val feedTypeParameter = parameterTypes.indexOfFirst { type ->
+                    type.toString() == "Lcom/reddit/feeds/data/FeedType;"
+                }
+
+                addInstructions(
+                    bottomPaddingMatch.index + 1,
+                    """
+                        move-object/from16 t0, p$feedTypeParameter
+                        invoke-static { v$bottomPaddingRegister, t0 }, $EXTENSION_CLASS->getFeedBottomPadding(FLjava/lang/Enum;)F
+                        move-result v$bottomPaddingRegister
+                    """
+                )
+            }
+        }
+
+        if (is_2026_47_0_or_greater) {
             NavScreenContentStateConstructorFingerprint.method.addInstructions(
                 0,
                 """
                     invoke-static { p1 }, $EXTENSION_CLASS->setShowBottomNav(Z)V
                 """
             )
+
+            ToastBottomPaddingFingerprint.let {
+                val animation = it.instructionMatches.last()
+                val paddingRegister = animation.instruction.registersUsed.first()
+                it.method.addInstructions(
+                    animation.index,
+                    """
+                        invoke-static/range { v$paddingRegister .. v$paddingRegister }, $EXTENSION_CLASS->getToastBottomPadding(F)F
+                        move-result v$paddingRegister
+                    """
+                )
+            }
 
             // Content is not padded for the bar, so the create chat button is moved above it.
             CreateChatButtonFingerprint.method.addInstructions(
@@ -276,18 +344,10 @@ val glassNavigationBarPatch = patch(
                 """
             )
 
-            // The state of the screen being composed. During a transition between screens,
-            // the app builds the state of both screens.
-            NavScreenContentFingerprint.let {
-                val checkCastMatch = it.instructionMatches.first()
-                val screenRegister = checkCastMatch.instruction.registersUsed[0]
-
-                it.method.addInstruction(
-                    checkCastMatch.index + 1,
-                    "invoke-static { v$screenRegister }, " +
-                            "$EXTENSION_CLASS->setComposingScreen(Ljava/lang/Object;)V"
-                )
-            }
+            contentFingerprint.method.addInstruction(
+                screenMatch.index + 1,
+                "invoke-static { v$screenRegister }, $EXTENSION_CLASS->setComposingScreen(Ljava/lang/Object;)V"
+            )
         }
 
         BottomNavBarPlacementFingerprint.let {
@@ -608,8 +668,17 @@ val glassNavigationBarPatch = patch(
             // See-through top bar once the feed scrolls.
             // The app checks if the list is scrolled with a shared lambda class and a case number.
             NestedListTrackerFingerprint.let {
-                val scrolledCase = it.instructionMatches[0].getInstruction<NarrowLiteralInstruction>().narrowLiteral
-                val scrolledInit = it.instructionMatches[1].methodReference
+                val scrolledInitMatch = it.instructionMatches[0]
+                val scrolledInit = scrolledInitMatch.methodReference
+                // The case number can share a register with another constant that is set earlier in the method.
+                val scrolledCaseRegister = scrolledInitMatch.instruction.registersUsed[2]
+                val scrolledCaseIndex = it.originalMethod.indexOfFirstInstructionReversedOrThrow(scrolledInitMatch.index) {
+                    this is NarrowLiteralInstruction &&
+                        (this as? OneRegisterInstruction)?.registerA == scrolledCaseRegister
+                }
+                val scrolledCase = it.originalMethod.getInstruction<NarrowLiteralInstruction>(
+                    scrolledCaseIndex
+                ).narrowLiteral
 
                 mutableClassDefBy(listFeedStateType).addPatchInterface(
                     TOP_TABS_LIST_STATE_INTERFACE,

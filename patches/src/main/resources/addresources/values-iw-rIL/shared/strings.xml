@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">העברה למעלה</string>
   <string name="morphe_settings_move_down">הזז למטה</string>
   <string name="morphe_settings_color_invalid">צבע לא תקין</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">אינו מספר: %s</string>
   <string name="morphe_settings_restart_title">נדרשת הפעלה מחדש</string>
   <string name="morphe_settings_restart_dialog_message">יש להפעיל מחדש את היישום כדי שהשינוי ייכנס לתוקף</string>
   <string name="morphe_settings_restart">הפעלה מחדש</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">חפש בהגדרות</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s מתוך %2$s פועלים</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">תלוי ב: %s</string>
+  <string name="morphe_settings_depends_on_title">תלוי ב</string>
   <string name="morphe_settings_search_bar_hint">חיפוש %s</string>
   <string name="morphe_settings_search_idle_description">חיפוש הגדרות Morphe</string>
   <string name="morphe_settings_screen_info_title">אודות</string>
@@ -98,9 +103,9 @@ Second \"item\" text"</string>
 
 נתונים פרטיים הם כמו סיסמה, ואסור לשתף אותם לעולם"</string>
   <string name="morphe_settings_copy_too_large_title">ההגדרות גדולות מדי כדי להעתקה</string>
-  <string name="morphe_settings_copy_too_large_message">"ההגדרות שלך גדולות מדי עבור חלק ממקלדות להעתקה, וייתכן שחלק מההגדרות יאבדו.
+  <string name="morphe_settings_copy_too_large_message">"ההגדרות שלך גדולות מדי מכדי שחלק מהמקלדות יוכלו להעתיק אותן, וייתכן שחלק מההגדרות יאבדו.
 
-ייצא את ההגדרות לקובץ כדי לשמור את כולן, או העתק ללא ההגדרות הגדולות ביותר."</string>
+ייצא את ההגדרות לקובץ כדי לשמור את כולן, או העתק ללא ההגדרות הגדולות ביותר"</string>
   <string name="morphe_settings_copy_without_large">העתק ללא הגדרות גדולות</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">ההגדרות הועתקו, למעט: %s</string>
@@ -241,18 +246,18 @@ Second \"item\" text"</string>
   <string name="microg_dialog_old_microg_title">נדרש MicroG חדש</string>
   <string name="microg_dialog_old_microg_message">"אפליקציה זו זקוקה כעת ל-MicroG החדש, והיא כבר לא עובדת עם ה-MicroG הישן שמותקן אצלך.
 
-לא ניתן לעדכן את ה-MicroG הישן לחדש. הקש כדי לפתוח את אתר האינטרנט, ולאחר מכן הורד והתקן את ה-MicroG החדש.
+לא ניתן לעדכן את ה-MicroG הישן לגרסה החדשה. הקש כדי לפתוח את אתר האינטרנט, ולאחר מכן הורד והתקן את ה-MicroG החדש.
 
 אל תסיר את ה-MicroG הישן תחילה, כדי שניתן יהיה להעתיק את החשבונות שלך ל-MicroG החדש"</string>
   <string name="microg_dialog_outdated_message">"גרסת MicroG v%1$s שלך אינה מעודכנת ועלולה לגרום לבעיות.
 
 אנא עדכן את MicroG לגרסה האחרונה v%2$s"</string>
   <string name="microg_dialog_ignore_text">התעלם</string>
-  <string name="microg_dialog_conflict_message">"גרסת ה-MicroG המותקנת אינה מומלצת על ידי Morphe:
+  <string name="microg_dialog_conflict_message">"ה-MicroG המותקן אינו מומלץ על ידי Morphe:
 
 %s
 
-הקש להסרתה, לאחר מכן פתח מחדש אפליקציה זו והתקן את MicroG RE"</string>
+הקישו כדי להסיר אותו, ולאחר מכן פתחו מחדש את אפליקציה זו והתקינו את Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">הסר</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"ל-MicroG אין הרשאה לפעול ברקע.
@@ -376,7 +381,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_download_failed">ההורדה נכשלה. בדוק את החיבור שלך ונסה שוב</string>
   <string name="morphe_settings_assistant_model_no_space">אין מספיק שטח אחסון. ההורדה דורשת %s פנוי</string>
   <string name="morphe_settings_assistant_no_match">Morphe עדיין לא יכול לעשות זאת</string>
-  <string name="morphe_settings_assistant_reason_match">תואם ל-“%s”</string>
+  <string name="morphe_settings_assistant_reason_match">התאמות ל-\"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">הוזכר על ידי %s למעלה</string>
   <string name="morphe_settings_assistant_more">הגדרות נוספות שעשויות לעזור</string>
   <string name="morphe_settings_assistant_builtin_header">בהגדרות של %s</string>

@@ -42,6 +42,10 @@ private lateinit var playerResponseModelClass: String
 private lateinit var videoIdCall: String
 private lateinit var videoLengthCall: String
 
+/** Returns the video ID of a player response. */
+internal lateinit var playerResponseVideoIdMethod: MethodReference
+    private set
+
 internal lateinit var videoInformationMethodRef: WeakReference<MutableMethod>
 
 private lateinit var playerConstructorMethodRef: WeakReference<MutableMethod>
@@ -100,6 +104,8 @@ val musicVideoInformationPatch = patch(
         // the playback position, so resolve the position from this method's own parameter list.
         val videoTimeMethod = PlayerControllerSetTimeReferenceFingerprint.method
         videoTimeMethodRef = WeakReference(videoTimeMethod)
+        // Not reset by itself if several apps are patched in one process.
+        videoTimeInsertIndex = 0
         run {
             // The method takes (state, sentinel:long=-1, positionMs:long, ...). Use the range form
             // since the long pair may sit above v15, beyond a plain invoke-static's reach.
@@ -135,11 +141,11 @@ val musicVideoInformationPatch = patch(
                 )
             )
 
-            playerResponseModelClass = (getInstruction<ReferenceInstruction>(videoIdInterfaceIdx)
-                .reference as MethodReference).definingClass
+            playerResponseVideoIdMethod = getInstruction<ReferenceInstruction>(videoIdInterfaceIdx)
+                .reference as MethodReference
+            playerResponseModelClass = playerResponseVideoIdMethod.definingClass
 
-            videoIdCall = "invoke-interface { p1 }, " +
-                    getInstruction<ReferenceInstruction>(videoIdInterfaceIdx).reference
+            videoIdCall = "invoke-interface { p1 }, $playerResponseVideoIdMethod"
 
             // Find the video length method directly from the interface class definition.
             val videoLengthMethod = classDefBy(playerResponseModelClass).methods

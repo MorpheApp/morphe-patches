@@ -10,6 +10,8 @@ package app.morphe.extension.music.patches.casting;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.music.settings.Settings;
+
 /**
  * A Sonos speaker or other UPnP media renderer.
  *
@@ -37,6 +39,16 @@ record SonosDevice(String ip, String name, String udn, String modelName,
     }
 
     @Override
+    public TrackChange trackChange() {
+        return Settings.CASTING_UPNP_TRACK_CHANGE.get();
+    }
+
+    @Override
+    public boolean playNextStream(String streamUrl, @Nullable TrackInfo track) {
+        return SonosSoapClient.setNextStream(this, streamUrl, track);
+    }
+
+    @Override
     public void playStream(String streamUrl, @Nullable TrackInfo track) {
         SonosSoapClient.playStream(this, streamUrl, track);
     }
@@ -58,12 +70,12 @@ record SonosDevice(String ip, String name, String udn, String modelName,
     }
 
     @Override
-    public Source getSource(String streamUrl) {
+    public Source getSource() {
         String sourceUri = SonosSoapClient.getSourceUri(this);
         if (sourceUri == null || sourceUri.isEmpty()) {
             return Source.NONE;
         }
-        return streamUrl.equals(sourceUri) ? Source.STREAM : Source.OTHER;
+        return LocalStreamServer.isStreamUrl(sourceUri) ? Source.STREAM : Source.OTHER;
     }
 
     @Override

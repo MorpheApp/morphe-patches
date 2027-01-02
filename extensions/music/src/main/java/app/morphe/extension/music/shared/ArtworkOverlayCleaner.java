@@ -19,6 +19,8 @@ import java.util.Map;
 import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
 
 /**
  * Hides the views of the app that are drawn at the bounds of the player artwork, such as the
@@ -33,6 +35,11 @@ public final class ArtworkOverlayCleaner {
      * How deep views drawn over the artwork are searched.
      */
     private static final int MAX_OVERLAY_DEPTH = 5;
+    /**
+     * ImageView of the double tap to seek overlay that dims the artwork.
+     */
+    private static final int DARK_BACKGROUND_ID =
+            ResourceUtils.getIdentifier(ResourceType.ID, "dark_background");
     private static final String PATCH_VIEW_PREFIX = "app.morphe.";
     /**
      * How much the bounds of a view may differ from the artwork to count as the same.
@@ -134,7 +141,9 @@ public final class ArtworkOverlayCleaner {
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 clearDimming(owner, thumbnail, group.getChildAt(i), depth + 1);
             }
-        } else if (matches && !(view instanceof TextView) && !(view instanceof ImageView)) {
+        } else if (matches && !(view instanceof TextView)
+                // Other images are not dimming, such as the thumbnail of an upcoming live stream.
+                && (!(view instanceof ImageView) || view.getId() == DARK_BACKGROUND_ID)) {
             hideView(owner, view);
         }
     }

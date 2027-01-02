@@ -53,6 +53,17 @@ public final class SmartDownloadWorker {
             .thenComparing(Comparator.comparingDouble((QueueItem item) -> item.score).reversed())
             .thenComparingLong(item -> item.enqueuedAtMs);
 
+    /**
+     * If the queued songs can be downloaded now, or what they wait for.
+     */
+    enum QueueStatus {
+        READY,
+        TURNED_OFF,
+        WAITING_FOR_WIFI,
+        BATTERY_LOW,
+        STORAGE_LOW
+    }
+
     public static final class QueueItem {
         public final String videoId;
         public final long enqueuedAtMs;
@@ -93,6 +104,7 @@ public final class SmartDownloadWorker {
             }
             queue.sort(QUEUE_ORDER);
         }
+        SmartDownloadsToolbarButton.update();
         executor.execute(() -> scheduleNext(INITIAL_DISPATCH_DELAY_MS));
     }
 
@@ -114,12 +126,14 @@ public final class SmartDownloadWorker {
         synchronized (queue) {
             queue.removeIf(item -> item.videoId.equals(videoId));
         }
+        SmartDownloadsToolbarButton.update();
     }
 
     void clearQueue() {
         synchronized (queue) {
             queue.clear();
         }
+        SmartDownloadsToolbarButton.update();
     }
 
     int getPendingCount() {
@@ -142,6 +156,15 @@ public final class SmartDownloadWorker {
         return null;
     }
 
+    /**
+     * Continues with the queue after Smart downloads was turned off and on again.
+     */
+    void resume() {
+        if (getPendingCount() > 0) {
+            executor.execute(() -> scheduleNext(INITIAL_DISPATCH_DELAY_MS));
+        }
+    }
+
     private void scheduleNext(long delayMs) {
         if (scheduled || getPendingCount() == 0) return;
         scheduled = true;
@@ -150,11 +173,9 @@ public final class SmartDownloadWorker {
 
     private void processNext() {
         scheduled = false;
-        if (!Settings.SMART_DOWNLOADS.get()) return;
-
-        if ((Settings.SMART_DOWNLOADS_WIFI_ONLY.get() && !isOnUnmeteredWifi())
-                || (Settings.SMART_DOWNLOADS_BATTERY_GUARD.get() && isBatteryLow())
-                || getAvailableDeviceBytes() < MIN_DEVICE_FREE_BYTES) {
+        QueueStatus status = getQueueStatus();
+        if (status == QueueStatus.TURNED_OFF) return;
+        if (status != QueueStatus.READY) {
             scheduleNext(RETRY_GUARD_DELAY_MS);
             return;
         }
@@ -181,6 +202,7 @@ public final class SmartDownloadWorker {
             retryLater(item, ex.getClass().getSimpleName());
         }
 
+        SmartDownloadsToolbarButton.update();
         scheduleNext(DELAY_BETWEEN_DOWNLOADS_MS);
     }
 
@@ -213,6 +235,14 @@ public final class SmartDownloadWorker {
         }
     }
 
+    static QueueStatus getQueueStatus() {
+        if (!Settings.SMART_DOWNLOADS.get()) return QueueStatus.TURNED_OFF;
+        if (Settings.SMART_DOWNLOADS_WIFI_ONLY.get() && !isOnUnmeteredWifi()) return QueueStatus.WAITING_FOR_WIFI;
+        if (Settings.SMART_DOWNLOADS_BATTERY_GUARD.get() && isBatteryLow()) return QueueStatus.BATTERY_LOW;
+        if (getAvailableDeviceBytes() < MIN_DEVICE_FREE_BYTES) return QueueStatus.STORAGE_LOW;
+        return QueueStatus.READY;
+    }
+
     @SuppressLint("MissingPermission")
     private static boolean isOnUnmeteredWifi() {
         Context context = Utils.getContext();
@@ -233,6 +263,14 @@ public final class SmartDownloadWorker {
     }
 
     static long getAvailableDeviceBytes() {
-        return new StatFs(Utils.getContext().getFilesDir().getAbsolutePath()).getAvailableBytes();
+        return getStorage().getAvailableBytes();
+    }
+
+    static long getTotalDeviceBytes() {
+        return getStorage().getTotalBytes();
+    }
+
+    private static StatFs getStorage() {
+        return new StatFs(Utils.getContext().getFilesDir().getAbsolutePath());
     }
 }

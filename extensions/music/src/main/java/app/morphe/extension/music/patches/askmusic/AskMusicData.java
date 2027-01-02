@@ -38,6 +38,10 @@ final class AskMusicData {
             this(title, artist, "");
         }
 
+        Track withoutId() {
+            return new Track(title, artist);
+        }
+
         /**
          * @return The search of the song on YouTube Music.
          */

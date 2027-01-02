@@ -129,11 +129,35 @@ public final class TrackerRepository extends SQLiteOpenHelper {
                             new Object[] {key + ":" + id, value});
     }
 
-    private Set<String> newEpisodes(String id) {
-        String value = meta("new_episodes", id);
+    private Set<String> videoIds(String key, String id) {
+        String value = meta(key, id);
         return value.isEmpty()
                 ? new LinkedHashSet<>()
                 : new LinkedHashSet<>(Arrays.asList(value.split(",")));
+    }
+
+    /** Hides by video and not by ordinal, so this does not depend on the playlist revision. */
+    public void setEpisodeHidden(String id, String videoId, boolean hidden) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            Set<String> ids = videoIds("hidden_episodes", id);
+            if (hidden) {
+                ids.add(videoId);
+                // A skipped starting point is never started, and would block all later positions.
+                if (videoId.equals(meta("start_here", id))) meta("start_here", id, "");
+            } else {
+                ids.remove(videoId);
+            }
+            meta("hidden_episodes", id, String.join(",", ids));
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    public void clearHiddenEpisodes(String id) {
+        meta("hidden_episodes", id, "");
     }
 
     public long lastRefreshAttempt(String id) {
@@ -246,6 +270,8 @@ public final class TrackerRepository extends SQLiteOpenHelper {
                     String pending = meta("start_here", c.getString(0));
                     if (pending.equals(snapshot.videoId())) meta("start_here", c.getString(0), "");
                     else if (!pending.isEmpty()) continue;
+                    // Playing a hidden episode does not move the place in the series.
+                    if (videoIds("hidden_episodes", c.getString(0)).contains(snapshot.videoId())) continue;
                     if (c.getString(2).isEmpty()
                             || (c.getInt(3) > 0
                                     && c.getLong(4) == c.getLong(5)
@@ -355,7 +381,7 @@ public final class TrackerRepository extends SQLiteOpenHelper {
                 for (String id : result.rows.keySet()) {
                     List<Episode> matches = new ArrayList<>();
                     for (Episode ep : current.episodes())
-                        if (ep.available && ep.videoId.equals(id)) matches.add(ep);
+                        if (current.isPlayable(ep) && ep.videoId.equals(id)) matches.add(ep);
                     if (!matches.isEmpty()) {
                         if (matches.size() == 1) latest = matches.get(0);
                         break;
@@ -441,6 +467,7 @@ public final class TrackerRepository extends SQLiteOpenHelper {
                 }
             }
             if (!c.getString(6).isEmpty()) progress.put(c.getString(6), progress(c.getString(6)));
+            Set<String> hidden = videoIds("hidden_episodes", id);
             return new Series(
                     id,
                     c.getString(0),
@@ -457,15 +484,16 @@ public final class TrackerRepository extends SQLiteOpenHelper {
                     episodes,
                     progress,
                     !c.getString(3).isEmpty() && c.getString(3).equals(meta("start_here", id)),
-                    (int) newEpisodes(id).stream().filter(video -> {
+                    (int) videoIds("new_episodes", id).stream().filter(video -> {
                                 Progress p = progress.get(video);
-                                return p == null || !p.watched();
+                                return !hidden.contains(video) && (p == null || !p.watched());
                             })
                             .count(),
                     "true".equals(meta("reverse_order", id)),
                     "true".equals(meta("hide_watched", id)),
                     "true".equals(meta("watched_on_advance", id)),
-                    meta("recovery_next", id));
+                    meta("recovery_next", id),
+                    hidden);
         }
     }
 
@@ -596,7 +624,7 @@ public final class TrackerRepository extends SQLiteOpenHelper {
         Series old = series(id);
         Set<String> previous = new HashSet<>(),
                 available = new LinkedHashSet<>(),
-                unseen = newEpisodes(id);
+                unseen = videoIds("new_episodes", id);
         for (Episode e : old.episodes()) if (e.available) previous.add(e.videoId);
         for (Episode e : catalog.episodes()) if (e.available) available.add(e.videoId);
         if (old.complete())
@@ -630,7 +658,7 @@ public final class TrackerRepository extends SQLiteOpenHelper {
             // Recover with the first later episode that is still in the playlist exactly once.
             boolean after = false;
             for (Episode previousEpisode : old.episodes()) {
-                if (after && previousEpisode.available) {
+                if (after && old.isPlayable(previousEpisode)) {
                     long copies = catalog.episodes().stream().filter(e ->
                             e.available && e.videoId.equals(previousEpisode.videoId)).count();
                     if (copies == 1) {
@@ -642,6 +670,13 @@ public final class TrackerRepository extends SQLiteOpenHelper {
                         && previousEpisode.videoId.equals(cursor)) after = true;
             }
             if (recovery.isEmpty() && available.contains(old.recoveryId())) recovery = old.recoveryId();
+            if (old.isHidden(cursor)) {
+                // The episode is skipped anyway, so move on without asking where to continue.
+                cursor = recovery;
+                recovery = "";
+                for (Episode e : catalog.episodes())
+                    if (ordinal < 0 && e.available && e.videoId.equals(cursor)) ordinal = e.ordinal;
+            }
         }
         meta("recovery_next", id, recovery);
         db.execSQL(
@@ -651,7 +686,7 @@ public final class TrackerRepository extends SQLiteOpenHelper {
                 new Object[] {
                     revision,
                     cursor,
-                    cursor.isEmpty() ? old.bookmarkId() : cursor,
+                    cursor,
                     ordinal,
                     revision,
                     now,
@@ -736,7 +771,7 @@ public final class TrackerRepository extends SQLiteOpenHelper {
             Set<String> ids = new LinkedHashSet<>();
             boolean found = false;
             for (Episode e : series.episodes()) {
-                if (e.available && !e.videoId.isEmpty()) ids.add(e.videoId);
+                if (series.isPlayable(e) && !e.videoId.isEmpty()) ids.add(e.videoId);
                 if (e.ordinal == ordinal) {
                     found = true;
                     break;
@@ -987,6 +1022,7 @@ public final class TrackerRepository extends SQLiteOpenHelper {
                         });
                 meta("reverse_order", s.id(), s.reverseOrder() ? "true" : "");
                 meta("hide_watched", s.id(), s.hideWatched() ? "true" : "");
+                meta("hidden_episodes", s.id(), String.join(",", s.hiddenEpisodeIds()));
                 meta("watched_on_advance", s.id(), s.watchedOnAdvance() ? "true" : "");
                 meta("start_here", s.id(), s.startHere() ? s.cursorId() : "");
                 meta("recovery_next", s.id(), s.recoveryId());
@@ -1022,6 +1058,7 @@ public final class TrackerRepository extends SQLiteOpenHelper {
             meta("start_here", id, "");
             meta("reverse_order", id, "");
             meta("hide_watched", id, "");
+            meta("hidden_episodes", id, "");
             meta("watched_on_advance", id, "");
             meta("episode_info", id, "");
             meta("new_episodes", id, "");

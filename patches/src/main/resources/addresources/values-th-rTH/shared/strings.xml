@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">ย้ายขึ้น</string>
   <string name="morphe_settings_move_down">ย้ายลง</string>
   <string name="morphe_settings_color_invalid">สีไม่ถูกต้อง</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">ไม่ใช่ตัวเลข: %s</string>
   <string name="morphe_settings_restart_title">ต้องรีสตาร์ท</string>
   <string name="morphe_settings_restart_dialog_message">รีสตาร์ทแอปเพื่อให้การเปลี่ยนแปลงนี้มีผล</string>
   <string name="morphe_settings_restart">เริ่มต้นใหม่</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">ค้นหาในการตั้งค่า</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">เปิดอยู่ %1$s จาก %2$s</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">ขึ้นอยู่กับ: %s</string>
+  <string name="morphe_settings_depends_on_title">ขึ้นอยู่กับ</string>
   <string name="morphe_settings_search_bar_hint">ค้นหา %s</string>
   <string name="morphe_settings_search_idle_description">ค้นหาในการตั้งค่า Morphe</string>
   <string name="morphe_settings_screen_info_title">เกี่ยวกับ</string>
@@ -100,7 +105,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_copy_too_large_title">การตั้งค่ามีขนาดใหญ่เกินกว่าจะคัดลอกได้</string>
   <string name="morphe_settings_copy_too_large_message">"การตั้งค่าของคุณมีขนาดใหญ่เกินกว่าที่คีย์บอร์ดบางรุ่นจะคัดลอกได้ และการตั้งค่าบางส่วนอาจสูญหาย
 
-ส่งออกการตั้งค่าไปยังไฟล์เพื่อบันทึกทั้งหมด หรือคัดลอกโดยไม่มีการตั้งค่าที่มีขนาดใหญ่ที่สุด"</string>
+ส่งออกการตั้งค่าไปยังไฟล์เพื่อบันทึกการตั้งค่าทั้งหมด หรือคัดลอกโดยไม่รวมการตั้งค่าที่มีขนาดใหญ่ที่สุด"</string>
   <string name="morphe_settings_copy_without_large">คัดลอกโดยไม่มีส่วนที่ใหญ่ที่สุด</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">คัดลอกการตั้งค่าแล้ว ยกเว้น: %s</string>
@@ -129,7 +134,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_links_donate">บริจาค</string>
   <string name="morphe_settings_about_links_translations">การแปลภาษา</string>
   <string name="morphe_settings_about_links_dev_header_up_to_date">เป็นปัจจุบัน</string>
-  <string name="morphe_settings_about_contributors">ผู้สนับสนุน</string>
+  <string name="morphe_settings_about_contributors">ผู้มีส่วนร่วม</string>
   <!-- Periods the contributors are listed for, picked from a menu in the header -->
   <string name="morphe_settings_about_contributors_all_time">ตลอดเวลา</string>
   <string name="morphe_settings_about_contributors_6_months">6 เดือน</string>
@@ -248,11 +253,11 @@ MicroG เวอร์ชันเก่าไม่สามารถอัป�
 
 โปรดอัปเดต MicroG เป็นเวอร์ชันล่าสุด v%2$s"</string>
   <string name="microg_dialog_ignore_text">ไม่สนใจ</string>
-  <string name="microg_dialog_conflict_message">"MicroG ที่ติดตั้งไว้ไม่ได้รับคำแนะนำจาก Morphe:
+  <string name="microg_dialog_conflict_message">"MicroG ที่ติดตั้งอยู่ไม่แนะนำโดย Morphe:
 
 %s
 
-แตะเพื่อถอนการติดตั้ง จากนั้นให้เปิดแอปนี้อีกครั้งและติดตั้ง MicroG RE"</string>
+แตะเพื่อถอนการติดตั้ง จากนั้นเปิดแอปนี้อีกครั้งและติดตั้ง Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">ถอนการติดตั้ง</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG ไม่มีสิทธิ์รันในพื้นหลัง
@@ -376,7 +381,7 @@ MicroG เวอร์ชันเก่าไม่สามารถอัป�
   <string name="morphe_settings_assistant_model_download_failed">ดาวน์โหลดล้มเหลว โปรดตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</string>
   <string name="morphe_settings_assistant_model_no_space">พื้นที่จัดเก็บไม่เพียงพอ การดาวน์โหลดต้องการพื้นที่ว่าง %s</string>
   <string name="morphe_settings_assistant_no_match">Morphe ยังไม่สามารถทำสิ่งนี้ได้ในขณะนี้</string>
-  <string name="morphe_settings_assistant_reason_match">ตรงกับ “%s”</string>
+  <string name="morphe_settings_assistant_reason_match">ตรงกับ \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">ถูกกล่าวถึงโดย %s ด้านบน</string>
   <string name="morphe_settings_assistant_more">การตั้งค่าอื่นๆ ที่อาจช่วยได้</string>
   <string name="morphe_settings_assistant_builtin_header">ในการตั้งค่าของ %s เอง</string>

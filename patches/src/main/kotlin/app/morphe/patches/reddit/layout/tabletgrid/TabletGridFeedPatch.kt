@@ -9,10 +9,11 @@ package app.morphe.patches.reddit.layout.tabletgrid
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
-import app.morphe.patcher.util.p0Register
+import app.morphe.patcher.util.findAllParameterUsesOrNull
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -20,7 +21,6 @@ import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
@@ -184,17 +184,11 @@ private fun findFieldStoredFromConstructorParameter(
     classDef: ClassDef,
     parameterType: String
 ): FieldReference = classDef.methods.filter { it.name == "<init>" }.firstNotNullOfOrNull { constructor ->
-    val types = constructor.parameterTypes.map { it.toString() }
-    val parameterIndex = types.indexOf(parameterType)
+    val parameterIndex = constructor.parameterTypes.indexOfFirst { it.toString() == parameterType }
     if (parameterIndex < 0) return@firstNotNullOfOrNull null
 
-    val thisRegister = constructor.p0Register
-    val parameterRegister = thisRegister + 1 +
-        types.take(parameterIndex).sumOf { if (it == "J" || it == "D") 2 else 1 }
-
-    constructor.implementation?.instructions?.firstOrNull { instruction ->
-        instruction.opcode == Opcode.IPUT_OBJECT &&
-            (instruction as TwoRegisterInstruction).registerA == parameterRegister &&
-            instruction.registerB == thisRegister
-    }?.let { (it as ReferenceInstruction).reference as FieldReference }
+    constructor.findAllParameterUsesOrNull(
+        parameterIndex,
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this")
+    )?.first()?.fieldReference
 } ?: throw PatchException("Could not find field initialized from $parameterType in ${classDef.type}")

@@ -88,6 +88,8 @@ private fun addCollapseAllButton() {
     val fixedSpacerSmali = """
         sget-object v1, $emptyModifier
         const v2, ${ACTION_BAR_BUTTON_SPACING.toRawBits()}
+        invoke-static { v2 }, $EXTENSION_CLASS->getButtonSpacing(F)F
+        move-result v2
         invoke-static { v1, v2 }, $widthModifier
         move-result-object v1
         invoke-static { v0, v1 }, $spacer
@@ -196,6 +198,7 @@ private fun getDrawButtonSmali(
         const-wide/16 v8, 0x0
         const/4 v10, 0x6
         invoke-direct/range { v2 .. v10 }, $actionConstructor
+        invoke-static { v2 }, $EXTENSION_CLASS->onButtonCreated(Ljava/lang/Object;)V
 
         # Icon with the size and flag of the comment icon.
         move-object/from16 v1, p1

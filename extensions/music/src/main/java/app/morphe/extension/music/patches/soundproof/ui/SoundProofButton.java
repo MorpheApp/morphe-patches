@@ -11,13 +11,12 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.view.View;
 import android.widget.ImageView;
 
+import app.morphe.extension.music.patches.PlayerTopBar;
 import app.morphe.extension.music.patches.soundproof.SoundProofManager;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.ResourceUtils;
 
 /**
  * Player top bar button showing the SoundProof status of the current track. A tap opens
@@ -27,12 +26,6 @@ import app.morphe.extension.shared.ResourceUtils;
  */
 @SuppressWarnings("unused")
 public final class SoundProofButton extends ImageView implements SoundProofManager.StateListener {
-
-    /**
-     * Spacer of the app that keeps the audio and video switch centered. This button is as wide and
-     * takes its place, so the switch keeps its width.
-     */
-    private static final String REPLACED_SPACER_ID = "morphe_soundproof_spacer";
 
     /** Icon opacity while the skip is off, out of 255. */
     private static final int SKIP_OFF_ICON_ALPHA = 102; // 40 %
@@ -49,7 +42,7 @@ public final class SoundProofButton extends ImageView implements SoundProofManag
         super.onAttachedToWindow();
         try {
             boolean isShown = Settings.SOUNDPROOF_SHOW_BUTTON.get();
-            setShown(isShown);
+            PlayerTopBar.setButtonShown(this, isShown);
             if (isShown) {
                 SoundProofManager.getInstance().addListener(this);
                 onStateChanged();
@@ -73,11 +66,5 @@ public final class SoundProofButton extends ImageView implements SoundProofManag
         setImageDrawable(StatusAppearance.iconOf(manager.getCurrentAssessment().status()));
         // Dimmed so that a skip left off is noticed.
         setImageAlpha(manager.isSkipEnabled() ? SKIP_ON_ICON_ALPHA : SKIP_OFF_ICON_ALPHA);
-    }
-
-    private void setShown(boolean isShown) {
-        setVisibility(isShown ? View.VISIBLE : View.GONE);
-        ((View) getParent()).findViewById(ResourceUtils.getIdIdentifier(REPLACED_SPACER_ID))
-                .setVisibility(isShown ? View.GONE : View.VISIBLE);
     }
 }

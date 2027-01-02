@@ -17,6 +17,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.voiceovertranslation.VOTBottomSheet;
 import app.morphe.extension.youtube.patches.voiceovertranslation.VoiceOverTranslationPatch;
+import app.morphe.extension.youtube.patches.voiceovertranslation.YandexStatusDrawable;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -47,6 +48,7 @@ public final class VoiceOverTranslationButton {
             overlayButtonRef = new WeakReference<>(button);
             if (button != null) {
                 button.setContentDescription(ResourceUtils.getString("morphe_vot_screen_title"));
+                button.setForeground(new YandexStatusDrawable());
                 PlayerOverlayButton.setToggleAccessibilityDelegate(button, VoiceOverTranslationPatch::isSessionEnabled);
             }
             refreshActivatedState();
@@ -61,6 +63,7 @@ public final class VoiceOverTranslationButton {
             ImageView overlay = overlayButtonRef.get();
             if (overlay != null) {
                 PlayerOverlayButton.setToggleState(overlay, VoiceOverTranslationPatch.isSessionEnabled());
+                overlay.invalidate();
             }
         } catch (Exception ex) {
             Logger.printException(() -> "refreshActivatedState failure", ex);

@@ -25,7 +25,7 @@ internal const val EXTENSION_CLASS =
 internal fun mediaNotificationControlsPatch(
     block: PatchDefinition.() -> Unit,
     preferenceScreen: BasePreferenceScreen.PreferenceContainer,
-    additionalPreferences: Set<BasePreference> = emptySet(),
+    prevNextPreferences: Set<BasePreference>,
     executeBlock: () -> Unit = {},
 ) = patch(
     name = "Media notification controls",
@@ -38,12 +38,11 @@ internal fun mediaNotificationControlsPatch(
         preferenceScreen.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_notification_media_screen",
-                // Keep the seek options right below the switch they depend on.
+                // Keep the options of the previous and next buttons right below what they depend on.
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
-                    SwitchPreference("morphe_disable_notification_media_seekbar", summary = true),
-                    SwitchPreference("morphe_hide_notification_media_prev_next", titleKey = "morphe_hide_previous_next_buttons_title", summary = true),
-                ) + additionalPreferences
+                    SwitchPreference("morphe_disable_notification_media_seekbar", summary = true)
+                ) + prevNextPreferences
             )
         )
 

@@ -29,6 +29,11 @@ public final class RimeRomanizer {
                 return table != null ? table.reading(word) : null;
             }
 
+            @Override
+            public float weight(String word) {
+                return table != null ? table.weight(word) : WordReadingTable.DEFAULT_WEIGHT;
+            }
+
             @Nullable
             @Override
             public String character(char c) {

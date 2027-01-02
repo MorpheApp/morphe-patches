@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Flyt op</string>
   <string name="morphe_settings_move_down">Flyt ned</string>
   <string name="morphe_settings_color_invalid">Ugyldig farve</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Ikke et tal: %s</string>
   <string name="morphe_settings_restart_title">Genstart kræves</string>
   <string name="morphe_settings_restart_dialog_message">Genstart appen, for at ændringen træder i kraft</string>
   <string name="morphe_settings_restart">Genstart</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Søg i indstillinger</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s ud af %2$s tændt</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Afhænger af: %s</string>
+  <string name="morphe_settings_depends_on_title">Afhænger af</string>
   <string name="morphe_settings_search_bar_hint">%s Søg</string>
   <string name="morphe_settings_search_idle_description">Søg i Morphe-indstillinger</string>
   <string name="morphe_settings_screen_info_title">Om</string>
@@ -100,7 +105,7 @@ Private data er som en adgangskode og må aldrig deles"</string>
   <string name="morphe_settings_copy_too_large_title">Indstillinger er for store til at kopiere</string>
   <string name="morphe_settings_copy_too_large_message">"Dine indstillinger er for store til, at nogle tastaturer kan kopiere dem, og dele af indstillingerne kan gå tabt.
 
-Eksporter indstillingerne til en fil for at gemme dem alle, eller kopier uden de største indstillinger."</string>
+Eksporter indstillingerne til en fil for at gemme dem alle, eller kopier uden de største indstillinger"</string>
   <string name="morphe_settings_copy_without_large">Kopier uden største</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Indstillinger kopieret, undtagen: %s</string>
@@ -146,7 +151,7 @@ Eksporter indstillingerne til en fil for at gemme dem alle, eller kopier uden de
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Støtter</string>
   <string name="morphe_settings_about_supporters_summary">Støtter på Open Collective</string>
-  <string name="morphe_settings_about_supporters_become">Bliv støtte</string>
+  <string name="morphe_settings_about_supporters_become">Bliv støtter</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
   <string name="morphe_settings_about_people_more">Og %s flere</string>
   <string name="morphe_settings_about_people_unavailable">Kunne ikke indlæse listen</string>
@@ -213,7 +218,7 @@ Reproducer adfærden en gang, før du starter, ellers er flag, som appen ikke ha
 Kun flag, som appen har berørt, og som ikke er tvunget til, kan bruges i en binær søgning"</string>
   <string name="morphe_debug_feature_flags_manager_bisect_status">"Trin %1$s
 
-%2$s flag, %3$s af dem er blokeret for dette trin.
+%2$s flag tilbage, %3$s af dem er blokeret for dette trin.
 
 Genstart appen, kontrollér om adfærden er til stede, og svar derefter"</string>
   <string name="morphe_debug_feature_flags_manager_bisect_in_progress">Søgning efter funktionsflag i gang</string>
@@ -252,7 +257,7 @@ Opdater venligst MicroG til den nyeste version v%2$s"</string>
 
 %s
 
-Tryk for at afinstallere den, genåbn derefter denne app og installer MicroG RE"</string>
+Tryk for at afinstallere den, genåbn derefter denne app og installer Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Afinstaller</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG har ikke tilladelse til at køre i baggrunden.
@@ -351,8 +356,8 @@ Hvis du ønsker den mest problemfrie oplevelse, så &lt;b&gt;afinstaller&lt;/b&g
   <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
   <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
   <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano understøttes ikke på denne enhed</string>
-  <string name="morphe_settings_ai_search_summary_gemini_nano">Find indstillinger ved at beskrive, hvad du ønsker. Bruger on-device Gemini Nano</string>
-  <string name="morphe_settings_ai_search_summary_embedding_gemma">Find indstillinger ved at beskrive, hvad du ønsker. Bruger on-device Gemma AI</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Find indstillinger ved at beskrive, hvad du ønsker. Bruger Gemini Nano på enheden</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Find indstillinger ved at beskrive, hvad du ønsker. Bruger Gemma AI på enheden</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI-søgning er tilgængelig på nyere telefoner</string>
   <string name="morphe_settings_ai_search_delete_title">Slet download af AI-søgning?</string>
   <string name="morphe_settings_ai_search_delete_message">Frigør %s. Hvis du vælger Gemma Embeddings igen, downloades den igen via Wi-Fi</string>
@@ -376,7 +381,7 @@ Hvis du ønsker den mest problemfrie oplevelse, så &lt;b&gt;afinstaller&lt;/b&g
   <string name="morphe_settings_assistant_model_download_failed">Download mislykkedes. Kontroller din forbindelse og prøv igen</string>
   <string name="morphe_settings_assistant_model_no_space">Ikke nok lagerplads. Downloaden kræver %s ledig</string>
   <string name="morphe_settings_assistant_no_match">Morphe kan ikke gøre det endnu</string>
-  <string name="morphe_settings_assistant_reason_match">Matcher „%s“</string>
+  <string name="morphe_settings_assistant_reason_match">Matcher \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Nævnt af %s ovenfor</string>
   <string name="morphe_settings_assistant_more">Andre indstillinger, der kan hjælpe</string>
   <string name="morphe_settings_assistant_builtin_header">I %s\'s egne indstillinger</string>

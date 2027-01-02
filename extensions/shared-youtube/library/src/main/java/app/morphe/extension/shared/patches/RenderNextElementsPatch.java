@@ -33,10 +33,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch.DrawnText;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 
@@ -162,6 +164,11 @@ public final class RenderNextElementsPatch {
          * Goes on with the animation of the size of the element, if it did not end.
          */
         void patch_resumeAnimation();
+
+        /**
+         * @return The pointer of the processor in the native code of RenderNext.
+         */
+        long patch_getNativePointer();
     }
 
     /**
@@ -268,6 +275,11 @@ public final class RenderNextElementsPatch {
     private static final String SHORTS_CELL_IDENTIFIER = "shorts_video_cell.e";
 
     /**
+     * The start of the identifier of a video shown as a card, whose title is below the thumbnail.
+     */
+    private static final String CARD_IDENTIFIER = "lockup.e";
+
+    /**
      * The sizes RenderNext first measured the Shorts of a grid with, mapped to the height it measured them with again,
      * see {@link #onShortHeightSettled(Size, int)}. Used only on the main thread.
      */
@@ -284,8 +296,15 @@ public final class RenderNextElementsPatch {
     private static final Map<Object, byte[]> processorElements = Collections.synchronizedMap(new WeakHashMap<>());
 
     /**
+     * The RenderNext node tree processor of each native pointer. The native code can use the pointer
+     * of a deleted processor again for a new one, which then replaces it here.
+     */
+    private static final Map<Long, WeakReference<Object>> nativeProcessors = new ConcurrentHashMap<>();
+
+    /**
      * The RenderNext node tree processor whose method runs on the thread, such as the one that lays out the texts
      * of its element. Not cleared when the method ends, as RenderNext lays out texts only for a processor.
+     * The native code can also lay out an element by itself, see {@link #onNodeMeasured(long)}.
      */
     private static final ThreadLocal<Object> runningProcessor = new ThreadLocal<>();
 
@@ -299,6 +318,12 @@ public final class RenderNextElementsPatch {
      * such as YTICON_OUTLINE_OVERFLOW_VERTICAL_S24.
      */
     private static final Map<Object, String> imageSourceIcons = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * The drawable resource of each RenderNext image source that shows a resource of the app by its name,
+     * such as yt_outline_experimental_overflow_horizontal_black_24, and not by the type of an icon.
+     */
+    private static final Map<Object, Integer> imageSourceResources = Collections.synchronizedMap(new WeakHashMap<>());
 
     /**
      * The image source whose icon is being loaded on the thread.
@@ -324,6 +349,9 @@ public final class RenderNextElementsPatch {
      */
     public static void setProcessorElement(Object processor, byte[] element) {
         processorElements.put(processor, element);
+        if (processor instanceof NodeTreeProcessorInterface tree) {
+            nativeProcessors.put(tree.patch_getNativePointer(), new WeakReference<>(processor));
+        }
     }
 
     /**
@@ -395,6 +423,21 @@ public final class RenderNextElementsPatch {
      */
     public static void setRunningProcessor(Object processor) {
         runningProcessor.set(processor);
+    }
+
+    /**
+     * Injection point.
+     * Called before the native code of RenderNext measures a node, such as a text, with the Java code of the app.
+     * If the data of an element changes, such as the vote of the user, the native code lays out the element
+     * from the thread that changed the data, without a method of its processor. That thread has no processor,
+     * or the one of another element, so the processor is found by its native pointer.
+     */
+    public static void onNodeMeasured(long nativePointer) {
+        WeakReference<Object> reference = nativeProcessors.get(nativePointer);
+        Object processor = reference == null ? null : reference.get();
+        if (processor != null) {
+            runningProcessor.set(processor);
+        }
     }
 
     /**
@@ -594,7 +637,8 @@ public final class RenderNextElementsPatch {
 
     /**
      * Injection point.
-     * Called when the icon of an image source is loaded, before {@link #setLoadingIcon(Object)}.
+     * Called when the icon of an image source is loaded, before {@link #setLoadingIcon(Object)}
+     * or {@link #setLoadingResource(int)}.
      */
     public static void setLoadingImageSource(Object source) {
         loadingImageSource.set(source);
@@ -611,6 +655,39 @@ public final class RenderNextElementsPatch {
         if (source != null && iconType != null) {
             imageSourceIcons.put(source, iconType.toString());
         }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param resourceId The drawable resource that the image source that is loaded names, or 0 if it names none.
+     */
+    public static void setLoadingResource(int resourceId) {
+        Object source = loadingImageSource.get();
+        loadingImageSource.remove();
+        if (source != null && resourceId != 0) {
+            imageSourceResources.put(source, resourceId);
+        }
+    }
+
+    /**
+     * @return The names of the drawable resources of an image paint unit, such as
+     *         yt_outline_experimental_overflow_horizontal_black_24. Some elements name the resource of an icon
+     *         instead of its type, see {@link #getImageIcons(Object)}. Empty if the image is not a resource
+     *         of the app, or not loaded yet.
+     */
+    public static List<String> getImageResourceNames(Object unit) {
+        if (!(unit instanceof ImagePaintUnitInterface imageUnit)) {
+            return Collections.emptyList();
+        }
+        List<String> names = new ArrayList<>();
+        for (Object source : imageUnit.patch_getImageSources()) {
+            Integer resourceId = source != null ? imageSourceResources.get(source) : null;
+            if (resourceId != null) {
+                names.add(Utils.getContext().getResources().getResourceEntryName(resourceId));
+            }
+        }
+        return names;
     }
 
     /**
@@ -727,7 +804,7 @@ public final class RenderNextElementsPatch {
      * Measures a RenderNext text again, and resizes its element if the text size changed.
      * RenderNext sometimes also adds the position of a text over an image to the height of the element, such as
      * the title over the thumbnail of a Short, which leaves an empty space below it. The element keeps its height then,
-     * as the number of lines of such a text does not change it.
+     * as the number of lines of such a text does not change it. The cards always change their height.
      * Must be called on the main thread.
      *
      * @param view The view that draws the text paint unit.
@@ -738,7 +815,12 @@ public final class RenderNextElementsPatch {
                 && unit instanceof PaintUnitInterface paintUnit) {
             ElementSize size = measuredSizes.get(tree);
             byte[] element = processorElements.get(tree);
-            final boolean overImage = isOverImage(root, getBoundsInRoot(root, view, getBounds(view, unit)));
+            Rect textBounds = getBoundsInRoot(root, view, getBounds(view, unit));
+            // The cards can have an image behind the texts below the thumbnail, such as the avatar glow or the blurred
+            // thumbnail of an A/B test. The lines of these texts change the height of the card.
+            String identifier = findElementIdentifier(element);
+            final boolean isCard = identifier != null && identifier.startsWith(CARD_IDENTIFIER);
+            final boolean overImage = !isCard && isOverImage(root, textBounds);
             // The list can pass the same element again.
             final boolean measured = size != null && Arrays.equals(size.element, element);
             if (overImage && measured && getRelayoutSize(element) == null) {
@@ -746,7 +828,8 @@ public final class RenderNextElementsPatch {
             }
             Logger.printDebug(() -> "Measuring text again of RenderNext element: " + describeElement(element)
                     + " size: " + root.getMeasuredWidth() + 'x' + root.getMeasuredHeight()
-                    + " over image: " + overImage + " size known: " + measured);
+                    + " over image: " + overImage + " size known: " + measured + " text: " + textBounds
+                    + " images: " + getImageBounds(root));
             tree.patch_relayoutNode(paintUnit.patch_getNodeId());
         }
     }
@@ -782,6 +865,22 @@ public final class RenderNextElementsPatch {
             }
         }
         return false;
+    }
+
+    /**
+     * @return Where the view and its child views draw images, each relative to the view that draws it, for the logs.
+     */
+    private static String getImageBounds(View view) {
+        StringBuilder bounds = new StringBuilder();
+        for (DrawnImage image : getDrawnImages(view)) {
+            bounds.append(image.bounds().toShortString()).append(image.drawable() == null ? "empty " : " ");
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                bounds.append(getImageBounds(group.getChildAt(i)));
+            }
+        }
+        return bounds.toString();
     }
 
     /**

@@ -9,16 +9,17 @@ package app.morphe.patches.shared.misc.litho.relayout
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.findRegisterSource
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
-import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
@@ -52,16 +53,12 @@ val lithoRelayoutPatch = patch(
             }
 
             // The component tree of the Litho view is the tree that is measured.
-            val measureIndex = it.instructionMatches.last().index
-            val treeRegister = it.method.getInstruction<FiveRegisterInstruction>(measureIndex).registerC
-            val treeField = it.method.getInstruction(
-                it.method.indexOfFirstInstructionReversedOrThrow(measureIndex) {
-                    opcode == Opcode.IGET_OBJECT && (this as TwoRegisterInstruction).registerA == treeRegister
-                }
-            ).getReference<FieldReference>()!!
-            if (treeField.definingClass != it.classDef.type || treeField.type != COMPONENT_TREE_CLASS) {
-                throw PatchException("Unexpected component tree field: $treeField")
-            }
+            val measureCall = it.instructionMatches.last()
+            val treeField = it.method.findRegisterSource(
+                measureCall.index,
+                measureCall.instruction.registersUsed[0],
+                fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = COMPONENT_TREE_CLASS)
+            ).fieldReference
 
             it.classDef.apply {
                 addPatchInterface(EXTENSION_LITHO_VIEW_INTERFACE, "patch_getComponentTree", treeField)
@@ -101,8 +98,9 @@ val lithoRelayoutPatch = patch(
         // Calculates the layout again on the layout thread of the component tree, as Litho does
         // for the layouts of list items, so the main thread only mounts the new layout.
         // A null root and size specs of -1 keep the current root and size specs, and an async layout
-        // returns no size. The source is setSizeSpecAsync (3), as an async source does not throw
-        // if no layout is calculated, such as when the tree is released meanwhile.
+        // returns no size. The source is setSizeSpecAsync (3) or updateStateAsync (5), as an async source
+        // does not throw if no layout is calculated, such as when the tree is released meanwhile.
+        // Lists are told of the new size of their item only by the source of a state update.
         // The layout is forced, so the root is copied with a new id and the committed layout is not reused.
         ComponentTreeSetRootAndSizeSpecFingerprint.let {
             val invokeOpcode = if (AccessFlags.PRIVATE.isSet(it.method.accessFlags)) {
@@ -111,25 +109,30 @@ val lithoRelayoutPatch = patch(
                 "invoke-virtual/range"
             }
 
-            it.classDef.addPatchInterface(
-                EXTENSION_COMPONENT_TREE_INTERFACE,
-                "patch_forceLayoutAsync",
-                """
-                    move-object v0, p0
-                    const/4 v1, 0x0
-                    const/4 v2, -0x1
-                    const/4 v3, -0x1
-                    const/4 v4, 0x1
-                    const/4 v5, 0x0
-                    const/4 v6, 0x3
-                    const/4 v7, 0x0
-                    const/4 v8, 0x0
-                    const/4 v9, 0x0
-                    const/4 v10, 0x1
-                    $invokeOpcode { v0 .. v10 }, ${it.method}
-                    return-void
-                """
-            )
+            mapOf(
+                "patch_forceLayoutAsync" to "0x3",
+                "patch_forceStateUpdateAsync" to "0x5"
+            ).forEach { (methodName, source) ->
+                it.classDef.addPatchInterface(
+                    EXTENSION_COMPONENT_TREE_INTERFACE,
+                    methodName,
+                    """
+                        move-object v0, p0
+                        const/4 v1, 0x0
+                        const/4 v2, -0x1
+                        const/4 v3, -0x1
+                        const/4 v4, 0x1
+                        const/4 v5, 0x0
+                        const/4 v6, $source
+                        const/4 v7, 0x0
+                        const/4 v8, 0x0
+                        const/4 v9, 0x0
+                        const/4 v10, 0x1
+                        $invokeOpcode { v0 .. v10 }, ${it.method}
+                        return-void
+                    """
+                )
+            }
         }
 
         // Remember the mounted texts that are laid out again when outdated.

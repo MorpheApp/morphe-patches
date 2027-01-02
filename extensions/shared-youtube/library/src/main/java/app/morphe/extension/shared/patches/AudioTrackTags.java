@@ -32,6 +32,7 @@ import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.StreamTags
 public final class AudioTrackTags {
     private static final String LANGUAGE = "lang";
     private static final String CONTENT = "acont";
+    private static final String ORIGINAL_CONTENT = "original";
     private static final String STABLE_VOLUME = "drc";
     private static final String URL_TAGS_PARAMETER = "xtags";
     private static final String URL_STABLE_VOLUME_TAG = STABLE_VOLUME + "=1";
@@ -90,6 +91,14 @@ public final class AudioTrackTags {
     }
 
     /**
+     * @return If the track is the original audio of the video. The only track of a video usually has no tags,
+     *         and is then not known to be the original.
+     */
+    public boolean isOriginal() {
+        return ORIGINAL_CONTENT.equals(tags.get(CONTENT));
+    }
+
+    /**
      * @return How much the track is wanted among the tracks of its language, higher is better:
      *         the original first, then a human dub, then an automatic dub, and the descriptive
      *         audio (which narrates the picture) last.
@@ -100,7 +109,7 @@ public final class AudioTrackTags {
             return 4; // Usually the only track of the language.
         }
         return switch (content) {
-            case "original" -> 5;
+            case ORIGINAL_CONTENT -> 5;
             case "dubbed" -> 3;
             case "dubbed-auto" -> 2;
             case "descriptive" -> 0;

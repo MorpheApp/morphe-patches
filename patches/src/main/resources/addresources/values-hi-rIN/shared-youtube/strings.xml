@@ -139,14 +139,14 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
   <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView बंद है या इंस्टॉल नहीं है।
 
-वीडियो प्लेबैक के लिए Android System WebView की आवश्यकता है। इसे चालू करें और नवीनतम वर्ज़न में अपडेट करें।
+वीडियो प्लेबैक के लिए Android System WebView की आवश्यकता होती है। इसे चालू करें और नवीनतम संस्करण में अपडेट करें।
 
-Android System WebView खोलने के लिए OK पर टैप करें।"</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView पुराना हो गया है (वर्ज़न %s)।
+Android System WebView खोलने के लिए OK पर टैप करें"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView पुराना है (संस्करण %s)।
 
-जब तक Android System WebView को नवीनतम वर्ज़न में अपडेट नहीं किया जाता, तब तक वीडियो प्लेबैक विफल हो सकता है।
+जब तक Android System WebView नवीनतम संस्करण में अपडेट नहीं हो जाता, तब तक वीडियो प्लेबैक विफल हो सकता है।
 
-Android System WebView खोलने के लिए OK पर टैप करें।"</string>
+Android System WebView खोलने के लिए OK पर टैप करें"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView इंस्टॉल नहीं है। वीडियो प्लेबैक को ठीक करने के लिए इसे इंस्टॉल करें</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -258,9 +258,12 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_hide_notification_media_prev_next_summary">मीडिया नोटिफिकेशन, लॉक स्क्रीन और हेडफ़ोन नियंत्रणों में पिछले और अगले बटन छिपाता है</string>
   <string name="morphe_disable_notification_media_seekbar_title">सीकबार अक्षम करें</string>
   <string name="morphe_disable_notification_media_seekbar_summary">लॉक स्क्रीन और नोटिफिकेशन पैनल पर सीकबार को खींचने से रोकता है</string>
-  <string name="morphe_seek_notification_media_prev_next_title">पिछले और अगले बटनों के साथ खोजें</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">नोटिफिकेशन और लॉक स्क्रीन बटन को ट्रैक बदलने के बजाय आगे और पीछे स्किप कराएं</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">मीडिया नोटिफिकेशन, लॉक स्क्रीन और हेडफ़ोन में वीडियो बदलने के बजाय खोजने के लिए नियंत्रण परिवर्तित करता है</string>
+  <string name="morphe_notification_media_prev_next_title">पिछला &amp; अगला बटन</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">सूचना और लॉक स्क्रीन बटनों को ट्रैक बदलने के बजाय आगे और पीछे छोड़ें</string>
+  <string name="morphe_notification_media_prev_next_summary">मीडिया सूचना, लॉक स्क्रीन और हेडफ़ोन नियंत्रणों के लिए</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">वीडियो बदलें</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">रिवाइंड और फ़ास्ट-फ़ॉरवर्ड</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">छुपायें</string>
   <string name="morphe_seek_notification_media_rewind_length_title">रीवाइंड लंबाई</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">पिछले बटन से रीवाइंड करने के लिए सेकंड</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">फास्ट फॉरवर्ड लंबाई</string>
@@ -277,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_drc_audio_stream_summary">कंप्रेस्ड डायनेमिक रेंज वाले वर्ज़न के बजाय मूल ऑडियो चलाता है</string>
   <string name="morphe_disable_loudness_normalization_title">लाउडनेस नॉर्मलाइज़ेशन अक्षम करें</string>
   <string name="morphe_disable_loudness_normalization_summary">लाउड ऑडियो को मानक स्तर तक कम करने के बजाय उसके मूल वॉल्यूम पर चलाता है</string>
+  <!-- misc.audio.focus.ignoreAudioFocusPatch -->
+  <string name="morphe_ignore_audio_focus_title">ऑडियो फोकस को अनदेखा करें</string>
+  <string name="morphe_ignore_audio_focus_ai_hint">संगीत, गेम, पॉडकास्ट या किसी अन्य ऐप के स्ट्रीम के साथ ध्वनि को मिलाएँ, बिना किसी एक के दूसरे को रोकने के</string>
+  <string name="morphe_ignore_audio_focus_summary">उन अन्य ऐप्स के साथ एक ही समय में चलता है जो ध्वनि चलाते या रिकॉर्ड करते हैं। प्लेबैक फ़ोन कॉल या अलार्म के लिए भी नहीं रुकता</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <string name="morphe_force_original_audio_title">ओरिजिनल ऑडियो भाषा को मजबूर करें</string>
   <string name="morphe_force_original_audio_summary">हमेशा वीडियो के मूल ऑडियो ट्रैक को डब किए गए संस्करण के बजाय चलाता है</string>
@@ -302,9 +309,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"जब तक कोड ठीक नहीं हो जाता, तब तक वीडियो बिना प्रभाव के दिखाए जाएंगे। यह त्रुटि उस AI को दें जिसने कोड लिखा था:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"कोड एक फंक्शन या कमेंट के अंदर समाप्त होता है, इसलिए संभवतः कॉपी या पेस्ट करते समय यह कट गया होगा। पेस्ट किया गया टेक्स्ट %s कैरेक्टर्स पर कट सकता है।
+  <string name="morphe_video_effects_custom_cut_off_message">"कोड किसी फ़ंक्शन या कमेंट के अंदर समाप्त होता है, इसलिए संभवतः कॉपी या पेस्ट करते समय यह कट गया था। पेस्ट किया गया टेक्स्ट %s अक्षरों पर कट सकता है।
 
-AI से छोटे कोड के लिए कहें, या कोड को हिस्सों में पेस्ट करें।"</string>
+AI से छोटा कोड मांगें, या कोड को हिस्सों में पेस्ट करें"</string>
   <string name="morphe_video_effects_custom_copy_error">त्रुटि कॉपी करें</string>
   <string name="morphe_video_effects_custom_save_anyway">फिर भी सहेजें</string>
   <string name="morphe_video_effects_custom_delete_title">इफेक्ट हटाएँ?</string>
@@ -313,7 +320,7 @@ AI से छोटे कोड के लिए कहें, या कोड
   <string name="morphe_proxy_screen_title">नेटवर्क प्रॉक्सी</string>
   <string name="morphe_proxy_screen_summary">प्रॉक्सी के माध्यम से समर्थित नेटवर्क अनुरोधों को रूट करें</string>
   <string name="morphe_proxy_enabled_title">प्रॉक्सी सक्षम करें</string>
-  <string name="morphe_proxy_enabled_summary">कॉन्फ़िगर किए गए HTTP या HTTPS प्रॉक्सी के माध्यम से समर्थित नेटवर्क अनुरोध मार्ग</string>
+  <string name="morphe_proxy_enabled_summary">कॉन्फ़िगर किए गए HTTP या HTTPS प्रॉक्सी के माध्यम से समर्थित नेटवर्क अनुरोधों को रूट करता है</string>
   <string name="morphe_proxy_host_title">प्रॉक्सी होस्ट</string>
   <string name="morphe_proxy_host_summary">प्रॉक्सी सर्वर का होस्टनाम या आईपी पता</string>
   <string name="morphe_proxy_port_title">प्रॉक्सी पोर्ट</string>
@@ -386,11 +393,13 @@ AI से छोटे कोड के लिए कहें, या कोड
   <string name="morphe_spoof_app_version_title">ऐप का स्पूफ संस्करण</string>
   <string name="morphe_spoof_app_version_ai_hint">ऐप के पुराने लुक और लेआउट को वापस लाएं</string>
   <string name="morphe_spoof_app_version_summary">यह सर्वर को धोखा देता है कि आप पुराने ऐप संस्करण का उपयोग कर रहे हैं ताकि पुरानी यूआई सुविधाओं को बहाल किया जा सके।</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"ऐप का संस्करण एक पुराने संस्करण की तरह दिखाया जाएगा।
+  <string name="morphe_spoof_app_version_user_dialog_message">"ऐप का वर्ज़न एक पुराने वर्ज़न पर स्पूफ़ किया जाएगा।
 
-इससे ऐप का रूप और सुविधाएं बदल जाएंगी, लेकिन अज्ञात दुष्प्रभाव भी हो सकते हैं।
+इससे ऐप की दिखावट और सुविधाएँ बदल जाएँगी, लेकिन आपको बग्स और ऐप की अन्य गड़बड़ियों का सामना करना पड़ सकता है।
 
-यदि बाद में इसे बंद किया जाता है, तो UI बग से बचने के लिए ऐप डेटा साफ़ करना सिफारिश किया जाता है"</string>
+इस सुविधा का उपयोग करने के बजाय, यह दृढ़ता से अनुशंसित है कि Morphe Manager के expert mode का उपयोग करें और इस ऐप के किसी पुराने समर्थित वर्ज़न को patch करें।
+
+यदि बाद में इसे बंद किया जाता है, तो UI बग्स से बचने के लिए ऐप डेटा साफ़ करने की अनुशंसा की जाती है"</string>
   <string name="morphe_spoof_app_version_target_title">ऐप संस्करण को स्पूफ करने का लक्ष्य</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">ऐप रिफ्रेश दर</string>
@@ -409,11 +418,15 @@ AI से छोटे कोड के लिए कहें, या कोड
   <string name="morphe_custom_font_file_summary">TTF या OTF फ़ॉन्ट फ़ाइल चुनें</string>
   <string name="morphe_custom_font_file_invalid">चुनी गई फ़ाइल TTF या OTF फ़ॉन्ट नहीं है</string>
   <string name="morphe_custom_font_failed_to_load">कस्टम फ़ॉन्ट लोड नहीं हो सका और इसे बंद कर दिया गया है</string>
+  <!-- layout.liquidglass.baseLiquidGlassPatch -->
+  <string name="morphe_glass_style_title">ग्लास स्टाइल</string>
+  <string name="morphe_glass_style_summary">Frosted glass अपने पीछे की चीज़ों को धुंधला करता है, liquid glass उन्हें मोड़ता भी है। Off चुनने पर नीचे जो भी चुना गया हो, हर जगह ग्लास बंद हो जाता है</string>
+  <string name="morphe_glass_style_entry_frosted">फ्रॉस्टेड</string>
+  <string name="morphe_glass_style_entry_liquid">लिक्विड</string>
   <!-- layout.glassmenus.glassMenusPatch -->
-  <string name="morphe_glass_menus_screen_title">ग्लास मेनू</string>
-  <string name="morphe_glass_menus_screen_summary">उनके पीछे की धुंधली सामग्री पर फ्रॉस्टेड ग्लास के रूप में मेनू</string>
+  <string name="morphe_glass_menus_screen_title">मेन्यूज़</string>
   <string name="morphe_glass_menus_title">ग्लास मेनू सक्षम करें</string>
-  <string name="morphe_glass_menus_summary">मेनू और बॉटम शीट को फ्रॉस्टेड ग्लास के रूप में दिखाता है, जिसमें उनके पीछे की सामग्री धुंधली होती है</string>
+  <string name="morphe_glass_menus_summary">मेन्यूज़ और बॉटम शीट्स को ग्लास की तरह दिखाता है, जिसमें उनके पीछे की सामग्री धुंधली होती है</string>
   <string name="morphe_glass_menus_opacity_summary">मेनू धुंधली सामग्री को कितना ढकता है (0 साफ़ है, 100 अपारदर्शी है)</string>
   <string name="morphe_glass_menus_blur_title">ब्लर</string>
   <string name="morphe_glass_menus_blur_summary">मेनू के पीछे की सामग्री कितनी धुंधली है</string>
@@ -500,8 +513,14 @@ AI से छोटे कोड के लिए कहें, या कोड
   <string name="morphe_appearance_title">दिखावट</string>
   <string name="morphe_buttons_category_title">बटन</string>
   <string name="morphe_glass_category_title">ग्लास</string>
+  <string name="morphe_glass_places_category_title">इसका उपयोग कहाँ करें</string>
+  <string name="morphe_glass_screen_summary">नेविगेशन बार, मिनीप्लेयर, मेन्यूज़ और ऐप के अन्य हिस्सों का ग्लास इफ़ेक्ट</string>
   <string name="morphe_cancel">रद्द करें</string>
   <string name="morphe_comments_screen_summary">कमेंट्स सेक्शन में कौन-कौन से घटक दिखाई दें, चुनें</string>
+  <string name="morphe_comment_translate_title">टिप्पणियाँ अनुवाद करें</string>
+  <string name="morphe_comment_translate_summary">स्क्रीन पर आने के बाद टिप्पणियों का अनुवाद करता है</string>
+  <string name="morphe_comment_translate_style_title">अनुवाद शैली</string>
+  <string name="morphe_comment_translate_style_original_and_translated">मूल (अनुवादित)</string>
   <string name="morphe_copy_code">कोड कॉपी करें</string>
   <string name="morphe_corner_radius_title">कॉर्नर रेडियस</string>
   <string name="morphe_do_not_show_again">दोबारा न दिखाएँ</string>
@@ -531,7 +550,7 @@ AI से छोटे कोड के लिए कहें, या कोड
   <string name="morphe_loading">लोड हो रहा है…</string>
   <string name="morphe_name">नाम</string>
   <string name="morphe_navigation_bar_glass_size_button_spacing">बटन स्पेसिंग</string>
-  <string name="morphe_navigation_bar_glass_size_buttons_shown">दिखाए गए बटन: %2$s में से %1$s</string>
+  <string name="morphe_navigation_bar_glass_size_buttons_shown">दिखाए गए बटन: %1$s में से %2$s</string>
   <string name="morphe_navigation_bar_glass_size_height">ऊँचाई</string>
   <string name="morphe_navigation_bar_glass_size_width">अधिकतम चौड़ाई</string>
   <string name="morphe_navigation_bar_glass_title">ग्लास नेविगेशन बार सक्षम करें</string>
@@ -542,7 +561,9 @@ AI से छोटे कोड के लिए कहें, या कोड
   <string name="morphe_private_user_id_title">आपका प्राइवेट यूजर ID</string>
   <string name="morphe_rename">नाम बदलें</string>
   <string name="morphe_show_settings_button_title">सेटिंग्स बटन दिखाएं</string>
-  <string name="morphe_show_settings_button_type_title">सेटिंग बटन कार्रवाई</string>
+  <string name="morphe_settings_button_entry_off">बंद</string>
+  <string name="morphe_settings_button_entry_morphe">टैप करने पर Morphe सेटिंग्स खुलती हैं, लंबे समय तक दबाने पर ऐप सेटिंग्स खुलती हैं</string>
+  <string name="morphe_settings_button_entry_app">टैप करने पर ऐप सेटिंग्स खुलती हैं, लंबे समय तक दबाने पर Morphe सेटिंग्स खुलती हैं</string>
   <string name="morphe_show_video_effect_menu_title">वीडियो इफेक्ट मेनू दिखाएं</string>
   <string name="morphe_submit">जमा करें</string>
   <string name="morphe_time_adjustment_step_title">टाइम एडजस्ट करने का स्टेप</string>

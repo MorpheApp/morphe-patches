@@ -87,9 +87,9 @@ To vključuje vaš zasebni ID uporabnika. Bodite previdni pri delitvi tega"</str
 Vaš uporabniški ID je kot geslo in ga nikoli ne smete deliti"</string>
   <string name="morphe_sb_diff_segments_title">Spremeni vedenje segmentov</string>
   <string name="morphe_sb_segments_sponsor">Sponzor</string>
-  <string name="morphe_sb_segments_sponsor_summary">Plačana promocija, plačana priporočila in neposredna reklama. Ni za samopromocijo ali brezplačne pohvale za povzročitelje/ustvarjalce/spletna mesta/proizvode, ki so jim všeč</string>
+  <string name="morphe_sb_segments_sponsor_summary">Plačana promocija, plačana priporočila in neposredna reklama. Ni za samopromocijo ali brezplačne pohvale za vzroke/ustvarjalce/spletna mesta/proizvode, ki so jim všeč</string>
   <string name="morphe_sb_segments_selfpromo">Neplačano / Samopromocija</string>
-  <string name="morphe_sb_segments_selfpromo_summary">Podobno kot sponzor, razen za neplačljivo/samopromocijo. Vključuje odseke o blagu, donacijah ali informacijah o tem, s kom so sodelovali</string>
+  <string name="morphe_sb_segments_selfpromo_summary">Podobno kot sponzor, razen za neplačano/samopromocijo. Vključuje odseke o blagu, donacijah ali informacijah o tem, s kom so sodelovali</string>
   <string name="morphe_sb_segments_interaction">Opomnik o interakciji (Naročite se)</string>
   <string name="morphe_sb_segments_interaction_summary">Kratek opomnik za všečke, naročnine ali sledenje sredi vsebine. Če je dolg ali o čem specifičnem, ga je treba namesto tega uvrstiti v samopromocijo</string>
   <string name="morphe_sb_segments_highlight">Poudarek</string>
@@ -155,6 +155,9 @@ Vaš uporabniški ID je kot geslo in ga nikoli ne smete deliti"</string>
   <string name="morphe_sb_vote_failed_timeout">Ni mogoče glasovati za segment (API je potekel)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Ni mogoče glasovati za segment (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Ni mogoče glasovati za segment: %s</string>
+  <string name="morphe_sb_vote_submitted">Glasovnica je bila oddana v SponsorBlock</string>
+  <string name="morphe_sb_vote_downvote_submitted">Negativna glasovnica je bila oddana v SponsorBlock</string>
+  <string name="morphe_sb_vote_undo_submitted">Zahtevek za odstranitev glasa je bil oddan v SponsorBlock</string>
   <string name="morphe_sb_vote_category">Spremeni kategorijo</string>
   <string name="morphe_sb_vote_no_segments">Ni segmentov za glasovanje</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -163,6 +166,8 @@ Vaš uporabniški ID je kot geslo in ga nikoli ne smete deliti"</string>
   <string name="morphe_sb_vote_segment_votes">Glasovi %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Zaklenjeno</string>
+  <!-- Shown after the score of a segment that is hidden because the user downvoted it. -->
+  <string name="morphe_sb_vote_segment_hidden">Skrito</string>
   <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
   <string name="morphe_sb_vote_chapter_title">Poglavje: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Izberi kategorijo segmenta</string>

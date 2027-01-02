@@ -30,6 +30,30 @@
         <item>VERY_FAST</item>
     </string-array>
 
+    <!-- layout.search.customizeSearchBarPatch -->
+    <string-array name="morphe_search_bar_height_entries">
+        <item>@string/morphe_search_bar_height_entry_default</item>
+        <item>@string/morphe_search_bar_height_entry_compact</item>
+        <item>@string/morphe_search_bar_height_entry_small</item>
+        <item>@string/morphe_search_bar_height_entry_smallest</item>
+    </string-array>
+    <string-array name="morphe_search_bar_height_entry_values" translatable="false">
+        <item>DEFAULT</item>
+        <item>COMPACT</item>
+        <item>SMALL</item>
+        <item>SMALLEST</item>
+    </string-array>
+    <string-array name="morphe_search_bar_outline_entries">
+        <item>@string/morphe_search_bar_outline_entry_original</item>
+        <item>@string/morphe_search_bar_outline_entry_gray</item>
+        <item>@string/morphe_search_bar_outline_entry_theme</item>
+    </string-array>
+    <string-array name="morphe_search_bar_outline_entry_values" translatable="false">
+        <item>ORIGINAL</item>
+        <item>GRAY</item>
+        <item>THEME</item>
+    </string-array>
+
     <!-- layout.tabletgrid.tabletGridFeedPatch -->
     <string-array name="morphe_tablet_grid_columns_entries">
         <item>@string/morphe_tablet_grid_columns_entry_auto</item>
@@ -163,6 +187,16 @@
         <item>HIDE</item>
     </string-array>
 
+    <!-- misc.autocaptions.autoCaptionsPatch -->
+    <string-array name="morphe_auto_captions_engine_entries">
+        <item>@string/morphe_auto_captions_engine_entry_android</item>
+        <item>@string/morphe_auto_captions_engine_entry_gemini_nano</item>
+    </string-array>
+    <string-array name="morphe_auto_captions_engine_entry_values" translatable="false">
+        <item>ANDROID</item>
+        <item>GEMINI_NANO</item>
+    </string-array>
+
     <!-- misc.privatebrowsing.privateBrowsingModePatch -->
     <string-array name="morphe_private_browsing_mode_entries">
         <item>@string/morphe_private_browsing_mode_entry_default</item>
@@ -243,6 +277,102 @@
         <item>CLEAR</item>
         <item>BALANCED</item>
         <item>SOLID</item>
+    </string-array>
+
+    <!-- layout.postcardstyle.postCardStylePatch -->
+    <string-array name="morphe_post_card_style_entries">
+        <item>@string/morphe_post_card_style_entry_reddit</item>
+        <item>@string/morphe_post_card_style_entry_fade</item>
+        <item>@string/morphe_post_card_style_entry_match</item>
+        <item>@string/morphe_post_card_style_entry_full</item>
+    </string-array>
+    <string-array name="morphe_post_card_style_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>FADE</item>
+        <item>MATCH</item>
+        <item>FULL</item>
+    </string-array>
+    <string-array name="morphe_post_card_buttons_entries">
+        <item>@string/morphe_post_card_buttons_entry_frosted</item>
+        <item>@string/morphe_post_card_buttons_entry_clear</item>
+        <item>@string/morphe_post_card_buttons_entry_color</item>
+    </string-array>
+    <string-array name="morphe_post_card_buttons_entry_values" translatable="false">
+        <item>FROSTED</item>
+        <item>CLEAR</item>
+        <item>COLOR</item>
+    </string-array>
+
+    <!-- layout.cornerstyle.cornerStylePatch -->
+    <string-array name="morphe_corner_style_entries">
+        <item>@string/morphe_corner_style_entry_reddit</item>
+        <item>@string/morphe_corner_style_entry_rounder</item>
+        <item>@string/morphe_corner_style_entry_expressive</item>
+    </string-array>
+    <string-array name="morphe_corner_style_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>ROUNDER</item>
+        <item>EXPRESSIVE</item>
+    </string-array>
+
+    <!-- layout.avatarshape.avatarShapePatch -->
+    <string-array name="morphe_avatar_shape_entries">
+        <item>@string/morphe_avatar_shape_entry_reddit</item>
+        <item>@string/morphe_avatar_shape_entry_soft_square</item>
+        <item>@string/morphe_avatar_shape_entry_square</item>
+    </string-array>
+    <string-array name="morphe_avatar_shape_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>SOFT_SQUARE</item>
+        <item>SQUARE</item>
+    </string-array>
+
+    <!-- layout.titlestyle.titleStylePatch -->
+    <string-array name="morphe_title_style_entries">
+        <item>@string/morphe_title_style_entry_reddit</item>
+        <item>@string/morphe_title_style_entry_larger</item>
+        <item>@string/morphe_title_style_entry_expressive</item>
+    </string-array>
+    <string-array name="morphe_title_style_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>LARGER</item>
+        <item>EXPRESSIVE</item>
+    </string-array>
+
+    <!-- layout.loadingstyle.loadingStylePatch -->
+    <string-array name="morphe_loading_style_entries">
+        <item>@string/morphe_loading_style_entry_reddit</item>
+        <item>@string/morphe_loading_style_entry_expressive</item>
+    </string-array>
+    <string-array name="morphe_loading_style_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>EXPRESSIVE</item>
+    </string-array>
+
+    <!-- layout.tabstyle.tabStylePatch -->
+    <string-array name="morphe_tab_style_entries">
+        <item>@string/morphe_tab_style_entry_reddit</item>
+        <item>@string/morphe_tab_style_entry_filled</item>
+        <item>@string/morphe_tab_style_entry_glass</item>
+        <item>@string/morphe_tab_style_entry_glass_filled</item>
+    </string-array>
+    <string-array name="morphe_tab_style_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>FILLED</item>
+        <item>GLASS</item>
+        <item>GLASS_FILLED</item>
+    </string-array>
+
+    <!-- layout.postbuttonstyle.postButtonStylePatch -->
+    <string-array name="morphe_post_button_style_entries">
+        <item>@string/morphe_post_button_style_entry_reddit</item>
+        <item>@string/morphe_post_button_style_entry_joined</item>
+        <item>@string/morphe_post_button_style_entry_joined_tonal</item>
+    </string-array>
+    <string-array name="morphe_post_button_style_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>JOINED</item>
+        <item>JOINED_TONAL</item>
     </string-array>
 
     <!-- layout.theme.themePatch -->

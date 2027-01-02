@@ -30,7 +30,8 @@ val mediaNotificationControlsPatchMusic = mediaNotificationControlsPatch(
         compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
     },
     preferenceScreen = PreferenceScreen.PLAYER,
-    additionalPreferences = setOf(
+    prevNextPreferences = setOf(
+        SwitchPreference("morphe_hide_notification_media_prev_next", titleKey = "morphe_hide_previous_next_buttons_title", summary = true),
         SwitchPreference("morphe_music_replace_shuffle_with_loop_button", summary = true)
     ),
     executeBlock = {

@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Pomakni gore</string>
   <string name="morphe_settings_move_down">Pomakni dolje</string>
   <string name="morphe_settings_color_invalid">Nevažeća boja</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Nije broj: %s</string>
   <string name="morphe_settings_restart_title">Potrebno je ponovno pokretanje</string>
   <string name="morphe_settings_restart_dialog_message">Ponovno pokrenite aplikaciju da bi ova promjena stupila na snagu</string>
   <string name="morphe_settings_restart">Ponovno pokreni</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Postavke pretraživanja</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s od %2$s uključeno</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Ovisi o: %s</string>
+  <string name="morphe_settings_depends_on_title">Ovisi o</string>
   <string name="morphe_settings_search_bar_hint">%s Traži</string>
   <string name="morphe_settings_search_idle_description">Pretraži Morphe postavke</string>
   <string name="morphe_settings_screen_info_title">O aplikaciji</string>
@@ -98,9 +103,9 @@ Za prevođenje novih jezika ili poboljšanje postojećih prijevoda posjetite mor
 
 Privatni podaci su poput lozinke i nikada se ne smiju dijeliti"</string>
   <string name="morphe_settings_copy_too_large_title">Postavke su prevelike za kopiranje</string>
-  <string name="morphe_settings_copy_too_large_message">"Vaše postavke su prevelike da bi ih neke tipkovnice kopirale, pa dio postavki može biti izgubljen.
+  <string name="morphe_settings_copy_too_large_message">"Vaše postavke su prevelike da bi ih neke tipkovnice kopirale i dio postavki može biti izgubljen.
 
-Izvezite postavke u datoteku kako biste ih sve spremili ili kopirajte bez najvećih postavki."</string>
+Izvezite postavke u datoteku kako biste ih sve spremili ili kopirajte bez najvećih postavki"</string>
   <string name="morphe_settings_copy_without_large">Kopiraj bez najvećih</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Postavke kopirane, isključujući: %s</string>
@@ -144,7 +149,7 @@ Izvezite postavke u datoteku kako biste ih sve spremili ili kopirajte bez najve�
   <string name="morphe_settings_about_contributor_commits">+%s commitova</string>
   <string name="morphe_settings_about_contributor_profile">GitHub profil</string>
   <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Prilagleyici</string>
+  <string name="morphe_settings_about_supporters">Podržavatelji</string>
   <string name="morphe_settings_about_supporters_summary">Podržavatelji na Open Collective</string>
   <string name="morphe_settings_about_supporters_become">Postanite podržavatelj</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
@@ -248,11 +253,11 @@ Prvo nemojte deinstalirati stari MicroG kako bi se vaši računi mogli kopirati 
 
 Ažurirajte MicroG na najnoviju verziju v%2$s"</string>
   <string name="microg_dialog_ignore_text">Zanemari</string>
-  <string name="microg_dialog_conflict_message">"Instalirani MicroG nije preporučen od strane Morphe-a:
+  <string name="microg_dialog_conflict_message">"Instalirani MicroG nije preporučen od strane Morphea:
 
 %s
 
-Dodirnite za uklanjanje, zatim ponovno otvorite ovu aplikaciju i instalirajte MicroG RE"</string>
+Dodirnite za deinstalaciju, zatim ponovno otvorite ovu aplikaciju i instalirajte Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Deinstaliraj</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG nema dopuštenje za rad u pozadini.
@@ -277,7 +282,7 @@ Ako se optimizacija baterije ne promijeni, mogli biste doživjeti:
   <string name="morphe_microg_remote_auth_summary">Omogućuje prijavu u druge Googleove aplikacije putem MicroG</string>
   <string name="morphe_microg_remote_auth_not_available">Zahtijeva ažuriranje na najnoviji MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
-  <string name="morphe_open_system_share_sheet_title">Otvori tablicu dijeljenja sustava</string>
+  <string name="morphe_open_system_share_sheet_title">Otvori sustavni izbornik za dijeljenje</string>
   <string name="morphe_open_system_share_sheet_summary">Otvara sustavni izbornik za dijeljenje umjesto onog unutar aplikacije prilikom dijeljenja sadržaja</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">Rukovanje poveznicama aplikacije</string>
@@ -285,7 +290,7 @@ Ako se optimizacija baterije ne promijeni, mogli biste doživjeti:
   <string name="morphe_link_handling_step1_title">Korak 1: Isključite izvorne povezane aplikacije</string>
   <string name="morphe_link_handling_step1_message">Otvorite postavke izvorne aplikacije i onemogućite sve veze domene</string>
   <string name="morphe_link_handling_step2_title">Korak 2: Omogući poveznice patchane aplikacije</string>
-  <string name="morphe_link_handling_step2_message">Otvorite postavke patchane aplikacije i onemogućite sve veze domene</string>
+  <string name="morphe_link_handling_step2_message">Otvorite postavke patchane aplikacije i omogućite sve veze domene</string>
   <string name="morphe_link_handling_open">Otvori postavke</string>
   <!-- misc.checks.experimentalAppNoticePatch -->
   <string name="morphe_experimental_app_version_dialog_title">🚨 Eksperimentalno upozorenje 🚨</string>
@@ -342,7 +347,7 @@ Ako želite iskustvo bez problema, tada &lt;b&gt;deinstalirajte&lt;/b&gt; ovo i 
   <!-- Settings assistant -->
   <string name="morphe_settings_assistant_title">Opišite što želite</string>
   <string name="morphe_settings_assistant_summary_gemini">Gemini pronalazi prave postavke za vas</string>
-  <string name="morphe_settings_assistant_summary_search">Pronađite prave postavke opisivanjem istih</string>
+  <string name="morphe_settings_assistant_summary_search">Pronađite prave postavke opisujući ih</string>
   <string name="morphe_settings_assistant_summary_local">AI pretraživanje na vašem telefonu pronalazi postavke prema onome što mislite</string>
   <string name="morphe_settings_assistant_suggestions">AI prijedlozi</string>
   <string name="morphe_settings_assistant_best_matches">Najbolja podudaranja</string>
@@ -376,7 +381,7 @@ Ako želite iskustvo bez problema, tada &lt;b&gt;deinstalirajte&lt;/b&gt; ovo i 
   <string name="morphe_settings_assistant_model_download_failed">Preuzimanje nije uspjelo. Provjerite svoju vezu i pokušajte ponovno</string>
   <string name="morphe_settings_assistant_model_no_space">Nema dovoljno prostora. Za preuzimanje je potrebno %s slobodno</string>
   <string name="morphe_settings_assistant_no_match">Morphe to još uvijek ne može</string>
-  <string name="morphe_settings_assistant_reason_match">Podudara se s „%s”</string>
+  <string name="morphe_settings_assistant_reason_match">Podudara se s \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Spomenuo je %s gore</string>
   <string name="morphe_settings_assistant_more">Ostale postavke koje bi mogle pomoći</string>
   <string name="morphe_settings_assistant_builtin_header">U vlastitim postavkama %s</string>

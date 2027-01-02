@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/7173
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -10,370 +10,224 @@ package app.morphe.extension.music.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.preference.Preference;
 import android.util.AttributeSet;
-import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.View;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
-import androidx.annotation.Nullable;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
+import java.util.Objects;
 
 import app.morphe.extension.music.patches.lyrics.ui.LyricsBackgroundStyle;
+import app.morphe.extension.music.patches.lyrics.ui.LyricsBackgroundStyle.PreviewBackground;
+import app.morphe.extension.music.patches.lyrics.ui.LyricsFontManager;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.shared.Utils;
+import app.morphe.extension.music.settings.preference.LyricsAppearanceUi.ColorDraft;
+import app.morphe.extension.music.settings.preference.LyricsAppearanceUi.ColorRow;
+import app.morphe.extension.music.settings.preference.LyricsAppearanceUi.PreviewCard;
+import app.morphe.extension.music.settings.preference.LyricsAppearanceUi.SurfaceTabs;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SliderMoved;
 import app.morphe.extension.shared.utils.ActivityUtils;
 
 /**
- * Combined settings preference for lyrics text size and text color (shared or per-surface for
- * panel and fullscreen), adjusted together in one dialog with a live preview.
+ * Text size, color and font of the lyrics panel and fullscreen, with a preview.
  */
 @SuppressWarnings({"unused", "deprecation"})
 public class LyricsTextSizeColorPreference extends Preference {
 
-    private static final class ColorDraft {
-        int slot;
-        String customHex;
-
-        ColorDraft(boolean fullscreen) {
-            this.slot = normalizeSlot(LyricsBackgroundStyle.savedTextColorSlot(fullscreen));
-            this.customHex = LyricsBackgroundStyle.savedCustomTextColor(fullscreen);
-        }
-
-        void copyFrom(ColorDraft source) {
-            this.slot = source.slot;
-            this.customHex = source.customHex;
-        }
-    }
+    private static final String COLOR_ARRAY = "morphe_music_lyrics_text_color";
 
     private boolean dialogOpen;
 
     public LyricsTextSizeColorPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        initialize();
-    }
-
-    private void initialize() {
         setTitle(str("morphe_music_lyrics_text_size_title"));
-        updateSummary();
-        setOnPreferenceClickListener(preference -> {
-            showDialog(getContext());
-            return true;
-        });
     }
 
-    public void updateSummary() {
-        setSummary(sizeSummary() + " · " + colorSummary());
+    @Override
+    public CharSequence getSummary() {
+        return Settings.LYRICS_TEXT_COLOR_SEPARATE.get()
+                ? LyricsAppearanceUi.formatPairSummary(surfaceSummary(false), surfaceSummary(true))
+                : surfaceSummary(false);
     }
 
-    private static String sizeSummary() {
-        SeekBarConfig config = SeekBarPreference.configFor(Settings.LYRICS_TEXT_SIZE);
-        String panelLabel = formatSize(Settings.LYRICS_TEXT_SIZE.get(), config);
-        if (!Settings.LYRICS_TEXT_COLOR_SEPARATE.get()) {
-            return panelLabel;
+    private static String surfaceSummary(boolean fullscreen) {
+        final int size = (fullscreen ? Settings.LYRICS_FULLSCREEN_TEXT_SIZE : Settings.LYRICS_TEXT_SIZE).get();
+        String summary = SeekBarPreference.formatLabel(size, sizeConfig())
+                + " · " + LyricsAppearanceUi.colorName(COLOR_ARRAY, colorDraft(fullscreen));
+        String font = LyricsFontManager.fontName(fullscreen);
+        return font.isEmpty() ? summary : summary + " · " + font;
+    }
+
+    private static SeekBarConfig sizeConfig() {
+        return Objects.requireNonNull(SeekBarPreference.configFor(Settings.LYRICS_TEXT_SIZE));
+    }
+
+    private static ColorDraft colorDraft(boolean fullscreen) {
+        return fullscreen
+                ? new ColorDraft(Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT, Settings.LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR)
+                : new ColorDraft(Settings.LYRICS_TEXT_COLOR_SLOT, Settings.LYRICS_FULLSCREEN_TEXT_COLOR);
+    }
+
+    @Override
+    protected void onClick() {
+        Context context = getContext();
+        if (!dialogOpen && ActivityUtils.canShowDialog(context)) {
+            dialogOpen = true;
+            showDialog(context);
         }
-        String fullscreenLabel = formatSize(Settings.LYRICS_FULLSCREEN_TEXT_SIZE.get(), config);
-        return LyricsAppearanceUi.formatPairSummary(panelLabel, fullscreenLabel);
-    }
-
-    private static String formatSize(int value, @Nullable SeekBarConfig config) {
-        return config != null ? SeekBarPreference.formatLabel(value, config) : String.valueOf(value);
-    }
-
-    private static String colorSummary() {
-        if (!Settings.LYRICS_TEXT_COLOR_SEPARATE.get()) {
-            int slot = normalizeSlot(LyricsBackgroundStyle.savedTextColorSlot(false));
-            if (slot == 0) {
-                return str("morphe_settings_name_default_item");
-            }
-            return colorNameForSlot(slot, LyricsBackgroundStyle.savedCustomTextColor(false));
-        }
-        String panelLabel = colorNameForSlot(
-                normalizeSlot(LyricsBackgroundStyle.savedTextColorSlot(false)),
-                LyricsBackgroundStyle.savedCustomTextColor(false));
-        String fullscreenLabel = colorNameForSlot(
-                normalizeSlot(LyricsBackgroundStyle.savedTextColorSlot(true)),
-                LyricsBackgroundStyle.savedCustomTextColor(true));
-        return LyricsAppearanceUi.formatPairSummary(panelLabel, fullscreenLabel);
     }
 
     private void showDialog(Context context) {
-        if (dialogOpen || !ActivityUtils.canShowDialog(context)) {
-            return;
-        }
-        dialogOpen = true;
         Context appContext = context.getApplicationContext();
-
-        SeekBarConfig sizeConfig = SeekBarPreference.configFor(Settings.LYRICS_TEXT_SIZE);
-        if (sizeConfig == null) {
-            dialogOpen = false;
-            return;
-        }
-        final int sizeMin = sizeConfig.min();
-        final int sizeMax = sizeConfig.max();
-        final int sizeDefault = sizeConfig.setting().defaultValue;
-
+        SeekBarConfig sizeConfig = sizeConfig();
         int[] panelSize = {Settings.LYRICS_TEXT_SIZE.get()};
         int[] fullscreenSize = {Settings.LYRICS_FULLSCREEN_TEXT_SIZE.get()};
-        final boolean initialSeparate = Settings.LYRICS_TEXT_COLOR_SEPARATE.get();
-        boolean[] draftSeparate = {initialSeparate};
-        boolean[] draftTabFullscreen = {false};
-        boolean[] seededFullscreen = {initialSeparate};
-
-        ColorDraft panelDraft = new ColorDraft(false);
-        ColorDraft fullscreenDraft = new ColorDraft(true);
-
-        TypedValue tv = new TypedValue();
-        context.getTheme().resolveAttribute(android.R.attr.colorAccent, tv, true);
-        int colorAccent = tv.data;
-        int fg = ThemeUtils.getDialogTextColor();
-        int dialogBg = ThemeUtils.getDialogBackgroundColor();
+        ColorDraft panelColor = colorDraft(false);
+        ColorDraft fullscreenColor = colorDraft(true);
+        boolean[] wasReset = {false};
+        Runnable[] refresh = new Runnable[1];
 
         LinearLayout container = new LinearLayout(context);
         container.setOrientation(LinearLayout.VERTICAL);
         container.setPadding(0, Dim.dp4, 0, Dim.dp4);
 
-        Runnable[] refreshRef = new Runnable[1];
-        LyricsAppearanceUi.SurfaceTabs surfaceTabs = LyricsAppearanceUi.createSurfaceTabs(
+        SurfaceTabs tabs = new SurfaceTabs(
                 context,
                 str("morphe_music_lyrics_text_color_separate_summary"),
-                draftSeparate,
-                draftTabFullscreen,
-                checked -> {
-                    if (checked && !seededFullscreen[0]) {
-                        seededFullscreen[0] = true;
-                        if (!LyricsBackgroundStyle.hasSavedFullscreenTextColor()) {
-                            fullscreenDraft.copyFrom(panelDraft);
-                        }
-                        if (!hasSavedFullscreenTextSize()) {
-                            fullscreenSize[0] = panelSize[0];
-                        }
+                Settings.LYRICS_TEXT_COLOR_SEPARATE.get(),
+                () -> {
+                    // Fullscreen starts with the style of the panel, unless it had one before.
+                    if (!LyricsBackgroundStyle.hasSavedFullscreenTextColor()) {
+                        fullscreenColor.copyFrom(panelColor);
+                    }
+                    if (Settings.LYRICS_FULLSCREEN_TEXT_SIZE.isSetToDefault()) {
+                        fullscreenSize[0] = panelSize[0];
                     }
                 },
-                () -> {
-                    if (refreshRef[0] != null) {
-                        refreshRef[0].run();
-                    }
-                });
-        container.addView(surfaceTabs.root);
+                () -> refresh[0].run());
+        container.addView(tabs.root);
 
-        LyricsAppearanceUi.PreviewCard previewCard = LyricsAppearanceUi.createPreviewCard(context, fg);
+        PreviewCard previewCard = LyricsAppearanceUi.createPreviewCard(context);
         container.addView(previewCard.root);
 
         container.addView(CustomDialog.createSectionTitle(
                 context, str("morphe_music_lyrics_text_size_section_label")));
-
-        SeekBar sizeSeek = new SeekBar(context);
-        sizeSeek.setMax((sizeMax - sizeMin) / sizeConfig.step());
-        sizeSeek.setProgress(SeekBarPreference.valueToProgress(sizeConfig, panelSize[0]));
-        sizeSeek.setProgressTintList(ColorStateList.valueOf(colorAccent));
-        sizeSeek.setThumbTintList(ColorStateList.valueOf(colorAccent));
-
+        SeekBar sizeSeek = SeekBarPreference.createSlider(context, sizeConfig, panelSize[0]);
+        sizeSeek.setContentDescription(str("morphe_music_lyrics_text_size_section_label"));
+        TextView currentSizeLabel = CustomDialog.createText(context, "", 14);
+        TextView maxLabel = CustomDialog.createText(context, String.valueOf(sizeConfig.max()), 14);
         LinearLayout sizeRow = new LinearLayout(context);
-        sizeRow.setOrientation(LinearLayout.HORIZONTAL);
         sizeRow.setGravity(Gravity.CENTER_VERTICAL);
-
-        TextView currentSizeLabel = new TextView(context);
-        currentSizeLabel.setText(String.valueOf(panelSize[0]));
-        currentSizeLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        sizeRow.addView(currentSizeLabel, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-
         LinearLayout.LayoutParams seekLp = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-        seekLp.setMarginStart(Dim.dp8);
-        seekLp.setMarginEnd(Dim.dp8);
-        seekLp.topMargin = Dim.dp8;
-        seekLp.bottomMargin = Dim.dp8;
+        seekLp.setMargins(Dim.dp8, Dim.dp8, Dim.dp8, Dim.dp8);
+        sizeRow.addView(currentSizeLabel);
         sizeRow.addView(sizeSeek, seekLp);
+        sizeRow.addView(maxLabel);
+        container.addView(sizeRow);
+        sizeSeek.setOnSeekBarChangeListener((SliderMoved) (bar, progress, fromUser) -> {
+            if (fromUser) {
+                (tabs.isEditingFullscreen() ? fullscreenSize : panelSize)[0] =
+                        SeekBarPreference.progressToValue(sizeConfig, progress);
+                refresh[0].run();
+            }
+        });
 
-        TextView maxLabel = new TextView(context);
-        maxLabel.setText(String.valueOf(sizeMax));
-        maxLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        sizeRow.addView(maxLabel, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-
-        container.addView(sizeRow, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        ColorRow colors = new ColorRow(
+                context, container, str("morphe_music_lyrics_text_color_swatch_label"), COLOR_ARRAY,
+                (slot, customColor) -> LyricsBackgroundStyle.resolveTextColor(slot, customColor, false),
+                () -> tabs.isEditingFullscreen() ? fullscreenColor : panelColor,
+                () -> refresh[0].run());
 
         container.addView(CustomDialog.createSectionTitle(
-                context, str("morphe_music_lyrics_text_color_swatch_label")));
-        LinearLayout swatchRow = LyricsAppearanceUi.createHorizontalSwatchRow(context, container);
+                context, str("morphe_music_lyrics_custom_font_title")));
+        TextView fontStatus = CustomDialog.createSecondaryText(context, "", 13);
+        fontStatus.setPadding(0, 0, 0, Dim.dp8);
+        container.addView(fontStatus);
+        Button fontButton = CustomDialog.createButton(context, str("morphe_music_lyrics_custom_font_choose"),
+                () -> LyricsFontPicker.open(tabs.isEditingFullscreen()));
+        Button fontResetButton = CustomDialog.createButton(context, str("morphe_music_lyrics_custom_font_reset"),
+                () -> LyricsFontPicker.reset(appContext, tabs.isEditingFullscreen()));
+        LinearLayout fontRow = new LinearLayout(context);
+        fontRow.addView(fontButton, new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout.LayoutParams fontResetLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        fontResetLp.setMarginStart(Dim.dp8);
+        fontRow.addView(fontResetButton, fontResetLp);
+        container.addView(fontRow);
 
-        int[] slots = LyricsAppearanceUi.buildTextColorSlots(LyricsBackgroundStyle.textColorPresetCount());
-        List<LyricsAppearanceUi.SwatchHolder> swatches = new ArrayList<>();
-        LyricsAppearanceUi.SwatchHolder customSwatch = LyricsAppearanceUi.createSwatchCell(
-                context, "+", fg, str("morphe_settings_name_custom_item"));
+        refresh[0] = () -> {
+            final boolean fullscreen = tabs.isEditingFullscreen();
+            ColorDraft color = fullscreen ? fullscreenColor : panelColor;
+            final int size = (fullscreen ? fullscreenSize : panelSize)[0];
 
-        Runnable refreshUi = () -> {
-            boolean editingFullscreen = surfaceTabs.isEditingFullscreen();
-            ColorDraft activeDraft = editingFullscreen ? fullscreenDraft : panelDraft;
-            int activeSize = editingFullscreen ? fullscreenSize[0] : panelSize[0];
-            LyricsBackgroundStyle.PreviewBackground previewBg =
-                    LyricsBackgroundStyle.resolvePreviewBackground(appContext, editingFullscreen);
+            sizeSeek.setProgress(SeekBarPreference.valueToProgress(sizeConfig, size));
+            currentSizeLabel.setText(String.valueOf(size));
+            colors.update(color);
 
-            int activeProgress = SeekBarPreference.valueToProgress(sizeConfig, activeSize);
-            if (sizeSeek.getProgress() != activeProgress) {
-                sizeSeek.setProgress(activeProgress);
-            }
-            currentSizeLabel.setText(String.valueOf(activeSize));
-            previewCard.updateTextSize(activeSize);
+            String ownFont = LyricsFontManager.fontName(fullscreen);
+            // Fullscreen without a font of its own uses the one of the panel.
+            String shownFont = ownFont.isEmpty() ? LyricsFontManager.fontName(false) : ownFont;
+            fontStatus.setText(shownFont.isEmpty()
+                    ? str("morphe_music_lyrics_custom_font_summary_default")
+                    : str("morphe_music_lyrics_custom_font_summary_active", shownFont));
+            fontResetButton.setVisibility(ownFont.isEmpty() ? View.GONE : View.VISIBLE);
 
-            for (int i = 0; i < slots.length; i++) {
-                int slot = slots[i];
-                int color = LyricsBackgroundStyle.resolveTextColor(slot, null, false);
-                LyricsAppearanceUi.styleSwatchHolder(
-                        swatches.get(i), color, activeDraft.slot == slot, fg, dialogBg);
-            }
-            int customResolved = LyricsBackgroundStyle.resolveTextColor(-1, activeDraft.customHex, false);
-            LyricsAppearanceUi.styleSwatchHolder(
-                    customSwatch,
-                    activeDraft.slot == -1 ? customResolved : Utils.withAlpha(fg, 0x22),
-                    activeDraft.slot == -1, fg, dialogBg);
-
-            int inkColor = LyricsBackgroundStyle.resolveTextColor(
-                    activeDraft.slot, activeDraft.customHex, previewBg.lightSolidBackground());
-            String badgeText = colorNameForSlot(activeDraft.slot, activeDraft.customHex)
-                    + " · " + LyricsAppearanceUi.activeSurfaceBadgeSuffix(draftSeparate[0], editingFullscreen);
+            PreviewBackground background =
+                    LyricsBackgroundStyle.resolvePreviewBackground(appContext, fullscreen);
+            previewCard.updateTextSize(size);
+            previewCard.updateFont(fullscreen && !ownFont.isEmpty());
             previewCard.update(
-                    previewBg.useDynamicBlur(), previewBg.animateBlur(),
-                    previewBg.drawable(), inkColor, badgeText);
+                    background,
+                    LyricsBackgroundStyle.resolveTextColor(
+                            color.slot(), color.customColor(), background.lightSolidBackground()),
+                    tabs.previewLabel(LyricsAppearanceUi.colorName(COLOR_ARRAY, color)));
         };
-        refreshRef[0] = refreshUi;
+        refresh[0].run();
 
-        sizeSeek.setOnSeekBarChangeListener((SliderMoved) (bar, progress, fromUser) -> {
-            if (!fromUser) {
-                return;
-            }
-            int value = SeekBarPreference.progressToValue(sizeConfig, progress);
-            if (surfaceTabs.isEditingFullscreen()) {
-                fullscreenSize[0] = value;
-            } else {
-                panelSize[0] = value;
-            }
-            currentSizeLabel.setText(String.valueOf(value));
-            refreshUi.run();
-        });
-
-        int swatchCellPx = Dim.dp(44);
-        for (int slot : slots) {
-            LyricsAppearanceUi.SwatchHolder swatch = LyricsAppearanceUi.createSwatchCell(
-                    context, slot == 1 ? "A" : null, fg,
-                    str("morphe_music_lyrics_share_color_swatch", slot + 1));
-            swatches.add(swatch);
-            swatch.hitBox().setOnClickListener(v -> {
-                (surfaceTabs.isEditingFullscreen() ? fullscreenDraft : panelDraft).slot = slot;
-                refreshUi.run();
-            });
-            swatchRow.addView(swatch.hitBox(), new LinearLayout.LayoutParams(swatchCellPx, swatchCellPx));
-        }
-        customSwatch.hitBox().setOnClickListener(v -> {
-            ColorDraft targetDraft = surfaceTabs.isEditingFullscreen() ? fullscreenDraft : panelDraft;
-            LyricsAppearanceUi.showColorPickerDialog(
-                    context,
-                    str("morphe_music_lyrics_text_color_swatch_label"),
-                    LyricsBackgroundStyle.resolveTextColor(-1, targetDraft.customHex, false),
-                    chosenColor -> {
-                        targetDraft.customHex = String.format(Locale.US, "#%06X", chosenColor & 0x00FFFFFF);
-                        targetDraft.slot = -1;
-                        refreshUi.run();
-                    });
-        });
-        swatchRow.addView(customSwatch.hitBox(), new LinearLayout.LayoutParams(swatchCellPx, swatchCellPx));
-
-        Runnable photoLoadedListener = () -> {
-            if (dialogOpen) {
-                refreshUi.run();
-            }
+        // Also called after a font was picked or removed, which is saved at once.
+        Runnable previewListener = () -> {
+            refresh[0].run();
+            notifyChanged();
         };
-        LyricsBackgroundStyle.addPhotoLoadedListener(photoLoadedListener);
-        refreshUi.run();
+        LyricsBackgroundStyle.addPreviewListener(previewListener);
 
         LyricsAppearanceUi.showSettingsDialog(
                 context,
                 str("morphe_music_lyrics_text_size_title"),
                 container,
                 () -> {
-                    if (panelSize[0] != Settings.LYRICS_TEXT_SIZE.get()) {
-                        Settings.LYRICS_TEXT_SIZE.save(panelSize[0]);
-                    }
-                    Settings.LYRICS_TEXT_COLOR_SEPARATE.save(draftSeparate[0]);
-                    LyricsBackgroundStyle.saveSurfaceTextColor(
-                            false, panelDraft.slot, panelDraft.customHex);
-                    if (draftSeparate[0]) {
-                        if (fullscreenSize[0] != Settings.LYRICS_FULLSCREEN_TEXT_SIZE.get()) {
-                            Settings.LYRICS_FULLSCREEN_TEXT_SIZE.save(fullscreenSize[0]);
-                        }
-                        LyricsBackgroundStyle.saveSurfaceTextColor(
-                                true, fullscreenDraft.slot, fullscreenDraft.customHex);
+                    Settings.LYRICS_TEXT_COLOR_SEPARATE.save(tabs.isSeparate());
+                    Settings.LYRICS_TEXT_SIZE.save(panelSize[0]);
+                    panelColor.save();
+                    if (tabs.isSeparate() || wasReset[0]) {
+                        Settings.LYRICS_FULLSCREEN_TEXT_SIZE.save(fullscreenSize[0]);
+                        fullscreenColor.save();
                     }
                     LyricsBackgroundStyle.notifyStyleChanged();
-                    updateSummary();
+                    notifyChanged();
                 },
                 () -> {
-                    panelSize[0] = sizeDefault;
-                    fullscreenSize[0] = sizeDefault;
-                    sizeSeek.setProgress(SeekBarPreference.valueToProgress(sizeConfig, sizeDefault));
-                    currentSizeLabel.setText(String.valueOf(sizeDefault));
-                    LyricsBackgroundStyle.resetPanelTextColor();
-                    panelDraft.slot = 0;
-                    panelDraft.customHex = null;
-                    fullscreenDraft.slot = 0;
-                    fullscreenDraft.customHex = null;
-                    refreshUi.run();
-                    updateSummary();
+                    wasReset[0] = true;
+                    panelSize[0] = Settings.LYRICS_TEXT_SIZE.defaultValue;
+                    fullscreenSize[0] = Settings.LYRICS_FULLSCREEN_TEXT_SIZE.defaultValue;
+                    panelColor.reset();
+                    fullscreenColor.reset();
+                    tabs.turnOffSeparate();
+                    refresh[0].run();
                 },
                 () -> {
                     dialogOpen = false;
-                    LyricsBackgroundStyle.removePhotoLoadedListener(photoLoadedListener);
-                },
-                "Could not show lyrics text size and color dialog"
-        );
-    }
-
-    private static boolean hasSavedFullscreenTextSize() {
-        return app.morphe.extension.shared.settings.Setting.preferences.preferences
-                .contains(Settings.LYRICS_FULLSCREEN_TEXT_SIZE.key);
-    }
-
-    private static int normalizeSlot(int slot) {
-        return LyricsBackgroundStyle.isDefaultTextColorSlot(slot) ? 0 : slot;
-    }
-
-    public static String colorNameKeyForSlot(int slot) {
-        if (slot == 1) {
-            return "morphe_music_lyrics_text_color_auto";
-        }
-        int maxPresetSlot = LyricsBackgroundStyle.textColorPresetCount() + 1;
-        if (slot >= 3 && slot <= maxPresetSlot) {
-            return "morphe_music_lyrics_text_color_preset_" + (slot - 2);
-        }
-        if (slot == -1) {
-            return "morphe_settings_name_custom_item";
-        }
-        return "morphe_settings_name_default_item";
-    }
-
-    private static String colorNameForSlot(int slot, String customHex) {
-        String label = str(colorNameKeyForSlot(slot));
-        if (slot == -1) {
-            String hex = customHex != null ? customHex.toUpperCase(Locale.US) : "";
-            if (!hex.isEmpty()) {
-                return label + " (" + hex + ")";
-            }
-        }
-        return label;
+                    LyricsBackgroundStyle.removePreviewListener(previewListener);
+                });
     }
 }

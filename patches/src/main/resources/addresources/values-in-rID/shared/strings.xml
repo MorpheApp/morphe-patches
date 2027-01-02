@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Pindahkan ke atas</string>
   <string name="morphe_settings_move_down">Pindahkan ke bawah</string>
   <string name="morphe_settings_color_invalid">Warna tidak sah</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Bukan angka: %s</string>
   <string name="morphe_settings_restart_title">Memerlukan mulai ulang</string>
   <string name="morphe_settings_restart_dialog_message">Mulai ulang aplikasi agar perubahan ini dapat diterapkan</string>
   <string name="morphe_settings_restart">Mulai ulang</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Cari setelan</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s dari %2$s menyala</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Bergantung pada: %s</string>
+  <string name="morphe_settings_depends_on_title">Bergantung pada</string>
   <string name="morphe_settings_search_bar_hint">Telusuri %s</string>
   <string name="morphe_settings_search_idle_description">Cari setelan Morphe</string>
   <string name="morphe_settings_screen_info_title">Tentang</string>
@@ -100,7 +105,7 @@ Data pribadi itu seperti kata sandi, dan jangan pernah dibagikan"</string>
   <string name="morphe_settings_copy_too_large_title">Pengaturan terlalu besar untuk disalin</string>
   <string name="morphe_settings_copy_too_large_message">"Pengaturan Anda terlalu besar untuk disalin oleh beberapa papan ketik, dan sebagian pengaturan mungkin hilang.
 
-Ekspor pengaturan ke file untuk menyimpan semuanya, atau salin tanpa pengaturan terbesar."</string>
+Ekspor pengaturan ke file untuk menyimpan semuanya, atau salin tanpa pengaturan terbesar"</string>
   <string name="morphe_settings_copy_without_large">Salin tanpa yang terbesar</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Pengaturan disalin, kecuali: %s</string>
@@ -252,7 +257,7 @@ Harap perbarui MicroG ke versi terbaru v%2$s"</string>
 
 %s
 
-Ketuk untuk mencopot, lalu buka kembali aplikasi ini dan pasang MicroG RE"</string>
+Ketuk untuk mencopot pemasangannya, lalu buka kembali aplikasi ini dan pasang Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Copot</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG tidak memiliki izin untuk berjalan di latar belakang.
@@ -376,7 +381,7 @@ Jika Anda ingin pengalaman tanpa kendala, silakan &lt;b&gt;copot&lt;/b&gt; ini d
   <string name="morphe_settings_assistant_model_download_failed">Unduhan gagal. Periksa koneksi Anda dan coba lagi</string>
   <string name="morphe_settings_assistant_model_no_space">Penyimpanan tidak cukup. Unduhan membutuhkan ruang kosong sebesar %s</string>
   <string name="morphe_settings_assistant_no_match">Morphe belum bisa melakukan itu</string>
-  <string name="morphe_settings_assistant_reason_match">Cocok dengan “%s”</string>
+  <string name="morphe_settings_assistant_reason_match">Cocok dengan \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Disebutkan oleh %s di atas</string>
   <string name="morphe_settings_assistant_more">Pengaturan lain yang mungkin membantu</string>
   <string name="morphe_settings_assistant_builtin_header">Di pengaturan %s sendiri</string>

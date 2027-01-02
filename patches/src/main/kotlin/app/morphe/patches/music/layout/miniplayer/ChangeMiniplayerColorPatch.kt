@@ -23,9 +23,8 @@ import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.video.information.musicVideoIdHook
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
-import app.morphe.patches.shared.misc.settings.preference.InputType
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
@@ -170,12 +169,10 @@ val changeMiniplayerColorPatch = patch(
 
     execute {
         PreferenceScreen.MINIPLAYER.addPreferences(
-            SwitchPreference("morphe_music_change_miniplayer_color", summary = true),
-            SwitchPreference("morphe_music_custom_miniplayer_color", summary = true),
-            TextPreference(
-                "morphe_music_custom_miniplayer_color_value",
-                tag = "app.morphe.extension.shared.settings.preference.ColorPickerPreference",
-                inputType = InputType.TEXT_CAP_CHARACTERS
+            ListPreference(
+                key = "morphe_music_miniplayer_color",
+                titleKey = "morphe_music_custom_miniplayer_color_value_title",
+                tag = "app.morphe.extension.music.settings.preference.MiniplayerColorPreference"
             ),
             SwitchPreference("morphe_music_change_navigation_bar_color", summary = true)
         )

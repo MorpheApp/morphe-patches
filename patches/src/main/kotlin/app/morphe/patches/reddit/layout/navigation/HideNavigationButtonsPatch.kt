@@ -7,6 +7,7 @@
 
 package app.morphe.patches.reddit.layout.navigation
 
+import app.morphe.patcher.checkCast
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -427,7 +428,13 @@ val hideNavigationButtonsPatch = patch(
                 it.method.apply {
                     val insertIndex = loggedOutMatch.index + 2
                     val buttonStartRegister = getInstruction<RegisterRangeInstruction>(buttonMatch.index).startRegister
-                    val modifierRegister = buttonStartRegister + 1
+                    // The modifier can be moved to the button registers after this index,
+                    // so use the register the parameter of the lambda is cast in.
+                    val modifierIndex = indexOfFirstInstructionReversedOrThrow(
+                        loggedOutMatch.index,
+                        checkCast(buttonParameters[1].toString())
+                    )
+                    val modifierRegister = getInstruction<OneRegisterInstruction>(modifierIndex).registerA
                     val composerRegister = buttonStartRegister + 13
 
                     addInstructions(
@@ -440,14 +447,15 @@ val hideNavigationButtonsPatch = patch(
             }
 
             // Gives the profile button the long click of the Profile tab.
-            ButtonClickableFingerprint.let {
-                val clickableMatch = it.instructionMatches.first()
+            // 2026.52.0+ has 2 classes of the button content, and an experiment decides which one is used.
+            val combinedClickableMethod = CombinedClickableFingerprint.method
+            ButtonClickableFingerprint.matchAll(1..2).forEach { match ->
+                val clickableMatch = match.instructionMatches.first()
                 val clickableMethod = clickableMatch.methodReference
-                val combinedClickableMethod = CombinedClickableFingerprint.method
 
                 // Same parameters as the clickable modifier. Uses the combined clickable modifier
                 // with the long click the extension returns for the click, if any.
-                val patchClickableMethod = it.classDef.addMethod(
+                val patchClickableMethod = match.classDef.addMethod(
                     name = "patch_clickable",
                     accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
                     parameters = clickableMethod.parameterTypes.map { type -> type.toString() },
@@ -475,7 +483,7 @@ val hideNavigationButtonsPatch = patch(
                     """
                 )
 
-                it.method.apply {
+                match.method.apply {
                     val clickableInstruction = getInstruction<RegisterRangeInstruction>(clickableMatch.index)
                     val startRegister = clickableInstruction.startRegister
                     val endRegister = startRegister + clickableInstruction.registerCount - 1

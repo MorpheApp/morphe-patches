@@ -312,8 +312,10 @@ final class GlassNavigationBarSearchButton extends View {
     static void onBottomNavAttached(@Nullable View bottomNavView) {
         if (bottomNavView != null) {
             bottomNavViews.add(bottomNavView);
-            // The activity can be new.
-            useWindowOf(bottomNavView);
+            if (GlassNavigationBarPatch.isSearchButtonEnabled()) {
+                // The activity can be new.
+                useWindowOf(bottomNavView);
+            }
         }
         update();
     }
@@ -532,7 +534,7 @@ final class GlassNavigationBarSearchButton extends View {
     }
 
     @SuppressWarnings("deprecation")
-    private static int getNavigationBarInset(View view) {
+    static int getNavigationBarInset(View view) {
         WindowInsets insets = view.getRootWindowInsets();
         if (insets == null) {
             return 0;
@@ -557,6 +559,14 @@ final class GlassNavigationBarSearchButton extends View {
         return false;
     }
 
+    static boolean canShowBottomNav() {
+        if (!showBottomNav || !openSheets.isEmpty() || bottomNavViews.isEmpty()) {
+            return false;
+        }
+        GlassNavigationBarSearchButton button = buttonRef.get();
+        return button == null || (!button.isDrawerShown && isBottomNavInWindow(button));
+    }
+
     static void update() {
         GlassNavigationBarSearchButton button = buttonRef.get();
         if (button == null) {
@@ -565,11 +575,8 @@ final class GlassNavigationBarSearchButton extends View {
 
         final boolean show = GlassNavigationBarPatch.isSearchButtonShown()
                 && buttonSize > 0
-                && isBottomNavInWindow(button)
-                && showBottomNav
                 && !isBarHidden
-                && openSheets.isEmpty()
-                && !button.isDrawerShown;
+                && canShowBottomNav();
         final int visibility = show ? VISIBLE : GONE;
         final boolean visibilityChanged = button.getVisibility() != visibility;
         button.setVisibility(visibility);

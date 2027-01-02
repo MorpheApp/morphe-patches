@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Ascunde previzualizarea Răspunsurilor Reddit de la începutul rezultatelor căutării</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Ascunde butonul Ask</string>
-  <string name="morphe_hide_ask_button_summary">Ascunde butonul Ask în bara de căutare</string>
+  <string name="morphe_hide_ask_button_summary">Ascunde butonul Ask din bara de căutare și fila Ask din rezultatele căutării</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, boți și comentarii fixate</string>
   <string name="morphe_automoderator_comments_entry_show">Afișare</string>
@@ -84,6 +84,58 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Cât de mult se estompează cardurile din stivă în fundal. 0 dezactivează această opțiune</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Estompare stivă</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Câte carduri din stivă sunt estompate. 0 dezactivează această opțiune</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Previzualizarea unui card de postare</string>
+  <string name="morphe_post_card_style_title">Stilul cardului de postare</string>
+  <string name="morphe_post_card_style_summary">Cum arată postările cu o imagine, galerie sau video în feed-uri</string>
+  <string name="morphe_post_card_style_entry_reddit">Implicitul Reddit</string>
+  <string name="morphe_post_card_style_entry_fade">Estompare soft</string>
+  <string name="morphe_post_card_style_entry_match">Potrivire culoare</string>
+  <string name="morphe_post_card_style_entry_full">Imagine completă</string>
+  <string name="morphe_post_card_buttons_title">Butoanele cardului</string>
+  <string name="morphe_post_card_buttons_summary">Efect de sticlă pentru butoanele plutitoare deasupra imaginii. Efect de sticlă mată și blur colorat pentru elementele de dedesubt pe Android 14 și versiuni ulterioare</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Mat</string>
+  <string name="morphe_post_card_buttons_entry_clear">Golește</string>
+  <string name="morphe_post_card_buttons_entry_color">Culoare</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Previzualizarea formelor, titlurilor și a animației de încărcare</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Stilul colțurilor</string>
+  <string name="morphe_corner_style_summary">Cât de rotunjite sunt casetele, imaginile, foile și meniurile. Cercurile și butoanele tip pilulă rămân neschimbate</string>
+  <string name="morphe_corner_style_entry_reddit">Implicitul Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">Rotunjit</string>
+  <string name="morphe_corner_style_entry_expressive">Expresiv</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Forma avatarului</string>
+  <string name="morphe_avatar_shape_summary">Forma imaginilor rotunde ale utilizatorilor și comunităților</string>
+  <string name="morphe_avatar_shape_entry_reddit">Implicitul Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Pătrat cu colțuri rotunjite</string>
+  <string name="morphe_avatar_shape_entry_square">Pătrat</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Stilul titlului</string>
+  <string name="morphe_title_style_summary">Dimensiunea și grosimea titlurilor de pagină și a antetelor. Titlurile postărilor rămân neschimbate</string>
+  <string name="morphe_title_style_entry_reddit">Implicitul Reddit</string>
+  <string name="morphe_title_style_entry_larger">Mai mare</string>
+  <string name="morphe_title_style_entry_expressive">Expresiv</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Stil de încărcare</string>
+  <string name="morphe_loading_style_summary">Animația afișată în timp ce paginile se încarcă sau se actualizează</string>
+  <string name="morphe_loading_style_entry_reddit">Implicitul Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">Expresiv</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Stilul tab-urilor</string>
+  <string name="morphe_tab_style_summary">Modul în care arată tab-urile, cum ar fi pe pagina de pornire, în Inbox și pe profiluri. Opțiunea „Umplut” plasează tab-ul selectat într-o pilulă solidă, iar celelalte în casete soft. „Tab-uri de sticlă” plasează tab-urile de pornire pe o capsulă de sticlă atunci când acestea se află în bara superioară</string>
+  <string name="morphe_tab_style_entry_reddit">Implicit Reddit</string>
+  <string name="morphe_tab_style_entry_filled">Umplut</string>
+  <string name="morphe_tab_style_entry_glass">Tab-uri de sticlă</string>
+  <string name="morphe_tab_style_entry_glass_filled">Tab-uri de sticlă, umplute</string>
+  <string name="morphe_tab_style_glass_note">Se afișează împreună cu tab-urile de pornire în bara superioară. Sticla în sine, cum ar fi culoarea, efectul și strălucirea, este setată în Stilul barei</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Stilul butoanelor de postare</string>
+  <string name="morphe_post_button_style_summary">Aspectul butoanelor de sub postări. Opțiunea „Joined” le grupează cu spații mici. Opțiunea „Tonal” le completează cu o culoare de accent soft, inclusiv peste imagini</string>
+  <string name="morphe_post_button_style_entry_reddit">Implicit Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">Alăturat</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Alăturat, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatare de înaltă calitate</string>
   <string name="morphe_high_quality_avatars_summary">Afișează avatarele utilizatorilor la rezoluție completă</string>
@@ -92,11 +144,23 @@ Second \"item\" text"</string>
   <string name="morphe_disable_refresh_on_back_summary">Butonul înapoi în feed-ul principal nu mai derulează sus și nu mai reîncarcă. Apasă înapoi de două ori pentru a părăsi aplicația</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Ascunde sugestia de ieșire</string>
-  <string name="morphe_hide_exit_hint_summary">Apasarea butonului înapoi în feed-ul principal nu mai afișează sugestia \"glisează din nou pentru a ieși\". Apasă înapoi de două ori pentru a părăsi aplicația</string>
+  <string name="morphe_hide_exit_hint_summary">Apăsarea butonului înapoi în feed-ul principal nu mai afișează sugestia \"glisează din nou pentru a ieși\". Apasă înapoi de două ori pentru a părăsi aplicația</string>
   <!-- layout.navigation.changeStartPagePatch -->
   <string name="morphe_change_start_page_title">Pagina de start</string>
   <string name="morphe_change_start_page_entry_default">Acasă (implicit)</string>
   <string name="morphe_change_start_page_custom_feed">Feed personalizat…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Arată comentariile utilizatorilor care te-au blocat</string>
+  <string name="morphe_show_blocked_comments_summary">Comentariile care par șterse sunt căutate pe reddit.com fără autentificarea ta. Totuși, nu poți răspunde utilizatorilor care te-au blocat</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Încarcă comentariile ascunse doar la atingere</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Postările se deschid mai rapid. Un buton este afișat în locul fiecărui comentariu care poate fi un comentariu ascuns</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Te-a blocat</string>
+  <string name="morphe_show_blocked_comments_button">Arată comentariul ascuns</string>
+  <string name="morphe_show_blocked_comments_loading">Se încarcă comentariul ascuns</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Comentariu ascuns</string>
+  <string name="morphe_show_blocked_comments_refresh">Actualizează postarea pentru a-l vedea la locul lui</string>
+  <string name="morphe_show_blocked_comments_not_found">Nu a fost găsit nici cu autentificarea ta. Comentariul a fost șters sau nu a putut fi găsit</string>
+  <string name="morphe_show_blocked_comments_failed">Comentariul nu a putut fi încărcat. Încearcă din nou mai târziu</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Menține bara vizibilă în timpul derulării</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Menține bara de navigare inferioară vizibilă în timpul derulării</string>
@@ -134,7 +198,7 @@ Second \"item\" text"</string>
   <string name="morphe_colorize_comment_indent_lines_palette_title">Culori linii</string>
   <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">Curcubeu (luminoase)</string>
   <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">Pastel (discrete)</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">Stinguse (se blenduiează cu pagina)</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">Stinse (se blenduiează cu pagina)</string>
   <!-- layout.communities.hideCommunitiesShelfPatch -->
   <string name="morphe_hide_communities_shelf_title">Ascunde raftul comunităților</string>
   <string name="morphe_hide_communities_shelf_summary">Ascunde raftul comunităților asociate sau sugerate în subreddit-uri</string>
@@ -164,9 +228,16 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Răspunsul nu a putut fi postat</string>
   <string name="morphe_comment_emoji_reply_more">Mai multe emoji-uri</string>
   <string name="morphe_comment_emoji_reply_sent">S-a răspuns %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Ascunde raftul „Videoclipuri pentru tine”</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Ascunde promptul de la sfârșitul fluxului</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Ascunde prompturile de navigare prin mai multe postări de la sfârșitul fluxurilor Following și News</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Păstrează poziția fluxului</string>
   <string name="morphe_keep_feed_position_summary">Păstrează fluxul în aceeași poziție după ce închizi o postare, o imagine sau un videoclip, în loc să mute postarea deschisă în partea de sus</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">Feed-ul urmărește postările glisate</string>
+  <string name="morphe_feed_follows_swipe_summary">După glisarea între postări, feed-ul se află la ultima postare vizualizată în loc de postarea care a fost deschisă prima</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Filtre de flair</string>
   <string name="morphe_flair_filters_ai_hint">Blochează sau mutează postările cu tag-uri de subiect specifice într-un subreddit</string>
@@ -190,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Anteturi de pagină colapsate</string>
   <string name="morphe_collapsed_page_headers_summary">Comunitățile, fluxurile personalizate și profilurile se deschid cu antetul colapsat în bara superioară. Derulează în sus pentru a-l afișa</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Pornit</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Oprit</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Aspect, dimensiune și butoane</string>
   <string name="morphe_glass_navigation_bar_category_look">Aspect</string>
   <string name="morphe_glass_navigation_bar_category_size">Dimensiune și poziție</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Butoane</string>
@@ -226,11 +296,11 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
   <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
-  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Pre presetul meu</string>
-  <string name="morphe_glass_navigation_bar_preset_save">Salvează ca Pre presetul meu</string>
-  <string name="morphe_glass_navigation_bar_preset_remove">Elimină Pre presetul meu</string>
-  <string name="morphe_glass_navigation_bar_preset_saved">Salvat ca Pre presetul meu</string>
-  <string name="morphe_glass_navigation_bar_preset_removed">Pre presetul meu a fost eliminat</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Presetul meu</string>
+  <string name="morphe_glass_navigation_bar_preset_save">Salvează ca Presetul meu</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">Elimină Presetul meu</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">Salvat ca Presetul meu</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">Presetul meu a fost eliminat</string>
   <string name="morphe_glass_navigation_bar_readability_title">Lizibilitate</string>
   <string name="morphe_glass_navigation_bar_readability_summary">Luminizează pagina din spatele sticlei mate deschise și o întunecă în spatele sticlei întunecate, astfel încât pictogramele și etichetele să rămână clare</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Refracție</string>
@@ -261,18 +331,28 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Nuanțat</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Mătuiat</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Tab-uri Home în bara superioară</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Tab-urile fluxului Home se află într-o capsulă între meniu și avatar</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Kaidările fluxului Home se află între meniu și avatar</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Tab-urile fluxului Home sunt sub bara superioară</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Kapsule de sticlă</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Tab-urile Home sunt pe o capsulă de sticlă cu o formă de pilulă pe tab-ul selectat</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Tab-urile Home sunt simple, cu o linie sub tab-ul selectat</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Înălțimea tab-urilor superioare</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Face sticla din jurul tab-urilor Home mai înaltă sau mai scurtă</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Face ca cele de Home să fie mai înalte sau mai scurte. Rămân suficient de înalte pentru etichetele lor</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Lățimea tab-urilor superioare</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Îngustește tab-urile Home spre centru</string>
   <string name="morphe_glass_navigation_bar_width_title">Lățime</string>
   <string name="morphe_glass_navigation_bar_width_summary">Lățimea barei de navigare și a butoanelor acesteia pe telefoane</string>
   <string name="morphe_navigation_bar_preview">Previzualizare a barei de navigare</string>
+  <string name="morphe_top_bar_preview_home">Previzualizarea barei superioare</string>
+  <string name="morphe_top_bar_preview_scrolling">Previzualizarea barei de stare</string>
+  <string name="morphe_top_bar_preview_community">Previzualizarea antetului unei comunități</string>
+  <string name="morphe_home_tabs_preview">Previzualizarea tab-urilor fluxului de actualizări de pe pagina principală</string>
+  <string name="morphe_search_bar_preview">Previzualizarea barei de căutare</string>
+  <string name="morphe_home_tab_for_you">Pentru tine</string>
+  <string name="morphe_home_tab_following">Urmărești</string>
+  <string name="morphe_search_bar_preview_ask">Întreabă</string>
+  <string name="morphe_post_buttons_preview">Previzualizarea butoanelor de postare</string>
+  <string name="morphe_post_details_preview">Previzualizarea postărilor din feed</string>
+  <string name="morphe_comment_preview">Previzualizarea comentariilor</string>
+  <string name="morphe_preview_flair">Flair</string>
+  <string name="morphe_preview_views">1,2k vizualizări</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Afișează întotdeauna Ascunde</string>
   <string name="morphe_always_show_hide_summary">Afișează „Ascunde” în meniul postărilor din feed, inclusiv atunci când Reddit afișează opțiuni de recomandare, cum ar fi „Afișează mai puține postări ca aceasta”</string>
@@ -328,17 +408,17 @@ Second \"item\" text"</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">Dezactivează glisarea în feed-ul de start</string>
   <string name="morphe_disable_home_feed_swipe_summary">Schimbă tab-urile din feed-ul de start doar prin atingere, nu prin glisare laterală</string>
-  <string name="morphe_home_feed_tabs_title">Kilele fluxului Home</string>
+  <string name="morphe_home_feed_tabs_title">Filele fluxului Home</string>
   <string name="morphe_home_feed_tabs_summary">Afișează cele trei tab-uri Pentru tine, Urmărești și Popular din feed-ul principal și permite glisarea între acestea. Pentru tab-ul Urmărești este necesar un cont autentificat</string>
   <!-- layout.navigation.hideNavigationButtonsPatch -->
   <string name="morphe_navigation_bar_profile_button_title">Butonul de profil din bara superioară</string>
-  <string name="morphe_navigation_bar_profile_button_summary_on">You a fost eliminat din bara de navigare. Apasă pictograma de profil din bara superioară pentru a îl deschide</string>
+  <string name="morphe_navigation_bar_profile_button_summary_on">You a fost eliminat din bara de navigare. Apasă pictograma de profil din bara superioară pentru a-l deschide</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Elimină You din bara de navigare și îl afișează ca pictogramă în bara superioară</string>
   <string name="morphe_navigation_bar_shortcut_auto_scroll">Derulare</string>
   <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Derulare automată feed (redare/pauză)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (scurtătură)</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Sau lipsește un link către un feed personalizat</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Sau lipește un link către un feed personalizat</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">Feed personalizat</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Feed-urile tale personalizate vor apărea aici după ce deschizi Custom Feeds din meniul lateral al Reddit unei singure ori. De asemenea, poți introduce un link de feed, de ex. reddit.com/user/name/m/feed</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Elimină din listă</string>
@@ -374,9 +454,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Afișează un buton de creare postare în comunități atunci când opțiunea Creează este eliminată din bara de navigare</string>
   <string name="morphe_subreddit_create_button_label">Creează postare</string>
   <string name="morphe_subreddit_create_button_description">Creează postare în r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Ascunde secțiunea \"Alții mai caută\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Ascunde secțiunea \"Alții mai caută\" din rezultatele căutării</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Ascunde sugestiile de căutare \"Pentru tine\"</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Ascunde secțiunea \"Pentru tine\" la deschiderea căutării</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Ascunde postările fixate</string>
   <string name="morphe_hide_pinned_posts_summary">Ascunde postările fixate din feed-urile de subreddit</string>
@@ -435,6 +517,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Căutare profiluri ascunse</string>
   <string name="morphe_search_hidden_profiles_summary">Face ca căutarea de profil să găsească postările profilurilor care își ascund postările sau comentariile</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Afișează activitatea profilului ascuns</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Afișează postările și comentariile profilurilor care le ascund, folosind căutarea Reddit. Unele pot lipsi</string>
+  <string name="morphe_show_hidden_profile_notice_title">Afișează notificarea profilului ascuns</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Păstrează notificarea Reddit deasupra postărilor și comentariilor unui profil ascuns</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Ascund secțiunea \"Postări recomandate\"</string>
   <string name="morphe_hide_related_posts_section_summary">Ascunde secțiunea \"Postări recomandate\" de sub comentariile unei postări</string>
@@ -452,13 +539,26 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_download">Descărcare</string>
   <string name="morphe_quick_button_entry_copy_link">Copiați linkul</string>
   <string name="morphe_quick_button_entry_copy_text">Copiere text</string>
-  <string name="morphe_quick_button_entry_award">Premiere</string>
+  <string name="morphe_quick_button_entry_award">Premiu</string>
   <string name="morphe_quick_button_entry_save">Salvează</string>
   <string name="morphe_quick_button_entry_follow">Urmărește postarea</string>
   <string name="morphe_quick_button_entry_hide">Ascunde</string>
+  <string name="morphe_quick_buttons_action_failed">Această acțiune nu a putut fi executată. Încearcă butonul Partajează</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Dezactivează fereastra de notificare pentru capturi de ecran</string>
   <string name="morphe_disable_screenshot_popup_summary">Dezactivează fereastra care apare când faci o captură de ecran</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Textul barei de căutare Home</string>
+  <string name="morphe_search_bar_text_summary">Textul din bara de căutare de la partea superioară a paginii Home. Lasă-l gol pentru a folosi textul Reddit</string>
+  <string name="morphe_search_bar_height_title">Înălțimea barei de căutare din pagina principală</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (implicit)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Contur bară căutare Acasă</string>
+  <string name="morphe_search_bar_outline_entry_original">Original</string>
+  <string name="morphe_search_bar_outline_entry_gray">Gri</string>
+  <string name="morphe_search_bar_outline_entry_theme">Accent temă (gri dacă nu este setat un accent)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Ascunde logo-ul barei de căutare</string>
   <string name="morphe_hide_search_bar_logo_summary">Ascunde logo-ul Reddit din bara de căutare</string>
@@ -479,7 +579,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Ascunde raftul \"Începe o comunitate\"</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Limită comunități vizitate recent</string>
-  <string name="morphe_recently_visited_limit_summary">Alege câte comunități să păstrezi (%1$s–%2$s). Dacă micșorezi limita, Reddit elimină intrările mai vechi data viitoare când vizitezi o comunitate</string>
+  <string name="morphe_recently_visited_limit_summary">Alege câte comunități să păstrezi (%1$s-%2$s). Dacă micșorezi limita, Reddit va șterge intrările mai vechi data următoare când vizitezi o comunitate</string>
   <string name="morphe_recently_visited_limit_invalid">Introdu un număr întreg de la %1$s la %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Afișați setările Morphe</string>
@@ -514,14 +614,14 @@ Second \"item\" text"</string>
   <string name="morphe_see_through_status_bar_fade_summary">Umbrește partea superioară a feed-ului de sub bara de stare, astfel încât ceasul și pictogramele să rămână lizibile. Dezactivați pentru o bară de stare complet transparentă</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dialog eliminare postare matură</string>
-  <string name="morphe_remove_mature_post_dialog_summary">Acceptă automat avertizarea privind conținutul matur khi deschizi o postare 18+. Necesită ca conținutul matur să fie activat în setările Reddit</string>
+  <string name="morphe_remove_mature_post_dialog_summary">Acceptă automat avertizarea privind conținutul matur când deschizi o postare 18+. Necesită ca conținutul matur să fie activat în setările Reddit</string>
   <string name="morphe_remove_notification_dialog_title">Elimină dialogul de sugestie a notificărilor</string>
   <string name="morphe_remove_notification_dialog_summary">Închide automat sugestia de notificare când vizitezi un subreddit</string>
   <string name="morphe_permanently_disable_nsfw_title">Dezactivează permanent conținutul NSFW</string>
   <string name="morphe_permanently_disable_nsfw_summary">Dezactivează conținutul NSFW și rezultatele căutării NSFW pentru toate conturile și navigarea anonimă. Această acțiune nu poate fi anulată</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Conținutul NSFW și rezultatele căutării NSFW vor fi dezactivate pentru toate conturile și navigarea anonimă.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Conținutul NSFW și rezultatele căutării NSFW vor fi dezactivate pentru toate conturile și pentru navigarea anonimă.
 
-Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor aplicației anulează această acțiune."</string>
+Această setare nu poate fi dezactivată din aplicație. Doar ștergerea datelor aplicației anulează această acțiune"</string>
   <string name="morphe_nsfw_blocked_title">Conținutul NSFW este dezactivat permanent</string>
   <string name="morphe_nsfw_blocked_message">Acest conținut nu este disponibil deoarece conținutul NSFW este dezactivat permanent</string>
   <string name="morphe_remove_nsfw_dialog_title">Elimină dialogul de avertisment NSFW</string>
@@ -561,7 +661,7 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_theme_material_you_strength_title">Intensitatea culorii Material You</string>
   <string name="morphe_theme_material_you_strength_entry_light">Luminoasă</string>
   <string name="morphe_theme_material_you_strength_entry_medium">Mediu</string>
-  <string name="morphe_theme_material_you_strength_entry_vivid">Vivid</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Vibrant</string>
   <string name="morphe_theme_entry_dark_pink">Roz închis</string>
   <string name="morphe_theme_entry_dark_blue">Albastru închis</string>
   <string name="morphe_theme_entry_dark_green">Verde închis</string>
@@ -575,18 +675,18 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_theme_entry_light_orange">Portocaliu deschis</string>
   <string name="morphe_theme_entry_light_red">Roșu deschis</string>
   <string name="morphe_theme_accent_title">Culoare accent</string>
-  <string name="morphe_theme_accent_summary">Linkuri, evidențieri, upvote-uri și butone pline</string>
+  <string name="morphe_theme_accent_summary">Link-uri, evidențieri și butoane pline</string>
   <string name="morphe_theme_accent_color_title">Culoare de accent personalizată</string>
-  <string name="morphe_theme_accent_color_summary">Culoarea linkurilor, a evidențierilor, a portocalii pentru voturile pozitive și a butoanelor umplute</string>
+  <string name="morphe_theme_accent_color_summary">Culoarea linkurilor, a evidențierilor și a butoanelor umplute</string>
   <string name="morphe_theme_dark_title">Temă întunecată: fundal principal</string>
   <string name="morphe_theme_dark_ai_hint">Schimbă culoarea paginii în modul întunecat, inclusiv negru pur AMOLED sau Catppuccin</string>
   <string name="morphe_theme_dark_summary">Panoul de postare, postările și comentariile</string>
   <string name="morphe_theme_dark_color_title">Fundal întunecat personalizat</string>
   <string name="morphe_theme_dark_color_summary">Culoarea fundalului pentru tema întunecată</string>
   <string name="morphe_theme_dark_canvas_title">Temă întunecată: în spatele fluxului</string>
-  <string name="morphe_theme_dark_canvas_summary">Bara superioară, cele mai importante secțiuni și zona din jurul panoului de postare. Setarea implicită a aplicației urmează fundalul principal</string>
+  <string name="morphe_theme_dark_canvas_summary">Bara superioară, filele și zona din jurul panoului de postare. Setarea implicită a aplicației urmează fundalul principal</string>
   <string name="morphe_theme_dark_canvas_color_title">Culoare întunecată personalizată în spatele fluxului</string>
-  <string name="morphe_theme_dark_canvas_color_summary">Bara superioară, cele mai importante secțiuni și zona din jurul panoului de postări pentru tema întunecată</string>
+  <string name="morphe_theme_dark_canvas_color_summary">Bara superioară, filele și zona din jurul panoului de postări pentru tema întunecată</string>
   <string name="morphe_theme_dark_secondary_title">Temă întunecată: casete și butone</string>
   <string name="morphe_theme_dark_secondary_summary">Câmpul de căutare, butone, carduri și alte casete reliefate</string>
   <string name="morphe_theme_dark_secondary_color_title">Fundal secundar întunecat personalizat</string>
@@ -596,15 +696,17 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_theme_light_color_title">Fundal deschis personalizat</string>
   <string name="morphe_theme_light_color_summary">Culoarea fundalului pentru tema deschisă</string>
   <string name="morphe_theme_light_canvas_title">Temă deschisă: în spatele feed-ului</string>
-  <string name="morphe_theme_light_canvas_summary">Bara superioară, cele mai importante secțiuni și zona din jurul panoului de postări. Setarea implicită a aplicației urmează fundalul principal</string>
+  <string name="morphe_theme_light_canvas_summary">Bara superioară, filele și zona din jurul panoului de postări. Setarea implicită a aplicației urmează fundalul principal</string>
   <string name="morphe_theme_light_canvas_color_title">Culoare deschisă personalizată în spatele feed-ului</string>
-  <string name="morphe_theme_light_canvas_color_summary">Bara superioară, cele mai importante secțiuni și zona din jurul panoului de postări pentru tema deschisă</string>
+  <string name="morphe_theme_light_canvas_color_summary">Bara superioară, filele și zona din jurul panoului de postări pentru tema deschisă</string>
   <string name="morphe_theme_light_secondary_title">Temă deschisă: casete și butone</string>
   <string name="morphe_theme_light_secondary_summary">Câmpul de căutare, butone, carduri și alte casete ridicate</string>
   <string name="morphe_theme_light_secondary_color_title">Fundal secundar deschis personalizat</string>
   <string name="morphe_theme_light_secondary_color_summary">Câmpul de căutare, butoanele și casetele ridicate ale temei deschise</string>
   <string name="morphe_theme_logo_title">Colorează logoul Reddit</string>
   <string name="morphe_theme_logo_summary">Logoul Reddit folosește culoarea de accent în loc de portocaliu. Cu o culoare de accent personalizată, acesta folosește culoarea primară a tapetului tău</string>
+  <string name="morphe_theme_upvote_title">Culoare voturi pozitive</string>
+  <string name="morphe_theme_upvote_summary">Voturile pozitive folosesc culoarea de accent în loc de portocaliu</string>
   <string name="morphe_theme_cards_title">Teme</string>
   <string name="morphe_theme_cards_hint">O singură atingere setează fiecare culoare</string>
   <string name="morphe_theme_card_theme">temă %s</string>
@@ -621,10 +723,10 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_theme_role_background">Fundalul principal</string>
   <string name="morphe_theme_role_boxes">Casete și butone</string>
   <string name="morphe_theme_role_accent">Accent</string>
-  <string name="morphe_theme_role_canvas_hint">Bara superioară, cele mai importante secțiuni și zona din jurul postărilor</string>
+  <string name="morphe_theme_role_canvas_hint">Bara superioară, filele și zona din jurul postărilor</string>
   <string name="morphe_theme_role_background_hint">Fișa de postare, postările și comentariile</string>
   <string name="morphe_theme_role_boxes_hint">Imagini, avatare, pictograme de comunitate și câmpuri completate</string>
-  <string name="morphe_theme_role_accent_hint">Link-uri, Join, upvote și secțiunea selectată</string>
+  <string name="morphe_theme_role_accent_hint">Linkuri, Join și tab-ul selectat</string>
   <string name="morphe_theme_picker_both">%s · luminat și întunecat</string>
   <string name="morphe_theme_picker_light">%s · luminoasă</string>
   <string name="morphe_theme_picker_dark">%s · întunecată</string>
@@ -638,11 +740,11 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_theme_contrast_bad_boxes">! Textul ar putea fi greu de citit (%s:1). Aplicația păstrează culoarea Reddit acolo</string>
   <string name="morphe_theme_reset_all">Resetează toate culorile</string>
   <string name="morphe_theme_reset_all_title">Resetezi toate culorile?</string>
-  <string name="morphe_theme_reset_all_message">Fiecare culoare a temei revine la cea originală a Reddit. Setările pentru logo și font rămân neschimbate.</string>
+  <string name="morphe_theme_reset_all_message">Toate culorile temei revin la cele originale ale Reddit. Logo-ul și setările fontului rămân</string>
   <string name="morphe_theme_apply">Aplică</string>
   <string name="morphe_theme_apply_hint">Repornește Reddit pentru a utiliza noile culori</string>
   <string name="morphe_theme_advanced_colors_title">Culori avansate</string>
-  <string name="morphe_theme_advanced_colors_summary">Fiecare culoare individual, intensitatea Material You și butonul pentru tapet.</string>
+  <string name="morphe_theme_advanced_colors_summary">Fiecare culoare separat, intensitatea Material You și butonul de tapet</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Ascunde rafturile în tendințe</string>
   <string name="morphe_hide_trending_shelves_summary">Ascunde rafturile \"În tendințe\" din flux și din sugestiile de căutare</string>
@@ -661,8 +763,6 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_video_background_title">Redare în fundal</string>
   <string name="morphe_video_background_text">Atinge pentru a reveni la video</string>
   <string name="morphe_video_background_pause">Pauză</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Ascunde raftul „Videoclipuri pentru tine”</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Ascunde postările vizualizate</string>
   <string name="morphe_hide_viewed_posts_summary">Postările pe care le-ai vizualizat în timp ce această opțiune este activată vor fi excluse data viitoare când se încarcă feed-ul Home, Following sau Popular. Paginile fără postări noi păstrează o singură postare, astfel încât feed-ul să continue să se încarce. Lista postărilor vizualizate rămâne pe dispozitivul tău, iar selectarea opțiunii Off o șterge</string>
@@ -683,7 +783,7 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_viewed_posts_clear_confirm">Elimină toate postările din această listă? Acestea pot apărea din nou în feed-urile tale</string>
   <!-- layout.swipeposts.swipePostsPatch -->
   <string name="morphe_swipe_posts_title">Glisare postări</string>
-  <string name="morphe_swipe_posts_summary">Glisează o postare din feed stânga sau dreapta pentru a executa o acțiune. Necesită setarea „Dezactivează glisarea în feed-ul principal” pe on sau „Kliuri feed-ul principal” pe off. Postările pe care le glisezi sunt considerate vizualizate pentru „Ascunde postările vizualizate”</string>
+  <string name="morphe_swipe_posts_summary">Glisează o postare din feed stânga sau dreapta pentru a executa o acțiune. Necesită setarea „Dezactivează glisarea în feed-ul principal” activat sau „Tab-urile feed-ului principal” dezactivat. Postările pe care le glisezi sunt considerate vizualizate pentru „Ascunde postările vizualizate”</string>
   <string name="morphe_swipe_posts_right_title">Glisează spre dreapta</string>
   <string name="morphe_swipe_posts_right_summary">Ce se întâmplă când glisezi o postare spre dreapta</string>
   <string name="morphe_swipe_posts_left_title">Glisează spre stânga</string>
@@ -712,6 +812,20 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_app_icon_choose_title">Alege pictograma aplicației</string>
   <string name="morphe_app_icon_default">Implicit</string>
   <string name="morphe_app_icon_unknown">Necunoscut</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Subtitrări automate</string>
+  <string name="morphe_auto_captions_summary">Afișează subtitrări peste videoclipurile care nu au. Telefonul tău le creează, deci sunetul nu este trimis nicăieri. Necesită Android 13 sau o versiune mai nouă. Reddit solicită permisiunea pentru microfon, dar se folosește doar sunetul videoclipului</string>
+  <string name="morphe_auto_captions_ai_hint">Subtitrări pentru videoclipuri, voce în text, vizionare fără sunet, persoane cu deficiențe de auz</string>
+  <string name="morphe_auto_captions_engine_title">Motor de subtitrare</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Buton CC pe videoclipuri</string>
+  <string name="morphe_auto_captions_button_summary">Atinge CC pe un videoclip pentru a ascunde sau a afișa subtitrările</string>
+  <string name="morphe_auto_captions_button_show">Afișează subtitrările</string>
+  <string name="morphe_auto_captions_button_hide">Ascunde subtitrările</string>
+  <string name="morphe_auto_captions_downloading">Se descarcă modelul de subtitrare…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano nu este disponibil pe acest telefon. Se folosește Android</string>
+  <string name="morphe_auto_captions_unavailable">Subtitrările nu sunt disponibile pe acest telefon</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Dezactivează actualizarea automată a feed-ului de start</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Reîntoarcerea în aplicație după un timp nu mai reîncarcă feed-ul de start și nu îl mai mută în partea de sus. Opțiunea „Trage pentru a actualiza” funcționează în continuare</string>
@@ -793,41 +907,49 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_redgifs_hd_summary">Redă video-ul Redgifs HD. Videoclipurile HD sunt mai mari și se pot pauza pentru a se încărca</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Bara laterală</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Setări Morphe, feeduri personalizate și rafturi ascunse</string>
   <string name="morphe_screen_filters_title">Filtre</string>
   <string name="morphe_about_summary">Versiunea aplicației și link-uri oficiale</string>
   <string name="morphe_ads_and_filters_screen_title">Reclame și filtre</string>
-  <string name="morphe_ads_screen_summary">Reclame, filtre de conținut, postări vizualizate și filtre de cuvinte cheie</string>
-  <string name="morphe_app_downgrade_dialog_message">"Această instalare Reddit a fost degradată de la &lt;b&gt;%1$s&lt;/b&gt; la &lt;b&gt;%2$s&lt;/b&gt;
+  <string name="morphe_ads_screen_summary">Reclame, filtre de conținut, postări vizualizate și conținut pentru adulți</string>
+  <string name="morphe_ads_section_mature_title">Conținut pentru adulți</string>
+  <string name="morphe_appearance_screen_title">Aspect</string>
+  <string name="morphe_appearance_section_fonts_title">Fonturi și text</string>
+  <string name="morphe_appearance_section_icons_title">Pictograme și avatare</string>
+  <string name="morphe_appearance_section_post_cards_title">Feed și carduri de postare</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Stil carduri, carduri rotunjite, dimensiunea media și grila pentru tablete</string>
+  <string name="morphe_appearance_section_shapes_title">Forme și text</string>
+  <string name="morphe_appearance_shapes_screen_summary">Colțuri, avatare, titluri și încărcare</string>
+  <string name="morphe_appearance_section_theme_title">Temă</string>
+  <string name="morphe_appearance_theme_screen_summary">Teme, previzualizare și culori</string>
+  <string name="morphe_app_downgrade_dialog_message">"Această instalare de Reddit a fost retrogradată de la &lt;b&gt;%1$s&lt;/b&gt; la &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Datele aplicației dintr-o versiune mai nouă nu funcționează cu versiuni mai vechi și aplicația s-ar putea să nu funcționeze corect.
 &lt;br/&gt;&lt;br/&gt;
-Pentru a utiliza o versiune mai veche, trebuie să &lt;b&gt;dezinstalați&lt;/b&gt; Reddit și apoi să instalați versiunea mai veche."</string>
+Pentru a utiliza o versiune mai veche, trebuie să &lt;b&gt;dezinstalezi&lt;/b&gt; Reddit și apoi să instalezi versiunea mai veche"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Deschide info aplicație</string>
   <string name="morphe_app_downgrade_dialog_title">Downgradarea nu este suportată</string>
   <string name="morphe_comments_screen_title">Comentarii</string>
   <string name="morphe_comments_screen_summary">Boți, etichete, linii de indentare, restrângere și răspunsuri</string>
   <string name="morphe_comments_section_collapsing_title">Restrângere</string>
   <string name="morphe_comments_section_display_title">Afișare</string>
-  <string name="morphe_comments_section_replying_title">Răspundere</string>
+  <string name="morphe_comments_section_replying_title">Răspunsuri</string>
   <string name="morphe_feed_screen_title">Flux</string>
-  <string name="morphe_feed_screen_summary">Karburi de start, actualizare, aspect, carduri de postare, rafturi și căutare</string>
-  <string name="morphe_feed_section_layout_title">Aspect</string>
-  <string name="morphe_feed_section_post_card_title">Card de postare</string>
+  <string name="morphe_feed_screen_summary">File de pornire, reîmprospătare, derulare, rafturi și căutare</string>
   <string name="morphe_feed_section_refresh_title">Actualizare și defilare</string>
   <string name="morphe_feed_section_search_title">Căutare</string>
   <string name="morphe_feed_section_shelves_title">Rafturi și elemente evidențiate</string>
   <string name="morphe_feed_section_tabs_title">File Acasă</string>
-  <string name="morphe_general_screen_summary">Temă, fonturi, pictogramă aplicație, ecran și popup-uri</string>
-  <string name="morphe_general_title">Generalități</string>
+  <string name="morphe_general_screen_summary">Temă, carduri de postare, fonturi, pictogramă aplicație, ecran și ferestre pop-up</string>
   <string name="morphe_general_section_screen_title">Ecran</string>
   <string name="morphe_general_section_popups_banners_title">Popup-uri și bannere</string>
-  <string name="morphe_general_section_theme_fonts_title">Temă și fonturi</string>
   <string name="morphe_google_signin_not_available_toast">Autentificarea cu Google nu este disponibilă. Folosiți e-mailul pentru autentificare</string>
   <string name="morphe_layout_media_viewer_title">Vizualizator media</string>
   <string name="morphe_media_screen_title">Media</string>
   <string name="morphe_media_screen_summary">Vizualizator media, video și descărcări</string>
   <string name="morphe_media_section_downloads_title">Descărcări</string>
   <string name="morphe_media_section_video_title">Video</string>
+  <string name="morphe_media_video_screen_summary">Viteză, calitate, imagine în imagine și subtitrări</string>
   <string name="morphe_misc_screen_summary">Setări, inbox, chat, linkuri, partajare, confidențialitate și depanare</string>
   <string name="morphe_misc_section_inbox_chat_title">Inbox și chat</string>
   <string name="morphe_misc_section_links_title">Linkuri</string>
@@ -840,14 +962,17 @@ Pentru a utiliza o versiune mai veche, trebuie să &lt;b&gt;dezinstalați&lt;/b&
   <string name="morphe_navigation_bar_style_screen_title">Stilul barei</string>
   <string name="morphe_navigation_section_top_bar_title">Bara superioară</string>
   <string name="morphe_posts_screen_title">Postări</string>
-  <string name="morphe_posts_screen_summary">Butoane, gesturi, controllere și lectură</string>
+  <string name="morphe_posts_screen_summary">Butoane, detalii postare, gesturi și citire</string>
   <string name="morphe_posts_section_buttons_title">Butoane</string>
-  <string name="morphe_posts_section_gestures_title">Gesturi și controllere</string>
-  <string name="morphe_posts_section_reading_title">Citire</string>
+  <string name="morphe_posts_buttons_screen_summary">Ascunde, înlocuiește și mută butoanele postărilor</string>
+  <string name="morphe_posts_section_details_title">Detalii postare</string>
+  <string name="morphe_posts_details_screen_summary">Nume de utilizator, avatare, etichete, număr de vizualizări și textul postării</string>
+  <string name="morphe_posts_section_gestures_title">Gesturi și comenzi</string>
+  <string name="morphe_posts_section_reading_title">Deschidere și citire</string>
   <string name="reddit_privacy_policy">Politica de confidențialitate a Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Distribuie conținutul postării</string>
-  <string name="morphe_share_post_content_summary">Scurturile aplicației și opțiunea \"Trimite prin…\" din meniul de partajare trimit imaginea, videoclipul sau textul unei postări în locul linkului acesteia. Copierea linkului tot copiază linkul</string>
+  <string name="morphe_share_post_content_summary">Scurtăturile aplicației și opțiunea \"Trimite prin…\" din meniul de partajare trimit imaginea, videoclipul sau textul unei postări în locul linkului acesteia. Copierea linkului tot copiază linkul</string>
   <string name="morphe_share_post_content_failed">Nu s-a putut partaja elementul media. Se partajează linkul în schimb</string>
   <string name="morphe_share_post_content_preparing">Se pregătește partajarea…</string>
   <!-- Shared Reddit strings -->
@@ -917,8 +1042,8 @@ Pentru a utiliza o versiune mai veche, trebuie să &lt;b&gt;dezinstalați&lt;/b&
   <string name="morphe_reddit_builtin_chat_permissions_title">Permisiuni chat</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">Setări &gt; Setări cont &gt; Permisiuni chat</string>
   <string name="morphe_reddit_builtin_chat_permissions_does">Controlează cine îți poate trimite chat-uri și solicitări de chat</string>
-  <string name="morphe_reddit_builtin_muted_communities_title">Comunități muted</string>
-  <string name="morphe_reddit_builtin_muted_communities_path">Setări &gt; Setări cont &gt; Gestionare comunități muted</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Comunități dezactivate</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Setări &gt; Setări cont &gt; Gestionare comunități dezactivate</string>
   <string name="morphe_reddit_builtin_muted_communities_does">Listează comunitățile pe care le-ai dezactivat pentru ca acestea să nu apară în feed-urile tale</string>
   <string name="morphe_reddit_builtin_blocked_accounts_title">Conturi blocate</string>
   <string name="morphe_reddit_builtin_blocked_accounts_path">Setări &gt; Setări cont &gt; Gestionați conturile blocate</string>

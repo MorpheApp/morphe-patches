@@ -16,6 +16,7 @@ import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.KeyEvent;
+import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.CookieManager;
 import android.webkit.WebResourceRequest;
@@ -28,10 +29,12 @@ import android.widget.LinearLayout;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.util.Objects;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.BackCallback;
 import app.morphe.extension.shared.ui.CustomDialog;
 
 /**
@@ -158,6 +161,7 @@ public final class CookieLoginDialog {
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
         customDialog.addContent(webView, webViewParams);
 
+        Window window = Objects.requireNonNull(customDialog.getDialog().getWindow());
         customDialog.getDialog().setOnKeyListener((dialog, keyCode, event) -> {
             // Back goes to the previous page of the login before it closes the dialog.
             if (keyCode == KeyEvent.KEYCODE_BACK && event.getAction() == KeyEvent.ACTION_UP
@@ -167,7 +171,17 @@ public final class CookieLoginDialog {
             }
             return false;
         });
+        // The dialog must also close here, as a callback replaces the Back handling of the dialog.
+        Runnable stopBackCallback = BackCallback.register(window, () -> {
+            if (BackCallback.hideKeyboard(window)) return;
+            if (webView.canGoBack()) {
+                webView.goBack();
+            } else {
+                customDialog.dismiss();
+            }
+        });
         customDialog.getDialog().setOnDismissListener(dialog -> {
+            stopBackCallback.run();
             if (activeDialogRef.get() == customDialog) {
                 activeDialogRef.clear();
             }

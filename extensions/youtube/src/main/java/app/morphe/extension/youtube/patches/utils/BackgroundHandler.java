@@ -18,17 +18,27 @@ import androidx.annotation.Nullable;
  */
 public final class BackgroundHandler {
     private final String threadName;
+    private final int threadPriority;
 
     @Nullable
     private Handler handler;
 
     public BackgroundHandler(String threadName) {
+        this(threadName, Process.THREAD_PRIORITY_BACKGROUND);
+    }
+
+    /**
+     * @param threadPriority Priority of {@link Process}. The system gives little time and only the slow cores
+     *                       to {@link Process#THREAD_PRIORITY_BACKGROUND}.
+     */
+    public BackgroundHandler(String threadName, int threadPriority) {
         this.threadName = threadName;
+        this.threadPriority = threadPriority;
     }
 
     public synchronized Handler get() {
         if (handler == null) {
-            HandlerThread thread = new HandlerThread(threadName, Process.THREAD_PRIORITY_BACKGROUND);
+            HandlerThread thread = new HandlerThread(threadName, threadPriority);
             thread.start();
             handler = new Handler(thread.getLooper());
         }

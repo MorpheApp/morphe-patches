@@ -11,12 +11,16 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.findRegisterSource
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.litho.context.EXTENSION_CONTEXT_INTERFACE
 import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
 import app.morphe.patches.shared.misc.proto.ParsedMessageEncodeFingerprint
@@ -32,13 +36,10 @@ import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
-import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS =
@@ -195,13 +196,12 @@ val renderNextHookPatch = patch(
             )
 
             // The paint unit draws its color, its border, which draws itself, and its drawable.
-            val setColorIndex = it.instructionMatches.last().index
-            val colorRegister = it.method.getInstruction<FiveRegisterInstruction>(setColorIndex).registerD
-            val colorField = it.method.getInstruction(
-                it.method.indexOfFirstInstructionReversedOrThrow(setColorIndex) {
-                    opcode == Opcode.IGET && (this as TwoRegisterInstruction).registerA == colorRegister
-                }
-            ).getReference<FieldReference>()!!
+            val setColorCall = it.instructionMatches.last()
+            val colorField = it.method.findRegisterSource(
+                setColorCall.index,
+                setColorCall.instruction.registersUsed[1],
+                fieldAccess(opcode = Opcode.IGET)
+            ).fieldReference
             val drawableField = it.classDef.instanceFields.single { field ->
                 field.type == "Landroid/graphics/drawable/Drawable;"
             }
@@ -241,6 +241,26 @@ val renderNextHookPatch = patch(
         // The name of the icon of an image source, as the icon has no resource name or description.
         // Before 21.42 the loading of the icon is not passed the image source.
         val imageSourceType = if (is_21_42_or_greater) {
+            // An image source with the name of a resource, such as the icons of some feed cards, is also loaded
+            // without the method of the fingerprint, but every load gets the id of the resource.
+            val getResource = ImageSourceIconFingerprint.instructionMatches.last().methodReference
+            mutableClassDefBy(getResource.definingClass).methods.single {
+                it.name == getResource.name && it.parameterTypes == getResource.parameterTypes
+            }.apply {
+                findInstructionIndicesReversedOrThrow(Opcode.RETURN).forEach { index ->
+                    val register = getInstruction<OneRegisterInstruction>(index).registerA
+                    addInstructionsAtControlFlowLabel(
+                        index,
+                        "invoke-static { v$register }, $EXTENSION_CLASS->setLoadingResource(I)V"
+                    )
+                }
+                // The method overwrites the register of the image source.
+                addInstruction(
+                    0,
+                    "invoke-static { p1 }, $EXTENSION_CLASS->setLoadingImageSource(Ljava/lang/Object;)V"
+                )
+            }
+
             ImageSourceIconFingerprint.let {
                 val iconTypeIndex = it.instructionMatches[1].index
                 val iconTypeRegister = it.method.getInstruction<OneRegisterInstruction>(iconTypeIndex).registerA
@@ -395,14 +415,30 @@ val renderNextHookPatch = patch(
         if (is_21_13_or_greater) {
             // The lists pass the element with the width of the list, and 21.28+ also without it.
             // 21.17 - 21.26 have two methods that pass the element with the width.
+            val setElementMethod = if (is_21_28_or_greater) NodeTreeProcessorSetElementFingerprint.methodOrNull else null
             val setElementMethods = NodeTreeProcessorSetMeasuredElementFingerprint.matchAll().map { it.method } +
-                    if (is_21_28_or_greater) listOf(NodeTreeProcessorSetElementFingerprint.method) else emptyList()
+                    listOfNotNull(setElementMethod)
             setElementMethods.forEach {
                 it.addInstruction(
                     0,
                     "invoke-static/range { p0 .. p1 }, " +
                             "$EXTENSION_CLASS->setProcessorElement(Ljava/lang/Object;[B)V"
                 )
+            }
+
+            // Whether the method without the width is inlined differs by build, and not by version.
+            if (is_21_28_or_greater && setElementMethod == null) {
+                NodeTreeProcessorInlinedSetElementFingerprint.let {
+                    val elementRegister = it.instructionMatches[1].instruction.registersUsed[1]
+                    val castMatch = it.instructionMatches.last()
+                    val processorRegister = castMatch.getInstruction<OneRegisterInstruction>().registerA
+
+                    it.method.addInstruction(
+                        castMatch.index + 1,
+                        "invoke-static { v$processorRegister, v$elementRegister }, " +
+                                "$EXTENSION_CLASS->setProcessorElement(Ljava/lang/Object;[B)V"
+                    )
+                }
             }
 
             // 21.17+ passes the items of some lists already parsed, such as the items of a horizontal shelf.
@@ -469,6 +505,14 @@ val renderNextHookPatch = patch(
                         return-void
                     """
                 )
+                it.classDef.addPatchInterface(
+                    EXTENSION_NODE_TREE_PROCESSOR_INTERFACE,
+                    "patch_getNativePointer",
+                    """
+                        iget-wide v0, p0, ${it.instructionMatches[1].fieldReference}
+                        return-wide v0
+                    """
+                )
                 it.method.apply {
                     addInstruction(
                         it.instructionMatches.last().index + 1,
@@ -492,6 +536,15 @@ val renderNextHookPatch = patch(
                 it.method.addInstruction(
                     0,
                     "invoke-static { p0 }, $EXTENSION_CLASS->setRunningProcessor(Ljava/lang/Object;)V"
+                )
+            }
+
+            // The native code also lays out an element without a method of its processor,
+            // such as after a vote of the user, but always tells which processor it measures a node for.
+            RenderNextMeasureNodeFingerprint.matchAll().forEach {
+                it.method.addInstructions(
+                    0,
+                    "invoke-static/range { p11 .. p12 }, $EXTENSION_CLASS->onNodeMeasured(J)V"
                 )
             }
         }

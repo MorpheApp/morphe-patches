@@ -9,7 +9,9 @@ package app.morphe.extension.youtube.patches;
 
 import static app.morphe.extension.youtube.shared.LithoDrawables.getDrawableView;
 
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.text.Layout;
@@ -35,6 +37,10 @@ import app.morphe.extension.shared.ui.AfterDetached;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.RoundedCorners;
 import app.morphe.extension.shared.ui.ViewParents;
+import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassNavBar;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -42,7 +48,12 @@ public final class SnackbarPatch {
 
     private static final boolean HIDE_SNACKBAR = Settings.HIDE_SNACKBAR.get();
 
-    private static final boolean CUSTOM_THEME = !HIDE_SNACKBAR && Settings.CUSTOM_SNACKBAR_THEME.get();
+    private static final boolean GLASS = !HIDE_SNACKBAR && GlassStyle.isShown(Settings.SNACKBAR_GLASS);
+
+    /**
+     * If the snackbars do not have the colors of the app. The glass is used instead of the custom colors.
+     */
+    private static final boolean CUSTOM_THEME = GLASS || (!HIDE_SNACKBAR && Settings.CUSTOM_SNACKBAR_THEME.get());
 
     /**
      * Text color on a dark background. The snackbar of the light theme uses it.
@@ -67,7 +78,13 @@ public final class SnackbarPatch {
     private static final int CORNER_RADIUS;
 
     static {
-        if (CUSTOM_THEME) {
+        if (GLASS) {
+            // Only for the text color. The glass has the colors of the page behind it and of the theme.
+            DARK_BACKGROUND_COLOR = Color.BLACK;
+            LIGHT_BACKGROUND_COLOR = Color.WHITE;
+            STROKE_COLOR = 0;
+            CORNER_RADIUS = Dim.dp(loadCornerRadius());
+        } else if (CUSTOM_THEME) {
             DARK_BACKGROUND_COLOR = loadColor(Settings.CUSTOM_SNACKBAR_COLOR_DARK);
             LIGHT_BACKGROUND_COLOR = loadColor(Settings.CUSTOM_SNACKBAR_COLOR_LIGHT);
             STROKE_COLOR = loadColor(Settings.CUSTOM_SNACKBAR_STROKE_COLOR);
@@ -166,7 +183,7 @@ public final class SnackbarPatch {
                 try {
                     // The theme can change while the snackbar is kept.
                     final int backgroundColor = getBackgroundColor();
-                    view.setBackground(createBackground(backgroundColor));
+                    view.setBackground(GLASS ? glassOf(view) : createBackground(backgroundColor));
                     if (view instanceof ViewGroup group) {
                         setContentColors(group, getTextColor(backgroundColor));
                     }
@@ -201,7 +218,11 @@ public final class SnackbarPatch {
 
             // The Litho component draws over this background, which then shows only
             // where the corners of the component are rounder than the outline.
-            snackbar.setBackgroundColor(getBackgroundColor());
+            if (GLASS) {
+                snackbar.setBackground(glassOf(snackbar));
+            } else {
+                snackbar.setBackgroundColor(getBackgroundColor());
+            }
             if (Color.alpha(STROKE_COLOR) != 0) {
                 GradientDrawable stroke = new GradientDrawable();
                 stroke.setCornerRadius(CORNER_RADIUS);
@@ -235,6 +256,9 @@ public final class SnackbarPatch {
             View host = getDrawableView(drawable);
             if (host != null && host.getParent() instanceof View lithoView
                     && lithoView.getParent() == snackbar) {
+                if (GLASS) {
+                    return Color.TRANSPARENT;
+                }
                 // The theme patch replaces some exact colors after this hook, such as the gray
                 // backgrounds of the dark theme. The lowest bit of blue is not visible.
                 return getBackgroundColor() ^ 1;
@@ -317,6 +341,37 @@ public final class SnackbarPatch {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "setLithoTextDrawColor failure", ex);
+        }
+    }
+
+    /**
+     * @return The glass of the snackbar, which is kept while the snackbar is shown again.
+     */
+    private static Drawable glassOf(View snackbar) {
+        if (snackbar.getBackground() instanceof GlassCapsuleDrawable glass) {
+            glass.updateStyle();
+            return glass;
+        }
+        Logger.printDebug(() -> "Glass snackbar applied to: " + snackbar.getClass().getSimpleName());
+        return new GlassCapsuleDrawable(snackbar, new GlassHost(snackbar), 1);
+    }
+
+    /**
+     * Draws the page behind a snackbar as its glass.
+     */
+    private static final class GlassHost extends PageGlassHost {
+        GlassHost(View snackbar) {
+            super(snackbar);
+        }
+
+        @Override
+        public float getCornerRadius(RectF capsule) {
+            return Math.min(CORNER_RADIUS, capsule.height() / 2);
+        }
+
+        @Override
+        public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsule) {
+            return LiquidGlassNavBar.draw(LiquidGlassSettings.SNACKBAR, drawable, this, canvas, capsule);
         }
     }
 

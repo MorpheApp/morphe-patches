@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Flytta uppåt</string>
   <string name="morphe_settings_move_down">Flytta nedåt</string>
   <string name="morphe_settings_color_invalid">Ogiltig färg</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Inte ett nummer: %s</string>
   <string name="morphe_settings_restart_title">Omstart krävs</string>
   <string name="morphe_settings_restart_dialog_message">Starta om appen för att denna ändring ska träda i kraft</string>
   <string name="morphe_settings_restart">Starta om</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Sök i inställningar</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s av %2$s på</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Beror på: %s</string>
+  <string name="morphe_settings_depends_on_title">Beror på</string>
   <string name="morphe_settings_search_bar_hint">Sök i %s</string>
   <string name="morphe_settings_search_idle_description">Sök i Morphe-inställningar</string>
   <string name="morphe_settings_screen_info_title">Om</string>
@@ -100,7 +105,7 @@ Privata data fungerar som ett lösenord och bör aldrig delas"</string>
   <string name="morphe_settings_copy_too_large_title">Inställningarna är för stora för att kopieras</string>
   <string name="morphe_settings_copy_too_large_message">"Dina inställningar är för stora för att vissa tangentbord ska kunna kopiera dem, och delar av inställningarna kan gå förlorade.
 
-Exportera inställningarna till en fil för att spara alla, eller kopiera utan de största inställningarna."</string>
+Exportera inställningarna till en fil för att spara alla, eller kopiera utan de största inställningarna"</string>
   <string name="morphe_settings_copy_without_large">Kopiera utan största</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Inställningar kopierade, exklusive: %s</string>
@@ -252,7 +257,7 @@ Uppdatera MicroG till den senaste versionen v%2$s"</string>
 
 %s
 
-Tryck för att avinstallera den, öppna sedan den här appen igen och installera MicroG RE"</string>
+Tryck för att avinstallera den, öppna sedan den här appen igen och installera Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Avinstallera</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG har inte behörighet att köras i bakgrunden.
@@ -376,7 +381,7 @@ Om du vill ha den mest problemfria upplevelsen &lt;b&gt;avinstallerar&lt;/b&gt; 
   <string name="morphe_settings_assistant_model_download_failed">Nedladdningen misslyckades. Kontrollera anslutningen och försök igen</string>
   <string name="morphe_settings_assistant_model_no_space">Otillräckligt lagringsutrymme. Nedladdningen kräver %s ledigt</string>
   <string name="morphe_settings_assistant_no_match">Morphe kan inte göra det än</string>
-  <string name="morphe_settings_assistant_reason_match">Matchar ”%s”</string>
+  <string name="morphe_settings_assistant_reason_match">Matchar \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Nämnd av %s ovan</string>
   <string name="morphe_settings_assistant_more">Andra inställningar som kan hjälpa</string>
   <string name="morphe_settings_assistant_builtin_header">I %s:s egna inställningar</string>

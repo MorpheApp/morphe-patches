@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Bog suas</string>
   <string name="morphe_settings_move_down">Bog síos</string>
   <string name="morphe_settings_color_invalid">Dath neamhbhailí</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Ní uimhir é: %s</string>
   <string name="morphe_settings_restart_title">Atosú ag teastáil</string>
   <string name="morphe_settings_restart_dialog_message">Atosaigh an aip chun go dtiocfaidh an t-athrú seo i bhfeidhm.</string>
   <string name="morphe_settings_restart">Atosaigh</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Socruithe cuardaigh</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s de %2$s ar siúl</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Ag brath ar: %s</string>
+  <string name="morphe_settings_depends_on_title">Ag brath ar</string>
   <string name="morphe_settings_search_bar_hint">Cuardaigh %s</string>
   <string name="morphe_settings_search_idle_description">Cuardaigh socruithe Morphe</string>
   <string name="morphe_settings_screen_info_title">Maidir</string>
@@ -100,7 +105,7 @@ Tá sonraí príobháideacha cosúil le pasfhocal, agus níor cheart iad a roinn
   <string name="morphe_settings_copy_too_large_title">Socruithe ró-mhór le cóipeáil</string>
   <string name="morphe_settings_copy_too_large_message">"Tá do shocruithe ró-mhór le go bhféadfaidh méarchláir áirithe iad a chóipeáil, agus d’fhéadfadh cuid de na socruithe a bheith caillte.
 
-Easpórtáil na socruithe chuig comhad chun iad go léir a shábháil, nó déan cóip gan na socruithe is mó."</string>
+Easpórtáil na socruithe chuig comhad chun iad go léir a shábháil, nó déan cóip gan na socruithe is mó"</string>
   <string name="morphe_settings_copy_without_large">Cóipeáil gan an ceann is mó</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Socruithe cóipeáilte, gan na nithe seo a áireamh: %s</string>
@@ -239,11 +244,11 @@ D’imigh an t-iompar níos luaithe sa chuardach, mar sin d’fhéadfadh níos m
   <string name="microg_toast_not_installed_message">Níl MicroG suiteáilte. Suiteáil é.</string>
   <string name="microg_dialog_title">Gníomh ag teastáil</string>
   <string name="microg_dialog_old_microg_title">Tá MicroG nua riachtanach</string>
-  <string name="microg_dialog_old_microg_message">"Tá an feidhmchlár seo ag teastáil an MicroG nua anois, agus ní heiríonn sé níos mó leis an MicroG sean atá suite ag an gcúpla.
+  <string name="microg_dialog_old_microg_message">"Teastaíonn an MicroG nua ón bhfeidhmchlár seo anois, agus ní oibríonn sé níos mó leis an MicroG sean atá suiteáilte agat.
 
-Ní féidir leis an MicroG sean nuashonrú go dtí an leagan nua. Tapáil chun an suíomh Gréasáin a oscailt, ansin íoslaigh agus suiteáil an MicroG nua.
+Ní féidir leis an MicroG sean nuashonrú go dtí an leagan nua. Tapáil chun an suíomh Gréasáin a oscailt, ansin íoslódáil agus suiteáil an MicroG nua.
 
-Ná dírsealaigh an MicroG sean ar dtús, ionas go féidir do na cuntasaí a chóipeáil go dtí an MicroG nua"</string>
+Ná díshuiteáil an MicroG sean ar dtús, ionas go féidir do chuntais a chóipeáil go dtí an MicroG nua"</string>
   <string name="microg_dialog_outdated_message">"Tá do MicroG v%1$s as dáta agus d’fhéadfadh fadhbanna a bheith mar thoradh air.
 
 Déan MicroG a nuashonrú go dtí an leagan is déanaí, v%2$s, le do thoil."</string>
@@ -252,7 +257,7 @@ Déan MicroG a nuashonrú go dtí an leagan is déanaí, v%2$s, le do thoil."</s
 
 %s
 
-Tapáil chun é a dhíshuiteáil, ansin athoscail an aip seo agus suiteáil MicroG RE"</string>
+Tapáil chun é a dhíshuiteáil, ansin athoscail an aip seo agus suiteáil Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Díshuiteáil</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"Níl cead ag MicroG rith sa chúlra.
@@ -376,7 +381,7 @@ Más mian leat an taithí is saoire, ansin &lt;b&gt;díshuiteáil&lt;/b&gt; seo 
   <string name="morphe_settings_assistant_model_download_failed">Theip ar an íoslódáil. Seiceáil do nasc agus bain triail as arís</string>
   <string name="morphe_settings_assistant_model_no_space">Gan dóthain spáis stórála. Tá %s de spás saor ag teastáil don íoslódáil</string>
   <string name="morphe_settings_assistant_no_match">Ní féidir le Morphe é sin a dhéanamh go fóill</string>
-  <string name="morphe_settings_assistant_reason_match">Meaitseálann “%s”</string>
+  <string name="morphe_settings_assistant_reason_match">Meaitseálann \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Luaite ag %s thuas</string>
   <string name="morphe_settings_assistant_more">Socruithe eile a d’fhéadfadh cabhrú</string>
   <string name="morphe_settings_assistant_builtin_header">I socruithe %s féin</string>

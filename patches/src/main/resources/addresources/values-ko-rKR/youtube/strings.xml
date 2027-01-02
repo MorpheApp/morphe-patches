@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">이 동영상에서 \'질문하기\'를 열 수 없습니다</string>
   <string name="morphe_ask_summarize_flyout_menu_title">메뉴 구성요소에 \'질문하기\' 항목 추가하기</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">피드 메뉴 구성요소에 동영상을 요약할 수 있는 \'질문하기\' 항목을 추가합니다</string>
-  <string name="morphe_ask_summarize_loading">동영상 요약 중...</string>
+  <string name="morphe_ask_summarize_loading">동영상을 요약하는 중…</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">\'질문하기\'는 사용자 계정 또는 현재 국가에서 사용할 수 없습니다</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 및 VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 및 AV1</string>
   <string name="morphe_cast_ad_free_failed">%s로 캐스트할 수 없습니다</string>
+  <string name="morphe_cast_ad_free_min_quality_title">최소 캐스트 화질</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">가능한 경우 이 화질 또는 그 이상의 화질을 사용합니다. 설정값이 높을수록 버퍼링이 발생할 수 있습니다</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">최소 제한 없음</string>
   <string name="morphe_cast_ad_free_no_streams">이 동영상은 광고 없이 캐스팅할 수 없습니다. 라이브 스트림은 지원되지 않습니다</string>
   <string name="morphe_cast_ad_free_notification_channel">광고 없이 캐스트</string>
   <string name="morphe_cast_ad_free_pause">일시 정지</string>
@@ -73,6 +76,10 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">%s에 맞는 비디오 준비 중</string>
   <string name="morphe_cast_ad_free_quality_title">화질</string>
   <string name="morphe_cast_ad_free_quality_summary">캐스트 기기로 최고 화질이 전송됩니다. 네트워크 속도가 느리면 더 낮은 화질로 재생됩니다</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">캐스팅 중 프리버퍼링</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">지연 시간이 긴 연결에서 화질 저하를 줄이기 위해 최대 20초 앞까지 로드합니다. 탐색 시 추가 데이터가 사용될 수 있습니다</string>
+  <string name="morphe_cast_ad_free_speakers_title">Cast 메뉴에 스피커 표시</string>
+  <string name="morphe_cast_ad_free_speakers_summary">Cast 스피커, 스테레오 쌍 및 스피커 그룹도 목록에 표시됩니다. 하나를 선택하면 동영상의 오디오만 재생됩니다</string>
   <string name="morphe_cast_ad_free_stop">캐스팅 중지</string>
   <string name="morphe_disable_tv_autoconnect_title">TV 자동 연결 비활성화</string>
   <string name="morphe_disable_tv_autoconnect_summary">동일한 계정으로 동영상을 재생 중인 TV에 앱이 자동으로 연결되지 않으며, TV 리모컨이 열리지 않습니다</string>
@@ -95,6 +102,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_search_sort_relevance">관련성순</string>
   <string name="morphe_channel_search_sort_shortest">짧은순</string>
   <!-- Results sheet of channel search and playlist search. -->
+  <string name="morphe_search_results_other">기타 결과</string>
   <string name="morphe_search_results_show_more">자세히 보기</string>
   <!-- interaction.commentsearch.commentSearchPatch -->
   <string name="morphe_comment_search_title">댓글 검색</string>
@@ -111,6 +119,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_title">댓글 복사</string>
   <string name="morphe_copy_comments_summary">댓글을 길게 탭하여 복사할 수 있도록 합니다</string>
   <string name="morphe_copy_comments_success">댓글이 클립보드에 복사되었습니다</string>
+  <string name="morphe_copy_post_text_title">게시물 텍스트 복사</string>
+  <string name="morphe_copy_post_text_summary">게시물을 길게 누르면 일부를 선택하는 대신 전체 텍스트가 복사됩니다</string>
   <string name="morphe_copy_select_text_title">설명 및 게시물 텍스트 선택하기</string>
   <string name="morphe_copy_select_text_summary">동영상 설명이나 게시물을 길게 탭하면 원하는 부분을 선택하여 복사할 수 있습니다</string>
   <string name="morphe_copy_select_text_copy_all">모두 복사</string>
@@ -160,7 +170,9 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_download_audio_language_title">선호하는 오디오 다운로드 언어 설정</string>
   <string name="morphe_download_audio_language_summary">해당 언어의 오디오 트랙이 없는 동영상은 기본 트랙으로 저장됩니다</string>
   <string name="morphe_download_audio_language_summary_default">동영상의 기본 오디오 트랙으로 저장됩니다</string>
+  <string name="morphe_download_audio_language_summary_original">다운로드 시 더빙 버전 대신 동영상의 원본 오디오 트랙이 저장됩니다</string>
   <string name="morphe_download_audio_language_entry_default">기본 오디오 트랙</string>
+  <string name="morphe_download_audio_language_entry_original">원본 언어</string>
   <string name="morphe_download_quality_about_title">1080p를 사용할 수 없음</string>
   <string name="morphe_download_quality_about_summary">앱 내 다운로드에서 1080p를 제공하지 않는 경우, 고급 설정에서 \'기기 치수 모방\'을 켜세요</string>
   <string name="morphe_export_video_download_load_failed">동영상 형식을 불러올 수 없습니다</string>
@@ -200,6 +212,9 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_feed_long_press_menu_summary">피드 동영상에서 아무 곳이나 길게 탭하면 해당 동영상 메뉴가 열립니다</string>
   <string name="morphe_feed_watch_later_button_title">썸네일에 \'나중에 볼 동영상에 저장\' 버튼 표시하기</string>
   <string name="morphe_feed_watch_later_button_summary">피드 동영상의 썸네일에 \'나중에 보기\' 버튼이 표시되며, 동영상이 저장된 경우 체크 표시가 나타납니다. 이 버튼을 탭하면 동영상을 저장하거나 제거하며, 길게 누르면 \'재생목록에 저장\' 메뉴가 열립니다</string>
+  <!-- interaction.flyoutorder.feedFlyoutOrderPatch -->
+  <string name="morphe_feed_flyout_order_title">피드 동영상 메뉴 순서</string>
+  <string name="morphe_feed_flyout_order_summary">항목을 드래그하여 피드의 동영상 플라이아웃 메뉴 순서를 변경하세요</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">진동 피드백</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">챕터 진동 피드백 비활성화하기</string>
@@ -239,6 +254,7 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">화면을 길게 탭하여 스와이프 제스처를 사용합니다</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">화면을 길게 탭하여 스와이프 끄기</string>
   <string name="morphe_hold_gesture_screen_unlock">잠금 해제하려면 탭하세요</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">슬라이드하여 탐색 기능이 켜져 있는 동안에는 사용되지 않습니다</string>
   <string name="morphe_hold_gesture_speed_max_title">최고 속도</string>
   <string name="morphe_hold_gesture_speed_max_summary">드래그로 설정 가능한 최고 속도 (최대 8배)</string>
   <string name="morphe_hold_gesture_speed_min_title">최저 속도</string>
@@ -289,6 +305,41 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">Control 키만 눌렀을 때 앱 자체의 바로가기 목록이 열립니다. 이 기능을 끄면 더 이상 열리지 않습니다. Control 키는 여전히 바로가기 조합의 일부로 작동합니다</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">플레이어 컨트롤 숨기기</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">버튼 대신 키보드를 사용했으므로, 바로가기로 일시정지하거나 탐색할 때 플레이어 컨트롤이 나타나지 않게 합니다</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <string name="morphe_live_stream_calendar_title">실시간 스트림을 캘린더에 추가하기</string>
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+  <string name="morphe_live_stream_calendar_summary">예정된 실시간 스트림에서 \'알림 받기\'를 탭하면 캘린더에 추가할 수 있고, 알림을 끄면 삭제할 수 있습니다</string>
+  <string name="morphe_live_stream_calendar_access_allow">허용</string>
+  <string name="morphe_live_stream_calendar_access_first">먼저 캘린더 액세스를 허용하세요</string>
+  <string name="morphe_live_stream_calendar_access_message">다음으로 캘린더를 선택하세요</string>
+  <string name="morphe_live_stream_calendar_access_settings">권한을 열고 캘린더를 허용하세요</string>
+  <string name="morphe_live_stream_calendar_access_title">캘린더 액세스 필요</string>
+  <string name="morphe_live_stream_calendar_add">추가</string>
+  <string name="morphe_live_stream_calendar_add_duplicate">중복 추가</string>
+  <string name="morphe_live_stream_calendar_add_title">캘린더에 추가</string>
+  <string name="morphe_live_stream_calendar_added">\'%s\'에 추가</string>
+  <string name="morphe_live_stream_calendar_already_added">이미 추가됨</string>
+  <string name="morphe_live_stream_calendar_another_message">이 스트림은 이미 %s에 있습니다</string>
+  <string name="morphe_live_stream_calendar_another_title">다른 캘린더에 추가하시겠습니까?</string>
+  <string name="morphe_live_stream_calendar_change">변경</string>
+  <string name="morphe_live_stream_calendar_choose_title">캘린더 선택</string>
+  <string name="morphe_live_stream_calendar_duplicate_message">이 스트림을 다시 추가하면 중복 이벤트가 생성됩니다</string>
+  <string name="morphe_live_stream_calendar_duplicate_title">이미 이 캘린더에 있습니다</string>
+  <string name="morphe_live_stream_calendar_edited_message">이 이벤트는 YouTube에서 추가된 후 수정되었습니다. 더 이상 필요하지 않은지 확인하세요</string>
+  <string name="morphe_live_stream_calendar_failed">캘린더를 변경할 수 없습니다</string>
+  <string name="morphe_live_stream_calendar_linked_message">이 이벤트는 스트림에 연결되지만 직접 만든 이벤트일 수 있습니다. 삭제하기 전에 확인하세요</string>
+  <string name="morphe_live_stream_calendar_no_calendar">추가할 캘린더를 찾을 수 없습니다</string>
+  <string name="morphe_live_stream_calendar_no_start_time">스트림 시작 시간을 찾을 수 없습니다</string>
+  <string name="morphe_live_stream_calendar_open_app">캘린더 앱 열기</string>
+  <string name="morphe_live_stream_calendar_original_time">원본 시간</string>
+  <string name="morphe_live_stream_calendar_original_title">원본 제목</string>
+  <string name="morphe_live_stream_calendar_remove">제거</string>
+  <string name="morphe_live_stream_calendar_remove_another_title">다른 것도 삭제하시겠습니까?</string>
+  <string name="morphe_live_stream_calendar_remove_title">캘린더에서 제거</string>
+  <string name="morphe_live_stream_calendar_remove_unsure_title">이 이벤트를 제거하시겠습니까?</string>
+  <string name="morphe_live_stream_calendar_removed">캘린더에서 제거됨</string>
+  <string name="morphe_live_stream_calendar_stream_time">스트림 시간</string>
+  <string name="morphe_live_stream_calendar_stream_title">스트림 제목</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">연속 횟수</string>
   <string name="morphe_loop_count_screen_summary">다음 동영상이 재생되기 전까지 동영상을 몇 번 연속할지 선택하세요</string>
@@ -363,6 +414,10 @@ Discord 계정으로 로그인해야 합니다"</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">이동 중 모드</string>
   <string name="morphe_on_the_go_video_mode">비디오 모드로 전환</string>
+  <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
+  <string name="morphe_feed_menu_open_channel_title">피드 동영상 메뉴에 채널 열기 표시</string>
+  <string name="morphe_feed_menu_open_channel_summary">피드의 동영상 플라이아웃 메뉴에 채널 열기 항목을 추가합니다</string>
+  <string name="morphe_feed_menu_open_channel_item">채널 열기</string>
   <!-- interaction.pictureinpicture.changePipActionsPatch -->
   <string name="morphe_pip_actions_screen_title">PIP 모드 작업</string>
   <string name="morphe_pip_actions_screen_summary">PIP 모드에서 표시되는 버튼을 변경할 수 있습니다</string>
@@ -461,7 +516,14 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_save_to_playlist_search_hint">재생목록 검색</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">포스트 이미지를 전체 화면으로 열기</string>
-  <string name="morphe_open_post_images_fullscreen_summary">포스트의 이미지를 탭하면 피드 대신 전체 화면으로 열립니다</string>
+  <string name="morphe_open_post_images_fullscreen_summary">게시물의 이미지를 탭하면 피드나 커뮤니티 대신 전체 화면으로 열립니다</string>
+  <string name="morphe_open_post_images_fullscreen_failed">이미지를 불러올 수 없습니다</string>
+  <string name="morphe_feed_post_text_title">커뮤니티 탭 게시물의 텍스트</string>
+  <string name="morphe_feed_post_text_entry_default">기본값</string>
+  <string name="morphe_feed_post_text_entry_expand">탭하면 커뮤니티를 여는 대신 텍스트를 확장하거나 축소합니다</string>
+  <string name="morphe_feed_post_text_entry_full">전체 텍스트 보기</string>
+  <string name="morphe_disable_post_card_community_navigation_title">커뮤니티 선반 게시물 탭 비활성화</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">커뮤니티 선반의 게시물을 탭해도 커뮤니티가 열리지 않습니다. 선반의 제목을 탭하여 여세요</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">게시물 이미지 다운로드하기</string>
   <string name="morphe_post_image_download_summary">이미지 또는 GIF가 포함된 게시물의 공유 버튼 옆에 다운로드 버튼이 표시되며, 해당 게시물의 메뉴에도 다운로드 항목이 추가됩니다</string>
@@ -524,14 +586,17 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">핸들 크기</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">재생바에 맞추기</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">원본 크기</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">전체 화면 썸네일 크기 별도 설정</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">전체 화면에서 다른 썸네일 크기 사용</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">전체 화면 썸네일 크기</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">세밀한 탐색 제스처 비활성화하기</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">재생바를 길게 탭하고 위로 스와이프했을 경우에 활성화되는 세밀한 탐색 모드를 비활성화합니다</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">미리보기를 위해 썸네일을 스크러빙하세요</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">피드 동영상 썸네일을 잠시 누른 상태에서 옆으로 드래그하여 동영상을 미리 보고 선택한 시점에서 열 수 있습니다. 썸네일 밖에서 위나 아래로 밀면 취소됩니다</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">스크러빙 시 동영상 열기</string>
-  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">썸네일 스크러빙을 멈췄을 때 선택한 시간부터 동영상을 엽니다. 미리보기만 하려면 이 설정을 끄세요</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_summary">피드 동영상 썸네일을 잠시 누른 상태에서 옆으로 드래그하면 동영상을 미리 볼 수 있습니다. 떼었을 때 동영상이 열리면, 썸네일 바깥쪽에서 위나 아래로 밀어 취소하세요</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">미리보기만 하기</string>
+  <string name="morphe_feed_thumbnail_scrub_mode_entry_open">미리보고 선택한 시간부터 동영상 열기</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">떼어서 취소</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">슬라이드하여 탐색 활성화하기</string>
@@ -631,6 +696,8 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_volume_boost_title">볼륨 부스트</string>
   <string name="morphe_volume_boost_summary">최대 볼륨을 넘어서 위로 스와이프하면 볼륨이 더 커지지만, 큰 소리의 오디오가 왜곡될 수 있습니다</string>
   <!-- layout.animations.forceAnimationsPatch -->
+  <string name="morphe_animate_search_cursor_title">검색창 커서 애니메이션</string>
+  <string name="morphe_animate_search_cursor_summary">커서가 깜빡이는 대신 타이핑할 때 부드럽게 움직이며 서서히 사라집니다</string>
   <string name="morphe_force_animations_title">애니메이션 강제로 활성화하기</string>
   <string name="morphe_force_animations_entry_default">기본값</string>
   <string name="morphe_force_animations_entry_always_on">항상 켜짐</string>
@@ -649,8 +716,39 @@ Discord 계정으로 로그인해야 합니다"</string>
   <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
   <string name="morphe_header_logo_entry_5">사용자 정의</string>
   <!-- layout.buttons.action.hideVideoActionButtonsPatch -->
-  <string name="morphe_action_buttons_screen_summary">동영상 플레이어 세로 모드와 전체 화면 모드에서 표시할 작업 버튼을 설정할 수 있습니다</string>
+  <string name="morphe_action_buttons_screen_summary">세로 모드 버튼을 설정하고 세로 모드 및 전체 화면 모드에서 표시할 버튼을 선택하세요</string>
   <string name="morphe_portrait_buttons">세로 모드 버튼</string>
+  <string name="morphe_customize_portrait_buttons_title">세로 모드 버튼 설정</string>
+  <string name="morphe_show_action_bar_subscribers_title">구독자 수 표시</string>
+  <string name="morphe_show_action_bar_subscribers_summary">채널의 구독자 수를 표시하며, 앱에 해당 정보가 없는 경우 YouTube에서 로드합니다. 버튼이 한 줄로 유지되지 않는 한 클래식 2행 비디오 작업 표시줄 레이아웃을 사용합니다</string>
+  <!-- The placeholder is a short count, such as 1.25M. -->
+  <string name="morphe_action_button_subscribers">구독자 %s명</string>
+  <string name="morphe_action_button_subscribers_one">구독자 %s명</string>
+  <string name="morphe_portrait_subscribers_suffix_title">구독자 접미사 표시</string>
+  <string name="morphe_portrait_subscribers_suffix_summary">구독자 수 뒤에 \'구독자\'라는 단어를 추가합니다. 예: 1.25M 구독자</string>
+  <string name="morphe_portrait_single_row_title">세로 모드 버튼을 한 줄로 유지</string>
+  <string name="morphe_portrait_single_row_summary">클래식 한 줄 비디오 작업 표시줄 레이아웃을 사용하여 채널 아바타, 구독 버튼 또는 종 모양 아이콘, 작업 버튼을 하나의 스크롤 가능한 줄에 표시합니다. 구독자 수는 구독 버튼 또는 종 모양 아이콘 아래에 표시됩니다</string>
+  <string name="morphe_compact_portrait_single_row_title">한 줄 간격 줄이기</string>
+  <string name="morphe_compact_portrait_single_row_summary">채널 아바타, 구독 버튼 또는 종 모양 아이콘, 작업 버튼 사이의 간격을 좁힙니다</string>
+  <string name="morphe_portrait_subscriber_count_position_title">구독자 수 위치 (두 줄)</string>
+  <string name="morphe_portrait_subscriber_count_position_name">채널 이름 옆</string>
+  <string name="morphe_portrait_subscriber_count_position_side">구독 또는 알림벨 옆</string>
+  <string name="morphe_portrait_subscriber_count_position_under">구독 또는 알림벨 아래</string>
+  <string name="morphe_portrait_rating_shape_title">좋아요 및 싫어요 컨테이너 모양</string>
+  <string name="morphe_portrait_subscribe_shape_title">구독 및 알림벨 버튼 모양</string>
+  <string name="morphe_compact_portrait_bell_title">콤팩트 알림벨</string>
+  <string name="morphe_compact_portrait_bell_summary">알림 벨을 더 좁게 만들고, 넓은 화살표 위에 더 큰 벨 아이콘을 배치합니다</string>
+  <string name="morphe_portrait_control_rounded">둥근 직사각형</string>
+  <string name="morphe_portrait_control_rectangle">직사각형</string>
+  <string name="morphe_compact_action_button_spacing_title">버튼 간격 줄이기</string>
+  <string name="morphe_compact_action_button_spacing_summary">좋아요 및 싫어요 뒤의 간격을 포함하여 작업 버튼 사이의 거리를 좁힙니다</string>
+  <string name="morphe_hide_action_button_labels_title">작업 버튼 라벨 숨기기</string>
+  <string name="morphe_hide_action_button_labels_summary">다운로드, 저장 및 신고와 같은 버튼의 아이콘만 표시합니다. 좋아요 수와 메뉴의 라벨은 유지됩니다</string>
+  <string name="morphe_portrait_button_shape_title">버튼 모양</string>
+  <string name="morphe_portrait_button_shape_entry_1">원본</string>
+  <string name="morphe_portrait_button_shape_entry_2">원</string>
+  <string name="morphe_portrait_button_shape_entry_3">라운드 스퀘어</string>
+  <string name="morphe_portrait_button_shape_entry_4">정사각형</string>
   <string name="morphe_disable_like_subscribe_glow_title">빛나는 \'좋아요\' / \'구독\' 비활성화하기</string>
   <string name="morphe_disable_like_subscribe_glow_summary">크리에이터가 좋아요 및 구독 버튼을 언급할 경우에 해당 버튼이 빛나지 않도록 합니다</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
@@ -722,6 +820,8 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"'내 페이지' 탭을 포함한 하단바 메뉴가 완전히 숨겨집니다
 
 설정에 접근하려면, '탐색 → 툴바 → 설정 버튼 표시하기'를 통해 설정 버튼을 활성화하세요"</string>
+  <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_messages_button_title">메시지 버튼 숨기기</string>
   <string name="morphe_hide_navigation_new_content_dot_title">새 콘텐츠 알림점 숨기기</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">알림 버튼 숨기기</string>
@@ -748,6 +848,8 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_navigation_bar_glass_bottom_margin_summary">글래스 내비게이션 바와 화면 하단 또는 시스템 내비게이션 사이의 간격을 조정합니다</string>
   <string name="morphe_navigation_bar_glass_edge_title">글래스 내비게이션 바 테두리</string>
   <string name="morphe_navigation_bar_glass_edge_summary">글래스 내비게이션 바 주변에 빛나는 테두리를 그립니다</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_title">글래스 플레이어 컨트롤 가장자리 일치</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_summary">유리 효과가 적용된 하단바의 테두리를 유리 효과가 적용된 플레이어 컨트롤의 테두리처럼 얇고 균일한 선으로 그립니다</string>
   <string name="morphe_navigation_bar_glass_opacity_summary">글래스 하단바의 투명도를 설정할 수 있습니다 (0: 완전 투명, 100: 완전 불투명)</string>
   <string name="morphe_navigation_bar_glass_round_title">라운드 글래스 하단바</string>
   <string name="morphe_navigation_bar_glass_round_summary">글래스 미니 플레이어처럼 모서리가 있는 대신, 글래스 하단바의 양 끝을 둥글게 만듭니다</string>
@@ -764,7 +866,6 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_show_downloads_button_title">오프라인 저장 버튼 표시</string>
   <string name="morphe_show_history_button_title">기록 버튼 표시</string>
   <string name="morphe_show_search_button_title">검색 버튼 표시하기</string>
-  <string name="morphe_show_settings_button_type_summary">활성화하면 버튼을 탭했을 경우에 Morphe 설정이 열리고, 길게 탭했을 경우에 YouTube 설정이 열립니다. 비활성화하면 작업이 반대로 바뀝니다</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">\'나중에 볼 동영상\' 버튼 표시하기</string>
   <string name="morphe_swap_create_with_notifications_button_title">만들기 버튼과 알림 버튼의 위치 교환하기</string>
@@ -774,10 +875,10 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_you_button_account_switcher_title">계정 전환기 바로가기</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">\'나\' 버튼을 길게 눌러 계정 전환기를 여세요</string>
-  <string name="morphe_hide_account_picture_title">계정 사진 숨기기</string>
-  <string name="morphe_hide_account_picture_summary">\'나\' 탭의 프로필 사진을 일반 계정 아이콘으로 바꿉니다</string>
-  <string name="morphe_hide_account_picture_as_library_title">탭을 \'보관함\'으로 표시</string>
-  <string name="morphe_hide_account_picture_as_library_summary">\'나\' 탭의 프로필 사진을 동영상 보관함 아이콘으로 바꾸고, 탭 이름을 \'보관함\'으로 표시합니다</string>
+  <string name="morphe_you_tab_icon_title">\'나\' 버튼 아이콘</string>
+  <string name="morphe_you_tab_icon_entry_account_picture">계정 사진</string>
+  <string name="morphe_you_tab_icon_entry_generic">일반 계정 아이콘</string>
+  <string name="morphe_you_tab_icon_entry_library">동영상 보관함 아이콘이며, 버튼 이름은 \'보관함\'입니다</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">오버레이 버튼</string>
   <string name="morphe_overlay_buttons_screen_summary">동영상 플레이어에 표시할 버튼을 설정할 수 있습니다</string>
@@ -800,8 +901,21 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_player_top_buttons_background_title">상단 버튼 배경</string>
   <string name="morphe_player_top_buttons_background_summary">플레이어 상단 버튼 뒤에도 제어 버튼의 배경을 표시하여, 밝은 영상 위에서도 버튼이 잘 보이게 합니다</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+  <string name="morphe_glass_player_controls_screen_title">플레이어 컨트롤</string>
   <string name="morphe_glass_player_control_buttons_title">글래스 플레이어 컨트롤 배경</string>
-  <string name="morphe_glass_player_control_buttons_summary">플레이어 제어 버튼, 비디오 시간, 전체 화면 빠른 작업, SponsorBlock 건너뛰기 버튼 및 스와이프 제어 오버레이의 배경을 프로스티드 글래스로 그립니다. Android 12 이상이 필요합니다</string>
+  <string name="morphe_glass_player_control_buttons_summary">플레이어 컨트롤의 배경을 유리 형태로 그립니다. 아래에서 사용할 위치를 선택하세요. Android 12 이상이 필요합니다</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">플레이어 버튼</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">플레이어 버튼, 비디오 시간 및 탐색바 썸네일 텍스트를 글래스 스타일로 그립니다</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">미니플레이어 버튼</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">미니멀 미니플레이어의 버튼을 유리 형태로 그리며, 모든 미니플레이어의 버튼에 리퀴드 글래스를 적용할 수 있게 합니다</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">전체 화면 빠른 동작</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">전체 화면 빠른 동작을 글래스 스타일로 그립니다</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock 건너뛰기 버튼</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">SponsorBlock 건너뛰기 버튼을 글래스 스타일로 그립니다</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">스와이프 제어 오버레이</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">스와이프 제어 오버레이를 글래스 스타일로 그립니다</string>
+  <string name="morphe_glass_player_controls_heatmap_title">탐색바 히트맵</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">탐색 중에 표시되는 히트맵을 글래스 형태로 그립니다</string>
   <string name="morphe_glass_player_control_buttons_edge_title">글래스 플레이어 컨트롤 테두리</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">플레이어 컨트롤 글래스 주변에 라이트 테두리를 그립니다</string>
   <string name="morphe_glass_player_control_buttons_tint_title">글래스 플레이어 컨트롤 틴트</string>
@@ -826,6 +940,16 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_auto_captions_style_entry_4">음소거 시 표시</string>
   <string name="morphe_caption_known_audio_languages_title">알려진 언어</string>
   <string name="morphe_caption_known_audio_languages_summary">이해하는 언어의 자동 자막 숨기기</string>
+  <string name="morphe_caption_channel_memory_title">채널별 자막 기억하기</string>
+  <string name="morphe_caption_channel_memory_summary">일반 동영상에서 각 채널에 대해 설정한 자막 켜기/끄기 수동 선택 사항을 기억합니다. 저장된 선택 사항이 없는 채널은 자동 설정을 사용합니다</string>
+  <string name="morphe_caption_channel_memory_reset_title">채널 자막 선택 사항 초기화</string>
+  <string name="morphe_caption_channel_memory_reset_summary">현재 채널 또는 모든 채널에 대해 저장된 자막 선택 사항을 삭제</string>
+  <string name="morphe_caption_channel_memory_reset_message">현재 채널에 저장된 자막 선택 사항을 삭제하여 다시 자동 설정을 따르게 하시겠습니까, 아니면 모든 채널의 선택 사항을 삭제하시겠습니까?</string>
+  <string name="morphe_caption_channel_memory_current_channel">현재 채널</string>
+  <string name="morphe_caption_channel_memory_all_channels">모든 채널</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">현재 채널의 자막 선택 사항이 삭제되었습니다</string>
+  <string name="morphe_caption_channel_memory_reset_empty">저장된 채널 자막 선택 사항이 없습니다</string>
+  <string name="morphe_caption_channel_memory_reset_done">채널 자막 선택 사항이 삭제되었습니다</string>
   <string name="morphe_caption_regular_videos">일반 동영상</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">일반 동영상과 동일하게 설정</string>
   <string name="morphe_caption_link_shorts">Shorts에도 동일한 설정 적용</string>
@@ -873,51 +997,53 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_community_captions_error">커뮤니티 자막을 로드할 수 없습니다. 현재 자막이 유지됩니다</string>
   <string name="morphe_community_captions_ready">이 동영상에 커뮤니티 자막이 설정되었습니다</string>
   <string name="morphe_captions_about_automatic_visibility_title">자동 자막 표시 여부</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"기본 설정은 YouTube를 따릅니다. Shorts에 다른 모드를 선택하려면 '자동 자막'을 열고 \"Shorts에도 동일한 설정 적용\"을 끕니다. 각 탭에서 모드를 선택한 다음 '저장'을 탭하세요.
+  <string name="morphe_captions_about_automatic_visibility_summary">"기본 설정은 YouTube를 따릅니다. Shorts에 대해 다른 모드를 선택하려면 '자동 자막'을 열고 \"Shorts에 동일한 설정 사용\"을 끕니다. 각 탭에서 모드를 선택한 다음 저장 버튼을 누르세요
 
-CC 버튼은 현재 동영상의 표시 여부를 변경합니다. 다음 동영상에는 자동 설정이 적용됩니다."</string>
+CC 버튼은 현재 동영상의 표시 여부를 변경합니다. '채널별 자막 기억' 설정이 켜져 있으면 일반 동영상 선택 사항이 해당 채널에 저장되며 자동 설정을 무시합니다. 저장된 선택 사항이 없는 채널은 자동 설정을 사용합니다. 일반 동영상 모드를 변경하거나 '채널 자막 선택 초기화'를 사용하면 저장된 채널 선택 사항이 삭제됩니다"</string>
   <string name="morphe_captions_about_languages_title">언어 환경설정</string>
-  <string name="morphe_captions_about_languages_summary">"선호하는 언어를 우선순위 순으로 정렬하세요. 사용 가능한 첫 번째 선택지가 사용됩니다. 앱 언어는 현재 설정된 앱 언어를 따르며, 원본 동영상 언어는 고정된 언어보다 동영상을 따릅니다.
+  <string name="morphe_captions_about_languages_summary">"선호하는 언어를 우선순위 순으로 정렬하세요. 사용 가능한 첫 번째 선택지가 사용됩니다. 앱 언어는 현재 설정된 앱 언어를 따르며, 원본 동영상 언어는 고정된 언어보다 동영상을 따릅니다
 
-알고 있는 언어 설정 시, 현재 오디오 언어가 사용자가 이해하는 언어로 확인되면 자동으로 활성화된 자막이 숨겨집니다. 여기에는 지원되는 더빙 오디오가 포함됩니다.
+알고 있는 언어 설정은 현재 오디오 언어가 이해 가능한 언어로 확인될 때 자동으로 활성화된 자막을 숨깁니다. 여기에는 지원되는 더빙 오디오가 포함됩니다
 
-자동 번역 메뉴를 사용하여 즐겨찾기를 정렬하고 최근 언어 또는 추가 언어의 표시 여부를 선택하세요. 변경 사항을 저장한 후 종료하시기 바랍니다."</string>
+자동 번역 메뉴를 사용하여 즐겨찾기를 정렬하고 최근 언어 또는 추가 언어의 표시 여부를 선택하세요. 나가기 전에 언어 변경 사항을 저장하세요"</string>
   <string name="morphe_captions_about_bilingual_title">이중 언어 자막</string>
-  <string name="morphe_captions_about_bilingual_summary">"보조 언어를 선택하세요. 플레이어 메뉴에서 이중 언어 자막이 이미 켜져 있는 경우, 재시작 후 번역이 활성화될 수 있습니다.
+  <string name="morphe_captions_about_bilingual_summary">"보조 언어를 선택하세요. 플레이어 메뉴에서 이중 언어 자막이 이미 켜져 있는 경우, 재시작 후 번역이 활성화될 수 있습니다
 
-업로드된 트랙은 타이밍과 스타일이 유지됩니다. 트랙을 사용할 수 없거나 로드 속도가 느린 경우, Google 또는 Microsoft를 통해 어느 한 쪽 언어가 번역될 수 있습니다. 이 과정에서 자막 텍스트가 해당 서비스로 전송됩니다.
+업로드된 트랙은 타이밍과 스타일이 유지됩니다. 트랙을 사용할 수 없거나 로딩 속도가 느린 경우, Google 또는 Microsoft에 의해 어느 한쪽 언어가 번역될 수 있습니다. 이 과정에서 자막 텍스트가 해당 서비스로 전송됩니다
 
-상태 메시지를 통해 보조 언어가 준비 중인지 또는 사용할 수 없는지 확인할 수 있습니다"</string>
+'채널별 이중 언어 자막 기억'을 켜면, 플레이어 메뉴의 이중 언어 자막 설정이 다른 채널의 기본 설정은 변경하지 않고 해당 채널에 대해서만 저장됩니다. 선택 사항이 저장되지 않은 채널은 기본 설정을 유지합니다
+
+상태 메시지를 통해 두 번째 언어가 준비 중인지 또는 사용할 수 없는지 알 수 있습니다"</string>
   <string name="morphe_captions_about_stable_title">안정적인 자막 블록</string>
-  <string name="morphe_captions_about_stable_summary">"안정적인 자막 블록을 활성화하면 지원되는 자동 자막을 빈번하게 바뀌는 조각 대신 완전한 블록 단위로 읽을 수 있습니다. 블록은 탐색 후에도 원본 자막 타이밍을 따릅니다.
+  <string name="morphe_captions_about_stable_summary">"안정적인 자막 블록을 활성화하면 지원되는 자동 자막을 빈번하게 바뀌는 조각 대신 전체 블록으로 읽을 수 있습니다. 블록은 탐색 후를 포함하여 원본 자막 타이밍을 따릅니다
 
-타이밍이 허용하는 경우, 텍스트를 제거하거나 선택한 글꼴 크기를 줄이지 않고 두 줄 이내에 블록을 맞춥니다. 업로드된 자막은 원래 레이아웃을 유지합니다."</string>
+타이밍이 허용하는 경우, 텍스트를 삭제하거나 선택한 글꼴 크기를 줄이지 않고 블록을 두 줄 이내로 맞춥니다. 업로드된 자막은 원래 레이아웃을 유지합니다"</string>
   <string name="morphe_captions_about_appearance_title">디자인 및 레이아웃</string>
-  <string name="morphe_captions_about_appearance_summary">"플레이어 메뉴에서 자막 맞춤설정 또는 크기 및 스타일을 여십시오. 변경 사항은 자동으로 저장됩니다. 단일 및 이중 언어 프로필은 독립적입니다. 이중 언어 설정에서는 공유 스타일을 사용하거나 기본 및 보조 스타일을 별도로 맞춤설정할 수 있으며, 간격과 표시 순서는 공유됩니다
+  <string name="morphe_captions_about_appearance_summary">"플레이어 메뉴에서 자막 맞춤설정 또는 크기 및 스타일을 여세요. 변경 사항은 자동으로 저장됩니다. 단일 및 이중 언어 프로필은 독립적입니다. 이중 언어 설정에서는 공용 스타일을 사용하거나 기본 및 보조 스타일을 별도로 맞춤설정할 수 있으며, 간격과 표시 순서는 공용으로 유지됩니다.
 
-크기, 글꼴, 색상, 불투명도, 텍스트 테두리 및 배경을 조정하십시오. 자동 너비는 지원되는 Stable 블록에 대해 읽기 쉬운 너비를 선택하며, 수동 너비는 최대 너비를 설정합니다. 자동 위치는 플레이어의 배치를 유지합니다. 수동 위치는 전체 화면 검은색 바를 포함하여 안전한 플레이어 영역 내에서 일반 자막을 이동시킵니다. 자동 컨트롤을 끄면 마지막 수동 값으로 복원됩니다
+크기, 글꼴, 색상, 불투명도, 텍스트 가장자리 및 배경을 조정하세요. 자동 너비는 지원되는 안정적인 블록에 대해 읽기 쉬운 너비를 선택하며, 수동 너비는 최대값을 설정합니다. 자동 위치는 플레이어의 배치를 유지합니다. 수동 위치는 전체 화면 블랙 바를 포함하여 안전한 플레이어 영역 내에서 일반 자막을 이동시킵니다. 자동 제어를 끄면 마지막 수동 값으로 복원됩니다.
 
-대신 두 언어 모두에 Android 자막 스타일을 사용할 수 있습니다. Morphe 프로필은 저장됩니다. 게시자 배치가 우선 적용될 수 있습니다. 초기화를 통해 프로필에 적절한 범위를 선택할 수 있습니다"</string>
+대신 두 언어 모두에 Android 자막 스타일을 사용할 수 있습니다. Morphe 프로필은 저장된 상태로 유지됩니다. 게시자 설정 위치가 우선 적용될 수 있습니다. 초기화를 통해 프로필에 적절한 범위를 선택할 수 있습니다"</string>
   <string name="morphe_captions_about_publisher_title">게시자 서식</string>
-  <string name="morphe_captions_about_publisher_summary">"지원되는 업로드 자막은 글꼴, 상대적 텍스트 크기, 색상, 투명도, 배경, 텍스트 가장자리 및 배치를 유지하며, 한 줄 내의 차이점도 포함됩니다. 루비 문자, 세로 텍스트, 회전된 문자 및 팩트 텍스트는 지원되는 조합에 대해 보존됩니다.
+  <string name="morphe_captions_about_publisher_summary">"지원되는 업로드된 자막은 글꼴, 상대적 텍스트 크기, 색상, 투명도, 배경, 텍스트 가장자리 및 배치를 유지하며, 한 줄 내의 차이점도 포함됩니다. 지원되는 조합의 경우 루비 문자, 세로 텍스트, 회전된 문자 및 팩드 텍스트가 보존됩니다
 
-가라오케 및 애니메이션 변경 사항은 자막과 함께 제공된 타이밍을 따릅니다. 지원되지 않는 조합은 플레이어의 원래 렌더링 또는 읽기 쉬운 대체 옵션을 사용합니다."</string>
+가라오케 및 애니메이션 변경 사항은 자막과 함께 제공된 타이밍을 따릅니다. 지원되지 않는 조합은 플레이어의 원래 렌더링 또는 읽기 가능한 대체 옵션을 사용합니다"</string>
   <string name="morphe_captions_about_playback_title">재생 모드</string>
   <string name="morphe_captions_about_playback_summary">"탐색하거나 전체 화면으로 전환할 때 자막이 플레이어를 따라갑니다. PIP 자막 및 미니플레이어 자막을 사용하면 각 컴팩트 플레이어에서 자막을 계속 표시할 수 있습니다. 미니멀 바는 플레이어를 확장할 때까지 자막을 숨깁니다
 
 두 언어가 모두 표시되지 않는 경우 컴팩트 플레이어에는 기본 언어만 표시될 수 있습니다"</string>
   <string name="morphe_captions_about_limitations_title">제한 사항</string>
-  <string name="morphe_captions_about_limitations_summary">"자막 및 번역 가능 여부는 동영상과 선택한 서비스에 따라 다릅니다. 두 번째 언어가 나타나는 데 시간이 걸리거나 사용할 수 없을 수 있습니다.
+  <string name="morphe_captions_about_limitations_summary">"자막 및 번역 가능 여부는 동영상과 선택한 서비스에 따라 다릅니다. 두 번째 언어가 나타나는 데 시간이 걸리거나 사용할 수 없을 수 있습니다
 
-타이밍, 공간 또는 트랙 용량 문제로 안전한 그룹화가 불가능한 경우, 안정적인 블록이 두 줄을 초과하거나 플레이어의 원래 자막으로 돌아갈 수 있습니다.
+타이밍, 공간 또는 트랙 용량으로 인해 안전한 그룹화가 불가능한 경우, 안정적인 블록이 두 줄을 초과하거나 플레이어의 원래 자막으로 돌아갈 수 있습니다
 
-일부 겹치는 레이어, 가장자리 효과, 창 테두리 및 고급 타이포그래피는 부분적으로만 지원됩니다. 사용 가능한 기능은 YouTube 버전 및 재생 모드에 따라 다릅니다."</string>
+일부 겹치는 레이어, 가장자리 효과, 창 테두리 및 고급 타이포그래피는 부분적으로만 지원됩니다. 사용 가능한 기능은 YouTube 버전 및 재생 모드에 따라 다릅니다"</string>
   <string name="morphe_captions_about_community_title">커뮤니티 자막</string>
-  <string name="morphe_captions_about_community_summary">"커뮤니티 자막을 활성화하면 현재 비디오 ID를 사용하여 NekoCap에서 공개 트랙을 찾을 수 있습니다. 트랙이 검색되면 비디오의 자막 메뉴에 NekoCap이 표시됩니다. 언어와 번역가를 확인한 후, 다운로드하여 재생할 트랙을 선택하세요.
+  <string name="morphe_captions_about_community_summary">"커뮤니티 자막을 활성화하면 현재 동영상 ID를 사용하여 NekoCap에서 공개 트랙을 찾을 수 있습니다. 트랙이 발견되면 동영상의 자막 메뉴에 NekoCap이 나타납니다. 언어와 번역가를 확인한 후 트랙을 선택하여 다운로드하고 재생하세요.
 
-커뮤니티 자막은 YouTube CC가 꺼져 있거나 사용할 수 있는 YouTube 자막 트랙이 없는 경우에도 비디오 시간에 맞춰 재생됩니다. 중지하려면 '끄기' 또는 'NekoCap 끄기'를 사용하세요.
+커뮤니티 자막은 YouTube CC가 꺼져 있거나 YouTube 자막 트랙을 사용할 수 없는 경우에도 동영상 시간에 맞춰 재생됩니다. 중지하려면 '끄기' 또는 'NekoCap 끄기'를 사용하세요.
 
-검색 시 YouTube 쿠키나 계정 자격 증명이 아닌 비디오 ID만 전송됩니다. 자막 콘텐츠는 트랙을 선택한 후에만 다운로드됩니다. 이 실험적 기능은 Watch 플레이어용으로 설계되었으며 NekoCap 가용 여부에 따라 달라집니다."</string>
+검색 시에는 YouTube 쿠키나 계정 자격 증명이 아닌 동영상 ID만 전송됩니다. 자막 내용은 트랙을 선택한 후에만 다운로드됩니다. 이 실험적 기능은 Watch 플레이어용이며 NekoCap 사용 가능 여부에 따라 달라집니다"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_appearance_use_android_style">Android 자막 스타일 사용</string>
   <string name="morphe_caption_appearance_android_summary">두 언어 모두 기기의 자막 스타일을 사용합니다</string>
@@ -940,7 +1066,7 @@ CC 버튼은 현재 동영상의 표시 여부를 변경합니다. 다음 동영
   <string name="morphe_caption_appearance_independent">언어별로 사용자 지정</string>
   <string name="morphe_caption_appearance_match_primary">기본 자막과 일치</string>
   <string name="morphe_caption_appearance_override_publisher_styles">게시자 스타일 무시</string>
-  <string name="morphe_caption_appearance_override_publisher_styles_summary">단일 언어 및 다국어 자막에 대해 사용자가 선택한 크기와 스타일을 사용합니다. 제작자가 설정한 위치와 \'기본값\'으로 남겨둔 스타일은 그대로 유지됩니다</string>
+  <string name="morphe_caption_appearance_override_publisher_styles_summary">단일 및 이중 언어 자막에 사용자의 크기 및 스타일 선택 사항을 사용합니다. 제작자의 배치 및 \'기본값\'으로 설정된 모든 스타일은 그대로 유지됩니다</string>
   <string name="morphe_caption_appearance_automatic_width">자동 너비</string>
   <string name="morphe_caption_appearance_automatic_position">자동 위치</string>
   <string name="morphe_caption_appearance_gap">언어 간 간격 (dp)</string>
@@ -1009,9 +1135,9 @@ CC 버튼은 현재 동영상의 표시 여부를 변경합니다. 다음 동영
   <string name="morphe_hide_captions_on_fullscreen_drag_title">전체 화면 드래그 시 자막 숨기기</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">전체 화면에서 아래로 살짝 당기면 손을 뗄 때까지 자막이 숨겨집니다</string>
   <string name="morphe_captions_about_export_title">스크립트 내보내기</string>
-  <string name="morphe_captions_about_export_summary">"[고급]에서 [스크립트 복사]를 활성화한 다음 동영상의 스크립트 패널을 엽니다. [복사]를 누르면 텍스트가 클립보드에 저장되며, [내보내기]를 누르면 Android 문서 선택기를 사용하여 TXT, SRT 또는 WebVTT 파일로 저장됩니다.
+  <string name="morphe_captions_about_export_summary">"설정의 고급 항목에서 '스크립트 복사'를 활성화한 다음, 비디오의 스크립트 패널을 엽니다. '복사'는 텍스트를 클립보드에 저장하며, '내보내기'는 Android 문서 선택기를 사용하여 TXT, SRT 또는 WebVTT 파일로 저장합니다
 
-스크립트를 사용할 수 있어야 합니다. SRT 및 WebVTT는 사용 가능한 타임스탬프를 사용하며, 내보낸 파일은 모든 시각적 게시자 효과를 재현하지 않습니다."</string>
+스크립트를 사용할 수 있어야 합니다. SRT 및 WebVTT는 사용 가능한 타임스탬프를 사용하며, 내보낸 파일은 모든 시각적 게시자 효과를 재현하지 않습니다"</string>
   <string name="morphe_copy_transcript_title">스크립트 복사</string>
   <string name="morphe_copy_transcript_ai_hint">동영상에서 말한 모든 내용의 전체 텍스트를 복사하세요</string>
   <string name="morphe_copy_transcript_summary">트랜스크립트 패널이 열릴 때의 언어로 트랜스크립트를 복사하는 버튼을 추가합니다. 버튼을 길게 누르면 복사 옵션과 언어를 변경할 수 있습니다</string>
@@ -1080,6 +1206,14 @@ CC 버튼은 현재 동영상의 표시 여부를 변경합니다. 다음 동영
   <string name="morphe_dual_captions_enabled_title">이중 언어 자막</string>
   <string name="morphe_secondary_caption_language_title">보조 언어</string>
   <string name="morphe_secondary_caption_language_summary">이중 언어 자막이 켜져 있는 경우 언어를 선택하면 번역이 활성화될 수 있습니다. 업로드된 트랙은 타이밍과 스타일이 유지됩니다. 제공업체 번역의 경우 자막 텍스트가 Google 또는 Microsoft로 전송됩니다</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">채널별 이중 언어 자막 기억</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">일반 비디오의 각 채널에 대해 이중 언어 캡션 스위치 설정을 기억합니다. 선택 사항이 저장되지 않은 채널과 Shorts는 기본 스위치를 사용합니다</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">채널 이중 언어 선택 초기화</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">현재 채널 또는 모든 채널에 대해 저장된 이중 언어 자막 선택 사항을 삭제합니다</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">현재 채널에 저장된 이중 언어 자막 선택 사항을 삭제하여 다시 기본 전환 설정을 따르게 하시겠습니까, 아니면 모든 채널의 선택 사항을 삭제하시겠습니까?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">현재 채널의 이중 언어 선택 사항이 삭제되었습니다</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">저장된 채널 이중 언어 선택 사항이 없습니다</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">채널 이중 언어 선택 사항이 삭제되었습니다</string>
   <string name="morphe_stable_caption_blocks_title">안정적인 자막 블록</string>
   <string name="morphe_stable_caption_blocks_ai_hint">단어별 변경을 줄이기 위해 자동 생성된 자막을 블록으로 그룹화합니다</string>
   <string name="morphe_stable_caption_blocks_summary">타이밍과 공간이 허용되는 경우 자동 자막을 블록 단위로 표시합니다</string>
@@ -1119,11 +1253,11 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_dearrow_account_username_change">여기를 탭하여 사용자 이름을 변경하세요. 사용자 이름은 SponsorBlock과 동일합니다</string>
   <string name="morphe_dearrow_anonymize_title">DeArrow 사용 익명화</string>
   <string name="morphe_dearrow_anonymize_summary">요청에 다른 동영상들이 포함되어 DeArrow 서버가 사용자가 어떤 동영상을 시청 중인지 알 수 없습니다. 제목과 썸네일 로딩 속도가 느려질 수 있습니다</string>
-  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow는 이미 비공개입니다. 제목과 썸네일을 가져오기 위해 추적, 쿠키 또는 계정을 사용하지 않습니다.
+  <string name="morphe_dearrow_anonymize_user_dialog_message">"DeArrow는 이미 비공개입니다. 제목과 썸네일을 가져오기 위해 추적, 쿠키 또는 계정을 사용하지 않습니다
 
-이 설정을 켜면 각 요청 시 다른 여러 동영상도 함께 요청하므로, 요청 자체만으로는 사용자가 어떤 동영상을 시청 중인지 드러나지 않습니다.
+이 설정을 켜면 각 요청 시 다른 여러 비디오도 함께 요청하므로, 요청 자체만으로는 어떤 비디오를 시청하고 있는지 드러나지 않습니다
 
-이후 각 응답에 더 많은 데이터가 포함되므로 제목과 썸네일 로딩 속도가 느려질 수 있습니다."</string>
+대신 각 응답에 더 많은 데이터가 포함되어 제목과 썸네일의 로딩 속도가 느려질 수 있습니다"</string>
   <string name="morphe_dearrow_api_url_title">API 엔드포인트</string>
   <string name="morphe_dearrow_api_url_summary">DeArrow 썸네일 캐시 엔드포인트 URL입니다. 이것이 무슨 역할을 하는지 모르는 경우에는 이 URL을 변경하지 마세요</string>
   <string name="morphe_dearrow_casual_mode_title">캐주얼 모드</string>
@@ -1173,8 +1307,6 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_dearrow_titles_search_title">검색 결과</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">구독 탭</string>
-  <string name="morphe_dearrow_unblur_thumbnails_title">흐릿하지 않은 썸네일 표시</string>
-  <string name="morphe_dearrow_unblur_thumbnails_summary">YouTube에서 민감한 콘텐츠로 처리하여 흐리게 표시하는 썸네일을 대체하여 흐리게 표시되지 않도록 합니다</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">DeArrow 버튼 표시하기</string>
   <string name="morphe_dearrow_vote_button_summary">동영상 플레이어 상단에 DeArrow 제목 및 썸네일에 투표하거나 새로운 항목을 제출할 수 있는 버튼을 추가합니다</string>
@@ -1238,8 +1370,11 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_feed_view_count_title">썸네일에 조회수 표시하기</string>
   <string name="morphe_feed_view_count_summary">피드 동영상 조회수를 제목 아래가 아닌 썸네일 왼쪽 하단에 표시합니다. 선반에 표시되는 일부 동영상은 조회수가 표시되지 않을 수 있습니다</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">글래스 썸네일 배지</string>
-  <string name="morphe_feed_glass_badges_summary">재생 시간, 조회수, 좋아요 수 및 나중에 보기 버튼과 같은 피드 동영상의 썸네일 배지를 프로스트 글래스 스타일로 표시합니다. Android 12 이상 필요</string>
+  <string name="morphe_feed_glass_badges_title">썸네일 배지</string>
+  <string name="morphe_feed_glass_badges_summary">재생 시간, 조회수, 좋아요 수, 나중에 볼 동영상 버튼 등 피드 동영상 썸네일의 배지가 글래스 스타일로 표시됩니다. Android 12 이상 필요</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Shorts 썸네일에 재생 시간 표시</string>
+  <string name="morphe_feed_shorts_duration_summary">피드 내 Shorts 썸네일에 재생 시간이 표시됩니다. YouTube가 피드에 이를 포함하지 않은 경우, 화면에 표시되는 각 Short에 대해 재생 시간을 가져옵니다</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">현재 재생목록이 비어 있습니다</string>
   <string name="morphe_local_queue_empty_hint">모든 동영상에서 ‘현재 재생목록에서 다음 순서로 재생’을 사용하세요</string>
@@ -1253,9 +1388,8 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_native_queue_fetch_on_scroll_title">스크롤 시 대기열 페이지 로드</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">대기열 끝부분 근처로 스크롤할 때 재생목록 동영상을 더 많이 로드합니다</string>
   <string name="morphe_native_queue_thumbnail_button_title">썸네일에 대기열 버튼 표시하기</string>
-  <string name="morphe_native_queue_thumbnail_button_summary">피드 동영상의 썸네일에 대기열 버튼이 표시됩니다. 버튼을 탭하면 동영상이 대기열 끝에 추가되고, 길게 누르면 다음 순서로 재생됩니다</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_title">썸네일 대기열 작업 교환하기</string>
-  <string name="morphe_native_queue_thumbnail_swap_actions_summary">대기열 버튼을 탭하면 동영상이 다음 순서로 재생되고, 길게 누르면 대기열 끝에 추가됩니다</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_last">탭하면 대기열 끝에 동영상을 추가하고, 길게 누르면 다음으로 재생합니다</string>
+  <string name="morphe_native_queue_thumbnail_entry_play_next">탭하면 동영상을 다음으로 재생하고, 길게 누르면 대기열 끝에 추가합니다</string>
   <string name="morphe_queue_flyout_title">Morphe 현재 재생목록에 추가</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">\'현재 재생목록에서 다음 순서로 재생\' 유형</string>
@@ -1280,6 +1414,7 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
 • Shorts에서 리믹스 버튼과 사운드 버튼을 사용할 수 없습니다
 • '동영상 더보기' 오버레이가 표시되지 않을 수 있습니다
 • 접히지 않은 이전 동영상 작업 버튼바가 표시됩니다
+• 플라이아웃 메뉴 항목이 올바르게 작동하지 않을 수 있습니다
 
 오토모티브 레이아웃
 • 피드가 주제 및 채널별로 구성됩니다
@@ -1299,8 +1434,10 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_bypass_ambient_mode_restrictions_title">앰비언트 모드 제한 우회하기</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">배터리 절약 모드에서 앰비언트 모드가 계속 활성화되도록 허용합니다</string>
   <string name="morphe_disable_ambient_mode_title">앰비언트 모드 비활성화하기</string>
-  <string name="morphe_disable_ambient_mode_ai_hint">다크 모드에서 플레이어 주변에 표시되는 동영상 색상의 글로우 효과입니다</string>
-  <string name="morphe_disable_fullscreen_ambient_mode_title">전체 화면 앰비언트 모드 비활성화하기</string>
+  <string name="morphe_disable_ambient_mode_where_ai_hint">어두운 모드에서 플레이어 주변에 표시되는 영상 색상의 빛 번짐</string>
+  <string name="morphe_disable_ambient_mode_where_entry_never">사용 안 함</string>
+  <string name="morphe_disable_ambient_mode_where_entry_fullscreen">전체 화면에서</string>
+  <string name="morphe_disable_ambient_mode_where_entry_always">항상</string>
   <string name="morphe_enhanced_ambient_mode_title">향상된 앰비언트 모드</string>
   <string name="morphe_enhanced_ambient_mode_summary">앰비언트 모드 대신 동영상에 맞춰 시청 페이지 전체와 검은색 바에 조명을 비춥니다</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_title">배터리 절약</string>
@@ -1346,11 +1483,13 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_hide_account_menu_badges_title">배지 숨기기</string>
   <string name="morphe_hide_account_menu_downloads_title">\'오프라인 저장 동영상\' 숨기기</string>
   <string name="morphe_hide_account_menu_filter_strings_title">\'보관함\' / \'내 페이지\' 하단 메뉴 필터</string>
+  <string name="morphe_filter_names_add_text_hint">숨길 이름의 일부</string>
   <string name="morphe_filter_names_discovered_hint">앱에 표시된 항목이 여기에 나열됩니다</string>
   <string name="morphe_hide_account_menu_filter_strings_summary">숨길 \'보관함\' / \'내 페이지\' 하단 메뉴 항목</string>
   <string name="morphe_hide_account_menu_liked_videos_title">\'좋아요 표시한 동영상\' 숨기기</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">\'개인정보처리방침\' \'서비스 약관\' 하단 문구 숨기기</string>
   <string name="morphe_hide_account_menu_watch_later_title">\'나중에 볼 동영상\' 숨기기</string>
+  <string name="morphe_hide_account_menu_your_videos_title">\'내 동영상\' 숨기기</string>
   <string name="morphe_hide_album_cards_title">음악 앨범 카드 숨기기</string>
   <string name="morphe_hide_album_cards_summary">아티스트 설명 아래에서 앨범 카드를 숨깁니다</string>
   <string name="morphe_hide_artist_cards_title">아티스트 카드 숨기기</string>
@@ -1385,7 +1524,7 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_hide_handle_summary">\'내 페이지\' 탭에서 채널 핸들을 숨깁니다</string>
   <string name="morphe_hide_help_feedback_menu_summary">검색 결과 등에서 점 세 개 버튼을 사용할 때 표시되는 고객센터 메뉴를 숨깁니다</string>
   <string name="morphe_hide_history_shelf_title">기록 선반 숨기기</string>
-  <string name="morphe_hide_horizontal_shelves_summary">다음 선반을 숨깁니다:\n뉴스 속보, 내가 좋아할 만한 커뮤니티 게시물, 이어서 시청하기, 채널 더보기, 다른 주제 더 살펴보기, 추천, 최신 동영상, 관련성, 크리에이터 커뮤니티 게시물, 라이브 쇼핑, 다시 시청하기</string>
+  <string name="morphe_hide_horizontal_shelves_summary">뉴스 속보, 내가 좋아할 만한 커뮤니티 게시물, 이어서 시청하기, 채널 더보기, 다른 주제 더 살펴보기, 추천, 최신 동영상, 관련성, 크리에이터 커뮤니티 게시물, 쇼핑, 다시 시청하기와 같은 가로 선반을 숨깁니다. 구독 탭의 게시물은 \'커뮤니티 게시물 숨기기\'에서 별도로 설정할 수 있습니다</string>
   <string name="morphe_hide_image_shelf_title">이미지 선반 숨기기</string>
   <string name="morphe_hide_image_shelf_summary">검색 결과에서 이미지 선반을 숨깁니다</string>
   <string name="morphe_hide_in_this_video_button_title">\'이 동영상에 나오는 내용\' 버튼 숨기기</string>
@@ -1434,10 +1573,11 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
           This button usually appears when searching for a YouTube creator. -->
   <string name="morphe_hide_show_more_button_title">\'자세히 보기\' 버튼 숨기기</string>
   <string name="morphe_hide_show_more_button_summary">검색 결과에서 동영상 아래에 있는 \'자세히 보기\' 버튼을 숨깁니다</string>
-  <string name="morphe_hide_subscribed_channels_bar_title">구독 채널바 숨기기</string>
-  <string name="morphe_hide_subscribed_channels_bar_ai_hint">구독 페이지 상단의 채널 아바타 가로 행을 제거합니다</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_title">구독 채널 이름 숨기기</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_summary">구독 채널바에서 채널 이름을 숨깁니다</string>
+  <string name="morphe_subscribed_channels_bar_title">구독 채널 막대</string>
+  <string name="morphe_subscribed_channels_bar_ai_hint">구독 페이지 상단에 있는 채널 아바타의 가로 줄을 제거합니다</string>
+  <string name="morphe_subscribed_channels_bar_entry_show">보기</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide_names">채널 이름 숨기기</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide">숨기기</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">구독자를 위한 커뮤니티 가이드라인 숨기기</string>
   <string name="morphe_hide_surveys_title">설문 조사 숨기기</string>
   <string name="morphe_hide_surveys_summary">피드 추천 정확도에 대한 설문 조사 및 안내 메시지를 숨깁니다</string>
@@ -1519,12 +1659,18 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_hide_comments_preview_comment_cards_title">댓글 미리보기 카드 숨기기</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">댓글 버튼에 표시되는 슬라이딩 카드와 페이지 표시기를 숨깁니다</string>
   <string name="morphe_hide_comments_section_title">댓글 섹션 숨기기</string>
+  <string name="morphe_hide_comments_section_in_player_title">동영상 플레이어에서 댓글 섹션 숨기기</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">홈 피드에서 댓글 섹션 숨기기</string>
   <string name="morphe_hide_comments_topics_title">\'주제\' 숨기기</string>
   <string name="morphe_hide_comments_topics_summary">\'주제\' 필터 막대 옵션과 동영상 아래의 \'주제\' 댓글 미리보기를 숨깁니다</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">\'커뮤니티 방문\' 섹션 숨기기</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">강조 표시된 검색 링크 정리하기</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">강조 표시된 검색 링크를 정리하고, 원본 일반 텍스트만 남깁니다</string>
+  <!-- 'Reply' should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_show_comments_menu_reply_title">댓글 메뉴에 답글 표시</string>
+  <string name="morphe_show_comments_menu_reply_summary">각 댓글의 점 3개 메뉴에 답글 추가</string>
+  <!-- Should be translated using the same localized wording YouTube displays in the menu of a comment. -->
+  <string name="morphe_comments_menu_reply_label">답글</string>
   <string name="morphe_explore_menu_screen_title">탐색 메뉴</string>
   <string name="morphe_explore_menu_screen_summary">탐색 메뉴에 표시할 구성 요소를 선택하세요</string>
   <string name="morphe_hide_courses_menu_title">학습 프로그램 메뉴 숨기기</string>
@@ -1632,11 +1778,12 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_unwatched_videos_subscriptions_title">구독</string>
   <string name="morphe_unwatched_videos_search_title">검색 결과</string>
   <string name="morphe_unwatched_videos_channels_title">채널 페이지</string>
+  <string name="morphe_unwatched_videos_related_title">관련 동영상</string>
   <string name="morphe_unwatched_videos_about_category_title">시청하지 않은 동영상 정보</string>
-  <string name="morphe_unwatched_videos_about_summary">"동영상은 썸네일의 시청 진행 바에 의해 숨겨집니다
-진행 바가 없는 동영상은 항상 표시됩니다. Shorts, 재생목록 및 믹스는 절대 숨겨지지 않습니다
-선택한 화면에는 필터가 적용되며 툴바 토글이 표시됩니다
-툴바 토글을 누르면 페이지가 다시 로드됩니다. 여기에서 필터를 변경한 후, 페이지를 새로고침하거나 다시 열어 필터를 다시 적용하십시오"</string>
+  <string name="morphe_unwatched_videos_about_summary">"동영상은 썸네일의 시청 진행률 표시줄에 따라 숨겨집니다
+진행률 표시줄이 없는 동영상은 항상 표시됩니다. Shorts, 재생목록, 믹스는 절대 숨겨지지 않습니다
+선택한 화면은 필터링되고 도구 모음 토글이 표시됩니다. 관련 동영상은 필터링되지만 토글은 없습니다
+도구 모음 토글은 페이지를 다시 로드합니다. 여기에서 필터를 변경한 후에는 페이지를 새로고침하거나 다시 열어야 다시 필터링됩니다"</string>
   <string name="morphe_unwatched_videos_show_all">모든 동영상 보기</string>
   <string name="morphe_unwatched_videos_chip">시청하지 않음</string>
   <string name="morphe_unwatched_videos_show_unwatched">시청하지 않은 동영상 보기</string>
@@ -1694,7 +1841,11 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_post_buttons_screen_summary">커뮤니티 게시물 아래 버튼의 레이아웃과 숨길 버튼을 선택하세요</string>
   <string name="morphe_hide_post_comments_preview_title">댓글 미리보기 숨기기</string>
   <string name="morphe_hide_post_comments_preview_summary">게시물 아래에 표시되는 댓글 미리보기를 숨깁니다</string>
-  <string name="morphe_hide_post_dislike_button_summary">강제 적용 레이아웃의 경우, 버튼 공간이 그대로 유지됩니다</string>
+  <string name="morphe_post_like_dislike_buttons_title">좋아요 및 싫어요 버튼</string>
+  <string name="morphe_post_like_dislike_buttons_summary">싫어요만 숨기면 강제 레이아웃에서 해당 공간이 비어 있습니다</string>
+  <string name="morphe_post_like_dislike_buttons_entry_show">보기</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide_dislike">싫어요 숨기기</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide">둘 다 숨기기</string>
   <string name="morphe_hide_post_share_button_summary">게시물 이미지의 다운로드 버튼이 공유 버튼 옆에 표시되므로 함께 숨겨집니다</string>
   <string name="morphe_post_buttons_layout_title">게시물 버튼 레이아웃</string>
   <string name="morphe_post_buttons_layout_entry_1">서버</string>
@@ -1771,14 +1922,17 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">두 번 탭하여 좋아요 표시 비활성화하기</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">수평 스와이프 비활성화</string>
+  <string name="morphe_disable_shorts_swiping_title">스와이프 사용 안 함</string>
   <string name="morphe_disable_shorts_vertical_swiping_title">세로 스와이프 비활성화</string>
   <string name="morphe_hide_shorts_action_button_labels_title">동작 버튼 라벨 숨기기</string>
   <string name="morphe_hide_shorts_ai_button_title">AI 버튼 숨기기</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">자동 더빙 라벨 숨기기</string>
   <string name="morphe_hide_shorts_category_title">Shorts 숨기기</string>
+  <string name="morphe_hide_shorts_commission_label_title">\'수수료 발생\' 라벨 숨기기</string>
   <string name="morphe_hide_shorts_effect_button_title">효과 버튼 숨기기</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">동영상 링크 라벨 숨기기</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts 제목 위에 있는 관련 전체 길이 클립 pill을 제거합니다</string>
+  <string name="morphe_hide_shorts_gemini_button_title">Gemini 버튼 숨기기</string>
   <string name="morphe_hide_shorts_gesture_hints_title">제스처 힌트 숨기기</string>
   <string name="morphe_hide_shorts_green_screen_button_title">그린 스크린 버튼 숨기기</string>
   <string name="morphe_hide_shorts_hashtag_button_title">해시태그 버튼 숨기기</string>
@@ -1790,6 +1944,7 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">좋아요 버튼 분수 애니메이션 숨기기</string>
   <string name="morphe_hide_shorts_location_label_title">위치 라벨 숨기기</string>
+  <string name="morphe_hide_shorts_new_label_title">\'신규\' 라벨 숨기기</string>
   <string name="morphe_hide_shorts_new_posts_button_title">새로운 게시물 버튼 숨기기</string>
   <string name="morphe_hide_shorts_notifications_title">푸시 알림에서 숨기기</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">일시 중지 오버레이 버튼 숨기기</string>
@@ -1802,6 +1957,7 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_hide_shorts_subscriptions_title">구독 피드에서 숨기기</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Super Thanks 구매 버튼 숨기기</string>
   <string name="morphe_hide_shorts_tagged_products_title">태그된 제품 숨기기</string>
+  <string name="morphe_hide_shorts_trending_label_title">\'인기 급상승 중\' 라벨 숨기기</string>
   <string name="morphe_hide_shorts_upcoming_button_title">예정된 라이브 버튼 숨기기</string>
   <string name="morphe_hide_shorts_use_sound_button_title">이 사운드 사용 버튼 숨기기</string>
   <string name="morphe_hide_shorts_use_template_button_title">템플릿 사용 버튼 숨기기</string>
@@ -1813,41 +1969,13 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">동영상 타임스탬프 숨기기</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
-  <string name="morphe_liquid_glass_settings_title">리퀴드 글래스</string>
-  <string name="morphe_liquid_glass_settings_summary">글래스 탐색바, 미니 플레이어, 메뉴, 썸네일 배지, 플레이어 및 미니 플레이어 버튼을 리퀴드 글래스로 그립니다</string>
-  <string name="morphe_liquid_glass_badges_summary">글래스 썸네일 배지에 리퀴드 글래스를 적용합니다</string>
-  <string name="morphe_liquid_glass_badges_title">썸네일 배지</string>
-  <string name="morphe_liquid_glass_menus_summary">글래스 시트, 메뉴 및 팝업에 리퀴드 글래스를 적용합니다</string>
-  <string name="morphe_liquid_glass_menus_title">메뉴 및 팝업</string>
-  <string name="morphe_liquid_glass_miniplayer_summary">미니멀 미니플레이어에 리퀴드 글래스를 적용합니다</string>
-  <string name="morphe_liquid_glass_miniplayer_title">미니 플레이어</string>
-  <string name="morphe_liquid_glass_navigation_bar_summary">글래스 내비게이션 바에 리퀴드 글래스를 적용합니다</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">하단바</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">글래스 플레이어 컨트롤 및 글래스 플레이어 컨트롤이 켜져 있는 경우 미니플레이어 버튼에 리퀴드 글래스를 적용합니다</string>
-  <string name="morphe_liquid_glass_player_buttons_title">플레이어 및 미니 플레이어 버튼</string>
-  <string name="morphe_liquid_glass_settings_summary_none">켜짐, 하지만 어디에도 적용되지 않음</string>
-  <string name="morphe_liquid_glass_settings_summary_off">사용 안함</string>
-  <string name="morphe_liquid_glass_settings_summary_on">켜짐: %s</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">독립된 글래스 원 안에 검색 버튼을 표시합니다</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">분리된 검색 버튼</string>
-  <string name="morphe_liquid_glass_studio_enabled_summary">모든 곳에서 리퀴드 글래스 효과를 켜거나 끕니다</string>
-  <string name="morphe_liquid_glass_studio_hint">미리보기를 드래그하거나 탭을 누르세요</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">글래스 렌즈를 들어 올린 상태로 탭을 가로질러 길게 눌러 드래그하세요</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">탭 길게 눌러 슬라이드</string>
-  <string name="morphe_liquid_glass_studio_note">글래스 탐색바, 글래스 미니플레이어, 글래스 메뉴, 글래스 썸네일 배지 및 글래스 플레이어 컨트롤 위에 리퀴드 글래스가 그려집니다. 해당 설정에서 이를 켜세요. 미니플레이어 버튼은 글래스 플레이어 컨트롤의 설정을 사용합니다</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">다크</string>
-  <string name="morphe_liquid_glass_studio_preview_light">라이트</string>
-  <string name="morphe_liquid_glass_studio_preview_move">이동</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">일시 정지</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">홈</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">구독</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">나</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">하단바</string>
-  <string name="morphe_liquid_glass_studio_section_where">사용 위치</string>
   <string name="morphe_liquid_glass_studio_tint_summary">부드러운 레이어를 추가하여 밝은 콘텐츠 위에서도 아이콘과 텍스트를 쉽게 읽을 수 있게 합니다</string>
   <string name="morphe_liquid_glass_studio_tint_title">틴트</string>
-  <string name="morphe_liquid_glass_studio_title">리퀴드 글래스</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">실시간 채팅 번역</string>
   <string name="morphe_live_chat_translate_screen_summary">실시간 채팅과 실시간 채팅 다시보기 메시지를 번역할 수 있습니다</string>
@@ -1891,8 +2019,9 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_miniplayer_disable_rounded_corners_title">둥근 모서리 비활성화하기</string>
   <string name="morphe_miniplayer_docked_title">하단 고정 미니 플레이어</string>
   <string name="morphe_miniplayer_docked_summary">미니 플레이어가 화면 위에 떠 있는 대신 하단바와 화면 양쪽 가장자리에 맞닿도록 고정됩니다</string>
-  <string name="morphe_miniplayer_glass_title">글래스 미니 플레이어</string>
   <string name="morphe_miniplayer_glass_summary">글래스 하단바와 같이 미니 플레이어를 모서리가 둥근 반투명 글래스 형태로 표시합니다. 글래스 하단바 설정이 필요합니다</string>
+  <string name="morphe_miniplayer_tab_glass_title">숨겨진 미니플레이어 탭</string>
+  <string name="morphe_miniplayer_tab_glass_summary">미니플레이어가 화면 옆으로 숨겨져 있을 때 표시되는 탭이 페이지 위에 유리 효과로 그려집니다. Android 12 이상 필요</string>
   <string name="morphe_miniplayer_hide_overlay_buttons_title">오버레이 버튼 숨기기</string>
   <string name="morphe_miniplayer_hide_title_title">제목 및 채널 숨기기</string>
   <string name="morphe_miniplayer_not_available_title">추가 미니 플레이어</string>
@@ -1967,11 +2096,12 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_niconico_comments_separate_portrait_title">세로 모드 전용 설정</string>
   <string name="morphe_niconico_comments_separate_portrait_summary">세로 모드에서 별도의 글꼴 크기, 이동 시간 및 표시 영역을 설정할 수 있습니다. 기능을 활성화하면 현재 설정값이 기본값으로 적용됩니다</string>
   <string name="morphe_niconico_comments_timed_comments_title">시간 지정 댓글 표시하기</string>
-  <string name="morphe_niconico_comments_timed_comments_summary">채팅이 없는 동영상에서 1:23과 같이 특정 재생 시간을 포함한 인기 댓글은 해당 시간에 맞춰 표시합니다</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_title">채팅 재생과 함께 시간 설정 댓글 표시</string>
-  <string name="morphe_niconico_comments_timed_comments_with_replay_summary">라이브 스트림 및 최초 공개의 재생 시 시간 설정 댓글이 채팅과 함께 표시됩니다</string>
+  <string name="morphe_niconico_comments_timed_summary">1:23과 같이 시간이 포함된 인기 댓글은 해당 시간에 표시됩니다</string>
+  <string name="morphe_niconico_comments_timed_entry_without_chat">채팅이 없는 동영상에서</string>
+  <string name="morphe_niconico_comments_timed_entry_replay">라이브 스트림 및 최초 공개의 채팅 리플레이에서도 가능합니다</string>
   <string name="morphe_niconico_comments_translate_title">댓글 번역</string>
   <string name="morphe_niconico_comments_translate_summary">화면에 표시하기 전에 외국어 댓글을 번역합니다</string>
+  <string name="morphe_niconico_comments_translate_color_title">번역 텍스트 색상</string>
   <string name="morphe_niconico_comments_translation_title">번역</string>
   <string name="morphe_niconico_comments_travel_duration_title">이동 지속 시간</string>
   <string name="morphe_niconico_comments_travel_duration_summary">댓글이 화면을 가로지르는 데 걸리는 시간을 설정할 수 있습니다 (초). 값이 낮을수록 댓글이 더 빠르게 이동합니다.</string>
@@ -2015,17 +2145,19 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_fullscreen_video_alignment_entry_top">상단</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">가운데</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">하단</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">자동 (카메라 회피)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">선택적 16:9 오프셋</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">카메라가 여전히 비디오를 가리는 경우가 아니면 0으로 두십시오. 가로 모드에서 16:9 비디오를 지정한 픽셀만큼 이동시키며, 다른 종횡비의 비디오도 이에 맞춰 이동합니다. 반대 방향으로 이동하려면 음수를 사용하십시오. Android가 카메라 컷아웃을 보고하는 화면에서는 효과가 없습니다</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">카메라가 비디오를 가리는 경우, 비디오 → 사진의 \'선택적 16:9 오프셋\'을 변경하십시오</string>
   <string name="morphe_fullscreen_video_alignment_button_title">동영상 정렬 버튼 표시하기</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">탭하여 전체 화면에서 상단, 중앙, 하단으로 전환하세요</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">탭하여 전체 화면에서 상단, 중앙, 하단 및 자동 설정을 순환합니다</string>
   <string name="morphe_fullscreen_video_scale_title">전체 화면 동영상 크기 조절</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">줌 또는 크롭을 통해 검은색 바를 제거하고 전체 화면을 채웁니다</string>
   <string name="morphe_fullscreen_video_scale_entry_default">기본값</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">늘리기 (화면 채우기)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">확대 (잘라서 채우기)</string>
   <string name="morphe_fullscreen_video_scale_button_title">동영상 크기 조절 버튼 표시하기</string>
-  <string name="morphe_fullscreen_video_scale_button_summary">버튼을 탭하여 기본값, 화면 늘리기, 화면 확대 순으로 전환하여 전체 화면 동영상 크기를 조절할 수 있습니다</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_title">전체 화면에서만 표시하기</string>
-  <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">세로 모드 플레이어에서 동영상 크기 조절 버튼을 숨깁니다</string>
+  <string name="morphe_fullscreen_video_scale_button_mode_summary">버튼을 탭하여 기본값, 화면 늘리기, 화면 확대 순으로 전환하여 전체 화면 동영상 크기를 조절할 수 있습니다</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">전체 화면 모드로 동영상 열기</string>
   <string name="morphe_open_videos_fullscreen_ai_hint">모든 동영상을 전체 화면 가로 모드로 시작합니다</string>
@@ -2038,6 +2170,8 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_player_icon_style_entry_regular">얇은</string>
   <string name="morphe_player_icon_style_entry_bold">굵은</string>
   <string name="morphe_player_icon_style_entry_custom">사용자 정의</string>
+  <string name="morphe_tint_player_icons_title">플레이어 아이콘에 테마 색상 사용</string>
+  <string name="morphe_tint_player_icons_summary">플레이어 버튼에 흰색 대신 테마의 텍스트 및 아이콘 색상을 사용합니다. 동영상 화면에서 잘 보이지 않을 정도로 어두운 색상은 사용하지 않습니다</string>
   <!-- layout.player.overlay.customPlayerOverlayOpacityPatch -->
   <string name="morphe_player_overlay_opacity_title">플레이어 오버레이 불투명도</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
@@ -2061,8 +2195,13 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_ryd_feed_counts_position_entry_1">조회수 옆</string>
   <string name="morphe_ryd_feed_counts_position_entry_2">중앙 오른쪽</string>
   <string name="morphe_ryd_feed_counts_position_entry_3">왼쪽 상단</string>
-  <string name="morphe_ryd_feed_like_count_title">피드 썸네일에 좋아요 수 표시하기</string>
-  <string name="morphe_ryd_feed_like_ratio_title">피드 썸네일에 좋아요 비율 표시하기</string>
+  <string name="morphe_ryd_feed_likes_title">피드 썸네일 좋아요</string>
+  <string name="morphe_ryd_feed_likes_entry_off">사용 안함</string>
+  <string name="morphe_ryd_feed_likes_entry_count">좋아요 수</string>
+  <string name="morphe_ryd_feed_likes_entry_percentage">좋아요 비율</string>
+  <string name="morphe_ryd_feed_likes_entry_both">좋아요 수 및 비율</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">동영상 작업 버튼바에서 싫어요 숨기기</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">싫어요 버튼의 싫어요 수를 숨깁니다. YouTube가 해당 위치에 수를 표시하지 않으므로 미니멀 레이아웃에서는 좋아요 수도 숨겨집니다. 싫어요 수는 여전히 동영상 설명에 표시됩니다</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">싫어요</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2098,14 +2237,13 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_shorts_icon_style_title">Shorts 아이콘 스타일</string>
   <string name="morphe_shorts_like_photo_title">Shorts 좋아요 하트</string>
   <string name="morphe_shorts_like_photo_summary">Shorts의 좋아요 하트를 채울 PNG 또는 사진을 선택하세요</string>
+  <string name="morphe_shorts_like_photo_heart_shape_summary">사진을 하트 모양으로 자릅니다. 원본 PNG를 표시하려면 비활성하세요</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">Short를 두 번 탭했을 때 표시되는 큰 하트도 채웁니다</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_title">큰 하트도 채우기</string>
   <string name="morphe_shorts_like_photo_studio_change">사진 변경</string>
   <string name="morphe_shorts_like_photo_studio_enabled_summary">Shorts에서만 좋아요 하트를 교체합니다</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">Shorts에서 표시하기</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">하트 채우기</string>
-  <string name="morphe_shorts_like_photo_studio_hint">하트를 눌러 테스트하세요</string>
-  <string name="morphe_shorts_like_photo_studio_original">원본 PNG</string>
   <string name="morphe_shorts_like_photo_studio_pick">사진 또는 PNG 선택</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">사진으로 좋아요를 눌렀습니다. 취소하려면 탭하세요</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">좋아요 표시됨. 아래에서 사진을 선택하세요</string>
@@ -2113,15 +2251,8 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_shorts_like_photo_studio_preview_unliked">좋아요 표시되지 않음. 탭하여 좋아요 표시</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">하트 채우기 사진 주변에 얇은 외곽선을 추가합니다</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">얇은 흰색 테두리</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">옵션</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">채우기 모양</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">사진 크기가 커지면 빨간색 가장자리가 완전히 덮입니다</string>
   <string name="morphe_shorts_like_photo_studio_size_title">사진 크기</string>
-  <string name="morphe_shorts_like_photo_studio_title">Shorts 좋아요 하트</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">하트 채우기, Shorts 전용</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">Shorts의 좋아요 하트를 채울 PNG 또는 사진을 선택하세요</string>
-  <string name="morphe_shorts_like_photo_summary_off">꺼짐. 사진 저장됨</string>
-  <string name="morphe_shorts_like_photo_summary_original">원본 PNG, Shorts 전용</string>
   <string name="morphe_shorts_like_photo_toast_invalid">이 이미지를 불러올 수 없습니다</string>
   <string name="morphe_shorts_like_photo_toast_updated">Shorts 좋아요 하트가 업데이트됨</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -2138,19 +2269,14 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">Shorts 재생바</string>
   <string name="morphe_shorts_seekbar_position_summary">Shorts 플레이어의 재생바 위치를 이동하고 양옆 여백을 변경합니다</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">기본 위치</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">높이 %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">재생바를 하단(0%)에서 상단(100%)으로 이동합니다</string>
   <string name="morphe_shorts_seekbar_studio_height_title">높이</string>
-  <string name="morphe_shorts_seekbar_studio_note">위의 미리보기에서 터치하고 슬라이드하여 해당 높이에 탐색 바를 배치하세요</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (약 %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">위치</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">탐색 바의 양 끝이 둥근 화면 모서리에서 떨어지게 유지합니다. 0은 기본 여백을 유지합니다</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">측면 공간</string>
-  <string name="morphe_shorts_seekbar_studio_title">Shorts 재생바</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">스낵바</string>
-  <string name="morphe_snackbar_screen_summary">스낵바를 숨기거나 색상 및 모양을 변경하세요</string>
+  <string name="morphe_snackbar_screen_summary">스낵바를 숨기거나, 색상 및 디자인을 변경할 수 있습니다</string>
   <string name="morphe_custom_snackbar_color_dark_title">어두운 테마 배경 색상</string>
   <string name="morphe_custom_snackbar_color_dark_summary">다크 테마에서 스낵바의 배경색입니다. 텍스트는 가독성이 더 좋은 검은색 또는 흰색으로 표시됩니다</string>
   <string name="morphe_custom_snackbar_color_light_title">밝은 테마 배경 색상</string>
@@ -2160,6 +2286,7 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_custom_snackbar_stroke_color_summary">스낵바 주변 테두리의 색상입니다. 투명한 색상을 선택하면 테두리가 표시되지 않습니다</string>
   <string name="morphe_custom_snackbar_theme_title">사용자 정의 스낵바</string>
   <string name="morphe_custom_snackbar_theme_summary">스낵바는 반대 테마의 색상 대신 아래의 색상과 모서리 반경을 사용합니다</string>
+  <string name="morphe_snackbar_glass_summary">스낵바에 글래스 효과를 적용하여 페이지 위에 표시합니다. 사용자 정의 색상은 사용되지 않습니다</string>
   <string name="morphe_hide_snackbar_title">스낵바 (팝업 메시지바) 숨기기</string>
   <string name="morphe_hide_snackbar_ai_hint">\'나중에 볼 동영상에 저장됨\'과 같이 하단에 나타나는 작은 메시지 바</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2184,15 +2311,35 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_change_start_page_entry_your_videos">내 동영상</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_hide_status_bar_title">상태바 숨기기</string>
-  <string name="morphe_hide_status_bar_ai_hint">시계, 배터리 및 알림이 표시되는 상단 시스템 바를 숨깁니다</string>
-  <string name="morphe_hide_status_bar_summary">시스템 상태바를 숨깁니다. 상단 가장자리에서 아래로 스와이프하면 잠시 표시됩니다</string>
+  <string name="morphe_hide_status_bar_mode_ai_hint">시계, 배터리, 알림이 표시되는 상단 시스템 막대를 숨깁니다</string>
+  <string name="morphe_hide_status_bar_mode_summary">상단 가장자리에서 아래로 스와이프하면 잠시 상태 표시줄이 나타납니다. 테이블톱 모드는 기기가 반으로 접혀 있을 때 위쪽 절반에는 영상, 아래쪽 절반에는 컨트롤이 표시되는 모드입니다</string>
+  <string name="morphe_hide_status_bar_mode_entry_never">사용 안 함</string>
+  <string name="morphe_hide_status_bar_mode_entry_tabletop">테이블톱 모드에서</string>
+  <string name="morphe_hide_status_bar_mode_entry_always">항상</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">플레이어를 디스플레이 컷아웃 아래에 유지</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">상태 표시줄이 숨겨져 있을 때 세로형 비디오 플레이어를 디스플레이 컷아웃 아래로 이동시켜 상단에 빈 바를 남깁니다. 이 설정을 끄면 비디오가 컷아웃 뒤의 화면을 가득 채우게 됩니다</string>
-  <string name="morphe_hide_status_bar_tabletop_title">태블릿 모드에서 상태 표시줄 숨기기</string>
-  <string name="morphe_hide_status_bar_tabletop_summary">반쯤 접힌 기기의 테이블탑 모드에서 비디오는 상단에, 재생 컨트롤은 하단에 두고 비디오를 시청하는 동안 시스템 상태 표시줄을 숨깁니다</string>
+  <!-- layout.refresh.glassRefreshIndicatorPatch -->
+  <string name="morphe_refresh_indicator_glass_title">새로고침 표시기</string>
+  <string name="morphe_refresh_indicator_glass_summary">피드를 아래로 당겨 새로고침할 때 표시되는 원이 피드 위에 유리 효과로 그려집니다. Android 12 이상 필요</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_glass_top_bar_screen_title">상단 바</string>
+  <string name="morphe_top_bar_glass_title">글래스 상단바</string>
+  <string name="morphe_top_bar_glass_summary">홈 화면에서 동영상이 상단바와 상태 표시줄 뒤로 스크롤되며, 유리처럼 흐리게 처리됩니다. Android 12 이상 버전이 필요함</string>
+  <string name="morphe_top_bar_glass_opacity_summary">글래스 상단바의 투명도를 설정할 수 있습니다 (0: 완전 투명, 100: 완전 불투명)</string>
+  <string name="morphe_top_bar_glass_fade_title">글래스 상단바 페이드 아웃</string>
+  <string name="morphe_top_bar_glass_fade_summary">글래스가 상단 바 약간 아래에 위치하며, 가장자리로 끝나는 대신 서서히 사라집니다</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">그라데이션 색상 로딩 화면 활성화하기</string>
   <string name="morphe_gradient_loading_screen_summary">로딩 화면에 단색 대신 그라데이션 배경을 표시합니다</string>
+  <string name="morphe_seekbar_color_preset_title">재생바 색상 프리셋</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">사용자 정의</string>
+  <string name="morphe_seekbar_color_preset_entry_red">빨강</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">파랑</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">블루 / 틸</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">청록</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">퍼플</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">앰버</string>
+  <string name="morphe_seekbar_color_preset_entry_white">하얀</string>
   <string name="morphe_seekbar_custom_color_title">사용자 정의 재생바 색상 활성화하기</string>
   <string name="morphe_seekbar_custom_color_ai_hint">기본적으로 빨간색인 동영상 진행 표시줄의 색상</string>
   <string name="morphe_seekbar_custom_color_invalid">잘못된 재생바 색상입니다</string>
@@ -2217,6 +2364,9 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">이미지 표시 제한 지역 우회하기</string>
   <string name="morphe_bypass_image_region_restrictions_summary">제한된 국가에서 썸네일이 표시되지 않는 문제를 해결하기 위해 썸네일 요청을 대체 서버로 리다이렉션합니다</string>
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
+  <string name="morphe_uncensor_thumbnails_title">썸네일 검열 해제</string>
+  <string name="morphe_uncensor_thumbnails_summary">YouTube가 민감한 콘텐츠로 흐리게 처리하는 썸네일을 흐림 없이 표시합니다</string>
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">넓은 검색창</string>
   <string name="morphe_searchbar_type_entry_disabled">사용 안함</string>
@@ -2276,6 +2426,9 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_auto_pause_on_screen_lock_off">사용 안함</string>
   <string name="morphe_auto_pause_on_screen_lock_always">화면 잠금 시 항상 일시 정지</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">무선 오디오 미연결 시 일시 정지</string>
+  <string name="morphe_media_notification_only_in_background_title">백그라운드에서만 미디어 알림 표시</string>
+  <string name="morphe_media_notification_only_in_background_summary">앱을 벗어난 후에만 미디어 알림을 표시하여 동영상 재생 중에도 음악 앱의 미디어 컨트롤이 보이도록 합니다</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">동영상을 시청하는 동안 Samsung Now Bar 또는 다른 음악 플레이어의 알림을 유지합니다</string>
   <string name="morphe_remove_background_playback_restrictions_title">백그라운드 재생 제한 제거하기</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">화면이 꺼져 있거나, 휴대폰이 잠겨 있거나, 다른 앱으로 전환한 후에도 오디오를 계속 재생합니다</string>
   <string name="morphe_shorts_disable_background_playback_title">백그라운드 재생 비활성화하기</string>
@@ -2322,6 +2475,16 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_external_browser_summary">앱 내에서 외부 링크를 열 경우에 내부 브라우저 대신 외부 브라우저를 사용합니다</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">공유된 텍스트에 YouTube 링크가 없습니다</string>
+  <!-- misc.litho.filter.lithoThreadLimitPatch -->
+  <string name="morphe_disable_litho_thread_limit_title">Litho 스레드 제한 비활성화</string>
+  <string name="morphe_disable_litho_thread_limit_summary">앱이 레이아웃 구성 요소를 하나씩이 아니라 여러 개 동시에 준비하도록 하여 페이지를 더 빠르게 불러올 수 있습니다</string>
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe는 레이아웃 문제를 방지하기 위해 앱의 레이아웃 렌더러인 Litho를 1개 스레드로 제한합니다
+
+제한을 해제하면 다음과 같은 현상이 발생할 수 있습니다:
+• '나' 탭의 시청 기록 및 재생목록과 같은 섹션이 때때로 사라짐
+• 일부 탭에서만 숨겨져야 하는 구성요소가 표시되거나 잘못된 탭에서 숨겨짐
+
+이러한 문제가 발생하면 이 설정을 끄세요"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">RenderNext 강제 적용</string>
   <string name="morphe_force_rendernext_summary">앱의 최신 렌더러인 RenderNext로 레이아웃 구성 요소를 그립니다. Morphe에 의해 숨겨진 구성 요소는 여전히 Litho로 그려집니다</string>
@@ -2516,11 +2679,21 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Android VR에 로그인해야 합니다</string>
   <!-- Quality refers to video quality -->
   <string name="morphe_spoof_video_streams_about_720p_max">• 일부 동영상의 최대 화질이 720p로 제한될 수 있습니다</string>
-  <string name="morphe_spoof_video_streams_av1_title">\'Android VR\' / \'visionOS\' AV1 허용</string>
-  <string name="morphe_spoof_video_streams_av1_summary">\'Android VR\' / \'visionOS\' 클라이언트를 사용할 경우에 AV1 디코딩을 허용합니다\n\n하드웨어 AV1 디코딩이 지원되지 않는 기기에서 소프트웨어 AV1 디코딩이 사용될 수 있습니다</string>
+  <string name="morphe_spoof_video_streams_av1_title">\'Android VR\' / \'visionOS\' AV1 허용하기</string>
+  <string name="morphe_spoof_video_streams_av1_summary">\'Android VR\' / \'visionOS\' 클라이언트를 사용할 경우에 AV1 디코딩을 허용합니다</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"이 설정을 활성화하면, 소프트웨어 AV1 디코딩이 사용될 수 있습니다
 
 AV1이 사용된 동영상 재생이 끊기거나 프레임이 손실될 수 있습니다"</string>
+  <string name="morphe_allow_software_av1_decoding_title">소프트웨어 AV1 디코딩 허용</string>
+  <string name="morphe_allow_software_av1_decoding_summary">기기에 하드웨어 AV1 디코더가 없는 경우 프로세서를 사용하여 AV1을 디코딩합니다. 배터리 수명이 매우 짧아질 수 있습니다. \'비디오 코덱\'이 \'기본값\'으로 설정되어 있어야 함</string>
+  <string name="morphe_allow_software_av1_decoding_user_dialog_message">"경고: 배터리 수명이 훨씬 짧아질 수 있습니다
+
+소프트웨어 AV1 디코딩은 전체 비디오에 프로세서를 사용합니다:
+• 배터리가 더 빨리 소모됩니다
+• 기기가 과열되어 속도가 느려질 수 있습니다
+• 재생 중 끊김, 프레임 드롭 또는 멈춤 현상이 발생할 수 있습니다
+
+이러한 문제를 수용하는 경우에만 이 설정을 켜십시오. 문제가 발생하면 이 설정을 끄십시오"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">플레이어 자바스크립트 변형</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">전문 통계에 속이기 정보 표시하기</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2553,16 +2726,20 @@ AV1이 사용된 동영상 재생이 끊기거나 프레임이 손실될 수 있
   <string name="morphe_playback_buffer_size_entry_medium">중간</string>
   <string name="morphe_playback_buffer_size_entry_maximum">최대</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
-  <string name="morphe_disable_hdr_video_title">HDR 동영상 비활성화하기</string>
-  <string name="morphe_disable_hdr_video_ai_hint">HDR 비디오가 너무 밝거나, 색이 바래 보이거나, 색상이 잘못되어 보입니다</string>
-  <string name="morphe_force_hdr_video_title">HDR 동영상 강제로 활성화하기</string>
-  <string name="morphe_force_hdr_video_summary">앱이 이 기기를 HDR 지원 기기로 인식하도록 강제합니다</string>
-  <string name="morphe_force_hdr_video_user_dialog_message">"일부 HyperOS 기기에서 HLG를 숨기는 경우처럼, HDR 디코딩은 작동하지만 YouTube에서 HDR을 제공하지 않을 경우 사용하세요
+  <string name="morphe_hdr_video_title">HDR 동영상</string>
+  <string name="morphe_hdr_video_ai_hint">HDR 동영상이 너무 밝거나 색이 바래 보이거나 색상이 잘못 보입니다</string>
+  <string name="morphe_hdr_video_entry_default">기본값</string>
+  <string name="morphe_hdr_video_entry_disable">사용하지 않기</string>
+  <string name="morphe_hdr_video_entry_force">강제</string>
+  <string name="morphe_hdr_video_user_dialog_message">"사용 안 함
+• HDR 없이 동영상 재생
 
-제한 사항: 
-• 디스플레이가 실제로 HDR을 지원하지 않는 경우 색상이 올바르게 표시되지 않을 수 있습니다
-• 디코더가 HDR을 처리하지 못하는 경우 재생에 실패할 수 있습니다
-• HDR 지원 여부는 여전히 동영상 스트림 속이기에 사용된 클라이언트에 따라 달라집니다"</string>
+강제
+• 앱이 이 기기를 HDR 지원 기기로 간주합니다
+• HDR 디코딩은 작동하지만 YouTube에서 HDR을 제공하지 않을 때 사용합니다. 예를 들어 HLG를 숨기는 일부 HyperOS 기기에서 사용하세요
+• 디스플레이가 실제로 HDR을 표시할 수 없는 경우 색상이 잘못 보일 수 있습니다
+• 디코더가 HDR을 처리할 수 없으면 재생이 실패할 수 있습니다
+• HDR은 여전히 위장된 영상 스트림 클라이언트에 의존합니다"</string>
   <string name="morphe_video_codec_title">동영상 코덱</string>
   <string name="morphe_video_codec_ai_hint">배터리를 절약하고 발열을 줄이려면 더 가벼운 비디오 형식을 선택하세요</string>
   <string name="morphe_video_codec_entry_default">기본값</string>
@@ -2607,9 +2784,9 @@ AVC (H.264)
   <string name="morphe_shorts_quality_default_wifi_title">Wi-Fi 이용 시 기본 Shorts 화질</string>
   <!-- video.quality.videoQualityDialogButtonPatch -->
   <string name="morphe_video_quality_dialog_button_title">동영상 화질 버튼 표시하기</string>
-  <string name="morphe_video_quality_dialog_button_summary">버튼을 길게 탭하여 동영상 화질을 기본값으로 초기화할 수 있습니다</string>
-  <string name="morphe_video_quality_dialog_button_resolution_title">동영상 화질 버튼에 해상도 표시하기</string>
-  <string name="morphe_video_quality_dialog_button_resolution_summary">FHD와 같은 라벨 대신 1080과 같이 해상도 수치를 표시합니다</string>
+  <string name="morphe_video_quality_button_summary">버튼을 길게 탭하여 동영상 화질을 기본값으로 초기화할 수 있습니다</string>
+  <string name="morphe_video_quality_button_entry_label">FHD와 같은 레이블</string>
+  <string name="morphe_video_quality_button_entry_resolution">1080과 같은 해상도</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">시리즈 추적기</string>
   <string name="morphe_series_tracker_screen_summary">재생목록을 시리즈처럼 이어서 시청하고, 보던 부분부터 계속 감상할 수 있습니다</string>
@@ -2665,6 +2842,7 @@ AVC (H.264)
 자동 기록은 선택 사항이며, 시크릿 모드를 사용하거나 계정이 변경되면 중지됩니다"</string>
   <string name="morphe_series_tracker_follow_unavailable">에피소드를 불러올 수 없습니다. 재생목록을 북마크로 저장할 수 있습니다</string>
   <string name="morphe_series_tracker_followed">시리즈 팔로잉 중</string>
+  <string name="morphe_series_tracker_hide_episode">이 시리즈에서 에피소드 숨기기</string>
   <string name="morphe_series_tracker_hide_watched">시청 완료 항목 숨기기</string>
   <string name="morphe_series_tracker_identity_unavailable">시크릿 모드에서는 추적 기능을 활성화할 수 없습니다. 또한 YouTube에서 현재 계정 상태를 불러오기 전에도 활성화할 수 없습니다. 홈으로 돌아가서 다시 시도하세요. 로그인은 필요하지 않습니다</string>
   <string name="morphe_series_tracker_marked">시청 완료 표시된 에피소드</string>
@@ -2695,12 +2873,15 @@ AVC (H.264)
   <string name="morphe_series_tracker_recovery_duplicate">이제 이 에피소드가 여러 번 표시됩니다. 계속할 대상을 선택하세요</string>
   <string name="morphe_series_tracker_recovery_missing">저장된 에피소드는 이제 재생목록에 없습니다. 저장된 위치는 유지됩니다</string>
   <string name="morphe_series_tracker_removed">시리즈 제거됨</string>
+  <string name="morphe_series_tracker_restore_all_episodes">모든 숨겨진 에피소드 복원하기</string>
+  <string name="morphe_series_tracker_restore_episode">숨겨진 에피소드 복원하기</string>
   <string name="morphe_series_tracker_resume_at">%s에서 재개</string>
   <string name="morphe_series_tracker_reverse_order">재생목록 역순</string>
   <string name="morphe_series_tracker_saved_position">저장된 동영상 · %s</string>
   <string name="morphe_series_tracker_search_series">시리즈 검색</string>
   <string name="morphe_series_tracker_show_button_title">시리즈 추적기 버튼 표시하기</string>
   <string name="morphe_series_tracker_show_button_summary">현재 동영상의 시리즈를 팔로우하거나 열 수 있는 플레이어 버튼을 추가합니다</string>
+  <string name="morphe_series_tracker_show_hidden_episodes">숨겨진 에피소드 표시하기</string>
   <string name="morphe_series_tracker_show_navigation_button_title">하단바 메뉴에 시리즈 표시하기</string>
   <string name="morphe_series_tracker_start_here">여기서 시작</string>
   <string name="morphe_series_tracker_start_saved">시작점이 저장되었습니다</string>
@@ -2754,8 +2935,6 @@ AVC (H.264)
   <string name="morphe_series_tracker_youtube_progress_title">YouTube 진행 상황 사용하기</string>
   <string name="morphe_series_tracker_youtube_progress_summary">다른 기기에서 시청 후 팔로잉 시리즈 계속하기</string>
   <!-- video.speed.button.playbackSpeedButtonPatch -->
-  <string name="morphe_playback_speed_button_cycle_title">재생 속도 버튼을 탭하여 속도를 순환합니다</string>
-  <string name="morphe_playback_speed_button_cycle_summary">탭하면 목록의 다음 속도로 이동합니다. 길게 누르면 속도 메뉴가 열립니다</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">재생 속도 버튼 속도</string>
   <string name="morphe_playback_speed_button_cycle_speeds_summary">탭하여 전환할 속도입니다. 마지막 속도 이후에 탭하면 다시 처음으로 돌아갑니다</string>
   <string name="morphe_playback_speed_button_cycle_speeds_picked">버튼의 속도</string>
@@ -2763,7 +2942,8 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_speeds_empty">탭하여 전환할 속도를 선택하세요</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">잘못된 속도 순환 목록입니다. 기본값으로 초기화합니다</string>
   <string name="morphe_playback_speed_dialog_button_title">동영상 재생 속도 버튼 표시하기</string>
-  <string name="morphe_playback_speed_dialog_button_summary">버튼을 길게 탭하여 동영상 재생 속도를 기본값으로 초기화할 수 있습니다</string>
+  <string name="morphe_playback_speed_button_entry_menu">탭하면 속도 메뉴가 열리고, 길게 누르면 속도가 초기화됩니다</string>
+  <string name="morphe_playback_speed_button_entry_cycle">탭하면 목록의 다음 속도로 변경되고, 길게 누르면 속도 메뉴가 열립니다</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
   <string name="morphe_custom_playback_speeds_title">사용자 정의 동영상 재생 속도 편집하기</string>
   <string name="morphe_custom_playback_speeds_summary">사용하고 싶은 동영상 재생 속도를 입력하세요</string>
@@ -2778,6 +2958,9 @@ AVC (H.264)
   <string name="morphe_restore_old_speed_menu_title">이전 동영상 재생 속도 메뉴 복원하기</string>
   <string name="morphe_speed_tap_and_hold_title">길게 탭하여 동영상 재생 속도</string>
   <string name="morphe_speed_tap_and_hold_summary">화면을 길게 탭하는 동안에 변경되는 동영상 재생 속도를 설정할 수 있습니다. 0으로 설정하면 비활성화됩니다</string>
+  <!-- video.speed.remainingtime.remainingTimePatch -->
+  <string name="morphe_show_remaining_time_title">남은 시간 표시</string>
+  <string name="morphe_show_remaining_time_summary">현재 재생 속도로 남은 시간을 동영상 길이 옆에 표시합니다</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <string name="morphe_disable_playback_speed_music_title">음악 일반 동영상 재생 속도 사용하기</string>
   <string name="morphe_disable_playback_speed_music_summary">음악 동영상을 항상 1.0 배속으로 재생합니다</string>
@@ -2811,6 +2994,16 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_title">재생 속도 · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">Shorts 메뉴에 재생 속도 메뉴 표시하기</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Shorts 플레이어 메뉴에 재생 속도 항목을 추가합니다</string>
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
+  <string name="morphe_shorts_speed_lock_title">Short 측면을 길게 탭하면 더 빠르게 재생하기</string>
+  <string name="morphe_shorts_speed_lock_summary">화면의 왼쪽이나 오른쪽을 길게 탭하면 탭한 상태에서 재생 속도가 빨라집니다. 탭한 채 아래로 슬라이드하면 해당 속도가 유지되며, 다시 아래로 스와이프하면 일반 속도로 돌아갑니다</string>
+  <string name="morphe_shorts_speed_lock_speed_pill">%s 배속</string>
+  <string name="morphe_shorts_speed_lock_locked_pill">%s 배속으로 고정됨</string>
+  <string name="morphe_shorts_speed_lock_normal_pill">일반 속도로 복귀</string>
+  <string name="morphe_shorts_speed_lock_slide_to_lock">%s를 잠그려면 아래로 밀어주세요</string>
+  <string name="morphe_shorts_speed_lock_release_to_lock">%s를 잠그려면 손을 떼세요</string>
+  <string name="morphe_shorts_speed_lock_slide_for_normal">일반 속도로 슬라이드하세요</string>
+  <string name="morphe_shorts_speed_lock_release_for_normal">일반 속도로 이동하려면 손을 떼세요</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">음성 번역</string>
   <string name="morphe_vot_enabled_ai_hint">TTS로 번역된 자막을 소리 내어 읽어 외국어 비디오를 더빙하세요</string>
@@ -2851,6 +3044,8 @@ AVC (H.264)
   <string name="morphe_vot_openrouter_not_configured_message">이 제공자를 선택하기 전에 설정에서 OpenRouter API 키를 입력하세요</string>
   <string name="morphe_vot_openrouter_open_website">OpenRouter.ai 열기</string>
   <string name="morphe_vot_original_audio_volume_title">원본 오디오 볼륨</string>
+  <!-- Language that is spoken in the video. -->
+  <string name="morphe_vot_source_language">원본 언어</string>
   <string name="morphe_vot_translation_service_title">번역 제공자</string>
   <string name="morphe_vot_translation_volume_title">번역 볼륨</string>
   <string name="morphe_vot_tts_sample">모르핑할 시간이야!</string>
@@ -2861,6 +3056,63 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_male">남성</string>
   <string name="morphe_vot_voice_gender_male_multilingual">다국어 남성</string>
   <string name="morphe_vot_voice_unavailable">%1$s 음성이 응답하지 않아 %2$s을 사용합니다</string>
+  <string name="morphe_vot_yandex_account_title">Yandex 계정</string>
+  <string name="morphe_vot_yandex_account_sign_out_message">실시간 Yandex 음성에는 계정이 필요합니다. 앱의 액세스 권한도 제거하려면 Yandex 계정 설정을 여세요</string>
+  <string name="morphe_vot_yandex_account_signed_in">로그인됨</string>
+  <string name="morphe_vot_yandex_account_signed_in_name">%s 계정으로 로그인됨</string>
+  <string name="morphe_vot_yandex_account_signed_out">로그인되지 않았습니다. 실시간 Yandex 음성에만 계정이 필요합니다</string>
+  <string name="morphe_vot_yandex_account_signed_out_toast">Yandex에서 로그아웃했습니다</string>
+  <string name="morphe_vot_yandex_almost_ready">거의 준비되었습니다</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <string name="morphe_vot_yandex_and_fallback">Yandex, 그다음 %s</string>
+  <string name="morphe_vot_yandex_checking">번역을 찾는 중</string>
+  <string name="morphe_vot_yandex_custom_server_title">사용자 지정 Yandex 프록시 서버</string>
+  <string name="morphe_vot_yandex_custom_server_summary">vot-worker를 실행하는 서버 주소(예: vot.example.com)</string>
+  <string name="morphe_vot_yandex_downloading">동영상의 오디오를 다운로드하는 중</string>
+  <string name="morphe_vot_yandex_failed_connection">Yandex를 사용할 수 없습니다. 네트워크에 VPN이 필요하거나 설정에서 프록시 서버를 지정해야 할 수 있습니다</string>
+  <string name="morphe_vot_yandex_failed_no_speech">Yandex가 이 동영상에서 음성을 찾지 못했습니다</string>
+  <string name="morphe_vot_yandex_failed_private_video">비공개 동영상은 Yandex로 전송되지 않습니다</string>
+  <string name="morphe_vot_yandex_failed_same_language">이 동영상은 이미 선택한 언어로 되어 있습니다</string>
+  <string name="morphe_vot_yandex_failed_server_address">사용자 지정 Yandex 프록시 서버 주소가 없거나 올바르지 않습니다</string>
+  <string name="morphe_vot_yandex_failed_source_audio">Yandex용으로 이 동영상의 오디오를 가져올 수 없습니다</string>
+  <string name="morphe_vot_yandex_failed_too_long">Yandex는 4시간보다 긴 동영상을 번역하지 않습니다</string>
+  <string name="morphe_vot_yandex_failed_translation">Yandex가 이 동영상을 번역할 수 없습니다</string>
+  <string name="morphe_vot_yandex_fallback_title">Yandex 대체 음성</string>
+  <string name="morphe_vot_yandex_fallback_summary">Yandex가 번역을 준비하는 동안 또는 번역에 실패한 경우 다른 음성을 사용합니다. 끄면 대신 원본 오디오를 들을 수 있습니다</string>
+  <string name="morphe_vot_yandex_intro_title">Yandex 음성</string>
+  <string name="morphe_vot_yandex_intro_message">"Yandex는 번역과 음성 재생을 모두 담당하므로, Yandex 음성이 준비될 때까지만 번역 제공자가 사용됩니다.
+
+Yandex는 번역하는 각 동영상의 링크와 제목, 그리고 IP 주소를 받습니다. 이전에 아무도 번역하지 않은 동영상이라면 오디오가 다운로드되어 Yandex로 전송됩니다. 이 과정에서 동영상 1분당 약 0.7MB가 사용되며, 모바일 데이터에서도 마찬가지입니다"</string>
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <string name="morphe_vot_yandex_part">%2$s 중 %1$s 부분</string>
+  <string name="morphe_vot_yandex_partly_ready">앞부분은 준비되었고 나머지는 번역 중입니다</string>
+  <string name="morphe_vot_yandex_ready">번역이 준비되었습니다</string>
+  <string name="morphe_vot_yandex_remaining">약 %s초 남았습니다</string>
+  <string name="morphe_vot_yandex_server_title">Yandex 프록시 서버</string>
+  <string name="morphe_vot_yandex_server_direct">직접 연결</string>
+  <string name="morphe_vot_yandex_server_user_dialog_message">"프록시 서버는 네트워크에서 Yandex가 차단된 경우 도움이 됩니다. 목록에 있는 서버는 Yandex나 Morphe가 아닌 자원봉사자가 운영하며, 언제든 작동을 멈출 수 있습니다.
+
+서버 소유자는 IP 주소, 번역한 동영상, Yandex로 전송되는 오디오를 볼 수 있습니다.
+
+실시간 음성은 직접 연결 또는 Yandex 계정 액세스 권한도 받는 사용자 지정 서버를 통해서만 작동합니다"</string>
+  <string name="morphe_vot_yandex_sign_in">로그인</string>
+  <string name="morphe_vot_yandex_sign_in_again">실시간 음성을 사용하려면 Yandex에 다시 로그인하세요</string>
+  <string name="morphe_vot_yandex_sign_in_failed">Yandex에 로그인할 수 없습니다</string>
+  <string name="morphe_vot_yandex_source_language_title">Yandex 원본 언어</string>
+  <string name="morphe_vot_yandex_source_language_summary">비디오에 여러 언어가 있는 경우 번역할 언어입니다. 이 언어로 된 캡션이 없는 비디오의 경우 자동이 사용됩니다</string>
+  <!-- The placeholder is the name of a language, such as English. -->
+  <string name="morphe_vot_yandex_source_language_missing">이 비디오에는 원본 언어(%s)로 된 캡션이 없으므로 자동을 사용합니다</string>
+  <string name="morphe_vot_yandex_token_title">토큰 입력</string>
+  <string name="morphe_vot_yandex_token_message">"로그인 페이지가 작동하지 않을 경우 이 방법을 사용하세요. 브라우저 확장 프로그램 등에서 가져온 Voice Over Translation의 Yandex 토큰 또는 토큰이 포함된 페이지의 주소를 붙여넣으세요
+
+토큰은 절대 공유하지 마세요. 토큰으로 Yandex 계정에 접근할 수 있습니다"</string>
+  <string name="morphe_vot_yandex_token_invalid">Yandex에서 이 토큰을 허용하지 않습니다</string>
+  <string name="morphe_vot_yandex_track_downloading">번역 다운로드 중: %s%%</string>
+  <string name="morphe_vot_yandex_translating">Yandex가 번역하는 중</string>
+  <string name="morphe_vot_yandex_uploading">Yandex로 오디오를 보내는 중</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, 실시간 음성</string>
+  <string name="morphe_vot_yandex_voice_live_summary">원본 음성을 최대한 비슷하게 복제합니다. Yandex 계정이 필요합니다</string>
+  <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">모든 설정</string>
   <string name="morphe_clear_all">모두 지우기</string>
@@ -2875,7 +3127,7 @@ AVC (H.264)
   <string name="morphe_opacity_summary">투명도를 설정할 수 있습니다 (0: 투명, 100: 불투명)</string>
   <string name="morphe_portrait">세로 모드</string>
   <string name="morphe_queue_title">현재 재생목록</string>
-  <string name="morphe_queue_add_to_queue">패치 목록에 추가</string>
+  <string name="morphe_queue_add_to_queue">대기열에 추가</string>
   <string name="morphe_queue_added">대기열에 추가되었습니다</string>
   <string name="morphe_queue_play_last">현재 재생목록의 마지막으로 재생</string>
   <string name="morphe_queue_play_next">현재 재생목록에서 다음 순서로 재생</string>

@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Flytt opp</string>
   <string name="morphe_settings_move_down">Flytt ned</string>
   <string name="morphe_settings_color_invalid">Ugyldig farge</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Ikke et tall: %s</string>
   <string name="morphe_settings_restart_title">Omstart kreves</string>
   <string name="morphe_settings_restart_dialog_message">Start appen på nytt for at denne endringen skal tre i kraft</string>
   <string name="morphe_settings_restart">Start på nytt</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Søk i innstillinger</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s av %2$s på</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Avhenger av: %s</string>
+  <string name="morphe_settings_depends_on_title">Avhenger av</string>
   <string name="morphe_settings_search_bar_hint">Søk i %s</string>
   <string name="morphe_settings_search_idle_description">Søk i Morphe-innstillinger</string>
   <string name="morphe_settings_screen_info_title">Om</string>
@@ -100,7 +105,7 @@ Private data er som et passord, og bør aldri deles"</string>
   <string name="morphe_settings_copy_too_large_title">Innstillinger er for store til å kopieres</string>
   <string name="morphe_settings_copy_too_large_message">"Innstillingene dine er for store til at enkelte tastaturer kan kopiere dem, og deler av innstillingene kan gå tapt.
 
-Eksporter innstillingene til en fil for å lagre alle, eller kopier uten de største innstillingene."</string>
+Eksporter innstillingene til en fil for å lagre alle, eller kopier uten de største innstillingene"</string>
   <string name="morphe_settings_copy_without_large">Kopier uten største</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Innstillinger kopiert, unntatt: %s</string>
@@ -246,13 +251,13 @@ Den gamle MicroG kan ikke oppdateres til den nye. Trykk for å åpne nettstedet,
 Ikke avinstaller den gamle MicroG først, slik at kontoene dine kan kopieres til den nye MicroG"</string>
   <string name="microg_dialog_outdated_message">"Din MicroG v%1$s er utdatert og kan forårsake problemer.
 
- Vennligst oppdater MicroG til nyeste versjon v%2$s"</string>
+Vennligst oppdater MicroG til nyeste versjon v%2$s"</string>
   <string name="microg_dialog_ignore_text">Ignorer</string>
-  <string name="microg_dialog_conflict_message">"Den installerte MicroG er ikke anbefalt av Morphe:
+  <string name="microg_dialog_conflict_message">"Den installerte MicroG-versjonen anbefales ikke av Morphe:
 
 %s
 
-Trykk for å avinstallere den, åpne deretter denne appen på nytt og installer MicroG RE"</string>
+Trykk for å avinstallere den, åpne deretter denne appen på nytt og installer Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Avinstaller</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG har ikke tillatelse til å kjøre i bakgrunnen.
@@ -288,7 +293,7 @@ Hvis batterioptimaliseringer ikke endres, kan du oppleve:
   <string name="morphe_link_handling_step2_message">Åpne innstillingene for den patchede appen og aktiver alle domenetilknytninger</string>
   <string name="morphe_link_handling_open">Åpne innstillinger</string>
   <!-- misc.checks.experimentalAppNoticePatch -->
-  <string name="morphe_experimental_app_version_dialog_title">🚨 Eksperimentell varsel 🚨</string>
+  <string name="morphe_experimental_app_version_dialog_title">🚨 Eksperimentelt varsel 🚨</string>
   <string name="morphe_experimental_app_version_dialog_message">"Du bruker en eksperimentell appversjon av ⚠️ &lt;b&gt;%1$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 🔧 Forvent spesiell appoppførsel eller uidentifiserte feil mens vi finjusterer patchene for denne appversjonen.
@@ -311,8 +316,8 @@ Hvis du vil ha den mest problemfrie opplevelsen, må du &lt;b&gt;avinstallere&lt
   <!-- misc.crashlog.crashLogPatch -->
   <string name="morphe_crash_log_saved_documents">Krasjlogg lagret i brukerdokumenter: %s</string>
   <string name="morphe_crash_log_saved">Krasjlogg lagret: %s</string>
-  <string name="morphe_crash_log_native_saved_documents">Opprinnelig krasjlogg lagret i brukerdokumenter: %s</string>
-  <string name="morphe_crash_log_native_saved">Opprinnelig krasjlogg lagret: %s</string>
+  <string name="morphe_crash_log_native_saved_documents">Nativ krasjlogg lagret i brukerdokumenter: %s</string>
+  <string name="morphe_crash_log_native_saved">Nativ krasjlogg lagret: %s</string>
   <!-- Default video quality of YouTube, YouTube Music and Reddit -->
   <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
   <string name="morphe_video_quality_default_entry_1">Auto</string>
@@ -376,7 +381,7 @@ Hvis du vil ha den mest problemfrie opplevelsen, må du &lt;b&gt;avinstallere&lt
   <string name="morphe_settings_assistant_model_download_failed">Nedlasting mislyktes. Sjekk tilkoblingen din og prøv igjen</string>
   <string name="morphe_settings_assistant_model_no_space">Ikke nok lagringsplass. Nedlastingen krever %s ledig</string>
   <string name="morphe_settings_assistant_no_match">Morphe kan ikke gjøre det ennå</string>
-  <string name="morphe_settings_assistant_reason_match">Samsvarer med «%s»</string>
+  <string name="morphe_settings_assistant_reason_match">Samsvarer med \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Nevnt av %s ovenfor</string>
   <string name="morphe_settings_assistant_more">Andre innstillinger som kan hjelpe</string>
   <string name="morphe_settings_assistant_builtin_header">I %s sine egne innstillinger</string>

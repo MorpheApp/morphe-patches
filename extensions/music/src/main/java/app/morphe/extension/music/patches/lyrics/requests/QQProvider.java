@@ -26,6 +26,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.Callable;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -71,31 +72,20 @@ public final class QQProvider extends SongSearchProvider {
 
     /** Asks the two musicu hosts, then the web search, and keeps the first that has results. */
     @Override
-    protected List<Song> searchSongs(String keyword) {
-        for (String url : new String[]{MUSICU_URL, SHU6_URL}) {
-            try {
-                JSONArray songs = musicuSearch(url, keyword);
-                if (songs != null && songs.length() > 0) {
-                    return toSongs(expandGrpTree(songs));
-                }
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "QQ search failed: " + url, ex);
-            }
-        }
-
-        try {
-            JSONArray songs = webSearch(keyword);
-            if (songs != null && songs.length() > 0) {
-                return toSongs(expandGrpTree(songs));
-            }
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "QQ web search failed", ex);
-        }
-        return new ArrayList<>();
+    protected List<Song> searchSongs(String keyword) throws Exception {
+        List<Callable<JSONArray>> searches = List.of(
+                () -> musicuSearch(MUSICU_URL, keyword),
+                () -> musicuSearch(SHU6_URL, keyword),
+                () -> webSearch(keyword));
+        JSONArray found = LyricsRequests.firstMirrorResult(name(), searches, search -> {
+            JSONArray songs = search.call();
+            return songs == null || songs.length() == 0 ? null : songs;
+        });
+        return found == null ? new ArrayList<>() : toSongs(expandGrpTree(found));
     }
 
     /**
-     * @return The response of the called method, or null if the request failed.
+     * @return The response of the called method, or null if it has none.
      */
     @Nullable
     private static JSONObject musicuRequest(String url, String module, String method, JSONObject param)

@@ -17,7 +17,9 @@ import com.google.protobuf.ByteString;
 import org.junit.Test;
 
 import java.util.List;
+import java.util.Map;
 
+import app.morphe.extension.shared.innertube.utils.ProtoWriter;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ClientResource;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CollectionThumbnailViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
@@ -175,6 +177,23 @@ public class ElementVideoParserTest {
         }
     }
 
+    private static String shortsDuration(ProtoWriter element) {
+        return ElementVideoParser.findShortsDuration(ProtoNode.textNodes(ProtoNode.parse(element.toByteArray())));
+    }
+
+    @Test
+    public void findsDurationOfShort() {
+        assertEquals("0:45", shortsDuration(new ProtoWriter().writeString(1, "Title 12:30").writeString(2, "0:45")));
+        assertEquals("3:00", shortsDuration(new ProtoWriter().writeString(1, "3:00").writeString(2, "3:00")));
+        assertNull(shortsDuration(new ProtoWriter().writeString(1, "Title").writeString(2, "1.2M views")));
+        // Longer than a Short, and more than one time.
+        assertNull(shortsDuration(new ProtoWriter().writeString(1, "12:30")));
+        assertNull(shortsDuration(new ProtoWriter().writeString(1, "0:45").writeString(2, "0:46")));
+        // The title of the Short.
+        assertNull(shortsDuration(new ProtoWriter().writeMessage(22, new ProtoWriter()
+                .writeMessage(1, new ProtoWriter().writeString(1, "3:16")))));
+    }
+
     @Test
     public void recognizesDurations() {
         for (String text : new String[]{"4:05", "1:02:33", "4.05", "4:05\n"}) {
@@ -183,5 +202,36 @@ public class ElementVideoParserTest {
         for (String text : new String[]{"", "LIVE", "24 videos", "a4:05", "Chapter 1 4:05"}) {
             assertFalse(text, ElementVideoParser.isDurationText(text));
         }
+    }
+
+    private static Map<String, Boolean> badgeLabels(byte[] element) {
+        return ElementVideoParser.findBadgeLabels(ProtoNode.textNodes(ProtoNode.parse(element)));
+    }
+
+    /** The image of the elements: a list of sources, each with its url. */
+    private static VideoThumbnail.Builder thumbnail(String badge, int style) {
+        ByteString url = ByteString.copyFromUtf8("https://i.ytimg.com/vi/" + VIDEO_ID + "/hqdefault.jpg");
+        ByteString source = ByteString.copyFrom(new byte[]{0x0A, (byte) url.size()}).concat(url);
+        ByteString image = ByteString.copyFrom(new byte[]{0x0A, (byte) source.size()}).concat(source);
+        return VideoThumbnail.newBuilder().setImage(image).setTimestampText(badge).setBadgeStyle(style);
+    }
+
+    @Test
+    public void findsBadgeLabelsInPlaceOfTheDuration() {
+        String identifier = "video_with_context.e|123";
+        // With and without the icon, which not all devices show.
+        assertEquals(Map.of("SHORTS", false), badgeLabels(videoWithContext(identifier,
+                thumbnail("SHORTS", 0).setBadgeIcon("yt_outline_youtube_shorts_black_24"))));
+        assertEquals(Map.of("Short", false), badgeLabels(videoWithContext(identifier, thumbnail("Short", 1))));
+        assertEquals(Map.of("24 videos", false), badgeLabels(videoWithContext(identifier,
+                thumbnail("", 0).setVideoCountText("24 videos").setIsPlaylist(true))));
+        assertEquals(Map.of("LIVE", true), badgeLabels(videoWithContext(identifier, thumbnail("LIVE", 2))));
+        // The duration is found by its text.
+        assertEquals(Map.of(), badgeLabels(videoWithContext(identifier, thumbnail("4:05", 0))));
+
+        assertEquals(Map.of("Short", false), badgeLabels(lockup(VIDEO_ID,
+                image(ThumbnailBadgeViewModel.newBuilder().setText("Short").setBadgeStyle(1)))));
+        assertEquals(Map.of("LIVE", true), badgeLabels(lockup(VIDEO_ID,
+                image(ThumbnailBadgeViewModel.newBuilder().setText("LIVE").setBadgeStyle(2)))));
     }
 }

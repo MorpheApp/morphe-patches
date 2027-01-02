@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Liiguta üles</string>
   <string name="morphe_settings_move_down">Liiguta alla</string>
   <string name="morphe_settings_color_invalid">Vigane värv</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Ei ole number: %s</string>
   <string name="morphe_settings_restart_title">Vajalik taaskäivitus</string>
   <string name="morphe_settings_restart_dialog_message">Selle muudatuse jõustumiseks taaskäivitage rakendus</string>
   <string name="morphe_settings_restart">Taaskäivita</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Otsi seadetest</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%2$s-st %1$s on sisse</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Sõltub: %s</string>
+  <string name="morphe_settings_depends_on_title">Sõltub</string>
   <string name="morphe_settings_search_bar_hint">%s otsing</string>
   <string name="morphe_settings_search_idle_description">Otsi Morphe seadeid</string>
   <string name="morphe_settings_screen_info_title">Teave</string>
@@ -74,10 +79,10 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_days_title">Rõhuta uusi seadeid</string>
   <string name="morphe_settings_new_indicator_days_summary">Päevade arv, mille jooksul kuvatakse täpi uuendusega lisatud seadingute ja valikute kõrval</string>
   <string name="morphe_settings_new_indicator_days_off">Väljas</string>
-  <string name="morphe_settings_new_indicator_clear_title">Märgi kõik seadingud nähtudaks</string>
+  <string name="morphe_settings_new_indicator_clear_title">Märgi kõik seadingud vaadatuks</string>
   <string name="morphe_settings_new_indicator_clear_summary">Eemaldab täpi kõigilt uutelt seadingutelt ja valikutelt</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_title">Märgata kõik seadingud nähtudaks?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Punkt eemaldatakse kõigilt uutelt seadetest ja valikutest. Tulevate uuendustega lisatud seaded on ikka rõhitud</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_title">Kas märgistada kõik seadingud vaadatuks?</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Punkt eemaldatakse kõigilt uutelt seadetest ja valikutest. Tulevate uuendustega lisatud seaded on ikka rõhutatud</string>
   <string name="morphe_show_menu_icons_title">Kuva Morphe seadete ikoonid</string>
   <string name="morphe_settings_menu_copy_path">Kopeeritud: %s</string>
   <string name="morphe_language_title">Morphe keel</string>
@@ -98,10 +103,10 @@ Uute keelte tõlkimiseks või olemasolevate tõlgete parandamiseks külastage mo
 
 Privaatne info on sarnane parolile ja seda ei tohiks kunagi jagada"</string>
   <string name="morphe_settings_copy_too_large_title">Seaded on kopeerimiseks liiga suured</string>
-  <string name="morphe_settings_copy_too_large_message">"Teie seaded on mõne klaviatuuri jaoks liiga suured, et neid kopeerima, ning osa seadetest võib kaduda.
+  <string name="morphe_settings_copy_too_large_message">"Teie seaded on mõne klaviatuuri jaoks liiga suured, et neid kopeerida, ning osa seadetest võib kaduda.
 
-Ekspordi seaded faili, et need kõik salvestada, või kopeeri ilma kõige mahukamate seadeteta."</string>
-  <string name="morphe_settings_copy_without_large">Kopeerida suurimate ilma</string>
+Ekspordi seaded faili, et need kõik salvestada, või kopeeri ilma kõige mahukamate seadeteta"</string>
+  <string name="morphe_settings_copy_without_large">Kopeeri ilma suurimateta</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Seaded kopeeritud, väljaarvatud: %s</string>
   <string name="morphe_auto_export_title">Autopeksportimise seaded</string>
@@ -206,7 +211,7 @@ Teid ei teavitatakse ühegi ootamatutest sündmustest"</string>
 
 Pool %s lippest on blokeeritud ja pärast iga taaskäivitamist teatate, kas käitumine on endiselt olemas.
 
-Taastage käitumine üks kord enne alustamist, vastasel juhul puuduvad otsingust lipud, mida rakendus veel ei ole küsinud"</string>
+Taasesitage käitumine üks kord enne alustamist, vastasel juhul puuduvad otsingust lipud, mida rakendus veel ei ole küsinud"</string>
   <string name="morphe_debug_feature_flags_manager_bisect_start_button">Alusta</string>
   <string name="morphe_debug_feature_flags_manager_bisect_no_candidates">"Otsimiseks ei ole funktsioonilippusid
 
@@ -248,11 +253,11 @@ Vana MicroG-d ei saa uueks versiooniks uuendada. Puuduta veebilehe avamiseks, se
 
 Palun uuenda MicroG uusimale versioonile v%2$s"</string>
   <string name="microg_dialog_ignore_text">Eira</string>
-  <string name="microg_dialog_conflict_message">"Installitud MicroG versioon ei ole Morphe poolt soovitata:
+  <string name="microg_dialog_conflict_message">"Installitud MicroG versioon ei ole Morphe poolt soovitatud:
 
 %s
 
-Puudutage, et see eemaldada, avage seejärel see rakendus uuesti ja installige MicroG RE"</string>
+Puudutage, et see eemaldada, avage seejärel see rakendus uuesti ja installige Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Eemalda</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-il ei ole luba taustal töötada.
@@ -350,12 +355,12 @@ Kui soovite võimalikult tõrgetemat kogemust, siis &lt;b&gt;eemaldage&lt;/b&gt;
   <string name="morphe_settings_ai_search_type_entry_none">Mitte AI-otsing</string>
   <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
   <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
-  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nanot ei toeta selle seadmel</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nanot ei toetata sellel seadmel</string>
   <string name="morphe_settings_ai_search_summary_gemini_nano">Leia seadeid, kirjeldades, mida soovite. Kasutab seadmes Gemini Nanot</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Leia seadeid, kirjeldades, mida soovite. Kasutab seadmes Gemma AI-d</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI-otsing on saadaval uuematel telefonidel</string>
   <string name="morphe_settings_ai_search_delete_title">Kustutada AI-otsingu allalaadimine?</string>
-  <string name="morphe_settings_ai_search_delete_message">Vabastab %s. Kui valite uuesti Gemma Embeddings, allatakse see Wi-Fi abil uuesti</string>
+  <string name="morphe_settings_ai_search_delete_message">Vabastab %s. Kui valite uuesti Gemma Embeddings, laaditakse see alla Wi-Fi abil uuesti</string>
   <string name="morphe_settings_ai_search_delete_confirm">Kustuta</string>
   <string name="morphe_settings_ai_search_delete_keep">Säilita</string>
   <string name="morphe_settings_assistant_downloading">Geminit valmistatakse… %s%%</string>
@@ -363,10 +368,10 @@ Kui soovite võimalikult tõrgetemat kogemust, siis &lt;b&gt;eemaldage&lt;/b&gt;
   <string name="morphe_settings_assistant_looking">Otsitakse %s-st…</string>
   <string name="morphe_settings_assistant_unavailable">Nutikad vastused vajavad telefoni Gemini Nanoga. Kasutatakse selle asemel otsingut</string>
   <string name="morphe_settings_assistant_unavailable_download">Selles telefonis ei ole Gemini Nanot. Laadige alla AI-otsing, et leida seadeid vastavalt oma sõnastustele, või kasutage edasi sõnaotsingut</string>
-  <string name="morphe_settings_assistant_model_failed">AI-otsingut ei õnnistunud selles telefonis käivitada. Kasutatakse selle asemel sõnaotsingut</string>
+  <string name="morphe_settings_assistant_model_failed">AI-otsingut ei õnnestunud selles telefonis käivitada. Kasutatakse selle asemel sõnaotsingut</string>
   <string name="morphe_settings_assistant_model_download">Laadi alla AI-otsing</string>
   <string name="morphe_settings_assistant_model_download_title">Laadi AI-otsing alla?</string>
-  <string name="morphe_settings_assistant_model_download_message">AI-otsing leiab seaded vastavalt sellele, mida sa mõtled, mitte ainult sõnade põhjal, mida sa trükid. See laadib %s üks kord alla ja töötab sinu telefonis, nii et trükitud tekst ei lahi seadmest kunagi välja</string>
+  <string name="morphe_settings_assistant_model_download_message">AI-otsing leiab seaded vastavalt sellele, mida sa mõtled, mitte ainult sõnade põhjal, mida sa trükid. See laadib %s üks kord alla ja töötab sinu telefonis, nii et trükitud tekst ei lahku seadmest kunagi välja</string>
   <string name="morphe_settings_assistant_model_download_confirm">Laadi alla</string>
   <string name="morphe_settings_assistant_model_cancel">Tühista allalaadimine</string>
   <string name="morphe_settings_assistant_model_downloading">Laaditakse AI-otsingut alla… %s%%</string>
@@ -376,7 +381,7 @@ Kui soovite võimalikult tõrgetemat kogemust, siis &lt;b&gt;eemaldage&lt;/b&gt;
   <string name="morphe_settings_assistant_model_download_failed">Allalaadimine nurjus. Kontrolli ühendust ja proovi uuesti</string>
   <string name="morphe_settings_assistant_model_no_space">Salvestusruumi ei ole piisavalt. Allalaadimiseks on vaja %s vaba ruumi</string>
   <string name="morphe_settings_assistant_no_match">Morphe ei suuda seda veel teha</string>
-  <string name="morphe_settings_assistant_reason_match">Vastab sõnale „%s”</string>
+  <string name="morphe_settings_assistant_reason_match">Vastab tingimusele \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Ülalpool mainitud %s poolt</string>
   <string name="morphe_settings_assistant_more">Muud seaded, mis võivad aidata</string>
   <string name="morphe_settings_assistant_builtin_header">%s oma seadetes</string>

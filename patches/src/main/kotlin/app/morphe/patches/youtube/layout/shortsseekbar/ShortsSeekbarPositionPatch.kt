@@ -10,6 +10,9 @@ package app.morphe.patches.youtube.layout.shortsseekbar
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -36,10 +39,29 @@ val shortsSeekbarPositionPatch = patch(
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
 
         PreferenceScreen.SHORTS_PLAYER.addPreferences(
-            NonInteractivePreference(
-                key = "morphe_shorts_seekbar_position",
-                tag = "app.morphe.extension.youtube.settings.preference.ShortsSeekbarPositionPreference",
-                selectable = true
+            PreferenceScreenPreference(
+                key = "morphe_shorts_seekbar_screen",
+                titleKey = "morphe_shorts_seekbar_position_title",
+                summaryKey = "morphe_shorts_seekbar_position_summary",
+                sorting = Sorting.UNSORTED,
+                preferences = setOf(
+                    NonInteractivePreference(
+                        key = "morphe_shorts_seekbar_preview",
+                        titleKey = null,
+                        summaryKey = null,
+                        tag = "app.morphe.extension.youtube.settings.preference.ShortsSeekbarPreviewPreference"
+                    ),
+                    seekBarPreference(
+                        key = "morphe_shorts_seekbar_position_percent",
+                        titleKey = "morphe_shorts_seekbar_studio_height_title",
+                        summaryKey = "morphe_shorts_seekbar_studio_height_summary"
+                    ),
+                    seekBarPreference(
+                        key = "morphe_shorts_seekbar_side_margin",
+                        titleKey = "morphe_shorts_seekbar_studio_side_margin_title",
+                        summaryKey = "morphe_shorts_seekbar_studio_side_margin_summary"
+                    )
+                )
             )
         )
 

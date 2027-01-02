@@ -1,0 +1,57 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6958
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
+package app.morphe.patches.music.layout.miniplayer
+
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.patch
+import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.settings.PreferenceScreen
+import app.morphe.patches.music.misc.settings.settingsPatch
+import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+
+private const val EXTENSION_CLASS =
+    "Lapp/morphe/extension/music/patches/MiniplayerTopProgressBarPatch;"
+
+/**
+ * The placement the app uses for the minimized player. The same in all app versions.
+ */
+private const val TIME_BAR_PLACEMENT_MINIPLAYER = 2
+
+@Suppress("unused")
+val miniplayerTopProgressBarPatch = patch(
+    name = "Miniplayer top progress bar",
+    description = "Adds an option to show the miniplayer progress bar when the miniplayer is at the top of the screen."
+) {
+    dependsOn(
+        sharedExtensionPatch,
+        settingsPatch
+    )
+
+    compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
+
+    execute {
+        PreferenceScreen.MINIPLAYER.addPreferences(
+            SwitchPreference("morphe_music_miniplayer_top_progress_bar", summary = true)
+        )
+
+        // Gives the placement of the time bar in a player state.
+        MiniplayerTimeBarPlacementFingerprint.instructionMatches.first().getMethodCalled().addInstructions(
+            0,
+            """
+                invoke-static { p0 }, $EXTENSION_CLASS->showProgressBar(Ljava/lang/Enum;)Z
+                move-result t0
+                if-eqz t0, :original
+                const/4 t0, $TIME_BAR_PLACEMENT_MINIPLAYER
+                return t0
+                :original
+                nop
+            """
+        )
+    }
+}

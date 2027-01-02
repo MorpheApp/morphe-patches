@@ -21,6 +21,7 @@ import java.util.List;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
+import app.morphe.extension.music.patches.lyrics.model.LyricsScrollAnimation;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.settings.Settings;
 
@@ -186,22 +187,22 @@ public class LyricsViewSupportTest {
     }
 
     @Test
-    public void lineScaleAvailableWhenRelaxScrollStoredTrueButSpringScrollOff() {
+    public void lineScaleUnavailableOnlyWithRelaxedScrolling() {
         boolean prevEnabled = Settings.LYRICS_ENABLED.get();
-        boolean prevSpring = Settings.LYRICS_SPRING_SCROLL.get();
-        boolean prevRelax = Settings.LYRICS_RELAX_SCROLL.get();
+        LyricsScrollAnimation prevScroll = Settings.LYRICS_SCROLL_ANIMATION.get();
         try {
             Settings.LYRICS_ENABLED.save(true);
-            Settings.LYRICS_SPRING_SCROLL.save(true);
-            Settings.LYRICS_RELAX_SCROLL.save(true);
+            Settings.LYRICS_SCROLL_ANIMATION.save(LyricsScrollAnimation.RELAXED);
             assertFalse(Settings.LYRICS_LINE_SCALE.isAvailable());
 
-            Settings.LYRICS_SPRING_SCROLL.save(false);
+            Settings.LYRICS_SCROLL_ANIMATION.save(LyricsScrollAnimation.SPRING);
+            assertTrue(Settings.LYRICS_LINE_SCALE.isAvailable());
+
+            Settings.LYRICS_SCROLL_ANIMATION.save(LyricsScrollAnimation.SIMPLE);
             assertTrue(Settings.LYRICS_LINE_SCALE.isAvailable());
         } finally {
             Settings.LYRICS_ENABLED.save(prevEnabled);
-            Settings.LYRICS_SPRING_SCROLL.save(prevSpring);
-            Settings.LYRICS_RELAX_SCROLL.save(prevRelax);
+            Settings.LYRICS_SCROLL_ANIMATION.save(prevScroll);
         }
     }
 
@@ -265,12 +266,11 @@ public class LyricsViewSupportTest {
     public void karaokeCompletedAndDeactivatingLineStaysDimmedInsteadOfFlashingFullAlpha() {
         // Deactivating after last word: lookCurAlpha starts at 1.0f, while lookCurUnsungAlpha
         // stays dimmed at ~0.36f. Karaoke must keep using lookCurUnsungAlpha so the previous
-        // line does not flash bright white on line change.
-        boolean karaokeDeactivatingDim = LyricsViewSupport.shouldDimBaseForWordSweep(
-                0x5CFFFFFF, true, true, true, false, true, true);
-        assertTrue(karaokeDeactivatingDim);
+        // line does not flash bright white when the line changes.
+        assertTrue(LyricsViewSupport.shouldDimBaseForWordSweep(
+                0x5CFFFFFF, true, true, true, false, true, true));
         assertEquals(0.36f, LyricsViewSupport.resolveUnsungMainAlpha(
-                true, karaokeDeactivatingDim, 0.36f, 1.0f, true, 1.0f, 1.0f), 0.001f);
+                true, true, 0.36f, 1.0f, true, 1.0f, 1.0f), 0.001f);
 
         // Active line waiting after final word also stays dimmed in Karaoke.
         assertTrue(LyricsViewSupport.shouldDimBaseForWordSweep(
@@ -281,10 +281,9 @@ public class LyricsViewSupportTest {
                 false, true, 0.36f, 1.0f, true, 1.0f, 1.0f), 0.001f);
 
         // Smooth/Sharp/Character completed lines already ended lit, so they fade from lookCurAlpha.
-        boolean smoothDeactivatingDim = LyricsViewSupport.shouldDimBaseForWordSweep(
-                0x5CFFFFFF, true, true, true, false, true, false);
-        assertFalse(smoothDeactivatingDim);
+        assertFalse(LyricsViewSupport.shouldDimBaseForWordSweep(
+                0x5CFFFFFF, true, true, true, false, true, false));
         assertEquals(1.0f, LyricsViewSupport.resolveUnsungMainAlpha(
-                true, smoothDeactivatingDim, 0.36f, 1.0f, false, 1.0f, 1.0f), 0.001f);
+                true, false, 0.36f, 1.0f, false, 1.0f, 1.0f), 0.001f);
     }
 }

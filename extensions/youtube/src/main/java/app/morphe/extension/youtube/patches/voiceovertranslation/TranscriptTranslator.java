@@ -17,7 +17,6 @@ import org.json.JSONObject;
 
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
-import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
@@ -666,7 +665,7 @@ public final class TranscriptTranslator {
 
         // Response: {"responseStatus": 200, "responseData": {"translatedText": "..."}}
         // On error responseStatus is the string form of an HTTP-like code (e.g. "403" for quota).
-        JSONObject json = new JSONObject(Requester.parseString(conn));
+        JSONObject json = Requester.parseJSONObject(conn);
         final int responseStatus = json.optInt("responseStatus", 200);
         if (responseStatus != 200) {
             String details = json.optString("responseDetails", "unknown error");
@@ -683,14 +682,8 @@ public final class TranscriptTranslator {
     }
 
     private static String readErrorBody(HttpURLConnection conn) {
-        try (InputStream es = conn.getErrorStream()) {
-            if (es == null) return "";
-            StringBuilder sb = new StringBuilder();
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(es, StandardCharsets.UTF_8))) {
-                String line;
-                while ((line = reader.readLine()) != null) sb.append(line);
-            }
-            return sb.toString();
+        try {
+            return Requester.parseErrorString(conn);
         } catch (Exception ex) {
             Logger.printDebug(() -> "readErrorBody failure", ex);
             return "";
@@ -930,7 +923,7 @@ public final class TranscriptTranslator {
                         conn.setRequestProperty("Accept-Encoding", "identity");
                         final int responseCode = conn.getResponseCode();
                         if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                            JSONArray data = new JSONObject(Requester.parseString(conn)).getJSONArray("data");
+                            JSONArray data = Requester.parseJSONObject(conn).getJSONArray("data");
                             for (int i = 0, length = data.length(); i < length; i++) {
                                 JSONObject entry = data.getJSONObject(i);
                                 String id = entry.optString("id");

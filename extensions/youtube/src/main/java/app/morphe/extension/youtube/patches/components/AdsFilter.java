@@ -39,6 +39,7 @@ import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.spoof.SpoofOSNamePatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.whitelist.ChannelWhitelist;
 import app.morphe.extension.youtube.whitelist.WhitelistType;
 
@@ -61,6 +62,12 @@ public final class AdsFilter extends Filter {
      * Style of the 'Premium' badge below the metadata of a video.
      */
     private static final int PREMIUM_BADGE_STYLE = 11;
+    /**
+     * Style of the badge of the movies to pay for, such as 'Buy or rent', and 'Try now' of the Primetime channels.
+     * The 'Members only' badge and the age rating next to this badge have other styles.
+     */
+    private static final int COMMERCE_BADGE_STYLE = 3;
+    private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
     /**
      * Browse id of the Premium page, opened by the buttons of the Premium promotions.
      */
@@ -89,6 +96,7 @@ public final class AdsFilter extends Filter {
     private final StringFilterGroup premiumShelf;
     private final ByteArrayFilterGroup premiumShelfBuffer;
     private final ByteArrayFilterGroup premiumShelfExceptionsBuffer;
+    private final StringFilterGroup paidMovie;
     private final StringFilterGroup premiumVideo;
     private final StringFilterGroup productCard;
     private final ByteArrayFilterGroup productCardBuffer;
@@ -122,8 +130,9 @@ public final class AdsFilter extends Filter {
         buyMovieAdBuffer = new ByteArrayFilterGroup(
                 null,
                 "FEstorefront",
-                // Movies of the Primetime channels, such as 'Watch with MUBI', shown as videos in the search results.
-                "tvfilm_attachment.e"
+                // Button of the movies of the Primetime channels, such as 'Watch with MUBI', shown as videos in the
+                // search results. The free episodes of the show pages have the same attachment without the button.
+                "tvfilm_purchase_flow"
         );
 
         var generalAds = new StringFilterGroup(
@@ -213,6 +222,14 @@ public final class AdsFilter extends Filter {
                 "lockup.e" // Card layout.
         );
 
+        // The movies of the Primetime channels in the feed have no link to the movies page,
+        // and the text of their badge is localized, so they are found by the style of the badge.
+        paidMovie = new StringFilterGroup(
+                Settings.HIDE_MOVIES_SECTION,
+                "video_lockup_with_attachment.e",
+                "lockup.e" // Card layout.
+        );
+
         productCard = new StringFilterGroup(
                 Settings.HIDE_SHOPPING_LINKS,
                 "expandable_metadata.e",
@@ -265,6 +282,7 @@ public final class AdsFilter extends Filter {
                 movieAds,
                 paidPromotionLabel,
                 premiumShelf,
+                paidMovie,
                 premiumVideo,
                 productCard,
                 productSticker,
@@ -290,7 +308,7 @@ public final class AdsFilter extends Filter {
         }
 
         if (matchedGroup == buyMovieAd) {
-            return contentIndex == 0 && buyMovieAdBuffer.check(buffer).isFiltered();
+            return contentIndex == 0 && !isPlaylistPage() && buyMovieAdBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == premiumShelf) {
@@ -310,8 +328,12 @@ public final class AdsFilter extends Filter {
                     && !premiumShelfExceptionsBuffer.check(buffer).isFiltered();
         }
 
+        if (matchedGroup == paidMovie) {
+            return contentIndex == 0 && !isPlaylistPage() && isPaidMovie(buffer);
+        }
+
         if (matchedGroup == premiumVideo) {
-            return contentIndex == 0 && isPremiumVideo(buffer);
+            return contentIndex == 0 && !isPlaylistPage() && hasBadge(buffer, PREMIUM_BADGE_STYLE);
         }
 
         if (matchedGroup == productCard) {
@@ -326,6 +348,19 @@ public final class AdsFilter extends Filter {
     }
 
     /**
+     * The page of a show is the playlist of its episodes, and hiding them leaves the page empty
+     * while YouTube loads all the episodes (https://github.com/MorpheApp/morphe-patches/issues/7055).
+     * The browse id stays the one of the playlist while the watch page covers it,
+     * and the related videos below the player are not part of the playlist.
+     *
+     * @return If the page of a playlist or a show is shown, whose videos are not promotions.
+     */
+    private static boolean isPlaylistPage() {
+        return LayoutComponentsFilter.browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX)
+                && !PlayerType.getCurrent().isMaximizedOrFullscreen();
+    }
+
+    /**
      * @return If the path is the root of the element, {@code identifier|CellType|}, and not
      *         an element nested in it, such as a video of a shelf.
      */
@@ -336,13 +371,20 @@ public final class AdsFilter extends Filter {
     }
 
     /**
+     * @param buffer Buffer of the root element of a video.
+     * @return If the video is a movie to buy or rent, or a movie of a Primetime channel.
+     */
+    public static boolean isPaidMovie(byte[] buffer) {
+        return hasBadge(buffer, COMMERCE_BADGE_STYLE);
+    }
+
+    /**
      * The text of the badge is localized, so the badge is found by its style.
      *
      * @param buffer Buffer of the root element of a video.
-     * @return If the video has the 'Premium' badge, such as the YouTube Premium exclusive movies,
-     *         which can only be played with YouTube Premium.
+     * @return If the video has a badge of the style below its metadata.
      */
-    private static boolean isPremiumVideo(byte[] buffer) {
+    private static boolean hasBadge(byte[] buffer, int badgeStyle) {
         try {
             ElementTexts.ElementModel model = KeywordContentFilter.findModel(ElementTexts.Element.parseFrom(buffer));
             if (model == null) {
@@ -357,14 +399,14 @@ public final class AdsFilter extends Filter {
 
             for (MetadataRow row : metadata.getMetadata().getContentMetadataViewModel().getMetadataRowsList()) {
                 for (MetadataBadge badge : row.getBadgesList()) {
-                    if (badge.getBadgeViewModel().getBadgeStyle() == PREMIUM_BADGE_STYLE) {
-                        Logger.printDebug(() -> "Hiding YouTube Premium video");
+                    if (badge.getBadgeViewModel().getBadgeStyle() == badgeStyle) {
+                        Logger.printDebug(() -> "Video has the badge style: " + badgeStyle);
                         return true;
                     }
                 }
             }
         } catch (InvalidProtocolBufferException ex) {
-            Logger.printException(() -> "isPremiumVideo failure", ex);
+            Logger.printException(() -> "hasBadge failure", ex);
         }
 
         return false;

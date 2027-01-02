@@ -91,9 +91,18 @@ val captionsPatch = patch(
             dependency = enabledKey,
         )
 
-        val visibility = take("morphe_auto_captions_style", "morphe_caption_known_audio_languages")
+        val visibility = take(
+            "morphe_auto_captions_style",
+            "morphe_caption_channel_memory",
+            "morphe_caption_channel_memory_reset",
+            "morphe_caption_known_audio_languages",
+        )
         val languages = setOf(custom("morphe_caption_language_order", "CaptionLanguageOrderPreference")) +
-                take("morphe_secondary_caption_language") +
+                take(
+                    "morphe_secondary_caption_language",
+                    "morphe_bilingual_caption_channel_memory",
+                    "morphe_bilingual_caption_channel_memory_reset",
+                ) +
                 custom("morphe_caption_translation_menu", "CaptionLanguageOrderPreference", summary = true) +
                 if (is_21_15_or_greater) setOf(SwitchPreference("morphe_community_captions", summary = true))
                 else emptySet()

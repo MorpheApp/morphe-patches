@@ -18,10 +18,9 @@ import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.litho.node.hookTreeNodeResult
 import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
-import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.litho.node.treeNodeElementHookPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
@@ -93,9 +92,8 @@ val hidePlayerFlyoutMenuComponentsPatch = patch(
             SwitchPreference("morphe_hide_player_flyout_speed"),
             SwitchPreference("morphe_hide_player_flyout_stable_volume"),
             SwitchPreference("morphe_hide_player_flyout_watch_in_vr"),
-            PreferenceCategory(
+            switchesDialogPreference(
                 key = "morphe_hide_player_flyout_headers_footers_category",
-                sorting = Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_hide_player_flyout_quality_header"),
                     SwitchPreference("morphe_hide_player_flyout_quality_footer"),

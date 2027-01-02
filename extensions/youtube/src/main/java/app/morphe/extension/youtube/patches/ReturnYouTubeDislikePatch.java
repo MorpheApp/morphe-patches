@@ -57,6 +57,11 @@ public class ReturnYouTubeDislikePatch {
 
     private static final Boolean RYD_ENABLED = Settings.RYD_ENABLED.get();
     private static final boolean HIDE_LIKE_COUNT = Settings.HIDE_LIKE_COUNT.get();
+    /**
+     * If counts are drawn on the like and dislike buttons: the dislikes, and the likes of the compact action bar,
+     * where YouTube shows no counts. The like count of the other action bars is drawn by YouTube.
+     */
+    private static final boolean DRAW_BUTTON_COUNTS = RYD_ENABLED && !Settings.RYD_HIDE_ACTION_BAR_COUNTS.get();
 
     /**
      * RYD data for the current video on screen.
@@ -134,7 +139,7 @@ public class ReturnYouTubeDislikePatch {
      * Injection point.
      */
     public static void onYogaSetWidth(long nodePointer, float width) {
-        if (RYD_ENABLED) {
+        if (DRAW_BUTTON_COUNTS) {
             ReturnYouTubeDislikeButtons.onYogaSetWidth(nodePointer, width);
         }
     }
@@ -145,7 +150,9 @@ public class ReturnYouTubeDislikePatch {
     @Nullable
     public static CharSequence onComponentHostContentDescription(ViewGroup host,
                                                                  @Nullable CharSequence description) {
-        return ReturnYouTubeDislikeButtons.onComponentHostContentDescription(host, description);
+        return DRAW_BUTTON_COUNTS
+                ? ReturnYouTubeDislikeButtons.onComponentHostContentDescription(host, description)
+                : description;
     }
 
     //
@@ -258,7 +265,7 @@ public class ReturnYouTubeDislikePatch {
      * RenderNext moves its node views without laying them out, so the buttons are found from the root view.
      */
     public static void onRenderNextLayout(ViewGroup view) {
-        if (!RYD_ENABLED) {
+        if (!DRAW_BUTTON_COUNTS) {
             return;
         }
         try {
@@ -367,10 +374,10 @@ public class ReturnYouTubeDislikePatch {
      * for the dislikes, see {@link RenderNextDislikeCount}. Litho does not use this code.
      */
     public static void onNumberMeasured(TextPaint paint, String number) {
-        addedNumberWidth.remove();
-        if (!RYD_ENABLED) {
+        if (!DRAW_BUTTON_COUNTS) {
             return;
         }
+        addedNumberWidth.remove();
         try {
             ReturnYouTubeDislike videoData = currentVideoData;
             boolean isLikeCount = false;
@@ -383,11 +390,17 @@ public class ReturnYouTubeDislikePatch {
                     }
                 }
             }
-            Object processor = isLikeCount ? RenderNextElementsPatch.getRunningProcessor() : null;
-            if (processor != null) {
-                addedNumberWidth.set(RenderNextDislikeCount.measureRoom(processor, paint,
-                        isOpenedVideo ? getOpenedVideoDislikes() : null));
+            if (!isLikeCount) {
+                return;
             }
+            Object processor = RenderNextElementsPatch.getRunningProcessor();
+            String dislikes = isOpenedVideo ? getOpenedVideoDislikes() : null;
+            if (processor != null) {
+                addedNumberWidth.set(RenderNextDislikeCount.measureRoom(processor, paint, dislikes));
+            }
+            // Without the added width, the dislike button is drawn over the like count.
+            Logger.printDebug(() -> "Measured like count: " + number + " dislikes: " + dislikes
+                    + " added width: " + addedNumberWidth.get() + " processor: " + processor);
         } catch (Exception ex) {
             Logger.printException(() -> "onNumberMeasured failure", ex);
         }
@@ -487,8 +500,14 @@ public class ReturnYouTubeDislikePatch {
      * @return If the like count is hidden by emptying its texts, and must not be removed from the button.
      */
     public static boolean isLikeCountEmptied() {
-        return HIDE_LIKE_COUNT && RYD_ENABLED && isPatchIncluded();
+        return HIDE_LIKE_COUNT && DRAW_BUTTON_COUNTS && isPatchIncluded();
     }
+
+    /**
+     * If the like count entities are used, to make room for the dislikes or to replace the text of hidden likes.
+     */
+    private static final boolean USE_LIKE_COUNT_ENTITIES = DRAW_BUTTON_COUNTS
+            || (RYD_ENABLED && FORCE_RENDERNEXT && !HIDE_LIKE_COUNT);
 
     /**
      * Injection point.
@@ -502,7 +521,7 @@ public class ReturnYouTubeDislikePatch {
      * With 'Hide like count' the texts are emptied instead, see {@link #isLikeCountEmptied()}.
      */
     public static byte[] onLikeCountLoaded(int entityType, byte[] payload) {
-        if (entityType != LIKE_COUNT_ENTITY_TYPE || !RYD_ENABLED || payload == null) {
+        if (entityType != LIKE_COUNT_ENTITY_TYPE || !USE_LIKE_COUNT_ENTITIES || payload == null) {
             return payload;
         }
 

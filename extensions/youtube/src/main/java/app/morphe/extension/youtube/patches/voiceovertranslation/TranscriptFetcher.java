@@ -67,7 +67,7 @@ final class TranscriptFetcher {
         try {
             CaptionTrackRequest.Track track = findBestTrack(CaptionTrackRequest.fetchCaptions(videoId).tracks());
             if (track != null) {
-                String detectedLang = track.languageCode().split("-")[0];
+                String detectedLang = track.language();
                 List<TranscriptSegment> segments = toSegments(
                         CaptionTrackRequest.fetchLines(track.url()), detectedLang);
                 if (!segments.isEmpty()) {
@@ -96,7 +96,7 @@ final class TranscriptFetcher {
         for (CaptionTrackRequest.Track track : tracks) {
             if (track.gemini()) continue;
 
-            String trackLang = track.languageCode().split("-")[0];
+            String trackLang = track.language();
             if (targetLang.equals(trackLang)) return track;
             if (englishTrack == null && "en".equals(trackLang)) englishTrack = track;
             if (firstNonGemini == null) firstNonGemini = track;

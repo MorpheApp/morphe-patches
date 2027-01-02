@@ -37,7 +37,7 @@ private const val COLOR_PICKER_WITH_OPACITY_PREFERENCE =
 
 val snackbarPatch = patch(
     name = "Snackbar",
-    description = "Adds options to hide the snackbar or change its colors and shape."
+    description = "Adds options to hide the snackbar, draw it as glass, or change its colors and shape."
 ) {
     dependsOn(
         settingsPatch,
@@ -78,6 +78,9 @@ val snackbarPatch = patch(
                     )
                 )
             )
+        )
+        PreferenceScreen.GLASS_PLACES.addPreferences(
+            SwitchPreference("morphe_snackbar_glass", titleKey = "morphe_snackbar_screen_title", summary = true)
         )
 
         // region hide snackbar

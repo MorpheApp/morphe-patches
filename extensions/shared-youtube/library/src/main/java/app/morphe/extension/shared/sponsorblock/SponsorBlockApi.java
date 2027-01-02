@@ -146,6 +146,14 @@ public final class SponsorBlockApi {
         @Nullable BooleanSetting autoHideSkipButton();
         @Nullable BooleanSetting userIsVip();
         @Nullable StringSetting  privateUserId();
+        /**
+         * UUIDs of the segments and chapters the user upvoted, see {@link VotedSegments}.
+         */
+        @Nullable StringSetting  upvotedSegments();
+        /**
+         * UUIDs of the segments and chapters hidden by a downvote, see {@link VotedSegments}.
+         */
+        @Nullable StringSetting  downvotedSegments();
         @Nullable FloatSetting   segmentMinDurationSeconds();
         @Nullable LongSetting    lastVipCheck();
         /** Gates the "segment viewed" API request after auto-skip; null treats as enabled. */
@@ -232,9 +240,15 @@ public final class SponsorBlockApi {
         /**
          * Called on the main thread with the chapters of the current video, if
          * {@link SettingsAdapter#fetchChapters()} is enabled and the video has chapters.
-         * Called again after a chapter is removed, with an empty list if no chapters are left.
+         * Called again after a vote hides or restores a chapter. The list is empty if all chapters are hidden.
          */
         void setChapters(List<SponsorChapter> chapters);
+
+        /**
+         * Called on the main thread after a vote hides or restores a segment. The host app may not
+         * draw the seekbar again on its own while the video is paused.
+         */
+        void redrawSeekbar();
 
         UiBridge NO_OP = new UiBridge() {
             @Override public void showSkipSegmentButton(SponsorSegment segment) {}
@@ -249,6 +263,7 @@ public final class SponsorBlockApi {
             @Override public void notifyNewSegmentPreviewed() {}
             @Override public void clearUnsubmittedSegmentTimes() {}
             @Override public void setChapters(List<SponsorChapter> chapters) {}
+            @Override public void redrawSeekbar() {}
         };
     }
 

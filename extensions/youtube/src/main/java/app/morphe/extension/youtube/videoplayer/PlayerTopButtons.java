@@ -125,6 +125,7 @@ public final class PlayerTopButtons {
         if (id.hasAppIcons()) {
             view.setImageTintList(ColorStateList.valueOf(Color.WHITE));
         }
+        PlayerIconTint.tint(view);
         PlayerIcons.setClickListeners(view, onClickListener, onLongClickListener);
 
         // If all buttons are off, the player has no row and the title keeps its margin.

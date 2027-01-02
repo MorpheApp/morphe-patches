@@ -8,16 +8,22 @@ import android.os.PowerManager;
 
 import androidx.annotation.Nullable;
 
-import java.util.List;
-
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.youtube.ambientlight.AmbientLightController;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.Event;
 
 @SuppressWarnings("unused")
 public final class AmbientModePatch {
+
+    /**
+     * Where YouTube's own Ambient mode is disabled. Enhanced Ambient mode has its own placement option.
+     */
+    public enum DisableAmbientMode {
+        NEVER,
+        FULLSCREEN,
+        ALWAYS
+    }
 
     /**
      * Constant found in: androidx.window.embedding.DividerAttributes
@@ -78,32 +84,19 @@ public final class AmbientModePatch {
      * Disable Ambient mode.
      */
     public static boolean disableAmbientMode(boolean original) {
-        return !Settings.DISABLE_AMBIENT_MODE.get() && !AmbientLightController.replacesAmbientMode() && original;
+        return Settings.DISABLE_AMBIENT_MODE_WHERE.get() != DisableAmbientMode.ALWAYS
+                && !AmbientLightController.replacesAmbientMode() && original;
     }
 
     /**
      * Injection point for fullscreen background color.
      */
     public static int getFullScreenBackgroundColor(int originalColor) {
-        if (Settings.DISABLE_FULLSCREEN_AMBIENT_MODE.get() || AmbientLightController.replacesAmbientMode()) {
+        if (Settings.DISABLE_AMBIENT_MODE_WHERE.get() == DisableAmbientMode.FULLSCREEN
+                || AmbientLightController.replacesAmbientMode()) {
             return DIVIDER_ATTRIBUTES_COLOR_SYSTEM_DEFAULT;
         }
 
         return originalColor;
-    }
-
-    /**
-     * Applies only to YouTube's built-in Ambient mode; Enhanced Ambient mode has its own placement option.
-     */
-    public static final class DisableFullscreenAmbientModeAvailability implements Setting.Availability {
-        @Override
-        public boolean isAvailable() {
-            return !Settings.ENHANCED_AMBIENT_MODE.get() && !Settings.DISABLE_AMBIENT_MODE.get();
-        }
-
-        @Override
-        public List<Setting<?>> getParentSettings() {
-            return List.of(Settings.ENHANCED_AMBIENT_MODE, Settings.DISABLE_AMBIENT_MODE);
-        }
     }
 }

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="900" height="1058" viewBox="0 0 900 1058" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="900" height="1058" fill="#0f0f11"/>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#ff4b6e"/>
+  </marker>
+</defs>
+
+<!-- ===== layout columns ===== -->
+<!-- badge x=40 | graphic x=76..460 | notes x=500 -->
+
+<!-- ============ STEP 1 ============ -->
+<circle cx="40" cy="52" r="14" fill="#ff4b6e"/>
+<text x="40" y="58" font-size="15" font-weight="700" fill="#0f0f11" text-anchor="middle">1</text>
+<text x="66" y="58" font-size="20" font-weight="700" fill="#f4f4f6">Swipe the button row → offset appears</text>
+
+<g transform="translate(76,76)">
+  <rect x="0" y="0" width="330" height="176" rx="12" fill="#101014" stroke="#33333d"/>
+  <!-- lyrics -->
+  <rect x="24" y="22" width="200" height="8" rx="4" fill="#4a4a55"/>
+  <rect x="24" y="40" width="170" height="8" rx="4" fill="#4a4a55"/>
+  <rect x="24" y="58" width="215" height="8" rx="4" fill="#4a4a55"/>
+  <!-- button row -->
+  <rect x="86" y="78" width="38" height="30" rx="15" fill="#2a2a32"/>
+  <rect x="132" y="78" width="38" height="30" rx="15" fill="#2a2a32"/>
+  <rect x="178" y="78" width="38" height="30" rx="15" fill="#2a2a32"/>
+  <rect x="224" y="78" width="38" height="30" rx="15" fill="#2a2a32"/>
+  <!-- swipe gesture on the row -->
+  <text x="165" y="124" font-size="11" font-weight="700" fill="#3ddc97" text-anchor="middle">swipe ← →</text>
+  <line x1="84" y1="132" x2="266" y2="132" stroke="#ff4b6e" stroke-width="2.5" marker-end="url(#a)"/>
+  <!-- the offset label that this gesture reveals -->
+  <rect x="131" y="144" width="68" height="22" rx="11" fill="#ff4b6e"/>
+  <text x="165" y="159" font-size="12" font-weight="700" fill="#0f0f11" text-anchor="middle">-940ms</text>
+</g>
+
+<g font-size="13" fill="#9a9aa6">
+  <text x="500" y="92"><tspan fill="#f4f4f6" font-weight="600">SWIPE</tspan> <tspan> left / right on the button row</tspan></text>
+  <text x="500" y="114" fill="#5aa9ff">must be mostly horizontal, over 15dp</text>
+  <text x="500" y="136"><tspan fill="#f4f4f6">→ a temporary </tspan><tspan fill="#ff4b6e">offset label</tspan> <tspan> appears below</tspan></text>
+  <text x="500" y="158" fill="#5aa9ff">keep dragging: value follows finger</text>
+  <text x="500" y="180" fill="#5aa9ff">~10ms per px, range ±30s</text>
+  <text x="500" y="202"><tspan fill="#f4f4f6">→ fades away on its own after you release</tspan></text>
+</g>
+
+<!-- ============ STEP 2 ============ -->
+<circle cx="40" cy="286" r="14" fill="#ff4b6e"/>
+<text x="40" y="292" font-size="15" font-weight="700" fill="#0f0f11" text-anchor="middle">2</text>
+<text x="66" y="292" font-size="20" font-weight="700" fill="#f4f4f6">Tap the offset label → start / stop recording</text>
+
+<g transform="translate(76,310)">
+  <rect x="0" y="0" width="330" height="150" rx="12" fill="#101014" stroke="#33333d"/>
+  <rect x="24" y="26" width="200" height="8" rx="4" fill="#4a4a55"/>
+  <rect x="24" y="44" width="170" height="8" rx="4" fill="#4a4a55"/>
+  <rect x="86" y="70" width="38" height="30" rx="15" fill="#2a2a32"/>
+  <rect x="132" y="70" width="38" height="30" rx="15" fill="#2a2a32"/>
+  <rect x="178" y="70" width="38" height="30" rx="15" fill="#2a2a32"/>
+  <rect x="224" y="70" width="38" height="30" rx="15" fill="#2a2a32"/>
+  <!-- record label with tap ring -->
+  <rect x="76" y="112" width="178" height="26" rx="13" fill="#ff4b6e"/>
+  <text x="165" y="130" font-size="13" font-weight="700" fill="#0f0f11" text-anchor="middle">00:00.000 -940ms</text>
+  <circle cx="165" cy="125" r="21" fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="3 3"/>
+  <text x="272" y="129" font-size="11" font-weight="700" fill="#ffd166">tap</text>
+</g>
+
+<g font-size="13" fill="#9a9aa6">
+  <text x="500" y="336"><tspan fill="#5aa9ff" font-weight="600">TAP</tspan> <tspan> the offset label once</tspan></text>
+  <text x="500" y="358"><tspan fill="#f4f4f6">→ recording starts at the current playback</tspan></text>
+  <text x="500" y="378"><tspan>  position; the label shows position + offset</tspan></text>
+  <text x="500" y="400"><tspan fill="#5aa9ff" font-weight="600">TAP</tspan> <tspan> it again to stop</tspan></text>
+  <text x="500" y="420" fill="#9a9aa6">this label has no long-press — tapping is all it does</text>
+</g>
+
+<!-- ============ STEP 3 ============ -->
+<circle cx="40" cy="540" r="14" fill="#ff4b6e"/>
+<text x="40" y="546" font-size="15" font-weight="700" fill="#0f0f11" text-anchor="middle">3</text>
+<text x="66" y="546" font-size="20" font-weight="700" fill="#f4f4f6">The submit dialog — nudge, pick, submit</text>
+
+<g transform="translate(76,564)">
+  <rect x="0" y="0" width="330" height="256" rx="12" fill="#18181d" stroke="#33333d"/>
+  <text x="165" y="26" font-size="12.5" font-weight="700" fill="#f4f4f6" text-anchor="middle">New SponsorBlock segment</text>
+
+  <!-- the two ends of the span, each one tappable and holdable -->
+  <text x="112" y="50" font-size="12.5" fill="#f4f4f6" text-anchor="middle">00:00.000</text>
+  <text x="165" y="50" font-size="12.5" fill="#9a9aa6" text-anchor="middle">–</text>
+  <text x="218" y="50" font-size="12.5" fill="#f4f4f6" text-anchor="middle">00:00.000</text>
+  <text x="112" y="66" font-size="9" text-anchor="middle"><tspan fill="#5aa9ff">tap</tspan><tspan fill="#6f6f7c"> / </tspan><tspan fill="#3ddc97">hold</tspan></text>
+  <text x="218" y="66" font-size="9" text-anchor="middle"><tspan fill="#5aa9ff">tap</tspan><tspan fill="#6f6f7c"> / </tspan><tspan fill="#3ddc97">hold</tspan></text>
+
+  <!-- A / slider / B row -->
+  <circle cx="46" cy="96" r="15" fill="#2a2a32"/>
+  <text x="46" y="101" font-size="12" font-weight="700" fill="#f4f4f6" text-anchor="middle">A</text>
+  <rect x="72" y="82" width="186" height="28" rx="14" fill="#2a2a32"/>
+  <text x="165" y="101" font-size="13" font-weight="700" fill="#f4f4f6" text-anchor="middle">-940ms</text>
+  <circle cx="284" cy="96" r="15" fill="#2a2a32"/>
+  <text x="284" y="101" font-size="12" font-weight="700" fill="#f4f4f6" text-anchor="middle">B</text>
+  <!-- gesture tags -->
+  <text x="46" y="126" font-size="9.5" fill="#5aa9ff" text-anchor="middle">tap</text>
+  <text x="165" y="126" font-size="9.5" fill="#3ddc97" text-anchor="middle">drag / hold</text>
+  <text x="284" y="126" font-size="9.5" fill="#5aa9ff" text-anchor="middle">tap</text>
+
+  <!-- category -->
+  <rect x="46" y="140" width="238" height="30" rx="15" fill="#2a2a32"/>
+  <text x="165" y="160" font-size="12" fill="#f4f4f6" text-anchor="middle">Music: Non-Music Section</text>
+  <text x="165" y="184" font-size="9.5" fill="#5aa9ff" text-anchor="middle">tap</text>
+
+  <!-- action buttons -->
+  <rect x="46" y="192" width="58" height="30" rx="15" fill="#2a2a32"/>
+  <text x="75" y="212" font-size="11.5" fill="#f4f4f6" text-anchor="middle">Copy</text>
+  <rect x="118" y="192" width="72" height="30" rx="15" fill="#2a2a32"/>
+  <text x="154" y="212" font-size="11.5" fill="#f4f4f6" text-anchor="middle">Cancel</text>
+  <rect x="204" y="192" width="80" height="30" rx="15" fill="#efefef"/>
+  <text x="244" y="212" font-size="11.5" font-weight="700" fill="#0f0f11" text-anchor="middle">Submit</text>
+  <text x="75" y="238" font-size="9.5" fill="#5aa9ff" text-anchor="middle">tap</text>
+  <text x="154" y="238" font-size="9.5" fill="#5aa9ff" text-anchor="middle">tap</text>
+  <text x="244" y="238" font-size="9.5" fill="#5aa9ff" text-anchor="middle">tap</text>
+</g>
+
+<g font-size="13" fill="#9a9aa6">
+  <text x="500" y="590"><tspan fill="#5aa9ff" font-weight="600">TAP</tspan> <tspan fill="#f4f4f6">either time — seek the video there</tspan></text>
+  <text x="500" y="610"><tspan fill="#3ddc97" font-weight="600">HOLD</tspan> <tspan fill="#f4f4f6">either time — re-mark it at where</tspan></text>
+  <text x="500" y="630"><tspan fill="#f4f4f6">   you pressed; they swap if they cross</tspan></text>
+  <text x="500" y="654"><tspan fill="#5aa9ff" font-weight="600">TAP A / B</tspan> <tspan> — apply the nudge to the</tspan></text>
+  <text x="500" y="674"><tspan fill="#f4f4f6">  start / end time</tspan></text>
+  <text x="500" y="696"><tspan fill="#3ddc97" font-weight="600">DRAG</tspan> <tspan> the slider — change the nudge</tspan></text>
+  <text x="500" y="716"><tspan fill="#3ddc97" font-weight="600">HOLD</tspan> <tspan> the slider — reset it to 0</tspan></text>
+  <text x="500" y="738"><tspan fill="#5aa9ff" font-weight="600">TAP</tspan> <tspan> category — pick the segment type</tspan></text>
+  <text x="500" y="760"><tspan fill="#5aa9ff" font-weight="600">TAP Submit</tspan> <tspan> — send it to SponsorBlock</tspan></text>
+  <text x="500" y="782"><tspan fill="#ffd166">while open, lyrics preview-skip the span</tspan></text>
+  <text x="500" y="804"><tspan fill="#ffd166">Copy</tspan> <tspan fill="#9a9aa6">puts this on the clipboard:</tspan></text>
+<text x="500" y="824" fill="#6f6f7c" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">&lt;videoId&gt; [&lt;start&gt;, &lt;end&gt;] &lt;±offset&gt;</text>
+<text x="500" y="843" fill="#6f6f7c" font-size="11.5">times in seconds (3 decimals) · offset in signed ms</text>
+</g>
+
+<!-- ============ STEP 4 ============ -->
+<circle cx="40" cy="886" r="14" fill="#3ddc97"/>
+<text x="40" y="892" font-size="15" font-weight="700" fill="#0f0f11" text-anchor="middle">4</text>
+<text x="66" y="892" font-size="20" font-weight="700" fill="#f4f4f6">Lyrics skip the segment and line up</text>
+
+<g transform="translate(76,910)">
+  <rect x="0" y="26" width="330" height="34" rx="8" fill="#2a2a32"/>
+  <rect x="40" y="26" width="96" height="34" rx="8" fill="#ff9900"/>
+  <text x="88" y="48" font-size="11" font-weight="700" fill="#0f0f11" text-anchor="middle">skipped</text>
+  <path d="M40 72 L40 78 L136 78 L136 72" fill="none" stroke="#ff9900" stroke-width="1.5"/>
+  <text x="88" y="94" font-size="11" fill="#ff9900" text-anchor="middle">non-music section</text>
+</g>
+
+<g font-size="13" fill="#9a9aa6">
+  <text x="500" y="936"><tspan fill="#f4f4f6">Submitting sends the segment to the server.</tspan></text>
+  <text x="500" y="958"><tspan fill="#f4f4f6">After </tspan> <tspan fill="#ffd166">~10s</tspan> <tspan fill="#f4f4f6"> it comes back with the normal</tspan></text>
+  <text x="500" y="978"><tspan fill="#f4f4f6">segment requests, and the lyrics skip it.</tspan></text>
+  <text x="500" y="1004" fill="#3ddc97">→ the alignment now sticks for every play</text>
+  <text x="500" y="1027" fill="#6f6f7c" font-size="11.5">requires the SponsorBlock patch to be enabled, otherwise the</text>
+  <text x="500" y="1043" fill="#6f6f7c" font-size="11.5">segment is never fetched back and nothing is skipped</text>
+</g>
+</svg>

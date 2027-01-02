@@ -19,6 +19,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -26,6 +28,7 @@ import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
+import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -37,6 +40,9 @@ public final class AppleMusicProvider implements LyricsProvider {
     private static final String BROWSE_URL = "https://music.apple.com";
     private static final String API_BASE = "https://amp-api.music.apple.com/v1/catalog/";
     private static final String LYRICALLY_BASE = "https://lyrics.paxsenix.org";
+    /** Lyrically does not say how often it can be asked. */
+    private static final long LYRICALLY_THROTTLE_MS = 1000;
+    static final AtomicLong lastLyricallyRequestTime = new AtomicLong();
 
     private static final String BROWSER_USER_AGENT =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -277,53 +283,61 @@ public final class AppleMusicProvider implements LyricsProvider {
         return connection;
     }
 
-    @Nullable
-    private static String fetchLyricly(String trackId) {
-        String baseUrl = LYRICALLY_BASE
-                + "/apple-music/lyrics?id=" + trackId;
-        String result = fetchLyriclyFromUrl(baseUrl);
-        if (result != null) {
-            return result;
-        }
-        return fetchLyriclyFromUrl(baseUrl + "&skip_cache=true");
+    private static HttpURLConnection openLyrically(String trackId) throws IOException {
+        LyricsRequests.throttle(lastLyricallyRequestTime, LYRICALLY_THROTTLE_MS);
+        return LyricsRequests.openConnection(
+                LYRICALLY_BASE + "/apple-music/lyrics?id=" + trackId,
+                Map.of("Accept", "application/json"));
     }
 
+    /**
+     * @return The lyrics Lyrically has for a song of Apple Music, or null if it has none.
+     * @throws IOException If it did not answer that. Returning null instead would save the track
+     *                     as one that has no lyrics.
+     */
     @Nullable
-    private static String fetchLyriclyFromUrl(String url) {
-        HttpURLConnection connection = null;
+    private Lyrics fetchLyrically(String trackId) throws Exception {
+        HttpURLConnection connection = LyricsRequests.openWithRetry(
+                "Lyrically", () -> openLyrically(trackId));
         try {
-            connection = LyricsRequests.openConnection(url);
-            connection.setRequestProperty("Accept", "application/json");
-            final int code = connection.getResponseCode();
-            if (code != 200) {
+            int code = connection.getResponseCode();
+            if (code == Requester.HTTP_STATUS_CODE_NOT_FOUND) {
                 return null;
             }
-            JSONObject root = LyricsRequests.parseGzipJsonObject(connection);
-
-            String ttmlContent = root.optString("ttmlContent", "");
-            if (!ttmlContent.isEmpty()) {
-                return ttmlContent;
+            if (LyricsRequests.hasFailed("Lyrically", connection)) {
+                throw new IOException("Lyrically request failed: " + code);
             }
-
-            String elrcMulti = root.optString("elrcMultiPerson", "");
-            if (!elrcMulti.isEmpty()) {
-                return elrcMulti;
-            }
-
-            String elrc = root.optString("elrc", "");
-            if (!elrc.isEmpty()) {
-                return elrc;
-            }
-
-            return null;
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not fetch Lyrically lyrics from URL", ex);
-            return null;
+            return parseLyrically(LyricsRequests.parseGzipJsonObject(connection),
+                    "https://music.apple.com/song/" + trackId);
         } finally {
-            if (connection != null) {
-                connection.disconnect();
+            connection.disconnect();
+        }
+    }
+
+    /** Reads the format with the most details first: only TTML has translations. */
+    @Nullable
+    private Lyrics parseLyrically(JSONObject response, String sourceUrl) {
+        // The cache finds the provider by the start of the name.
+        String providerName = name() + " (via Lyrically)";
+
+        String ttml = JsonUtils.findString(response, "ttmlContent");
+        if (ttml != null) {
+            Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, providerName, sourceUrl);
+            if (lyrics != null) {
+                return lyrics;
             }
         }
+
+        for (String key : new String[]{"elrcMultiPerson", "elrc", "lrc"}) {
+            String lrc = JsonUtils.findString(response, key);
+            LRCParser.LrcParseResult result = LRCParser.parseSyncedWithCreditLines(lrc);
+            if (!result.lines.isEmpty()) {
+                return new Lyrics(result.lines, providerName, true, null, null, null,
+                        null, result.creditLines.isEmpty() ? null : result.creditLines,
+                        lrc, "lrc", sourceUrl, null, null);
+            }
+        }
+        return null;
     }
 
     @Nullable
@@ -365,7 +379,7 @@ public final class AppleMusicProvider implements LyricsProvider {
 
     @Nullable
     @Override
-    public FetchResult fetch(TrackInfo track) {
+    public FetchResult fetch(TrackInfo track) throws Exception {
         ResolvedContext ctx = resolveContext();
         if (ctx == null) {
             return fetchViaLyrically(track);
@@ -392,7 +406,7 @@ public final class AppleMusicProvider implements LyricsProvider {
     }
 
     @Override
-    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) {
+    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws Exception {
         ResolvedContext ctx = resolveContext();
         if (ctx == null) {
             FetchResult single = fetchViaLyrically(track);
@@ -647,32 +661,25 @@ public final class AppleMusicProvider implements LyricsProvider {
         }
     }
 
+    /** Used without a token: finds the song on iTunes, and asks Lyrically for its lyrics. */
     @Nullable
-    private FetchResult fetchViaLyrically(TrackInfo track) {
+    private FetchResult fetchViaLyrically(TrackInfo track) throws Exception {
         if (!track.hasTitleAndArtist()) {
             return null;
         }
-        try {
-            List<JSONObject> songs = ITunesSearch.search(track);
-            if (songs.isEmpty()) {
-                return null;
-            }
-            JSONObject item = songs.get(0);
-            String trackId = String.valueOf(item.optLong("trackId", 0));
-            String ttml = fetchLyricly(trackId);
-            if (ttml == null) {
-                return null;
-            }
-            String sourceUrl = "https://music.apple.com/song/" + trackId;
-            return FetchResult.of(
-                    TTMLParser.ttmlToLyrics(ttml, "Apple (via Lyrically)", sourceUrl),
-                    item.optString("trackName", ""),
-                    item.optString("artistName", ""),
-                    item.optLong("trackTimeMillis", 0) / 1000, track);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not fetch lyrics via Lyrically", ex);
+        List<JSONObject> songs = ITunesSearch.search(track);
+        if (songs.isEmpty()) {
             return null;
         }
+        JSONObject song = songs.get(0);
+        Lyrics lyrics = fetchLyrically(String.valueOf(song.optLong("trackId")));
+        if (lyrics == null) {
+            return null;
+        }
+        return FetchResult.of(lyrics,
+                song.optString("trackName", ""),
+                song.optString("artistName", ""),
+                song.optLong("trackTimeMillis", 0) / 1000, track);
     }
 
     private record ResolvedContext(String userToken, String storefront, String language) {

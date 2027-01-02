@@ -267,7 +267,8 @@ final class SyntheticKuromojiDictionary {
         File packed = directory.resolve("packed.bin").toFile();
         try {
             KuromojiDictionary.writePackedFromFiles(packed, files);
-            return KuromojiDictionary.open(packed);
+            // Not mapped from the file, as Windows cannot delete a mapped file.
+            return KuromojiDictionary.fromBuffer(ByteBuffer.wrap(Files.readAllBytes(packed.toPath())));
         } finally {
             for (File file : files) {
                 Files.delete(file.toPath());

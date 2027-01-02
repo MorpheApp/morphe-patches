@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Yukarı taşı</string>
   <string name="morphe_settings_move_down">Aşağı taşı</string>
   <string name="morphe_settings_color_invalid">Geçersiz renk</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Sayı değil: %s</string>
   <string name="morphe_settings_restart_title">Yeniden başlatma gerekli</string>
   <string name="morphe_settings_restart_dialog_message">Bu değişikliğin etkili olması için uygulamayı yeniden başlatın</string>
   <string name="morphe_settings_restart">Yeniden başlat</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Ayarları ara</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%2$s adetten %1$s tanesi açık</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Bağlı olduğu ayarlar: %s</string>
+  <string name="morphe_settings_depends_on_title">Bağlı olduğu ayarlar</string>
   <string name="morphe_settings_search_bar_hint">%s Ara</string>
   <string name="morphe_settings_search_idle_description">Morphe ayarlarında ara</string>
   <string name="morphe_settings_screen_info_title">Hakkında</string>
@@ -98,9 +103,9 @@ Yeni dilleri çevirmek veya mevcut çevirileri iyileştirmek için morphe.softwa
 
 Özel veriler parola gibidir ve asla paylaşılmamalıdır"</string>
   <string name="morphe_settings_copy_too_large_title">Kopyalamak için ayarlar çok büyük</string>
-  <string name="morphe_settings_copy_too_large_message">"Ayarlarınız bazı klavyelerin kopyalaması için çok büyük ve ayarların bir kısmı kaybolabilir.
+  <string name="morphe_settings_copy_too_large_message">"Ayarlarınız bazı klavyelerle kopyalanamayacak kadar büyük ve ayarların bir kısmı kaybolabilir.
 
-Tümünü kaydetmek için ayarları bir dosyaya dışa aktarın veya en büyük ayarlar olmadan kopyalayın."</string>
+Tüm ayarları kaydetmek için ayarları bir dosyaya dışa aktarın veya en büyük ayarlar olmadan kopyalayın"</string>
   <string name="morphe_settings_copy_without_large">En büyükler olmadan kopyala</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Şunlar hariç ayarlar kopyalandı: %s</string>
@@ -125,7 +130,7 @@ Tümünü kaydetmek için ayarları bir dosyaya dışa aktarın veya en büyük 
   <string name="morphe_settings_about_update_available">Güncelleme mevcut: %s</string>
   <string name="morphe_settings_about_update_hint">Yamalarınızı güncellemek için, bu uygulamayı yeniden yamalamak üzere Morphe\'yi kullanın</string>
   <string name="morphe_settings_about_links_header">Resmî bağlantılar</string>
-  <string name="morphe_settings_about_links_website">Website</string>
+  <string name="morphe_settings_about_links_website">Web sitesi</string>
   <string name="morphe_settings_about_links_donate">Bağış</string>
   <string name="morphe_settings_about_links_translations">Çeviriler</string>
   <string name="morphe_settings_about_links_dev_header_up_to_date">Güncel</string>
@@ -248,11 +253,11 @@ Hesaplarınızın yeni MicroG'ye kopyalanabilmesi için eski MicroG'yi önce kal
 
 Lütfen MicroG'yi en son sürüm olan v%2$s sürümüne güncelleyin"</string>
   <string name="microg_dialog_ignore_text">Yoksay</string>
-  <string name="microg_dialog_conflict_message">"Yüklü olan MicroG, Morphe tarafından önerilmemektedir:
+  <string name="microg_dialog_conflict_message">"Yüklü olan MicroG, Morphe tarafından önerilmiyor:
 
 %s
 
-Kaldırmak için dokunun, ardından bu uygulamayı yeniden açın ve MicroG RE'yi yükleyin"</string>
+Kaldırmak için dokunun, ardından bu uygulamayı yeniden açıp Morphe MicroG'yi yükleyin"</string>
   <string name="microg_dialog_uninstall_text">Kaldır</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG'nin arka planda çalışma izni yok.
@@ -376,7 +381,7 @@ En sorunsuz deneyimi istiyorsanız, bunu &lt;b&gt;kaldırın&lt;/b&gt; ve öneri
   <string name="morphe_settings_assistant_model_download_failed">İndirme başarısız oldu. Bağlantınızı kontrol edin ve tekrar deneyin</string>
   <string name="morphe_settings_assistant_model_no_space">Yetersiz depolama alanı. İndirme işlemi için %s boş alan gerekiyor</string>
   <string name="morphe_settings_assistant_no_match">Morphe bunu henüz yapamıyor</string>
-  <string name="morphe_settings_assistant_reason_match">“%s” ile eşleşiyor</string>
+  <string name="morphe_settings_assistant_reason_match">\"%s\" ile eşleşiyor</string>
   <string name="morphe_settings_assistant_linked_reason">Yukarıda %s tarafından belirtildi</string>
   <string name="morphe_settings_assistant_more">Yardımcı olabilecek diğer ayarlar</string>
   <string name="morphe_settings_assistant_builtin_header">%s\'nin kendi ayarlarında</string>

@@ -186,6 +186,21 @@ public class UploadedCaptionTracksTest {
     }
 
     @Test
+    public void genericSecondLanguageUsesRegionalUploadBeforeTranslation() {
+        var regional = authored("en-US");
+        var exact = authored("en");
+        var otherVideo = new Track("en-US", ".en-US", regional.url.replace("26P1KyvrmjI", "12345678901"));
+        assertSame(regional, track(CaptionTracks.findUploadedTrack(
+                List.of(otherVideo, regional), "en", false, "26P1KyvrmjI", "fr")));
+        assertSame(exact, track(CaptionTracks.findUploadedTrack(
+                List.of(regional, exact), "en", false, "26P1KyvrmjI", "fr")));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(regional), "en", false, "26P1KyvrmjI", "en"));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(regional), "en-GB", false, "26P1KyvrmjI", "fr"));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("pt-PT")), "pt", false, "26P1KyvrmjI", "fr"));
+        assertNull(CaptionTracks.findUploadedTrack(List.of(authored("sr-Latn")), "sr", false, "26P1KyvrmjI", "fr"));
+    }
+
+    @Test
     public void findsSecondLanguageInFullCatalogWithoutSelectingAnotherTrack() {
         var tr = authored("tr");
         var de = authored("de");

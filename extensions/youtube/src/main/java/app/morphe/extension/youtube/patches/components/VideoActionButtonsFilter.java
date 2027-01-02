@@ -41,6 +41,7 @@ import app.morphe.extension.youtube.patches.RestoreOldVideoActionBarPatch;
 import app.morphe.extension.youtube.patches.ReturnYouTubeDislikePatch;
 import app.morphe.extension.youtube.patches.utils.Elements;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
+import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.patches.utils.VideoActionBarItems;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -354,6 +355,43 @@ public final class VideoActionButtonsFilter extends Filter {
             return Elements.withModel(element, newModel.build()).toByteArray();
         } catch (Exception ex) {
             Logger.printException(() -> "hideActionButtons failure", ex);
+        }
+
+        return bytes;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Removes the like count from the line below the title of the watch page,
+     * such as "@channel  1.2M views  30K likes  3d ago  ...more".
+     */
+    public static byte[] hideSubtitleLikeCount(byte[] bytes) {
+        if (!HIDE_LIKE_COUNT) {
+            return bytes;
+        }
+
+        try {
+            if (!FeedVideoCardsPatch.getElementText(bytes).contains(LayoutComponentsFilter.VIDEO_METADATA_TEMPLATE)) {
+                return bytes;
+            }
+
+            List<ProtoNode> element = ProtoNode.parse(bytes);
+            if (element == null) {
+                return bytes;
+            }
+
+            boolean modified = false;
+            for (ProtoNode subtitle : ProtoNode.findMessages(element, LayoutComponentsFilter.VIDEO_METADATA_SUBTITLE_FIELD)) {
+                modified |= ProtoNode.removeFields(subtitle.children, LayoutComponentsFilter.SUBTITLE_LIKE_COUNT_FIELDS);
+            }
+
+            if (modified) {
+                Logger.printDebug(() -> "Removed the like count below the title");
+                return ProtoNode.write(element);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideSubtitleLikeCount failure", ex);
         }
 
         return bytes;

@@ -42,16 +42,19 @@ import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassNavBar;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassPlace;
 
 /**
  * Draws the floating miniplayer of YouTube Music (9.39+) as a rounded, translucent glass card
  * ({@link GlassCapsuleDrawable}), with the page behind it blurred like the glass navigation bar.
  * <p>
- * While the player is collapsed into the miniplayer (either at the bottom of the screen or pinned
- * at the top while the lyrics, comments, or queue sheets are open), the artwork is rounded with
- * corners that follow the card, or is round and spins while a song plays, the progress bar of the
- * player ends before the rounded corners, and the background of the player around the card is
- * faded out, so the page shows around it. Everything is put back when the full player opens.
+ * This applies while the player is collapsed into the miniplayer, either at the bottom of the screen
+ * or pinned at the top while the lyrics, comments, or queue sheets are open. The artwork is rounded
+ * with corners that follow the card, or is round and spins while a song plays. The progress bar of
+ * the player ends before the rounded corners. The background of the player around the card is faded
+ * out, so the page shows around it. Everything is put back when the full player opens.
  */
 @SuppressWarnings("unused")
 public final class MusicGlassMiniplayer {
@@ -81,7 +84,12 @@ public final class MusicGlassMiniplayer {
     public interface TimeBar {
     }
 
-    static final boolean ENABLED = Settings.MINIPLAYER_GLASS.get() && MINI_PLAYER != 0;
+    static final boolean ENABLED = GlassStyle.isShown(Settings.MINIPLAYER_GLASS) && MINI_PLAYER != 0;
+
+    /**
+     * Also used by the preview in the settings.
+     */
+    public static final LiquidGlassPlace LIQUID_GLASS = new LiquidGlassPlace(LiquidGlassPlace.Kind.MINIPLAYER);
 
     /**
      * The room between the end-most button icon and the end of the card.
@@ -151,7 +159,10 @@ public final class MusicGlassMiniplayer {
     private static final Map<View, float[]> hiddenScrims = new WeakHashMap<>();
     private static final Map<View, Boolean> fadingEdgeViews = new WeakHashMap<>();
     private static final Map<TextView, int[]> textStates = new WeakHashMap<>();
-    private static WeakReference<View> clippedTimeBar = new WeakReference<>(null);
+    private static WeakReference<View> styledTimeBar = new WeakReference<>(null);
+    private static float timeBarOriginalScaleX = 1f;
+    private static float timeBarOriginalTranslationX = 0f;
+    private static float timeBarOriginalPivotX = 0f;
     private static final Map<View, Boolean> movedArtworks = new WeakHashMap<>();
 
     /**
@@ -641,7 +652,7 @@ public final class MusicGlassMiniplayer {
         View timeBar = getTimeBar(miniplayer);
         if (timeBar != null) {
             shiftDown(timeBar, offset);
-            clipTimeBar(timeBar, cardLeft, cardRight, merged ? MERGED_PROGRESS_BAR_INSET : cardRadius);
+            fitTimeBar(timeBar, cardLeft, cardRight, merged ? MERGED_PROGRESS_BAR_INSET : cardRadius);
         }
     }
 
@@ -672,22 +683,23 @@ public final class MusicGlassMiniplayer {
             return cardEnd - miniplayerEnd + (rtl ? BUTTONS_END_ROOM : -BUTTONS_END_ROOM);
         }
 
-        final int endPadding = rtl ? outerButton.getPaddingLeft() : outerButton.getPaddingRight();
-        final int contentWidth = Math.max(
-                0,
-                outerButton.getWidth() - outerButton.getPaddingLeft() - outerButton.getPaddingRight()
-        );
-        int drawableWidth = 0;
-        if (outerButton instanceof ImageView imageView && imageView.getDrawable() != null) {
-            drawableWidth = imageView.getDrawable().getIntrinsicWidth();
-        }
-        final float iconInset = endPadding + (drawableWidth > 0 && drawableWidth < contentWidth
-                ? (contentWidth - drawableWidth) / 2f
-                : 0f);
-
-        final float targetEndRoom = Math.max(0, BUTTONS_END_ROOM - iconInset);
+        final float targetEndRoom = Math.max(0, BUTTONS_END_ROOM - getIconInset(outerButton, rtl));
         final float targetOuterEnd = rtl ? cardEnd + targetEndRoom : cardEnd - targetEndRoom;
         return targetOuterEnd - unshiftedOuterEnd;
+    }
+
+    /**
+     * @return The room between the end of a button and the end of its icon.
+     */
+    private static float getIconInset(View button, boolean rtl) {
+        final int endPadding = rtl ? button.getPaddingLeft() : button.getPaddingRight();
+        if (!(button instanceof ImageView imageView) || imageView.getDrawable() == null) return endPadding;
+
+        final int contentWidth = button.getWidth() - button.getPaddingLeft() - button.getPaddingRight();
+        final int drawableWidth = imageView.getDrawable().getIntrinsicWidth();
+        return drawableWidth > 0 && drawableWidth < contentWidth
+                ? endPadding + (contentWidth - drawableWidth) / 2f
+                : endPadding;
     }
 
     private static void styleArtwork(
@@ -927,24 +939,45 @@ public final class MusicGlassMiniplayer {
     }
 
     /**
-     * The progress bar of the player ends before the rounded corners of the card, or is hidden.
+     * Fits the progress bar between the rounded corners of the card, or hides it. Scaling the bar
+     * instead of clipping it keeps the whole duration across the inset width, so the bar starts
+     * at 0% and finishes at 100% at the ends of the card.
      */
-    private static void clipTimeBar(View timeBar, int cardLeft, int cardRight, float inset) {
-        clippedTimeBar = new WeakReference<>(timeBar);
+    private static void fitTimeBar(View timeBar, int cardLeft, int cardRight, float inset) {
+        if (styledTimeBar.get() != timeBar) {
+            styledTimeBar = new WeakReference<>(timeBar);
+            timeBarOriginalScaleX = timeBar.getScaleX();
+            timeBarOriginalTranslationX = timeBar.getTranslationX();
+            timeBarOriginalPivotX = timeBar.getPivotX();
+        }
         if (!progressBarShown) {
+            restoreTimeBar(timeBar);
             if (timeBar.getClipBounds() == null || !timeBar.getClipBounds().isEmpty()) {
                 timeBar.setClipBounds(new Rect());
             }
             return;
         }
+        if (timeBar.getClipBounds() != null) timeBar.setClipBounds(null);
+
+        final int width = timeBar.getWidth();
+        final int left = Math.round(cardLeft + inset);
+        final int right = Math.round(cardRight - inset);
+        if (width <= 0 || right <= left) return;
 
         timeBar.getLocationInWindow(location);
-        final int left = Math.round(cardLeft + inset - location[0]);
-        final int right = Math.round(cardRight - inset - location[0]);
-        Rect clip = timeBar.getClipBounds();
-        if (clip == null || clip.left != left || clip.right != right || clip.bottom != timeBar.getHeight()) {
-            timeBar.setClipBounds(new Rect(left, 0, Math.max(left, right), timeBar.getHeight()));
+        final float deltaX = left - location[0];
+        if (Math.abs(deltaX) > 0.5f) {
+            timeBar.setTranslationX(timeBar.getTranslationX() + deltaX);
         }
+        if (timeBar.getPivotX() != 0f) timeBar.setPivotX(0f);
+        final float scale = (right - left) / (float) width;
+        if (Math.abs(timeBar.getScaleX() - scale) > 0.001f) timeBar.setScaleX(scale);
+    }
+
+    private static void restoreTimeBar(View timeBar) {
+        timeBar.setScaleX(timeBarOriginalScaleX);
+        timeBar.setPivotX(timeBarOriginalPivotX);
+        timeBar.setTranslationX(timeBarOriginalTranslationX);
     }
 
     /**
@@ -1004,8 +1037,11 @@ public final class MusicGlassMiniplayer {
             }
         }
 
-        View timeBar = clippedTimeBar.get();
-        if (timeBar != null) timeBar.setClipBounds(null);
+        View timeBar = styledTimeBar.get();
+        if (timeBar != null) {
+            timeBar.setClipBounds(null);
+            restoreTimeBar(timeBar);
+        }
 
         lastMergedBounds.setEmpty();
         MusicGlassNavigationBar.invalidateMergedDock();
@@ -1056,6 +1092,17 @@ public final class MusicGlassMiniplayer {
 
         CardHost(View miniplayer) {
             this.miniplayer = miniplayer;
+        }
+
+        @Override
+        public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsule) {
+            return LiquidGlassNavBar.draw(LIQUID_GLASS, drawable, this, canvas, capsule);
+        }
+
+        @Override
+        public boolean canCopyBackdrop() {
+            // At the top of the screen the card is over the background of the player, not over the page.
+            return isAtBottom(miniplayer);
         }
 
         @Override

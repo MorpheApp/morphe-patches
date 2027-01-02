@@ -17,7 +17,8 @@ import java.util.Map;
 /** Spring curves of the lyrics scroll, and the delay each line moves with. */
 final class SpringEasing {
 
-    static Interpolator SPRING_SCROLL_EASING = new PathInterpolator(0.41f, 0f, 0.12f, 0.99f);
+    static final Interpolator SPRING_SCROLL_EASING =
+            new PathInterpolator(0.41f, 0f, 0.12f, 0.99f);
 
     static float DEFAULT_ZETA = 0.78f;
     /** Relaxed scrolling damps a little more, so the slower scroll overshoots less. */
@@ -38,7 +39,6 @@ final class SpringEasing {
 
     static void onTuningChanged() {
         LyricsTuningConfig.Spring s = LyricsTuningConfig.get().spring();
-        SPRING_SCROLL_EASING = new PathInterpolator(s.riseX1(), s.riseX2(), s.riseX3(), s.riseX4());
         DEFAULT_ZETA = s.zetaDefault();
         ZETA_TIGHT = s.zetaTight();
         ZETA_WIDE = s.zetaWide();

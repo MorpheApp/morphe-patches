@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Переместить вверх</string>
   <string name="morphe_settings_move_down">Переместить вниз</string>
   <string name="morphe_settings_color_invalid">Неверный цвет</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Не число: %s</string>
   <string name="morphe_settings_restart_title">Требуется перезапуск</string>
   <string name="morphe_settings_restart_dialog_message">Перезапустите приложение, чтобы изменения вступили в силу</string>
   <string name="morphe_settings_restart">Перезапустить</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Поиск настроек</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s из %2$s на</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Зависит от: %s</string>
+  <string name="morphe_settings_depends_on_title">Зависит от</string>
   <string name="morphe_settings_search_bar_hint">Поиск %s</string>
   <string name="morphe_settings_search_idle_description">Поиск в настройках Morphe</string>
   <string name="morphe_settings_screen_info_title">Информация</string>
@@ -98,9 +103,9 @@ Second \"item\" text"</string>
 
 Конфиденциальные данные подобны паролю, и их нельзя раскрывать"</string>
   <string name="morphe_settings_copy_too_large_title">Настройки слишком велики для копирования</string>
-  <string name="morphe_settings_copy_too_large_message">"Ваши настройки слишком велики для копирования некоторыми клавиатурами, поэтому часть настроек может быть утеряна.
+  <string name="morphe_settings_copy_too_large_message">"Ваши настройки слишком велики для копирования некоторыми клавиатурами, и часть настроек может быть потеряна.
 
-Экспортируйте настройки в файл, чтобы сохранить их все, или скопируйте без самых объемных настроек."</string>
+Экспортируйте настройки в файл, чтобы сохранить их все, или скопируйте без самых больших настроек"</string>
   <string name="morphe_settings_copy_without_large">Копировать без самых объемных</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Настройки скопированы, за исключением: %s</string>
@@ -129,7 +134,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_links_donate">Пожертвовать</string>
   <string name="morphe_settings_about_links_translations">Переводы</string>
   <string name="morphe_settings_about_links_dev_header_up_to_date">В актуальном состоянии</string>
-  <string name="morphe_settings_about_contributors">Контрибьюторы</string>
+  <string name="morphe_settings_about_contributors">Участники</string>
   <!-- Periods the contributors are listed for, picked from a menu in the header -->
   <string name="morphe_settings_about_contributors_all_time">За все время</string>
   <string name="morphe_settings_about_contributors_6_months">6 месяцев</string>
@@ -244,15 +249,15 @@ Second \"item\" text"</string>
 Старый MicroG не может быть обновлен до нового. Нажмите, чтобы открыть веб-сайт, затем скачайте и установите новый MicroG.
 
 Не удаляйте старый MicroG заранее, чтобы ваши аккаунты могли быть скопированы в новый MicroG"</string>
-  <string name="microg_dialog_outdated_message">"Ваша версия MicroG v%1$s устарела и может вызвать проблемы.
+  <string name="microg_dialog_outdated_message">"Ваша версия MicroG %1$s устарела и может вызвать проблемы.
 
-Пожалуйста, обновите MicroG до последней версии v%2$s"</string>
+Пожалуйста, обновите MicroG до последней версии %2$s"</string>
   <string name="microg_dialog_ignore_text">Игнорировать</string>
-  <string name="microg_dialog_conflict_message">"Установленная версия MicroG не рекомендована Morphe:
+  <string name="microg_dialog_conflict_message">"Установленный MicroG не рекомендуется Morphe:
 
 %s
 
-Нажмите, чтобы удалить её, затем снова откройте это приложение и установите MicroG RE"</string>
+Нажмите, чтобы удалить его, затем снова откройте это приложение и установите Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Удалить</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"У MicroG нет разрешения на работу в фоновом режиме.
@@ -376,7 +381,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_download_failed">Ошибка загрузки. Проверьте подключение и попробуйте снова</string>
   <string name="morphe_settings_assistant_model_no_space">Недостаточно памяти. Для загрузки требуется %s свободного места</string>
   <string name="morphe_settings_assistant_no_match">Morphe пока не умеет этого делать</string>
-  <string name="morphe_settings_assistant_reason_match">Соответствует «%s»</string>
+  <string name="morphe_settings_assistant_reason_match">Соответствует \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Упомянуто %s выше</string>
   <string name="morphe_settings_assistant_more">Другие настройки, которые могут помочь</string>
   <string name="morphe_settings_assistant_builtin_header">В собственных настройках %s</string>

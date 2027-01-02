@@ -11,13 +11,9 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import org.json.JSONArray;
 import org.json.JSONObject;
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -28,18 +24,20 @@ import java.util.concurrent.ExecutorService;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.utils.DaemonThreads;
 import app.morphe.extension.shared.utils.JsonUtils;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /** Microsoft's voice list plus the last successfully downloaded disk copy. */
-final class EdgeTtsVoiceRepository {
+public final class EdgeTtsVoiceRepository {
     private static final String PREFS = "morphe_vot_edge_voices";
     private static final String KEY_CATALOG = "catalog";
     private static final String KEY_FETCHED_AT = "fetched_at";
     private static final long CACHE_TTL_MS = 24L * 60 * 60 * 1_000;
     private static final int CONNECT_TIMEOUT_MS = 10_000;
     private static final int READ_TIMEOUT_MS = 12_000;
-    private static final int MAX_RESPONSE_LENGTH = 2_000_000;
+    private static final int MAX_RESPONSE_BYTES = 2_000_000;
     private static final int MIN_VALID_VOICES = 100;
 
     private static final long RETRY_DELAY_MS = 30L * 60 * 1_000;
@@ -54,7 +52,7 @@ final class EdgeTtsVoiceRepository {
     private EdgeTtsVoiceRepository() {}
 
     /** The cached voices stay usable while the online list is refreshed. */
-    static void load(Context context, Runnable onUpdate) {
+    public static void load(Context context, Runnable onUpdate) {
         if (context == null) return;
         synchronized (LOCK) {
             if (onUpdate != null) callbacks.add(onUpdate);
@@ -128,7 +126,7 @@ final class EdgeTtsVoiceRepository {
                 + "&Sec-MS-GEC=" + EdgeTtsV2Token.generate(System.currentTimeMillis(), token)
                 + "&Sec-MS-GEC-Version=" + EdgeTtsConfig.SEC_MS_GEC_VERSION;
 
-        HttpURLConnection conn = (HttpURLConnection) new URL(query).openConnection();
+        HttpURLConnection conn = Requester.openConnection(query);
         conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
         conn.setReadTimeout(READ_TIMEOUT_MS);
         conn.setRequestProperty("User-Agent", EdgeTtsConfig.USER_AGENT);
@@ -146,19 +144,8 @@ final class EdgeTtsVoiceRepository {
             if (code != HttpURLConnection.HTTP_OK) {
                 throw new IOException("HTTP " + code);
             }
-            try (InputStream input = conn.getInputStream();
-                 BufferedReader reader = new BufferedReader(
-                         new InputStreamReader(input, StandardCharsets.UTF_8))) {
-                StringBuilder body = new StringBuilder();
-                char[] chars = new char[4096];
-                int read;
-                while ((read = reader.read(chars)) != -1) {
-                    if (body.length() + read > MAX_RESPONSE_LENGTH) {
-                        throw new IOException("Voice catalog response too large");
-                    }
-                    body.append(chars, 0, read);
-                }
-                return body.toString();
+            try (InputStream input = conn.getInputStream()) {
+                return StreamUtils.readText(input, MAX_RESPONSE_BYTES);
             }
         } finally {
             conn.disconnect();

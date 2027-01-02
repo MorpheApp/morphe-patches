@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches.lyrics;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.annotation.SuppressLint;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -79,6 +80,8 @@ final class DownloadLyricsNotification {
                 .setOnlyAlertOnce(true);
     }
 
+    // The app declares the notification permission. Without it the notification is not shown.
+    @SuppressLint("NotificationPermission")
     private static void notifySafely(Notification.Builder builder) {
         try {
             Context context = Utils.getContext();

@@ -7,6 +7,8 @@
 
 package app.morphe.extension.shared.ui.glass;
 
+import android.graphics.Paint;
+import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -17,7 +19,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.ui.Dim;
 
@@ -220,6 +224,33 @@ public final class GlassNavigationBarLayout {
     }
 
     /**
+     * The width of a label, with the text and a copy of the paint it was measured with.
+     */
+    private record LabelWidth(String text, Paint paint, float width) {
+    }
+
+    /**
+     * The buttons are measured before each frame, but their labels rarely change.
+     */
+    private static final Map<TextView, LabelWidth> labelWidths = new WeakHashMap<>();
+
+    /**
+     * @return The width of the whole label, measured again only if the text or its font changed.
+     */
+    private static float measureLabel(TextView label) {
+        String text = label.getText().toString();
+        Paint paint = label.getPaint();
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return paint.measureText(text);
+
+        LabelWidth last = labelWidths.get(label);
+        if (last == null || !last.text.equals(text) || !last.paint.equalsForTextMeasurement(paint)) {
+            last = new LabelWidth(text, new Paint(paint), paint.measureText(text));
+            labelWidths.put(label, last);
+        }
+        return last.width;
+    }
+
+    /**
      * Measures the content (the icon and the label) of the buttons. The size of the buttons comes from their
      * content, so it follows the density, the font size and the language.
      *
@@ -274,7 +305,7 @@ public final class GlassNavigationBarLayout {
 
                 // The whole label, also if the button is narrower and the label is cut.
                 buttonContentWidth = Math.max(buttonContentWidth, child instanceof TextView label
-                        ? (int) Math.ceil(label.getPaint().measureText(label.getText().toString()))
+                        ? (int) Math.ceil(measureLabel(label))
                                 + label.getPaddingLeft() + label.getPaddingRight()
                         : child.getWidth());
                 if (laidOut && child.getHeight() > 0) {

@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5751
+ * https://github.com/MorpheApp/morphe-patches/pull/7091
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -44,6 +45,7 @@ import android.text.style.ForegroundColorSpan;
 import android.util.Pair;
 import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -53,6 +55,7 @@ import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ListAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -101,6 +104,8 @@ import app.morphe.extension.shared.ui.LanguageDirection;
 @SuppressWarnings({"unused", "deprecation"})
 public abstract class AbstractPreferenceFragment extends PreferenceFragment {
 
+    private final PreferenceNavigator navigator = new PreferenceNavigator(this);
+
     private static void performToggleHaptic(View view, TwoStatePreference pref) {
         int feedbackConstant = Build.VERSION.SDK_INT >= 34
                 ? (pref.isChecked() ? HapticFeedbackConstants.TOGGLE_OFF : HapticFeedbackConstants.TOGGLE_ON)
@@ -124,8 +129,47 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         }
     }
 
-    private static class DebouncedListView extends ListView {
+    /**
+     * Some custom ROMs click a list item twice for one tap: as the finger is lifted, and again
+     * after the item was shown as pressed. The second click turns a switch back.
+     * <p>
+     * Fast taps on the same switch are all used, because the finger is lifted for each of them.
+     */
+    static class DuplicateClickFilter {
+        private boolean fingerLifted;
+        private int lastTapPosition = AdapterView.INVALID_POSITION;
+        private long lastTapTimeMs;
+
+        /**
+         * Must be called before the list handles the event.
+         */
+        void onTouch(MotionEvent event) {
+            if (event.getActionMasked() == MotionEvent.ACTION_UP) fingerLifted = true;
+        }
+
+        /**
+         * @return If the click is the second one of the same tap. Clicks of a keyboard or a screen reader never are.
+         */
+        boolean isDuplicate(int position) {
+            final long now = SystemClock.elapsedRealtime();
+            if (fingerLifted) {
+                fingerLifted = false;
+                lastTapPosition = position;
+                lastTapTimeMs = now;
+                return false;
+            }
+            final long elapsed = now - lastTapTimeMs;
+            if (position != lastTapPosition || elapsed >= ClickDebouncer.FAST_CLICK_MS) return false;
+
+            Logger.printDebug(() -> "Ignoring second click of the same tap, position: " + position
+                    + " after: " + elapsed + "ms");
+            return true;
+        }
+    }
+
+    private class DebouncedListView extends ListView {
         private final ClickDebouncer debouncer = new ClickDebouncer();
+        private final DuplicateClickFilter duplicateFilter = new DuplicateClickFilter();
 
         public DebouncedListView(Context context) {
             super(context);
@@ -140,8 +184,23 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         }
 
         @Override
+        public void setAdapter(ListAdapter adapter) {
+            super.setAdapter(DependencyHint.wrap(adapter));
+        }
+
+        @SuppressLint("ClickableViewAccessibility")
+        @Override
+        public boolean onTouchEvent(MotionEvent event) {
+            duplicateFilter.onTouch(event);
+            return super.onTouchEvent(event);
+        }
+
+        @Override
         public boolean performItemClick(View view, int position, long id) {
+            if (duplicateFilter.isDuplicate(position)) return true;
+
             Object item = getAdapter().getItem(position);
+            if (openDependency(item)) return true;
 
             if (item instanceof TwoStatePreference twoState) {
                 performToggleHaptic(view, twoState);
@@ -154,17 +213,26 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         }
     }
 
-    private static class DebouncedItemClickListener implements AdapterView.OnItemClickListener {
+    private class DebouncedItemClickListener implements AdapterView.OnItemClickListener {
         private final AdapterView.OnItemClickListener originalListener;
         private final ClickDebouncer debouncer = new ClickDebouncer();
+        private final DuplicateClickFilter duplicateFilter = new DuplicateClickFilter();
 
-        DebouncedItemClickListener(AdapterView.OnItemClickListener originalListener) {
+        @SuppressLint("ClickableViewAccessibility")
+        DebouncedItemClickListener(ListView listView, AdapterView.OnItemClickListener originalListener) {
             this.originalListener = originalListener;
+            listView.setOnTouchListener((view, event) -> {
+                duplicateFilter.onTouch(event);
+                return false;
+            });
         }
 
         @Override
         public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+            if (duplicateFilter.isDuplicate(position)) return;
+
             Object item = parent.getAdapter().getItem(position);
+            if (openDependency(item)) return;
 
             if (item instanceof TwoStatePreference twoState) {
                 performToggleHaptic(view, twoState);
@@ -183,11 +251,17 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         if (preference instanceof PreferenceScreen screen) {
             Dialog dialog = screen.getDialog();
             if (dialog != null) {
+                navigator.onScreenOpened(screen);
                 ListView listView = dialog.findViewById(android.R.id.list);
                 if (listView != null) {
                     AdapterView.OnItemClickListener originalListener = listView.getOnItemClickListener();
                     if (originalListener != null && !(originalListener instanceof DebouncedItemClickListener)) {
-                        listView.setOnItemClickListener(new DebouncedItemClickListener(originalListener));
+                        listView.setOnItemClickListener(new DebouncedItemClickListener(listView, originalListener));
+                    }
+                    ListAdapter adapter = listView.getAdapter();
+                    ListAdapter hintAdapter = DependencyHint.wrap(adapter);
+                    if (adapter != hintAdapter) {
+                        listView.setAdapter(hintAdapter);
                     }
                     if (listView.getOnItemLongClickListener() == null) {
                         listView.setOnItemLongClickListener(this::onPreferenceLongClick);
@@ -196,6 +270,15 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             }
         }
         return super.onPreferenceTreeClick(preferenceScreen, preference);
+    }
+
+    public PreferenceNavigator getNavigator() {
+        return navigator;
+    }
+
+    private boolean openDependency(Object item) {
+        return item instanceof Preference preference
+                && DependencyHint.openDependency(preference, navigator::show);
     }
 
     // Path is resolved by walking from the root PreferenceScreen because
@@ -1355,7 +1438,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     }
 
     /**
-     * Fixes the edge-to-edge dialog of a sub page, with padding for the system bars.
+     * Fixes the edge-to-edge dialog of a sub-page, with padding for the system bars.
      * <a href="https://developer.android.com/develop/ui/views/layout/edge-to-edge#system-bars-insets">Documentation</a>
      */
     protected static void addSystemBarsPadding(View dialogRoot) {

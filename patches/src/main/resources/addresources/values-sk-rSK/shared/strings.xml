@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Presunúť hore</string>
   <string name="morphe_settings_move_down">Presunúť dolú</string>
   <string name="morphe_settings_color_invalid">Neplatná farba</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Nie je to číslo: %s</string>
   <string name="morphe_settings_restart_title">Vyžaduje sa reštart</string>
   <string name="morphe_settings_restart_dialog_message">Restartujte aplikáciu, aby sa táto zmena prejavila</string>
   <string name="morphe_settings_restart">Reštartovať</string>
@@ -41,6 +43,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_hint">Nastavenia vyhľadávania</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%1$s z %2$s zapnuté</string>
+  <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
+  <string name="morphe_settings_depends_on">Závisí od: %s</string>
+  <string name="morphe_settings_depends_on_title">Závisí od</string>
   <string name="morphe_settings_search_bar_hint">%s Hľadať</string>
   <string name="morphe_settings_search_idle_description">Hľadať v nastaveniach Morphe</string>
   <string name="morphe_settings_screen_info_title">O aplikácii</string>
@@ -98,9 +103,9 @@ Ak chcete prekladať nové jazyky alebo vylepšiť existujúce preklady, navšt�
 
 Súkromné údaje sú ako heslo a nikdy by sa nemali zdieľať"</string>
   <string name="morphe_settings_copy_too_large_title">Nastavenia sú príliš veľké na kopírovanie</string>
-  <string name="morphe_settings_copy_too_large_message">"Vaše nastavenia sú príliš veľké na to, aby ich niektoré klávesnice skopírovali, takže časť nastavení môže byť stratená.
+  <string name="morphe_settings_copy_too_large_message">"Vaše nastavenia sú príliš veľké na to, aby ich niektoré klávesnice skopírovali, a časť nastavení môže byť stratená.
 
-Exportujte nastavenia do súboru, aby ste ich zachovali všetky, alebo kopírujte bez najväčších nastavení."</string>
+Exportujte nastavenia do súboru, aby ste ich všetky uložili, alebo kopírujte bez najväčších nastavení"</string>
   <string name="morphe_settings_copy_without_large">Kopírovať bez najväčších</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Nastavenia boli skopírované, s vynechaním: %s</string>
@@ -144,7 +149,7 @@ Exportujte nastavenia do súboru, aby ste ich zachovali všetky, alebo kopírujt
   <string name="morphe_settings_about_contributor_commits">+%s commitov</string>
   <string name="morphe_settings_about_contributor_profile">Profil na GitHub</string>
   <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Krajníci</string>
+  <string name="morphe_settings_about_supporters">Podporovatelia</string>
   <string name="morphe_settings_about_supporters_summary">Podporovatelia na Open Collective</string>
   <string name="morphe_settings_about_supporters_become">Staňte sa podporovateľom</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
@@ -241,7 +246,7 @@ Správanie sa počas hľadania stratilo, takže môže byť zapojených viac pre
   <string name="microg_dialog_old_microg_title">Vyžadovaný nový MicroG</string>
   <string name="microg_dialog_old_microg_message">"Táto aplikácia teraz vyžaduje nový MicroG a už nefunguje so starým MicroG, ktorý máte nainštalovaný.
 
-Starý MicroG sa nemôže aktualizovať na nový. Klepnutím otvortete webovú stránku, kde si môžete stiahnuť a nainštalovať nový MicroG.
+Starý MicroG sa nemôže aktualizovať na nový. Klepnutím otvoríte webovú stránku, kde si môžete stiahnuť a nainštalovať nový MicroG.
 
 Najprv neodinštalujte starý MicroG, aby sa vaše účty mohli skopírovať do nového MicroG"</string>
   <string name="microg_dialog_outdated_message">"Vaša verzia MicroG v%1$s je zastaraná a môže spôsobovať problémy.
@@ -252,7 +257,7 @@ Prosím, aktualizujte MicroG na najnovšiu verziu v%2$s"</string>
 
 %s
 
-Ťuknite na odinštalovanie, potom znova otvorete túto aplikáciu a nainštalujte MicroG RE"</string>
+Ťuknite na odinštalovanie, potom túto aplikáciu znova otvorete a nainštalujte Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Odinštalovať</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"microG nemá povolenie spúšťať sa na pozadí.
@@ -376,7 +381,7 @@ Ak sa chcete vyvarovať zbytočným problémom, potom toto radšej &lt;b&gt;odin
   <string name="morphe_settings_assistant_model_download_failed">Sťahovanie zlyhalo. Skontrolujte pripojenie a skúste to znova</string>
   <string name="morphe_settings_assistant_model_no_space">Nedostatočný úložný priestor. Pre sťahovanie je potrebných %s voľného miesta</string>
   <string name="morphe_settings_assistant_no_match">Morphe to zatiaľ neumie</string>
-  <string name="morphe_settings_assistant_reason_match">Zodpovedá výrazu „%s“</string>
+  <string name="morphe_settings_assistant_reason_match">Zodpovedá \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Spomenuté vyššie používateľom %s</string>
   <string name="morphe_settings_assistant_more">Ďalšie nastavenia, ktoré môžu pomôcť</string>
   <string name="morphe_settings_assistant_builtin_header">V nastaveniach %s</string>

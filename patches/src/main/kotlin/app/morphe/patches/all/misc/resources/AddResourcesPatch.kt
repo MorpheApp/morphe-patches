@@ -403,21 +403,48 @@ internal val addResourcesPatch = patch(
             addTranslationsFileName(locale, "")
         }
 
-        val defaultStrings = HashMap<String, Map<String, String>>()
-
-        fun defaultStrings(app: String) = defaultStrings.getOrPut(app) {
-            inputStreamFromBundledResource("addresources", "values/$app/strings.xml")
-                ?.use { TranslationsJson.readTexts(it) }.orEmpty()
-        }
-
         /**
          * Writes the translated strings of all apps for the locale as one JSON object, which the extension
          * reads in place of string resources. The build converted the strings of each app to a JSON array
          * of its own, and its texts are copied here without decoding them. Patches built without that
          * conversion are converted here instead, which is slower. Of two strings of the same name, the
          * extension keeps the one of the later app.
+         *
+         * @param defaultStrings The strings of each app in the default language.
+         * @param memberNames The names of these strings as [TranslationsJson.memberNames] encodes them, which
+         * every locale has.
          */
-        fun addTranslations(locale: AppLocale) {
+        fun writeTranslations(
+            locale: AppLocale,
+            file: File,
+            defaultStrings: Map<String, Map<String, String>>,
+            memberNames: Map<String, List<ByteArray>>
+        ) {
+            val joined = ByteArrayOutputStream()
+            joined.write('{'.code)
+            defaultStrings.forEach { (app, defaults) ->
+                val srcFolderName = locale.getSrcLocaleFolderName()
+                val texts = inputStreamFromBundledResource(
+                    TRANSLATIONS_BUNDLED_DIR, "$srcFolderName/$app.json"
+                )?.use { it.readBytes() }
+                    // Patches built without the conversion bundle the strings files instead.
+                    ?: inputStreamFromBundledResource("addresources", "$srcFolderName/$app/strings.xml")?.use {
+                        TranslationsJson.convert(it, defaults)
+                    }
+                    ?: return@forEach
+
+                TranslationsJson.writeMembers(texts, memberNames.getValue(app), joined)
+            }
+            joined.write('}'.code)
+
+            file.parentFile.mkdirs()
+            file.writeBytes(joined.toByteArray())
+        }
+
+        /**
+         * Adds the file the translated strings of the locale are written to.
+         */
+        fun addTranslationsFile(locale: AppLocale): File {
             val stringsSubPath = "res/${locale.getDestLocaleFolderName()}/strings.xml"
             if (locale.isBuiltInLanguage && stringsSubPath !in appStringsFiles) {
                 // Either the user provided a bad APKM that doesn't have all languages,
@@ -428,34 +455,31 @@ internal val addResourcesPatch = patch(
                 }
             }
 
-            val joined = ByteArrayOutputStream()
-            joined.write('{'.code)
-            appsToInclude.forEach { app ->
-                val srcFolderName = locale.getSrcLocaleFolderName()
-                val defaults = defaultStrings(app)
-                val texts = inputStreamFromBundledResource(
-                    TRANSLATIONS_BUNDLED_DIR, "$srcFolderName/$app.json"
-                )?.use { it.readBytes() }
-                    // Patches built without the conversion bundle the strings files instead.
-                    ?: inputStreamFromBundledResource("addresources", "$srcFolderName/$app/strings.xml")?.use {
-                        TranslationsJson.convert(it, defaults)
-                    }
-                    ?: return@forEach
-
-                TranslationsJson.writeMembers(texts, defaults.keys, joined)
-            }
-            joined.write('}'.code)
-
             val name = locale.getDestLocaleFolderName().removePrefix("values-")
-            resourceFile("$TRANSLATIONS_ASSETS_DIR/$name.json", copy = false).apply {
-                parentFile.mkdirs()
-                writeBytes(joined.toByteArray())
-            }
             addTranslationsFileName(locale, name)
+            return resourceFile("$TRANSLATIONS_ASSETS_DIR/$name.json", copy = false)
         }
 
+        val translationsFiles = LinkedHashMap<AppLocale, File>()
         locales.forEach { locale ->
-            if (locale.isDefaultLocale()) addDefaultResources(locale) else addTranslations(locale)
+            if (locale.isDefaultLocale()) {
+                addDefaultResources(locale)
+            } else {
+                translationsFiles[locale] = addTranslationsFile(locale)
+            }
+        }
+
+        if (translationsFiles.isNotEmpty()) {
+            val defaultStrings = appsToInclude.associateWith { app ->
+                inputStreamFromBundledResource("addresources", "values/$app/strings.xml")
+                    ?.use { TranslationsJson.readTexts(it) }.orEmpty()
+            }
+            val memberNames = defaultStrings.mapValues { (_, strings) -> TranslationsJson.memberNames(strings.keys) }
+
+            // On all cores, as there are many locales and no file depends on another.
+            translationsFiles.entries.parallelStream().forEach { (locale, file) ->
+                writeTranslations(locale, file, defaultStrings, memberNames)
+            }
         }
     }
 }
@@ -554,11 +578,17 @@ internal object TranslationsJson {
     private val FORMAT_ARGUMENT = Regex("""%(?:(\d+)\$)?(?:\.\d+)?([sdf])""")
 
     /**
-     * Writes the texts of an array from [convert] to [output] as members of a JSON object, named by [names].
+     * @return The names as [writeMembers] writes them before the texts.
+     */
+    fun memberNames(names: Collection<String>): List<ByteArray> = names.map { "${json(it)}:".toByteArray() }
+
+    /**
+     * Writes the texts of an array from [convert] to [output] as members of a JSON object, named by [names]
+     * from [memberNames].
      * The texts are copied as they are, so they are never decoded. [output] holds the object written so far,
      * from its opening brace.
      */
-    fun writeMembers(array: ByteArray, names: Collection<String>, output: ByteArrayOutputStream) {
+    fun writeMembers(array: ByteArray, names: List<ByteArray>, output: ByteArrayOutputStream) {
         val quote = '"'.code.toByte()
         val backslash = '\\'.code.toByte()
 
@@ -576,8 +606,7 @@ internal object TranslationsJson {
                 index++
 
                 if (output.size() > 1) output.write(','.code)
-                output.write(json(name).toByteArray())
-                output.write(':'.code)
+                output.write(name)
                 output.write(array, start, index - start)
             } else {
                 index += "null".length

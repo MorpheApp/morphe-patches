@@ -11,6 +11,8 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.text.InputType;
+import android.view.KeyEvent;
+import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 
 import androidx.annotation.Nullable;
@@ -56,17 +58,28 @@ public final class SearchDialog {
             editText.setHint(hint);
             editText.setSingleLine(true);
             editText.setInputType(InputType.TYPE_CLASS_TEXT);
+            editText.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
             editText.setText(text);
             editText.setSelection(text.length());
 
-            new CustomDialog.Builder(context)
+            CustomDialog dialog = new CustomDialog.Builder(context)
                     .setTitle(title)
                     .setEditText(editText)
                     .setOkButton(str("morphe_search"), () -> onSearch.accept(editText.getText().toString()))
                     .setCancelButton()
                     .setNeutralButton(clearButtonText, onClear)
-                    .build()
-                    .showWithKeyboard(editText);
+                    .build();
+            // Otherwise the key only closes the keyboard, and nothing is searched.
+            editText.setOnEditorActionListener((view, action, event) -> {
+                final boolean isEnterKey = event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER;
+                if (action != EditorInfo.IME_ACTION_SEARCH && !isEnterKey) return false;
+                // A physical key calls this when it's pressed and when it's released.
+                if (event == null || event.getAction() == KeyEvent.ACTION_DOWN) {
+                    dialog.getOkButton().performClick();
+                }
+                return true;
+            });
+            dialog.showWithKeyboard(editText);
         } catch (Exception ex) {
             Logger.printException(() -> "show failure", ex);
         }

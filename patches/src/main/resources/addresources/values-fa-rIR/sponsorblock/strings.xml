@@ -87,7 +87,7 @@ Second \"item\" text"</string>
 شناسهٔ کاربری شما مانند گذرواژه است و هرگز نباید به اشتراک گذاشته شود"</string>
   <string name="morphe_sb_diff_segments_title">تغییر رفتار بخش‌ها</string>
   <string name="morphe_sb_segments_sponsor">حامی مالی</string>
-  <string name="morphe_sb_segments_sponsor_summary">تبلیغ پولی، ارجاع‌های پولی و تبلیغات مستقیم. برای تبلیغ خودکار یا معرفی رایگان اهداف / سازندگان / وب‌سایت‌ها / محصولاتی که دوست دارند نیست</string>
+  <string name="morphe_sb_segments_sponsor_summary">تبلیغ پولی، ارجاع‌های پولی و تبلیغات مستقیم. برای خودتبلیغی یا معرفی رایگان اهداف / سازندگان / وب‌سایت‌ها / محصولاتی که دوست دارند نیست</string>
   <string name="morphe_sb_segments_selfpromo">تبلیغ بدون پرداخت / خودتبلیغی</string>
   <string name="morphe_sb_segments_selfpromo_summary">مشابه حامی مالی، اما برای تبلیغ بدون پرداخت / خودتبلیغی. شامل بخش‌هایی دربارهٔ کالاها، کمک‌های مالی یا اطلاعات مربوط به افرادی است که با آن‌ها همکاری کرده‌اند</string>
   <string name="morphe_sb_segments_interaction">یادآوری تعامل (عضویت)</string>
@@ -155,6 +155,9 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">رأی‌دادن به بخش ناموفق بود (مهلت API تمام شد)</string>
   <string name="morphe_sb_vote_failed_unknown_error">رأی‌دادن به بخش ناموفق بود (وضعیت: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">رأی‌دادن به بخش ناموفق بود: %s</string>
+  <string name="morphe_sb_vote_submitted">رأی به SponsorBlock ارسال شد</string>
+  <string name="morphe_sb_vote_downvote_submitted">رأی منفی به SponsorBlock ارسال شد</string>
+  <string name="morphe_sb_vote_undo_submitted">درخواست حذف رأی به SponsorBlock ارسال شد</string>
   <string name="morphe_sb_vote_category">تغییر دسته</string>
   <string name="morphe_sb_vote_no_segments">بخشی برای رأی‌دادن وجود ندارد</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -163,6 +166,8 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_segment_votes">رأی‌ها %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">قفل‌شده</string>
+  <!-- Shown after the score of a segment that is hidden because the user downvoted it. -->
+  <string name="morphe_sb_vote_segment_hidden">پنهان‌شده</string>
   <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
   <string name="morphe_sb_vote_chapter_title">فصل: %s</string>
   <string name="morphe_sb_new_segment_choose_category">دستهٔ بخش را انتخاب کنید</string>

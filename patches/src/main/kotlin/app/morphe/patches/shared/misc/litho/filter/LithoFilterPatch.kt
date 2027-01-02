@@ -712,6 +712,28 @@ internal fun sharedLithoFilterPatch(
             """
         )
 
+        // Log the layouts that keep a layout thread busy, as the other layouts may have to wait for them.
+        LithoThreadExecutorFingerprint.classDef.apply {
+            addMethod(
+                name = "beforeExecute",
+                accessFlags = listOf(AccessFlags.PROTECTED, AccessFlags.FINAL),
+                parameters = listOf("Ljava/lang/Thread;", "Ljava/lang/Runnable;"),
+                smali = """
+                    invoke-static { }, $EXTENSION_CLASS->onLayoutStarted()V
+                    return-void
+                """
+            )
+            addMethod(
+                name = "afterExecute",
+                accessFlags = listOf(AccessFlags.PROTECTED, AccessFlags.FINAL),
+                parameters = listOf("Ljava/lang/Runnable;", "Ljava/lang/Throwable;"),
+                smali = """
+                    invoke-static { p0 }, $EXTENSION_CLASS->onLayoutFinished(Ljava/util/concurrent/ThreadPoolExecutor;)V
+                    return-void
+                """
+            )
+        }
+
         // endregion
 
 
