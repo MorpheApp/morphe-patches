@@ -146,10 +146,11 @@ internal object ShareSheetLoadLinkFingerprint : Fingerprint(
     name = "invokeSuspend",
     filters = listOf(
         checkCast("Lcom/reddit/domain/model/Link;"),
-        methodCall(
-            definingClass = "Lcom/reddit/domain/model/Link;",
-            name = "getPromoted",
-            location = MatchAfterWithin(10)
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            name = $$"this$0",
+            location = MatchAfterImmediately()
         )
     )
 )

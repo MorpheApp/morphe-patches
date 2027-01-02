@@ -49,6 +49,7 @@ internal object PictureInPictureModeChangedFingerprint : Fingerprint(
 
 /**
  * Combines the conditions for the player to be active, and plays or pauses it.
+ * The last call passes the combined result as its first argument.
  */
 internal object FullBleedUpdateActiveFingerprint : Fingerprint(
     definingClass = FULL_BLEED_VIEW_MODEL_CLASS,
@@ -59,8 +60,16 @@ internal object FullBleedUpdateActiveFingerprint : Fingerprint(
         methodCall(definingClass = "Ljava/util/Set;", name = "contains"),
         methodCall(definingClass = "Ljava/lang/Boolean;", name = "booleanValue"),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
-        methodCall(definingClass = "Ljava/lang/Boolean;", name = "booleanValue"),
-        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            returnType = "V",
+            parameters = listOf("Z", "L", "Ljava/lang/Object;")
+        )
     )
 )
 

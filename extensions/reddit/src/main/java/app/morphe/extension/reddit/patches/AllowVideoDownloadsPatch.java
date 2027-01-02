@@ -14,6 +14,8 @@ import android.text.TextUtils;
 
 import androidx.annotation.Nullable;
 
+import com.reddit.domain.model.PlaybackMp4Permutation;
+import com.reddit.domain.model.PlaybackMp4s;
 import com.reddit.domain.model.RedditVideo;
 import com.reddit.domain.model.VideoUrls;
 import com.reddit.fullbleedcontainer.impl.composables.bottomsheet.BottomSheetMenuItemUiState;
@@ -33,7 +35,7 @@ import app.morphe.extension.shared.Utils;
 /**
  * Reddit shows Download for a video only if the server gives the video a download url,
  * which it does not for the videos of some subreddits.
- * The packaged mp4 of the video, which has its audio, is downloaded instead.
+ * A packaged or playback mp4 of the video, which has its audio, is downloaded instead.
  * <p>
  * The viewer of videos in comments has no Download at all, so a Download item is added to its menu.
  * The item sends a video click event with the video url, which is handled here instead.
@@ -95,17 +97,36 @@ public final class AllowVideoDownloadsPatch {
     }
 
     /**
-     * Injection point. Replaces the result of {@link RedditVideo#getDownloadUrl()}.
+     * Injection point. Replaces the result of {@link RedditVideo#getDownloadUrl()} until 2026.52.0.
      *
-     * @param original The download url of the video, which is empty or null if it has none.
+     * @param original    The download url of the video, which is empty or null if it has none.
+     * @param packagedUrl The packaged mp4 url of the video, if it has one.
      */
     @Nullable
-    public static String getDownloadUrl(RedditVideo video, @Nullable String original) {
+    public static String getDownloadUrl(@Nullable String original, @Nullable String packagedUrl) {
         try {
             if (!Settings.ALLOW_VIDEO_DOWNLOADS.get() || !TextUtils.isEmpty(original)) return original;
 
-            String packagedUrl = video.getPackagedMp4Url();
             return TextUtils.isEmpty(packagedUrl) ? original : packagedUrl;
+        } catch (Exception ex) {
+            Logger.printException(() -> "getDownloadUrl failure", ex);
+        }
+
+        return original;
+    }
+
+    /**
+     * Injection point. Replaces the result of {@link RedditVideo#getDownloadUrl()} since 2026.53.0.
+     *
+     * @param original     The download url of the video, which is empty or null if it has none.
+     * @param playbackMp4s The playback mp4s of the video, if it has any.
+     */
+    @Nullable
+    public static String getDownloadUrl(@Nullable String original, @Nullable PlaybackMp4s playbackMp4s) {
+        try {
+            if (!Settings.ALLOW_VIDEO_DOWNLOADS.get() || !TextUtils.isEmpty(original)) return original;
+
+            return getDownloadUrl(original, getPlaybackUrl(playbackMp4s));
         } catch (Exception ex) {
             Logger.printException(() -> "getDownloadUrl failure", ex);
         }
@@ -124,11 +145,14 @@ public final class AllowVideoDownloadsPatch {
             if (!Settings.ALLOW_VIDEO_DOWNLOADS.get() || !(page instanceof CommentVideoPage videoPage)) return;
 
             VideoUrls urls = videoPage.patch_getVideoUrls();
-            // The url is the packaged mp4 of the video, or its DASH playlist if it has none.
-            String url = urls == null ? null : urls.getLegacyUrl();
-            if (isVideoFile(url)) {
-                menuVideoUrl = url;
+            if (urls == null) return;
+
+            // Since 2026.53.0 the legacy url is the DASH playlist.
+            String url = urls.getLegacyUrl();
+            if (!isVideoFile(url)) {
+                url = getPlaybackUrl(urls.getPlaybackMp4s());
             }
+            menuVideoUrl = url;
         } catch (Exception ex) {
             Logger.printException(() -> "setMenuPage failure", ex);
         }
@@ -213,6 +237,28 @@ public final class AllowVideoDownloadsPatch {
             }
         }
         return items.size();
+    }
+
+    @Nullable
+    private static String getPlaybackUrl(@Nullable PlaybackMp4s playbackMp4s) {
+        if (playbackMp4s == null) return null;
+
+        List<PlaybackMp4Permutation> permutations = playbackMp4s.getPermutations();
+        if (permutations == null || permutations.isEmpty()) return null;
+
+        String bestUrl = null;
+        int bestHeight = Integer.MIN_VALUE;
+        for (PlaybackMp4Permutation permutation : permutations) {
+            if (permutation == null) continue;
+
+            String url = permutation.getUrl();
+            int height = permutation.getHeight();
+            if (isVideoFile(url) && (bestUrl == null || height > bestHeight)) {
+                bestUrl = url;
+                bestHeight = height;
+            }
+        }
+        return bestUrl;
     }
 
     private static boolean isVideoFile(@Nullable String url) {

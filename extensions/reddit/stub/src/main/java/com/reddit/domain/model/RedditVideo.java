@@ -10,10 +10,6 @@ public final class RedditVideo {
         throw new UnsupportedOperationException("Stub");
     }
 
-    public String getPackagedMp4Url() {
-        throw new UnsupportedOperationException("Stub");
-    }
-
     public String getFallBackUrl() {
         throw new UnsupportedOperationException("Stub");
     }
