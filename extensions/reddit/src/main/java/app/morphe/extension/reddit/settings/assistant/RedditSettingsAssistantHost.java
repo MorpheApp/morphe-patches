@@ -41,8 +41,11 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
 
     private static final Set<String> LOOK_SCREEN_KEYS = Set.of(
             "morphe_general_screen",
-            "morphe_navigation_bar_screen",
-            "morphe_glass_navigation_bar_screen"
+            "morphe_appearance_theme_screen",
+            "morphe_appearance_shapes_screen",
+            "morphe_appearance_post_cards_screen",
+            "morphe_appearance_tabs_screen",
+            "morphe_navigation_bar_screen"
     );
 
     /**

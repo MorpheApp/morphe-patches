@@ -34,7 +34,6 @@ import app.morphe.extension.reddit.settings.preference.categories.FeedPreference
 import app.morphe.extension.reddit.settings.preference.categories.GeneralPreferenceCategory;
 import app.morphe.extension.reddit.settings.preference.categories.MediaPreferenceCategory;
 import app.morphe.extension.reddit.settings.preference.categories.MiscellaneousPreferenceCategory;
-import app.morphe.extension.reddit.settings.preference.categories.NavigationBarPreferenceCategory;
 import app.morphe.extension.reddit.settings.preference.categories.PostsPreferenceCategory;
 import app.morphe.extension.reddit.settings.search.RedditSearchViewController;
 import app.morphe.extension.shared.Logger;
@@ -86,7 +85,6 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
         new PostsPreferenceCategory(context, preferenceScreen);
         new CommentsPreferenceCategory(context, preferenceScreen);
         new MediaPreferenceCategory(context, preferenceScreen);
-        new NavigationBarPreferenceCategory(context, preferenceScreen);
         new MiscellaneousPreferenceCategory(context, preferenceScreen);
 
         if (RedditSettingsStyle.isModernStyle()) {

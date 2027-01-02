@@ -12,7 +12,6 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.content.Context;
 import android.os.Build;
 import android.preference.PreferenceGroup;
-import android.preference.PreferenceScreen;
 
 import app.morphe.extension.reddit.patches.ChangeStartPagePatch;
 import app.morphe.extension.reddit.patches.CollapsedHeadersPatch;
@@ -28,10 +27,12 @@ import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.HideSearchBarLogoPatch;
 import app.morphe.extension.reddit.patches.HideSidebarComponentsPatch;
 import app.morphe.extension.reddit.patches.HighContrastNavigationButtonsPatch;
+import app.morphe.extension.reddit.patches.ImmersiveModePatch;
 import app.morphe.extension.reddit.patches.NavigationIconSizePatch;
 import app.morphe.extension.reddit.patches.NavigationLabelSizePatch;
 import app.morphe.extension.reddit.patches.NavigationProfileButtonPatch;
 import app.morphe.extension.reddit.patches.RecentlyVisitedLimitPatch;
+import app.morphe.extension.reddit.patches.SeeThroughStatusBarPatch;
 import app.morphe.extension.reddit.patches.SettingsInSidebarPatch;
 import app.morphe.extension.reddit.patches.SidebarPreview;
 import app.morphe.extension.reddit.patches.SubredditCreateButtonPatch;
@@ -49,21 +50,20 @@ import app.morphe.extension.reddit.settings.preference.NavigationBarTabsPreferen
 import app.morphe.extension.reddit.settings.preference.NavigationProfileButtonPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.PreviewSeekBarPreference;
-import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.StartPagePreference;
 import app.morphe.extension.reddit.settings.preference.StringSettingPreference;
 import app.morphe.extension.reddit.settings.preference.TabStylePreference;
 import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("deprecation")
-public class NavigationBarPreferenceCategory extends ConditionalPreferenceCategory {
-    public NavigationBarPreferenceCategory(Context context, PreferenceScreen screen) {
-        super(context, screen, "morphe_navigation_bar_screen",
-                "morphe_navigation_screen_title", "morphe_navigation_screen_summary");
+final class AppearanceBars {
+    private final ConditionalPreferenceCategory category;
+
+    AppearanceBars(ConditionalPreferenceCategory category) {
+        this.category = category;
     }
 
-    @Override
-    public boolean getSettingsStatus() {
+    static boolean getSettingsStatus() {
         return ChangeStartPagePatch.isPatchIncluded() ||
                 DisableBottomBarAutoHidePatch.isPatchIncluded() ||
                 GlassNavigationBarPatch.isPatchIncluded() ||
@@ -76,6 +76,8 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 CustomizeSearchBarPatch.isPatchIncluded() ||
                 CollapsedHeadersPatch.isPatchIncluded() ||
                 TabStylePatch.isPatchIncluded() ||
+                ImmersiveModePatch.isPatchIncluded() ||
+                SeeThroughStatusBarPatch.isPatchIncluded() ||
                 SettingsInSidebarPatch.isPatchIncluded() ||
                 CustomFeedsSidebarRowPatch.isPatchIncluded() ||
                 RecentlyVisitedLimitPatch.isPatchIncluded() ||
@@ -83,71 +85,55 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 HideSidebarComponentsPatch.isPatchIncluded();
     }
 
-    @Override
-    public void addPreferences(Context context) {
+    void addTabsPreferences(Context context, PreferenceGroup group) {
+        category.addSection(context, group, "morphe_glass_navigation_bar_category_search_tabs",
+                section -> addSearchAndTabsPreferences(context, section));
+        category.addSection(context, group, "morphe_navigation_section_top_bar_title",
+                section -> addTopBarPreferences(context, section));
+        category.addSection(context, group, "morphe_general_section_screen_title",
+                section -> addScreenPreferences(context, section));
+    }
+
+    void addNavigationBarPreferences(Context context, PreferenceGroup group) {
         if (GlassNavigationBarPreview.isSupported()) {
-            addPreference(new NavigationBarPreviewPreference(context));
+            group.addPreference(new NavigationBarPreviewPreference(context));
         }
 
         if (GlassNavigationBarPatch.isPatchIncluded()) {
-            addGlassPreferences(context);
+            addGlassPreferences(context, group);
         }
 
-        addSection(context, "morphe_glass_navigation_bar_category_buttons",
-                group -> addButtonsPreferences(context, group));
-        addSection(context, "morphe_navigation_bar_category_behavior",
-                group -> addBehaviorPreferences(context, group));
-        addSection(context, "morphe_glass_navigation_bar_category_search_tabs",
-                group -> addSearchAndTabsPreferences(context, group));
-        addSection(context, "morphe_navigation_section_top_bar_title",
-                group -> addTopBarPreferences(context, group));
-        addSubPage(context, "morphe_navigation_sidebar_screen",
+        category.addSection(context, group, "morphe_glass_navigation_bar_category_buttons",
+                section -> addButtonsPreferences(context, section));
+        category.addSection(context, group, "morphe_navigation_bar_category_behavior",
+                section -> addBehaviorPreferences(context, section));
+        category.addSubPage(context, group, "morphe_navigation_sidebar_screen",
                 "morphe_screen_sidebar_title", "morphe_navigation_sidebar_screen_summary",
-                group -> addSidebarPreferences(context, group));
+                section -> addSidebarPreferences(context, section));
     }
 
-    private void addGlassPreferences(Context context) {
-        // The modern style shows the settings on their own page, the legacy settings a flat list.
-        PreferenceGroup glassPage = null;
-
-        if (page != null) {
-            PreferenceScreen subPage = RedditSettingsStyle.createSubPage(
-                    getPreferenceManager(),
-                    context,
-                    "morphe_glass_navigation_bar_screen",
-                    str("morphe_navigation_bar_style_screen_title"),
-                    str("morphe_glass_navigation_bar_screen_summary")
-            );
-            addPreference(subPage);
-            glassPage = subPage;
-        }
-
-        PreferenceGroup target = glassPage != null ? glassPage : this;
-        if (glassPage != null && GlassNavigationBarPreview.isSupported()) {
-            glassPage.addPreference(new NavigationBarPreviewPreference(context));
-        }
+    private void addGlassPreferences(Context context, PreferenceGroup target) {
         target.addPreference(new GlassNavigationBarPresetPreference(context));
+        category.addSwitches(target, Settings.GLASS_NAVIGATION_BAR);
 
-        addSwitches(target, Settings.GLASS_NAVIGATION_BAR);
-
-        addSection(context, glassPage, "morphe_glass_navigation_bar_category_look", look -> {
-            addList(look, Settings.GLASS_NAVIGATION_BAR_COLOR);
-            addList(look, Settings.GLASS_NAVIGATION_BAR_STYLE);
-            addIndentedPreference(look, new NavigationBarSeekBarPreference(
+        category.addSection(context, target, "morphe_glass_navigation_bar_category_look", look -> {
+            category.addList(look, Settings.GLASS_NAVIGATION_BAR_COLOR);
+            category.addList(look, Settings.GLASS_NAVIGATION_BAR_STYLE);
+            ConditionalPreferenceCategory.addIndentedPreference(look, new NavigationBarSeekBarPreference(
                     context,
                     Settings.GLASS_NAVIGATION_BAR_BLUR
             ));
-            addIndentedPreference(look, new NavigationBarSeekBarPreference(
+            ConditionalPreferenceCategory.addIndentedPreference(look, new NavigationBarSeekBarPreference(
                     context,
                     Settings.GLASS_NAVIGATION_BAR_READABILITY
             ));
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                addIndentedPreference(look, new NavigationBarSeekBarPreference(
+                ConditionalPreferenceCategory.addIndentedPreference(look, new NavigationBarSeekBarPreference(
                         context,
                         Settings.GLASS_NAVIGATION_BAR_REFRACTION
                 ));
             }
-            addList(look, Settings.GLASS_NAVIGATION_BAR_STRENGTH);
+            category.addList(look, Settings.GLASS_NAVIGATION_BAR_STRENGTH);
             look.addPreference(new NavigationBarSeekBarPreference(
                     context,
                     Settings.GLASS_NAVIGATION_BAR_OPACITY
@@ -160,18 +146,18 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                     context,
                     Settings.GLASS_NAVIGATION_BAR_GRAIN
             ));
-            addSwitches(look,
+            category.addSwitches(look,
                     Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS,
                     Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS,
                     Settings.GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY);
             if (GlassNavigationBarPatch.isLabelBesideIconSupported()) {
-                addSwitches(look,
+                category.addSwitches(look,
                         Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON,
                         Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION);
             }
         });
 
-        addSection(context, glassPage, "morphe_glass_navigation_bar_category_size", size -> {
+        category.addSection(context, target, "morphe_glass_navigation_bar_category_size", size -> {
             size.addPreference(new NavigationBarSeekBarPreference(
                     context,
                     Settings.GLASS_NAVIGATION_BAR_HEIGHT
@@ -185,29 +171,22 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                     Settings.GLASS_NAVIGATION_BAR_POSITION
             ));
         });
-
-        if (glassPage != null) {
-            addSection(context, glassPage, "morphe_glass_navigation_bar_category_buttons",
-                    group -> addButtonLookPreferences(context, group));
-        }
     }
 
     private void addButtonsPreferences(Context context, PreferenceGroup group) {
-        if (!GlassNavigationBarPatch.isPatchIncluded() || page == null) {
-            addButtonLookPreferences(context, group);
-        }
+        addButtonLookPreferences(context, group);
 
         if (HideNavigationButtonsPatch.isPatchIncluded()) {
             group.addPreference(new NavigationBarTabsPreference(context));
             if (SubredditCreateButtonPatch.isPatchIncluded()) {
-                addSwitches(group, Settings.SUBREDDIT_CREATE_BUTTON);
+                category.addSwitches(group, Settings.SUBREDDIT_CREATE_BUTTON);
             }
         }
     }
 
     private void addButtonLookPreferences(Context context, PreferenceGroup group) {
         if (HighContrastNavigationButtonsPatch.isPatchIncluded()) {
-            addSwitches(group, Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS);
+            category.addSwitches(group, Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS);
         }
 
         if (NavigationIconSizePatch.isPatchIncluded()) {
@@ -231,7 +210,7 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
         }
 
         if (DisableBottomBarAutoHidePatch.isPatchIncluded()) {
-            addSwitches(group,
+            category.addSwitches(group,
                     Settings.DISABLE_BOTTOM_BAR_AUTO_HIDE,
                     Settings.SWIPE_BOTTOM_BAR);
         }
@@ -249,9 +228,9 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
         }
 
         if (searchIncluded) {
-            addSwitches(group, Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON);
-            addList(group, Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE);
-            addSwitches(group, Settings.GLASS_NAVIGATION_BAR_TOP_TABS);
+            category.addSwitches(group, Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON);
+            category.addList(group, Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE);
+            category.addSwitches(group, Settings.GLASS_NAVIGATION_BAR_TOP_TABS);
             group.addPreference(new PreviewSeekBarPreference(
                     context,
                     Settings.GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH,
@@ -282,11 +261,11 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
         }
 
         if (HideAskButtonPatch.isPatchIncluded()) {
-            addSwitches(group, Settings.HIDE_ASK_BUTTON);
+            category.addSwitches(group, Settings.HIDE_ASK_BUTTON);
         }
 
         if (HideSearchBarLogoPatch.isPatchIncluded()) {
-            addSwitches(group, Settings.HIDE_SEARCH_BAR_LOGO);
+            category.addSwitches(group, Settings.HIDE_SEARCH_BAR_LOGO);
         }
 
         if (CustomizeSearchBarPatch.isPatchIncluded()) {
@@ -296,12 +275,12 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             );
             textPreference.getEditText().setSingleLine();
             group.addPreference(textPreference);
-            addList(group, Settings.SEARCH_BAR_HEIGHT);
+            category.addList(group, Settings.SEARCH_BAR_HEIGHT);
             if (ThemePatch.isAccentSupported()) {
-                addList(group, Settings.SEARCH_BAR_OUTLINE);
+                category.addList(group, Settings.SEARCH_BAR_OUTLINE);
             } else {
                 // Without an accent, the theme outline is gray.
-                addListWithout(group, Settings.SEARCH_BAR_OUTLINE,
+                category.addListWithout(group, Settings.SEARCH_BAR_OUTLINE,
                         SearchBarOutline.THEME, SearchBarOutline.GRAY);
             }
         }
@@ -318,17 +297,34 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             group.addPreference(new LivePreviewPreference(
                     context, "morphe_top_bar_preview_community",
                     ctx -> new TopBarPreview(ctx, Scene.COMMUNITY)));
-            addSwitches(group, Settings.COLLAPSED_PAGE_HEADERS);
+            category.addSwitches(group, Settings.COLLAPSED_PAGE_HEADERS);
         }
 
         if (HideCommunityMenuBadgePatch.isPatchIncluded()) {
-            addSwitches(group, Settings.HIDE_COMMUNITY_MENU_BADGE);
+            category.addSwitches(group, Settings.HIDE_COMMUNITY_MENU_BADGE);
+        }
+    }
+
+    private void addScreenPreferences(Context context, PreferenceGroup group) {
+        if (ImmersiveModePatch.isPatchIncluded() || SeeThroughStatusBarPatch.isPatchIncluded()) {
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_top_bar_preview_scrolling",
+                    ctx -> new TopBarPreview(ctx, Scene.SCROLLING)));
+        }
+
+        if (ImmersiveModePatch.isPatchIncluded()) {
+            category.addSwitches(group, Settings.IMMERSIVE_MODE);
+        }
+
+        if (SeeThroughStatusBarPatch.isPatchIncluded()) {
+            category.addSwitches(group, Settings.SEE_THROUGH_STATUS_BAR);
+            category.addIndentedSwitch(group, Settings.SEE_THROUGH_STATUS_BAR_FADE);
         }
     }
 
     private void addSidebarPreferences(Context context, PreferenceGroup group) {
         if (SettingsInSidebarPatch.isPatchIncluded()) {
-            addSwitches(group, Settings.SETTINGS_IN_SIDEBAR);
+            category.addSwitches(group, Settings.SETTINGS_IN_SIDEBAR);
         }
 
         if (CustomFeedsSidebarRowPatch.isPatchIncluded()) {
@@ -361,7 +357,7 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
         }
 
         if (HideSidebarComponentsPatch.isPatchIncluded()) {
-            addSwitches(group,
+            category.addSwitches(group,
                     Settings.HIDE_POPULAR_SHELF,
                     Settings.HIDE_LATEST_SHELF,
                     Settings.HIDE_DISCOVER_COMMUNITIES_SHELF,

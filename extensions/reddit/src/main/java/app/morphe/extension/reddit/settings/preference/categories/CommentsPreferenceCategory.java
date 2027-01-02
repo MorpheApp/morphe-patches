@@ -13,7 +13,6 @@ import android.preference.PreferenceScreen;
 
 import app.morphe.extension.reddit.patches.AutoModeratorCommentsPatch;
 import app.morphe.extension.reddit.patches.CollapseAllCommentsPatch;
-import app.morphe.extension.reddit.patches.ColorizeCommentIndentLinesPatch;
 import app.morphe.extension.reddit.patches.CommentEmojiReplyPatch;
 import app.morphe.extension.reddit.patches.CommentPreview;
 import app.morphe.extension.reddit.patches.FullScreenReplyPatch;
@@ -37,7 +36,6 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                 CollapseAllCommentsPatch.isPatchIncluded() ||
                 CommentEmojiReplyPatch.isPatchIncluded() ||
                 FullScreenReplyPatch.isPatchIncluded() ||
-                ColorizeCommentIndentLinesPatch.isPatchIncluded() ||
                 RememberCollapsedCommentsPatch.isPatchIncluded() ||
                 ShowBlockedCommentsPatch.isPatchIncluded();
     }
@@ -51,8 +49,7 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
     }
 
     private void addDisplayPreferences(Context context, PreferenceGroup group) {
-        if (HideCommentFlairsAndBadgesPatch.isPatchIncluded() ||
-                ColorizeCommentIndentLinesPatch.isPatchIncluded()) {
+        if (HideCommentFlairsAndBadgesPatch.isPatchIncluded()) {
             group.addPreference(new LivePreviewPreference(
                     context, "morphe_comment_preview", CommentPreview::new));
         }
@@ -72,11 +69,6 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                     Settings.HIDE_COMMENT_AVATARS,
                     Settings.HIDE_COMMENT_USER_FLAIRS,
                     Settings.HIDE_COMMENT_COMMUNITY_BADGES);
-        }
-
-        if (ColorizeCommentIndentLinesPatch.isPatchIncluded()) {
-            addSwitches(group, Settings.COLORIZE_COMMENT_INDENT_LINES);
-            addIndentedList(group, Settings.COLORIZE_COMMENT_INDENT_LINES_PALETTE);
         }
     }
 

@@ -144,7 +144,7 @@ Second \"item\" text"</string>
     <string name="morphe_tab_style_entry_filled">Filled</string>
     <string name="morphe_tab_style_entry_glass">Glass tabs</string>
     <string name="morphe_tab_style_entry_glass_filled">Glass tabs, filled</string>
-    <string name="morphe_tab_style_glass_note">Shows with Home tabs in top bar. The glass itself, such as its color, effect and shine, is set in Bar style</string>
+    <string name="morphe_tab_style_glass_note">Shows with Home tabs in top bar. The glass itself, such as its color, effect and shine, is set in Navigation bar</string>
 
     <!-- layout.postbuttonstyle.postButtonStylePatch -->
     <string name="morphe_post_button_style_title">Post button style</string>
@@ -304,7 +304,6 @@ Second \"item\" text"</string>
     <string name="morphe_collapsed_page_headers_summary">Communities, custom feeds and profiles open with the header collapsed into the top bar. Scroll up to show it</string>
 
     <!-- layout.glassnav.glassNavigationBarPatch -->
-    <string name="morphe_glass_navigation_bar_screen_summary">Look, size and buttons</string>
     <string name="morphe_glass_navigation_bar_category_look">Look</string>
     <string name="morphe_glass_navigation_bar_category_size">Size and position</string>
     <string name="morphe_glass_navigation_bar_category_buttons">Buttons</string>
@@ -1028,13 +1027,16 @@ This cannot be turned off in the app. Only clearing the app data undoes it"</str
     <string name="morphe_ads_screen_summary">Ads, content filters, viewed posts and mature content</string>
     <string name="morphe_ads_section_mature_title">Mature content</string>
     <string name="morphe_appearance_screen_title">Appearance</string>
+    <string name="morphe_appearance_section_feed_media_title">Feed and media</string>
     <string name="morphe_appearance_section_fonts_title">Fonts and text</string>
     <string name="morphe_appearance_section_icons_title">Icons and avatars</string>
-    <string name="morphe_appearance_section_post_cards_title">Feed and post cards</string>
-    <string name="morphe_appearance_post_cards_screen_summary">Card style, rounded cards, media size and tablet grid</string>
+    <string name="morphe_appearance_section_post_cards_title">Posts and comments</string>
+    <string name="morphe_appearance_post_cards_screen_summary">Card style, buttons, media size and comment lines</string>
     <string name="morphe_appearance_section_shapes_title">Shapes and text</string>
-    <string name="morphe_appearance_shapes_screen_summary">Corners, avatars, titles and loading</string>
-    <string name="morphe_appearance_section_theme_title">Theme</string>
+    <string name="morphe_appearance_shapes_screen_summary">Corners, avatars, titles, fonts and app icon</string>
+    <string name="morphe_appearance_section_tabs_title">Tabs and top bar</string>
+    <string name="morphe_appearance_tabs_screen_summary">Search button, Home tabs, search bar and status bar</string>
+    <string name="morphe_appearance_section_theme_title">Colors and theme</string>
     <string name="morphe_appearance_theme_screen_summary">Themes, preview and colors</string>
 
     <!-- App look -->
@@ -1079,7 +1081,7 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_app_downgrade_dialog_open_app_info">Open app info</string>
     <string name="morphe_app_downgrade_dialog_title">Downgrade not supported</string>
     <string name="morphe_comments_screen_title">Comments</string>
-    <string name="morphe_comments_screen_summary">Bots, flairs, indent lines, collapsing and replying</string>
+    <string name="morphe_comments_screen_summary">Bots, flairs, collapsing and replying</string>
     <string name="morphe_comments_section_collapsing_title">Collapsing</string>
     <string name="morphe_comments_section_display_title">Display</string>
     <string name="morphe_comments_section_replying_title">Replying</string>
@@ -1089,7 +1091,7 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_feed_section_search_title">Search</string>
     <string name="morphe_feed_section_shelves_title">Shelves and highlights</string>
     <string name="morphe_feed_section_tabs_title">Home tabs</string>
-    <string name="morphe_general_screen_summary">Theme, post cards, fonts, app icon, screen and popups</string>
+    <string name="morphe_general_screen_summary">App look, colors, post cards, tabs and navigation bar</string>
     <string name="morphe_general_section_screen_title">Screen</string>
     <string name="morphe_general_section_popups_banners_title">Popups and banners</string>
     <string name="morphe_google_signin_not_available_toast">Google login not available. Use email to login</string>
@@ -1105,10 +1107,8 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_misc_section_morphe_title">Morphe</string>
     <string name="morphe_misc_section_privacy_title">Privacy</string>
     <string name="morphe_misc_section_sharing_title">Sharing</string>
-    <string name="morphe_navigation_screen_title">Navigation</string>
-    <string name="morphe_navigation_screen_summary">Navigation bar, top bar and sidebar</string>
     <string name="morphe_navigation_bar_category_behavior">Behavior</string>
-    <string name="morphe_navigation_bar_style_screen_title">Bar style</string>
+    <string name="morphe_navigation_bar_page_summary">Look, size, buttons and sidebar</string>
     <string name="morphe_navigation_section_top_bar_title">Top bar</string>
     <string name="morphe_posts_screen_title">Posts</string>
     <string name="morphe_posts_screen_summary">Buttons, post details, gestures and reading</string>
