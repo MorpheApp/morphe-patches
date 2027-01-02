@@ -848,8 +848,9 @@ public final class YouTubeGlassNavigationBar {
 
         @Override
         public boolean isOverDarkPlayer() {
-            // The Shorts player is always dark, whatever the app theme.
-            return ShortsPlayerState.isOpen();
+            // The Shorts player is always dark, whatever the app theme. While it closes, the bar is already
+            // over the next page, and would otherwise stay dark until the animation between the pages ends.
+            return ShortsPlayerState.isOpen() && !ShortsPlayerState.isClosing();
         }
 
         @Override

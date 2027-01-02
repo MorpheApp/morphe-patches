@@ -440,18 +440,6 @@ internal object ReelWatchFragmentOnStopFingerprint : Fingerprint(
 )
 
 /**
- * onResume of the Shorts watch fragment.
- */
-internal object ReelWatchFragmentOnResumeFingerprint : Fingerprint(
-    classFingerprint = ReelWatchFragmentClassFingerprint,
-    returnType = "V",
-    parameters = listOf(),
-    filters = listOf(
-        string("r_fr")
-    )
-)
-
-/**
  * Sets if the player repeats the Short.
  */
 internal object ReelWatchFragmentUpdateRepeatFingerprint : Fingerprint(
