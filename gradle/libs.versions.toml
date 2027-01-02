@@ -24,13 +24,12 @@ litertlm = "0.19.1"
 mlkit-genai-prompt = "1.0.0-beta5"
 mlkit-genai-speech = "1.0.0-beta1"
 mlkit-text-recognition = "19.0.2"
-morphe-patcher = "2.9.2"
-morphe-patches-library = "2.5.0"
+morphe-patcher = "2.10.0"
+morphe-patches-library = "2.5.1"
 pngtastic = "1.8"
 protobuf = "0.10.1"
 protoc = "4.37.1"
 quackjs-java = "0.2.0"
-smali = "a68ae1212f"
 
 [libraries]
 android-api-signature = { module = "net.sf.androidscents.signature:android-api-level-26", version.ref = "android-api-signature" }
@@ -60,7 +59,6 @@ pngtastic = { module = "com.github.depsypher:pngtastic", version.ref = "pngtasti
 protobuf-javalite = { module = "com.google.protobuf:protobuf-javalite", version.ref = "protoc" }
 protobuf-protoc = { module = "com.google.protobuf:protoc", version.ref = "protoc" }
 quackjs-java = { module = "io.github.morpheapp:quackjs-java", version.ref = "quackjs-java" }
-smali = { module = "com.github.MorpheApp.smali:smali", version.ref = "smali" }
 
 [plugins]
 android-library = { id = "com.android.library" }
