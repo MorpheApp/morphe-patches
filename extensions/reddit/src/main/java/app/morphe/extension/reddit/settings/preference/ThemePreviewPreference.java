@@ -981,8 +981,10 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
     }
 
     private void saveRole(Role role, ThemeBackground value) {
-        boolean changed = false;
         EnumSetting<ThemeBackground> previewSetting = role.enumSetting(darkMode);
+        final boolean enteringCustom = value == ThemeBackground.CUSTOM && previewSetting.get() != ThemeBackground.CUSTOM;
+        final int startColor = enteringCustom ? getSelectedRoleRawColor(getContext()) : 0;
+        boolean changed = false;
         if (previewSetting.get() != value) {
             previewSetting.save(value);
             changed = true;
@@ -996,20 +998,29 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
                 otherSetting.save(otherValue);
                 changed = true;
             }
-            if (value == ThemeBackground.CUSTOM) {
-                int currentColor = ThemeBackground.CUSTOM.getColor(
-                        getContext(), darkMode, role.customSetting(darkMode));
-                saveCustom(role, currentColor);
-            }
+        }
+        if (value == ThemeBackground.CUSTOM && (enteringCustom || linked)) {
+            saveCustom(role, enteringCustom
+                    ? startColor
+                    : ThemeBackground.CUSTOM.getColor(getContext(), darkMode, role.customSetting(darkMode)));
         }
         if (changed) {
             AbstractPreferenceFragment.setRestartNeeded();
         }
     }
 
-    private static void saveAccent(ThemeAccent value) {
-        if (Settings.THEME_ACCENT.get() != value) {
-            Settings.THEME_ACCENT.save(value);
+    private void saveAccent(ThemeAccent value) {
+        ThemeAccent current = Settings.THEME_ACCENT.get();
+        if (current != value) {
+            if (value == ThemeAccent.CUSTOM) {
+                final int startColor = current == ThemeAccent.APP_DEFAULT && preview != null
+                        ? preview.getPartColor(Part.ACCENT)
+                        : current.getColor(getContext());
+                Settings.THEME_ACCENT.save(value);
+                saveCustom(Role.ACCENT, startColor);
+            } else {
+                Settings.THEME_ACCENT.save(value);
+            }
             AbstractPreferenceFragment.setRestartNeeded();
         }
     }
