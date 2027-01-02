@@ -10,10 +10,20 @@ package app.morphe.extension.reddit.settings.preference.categories;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
+import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
+import androidx.annotation.Nullable;
+
+import java.text.Collator;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.Locale;
+import java.util.stream.Collectors;
+
+import app.morphe.extension.reddit.patches.AutoTranslatePatch;
 import app.morphe.extension.reddit.patches.ChatBubblesPatch;
 import app.morphe.extension.reddit.patches.DisableNotificationSwipeDeletePatch;
 import app.morphe.extension.reddit.patches.EnableDebuggingPatch;
@@ -38,6 +48,7 @@ import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.autoexport.AutoExportPreference;
 import app.morphe.extension.shared.settings.preference.ClearNewSettingsIndicatorPreference;
+import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.settings.preference.ExportLogToClipboardPreference;
 import app.morphe.extension.shared.settings.preference.ImportExportPreference;
 import app.morphe.extension.shared.settings.preference.SettingsNamePreference;
@@ -60,6 +71,12 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
     public void addPreferences(Context context) {
         addSection(context, "morphe_misc_section_morphe_title",
                 group -> addMorphePreferences(context, group));
+        if (AutoTranslatePatch.isPatchIncluded()) {
+            addSection(context, "morphe_misc_section_translation_title", group -> {
+                addSwitches(group, Settings.AUTO_TRANSLATE_POSTS, Settings.AUTO_TRANSLATE_COMMENTS);
+                group.addPreference(translationLanguagePreference(context));
+            });
+        }
         addSection(context, "morphe_misc_section_inbox_chat_title", this::addInboxAndChatPreferences);
         addSection(context, "morphe_misc_section_links_title", this::addLinksPreferences);
         addSection(context, "morphe_misc_section_sharing_title",
@@ -68,6 +85,70 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
                 group -> addPrivacyPreferences(context, group));
         addSection(context, "morphe_debug_screen_title",
                 group -> addDebuggingPreferences(context, group));
+    }
+
+    @Nullable private static LanguageList cachedLanguages;
+
+    record LanguageList(Locale displayLocale, String[] names, String[] codes) {}
+
+    static LanguageList translationLanguages(Locale current, String defaultName) {
+        if (cachedLanguages != null && current.equals(cachedLanguages.displayLocale)
+                && defaultName.equals(cachedLanguages.names[0])) return cachedLanguages;
+
+        record Language(Locale locale, String name) {}
+        var languages = Arrays.stream(Locale.getISOLanguages())
+                .filter(code -> code.length() == 2)
+                .map(Locale::forLanguageTag)
+                .distinct()
+                .map(locale -> new Language(locale, locale.getDisplayLanguage(current)))
+                .sorted(Comparator.comparing((Language l) -> !l.locale.getLanguage().equals(current.getLanguage()))
+                        .thenComparing(Language::name, Collator.getInstance(current)))
+                .collect(Collectors.toList());
+        String[] names = new String[languages.size() + 1];
+        String[] codes = new String[names.length];
+        names[0] = defaultName;
+        codes[0] = "";
+        for (int i = 0; i < languages.size(); i++) {
+            Language language = languages.get(i);
+            names[i + 1] = language.name;
+            codes[i + 1] = language.locale.toLanguageTag();
+        }
+        return cachedLanguages = new LanguageList(current, names, codes);
+    }
+
+    private static Preference translationLanguagePreference(Context context) {
+        CustomDialogListPreference preference = new CustomDialogListPreference(context) {
+            @Override
+            public CharSequence getSummary() {
+                return isEnabled() ? super.getSummary() : str("morphe_translation_language_requires_both");
+            }
+
+            @Override
+            protected void showDialog(@Nullable Bundle state) {
+                var dialog = createSearchableListDialog(getContext(), getTitle().toString(),
+                        getEntriesForDialog(), getEntryValues(), getValue(), position -> {
+                            String value = getEntryValues()[position].toString();
+                            if (callChangeListener(value)) {
+                                setValue(value);
+                                setSummary(getEntries()[position]);
+                            }
+                        }, str("morphe_translation_language_search"));
+                dialog.setOnDismissListener(ignored -> clearHighlightedEntriesForDialog());
+                dialog.show();
+            }
+
+            @Override
+            public boolean tracksNewEntries() {
+                return false;
+            }
+        };
+        preference.setKey(Settings.TRANSLATION_LANGUAGE.key);
+        preference.setTitle(str("morphe_translation_language_title"));
+
+        LanguageList languages = translationLanguages(Locale.getDefault(), str("morphe_translation_language_default"));
+        preference.setEntries(languages.names);
+        preference.setEntryValues(languages.codes);
+        return preference;
     }
 
     private void addMorphePreferences(Context context, PreferenceGroup group) {
