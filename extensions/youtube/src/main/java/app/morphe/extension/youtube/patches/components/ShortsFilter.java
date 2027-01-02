@@ -302,6 +302,8 @@ public final class ShortsFilter extends Filter {
     private static volatile ShortsFilter instance;
 
     private final StringFilterGroup autoDubbedLabel;
+    private final StringFilterGroup newLabel;
+    private final StringFilterGroup trendingLabel;
     private final StringFilterGroup channelProfile;
     private final ByteArrayFilterGroup channelProfileShelfHeader;
     private final StringFilterGroup horizontalShelfIdentifier;
@@ -438,6 +440,15 @@ public final class ShortsFilter extends Filter {
                 "reel_carousel.e"
         );
 
+        newLabel = new StringFilterGroup(
+                Settings.HIDE_SHORTS_NEW_LABEL,
+                TrendLabelPath.NEW_LABEL
+        );
+        trendingLabel = new StringFilterGroup(
+                Settings.HIDE_SHORTS_TRENDING_LABEL,
+                TrendLabelPath.TRENDING_LABEL
+        );
+
         reelCarouselBuffer.addAll(
                 new ByteArrayFilterGroup(
                         Settings.HIDE_SHORTS_AI_BUTTON,
@@ -455,6 +466,18 @@ public final class ShortsFilter extends Filter {
                         "yt_outline_experimental_audio_",
                         // The label of a trending sound has no bundled icon, only the page of the sound.
                         SOUND_PAGE_BROWSE_ID
+                ),
+                new ByteArrayFilterGroup(
+                        Settings.HIDE_SHORTS_TRENDING_LABEL,
+                        "yt_outline_experimental_trending"
+                ),
+                new ByteArrayFilterGroup(
+                        Settings.HIDE_SHORTS_NEW_LABEL,
+                        "\u0003New"
+                ),
+                new ByteArrayFilterGroup(
+                        Settings.HIDE_SHORTS_COMMISSION_LABEL,
+                        "Earns commission"
                 )
         );
 
@@ -654,8 +677,10 @@ public final class ShortsFilter extends Filter {
                 likeFountain,
                 pausedOverlayButtons,
                 previewComment,
+                newLabel,
                 reelCarousel,
                 reelSoundMetadata,
+                trendingLabel,
                 saveButton,
                 shelfHeaderPath,
                 shortsActionBar,
@@ -729,6 +754,10 @@ public final class ShortsFilter extends Filter {
                 return Utils.startsWith(path, REEL_CHANNEL_BAR_PATH) || Utils.startsWith(path, REEL_METAPANEL_PATH)
                         || Utils.startsWith(path, REEL_PLAYER_OVERLAY_PATH)
                         || Utils.startsWith(path, REEL_PLAYER_OVERLAY_CSS_PATH);
+            }
+
+            if (matchedGroup == newLabel || matchedGroup == trendingLabel) {
+                return TrendLabelPath.isTrendLabel(path);
             }
 
             if (matchedGroup == reelCarousel) {
