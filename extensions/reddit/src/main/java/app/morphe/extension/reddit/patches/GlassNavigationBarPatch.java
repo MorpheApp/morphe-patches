@@ -641,6 +641,11 @@ public final class GlassNavigationBarPatch {
             return switch (screen.getClass().getName()) {
                 case "com.reddit.communitiestab.compose.CommunitiesTabScreen",
                      "com.reddit.communitiestab.CommunitiesTabScreen",
+                     "com.reddit.drafts.screen.DraftsScreen",
+                     "com.reddit.feeds.history.impl.screen.HistoryFeedScreen",
+                     "com.reddit.profile.ui.screens.detail.ProfileDetailsNavTabScreen",
+                     "com.reddit.profile.ui.screens.detail.ProfileDetailsScreen",
+                     "com.reddit.unifiedinbox.impl.home.UnifiedInboxScreen",
                      "com.reddit.screen.customfeed.customfeed.CustomFeedComposeScreen",
                      "com.reddit.screen.customfeed.customfeed.CustomFeedScreen",
                      "com.reddit.feeds.custom.impl.screen.CustomFeedPostsScreen",
