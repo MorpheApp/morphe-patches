@@ -87,9 +87,9 @@ internal fun discordRpcPatch(
                         "morphe_discord_rpc_state_template",
                         summaryKey = "morphe_discord_rpc_placeholders_summary"
                     ),
-                    TextPreference("morphe_discord_rpc_button_label")
-                    TextPreference("morphe_discord_rpc_excluded_authors", inputType = InputType.TEXT_MULTI_LINE),
-                    TextPreference("morphe_discord_rpc_excluded_author_ids", inputType = InputType.TEXT_MULTI_LINE),
+                    TextPreference("morphe_discord_rpc_button_label"),
+                    TextPreference("morphe_discord_rpc_excluded_authors"),
+                    TextPreference("morphe_discord_rpc_excluded_author_ids"),
                 ),
                 sorting = Sorting.UNSORTED
             ),
