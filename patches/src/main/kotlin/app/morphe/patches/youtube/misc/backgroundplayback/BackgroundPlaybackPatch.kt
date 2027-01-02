@@ -36,6 +36,7 @@ import app.morphe.patches.youtube.misc.fix.mediasession.MainActivityOnStartFinge
 import app.morphe.patches.youtube.misc.fix.mediasession.MainActivityOnStopFingerprint
 import app.morphe.patches.youtube.misc.fix.mediasession.fixMediaSessionStopPatch
 import app.morphe.patches.youtube.misc.playercontrols.disableNewPlayerControlsFeatureFlag
+import app.morphe.patches.youtube.misc.playertype.ReelWatchFragmentOnResumeFingerprint
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_29_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_20_49_or_greater

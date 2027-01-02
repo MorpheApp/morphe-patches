@@ -13,10 +13,12 @@ package app.morphe.patches.youtube.misc.playertype
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.youtube.layout.hide.shorts.ReelWatchFragmentClassFingerprint
 import app.morphe.patches.youtube.shared.LayoutConstructorFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -27,6 +29,36 @@ internal object ReelWatchPagerFingerprint : Fingerprint(
     filters = listOf(
         resourceLiteral(ResourceType.ID, "reel_watch_player"),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterWithin(10))
+    )
+)
+
+/**
+ * onResume of the Shorts watch fragment.
+ */
+internal object ReelWatchFragmentOnResumeFingerprint : Fingerprint(
+    classFingerprint = ReelWatchFragmentClassFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        string("r_fr")
+    )
+)
+
+/**
+ * onStop of the Shorts watch fragment.
+ */
+internal object ShortsFragmentOnStopFingerprint : Fingerprint(
+    classFingerprint = ReelWatchFragmentClassFingerprint,
+    // onDestroyView is similar, but it is final.
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        // Number of listeners, which are removed if there are any. 21.32 - 21.38 onPause does not have this.
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "I"),
+        opcode(Opcode.INVOKE_DIRECT, location = MatchAfterWithin(5)),
+        methodCall(smali = "Landroid/app/Activity;->isFinishing()Z"),
+        methodCall(opcode = Opcode.INVOKE_SUPER, parameters = listOf(), returnType = "V")
     )
 )
 

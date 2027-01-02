@@ -34,6 +34,17 @@ val playerTypeHookPatch = patch(
             }
         }
 
+        // The view of the Shorts player is detached only after the animation between the pages.
+        mapOf(
+            ReelWatchFragmentOnResumeFingerprint to "onShortsFragmentResumed",
+            ShortsFragmentOnStopFingerprint to "onShortsFragmentStopped"
+        ).forEach { (fingerprint, extensionMethodName) ->
+            fingerprint.method.addInstruction(
+                0,
+                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->$extensionMethodName(Ljava/lang/Object;)V"
+            )
+        }
+
         val videoStateFieldName = PlayPauseButtonControlsStateFingerprint.let {
             it.method.getInstruction<ReferenceInstruction>(it.instructionMatches.first().index).reference
         }
