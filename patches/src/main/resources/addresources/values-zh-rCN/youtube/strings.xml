@@ -460,7 +460,7 @@ Second \"item\" text"</string>
   <!-- interaction.playlist.playlistPatch -->
   <string name="morphe_keep_playlist_panel_position_title">保持播放列表面板位置</string>
   <string name="morphe_keep_playlist_panel_position_summary">点击播放列表中的视频时，播放器下方的播放列表不会滚动</string>
-  <string name="morphe_playlist_hide_removal_snackbar_title">隐藏播放列表移除提示栏</string>
+  <string name="morphe_playlist_hide_removal_snackbar_title">隐藏播放列表移除提示条</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">从播放列表中移除视频后不再显示确认提示</string>
   <string name="morphe_playlist_long_press_drag_title">长按以重新排列播放列表视频</string>
   <string name="morphe_playlist_long_press_drag_summary">触摸并按住播放列表中的视频，将其拖动到新位置</string>
@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">滑块大小</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">适应进度条</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">原始大小</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">单独的全屏滑块大小</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">在全屏模式下使用不同的滑块大小</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">全屏滑块大小</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">禁用上滑精确定位进度手势</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">禁用在向上拉动进度条时激活的精确搜索模式</string>
@@ -803,7 +806,7 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">隐藏首页按钮</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
-  <string name="morphe_you_button">「我」</string>
+  <string name="morphe_you_button">我</string>
   <string name="morphe_move_you_button_to_toolbar_title">将「我」按钮移至工具栏</string>
   <string name="morphe_move_you_button_to_toolbar_summary">在工具栏而非导航栏中显示「我」按钮</string>
   <string name="morphe_hide_you_button_title">隐藏「我」按钮</string>
@@ -870,7 +873,7 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">账号切换器快捷方式</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">长按「我」按钮以打开账号切换器</string>
-  <string name="morphe_you_tab_icon_title">“您”按钮图标</string>
+  <string name="morphe_you_tab_icon_title">「我」按钮图标</string>
   <string name="morphe_you_tab_icon_entry_account_picture">账户头像</string>
   <string name="morphe_you_tab_icon_entry_generic">通用账户图标</string>
   <string name="morphe_you_tab_icon_entry_library">视频库图标，且按钮名为「媒体库」</string>
@@ -1688,7 +1691,7 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_hide_youtube_create_menu_title">隐藏YouTube Create菜单</string>
   <string name="morphe_hide_youtube_kids_menu_title">隐藏YouTube Kids菜单</string>
   <string name="morphe_hide_youtube_music_menu_title">隐藏YouTube Music菜单</string>
-  <string name="morphe_hide_youtube_premium_menu_title">隐藏YouTube Premium菜单</string>
+  <string name="morphe_hide_youtube_premium_menu_title">隐藏 YouTube Premium 菜单</string>
   <string name="morphe_hide_youtube_studio_menu_title">隐藏YouTube Studio菜单</string>
   <string name="morphe_hide_youtube_works_menu_title">隐藏“YouTube 运作方式”菜单</string>
   <string name="morphe_hide_description_components_screen_title">视频说明</string>
@@ -1923,6 +1926,7 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_hide_shorts_ai_button_title">隐藏 AI 按钮</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">隐藏“自动配音”标签</string>
   <string name="morphe_hide_shorts_category_title">隐藏 Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">隐藏“赚取佣金”标签</string>
   <string name="morphe_hide_shorts_effect_button_title">隐藏特效按钮</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">隐藏视频链接标签</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">移除 Shorts 标题上方相关的全长剪辑药丸标签</string>
@@ -1938,6 +1942,7 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">隐藏点赞按钮喷泉动画</string>
   <string name="morphe_hide_shorts_location_label_title">隐藏位置标签</string>
+  <string name="morphe_hide_shorts_new_label_title">隐藏“新”标签</string>
   <string name="morphe_hide_shorts_new_posts_button_title">隐藏“新帖”按钮</string>
   <string name="morphe_hide_shorts_notifications_title">在推送通知中隐藏</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">隐藏暂停时显示的叠加层按钮</string>
@@ -1950,6 +1955,7 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_hide_shorts_subscriptions_title">在订阅信息流中隐藏</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">隐藏“购买超级感谢”按钮</string>
   <string name="morphe_hide_shorts_tagged_products_title">隐藏标记的商品</string>
+  <string name="morphe_hide_shorts_trending_label_title">隐藏“热门”标签</string>
   <string name="morphe_hide_shorts_upcoming_button_title">隐藏“即将发布”按钮</string>
   <string name="morphe_hide_shorts_use_sound_button_title">隐藏“使用此声音”按钮</string>
   <string name="morphe_hide_shorts_use_template_button_title">隐藏“使用此模板”按钮</string>
@@ -2192,6 +2198,8 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_ryd_feed_likes_entry_count">点赞数</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">点赞百分比</string>
   <string name="morphe_ryd_feed_likes_entry_both">点赞数和百分比</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">在视频操作栏中隐藏不喜欢数</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">隐藏“不喜欢”按钮的不喜欢数。极简布局还会隐藏点赞数，因为 YouTube 在该布局中不显示计数。不喜欢数仍会显示在视频描述中</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">不喜欢</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2265,19 +2273,19 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">使进度条两端远离圆角屏幕边缘。0 为保持默认边距</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">侧边间距</string>
   <!-- layout.snackbar.snackbarPatch -->
-  <string name="morphe_snackbar_screen_title">Snackbar</string>
+  <string name="morphe_snackbar_screen_title">操作提示条</string>
   <string name="morphe_snackbar_screen_summary">隐藏 Snackbar，或更改其颜色和形状</string>
   <string name="morphe_custom_snackbar_color_dark_title">深色主题背景颜色</string>
-  <string name="morphe_custom_snackbar_color_dark_summary">深色主题下 Snackbar 的背景颜色。文本将根据可读性自动显示为黑色或白色</string>
+  <string name="morphe_custom_snackbar_color_dark_summary">深色主题下操作提示条的背景颜色。文本将根据可读性自动显示为黑色或白色</string>
   <string name="morphe_custom_snackbar_color_light_title">浅色主题背景颜色</string>
-  <string name="morphe_custom_snackbar_color_light_summary">浅色主题下 Snackbar 的背景颜色。文本将根据可读性自动显示为黑色或白色</string>
-  <string name="morphe_custom_snackbar_corner_radius_summary">Snackbar 的圆角半径 (dp)</string>
+  <string name="morphe_custom_snackbar_color_light_summary">浅色主题下操作提示条的背景颜色。文本将根据可读性自动显示为黑色或白色</string>
+  <string name="morphe_custom_snackbar_corner_radius_summary">操作提示条的圆角半径 (dp)</string>
   <string name="morphe_custom_snackbar_stroke_color_title">边框颜色</string>
-  <string name="morphe_custom_snackbar_stroke_color_summary">Snackbar 周围边框的颜色。设置为透明色则不显示边框</string>
-  <string name="morphe_custom_snackbar_theme_title">自定义 Snackbar</string>
-  <string name="morphe_custom_snackbar_theme_summary">Snackbar 将使用下方的颜色和圆角半径，而非相反主题的颜色</string>
-  <string name="morphe_snackbar_glass_summary">Snackbar 以玻璃效果绘制在页面上。自定义颜色将不生效</string>
-  <string name="morphe_hide_snackbar_title">隐藏提示栏</string>
+  <string name="morphe_custom_snackbar_stroke_color_summary">操作提示条周围边框的颜色。设置为透明色则不显示边框</string>
+  <string name="morphe_custom_snackbar_theme_title">自定义操作提示条</string>
+  <string name="morphe_custom_snackbar_theme_summary">操作提示条将使用下方的颜色和圆角半径，而非相反主题的颜色</string>
+  <string name="morphe_snackbar_glass_summary">操作提示条以玻璃效果绘制在页面上。自定义颜色将不生效</string>
+  <string name="morphe_hide_snackbar_title">隐藏操作提示条</string>
   <string name="morphe_hide_snackbar_ai_hint">底部弹出的短消息栏，例如“已保存到稍后观看”</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">所有订阅频道</string>
@@ -2321,6 +2329,15 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">启用渐变的加载屏幕</string>
   <string name="morphe_gradient_loading_screen_summary">在加载屏幕上显示渐变背景，而不是纯色</string>
+  <string name="morphe_seekbar_color_preset_title">进度条颜色预设</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">自定义</string>
+  <string name="morphe_seekbar_color_preset_entry_red">红色</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">蓝色</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">蓝色 / 青色</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">青色</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">紫色</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">琥珀色</string>
+  <string name="morphe_seekbar_color_preset_entry_white">白色</string>
   <string name="morphe_seekbar_custom_color_title">启用自定义进度条颜色</string>
   <string name="morphe_seekbar_custom_color_ai_hint">视频进度条的颜色，默认为红色</string>
   <string name="morphe_seekbar_custom_color_invalid">无效的进度条颜色值</string>
@@ -2594,8 +2611,8 @@ CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”�
   <string name="morphe_ghost_play_view_history_summary_empty">尚未记录视频（仅存储在本设备上）</string>
   <string name="morphe_ghost_play_view_history_summary_count">设备上存储了 %1$s 个视频 (%2$s)。点击查看或恢复</string>
   <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">在 YouTube 信息提示栏中显示消息</string>
-  <string name="morphe_native_snackbar_summary">Morphe消息（如玩家按钮的确认信息）将显示在YouTube Snackbar中，而不是弹出窗口</string>
+  <string name="morphe_native_snackbar_title">在 YouTube 操作提示条中显示消息</string>
+  <string name="morphe_native_snackbar_summary">Morphe消息, 如播放器按钮的确认信息, 将显示在YouTube 操作提示条中, 而不是弹出窗口</string>
   <string name="morphe_restore_old_settings_menus_title">恢复旧设置菜单</string>
   <string name="morphe_settings_screen_07_seekbar_title">进度条</string>
   <string name="morphe_seekbar_screen_summary">自定义视频进度条的外观和行为</string>

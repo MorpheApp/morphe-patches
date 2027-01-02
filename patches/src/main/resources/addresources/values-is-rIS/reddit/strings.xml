@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Felur forskoðun á Reddit-svörum efst í leitarniðurstöðum</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Fela Spyrja hnappinn</string>
-  <string name="morphe_hide_ask_button_summary">Felur Spyrja hnappinn í leitastiku</string>
+  <string name="morphe_hide_ask_button_summary">Fela Ask-hnappinn í leitstólum og Ask-fanann í leitarniðurstöðum</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bot og fastpinnaðar athugasemdir</string>
   <string name="morphe_automoderator_comments_entry_show">Sýna</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Gagnsætt</string>
   <string name="morphe_post_card_buttons_entry_color">Litur</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Forskoðun á lögunum og titlum</string>
+  <string name="morphe_shapes_preview">Forskoðun á lögunum, titlum og hleðsluvirkni</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Hornastíll</string>
   <string name="morphe_corner_style_summary">Hversu runda rektningarnir, myndirnar, blöðin og valmyndirnar eru. Hringir og pillulaga hnappar breytast ekki</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit sjálfgefið</string>
   <string name="morphe_title_style_entry_larger">Stórra</string>
   <string name="morphe_title_style_entry_expressive">Ljóðrænt</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Hleðslustíll</string>
+  <string name="morphe_loading_style_summary">Virkni sem sýnd er á meðan síður hleðast eða endurnýjast</string>
+  <string name="morphe_loading_style_entry_reddit">Sjálfgefið hjá Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">Ljóðrænt</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Stíll fláa</string>
+  <string name="morphe_tab_style_summary">Hvernig fláar líta út, til dæmis á Heima, í Pósthólfi og á prófílum. „Fyllt“ setur valda flána í fastan pillulaga hnapp og hinar í mjúka ramma. „Glerfláar“ setja Heima-fláana í glerhnapp þegar þær eru í efstu slánni</string>
+  <string name="morphe_tab_style_entry_reddit">Sjálfgefið hjá Reddit</string>
+  <string name="morphe_tab_style_entry_filled">Fyllt</string>
+  <string name="morphe_tab_style_entry_glass">Glerfláar</string>
+  <string name="morphe_tab_style_entry_glass_filled">Glerfláar, fylltar</string>
+  <string name="morphe_tab_style_glass_note">Sýnir með Heima-reitum í efri styrkinum. Sjálft glerinu, eins og litur, áhrif og glans, er stillt í stíl styrkins</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Stíll á hnappum færslna</string>
+  <string name="morphe_post_button_style_summary">Hvernig hnapparnir neðan færslna líta út. \"Joined\" hópar þau saman með litlum bilum. \"Tonal\" fyllir þau einnig með mjúkum accent-lit, einnig yfir myndum</string>
+  <string name="morphe_post_button_style_entry_reddit">Sjálfgefið frá Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">Tengt</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Tengt, tónað</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hágæða myndavatör</string>
   <string name="morphe_high_quality_avatars_summary">Sýnir myndavatör notenda í fullri upplausn</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Tókst ekki að gefa svarið út</string>
   <string name="morphe_comment_emoji_reply_more">Fleiri emojis</string>
   <string name="morphe_comment_emoji_reply_sent">Svarað %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Fela \'Myndbönd fyrir þig\' röðina</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Fela tilkynningu í lok feed-ins</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Felur tilkynningar til að skoða fleiri færslur í lok Following- og News-feed-anna</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Halda stöðu straumsins</string>
   <string name="morphe_keep_feed_position_summary">Heldur straumnum í sömu stöðu eftir að færslu, mynd eða myndbandi er lokað, í stað þess að færa opnu færsluna efst</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Samþjöppuð síðufyrirsagnir</string>
   <string name="morphe_collapsed_page_headers_summary">Samfélög, sérsniðnar feed og prófílar opnast með fyrirsögnina samþjöppuða inn í efstu slá. Skrollaðu upp til að sýna hana</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Kveikt</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Slökkt</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Útlit, stærð og hnappar</string>
   <string name="morphe_glass_navigation_bar_category_look">Útlit</string>
   <string name="morphe_glass_navigation_bar_category_size">Stærð og staða</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Hnappar</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Litað</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Frost</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Heimaflipar í efstu slánni</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Heimastraumsflipar eru í hylki á milli valmyndarinnar og prófílmyndarinnar</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Heimastraumsflipar eru á milli valmyndarinnar og prófílmyndarinnar</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Flokkar Heima-straumsins eru undir efstu slánni</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Glerrekkir</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Heima-rekkirnir eru á glerkapsli með pillega á valnum rekknum</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Heima-rekkirnir eru einfaldir, með línu undir valnum rekknum</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Hæð efstu fananna</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Gerir glerinu í kringum Heima-fanana hærra eða styttra</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Gerir heimaflippana hærri eða styttri. Þeir haldast nógu háir fyrir merkingarnar sínar</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Breidd efstu fananna</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Herðir Heima-fanana inn í miðjuna</string>
   <string name="morphe_glass_navigation_bar_width_title">Breidd</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Slökkva á sprettiglugga við skjámynd</string>
   <string name="morphe_disable_screenshot_popup_summary">Slekkur á sprettiglugganum sem birtist þegar skjámynd er tekin</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Texti leitarstiku heimasíðunnar</string>
+  <string name="morphe_search_bar_text_summary">Textinn í leitarstikunni efst á heimasíðunni. Skiltu henni tómri til að nota texta Reddit</string>
   <string name="morphe_search_bar_height_title">Hæð leitarstikar á heimasíðu</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (sjálfgefið)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">Spilar í bakgrunni</string>
   <string name="morphe_video_background_text">Tappa til að fara aftur í myndbandið</string>
   <string name="morphe_video_background_pause">Stöðva</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Fela \'Myndbönd fyrir þig\' röðina</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Fela skoðuð færslur</string>
   <string name="morphe_hide_viewed_posts_summary">Færslur sem þú skoðar á meðan þetta er virkt eru faldar næst þegar Heima, Fylgja eða vinsæla feed-ið hlaðast. Síður án nýrra færslna halda einni færslu svo feed-ið haldi áfram að hlaðast. Listinn yfir skoðuð færslur varðveitist á tækinu þínu og valið Af hreinsar hann</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">Straumur og færslukort</string>
   <string name="morphe_appearance_post_cards_screen_summary">Stíll korta, ávöl kort, stærð miðla og rist í spjaldtölvu</string>
   <string name="morphe_appearance_section_shapes_title">Lögn og texti</string>
-  <string name="morphe_appearance_shapes_screen_summary">Horn, avatar og titlar</string>
+  <string name="morphe_appearance_shapes_screen_summary">Horn, prófílmyndir, titlar og hlaðning</string>
   <string name="morphe_appearance_section_theme_title">Þema</string>
   <string name="morphe_appearance_theme_screen_summary">Þemu, forskoðun og litir</string>
   <string name="morphe_app_downgrade_dialog_message">"Þessi uppsetning á Reddit var færð niður úr &lt;b&gt;%1$s&lt;/b&gt; í &lt;b&gt;%2$s&lt;/b&gt;

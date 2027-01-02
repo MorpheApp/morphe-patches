@@ -584,6 +584,9 @@ Figyelem: Lehet, hogy az élő közvetítéseknél nem működik"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Jelző mérete</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Keresősávhoz igazítva</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Eredeti méret</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Különálló teljes képernyős jelző mérete</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Más jelző méret használata teljes képernyőnél</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Teljes képernyős jelző mérete</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Pontos keresési kézmozdulat letiltása</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Letiltja a pontos pozíciókeresési módot, amely a lejátszósáv felhúzásakor aktiválódik</string>
@@ -1923,6 +1926,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_hide_shorts_ai_button_title">AI gomb elrejtése</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Rejtsd el az „Automatikus szinkronizálás” címkét</string>
   <string name="morphe_hide_shorts_category_title">Shorts elrejtése</string>
+  <string name="morphe_hide_shorts_commission_label_title">\" jutalékot fizet\" címke elrejtése</string>
   <string name="morphe_hide_shorts_effect_button_title">Effekt gomb elrejtése</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Videóhivatkozás címkéjének elrejtése</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Távolítsa el a kapcsolódó teljes hosszúságú videó chipjét a Shorts cím felett</string>
@@ -1938,6 +1942,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Tetszik gomb szökőkút animációjának elrejtése</string>
   <string name="morphe_hide_shorts_location_label_title">Helycímke elrejtése</string>
+  <string name="morphe_hide_shorts_new_label_title">Új címke elrejtése</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Rejtsd el az „Új bejegyzések” gombot</string>
   <string name="morphe_hide_shorts_notifications_title">Elrejtés a push értesítésekben</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Szüneteltetett fedő gombok elrejtése</string>
@@ -1950,6 +1955,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_hide_shorts_subscriptions_title">Elrejtve a Feliratkozások hírcsatornából</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Rejtsd el a „Vásárlás Szuperköszönettel” gombot</string>
   <string name="morphe_hide_shorts_tagged_products_title">Címkézett termékek elrejtése</string>
+  <string name="morphe_hide_shorts_trending_label_title">Népszerű címke elrejtése</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Következő videó gomb elrejtése</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Rejtsd el a „Használj ezt a hangot” gombot</string>
   <string name="morphe_hide_shorts_use_template_button_title">Rejtsd el a „Használj ezt a sablont” gombot</string>
@@ -2192,6 +2198,8 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_ryd_feed_likes_entry_count">Kedvelések száma</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Kedvelések aránya</string>
   <string name="morphe_ryd_feed_likes_entry_both">Kedvelések száma és aránya</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Nem kedvelésekre vonatkozó számok elrejtése a videó eszközszorában</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Elrejti a „Nem kedvelés” gomb számát. A Minimalista elrendezés elrejti a kedvelések számát is, mivel a YouTube ott nem jeleníti meg azokat. A nem kedvelések továbbra is láthatók a videó leírásában</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Nem Tetszik</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Színátmenetes betöltési képernyő engedélyezése</string>
   <string name="morphe_gradient_loading_screen_summary">Árnyékoló háttér megjelenítése a betöltési képernyőn a tömör szín helyett</string>
+  <string name="morphe_seekbar_color_preset_title">Keresősáv színbeállításe</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Egyéni</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Piros</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Kék</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Kék / Kékzöld</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Kékzöld</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Lila</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Borostyán</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Fehér</string>
   <string name="morphe_seekbar_custom_color_title">Egyéni keresősáv szín engedélyezése</string>
   <string name="morphe_seekbar_custom_color_ai_hint">A videó haladási sávjának színe, amely alapértelmezetten piros</string>
   <string name="morphe_seekbar_custom_color_invalid">Érvénytelen keresősáv színértéke</string>

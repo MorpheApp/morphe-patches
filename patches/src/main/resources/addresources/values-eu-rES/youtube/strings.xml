@@ -584,6 +584,9 @@ Info: Agian ez da funtzionatuko zuzeneko emankizunetan"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Markaren neurria</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Bilatzaileari egoki</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Neurri originala</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Pantaila osoko thumb-ik size bereiztua</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Thumb-ik tamaina desberdina erabili pantaila osoan</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Pantaila osoko thumb-ik sizea</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Desaktibatu bilaketa zehatzaren keinua</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Bilatzailea gora tiratzean aktibatzen den bilaketa zehatz modua desaktibatzen du</string>
@@ -1923,6 +1926,7 @@ Mugaak:
   <string name="morphe_hide_shorts_ai_button_title">Ezkutatu AI botoia</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ezkutatu \'Automatikoki doblatua\' etiketa</string>
   <string name="morphe_hide_shorts_category_title">Ezkutatu Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Ezkutatu \'Komisioa irabazten du\' etiketa</string>
   <string name="morphe_hide_shorts_effect_button_title">Ezkutatu Efektu botoia</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Ezkutatu bideoaren esteka etiketa</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Kendu Shorts izenaren gainean dagoen clip osoari lotutako pilla</string>
@@ -1938,6 +1942,7 @@ Mugaak:
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ezkutatu Gustatzen zait botoiaren iturri animazioa</string>
   <string name="morphe_hide_shorts_location_label_title">Ezkutatu kokapen etiketa</string>
+  <string name="morphe_hide_shorts_new_label_title">Ezkutatu Berria etiketa</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Ezkutatu \'Bidalketa berriak\' botoia</string>
   <string name="morphe_hide_shorts_notifications_title">Ezkutatu push jakinarazpenetan</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ezkutatu pausa gainjarritako botoiak</string>
@@ -1950,6 +1955,7 @@ Mugaak:
   <string name="morphe_hide_shorts_subscriptions_title">Ezkutatu Harpidetzen feed-ean</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Ezkutatu \'Super Thanks erosi\' botoia</string>
   <string name="morphe_hide_shorts_tagged_products_title">Ezkutatu etiketatutako produktuak</string>
+  <string name="morphe_hide_shorts_trending_label_title">Ezkutatu Joerak etiketa</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Ezkutatu Datorren botoia</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Ezkutatu \'Soinu hau erabili\' botoia</string>
   <string name="morphe_hide_shorts_use_template_button_title">Ezkutatu \'Txantiloi hau erabili\' botoia</string>
@@ -2192,6 +2198,8 @@ Mugaak:
   <string name="morphe_ryd_feed_likes_entry_count">Gustuko kopurua</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Gustuko ehunekoa</string>
   <string name="morphe_ryd_feed_likes_entry_both">Gustuko kopurua eta ehunekoa</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Ezkutatu ez-gustuak bideoaren ekintza-barran</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Ez-gustu botoiaren zenbakizuna ezkutatzen du. Minimal layout-ak gustu zenbakizuna ere ezkutatzen du, YouTube-ek ez baititu hor kein zenbakizunak erakusten. Ez-gustuak bideoaren deskribapenean erakusten jarraitzen dira</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Ezondoak</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Mugaak:
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Gaitu gradiente karga-pantaila</string>
   <string name="morphe_gradient_loading_screen_summary">Karga-pantailan kolore solido baten ordez atzeko plano gradientea erakusten du</string>
+  <string name="morphe_seekbar_color_preset_title">Bilatzailearen kolore presetea</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Pertsonalizatua</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Gorria</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Urdina</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Urdina / Teal</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Teal kolorea</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Purpura</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Ambra</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Zuria</string>
   <string name="morphe_seekbar_custom_color_title">Gaitu bilatzailearen kolore pertsonalizatua</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Bideoaren progresbarraren kolorea, lehenetsitako gorria</string>
   <string name="morphe_seekbar_custom_color_invalid">Bilatzailearen kolore balio baliogabea</string>

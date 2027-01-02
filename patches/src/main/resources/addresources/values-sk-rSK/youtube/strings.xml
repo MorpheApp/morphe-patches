@@ -584,6 +584,9 @@ Poznámka: Možno nebude fungovať na živých prenosoch"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Veľkosť ukazovateľa</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Prispôsobiť ukazovateľu priebehu</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Pôvodná veľkosť</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Samostatná veľkosť posuvníka v celobildovom režime</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">V celobildovom režime použite inú veľkosť posuvníka</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Veľkosť posuvníka v celobildovom režime</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Zakázať presné gesto posúvania</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Zakáže režim presného vyhľadávania, ktorý sa aktivuje pri vyťahovaní ukazovateľa vyhľadávania</string>
@@ -1923,6 +1926,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_hide_shorts_ai_button_title">Skryť tlačidlo AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Skryť označenie \'Automatické dabovanie\'</string>
   <string name="morphe_hide_shorts_category_title">Skryť tlačidlo Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Skryť označenie \"Zarába províziu\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Skryť tlačidlo \'Efekt\'</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Skryť odkaz na video</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Odstráňte súvisiacu oblongú tlačidielkovú ikonu s celým videom nad názvom Shorts</string>
@@ -1938,6 +1942,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Skryť animáciu fontány \'Páči sa mi\'</string>
   <string name="morphe_hide_shorts_location_label_title">Skryť označenie miesta</string>
+  <string name="morphe_hide_shorts_new_label_title">Skryť označenie \"Novinka\"</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Skryť tlačidlo \'Nové príspevky\'</string>
   <string name="morphe_hide_shorts_notifications_title">Skryť v push notifikáciách</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Skryť prekryté tlačidlá prehrávača</string>
@@ -1950,6 +1955,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_hide_shorts_subscriptions_title">Skryť vo feede Odberov</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Skryť tlačidlo \'Kúpiť Super Thanks\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">Skryť označené produkty</string>
+  <string name="morphe_hide_shorts_trending_label_title">Skryť označenie \"Trending\"</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Skryť tlačidlo \'Čoskoro\'</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Skryť tlačidlo \'Použiť tento zvuk\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">Skryť tlačidlo \'Použiť túto šablónu\'</string>
@@ -2192,6 +2198,8 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_ryd_feed_likes_entry_count">Počet páčení</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Percento páčení</string>
   <string name="morphe_ryd_feed_likes_entry_both">Počet páčení a percento</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Skryť nepriľubenia v action bary videa</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Skryje počet nepriľubení tlačidla Nepriľubím. Minimalistické rozloženie skryje aj počet priľubení, pretože YouTube tam neukazuje žiadne počty. Nepriľubenia sa stále zobrazujú v popise videa</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Nepáči sa</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Povoliť farebný prechod na obrazovke načítania</string>
   <string name="morphe_gradient_loading_screen_summary">Zobrazuje gradientné pozadie na obrazovke načítania namiesto jednoduchej farby</string>
+  <string name="morphe_seekbar_color_preset_title">Vopred zadaná farba seekbaru</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Vlastné</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Červená</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Modrá</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Modrá / tyrkysová</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Tyrkysová</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Fialová</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Jantarová</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Biela</string>
   <string name="morphe_seekbar_custom_color_title">Povoliť vlastnú farbu ukazovateľa priebehu</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Farba lišty s pokrokom videa, ktorá je predvolene červená</string>
   <string name="morphe_seekbar_custom_color_invalid">Neplatná farba ukazovateľa priebehu</string>

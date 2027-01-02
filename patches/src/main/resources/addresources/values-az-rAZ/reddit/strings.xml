@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Axtarış nəticələrinin yuxarısında Reddit Cavabları önizləməsini gizlədir</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Soruş düyməsini gizlət</string>
-  <string name="morphe_hide_ask_button_summary">Axtarış cərgəsindəki Soruş düyməsi gizlədilir</string>
+  <string name="morphe_hide_ask_button_summary">Axtarış panelindəki \"Soruş\" düyməsini və axtarış nəticələrindəki \"Soruş\" tabını gizlədir</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bot və sabitlənmiş şərhlər</string>
   <string name="morphe_automoderator_comments_entry_show">Göstər</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Təmizlə</string>
   <string name="morphe_post_card_buttons_entry_color">Rəng</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Fiqurların və başlıqların önizləməsi</string>
+  <string name="morphe_shapes_preview">Fiqurların, başlıqların və yükləmə animasiyasının önizləməsi</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Künc üslubu</string>
   <string name="morphe_corner_style_summary">Qutuların, şəkillərin, vərəqlərin və menyuların nə dərəcədə yuvarlaq olması. Dairələr və kapsul düymələr dəyişməz qalır</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit standartı</string>
   <string name="morphe_title_style_entry_larger">Daha böyük</string>
   <string name="morphe_title_style_entry_expressive">Ekspressiv</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Yükləmə tərzi</string>
+  <string name="morphe_loading_style_summary">Səhifələr yüklənərkən və ya yenilənərkən göstərilən animasiya</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit standartı</string>
+  <string name="morphe_loading_style_entry_expressive">Ekspressiv</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Tab üslubu</string>
+  <string name="morphe_tab_style_summary">Tabların görünüşü, məsələn, Əsas səhifədə, Gələnlər qutusunda və profillərdə. \"Doldurulmuş\" seçilmiş tabı bütöv bir kapsulda, digərlərini isə yumşaq qutularda göstərir. \"Şüşə tablar\" Əsas səhifə tabları yuxarı zolaqda olduqda onları şüşə kapsulun üzərinə yerləşdirir</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit standartı</string>
+  <string name="morphe_tab_style_entry_filled">Doldurulmuş</string>
+  <string name="morphe_tab_style_entry_glass">Şüşə səhifələr</string>
+  <string name="morphe_tab_style_entry_glass_filled">Şüşə tablar, doldurulmuş</string>
+  <string name="morphe_tab_style_glass_note">Yuxarı zolaqdakı Əsas səhifə tabları ilə birlikdə göstərilir. Şüşənin özü, məsələn, rəngi, effekti və parlaqlığı Zolaq üslubunda təyin edilir</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Post düyməsinin üslubu</string>
+  <string name="morphe_post_button_style_summary">Postların altındakı düymələrin görünüşü. Birləşmiş qruplar onları kiçik boşluqlarla ayırır. Tonal həmçinin onları, həmçinin şəkillərin üzərini yumşaq vurğu rəngi ilə doldurur</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit standartı</string>
+  <string name="morphe_post_button_style_entry_joined">Birləşdirilmiş</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Birləşdirilmiş, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Yüksək keyfiyyətli avatarlar</string>
   <string name="morphe_high_quality_avatars_summary">İstifadəçi avatarlarını tam ayırdetmədə göstərir</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Cavabı paylaşmaq olmadı</string>
   <string name="morphe_comment_emoji_reply_more">Daha çox emoji</string>
   <string name="morphe_comment_emoji_reply_sent">Cavab verildi %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">\'Sizin üçün videolar\' bölməsini gizlət</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Lentin sonundakı bildirişi gizlət</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">\"İzlənilənlər\" və \"Xəbərlər\" lentlərinin sonunda daha çox paylaşım gəzmək üçün olan bildirişləri gizlədir</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Axın mövqeyini saxla</string>
   <string name="morphe_keep_feed_position_summary">Paylaşım, şəkil və ya videonu bağladıqdan sonra açılmış paylaşımı yuxarıya çəkmək əvəzinə, lenti eyni mövqedə saxlayır</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Yığılmış səhifə başlıqları</string>
   <string name="morphe_collapsed_page_headers_summary">İcmalar, xüsusi axınlar və profillər, başlıq yuxarı panelə yığılmış şəkildə açılır. Onu göstərmək üçün yuxarı sürüşdürün</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Aktiv</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Qapalı</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Görünüş, ölçü və düymələr</string>
   <string name="morphe_glass_navigation_bar_category_look">Görünüş</string>
   <string name="morphe_glass_navigation_bar_category_size">Ölçü və mövqe</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Düymәlәr</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Rənglənmiş</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Buzlu</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Üst zolaqdakı ev səhifələri</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Ev lent səhifələri menyu və avatar arasındakı kapsulun üzərindədir</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Ev lent səhifələri menyu və avatar arasındadır</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Ev lent səhifələri yuxarı zolağın altındadır</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Şüşə səhifələr</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Ev səhifələri seçilmiş səhifədə həb olan şüşə kapsul üzərindədir</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Ev səhifələri sadədir, seçilmiş səhifə altında bir xətt olur</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Üst səhifələrin hündürlüyü</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Ev səhifələrin ətrafındakı şüşəni daha uzun və ya daha qısa edir</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Ev səhifələrini daha hündür və ya qısa edir. Onlar etiketləri üçün kifayət qədər yüksək qalır</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Üst səhifələrin eni</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Ev səhifələrini ortaya doğru daraldır</string>
   <string name="morphe_glass_navigation_bar_width_title">Genişlik</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Ekran görüntüsü ani görüntüsün qapat</string>
   <string name="morphe_disable_screenshot_popup_summary">Ekran görüntüsü çəkərkən görünən ani görüntünü qapadır</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Ana səhifə axtarış paneli mətni</string>
+  <string name="morphe_search_bar_text_summary">Ana səhifənin yuxarı hissəsindəki axtarış panelindəki mətn. Reddit-in mətnindən istifadə etmək üçün boş saxlayın</string>
   <string name="morphe_search_bar_height_title">Ana səhifə axtarış panelinin hündürlüyü</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (standart)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">Fonda oynadılır</string>
   <string name="morphe_video_background_text">Videoya qayıtmaq üçün toxun</string>
   <string name="morphe_video_background_pause">Fasilə ver</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">\'Sizin üçün videolar\' bölməsini gizlət</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Baxılmış postları gizlət</string>
   <string name="morphe_hide_viewed_posts_summary">Bu aktiv olduqda baxdığınız postlar Əsas səhifə, İzlənilənlər və ya Populyar xəbər axını növbəti dəfə yüklənərkən kənarlaşdırılır. Yeni postu olmayan səhifələrdə xəbər axınının yüklənməyə davam etməsi üçün bir post saxlanılır. Baxılmış postların siyahısı cihazınızda qalır və seçimi söndürmək həmin siyahını təmizləyir</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">Lent və paylaşım kartları</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kart üslubu, dəyirmi kartlar, media ölçüsü və planşet şəbəkəsi</string>
   <string name="morphe_appearance_section_shapes_title">Formalar və mətn</string>
-  <string name="morphe_appearance_shapes_screen_summary">Künclər, avatarlar və başlıqlar</string>
+  <string name="morphe_appearance_shapes_screen_summary">Künclər, avatarlar, başlıqlar və yüklənmə</string>
   <string name="morphe_appearance_section_theme_title">Mövzu</string>
   <string name="morphe_appearance_theme_screen_summary">Mövzular, önizləmə və rənglər</string>
   <string name="morphe_app_downgrade_dialog_message">"Bu Reddit quraşdırılması &lt;b&gt;%1$s&lt;/b&gt; versiyasın &lt;b&gt;%2$s&lt;/b&gt; versiyasına endirib

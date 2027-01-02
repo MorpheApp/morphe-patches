@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Reddit Erantzunen aurrebista ezkutatzen du bilaketa emaitzen goiko aldean</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Ezkutatu Galdetu botoia</string>
-  <string name="morphe_hide_ask_button_summary">Bilaketa-barran dagoen Galdetu botoia ezkutatzen du</string>
+  <string name="morphe_hide_ask_button_summary">Bilaketa barran dagoen Galdetu botoia eta bilaketa emaitzetako Galdetu fitxa ezkutatzen ditu</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bot eta finkatutako komentarioak</string>
   <string name="morphe_automoderator_comments_entry_show">Erakutsi</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Garbia</string>
   <string name="morphe_post_card_buttons_entry_color">Kolorea</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Figura eta izenburuen aurbitzina</string>
+  <string name="morphe_shapes_preview">Formen, izburuen eta karga-animazioaren aurbitzia</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Txokoen estiloa</string>
   <string name="morphe_corner_style_summary">Kutxak, irudiak, orriak eta menuak zein birbilak diren. Zirkuluak eta pildora-botoiak berdin jarraitzen dute</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit lehenetsia</string>
   <string name="morphe_title_style_entry_larger">Handiagoa</string>
   <string name="morphe_title_style_entry_expressive">Ekspresioa</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Karga-estiloa</string>
+  <string name="morphe_loading_style_summary">Orrialdeak kargatzen diren edo eguneratzen diren bitartean agertzen den animazioa</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit lehenetsia</string>
+  <string name="morphe_loading_style_entry_expressive">Ekspresioa</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Fitxategien estiloa</string>
+  <string name="morphe_tab_style_summary">Fitxategiek nola itxuratu behar duten, Home, Inbox eta profiletan adibidez. \"Betetakoa\" fitxategi hautatua pil sola solido batean jartzen du eta besteak kaxa leunetan. \"Kristal fitxategiek\" Home fitxategiak kristal kapsula batean jartzen ditu goiko barran daudenean</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit lehenetsia</string>
+  <string name="morphe_tab_style_entry_filled">Betetakoa</string>
+  <string name="morphe_tab_style_entry_glass">Kristal fitxategiak</string>
+  <string name="morphe_tab_style_entry_glass_filled">Kristal fitxategiak, betetakoak</string>
+  <string name="morphe_tab_style_glass_note">Home fitxategiekin birlikte agertzen da goiko barran. Kristalaren ezaugarriak, kolorea, efektua eta distira, Bar estiloan konfiguratzen dira</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Argitalpen botoien estiloa</string>
+  <string name="morphe_post_button_style_summary">Postuen beheko botoien itxura. Batuta duten taldeak tarte txikiekin txartatzen ditu. Tonalek kolore nabarmendutako leun bat ere gehitzen die, irudien gainean ere</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit lehenetsia</string>
+  <string name="morphe_post_button_style_entry_joined">Batuta</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Batuta, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kalitate handiko avatarrak</string>
   <string name="morphe_high_quality_avatars_summary">Erabiltzaileen avatarrak ebazpen osoan erakusten ditu</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Ezin izan da erantzuna argitaratu</string>
   <string name="morphe_comment_emoji_reply_more">Emoji gehiago</string>
   <string name="morphe_comment_emoji_reply_sent">%s erantzuta</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Ezkutatu \'Zure bideoak\' estantea</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Ezkutu feed-aren amaierako gomendapena</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Following eta News feed-en amaierako postu gehiago arakastu ditzadan gomendapenak ezkutatzen ditu</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Feed-eko posizioa mantendu</string>
   <string name="morphe_keep_feed_position_summary">Postu, irudi edo bideo bat itxi ondoren, feed-a leku berean mantentzen du, irekitako postua goialdera mugitu beharrean</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Orrialdeko goiburuak txikituta</string>
   <string name="morphe_collapsed_page_headers_summary">Komunitateak, feed pertsonalizatuak eta profilak goiburua goiko barran txikituta irekitzen dira. Gora irristatu goiburua erakusteko</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Piztuta</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Itzalita</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Itxura, neurria eta botoiak</string>
   <string name="morphe_glass_navigation_bar_category_look">Itxura</string>
   <string name="morphe_glass_navigation_bar_category_size">Neurria eta kokapena</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Botoiak</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Tintatua</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Frostatua</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Goiko barrako fitxak</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Goiko barrako feed-eko fitxak menuaren eta avatarraren arteko kapsul batean daude</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Home feed-eko fitxak menuaren eta avatarraren artean daude</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Home-ko feed-eko fitxak goiko barraren behean daude</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Glass fitxak</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Home fitxak kapsula batean daude, fitxa hautatuaren gainean pildora bat duelako</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Home fitxak arruntak dira, fitxa hautatuaren azpian marra bat duelako</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Goiko fitxen alturak</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Home fitxen inguruko beira altuagoa edo baxuagoa egiten du</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Home fitxak altuagoak edo baxuagoak egiten ditu. Labelak ikus dazen altura nahiko mantentzen dira</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Goiko fitxen zabalera</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Home fitxen erdiara hurbiltzen ditu</string>
   <string name="morphe_glass_navigation_bar_width_title">Zabalera</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Desaktibu pantaila-argazkiaren popup-a</string>
   <string name="morphe_disable_screenshot_popup_summary">Pantaila-argazkia egitean agertzen den popup-a desaktibatzen du</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Home bilaketa-barrako testua</string>
+  <string name="morphe_search_bar_text_summary">Home-en goiko aldeko bilaketa-barrako testua. Utzi hutsik Reddit-en testua erabiltzeko</string>
   <string name="morphe_search_bar_height_title">Hemeneko bilaketa-barraren altura</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (lehenetsia)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Ezin da aplikazioan desaktibatu. Aplikazioaren datuak garbitzeak bakarrik desegi
   <string name="morphe_video_background_title">Atzeko planoan erreproduzitzen</string>
   <string name="morphe_video_background_text">Sakatu bideoari itzultzeko</string>
   <string name="morphe_video_background_pause">Pausatu</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Ezkutatu \'Zure bideoak\' estantea</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Ezkutatu ikusitako postak</string>
   <string name="morphe_hide_viewed_posts_summary">Hau aktibatuta dagoen bitartean ikusi dituzun postak ez dira erakutsiko Home, Following edo Popular feed-a kargatzen den hurrengo aldian. Postu berrik ez duten orrialdeek postu bat mantentzen dute, feed-ak kargatzen jarraitzeko. Ikusitako postuen zerrenda zure gailuan geratzen da, eta \"Off\" aukeratzeak garbitzen du</string>
@@ -900,7 +919,7 @@ Ezin da aplikazioan desaktibatu. Aplikazioaren datuak garbitzeak bakarrik desegi
   <string name="morphe_appearance_section_post_cards_title">Jarioa eta argitalpen-txartelak</string>
   <string name="morphe_appearance_post_cards_screen_summary">Txartelen estiloa, txartel biribilduak, multimedia-tamaina eta tableta-sareta</string>
   <string name="morphe_appearance_section_shapes_title">Formak eta testua</string>
-  <string name="morphe_appearance_shapes_screen_summary">txokoak, avatarrak eta izburuak</string>
+  <string name="morphe_appearance_shapes_screen_summary">txokoak, avatarrak, izenburuak eta karga prozesua</string>
   <string name="morphe_appearance_section_theme_title">Gaia</string>
   <string name="morphe_appearance_theme_screen_summary">Gaiak, aurrebista eta koloreak</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit instalazio hau &lt;b&gt;%1$s&lt;/b&gt; bertsiotik &lt;b&gt;%2$s&lt;/b&gt; bertsiora jaitsi da

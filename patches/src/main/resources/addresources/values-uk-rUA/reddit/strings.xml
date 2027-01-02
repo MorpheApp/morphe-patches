@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Приховує попередній перегляд Reddit Answers у верхній частині результатів пошуку</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Приховати кнопку \"Запитати\"</string>
-  <string name="morphe_hide_ask_button_summary">Приховує кнопку \"Запитати\" у рядку пошуку</string>
+  <string name="morphe_hide_ask_button_summary">Приховує кнопку \"Запитати\" в рядку пошуку та вкладку \"Запитати\" в результатах пошуку</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, боти та закріплені коментарі</string>
   <string name="morphe_automoderator_comments_entry_show">Показати</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Прозорі</string>
   <string name="morphe_post_card_buttons_entry_color">Кольорові</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Попередній перегляд фігур і заголовків</string>
+  <string name="morphe_shapes_preview">Попередній перегляд фігур, заголовків та анімації завантаження</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Стиль кутів</string>
   <string name="morphe_corner_style_summary">Наскільки закругленими є блоки, зображення, аркуші та меню. Кола та кнопки-пігулки залишаються без змін</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Типовий для Reddit</string>
   <string name="morphe_title_style_entry_larger">Більший</string>
   <string name="morphe_title_style_entry_expressive">Експресивний</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Стиль завантаження</string>
+  <string name="morphe_loading_style_summary">Анімація, що відображається під час завантаження або оновлення сторінок</string>
+  <string name="morphe_loading_style_entry_reddit">Типовий для Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">Експресивний</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Стиль вкладок</string>
+  <string name="morphe_tab_style_summary">Вигляд вкладок, наприклад на Головній, у Вхідних та в профілях. \"Заповнені\" розміщує вибрану вкладку в суцільній капсулі, а інші в м\'яких блоках. \"Скляні вкладки\" розміщує вкладки Головної на скляній капсулі, коли вони у верхній панелі</string>
+  <string name="morphe_tab_style_entry_reddit">Типовий для Reddit</string>
+  <string name="morphe_tab_style_entry_filled">Заповнені</string>
+  <string name="morphe_tab_style_entry_glass">Скляні вкладки</string>
+  <string name="morphe_tab_style_entry_glass_filled">Скляні вкладки, заповнені</string>
+  <string name="morphe_tab_style_glass_note">Показується, коли вкладки Головної розміщені у верхній панелі. Параметри самого скла, як-от колір, ефект і блиск, задаються в розділі \"Стиль панелі\"</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Стиль кнопок дописів</string>
+  <string name="morphe_post_button_style_summary">Вигляд кнопок під дописами. \"Об\'єднані\" групує їх з невеликими проміжками. \"Об\'єднані, тональні\" також заповнює їх м\'яким акцентним кольором, зокрема поверх зображень</string>
+  <string name="morphe_post_button_style_entry_reddit">Типовий для Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">Об\'єднані</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Об\'єднані, тональні</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари високої якості</string>
   <string name="morphe_high_quality_avatars_summary">Показує аватари користувачів у повній роздільній здатності</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Не вдалося опублікувати відповідь</string>
   <string name="morphe_comment_emoji_reply_more">Більше емодзі</string>
   <string name="morphe_comment_emoji_reply_sent">Відповідь: %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Приховати панель \"Відео для вас\"</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Приховати підказку в кінці стрічки</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Приховує підказки для перегляду додаткових дописів у кінці стрічок \"Підписки\" та \"Новини\"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Зберігати позицію в стрічці</string>
   <string name="morphe_keep_feed_position_summary">Зберігає стрічку в тій самій позиції після закриття допису, зображення чи відео, замість переміщення відкритого допису вгору</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Згорнуті заголовки сторінок</string>
   <string name="morphe_collapsed_page_headers_summary">Спільноти, власні стрічки та профілі відкриваються із заголовком, згорнутим у верхній панелі. Прокрутіть угору, щоб показати його</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Увімк.</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Вимк.</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Вигляд, розмір і кнопки</string>
   <string name="morphe_glass_navigation_bar_category_look">Вигляд</string>
   <string name="morphe_glass_navigation_bar_category_size">Розмір і розташування</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Кнопки</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Тоноване</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Матове скло</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Вкладки Головної у верхній панелі</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Вкладки стрічки Головної сторінки розташовані на капсулі між меню та аватаром</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Вкладки стрічки Головної сторінки розташовані між меню та аватаром</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Вкладки стрічки Головної сторінки розташовані під верхньою панеллю</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Скляні вкладки</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Вкладки Головної розташовані на скляній капсулі з індикатором-пігулкою на вибраній вкладці</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Вкладки Головної мають простий вигляд, з лінією під вибраною вкладкою</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Висота верхніх вкладок</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Змінює висоту скла навколо вкладок Головної</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Змінює висоту вкладок Головної сторінки. Вони залишаються достатньо високими, щоб уміщати свої підписи</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Ширина верхніх вкладок</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Звужує вкладки Головної до середини</string>
   <string name="morphe_glass_navigation_bar_width_title">Ширина</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Вимкнути спливаюче вікно знімка екрана</string>
   <string name="morphe_disable_screenshot_popup_summary">Вимикає спливаюче вікно, яке з\'являється під час створення знімка екрана</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Текст рядка пошуку на головній сторінці</string>
+  <string name="morphe_search_bar_text_summary">Текст у рядку пошуку вгорі головної сторінки. Залиште це поле порожнім, щоб використовувати текст Reddit</string>
   <string name="morphe_search_bar_height_title">Висота рядка пошуку на головній сторінці</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (типова)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">Відтворення у фоновому режимі</string>
   <string name="morphe_video_background_text">Натисніть, щоб повернутися до відео</string>
   <string name="morphe_video_background_pause">Пауза</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Приховати панель \"Відео для вас\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Приховати переглянуті дописи</string>
   <string name="morphe_hide_viewed_posts_summary">Дописи, які ви переглянули, поки ця функція увімкнена, не показуватимуться наступного разу під час завантаження стрічки \"Головна\", \"Підписки\" або \"Популярне\". Сторінки без нових дописів зберігають один допис, щоб стрічка продовжувала завантажуватися. Список переглянутих дописів зберігається на вашому пристрої, а вибір параметра \"Вимк.\" очищає його</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">Стрічка та картки дописів</string>
   <string name="morphe_appearance_post_cards_screen_summary">Стиль карток, заокруглені картки, розмір медіа та сітка для планшетів</string>
   <string name="morphe_appearance_section_shapes_title">Форми та текст</string>
-  <string name="morphe_appearance_shapes_screen_summary">Кути, аватари та заголовки</string>
+  <string name="morphe_appearance_shapes_screen_summary">Кути, аватари, заголовки та завантаження</string>
   <string name="morphe_appearance_section_theme_title">Тема</string>
   <string name="morphe_appearance_theme_screen_summary">Теми, перегляд і кольори</string>
   <string name="morphe_app_downgrade_dialog_message">"Цей застосунок Reddit було понижено з версії &lt;b&gt;%1$s&lt;/b&gt; до &lt;b&gt;%2$s&lt;/b&gt;

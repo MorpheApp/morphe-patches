@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Ẩn xem trước Câu trả lời của Reddit ở đầu kết quả tìm kiếm</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Ẩn nút Đặt câu hỏi</string>
-  <string name="morphe_hide_ask_button_summary">Ẩn nút Đặt câu hỏi trên thanh tìm kiếm</string>
+  <string name="morphe_hide_ask_button_summary">Ẩn nút Ask trong thanh tìm kiếm và tab Ask trong kết quả tìm kiếm</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bot và các bình luận được ghim</string>
   <string name="morphe_automoderator_comments_entry_show">Hiện</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Xóa</string>
   <string name="morphe_post_card_buttons_entry_color">Màu</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Xem trước các hình dạng và tiêu đề</string>
+  <string name="morphe_shapes_preview">Xem trước các hình dạng, tiêu đề và hiệu ứng hoạt họa khi tải</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Kiểu góc</string>
   <string name="morphe_corner_style_summary">Độ bo góc của các hộp, hình ảnh, trang và menu. Các hình tròn và nút hình viên thuốc sẽ không thay đổi</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Mặc định của Reddit</string>
   <string name="morphe_title_style_entry_larger">Lớn hơn</string>
   <string name="morphe_title_style_entry_expressive">Sinh động</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Kiểu tải</string>
+  <string name="morphe_loading_style_summary">Hiệu ứng hoạt họa hiển thị trong khi các trang đang tải hoặc làm mới</string>
+  <string name="morphe_loading_style_entry_reddit">Mặc định của Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">Sinh động</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Kiểu tab</string>
+  <string name="morphe_tab_style_summary">Cách các tab hiển thị, chẳng hạn như trên Trang chủ, trong Hộp thư và trên hồ sơ. Kiểu Filled đặt tab được chọn trong một hình viên thuốc đặc và các tab khác trong các hộp mềm. Glass tabs đặt các tab Trang chủ trên một viên nang thủy tinh khi chúng nằm ở thanh trên cùng</string>
+  <string name="morphe_tab_style_entry_reddit">Mặc định của Reddit</string>
+  <string name="morphe_tab_style_entry_filled">Đổ màu</string>
+  <string name="morphe_tab_style_entry_glass">Tab dạng kính</string>
+  <string name="morphe_tab_style_entry_glass_filled">Tab dạng kính, đổ màu</string>
+  <string name="morphe_tab_style_glass_note">Hiển thị cùng với các tab Trang chủ ở thanh trên cùng. Bản thân hiệu ứng thủy tinh, chẳng hạn như màu sắc, hiệu ứng và độ bóng, được thiết lập trong Kiểu thanh</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Kiểu nút Đăng</string>
+  <string name="morphe_post_button_style_summary">Cách hiển thị các nút bên dưới bài viết. Kiểu \'Joined\' nhóm chúng với các khoảng cách nhỏ. Kiểu \'Tonal\' cũng lấp đầy chúng bằng một màu nhấn nhẹ, bao gồm cả trên hình ảnh</string>
+  <string name="morphe_post_button_style_entry_reddit">Mặc định của Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">Nối liền</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Nối liền, tông màu</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Ảnh đại diện chất lượng cao</string>
   <string name="morphe_high_quality_avatars_summary">Hiển thị ảnh đại diện của người dùng ở độ phân giải đầy đủ</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Không thể đăng câu trả lời</string>
   <string name="morphe_comment_emoji_reply_more">Thêm emoji</string>
   <string name="morphe_comment_emoji_reply_sent">Đã trả lời %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Ẩn kệ \'Video dành cho bạn\'</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Ẩn lời nhắc cuối bảng tin</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Ẩn các lời nhắc duyệt thêm bài viết ở cuối bảng tin Đang theo dõi và Tin tức</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Giữ vị trí bảng tin</string>
   <string name="morphe_keep_feed_position_summary">Giữ bảng tin ở cùng vị trí sau khi đóng bài đăng, hình ảnh hoặc video, thay vì di chuyển bài đăng đã mở lên đầu trang</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Thu gọn tiêu đề trang</string>
   <string name="morphe_collapsed_page_headers_summary">Các cộng đồng, nguồn cấp dữ liệu tùy chỉnh và hồ sơ sẽ mở với tiêu đề được thu gọn vào thanh trên cùng. Cuộn lên để hiển thị tiêu đề</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Bật</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Tắt</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Diện mạo, kích thước và các nút</string>
   <string name="morphe_glass_navigation_bar_category_look">Diện mạo</string>
   <string name="morphe_glass_navigation_bar_category_size">Kích thước và vị trí</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Nút</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Có màu</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Làm mờ</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Các tab Trang chủ ở thanh trên cùng</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Các tab nguồn cấp dữ liệu Trang chủ nằm trên một hình viên thuốc giữa menu và ảnh đại diện</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Các tab của feed Trang chủ nằm giữa menu và ảnh đại diện</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Các tab bảng tin Trang chủ nằm dưới thanh trên cùng</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Tab dạng kính</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Các tab Trang chủ nằm trên một viên nang bằng kính với một hình viên thuốc tại tab được chọn</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Các tab Trang chủ ở dạng đơn giản, với một đường kẻ dưới tab được chọn</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Chiều cao tab trên cùng</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Làm cho phần kính xung quanh các tab Trang chủ cao hơn hoặc ngắn hơn</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Điều chỉnh các tab Trang chủ cao hơn hoặc thấp hơn. Chúng sẽ luôn đủ cao để hiển thị nhãn</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Chiều rộng tab trên cùng</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Thu hẹp các tab Trang chủ về phía chính giữa</string>
   <string name="morphe_glass_navigation_bar_width_title">Chiều rộng</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Tắt hộp thoại chụp màn hình</string>
   <string name="morphe_disable_screenshot_popup_summary">Tắt hộp thoại xuất hiện khi chụp màn hình</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Văn bản thanh tìm kiếm Trang chủ</string>
+  <string name="morphe_search_bar_text_summary">Văn bản trong thanh tìm kiếm ở đầu Trang chủ. Để trống để sử dụng văn bản của Reddit</string>
   <string name="morphe_search_bar_height_title">Chiều cao thanh tìm kiếm trang chủ</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (mặc định)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">Đang phát trong nền</string>
   <string name="morphe_video_background_text">Nhấn để quay lại video</string>
   <string name="morphe_video_background_pause">Tạm dừng</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Ẩn kệ \'Video dành cho bạn\'</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Ẩn các bài viết đã xem</string>
   <string name="morphe_hide_viewed_posts_summary">Các bài viết bạn đã xem khi tính năng này bật sẽ bị loại bỏ trong lần tiếp theo khi feed Trang chủ, Đang theo dõi hoặc Phổ biến tải. Các trang không có bài viết mới sẽ giữ lại một bài viết để feed tiếp tục tải. Danh sách các bài viết đã xem được lưu trên thiết bị của bạn và việc chọn Tắt sẽ xóa danh sách này</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">Nguồn cấp và thẻ bài đăng</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kiểu thẻ, thẻ bo tròn, kích thước phương tiện và lưới máy tính bảng</string>
   <string name="morphe_appearance_section_shapes_title">Hình dạng và văn bản</string>
-  <string name="morphe_appearance_shapes_screen_summary">Góc, ảnh đại diện và tiêu đề</string>
+  <string name="morphe_appearance_shapes_screen_summary">Các góc, ảnh đại diện, tiêu đề và tải</string>
   <string name="morphe_appearance_section_theme_title">Chủ đề</string>
   <string name="morphe_appearance_theme_screen_summary">Chủ đề, xem trước và màu sắc</string>
   <string name="morphe_app_downgrade_dialog_message">"Bản cài đặt Reddit này đã bị hạ cấp từ &lt;b&gt;%1$s&lt;/b&gt; xuống &lt;b&gt;%2$s&lt;/b&gt;

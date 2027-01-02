@@ -584,6 +584,9 @@ Info: Werkt mogelijk niet op livestreams"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Thumb-grootte</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Pas aan seekbar</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Originele grootte</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Aparte grootte voor fullscreen-schuifknop</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Gebruik een andere grootte voor de schuifknop in fullscreen</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Grootte fullscreen-schuifknop</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Precisie-zoekbeweging uitschakelen</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Schakelt de nauwkeurige zoekmodus uit die wordt geactiveerd wanneer je de schuifbalk omhoog trekt</string>
@@ -1923,6 +1926,7 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_hide_shorts_ai_button_title">AI-knop verbergen</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Verberg \'Auto-vertalen\' label</string>
   <string name="morphe_hide_shorts_category_title">Verberg Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Label \'Verdient commissie\' verbergen</string>
   <string name="morphe_hide_shorts_effect_button_title">Verberg effectknop</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Videolinklabel verbergen</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Verwijder de bijbehorende volledige clip-pill boven de Shorts-titel</string>
@@ -1938,6 +1942,7 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Verberg de fonteinanimatie van de vind-ik-leukknop</string>
   <string name="morphe_hide_shorts_location_label_title">Verberg locatie-etiket</string>
+  <string name="morphe_hide_shorts_new_label_title">Label \'Nieuw\' verbergen</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Verberg \'Nieuwe berichten\' knop</string>
   <string name="morphe_hide_shorts_notifications_title">Verbergen in pushmeldingen</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Verberg knoppen van de pauze-overlay</string>
@@ -1950,6 +1955,7 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_hide_shorts_subscriptions_title">Verbergen in Abonnementen-feed</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Verberg \'Koop Super Thanks\' knop</string>
   <string name="morphe_hide_shorts_tagged_products_title">Verberg getagde producten</string>
+  <string name="morphe_hide_shorts_trending_label_title">Label \'Trending\' verbergen</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Verberg de knop \"Aanstaande\"</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Verberg \'Geluid gebruiken\' knop</string>
   <string name="morphe_hide_shorts_use_template_button_title">Verberg \'Dit sjabloon gebruiken\' knop</string>
@@ -2192,6 +2198,8 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_ryd_feed_likes_entry_count">Aantal likes</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Percentage likes</string>
   <string name="morphe_ryd_feed_likes_entry_both">Aantal likes en percentage</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Verberg onwaardig-stemmen in de actiebalk van video\'s</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Verbergt het aantal onwaardig-stemmen van de Onwaardig-knop. De minimale lay-out verbergt ook het aantal waardig-stemmen, aangezien YouTube daar geen aantallen toont. Onwaardig-stemmen worden nog steeds getoond in de videobeschrijving</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Niet leuk</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Schakel het laden van het verloopscherm in</string>
   <string name="morphe_gradient_loading_screen_summary">Toont een verloop achtergrond op het laadscherm in plaats van een effen kleur</string>
+  <string name="morphe_seekbar_color_preset_title">Kleurvoorinstelling voortgangsbalk</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Aangepast</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Rood</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Blauw</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Blauw / Blauwgroen</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Blauwgroen</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Paars</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Amber</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Wit</string>
   <string name="morphe_seekbar_custom_color_title">Schakel aangepaste schuifregelaar kleur in</string>
   <string name="morphe_seekbar_custom_color_ai_hint">De kleur van de voortgangsbalk van de video, die standaard rood is</string>
   <string name="morphe_seekbar_custom_color_invalid">Ongeldige waarde voor de kleur van de schuifregelaar</string>

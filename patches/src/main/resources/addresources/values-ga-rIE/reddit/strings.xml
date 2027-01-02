@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Folaíonn sé réamhamharc Reddit Answers ag barr na dtorthaí cuardaigh</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Folaigh an cnaipe Iarr</string>
-  <string name="morphe_hide_ask_button_summary">Folaíonn sé an cnaipe Iarr sa bharra cuardaigh</string>
+  <string name="morphe_hide_ask_button_summary">Cuireann sé an cnaipe Ask i concealment sa bharr search agus an tab Ask i dtorthaí search</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bota agus tráchtanna bioraithe</string>
   <string name="morphe_automoderator_comments_entry_show">Taispeáin</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Soiléir</string>
   <string name="morphe_post_card_buttons_entry_color">Dath</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Réamvhíseoireacht den chruthaí agus na teitiúil</string>
+  <string name="morphe_shapes_preview">Réamhécspeacht na bhfoirmacha, na teidil agus an animation lódálaと考えられる</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Stíl an chónaí</string>
   <string name="morphe_corner_style_summary">Cé chomh cruinn a bhíonn boscaí, pictiúir, bileogacha agus menyú. Fanann ciorcail agus cnaipí pillín mar atá siad</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Réamhshocrú Reddit</string>
   <string name="morphe_title_style_entry_larger">Níos mó</string>
   <string name="morphe_title_style_entry_expressive">Cuírtiúil</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Stíl lódála</string>
+  <string name="morphe_loading_style_summary">An animation a thaispeántar agus leanaí le leathanaigh a lódáil nó a athnuachan</string>
+  <string name="morphe_loading_style_entry_reddit">Réamhshocrú Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">Cuireannaí</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Stíl tab</string>
+  <string name="morphe_tab_style_summary">Conas a bhfeiceann tabanna, mar shampla ar an Baile, sa Bos Caoraid agus ar phróifílí. Cuireann \"Líontáil\" an tab roghnaithe i bpill shólid agus na hothersaí i mbosanna bog. Cuireann \"Tabanna gloine\" na tabanna Baile ar chapsúl gloine nuair a bhíonn siad sa bhár barr</string>
+  <string name="morphe_tab_style_entry_reddit">Réamhshocrú Reddit</string>
+  <string name="morphe_tab_style_entry_filled">Líontáil</string>
+  <string name="morphe_tab_style_entry_glass">Cluaisíní gloine</string>
+  <string name="morphe_tab_style_entry_glass_filled">Tabanna gloine, líontáil</string>
+  <string name="morphe_tab_style_glass_note">Taispeánann le tabanna Baile i bhbarr. SoCáiltear an gloine féin, mar shampla a dath, a éifeacht agus a lonradh, i Stíl bheá</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Stíl cnaip postála</string>
+  <string name="morphe_post_button_style_summary">Conas a fheictear na cnaipí faoi na postálacha. Nascann grupaí joining iad le beaga scamall. Líonann Tonal iad freisin le dath acrylate bog, thar phictiúir freisin</string>
+  <string name="morphe_post_button_style_entry_reddit">Réamhshocrú Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">Glac páirt</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Glac páirt, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Abhatáir ardchaighdeáin</string>
   <string name="morphe_high_quality_avatars_summary">Taispeánann sé abhatár úsáideoirí i réiteach iomlán</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Níorbh fhéidir an freagra a phostáil</string>
   <string name="morphe_comment_emoji_reply_more">Tuilleadh emoji</string>
   <string name="morphe_comment_emoji_reply_sent">D’fhreagair %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Folaigh an tseilf \'Físeáin duit\'</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Cuir spreagadh deireadh an phléasála i concealment</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Cuireann sé na spreagadh chun níos mó postálacha a bhreathnú ag deireadh na pléasálacha Following agus News i concealment</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Coinnigh suíomh an fhotha</string>
   <string name="morphe_keep_feed_position_summary">Coinníonn sé an fotha san áit chéanna tar éis post, íomhá nó físeán a dhúnadh, seachas an post a osclaíodh a bhogadh go barr</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Ceanntásca leathanaigh laghdaithe</string>
   <string name="morphe_collapsed_page_headers_summary">Osclaíonn pobail, fothaí saincheaptha agus próifílí agus an ceanntásc fillte isteach sa bharra uachtarach. Scrollaigh suas chun é a thaispeáint.</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Ar</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">As</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Dealbhra, méid agus cnaipí</string>
   <string name="morphe_glass_navigation_bar_category_look">Féach</string>
   <string name="morphe_glass_navigation_bar_category_size">Méid agus suíomh</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Cnaipí</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Imire</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Gloine reoite</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Cluaisíní baile sa bharra uachtarach</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Tá na cluaisíní don fhotha Baile suite ar chruth caipsil idir an roghchlár agus an t-abhatar.</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Tá na cluaisíní don fhotha Baile idir an roghchlár agus an t-abhatar</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Tá na cluaisíní don fhotha Baile faoi bhun an bharra uachtair</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Cluaisíní gloine</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Tá na cluaisíní Baile ar chapsúl gloine agus tá piolla ar an gcluaisín roghnaithe.</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Tá na cluaisíní Baile simplí, le líne faoin gcluaisín atá roghnaithe</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Airde na gcluaisíní barr</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Déanann sé an ghloine timpeall ar na cluaisíní Baile níos airde nó níos giorra</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Déanann sé tabs Baile níos airde nó níos giora. Fanann siad go hideach le sufficient height don’a gcuid labels</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Leithead na gcluaisíní barr</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Caolaíonn sé na cluaisíní Baile i dtreo an láir</string>
   <string name="morphe_glass_navigation_bar_width_title">Leithead</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Díchumasaigh seat scáileán preab aníos</string>
   <string name="morphe_disable_screenshot_popup_summary">Díchumasaíonn sé an preab aníos a thaispeántar agus seat scáileán á thógáil</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Téacs barra cuardaigh Baile</string>
+  <string name="morphe_search_bar_text_summary">An téacs sa bharra cuardaigh ag barr Baile. Fág é folumh chun téacs Reddit a úsáid</string>
   <string name="morphe_search_bar_height_title">Ardacht barra cuardaigh baile puas</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (réamhshocrú)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Ní féidir é seo a mhúchadh san aip. Ní féidir é a chur ar ceal ach trí s
   <string name="morphe_video_background_title">Tapáil chun filleadh ar an bhfíseán</string>
   <string name="morphe_video_background_text">Tapáil chun filleadh ar an bhfíseán</string>
   <string name="morphe_video_background_pause">Sos</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Folaigh an tseilf \'Físeáin duit\'</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Folaigh poist a breathnaíodh</string>
   <string name="morphe_hide_viewed_posts_summary">Fágtar ar lár na postálacha a d’fhéach tú orthu fad is a bhíonn an ghné seo ar siúl an chéad uair eile a luchtófar an fotha ‘Baile’, ‘Á Leanúint’ nó ‘Coitianta’. Coinnítear postáil amháin ar leathanaigh nach bhfuil aon phostáil nua orthu, ionas go leanfaidh an fotha ag luchtú. Fanann an liosta de na postálacha a d’fhéach tú orthu ar do ghléas, agus má roghnaíonn tú ‘As’, scriosfar an liosta sin.</string>
@@ -900,7 +919,7 @@ Ní féidir é seo a mhúchadh san aip. Ní féidir é a chur ar ceal ach trí s
   <string name="morphe_appearance_section_post_cards_title">Fotha agus cártaí postála</string>
   <string name="morphe_appearance_post_cards_screen_summary">Stíl chártaí, cártaí cruinnithe, méid meán agus eangach táibléid</string>
   <string name="morphe_appearance_section_shapes_title">Cruthanna agus téacs</string>
-  <string name="morphe_appearance_shapes_screen_summary">Cúinneacha, avatars agus teanntais</string>
+  <string name="morphe_appearance_shapes_screen_summary">Cúinneacha, avatars, teialla agus luchtáil</string>
   <string name="morphe_appearance_section_theme_title">Téama</string>
   <string name="morphe_appearance_theme_screen_summary">Téamaí, réamhamharc agus dathanna</string>
   <string name="morphe_app_downgrade_dialog_message">"Íosghrádaíodh an tsuiteáil Reddit seo ó &lt;b&gt;%1$s&lt;/b&gt; go &lt;b&gt;%2$s&lt;/b&gt;

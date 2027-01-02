@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Piilottaa Reddit-vastausten esikatselun hakutulosten yläosaan</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Piilota Kysy-painike</string>
-  <string name="morphe_hide_ask_button_summary">Piilottaa Kysy-painike hakupalkissa</string>
+  <string name="morphe_hide_ask_button_summary">Piilottaa Kysy-painikkeen hakupalkista ja Kysy-välilehden hakutuloksista</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, botit ja kiinnitetyt kommentit</string>
   <string name="morphe_automoderator_comments_entry_show">Näytä</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Kirkas</string>
   <string name="morphe_post_card_buttons_entry_color">Väri</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Muotojen ja otsikoiden esikatselu</string>
+  <string name="morphe_shapes_preview">Esikatselu muodoista, otsikoista ja latausanimaatiosta</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Kulman tyyli</string>
   <string name="morphe_corner_style_summary">Kuinka pyöreitä laatikot, kuvat, arkit ja valikot ovat. Ympyrät ja pilleripainikkeet pysyvät ennallaan</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Redditin oletus</string>
   <string name="morphe_title_style_entry_larger">Suurempi</string>
   <string name="morphe_title_style_entry_expressive">Ilmeikäs</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Lataustyyli</string>
+  <string name="morphe_loading_style_summary">Animaatio, joka näytetään sivujen latautuessa tai päivittyessä</string>
+  <string name="morphe_loading_style_entry_reddit">Redditin oletus</string>
+  <string name="morphe_loading_style_entry_expressive">Ilmaisullinen</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Välilehtien tyyli</string>
+  <string name="morphe_tab_style_summary">Miltä välilehdet näyttävät, esimerkiksi Kotisivulla, Saapuneet-kansiossa ja profiileissa. Täytetty asettaa valitun välilehden yhtenäiseen pillerimuotoon ja muut pehmeisiin laatikoihin. Lasivälilehdet asettavat kotivälilehdet lasikapseliin, kun ne ovat yläpalkissa</string>
+  <string name="morphe_tab_style_entry_reddit">Redditin oletus</string>
+  <string name="morphe_tab_style_entry_filled">Täytetty</string>
+  <string name="morphe_tab_style_entry_glass">Lasivälilehdet</string>
+  <string name="morphe_tab_style_entry_glass_filled">Lasivälilehdet, täytetty</string>
+  <string name="morphe_tab_style_glass_note">Näkyy kotivälilehtien kanssa yläpalkissa. Lasin ominaisuudet, kuten väri, efekti ja kiilto, määritetään Palkin tyylissä</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Julkaise-painikkeen tyyli</string>
+  <string name="morphe_post_button_style_summary">Miltä postausten alla olevat painikkeet näyttävät. Yhdistetyissä ryhmissä on pienet välit. Tonal täyttää ne myös pehmeällä korostusvärillä, myös kuvien päällä</string>
+  <string name="morphe_post_button_style_entry_reddit">Redditin oletus</string>
+  <string name="morphe_post_button_style_entry_joined">Yhdistetty</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Yhdistetty, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Korkealaatuiset avatarit</string>
   <string name="morphe_high_quality_avatars_summary">Näyttää käyttäjien avatarit täydellä resoluutiolla</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Vastausta ei voitu lähettää</string>
   <string name="morphe_comment_emoji_reply_more">Lisää emojeita</string>
   <string name="morphe_comment_emoji_reply_sent">Vastattu %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Piilota \"Videot sinulle\" -hylly</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Piilota syötteen lopun kehotus</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Piilottaa kehotukset selailla lisää julkaisuja Seurattavat- ja Uutissyötteiden lopussa</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Säilytä syötteen sijainti</string>
   <string name="morphe_keep_feed_position_summary">Säilyttää syötteen samassa kohdassa, kun suljet julkaisun, kuvan tai videon, sen sijaan, että siirtäisi avatun julkaisun ylös</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Kokoontaitetut sivun yläosat</string>
   <string name="morphe_collapsed_page_headers_summary">Yhteisöt, mukautetut syötteet ja profiilit avautuvat niin, että yläosa on kokoontaittunut yläpalkkiin. Vieritä ylöspäin näyttääksesi sen</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Päällä</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Pois</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Ulkoasu, koko ja painikkeet</string>
   <string name="morphe_glass_navigation_bar_category_look">Ulkoasu</string>
   <string name="morphe_glass_navigation_bar_category_size">Koko ja sijainti</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Painikkeet</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Sävytetty</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Huurrettu</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Koti-välilehdet yläpalkissa</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Koti-syötteen välilehdet ovat kapselissa valikon ja avatarin välissä</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Koti-syötteen välilehdet ovat valikon ja avatarin välissä</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Koti-syötteen välilehdet ovat yläpalkin alapuolella</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Glass-välilehdet</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Koti-välilehdet ovat lasikapselissa, ja valitussa välilehdessä on pillerimuotoinen korostus</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Koti-välilehdet ovat yksinkertaisia, ja valitun välilehden alla on viiva</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Ylävälilehtien korkeus</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Muuttaa aloitusvälilehtien ympärillä olevan lasin korkeutta</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Tekee Koti-välilehdistä korkeampia tai matalampia. Ne pysyvät riittävän korkeina tunnisteitaan varten</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Ylävälilehtien leveys</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Kaventaa aloitusvälilehtiä kohti keskustaa</string>
   <string name="morphe_glass_navigation_bar_width_title">Leveys</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Poista näyttökuvapop-up käytöstä</string>
   <string name="morphe_disable_screenshot_popup_summary">Poistaa näyttökuvan ottamisen yhteydessä näkyvän pop-upin käytöstä</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Kotisivun hakupalkin teksti</string>
+  <string name="morphe_search_bar_text_summary">Kotisivun yläreunassa olevan hakupalkin teksti. Jätä tyhjäksi käyttääksesi Redditin omaa tekstiä</string>
   <string name="morphe_search_bar_height_title">Kotihakupalkin korkeus</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (oletus)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_video_background_title">Toistetaan taustalla</string>
   <string name="morphe_video_background_text">Napauta palataksesi videoon</string>
   <string name="morphe_video_background_pause">Tauota</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Piilota \"Videot sinulle\" -hylly</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Piilota katsotut julkaisut</string>
   <string name="morphe_hide_viewed_posts_summary">Julkaisut, jotka katsot tämän ollessa päällä, jätetään pois seuraavalla kerralla, kun Etusivu-, Seurataan- tai Suositut-syöte latautuu. Sivut, joilla ei ole uusia julkaisuja, säilyttävät yhden julkaisun, jotta syöte jatkaa latautumista. Katsottujen julkaisujen luettelo pysyy laitteellasi, ja valinta Pois tyhjentää sen</string>
@@ -900,7 +919,7 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_appearance_section_post_cards_title">Syötteet ja julkaisukortit</string>
   <string name="morphe_appearance_post_cards_screen_summary">Korttityyli, pyöristetyt kortit, median koko ja tablettiruudukko</string>
   <string name="morphe_appearance_section_shapes_title">Muodot ja teksti</string>
-  <string name="morphe_appearance_shapes_screen_summary">Kulmat, avatarit ja otsikot</string>
+  <string name="morphe_appearance_shapes_screen_summary">Kulmat, avatarit, otsikot ja lataus</string>
   <string name="morphe_appearance_section_theme_title">Teema</string>
   <string name="morphe_appearance_theme_screen_summary">Teemat, esikatselu ja värit</string>
   <string name="morphe_app_downgrade_dialog_message">"Tämä Reddit-asennus on palautettu vanhempaan versioon &lt;b&gt;%1$s&lt;/b&gt; → &lt;b&gt;%2$s&lt;/b&gt;

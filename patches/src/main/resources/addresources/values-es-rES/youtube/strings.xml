@@ -584,6 +584,9 @@ Información: Puede que no funcione en transmisiones en directo"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Tamaño del indicador</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Ajustar a la barra de progreso</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Tamaño original</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Tamaño del control deslizante independiente en pantalla completa</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Utilizar un tamaño de control deslizante diferente en pantalla completa</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Tamaño del control deslizante en pantalla completa</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Desactivar gesto de búsqueda precisa</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Desactiva el modo de búsqueda precisa que se activa al arrastrar la barra de búsqueda</string>
@@ -1923,6 +1926,7 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <string name="morphe_hide_shorts_ai_button_title">Ocultar botón de IA</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ocultar etiqueta \'Doblado automáticamente\'</string>
   <string name="morphe_hide_shorts_category_title">Ocultar Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Ocultar etiqueta \"Gana comisión\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Ocultar botón Efecto</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Ocultar etiqueta de enlace del vídeo</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Eliminar el botón de enlace al video completo relacionado arriba del título de Shorts</string>
@@ -1938,6 +1942,7 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ocultar animación de fuente del botón \'Me gusta\'</string>
   <string name="morphe_hide_shorts_location_label_title">Ocultar etiqueta de ubicación</string>
+  <string name="morphe_hide_shorts_new_label_title">Ocultar etiqueta Nuevo</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Ocultar botón \'Nuevas publicaciones\'</string>
   <string name="morphe_hide_shorts_notifications_title">Ocultar en las notificaciones push</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ocultar botones superpuestos al pausar</string>
@@ -1950,6 +1955,7 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <string name="morphe_hide_shorts_subscriptions_title">Ocultar en el feed de Suscripciones</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Ocultar botón \'Comprar Super Thanks\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">Ocultar productos etiquetados</string>
+  <string name="morphe_hide_shorts_trending_label_title">Ocultar etiqueta Tendencias</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Ocultar botón Próximos</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Ocultar botón \'Usar este sonido\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">Ocultar botón \'Usar esta plantilla\'</string>
@@ -2192,6 +2198,8 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <string name="morphe_ryd_feed_likes_entry_count">Recuento de me gusta</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Porcentaje de me gusta</string>
   <string name="morphe_ryd_feed_likes_entry_both">Recuento y porcentaje de me gusta</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Ocultar los no me gusta en la barra de acciones del vídeo</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Oculta el recuento de no me gusta del botón No me gusta. El diseño minimalista también oculta el recuento de me gusta, ya que YouTube no muestra recuentos allí. Los no me gusta se siguen mostrando en la descripción del vídeo</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">No me gusta</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Activar pantalla de carga con degradado</string>
   <string name="morphe_gradient_loading_screen_summary">Muestra un degradado de fondo en la pantalla de carga en lugar de un color sólido</string>
+  <string name="morphe_seekbar_color_preset_title">Preajuste de color de la barra de búsqueda</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Personalizado</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Rojo</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Azul</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Azul / Verde azulado</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Verde azulado</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Morado</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Ámbar</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Blanco</string>
   <string name="morphe_seekbar_custom_color_title">Activar color personalizado de la barra de progreso</string>
   <string name="morphe_seekbar_custom_color_ai_hint">El color de la barra de progreso del video, que es rojo por defecto</string>
   <string name="morphe_seekbar_custom_color_invalid">Valor de color de la barra de progreso no válido</string>

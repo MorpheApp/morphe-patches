@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Huficha kionjo cha Majibu ya Reddit juu ya matokeo ya utafutaji</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Ficha kitufe cha Uliza</string>
-  <string name="morphe_hide_ask_button_summary">Huficha kitufe cha Uliza kwenye upau wa utafutaji</string>
+  <string name="morphe_hide_ask_button_summary">Huficha kitufe cha Uliza kwenye upau wa utafutaji na tabo ya Uliza kwenye matokeo ya utafutaji</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bot na maoni yaliyobandikwa</string>
   <string name="morphe_automoderator_comments_entry_show">Onyesha</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Wazi</string>
   <string name="morphe_post_card_buttons_entry_color">Rangi</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Onyesho la maumbo na vichwa vya habari</string>
+  <string name="morphe_shapes_preview">Onyesha maumbo, vichwa vya habari na uhuishaji wa kupakia</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Mtindo wa pembe</string>
   <string name="morphe_corner_style_summary">Jinsi sanduku, picha, karatasi na menyu zilivyo za mviringo. Miduara na vitufe vya kidonge vinabaki vilevile</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Ya Reddit ya kawaida</string>
   <string name="morphe_title_style_entry_larger">Kubwa zaidi</string>
   <string name="morphe_title_style_entry_expressive">Yenye hisia</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Mtindo wa kupakia</string>
+  <string name="morphe_loading_style_summary">Uhuishaji unaoonyeshwa wakati kurasa zinapopakia au kusasishwa</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit ya kawaida</string>
+  <string name="morphe_loading_style_entry_expressive">Ya kuelezea</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Mtindo wa tabo</string>
+  <string name="morphe_tab_style_summary">Jinsi tabo zinavyoonekana, kama vile kwenye Nyumbani, kwenye Sanduku la Barua na kwenye wasifu. \'Filled\' inaweka tabo iliyochaguliwa katika kidonge thabiti na nyingine katika visanduku laini. \'Glass tabs\' inaweka tabo za Nyumbani kwenye kapsuli ya kioo zinapokuwa kwenye bar ya juu</string>
+  <string name="morphe_tab_style_entry_reddit">Ya Reddit ya kawaida</string>
+  <string name="morphe_tab_style_entry_filled">Imejazwa</string>
+  <string name="morphe_tab_style_entry_glass">Tabo za kioo</string>
+  <string name="morphe_tab_style_entry_glass_filled">Tabo za kioo, zimejazwa</string>
+  <string name="morphe_tab_style_glass_note">Inaonekana pamoja na tabo za Nyumbani kwenye bar ya juu. Kioo chenyewe, kama vile rangi yake, athari na mng\'ao, huwekwa katika Mtindo wa Bar</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Mtindo wa kitufe cha Chapisha</string>
+  <string name="morphe_post_button_style_summary">Jinsi vitufe vilivyo chini ya machapisho vinavyoonekana. Vikundi vilivyojiunga vimeunganishwa kwa nafasi ndogo. Tonal pia huzijaza kwa rangi laini ya mkazo, pia juu ya picha</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit ya kawaida</string>
+  <string name="morphe_post_button_style_entry_joined">Vimejiunga</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Vimejiunga, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatari za ubora wa juu</string>
   <string name="morphe_high_quality_avatars_summary">Inaonyesha avatari za watumiaji katika azimio kamili</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Hakuweza kuchapisha jibu</string>
   <string name="morphe_comment_emoji_reply_more">Emoji zaidi</string>
   <string name="morphe_comment_emoji_reply_sent">Umejibu %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Ficha rafu ya \"Video kwa ajili yako\"</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Ficha himizo la mwisho wa feed</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Huficha himizo la kupitia machapisho zaidi mwishoni mwa feed za Kufuata na Habari</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Hifadhi nafasi ya feed</string>
   <string name="morphe_keep_feed_position_summary">Inatunza feed katika nafasi ileile baada ya kufunga chapisho, picha au video, badala ya kusogeza chapisho kilichofunguliwa juu</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Vichwa vya kurasa vilivyofupishwa</string>
   <string name="morphe_collapsed_page_headers_summary">Jamii, feed za kulingana na mapendeleo na wasifu hufunguka huku kichwa kikifupishwa kwenye bar ya juu. Skrola juu ili kukionyesha</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Washa</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Zimwa</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Muonekano, ukubwa na vitufe</string>
   <string name="morphe_glass_navigation_bar_category_look">Mwonekano</string>
   <string name="morphe_glass_navigation_bar_category_size">Ukubwa na nafasi</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Vitufe</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Iliyotiwa rangi</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Kioo cha ukungu</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Tabo za Nyumbani kwenye baa ya juu</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Tabo za feed ya Nyumbani ziko kwenye kapsuli kati ya menyu na avatar</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Tabo za feed ya Nyumbani zipo kati ya menyu na avatar</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Tabo za feed ya Nyumbani ziko chini ya baa ya juu</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Tabo za kioo</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Tabo za Nyumbani ziko kwenye kapsuli ya kioo ikiwa na kidonge kwenye tabo iliyochaguliwa</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Tabo za Nyumbani ni za kawaida, zikiwa na mstari chini ya tabo iliyochaguliwa</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Kimo cha tabo za juu</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Hufanya kioo kinachozunguka tabo za Nyumbani kuwa kirefu zaidi au kifupi</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Hufanya tabo za Nyumbani kuwa ndefu au fupi zaidi. Zinabaki kuwa ndefu vya kutosha kwa lebo zao</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Upana wa tabo za juu</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Hupunguza upana wa tabo za Nyumbani kuelekea katikati</string>
   <string name="morphe_glass_navigation_bar_width_title">Upana</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Zima popup ya picha ya skrini</string>
   <string name="morphe_disable_screenshot_popup_summary">Huzima popup inayotokea wakati wa kupiga picha ya skrini</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Maandishi ya upau wa utafutaji wa Nyumbani</string>
+  <string name="morphe_search_bar_text_summary">Maandishi katika upau wa utafutaji juu ya Nyumbani. Yaache yakiwa tupu ili kutumia maandishi ya Reddit</string>
   <string name="morphe_search_bar_height_title">Kimo cha baa ya utafutaji ya Nyumbani</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (kawaida)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Hii haiwezi kuzimwa kwenye programu. Kufuta data ya programu pekee ndiko kunafut
   <string name="morphe_video_background_title">Inacheza katika mandhari</string>
   <string name="morphe_video_background_text">Gusa ili urudi kwenye video</string>
   <string name="morphe_video_background_pause">Simamisha</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Ficha rafu ya \"Video kwa ajili yako\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Ficha machapisho yaliyoonekana</string>
   <string name="morphe_hide_viewed_posts_summary">Machapisho uliyoyaona wakati hii imewashwa huachwa wakati mwingine feed ya Nyumbani, Inafuatwa au Maarufu inapojipakia. Kurasa zisizo na chapisho jipya hubaki na chapisho moja, ili feed iendelee kupakia. Orodha ya machapisho yaliyoonekana hubaki kwenye kifaa chako, na kuchagua Zima huifuta</string>
@@ -900,7 +919,7 @@ Hii haiwezi kuzimwa kwenye programu. Kufuta data ya programu pekee ndiko kunafut
   <string name="morphe_appearance_section_post_cards_title">Mipasho na kadi za machapisho</string>
   <string name="morphe_appearance_post_cards_screen_summary">Mtindo wa kadi, kadi zenye kona za mviringo, ukubwa wa midia na gridi ya kompyuta kibao</string>
   <string name="morphe_appearance_section_shapes_title">Maumbo na maandishi</string>
-  <string name="morphe_appearance_shapes_screen_summary">Pembe, picha za wasifu na vichwa vya habari</string>
+  <string name="morphe_appearance_shapes_screen_summary">Pembe, avatar, vichwa vya habari na upakiaji</string>
   <string name="morphe_appearance_section_theme_title">Mandhari</string>
   <string name="morphe_appearance_theme_screen_summary">Mandhari, onyesho la kukagua na rangi</string>
   <string name="morphe_app_downgrade_dialog_message">"Usakinishaji huu wa Reddit ulishushwa toleo kutoka &lt;b&gt;%1$s&lt;/b&gt; hadi &lt;b&gt;%2$s&lt;/b&gt;

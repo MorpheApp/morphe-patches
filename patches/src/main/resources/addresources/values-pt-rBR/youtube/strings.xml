@@ -582,6 +582,9 @@ Nota: pode não funcionar em transmissões ao vivo"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Tamanho do indicador</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Ajustar à barra de progresso</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Tamanho original</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Tamanho do marcador de tela cheia separado</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Usar um tamanho de marcador diferente em tela cheia</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Tamanho do marcador em tela cheia</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Desativar gesto de busca precisa</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Desativa o modo de busca precisa que é ativado ao deslizar a barra de progresso para cima</string>
@@ -1921,6 +1924,7 @@ Para mostrar o menu 'Faixa de áudio', altere 'Simular streams de vídeo' para q
   <string name="morphe_hide_shorts_ai_button_title">Ocultar botão IA</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ocultar rótulo \'Dublagem automática\'</string>
   <string name="morphe_hide_shorts_category_title">Ocultar Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Ocultar rótulo \"Ganha comissão\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Ocultar botão de Efeito</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Ocultar rótulo do link do vídeo</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Remova o botão de link do vídeo completo relacionado acima do título do Shorts</string>
@@ -1936,6 +1940,7 @@ Para mostrar o menu 'Faixa de áudio', altere 'Simular streams de vídeo' para q
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ocultar animação de partículas do botão Gostei</string>
   <string name="morphe_hide_shorts_location_label_title">Ocultar rótulo de localização</string>
+  <string name="morphe_hide_shorts_new_label_title">Ocultar rótulo Novo</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Ocultar botão \'Novas postagens\'</string>
   <string name="morphe_hide_shorts_notifications_title">Ocultar nas notificações push</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ocultar botões da sobreposição de pausa</string>
@@ -1948,6 +1953,7 @@ Para mostrar o menu 'Faixa de áudio', altere 'Simular streams de vídeo' para q
   <string name="morphe_hide_shorts_subscriptions_title">Ocultar no feed de Inscrições</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Ocultar botão \'Comprar Valeu Demais\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">Ocultar produtos marcados</string>
+  <string name="morphe_hide_shorts_trending_label_title">Ocultar rótulo Em alta</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Ocultar botão Próximos</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Ocultar botão \'Usar este som\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">Ocultar botão \'Usar este modelo\'</string>
@@ -2190,6 +2196,8 @@ Para mostrar o menu 'Faixa de áudio', altere 'Simular streams de vídeo' para q
   <string name="morphe_ryd_feed_likes_entry_count">Contagem de curtidas</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Porcentagem de curtidas</string>
   <string name="morphe_ryd_feed_likes_entry_both">Contagem e porcentagem de curtidas</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Ocultar deslikes na barra de ação do vídeo</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Oculta a contagem de deslikes do botão de Descurtir. O layout Minimal também oculta a contagem de likes, pois o YouTube não exibe contagens ali. Os deslikes ainda são mostrados na descrição do vídeo</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Dislikes</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2319,6 +2327,15 @@ Para mostrar o menu 'Faixa de áudio', altere 'Simular streams de vídeo' para q
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Ativar tela de carregamento em gradiente</string>
   <string name="morphe_gradient_loading_screen_summary">Mostra um gradiente de fundo na tela de carregamento em vez de uma cor sólida</string>
+  <string name="morphe_seekbar_color_preset_title">Predefinição de cor da barra de progresso</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Personalizado</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Vermelho</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Azul</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Azul / Azul-petróleo</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Azul-petróleo</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Roxo</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Âmbar</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Branco</string>
   <string name="morphe_seekbar_custom_color_title">Ativar cor personalizada da barra de progresso</string>
   <string name="morphe_seekbar_custom_color_ai_hint">A cor da barra de progresso do vídeo, que é vermelha por padrão</string>
   <string name="morphe_seekbar_custom_color_invalid">Valor de cor da barra de progresso inválido</string>

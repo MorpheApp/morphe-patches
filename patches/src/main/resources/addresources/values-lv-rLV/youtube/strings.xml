@@ -584,6 +584,9 @@ Info: Var nedarboties tiešraidēs"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Pogas elementa izmērs</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Saskaņot ar atskaņošanas joslas rādītāju</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Oriģinālais izmērs</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Atsevišķs slaidera piktogrammas izmērs pilnā ekrānā</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Izmantot citu piktogrammas izmēru pilnā ekrānā</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Slaidera piktogrammas izmērs pilnā ekrānā</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Atslēgt precīzas pārvirzīšanas žestu</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Atslēdz precīzas meklēšanas režīmu, kas aktivizējas, velkot meklēšanas joslu uz augšu</string>
@@ -1923,6 +1926,7 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_hide_shorts_ai_button_title">Slēpt AI pogu</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Slēpt etiķeti \"Auto-dubbed\"</string>
   <string name="morphe_hide_shorts_category_title">Paslēpt Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Slēpt etiķeti \" earns commission\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Slēpt efektu pogu</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Slēpt video saites etiķeti</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Noņemiet saistīto pilna garuma klipa pogu virs Shorts nosaukuma</string>
@@ -1938,6 +1942,7 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Slēpt pogas \"Patīkt\" fontāna animāciju</string>
   <string name="morphe_hide_shorts_location_label_title">Slēpt atrašanās vietas apzīmētāju</string>
+  <string name="morphe_hide_shorts_new_label_title">Slēpt etiķeti \"Jauns\"</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Slēpt pogu \"New posts\"</string>
   <string name="morphe_hide_shorts_notifications_title">Slēpt push paziņojumos</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Slēpt pauzes pārklājuma pogas</string>
@@ -1950,6 +1955,7 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_hide_shorts_subscriptions_title">Nerādīt abonementu plūdumā</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Slēpt pogu \"Buy Super Thanks\"</string>
   <string name="morphe_hide_shorts_tagged_products_title">Slēpt atzīmētos produktus</string>
+  <string name="morphe_hide_shorts_trending_label_title">Slēpt etiķeti \"Populārs\"</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Slēpt \"Gaidāmie\" pogu</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Slēpt \"Izmantot šo skaņu\" pogu</string>
   <string name="morphe_hide_shorts_use_template_button_title">Slēpt \"Izmantot šo šablonu\" pogu</string>
@@ -2192,6 +2198,8 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_ryd_feed_likes_entry_count">Patīku skaits</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Patīku procentuālā daļa</string>
   <string name="morphe_ryd_feed_likes_entry_both">Patīku skaits un procentuālā daļa</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Slēpt nepatikšanas skaitu video darbību joslā</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Slēpj nepatikšanas skaitu nepatikšanās pogai. Minimālais izkārtojums slēpj arī patikšanās skaitu, jo YouTube tur neskaitus nerāda. Nepatikšanas joprojām tiek rādītas video aprakstā</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Nepatīkami</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Iespējot gradienta ielādes ekrānu</string>
   <string name="morphe_gradient_loading_screen_summary">Rāda gradienta fonu ielādes ekrānā tā vietā, kur ir vienmērīga krāsa</string>
+  <string name="morphe_seekbar_color_preset_title">Meklēšanas joslas krāsas priekšiestatījums</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Pielāgots</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Sarkans</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Zils</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Zils / Tēlmēklons</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Zilzaļa</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Violets</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Dzintars</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Balts</string>
   <string name="morphe_seekbar_custom_color_title">Iespējot pielāgotu meklēšanas joslas krāsu</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Video progresa joslas krāsa, kas noklusējumā ir sarkana</string>
   <string name="morphe_seekbar_custom_color_invalid">Kļūda meklēšanas joslas krāsas vērtībā</string>

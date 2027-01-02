@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">إخفاء معاينة إجابات Reddit في أعلى نتائج البحث</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">إخفاء زر طرح سؤال</string>
-  <string name="morphe_hide_ask_button_summary">يخفي زر طرح سؤال في شريط البحث</string>
+  <string name="morphe_hide_ask_button_summary">يخفي زر \"اسأل\" في شريط البحث وعلامة تبويب \"اسأل\" في نتائج البحث</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator، والبوتات والتعليقات المثبتة</string>
   <string name="morphe_automoderator_comments_entry_show">عرض</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">مسح</string>
   <string name="morphe_post_card_buttons_entry_color">اللون</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">معاينة للأشكال والعناوين</string>
+  <string name="morphe_shapes_preview">معاينة للأشكال والعناوين ورسوم التحميل المتحركة</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">نمط الزوايا</string>
   <string name="morphe_corner_style_summary">مدى استدارة المربعات والصور والأوراق والقوائم. تظل الدوائر وأزرار الكبسولة كما هي</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">الافتراضي لـ Reddit</string>
   <string name="morphe_title_style_entry_larger">أكبر</string>
   <string name="morphe_title_style_entry_expressive">تعبيري</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">نمط التحميل</string>
+  <string name="morphe_loading_style_summary">الرسوم المتحركة التي تظهر أثناء تحميل الصفحات أو تحديثها</string>
+  <string name="morphe_loading_style_entry_reddit">افتراضي Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">تعبيري</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">نمط علامات التبويب</string>
+  <string name="morphe_tab_style_summary">كيفية ظهور علامات التبويب، مثل تلك الموجودة في الصفحة الرئيسية، وفي صندوق الوارد، وفي الملفات الشخصية. يضع خيار \"تعبئة\" علامة التبويب المحددة في شكل كبسولة صلبة والبقية في صناديق ناعمة. أما \"علامات تبويب زجاجية\" فتضع علامات تبويب الصفحة الرئيسية في كبسولة زجاجية عندما تكون في الشريط العلوي</string>
+  <string name="morphe_tab_style_entry_reddit">افتراضي Reddit</string>
+  <string name="morphe_tab_style_entry_filled">تعبئة</string>
+  <string name="morphe_tab_style_entry_glass">علامات تبويب زجاجية</string>
+  <string name="morphe_tab_style_entry_glass_filled">علامات تبويب زجاجية، تعبئة</string>
+  <string name="morphe_tab_style_glass_note">تظهر مع تبويبات الصفحة الرئيسية في الشريط العلوي. يتم ضبط الزجاج نفسه، مثل لونه وتأثيره ولمعانه، في نمط الشريط</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">نمط زر النشر</string>
+  <string name="morphe_post_button_style_summary">كيفية ظهور الأزرار الموجودة أسفل المنشورات. تقوم المجموعات المنضم إليها بتجميعها بفجوات صغيرة. كما يقوم النمط اللوني بتعبئتها بلون تمييز ناعم، حتى فوق الصور</string>
+  <string name="morphe_post_button_style_entry_reddit">افتراضي Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">منضم إليها</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">منضم إليها، لوني</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">صور رمزية عالية الجودة</string>
   <string name="morphe_high_quality_avatars_summary">عرض الصور الرمزية للمستخدمين بدقة كاملة</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">تعذر نشر الرد</string>
   <string name="morphe_comment_emoji_reply_more">مزيد من الرموز التعبيرية</string>
   <string name="morphe_comment_emoji_reply_sent">تم الرد على %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">إخفاء رف \"فيديوهات مقترحة لك\"</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">إخفاء مطالبة نهاية الخلاصات</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">يخفي المطالبات لتصفح المزيد من المنشورات في نهاية خلاصات \"المتابعة\" و\"الأخبار\"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">الحفاظ على موضع الخلاصة</string>
   <string name="morphe_keep_feed_position_summary">تُبقي الخلاصة في الموضع نفسه بعد إغلاق منشور أو صورة أو فيديو، بدلاً من نقل المنشور المفتوح إلى الأعلى</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">رؤوس صفحات مطوية</string>
   <string name="morphe_collapsed_page_headers_summary">تفتح المجتمعات والخلاصات المخصصة والملفات الشخصية مع طي الرأس في الشريط العلوي. قم بالتمرير لأعلى لإظهاره</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">تشغيل</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">متوقف</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">المظهر والحجم والأزرار</string>
   <string name="morphe_glass_navigation_bar_category_look">المظهر</string>
   <string name="morphe_glass_navigation_bar_category_size">الحجم والموضع</string>
   <string name="morphe_glass_navigation_bar_category_buttons">الأزرار</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">مظلل</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">مضبب</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">علامات تبويب الصفحة الرئيسية في الشريط العلوي</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">توجد علامات تبويب موجز الصفحة الرئيسية في كبسولة بين القائمة والصورة الرمزية</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">تبويبات موجز الصفحة الرئيسية موجودة بين القائمة والصورة الرمزية</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">توجد علامات تبويب موجز الصفحة الرئيسية أسفل الشريط العلوي</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">علامات تبويب زجاجية</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">تظهر علامات تبويب الصفحة الرئيسية على كبسولة زجاجية مع وجود علامة بيضاوية على علامة التبويب المحددة</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">تظهر علامات تبويب الصفحة الرئيسية بشكل بسيط، مع وجود خط أسفل علامة التبويب المحددة</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">ارتفاع علامات التبويب العلوية</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">يجعل الزجاج حول علامات تبويب الصفحة الرئيسية أكثر طولاً أو قصراً</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">تجعل تبويبات الصفحة الرئيسية أكثر طولاً أو قصراً. وتظل مرتفعة بما يكفي لعرض تسمياتها</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">عرض علامات التبويب العلوية</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">يضيق علامات تبويب الصفحة الرئيسية باتجاه المنتصف</string>
   <string name="morphe_glass_navigation_bar_width_title">العرض</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">تعطيل نافذة التقاط الشاشة المنبثقة</string>
   <string name="morphe_disable_screenshot_popup_summary">يُعطل النافذة المنبثقة التي تظهر عند التقاط لقطة شاشة</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">نص شريط بحث الصفحة الرئيسية</string>
+  <string name="morphe_search_bar_text_summary">النص الموجود في شريط البحث في أعلى الصفحة الرئيسية. اتركه فارغاً لاستخدام نص Reddit</string>
   <string name="morphe_search_bar_height_title">ارتفاع شريط البحث في الصفحة الرئيسية</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (الافتراضي)</string>
   <string name="morphe_search_bar_height_entry_compact">٤٤ dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">يتم التشغيل في الخلفية</string>
   <string name="morphe_video_background_text">انقر للعودة إلى الفيديو</string>
   <string name="morphe_video_background_pause">إيقاف</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">إخفاء رف \"فيديوهات مقترحة لك\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">إخفاء المنشورات التي تمت مشاهدتها</string>
   <string name="morphe_hide_viewed_posts_summary">يتم استبعاد المنشورات التي شاهدتها أثناء تفعيل هذا الخيار في المرة التالية التي يتم فيها تحميل موجز \"الرئيسية\" أو \"المتابعة\" أو \"الشائع\". تحتفظ الصفحات التي لا تحتوي على منشورات جديدة بمنشور واحد، حتى يستمر تحميل الموجز. تظل قائمة المنشورات التي تمت مشاهدتها على جهازك، ويؤدي اختيار \"إيقاف\" إلى مسحها</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">الخلاصة وبطاقات المنشورات</string>
   <string name="morphe_appearance_post_cards_screen_summary">نمط البطاقات، والبطاقات المستديرة، وحجم الوسائط، وشبكة الأجهزة اللوحية</string>
   <string name="morphe_appearance_section_shapes_title">الأشكال والنصوص</string>
-  <string name="morphe_appearance_shapes_screen_summary">الزوايا، والصور الرمزية والعناوين</string>
+  <string name="morphe_appearance_shapes_screen_summary">الزوايا، والصور الرمزية، والعناوين، والتحميل</string>
   <string name="morphe_appearance_section_theme_title">المظهر</string>
   <string name="morphe_appearance_theme_screen_summary">السمات والمعاينة والألوان</string>
   <string name="morphe_app_downgrade_dialog_message">"تم الرجوع بتثبيت Reddit هذا من الإصدار &lt;b&gt;%1$s&lt;/b&gt; إلى &lt;b&gt;%2$s&lt;/b&gt;

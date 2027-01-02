@@ -584,6 +584,9 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Kích thước nút kéo</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Vừa với thanh tiến trình</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Kích thước gốc</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Kích thước nút kéo toàn màn hình riêng biệt</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Sử dụng kích thước nút kéo khác khi ở chế độ toàn màn hình</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Kích thước nút kéo toàn màn hình</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Tắt cử chỉ tua chính xác</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Tắt chế độ tua chính xác được bật khi vuốt thanh tiến trình lên</string>
@@ -1923,6 +1926,7 @@ Hạn chế:
   <string name="morphe_hide_shorts_ai_button_title">Ẩn nút AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ẩn nhãn \"Bản lồng tiếng\"</string>
   <string name="morphe_hide_shorts_category_title">Ẩn Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Ẩn nhãn \'Kiếm được hoa hồng\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Ẩn nút Hiệu ứng</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Ẩn nhãn liên kết video</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Xóa nút clip toàn chiều dài liên quan phía trên tiêu đề Shorts</string>
@@ -1938,6 +1942,7 @@ Hạn chế:
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ẩn hiệu ứng đài phun nút Thích</string>
   <string name="morphe_hide_shorts_location_label_title">Ẩn nhãn vị trí</string>
+  <string name="morphe_hide_shorts_new_label_title">Ẩn nhãn Mới</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Ẩn nút \"Bài đăng mới\"</string>
   <string name="morphe_hide_shorts_notifications_title">Ẩn trong thông báo đẩy</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ẩn các nút phủ lên khi tạm dừng</string>
@@ -1950,6 +1955,7 @@ Hạn chế:
   <string name="morphe_hide_shorts_subscriptions_title">Ẩn trong trang Kênh đăng ký</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Ẩn nút \"Mua Super Thanks\"</string>
   <string name="morphe_hide_shorts_tagged_products_title">Ẩn sản phẩm được gắn thẻ</string>
+  <string name="morphe_hide_shorts_trending_label_title">Ẩn nhãn Xu hướng</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Ẩn nút Sắp diễn ra</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Ẩn nút \"Dùng âm thanh này\"</string>
   <string name="morphe_hide_shorts_use_template_button_title">Ẩn nút \"Sử dụng mẫu này\"</string>
@@ -2192,6 +2198,8 @@ Hạn chế:
   <string name="morphe_ryd_feed_likes_entry_count">Số lượt thích</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Tỷ lệ phần trăm lượt thích</string>
   <string name="morphe_ryd_feed_likes_entry_both">Số lượt thích và tỷ lệ phần trăm</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Ẩn lượt không thích trong thanh thao tác video</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Ẩn số lượt không thích của nút Không thích. Bố cục Tối giản cũng ẩn số lượt thích, vì YouTube không hiển thị số lượt tại đó. Lượt không thích vẫn được hiển thị trong mô tả video</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Không thích</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Hạn chế:
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Bật màn hình tải màu gradient</string>
   <string name="morphe_gradient_loading_screen_summary">Hiển thị nền gradient trên màn hình tải thay vì một màu sắc đồng nhất</string>
+  <string name="morphe_seekbar_color_preset_title">Thiết lập sẵn màu thanh tiến trình</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Tùy chỉnh</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Đỏ</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Lam</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Xanh lam / Xanh mòng két</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Xanh mòng két</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Tím</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Hổ phách</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Trắng</string>
   <string name="morphe_seekbar_custom_color_title">Bật tùy chỉnh màu thanh tiến trình</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Màu của thanh tiến trình video, mặc định là màu đỏ</string>
   <string name="morphe_seekbar_custom_color_invalid">Giá trị màu của thanh tiến trình không hợp lệ</string>

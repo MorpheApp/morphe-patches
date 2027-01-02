@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Skjuler forhåndsvisningen af Reddit-svar øverst i søgeresultaterne</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Skjul Spørg-knappen</string>
-  <string name="morphe_hide_ask_button_summary">Skjuler Spørg-knappen i søgefeltet</string>
+  <string name="morphe_hide_ask_button_summary">Skjuler Spørg-knappen i søgelinjen og Spørg-fanen i søgeresultaterne</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bot og fastgjorte kommentarer</string>
   <string name="morphe_automoderator_comments_entry_show">Vis</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Klar</string>
   <string name="morphe_post_card_buttons_entry_color">Farve</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Forhåndsvisning af former og titler</string>
+  <string name="morphe_shapes_preview">Forhåndsvisning af figurer, titler og indlæsningsanimation</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Hjørnestil</string>
   <string name="morphe_corner_style_summary">Hvor afrundede bokse, billeder, ark og menuer er. Cirkler og pilleformede knapper forbliver uændrede</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit-standard</string>
   <string name="morphe_title_style_entry_larger">Større</string>
   <string name="morphe_title_style_entry_expressive">Ekspressiv</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Indlæsningsstil</string>
+  <string name="morphe_loading_style_summary">Animationen, der vises, mens sider indlæses eller opdateres</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit-standard</string>
+  <string name="morphe_loading_style_entry_expressive">Ekspressiv</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Fane-stil</string>
+  <string name="morphe_tab_style_summary">Hvordan faner ser ud, f.eks. på Hjem, i Indbakke og på profiler. \"Udfyldt\" placerer den valgte fane i en solid pille og de andre i bløde bokse. \"Glasfaner\" placerer Hjem-fanerne på en glaskapsel, når de er i den øverste bjælke</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit-standard</string>
+  <string name="morphe_tab_style_entry_filled">Udfyldt</string>
+  <string name="morphe_tab_style_entry_glass">Glasfaner</string>
+  <string name="morphe_tab_style_entry_glass_filled">Glasfaner, udfyldt</string>
+  <string name="morphe_tab_style_glass_note">Vises med Hjem-faner i den øverste bjælke. Selve glasset, såsom farve, effekt og glans, indstilles i Bjælke-stil</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Stil for opslagsknap</string>
+  <string name="morphe_post_button_style_summary">Hvordan knapperne under opslag ser ud. Samler grupper, man er medlem af, med små mellemrum. Tonal udfylder dem også med en blød accentfarve, også over billeder</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit-standard</string>
+  <string name="morphe_post_button_style_entry_joined">Medlem</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Medlem, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatarer i høj kvalitet</string>
   <string name="morphe_high_quality_avatars_summary">Viser brugeravatarer i fuld opløsning</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Kunne ikke slå svaret op</string>
   <string name="morphe_comment_emoji_reply_more">Flere emojis</string>
   <string name="morphe_comment_emoji_reply_sent">Svarede %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Skjul hylden \"Videoer til dig\"</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Skjul prompt ved slutningen af feed</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Skjuler prompterne til at gennemse flere opslag i slutningen af Følger- og nyhedsfeeds</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Behold feedets position</string>
   <string name="morphe_keep_feed_position_summary">Beholder feedet på samme position, efter du lukker et opslag, et billede eller en video, i stedet for at flytte det åbnede opslag til toppen</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Kollapsede sideheadere</string>
   <string name="morphe_collapsed_page_headers_summary">Communities, brugerdefinerede feeds og profiler åbnes med headeren kollapset ind i topbjælken. Rul op for at vise den</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Til</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Slukket</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Udseende, størrelse og knapper</string>
   <string name="morphe_glass_navigation_bar_category_look">Udseende</string>
   <string name="morphe_glass_navigation_bar_category_size">Størrelse og placering</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Knapper</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Tonet</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Mat</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Hjem-faner i øverste bjælke</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Fanerne i hjem-feedet er i en kapsel mellem menuen og avataren</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Fanerne i Hjem-feedet er mellem menuen og avataren</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Fanerne i hjemme-feedet er under den øverste bjælke</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Glass-faner</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Hjem-fanerne er på en glasskapsel med en pille på den valgte fane</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Hjem-fanerne er almindelige, med en linje under den valgte fane</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Højde på øverste faner</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Gør glasset omkring Hjem-fanerne højere eller lavere</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Gør Hjem-fanerne højere eller lavere. De forbliver høje nok til deres etiketter</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Bredde på øverste faner</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Indsnævrer Hjem-fanerne mod midten</string>
   <string name="morphe_glass_navigation_bar_width_title">Bredde</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Deaktiver skærmbilledpop-up</string>
   <string name="morphe_disable_screenshot_popup_summary">Deaktiverer pop-up\'en, der vises, når der tages et skærmbillede</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Tekst i søgelinje på hjemmeskærm</string>
+  <string name="morphe_search_bar_text_summary">Teksten i søgelinjen øverst på hjemmeskærmen. Lad feltet være tomt for at bruge Reddits tekst</string>
   <string name="morphe_search_bar_height_title">Højde på søgelinje på startskærm</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (standard)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -744,8 +765,6 @@ Dette kan ikke slås fra i appen. Kun sletning af app-data fortryder dette"</str
   <string name="morphe_video_background_title">Afspilles i baggrunden</string>
   <string name="morphe_video_background_text">Tryk for at gå tilbage til videoen</string>
   <string name="morphe_video_background_pause">Pause</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Skjul hylden \"Videoer til dig\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Skjul viste opslag</string>
   <string name="morphe_hide_viewed_posts_summary">Opslag, du har set, mens dette er slået til, udelades næste gang feedet for Hjem, Følger eller Populært indlæses. Sider uden nye opslag beholder ét opslag, så feedet fortsætter med at indlæse. Listen over viste opslag gemmes på din enhed, og valg af Slået fra rydder den</string>
@@ -902,7 +921,7 @@ Dette kan ikke slås fra i appen. Kun sletning af app-data fortryder dette"</str
   <string name="morphe_appearance_section_post_cards_title">Feed og opslagskort</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kortstil, afrundede kort, mediestørrelse og tabletgitter</string>
   <string name="morphe_appearance_section_shapes_title">Former og tekst</string>
-  <string name="morphe_appearance_shapes_screen_summary">Hjørner, avatarer og titler</string>
+  <string name="morphe_appearance_shapes_screen_summary">Hjørner, avatarer, titler og indlæsning</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Temaer, forhåndsvisning og farver</string>
   <string name="morphe_app_downgrade_dialog_message">"Denne Reddit-installation blev nedgraderet fra &lt;b&gt;%1$s&lt;/b&gt; til &lt;b&gt;%2$s&lt;/b&gt;

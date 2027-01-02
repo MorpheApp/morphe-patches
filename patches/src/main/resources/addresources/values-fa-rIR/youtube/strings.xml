@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">اندازهٔ شست</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">مناسب با نوار جست‌وجو</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">اندازهٔ اصلی</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">اندازه مجزای دستگیره در حالت تمام‌صفحه</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">استفاده از اندازه دستگیره متفاوت در حالت تمام‌صفحه</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">اندازه دستگیره در حالت تمام‌صفحه</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">غیرفعال‌کردن حرکت جست‌وجوی دقیق</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">حالت جست‌وجوی دقیقی را که هنگام کشیدن نوار جست‌وجو به بالا فعال می‌شود غیرفعال می‌کند</string>
@@ -1922,6 +1925,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_ai_button_title">پنهان‌کردن دکمهٔ هوش مصنوعی</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">پنهان‌کردن برچسب «دوبلهٔ خودکار»</string>
   <string name="morphe_hide_shorts_category_title">پنهان‌کردن Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">پنهان‌کردن برچسب \"کمیسیون می‌گیرد\"</string>
   <string name="morphe_hide_shorts_effect_button_title">پنهان‌کردن دکمهٔ افکت</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">پنهان‌کردن برچسب پیوند ویدئوی کامل</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">حذف دکمه مربوط به کلیپ کامل در بالای عنوان Shorts</string>
@@ -1937,6 +1941,7 @@ Second \"item\" text"</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">پنهان‌کردن انیمیشن فوارهٔ دکمهٔ پسندیدن</string>
   <string name="morphe_hide_shorts_location_label_title">پنهان‌کردن برچسب مکان</string>
+  <string name="morphe_hide_shorts_new_label_title">پنهان‌کردن برچسب جدید</string>
   <string name="morphe_hide_shorts_new_posts_button_title">پنهان‌کردن دکمهٔ «پست‌های جدید»</string>
   <string name="morphe_hide_shorts_notifications_title">پنهان کردن در اعلان‌های فشاری</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">پنهان‌کردن دکمه‌های روی‌هم‌افتاده هنگام مکث</string>
@@ -1949,6 +1954,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_subscriptions_title">پنهان‌کردن در خوراک اشتراک‌ها</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">پنهان‌کردن دکمهٔ «خرید Super Thanks»</string>
   <string name="morphe_hide_shorts_tagged_products_title">پنهان‌کردن محصولات برچسب‌خورده</string>
+  <string name="morphe_hide_shorts_trending_label_title">پنهان‌کردن برچسب محبوب</string>
   <string name="morphe_hide_shorts_upcoming_button_title">پنهان‌کردن دکمهٔ «به‌زودی»</string>
   <string name="morphe_hide_shorts_use_sound_button_title">پنهان‌کردن دکمهٔ «استفاده از این صدا»</string>
   <string name="morphe_hide_shorts_use_template_button_title">پنهان‌کردن دکمهٔ «استفاده از این الگو»</string>
@@ -2191,6 +2197,8 @@ Second \"item\" text"</string>
   <string name="morphe_ryd_feed_likes_entry_count">تعداد پسندها</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">درصد پسندها</string>
   <string name="morphe_ryd_feed_likes_entry_both">تعداد و درصد پسندها</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">مخفی کردن دیس‌لایک‌ها در نوار عملیات ویدئو</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">تعداد دیس‌لایک‌های دکمه Dislike را مخفی می‌کند. چیدمان مینیمال همچنین تعداد لایک‌ها را مخفی می‌کند، زیرا YouTube در آنجا هیچ تعدادی را نشان نمی‌دهد. دیس‌لایک‌ها همچنان در توضیحات ویدئو نمایش داده می‌شوند</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">عدم پسندیدن‌ها</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2320,6 +2328,15 @@ Second \"item\" text"</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">فعال‌کردن صفحهٔ بارگیری گرادیانی</string>
   <string name="morphe_gradient_loading_screen_summary">به‌جای رنگ یک‌دست، پس‌زمینهٔ گرادیانی را در صفحهٔ بارگیری نمایش می‌دهد</string>
+  <string name="morphe_seekbar_color_preset_title">پیش‌تنظیم رنگ نوار جست‌وجو</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">سفارشی</string>
+  <string name="morphe_seekbar_color_preset_entry_red">قرمز</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">آبی</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">آبی / سبزآبی</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">سبزآبی</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">بنفش</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">کهربایی</string>
+  <string name="morphe_seekbar_color_preset_entry_white">سفید</string>
   <string name="morphe_seekbar_custom_color_title">فعال‌کردن رنگ سفارشی نوار جست‌وجو</string>
   <string name="morphe_seekbar_custom_color_ai_hint">رنگ نوار پیشرفت ویدیو که به طور پیش‌فرض قرمز است</string>
   <string name="morphe_seekbar_custom_color_invalid">مقدار رنگ نوار جست‌وجو نامعتبر است</string>

@@ -584,6 +584,9 @@ Info: Pode que non funcione en transmisións en directo"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Tamaño do sestador</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Axaustar á barra de busca</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Tamaño orixinal</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Tamaño do control deslizante de pantalla completa separado</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Usa un tamaño de control deslizante diferente en pantalla completa</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Tamaño do control deslizante de pantalla completa</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Desactivar o xesto de busca precisa</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Desactiva o modo de busca precisa que se activa ao deslizar a barra de busca cara arriba</string>
@@ -1923,6 +1926,7 @@ Para amosar o menú 'Pista de audio', cambie 'Spoof video streams' por calquera 
   <string name="morphe_hide_shorts_ai_button_title">Ocultar o botón de IA</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ocultar a etiqueta \"Doblado automaticamente\"</string>
   <string name="morphe_hide_shorts_category_title">Ocultar Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Ocultar a etiqueta \"Gana comisión\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Ocultar botón de efecto</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Agochar a etiqueta do enlace do vídeo</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Elimina a píldora do clip completo relacionado arriba do título dos Shorts</string>
@@ -1938,6 +1942,7 @@ Para amosar o menú 'Pista de audio', cambie 'Spoof video streams' por calquera 
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ocultar animación de fonte do botón de Like</string>
   <string name="morphe_hide_shorts_location_label_title">Ocultar a etiqueta de localización</string>
+  <string name="morphe_hide_shorts_new_label_title">Ocultar a etiqueta Novo</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Ocultar o botón \"Novas publicacións\"</string>
   <string name="morphe_hide_shorts_notifications_title">Ocultar nas notificacións push</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ocultar os botóns da superposición de pausa</string>
@@ -1950,6 +1955,7 @@ Para amosar o menú 'Pista de audio', cambie 'Spoof video streams' por calquera 
   <string name="morphe_hide_shorts_subscriptions_title">Ocultar no feed de Subscricións</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Ocultar o botón \"Comprar Super Thanks\"</string>
   <string name="morphe_hide_shorts_tagged_products_title">Ocultar produtos etiquetados</string>
+  <string name="morphe_hide_shorts_trending_label_title">Ocultar a etiqueta Tendencias</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Ocultar botón de Próximamente</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Agochar o botón \"Usar este son\"</string>
   <string name="morphe_hide_shorts_use_template_button_title">Agochar o botón \"Usar esta plantilla\"</string>
@@ -2192,6 +2198,8 @@ Para amosar o menú 'Pista de audio', cambie 'Spoof video streams' por calquera 
   <string name="morphe_ryd_feed_likes_entry_count">Número de gústames</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Porcentaxe de gústames</string>
   <string name="morphe_ryd_feed_likes_entry_both">Número e porcentaxe de gústames</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Ocultar os non gustos na barra de acción do vídeo</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Oculta o número de non gustos do botón de Non gostar. O deseño minimal tamén oculta o número de gustos, xa que YouTube non amosa números alí. Os non gustos séguen mostrándose na descrición do vídeo</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Non agrada</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Para amosar o menú 'Pista de audio', cambie 'Spoof video streams' por calquera 
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Activar a pantalla de carga con degradado</string>
   <string name="morphe_gradient_loading_screen_summary">Amosa un fondo degradado na pantalla de carga en lugar dunha cor sólida</string>
+  <string name="morphe_seekbar_color_preset_title">Predefinición de cor da barra de busca</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Personalizado</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Vermello</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Azul</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Azul / Verdeazulado</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Verdeazulado</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Morado</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Ambar</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Branco</string>
   <string name="morphe_seekbar_custom_color_title">Activar a cor personalizada da barra de busca</string>
   <string name="morphe_seekbar_custom_color_ai_hint">A cor da barra de progreso do vídeo, que por defecto é vermella</string>
   <string name="morphe_seekbar_custom_color_invalid">Valor da cor da barra de busca non válido</string>

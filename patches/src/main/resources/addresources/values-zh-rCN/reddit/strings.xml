@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">隐藏搜索结果顶部的 Reddit Answers 预览</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">隐藏询问按钮</string>
-  <string name="morphe_hide_ask_button_summary">隐藏搜索栏中的询问按钮</string>
+  <string name="morphe_hide_ask_button_summary">隐藏搜索栏中的 Ask 按钮以及搜索结果中的 Ask 标签页</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator、机器人和置顶评论</string>
   <string name="morphe_automoderator_comments_entry_show">显示</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">清除</string>
   <string name="morphe_post_card_buttons_entry_color">颜色</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">形状和标题的预览</string>
+  <string name="morphe_shapes_preview">形状、标题和加载动画的预览</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">圆角样式</string>
   <string name="morphe_corner_style_summary">设置方框、图片、表格和菜单的圆角程度。圆形和药丸形按钮保持不变</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit 默认</string>
   <string name="morphe_title_style_entry_larger">更大</string>
   <string name="morphe_title_style_entry_expressive">富有表现力</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">加载样式</string>
+  <string name="morphe_loading_style_summary">页面加载或刷新时显示的动画</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit 默认</string>
+  <string name="morphe_loading_style_entry_expressive">富有表现力</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">标签页样式</string>
+  <string name="morphe_tab_style_summary">标签页的显示外观，例如在首页、收件箱和个人主页中。“填充”将选中的标签页置于实心胶囊形区域内，其他标签页则置于柔和的方框内。“玻璃标签页”在首页标签页位于顶部栏时，将其置于玻璃胶囊中</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit 默认</string>
+  <string name="morphe_tab_style_entry_filled">填充</string>
+  <string name="morphe_tab_style_entry_glass">玻璃标签页</string>
+  <string name="morphe_tab_style_entry_glass_filled">玻璃标签页，填充</string>
+  <string name="morphe_tab_style_glass_note">在首页标签页位于顶部栏时显示。玻璃本身的颜色、效果和光泽在“栏样式”中设置</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">帖子按钮样式</string>
+  <string name="morphe_post_button_style_summary">帖子下方按钮的外观。\"Joined\" 模式将它们以微小间隙组合。\"Tonal\" 模式还会用柔和的强调色填充它们，包括在图片上方</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit 默认</string>
+  <string name="morphe_post_button_style_entry_joined">合并</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">合并，色调</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">高质量头像</string>
   <string name="morphe_high_quality_avatars_summary">以全分辨率显示用户头像</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">无法发布回复</string>
   <string name="morphe_comment_emoji_reply_more">更多 Emoji</string>
   <string name="morphe_comment_emoji_reply_sent">已回复 %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">隐藏“为你推荐的视频”内容</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">隐藏 Feed 末尾的提示</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">隐藏“关注”和“新闻”Feed 末尾浏览更多帖子的提示</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">保持信息流位置</string>
   <string name="morphe_keep_feed_position_summary">关闭帖子、图片或视频后，保持信息流位置不变，而不是将已打开的帖子移到顶部</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">折叠页面页眉</string>
   <string name="morphe_collapsed_page_headers_summary">社区、自定义 Feed 和个人主页在打开时页眉将折叠至顶部栏。向上滚动以显示页眉</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">开启</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">关闭</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">外观、尺寸和按钮</string>
   <string name="morphe_glass_navigation_bar_category_look">外观</string>
   <string name="morphe_glass_navigation_bar_category_size">大小与位置</string>
   <string name="morphe_glass_navigation_bar_category_buttons">按钮</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">着色</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">磨砂</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">顶部栏中的主页标签</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">主页 feed 标签位于菜单和头像之间的胶囊形区域中</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">首页 feed 标签位于菜单和头像之间</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">首页 feed 标签页位于顶栏下方</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">玻璃材质标签页</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">首页标签页位于玻璃胶囊中，且所选标签页上有一个药丸状指示器</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">首页标签页为纯色，所选标签页下方有一条线</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">顶部标签页高度</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">使主页标签页周围的玻璃区域更高或更短</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">使首页标签页更高或更短。它们将保持足够的高度以显示标签</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">顶部标签页宽度</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">使主页标签页向中间收窄</string>
   <string name="morphe_glass_navigation_bar_width_title">宽度</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">禁用截图弹窗</string>
   <string name="morphe_disable_screenshot_popup_summary">禁用在截屏时出现的弹窗</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">首页搜索栏文本</string>
+  <string name="morphe_search_bar_text_summary">首页顶部搜索栏中的文本。留空则使用 Reddit 的默认文本</string>
   <string name="morphe_search_bar_height_title">首页搜索栏高度</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (默认)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">在后台播放</string>
   <string name="morphe_video_background_text">点击返回视频</string>
   <string name="morphe_video_background_pause">暂停</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">隐藏“为你推荐的视频”内容</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">隐藏已读帖子</string>
   <string name="morphe_hide_viewed_posts_summary">在此功能开启期间您浏览过的帖子将在下次加载首页、关注或热门 feed 时被排除。没有新帖子的页面将保留一个帖子，以确保 feed 能够持续加载。已读帖子列表保存在您的设备上，选择“关闭”将清除该列表</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">信息流和帖子卡片</string>
   <string name="morphe_appearance_post_cards_screen_summary">卡片样式、圆角卡片、媒体大小和平板网格</string>
   <string name="morphe_appearance_section_shapes_title">形状与文本</string>
-  <string name="morphe_appearance_shapes_screen_summary">圆角、头像与标题</string>
+  <string name="morphe_appearance_shapes_screen_summary">圆角、头像、标题和加载状态</string>
   <string name="morphe_appearance_section_theme_title">主题</string>
   <string name="morphe_appearance_theme_screen_summary">主题、预览和颜色</string>
   <string name="morphe_app_downgrade_dialog_message">"此 Reddit 安装版本已从 &lt;b&gt;%1$s&lt;/b&gt; 降级至 &lt;b&gt;%2$s&lt;/b&gt;

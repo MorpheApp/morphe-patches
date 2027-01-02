@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">גודל סמן</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">התאם לסרגל דילוג</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">גודל מקורי</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">גודל ידית נפרד למסך מלא</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">השתמש בגודל ידית שונה במסך מלא</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">גודל ידית למסך מלא</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">השבת מחוות דילוג מדויקת</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">משבית את מצב החיפוש המדויק שמופעל בעת משיכת פס החיפוש</string>
@@ -1923,6 +1926,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_ai_button_title">הסתר כפתור AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">הסתר את התווית \'דיבוב אוטומטי\'</string>
   <string name="morphe_hide_shorts_category_title">הסתר Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">הסתר את התווית \"מרוויח עמלה\"</string>
   <string name="morphe_hide_shorts_effect_button_title">הסתר לחצן \'אפקט\'</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">הסתר תווית קישור לסרטון</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">הסר את הכפתור של הסרטון המלא הקשור שמופיע מעל כותרת ה-Shorts</string>
@@ -1938,6 +1942,7 @@ Second \"item\" text"</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">הסתר הנפשת מזרקה של לחצן אהבתי</string>
   <string name="morphe_hide_shorts_location_label_title">הסתר תווית מיקום</string>
+  <string name="morphe_hide_shorts_new_label_title">הסתר תווית \"חדש\"</string>
   <string name="morphe_hide_shorts_new_posts_button_title">הסתר את הלחצן \'פוסטים חדשים\'</string>
   <string name="morphe_hide_shorts_notifications_title">הסתר בהודעות דחיפה</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">הסתר לחצני שכבת-על בעת השהיה</string>
@@ -1950,6 +1955,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_subscriptions_title">הסתר בפיד המנויים</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">הסתר את הלחצן \'קנה סופר תודה\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">הסתר מוצרים מתויגים</string>
+  <string name="morphe_hide_shorts_trending_label_title">הסתר תווית \"טרנדי\"</string>
   <string name="morphe_hide_shorts_upcoming_button_title">הסתר לחצן \'בקרוב\'</string>
   <string name="morphe_hide_shorts_use_sound_button_title">הסתר את הלחצן \'השתמש בצליל זה\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">הסתר את הלחצן \'השתמש בתבנית זו\'</string>
@@ -2192,6 +2198,8 @@ Second \"item\" text"</string>
   <string name="morphe_ryd_feed_likes_entry_count">מספר לייקים</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">אחוז לייקים</string>
   <string name="morphe_ryd_feed_likes_entry_both">מספר לייקים ואחוזם</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">הסתרת חסירות בסרגל הפעולות של הסרטון</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">מסתירה את מספר החסירות של כפתור ה-Dislike. פריסה מינימליסטית מסתירה גם את מספר הלייקים, מכיוון ש-YouTube אינו מציג שם מספרים. חסירות עדיין מוצגות בתיאור הסרטון</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">לא אהבתי</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Second \"item\" text"</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">הפעל מסך טעינה עם מעבר צבע</string>
   <string name="morphe_gradient_loading_screen_summary">מציג רקע מעבר על מסך הטעינה במקום צבע אחיד</string>
+  <string name="morphe_seekbar_color_preset_title">הגדרת צבע מראש לסרגל ההתקדמות</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">מותאם אישית</string>
+  <string name="morphe_seekbar_color_preset_entry_red">אדום</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">כחול</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">כחול / טורקיז</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">טורקיז</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">סגול</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">ענבר</string>
+  <string name="morphe_seekbar_color_preset_entry_white">לבן</string>
   <string name="morphe_seekbar_custom_color_title">הפעל צבע מותאם אישית לסרגל ההתקדמות</string>
   <string name="morphe_seekbar_custom_color_ai_hint">הצבע של סרגל ההתקדמות של הווידאו, שהוא אדום כברירת מחדל</string>
   <string name="morphe_seekbar_custom_color_invalid">ערך צבע סרגל ההתקדמות לא חוקי</string>

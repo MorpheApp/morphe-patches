@@ -584,6 +584,9 @@ Ulwazi: Kungase kungasebenzi kuma-live streams"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Usayizi we-thumb</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Lungisa isseekbar</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Usayizi wokuqala</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Usayizi we-thumb we-fullscreen ohlukaniswe</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Sebenzisa usayizi we-thumb ohlukile ku-fullscreen</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Isayizi ye-thumb yesikrini esigcwele</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Vala isenzo sokusesha ngokunembile</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Khubaza i-precise seeking mode esebenza lapho udonsa i-seekbar phezulu</string>
@@ -1923,6 +1926,7 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_hide_shorts_ai_button_title">Fihla inkinobho ye-AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Fihla irebhula ethi \'Ihhumushwe ngokuzenzakalelayo\'</string>
   <string name="morphe_hide_shorts_category_title">Fihla ama-Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Fihla ilabel yethu \'Earns commission\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Fihla inkinobho ye-Effect</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Fihla ilabeli lelinki levidiyo</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Susa i-pill yevidiyo ephelele ehambisana nalesi ngenhla kwesihloko se-Shorts</string>
@@ -1938,6 +1942,7 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Fihla i-animation ye-fountain yenkinobho ye-Like</string>
   <string name="morphe_hide_shorts_location_label_title">Fihla i-label yendawo</string>
+  <string name="morphe_hide_shorts_new_label_title">Fihla ilabel ethi New</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Fihla inkinobho ethi \'Izintshumayelo ezintsha\'</string>
   <string name="morphe_hide_shorts_notifications_title">Fihla kwezaziso zokuthumela</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Fihla izinkinobho ze-overlay ezimile</string>
@@ -1950,6 +1955,7 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_hide_shorts_subscriptions_title">Fihla ku-feed lwe-Subscriptions</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Fihla inkinobho ethi \'Thenga i-Super Thanks\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">Fihla imikhiqizo ehlanganiswe</string>
+  <string name="morphe_hide_shorts_trending_label_title">Fihla ilabel ethi Trending</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Fihla inkinobho ye-Upcoming</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Fihla inkinobho ethi \'Sebenzisa umsindo lo\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">Fihla inkinobho ethi \'Sebenzisa ithamplate le\'</string>
@@ -2192,6 +2198,8 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_ryd_feed_likes_entry_count">Inani lokuthanda</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Iphesenti lokuthanda</string>
   <string name="morphe_ryd_feed_likes_entry_both">Inani nephesenti lokuthanda</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Fihla ukungathandi kubha yezenzo yevidiyo</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Kufihla isibalo sokungathandi senkinobho ye-Dislike. Uhlelo lwe-Minimal lufihla futhi isibalo sokuthanda, njengoba i-YouTube ingakhombisi izibalo lapho. Okungathandwa kusaboniswa encazelweni yevidiyo</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Abazondayo</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Vula isikrini sokulodha esine-gradient</string>
   <string name="morphe_gradient_loading_screen_summary">Khombisa isizinda esine-gradient esikrinini sokuloda esikhundleni sombala owodwa</string>
+  <string name="morphe_seekbar_color_preset_title">Isibonelelo sombala we-Seekbar</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Okukhethekile</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Ebomvu</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Oluhlaza</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Oluhlaza / Oluhlaza okwesiliva</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Oluhlaza okwesiliva</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Obu-purple</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Amber</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Omhlophe</string>
   <string name="morphe_seekbar_custom_color_title">Vula umbala we-seekbar olandela isifiso</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Umbala webha yokuhamba kwevidiyo, okuba obomvu ngokuzenzakalela</string>
   <string name="morphe_seekbar_custom_color_invalid">Inani lombala we-seekbar elingalungile</string>

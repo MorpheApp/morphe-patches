@@ -584,6 +584,9 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Thumb-ий хэмжээ</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Seekbar-т тааруулах</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Эх хэмжээ</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Бүрэн дэлгэцийн гүйлгэгурийн бариултын хэмжээг тусад нь тохируулах</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Бүрэн дэлгэц дээр өөр хэмжээтэй бариул ашиглах</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Бүрэн дэлгэцийн бариултын хэмжээ</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Нарийвчилсан хайх жест-ийг идэвхгүй болгох</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Хайлтын горимыг дээш татах үед идэвхждэг нарийвчилсан хайлтын горимыг идэвхгүй болгоно</string>
@@ -1923,6 +1926,7 @@ CC товчлуур нь одоогийн видеоны харагдах бай
   <string name="morphe_hide_shorts_ai_button_title">AI товчийг нуух</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'Автоматаар орчуулсан\' шовгийг нуух</string>
   <string name="morphe_hide_shorts_category_title">Shorts-ыг нуух</string>
+  <string name="morphe_hide_shorts_commission_label_title">\'Шимтгэл өвөлно\' шовгог нуух</string>
   <string name="morphe_hide_shorts_effect_button_title">Эффект товчийг нуух</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Видео холбоосын шовгийг нуух</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts гарчигнээс дээр байгаа холбоотой бүтэн хэмжээний клип товчлуурыг устгах</string>
@@ -1938,6 +1942,7 @@ CC товчлуур нь одоогийн видеоны харагдах бай
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Танд таалагдсан товчны урсгал хөдөлгөөнийг нуух</string>
   <string name="morphe_hide_shorts_location_label_title">Байршлын шовжийг нуух</string>
+  <string name="morphe_hide_shorts_new_label_title">\'Шинэ\' шовгог нуух</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\'Шинэ нийтлэл\' товчийг нуух</string>
   <string name="morphe_hide_shorts_notifications_title">Push мэдэгдлээс нуух</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Түр зогсоох үеийн давхаргуур товчнуудыг нуух</string>
@@ -1950,6 +1955,7 @@ CC товчлуур нь одоогийн видеоны харагдах бай
   <string name="morphe_hide_shorts_subscriptions_title">Бүртгэлтэй feed-ээс нуух</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">\'Super Thanks худалдаж авах\' товчийг нуух</string>
   <string name="morphe_hide_shorts_tagged_products_title">Тэмдэглэгдсэн бүтээгдэхүүнийг нуух</string>
+  <string name="morphe_hide_shorts_trending_label_title">\'Трэнд\' шовгог нуух</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Удахгүй товчийг нуух</string>
   <string name="morphe_hide_shorts_use_sound_button_title">\'Энэхүү дууг ашиглах\' товчийг нуух</string>
   <string name="morphe_hide_shorts_use_template_button_title">\'Энэхүү загварыг ашиглах\' товчийг нуух</string>
@@ -2192,6 +2198,8 @@ CC товчлуур нь одоогийн видеоны харагдах бай
   <string name="morphe_ryd_feed_likes_entry_count">Таалагдсан тоо</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Таалагдлын хувь</string>
   <string name="morphe_ryd_feed_likes_entry_both">Таалагдсан тоо ба хувь</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Видеоны үйлдлийн хэсэгт таалагдсангүй тоог нуух</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Таалагдсангүй товчлуурын тоог нууна. YouTube дээр тоо харагддаггүй тул Minimal бүтэц нь мөн таалагдсан тоог нууна. Таалагдсангүй тоо нь видеоны тайлбарт харагдах болно</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Таалагдахгүй</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ CC товчлуур нь одоогийн видеоны харагдах бай
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Градиент ачааллын дэлгэцийг идэвхжүүлэх</string>
   <string name="morphe_gradient_loading_screen_summary">Ачаалах дэлгэц дээр нэг өнгөний оронд градиент фон харуулна</string>
+  <string name="morphe_seekbar_color_preset_title">Seekbar-ын өнгөний урьдчилан тохируулсан загвар</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Захиалгаар тохируулсан</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Улаан болгох</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Цэнхэр болгох</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Цэнхэр / Ногоон</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Ногоон</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Ниолуун</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Шар</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Цагаан</string>
   <string name="morphe_seekbar_custom_color_title">Seekbar-ын өөрийн гэсэн өнгийг идэвхжүүлэх</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Видеоны явцын тэмдэгчийн өнгө, анхнаасаа улаан байдаг</string>
   <string name="morphe_seekbar_custom_color_invalid">Seekbar-ийн өнгөний утга буруу байна</string>

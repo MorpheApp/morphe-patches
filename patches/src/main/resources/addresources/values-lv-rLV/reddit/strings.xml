@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Slēpj Reddit Atbilžu priekšskatījumu meklēšanas rezultātu augšdaļā</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Slēpt Ask pogu</string>
-  <string name="morphe_hide_ask_button_summary">Slēpj Ask pogu meklēšanas joslā</string>
+  <string name="morphe_hide_ask_button_summary">Slēpj pogu \"Ask\" meklēšanas joslā un cilni \"Ask\" meklēšanas rezultātos</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerators, boti un piespraustie komentāri</string>
   <string name="morphe_automoderator_comments_entry_show">Rādīt</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Tīrs</string>
   <string name="morphe_post_card_buttons_entry_color">Krāsa</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Figūru un virsrakstu priekšskats</string>
+  <string name="morphe_shapes_preview">Figūru, virsrakstu un ielādes animācijas priekšskatījums</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Stūru stils</string>
   <string name="morphe_corner_style_summary">Cik noapaļas ir kastes, attēli, lapas un izvēlnes. Apļi un kapsulasveida pogas paliek nemainīti</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit noklusējums</string>
   <string name="morphe_title_style_entry_larger">Lielāks</string>
   <string name="morphe_title_style_entry_expressive">Izteiksmīgs</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Ielādes stils</string>
+  <string name="morphe_loading_style_summary">Animācija, kas tiek rādīta lapu ielādes vai atsvaidzināšanas laikā</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit noklusējums</string>
+  <string name="morphe_loading_style_entry_expressive">Ekspresīvs</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Cilniņu stils</string>
+  <string name="morphe_tab_style_summary">Kā izskatās cilniņas, piemēram, Sākuma lapā, Ienākošajos vēstulēs un profilos. “Aizpildīts” novietojā izvēlēto cilniņu vienainā kapsulā, bet pārējās – mīkstos lodziņos. “Stikla cilniņas” novietojā Sākuma cilniņas stikla kapsulā, ja tās atrodas augšējā joslā</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit noklusējums</string>
+  <string name="morphe_tab_style_entry_filled">Aizpildīts</string>
+  <string name="morphe_tab_style_entry_glass">Stikla cilniņas</string>
+  <string name="morphe_tab_style_entry_glass_filled">Stikla cilniņas, aizpildītas</string>
+  <string name="morphe_tab_style_glass_note">Rāda kopā ar Sākuma cilniņām augšējā joslā. Paša stikla krāsa, efekts un spīdums tiek iestatīti Joslas stilā</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Ierakstu pogu stils</string>
+  <string name="morphe_post_button_style_summary">Tā, kā izskatās pogas zem ierakstiem. Savienotas grupas tās grupē ar mazām atstarpēm. Tonālais stils tās aizpilda ar maigu akcenta krāsu, arī virs attēliem</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit noklusējums</string>
+  <string name="morphe_post_button_style_entry_joined">Savienotas</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Savienotas, tonālās</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Augstas kvalitātes avatari</string>
   <string name="morphe_high_quality_avatars_summary">Rāda lietotāju avatarus pilnā izšķirtspējā</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Neizdevās publicēt atbildi</string>
   <string name="morphe_comment_emoji_reply_more">Vairāk emoji</string>
   <string name="morphe_comment_emoji_reply_sent">Atbildēts %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Slēpt plauktu \"Video jums\"</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Slēpt uznācinājumu plūdes beigās</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Slēpj uznācinājumus apskatīt vairāk ierakstus \"Following\" un \"News\" plūžu beigās</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Saglabāt plūsmas pozīciju</string>
   <string name="morphe_keep_feed_position_summary">Saglabā plūsmu tajā pašā pozīcijā pēc ieraksta, attēla vai video aizvēršanas, tā vietā lai atvērtais ieraksts tiktu pārvietots uz augšu</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Satuktie lapas galvene</string>
   <string name="morphe_collapsed_page_headers_summary">Kopienas, pielāgotas plūsmas un profili tiek atvērti ar galveni, kas ir satukta augšējā joslā. Skrollējiet uz augšu, lai to rādītu</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Ieslēgts</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Izslēgts</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Izskats, izmērs un pogas</string>
   <string name="morphe_glass_navigation_bar_category_look">Izskats</string>
   <string name="morphe_glass_navigation_bar_category_size">Izmērs un pozīcija</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Pogas</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Toniņš</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Matēts</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Sākuma cilnes augšējā joslā</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Sākumlapas plūsmas cilnes atrodas kapsulā starp izvēlni un avataru</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Sākuma plūsmas cilnes atrodas starp izvēlni un avataru</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Sākuma plūsmas cilnes atrodas zem augšējās joslas</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Stikla cilnes</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Sākuma cilnes atrodas stikla kapsulā ar kapsuliņu pie atlasītās cilnes</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Sākuma cilnes ir vienkāršas, ar līniju zem atlasītās cilnes</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Augšējo cilņu augstums</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Padara stiklu ap Sākuma cilnēm augstāku vai zemāku</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Padara Sākuma cilnēm augstākas vai zemākas. Tās saglabā pietiekamu augstumu to etiķetēm</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Augšējo cilņu platums</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Sašaurina Sākuma cilnes uz vidu</string>
   <string name="morphe_glass_navigation_bar_width_title">Platums</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Atslēgt ekrānuzņēmuma uznirstošo logu</string>
   <string name="morphe_disable_screenshot_popup_summary">Atslēgt uznirstošo logu, kas parādās, veicot ekrānuzņēmumu</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Sākuma meklēšanas joslas teksts</string>
+  <string name="morphe_search_bar_text_summary">Teksts meklēšanas joslā Sākuma augšpusē. Atstājiet tukšu, lai izmantotu Reddit tekstu</string>
   <string name="morphe_search_bar_height_title">Sākuma meklēšanas joslas augstums</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (noklusējums)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ To nevar izslēgt lietotnē. To var atsaukt, tikai izdzēšot lietotnes datus"</
   <string name="morphe_video_background_title">Atskaņošanās fonā</string>
   <string name="morphe_video_background_text">Pieskarieties, lai atgrieztos pie video</string>
   <string name="morphe_video_background_pause">Pauzēšana</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Slēpt plauktu \"Video jums\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Slēpt skatītos ierakstus</string>
   <string name="morphe_hide_viewed_posts_summary">Ieraksti, kurus esat skatījis, kamēr šī funkcija ir ieslēgta, netiks rādīti nākamo reizi, kad tiek ielādēta Sākuma, Sekoju un Populāro plūsmu. Lappuses bez jauniem ierakstiem saglabā vienu ierakstu, lai plūsma turpinātu ielādēties. Skatīto ierakstu saraksts tiek saglabāts jūsu ierīcē, un izvēloties \"Izslēgt\", tas tiek dzēsts</string>
@@ -900,7 +919,7 @@ To nevar izslēgt lietotnē. To var atsaukt, tikai izdzēšot lietotnes datus"</
   <string name="morphe_appearance_section_post_cards_title">Plūsmas un ierakstu kartītes</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kartītes stils, noapaļotas kartītes, multivides izmērs un planšetdatora režģis</string>
   <string name="morphe_appearance_section_shapes_title">Formas un teksts</string>
-  <string name="morphe_appearance_shapes_screen_summary">Stūri, avatari un virsraksti</string>
+  <string name="morphe_appearance_shapes_screen_summary">Stūri, avatari, virsraksti un ielāde</string>
   <string name="morphe_appearance_section_theme_title">Motīvs</string>
   <string name="morphe_appearance_theme_screen_summary">Motīvi, priekšskatījums un krāsas</string>
   <string name="morphe_app_downgrade_dialog_message">"Šī Reddit instalācija tika pazemināta no &lt;b&gt;%1$s&lt;/b&gt; uz &lt;b&gt;%2$s&lt;/b&gt;

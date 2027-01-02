@@ -584,6 +584,9 @@ Uwaga: Może nie działać na transmisjach na żywo"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Rozmiar uchwytu</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Dopasuj do paska postępu</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Oryginalny rozmiar</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Osobny rozmiar suwaka w trybie pełnoekranowym</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Użyj innego rozmiaru suwaka w trybie pełnoekranowym</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Rozmiar suwaka w trybie pełnoekranowym</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Wyłącz gest precyzyjnego przewijania</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Wyłącza tryb precyzyjnego przewijania, który aktywuje się po pociągnięciu paska postępu w górę</string>
@@ -1922,6 +1925,7 @@ Ograniczenia:
   <string name="morphe_hide_shorts_ai_button_title">Ukryj przycisk AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ukryj etykietę \"Z dubbingiem automatycznym\"</string>
   <string name="morphe_hide_shorts_category_title">Ukryj Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Ukryj etykietę „Zarabia prowizję”</string>
   <string name="morphe_hide_shorts_effect_button_title">Ukryj przycisk Efekt</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Ukryj etykietę linku do filmu</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Usuń etykietę z linkiem do powiązanego pełnego filmu nad tytułem filmu Short</string>
@@ -1937,6 +1941,7 @@ Ograniczenia:
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ukryj animację przycisku \"Podoba mi się\"</string>
   <string name="morphe_hide_shorts_location_label_title">Ukryj etykietę lokalizacji</string>
+  <string name="morphe_hide_shorts_new_label_title">Ukryj etykietę „Nowość”</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Ukryj przycisk \"Nowe posty\"</string>
   <string name="morphe_hide_shorts_notifications_title">Ukryj w powiadomieniach push</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ukryj przyciski w zatrzymanym odtwarzaczu</string>
@@ -1949,6 +1954,7 @@ Ograniczenia:
   <string name="morphe_hide_shorts_subscriptions_title">Ukryj na stronie subskrypcji</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Ukryj przycisk \"Kup Super Podziękowanie\"</string>
   <string name="morphe_hide_shorts_tagged_products_title">Ukryj oznaczone produkty</string>
+  <string name="morphe_hide_shorts_trending_label_title">Ukryj etykietę „Zyskujące popularność”</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Ukryj przycisk Nadchodzące</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Ukryj przycisk \"Użyj tego dźwięku\"</string>
   <string name="morphe_hide_shorts_use_template_button_title">Ukryj przycisk \"Użyj tego szablonu\"</string>
@@ -2191,6 +2197,8 @@ Ograniczenia:
   <string name="morphe_ryd_feed_likes_entry_count">Liczba polubień</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Procent polubień</string>
   <string name="morphe_ryd_feed_likes_entry_both">Liczba i procent polubień</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Ukryj polubienia w pasku akcji filmu</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Ukrywa liczbę niepolubień przycisku Nie podoba mi się. Układ minimalistyczny ukrywa również liczbę polubień, ponieważ YouTube nie wyświetla tam żadnych liczników. Niepolubienia są nadal widoczne w opisie filmu</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Łapki w dół</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2320,6 +2328,15 @@ Ograniczenia:
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Włącz gradientowy ekran ładowania</string>
   <string name="morphe_gradient_loading_screen_summary">Wyświetla gradientowe tło na ekranie ładowania zamiast jednolitego koloru</string>
+  <string name="morphe_seekbar_color_preset_title">Predefiniowany kolor paska postępu</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Własny</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Czerwony</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Niebieski</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Niebieski / Morski</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Turkus</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Fioletowy</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Bursztynowy</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Biały</string>
   <string name="morphe_seekbar_custom_color_title">Włącz własny kolor paska postępu</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Kolor paska postępu filmu, który domyślnie jest czerwony</string>
   <string name="morphe_seekbar_custom_color_invalid">Nieprawidłowa wartość koloru</string>

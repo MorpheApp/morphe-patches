@@ -584,6 +584,9 @@ Tieto: Ei välttämättä toimi suoratoistoissa"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Ohjaimen koko</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Sovita etenemispalkkiin</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Alkuperäinen koko</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Erillinen kokonäytön liukusäätimen koon määritys</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Käytä eri liukusäätimen kokoa kokonäytötilassa</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Kokonäytön liukusäätimen koko</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Poista tarkka etsintäele käytöstä</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Poistaa käytöstä tarkan hakutoiminnon, joka aktivoituu, kun vedät hakupalkkia ylöspäin</string>
@@ -1923,6 +1926,7 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_hide_shorts_ai_button_title">Piilota AI-painike</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Piilota \"Automaattisesti jälkiäänitetty\" -merkintä</string>
   <string name="morphe_hide_shorts_category_title">Piilota Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Piilota \"Ansaitsee komission\"-tunniste</string>
   <string name="morphe_hide_shorts_effect_button_title">Piilota Tehoste-painike</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Piilota videolinkin tunniste</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Poista Shorts-otsikon yläpuolella oleva linkki vastaavaan koko pituiseen leikkeeseen</string>
@@ -1938,6 +1942,7 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Piilota Tykkää-painikkeen suihkulähdeanimaatio</string>
   <string name="morphe_hide_shorts_location_label_title">Piilota sijaintitieto</string>
+  <string name="morphe_hide_shorts_new_label_title">Piilota Uusi-tunniste</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Piilota \'Uudet postaukset\' -nappi</string>
   <string name="morphe_hide_shorts_notifications_title">Piilota push-ilmoituksista</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Piilota pysäytysruudun painikkeet</string>
@@ -1950,6 +1955,7 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_hide_shorts_subscriptions_title">Piilotetaan Tilausten syötteessä</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Piilota \"Osta Superkiitos\" -painike</string>
   <string name="morphe_hide_shorts_tagged_products_title">Piilota tagatut tuotteet</string>
+  <string name="morphe_hide_shorts_trending_label_title">Piilota Trendaavat-tunniste</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Piilota Tulossa-painike</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Piilota \'Käytä tätä ääntä\' -nappi</string>
   <string name="morphe_hide_shorts_use_template_button_title">Piilota \'Käytä tätä mallia\' -nappi</string>
@@ -2192,6 +2198,8 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_ryd_feed_likes_entry_count">Tykkäysmäärä</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Tykkäysprosentti</string>
   <string name="morphe_ryd_feed_likes_entry_both">Tykkäysmäärä ja -prosentti</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Piilota tykkäämättömät videon toimintopalkista</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Piilottaa Tykkäämättä-painikkeen laskurin. Minimal-asettelu piilottaa myös tykkäysten määrän, koska YouTube ei näytä niitä siinä. Tykkäämättömät näkyvät edelleen videon kuvauksessa</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Tykkäämättömät</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Ota liukuvärillinen latausruutu käyttöön</string>
   <string name="morphe_gradient_loading_screen_summary">Näyttää gradienttitaustan latausnäytössä yksivärisen sijaan</string>
+  <string name="morphe_seekbar_color_preset_title">Seekbarin väriesetys</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Mukautettu</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Punainen</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Sininen</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Sininen / Sini-vihreä</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Sini-vihreä</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Purppura</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Meripihka</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Valkoinen</string>
   <string name="morphe_seekbar_custom_color_title">Ota mukautettu etenemispalkin väri käyttöön</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Videon edistymispalkin väri, joka on oletuksena punainen</string>
   <string name="morphe_seekbar_custom_color_invalid">Virheellinen etenemispalkin väriarvo</string>

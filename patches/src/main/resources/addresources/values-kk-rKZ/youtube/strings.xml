@@ -584,6 +584,9 @@ Discord есептік жазбаңызбен кіруді талап етеді
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Белгі өлшемі</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Seekbar-ға сәйкестендіру</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Түпнұсқа өлшемі</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Толық экрандағы ползунок өлшемін бөлек қою</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Толық экранда басқа ползунок өлшемін қолдану</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Толық экрандағы ползунок өлшемі</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Дәл іздеу қимылын өшіру</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Іздеу жолағын жоғары тартқанда іске қосылатын дәл іздеу режимін өшіреді</string>
@@ -1920,6 +1923,7 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_hide_shorts_ai_button_title">AI батырмасын жасыру</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\"Автоматты түрде дубляждалған\" белгісін жасыру</string>
   <string name="morphe_hide_shorts_category_title">Shorts бөлімін жасыру</string>
+  <string name="morphe_hide_shorts_commission_label_title">\"Комиссия табылады\" белгісін жасыру</string>
   <string name="morphe_hide_shorts_effect_button_title">Эффект батырмасын жасыру</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Бейне сілтемесінің белгісін жасыру</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts тақырыбының жоғарғы жағындағы тиісті толық ұзындықтағы клип белгісін жойыңыз</string>
@@ -1935,6 +1939,7 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Лайк түймесінің фонтан анимациясын жасыру</string>
   <string name="morphe_hide_shorts_location_label_title">Орналасқан жер белгісін жасыру</string>
+  <string name="morphe_hide_shorts_new_label_title">\"Жаңа\" белгісін жасыру</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\'Жаңа жазбалар\' батырмасын жасыру</string>
   <string name="morphe_hide_shorts_notifications_title">Push-хабарламаларда жасыру</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Кідіртілген күйдегі қабат батырмаларын жасыру</string>
@@ -1947,6 +1952,7 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_hide_shorts_subscriptions_title">Жазылымдар лентасында жасыру</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">\"Super Thanks сатып алу\" батырмасын жасыру</string>
   <string name="morphe_hide_shorts_tagged_products_title">Белгіленген өнімдерді жасыру</string>
+  <string name="morphe_hide_shorts_trending_label_title">\"Трендтегілер\" белгісін жасыру</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Алдағы түймесін жасыру</string>
   <string name="morphe_hide_shorts_use_sound_button_title">\'Осы дыбысты пайдалану\' батырмасын жасыру</string>
   <string name="morphe_hide_shorts_use_template_button_title">\'Осы шаблонды пайдалану\' батырмасын жасыру</string>
@@ -2189,6 +2195,8 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_ryd_feed_likes_entry_count">Ұнаулар саны</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Ұнаулар пайызы</string>
   <string name="morphe_ryd_feed_likes_entry_both">Ұнаулар саны және пайызы</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Бейне әрекеттер жолағындағы ұнамағандарды жасыру</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">\"Ұнамады\" батырмасының санын жасырады. Минималистік макет сондай-ақ ұнағандар санында да жасырады, өйткені YouTube онда ешқандай сан көрсетпейді. Ұнамағандар әлі де бейне сипаттамасында көрсетіледі</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Ұнамағандар</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2318,6 +2326,15 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Градиентті жүктеу экранын қосу</string>
   <string name="morphe_gradient_loading_screen_summary">Жүктеу экранында біртекті түстің орнына градиентті фонды көрсетеді</string>
+  <string name="morphe_seekbar_color_preset_title">Seekbar түс алдын ала баптауы</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Жеке</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Қызыл</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Көк</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Көк / Көгілдір</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Көгілдір</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Күлгін</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Жасыл сары</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Ақ</string>
   <string name="morphe_seekbar_custom_color_title">Seekbar-дің жеке түсін қосу</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Бейнебаян ілгерілеу жолағының түсі, әдепкі бойынша қызыл</string>
   <string name="morphe_seekbar_custom_color_invalid">Seekbar түсінің жарамсыз мәні</string>

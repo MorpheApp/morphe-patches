@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Թաքցնում է Reddit-ի պատասխանների նախադիտումը որոնման արդյունքների վերևում</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Թաքցնել «Հարցնել» կոճակը</string>
-  <string name="morphe_hide_ask_button_summary">Թաքցնում է «Հարցնել» կոճակը որոնման տողում</string>
+  <string name="morphe_hide_ask_button_summary">Թաքցնում է «Հարցնել» կոճակը որոնման տողում և «Հարցնել» ներդիրը որոնման արդյունքներում</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, բոտ և ամրացված մեկնաբանություններ</string>
   <string name="morphe_automoderator_comments_entry_show">Ցուցադրել</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Թափանցիկ</string>
   <string name="morphe_post_card_buttons_entry_color">Գույն</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Պատկերների և վերնագրերի նախադիտում</string>
+  <string name="morphe_shapes_preview">Պատկերների, վերնագրերի և բեռնման անիմացիայի նախադիտումը</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Անկյունների ոճը</string>
   <string name="morphe_corner_style_summary">Թե որքան կլոր լինեն տուփերը, նկարները, թերթիկները և մենյուները: Շրջանները և կլորացված կոճակները մնում են նույնը</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit-ի լռելյայն տարբերակը</string>
   <string name="morphe_title_style_entry_larger">Ավելի մեծ</string>
   <string name="morphe_title_style_entry_expressive">Էքսպրեսիվ</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Բեռնման ոճը</string>
+  <string name="morphe_loading_style_summary">Անիմացիան, որը ցուցադրվում է էջերի բեռնման կամ թարմացման ժամանակ</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit-ի լռելյայն տարբերակը</string>
+  <string name="morphe_loading_style_entry_expressive">Էքսպրեսիվ</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Պատկերակների ոճը</string>
+  <string name="morphe_tab_style_summary">Թե ինչպես են երևում ներդ পাতারները, օրինակ՝ Գլխավոր էջում, Մուտքային հաղորդագրություններում և պրոֆիլներում: «Լրացված» տարբերակը ընտրված պատիկը դնում է հագեցած ձևի մեջ, իսկ մյուսները՝ փափուկ շրջանակների: «Ապակյա պատիկները» Գլխավոր էջի պատիկները տեղադրում են ապակյա պատյանի մեջ, երբ դրանք գտնվում են վերին տողում</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit-ի լռելյայն տարբերակը</string>
+  <string name="morphe_tab_style_entry_filled">Լրացված</string>
+  <string name="morphe_tab_style_entry_glass">Ապակյա պատկերակներ</string>
+  <string name="morphe_tab_style_entry_glass_filled">Ապակյա պատկերակներ, լրացված</string>
+  <string name="morphe_tab_style_glass_note">Ցուցադրվում է Գլխավոր էջի պատկերակների հետ վերին տողում: Հենց ապակու հատկությունները, ինչպիսիք են գույնը, էֆեկտը և փայլը, սահմանվում են «Տողի ոճում»</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Հրապարակման կոճակի ոճը</string>
+  <string name="morphe_post_button_style_summary">Ինչպես են տեսքը ունենում հրապարակումների տակ գտնվող կոճակները: Միացված խմբերի դեպքում դրանք ունեն փոքր արանքներ: Tonal տարբերակը նաև լցնում է դրանք մեղմ շեշտադրվող գույնով, նաև նկարների վրա</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit-ի լռելյայն տարբերակը</string>
+  <string name="morphe_post_button_style_entry_joined">Միացված</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Միացված, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Բարձրորակ ավատարներ</string>
   <string name="morphe_high_quality_avatars_summary">Ցուցադրում է օգտատերերի ավատարները լիարժեք լուծաչափով</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Չհաջողվեց հրապարակել պատասխանը</string>
   <string name="morphe_comment_emoji_reply_more">Ավելի շատ էմոջիներ</string>
   <string name="morphe_comment_emoji_reply_sent">Պատասխանվեց %s-ին</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Թաքցնել \"Ձեզ համար տեսանյութեր\" դարակը</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Թաքցնել ленտայի ավարտի հուշումը</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Թաքցնում է ավելի շատ գրառումներ դիտելու հուշումները «Հետևում եմ» և «Լուրեր» ленտաների ավարտում</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Պահպանել հոսքի դիրքը</string>
   <string name="morphe_keep_feed_position_summary">Հոսքը նույն դիրքում է պահում հրապարակումը, պատկերը կամ տեսանյութը փակելուց հետո՝ բացված հրապարակումը վերև տեղափոխելու փոխարեն</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Փոխակերպված էջի վերնագրեր</string>
   <string name="morphe_collapsed_page_headers_summary">Համայնքները, հատուկ լենտաները և պրոֆիլները բացվում են վերնագրով, որը փոքրացված է վերևի տողի մեջ: Թերթեք վերև՝ այն ցուցադրելու համար</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Միացված</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Անջատված</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Տեսքը, չափսը և կոճակները</string>
   <string name="morphe_glass_navigation_bar_category_look">Տեսք</string>
   <string name="morphe_glass_navigation_bar_category_size">Չափը և դիրքը</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Կոճակներ</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Երանգավորված</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Սառցապատ</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Գլխավոր էջի ներդիրները վերևի զոնում</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Գլխավոր էջի լրահոսի ներդիրները գտնվում են պատկերակի և մենյուի միջև գտնվող պատիճի մեջ</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Գլխավոր էջի լրահոսի ներդիրները գտնվում են մենյուի և ավատարի միջև</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Գլխավոր լենտայի պատկերակները գտնվում են վերևի տողից ներքև</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Ապակե ներդիրներ</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Գլխավոր էջի ներդիրները գտնվում են ապակե պատյանի վրա, իսկ ընտրված ներդիրը նշված է կլորավուն ձևով</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Գլխավոր էջի ներդիրները պարզ են, իսկ ընտրված ներդիրի տակ կա գիծ</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Վերևի ներդիրների բարձրությունը</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Դարձնում է Գլխավոր էջի ներդիրների շուրջ ապակին ավելի բարձր կամ ցածր</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Դարձնում է Գլխավոր էջի ներդիրներն ավելի բարձր կամ ցածր: Դրանք մնում են բավականաչափ բարձր իրենց պիտակների համար</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Վերևի ներդիրների լայնությունը</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Նեղացնում է Գլխավոր էջի ներդիրները դեպի կենտրոն</string>
   <string name="morphe_glass_navigation_bar_width_title">Լայնություն</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Անջատել սքրինշոթի պատուհանը</string>
   <string name="morphe_disable_screenshot_popup_summary">Անջատում է պատուհանը, որը հայտնվում է սքրինշոթ անելիս</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Գլխավոր էջի որոնման տողի տեքստը</string>
+  <string name="morphe_search_bar_text_summary">Գլխավոր էջի վերևի մասում գտնվող որոնման տողի տեքստը: Թողեք այն դատարկ՝ Reddit-ի տեքստն օգտագործելու համար</string>
   <string name="morphe_search_bar_height_title">Գլխավոր էջի որոնման տողի բարձրությունը</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (լռելյայն)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">Նվագում է հետին պլանում</string>
   <string name="morphe_video_background_text">Հպեք՝ տեսանյութին վերադառնալու համար</string>
   <string name="morphe_video_background_pause">Դադարեցնել</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Թաքցնել \"Ձեզ համար տեսանյութեր\" դարակը</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Թաքցնել դիտված գրառումները</string>
   <string name="morphe_hide_viewed_posts_summary">Այս ֆունկցիան միացված լինելիս դիտված գրառումները բաց թողնվում են Գլխավոր, Հետևում եմ կամ Հայտնի ֆիդերը բեռնվելիս: Այն էջերը, որոնք չունեն նոր գրառումներ, պահպանում են մեկ գրառում, որպեսզի ֆիդը շարունակի բեռնվել: Դիտված գրառումների ցուցակը մնում է ձեր սարքի վրա, իսկ «Անջատել» տարբերակի ընտրությունը մաքրում է այն</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">Հոսքի և գրառումների քարտեր</string>
   <string name="morphe_appearance_post_cards_screen_summary">Քարտերի ոճ, կլորացված քարտեր, մեդիայի չափս և պլանշետի ցանց</string>
   <string name="morphe_appearance_section_shapes_title">Ձևեր և տեքստ</string>
-  <string name="morphe_appearance_shapes_screen_summary">Անկյուններ, ավատարներ և վերնագրեր</string>
+  <string name="morphe_appearance_shapes_screen_summary">Անկյուններ, ավատարներ, վերնագրեր և բեռնում</string>
   <string name="morphe_appearance_section_theme_title">Թեմա</string>
   <string name="morphe_appearance_theme_screen_summary">Թեմաներ, նախադիտում և գույներ</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit-ի այս տեղադրումը նվազեցվել է &lt;b&gt;%1$s&lt;/b&gt; տարբերակից &lt;b&gt;%2$s&lt;/b&gt; տարբերակի

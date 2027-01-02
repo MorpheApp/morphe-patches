@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">ເຊື່ອງການເບິ່ງລ່ວງໜ້າຂອງ Reddit Answers ຢູ່ສ່ວນເທິງຂອງຜົນການຄົ້ນຫາ</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">ເຊື່ອງປຸ່ມ Ask</string>
-  <string name="morphe_hide_ask_button_summary">ເຊື່ອງປຸ່ມ Ask ໃນແຖບຄົ້ນຫາ</string>
+  <string name="morphe_hide_ask_button_summary">ເຊື່ອງປຸ່ມ Ask ໃນແຖບຄົ້ນຫາ ແລະ ແທັບ Ask ໃນຜົນການຄົ້ນຫາ</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, ບັອດ ແລະ ຄອມເມັ້ນທີ່ປັກໝຸດໄວ້</string>
   <string name="morphe_automoderator_comments_entry_show">ສະແດງ</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">ໃສ</string>
   <string name="morphe_post_card_buttons_entry_color">ສີ</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">ຕົວຢ່າງຂອງຮູບຊົງ ແລະ ຫົວຂໍ້</string>
+  <string name="morphe_shapes_preview">ຕົວຢ່າງຂອງຮູບຊົງ, ຫົວຂໍ້ ແລະ ແອນິເມຊັນການໂຫລດ</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">ຮູບແບບມຸມ</string>
   <string name="morphe_corner_style_summary">ຄວາມມົນຂອງກ່ອງ, ຮູບພາບ, ແຜ່ນ ແລະ ເມນູ. ສ່ວນວົງມົນ ແລະ ປຸ່ມຮູບເມັດຢາຈະຄົງເດີມ</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">ຄ່າເລີ່ມຕົ້ນຂອງ Reddit</string>
   <string name="morphe_title_style_entry_larger">ໃຫຍ່ຂຶ້ນ</string>
   <string name="morphe_title_style_entry_expressive">ສະແດງອອກ</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">ຮູບແບບການໂຫລດ</string>
+  <string name="morphe_loading_style_summary">ແອນິເມຊັນທີ່ສະແດງໃນຂະນະທີ່ໜ້າເວັບກໍາລັງໂຫລດ ຫຼື ຣີເຟຣຊ</string>
+  <string name="morphe_loading_style_entry_reddit">ຄ່າເລີ່ມຕົ້ນຂອງ Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">ສະແດງອອກ</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">ຮູບແບບແທັບ</string>
+  <string name="morphe_tab_style_summary">ວິທີທີ່ແທັບສະແດງຜົນ, ເຊັ່ນໃນ ໜ້າຫຼັກ, ໃນກ່ອງຂໍ້ຄວາມ ແລະ ໃນໂປຣໄຟລ໌. Filled ຈະວາງແທັບທີ່ຖືກເລືອກໄວ້ໃນຮູບຮ່າງເມັດຢາສີທຶບ ແລະ ແທັບອື່ນໆຢູ່ໃນກ່ອງແບບອ່ອນ. Glass tabs ຈະວາງແທັບໜ້າຫຼັກໄວ້ໃນແຄບຊູນແກ້ວ ເມື່ອພວກມັນຢູ່ໃນແຖບດ້ານເທິງ</string>
+  <string name="morphe_tab_style_entry_reddit">ຄ່າເລີ່ມຕົ້ນຂອງ Reddit</string>
+  <string name="morphe_tab_style_entry_filled">ເຕັມ</string>
+  <string name="morphe_tab_style_entry_glass">ແທັບແບບແກ້ວ</string>
+  <string name="morphe_tab_style_entry_glass_filled">ແທັບແບບແກ້ວ, ແບບເຕັມ</string>
+  <string name="morphe_tab_style_glass_note">ສະແດງຜົນພ້ອມກັບແທັບໜ້າຫຼັກໃນແຖບດ້ານເທິງ. ຕົວແກ້ວເອງ, ເຊັ່ນ ສີ, ເອັບເຟັກ ແລະ ຄວາມເງົາ, ແມ່ນຖືກກຳນົດໄວ້ໃນຮູບແບບແຖບ</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">ຮູບແບບປຸ່ມໂພສ</string>
+  <string name="morphe_post_button_style_summary">ຮູບລັກສະນະຂອງປຸ່ມຕ່າງໆທີ່ຢູ່ກ້ອງໂພສ. ປຸ່ມຂອງກຸ່ມທີ່ເຂົ້າຮ່ວມແລ້ວຈະມີຊ່ອງຫວ່າງນ້ອຍໆ. ແບບ Tonal ຈະເຕີມສີເນັ້ນແບບອ່ອນໆ, ລວມທັງເທິງຮູບພາບນຳອີກ</string>
+  <string name="morphe_post_button_style_entry_reddit">ຄ່າເລີ່ມຕົ້ນຂອງ Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">ເຂົ້າຮ່ວມແລ້ວ</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">ເຂົ້າຮ່ວມແລ້ວ, ແບບ tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">ຮູບໂປຣຟາຍຄຸນນະພາບສູງ</string>
   <string name="morphe_high_quality_avatars_summary">ສະແດງຮູບໂປຣຟາຍຂອງຜູ້ໃຊ້ໃນຄວາມລະອຽດເຕັມ</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">ບໍ່ສາມາດໂພສຄຳຕອບໄດ້</string>
   <string name="morphe_comment_emoji_reply_more">Emoji ເພີ່ມເຕີມ</string>
   <string name="morphe_comment_emoji_reply_sent">ຕອບກັບແລ້ວ %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">ເຊື່ອງຊັ້ນ \'ວິດີໂອສຳລັບທ່ານ\'</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">ເຊື່ອງຄຳແນະນຳທ້າຍ feed</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">ເຊື່ອງຄຳແນະນຳເພື່ອເບິ່ງໂພສເພີ່ມເຕີມທີ່ທ້າຍ feed ການຕິດຕາມ ແລະ ຂ່າວ</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">ຮັກສາຕຳແໜ່ງຟີດ</string>
   <string name="morphe_keep_feed_position_summary">ຮັກສາຕຳແໜ່ງຂອງ feed ໃຫ້ຢູ່ບ່ອນເກົ່າຫຼັງຈາກປິດໂພສ, ຮູບພາບ ຫຼື ວິດີໂອ, ແທນທີ່ຈະຍ້າຍໂພສທີ່ເປີດຢູ່ໄປໄວ້ທາງເທິງ</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">ຫົວຂໍ້ໜ້າທີ່ຖືກຍຸບ</string>
   <string name="morphe_collapsed_page_headers_summary">ຊຸມຊົນ, ຟີດທີ່ກຳນົດເອງ ແລະ ໂປຣໄຟລ໌ ຈະຖືກເປີດໂດຍໃຫ້ຫົວຂໍ້ຍຸບເຂົ້າໄປໃນແຖບດ້ານເທິງ. ໃຫ້ເລື່ອນຂຶ້ນເພື່ອສະແດງຫົວຂໍ້</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">ເປີດ</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">ປິດ</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">ຮູບລັກສະນະ, ຂະໜາດ ແລະ ປຸ່ມຕ່າງໆ</string>
   <string name="morphe_glass_navigation_bar_category_look">ຮູບລັກສະນະ</string>
   <string name="morphe_glass_navigation_bar_category_size">ຂະໜາດ ແລະ ຕຳແໜ່ງ</string>
   <string name="morphe_glass_navigation_bar_category_buttons">ປຸ່ມ</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">ຍ້ອມສີ</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">ມົວ</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">ແຖບໜ້າຫຼັກໃນແຖບດ້ານເທິງ</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">ແຖບຟີດໜ້າຫຼັກແມ່ນຢູ່ເທິງແຄບຊູນ ລະຫວ່າງເມນູ ແລະ ຮູບໂປຣຟາຍ</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">ແຖບ feed ໜ້າຫຼັກຈະຢູ່ລະຫວ່າງເມນູ ແລະ ຮູບໂປຣໄຟລ໌</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">ແຖບ feed ໜ້າຫຼັກ ຢູ່ກ້ອງແຖບເທິງ</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">ແຖບແບບລວດແກ້ວ</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">ແຖບໜ້າຫຼັກແມ່ນຢູ່ເທິງແຄັບຊູນລວດແກ້ວ ໂດຍມີຮູບຮ່າງຄືຢາເມັດຢູ່ເທິງແຖບທີ່ຖືກເລືອກ</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">ແຖບໜ້າຫຼັກແມ່ນແບບທຳມະດາ, ໂດຍມີເສັ້ນຂີດກ້ອງແຖບທີ່ຖືກເລືອກ</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">ຄວາມສູງຂອງແທັບດ້ານເທິງ</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">ປັບໃຫ້ແກ້ວອ້ອມຮອບແທັບໜ້າຫຼັກສູງຂຶ້ນ ຫຼື ສັ້ນລົງ</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">ປັບໃຫ້ແຖບໜ້າຫຼັກສູງຂຶ້ນ ຫຼື ສັ້ນລົງ. ເຊິ່ງພວກມັນຈະຍັງຄົງມີຄວາມສູງພໍສຳລັບປ້າຍຊື່ຂອງພວກມັນ</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">ຄວາມກວ້າງຂອງແທັບດ້ານເທິງ</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">ປັບແທັບໜ້າຫຼັກໃຫ້ແຄບລົງໄປທາງກາງ</string>
   <string name="morphe_glass_navigation_bar_width_title">ຄວາມກວ້າງ</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">ປິດປັອບອັບການແຄັບໜ້າຈໍ</string>
   <string name="morphe_disable_screenshot_popup_summary">ປິດປັອບອັບທີ່ຈະປາກົດຂຶ້ນເມື່ອມີການແຄັບໜ້າຈໍ</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">ຂໍ້ຄວາມໃນແຖບຄົ້ນຫາໜ້າຫຼັກ</string>
+  <string name="morphe_search_bar_text_summary">ຂໍ້ຄວາມໃນແຖບຄົ້ນຫາຢູ່ດ້ານເທິງຂອງໜ້າຫຼັກ. ປ່ອຍໃຫ້ວ່າງໄວ້ເພື່ອໃຊ້ຂໍ້ຄວາມຂອງ Reddit</string>
   <string name="morphe_search_bar_height_title">ຄວາມສູງຂອງແຖບຄົ້ນຫາໜ້າຫຼັກ</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (ຄ່າເລີ່ມຕົ້ນ)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">ກຳລັງຫຼິ້ນຢູ່ໃນພື້ນຫຼັງ</string>
   <string name="morphe_video_background_text">ແຕະເພື່ອກັບຄືນໄປຫາວິດີໂອ</string>
   <string name="morphe_video_background_pause">ຢຸດຊົ່ວຄາວ</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">ເຊື່ອງຊັ້ນ \'ວິດີໂອສຳລັບທ່ານ\'</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">ເຊື່ອງໂພສທີ່ເບິ່ງແລ້ວ</string>
   <string name="morphe_hide_viewed_posts_summary">ໂພສທີ່ທ່ານເບິ່ງໃນຂະນະທີ່ເປີດໃຊ້ງານສິ່ງນີ້ ຈະຖືກຕັດອອກໃນຄັ້ງຕໍ່ໄປທີ່ feed ໜ້າຫຼັກ, ຕິດຕາມ ຫຼື ຍອດນິຍົມ ໂຫຼດຂໍ້ມູນ. ໜ້າທີ່ບໍ່ມີໂພສໃໝ່ຈະເຫຼືອໂພສໜຶ່ງໂພສ ເພື່ອໃຫ້ feed ຍັງຄົງໂຫຼດຂໍ້ມູນໄດ້. ລາຍຊື່ໂພສທີ່ເບິ່ງແລ້ວຈະຖືກເກັບໄວ້ໃນອຸປະກອນຂອງທ່ານ, ແລະ ການເລືອກ ປິດ ຈະລຶບຂໍ້ມູນດັ່ງກ່າວ</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">ຟີດ ແລະ ກາດໂພສ</string>
   <string name="morphe_appearance_post_cards_screen_summary">ຮູບແບບກາດ, ກາດມົນ, ຂະໜາດສື່ ແລະ ຕາຕະລາງແທັບເລັດ</string>
   <string name="morphe_appearance_section_shapes_title">ຮູບຊົງ ແລະ ຂໍ້ຄວາມ</string>
-  <string name="morphe_appearance_shapes_screen_summary">ມຸມ, ຮູບໂປຣໄຟລ໌ ແລະ ຫົວຂໍ້</string>
+  <string name="morphe_appearance_shapes_screen_summary">ມຸມ, ຮູບໂປຣໄຟລ໌, ຫົວຂໍ້ ແລະ ການໂຫຼດ</string>
   <string name="morphe_appearance_section_theme_title">ທີມ</string>
   <string name="morphe_appearance_theme_screen_summary">ທີມ, ການສະແດງຕົວຢ່າງ ແລະ ສີ</string>
   <string name="morphe_app_downgrade_dialog_message">"ການຕິດຕັ້ງ Reddit ນີ້ຖືກຫຼຸດເວີຊັນຈາກ &lt;b&gt;%1$s&lt;/b&gt; ມາເປັນ &lt;b&gt;%2$s&lt;/b&gt;

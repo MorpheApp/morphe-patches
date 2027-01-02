@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Pêşdîtina Bersivên Redditê ya li serê encamên lêgerînê veşêre</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Butona Pirsînê veşêre</string>
-  <string name="morphe_hide_ask_button_summary">Butona Pirsînê di çendera lêgerînê de veşartin</string>
+  <string name="morphe_hide_ask_button_summary">Bijmêyê \'Ask\' di asta lêgerîganê de û beşa \'Ask\' di encamên lêgerîgan de vedişêre</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bot û komentên pinnedkirî</string>
   <string name="morphe_automoderator_comments_entry_show">Nîşan bide</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Paqij</string>
   <string name="morphe_post_card_buttons_entry_color">Reng</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Pêşnavîya şikl û navan</string>
+  <string name="morphe_shapes_preview">Pêşnavya şikl, sernav û animasyona barkirinê</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Stîlê quncikan</string>
   <string name="morphe_corner_style_summary">Kutî, wêne, pel û menuyan çiqas yuve ne. Bazn û butonên pîl wekî xwe dimînin</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Defaultê Reddit</string>
   <string name="morphe_title_style_entry_larger">Mezin hơn</string>
   <string name="morphe_title_style_entry_expressive">Bîdahat</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Stîlê barkirinê</string>
+  <string name="morphe_loading_style_summary">Animasyona ku tê nîşandan gava rûpel barkirî dibin an nû dibin</string>
+  <string name="morphe_loading_style_entry_reddit">Defaultê Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">Bîdahat</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Stîla taban</string>
+  <string name="morphe_tab_style_summary">Taban çawa xuya dikin, wek li Sêrikeftinê, di Inboxê de û li profîlan. \'Tije\' taba hatî hilbijartin di pîlêkî yekreng de û yên din di kotakên nerm de dixe. \'Tabên şûşe\' tabên Sêrikeftinê di kapsûlekî şûşeyî de dixe gava ew di bara jorîn de ne</string>
+  <string name="morphe_tab_style_entry_reddit">Defaultê Reddit</string>
+  <string name="morphe_tab_style_entry_filled">Tije</string>
+  <string name="morphe_tab_style_entry_glass">Tabên şûşe</string>
+  <string name="morphe_tab_style_entry_glass_filled">Tabên şûşe, tije</string>
+  <string name="morphe_tab_style_glass_note">Bi tabên Sêrikeftinê di bara jorîn de xuya dike. Şûşeya xwe, wek reng, bandor û birûna wê, di Stîla Barê de tê diyarkirin</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Stîla bişkoja Post</string>
+  <string name="morphe_post_button_style_summary">Butonekên binê postan çawa xuya dikin. Grupên hatine tevkir bi navbeyna wan de qatên piçûk inê. Tonal her wiha wan bi rengê accentekî nerm tije dike, li ser wêneyan jî</string>
+  <string name="morphe_post_button_style_entry_reddit">Defaultê Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">Hatine tevkir</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Hatine tevkir, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatarên bi kalîteya bilind</string>
   <string name="morphe_high_quality_avatars_summary">Avatarên bikaraneran bi rezolûsyona tam nîşan dide</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Bersiv nehat belavkirin</string>
   <string name="morphe_comment_emoji_reply_more">Zêdetir emojiyan</string>
   <string name="morphe_comment_emoji_reply_sent">Bersiv da %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Rafa \'Vîdyoyên ji bo te\' veşêre</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Hîşariyên dawiya feedê veşêre</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Hîşariyên ji bo dîtina postên zêdetir li dawiya feedên \'Following\' û \'News\' veşêre</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Pozîsiyona feed biparêze</string>
   <string name="morphe_keep_feed_position_summary">Piştî girtina post, wêneyekî an vîdyoyekê, feedi li heman pozîsyonê diheleve, li şûna ku posta hatî vekirin bibe serî</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Sernavên rûpelên hatine qutkirin</string>
   <string name="morphe_collapsed_page_headers_summary">Civak, feedên taybet û profîl bi sernavên ku di asta jor de hatine qutkirin vedibin. Ji bo nîşandana wan ber bi jor ve biherike</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Vekirî</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Girtî</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Xuya kirin, mezinahî û butonek</string>
   <string name="morphe_glass_navigation_bar_category_look">Dîmen</string>
   <string name="morphe_glass_navigation_bar_category_size">Qebare û pozîsyon</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Bişkok</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Rengîn</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Şişand</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Tabên Sêriye di şirîta jorîn de</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Tabên feed-ê Sêriyeyê li ser kapsulekê ne di navbera menu û avatarê de</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Tabên feedê ya Sêrikeş di navbera menyu û avatarê de ne</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Tabên feed-a Sêrikeyî li jêrê şirîta jorîn in</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Tabên şûşeyî</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Tabên Sêrukê li ser kapsuleke şûşeyî ne ku li ser taba hatî hilbijartin hapîyek heye</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Tabên Sêrukê sade ne, bi xêzekê li bin taba hatî hilbijartin</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Bilindariya tabên jor</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Şişeya derdora tabên Sêrikeyê bilindtir an kurttir dike</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Tabên Sêrikeş dikevin bilindtir an kurtir. Ew ji bo labelên xwe bes bilind dimînin</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Berfirehiya tabên jor</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Tabên Sêrikeyê ber bi navendê ve teng dike</string>
   <string name="morphe_glass_navigation_bar_width_title">Beritî</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Dema çêkirina ekranê, ragihîner azad bike</string>
   <string name="morphe_disable_screenshot_popup_summary">Dema çêkirina ekranê, ragihîner azad bike</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Teksta ya astaşa lêgerîna Malê</string>
+  <string name="morphe_search_bar_text_summary">Teksta di astaşa lêgerîna serê Malê de. Bo bikaranîna teksta Reddit, wê vala bihêle</string>
   <string name="morphe_search_bar_height_title">Hêchtîya şiriyeya lêgerîna malê</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (bi default)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Ev nayê guhertin di hundurê aplikasyonê de. Tenê paqijkirina daneyên aplika
   <string name="morphe_video_background_title">Lîstik di paşperdeyê de</string>
   <string name="morphe_video_background_text">Bitikîne da ku vegerî vîdyoyê</string>
   <string name="morphe_video_background_pause">Sekine</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Rafa \'Vîdyoyên ji bo te\' veşêre</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Postên hatine dîtin veşêre</string>
   <string name="morphe_hide_viewed_posts_summary">Postên ku we dîtine gava ev vekirî ye, carê din gava feed-a Sêrutin, Şopkirin an Popular tê barkirin, nayên nîşandan. Rûpelên bê postên nû yek postê dihêlin da ku feed berdewam bike. Lîsteya postên hatine dîtin li ser amûrê we dimîne, û bi hilbijartina Off ew dipaqijî</string>
@@ -900,7 +919,7 @@ Ev nayê guhertin di hundurê aplikasyonê de. Tenê paqijkirina daneyên aplika
   <string name="morphe_appearance_section_post_cards_title">Fîd û kartên postê</string>
   <string name="morphe_appearance_post_cards_screen_summary">Şêweya kartan, kartên gerokî, mezinahiya medyayê û tora tabletê</string>
   <string name="morphe_appearance_section_shapes_title">Şiklan û nivîs</string>
-  <string name="morphe_appearance_shapes_screen_summary">Kuneşan, avataran û naवानan</string>
+  <string name="morphe_appearance_shapes_screen_summary">Kunc, avatar, nivîs û barkirin</string>
   <string name="morphe_appearance_section_theme_title">Mijar</string>
   <string name="morphe_appearance_theme_screen_summary">Mijar, pêşdîtin û reng</string>
   <string name="morphe_app_downgrade_dialog_message">"Ev sazkirina Redditê ji &lt;b&gt;%1$s&lt;/b&gt; bo &lt;b&gt;%2$s&lt;/b&gt; hat kêmkirin

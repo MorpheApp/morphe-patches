@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Verberg die Reddit Antwoorde-voorskou bo-aan soekresultate</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Verberg Vra-knoppie</string>
-  <string name="morphe_hide_ask_button_summary">Verberg die Vra-knoppie in die soekbalk</string>
+  <string name="morphe_hide_ask_button_summary">Steek die Vra-knoppie in die soekbalk en die Vra-tab in soekresultate weg</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bot en vasgesteekde kommentare</string>
   <string name="morphe_automoderator_comments_entry_show">Wys</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Wis</string>
   <string name="morphe_post_card_buttons_entry_color">Kleur</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Voorskou van die vorms en titels</string>
+  <string name="morphe_shapes_preview">Voorskou van die vorms, titels en laai-animasie</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Hoekstyl</string>
   <string name="morphe_corner_style_summary">Hoe rond bokse, prente, blaaie en spyskaarte is. Sirkels en pil-knoppies bly dieselfde</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit-standaard</string>
   <string name="morphe_title_style_entry_larger">Groter</string>
   <string name="morphe_title_style_entry_expressive">Ekspressief</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Laai-styl</string>
+  <string name="morphe_loading_style_summary">Die animasie wat gewys word terwyl bladsye laai of verfris</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit-standaard</string>
+  <string name="morphe_loading_style_entry_expressive">Ekspressief</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Tab-styl</string>
+  <string name="morphe_tab_style_summary">Hoe tabs lyk, soos op Tuis, in Ingebond en op profiele. \"Filled\" plaas die geselekteerde tab in \'n soliede pil en die ander in sagte bokse. \"Glass tabs\" plaas die Tuis-tabs op \'n glas-kapsule wanneer hulle in die boonste balk is</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit-standaard</string>
+  <string name="morphe_tab_style_entry_filled">Gevul</string>
+  <string name="morphe_tab_style_entry_glass">Glas-tabblaaie</string>
+  <string name="morphe_tab_style_entry_glass_filled">Glas-tabblaaie, gevul</string>
+  <string name="morphe_tab_style_glass_note">Wys met Tuis-tabs in boonste balk. Die glas self, soos sy kleur, effek en glans, word in Balk-styl gestel</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Plasing-knoppie styl</string>
+  <string name="morphe_post_button_style_summary">Hoe die knoppies onder plasinge lyk. \'Joined\'-groepe word met klein gapings gegroeper. Tonaal vul hulle ook met \'n sagte aksentkleur, selfs oor prente</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit-standaard</string>
+  <string name="morphe_post_button_style_entry_joined">Aangesluit</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Aangesluit, tonaal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hoëgehalte-avatars</string>
   <string name="morphe_high_quality_avatars_summary">Wys gebruiker-avatars in volle resolusie</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Kon nie die antwoord plaas nie</string>
   <string name="morphe_comment_emoji_reply_more">Meer emoji\'s</string>
   <string name="morphe_comment_emoji_reply_sent">Het geantwoord %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Steek \'Video\'s vir jou\'-rak weg</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Steek einde-van-voer-aanmoediging weg</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Steek die aanmoedigings om meer plasinge aan die einde van die Volg- en Nuusvoere te blaai weg</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Behou voerposisie</string>
   <string name="morphe_keep_feed_position_summary">Behou die voer op dieselfde posisie nadat \'n pos, beeld of video gesluit is, in plaas daarvan om die geopende pos na bo te skuif</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Ingeklapte bladsy-opskrifte</string>
   <string name="morphe_collapsed_page_headers_summary">Gemeenskappe, pasgemaakte feeds en profiele open met die opskrif ingeklap in die boonste balk. Rol op om dit te wys</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Aan</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Af</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Voorkoms, grootte en knoppies</string>
   <string name="morphe_glass_navigation_bar_category_look">Voorkoms</string>
   <string name="morphe_glass_navigation_bar_category_size">Grootte en posisie</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Knoppies</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Getint</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Geskuur</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Tuis-tabbe in boonste balk</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Die Tuis-voer-tabbe is op \'n kapsule tussen die spyskaart en die avatar</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Die Tuiste-voer-oortjies is tussen die spyskaart en die avatar</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Die Tuis-voer tabbe is onder die boonste balk</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Glas-tabbe</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Die Tuis-tabbe is op \'n glaskapsule met \'n pil op die geselekteerde tab</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Die Tuis-tabbe is eenvoudig, met \'n lyn onder die geselekteerde tab</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Bo-oortjies hoogte</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Maak die glas rondom die Tuis-oortjies hoër of korter</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Maak die Tuiste-oortjies langer of korter. Hulle bly hoog genoeg vir hul etikette</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Bo-oortjies breedte</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Vernou die Tuis-oortjies na die middel toe</string>
   <string name="morphe_glass_navigation_bar_width_title">Breedte</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Skakel kiekie-opspringkassie af</string>
   <string name="morphe_disable_screenshot_popup_summary">Deaktiveer die opspringkassie wat verskyn wanneer \'n skermkiekie geneem word</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Tuiste-soekbalkteks</string>
+  <string name="morphe_search_bar_text_summary">Die teks in die soekbalk bo-aan Tuisblad. Laat dit leeg om Reddit se teks te gebruik</string>
   <string name="morphe_search_bar_height_title">Tuisblad soekbalk-hoogte</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (standaard)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_video_background_title">Speel in die agtergrond</string>
   <string name="morphe_video_background_text">Tik om terug te gaan na die video</string>
   <string name="morphe_video_background_pause">Pause</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Steek \'Video\'s vir jou\'-rak weg</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Verberg bekyke plasinge</string>
   <string name="morphe_hide_viewed_posts_summary">Plasinge wat jy bekyk het terwyl hierdie aan is, word weggelaat die volgende keer wanneer die Tuiste-, Volg- of Gewilde-feed laai. Bladsye sonder nuwe plasinge behou een plasing, sodat die feed aanhou laai. Die lys van bekyke plasinge bly op jou toestel, en die keuse van Af vee dit uit</string>
@@ -900,7 +919,7 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_appearance_section_post_cards_title">Stroom- en plasingkaarte</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kaartstyl, afgeronde kaarte, mediagrootte en tablet-rooster</string>
   <string name="morphe_appearance_section_shapes_title">Vorms en teks</string>
-  <string name="morphe_appearance_shapes_screen_summary">Hoeke, avatars en titels</string>
+  <string name="morphe_appearance_shapes_screen_summary">Hoeke, avatars, titels en laai</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Temas, voorskou en kleure</string>
   <string name="morphe_app_downgrade_dialog_message">"Hierdie Reddit-installasie is gedegradeer vanaf &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;

@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Скрывает предпросмотр ответов Reddit в верхней части результатов поиска</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Скрыть кнопку \"Спросить\"</string>
-  <string name="morphe_hide_ask_button_summary">Скрывает кнопку \"Спросить\" в строке поиска</string>
+  <string name="morphe_hide_ask_button_summary">Скрывает кнопку «Спросить» в строке поиска и вкладку «Спросить» в результатах поиска</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, боты и закрепленные комментарии</string>
   <string name="morphe_automoderator_comments_entry_show">Показать</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Очистить</string>
   <string name="morphe_post_card_buttons_entry_color">Цветной</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Предпросмотр фигур и заголовков</string>
+  <string name="morphe_shapes_preview">Предпросмотр фигур, заголовков и анимации загрузки</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Стиль углов</string>
   <string name="morphe_corner_style_summary">Степень закругления блоков, картинок, листов и меню. Круги и кнопки-пилюли остаются прежними</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit по умолчанию</string>
   <string name="morphe_title_style_entry_larger">Крупнее</string>
   <string name="morphe_title_style_entry_expressive">Экспрессивный</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Стиль загрузки</string>
+  <string name="morphe_loading_style_summary">Анимация, которая отображается во время загрузки или обновления страниц</string>
+  <string name="morphe_loading_style_entry_reddit">По умолчанию в Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">Экспрессивный</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Стиль вкладок</string>
+  <string name="morphe_tab_style_summary">Внешний вид вкладок, например, на Главной, во Входящих и в профилях. «Заполненный» помещает выбранную вкладку в сплошную капсулу, а остальные — в мягкие блоки. «Стеклянные вкладки» размещают вкладки Главной на стеклянной капсуле, когда они находятся в верхней панели</string>
+  <string name="morphe_tab_style_entry_reddit">По умолчанию Reddit</string>
+  <string name="morphe_tab_style_entry_filled">Заполненный</string>
+  <string name="morphe_tab_style_entry_glass">Стеклянные вкладки</string>
+  <string name="morphe_tab_style_entry_glass_filled">Стеклянные вкладки, заполненные</string>
+  <string name="morphe_tab_style_glass_note">Отображается вместе с вкладками Главной в верхней панели. Само стекло, включая его цвет, эффект и блеск, настраивается в «Стиле панели»</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Стиль кнопок публикации</string>
+  <string name="morphe_post_button_style_summary">Внешний вид кнопок под постами. Вариант \"Joined\" объединяет их с небольшими отступами. \"Tonal\" также заполняет их мягким акцентным цветом, в том числе поверх изображений</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit по умолчанию</string>
+  <string name="morphe_post_button_style_entry_joined">Объединенные</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Объединенные, тональные</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Высокое качество аватаров</string>
   <string name="morphe_high_quality_avatars_summary">Отображать аватары пользователей в полном разрешении</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Не удалось опубликовать ответ</string>
   <string name="morphe_comment_emoji_reply_more">Больше эмодзи</string>
   <string name="morphe_comment_emoji_reply_sent">Ответил %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Скрыть раздел \"Видео для вас\"</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Скрыть подсказку в конце ленты</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Скрывает подсказки о просмотре дополнительных постов в конце лент «Подписки» и «Новости»</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Сохранять позицию в ленте</string>
   <string name="morphe_keep_feed_position_summary">Сохраняет позицию ленты после закрытия поста, изображения или видео, вместо перемещения открытого поста вверх</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Свернутые заголовки страниц</string>
   <string name="morphe_collapsed_page_headers_summary">Сообщества, пользовательские ленты и профили открываются со свернутым в верхнюю панель заголовком. Прокрутите вверх, чтобы показать его</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Включено</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Выключено</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Вид, размер и кнопки</string>
   <string name="morphe_glass_navigation_bar_category_look">Внешний вид</string>
   <string name="morphe_glass_navigation_bar_category_size">Размер и положение</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Кнопки</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Тонированный</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Матовое стекло</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Вкладки главной ленты в верхней панели</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Вкладки ленты \"Главная\" находятся в капсуле между меню и аватаром</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Вкладки ленты \"Главная\" находятся между меню и аватаром</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Вкладки ленты \"Главная\" находятся под верхней панелью</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Стеклянные вкладки</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Вкладки \"Главная\" расположены на стеклянной капсуле с индикатором в виде таблетки на выбранной вкладке</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Вкладки \"Главная\" обычные, с линией под выбранной вкладкой</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Высота верхних вкладок</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Делает стеклянную панель вокруг вкладок главной страницы выше или ниже</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Изменяет высоту вкладок \"Главная\". Они остаются достаточно высокими для отображения подписей</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Ширина верхних вкладок</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Сужает вкладки главной страницы к центру</string>
   <string name="morphe_glass_navigation_bar_width_title">Ширина</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Отключить всплывающее окно снимка экрана</string>
   <string name="morphe_disable_screenshot_popup_summary">Отключает всплывающее окно, которое появляется при создании снимка экрана</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Текст строки поиска на главной</string>
+  <string name="morphe_search_bar_text_summary">Текст в строке поиска в верхней части главной страницы. Оставьте поле пустым, чтобы использовать стандартный текст Reddit</string>
   <string name="morphe_search_bar_height_title">Высота строки поиска на главной</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (по умолчанию)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">Воспроизведение в фоновом режиме</string>
   <string name="morphe_video_background_text">Нажмите, чтобы вернуться к видео</string>
   <string name="morphe_video_background_pause">Пауза</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Скрыть раздел \"Видео для вас\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Скрыть просмотренные посты</string>
   <string name="morphe_hide_viewed_posts_summary">Посты, которые вы просмотрели при включенной функции, не будут отображаться при следующей загрузке ленты «Главная», «Подписки» или «Популярное». Страницы без новых постов сохраняют один пост, чтобы лента продолжала загружаться. Список просмотренных постов хранится на вашем устройстве; выбор варианта «Выкл.» очищает его</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">Лента и карточки постов</string>
   <string name="morphe_appearance_post_cards_screen_summary">Стиль карточек, скруглённые карточки, размер медиа и сетка для планшетов</string>
   <string name="morphe_appearance_section_shapes_title">Формы и текст</string>
-  <string name="morphe_appearance_shapes_screen_summary">Углы, аватары и заголовки</string>
+  <string name="morphe_appearance_shapes_screen_summary">Углы, аватары, заголовки и загрузка</string>
   <string name="morphe_appearance_section_theme_title">Тема</string>
   <string name="morphe_appearance_theme_screen_summary">Темы, предпросмотр и цвета</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit был понижен с версии &lt;b&gt;%1$s&lt;/b&gt; до &lt;b&gt;%2$s&lt;/b&gt;

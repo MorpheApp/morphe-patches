@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">थम्ब आकार</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">सीकबारला फिट करा</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">मूळ आकार</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">स्वतंत्र फुलस्क्रीन थंब आकार</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">फुलस्क्रीनमध्ये वेगळा थंब आकार वापरा</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">फुलस्क्रीन थंब आकार</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">अचूक शोध हावभाव अक्षम करा</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">सीकबार (seekbar) वर खेचल्यावर सक्रिय होणारा अचूक शोध मोड अक्षम करा</string>
@@ -1923,6 +1926,7 @@ YouTube CC बंद असताना किंवा कोणताही Yo
   <string name="morphe_hide_shorts_ai_button_title">कृत्रिम बुद्धिमत्तेचे बटण लपवा</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'ऑटो-डब\' लेबल लपवा</string>
   <string name="morphe_hide_shorts_category_title">Shorts लपवा</string>
+  <string name="morphe_hide_shorts_commission_label_title">\'कमिशन मिळवा\' लेबल लपवा</string>
   <string name="morphe_hide_shorts_effect_button_title">इफेक्ट बटण लपवा</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">व्हिडिओ लिंक लेबल लपवा</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts शीर्षकाच्या वर संबंधित पूर्ण-लांबीच्या क्लिपची पिल काढून टाका</string>
@@ -1938,6 +1942,7 @@ YouTube CC बंद असताना किंवा कोणताही Yo
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">लाईक बटण फाउंटेन ॲनिमेशन लपवा</string>
   <string name="morphe_hide_shorts_location_label_title">ठिकाणाचे लेबल लपवा</string>
+  <string name="morphe_hide_shorts_new_label_title">\'नवीन\' लेबल लपवा</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\'नवीन पोस्ट\' बटन लपवा</string>
   <string name="morphe_hide_shorts_notifications_title">पुश नोटिफिकेशनमध्ये लपावा</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">पॉज ओव्हरले बटणे लपवा</string>
@@ -1950,6 +1955,7 @@ YouTube CC बंद असताना किंवा कोणताही Yo
   <string name="morphe_hide_shorts_subscriptions_title">सदस्यता फीडमध्ये लपवा</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">\'सुपर थँक्स\' बटन लपवा</string>
   <string name="morphe_hide_shorts_tagged_products_title">टॅग केलेले प्रोडक्ट लपवा</string>
+  <string name="morphe_hide_shorts_trending_label_title">\'ट्रेंडिंग\' लेबल लपवा</string>
   <string name="morphe_hide_shorts_upcoming_button_title">येणारी पोस्ट्सचे बटण लपवा</string>
   <string name="morphe_hide_shorts_use_sound_button_title">\'हे साउंड वापरा\' बटन लपवा</string>
   <string name="morphe_hide_shorts_use_template_button_title">\'हे टेम्पलेट वापरा\' बटन लपवा</string>
@@ -2192,6 +2198,8 @@ YouTube CC बंद असताना किंवा कोणताही Yo
   <string name="morphe_ryd_feed_likes_entry_count">लाईक संख्या</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">लाईक टक्केवारी</string>
   <string name="morphe_ryd_feed_likes_entry_both">लाईक संख्या आणि टक्केवारी</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">व्हिडिओ ॲक्शन बारमधील नापसंती लपावा</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Dislike बटणाची नापसंती संख्या लपवते. Minimal लेआउट लाईक संख्या देखील लपवते, कारण YouTube तिथे कोणतीही संख्या दाखवत नाही. नापसंती अजूनही व्हिडिओ वर्णनामध्ये दिसतील</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">नापसंत</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ YouTube CC बंद असताना किंवा कोणताही Yo
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">ग्रेडियंट लोडिंग स्क्रीन सक्षम करा</string>
   <string name="morphe_gradient_loading_screen_summary">लोडिंग (Loading) स्क्रीनवर सॉलिड (Solid) रंगाऐवजी ग्रेडियंट (Gradient) पार्श्वभूमी दर्शवते</string>
+  <string name="morphe_seekbar_color_preset_title">सीकबार रंग प्रीसेट</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">कस्टम</string>
+  <string name="morphe_seekbar_color_preset_entry_red">लाल</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">निळा</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">निळा / टील</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">टील</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">जांभळा</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">अंबर</string>
+  <string name="morphe_seekbar_color_preset_entry_white">पांढरा</string>
   <string name="morphe_seekbar_custom_color_title">सानुकूल सीकबार रंग सक्षम करा</string>
   <string name="morphe_seekbar_custom_color_ai_hint">व्हिडिओ प्रोग्रेस बारचा रंग, जो डीफॉल्टनुसार लाल असतो</string>
   <string name="morphe_seekbar_custom_color_invalid">अवैध सीकबार रंग मूल्य</string>

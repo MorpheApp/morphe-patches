@@ -586,6 +586,9 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">핸들 크기</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">재생바에 맞추기</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">원본 크기</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">전체 화면 썸네일 크기 별도 설정</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">전체 화면에서 다른 썸네일 크기 사용</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">전체 화면 썸네일 크기</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">세밀한 탐색 제스처 비활성화하기</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">재생바를 길게 탭하고 위로 스와이프했을 경우에 활성화되는 세밀한 탐색 모드를 비활성화합니다</string>
@@ -1925,6 +1928,7 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_hide_shorts_ai_button_title">AI 버튼 숨기기</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">자동 더빙 라벨 숨기기</string>
   <string name="morphe_hide_shorts_category_title">Shorts 숨기기</string>
+  <string name="morphe_hide_shorts_commission_label_title">\'수수료 발생\' 라벨 숨기기</string>
   <string name="morphe_hide_shorts_effect_button_title">효과 버튼 숨기기</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">동영상 링크 라벨 숨기기</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts 제목 위에 있는 관련 전체 길이 클립 pill을 제거합니다</string>
@@ -1940,6 +1944,7 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">좋아요 버튼 분수 애니메이션 숨기기</string>
   <string name="morphe_hide_shorts_location_label_title">위치 라벨 숨기기</string>
+  <string name="morphe_hide_shorts_new_label_title">\'신규\' 라벨 숨기기</string>
   <string name="morphe_hide_shorts_new_posts_button_title">새로운 게시물 버튼 숨기기</string>
   <string name="morphe_hide_shorts_notifications_title">푸시 알림에서 숨기기</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">일시 중지 오버레이 버튼 숨기기</string>
@@ -1952,6 +1957,7 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_hide_shorts_subscriptions_title">구독 피드에서 숨기기</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Super Thanks 구매 버튼 숨기기</string>
   <string name="morphe_hide_shorts_tagged_products_title">태그된 제품 숨기기</string>
+  <string name="morphe_hide_shorts_trending_label_title">\'인기 급상승 중\' 라벨 숨기기</string>
   <string name="morphe_hide_shorts_upcoming_button_title">예정된 라이브 버튼 숨기기</string>
   <string name="morphe_hide_shorts_use_sound_button_title">이 사운드 사용 버튼 숨기기</string>
   <string name="morphe_hide_shorts_use_template_button_title">템플릿 사용 버튼 숨기기</string>
@@ -2194,6 +2200,8 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_ryd_feed_likes_entry_count">좋아요 수</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">좋아요 비율</string>
   <string name="morphe_ryd_feed_likes_entry_both">좋아요 수 및 비율</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">동영상 작업 버튼바에서 싫어요 숨기기</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">싫어요 버튼의 싫어요 수를 숨깁니다. YouTube가 해당 위치에 수를 표시하지 않으므로 미니멀 레이아웃에서는 좋아요 수도 숨겨집니다. 싫어요 수는 여전히 동영상 설명에 표시됩니다</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">싫어요</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2323,6 +2331,15 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">그라데이션 색상 로딩 화면 활성화하기</string>
   <string name="morphe_gradient_loading_screen_summary">로딩 화면에 단색 대신 그라데이션 배경을 표시합니다</string>
+  <string name="morphe_seekbar_color_preset_title">재생바 색상 프리셋</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">사용자 정의</string>
+  <string name="morphe_seekbar_color_preset_entry_red">빨강</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">파랑</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">블루 / 틸</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">청록</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">퍼플</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">앰버</string>
+  <string name="morphe_seekbar_color_preset_entry_white">하얀</string>
   <string name="morphe_seekbar_custom_color_title">사용자 정의 재생바 색상 활성화하기</string>
   <string name="morphe_seekbar_custom_color_ai_hint">기본적으로 빨간색인 동영상 진행 표시줄의 색상</string>
   <string name="morphe_seekbar_custom_color_invalid">잘못된 재생바 색상입니다</string>

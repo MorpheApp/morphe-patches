@@ -584,6 +584,9 @@ Agahî: Dibe ku li ser weşanên zindî nexebite"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Qebasî tîrêyê</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Li gorî seekbaran bikeve</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Qebasa orjînal</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Mezinahiya thumb a jiya tam-ekran a cuda</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Di tam-ekranê de mezinahiya thumb a cuda bikar bîne</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Mezinahiya thumb a tam-ekran</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Tiliyê rovnêr a lêkirinê qut bikin</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Moda lêgerîna rast ku dema barê lêgerînê radikişe çalak dibe asteng dike</string>
@@ -1923,6 +1926,7 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_hide_shorts_ai_button_title">Bişkoja AI veşêre</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Etîketa \'Auto-dubbed\' veşêre</string>
   <string name="morphe_hide_shorts_category_title">Shorts veşêre</string>
+  <string name="morphe_hide_shorts_commission_label_title">Etîketa \'Komîsyona qezenc dike\' veşêre</string>
   <string name="morphe_hide_shorts_effect_button_title">Bişkoja Effect veşêre</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Etîketa girêdana vîdyoyê veşêre</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Pillê klîpa tam-dirêj a têkilidar li ser nivîsa Shorts rakine</string>
@@ -1938,6 +1942,7 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Anîmasyona kaniya bişkoja Like veşêre</string>
   <string name="morphe_hide_shorts_location_label_title">Etîketa cihê veşêre</string>
+  <string name="morphe_hide_shorts_new_label_title">Etîketa Nû veşêre</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\'Posteyên nû\' veşêre</string>
   <string name="morphe_hide_shorts_notifications_title">Di agahdariyên push de veşêre</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Bişkojên pêşandana sekinî veşêre</string>
@@ -1950,6 +1955,7 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_hide_shorts_subscriptions_title">Di feeda Aboneman de veşêre</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Bişkoja \'Buy Super Thanks\' veşêre</string>
   <string name="morphe_hide_shorts_tagged_products_title">Hilberên tagkirî veşêre</string>
+  <string name="morphe_hide_shorts_trending_label_title">Etîketa Trending veşêre</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Bişkoja Upcoming veşêre</string>
   <string name="morphe_hide_shorts_use_sound_button_title">\'Wê dengê bikarîne\' veşêre</string>
   <string name="morphe_hide_shorts_use_template_button_title">\'Wê şablonê bikarîne\' veşêre</string>
@@ -2192,6 +2198,8 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_ryd_feed_likes_entry_count">Hejmara hezkirinê</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Rêjeya hezkirinê</string>
   <string name="morphe_ryd_feed_likes_entry_both">Hejmar û rêjeya hezkirinê</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Nêrînên neyên hez kirin di bara çalakiyê ya vîdyoyê de veşêre</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Hejmara neyên hez kirin a bişkokeya \"Dislike\" veşêre. Layoutê Minimal her wiha hejmara hezkirinan jî veşêre, ji ber ku YouTube li wir tu hejmaran nîşan nade. Neyên hez kirin hîn jî di şiroveya vîdyoyê de têne nîşandan</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Neheziyên</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Ekrana barkirinê ya gradyanî çalak bike</string>
   <string name="morphe_gradient_loading_screen_summary">Li şûna rengekî yekrengî, li ser ekrana barkirinê paşxaneyeke gradyanî nîşan dide</string>
+  <string name="morphe_seekbar_color_preset_title">Presetê rengê barê lêgerînê</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Taybet</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Sor</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Şîn</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Şîn / Teal</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Şîn-kevir</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Mor</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Amber</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Spî</string>
   <string name="morphe_seekbar_custom_color_title">Rengê barê lêgerînê yê xwerêz çalak bike</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Rengê astira pêşkeftina vîdyoyê, ku bi default sor e</string>
   <string name="morphe_seekbar_custom_color_invalid">Nirxa rengê barê lêgerînê nederbasdar e</string>

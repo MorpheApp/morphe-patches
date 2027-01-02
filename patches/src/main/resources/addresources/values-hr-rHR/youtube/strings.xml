@@ -584,6 +584,9 @@ Info: Možda neće raditi na prijenosima uživo"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Veličina pokazivača</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Prilagodi seekbaru</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Originalna veličina</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Zasebna veličina oznake u cijelom zaslonu</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Koristite drugu veličinu oznake u cijelom zaslonu</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Veličina oznake u cijelom zaslonu</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Onemogući precizan gest za traženje</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Onemogućuje način preciznog traženja koji se aktivira povlačenjem trake za traženje prema gore</string>
@@ -1925,6 +1928,7 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Lažiranje video streamov
   <string name="morphe_hide_shorts_ai_button_title">Sakrij gumb AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Sakrij oznaku \'Automatski sinkronizirano\'</string>
   <string name="morphe_hide_shorts_category_title">Sakrij Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Sakrij oznaku \"Zarađuje proviziju\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Sakrij gumb Efekti</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Sakrij oznaku poveznice na video</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Uklonite povezanu oznaku za cijeli video iznad naslova Shorts</string>
@@ -1940,6 +1944,7 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Lažiranje video streamov
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Sakrij animaciju fontane gumba Like</string>
   <string name="morphe_hide_shorts_location_label_title">Sakrij oznaku lokacije</string>
+  <string name="morphe_hide_shorts_new_label_title">Sakrij oznaku Novo</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Sakrij tipku \'Nova objava\'</string>
   <string name="morphe_hide_shorts_notifications_title">Sakrij u push obavijestima</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Sakrij gumbe na pauziranom prikazu</string>
@@ -1952,6 +1957,7 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Lažiranje video streamov
   <string name="morphe_hide_shorts_subscriptions_title">Sakrij u feedu Pretplata</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Sakrij tipku \'Kupite Super Thanks\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">Sakrij označene proizvode</string>
+  <string name="morphe_hide_shorts_trending_label_title">Sakrij oznaku Trendovi</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Sakrij gumb Nadolazeće</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Sakrij tipku \'Koristi ovu glazbu\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">Sakrij tipku \'Koristi ovaj predložak\'</string>
@@ -2194,6 +2200,8 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Lažiranje video streamov
   <string name="morphe_ryd_feed_likes_entry_count">Broj lajkova</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Postotak lajkova</string>
   <string name="morphe_ryd_feed_likes_entry_both">Broj i postotak lajkova</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Sakrij nepodobne ocjene u akcijskoj traci videa</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Sakriva broj nepodobnih ocjena gumba za nepodobne ocjene. Minimalistički izgled također sakriva broj podobnih ocjena, jer YouTube tamo ne prikazuje brojeve. Nepodobne ocjene i dalje se prikazuju u opisu videa</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Dislikeovi</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2323,6 +2331,15 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Lažiranje video streamov
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Omogući gradijentni zaslon učitavanja</string>
   <string name="morphe_gradient_loading_screen_summary">Prikazuje gradijentnu pozadinu na zaslonu za učitavanje umjesto jednobojne boje</string>
+  <string name="morphe_seekbar_color_preset_title">Predefinirana boja trake za pomicanje</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Prilagođeno</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Crvena</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Plava</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Plava / Tirkizna</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Tirkizna</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Ljubičasta</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Ćilibarna</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Bijela</string>
   <string name="morphe_seekbar_custom_color_title">Omogući prilagođenu boju trake za pomicanje</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Boja trake napretka videozapisa, koja je zadano crvena</string>
   <string name="morphe_seekbar_custom_color_invalid">Nevažeća vrijednost boje trake za pomicanje</string>

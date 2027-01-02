@@ -584,6 +584,9 @@ Info: Funktioniert möglicherweise nicht bei Livestreams"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Regler-Größe</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">An Seekbar anpassen</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Originalgröße</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Separate Vollbild-Reglergröße</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Im Vollbildmodus eine andere Reglergröße verwenden</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Vollbild-Reglergröße</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Präzises Suchen deaktivieren</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Deaktiviert den präzisen Suchmodus, der aktiviert wird, wenn du die Suchleiste nach oben ziehst</string>
@@ -1923,6 +1926,7 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_hide_shorts_ai_button_title">Schaltfläche „KI“ ausblenden</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Kennzeichnung „automatisch synchronisiert“ ausblenden</string>
   <string name="morphe_hide_shorts_category_title">Shorts ausblenden</string>
+  <string name="morphe_hide_shorts_commission_label_title">Label \"Verdient Provision\" ausblenden</string>
   <string name="morphe_hide_shorts_effect_button_title">Schaltfläche „Effekte“ ausblenden</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Video-Link-Label ausblenden</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Entfernt die zugehörige Full-Length-Clip-Pill über dem Shorts-Titel</string>
@@ -1938,6 +1942,7 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Animation des „Like“-Effekts ausblenden</string>
   <string name="morphe_hide_shorts_location_label_title">Standortbezeichnung ausblenden</string>
+  <string name="morphe_hide_shorts_new_label_title">\"Neu\"-Label ausblenden</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Schaltfläche „Neue Beiträge“ ausblenden</string>
   <string name="morphe_hide_shorts_notifications_title">In Push-Benachrichtigungen ausblenden</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Overlay-Schaltflächen im Pausenmodus ausblenden</string>
@@ -1950,6 +1955,7 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_hide_shorts_subscriptions_title">In Abos-Feed ausblenden</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Schaltfläche „Super Thanks“ ausblenden</string>
   <string name="morphe_hide_shorts_tagged_products_title">Markierte Artikel ausblenden</string>
+  <string name="morphe_hide_shorts_trending_label_title">\"Im Trend\"-Label ausblenden</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Schaltfläche „Bevorstehend“ ausblenden</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Schaltfläche „Diesen Sound verwenden“ ausblenden</string>
   <string name="morphe_hide_shorts_use_template_button_title">Button „Diese Vorlage verwenden“ ausblenden</string>
@@ -2192,6 +2198,8 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_ryd_feed_likes_entry_count">Anzahl der Likes</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Like-Prozentsatz</string>
   <string name="morphe_ryd_feed_likes_entry_both">Anzahl der Likes und Prozentsatz</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Dislikes in der Video-Aktionsleiste ausblenden</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Blendet die Anzahl der Dislikes der Dislike-Schaltfläche aus. Das minimale Layout blendet zudem die Anzahl der Likes aus, da YouTube dort keine Zahlen anzeigt. Dislikes werden weiterhin in der Videobeschreibung angezeigt</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Dislikes</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Ladebildschirm mit Farbverlauf aktivieren</string>
   <string name="morphe_gradient_loading_screen_summary">Zeigt einen Farbverlauf im Hintergrund des Ladebildschirms anstelle einer einheitlichen Farbe an</string>
+  <string name="morphe_seekbar_color_preset_title">Farbe der Fortschrittsanzeige: Voreinstellung</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Benutzerdefiniert</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Rot</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Blau</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Blau / Petrol</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Petrol</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Lila</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Bernstein</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Weiß</string>
   <string name="morphe_seekbar_custom_color_title">Benutzerdefinierte Farbgebung aktivieren</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Die Farbe des Videofortschrittsbalkens, die standardmäßig rot ist</string>
   <string name="morphe_seekbar_custom_color_invalid">Ungültiger Farbwert</string>

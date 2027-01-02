@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Памер пазначвальніка</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Падагнаць пад шукальнік</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Арыгінальны памер</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Асобны памер бегунка ў паўнаэкранным рэжыме</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Выкарыстоўваць іншы памер бегунка ў паўнаэкранным рэжыме</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Памер бегунка ў паўнаэкранным рэжыме</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Адключыць жэст дакладнай перамоткі</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Адключае рэжым дакладнай перамоткі, які актывуецца пры пацягванні палоскі пракруткі ўверх</string>
@@ -1923,6 +1926,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_ai_button_title">Схаваць кнопку AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Схаваць пазначку \"Аўтаматычна дубляваны\"</string>
   <string name="morphe_hide_shorts_category_title">Схаваць Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Схаваць надпіс \"Зарабляе камісію\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Схаваць кнопку \"Эфект\"</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Схаваць надпіс спасылкі на відэа</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Выдаліце звязаную кнопку на поўнаметражны кліп над назвай Shorts</string>
@@ -1938,6 +1942,7 @@ Second \"item\" text"</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Схаваць анімацыю фантана кнопкі \"Падабаецца\"</string>
   <string name="morphe_hide_shorts_location_label_title">Схаваць пазнаку месцазнаходжання</string>
+  <string name="morphe_hide_shorts_new_label_title">Схаваць надпіс \"Новае\"</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Схаваць кнопку \"Новыя пасты\"</string>
   <string name="morphe_hide_shorts_notifications_title">Схаваць у push-апавяшчэннях</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Схаваць кнопкі паўзы ў накладанні</string>
@@ -1950,6 +1955,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_subscriptions_title">Схаваць у стужцы \"Падпіскі\"</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Схаваць кнопку \"Купіць Super Thanks\"</string>
   <string name="morphe_hide_shorts_tagged_products_title">Схаваць пазначаныя тавары</string>
+  <string name="morphe_hide_shorts_trending_label_title">Схаваць надпіс \"У трэндзе\"</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Схаваць кнопку \"Наступныя\"</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Схаваць кнопку \"Выкарыстаць гэты гук\"</string>
   <string name="morphe_hide_shorts_use_template_button_title">Схаваць кнопку \"Выкарыстаць гэты шаблон\"</string>
@@ -2192,6 +2198,8 @@ Second \"item\" text"</string>
   <string name="morphe_ryd_feed_likes_entry_count">Колькасць лайкаў</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Працэнт лайкаў</string>
   <string name="morphe_ryd_feed_likes_entry_both">Колькасць і працэнт лайкаў</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Схаваць дызлайкі ў панэлі дзеянняў відэа</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Схаваць колькасць дызлайкаў кнопкі \"Дызлайк\". Мінімалістычны макет таксама хавае колькасць лайкаў, паколькі YouTube не паказвае іх там. Дызлайкі ўсё яшчэ паказваюцца ў апісанні відэа</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Непадабаюцца</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Second \"item\" text"</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Уключыць градыянтны экран загрузкі</string>
   <string name="morphe_gradient_loading_screen_summary">Паказвае градыентны фон на экране загрузкі замест аднатонавага колеру</string>
+  <string name="morphe_seekbar_color_preset_title">Прэсета kolor seekbara</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Карыстальніцкае</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Чырвоны</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Сіні</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Сіні / Бірюзовы</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Бірузовая</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Фіялетавы</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Янтарны</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Белы</string>
   <string name="morphe_seekbar_custom_color_title">Уключыць карыстальніцкі колер палоскі пракруткі</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Колер палоскі прагрэсу відэа, які па змаўчанні чырвоны</string>
   <string name="morphe_seekbar_custom_color_invalid">Няправільнае значэнне колеру палоскі пракруткі</string>

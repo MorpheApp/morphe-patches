@@ -584,6 +584,9 @@ Athugið: Virkar ekki alltaf í beinum streymum"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Stærð vísara</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Passa við tímalínu</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Upprunaleg stærð</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Aðskild stærð á hnöppnum í fullská</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Nota öðra stærð á hnöppnum í fullská</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Stærð thumb í fullskjá</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Slökkva á nákvæmri leitarbendingu</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Slökkva á nákvæmri leitarham sem virkjast þegar leitarstikan er dregin upp</string>
@@ -1923,6 +1926,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_hide_shorts_ai_button_title">Fela AI-hnapp</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Fela merkið „Sjálfvirk talsetning“</string>
   <string name="morphe_hide_shorts_category_title">Fela Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Fela „Earns commission“ merkið</string>
   <string name="morphe_hide_shorts_effect_button_title">Fela áhrifahnappinn</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Fela merki fyrir hlekk á myndskeið</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Fjarlæg tengda hnappinn fyrir fulllengda myndbandið ofan yfir Shorts-titilinn</string>
@@ -1938,6 +1942,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Fela gosbrunnsmyndina á Like-hnappnum</string>
   <string name="morphe_hide_shorts_location_label_title">Fela staðsetningamerki</string>
+  <string name="morphe_hide_shorts_new_label_title">Fela „Nýtt“ merkið</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Fela „Ný færslur“ hnapp</string>
   <string name="morphe_hide_shorts_notifications_title">Fela í ýtitilkynningum</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Fela hnappa á kyrrmynd</string>
@@ -1950,6 +1955,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_hide_shorts_subscriptions_title">Fela í áskriftastraumi</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Fela „Kaupa Super Thanks“ hnapp</string>
   <string name="morphe_hide_shorts_tagged_products_title">Fela merktar vörur</string>
+  <string name="morphe_hide_shorts_trending_label_title">Fela „Trending“ merkið</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Fela hnappinn Væntanlegt</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Fela hnappinn „Nota þetta hljóð“</string>
   <string name="morphe_hide_shorts_use_template_button_title">Fela hnappinn „Nota þetta sniðmát“</string>
@@ -2192,6 +2198,8 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_ryd_feed_likes_entry_count">Fjöldi líka</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Hlutfall líka</string>
   <string name="morphe_ryd_feed_likes_entry_both">Fjöldi og hlutfall líka</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Fela ólíka í aðgerðarstika myndbanda</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Felur fjölda ólíka á hnappnum fyrir ólíka. Minimalistíska uppsetningin felur einnig fjölda líka, þar sem YouTube sýnir engan fjölda þar. Ólíkar eru samt sýndar í lýsingu myndbandsins</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Ólíkað</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Virkja stigvaxandi lit á ræsiskjá</string>
   <string name="morphe_gradient_loading_screen_summary">Sýnir stigulsbakgrunn á hleðsluskjánum í stað einlits litar</string>
+  <string name="morphe_seekbar_color_preset_title">Framsóknarstika litaframsetning</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Sérsniðið</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Rauður</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Blár</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Blár / Grænból</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Grænból</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Fjálambor</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Ráðgjafi</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Hvítur</string>
   <string name="morphe_seekbar_custom_color_title">Virkja sérsniðinn lit á leitarstiku</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Litur framvindustikunnar fyrir myndbandið, sem er rauð að eðli sínu</string>
   <string name="morphe_seekbar_custom_color_invalid">Ógilt litagildi leitarstikunnar</string>

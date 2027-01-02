@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Thumb আকাৰ</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Seekbar-ৰ সৈতে মিলাওক</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">আসল আকাৰ</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">পৃথক ফুলস্ক্ৰীন থাম্ব আকাৰ</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">ফুলস্ক্ৰীনত এটা পৃথক থাম্ব আকাৰ ব্যৱহাৰ কৰক</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">ফুলস্ক্ৰীন থাম্ব আকাৰ</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">প্ৰিসাইজ ছীকিং জেষ্টাৰ নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">ছিকবাৰখন ওপৰলৈ টানিলে সক্ৰিয় হোৱা প্ৰিচাইচ ছিকিং মোডটো নিষ্ক্ৰিয় কৰে</string>
@@ -1923,6 +1926,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_shorts_ai_button_title">AI বুটামটো লুকুৱাই ৰাখক</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'অটো-ডাবড\' লেবেলটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_category_title">Shorts লুকুৱাওক</string>
+  <string name="morphe_hide_shorts_commission_label_title">\'কমীশ্যন উপাৰ্জন কৰে\' লেবেলটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_effect_button_title">ইফেক্ট বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">ভিডিঅ’ লিংক লেবেল লুকুৱাওক</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts শিৰোনামৰ ওপৰত থকা সম্পৰ্কিত সম্পূৰ্ণ দৈৰ্ঘ্যৰ ক্লিপ পিলটো আঁতৰ কৰক</string>
@@ -1938,6 +1942,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Like বুটামৰ ফাউন্টেন এনিমেচনটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_location_label_title">স্থান লেবেলটো লুকুৱাওক</string>
+  <string name="morphe_hide_shorts_new_label_title">New লেবেলটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\'নতুন পোষ্ট\' বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_notifications_title">পুছ নোটিফিকেচনত লুকুৱাই ৰাখক</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">পজ কৰা অভাৰলে বুটামবোৰ লুকুৱাওক</string>
@@ -1950,6 +1955,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_shorts_subscriptions_title">Subscription ফিডত লুকুৱাওক</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">\'ছুপাৰ থ্যাংকচ কিনিবলৈ\' বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_tagged_products_title">ট্যাগ কৰা সামগ্ৰীসমূহ লুকুৱাওক</string>
+  <string name="morphe_hide_shorts_trending_label_title">Trending লেবেলটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Upcoming বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_use_sound_button_title">\'এই শব্দ ব্যৱহাৰ কৰক\' বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_use_template_button_title">\'এই টেমপ্লেট ব্যৱহাৰ কৰক\' বুটামটো লুকুৱাওক</string>
@@ -2192,6 +2198,8 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_ryd_feed_likes_entry_count">লাইকৰ সংখ্যা</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">লাইকৰ শতাংশ</string>
   <string name="morphe_ryd_feed_likes_entry_both">লাইকৰ সংখ্যা আৰু শতাংশ</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">ভিডিও এক্সন বাৰত নেপছন্দসমূহ লুকুৱাওক</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Dislike বুটামৰ নেপছন্দৰ সংখ্যাটো লুকুৱাই ৰাখে। Minimal লেআউটে লাইকৰ সংখ্যাটোও লুকুৱায়, কাৰণ YouTube-এ তাত কোনো সংখ্যা দেখুৱাই নিদিয়ে। ভিডিঅ’ৰ বিৱৰণত নেপছন্দসমূহত এতিয়াও দেখুৱাব</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">অপছন্দ</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">গ্ৰেডিয়েন্ট লোডিং স্ক্ৰীণ সক্ৰিয় কৰক</string>
   <string name="morphe_gradient_loading_screen_summary">একেকটা নিৰ্দিষ্ট ৰঙৰ পৰিৱৰ্তে লোডিং স্ক্ৰীনত এটা গ্ৰেডিয়েণ্ট বেকগ্ৰাউণ্ড দেখুৱায়</string>
+  <string name="morphe_seekbar_color_preset_title">Seekbar ৰং প্ৰিসেট</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">কাষ্টম</string>
+  <string name="morphe_seekbar_color_preset_entry_red">ৰঙা</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">নীলা</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">নীলা / টিল</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">টিল</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">বেঙুনীয়া</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">এম্বাৰ</string>
+  <string name="morphe_seekbar_color_preset_entry_white">বগা</string>
   <string name="morphe_seekbar_custom_color_title">কষ্টম ছিকবাৰ ৰং সক্ৰিয় কৰক</string>
   <string name="morphe_seekbar_custom_color_ai_hint">ভিডিঅ\' প্ৰগ্ৰেছ বাৰৰ ৰং, যিটো ডিফল্ট হিচাপে ৰঙা হয়</string>
   <string name="morphe_seekbar_custom_color_invalid">অবৈধ seekbar ৰঙৰ মান</string>

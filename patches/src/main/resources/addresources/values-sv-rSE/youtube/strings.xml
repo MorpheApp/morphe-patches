@@ -584,6 +584,9 @@ Information: Kanske inte fungerar i livestreamar"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Markörstorlek</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Anpassa efter sökreglaget</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Ursprunglig storlek</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Separat storlek på reglageknapp i helskärm</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Använd en annan storlek på reglageknappen i helskärm</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Storlek på reglageknapp i helskärm</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Inaktivera gest för exakt sökning</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Inaktiverar läget för exakt sökning som aktiveras när du drar upp sökfältet</string>
@@ -1923,6 +1926,7 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_hide_shorts_ai_button_title">Dölj AI-knappen</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Dölj etiketten Automatiskt dubbad</string>
   <string name="morphe_hide_shorts_category_title">Dölj Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Dölj etiketten \"Tjänar kommission\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Dölj effektknapp</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Dölj etikett för videolänk</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Ta bort den relaterade knappen för fullängdsklipp ovanför Shorts-titeln</string>
@@ -1938,6 +1942,7 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Dölj fontäneffekt för knappen Gilla</string>
   <string name="morphe_hide_shorts_location_label_title">Dölj platsetikett</string>
+  <string name="morphe_hide_shorts_new_label_title">Dölj etiketten Ny</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Dölj knappen Nya inlägg</string>
   <string name="morphe_hide_shorts_notifications_title">Dölj i pushmeddelanden</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Dölj pausöverläggsknappar</string>
@@ -1950,6 +1955,7 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_hide_shorts_subscriptions_title">Dölj i prenumerationsflödet</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Dölj knappen Köp Super Thanks</string>
   <string name="morphe_hide_shorts_tagged_products_title">Dölj taggade produkter</string>
+  <string name="morphe_hide_shorts_trending_label_title">Dölj etiketten Trendande</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Dölj knappen Kommande</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Dölj knappen Använd det här ljudet</string>
   <string name="morphe_hide_shorts_use_template_button_title">Dölj knappen Använd den här mallen</string>
@@ -2192,6 +2198,8 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_ryd_feed_likes_entry_count">Antal gillningar</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Gillningsprocent</string>
   <string name="morphe_ryd_feed_likes_entry_both">Antal gillningar och procent</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Dölj ogilla-markeringar i videons åtgärdsfält</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Döljer antalet ogilla-markeringar för ogilla-knappen. Den minimala layouten döljer även antalet gilla-markeringar, eftersom YouTube inte visar några räknare där. Ogilla-markeringar visas fortfarande i videobeskrivningen</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Ogillningar</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Aktivera tonad inläsningsskärm</string>
   <string name="morphe_gradient_loading_screen_summary">Visar en tonad bakgrund på inläsningsskärmen istället för en enfärgad</string>
+  <string name="morphe_seekbar_color_preset_title">Förinställd färg för sökreglaget</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Anpassat</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Röd</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Blå</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Blå / Blågrön</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Blågrön</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Lila</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Bärnsten</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Vit</string>
   <string name="morphe_seekbar_custom_color_title">Aktivera anpassad färg på sökreglaget</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Färgen på videons förloppsindikator, som är röd som standard</string>
   <string name="morphe_seekbar_custom_color_invalid">Ogiltigt färgvärde för sökreglaget</string>

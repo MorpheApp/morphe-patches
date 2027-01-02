@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Размер ползунка</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">По размеру полосы прогресса</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Оригинальный размер</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Отдельный размер ползунка в полноэкранном режиме</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Использовать другой размер ползунка в полноэкранном режиме</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Размер ползунка в полноэкранном режиме</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Отключить жест точной перемотки</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Отключает режим точной перемотки, который включается, когда вы тянете полосу прогресса вверх</string>
@@ -1923,6 +1926,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_ai_button_title">Скрыть кнопку \"AI\"</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Скрыть метку \"Автодубль\"</string>
   <string name="morphe_hide_shorts_category_title">Скрыть Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Скрыть метку \"Получает комиссию\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Скрыть кнопку \"Эффект\"</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Скрыть метку ссылки на видео</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Удалить связанную кнопку полноразмерного клипа над названием Shorts</string>
@@ -1938,6 +1942,7 @@ Second \"item\" text"</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Скрыть анимацию кнопки \"Нравится\"</string>
   <string name="morphe_hide_shorts_location_label_title">Скрыть метку местоположения</string>
+  <string name="morphe_hide_shorts_new_label_title">Скрыть метку \"Новое\"</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Скрыть кнопку \"Новые публикации\"</string>
   <string name="morphe_hide_shorts_notifications_title">Скрыть в push-уведомлениях</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Скрыть кнопки на паузе</string>
@@ -1950,6 +1955,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_subscriptions_title">Скрыть в ленте \"Подписок\"</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Скрыть кнопку \"Купить Суперспасибо\"</string>
   <string name="morphe_hide_shorts_tagged_products_title">Скрыть отмеченные товары</string>
+  <string name="morphe_hide_shorts_trending_label_title">Скрыть метку \"В тренде\"</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Скрыть кнопку \"Предстоящие\"</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Скрыть кнопку \"Использовать этот звук\"</string>
   <string name="morphe_hide_shorts_use_template_button_title">Скрыть кнопку \"Использовать шаблон\"</string>
@@ -2192,6 +2198,8 @@ Second \"item\" text"</string>
   <string name="morphe_ryd_feed_likes_entry_count">Количество лайков</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Процент лайков</string>
   <string name="morphe_ryd_feed_likes_entry_both">Количество и процент лайков</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Скрыть дизлайки в панели действий видео</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Скрывает количество дизлайков у кнопки «Не нравится». В минималистичном макете также скрывается количество лайков, так как YouTube не отображает их там. Дизлайки всё равно отображаются в описании видео</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Дизлайки</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Second \"item\" text"</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Включить градиентный фон экрана загрузки</string>
   <string name="morphe_gradient_loading_screen_summary">Показывает градиентный фон на экране загрузки вместо сплошного цвета</string>
+  <string name="morphe_seekbar_color_preset_title">Цветовой пресет полосы прокрутки</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Свой</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Красный</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Синий</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Синий / Бирюзовый</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Бирюзовый</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Фиолетовый</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Янтарный</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Белый</string>
   <string name="morphe_seekbar_custom_color_title">Включить свой цвет полосы прогресса</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Цвет полосы прокрутки видео, который по умолчанию красный</string>
   <string name="morphe_seekbar_custom_color_invalid">Неверное значение цвета полосы прогресса</string>

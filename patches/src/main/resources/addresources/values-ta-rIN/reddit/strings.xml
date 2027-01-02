@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">தேடல் முடிவுகளின் மேலே உள்ள Reddit பதில்களின் முன்னோட்டத்தை மறைக்கிறது</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">\'கேள்\' பொத்தானை மறை</string>
-  <string name="morphe_hide_ask_button_summary">தேடல் பட்டியில் உள்ள Ask பொத்தானை மறைக்கிறது</string>
+  <string name="morphe_hide_ask_button_summary">தேடல் பட்டியில் உள்ள Ask பொத்தானையும், தேடல் முடிவுகளில் உள்ள Ask தாவலையும் மறைக்கிறது</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, பாட் மற்றும் பின் செய்யப்பட்ட கருத்துகள்</string>
   <string name="morphe_automoderator_comments_entry_show">காட்டு</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">தெளிவான</string>
   <string name="morphe_post_card_buttons_entry_color">நிறம்</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">வடிவங்கள் மற்றும் தலைப்புகளின் முன்னோட்டம்</string>
+  <string name="morphe_shapes_preview">வடிவங்கள், தலைப்புகள் மற்றும் ஏற்றும் அனிமேஷனின் முன்னோட்டம்</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">மூலை ஸ்டைல்</string>
   <string name="morphe_corner_style_summary">பெட்டிகள், படங்கள், தாள்கள் மற்றும் மெனுக்கள் எவ்வளவு வட்டமாக இருக்க வேண்டும் என்பது. வட்டங்கள் மற்றும் பில் பொத்தான்கள் மாற்றமின்றி இருக்கும்</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit இயல்புநிலை</string>
   <string name="morphe_title_style_entry_larger">பெரியது</string>
   <string name="morphe_title_style_entry_expressive">வெளிப்பாட்டுத்திறன் மிக்கது</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">ஏற்றும் நடை</string>
+  <string name="morphe_loading_style_summary">பக்கங்கள் ஏற்றப்படும்போது அல்லது புதுப்பிக்கப்படும்போது காட்டப்படும் அனிமேஷன்</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit இயல்புநிலை</string>
+  <string name="morphe_loading_style_entry_expressive">உணர்ச்சிப்பூர்வமான</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">டேப் стиль</string>
+  <string name="morphe_tab_style_summary">முகப்பு, இன்பாக்ஸ் மற்றும் புரொஃபைல்களில் டேப்கள் எவ்வாறு தோன்றும் என்பதைக் குறிக்கும். Filled என்பது தேர்ந்தெடுக்கப்பட்ட டேப்பை ஒரு திடமான மாத்திரையாகவும் மற்றவற்றை மென்மையான பெட்டிகளாகவும் வைக்கும். Glass tabs என்பது முகப்பு டேப்கள் மேல் பட்டியில் இருக்கும்போது அவற்றை ஒரு கண்ணாடி கேப்சூலில் வைக்கும்</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit இயல்புநிலை</string>
+  <string name="morphe_tab_style_entry_filled">நிரப்பப்பட்டது</string>
+  <string name="morphe_tab_style_entry_glass">கண்ணாடி டேப்கள்</string>
+  <string name="morphe_tab_style_entry_glass_filled">கண்ணாடி டேப்கள், நிரப்பப்பட்டது</string>
+  <string name="morphe_tab_style_glass_note">மேல் பட்டியில் முகப்பு டேப்களுடன் காட்டப்படும். கண்ணாடியின் நிறம், விளைவு மற்றும் பிரகாசம் போன்றவை பட்டி ஸ்டைலில் அமைக்கப்படும்</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">போஸ்ட் பட்டன் நடை</string>
+  <string name="morphe_post_button_style_summary">போஸ்ட்களுக்குக் கீழே உள்ள பட்டன்கள் எப்படித் தோன்றும். இணைக்கப்பட்ட குழுக்களை சிறிய இடைவெளிகளுடன் குழுவாக்கும். Tonal முறையானது படங்களின் மீதும் மென்மையான உச்சக்கலை நிறத்தால் அவற்றை நிரப்பும்</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit இயல்புநிலை</string>
+  <string name="morphe_post_button_style_entry_joined">இணைக்கப்பட்டது</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">இணைக்கப்பட்டது, டோனல்</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">உயர்தர அவதார்கள்</string>
   <string name="morphe_high_quality_avatars_summary">பயனர் அவதார்கள் முழுத் தெளிவுத்திறனில் காட்டப்படும்</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">பதிலை பதிவிட முடியவில்லை</string>
   <string name="morphe_comment_emoji_reply_more">கூடுதல் எமோஜிகள்</string>
   <string name="morphe_comment_emoji_reply_sent">பதிலளிக்கப்பட்டது %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">\'உங்களுக்கான வீடியோக்கள்\' அலமாரியை மறைக்கவும்</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">ஃபீடின் முடிவில் உள்ள தூண்டுதலை மறைக்கவும்</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">பின்பற்றுபவர் மற்றும் செய்தி ஃபீடுகளின் முடிவில் மேலும் பதிவுகளைப் பார்க்கத் தூண்டும் அறிவிப்புகளை மறைக்கிறது</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">ஊட்டத்தின் இடத்தைத் தக்கவை</string>
   <string name="morphe_keep_feed_position_summary">பதிவு, படம் அல்லது வீடியோவை மூடிய பிறகு, திறந்த பதிவை மேலே நகர்த்துவதற்குப் பதிலாக ஊட்டத்தை அதே இடத்தில் வைத்திருக்கிறது</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">சுருக்கப்பட்ட பக்கத் தலைப்புகள்</string>
   <string name="morphe_collapsed_page_headers_summary">சமூகங்கள், தனிப்பயன் ஃபீட்கள் மற்றும் சுயவிவரங்கள் மேல் பட்டியில் தலைப்பு சுருக்கப்பட்ட நிலையில் திறக்கப்படும். அதைக் காண்பிக்க மேல்நோக்கி நகர்த்தவும்</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">ஆன்</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">ஆஃப்</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">தோற்றம், அளவு மற்றும் பட்டன்கள்</string>
   <string name="morphe_glass_navigation_bar_category_look">தோற்றம்</string>
   <string name="morphe_glass_navigation_bar_category_size">அளவு மற்றும் இடம்</string>
   <string name="morphe_glass_navigation_bar_category_buttons">பொத்தான்கள்</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">சாயமிடப்பட்டது</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">மங்கலான கண்ணாடி</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">மேல் பட்டியில் உள்ள முகப்பு தாவல்கள்</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">முகப்பு ஃபீட் தாவல்கள் மெனுவிற்கும் அவதாரிற்கும் இடையே உள்ள ஒரு கேப்சூலில் உள்ளன</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">முகப்பு ஃபீட் தாவல்கள் மெனுவிற்கும் அவதாரிற்கும் இடையில் உள்ளன</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">ஹோம் ஃபீட் டேப்கள் மேல் பட்டிற்கு கீழே உள்ளன</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">கிளாஸ் டேப்கள்</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">ஹோம் டேப்கள் ஒரு கிளாஸ் கேப்சூலில் உள்ளன, தேர்ந்தெடுக்கப்பட்ட டேபில் ஒரு பில் வடிவம் இருக்கும்</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">ஹோம் டேப்கள் சாதாரணமானவை, தேர்ந்தெடுக்கப்பட்ட டேபிற்கு கீழே ஒரு கோடு இருக்கும்</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">மேல் தாவல்களின் உயரம்</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">முகப்பு தாவல்களைச் சுற்றியுள்ள கண்ணாடியை உயரமாகவோ அல்லது குட்டையாகவோ மாற்றுகிறது</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">முகப்பு தாவல்களை உயரமாகவோ அல்லது குட்டையாகவோ மாற்றுகிறது. அவற்றின் லேபிள்களுக்குத் தேவையான அளவு உயரம் அவை கொண்டிருக்கும்</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">மேல் தாவல்களின் அகலம்</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">முகப்பு தாவல்களை மையத்தை நோக்கி குறுகியதாக்குகிறது</string>
   <string name="morphe_glass_navigation_bar_width_title">அகலம்</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">ஸ்கிரீன்ஷாட் பாப்அப்பை முடக்கு</string>
   <string name="morphe_disable_screenshot_popup_summary">ஸ்கிரீன்ஷாட் எடுக்கும்போது தோன்றும் பாப்அப்பை முடக்குகிறது</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">முகப்பு தேடல் பட்டை உரை</string>
+  <string name="morphe_search_bar_text_summary">முகப்பின் மேலே உள்ள தேடல் பட்டையில் உள்ள உரை. Reddit-இன் உரையைப் பயன்படுத்த இதை காலியாக விடவும்</string>
   <string name="morphe_search_bar_height_title">முகப்புத் தேடல் பட்டையின் உயரம்</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (இயல்புநிலை)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">பின்னணியில் இயங்குகிறது</string>
   <string name="morphe_video_background_text">வீடியோவிற்குத் திரும்ப தட்டவும்</string>
   <string name="morphe_video_background_pause">இடைநிறுத்து</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">\'உங்களுக்கான வீடியோக்கள்\' அலமாரியை மறைக்கவும்</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">பார்த்த பதிவுகளை மறைக்கவும்</string>
   <string name="morphe_hide_viewed_posts_summary">இது ஆன் செய்யப்பட்டுள்ளபோது நீங்கள் பார்த்த பதிவுகள், அடுத்த முறை முகப்பு, பின்தொடருபவர்கள் அல்லது பிரபலமான ஃபீட் ஏற்றப்படும் போது விடுபடும். புதிய பதிவுகள் இல்லாத பக்கங்கள் ஒரு பதிவை வைத்திருக்கும், இதனால் ஃபீட் தொடர்ந்து ஏற்றப்படும். பார்த்த பதிவுகளின் பட்டியல் உங்கள் சாதனத்திலேயே இருக்கும், மேலும் ஆஃப் என்பதைத் தேர்ந்தெடுப்பதன் மூலம் அதை அழிக்கலாம்</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">ஃபீட் மற்றும் பதிவு கார்டுகள்</string>
   <string name="morphe_appearance_post_cards_screen_summary">கார்டு ஸ்டைல், உருண்டையான கார்டுகள், மீடியா அளவு மற்றும் டேப்லெட் கிரிட்</string>
   <string name="morphe_appearance_section_shapes_title">வடிவங்கள் மற்றும் உரை</string>
-  <string name="morphe_appearance_shapes_screen_summary">மூலைகள், அவதாரங்கள் மற்றும் தலைப்புகள்</string>
+  <string name="morphe_appearance_shapes_screen_summary">மூலைகள், அவதாரங்கள், தலைப்புகள் மற்றும் லோடிங்</string>
   <string name="morphe_appearance_section_theme_title">தீம்</string>
   <string name="morphe_appearance_theme_screen_summary">தீம்கள், முன்னோட்டம் மற்றும் வண்ணங்கள்</string>
   <string name="morphe_app_downgrade_dialog_message">"இந்த Reddit நிறுவல் &lt;b&gt;%1$s&lt;/b&gt;-லிருந்து &lt;b&gt;%2$s&lt;/b&gt;-க்குக் குறைக்கப்பட்டுள்ளது

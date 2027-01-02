@@ -584,6 +584,9 @@ Info: Werk moontlik nie op regstreekse uitsendings nie"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Duimgrootte</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Pas by soekbalk</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Oorspronklike grootte</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Aparte volle skerm-duimgrootte</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Gebruik \'n ander duimgrootte in volle skerm</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Volle skerm-duimgrootte</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Deaktiveer presiese soekgebaar</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Deaktiveer die presiese soekmodus wat geaktiveer word wanneer jy aan die soekbalk trek</string>
@@ -1923,6 +1926,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_hide_shorts_ai_button_title">Versteek AI knoppie</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Verberg \'Outomaties gedub\'-etiket</string>
   <string name="morphe_hide_shorts_category_title">Verberg Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Verberg \'Verdien kommissie\'-etiket</string>
   <string name="morphe_hide_shorts_effect_button_title">Verberg effek-knoppie</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Verberg videoskakel-etiket</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Verwyder die verwante volledige clip-pil bo die Shorts-titel</string>
@@ -1938,6 +1942,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Verberg Like-knoppie se fonteinanimasie</string>
   <string name="morphe_hide_shorts_location_label_title">Verberg liggingsetiket</string>
+  <string name="morphe_hide_shorts_new_label_title">Verberg Nuut-etiket</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Verberg \'Nuwe plasings\'-knoppie</string>
   <string name="morphe_hide_shorts_notifications_title">Steek weg in stootkennisgewings</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Verberg oorleg-knoppies wanneer gepouseer</string>
@@ -1950,6 +1955,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_hide_shorts_subscriptions_title">Verberg in Inskrywingsvoer</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Verberg \'Koop Super Dankie\'-knoppie</string>
   <string name="morphe_hide_shorts_tagged_products_title">Verberg gemerkte produkte</string>
+  <string name="morphe_hide_shorts_trending_label_title">Verberg Trending-etiket</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Verberg Komende-knoppie</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Verberg \'Gebruik hierdie klank\'-knoppie</string>
   <string name="morphe_hide_shorts_use_template_button_title">Verberg \'Gebruik hierdie sjabloon\'-knoppie</string>
@@ -2192,6 +2198,8 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_ryd_feed_likes_entry_count">Like-telling</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Like-persentasie</string>
   <string name="morphe_ryd_feed_likes_entry_both">Like-telling en -persentasie</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Steek onnuutgehoute in video-aksiebalk weg</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Steek die onnuutgehoute-telling van die \"Onnuutgehou\"-knoppie weg. Die minimalistiese uitleg steek ook die nuutgehoute-telling weg, aangesien YouTube geen tellings daar wys nie. Onnuutgehoute word steeds in die video-beskrywing gewys</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Afkeure</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Aktiveer gradiënt-laaiskerm</string>
   <string name="morphe_gradient_loading_screen_summary">Wys \'n gradiënt agtergrond op die laaiskerm in plaas van \'n soliede kleur</string>
+  <string name="morphe_seekbar_color_preset_title">Soekbalkkleur-voorkonfigurasie</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Pasgemaak</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Rooi</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Blou</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Blou / Teal</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Blougroen</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Pers</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Amber</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Wit</string>
   <string name="morphe_seekbar_custom_color_title">Aktiveer pasgemaakte soekbalkkleur</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Die kleur van die video-vorderingbalk, wat standaard rooi is</string>
   <string name="morphe_seekbar_custom_color_invalid">Ongeldige soekbalkkleurwaarde</string>

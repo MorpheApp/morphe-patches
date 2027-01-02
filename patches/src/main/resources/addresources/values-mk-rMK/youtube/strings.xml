@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Големина на показачот</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Прилагоди на лентата за потрага</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Оригинална големина</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Одвоена големина на копчето за целоекрански режим</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Користете различна големина на копчето во целоекрански режим</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Големина на копчето за целоекрански режим</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Оневозможете гест за прецизно премотување</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Ја исклучува прецизната гестикулација за премотување која се активира кога ќе го повлечете лентата за премотување</string>
@@ -1923,6 +1926,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_ai_button_title">Скриј копче со вештачка интелигенција</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Скриј ознака \"Автоматски дублиран\"</string>
   <string name="morphe_hide_shorts_category_title">Скријте Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Скриј ја ознаката \"Заработува провизија\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Скриј копче за ефект</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Скриј ознака за линк до видео</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Отстранете ја поврзаната пилула за видео во целост над насловот на Shorts</string>
@@ -1938,6 +1942,7 @@ Second \"item\" text"</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Скриј анимација на фонтаната „Допада ми се“</string>
   <string name="morphe_hide_shorts_location_label_title">Скриј ознака за локација</string>
+  <string name="morphe_hide_shorts_new_label_title">Скриј ја ознаката „Ново“</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Скриј копче \"Нови објави\"</string>
   <string name="morphe_hide_shorts_notifications_title">Скриј во push известувањата</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Скриј копчиња за пауза</string>
@@ -1950,6 +1955,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_subscriptions_title">Прикријте во feed-от со претплати</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Скриј копче \"Купи Super Thanks\"</string>
   <string name="morphe_hide_shorts_tagged_products_title">Прикриј означени производи</string>
+  <string name="morphe_hide_shorts_trending_label_title">Скриј ја ознаката „Во тренд“</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Скриј копче „Скоро“</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Скриј копче \"Користи овој звук\"</string>
   <string name="morphe_hide_shorts_use_template_button_title">Скриј копче \"Користи овој шаблон\"</string>
@@ -2192,6 +2198,8 @@ Second \"item\" text"</string>
   <string name="morphe_ryd_feed_likes_entry_count">Број на лајкови</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Процент на лајкови</string>
   <string name="morphe_ryd_feed_likes_entry_both">Број и процент на лајкови</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Скриј ги несимпатиите во лентата за акции на видеото</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Го крие бројот на несимпатии на копчето за несимпатии. Minimal распоредот го крие и бројот на симпатии, бидејќи YouTube не прикажува бројчеви таму. Несимпатиите сè уште се прикажани во описот на видеото</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Несимпатии</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Second \"item\" text"</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Вклучи градиентен екран за вчитување</string>
   <string name="morphe_gradient_loading_screen_summary">Прикажува градиентна позадина на екранот за вчитување наместо еднобојна</string>
+  <string name="morphe_seekbar_color_preset_title">Претпоставена боја на Seekbar</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">По нарачка</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Црвена</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Сина</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Сина / Тегн</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Тегн</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Виолетова</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Јантарева</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Бела</string>
   <string name="morphe_seekbar_custom_color_title">Вклучи прилагодена боја на лентата за премотување</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Бојата на лентата за напредок на видеото, која по стандард е црвена</string>
   <string name="morphe_seekbar_custom_color_invalid">Невалидна вредност за боја на лентата за премотување</string>

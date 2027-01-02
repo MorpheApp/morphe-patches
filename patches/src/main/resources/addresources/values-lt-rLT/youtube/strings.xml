@@ -584,6 +584,9 @@ Informacija: gali neveikti tiesioginių transliacijų atveju"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Žymeklio dydis</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Pritaikyti prie ieškimo juostos</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Originalus dydis</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Atskirus visos ekrano reguliatoriaus žymeklio dydį</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Naudoti kitą žymeklio dydį visam ekranui</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Viso ekrano žymeklio dydis</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Išjungti tikslaus perėjimo gestą</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Išjungia tikslaus perėjimo režimą, kuris įsijungia patraukus slankiklį aukštyn</string>
@@ -1923,6 +1926,7 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_hide_shorts_ai_button_title">Slėpti AI mygtuką</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Slėpti etiketę „Automatinis įgarsinimas“</string>
   <string name="morphe_hide_shorts_category_title">Slėpti „Shorts“</string>
+  <string name="morphe_hide_shorts_commission_label_title">Slėpti etiketę \"Uždirba komisinius\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Slėpti efekto mygtuką</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Slėpti vaizdo įrašo nuorodos etiketę</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Pašalinkite virš Shorts pavadinimo esantį susijusį pilno ilgio klipo žymeklį</string>
@@ -1938,6 +1942,7 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Slėpti „Patinka“ mygtuko fontano animaciją</string>
   <string name="morphe_hide_shorts_location_label_title">Slėpti vietos etiketę</string>
+  <string name="morphe_hide_shorts_new_label_title">Slėpti etiketę \"Nauja\"</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Slėpti mygtuką „Nauji įrašai“</string>
   <string name="morphe_hide_shorts_notifications_title">Slėpti stumiamose pranešimuose</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Slėpti pristabdytos perdangos mygtukus</string>
@@ -1950,6 +1955,7 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_hide_shorts_subscriptions_title">Slėpti prenumeratų srautuose</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Slėpti mygtuką „Pirkti „Super Thanks““</string>
   <string name="morphe_hide_shorts_tagged_products_title">Slėpti pažymėtus produktus</string>
+  <string name="morphe_hide_shorts_trending_label_title">Slėpti etiketę \"Populiariausi\"</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Slėpti mygtuką „Būsimas“</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Slėpti mygtuką „Naudoti šį garsą“</string>
   <string name="morphe_hide_shorts_use_template_button_title">Slėpti mygtuką „Naudoti šį šabloną“</string>
@@ -2192,6 +2198,8 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_ryd_feed_likes_entry_count">Patikų skaičius</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Patikų procentas</string>
   <string name="morphe_ryd_feed_likes_entry_both">Patikų skaičius ir procentas</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Slėpti nemėgimų skaičių vaizdo įrašo veiksmų juostoje</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Slėpia nemėgimų skaičių prie „Nemėgti“ mygtuko. Minimalistinis išdėstymas taip pat slėpia patinkimų skaičių, nes „YouTube“ ten jų nerodo. Nemėgimai vis tiek rodomi vaizdo įrašo aprašyme</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Nemėgések</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Įjungti gradiento įkėlimo ekraną</string>
   <string name="morphe_gradient_loading_screen_summary">Įkėlimo ekrane rodo gradiento foną vietoj vientisos spalvos</string>
+  <string name="morphe_seekbar_color_preset_title">Perwindingo juostos spalvų išankstinis nustatymas</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Pasirinktinis</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Raudona</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Mėlyna</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Mėlyna / Gaidulinė</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Gaidulinė</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Violetinė</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Gintarinė</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Balta</string>
   <string name="morphe_seekbar_custom_color_title">Įjungti pasirinktinę slankiklio spalvą</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Vaizdo įrašo eigos juostos spalva, kuri pagal nutylėjimą yra raudona</string>
   <string name="morphe_seekbar_custom_color_invalid">Neteisinga slankiklio spalvos reikšmė</string>

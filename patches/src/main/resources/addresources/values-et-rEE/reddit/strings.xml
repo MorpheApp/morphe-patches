@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Peidab Reddit vastuste eelvaate otsingutulemuste ülaosas</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Peida \"Küsi\" nupp</string>
-  <string name="morphe_hide_ask_button_summary">Peidab otsinguribalt nupu Küsi</string>
+  <string name="morphe_hide_ask_button_summary">Peidab otsinguribalt nuppu \"Küsi\" ja otsingutulemustest vahekaardet \"Küsi\"</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, botid ja kinnitatud kommentaarid</string>
   <string name="morphe_automoderator_comments_entry_show">Kuva</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Tühjenda</string>
   <string name="morphe_post_card_buttons_entry_color">Värv</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Vormide ja pealkirjade eelvaade</string>
+  <string name="morphe_shapes_preview">Kujundite, pealkirjade ja laadimisanimatsiooni eelvaade</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Nurga stiil</string>
   <string name="morphe_corner_style_summary">Kui ümarad on kastid, pildid, lehed ja menüüd. Ringid ja kapselnupud jäävad samaks</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit vaikeväärtus</string>
   <string name="morphe_title_style_entry_larger">Suurem</string>
   <string name="morphe_title_style_entry_expressive">Ekspressiivne</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Laadimise stiil</string>
+  <string name="morphe_loading_style_summary">Animatsioon, mida kuvatakse lehtede laadimise või värskendamise ajal</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit vaikeväärtus</string>
+  <string name="morphe_loading_style_entry_expressive">Ekspressiivne</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Vahelehe stiil</string>
+  <string name="morphe_tab_style_summary">Kuidas vahelehed näevad välja, näiteks kodakuleväljal, postituskastis ja profiilides. \"Täidetud\" asetab valitud vahelehe tahokeetisse ja teised pehmetesse kastidesse. \"Klaasvahelehed\" asetab kodakulevälja vahelehed klaasikapslisse, kui need on ülalribas</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit vaikeväärtus</string>
+  <string name="morphe_tab_style_entry_filled">Täidetud</string>
+  <string name="morphe_tab_style_entry_glass">Klaasist vahelehed</string>
+  <string name="morphe_tab_style_entry_glass_filled">Klaasvahelehed, täidetud</string>
+  <string name="morphe_tab_style_glass_note">Kuvatakse koos kodakulevälja vahelehtedega ülalribas. Klaasi iseomadused, nagu värv, efekt ja sära, on määratud ribastiilis</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Postitusnupu stiil</string>
+  <string name="morphe_post_button_style_summary">Kuidas postituste all olevad nupud näevad välja. \"Joined\" grupeerib need väikeste vahemikega. \"Tonal\" täidab need pehmeke aksentsvärviga, ka piltede kohal</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit vaikeväärtus</string>
+  <string name="morphe_post_button_style_entry_joined">Liitud</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Liitud, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kvaliteetsed avatarid</string>
   <string name="morphe_high_quality_avatars_summary">Kuvab kasutajate avatarid täislahendusega</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Vastuse postitamine ebaõnnestus</string>
   <string name="morphe_comment_emoji_reply_more">Rohkem emojit</string>
   <string name="morphe_comment_emoji_reply_sent">Vastatud %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Peida riiul \"Videod sulle\"</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Peida voo lõpu teavitus</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Peidab teavitused rohkemate postituste sirvimiseks Jälgimise ja Uudiste voode lõpus</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Säilita feedi positsioon</string>
   <string name="morphe_keep_feed_position_summary">Hoiab voo pärast postituse, pildi või video sulgemist samas kohas, selle asemel et liigutada avatud postitus üles</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Kokkupressitud lehekülje päised</string>
   <string name="morphe_collapsed_page_headers_summary">Kogukonnad, kohandatud vood ja profiilid avanevad nii, et päis on ahendatud ülemisele ribale. Nähtavaks tõstmiseks rullige üles</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Sees</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Väljas</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Välimus, suurus ja nupud</string>
   <string name="morphe_glass_navigation_bar_category_look">Välimus</string>
   <string name="morphe_glass_navigation_bar_category_size">Suurus ja asukoht</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Nupud</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Toonatud</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Matine</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Avalehe vahelehed ülarisribas</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Avalehe voo vahelehed on kapslis menüü ja avatari vahel</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Avalehe voo vahekuplad on menüü ja avatari vahel</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Avalehe voo vahekaardid asuvad ülariba all</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Klaasist vahelehed</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Avalehe vahekaardid asuvad klaasikapslis, kus valitud vahekaart on märgitud kapsli kujuliselt</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Avalehe vahekaardid on lihtsad ja valitud vahekaart on märgitud alljoonega</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Ülemiste vahelehtede kõrgus</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Muudab avalehe vahekaartide ümber oleva klaasi kõrgemaks või madalamaks</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Muudab avalehe vahekuplad kõrgemaks või madalamaks. Need jäävad piisavalt kõrgedeks, et nende märgid oleks nähtavad</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Ülemiste vahelehtede laius</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Koondab avalehe vahelehed keskosa suunas</string>
   <string name="morphe_glass_navigation_bar_width_title">Laius</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Keela ekranipildi hüpikaken</string>
   <string name="morphe_disable_screenshot_popup_summary">Keelab hüpikaken, mis ilmub ekranipildi tegemisel</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Avalehe otsinguriba tekst</string>
+  <string name="morphe_search_bar_text_summary">Tekst avalehe ülaosas asuvas otsinguribas. Jätke see tühjaks, et kasutada Redditi teksti</string>
   <string name="morphe_search_bar_height_title">Avalehe otsinguriba kõrgus</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (vaikeseade)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Seda ei saa rakenduses pöörata. See taastub ainult rakenduse andmete tühistam
   <string name="morphe_video_background_title">Mängib taustal</string>
   <string name="morphe_video_background_text">Puuduta, et naasta video juurde</string>
   <string name="morphe_video_background_pause">Peata</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Peida riiul \"Videod sulle\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Peida vaadatud postitusi</string>
   <string name="morphe_hide_viewed_posts_summary">Selle sisselülitatud oleku ajal vaadatud postitused jäetakse avalehe, jälgitavate või populaarsete voogude järgmisel laadimisel välja. Lehed, millel pole uusi postitusi, säilitavad ühe postituse, et voog jätkuks laadimist. Vaadatud postituste nimekiri jääb sinu seadmesse ja valik \"Väljas\" tühistab selle</string>
@@ -900,7 +919,7 @@ Seda ei saa rakenduses pöörata. See taastub ainult rakenduse andmete tühistam
   <string name="morphe_appearance_section_post_cards_title">Voog ja postituste kaardid</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kaardi stiil, ümarad kaardid, meediumi suurus ja tahvli ruudustik</string>
   <string name="morphe_appearance_section_shapes_title">Vormid ja tekst</string>
-  <string name="morphe_appearance_shapes_screen_summary">Nurgad, avatarid ja pealkirjad</string>
+  <string name="morphe_appearance_shapes_screen_summary">Nurgad, avatarid, pealkirjad ja laadimine</string>
   <string name="morphe_appearance_section_theme_title">Teema</string>
   <string name="morphe_appearance_theme_screen_summary">Teemad, eelvaade ja värvid</string>
   <string name="morphe_app_downgrade_dialog_message">"Selle Reddit'i installatsiooni versioon on alandatud versioonist &lt;b&gt;%1$s&lt;/b&gt; versioonile &lt;b&gt;%2$s&lt;/b&gt;

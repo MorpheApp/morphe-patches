@@ -584,6 +584,9 @@ Discord アカウントでのログインが必要です"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">つまみのサイズ</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">シークバーに合わせる</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">元のサイズ</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">全画面表示のサムネイルサイズを分ける</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">全画面表示で別のサムネイルサイズを使用します</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">全画面表示のサムネイルサイズ</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">精密シーク ジェスチャーを無効化</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">シークバーを上にスワイプすると有効になる「再生位置の細かい調整」モードを無効にします</string>
@@ -1923,6 +1926,7 @@ Automotive レイアウト
   <string name="morphe_hide_shorts_ai_button_title">AI ボタンを非表示</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">「オートダビング」ラベルを非表示</string>
   <string name="morphe_hide_shorts_category_title">ショートを非表示</string>
+  <string name="morphe_hide_shorts_commission_label_title">「手数料を獲得」ラベルを非表示</string>
   <string name="morphe_hide_shorts_effect_button_title">効果ボタンを非表示</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">関連動画へのリンクを非表示</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">ショートのタイトルの上にある、関連するフルレングス動画のチップを削除します</string>
@@ -1938,6 +1942,7 @@ Automotive レイアウト
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">高評価ボタンの噴水アニメーションを非表示</string>
   <string name="morphe_hide_shorts_location_label_title">位置情報ラベルを非表示</string>
+  <string name="morphe_hide_shorts_new_label_title">「新着」ラベルを非表示</string>
   <string name="morphe_hide_shorts_new_posts_button_title">「新しい投稿」ボタンを非表示</string>
   <string name="morphe_hide_shorts_notifications_title">プッシュ通知で非表示</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">一時停止オーバーレイのボタンを非表示</string>
@@ -1950,6 +1955,7 @@ Automotive レイアウト
   <string name="morphe_hide_shorts_subscriptions_title">登録チャンネル フィードで非表示</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">「Super Thanks を購入する」ボタンを非表示</string>
   <string name="morphe_hide_shorts_tagged_products_title">タグ付けされた商品を非表示</string>
+  <string name="morphe_hide_shorts_trending_label_title">「トレンド」ラベルを非表示</string>
   <string name="morphe_hide_shorts_upcoming_button_title">今後の動画ボタンを非表示</string>
   <string name="morphe_hide_shorts_use_sound_button_title">「このサウンドを使用する」ボタンを非表示</string>
   <string name="morphe_hide_shorts_use_template_button_title">「このテンプレートを使用する」ボタンを非表示</string>
@@ -2192,6 +2198,8 @@ Automotive レイアウト
   <string name="morphe_ryd_feed_likes_entry_count">高評価数</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">高評価率</string>
   <string name="morphe_ryd_feed_likes_entry_both">高評価数と高評価率</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">ビデオアクションバーの低評価数を非表示にする</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">低評価ボタンの低評価数を非表示にします。Minimalレイアウトでは、YouTubeがカウントを表示しないため、高評価数も非表示になります。低評価数は引き続きビデオの説明欄に表示されます</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">低評価数</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Automotive レイアウト
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">グラデーションの読み込み画面を有効化</string>
   <string name="morphe_gradient_loading_screen_summary">読み込み画面の背景を、「単色の背景」から「グラデーションの背景」に変更します</string>
+  <string name="morphe_seekbar_color_preset_title">シークバーの色のプリセット</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">カスタム</string>
+  <string name="morphe_seekbar_color_preset_entry_red">赤</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">青</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">青 / ティール</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">ティール</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">紫</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">アンバー</string>
+  <string name="morphe_seekbar_color_preset_entry_white">ホワイト</string>
   <string name="morphe_seekbar_custom_color_title">シークバーの色のカスタマイズを有効化</string>
   <string name="morphe_seekbar_custom_color_ai_hint">動画の進行状況バーの色です。デフォルトは赤色です</string>
   <string name="morphe_seekbar_custom_color_invalid">シークバーの色の値が無効です</string>

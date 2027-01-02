@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Oculta la vista prèvia de Reddit Answers a la part superior dels resultats de cerca</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Ocultar el botó de Preguntar</string>
-  <string name="morphe_hide_ask_button_summary">Oculta el botó de Preguntar a la barra de cerca</string>
+  <string name="morphe_hide_ask_button_summary">Amaga el botó Pregunta a la barra de cerca i la pestanya Pregunta als resultats de la cerca</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bot i comentaris fixats</string>
   <string name="morphe_automoderator_comments_entry_show">Mostrar</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Transparent</string>
   <string name="morphe_post_card_buttons_entry_color">Color</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Previsualització de les formes i els títols</string>
+  <string name="morphe_shapes_preview">Vista prèvia de les formes, els títols i l\'animació de càrrega</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Estil de la cantonada</string>
   <string name="morphe_corner_style_summary">Què tan arrodonides són les caixes, les imatges, els fulls i els menus. Els cercles i els botons tip píula es mantenen igual</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Per defecte de Reddit</string>
   <string name="morphe_title_style_entry_larger">Més gran</string>
   <string name="morphe_title_style_entry_expressive">Expressiu</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Estil de càrrega</string>
+  <string name="morphe_loading_style_summary">L\'animació que es mostra mentre les pàgines es carreguen o s\'actualitzen</string>
+  <string name="morphe_loading_style_entry_reddit">Per defecte de Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">Expressiu</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Estil de pestanyes</string>
+  <string name="morphe_tab_style_summary">Com es veuen les pestanyes, per exemple a l\'Inici, a l\'Entrada i als perfils. L\'opció \"Omplida\" posa la pestanya seleccionada en una píxula sòlida i les altres en caixes suaus. Les \"Pestanyes de vidre\" posen les pestanyes de l\'Inici en una càpsula de vidre quan estan a la barra superior</string>
+  <string name="morphe_tab_style_entry_reddit">Predeterminat de Reddit</string>
+  <string name="morphe_tab_style_entry_filled">Omplida</string>
+  <string name="morphe_tab_style_entry_glass">Pestanyes de vidre</string>
+  <string name="morphe_tab_style_entry_glass_filled">Pestanyes de vidre, omplides</string>
+  <string name="morphe_tab_style_glass_note">S\'estala amb les pestanyes de l\'Inici a la barra superior. El vidre en si, com el seu color, l\'efecte i la brillantor, es configura a l\'Estil de la barra</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Estil del botó de publicar</string>
+  <string name="morphe_post_button_style_summary">Com es veuen els botons sota els posts. L\'opció \"Joined\" els agrupa amb espais petits. L\'opció \"Tonal\" també els omple amb un color d\'accent suau, incloent-hi sobre les imatges</string>
+  <string name="morphe_post_button_style_entry_reddit">Per defecte de Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">Joined</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Joined, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatars d\'alta qualitat</string>
   <string name="morphe_high_quality_avatars_summary">Mostra els avatars dels usuaris en resolució completa</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">No s\'ha pogut publicar la resposta</string>
   <string name="morphe_comment_emoji_reply_more">Més emojis</string>
   <string name="morphe_comment_emoji_reply_sent">S\'ha respondu a %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Ocultar la prestatgeria \"Vídeos per a tu\"</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Amaga l\'avís de final del feed</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Amaga els avisos per navegar per més publicacions al final dels feeds de Seguint i Notícies</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Mantenir la posició del feed</string>
   <string name="morphe_keep_feed_position_summary">Manté el feed a la mateixa posició després de tancar una publicació, imatge o vídeo, en lloc de moure la publicació oberta a la part superior</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Capçaleres de pàgina replegades</string>
   <string name="morphe_collapsed_page_headers_summary">Les comunitats, els feeds personalitzats i els perfils s\'obren amb la capçalera replegada a la barra superior. Desplaça\'t cap amunt per mostrar-la</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Activat</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Desactivat</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Aspecte, mida i botons</string>
   <string name="morphe_glass_navigation_bar_category_look">Aspect</string>
   <string name="morphe_glass_navigation_bar_category_size">Mida i posició</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Botons</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Tintat</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Esmerilat</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Pestanyes d\'inici a la barra superior</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Les pestanyes del feed d\'Inici estan en una càpsula entre el menú i l\'avatar</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Les pestanyes del feed d\'Inici estan entre el menú i l\'avatar</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Les pestanyes del feed d\'Inici estan sota la barra superior</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Pestanyes de vidre</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Les pestanyes d\'Inici estan en una càpsula de vidre amb una píndola a la pestanya seleccionada</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Les pestanyes d\'Inici són senzilles, amb una línia sota la pestanya seleccionada</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Alçada de les pestanyes superiors</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Fa que el vidre al voltant de les pestanyes d\'Inici sigui més alt o més baix</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Fa que les pestanyes d\'Inici siguin més altes o més baixes. Es mantenen prou altes per a les seves etiquetes</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Amplada de les pestanyes superiors</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Estrecha les pestanyes d\'Inici cap al centre</string>
   <string name="morphe_glass_navigation_bar_width_title">Amplada</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Desactivar la finestra emergent de captures de pantalla</string>
   <string name="morphe_disable_screenshot_popup_summary">Desactiva la finestra emergent que apareix quan es fa una captura de pantalla</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Text de la barra de cerca d\'Inici</string>
+  <string name="morphe_search_bar_text_summary">El text de la barra de cerca a la part superior de l\'Inici. Deixa\'l buit per utilitzar el text de Reddit</string>
   <string name="morphe_search_bar_height_title">Alçada de la barra de cerca de l\'inici</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (per defecte)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Això no es pot desactivar des de l'aplicació. Només es pot revertir eliminant
   <string name="morphe_video_background_title">S\'està reproduint en segon pla</string>
   <string name="morphe_video_background_text">Toca per tornar al vídeo</string>
   <string name="morphe_video_background_pause">Pausa</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Ocultar la prestatgeria \"Vídeos per a tu\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Ocultar publicacions vistes</string>
   <string name="morphe_hide_viewed_posts_summary">Les publicacions que hagi vist mentre aquesta opció estigui activada es deixaran fora la propera vegada que es carregui el feed d\'Inici, Seguint o Popular. Les pàgines sense publicacions noves en conservaran una, perquè el feed segueixi carregant. La llista de publicacions vistes es manté al vostre dispositiu, i triar \"Desactivat\" l\'esborra</string>
@@ -900,7 +919,7 @@ Això no es pot desactivar des de l'aplicació. Només es pot revertir eliminant
   <string name="morphe_appearance_section_post_cards_title">Feed i targetes de publicacions</string>
   <string name="morphe_appearance_post_cards_screen_summary">Estil de les targetes, targetes arrodonides, mida del contingut multimèdia i graella de tauleta</string>
   <string name="morphe_appearance_section_shapes_title">Formes i text</string>
-  <string name="morphe_appearance_shapes_screen_summary">Cantons, avatars i títols</string>
+  <string name="morphe_appearance_shapes_screen_summary">Canteres, avatars, títols i càrrega</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Temes, vista prèvia i colors</string>
   <string name="morphe_app_downgrade_dialog_message">"Aquesta instal·lació de Reddit s'ha degradat de &lt;b&gt;%1$s&lt;/b&gt; a &lt;b&gt;%2$s&lt;/b&gt;

@@ -584,6 +584,9 @@ Upozornění: Možná nebude fungovat u živých přenosů"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Velikost ukazatele</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Přizpůsobit posuvníku</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Původní velikost</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Oddělená velikost posuvníku v celoplošném režimu</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">V celoplošném režimu použít jinou velikost posuvníku</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Velikost posuvníku v celoplošném režimu</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Zakázat přesné gesto pro vyhledávání</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Zakáže režim přesného vyhledávání, který se aktivuje při vytáhnutí ukazatele hledání</string>
@@ -1923,6 +1926,7 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_hide_shorts_ai_button_title">Skrýt tlačítko AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Skrýt označení \'Automaticky dabován\'</string>
   <string name="morphe_hide_shorts_category_title">Skrýt Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Skrýt štítek \"Získává provizi\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Skrýt tlačítko efektu</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Skrýt popisek odkazu na video</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Odstranit související pilulku s videem v plné délce nad názvem Shorts</string>
@@ -1938,6 +1942,7 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Skrýt efekt fontány u tlačítka To se mi líbí</string>
   <string name="morphe_hide_shorts_location_label_title">Skrýt štítek umístění</string>
+  <string name="morphe_hide_shorts_new_label_title">Skrýt štítek Novinka</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Skrýt tlačítko \'Nové příspěvky\'</string>
   <string name="morphe_hide_shorts_notifications_title">Skrýt v push notifikacích</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Skrýt tlačítka pozastaveného překrytí</string>
@@ -1950,6 +1955,7 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_hide_shorts_subscriptions_title">Skrýt v kanálu Odběry</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Skrýt tlačítko \'Koupit Super díky\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">Skrýt označené produkty</string>
+  <string name="morphe_hide_shorts_trending_label_title">Skrýt štítek Trendy</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Skrýt tlačítko Nadcházející</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Skrýt tlačítko \'Použít tento zvuk\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">Skrýt tlačítko \'Použít tuto šablonu\'</string>
@@ -2192,6 +2198,8 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_ryd_feed_likes_entry_count">Počet lajků</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Procento lajků</string>
   <string name="morphe_ryd_feed_likes_entry_both">Počet a procento lajků</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Skrýt dislikes v akciční liště videa</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Skryje počet dislike u tlačítka Dislike. Minimalistické rozvržení také skryje počet like, protože YouTube tam žádné počty nezobrazuje. Dislike jsou stále zobrazeny v popisu videa</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Nelíbí se</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Povolit přechodovou obrazovku načítání</string>
   <string name="morphe_gradient_loading_screen_summary">Zobrazí gradientní pozadí na úvodní obrazovce místo jednobarevného</string>
+  <string name="morphe_seekbar_color_preset_title">Přednastavená barva posuvníku</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Vlastní</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Červená</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Modrá</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Modrá / tyrkysová</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Tyrkysová</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Fialová</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Jantarová</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Bílá</string>
   <string name="morphe_seekbar_custom_color_title">Povolit vlastní barvu posuvníku</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Barva lišty průběhu videa, která je standardně červená</string>
   <string name="morphe_seekbar_custom_color_invalid">Neplatná hodnota barvy posuvníku</string>

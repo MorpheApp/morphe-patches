@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">सर्च नतीजों में सबसे ऊपर Reddit Answers पूर्वावलोकन को छिपाता है</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">पूछें बटन छिपाएँ</string>
-  <string name="morphe_hide_ask_button_summary">सर्च बार में दिखने वाले पूछें बटन को छिपाता है</string>
+  <string name="morphe_hide_ask_button_summary">सर्च बार में Ask बटन और सर्च रिज़ल्ट में Ask टैब को छुपाता है</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, बॉट और पिन किए गए कमेंट्स</string>
   <string name="morphe_automoderator_comments_entry_show">दिखाएँ</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">साफ़ करें</string>
   <string name="morphe_post_card_buttons_entry_color">रंगीन</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">आकृतियों और शीर्षकों का पूर्वावलोकन</string>
+  <string name="morphe_shapes_preview">आकृतियों, शीर्षकों और लोडिंग एनीमेशन का पूर्वावलोकन</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">कॉर्नर स्टाइल</string>
   <string name="morphe_corner_style_summary">बॉक्स, तस्वीरें, शीट और मेनू कितने गोल हैं। सर्कल और पिल बटन वैसे ही रहते हैं</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit डिफ़ॉल्ट</string>
   <string name="morphe_title_style_entry_larger">बड़ा</string>
   <string name="morphe_title_style_entry_expressive">अभिव्यंजक</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">लोडिंग स्टाइल</string>
+  <string name="morphe_loading_style_summary">पेज लोड या रिफ्रेश होते समय दिखाया जाने वाला एनीमेशन</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit डिफ़ॉल्ट</string>
+  <string name="morphe_loading_style_entry_expressive">अभिव्यंजक</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">टैब स्टाइल</string>
+  <string name="morphe_tab_style_summary">टैब कैसे दिखते हैं, जैसे कि होम, इनबॉक्स और प्रोफाइल पर। Filled चयनित टैब को एक ठोस पिल में और अन्य को सॉफ्ट बॉक्स में रखता है। Glass tabs होम टैब को ग्लास कैप्सूल पर रखता है जब वे टॉप बार में होते हैं</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit डिफ़ॉल्ट</string>
+  <string name="morphe_tab_style_entry_filled">भरा हुआ</string>
+  <string name="morphe_tab_style_entry_glass">ग्लास टैब</string>
+  <string name="morphe_tab_style_entry_glass_filled">ग्लास टैब, भरा हुआ</string>
+  <string name="morphe_tab_style_glass_note">टॉप बार में होम टैब के साथ दिखाई देता है। ग्लास स्वयं, जैसे कि इसका रंग, प्रभाव और चमक, Bar style में सेट किया गया है</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">पोस्ट बटन स्टाइल</string>
+  <string name="morphe_post_button_style_summary">पोस्ट के नीचे के बटन कैसे दिखें। जुड़े हुए समूहों को छोटे अंतराल के साथ रखा गया है। Tonal उन्हें एक सॉफ्ट एक्सेंट कलर से भी भरता है, तस्वीरों के ऊपर भी</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit डिफ़ॉल्ट</string>
+  <string name="morphe_post_button_style_entry_joined">जुड़े हुए</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">जुड़े हुए, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">उच्च गुणवत्ता वाले अवतार</string>
   <string name="morphe_high_quality_avatars_summary">उपयोगकर्ता अवतारों को पूर्ण रिज़ॉल्यूशन में दिखाता है</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">जवाब पोस्ट नहीं किया जा सका</string>
   <string name="morphe_comment_emoji_reply_more">अधिक इमोजी</string>
   <string name="morphe_comment_emoji_reply_sent">%s को जवाब दिया गया</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">\'आपके लिए वीडियो\' शेल्फ छुपाएं</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">फ़ीड के अंत के प्रॉम्प्ट को छुपाएं</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Following और News फ़ीड के अंत में अधिक पोस्ट ब्राउज़ करने के प्रॉम्प्ट को छुपाता है</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">फ़ीड की स्थिति बनाए रखें</string>
   <string name="morphe_keep_feed_position_summary">पोस्ट, छवि या वीडियो बंद करने के बाद फ़ीड को उसी स्थिति में रखता है, खोले गए पोस्ट को ऊपर ले जाने के बजाय</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Collapsed पेज हेडर</string>
   <string name="morphe_collapsed_page_headers_summary">कम्युनिटीज़, कस्टम फ़ीड और प्रोफ़ाइल टॉप बार में हेडर के सिमटने के साथ खुलते हैं। इसे देखने के लिए ऊपर स्क्रॉल करें</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">चालू</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">बंद</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">दिखावट, आकार और बटन</string>
   <string name="morphe_glass_navigation_bar_category_look">लुक</string>
   <string name="morphe_glass_navigation_bar_category_size">आकार और स्थिति</string>
   <string name="morphe_glass_navigation_bar_category_buttons">बटन</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">टिंटेड</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">फ्रॉस्टेड</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">टॉप बार में होम टैब</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">होम फीड टैब मेनू और अवतार के बीच एक कैप्सूल पर हैं</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Home feed टैब मेनू और अवतार के बीच हैं</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">होम फ़ीड टैब टॉप बार के नीचे हैं</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">ग्लास टैब</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">होम टैब एक ग्लास कैप्सूल पर हैं जिसमें चयनित टैब पर एक पिल है</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">होम टैब सादे हैं, जिसमें चयनित टैब के नीचे एक रेखा है</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">टॉप टैब की ऊंचाई</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">होम टैब के आसपास के ग्लास को लंबा या छोटा बनाता है</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Home टैब को और ऊंचा या छोटा बनाता है। वे अपने लेबल के लिए पर्याप्त ऊंचे रहते हैं</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">टॉप टैब की चौड़ाई</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">होम टैब को बीच की ओर संकीर्ण करता है</string>
   <string name="morphe_glass_navigation_bar_width_title">चौड़ाई</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">स्क्रीनशॉट पॉपअप बंद करें</string>
   <string name="morphe_disable_screenshot_popup_summary">स्क्रीनशॉट लेने पर दिखाई देने वाले पॉपअप को बंद करता है</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">होम सर्च बार टेक्स्ट</string>
+  <string name="morphe_search_bar_text_summary">होम के शीर्ष पर सर्च बार में टेक्स्ट। Reddit का टेक्स्ट इस्तेमाल करने के लिए इसे खाली छोड़ दें</string>
   <string name="morphe_search_bar_height_title">होम सर्च बार की ऊंचाई</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (डिफ़ॉल्ट)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">बैकग्राउंड में चल रहा है</string>
   <string name="morphe_video_background_text">वीडियो पर वापस जाने के लिए टैप करें</string>
   <string name="morphe_video_background_pause">रोकें</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">\'आपके लिए वीडियो\' शेल्फ छुपाएं</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">देखे गए पोस्ट छुपाएं</string>
   <string name="morphe_hide_viewed_posts_summary">जब यह ऑन होता है, तो आपके द्वारा देखे गए पोस्ट अगली बार Home, Following या Popular फ़ीड लोड होने पर हटा दिए जाते हैं। जिन पेज पर कोई नया पोस्ट नहीं होता, वहां एक पोस्ट रहता है ताकि फ़ीड लोड होती रहे। देखे गए पोस्ट की सूची आपके डिवाइस पर रहती है, और Off चुनने पर यह साफ़ हो जाती है</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">फ़ीड और पोस्ट कार्ड</string>
   <string name="morphe_appearance_post_cards_screen_summary">कार्ड शैली, गोलाकार कार्ड, मीडिया आकार और टैबलेट ग्रिड</string>
   <string name="morphe_appearance_section_shapes_title">आकार और टेक्स्ट</string>
-  <string name="morphe_appearance_shapes_screen_summary">कोने, अवतार और शीर्षक</string>
+  <string name="morphe_appearance_shapes_screen_summary">कोने, अवतार, शीर्षक और लोडिंग</string>
   <string name="morphe_appearance_section_theme_title">थीम</string>
   <string name="morphe_appearance_theme_screen_summary">थीम, पूर्वावलोकन और रंग</string>
   <string name="morphe_app_downgrade_dialog_message">"इस Reddit इंस्टॉलेशन को &lt;b&gt;%1$s&lt;/b&gt; से घटाकर &lt;b&gt;%2$s&lt;/b&gt; कर दिया गया है

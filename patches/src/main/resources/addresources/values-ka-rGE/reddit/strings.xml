@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">მალავს Reddit-ის პასუხების გადახედვას ძიების შედეგების თავში</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Ask ღილაკის დამალვა</string>
-  <string name="morphe_hide_ask_button_summary">მალავს ღილაკს \"Ask\" საძიებო ზოლში</string>
+  <string name="morphe_hide_ask_button_summary">მალავს ღილაკს \"Ask\" საძიებო ზოლში და ჩანართს \"Ask\" ძიების შედეგებში</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, ბოტი და დამაგრებული კომენტარები</string>
   <string name="morphe_automoderator_comments_entry_show">ჩვენება</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">გამჭვირვალე</string>
   <string name="morphe_post_card_buttons_entry_color">ფერი</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">ფიგურებისა და სათაურების წინასწარი ნახვა</string>
+  <string name="morphe_shapes_preview">ფიგურების, სათაურებისა და ჩატვირთვის ანიმაციის წინასწარი ნახვა</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">კუთხის სტილი</string>
   <string name="morphe_corner_style_summary">რამდენად მომრგვალებულია ჩარჩოები, სურათები, ფურცლები და მენივები. წრეები და კაფსულის ფორმის ღილაკები უცვლელი რჩება</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit-ის სტანდარტი</string>
   <string name="morphe_title_style_entry_larger">უფრო დიდი</string>
   <string name="morphe_title_style_entry_expressive">ექსპრესიული logarithms</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">ჩატვირთვის სტილი</string>
+  <string name="morphe_loading_style_summary">ანიმაცია, რომელიც ჩნდება გვერდების ჩატვირთვის ან განახლების დროს</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit-ის ნაგულისხმევი</string>
+  <string name="morphe_loading_style_entry_expressive">ექსპრესიული</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">ტაბების სტილი</string>
+  <string name="morphe_tab_style_summary">როგორ გამოიყურება ტაბები, მაგალითად მთავარ გვერდზე, შემოსულებში და პროფილებში. „შევსებული“ მონიშნულ ტაბს სრულ სოლიდურ ფორმას სძენს, ხოლო დანარჩენებს რბილ ჩარჩოებს. „შუშის ტაბები“ მთავარი გვერდის ტაბებს შუშის კაფსულაში მოაქცევს, როდესაც ისინი ზედა პანელზეა</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit-ის სტანდარტული</string>
+  <string name="morphe_tab_style_entry_filled">შევსებული</string>
+  <string name="morphe_tab_style_entry_glass">შუშის ტაბები</string>
+  <string name="morphe_tab_style_entry_glass_filled">შუშის ტაბები, შევსებული</string>
+  <string name="morphe_tab_style_glass_note">ჩნდება მთავარი გვერდის ტაბებთან ერთად ზედა პანელზე. თავად შუშის პარამეტრები, როგორიცაა ფერი, ეფექტი და ბზინვარება, განისაზღვრება Bar style-ში</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">პოსტის ღილაკის სტილი</string>
+  <string name="morphe_post_button_style_summary">როგორ გამოიყურება პოსტების ქვემოთ მოცემული ღილაკები. \"Joined\" აჯგუფებს მათ მცირე ინტერვალებით. \"Tonal\" ასევე ავსებს მათ რბილი აქცენტირებული ფერით, სურათების ზემოთაც</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit-ის ნაგარი</string>
+  <string name="morphe_post_button_style_entry_joined">გაერთიანებული</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">გაერთიანებული, ტონალური</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">მაღალი ხარისხის ავატარები</string>
   <string name="morphe_high_quality_avatars_summary">აჩვენებს მომხმარებლის ავატარებს სრული რეზოლუციით</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">პასუხის გაგზავნა ვერ მოხერხდა</string>
   <string name="morphe_comment_emoji_reply_more">მეტი ემოჯი</string>
   <string name="morphe_comment_emoji_reply_sent">უპასუხა %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">დამალეთ პოლკა \"ვიდეოები თქვენთვის\"</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">ფიდის დასრულების შეტყობინების დამალვა</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">მალავს შეტყობინებებს მეტი პოსტის დათვალიერების შესახებ \"Following\" და \"News\" ფიდების ბოლოს</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">შეინარჩუნეთ ფიდის პოზიცია</string>
   <string name="morphe_keep_feed_position_summary">ინარჩუნებს ფიდს იმავე პოზიციაზე პოსტის, სურათის ან ვიდეოს დახურვის შემდეგ, ნაცვლად იმისა, რომ გახსნილი პოსტი გადაიტანოს ზედა ნაწილში</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">გვერდის ჩაკეცილი სათაურები</string>
   <string name="morphe_collapsed_page_headers_summary">კომუნიტეტები, პერსონალიზებული ფიდები და პროფილები იხსნება სათაურის ზედა პანელში ჩაკეცილ მდგომარეობაში. მის საჩვენებლად გადასრიალეთ ზემოთ</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">ჩართულია</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">გამორთულია</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">გარეგნული სახე, ზომა და ღილაკები</string>
   <string name="morphe_glass_navigation_bar_category_look">გარეგნობა</string>
   <string name="morphe_glass_navigation_bar_category_size">ზომა და განლაგება</string>
   <string name="morphe_glass_navigation_bar_category_buttons">ღილაკები</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">გაფერილებული</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">მქრალი</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">მთავარი გვერდის ტაბები ზედა პანელზე</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">მთავარი ფიდის ტაბები განთავსებულია კაფსულაში მენიუსა და ავატარს შორის</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">მთავარი ფიდის ჩანართები განთავსებულია მენიუსა და ავატარებს შორის</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">მთავარი ფიდის ჩანართები ზედა პანელის ქვემოთაა</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Glass ტაბები</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">მთავარი გვერდის ჩანართები განთავსებულია შუშის კაფსულაში, ხოლო არჩეულ ჩანართს აქვს პატარა ინდიკატორი</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">მთავარი გვერდის ტაბები არის ჩვეულებრივი, არჩეულ ტაბს კი ქვემოთ აქვს ხაზი</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">ზედა ჩანართების სიმაღლე</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">აკეთებს მთავარი გვერდის ჩანართების გარშემო არსებულ შუშას უფრო მაღალს ან დაბალს</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">მთავარის ჩანართების სიმაღლის შეცვლა. ისინი რჩებიან საკმარისად მაღალები მათი ეტიკეტებისთვის</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">ზედა ჩანართების სიგანე</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">ავიწროებს მთავარი გვერდის ჩანართებს ცენტრისკენ</string>
   <string name="morphe_glass_navigation_bar_width_title">სიგანე</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">სქრინშოთის ფანჯრის გამორთვა</string>
   <string name="morphe_disable_screenshot_popup_summary">გამორთავს ფანჯარას, რომელიც ჩნდება სქრინშოთის გადაღებისას</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">მთავარის ძებნის პანელის ტექსტი</string>
+  <string name="morphe_search_bar_text_summary">ტექსტი ძებნის პანელში მთავარი გვერდის ზედა ნაწილში. დატოვეთ ცარიელი Reddit-ის ტექსტის გამოსაყენებლად</string>
   <string name="morphe_search_bar_height_title">მთავარი გვერდის ძიების ზოლის სიმაღლე</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (ნაგულისხმევი)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">უკრავს ფონურ რეჟიმში</string>
   <string name="morphe_video_background_text">დააჭირეთ ვიდეოსთან დასაბრუნებლად</string>
   <string name="morphe_video_background_pause">პაუზა</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">დამალეთ პოლკა \"ვიდეოები თქვენთვის\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">ნანახი პოსტების დამალვა</string>
   <string name="morphe_hide_viewed_posts_summary">ამ ფუნქციის ჩართვისას ნანახი პოსტები აღარ გამოჩნდება მთავარი გვერდის, გამოწერების ან პოპულარული ფიდის შემდეგი ჩატვირთვისას. გვერდები, რომლებსაც ახალი პოსტები აღარ აქვთ, შეინარჩუნებენ ერთ პოსტს, რათა ფიდის ჩატვირთვა გაგრძელდეს. ნანახი პოსტების სია ინახება თქვენს მოწყობილობაში, ხოლო ფუნქციის გამორთვა ამ სიას ასუფთავებს</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">ლენტა და პოსტის ბარათები</string>
   <string name="morphe_appearance_post_cards_screen_summary">ბარათის სტილი, მომრგვალებული ბარათები, მედიის ზომა და ტაბლეტის ბადე</string>
   <string name="morphe_appearance_section_shapes_title">ფორმები და ტექსტი</string>
-  <string name="morphe_appearance_shapes_screen_summary">კუთხეები, ავატარები და სათაურები</string>
+  <string name="morphe_appearance_shapes_screen_summary">კუთხეები, ავატარები, სათაურები და ჩატვირთვა</string>
   <string name="morphe_appearance_section_theme_title">თემა</string>
   <string name="morphe_appearance_theme_screen_summary">თემები, გადახედვა და ფერები</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit-ის ეს ინსტალაცია დაქვეითებულია ვერსიიდან &lt;b&gt;%1$s&lt;/b&gt; ვერსიამდე &lt;b&gt;%2$s&lt;/b&gt;

@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Хайлтын үр дүнгийн дээр байрлах Reddit Answers-ийн урьдчилан харах хэсгийг нууна</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Асуух товчийг нуух</string>
-  <string name="morphe_hide_ask_button_summary">Хайлтын хэсэг дэх Ask товчийг нуух</string>
+  <string name="morphe_hide_ask_button_summary">Хайлтын мөрний Асуух товчлуур болон хайлтын үр дүнгийн Асуух табыг нуух</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, бот болон бэхлэгдсэн сэтгэгдэлүүд</string>
   <string name="morphe_automoderator_comments_entry_show">Харуулах</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Тунгалаг</string>
   <string name="morphe_post_card_buttons_entry_color">Өнгөт</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Дүрс болон гарчигуудын урьдчилан харах</string>
+  <string name="morphe_shapes_preview">Дүрсүүд, гарчиг болон ачааллын хөдөлгөөний урьдчилан харагдац</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Булангийн загвар</string>
   <string name="morphe_corner_style_summary">Хайрцаг, зураг, хуудас болон цэснүүд хэр зэрэг бөөрөнхий байхыг тохируулна. Дугуй болон капсул хэлбэрийн товчнууд хэвээр үлдэнэ</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit-ийн анхны тохиргоо</string>
   <string name="morphe_title_style_entry_larger">Илүү том</string>
   <string name="morphe_title_style_entry_expressive">Илэрхийлэмжтэй</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Ачааллын хэв маяг</string>
+  <string name="morphe_loading_style_summary">Хуудсууд ачаалах эсвэл шинэчлэгдэх үед харагддаг хөдөлгөөний эффект</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit-ийн анхны тохиргоо</string>
+  <string name="morphe_loading_style_entry_expressive">Илэрхийлэмжтэй</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Табын хэв маяг</string>
+  <string name="morphe_tab_style_summary">Нүүр, Оролтын сагс болон профиль дээрх табын харагдах байдал. \"Дүүргэсэн\" нь сонгосон табыг тод зууван хэлбэрт, бусдыг нь зөөлөн хайрцагт оруулна. \"Шилэн таб\" нь Нүүр хуудасны табыг дээд мөрөнд байх үед шилэн капсулд байрлуулна</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit-ийн стандарт</string>
+  <string name="morphe_tab_style_entry_filled">Дүүргэсэн</string>
+  <string name="morphe_tab_style_entry_glass">Шилэн таб</string>
+  <string name="morphe_tab_style_entry_glass_filled">Шилэн таб, дүүргэсэн</string>
+  <string name="morphe_tab_style_glass_note">Дээд мөрний Нүүр хуудасны табуудтай хамт харагдана. Шилний өнгө, эффект болон гялбааг \"Мөрний хэв маяг\" хэсэгт тохируулна</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Пост хийх товчны хэв маяг</string>
+  <string name="morphe_post_button_style_summary">Постуудын доорх товчнуудын харагдах байдал. Нэгдсэн бүлгүүдийг бага зайтайгаар харуулна. Tonal хувилбар нь тэдгээрийг зөөлөн акцент өнгөөр, зураг дээр ч гэсэн дүүргэдэг</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit-ийн стандарт</string>
+  <string name="morphe_post_button_style_entry_joined">Нэгдсэн</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Нэгдсэн, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Өндөр чанартай аватарууд</string>
   <string name="morphe_high_quality_avatars_summary">Хэрэглэгчийн аватаруудыг бүтэн нягтралтайгаар харуулна</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Хариултыг илгээж чадсангүй</string>
   <string name="morphe_comment_emoji_reply_more">Илүү олон эможи</string>
   <string name="morphe_comment_emoji_reply_sent">%s-д хариулав</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">\'Танд зориулсан видео\' хэсгийг нуух</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Фидийн төгсгөлийн санамжийг нуух</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Дагагч болон Мэдээлэл фидийн төгсгөлд илүү олон нийтлэлийг үзэх санамжуудыг нууна</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Фийдийн байрлалыг хадгалах</string>
   <string name="morphe_keep_feed_position_summary">Пост, зураг эсвэл видеог хаах үед нээгдсэн постыг дээш нь зөөхийн оронд фийдийг өмнөх байрлалдаа хэвээр хадгална</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Хуудасны толгой хэсгийг нуух</string>
   <string name="morphe_collapsed_page_headers_summary">Хамт олон, тусгайлсан feed болон профайлүүд дээд талын хэсэгт нуугдсан толгой хэсэгтэйгээр нээгдэнэ. Үүнийг харахын тулд дээшээ гүйлгээрэй</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Асаалттай</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Унтраах</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Харагдах байдал, хэмжээ болон товчнууд</string>
   <string name="morphe_glass_navigation_bar_category_look">Харагдац</string>
   <string name="morphe_glass_navigation_bar_category_size">Хэмжээ болон байршил</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Товчлуурууд</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Будбаралттай</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Бүрсгэр</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Дээд барын Нүүр хуудасны таб</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Нүүр хуудасны фийдийн табнууд нь цэс болон аватарын хоорондох капсул хэлбэртэй хэсэгт байрлана</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Нүүр хуудасны фийдийн табууд нь цэс болон аватарын хооронд байрлана</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Нүүр хуудасны feed-ийн таб-ууд нь дээд хэсгийн доор байрлана</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Шилэн таб</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Нүүр хуудасны табууд нь шилэн капсул дээр байрлах бөгөөд сонгосон таб дээр эмэлгээний хэлбэртэй тэмдэглэгээ байна</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Нүүр хуудасны табууд нь энгийн бөгөөд сонгосон табын доор зураас байна</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Дээд табнуудын өндөр</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Нүүр хуудасны табнуудын эргэн тойрон дахь шилэн хэсгийг өндөрсгөх эсвэл намхруулах</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Нүүр хуудасны табуудыг илүү өндөр эсвэл богино болгоно. Тэдгээр нь шошгодоо тохирсон хангалттай өндөртэй хэвээр байна</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Дээд табнуудын өргөн</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Нүүр хуудасны табнуудыг төв хэсэг рүү нарийсгах</string>
   <string name="morphe_glass_navigation_bar_width_title">Өргөн</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Скриншотны цонхыг идэвхгүй болгох</string>
   <string name="morphe_disable_screenshot_popup_summary">Скриншот авах үед гарч ирэх цонхыг идэвхгүй болгоно</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Нүүр хуудасны хайлтын хэсгийн текст</string>
+  <string name="morphe_search_bar_text_summary">Нүүр хуудасны дээд талын хайлтын хэсгийн текст. Reddit-ийн текстийг ашиглахын тулд хоосон орхино уу</string>
   <string name="morphe_search_bar_height_title">Нүүр хуудасны хайлтын хэсгийн өндөр</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (үндсэн)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">Арын дэвсгэрт тоглогдож байна</string>
   <string name="morphe_video_background_text">Видео руу буцахын тулд товшино уу</string>
   <string name="morphe_video_background_pause">Түр зогсоох</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">\'Танд зориулсан видео\' хэсгийг нуух</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Үзсэн постуудыг нуух</string>
   <string name="morphe_hide_viewed_posts_summary">Энэ тохиргоо идэвхтэй байх үед таны үзсэн постуудыг Нүүр, Дагаж буй эсвэл Түгээмэл feed ачаалах бүрд харуулахгүй. Шинэ постгүй хуудаснууд нэг постыг хадгалах бөгөөд ингэснээр feed-ийг үргэлжлүүлэн ачаалах боломжтой болно. Үзсэн постуудын жагсаалт таны төхөөрөмж дээр хадгалагдах бөгөөд \"Унтраах\"-ыг сонгосноор тэдгээрийг устгана</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">Урсгал ба постын карт</string>
   <string name="morphe_appearance_post_cards_screen_summary">Картын загвар, дугуй булан, медиа хэмжээ ба таблет сүлжээ</string>
   <string name="morphe_appearance_section_shapes_title">Хэлбэр болон текст</string>
-  <string name="morphe_appearance_shapes_screen_summary">Булангууд, аватар болон гарчиг</string>
+  <string name="morphe_appearance_shapes_screen_summary">Булангууд, аватар, гарчиг болон ачаалах хэсэг</string>
   <string name="morphe_appearance_section_theme_title">Загвар</string>
   <string name="morphe_appearance_theme_screen_summary">Загварууд, урьдчилан харах ба өнгөнүүд</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit-ийн энэхүү суулгалт &lt;b&gt;%1$s&lt;/b&gt;-ээс &lt;b&gt;%2$s&lt;/b&gt; хувилбар руу буурсан байна

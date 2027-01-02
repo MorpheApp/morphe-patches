@@ -584,6 +584,9 @@ Məlumat: Canlı yayımlarda işləməyə bilər"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Baş barmaq ölçüsü</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Çəkmə zolağına uyğunlaşdır</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Orijinal ölçü</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Ayrı tam ekran sürgüyü ölçüsü</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Tam ekranda fərqli sürgüyü ölçüsündən istifadə edin</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Tam ekran sürgüyü ölçüsü</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Dəqiq axtarış jestini qapat</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Çevirmə cizgisin yuxarı çəkərkən aktivləşən dəqiq axtarış rejimini qapadır</string>
@@ -1923,6 +1926,7 @@ Alətlər panelindəki keçid səhifəni yenidən yükləyir. Burada filtri dəy
   <string name="morphe_hide_shorts_ai_button_title">Sİ düyməsini gizlət</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'Avtomatik dublyaj olunub\' etiketini gizlət</string>
   <string name="morphe_hide_shorts_category_title">Shorts-u Gizlət</string>
+  <string name="morphe_hide_shorts_commission_label_title">\"Komissiya qazanır\" etiketini gizlət</string>
   <string name="morphe_hide_shorts_effect_button_title">Effekt düyməsini gizlət</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Video keçidi etiketini gizlət</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts başlığının üzərindəki əlaqəli tam uzunluqlu klip düyməsini silin</string>
@@ -1938,6 +1942,7 @@ Alətlər panelindəki keçid səhifəni yenidən yükləyir. Burada filtri dəy
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Bəyənmə düyməsi fontan animasiyasın gizlət</string>
   <string name="morphe_hide_shorts_location_label_title">Məkan etiketini gizlət</string>
+  <string name="morphe_hide_shorts_new_label_title">\"Yeni\" etiketini gizlət</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\"Yeni postlar\" düyməsini gizlət</string>
   <string name="morphe_hide_shorts_notifications_title">Təkan bildirişlərində gizlət</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Dayandırma örtük düymələrini gizlət</string>
@@ -1950,6 +1955,7 @@ Alətlər panelindəki keçid səhifəni yenidən yükləyir. Burada filtri dəy
   <string name="morphe_hide_shorts_subscriptions_title">Abunəliklər axınında gizlət</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">\"Super Təşəkkür Al\" düyməsini gizlət</string>
   <string name="morphe_hide_shorts_tagged_products_title">Etiketlənmiş məhsulları gizlət</string>
+  <string name="morphe_hide_shorts_trending_label_title">\"Trenddədir\" etiketini gizlət</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Yaxınlaşan düyməsini gizlət</string>
   <string name="morphe_hide_shorts_use_sound_button_title">\'Bu səsi işlət\' düyməsini gizlət</string>
   <string name="morphe_hide_shorts_use_template_button_title">\"Bu şablonu işlət\" düyməsini gizlət</string>
@@ -2192,6 +2198,8 @@ Alətlər panelindəki keçid səhifəni yenidən yükləyir. Burada filtri dəy
   <string name="morphe_ryd_feed_likes_entry_count">Bəyənmə sayı</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Bəyənmə faizi</string>
   <string name="morphe_ryd_feed_likes_entry_both">Bəyənmə sayı və faizi</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Video fəaliyyət cizgisində bəyənməmələri gizlət</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Bəyənməmə düyməsinin sayını gizlədir. Minimal maket, YouTube-da burada heç bir say göstərilmədiyi üçün bəyənmə sayını da gizlədir. Bəyənməmələr hələ də video təsvirində göstərilir</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Bəyənməmələr</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Alətlər panelindəki keçid səhifəni yenidən yükləyir. Burada filtri dəy
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Axarlı yükləmə ekranını aktivləşdir</string>
   <string name="morphe_gradient_loading_screen_summary">Yüklənilmə ekranında bütöv rəng əvəzinə axarlı fonu göstərir</string>
+  <string name="morphe_seekbar_color_preset_title">Çəkmə cizgisi rəngi preset-i</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Fərdi</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Qırmızı</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Göy</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Göy / Mavi</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Tünd-firuzəyi</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Bənövşəyi</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Kəhrəba</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Ağ</string>
   <string name="morphe_seekbar_custom_color_title">Fərdi çevirmə cizgisi rəngini aktivləşdir</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Video çevirmə zolağının rəngi, standart olaraq qırmızıdır</string>
   <string name="morphe_seekbar_custom_color_invalid">Etibarsız çevirmə cizgisi rəng dəyəri</string>

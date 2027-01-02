@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">በፍለጋ ውጤቶች አናት ላይ የሚገኘውን የReddit መልሶች ቅድመ እይታ ይደብቃል</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">የAsk ቁልፍን ደብቅ</string>
-  <string name="morphe_hide_ask_button_summary">በፍለጋ አሞሌው ውስጥ ያለውን የAsk ቁልፍን ይደብቃል</string>
+  <string name="morphe_hide_ask_button_summary">በፍለጋ አሞሌው ውስጥ ያለውን \"ጠይቅ\" ቁልፍ እና በፍለጋ ውጤቶች ውስጥ ያለውን \"ጠይቅ\" ታብ ይደብቃል</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator፣ ቦት እና የተሰኩ አስተያየቶች</string>
   <string name="morphe_automoderator_comments_entry_show">አሳይ</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">ግልጽ</string>
   <string name="morphe_post_card_buttons_entry_color">ቀለም</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">የቅርጾች እና የርዕሶች ቅድመ እይታ</string>
+  <string name="morphe_shapes_preview">የቅርጾች፣ የርዕሶች እና የጫና አኒሜሽን ቅድመእይታ</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">የጥግ ስታይል</string>
   <string name="morphe_corner_style_summary">ሳጥኖች፣ ምስሎች፣ ወረቀቶች እና ሜኑዎች ምን ያህል ክብ እንደሆኑ ይወስናል። ክብ እና የፒል ቁልፎች ተመሳሳይ ሆነው ይቀራሉ</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">የReddit መደበኛ</string>
   <string name="morphe_title_style_entry_larger">ትልቅ</string>
   <string name="morphe_title_style_entry_expressive">ገላጭ</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">የጫና ዘይቤ</string>
+  <string name="morphe_loading_style_summary">ገጾች በሚጫኑበት ወይም በሚታደሱበት ጊዜ የሚታየው አኒሜሽን</string>
+  <string name="morphe_loading_style_entry_reddit">የReddit ነባር</string>
+  <string name="morphe_loading_style_entry_expressive">ገላጭ</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">የታብ ስታይል</string>
+  <string name="morphe_tab_style_summary">ታቦች እንዴት እንደሚታዩ፣ ለምሳሌ በቤት፣ በደረሰኝ ሳጥን እና በፕሮፋይሎች ላይ። Filled የተመረጠውን ታብ በሙሉ የክኒን ቅርጽ እና ሌሎቹን በለስላሳ ሳጥኖች ውስጥ ያደርጋል። Glass tabs ደግሞ የቤት ታቦች በላዩ ባር ላይ ሲሆኑ በብርጭቆ ካፕሱል ውስጥ ያደርጋቸዋል</string>
+  <string name="morphe_tab_style_entry_reddit">የReddit መደበኛ</string>
+  <string name="morphe_tab_style_entry_filled">የተሞላ</string>
+  <string name="morphe_tab_style_entry_glass">የብርጭቆ ታቦች</string>
+  <string name="morphe_tab_style_entry_glass_filled">የብርጭቆ ታቦች፣ የተሞላ</string>
+  <string name="morphe_tab_style_glass_note">በላዩ ባር ላይ ከቤት ታቦች ጋር ይታያል። የብርጭቆው ቀለም፣ ውጤት እና ብሩህነት በባር ስታይል ውስጥ ይቀመጣል</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">የፖስት ቁልፍ ስታይል</string>
+  <string name="morphe_post_button_style_summary">ከፖስቶች በታች ያሉት ቁልፎች እንዴት እንደሚታዩ። የተቀላቀሉ ግሩፖችን በትንሽ ክፍተት ያገናኛቸዋል። Tonal እንዲሁም በለስላሳ የጥበቃ ቀለም ይሞላቸዋል፣ በምስሎች ላይም ጭምር</string>
+  <string name="morphe_post_button_style_entry_reddit">የReddit መደበኛ</string>
+  <string name="morphe_post_button_style_entry_joined">የተቀላቀሉ</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">የተቀላቀሉ፣ tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">ከፍተኛ ጥራት ያላቸው አቫታሮች</string>
   <string name="morphe_high_quality_avatars_summary">የተጠቃሚ አቫታሮችን በሙሉ ጥራት ያሳያል</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">ምላሹን መለጠፍ አልተቻለም</string>
   <string name="morphe_comment_emoji_reply_more">ተጨማሪ ኢሞጂዎች</string>
   <string name="morphe_comment_emoji_reply_sent">ለ %s ምላሽ ተሰጥቷል</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">\'ለእርስዎ የሚሆኑ ቪዲዮዎች\' የተሰኘውን መደርደሪያ ደብቅ</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">የፊድ መጨረሻ ማሳሰቢያን ደብቅ</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">በሚከተሏቸው እና በዜና ፊዶች መጨረሻ ላይ ተጨማሪ ፖስቶችን እንዲመለከቱ የሚጠይቁ ማሳሰቢያዎችን ይደብቃል</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">የፊድ ቦታን ጠብቅ</string>
   <string name="morphe_keep_feed_position_summary">አንድን ጽሁፍ፣ ምስል ወይም ቪዲዮ ከዘጉ በኋላ፣ የተከፈተው ጽሁፍ ወደ ላይ ከመሸጋገሩ ይልቅ የፊድ ቦታው እንዳይቀየር ያደርጋል</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">የተጨመቁ የገጽ ርዕሶች</string>
   <string name="morphe_collapsed_page_headers_summary">ማህበረሰቦች፣ ብጁ ፊዶች እና ፕሮፋይሎች ርዕሱ ወደ ላይኛው ባር ተጨምቆ ይከፈታሉ። ለማሳየት ወደ ላይ ይንሸራሸሩ</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">በርቷል</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">ጠፍቷል</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">መልክ፣ መጠን እና ቁልፎች</string>
   <string name="morphe_glass_navigation_bar_category_look">እይታ</string>
   <string name="morphe_glass_navigation_bar_category_size">መጠን እና ቦታ</string>
   <string name="morphe_glass_navigation_bar_category_buttons">ቁልፎች</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">ቀለም የተቀላቀለበት</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">ጭጋጋማ</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">በላይኛው ባር ላይ ያሉ የቤት ታቦች</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">የቤት የፊድ ታቦች በሜኑ እና በአቫታሩ መካከል ባለ ካፕሱል ላይ ይገኛሉ</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">የመነሻ ገጽ የፊድ ታቦቻው በሜኑ እና በአቫታሩ መካከል ናቸው</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">የመነሻ ፊድ ታቦች ከላይኛው ባር በታች ይገኛሉ</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">የግላስ ታቦች</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">የመነሻ ታቦች በግላስ ካፕሱል ላይ የሚገኙ ሲሆን፣ በተመረጠው ታብ ላይ ደግሞ የክኒን ቅርጽ ምልክት ይኖረዋል</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">የመነሻ ታቦች ተራ ናቸው፣ በተመረጠው ታብ ስር ደግሞ መስመር ይኖረዋል</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">የላይኛው ታቦች ከፍታ</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">የመነሻ ታቦችን የሚከብበው ግላስ ረጅም ወይም አጭር እንዲሆን ያደርጋል</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">የመነሻ ገጽ ታቦችን ረጅም ወይም አጭር ያደርጋል። ለርዕሶቻቸው በሚበቃ መልኩ ከፍ ብለው ይቆያሉ</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">የላይኛው ታቦች ስፋት</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">የመነሻ ታቦችን ወደ መሃል ያጠብባል</string>
   <string name="morphe_glass_navigation_bar_width_title">ስፋት</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">የስክሪን ሾት ፖፕ-አፕ አጥፋ</string>
   <string name="morphe_disable_screenshot_popup_summary">ስክሪን ሾት በሚነሳበት ጊዜ የሚመጣውን ፖፕ-አፕ ያጠፋል</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">የመነሻ ገጽ የፍለጋ ባር ጽሁፍ</string>
+  <string name="morphe_search_bar_text_summary">በመነሻ ገጽ ላይኛው የፍለጋ ባር ውስጥ የሚገኘው ጽሑፍ። የRedditን ጽሑፍ ለመጠቀም ባዶ ይተውት</string>
   <string name="morphe_search_bar_height_title">የመነሻ ገጽ የፍለጋ አሞሌ ቁመት</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (ነባሪ)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">በጀርባ ላይ እየተጫወተ ነው</string>
   <string name="morphe_video_background_text">ወደ ቪዲዮው ለመመለስ ይንኩ</string>
   <string name="morphe_video_background_pause">አቁም</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">\'ለእርስዎ የሚሆኑ ቪዲዮዎች\' የተሰኘውን መደርደሪያ ደብቅ</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">የተመለከቱትን ፖስቶች ደብቅ</string>
   <string name="morphe_hide_viewed_posts_summary">ይህ ሲበራ የተመለከቷቸው ፖስቶች በሚቀጥለው ጊዜ የቤት፣ የሚከተሏቸው ወይም ተወዳጅ የፊድ ገጾች በሚጫኑበት ጊዜ አይካተቱም። አዲስ ፖስት የሌላቸው ገጾች አንድ ፖስት ይይዛሉ፣ በዚህም ፊዱ መጫኑን ይቀጥላል። የተመለከቷቸው ፖስቶች ዝርዝር በየመሣሪያዎ ላይ ይቆያል፣ እና \"ጠፍቷል\" የሚለውን መምረጥ ዝርዝሩን ያጠፋዋል</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">ምግብ እና የልጥፍ ካርዶች</string>
   <string name="morphe_appearance_post_cards_screen_summary">የካርድ ዘይቤ፣ የተጠጋጉ ካርዶች፣ የሚዲያ መጠን እና የታብሌት ፍርግርግ</string>
   <string name="morphe_appearance_section_shapes_title">ቅርጾች እና ጽሁፎች</string>
-  <string name="morphe_appearance_shapes_screen_summary">ማዕዘኖች፣ አቫታሮች እና ርዕሶች</string>
+  <string name="morphe_appearance_shapes_screen_summary">ማዕዘኖች፣ አቫታሮች፣ ርዕሶች እና የጫና ምልክቶች</string>
   <string name="morphe_appearance_section_theme_title">ገጽታ</string>
   <string name="morphe_appearance_theme_screen_summary">ገጽታዎች፣ ቅድመ-እይታ እና ቀለሞች</string>
   <string name="morphe_app_downgrade_dialog_message">"ይህ የReddit ጭነት ከ&lt;b&gt;%1$s&lt;/b&gt; ወደ &lt;b&gt;%2$s&lt;/b&gt; ዝቅ ተደርጓል

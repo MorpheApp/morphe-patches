@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">সন্ধানৰ ফলাফলৰ একেবাৰে ওপৰত থকা Reddit উত্তৰৰ প্ৰিভিউটো লুকুৱাই দিয়ে</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Ask বুটামটো লুকুৱাওক</string>
-  <string name="morphe_hide_ask_button_summary">চাৰ্চ বাৰত থকা Ask বুটামটো লুকুৱায়</string>
+  <string name="morphe_hide_ask_button_summary">আৰ্চ বাৰত থকা Ask বুটামত আৰু চাৰ্চ ৰিজাল্টত থকা Ask টেবতক লুকুৱাই ৰাখে</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, বট আৰু পিন কৰা মন্তব্যসমূহ</string>
   <string name="morphe_automoderator_comments_entry_show">দেখুৱাওক</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">স্পষ্ট</string>
   <string name="morphe_post_card_buttons_entry_color">ৰং</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">আকৃতি আৰু শিৰোনামৰ প্ৰিভিউ</string>
+  <string name="morphe_shapes_preview">আকৃতিসমূহ, শিৰোনাম আৰু লোডিং এনিমেশ্যনৰ প্ৰিভিউ</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">কৌণৰ শৈলী</string>
   <string name="morphe_corner_style_summary">বাক্স, ছবি, শ্বীট আৰু মেনুসমূহ কিমান গোল হ\'ব। বৃত্ত আৰু পিল বাটনসমূহ একেই থাকিব</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">ৰেডিট ডিফল্ট</string>
   <string name="morphe_title_style_entry_larger">বৃহত্তৰ</string>
   <string name="morphe_title_style_entry_expressive">এক্সপ্ৰেচিভ</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">লোডিং শৈলী</string>
+  <string name="morphe_loading_style_summary">পেজসমূহ লোড বা ৰিফ্ৰেছ হোৱাৰ সময়ত দেখুওৱা এনিমেশ্যন</string>
+  <string name="morphe_loading_style_entry_reddit">ৰেডিট ডিফল্ট</string>
+  <string name="morphe_loading_style_entry_expressive">প্ৰকাশিত</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">ট্যাব শৈলী</string>
+  <string name="morphe_tab_style_summary">ট্যাববোৰ কেনেকুৱা দেখিব, যেনে Home, Inbox আৰু প্ৰফাইলত। Filled-এ নিৰ্বাচিত ট্যাবটো এটা কঠিন পিলত আৰু বাকীখিনি কোমল বক্সত ৰাখে। Glass tabs-এ Home ট্যাববোৰক এটা কাঁচৰ কেপচুলত ৰাখে যেতিয়া সেইবোৰ টপ বাৰত থাকে</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit ডিফল্ট</string>
+  <string name="morphe_tab_style_entry_filled">Filled</string>
+  <string name="morphe_tab_style_entry_glass">Glass tabs</string>
+  <string name="morphe_tab_style_entry_glass_filled">Glass tabs, filled</string>
+  <string name="morphe_tab_style_glass_note">টপ বাৰত Home ট্যাবৰ সৈতে দেখা যায়। কাঁচৰ ৰং, প্ৰভাৱ আৰু উজ্জ্বলতা আদি Bar শৈলীত নিৰ্ধাৰিত হয়</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">পোষ্ট বুটামৰ শৈলী</string>
+  <string name="morphe_post_button_style_summary">পোষ্টবোৰৰ তলৰ বুটামবোৰ কেনেকুৱা দেখিব। Joined-এ সেইবোৰক সৰু খালী ঠাইৰে লগ কৰে। Tonal-এ সেইবোৰক এটা কোমল এক্সেন্ট ৰঙৰ সৈতে পূৰণ কৰে, ছবিৰ ওপৰতো তেনেদৰেই হয়</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit ডিফল্ট</string>
+  <string name="morphe_post_button_style_entry_joined">Joined</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Joined, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">উচ্চ মানৰ এভাটাৰ</string>
   <string name="morphe_high_quality_avatars_summary">পূৰ্ণ ৰিজলিউচনত ব্যৱহাৰকাৰীৰ এভাটাৰবোৰ দেখুৱায়</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">উত্তৰটো পোষ্ট কৰিব পৰা নগ\'ল</string>
   <string name="morphe_comment_emoji_reply_more">আৰু অধিক ইমোজি</string>
   <string name="morphe_comment_emoji_reply_sent">%s উত্তৰ দিছে</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">\'আপোনাৰ বাবে ভিডিঅ\'\' শ্বেলফটো লুকুৱাওক</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">ফিডৰ শেষৰ প্ৰম্পটটো লুকুৱাওক</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Following আৰু News ফিডৰ শেষত অধিক পষ্ট ব্ৰাউজ কৰিবলৈ আগবঢ়োৱা প্ৰম্পটসমূহক লুকুৱাই ৰাখে</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">ফিডৰ স্থান বজাই ৰাখক</string>
   <string name="morphe_keep_feed_position_summary">এটা পোষ্ট, ছবি বা ভিডিঅ\' বন্ধ কৰাৰ পিছত, খোলা পোষ্টটো ওপৰলৈ লৈ যোৱাৰ পৰিৱৰ্তে ফিডটো একেই স্থানত ৰাখে</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">সংকুচিত পৃষ্ঠা হেডৰ</string>
   <string name="morphe_collapsed_page_headers_summary">কমিউনিটি, কাস্টম ফিড আৰু প্ৰফাইলসমূহৰ হেডৰটো টপ বাৰত সংকুচিত হৈ খোল খাই থাকে। ইয়াক দেখুৱাবলৈ ওপৰলৈ স্ক্ৰল কৰক</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">অন</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">বন্ধ</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">ৰূপ, আকাৰ আৰু বুটামবোৰ</string>
   <string name="morphe_glass_navigation_bar_category_look">ৰূপ</string>
   <string name="morphe_glass_navigation_bar_category_size">আকাৰ আৰু স্থান</string>
   <string name="morphe_glass_navigation_bar_category_buttons">বাটনসমূহ</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">টিংটেড</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">ফ্ৰষ্টেড</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">টপ বাৰত হোম টেবছ</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">হোম ফিড টেবছবোৰ মেনু আৰু এভাটাৰৰ মাজত এটা কেপচুলত আছে</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">হোম ফিড টেবসমূহ মেনু আৰু আভাটাৰৰ মাজত আছে</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">হোম ফিড টেবসমূহ টপ বাৰৰ তলত আছে</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">গ্লাছ টেবছ</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">হোম টেবছবোৰ এটা গ্লাছ কেপচুলৰ ওপৰত থাকে আৰু নিৰ্বাচিত টেবছটোত এটা পিল থাকে</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">হোম টেবছবোৰ সৰল, নিৰ্বাচিত টেবছটোৰ তলত এটা ৰেখা থাকে</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">একেবাৰে ওপৰৰ ট্যাবৰ উচ্চতা</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Home ট্যাবৰ চাৰিওফালৰ গ্লাছটো অধিক ওখ বা চুটি কৰে</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">হোম টেবসমূহক অধিক ওখ বা চুটি কৰে। সেইবোৰ তেওঁলোকৰ লেবেলৰ বাবে পৰ্যাপ্ত ওখ হৈ থাকে</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">একেবাৰে ওপৰৰ ট্যাবৰ বহলাই</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Home ট্যাবসমূহক মাজৰ ফালে ঠেক কৰে</string>
   <string name="morphe_glass_navigation_bar_width_title">বহল</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">স্ক্ৰীনশ্বট পপ-আপটো নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_disable_screenshot_popup_summary">স্ক্ৰীনশ্বট লওঁতে প্ৰদৰ্শিত হোৱা পপ-আপটো নিষ্ক্ৰিয় কৰে</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">হোম চাৰ্চ বাৰৰ পাঠ</string>
+  <string name="morphe_search_bar_text_summary">হোমৰ ওপৰত থকা চাৰ্চ বাৰৰ পাঠ। Reddit-ৰ পাঠ ব্যৱহাৰ কৰিবলৈ ইয়াক খালী ৰাখক</string>
   <string name="morphe_search_bar_height_title">হোম চাৰ্চ বাৰৰ উচ্চতা</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (ডিফল্ট)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">বেকগ্ৰাউণ্ডত চলি আছে</string>
   <string name="morphe_video_background_text">ভিডিঅ’লৈ উভতি যাবলৈ টেপ কৰক</string>
   <string name="morphe_video_background_pause">পজ কৰক</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">\'আপোনাৰ বাবে ভিডিঅ\'\' শ্বেলফটো লুকুৱাওক</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">দেখা পোষ্টবোৰ লুকুৱাই ৰাখক</string>
   <string name="morphe_hide_viewed_posts_summary">এইটো অন থাকোতে আপুনি যিবোৰ পোষ্ট দেখেছিল সেইবোৰ পিছৰবাৰ Home, Following বা Popular ফিড লোড হোৱাৰ সময়ত বাদ দিয়া হয়। কোনো নতুন পোষ্ট নথকা পৃষ্ঠাৰ ক্ষেত্ৰত এটা পোষ্ট ৰখা হয়, যাতে ফিডটো লোড হৈ থাকে। দেখা পোষ্টবোৰৰ তালিকা আপোনাৰ ডিভাইচত থাকে, আৰু Off বাছনটো বাছিলে এই তালিকাখন মুছি পেলাব</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">ফিড আৰু পষ্ট কাৰ্ডসমূহ</string>
   <string name="morphe_appearance_post_cards_screen_summary">কাৰ্ড শৈলী, গোলাকাৰ কাৰ্ড, মিডিয়াৰ আকাৰ আৰু টেবলেট গ্ৰিড</string>
   <string name="morphe_appearance_section_shapes_title">আকৃতি আৰু পাঠ</string>
-  <string name="morphe_appearance_shapes_screen_summary">কোণ, এভাটাৰ আৰু শিৰোনাম</string>
+  <string name="morphe_appearance_shapes_screen_summary">কোণ, আভাটাৰ, শিৰোনাম আৰু লোডিং</string>
   <string name="morphe_appearance_section_theme_title">থিম</string>
   <string name="morphe_appearance_theme_screen_summary">থিম, প্ৰিভিউ আৰু ৰং</string>
   <string name="morphe_app_downgrade_dialog_message">"এই Reddit ইন্সটলেশ্যনটো &lt;b&gt;%1$s&lt;/b&gt; ৰ পৰা &lt;b&gt;%2$s&lt;/b&gt; লৈ ডাউন্গ্ৰেড কৰা হৈছে

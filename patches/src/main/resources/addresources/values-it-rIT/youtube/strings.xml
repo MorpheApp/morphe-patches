@@ -584,6 +584,9 @@ Avviso: Potrebbe non funzionare sui video in diretta"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Dimensione del cursore</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Adatta alla barra di avanzamento</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Dimensione originale</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Dimensione cursore a schermo intero separata</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Usa una dimensione del cursore diversa a schermo intero</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Dimensione cursore a schermo intero</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Disabilita il gesto di avanzamento preciso</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Disabilita la modalità di ricerca precisa che si attiva quando si solleva la barra di ricerca</string>
@@ -1922,6 +1925,7 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_hide_shorts_ai_button_title">Nascondi il pulsante AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Nascondi l\'etichetta \'Auto-dubbed\'</string>
   <string name="morphe_hide_shorts_category_title">Nascondi Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Nascondi l\'etichetta \"Guadagna commissioni\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Nascondi il pulsante Effetto</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Nascondi etichetta link video</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Rimuovi la pillola della clip a lunghezza naturale correlata sopra il titolo degli Shorts</string>
@@ -1937,6 +1941,7 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Nascondi animazione fontana Mi piace</string>
   <string name="morphe_hide_shorts_location_label_title">Nascondi etichetta Localizzazione</string>
+  <string name="morphe_hide_shorts_new_label_title">Nascondi l\'etichetta Nuovo</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Nascondi il pulsante Nuovi post</string>
   <string name="morphe_hide_shorts_notifications_title">Nascondi nelle notifiche push</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Nascondi i pulsanti di sovrapposizione quando il video è in pausa</string>
@@ -1949,6 +1954,7 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_hide_shorts_subscriptions_title">Nascondi nel feed Iscrizioni</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Nascondi il pulsante Acquista Super Grazie</string>
   <string name="morphe_hide_shorts_tagged_products_title">Nascondi i prodotti etichettati</string>
+  <string name="morphe_hide_shorts_trending_label_title">Nascondi l\'etichetta Di tendenza</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Nascondi il pulsante Prossimamente</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Nascondi il pulsante \'Usa questo suono\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">Nascondi il pulsante \'Usa questo modello\'</string>
@@ -2191,6 +2197,8 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_ryd_feed_likes_entry_count">Numero di Mi piace</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Percentuale di Mi piace</string>
   <string name="morphe_ryd_feed_likes_entry_both">Numero e percentuale di Mi piace</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Nascondi i non mi piace nella barra delle azioni del video</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Nasconde il numero di non mi piace del pulsante Non mi piace. Il layout minimal nasconde anche il numero di mi piace, poiché YouTube non mostra alcun conteggio in quella sezione. I non mi piace sono comunque visibili nella descrizione del video</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Non mi piace</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2320,6 +2328,15 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Abilita schermata di caricamento litho con gradiente</string>
   <string name="morphe_gradient_loading_screen_summary">Mostra uno sfondo sfumato sulla schermata di caricamento anziché un colore solido</string>
+  <string name="morphe_seekbar_color_preset_title">Preset colore della barra di avanzamento</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Personalizzato</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Rosso</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Blu</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Blu / Teal</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Verde acqua</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Viola</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Ambra</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Bianco</string>
   <string name="morphe_seekbar_custom_color_title">Abilita colore personalizzato della barra di avanzamento</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Il colore della barra di avanzamento del video, che per impostazione predefinita è rosso</string>
   <string name="morphe_seekbar_custom_color_invalid">Valore del colore della barra di avanzamento non valido</string>

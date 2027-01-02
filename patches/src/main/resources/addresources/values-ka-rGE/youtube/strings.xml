@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">სლაიდერის ზომა</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">მორგება Seekbar-ს</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">ორიგინალი ზომა</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">მთლიანი ეკრანის საცოცხლობის მარკერის ცალკეული ზომა</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">გამოიყენეთ მარკერის განსხვავებული ზომა მთლიან ეკრანზე</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">მთლიანი ეკრანის მარკერის ზომა</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">ზუსტი გადახვევის ჟესტის გამორთვა</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">გამორთავს ზუსტი ძებნის რეჟიმს, რომელიც აქტიურდება სლაიდერის ზემოთ გაწევისას</string>
@@ -1923,6 +1926,7 @@ CC ღილაკი ცვლის სუბტიტრების ხი�
   <string name="morphe_hide_shorts_ai_button_title">AI ღილაკის დამალვა</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\"ავტომატურად გახმოვანებული\" სტიკერის დამალვა</string>
   <string name="morphe_hide_shorts_category_title">Shorts-ების დამალვა</string>
+  <string name="morphe_hide_shorts_commission_label_title">დამალეთ სისხვენის გამომწვევი სტიკერი</string>
   <string name="morphe_hide_shorts_effect_button_title">ეფექტის ღილაკის დამალვა</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">ვიდეოს ბმულის ეტიკეტის დამალვა</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">წაშალეთ შესაბამისი სრულმეტრაჟიანი კლიპის ღილაკი Shorts-ის სათაურის ზემოთ</string>
@@ -1938,6 +1942,7 @@ CC ღილაკი ცვლის სუბტიტრების ხი�
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">მოწონების ღილაკის შადრევნის ანიმაციის დამალვა</string>
   <string name="morphe_hide_shorts_location_label_title">ლოკაციის სტიკერის დამალვა</string>
+  <string name="morphe_hide_shorts_new_label_title">დამალეთ \"ახალი\" სტიკერი</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\"ახალი პოსტების\" ღილაკის დამალვა</string>
   <string name="morphe_hide_shorts_notifications_title">დამალეთ push შეტყობინებებში</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">პაუზის დროს გამოჩენილი ღილაკების დამალვა</string>
@@ -1950,6 +1955,7 @@ CC ღილაკი ცვლის სუბტიტრების ხი�
   <string name="morphe_hide_shorts_subscriptions_title">დამალვა გამოწერების ფიდში</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">\"Super Thanks-ის ყიდვა\" ღილაკის დამალვა</string>
   <string name="morphe_hide_shorts_tagged_products_title">მონიშნული პროდუქტების დამალვა</string>
+  <string name="morphe_hide_shorts_trending_label_title">დამალეთ პოპულარული სტიკერი</string>
   <string name="morphe_hide_shorts_upcoming_button_title">მომავლის ღილაკის დამალვა</string>
   <string name="morphe_hide_shorts_use_sound_button_title">დამალეთ ღილაკი \"გამოიყენეთ ეს ბგერა\"</string>
   <string name="morphe_hide_shorts_use_template_button_title">დამალეთ ღილაკი \"გამოიყენეთ ეს შაბლონი\"</string>
@@ -2192,6 +2198,8 @@ CC ღილაკი ცვლის სუბტიტრების ხი�
   <string name="morphe_ryd_feed_likes_entry_count">მოწონებების რაოდენობა</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">მოწონების პროცენტი</string>
   <string name="morphe_ryd_feed_likes_entry_both">მოწონებების რაოდენობა და პროცენტი</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">숨기기 უარყოფითი შეფასებები ვიდეოს მოქმედებათა პანელზე</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">მალავს უარყოფითი შეფასებების რაოდენობას \"မ dislike\" ღილაკზე။ მინიმალისტური განლაგება ასევე მალავს მოწონებების რაოდენობას, რადგან YouTube იქ რაოდენობებს არ აჩვენებს. უარყოფითი შეფასებები კვლავ ჩანს ვიდეოს აღწერაში</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">არ მოწონს</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ CC ღილაკი ცვლის სუბტიტრების ხი�
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">ჩატვირთვის ეკრანის გრადიენტის ჩართვა</string>
   <string name="morphe_gradient_loading_screen_summary">ჩატვირთვის ეკრანზე ერთფეროვანი ფერის ნაცვლად გრადიენტული ფონი გამოჩნდება</string>
+  <string name="morphe_seekbar_color_preset_title">Seekbar-ის ფერის წინასწარი პარამეტრები</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">საკუთარი</string>
+  <string name="morphe_seekbar_color_preset_entry_red">წითელი</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">ლურჯი</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">ლურჯი / ცისფერი</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">ცისფერი</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">იისფერი</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">ოქროსფერი</string>
+  <string name="morphe_seekbar_color_preset_entry_white">თეთრი</string>
   <string name="morphe_seekbar_custom_color_title">seekbar-ის მორგებული ფერის ჩართვა</string>
   <string name="morphe_seekbar_custom_color_ai_hint">ვიდეოს პროგრესის ზოლის ფერი, რომელიც ნაგულისხმევად წითელია</string>
   <string name="morphe_seekbar_custom_color_invalid">seekbar-ის ფერის არასწორი მნიშვნელობა</string>

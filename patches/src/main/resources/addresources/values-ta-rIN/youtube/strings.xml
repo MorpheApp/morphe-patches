@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Thumb அளவு</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Seekbar-க்கு பொருத்தமாக மாற்றவும்</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">அசல் அளவு</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">தனி முழுத்திரை தம் அளவு</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">முழுத்திரையில் வேறு தம் அளவைப் பயன்படுத்தவும்</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">முழுத்திரை தம் அளவு</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">துல்லியமான தேடல் சைகையை முடக்கு</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">தேடல் பட்டையை மேலே இழுக்கும்போது செயல்படும் துல்லியத் தேடல் பயன்முறையை முடக்கும்</string>
@@ -1923,6 +1926,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_hide_shorts_ai_button_title">AI பொத்தானை மறை</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'தானாக டப் செய்யப்பட்டது\' லேபிளை மறை</string>
   <string name="morphe_hide_shorts_category_title">Shorts-ஐ மறை</string>
+  <string name="morphe_hide_shorts_commission_label_title">\'Earns commission\' லேபிளை மறைத்து வை</string>
   <string name="morphe_hide_shorts_effect_button_title">எஃபெக்ட் பொத்தானை மறை</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">வீடியோ இணைப்பு லேபிளை மறை</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts தலைப்பிற்கு மேலே உள்ள தொடர்புடைய முழு நீள கிளிப் பில்லை நீக்கவும்</string>
@@ -1938,6 +1942,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">விருப்ப பொத்தானின் நீரூற்று அனிமேஷனை மறை</string>
   <string name="morphe_hide_shorts_location_label_title">இருப்பிட லேபிளை மறை</string>
+  <string name="morphe_hide_shorts_new_label_title">New லேபிளை மறைத்து வை</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\'புதிய பதிவுகள்\' பொத்தானை மறை</string>
   <string name="morphe_hide_shorts_notifications_title">புஷ் அறிவிப்புகளில் மறைக்கவும்</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">இடைநிறுத்தப்பட்ட மேலடுக்கு பொத்தான்களை மறை</string>
@@ -1950,6 +1955,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_hide_shorts_subscriptions_title">சந்தாக்கள் ஊட்டத்தில் மறை</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">\'சூப்பர் தேங்க்ஸ் வாங்கு\' பொத்தானை மறை</string>
   <string name="morphe_hide_shorts_tagged_products_title">குறியிடப்பட்ட தயாரிப்புகளை மறை</string>
+  <string name="morphe_hide_shorts_trending_label_title">Trending லேபிளை மறைத்து வை</string>
   <string name="morphe_hide_shorts_upcoming_button_title">வரவிருக்கும் பொத்தானை மறை</string>
   <string name="morphe_hide_shorts_use_sound_button_title">\'இந்த ஒலியைப் பயன்படுத்து\' பொத்தானை மறை</string>
   <string name="morphe_hide_shorts_use_template_button_title">\'இந்த டெம்ப்ளேட்டைப் பயன்படுத்து\' பொத்தானை மறை</string>
@@ -2192,6 +2198,8 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_ryd_feed_likes_entry_count">விருப்ப எண்ணிக்கை</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">விருப்ப சதவீதம்</string>
   <string name="morphe_ryd_feed_likes_entry_both">விருப்ப எண்ணிக்கையும் சதவீதமும்</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">வீடியோ செயலி பட்டையில் விருப்பமில்லாதவற்றை மறைக்கவும்</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">விருப்பமில்லாத பொத்தானின் எண்ணிக்கையை மறைக்கிறது. YouTube அங்கு எண்ணிக்கைகளைக் காட்டாததால், Minimal தளவமைப்பும் விருப்பங்களின் எண்ணிக்கையை மறைக்கிறது. விருப்பமில்லாதவை இன்னும் வீடியோ விளக்கத்தில் காட்டப்படும்</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">பிடிக்காதவை</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">சாய்வு ஏற்றுத் திரையை இயக்கு</string>
   <string name="morphe_gradient_loading_screen_summary">ஏற்றுதல் திரையில் ஒரு வண்ணத்திற்குப் பதிலாக சாய்வு பின்னணியைக் காட்டும்</string>
+  <string name="morphe_seekbar_color_preset_title">தேடல் பட்டை நிற முன்னமைவு</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">தனிப்பயன்</string>
+  <string name="morphe_seekbar_color_preset_entry_red">சிவப்பு</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">நீலம்</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">நீலம் / டீல்</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">டீல்</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">ஊதா</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">ஆம்பர்</string>
+  <string name="morphe_seekbar_color_preset_entry_white">வெள்ளை</string>
   <string name="morphe_seekbar_custom_color_title">தனிப்பயன் தேடல் பட்டி நிறத்தை இயக்கு</string>
   <string name="morphe_seekbar_custom_color_ai_hint">வீடியோ முன்னேற்றப் பட்டையின் நிறம், இது இயல்பாக சிவப்பு நிறத்தில் இருக்கும்</string>
   <string name="morphe_seekbar_custom_color_invalid">தேடல் பட்டி நிற மதிப்பு தவறானது</string>

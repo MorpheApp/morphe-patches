@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">ขนาดปุ่มเลื่อน</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">ปรับให้พอดีกับ seekbar</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">ขนาดต้นฉบับ</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">แยกขนาดปุ่มเลื่อนแบบเต็มหน้าจอ</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">ใช้ขนาดปุ่มเลื่อนที่แตกต่างกันในโหมดเต็มหน้าจอ</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">ขนาดปุ่มเลื่อนแบบเต็มหน้าจอ</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">ปิดใช้งานท่าทางการค้นหาแบบแม่นยำ</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">ปิดใช้งานโหมดการค้นหาที่แม่นยำซึ่งเปิดใช้งานเมื่อดึงแถบความคืบหน้า</string>
@@ -1923,6 +1926,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_ai_button_title">ซ่อนปุ่ม AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">ซ่อนป้าย \'มีเสียงพากย์อัตโนมัติ\'</string>
   <string name="morphe_hide_shorts_category_title">ซ่อน Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">ซ่อนป้ายกำกับ \'ได้รับค่าคอมมิชชัน\'</string>
   <string name="morphe_hide_shorts_effect_button_title">ซ่อนปุ่มเอฟเฟกต์</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">ซ่อนป้ายกำกับลิงก์วิดีโอ</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">นำปุ่มคลิปวิดีโอฉบับเต็มที่เกี่ยวข้องด้านบนชื่อ Shorts ออก</string>
@@ -1938,6 +1942,7 @@ Second \"item\" text"</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">ซ่อนเอฟเฟกต์น้ำพุปุ่มชอบ</string>
   <string name="morphe_hide_shorts_location_label_title">ซ่อนป้ายกำกับสถานที่</string>
+  <string name="morphe_hide_shorts_new_label_title">ซ่อนป้ายกำกับ \'ใหม่\'</string>
   <string name="morphe_hide_shorts_new_posts_button_title">ซ่อนปุ่ม \'โพสต์ใหม่\'</string>
   <string name="morphe_hide_shorts_notifications_title">ซ่อนในการแจ้งเตือนแบบพุช</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">ซ่อนปุ่มซ้อนทับหยุดชั่วคราว</string>
@@ -1950,6 +1955,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_subscriptions_title">ซ่อนในฟีดการติดตาม</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">ซ่อนปุ่ม \'ซื้อ Super Thanks\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">ซ่อนผลิตภัณฑ์ที่มีแท็ก</string>
+  <string name="morphe_hide_shorts_trending_label_title">ซ่อนป้ายกำกับ \'กำลังเป็นที่นิยม\'</string>
   <string name="morphe_hide_shorts_upcoming_button_title">ซ่อนปุ่มที่กำลังจะมาถึง</string>
   <string name="morphe_hide_shorts_use_sound_button_title">ซ่อนปุ่ม \'ใช้เสียงนี้\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">ซ่อนปุ่ม \'ใช้เทมเพลตนี้\'</string>
@@ -2192,6 +2198,8 @@ Second \"item\" text"</string>
   <string name="morphe_ryd_feed_likes_entry_count">จำนวนยอดถูกใจ</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">เปอร์เซ็นต์ยอดถูกใจ</string>
   <string name="morphe_ryd_feed_likes_entry_both">จำนวนและเปอร์เซ็นต์ยอดถูกใจ</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">ซ่อนจำนวนไม่ชอบในแถบเครื่องมือวิดีโอ</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">ซ่อนจำนวนไม่ชอบของปุ่มไม่ชอบ เลย์เอาต์แบบ Minimal จะซ่อนจำนวนการกดถูกใจด้วย เนื่องจาก YouTube ไม่แสดงจำนวนในส่วนนั้น แต่จะยังคงแสดงจำนวนไม่ชอบในคำอธิบายวิดีโอ</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">ไม่ชอบ</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Second \"item\" text"</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">เปิดใช้งานหน้าจอโหลดแบบไล่ระดับสี</string>
   <string name="morphe_gradient_loading_screen_summary">แสดงพื้นหลังไล่ระดับสีบนหน้าจอการโหลดแทนที่จะเป็นสีทึบ</string>
+  <string name="morphe_seekbar_color_preset_title">การตั้งค่าสี Seekbar ล่วงหน้า</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">กำหนดเอง</string>
+  <string name="morphe_seekbar_color_preset_entry_red">แดง</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">น้ำเงิน</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">น้ำเงิน / เขียวอมฟ้า</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">เขียวอมฟ้า</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">ม่วง</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">เหลืองอำพัน</string>
+  <string name="morphe_seekbar_color_preset_entry_white">ขาว</string>
   <string name="morphe_seekbar_custom_color_title">เปิดใช้งานสีแถบเลื่อนแบบกำหนดเอง</string>
   <string name="morphe_seekbar_custom_color_ai_hint">สีของแถบความคืบหน้าของวิดีโอ ซึ่งโดยค่าเริ่มต้นจะเป็นสีแดง</string>
   <string name="morphe_seekbar_custom_color_invalid">ค่าสีแถบเลื่อนไม่ถูกต้อง</string>

@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">قەبارەی پەنجە</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">گونجاندنی لەگەڵ شریتی پێشکەوتن</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">قەبارەی ڕەسەن</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">قەبارەی جیاوازی ئینجەری شاشەی تەواو</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">قەبارەیەکی جیاواز بۆ ئینجەر لە شاشەی تەواو بەکاربهێنە</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">قەبارەی تۆمبى شاشەی تەواو</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">بێکارکردنی ئاماژەی گەڕانی ورد</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">مۆدی گەڕانی ورد بێکار دەکات کە کاتێک شریتی گەڕان بەرز دەکرێتەوە چالاک دەبێت</string>
@@ -1923,6 +1926,7 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_hide_shorts_ai_button_title">شاردنەوەی دوگمەی AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">شاردنەوەی لەیبڵی \'Auto-dubbed\'</string>
   <string name="morphe_hide_shorts_category_title">شاردنەوەی Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">شاردنەوەی لیبێڵی \'Earns commission\'</string>
   <string name="morphe_hide_shorts_effect_button_title">شاردنەوەی دوگمەی Effect</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">شاردنەوەی لەیبڵی بەستەری ڤیدیۆی تەواو</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">لێدانی کلیپی تەواوی پەیوەندیدار لابەرە لە سەرووی ناونیشانی Shorts</string>
@@ -1938,6 +1942,7 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">شاردنەوەی ئەنیمەیشنی فۆنتانی دوگمەی Like</string>
   <string name="morphe_hide_shorts_location_label_title">شاردنەوەی ناوی شوێن</string>
+  <string name="morphe_hide_shorts_new_label_title">شاردنەوەی لیبێڵی New</string>
   <string name="morphe_hide_shorts_new_posts_button_title">شاردنەوەی دوگمەی \'پۆستە نوێکان\'</string>
   <string name="morphe_hide_shorts_notifications_title">شاردنەوە لە ئاگادارکردنەوەکانی پاڵنەر</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">شاردنەوەی دوگمەکانی پۆشینی وەستاو</string>
@@ -1950,6 +1955,7 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_hide_shorts_subscriptions_title">شاردنەوە لە فییدی بەشدارکەرییەکان</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">شاردنەوەی دوگمەی \'کڕینی Super Thanks\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">شاردنەوەی بەرهەمە نیشانەکراوەکان</string>
+  <string name="morphe_hide_shorts_trending_label_title">شاردنەوەی لیبێڵی Trending</string>
   <string name="morphe_hide_shorts_upcoming_button_title">شاردنەوەی دوگمەی داهاتوو</string>
   <string name="morphe_hide_shorts_use_sound_button_title">شاردنەوەی دوگمەی \'بەکارهێنانی ئەم دەنگە\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">شاردنەوەی دوگمەی \'بەکارهێنانی ئەم قاڵبە\'</string>
@@ -2192,6 +2198,8 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_ryd_feed_likes_entry_count">ژمارەی حەز</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">ڕێژەی حەز</string>
   <string name="morphe_ryd_feed_likes_entry_both">ژمارە و ڕێژەی حەز</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">شاردنی ژمارەی ناپەساندنەکان لە شریتی کرداری ڤیدیۆکە</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">ژمارەی ناپەساندنی دوگمەی ناپەساندنەکە دەشارێتەوە. ڕێکخستنی Minimal هەروەها ژمارەی پەساندنەکانیش دەشارێتەوە، چونکە YouTube لەوێ هیچ ژمارەیەک پیشان نادات. ناپەساندنەکان هێشتا لە وەسفی ڤیدیۆکەدا دەردەکەون</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">نارازان</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">چالاککردنی شاشەی بارکردنی گرادیەنت</string>
   <string name="morphe_gradient_loading_screen_summary">پاشبنەمایەکەی شاشەی بارکردن بە شێوەی گڕادینت پیشان دەدات لە جیاتی ڕەنگێکی یەکڕەنگ</string>
+  <string name="morphe_seekbar_color_preset_title">ڕێکخراوی پێشوەختەی ڕەنگی Seekbar</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">تایبەت</string>
+  <string name="morphe_seekbar_color_preset_entry_red">سوور</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">شین</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">شین / تێڵ</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">تێڵ</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">مۆر</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">نارنجی</string>
+  <string name="morphe_seekbar_color_preset_entry_white">سپی</string>
   <string name="morphe_seekbar_custom_color_title">چالاککردنی ڕەنگی تایبەتی شریتی کات</string>
   <string name="morphe_seekbar_custom_color_ai_hint">ڕەنگی شریتی پێشکەوتنی ڤیدیۆکە، کە بە شێوەی بنەڕەتی سوورە</string>
   <string name="morphe_seekbar_custom_color_invalid">بەهای ڕەنگی شریتی کات نادروستە</string>

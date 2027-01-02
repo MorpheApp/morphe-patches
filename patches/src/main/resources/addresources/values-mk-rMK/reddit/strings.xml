@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Го крие прегледот на Reddit одговорите на врвот од резултатите од пребарувањето</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Скриј копче „Прашај“</string>
-  <string name="morphe_hide_ask_button_summary">Го крие копчето „Прашај“ во лентата за пребарување</string>
+  <string name="morphe_hide_ask_button_summary">Го крие копчето „Прашај“ во лентата за пребарување и табулаторот „Прашај“ во резултатите од пребарувањето</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, бот и закачени коментари</string>
   <string name="morphe_automoderator_comments_entry_show">Прикажи</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Прозирно</string>
   <string name="morphe_post_card_buttons_entry_color">Боја</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Преглед на облиците и насловите</string>
+  <string name="morphe_shapes_preview">Преглед на формите, насловите и анимацијата при вчитување</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Стил на аглите</string>
   <string name="morphe_corner_style_summary">Колку се заоблени кутиите, сликите, листовите и менијата. Круговите и копчињата во форма на пилула остануваат исти</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Стандардно за Reddit</string>
   <string name="morphe_title_style_entry_larger">Поголемо</string>
   <string name="morphe_title_style_entry_expressive">Експресивно</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Стил на вчитување</string>
+  <string name="morphe_loading_style_summary">Анимацијата што се прикажува додека страниците се вчитуваат или освежуваат</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit стандарден</string>
+  <string name="morphe_loading_style_entry_expressive">Експресивен</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Стил на јазиците</string>
+  <string name="morphe_tab_style_summary">Како изгледаат јазиците, како на Почетна, во Влезно сандаче и на профили. „Пополнето“ го става избраниот јазик во цврста пилула, а останатите во меки кутии. „Стаклени јазици“ ги става јазиците на Почетна во стаклена капсула кога се во горната лента</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit стандардно</string>
+  <string name="morphe_tab_style_entry_filled">Пополнето</string>
+  <string name="morphe_tab_style_entry_glass">Стаклени јазици</string>
+  <string name="morphe_tab_style_entry_glass_filled">Стаклени јазици, пополнето</string>
+  <string name="morphe_tab_style_glass_note">Се прикажува со јазиците на Почетна во горната лента. Самото стакло, како неговата боја, ефект и сјај, се поставува во Стил на лента</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Стил на копче за објава</string>
+  <string name="morphe_post_button_style_summary">Како изгледаат копчињата под објавите. За групите во кои сте член се ставаат мали празнини. Tonal исто така ги пополнува со мека акцентна боја, исто така и преку сликите</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit стандардно</string>
+  <string name="morphe_post_button_style_entry_joined">Зачленети</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Зачленети, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари со висок квалитет</string>
   <string name="morphe_high_quality_avatars_summary">Прикажува кориснички аватари во полна резолуција</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Не може да се објави одговорот</string>
   <string name="morphe_comment_emoji_reply_more">Повеќе емотикони</string>
   <string name="morphe_comment_emoji_reply_sent">Одговорено %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Скриј ја полицата \"Видео за вас\"</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Крии го потсетникот на крајот од фидот</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Ги крие потсетниците за прегледување на повеќе објави на крајот од фидовите „Следење“ и „Вести</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Задржи ја позицијата на фидот</string>
   <string name="morphe_keep_feed_position_summary">Го држи фидот на истата позиција по затворање на објава, слика или видео, наместо да ја помести отворената објава на врвот</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Склопени заглавија на страници</string>
   <string name="morphe_collapsed_page_headers_summary">Заедниците, прилагодените фидови и профилите се отвораат со заглавието склопено во горната лента. Скролајте нагоре за да го прикажете</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Вклучено</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Исклучено</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Изглед, големина и копчиња</string>
   <string name="morphe_glass_navigation_bar_category_look">Изглед</string>
   <string name="morphe_glass_navigation_bar_category_size">Големина и позиција</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Копчиња</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Затонирано</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Матна</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Почетни табови во горната лента</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Табовите за почетниот feed се во капсула помеѓу менито и аватарот</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Табовите на почетниот фид се помеѓу менито и аватарот</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Картичките на почетниот фид се под горната лента</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Стаклени табови</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Почетните табови се во стаклена капсула со пилула на избраниот таб</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Почетните табови се едноставни, со линија под избраниот таб</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Висина на горните табови</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Го прави стаклото околу почетните табови повисоко или пониско</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Ги прави почетните табови повисоки или пониски. Тие остануваат доволно високи за нивните ознаки</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Ширина на горните табови</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Ги стеснува почетните табови кон средината</string>
   <string name="morphe_glass_navigation_bar_width_title">Ширина</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Исклучи искачувачки прозорец за screenshots</string>
   <string name="morphe_disable_screenshot_popup_summary">Го исклучува искачувачкиот прозорец што се појавува кога се прави screenshot</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Текст на лентата за пребарување на почетната страница</string>
+  <string name="morphe_search_bar_text_summary">Текстот во лентата за пребарување на врвот на Почетна. Оставете ја празна за да се користи текстот на Reddit</string>
   <string name="morphe_search_bar_height_title">Висина на лентата за пребарување на почетната страница</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (стандардно)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">Пуштање во позадина</string>
   <string name="morphe_video_background_text">Допрете за да се вратите во видеото</string>
   <string name="morphe_video_background_pause">Пауза</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Скриј ја полицата \"Видео за вас\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Скриј ги прегледаните објави</string>
   <string name="morphe_hide_viewed_posts_summary">Објавите што сте ги прегледале додека ова е вклучено ќе бидат испуштени следниот пат кога ќе се вчита фидот за Почетна, Следење или Популарно. Страниците без нова објава задржуваат една објава за фидот да продолжи да се вчитува. Листата на прегледани објави останува на вашиот уред, а изборот „Исклучено“ ја брише</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">Фид и картички за објави</string>
   <string name="morphe_appearance_post_cards_screen_summary">Стил на картички, заоблени картички, големина на медиуми и мрежа за таблет</string>
   <string name="morphe_appearance_section_shapes_title">Облици и текст</string>
-  <string name="morphe_appearance_shapes_screen_summary">Агли, аватари и наслови</string>
+  <string name="morphe_appearance_shapes_screen_summary">Агли, аватари, наслови и вчитување</string>
   <string name="morphe_appearance_section_theme_title">Тема</string>
   <string name="morphe_appearance_theme_screen_summary">Теми, преглед и бои</string>
   <string name="morphe_app_downgrade_dialog_message">"Оваа инсталација на Reddit беше вратена од &lt;b&gt;%1$s&lt;/b&gt; на &lt;b&gt;%2$s&lt;/b&gt;

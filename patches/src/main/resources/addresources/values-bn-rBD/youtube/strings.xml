@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">থাম্ব আকার</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">সিকবারের সাথে ফিট করুন</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">মূল আকার</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">আলাদা ফুলস্ক্রিন থাম্ব সাইজ</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">ফুলস্ক্রিনে একটি ভিন্ন থাম্ব সাইজ ব্যবহার করুন</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">ফুলস্ক্রিন থাম্ব সাইজ</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">ভিডিওর নির্দিষ্ট অংশে যাওয়ার অঙ্গভঙ্গি নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">সিকবার টেনে তোলার সময় সক্রিয় হওয়া নির্ভুল সিক মোড নিষ্ক্রিয় করে।</string>
@@ -1923,6 +1926,7 @@ YouTube CC বন্ধ থাকলেও বা কোনো YouTube ক্য
   <string name="morphe_hide_shorts_ai_button_title">এআই বোতাম লুকান</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'অটো-ডাব\' লেবেল লুকান</string>
   <string name="morphe_hide_shorts_category_title">Shorts লুকান</string>
+  <string name="morphe_hide_shorts_commission_label_title">\'কমিশন উপার্জন করে\' লেবেলটি লুকিয়ে রাখুন</string>
   <string name="morphe_hide_shorts_effect_button_title">ইফেক্ট বোতাম লুকান</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">ভিডিও লিঙ্ক লেবেল লুকান</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts শিরোনামের উপরে থাকা সংশ্লিষ্ট ফুল-লেংথ ক্লিপ পিলটি সরিয়ে ফেলুন</string>
@@ -1938,6 +1942,7 @@ YouTube CC বন্ধ থাকলেও বা কোনো YouTube ক্য
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">লাইক বোতাম ফাউন্টেন অ্যানিমেশনটি লুকান</string>
   <string name="morphe_hide_shorts_location_label_title">অবস্থান লেবেল লুকান</string>
+  <string name="morphe_hide_shorts_new_label_title">\'নতুন\' লেবেলটি লুকিয়ে রাখুন</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\'নতুন পোস্ট\' বোতাম লুকান</string>
   <string name="morphe_hide_shorts_notifications_title">পুশ নোটিফিকেশনে লুকান</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">থেমে থাকা ওভারলে বোতাম লুকান</string>
@@ -1950,6 +1955,7 @@ YouTube CC বন্ধ থাকলেও বা কোনো YouTube ক্য
   <string name="morphe_hide_shorts_subscriptions_title">সাবস্ক্রিপশন ফিডে লুকান</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">\'সুপার থ্যাঙ্কস কিনুন\' বোতাম লুকান</string>
   <string name="morphe_hide_shorts_tagged_products_title">ট্যাগ করা প্রোডাক্টগুলি লুকান</string>
+  <string name="morphe_hide_shorts_trending_label_title">\'ট্রেন্ডিং\' লেবেলটি লুকিয়ে রাখুন</string>
   <string name="morphe_hide_shorts_upcoming_button_title">আসন্ন বোতামটি লুকান</string>
   <string name="morphe_hide_shorts_use_sound_button_title">\'এই সাউন্ড ব্যবহার করুন\' বোতাম লুকান</string>
   <string name="morphe_hide_shorts_use_template_button_title">\'এই টেমপ্লেট ব্যবহার করুন\' বোতাম লুকান</string>
@@ -2192,6 +2198,8 @@ YouTube CC বন্ধ থাকলেও বা কোনো YouTube ক্য
   <string name="morphe_ryd_feed_likes_entry_count">লাইকের সংখ্যা</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">লাইকের শতাংশ</string>
   <string name="morphe_ryd_feed_likes_entry_both">লাইকের সংখ্যা ও শতাংশ</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">ভিডিও অ্যাকশন বারে ডিসলাইক লুকিয়ে রাখুন</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">ডিসলাইক বাটনের ডিসলাইক কাউন্ট লুকিয়ে রাখে। Minimal লেআউট লাইক কাউন্টও লুকিয়ে রাখে, কারণ YouTube সেখানে কোনো কাউন্ট দেখায় না। ডিসলাইকগুলো এখনও ভিডিওর বিবরণে দেখানো হয়</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">অপছন্দ</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ YouTube CC বন্ধ থাকলেও বা কোনো YouTube ক্য
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">গ্রেডিয়েন্ট লোডিং স্ক্রিন সক্রিয় করুন</string>
   <string name="morphe_gradient_loading_screen_summary">লোডিং স্ক্রিনে সলিড রঙের পরিবর্তে গ্রেডিয়েন্ট ব্যাকগ্রাউন্ড দেখায়</string>
+  <string name="morphe_seekbar_color_preset_title">Seekbar কালার প্রিসেট</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">কাস্টম</string>
+  <string name="morphe_seekbar_color_preset_entry_red">লাল</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">নীল</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">নীল / টিল</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">টিল</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">বেগুনি</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">অ্যাম্বার</string>
+  <string name="morphe_seekbar_color_preset_entry_white">সাদা</string>
   <string name="morphe_seekbar_custom_color_title">সিকবারে নিজস্ব রং সক্রিয় করুন</string>
   <string name="morphe_seekbar_custom_color_ai_hint">ভিডিও প্রগ্রেস বারের রঙ, যা ডিফল্টভাবে লাল থাকে</string>
   <string name="morphe_seekbar_custom_color_invalid">অবৈধ সিকবার রঙ মান</string>

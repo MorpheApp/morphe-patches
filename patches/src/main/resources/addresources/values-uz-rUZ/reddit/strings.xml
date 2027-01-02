@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Qidiruv natijalari yuqorisidagi Reddit Answers oldindan ko\'rinishini yashiradi</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">\"So\'rash\" tugmasini yashirish</string>
-  <string name="morphe_hide_ask_button_summary">Qidiruv panelidagi \"So\'rash\" tugmasini yashiradi</string>
+  <string name="morphe_hide_ask_button_summary">Qidiruv satridagi \"So\'rash\" tugmasini va qidiruv natijalaridagi \"So\'rash\" vkladkasini yashiradi</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bot va qadalgan izohlar</string>
   <string name="morphe_automoderator_comments_entry_show">Ko\'rsatish</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Tozalash</string>
   <string name="morphe_post_card_buttons_entry_color">Rang</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Shakllar va sarlavhalarning oldindan ko\'rinishi</string>
+  <string name="morphe_shapes_preview">Shakllar, sarlavhalar va yuklanish animatsiyasi ko\'rinishi</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Burchak uslubi</string>
   <string name="morphe_corner_style_summary">Kattalar, rasmlar, varaqlar va menyularning qanchalik yumaloq bo\'lishi. Doiralar va kapsula tugmalari o\'zgarishsiz qoladi</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit standart</string>
   <string name="morphe_title_style_entry_larger">Kattaroq</string>
   <string name="morphe_title_style_entry_expressive">Ekspressiv</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Yuklanish uslubi</string>
+  <string name="morphe_loading_style_summary">Sahifalar yuklanayotganda yoki yangilanganda ko\'rsatiladigan animatsiya</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit standart</string>
+  <string name="morphe_loading_style_entry_expressive">Ekspressiv</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Varaqlar uslubi</string>
+  <string name="morphe_tab_style_summary">Varaqlarning ko\'rinishi, masalan, Bosh sahifa, Kirish qutisi va profillarda. \"To\'ldirilgan\" tanlangan varaqni qattiq kapsula shakliga, qolganlarini esa yumshoq qutilarga joylashtiradi. \"Shisha varaqlari\" Bosh sahifa varaqlari yuqori panelda bo\'lganda ularni shisha kapsulaga joylashtiradi</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit standart</string>
+  <string name="morphe_tab_style_entry_filled">To\'ldirilgan</string>
+  <string name="morphe_tab_style_entry_glass">Shisha varaqlari</string>
+  <string name="morphe_tab_style_entry_glass_filled">Shisha varaqlari, to\'ldirilgan</string>
+  <string name="morphe_tab_style_glass_note">Yuqori paneldagi Bosh sahifa varaqlari bilan ko\'rsatiladi. Shishaning rangi, effekti va yaltirashi \"Panel uslubi\"da o\'rnatiladi</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Post tugmasi uslubi</string>
+  <string name="morphe_post_button_style_summary">Postlar ostidagi tugmalarning ko\'rinishi. \"Birlashgan\" ularni kichik oraliqlar bilan guruhlaydi. \"Tonal\" shuningdek, ularni yumshoq urg\'u rangi bilan to\'ldiradi, hatto rasmlar ustida ham</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit standart</string>
+  <string name="morphe_post_button_style_entry_joined">Birlashgan</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Birlashgan, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Yuqori sifatli avatarlar</string>
   <string name="morphe_high_quality_avatars_summary">Foydalanuvchi avatarlarini to\'liq aniqlikda ko\'rsatadi</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Javobni yuborib bo\'lmadi</string>
   <string name="morphe_comment_emoji_reply_more">Yana ko\'proq emojilar</string>
   <string name="morphe_comment_emoji_reply_sent">%s ga javob qaytarildi</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">\"Siz uchun videolar\" javonini yashirish</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Lentaning oxiridagi taklifnomani yashirish</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">\"Kuzatilayotganlar\" va \"Yangiliklar\" lentalarining oxirida ko\'proq postlarni ko\'rish taklifnomalarini yashiradi</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Lenta pozitsiyasini saqlash</string>
   <string name="morphe_keep_feed_position_summary">Post, rasm yoki videoni yopgandan so\'ng, ochilgan postni yuqoriga ko\'tarmasdan, lentani avvalgi holatida saqlaydi</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Yig‘ilgan sahifa sarlavhalari</string>
   <string name="morphe_collapsed_page_headers_summary">Hamjamiyatlar, maxsus lentalar va profillar sarlavhasi yuqori panelga yig‘ilgan holda ochiladi. Uni ko‘rish uchun tepaga aylantiring</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Yoniq</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">O\"chirilgan</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Ko\'rinish, o\'lcham va tugmalar</string>
   <string name="morphe_glass_navigation_bar_category_look">Ko\"rinish</string>
   <string name="morphe_glass_navigation_bar_category_size">Hajm va joylashuv</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Tugmalar</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Rangli</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Xira</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Yuqori paneldagi asosiy vkladkalar</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Asosiy lenta vkladkalaridagi vkladkalar menyu va avatar orasi kapsulada joylashgan</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Asosiy lenta vkladkalari menyu va avatar orasida joylashgan</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Bosh sahifa lentasi vkladkalari yuqori panelning pastida joylashgan</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Shishasimon vkladkalar</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Bosh sahifa vkladkalari shishasimon kapsulada bo\'lib, tanlangan vkladkada oval belgi mavjud</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Bosh sahifa vkladkalari oddiy ko\'rinishda bo\'lib, tanlangan vkladka ostida chiziq mavjud</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Yuqori vkladkalar balandligi</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Bosh sahifa vkladkalari atrofidagi shishani balandroq yoki pastroq qiladi</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Bosh sahifa varaqlari balandligini oshiradi yoki kamaytiradi. Ular yorliqlari uchun yetarli darajada baland bo\'lib qoladi</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Yuqori vkladkalar kengligi</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Bosh sahifa vkladkalarini markazga qarab toraytiradi</string>
   <string name="morphe_glass_navigation_bar_width_title">Kengligi</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Skrinshot olinganda paydo bo\'ladigan oynani o\'chirish</string>
   <string name="morphe_disable_screenshot_popup_summary">Skrinshot qilinganda paydo bo\'ladigan oynani o\'chirib qo\'yish</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Bosh sahifa qidiruv satri matni</string>
+  <string name="morphe_search_bar_text_summary">Bosh sahifaning yuqori qismidagi qidiruv satridagi matn. Reddit matnidan foydalanish uchun uni bo\'sh qoldiring</string>
   <string name="morphe_search_bar_height_title">Bosh sahifa qidiruv satri balandligi</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (standart)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Buni ilovada qayta yoqib bo\"lmaydi. Faqat ilova ma\"lumotlarini tozalash orqali
   <string name="morphe_video_background_title">Fonda ijro etilmoqda</string>
   <string name="morphe_video_background_text">Videoga qaytish uchun bosing</string>
   <string name="morphe_video_background_pause">Pauza</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">\"Siz uchun videolar\" javonini yashirish</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Ko\'rilgan postlarni yashirish</string>
   <string name="morphe_hide_viewed_posts_summary">Ushbu funksiya yoqilganda siz ko\'rgan postlar Bosh sahifa, Obunalar yoki Mashhur lentalari keyingi safar yuklanganda chiqarib tashlanadi. Yangi posti bo\'lmagan sahifalar bitta postni saqlab qoladi, shunda lenta yuklanishda davom etadi. Ko\'rilgan postlar ro\'yxati qurilmangizda saqlanadi va \"O\'chirilgan\" holatini tanlash uni tozalaydi</string>
@@ -900,7 +919,7 @@ Buni ilovada qayta yoqib bo\"lmaydi. Faqat ilova ma\"lumotlarini tozalash orqali
   <string name="morphe_appearance_section_post_cards_title">Lenta va post kartochkalari</string>
   <string name="morphe_appearance_post_cards_screen_summary">Karta uslubi, dumaloq kartochkalar, media o’lchami va planshet to’ri</string>
   <string name="morphe_appearance_section_shapes_title">Shakllar va matn</string>
-  <string name="morphe_appearance_shapes_screen_summary">Burchaklar, avatarlar va sarlavhalar</string>
+  <string name="morphe_appearance_shapes_screen_summary">Burchaklar, avatarlar, sarlavhalar va yuklanish</string>
   <string name="morphe_appearance_section_theme_title">Mavzu</string>
   <string name="morphe_appearance_theme_screen_summary">Mavzular, ko’rinish va ranglar</string>
   <string name="morphe_app_downgrade_dialog_message">"Ushbu Reddit versiyasi &lt;b&gt;%1$s&lt;/b&gt; dan &lt;b&gt;%2$s&lt;/b&gt; ga tushirildi

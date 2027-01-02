@@ -584,6 +584,9 @@ Impormasyon: Maaaring hindi gumana sa mga live stream"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Sukat ng thumb</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">I-fit sa seekbar</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Orihinal na sukat</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Hiwalay na laki ng thumb sa fullscreen</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Gumamit ng ibang laki ng thumb sa fullscreen</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Laki ng thumb sa fullscreen</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">I-disable ang precise seeking gesture</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Hindi pinapagana ang precise seeking mode na nag-a-activate kapag hinihila pataas ang seekbar</string>
@@ -1923,6 +1926,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_hide_shorts_ai_button_title">Itago ang button ng AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Itago ang label na \'Auto-dubbed\'</string>
   <string name="morphe_hide_shorts_category_title">Itago ang Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Itago ang label na \'Kumikita ng komisyon\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Itago ang button na Effect</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Itago ang label ng video link</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Alisin ang kaugnay na full-length clip pill sa itaas ng pamagat ng Shorts</string>
@@ -1938,6 +1942,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Itago ang animation ng bubble ng Like</string>
   <string name="morphe_hide_shorts_location_label_title">Itago ang tatak ng lokasyon</string>
+  <string name="morphe_hide_shorts_new_label_title">Itago ang label na Bago</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Itago ang button ng \'Mga bagong post\'</string>
   <string name="morphe_hide_shorts_notifications_title">Itago sa mga push notification</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Itago ang mga button ng naka-pause na overlay</string>
@@ -1950,6 +1955,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_hide_shorts_subscriptions_title">Itago sa Subscriptions feed</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Itago ang button ng \'Magbayad ng Super Thanks\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">Itago ang mga naka-tag na produkto</string>
+  <string name="morphe_hide_shorts_trending_label_title">Itago ang label na Trending</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Itago ang button na Paparating</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Itago ang button na \'Gamitin ang tunog\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">Itago ang button na \'Gamitin ang template\'</string>
@@ -2192,6 +2198,8 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_ryd_feed_likes_entry_count">Bilang ng like</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Porsyento ng like</string>
   <string name="morphe_ryd_feed_likes_entry_both">Bilang at porsyento ng like</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Itago ang mga dislike sa video action bar</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Itinatago ang bilang ng dislike ng button na Dislike. Itinatago rin ng minimal na layout ang bilang ng like, dahil walang ipinapakitang bilang ang YouTube doon. Ang mga dislike ay makikita pa rin sa paglalarawan ng video</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Hindi nagustuhan</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">I-enable ang gradient loading screen</string>
   <string name="morphe_gradient_loading_screen_summary">Ipinapakita ang gradient background sa loading screen sa halip na solid color</string>
+  <string name="morphe_seekbar_color_preset_title">Preset ng kulay ng seekbar</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Pasadya</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Pula</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Asul</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Asul / Teal</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Teal</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Lila</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Amber</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Puti</string>
   <string name="morphe_seekbar_custom_color_title">I-enable ang custom seekbar color</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Ang kulay ng video progress bar, na pula by default</string>
   <string name="morphe_seekbar_custom_color_invalid">Hindi wastong halaga ng seekbar color</string>

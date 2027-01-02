@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Թամբի չափսը</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Համապատասխանեցնել seekbar-ին</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Բնօրինակ չափսը</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Առանձին լրամասնային սահիչի չափս</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Օգտագործել սահիչի այլ չափս լրամասնային ռեժիմում</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Լրիվ էկրանի սահիչի չափսը</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Անջատել ճշգրիտ փնտրտուքի ժեստը</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Անջատում է ճշգրիտ փնտրման ռեժիմը, որն ակտիվանում է փնտրման սլայդերը վերև քաշելիս</string>
@@ -1923,6 +1926,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_hide_shorts_ai_button_title">Թաքցնել AI կոճակը</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Թաքցնել «Ավտոմատ թարգմանված» պիտակը</string>
   <string name="morphe_hide_shorts_category_title">Թաքցնել Shorts-ը</string>
+  <string name="morphe_hide_shorts_commission_label_title">Թաքցնել \"Վաստակում է միջնորդավճար\" պիտակը</string>
   <string name="morphe_hide_shorts_effect_button_title">Թաքցնել էֆեկտի կոճակը</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Թաքցնել տեսանյութի հղման պիտակը</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Հեռացրեք կապված լրիվ երկարությամբ հոլովակի կոճակը Shorts-ի վերնագրի վերևում</string>
@@ -1938,6 +1942,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Թաքցնել «Հավանել» կոճակի շատրվանի անիմացիան</string>
   <string name="morphe_hide_shorts_location_label_title">Թաքցնել տեղադրության պիտակը</string>
+  <string name="morphe_hide_shorts_new_label_title">Թաքցնել \"Նոր\" պիտակը</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Թաքցնել \"Նոր գրառումներ\" կոճակը</string>
   <string name="morphe_hide_shorts_notifications_title">Թաքցնել push ծանուցումներում</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Թաքցնել դադարեցման վերապատկերման կոճակները</string>
@@ -1950,6 +1955,7 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_hide_shorts_subscriptions_title">Թաքցնել «Բաժանորդագրություններ» լենտայում</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Թաքցնել «Գնել Super Thanks» կոճակը</string>
   <string name="morphe_hide_shorts_tagged_products_title">Թաքցնել թեգված ապրանքները</string>
+  <string name="morphe_hide_shorts_trending_label_title">Թաքցնել \"Թրենդային\" պիտակը</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Թաքցնել «Առաջիկա» կոճակը</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Թաքցնել \"Օգտագործել այս ձայնը\" կոճակը</string>
   <string name="morphe_hide_shorts_use_template_button_title">Թաքցնել \"Օգտագործել այս կաղապարը\" կոճակը</string>
@@ -2192,6 +2198,8 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <string name="morphe_ryd_feed_likes_entry_count">Հավանումների քանակ</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Հավանումների տոկոս</string>
   <string name="morphe_ryd_feed_likes_entry_both">Հավանումների քանակ և տոկոս</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Թաքցնել անհավանությունները տեսանյութի գործողությունների տողում</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Թաքցնում է «Անհավանել» կոճակի անհավանությունների քանակը: Minimal դասավորությունը թաքցնում է նաև հավանությունների քանակը, քանի որ YouTube-ը կայցուկում ոչ մի քանակ չի ցուցադրում: Անհավանությունները դեռևս ցուցադրվում են տեսանյութի նկարագրության մեջ</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Չհավանություններ</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ CC կոճակը փոխում է ընթացիկ տեսանյութի տեսանե
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Միացնել գրադիենտային բեռնման էկրանը</string>
   <string name="morphe_gradient_loading_screen_summary">Բեռնման էկրանին ցուցադրում է գրադիենտային ֆոն՝ միագույնի փոխարեն</string>
+  <string name="morphe_seekbar_color_preset_title">Սահիչի գույնի կանխադրված արժեքը</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Անհատական</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Կարմիր</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Կապույտ</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Կապույտ / Մորեգույն</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Մորեգույն</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Մանուշակագույն</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Հայթյուն</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Սպիտակ</string>
   <string name="morphe_seekbar_custom_color_title">Միացնել seekbar-ի հատուկ գույնը</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Տեսանյութի առաջընթացի տողի գույնը, որն ըստ լռելյայն արժեքի կարմիր է</string>
   <string name="morphe_seekbar_custom_color_invalid">Սլայդերի գույնի անվավեր արժեք</string>

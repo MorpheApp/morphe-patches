@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">پیش‌نمایش پاسخ‌های Reddit در بالای نتایج جست‌وجو را پنهان می‌کند</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">پنهان‌کردن دکمهٔ پرسش</string>
-  <string name="morphe_hide_ask_button_summary">دکمهٔ پرسش را در نوار جست‌وجو پنهان می‌کند</string>
+  <string name="morphe_hide_ask_button_summary">دکمه Ask در نوار جستجو و تب Ask در نتایج جستجو را مخفی می‌کند</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator، بات‌ها و نظرات پین‌شده</string>
   <string name="morphe_automoderator_comments_entry_show">نمایش</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">پاک‌کردن</string>
   <string name="morphe_post_card_buttons_entry_color">رنگی</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">پیش‌نمایش اشکال و عناوین</string>
+  <string name="morphe_shapes_preview">پیش‌نمایش اشکال، عناوین و انیمیشن بارگذاری</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">سبک گوشه</string>
   <string name="morphe_corner_style_summary">میزان گردی باکس‌ها، تصاویر، صفحات و منوها. دایره‌ها و دکمه‌های کپسولی بدون تغییر می‌مانند</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">پیش‌فرض ردیت</string>
   <string name="morphe_title_style_entry_larger">بزرگ‌تر</string>
   <string name="morphe_title_style_entry_expressive">بیانگر</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">استایل بارگذاری</string>
+  <string name="morphe_loading_style_summary">انیمیشنی که هنگام بارگذاری یا تازه‌سازی صفحات نمایش داده می‌شود</string>
+  <string name="morphe_loading_style_entry_reddit">پیش‌فرض ردیت</string>
+  <string name="morphe_loading_style_entry_expressive">بیانگر</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">استایل تب‌ها</string>
+  <string name="morphe_tab_style_summary">نحوه نمایش تب‌ها، مانند تب‌های صفحه اصلی، اینباکس و پروفایل‌ها. حالت Filled تب انتخاب‌شده را در یک کپسول توپر و بقیه را در جعبه‌های نرم قرار می‌دهد. Glass tabs تب‌های صفحه اصلی را در صورتی که در نوار بالا باشند، روی یک کپسول شیشه‌ای قرار می‌دهد</string>
+  <string name="morphe_tab_style_entry_reddit">پیش‌فرض ردیت</string>
+  <string name="morphe_tab_style_entry_filled">Filled</string>
+  <string name="morphe_tab_style_entry_glass">تب‌های شیشه‌ای</string>
+  <string name="morphe_tab_style_entry_glass_filled">تب‌های شیشه‌ای، توپر</string>
+  <string name="morphe_tab_style_glass_note">همراه با تب‌های صفحه اصلی در نوار بالا نمایش داده می‌شود. خودِ شیشه، مانند رنگ، افکت و درخشش آن، در Bar style تنظیم می‌شود</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">استایل دکمه پست</string>
+  <string name="morphe_post_button_style_summary">نحوه نمایش دکمه‌های پایین پست‌ها. حالت Joined آن‌ها را با فاصله‌های کم گروه‌بندی می‌کند. حالت Tonal همچنین آن‌ها را با یک رنگ تأکیدی نرم، حتی روی تصاویر، پر می‌کند</string>
+  <string name="morphe_post_button_style_entry_reddit">پیش‌فرض ردیت</string>
+  <string name="morphe_post_button_style_entry_joined">پیوسته شده</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">پیوسته شده، تنالی</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">آواتارهای با کیفیت بالا</string>
   <string name="morphe_high_quality_avatars_summary">آواتارهای کاربران را با رزولوشن کامل نمایش می‌دهد</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">امکان ارسال پاسخ وجود نداشت</string>
   <string name="morphe_comment_emoji_reply_more">ایموجی‌های بیشتر</string>
   <string name="morphe_comment_emoji_reply_sent">پاسخ داده شد %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">پنهان‌کردن قفسهٔ «ویدیوهای برای شما»</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">مخفی کردن اعلان پایان فید</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">اعلان‌های مربوط به مرور پست‌های بیشتر در پایان فیدهای Following و News را مخفی می‌کند</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">حفظ موقعیت خوراک</string>
   <string name="morphe_keep_feed_position_summary">خوراک را پس از بستن یک پست، تصویر یا ویدیو در همان موقعیت نگه می‌دارد، به‌جای انتقال پست بازشده به بالا</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">سربرگ‌های جمع‌شده صفحه</string>
   <string name="morphe_collapsed_page_headers_summary">جوامع، فیدهای سفارشی و پروفایل‌ها در حالی باز می‌شوند که سربرگ در نوار بالا جمع شده است. برای نمایش آن به بالا اسکرول کنید</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">روشن</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">خاموش</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">ظاهر، اندازه و دکمه‌ها</string>
   <string name="morphe_glass_navigation_bar_category_look">ظاهر</string>
   <string name="morphe_glass_navigation_bar_category_size">اندازه و موقعیت</string>
   <string name="morphe_glass_navigation_bar_category_buttons">دکمه‌ها</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">رنگ‌شده</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">مات</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">تب‌های خانه در نوار بالا</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">تب‌های فید خانه در کپسولی بین منو و آواتار قرار دارند</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">زبانه‌های فید خانه بین منو و آواتار قرار دارند</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">تب‌های فید خانه در زیر نوار بالا قرار دارند</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">تب‌های شیشه‌ای</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">تب‌های خانه روی یک کپسول شیشه‌ای قرار دارند و تب انتخاب‌شده دارای یک نشان کپسولی است</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">تب‌های خانه ساده هستند و یک خط زیر تب انتخاب‌شده قرار دارد</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">ارتفاع تب‌های بالا</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">بخش شیشه‌ای اطراف تب‌های خانه را بلندتر یا کوتاه‌تر می‌کند</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">زبانه‌های خانه را بلندتر یا کوتاه‌تر می‌کند. آن‌ها برای برچسب‌هایشان به اندازه کافی بلند می‌مانند</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">عرض تب‌های بالا</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">تب‌های خانه را به سمت مرکز باریک می‌کند</string>
   <string name="morphe_glass_navigation_bar_width_title">عرض</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">غیرفعال‌کردن پنجرهٔ بازشوی عکس صفحه</string>
   <string name="morphe_disable_screenshot_popup_summary">پنجرهٔ بازشویی را که هنگام گرفتن عکس صفحه ظاهر می‌شود غیرفعال می‌کند</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">متن نوار جستجوی خانه</string>
+  <string name="morphe_search_bar_text_summary">متن موجود در نوار جستجو در بالای صفحه خانه. برای استفاده از متن ردیت، آن را خالی بگذارید</string>
   <string name="morphe_search_bar_height_title">ارتفاع نوار جستجوی صفحه اصلی</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (پیش‌فرض)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">در حال پخش در پس‌زمینه</string>
   <string name="morphe_video_background_text">برای بازگشت به ویدیو ضربه بزنید</string>
   <string name="morphe_video_background_pause">مکث</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">پنهان‌کردن قفسهٔ «ویدیوهای برای شما»</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">پنهان‌کردن پست‌های مشاهده‌شده</string>
   <string name="morphe_hide_viewed_posts_summary">پست‌هایی که هنگام فعال بودن این گزینه مشاهده کرده‌اید، در دفعات بعدی هنگام بارگذاری فید خانه، دنبال‌شده‌ها یا محبوب، نادیده گرفته می‌شوند. صفحاتی که پست جدیدی ندارند، یک پست را نگه می‌دارند تا فید همچنان بارگذاری شود. لیست پست‌های مشاهده‌شده روی دستگاه شما باقی می‌ماند و انتخاب گزینه خاموش، آن را پاک می‌کند</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">فید و کارت‌های پست</string>
   <string name="morphe_appearance_post_cards_screen_summary">سبک کارت، کارت‌های گرد، اندازه رسانه و شبکه تبلت</string>
   <string name="morphe_appearance_section_shapes_title">اشکال و متن</string>
-  <string name="morphe_appearance_shapes_screen_summary">گوشه‌ها، آواتارها و عناوین</string>
+  <string name="morphe_appearance_shapes_screen_summary">گوشه‌ها، آواتارها، عناوین و بارگذاری</string>
   <string name="morphe_appearance_section_theme_title">پوسته</string>
   <string name="morphe_appearance_theme_screen_summary">پوسته‌ها، پیش‌نمایش و رنگ‌ها</string>
   <string name="morphe_app_downgrade_dialog_message">"این نسخه از Reddit از &lt;b&gt;%1$s&lt;/b&gt; به &lt;b&gt;%2$s&lt;/b&gt; کاهش یافته است

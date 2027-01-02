@@ -584,6 +584,9 @@ Info: Ei pruugi töötada otseülekannetele"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Nupu suurus</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Sobita otsimisriba</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Originaalne suurus</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Eraldi täisekraani liugutajasuurus</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Kasuta täisekraanis teist liugutajasuurust</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Täisekraani liugutajasuurus</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Keela täpse liigutamine</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Keelab täpse otsingurežiimi, mis aktiveerub otsimisriba esiletoomisel</string>
@@ -1923,6 +1926,7 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_hide_shorts_ai_button_title">Peida AI nupp</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Peida märget \"Automaatselt dubleeritud\"</string>
   <string name="morphe_hide_shorts_category_title">Peida Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Peida märksõna \"Teenib komisjoni\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Peida efekti nupp</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Peida linki märge</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Eemaldage Shorts pealkirja kohal asuv seotud täispikkuse klipi nupp</string>
@@ -1938,6 +1942,7 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Peida Meeldivnupu fontaanianimatsioon</string>
   <string name="morphe_hide_shorts_location_label_title">Peida asukoha märge</string>
+  <string name="morphe_hide_shorts_new_label_title">Peida märksõna Uus</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Peida nuppu \"Uued postitused\"</string>
   <string name="morphe_hide_shorts_notifications_title">Peita push-teavitustes</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Peita peatamise liidese nupud</string>
@@ -1950,6 +1955,7 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_hide_shorts_subscriptions_title">Peida Tellimuste voos</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Peida nupp \"Osta Super tänud\"</string>
   <string name="morphe_hide_shorts_tagged_products_title">Peida märgitud tooted</string>
+  <string name="morphe_hide_shorts_trending_label_title">Peida märksõna Populaarsed</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Peida nupp \"Tulevad\"</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Peida nuppu \"Kasuta seda heli\"</string>
   <string name="morphe_hide_shorts_use_template_button_title">Peida nuppu \"Kasuta seda malli\"</string>
@@ -2192,6 +2198,8 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_ryd_feed_likes_entry_count">Meeldimiste arv</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Meeldimiste protsent</string>
   <string name="morphe_ryd_feed_likes_entry_both">Meeldimiste arv ja protsent</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Peida mitmele mittevastavuse arvutid video tegevusribal</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Peidab \"mita ei meeldi\" nupu arvu. Minimaalne paigutus peidab ka meeldivate arvu, kuna YouTube ei näita seal arvutid. Mitmele mittevastavused on ikka näidatud video kirjelduseis</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Mittemeeldimisi</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Luba gradiendne laadimise ekraan</string>
   <string name="morphe_gradient_loading_screen_summary">Kuva laadimise ekraanil ühtlase värvi asemel gradienttaust</string>
+  <string name="morphe_seekbar_color_preset_title">Otsimisriba värvi eelsetting</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Kohandatud</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Punane</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Sinine</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Sinine / sinine-roheline</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Rohesinine</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Lilla</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Merevaik</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Valge</string>
   <string name="morphe_seekbar_custom_color_title">Luba kohandatud otsimisriba värv</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Video edenemisriba värv, mis on vaikimisi punane</string>
   <string name="morphe_seekbar_custom_color_invalid">Otsimisriba värvi väärtus on vigane</string>

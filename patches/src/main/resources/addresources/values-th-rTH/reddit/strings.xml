@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">ซ่อนตัวอย่าง Reddit Answers ที่ด้านบนของผลการค้นหา</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">ซ่อนปุ่มถาม</string>
-  <string name="morphe_hide_ask_button_summary">ซ่อนปุ่มถามในแถบค้นหา</string>
+  <string name="morphe_hide_ask_button_summary">ซ่อนปุ่ม Ask ในแถบการค้นหาและแท็บ Ask ในผลการค้นหา</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, บอท และความคิดเห็นที่ปักหมุด</string>
   <string name="morphe_automoderator_comments_entry_show">แสดง</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">โปร่งใส</string>
   <string name="morphe_post_card_buttons_entry_color">สี</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">ตัวอย่างแสดงตัวอย่างของรูปทรงและชื่อ</string>
+  <string name="morphe_shapes_preview">ตัวอย่างของรูปทรง หัวข้อ และแอนิเมชันการโหลด</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">สไตล์มุม</string>
   <string name="morphe_corner_style_summary">ระดับความโค้งมนของกล่อง รูปภาพ แผ่นงาน และเมนู สำหรับวงกลมและปุ่มทรงแคปซูลจะยังคงเดิม</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">ค่าเริ่มต้นของ Reddit</string>
   <string name="morphe_title_style_entry_larger">ใหญ่ขึ้น</string>
   <string name="morphe_title_style_entry_expressive">สื่ออารมณ์</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">สไตล์การโหลด</string>
+  <string name="morphe_loading_style_summary">แอนิเมชันที่จะแสดงในขณะที่หน้าเว็บกำลังโหลดหรือรีเฟรช</string>
+  <string name="morphe_loading_style_entry_reddit">ค่าเริ่มต้นของ Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">แบบแสดงออก</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">สไตล์แท็บ</string>
+  <string name="morphe_tab_style_summary">ลักษณะการแสดงผลของแท็บ เช่น ในหน้าหลัก, กล่องจดหมาย และในโปรไฟล์ โดยแบบ \'เติมสี\' จะทำให้แท็บที่เลือกเป็นรูปแคปซูลสีทึบและแท็บอื่นเป็นกล่องสีอ่อน ส่วน \'แท็บแบบกระจก\' จะทำให้แท็บหน้าหลักอยู่บนแคปซูลกระจกเมื่อแท็บเหล่านั้นอยู่ในแถบด้านบน</string>
+  <string name="morphe_tab_style_entry_reddit">ค่าเริ่มต้นของ Reddit</string>
+  <string name="morphe_tab_style_entry_filled">เติมสี</string>
+  <string name="morphe_tab_style_entry_glass">แท็บแบบกระจก</string>
+  <string name="morphe_tab_style_entry_glass_filled">แท็บแบบกระจก, แบบเติมสี</string>
+  <string name="morphe_tab_style_glass_note">แสดงพร้อมกับแท็บหน้าหลักในแถบด้านบน ส่วนตัวกระจกเอง เช่น สี เอฟเฟกต์ และความเงา จะถูกตั้งค่าใน \'สไตล์แถบ\'</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">สไตล์ปุ่มโพสต์</string>
+  <string name="morphe_post_button_style_summary">ลักษณะของปุ่มใต้โพสต์ โดยแบบ Joined จะเว้นระยะห่างเพียงเล็กน้อย ส่วนแบบ Tonal จะเติมสีเน้นที่นุ่มนวล รวมถึงบนรูปภาพด้วย</string>
+  <string name="morphe_post_button_style_entry_reddit">ค่าเริ่มต้นของ Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">เข้าร่วมแล้ว</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">เข้าร่วมแล้ว, โทนสี</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">อวตารคุณภาพสูง</string>
   <string name="morphe_high_quality_avatars_summary">แสดงอวตารของผู้ใช้ด้วยความละเอียดเต็ม</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">ไม่สามารถโพสต์การตอบกลับได้</string>
   <string name="morphe_comment_emoji_reply_more">อีโมจิเพิ่มเติม</string>
   <string name="morphe_comment_emoji_reply_sent">ตอบกลับ %s แล้ว</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">ซ่อนชั้นวาง \'วิดีโอสำหรับคุณ\'</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">ซ่อนคำแนะนำเมื่อสิ้นสุดฟีด</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">ซ่อนคำแนะนำให้เรียกดูโพสต์เพิ่มเติมที่ส่วนท้ายของฟีด Following และ News</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">คงตำแหน่งฟีด</string>
   <string name="morphe_keep_feed_position_summary">คงฟีดไว้ที่ตำแหน่งเดิมหลังจากปิดโพสต์ รูปภาพ หรือวิดีโอ แทนที่จะเลื่อนโพสต์ที่เปิดไปไว้ด้านบน</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">ส่วนหัวของหน้าที่ยุบลง</string>
   <string name="morphe_collapsed_page_headers_summary">ชุมชน, ฟีดที่กำหนดเอง และโปรไฟล์จะเปิดขึ้นโดยมีส่วนหัวยุบรวมอยู่ในแถบด้านบน เลื่อนขึ้นเพื่อแสดงส่วนหัว</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">เปิด</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">ปิด</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">ลักษณะ ขนาด และปุ่ม</string>
   <string name="morphe_glass_navigation_bar_category_look">รูปลักษณ์</string>
   <string name="morphe_glass_navigation_bar_category_size">ขนาดและตำแหน่ง</string>
   <string name="morphe_glass_navigation_bar_category_buttons">ปุ่ม</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">กระจกย้อมสี</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">ฝ้า</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">แท็บหน้าแรกในแถบด้านบน</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">แท็บฟีดหน้าแรกจะอยู่บนแคปซูลระหว่างเมนูและรูปโปรไฟล์</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">แท็บฟีดหน้าแรกจะอยู่ระหว่างเมนูและรูปโปรไฟล์</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">แท็บฟีดหน้าหลักจะอยู่ใต้แถบด้านบน</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">แท็บแบบกระจก</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">แท็บหน้าหลักจะอยู่บนแคปซูลกระจก โดยมีรูปทรงเม็ดยาบนแท็บที่เลือก</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">แท็บหน้าหลักจะเป็นแบบเรียบ โดยมีเส้นใต้แท็บที่เลือก</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">ความสูงของแท็บด้านบน</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">ทำให้กระจกรอบแท็บหน้าหลักสูงขึ้นหรือสั้นลง</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">ทำให้แท็บหน้าหลักสูงขึ้นหรือสั้นลง โดยจะยังคงมีความสูงเพียงพอสำหรับป้ายกำกับ</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">ความกว้างของแท็บด้านบน</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">ปรับแท็บหน้าหลักให้แคบลงเข้าหาตรงกลาง</string>
   <string name="morphe_glass_navigation_bar_width_title">ความกว้าง</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">ปิดใช้งานหน้าต่างป๊อปอัพการจับภาพหน้าจอ</string>
   <string name="morphe_disable_screenshot_popup_summary">ปิดใช้งานหน้าต่างป๊อปอัพที่ปรากฏเมื่อถ่ายภาพหน้าจอ</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">ข้อความในแถบค้นหาหน้าหลัก</string>
+  <string name="morphe_search_bar_text_summary">ข้อความในแถบค้นหาที่ด้านบนของหน้าหลัก เว้นว่างไว้เพื่อใช้ข้อความของ Reddit</string>
   <string name="morphe_search_bar_height_title">ความสูงของแถบค้นหาหน้าหลัก</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (ค่าเริ่มต้น)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">กำลังเล่นในพื้นหลัง</string>
   <string name="morphe_video_background_text">แตะเพื่อกลับไปยังวิดีโอ</string>
   <string name="morphe_video_background_pause">หยุดชั่วคราว</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">ซ่อนชั้นวาง \'วิดีโอสำหรับคุณ\'</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">ซ่อนโพสต์ที่ดูแล้ว</string>
   <string name="morphe_hide_viewed_posts_summary">โพสต์ที่คุณดูในขณะที่เปิดใช้งานฟีเจอร์นี้จะถูกคัดออกเมื่อฟีด หน้าแรก กำลังติดตาม หรือยอดนิยม โหลดในครั้งถัดไป หน้าที่ไม่มีโพสต์ใหม่จะคงไว้หนึ่งโพสต์เพื่อให้ฟีดโหลดต่อไปได้ รายการโพสต์ที่ดูแล้วจะถูกเก็บไว้ในอุปกรณ์ของคุณ และการเลือก ปิด จะเป็นการล้างรายการดังกล่าว</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">ฟีดและการ์ดโพสต์</string>
   <string name="morphe_appearance_post_cards_screen_summary">รูปแบบการ์ด, การ์ดมุมโค้ง, ขนาดสื่อ และตารางบนแท็บเล็ต</string>
   <string name="morphe_appearance_section_shapes_title">รูปร่างและข้อความ</string>
-  <string name="morphe_appearance_shapes_screen_summary">มุม, รูปโปรไฟล์ และชื่อเรื่อง</string>
+  <string name="morphe_appearance_shapes_screen_summary">มุม, อวตาร, ชื่อเรื่อง และการโหลด</string>
   <string name="morphe_appearance_section_theme_title">ธีม</string>
   <string name="morphe_appearance_theme_screen_summary">ธีม, การแสดงตัวอย่าง และสี</string>
   <string name="morphe_app_downgrade_dialog_message">"การติดตั้ง Reddit นี้ถูกลดเวอร์ชันจาก &lt;b&gt;%1$s&lt;/b&gt; เป็น &lt;b&gt;%2$s&lt;/b&gt;

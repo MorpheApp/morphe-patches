@@ -584,6 +584,9 @@ Info: Virker muligvis ikke på live streams"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Thumb-størrelse</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Pas til søgelinjen</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Oprindelig størrelse</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Separat størrelse for thumb i fuldskærm</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Brug en anden størrelse for thumb i fuldskærm</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Thumb-størrelse i fuldskærm</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Deaktivér præcis søgebevægelse</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Deaktiverer den præcise søgetilstand, der aktiveres, når du trækker i søgelinjen op</string>
@@ -1923,6 +1926,7 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_hide_shorts_ai_button_title">Skjul AI-knappen</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Skjul \'Auto-dubbed\' label</string>
   <string name="morphe_hide_shorts_category_title">Skjul Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Skjul mærkatten \'Tjener kommission\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Skjul Effektknap</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Skjul videolinketiket</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Fjern den tilknyttede knap til fuldlængde-klip over Shorts-titlen</string>
@@ -1938,6 +1942,7 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Skjul knap for springvand-animation af like-knap</string>
   <string name="morphe_hide_shorts_location_label_title">Skjul placeringsetiket</string>
+  <string name="morphe_hide_shorts_new_label_title">Skjul \'Ny\'-mærkat</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Skjul \'Nye indlæg\' knap</string>
   <string name="morphe_hide_shorts_notifications_title">Skjul i push-meddelelser</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Skjul overlay-knapper ved pause</string>
@@ -1950,6 +1955,7 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_hide_shorts_subscriptions_title">Skjul i \'Abonnementer\'-feed</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Skjul \'Køb Super Thanks\' knap</string>
   <string name="morphe_hide_shorts_tagged_products_title">Skjul taggede produkter</string>
+  <string name="morphe_hide_shorts_trending_label_title">Skjul \'Populært\'-mærkat</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Skjul knappen Kommende</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Skjul \'Brug denne lyd\' knap</string>
   <string name="morphe_hide_shorts_use_template_button_title">Skjul \"Brug denne skabelon\" knap</string>
@@ -2192,6 +2198,8 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_ryd_feed_likes_entry_count">Antal likes</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Like-procent</string>
   <string name="morphe_ryd_feed_likes_entry_both">Antal likes og procent</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Skjul dislikes i videoens handlingslinje</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Skjuler antallet af dislikes på Dislike-knappen. Det minimalistiske layout skjuler også antallet af likes, da YouTube ikke viser tællere der. Dislikes vises stadig i videobeskrivelsen</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Synes ikke om</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Aktivér gradient-indlæsningsskærm</string>
   <string name="morphe_gradient_loading_screen_summary">Viser en gradientbaggrund på indlæsningsskærmen i stedet for en ensfarvet farve</string>
+  <string name="morphe_seekbar_color_preset_title">Forudindstilling for søgelinjefarve</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Brugerdefineret</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Rød</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Blå</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Blå / Teal</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Blågrøn</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Lilla</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Ravfarvet</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Hvid</string>
   <string name="morphe_seekbar_custom_color_title">Aktivér brugerdefineret søgelinjefarve</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Farven på videoens statuslinje, som som standard er rød</string>
   <string name="morphe_seekbar_custom_color_invalid">Ugyldig værdi for søgelinjens farve</string>

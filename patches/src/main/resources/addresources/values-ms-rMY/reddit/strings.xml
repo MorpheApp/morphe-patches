@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Menyembunyikan pratonton Jawapan Reddit di bahagian atas hasil carian</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Sorokkan butang Tanya</string>
-  <string name="morphe_hide_ask_button_summary">Menyembunyikan butang Tanya dalam bar carian</string>
+  <string name="morphe_hide_ask_button_summary">Menyembunyikan butang Ask dalam bar carian dan tab Ask dalam hasil carian</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bot dan komen yang disematkan</string>
   <string name="morphe_automoderator_comments_entry_show">Tunjukkan</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Jelas</string>
   <string name="morphe_post_card_buttons_entry_color">Warna</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Pratonton bentuk dan tajuk</string>
+  <string name="morphe_shapes_preview">Pratinjau bentuk, tajuk dan animasi pemuatan</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Gaya bucu</string>
   <string name="morphe_corner_style_summary">Tahap kebulatan kotak, gambar, helaian dan menu. Bulatan dan butang pil kekal sama</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Lalai Reddit</string>
   <string name="morphe_title_style_entry_larger">Lebih besar</string>
   <string name="morphe_title_style_entry_expressive">Ekspresif</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Gaya pemuatan</string>
+  <string name="morphe_loading_style_summary">Animasi yang dipaparkan semasa halaman dimuatkan atau disegarkan</string>
+  <string name="morphe_loading_style_entry_reddit">Lalai Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">Ekspresif</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Gaya tab</string>
+  <string name="morphe_tab_style_summary">Cara tab kelihatan, seperti pada Laman Utama, dalam Peti Masuk dan pada profil. \'Diisi\' meletakkan tab yang dipilih dalam pil padat dan tab lain dalam kotak lembut. \'Tab kaca\' meletakkan tab Laman Utama pada kapsul kaca apabila berada di bar atas</string>
+  <string name="morphe_tab_style_entry_reddit">Lalai Reddit</string>
+  <string name="morphe_tab_style_entry_filled">Diisi</string>
+  <string name="morphe_tab_style_entry_glass">Tab kaca</string>
+  <string name="morphe_tab_style_entry_glass_filled">Tab kaca, diisi</string>
+  <string name="morphe_tab_style_glass_note">Dipaparkan dengan tab Laman Utama di bar atas. Kaca itu sendiri, seperti warna, kesan dan kilauan, ditetapkan dalam Gaya Bar</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Gaya butang Hantar</string>
+  <string name="morphe_post_button_style_summary">Rupa butang di bawah hantaran. Kumpulan yang disertai mempunyai jarak kecil. Tonal juga mengisinya dengan warna aksen lembut, termasuk di atas gambar</string>
+  <string name="morphe_post_button_style_entry_reddit">Lalai Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">Disertai</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Disertai, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar berkualiti tinggi</string>
   <string name="morphe_high_quality_avatars_summary">Menunjukkan avatar pengguna dalam resolusi penuh</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Tidak dapat menghantar balasan</string>
   <string name="morphe_comment_emoji_reply_more">Lebih banyak emoji</string>
   <string name="morphe_comment_emoji_reply_sent">Dibalas %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Sembunyikan rak \'Video untuk anda\'</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Sembunyikan prompt akhir suapan</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Menyembunyikan prompt untuk menyemak lebih banyak hantaran pada akhir suapan Mengikuti dan Berita</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Kekalkan kedudukan suapan</string>
   <string name="morphe_keep_feed_position_summary">Mengekalkan suapan pada kedudukan yang sama selepas menutup hantaran, imej atau video, berbanding mengalihkan hantaran yang dibuka ke bahagian atas</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Header halaman dipadatkan</string>
   <string name="morphe_collapsed_page_headers_summary">Komuniti, suapan tersuai dan profil dibuka dengan header dipadatkan ke dalam bar atas. Skrol ke atas untuk memaparkannya</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Hidup</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Matikan</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Rupa, saiz dan butang</string>
   <string name="morphe_glass_navigation_bar_category_look">Rupa</string>
   <string name="morphe_glass_navigation_bar_category_size">Saiz dan kedudukan</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Butang</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Berwarna</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Kaca Kabur</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Tab Utama dalam bar atas</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Tab feed Utama berada pada kapsul di antara menu dan avatar</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Tab suapan Utama berada di antara menu dan avatar</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Tab suapan Utama berada di bawah bar atas</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Tab Glass</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Tab Utama berada pada kapsul glass dengan pil pada tab yang dipilih</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Tab Utama adalah biasa, dengan garis di bawah tab yang dipilih</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Tinggi tab atas</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Menjadikan kaca di sekeliling tab Utama lebih tinggi atau lebih rendah</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Menjadikan tab Utama lebih tinggi atau lebih rendah. Ia tetap cukup tinggi untuk labelnya</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Lebar tab atas</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Mengecilkan tab Utama ke arah tengah</string>
   <string name="morphe_glass_navigation_bar_width_title">Lebar</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Nyahaktifkan popup tangkapan skrin</string>
   <string name="morphe_disable_screenshot_popup_summary">Nyahaktifkan popup yang muncul apabila mengambil tangkapan skrin</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Teks bar carian Utama</string>
+  <string name="morphe_search_bar_text_summary">Teks dalam bar carian di bahagian atas Utama. Biarkan kosong untuk menggunakan teks Reddit</string>
   <string name="morphe_search_bar_height_title">Ketinggian bar carian Utama</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (lalai)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Ini tidak boleh dimatikan dalam aplikasi. Hanya pembersihan data aplikasi yang d
   <string name="morphe_video_background_title">Dimainkan di latar belakang</string>
   <string name="morphe_video_background_text">Ketik untuk kembali ke video</string>
   <string name="morphe_video_background_pause">Jeda</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Sembunyikan rak \'Video untuk anda\'</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Sembunyikan hantaran yang telah dilihat</string>
   <string name="morphe_hide_viewed_posts_summary">Hantaran yang anda lihat semasa ciri ini diaktifkan akan diketepikan apabila feed Utama, Diikuti atau Popular dimuatkan sekali lagi. Halaman tanpa hantaran baharu akan mengekalkan satu hantaran supaya feed terus dimuatkan. Senarai hantaran yang dilihat kekal pada peranti anda, dan memilih Mati akan mengosongkannya</string>
@@ -900,7 +919,7 @@ Ini tidak boleh dimatikan dalam aplikasi. Hanya pembersihan data aplikasi yang d
   <string name="morphe_appearance_section_post_cards_title">Suapan dan kad siaran</string>
   <string name="morphe_appearance_post_cards_screen_summary">Gaya kad, kad bulat, saiz media dan grid tablet</string>
   <string name="morphe_appearance_section_shapes_title">Bentuk dan teks</string>
-  <string name="morphe_appearance_shapes_screen_summary">Bucu, avatar dan tajuk</string>
+  <string name="morphe_appearance_shapes_screen_summary">Bucu, avatar, tajuk dan pemuatan</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Tema, pratonton dan warna</string>
   <string name="morphe_app_downgrade_dialog_message">"Pemasangan Reddit ini telah diturunkan versinya daripada &lt;b&gt;%1$s&lt;/b&gt; kepada &lt;b&gt;%2$s&lt;/b&gt;

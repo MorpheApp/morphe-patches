@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">מסתיר את התצוגה המקדימה של תשובות Reddit בחלק העליון של תוצאות החיפוש</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">הסתר לחצן שאלה</string>
-  <string name="morphe_hide_ask_button_summary">מסתיר את לחצן השאלה בשורת החיפוש</string>
+  <string name="morphe_hide_ask_button_summary">מסתיר את כפתור ה-Ask בשורת החיפוש ואת לשונית ה-Ask בתוצאות החיפוש</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, בוטים ותגובות נעוצות</string>
   <string name="morphe_automoderator_comments_entry_show">הצג</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">שקוף</string>
   <string name="morphe_post_card_buttons_entry_color">צבע</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">תצוגה מקדימה של הצורות והכותרות</string>
+  <string name="morphe_shapes_preview">תצוגה מקדימה של הצורות, הכותרות ואנימציית הטעינה</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">סגנון פינות</string>
   <string name="morphe_corner_style_summary">מידת העיגול של תיבות, תמונות, גיליונות ותפריטים. עיגולים וכפתורי גלולה יישארו ללא שינוי</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">ברירת המחדל של Reddit</string>
   <string name="morphe_title_style_entry_larger">גדול יותר</string>
   <string name="morphe_title_style_entry_expressive">בעינייני</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">סגנון טעינה</string>
+  <string name="morphe_loading_style_summary">האנימציה המוצגת בזמן שהדפים נטענים או מתרעננים</string>
+  <string name="morphe_loading_style_entry_reddit">ברירת המחדל של Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">אקספרסיבי</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">סגנון לשוניות</string>
+  <string name="morphe_tab_style_summary">כיצד נראות הלשוניות, למשל בבית, בתיבת הדואר ובפרופילים. \'מלא\' מציב את הלשונית הנבחרת בתוך קפסולה מלאה ואת השאר בתיבות רכות. \'לשוניות זכוכית\' מציבה את לשוניות הבית על קפסולת זכוכית כאשר הן נמצאות בסרגל העליון</string>
+  <string name="morphe_tab_style_entry_reddit">ברירת המחדל של Reddit</string>
+  <string name="morphe_tab_style_entry_filled">מלא</string>
+  <string name="morphe_tab_style_entry_glass">לשוניות זכוכית</string>
+  <string name="morphe_tab_style_entry_glass_filled">לשוניות זכוכית, מלא</string>
+  <string name="morphe_tab_style_glass_note">מוצג עם לשוניות הבית בסרגל העליון. הזכוכית עצמה, כמו הצבע, האפקט והברק שלה, נקבעים ב\'סגנון סרגל\'</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">סגנון כפתור פוסט</string>
+  <string name="morphe_post_button_style_summary">איך נראים הכפתורים מתחת לפוסטים. קבוצות שהצטרפת אליהן יופיעו עם מרווחים קטנים. Tonal ממלא אותם גם בצבע דגש רך, כולל מעל תמונות</string>
+  <string name="morphe_post_button_style_entry_reddit">ברירת המחדל של Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">הצטרפות</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">הצטרפות, Tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">אוואטרים באיכות גבוהה</string>
   <string name="morphe_high_quality_avatars_summary">מציג אוואטרים של משתמשים ברזולוציה מלאה</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">לא ניתן היה לפרסם את התגובה</string>
   <string name="morphe_comment_emoji_reply_more">עוד אימוג\'ים</string>
   <string name="morphe_comment_emoji_reply_sent">השיב %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">הסתר מדף \'סרטונים בשבילך\'</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">הסתרת הנחיה בסוף הפיד</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">מסתיר את ההנחיות לדפדוף בפוסטים נוספים בסוף הפידים של \'עוקבים\' ו\'חדשות</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">שמירת מיקום הפיד</string>
   <string name="morphe_keep_feed_position_summary">שומר על הפיד באותו מיקום לאחר סגירת פוסט, תמונה או סרטון, במקום להעביר את הפוסט שנפתח לראש</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">כותרות דפים מקופלות</string>
   <string name="morphe_collapsed_page_headers_summary">קהילות, פידים מותאמים אישית ופרופילים נפתחים כאשר הכותרת מקופלת לתוך הסרגל העליון. גללו למעלה כדי להציג אותה</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">מופעל</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">כבוי</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">מראה, גודל וכפתורים</string>
   <string name="morphe_glass_navigation_bar_category_look">מראה</string>
   <string name="morphe_glass_navigation_bar_category_size">גודל ומיקום</string>
   <string name="morphe_glass_navigation_bar_category_buttons">כפתורים</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">גוון</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">מטושטש</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">לשוניות הבית בסרגל העליון</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">לשוניות הפיד של הבית נמצאות בתוך קפסולה בין התפריט לאווטאר</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">לשוניות הפיד של דף הבית נמצאות בין התפריט לאווטאר</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">לשוניות הפיד של דף הבית נמצאות מתחת לסרגל העליון</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">לשוניות זכוכית</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">לשוניות הבית נמצאות על קפסולת זכוכית עם סמן בצורת גלולה על הלשונית הנבחרת</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">לשוניות הבית הן פשוטות, עם קו מתחת ללשונית הנבחרת</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">גובה לשוניות עליונות</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">הופך את הזכוכית סביב לשוניות הבית לגבוהה או נמוכה יותר</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">הופך את לשוניות דף הבית לגבוהות או נמוכות יותר. הן יישארו גבוהות מספיק עבור התוויות שלהן</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">רוחב לשוניות עליונות</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">מצמצם את לשוניות הבית לכיוון המרכז</string>
   <string name="morphe_glass_navigation_bar_width_title">רוחב</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">השבת את חלון הקופץ של צילום המסך</string>
   <string name="morphe_disable_screenshot_popup_summary">מבטל את החלון הקופץ שמופיע בעת צילום מסך</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">טקסט של שורת החיפוש במסך הבית</string>
+  <string name="morphe_search_bar_text_summary">הטקסט בשורת החיפוש בחלק העליון של מסך הבית. השאר שדה זה ריק כדי להשתמש בטקסט של Reddit</string>
   <string name="morphe_search_bar_height_title">גובה שורת החיפוש במסך הבית</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (ברירת מחדל)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">מתנגן ברקע</string>
   <string name="morphe_video_background_text">הקש כדי לחזור לסרטון</string>
   <string name="morphe_video_background_pause">השהה</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">הסתר מדף \'סרטונים בשבילך\'</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">הסתר פוסטים שנצפו</string>
   <string name="morphe_hide_viewed_posts_summary">פוסטים שצפית בהם בזמן שפונקציה זו מופעלת לא יופיעו בפעם הבאה שפיד הבית, הנעקבים או הפופולריים ייטענו. דפים ללא פוסטים חדשים ישאירו פוסט אחד, כדי שהפיד ימשיך להיטען. רשימת הפוסטים שנצפו נשמרת במכשיר שלך, ובחירה ב\"כבוי\" תנקה אותה</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">פיד וכרטיסי פוסטים</string>
   <string name="morphe_appearance_post_cards_screen_summary">סגנון כרטיסים, כרטיסים מעוגלים, גודל מדיה וטבלת רשת לטאבלט</string>
   <string name="morphe_appearance_section_shapes_title">צורות וטקסט</string>
-  <string name="morphe_appearance_shapes_screen_summary">פינות, אווטארים וכותרות</string>
+  <string name="morphe_appearance_shapes_screen_summary">פינות, אווטארים, כותרות וטעינה</string>
   <string name="morphe_appearance_section_theme_title">ערכת נושא</string>
   <string name="morphe_appearance_theme_screen_summary">ערכות נושא, תצוגה מקדימה וצבעים</string>
   <string name="morphe_app_downgrade_dialog_message">"התקנה זו של Reddit הורדה מגרסה &lt;b&gt;%1$s&lt;/b&gt; לגרסה &lt;b&gt;%2$s&lt;/b&gt;

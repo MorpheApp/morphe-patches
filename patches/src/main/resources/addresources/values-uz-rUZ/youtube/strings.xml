@@ -584,6 +584,9 @@ Ma'lumot: Jonli efirlarda ishlamasligi mumkin"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Belgi hajmi</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Seekbarga moslash</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Asl hajmi</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">To\'liq ekrandagi slayder tugmasining alohida hajmi</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">To\'liq ekranda boshqa tugma hajmidan foydalanish</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">To\'liq ekrandagi tugma hajmi</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Aniq qidirish harakatini o\'chirish</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Progress barni tortib olganda faollashtiradigan aniq izlash rejimini o\'chirish</string>
@@ -1923,6 +1926,7 @@ Cheklovlar:
   <string name="morphe_hide_shorts_ai_button_title">AI tugmasini yashirish</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'Auto-dubbed\' yorligʻini yashirish</string>
   <string name="morphe_hide_shorts_category_title">Shortsni yashirish</string>
+  <string name="morphe_hide_shorts_commission_label_title">\"Komissiya topadi\" yorlig\'ini yashirish</string>
   <string name="morphe_hide_shorts_effect_button_title">Effekt tugmasini yashirish</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Video havolasi yorlig\'ini yashirish</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts sarlavhasining yuqorisidagi tegishli to\'liq uzunlikdagi klip tugmasini olib tashlang</string>
@@ -1938,6 +1942,7 @@ Cheklovlar:
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Yoqtirish tugmasi favvora animatsiyasini yashirish</string>
   <string name="morphe_hide_shorts_location_label_title">Joy holati yorlig\'ini yashirish</string>
+  <string name="morphe_hide_shorts_new_label_title">\"Yangi\" yorlig\'ini yashirish</string>
   <string name="morphe_hide_shorts_new_posts_button_title">“Yangi postlar” tugmasini yashirish</string>
   <string name="morphe_hide_shorts_notifications_title">Push-bildirishnomalarda yashirish</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">To\'xtatilgan qoplama tugmalarini yashirish</string>
@@ -1950,6 +1955,7 @@ Cheklovlar:
   <string name="morphe_hide_shorts_subscriptions_title">Obunalar oziqlantirishida yashirish</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">“Super rahmat sotib olish” tugmasini yashirish</string>
   <string name="morphe_hide_shorts_tagged_products_title">Teglangan mahsulotlarni yashirish</string>
+  <string name="morphe_hide_shorts_trending_label_title">\"Trenddagi\" yorlig\'ini yashirish</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Kelgusi tugmasini yashirish</string>
   <string name="morphe_hide_shorts_use_sound_button_title">“Bu ovozdan foydalanish” tugmasini yashirish</string>
   <string name="morphe_hide_shorts_use_template_button_title">“Bu shablondan foydalanish” tugmasini yashirish</string>
@@ -2192,6 +2198,8 @@ Cheklovlar:
   <string name="morphe_ryd_feed_likes_entry_count">Yoqtirishlar soni</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Yoqtirishlar foizi</string>
   <string name="morphe_ryd_feed_likes_entry_both">Yoqtirishlar soni va foizi</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Video action barida yoqtirmasliklar sonini yashirish</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">\"Yoqtirmaslik\" tugmasi sonini yashiradi. Minimalist maket shuningdek yoqtirishlar sonini ham yashiradi, chunki YouTube u yerda sonlarni ko\'rsatmaydi. Yoqtirmasliklar hali ham video tavsifida ko\'rsatiladi</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Yoqtirmaganlar soni</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Cheklovlar:
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Rangli gradientni yoqish</string>
   <string name="morphe_gradient_loading_screen_summary">Yuklanish ekranida to\'liq rang o\'rniga gradient fonini ko\'rsatish</string>
+  <string name="morphe_seekbar_color_preset_title">Seekbar rangining tayyor sozlamasi</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Maxsus</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Qizil</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Ko\'k</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Ko\'k / To\'q yashil</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">To\'q yashil</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Binafsha</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Sariq</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Oq</string>
   <string name="morphe_seekbar_custom_color_title">Maxsus sekbar rangini yoqish</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Video progress paneli rangi, standart holatda qizil</string>
   <string name="morphe_seekbar_custom_color_invalid">Yaroqsiz sekbar rangi</string>

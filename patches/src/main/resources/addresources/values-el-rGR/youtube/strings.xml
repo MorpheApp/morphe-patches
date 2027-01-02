@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Μέγεθος δείκτη</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Προσαρμογή στη γραμμή προόδου</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Πρωτότυπο μέγεθος</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Ξεχωριστό μέγεθος κουμπιού πλήρους οθόνης</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Χρήση διαφορετικού μεγέθους κουμπιού σε πλήρη οθόνη</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Μέγεθος κουμπιού πλήρους οθόνης</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Απενεργοποίηση ακριβής αναζήτησης</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Απενεργοποιεί τη λειτουργία ακριβούς αναζήτησης που ενεργοποιείται όταν τραβάτε επάνω τη γραμμή αναζήτησης</string>
@@ -1923,6 +1926,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_ai_button_title">Απόκρυψη κουμπιού AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Απόκρυψη ετικέτας \'Αυτόματη μεταγλώττιση\'</string>
   <string name="morphe_hide_shorts_category_title">Κουμπί «Shorts»</string>
+  <string name="morphe_hide_shorts_commission_label_title">Απόκρυψη ετικέτας \"Κερδίζει προμήθεια\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Κουμπί «Εφέ»</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Ετικέτα συνδέσμου βίντεο</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Αφαιρέστε το σχετικό κουμπί του κλιπ πλήρους διάρκειας πάνω από τον τίτλο των Shorts</string>
@@ -1938,6 +1942,7 @@ Second \"item\" text"</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Απόκρυψη εφέ κουμπιού «Μου αρέσει»</string>
   <string name="morphe_hide_shorts_location_label_title">Ετικέτα τοποθεσίας</string>
+  <string name="morphe_hide_shorts_new_label_title">Απόκρυψη ετικέτας \"Νέο\"</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Απόκρυψη κουμπιού \'Νέες αναρτήσεις\'</string>
   <string name="morphe_hide_shorts_notifications_title">Απόκρυψη στις ειδοποιήσεις push</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Απόκρυψη κουμπιών επικάλυψης κατά την παύση</string>
@@ -1950,6 +1955,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_subscriptions_title">Κρύψτε στη ροή εγγραφών</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Απόκρυψη κουμπιού \'Αγορά Super Thanks\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">Απόκρυψη επισημασμένων προϊόντων</string>
+  <string name="morphe_hide_shorts_trending_label_title">Απόκρυψη ετικέτας \"Τάσεις\"</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Κουμπί επερχόμενης πρεμιέρας/ζωντανής ροής</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Απόκρυψη κουμπιού \'Χρήση αυτού του ήχου\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">Απόκρυψη κουμπιού \'Χρήση αυτού του προτύπου\'</string>
@@ -2192,6 +2198,8 @@ Second \"item\" text"</string>
   <string name="morphe_ryd_feed_likes_entry_count">Πλήθος likes</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Ποσοστό likes</string>
   <string name="morphe_ryd_feed_likes_entry_both">Πλήθος και ποσοστό likes</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Απόκρυψη των dislike στη γραμμή ενεργειών του βίντεο</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Απόκρυψη του αριθμού των dislike στο κουμπί Dislike. Η μινιμαλιστική διάταξη κρύβει επίσης τον αριθμό των like, καθώς το YouTube δεν εμφανίζει αριθμούς εκεί. Τα dislike συνεχίζουν να εμφανίζονται στην περιγραφή του βίντεο</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Δεν μου αρέσει</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Second \"item\" text"</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Ενεργοποίηση διαβάθμισης οθόνης φόρτωσης</string>
   <string name="morphe_gradient_loading_screen_summary">Εμφανίζει ένα διαβαθμισμένο φόντο στην οθόνη φόρτωσης αντί για ένα συμπαγές χρώμα</string>
+  <string name="morphe_seekbar_color_preset_title">Προεπιλεγμένο χρώμα της μπάρας προόδου</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Προσαρμοσμένο</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Κόκκινο</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Μπλε</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Μπλε / Teal</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Τιρκουάζ</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Μοβ</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Κεχριμbari</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Λευκό</string>
   <string name="morphe_seekbar_custom_color_title">Προσαρμοσμένο χρώμα γραμμής προόδου</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Το χρώμα της γραμμής προόδου του βίντεο, το οποίο είναι κόκκινο εξ ορισμού</string>
   <string name="morphe_seekbar_custom_color_invalid">Μη έγκυρη τιμή χρώματος γραμμής προόδου</string>

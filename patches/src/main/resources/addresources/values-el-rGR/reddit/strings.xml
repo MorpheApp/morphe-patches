@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Απόκρυψη της προεπισκόπησης των Απαντήσεων του Reddit στο πάνω μέρος των αποτελεσμάτων αναζήτησης</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Απόκρυψη κουμπιού Ask</string>
-  <string name="morphe_hide_ask_button_summary">Αποκρύπτει το κουμπί Ask στη γραμμή αναζήτησης</string>
+  <string name="morphe_hide_ask_button_summary">Κρύβει το κουμπί Ερώτηση στη γραμμή αναζήτησης και την καρτέλα Ερώτηση στα αποτελέσματα αναζήτησης</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bot και καρφιτσωμένα σχόλια</string>
   <string name="morphe_automoderator_comments_entry_show">Εμφάνιση</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Διαφανές</string>
   <string name="morphe_post_card_buttons_entry_color">Χρωματιστή</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Προεπισκόπηση των σχημάτων και των τίτλων</string>
+  <string name="morphe_shapes_preview">Προεπισκόπηση των σχημάτων, των τίτλων και της animation φόρτωσης</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Στιλ γωνίας</string>
   <string name="morphe_corner_style_summary">Πόσο στρογγυλεμένα είναι τα πλαίσια, οι εικόνες, τα φύλλα και τα μενού. Οι κύκλοι και τα κουμπιά σε σχήμα χαπιού παραμένουν τα ίδια</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Προεπιλογή Reddit</string>
   <string name="morphe_title_style_entry_larger">Μεγαλύτερο</string>
   <string name="morphe_title_style_entry_expressive">Εκφραστικό</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Στυλ φόρτωσης</string>
+  <string name="morphe_loading_style_summary">Η animation που εμφανίζεται κατά τη φόρτωση ή την ανανέωση των σελίδων</string>
+  <string name="morphe_loading_style_entry_reddit">Προεπιλογή Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">Εκφραστικό</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Στυλ καρτελών</string>
+  <string name="morphe_tab_style_summary">Ο τρόπος που εμφανίζονται οι καρτέλες, όπως στην Αρχική, στα Μηνύματα και στα προφίλ. Η επιλογή «Γεμισμένο» τοποθετεί την επιλεγμένη καρτέλα σε ένα συμπαγές οβάλ και τις υπόλοιπες σε απαλά πλαίσια. Οι «Γυάλινες καρτέλες» τοποθετούν τις καρτέλες της Αρχικής σε μια γυάλινη κάψουλα όταν βρίσκονται στη γραμμή εργαλείων</string>
+  <string name="morphe_tab_style_entry_reddit">Προεπιλογή Reddit</string>
+  <string name="morphe_tab_style_entry_filled">Γεμισμένο</string>
+  <string name="morphe_tab_style_entry_glass">Γυάλινες καρτέλες</string>
+  <string name="morphe_tab_style_entry_glass_filled">Γυάλινες καρτέλες, γεμισμένες</string>
+  <string name="morphe_tab_style_glass_note">Εμφανίζεται με τις καρτέλες της Αρχικής στη γραμμή εργαλείων. Το ίδιο το γυαλί, όπως το χρώμα, το εφέ και η λάμψη του, ορίζεται στο Στυλ γραμμής</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Στυλ κουμπιών αναρτήσεων</string>
+  <string name="morphe_post_button_style_summary">Πώς φαίνονται τα κουμπιά κάτω από τις αναρτήσεις. Η επιλογή \"Joined\" τα ομαδοποιεί με μικρά κενά. Η επιλογή \"Tonal\" τα γεμίζει επίσης με ένα απαλό χρώμα έμφασης, ακόμη και πάνω από εικόνες</string>
+  <string name="morphe_post_button_style_entry_reddit">Προεπιλογή Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">Ενωμένο</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Ενωμένο, χρωματικό</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar υψηλής ποιότητας</string>
   <string name="morphe_high_quality_avatars_summary">Εμφανίζει τα avatar των χρηστών σε πλήρη ανάλυση</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Δεν ήταν δυνατή η δημοσίευση της απάντησης</string>
   <string name="morphe_comment_emoji_reply_more">Περισσότερα emoji</string>
   <string name="morphe_comment_emoji_reply_sent">Απαντήθηκε %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Απόκρυψη ραφιού «Βίντεο για εσάς»</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Κρύψι την προτροπή στο τέλος του feed</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Κρύβει τις προτροπές για περιήγηση σε περισσότερες αναρτήσεις στο τέλος των feed Ακολουθούμενοι και Ειδήσεις</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Διατήρηση θέσης στη ροή</string>
   <string name="morphe_keep_feed_position_summary">Διατηρεί τη ροή στην ίδια θέση μετά το κλείσιμο μιας ανάρτησης, εικόνας ή βίντεο, αντί να μετακινεί την ανοιχτή ανάρτηση στην κορυφή</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Συμπτυγμένες κεφαλίδες σελίδας</string>
   <string name="morphe_collapsed_page_headers_summary">Οι κοινότητες, τα προσαρμοσμένα feeds και τα προφίλ ανοίγουν με την κεφαλίδα συμπτυγμένη στη γραμμή εργαλείων στο πάνω μέρος. Κυλήστε προς τα πάνω για να την εμφανίσετε</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Ενεργό</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Ανενεργό</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Εμφάνιση, μέγεθος και κουμπιά</string>
   <string name="morphe_glass_navigation_bar_category_look">Εμφάνιση</string>
   <string name="morphe_glass_navigation_bar_category_size">Μέγεθος και θέση</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Κουμπιά</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Χρωματισμένο</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Θολό</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Καρτέλες Αρχικής στην πάνω γραμμή</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Οι καρτέλες της ροής Αρχικής βρίσκονται σε μια κάψουλα ανάμεσα στο μενού και το avatar</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Οι καρτέλες του feed Αρχική βρίσκονται ανάμεσα στο μενού και το avatar</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Οι καρτέλες της ροής Αρχική βρίσκονται κάτω από την επάνω γραμμή</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Γυάλινες καρτέλες</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Οι καρτέλες Αρχική βρίσκονται σε μια γυάλινη κάψουλα με ένα σχήμα χαπιού στην επιλεγμένη καρτέλα</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Οι καρτέλες Αρχική είναι απλές, με μια γραμμή κάτω από την επιλεγμένη καρτέλα</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Ύψος των επάνω καρτελών</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Κάνει το γυαλί γύρω από τις καρτέλες Αρχική πιο υψηλό ή πιο χαμηλό</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Κάνει τις καρτέλες της Αρχικής πιο ψηλές ή πιο κοντές. Παραμένουν αρκετά ψηλές για τις ετικέτες τους</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Πλάτος των επάνω καρτελών</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Στενεύει τις καρτέλες Αρχική προς το κέντρο</string>
   <string name="morphe_glass_navigation_bar_width_title">Πλάτος</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Απενεργοποίηση αναδυόμενου παραθύρου στη λήψη στιγμιότυπου οθόνης</string>
   <string name="morphe_disable_screenshot_popup_summary">Απενεργοποιεί το αναδυόμενο παράθυρο που εμφανίζεται κατά τη λήψη στιγμιότυπου της οθόνης</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Κείμενο της γραμμής αναζήτησης στην Αρχική</string>
+  <string name="morphe_search_bar_text_summary">Το κείμενο στη γραμμή αναζήτησης στο πάνω μέρος της Αρχικής. Αφήστε το κενό για να χρησιμοποιηθεί το κείμενο του Reddit</string>
   <string name="morphe_search_bar_height_title">Ύψος της γραμμής αναζήτησης στην αρχική</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (προεπιλογή)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">Αναπαραγωγή στο παρασκήνιο</string>
   <string name="morphe_video_background_text">Πατήστε για να επιστρέψετε στο βίντεο</string>
   <string name="morphe_video_background_pause">Παύση</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Απόκρυψη ραφιού «Βίντεο για εσάς»</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Απόκρυψη προβολών αναρτήσεων</string>
   <string name="morphe_hide_viewed_posts_summary">Οι αναρτήσεις που είδατε ενώ αυτή η ρύθμιση είναι ενεργή εξαιρούνται την επόμενη φορά που θα φορτώσουν τα feed Αρχική, Ακολουθούμενα ή Δημοφιλή. Οι σελίδες χωρίς νέα ανάρτηση διατηρούν μία ανάρτηση, ώστε να συνεχίζει να φορτώνει το feed. Η λίστα με τις προβολές αναρτήσεων παραμένει στη συσκευή σας και η επιλογή \"Απενεργοποίηση\" την εκκαθαρίζει</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">Ροή και κάρτες αναρτήσεων</string>
   <string name="morphe_appearance_post_cards_screen_summary">Στυλ καρτών, στρογγυλεμένες κάρτες, μέγεθος πολυμέσων και πλέγμα tablet</string>
   <string name="morphe_appearance_section_shapes_title">Σχήματα και κείμενο</string>
-  <string name="morphe_appearance_shapes_screen_summary">Γωνίες, avatar και τίτλοι</string>
+  <string name="morphe_appearance_shapes_screen_summary">Γωνίες, avatar, τίτλοι και φόρτωση</string>
   <string name="morphe_appearance_section_theme_title">Θέμα</string>
   <string name="morphe_appearance_theme_screen_summary">Θέματα, προεπισκόπηση και χρώματα</string>
   <string name="morphe_app_downgrade_dialog_message">"Αυτή η εγκατάσταση του Reddit υποβαθμίστηκε από την έκδοση &lt;b&gt;%1$s&lt;/b&gt; στην έκδοση &lt;b&gt;%2$s&lt;/b&gt;

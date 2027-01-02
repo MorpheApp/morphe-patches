@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Itinatago ang Reddit Answers preview sa itaas ng mga resulta ng paghahanap</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Itago ang Ask button</string>
-  <string name="morphe_hide_ask_button_summary">Itinatago ang Ask button sa search bar</string>
+  <string name="morphe_hide_ask_button_summary">Itinatago ang button na Ask sa search bar at ang tab na Ask sa mga resulta ng paghahanap</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bot at pinned na mga komento</string>
   <string name="morphe_automoderator_comments_entry_show">Ipakita</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Alisin</string>
   <string name="morphe_post_card_buttons_entry_color">Kulay</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Preview ng mga hugis at pamagat</string>
+  <string name="morphe_shapes_preview">Preview ng mga hugis, pamagat at loading animation</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Estilo ng kanto</string>
   <string name="morphe_corner_style_summary">Kung gaano kabilog ang mga box, larawan, sheet at menu. Mananatiling pareho ang mga bilog at pill button</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Default ng Reddit</string>
   <string name="morphe_title_style_entry_larger">Mas malaki</string>
   <string name="morphe_title_style_entry_expressive">Expressive</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Estilo ng pag-load</string>
+  <string name="morphe_loading_style_summary">Ang animation na ipinapakita habang naglo-load o nagre-refresh ang mga pahina</string>
+  <string name="morphe_loading_style_entry_reddit">Default ng Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">Expressive</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Estilo ng tab</string>
+  <string name="morphe_tab_style_summary">Hitsura ng mga tab, gaya ng sa Home, sa Inbox at sa mga profile. Inilalagay ng Filled ang napiling tab sa isang solid pill at ang iba naman ay sa mga soft box. Inilalagay ng Glass tabs ang mga Home tab sa isang glass capsule kapag nasa top bar ang mga ito</string>
+  <string name="morphe_tab_style_entry_reddit">Default ng Reddit</string>
+  <string name="morphe_tab_style_entry_filled">Filled</string>
+  <string name="morphe_tab_style_entry_glass">Glass tabs</string>
+  <string name="morphe_tab_style_entry_glass_filled">Glass tabs, filled</string>
+  <string name="morphe_tab_style_glass_note">Lumalabas kasama ang mga Home tab sa top bar. Ang mismong glass, gaya ng kulay, effect at kintab nito, ay nakatakda sa Bar style</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Estilo ng button ng Post</string>
+  <string name="morphe_post_button_style_summary">Hitsura ng mga button sa ibaba ng mga post. Pinagsasama-sama nito ang mga joined group na may maliliit na puwang. Pinupunan din ito ng Tonal ng isang soft accent color, pati na rin sa ibabaw ng mga larawan</string>
+  <string name="morphe_post_button_style_entry_reddit">Default ng Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">Joined</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Joined, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Mataas na kalidad na mga avatar</string>
   <string name="morphe_high_quality_avatars_summary">Nagpapakita ng mga avatar ng user sa full resolution</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Hindi ma-i-post ang reply</string>
   <string name="morphe_comment_emoji_reply_more">Higit pang mga emoji</string>
   <string name="morphe_comment_emoji_reply_sent">Sumagot na %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Itago ang \"Mga video para sa iyo\" shelf</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Itago ang prompt sa dulo ng feed</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Itinatago ang mga prompt para mag-browse ng higit pang mga post sa dulo ng mga feed na Following at News</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Panatilihin ang posisyon ng feed</string>
   <string name="morphe_keep_feed_position_summary">Pinapanatili ang feed sa parehong posisyon pagkatapos isara ang isang post, larawan o video, sa halip na ilipat sa itaas ang binuksang post</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Collapsed na mga page header</string>
   <string name="morphe_collapsed_page_headers_summary">Ang mga community, custom feed at profile ay bubukas na collapsed ang header sa top bar. Mag-scroll pataas para ipakita ito</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Naka-on</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Naka-off</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Hitsura, laki at mga button</string>
   <string name="morphe_glass_navigation_bar_category_look">Hitsura</string>
   <string name="morphe_glass_navigation_bar_category_size">Laki at posisyon</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Mga button</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">May kulay</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Frosted</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Mga Home tab sa top bar</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Ang mga tab ng Home feed ay nasa isang capsule sa pagitan ng menu at ng avatar</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Ang mga tab ng Home feed ay nasa pagitan ng menu at ng avatar</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Ang mga tab ng Home feed ay nasa ibaba ng top bar</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Mga glass tab</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Ang mga Home tab ay nasa isang glass capsule na may pill sa napiling tab</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Ang mga Home tab ay plain, na may linya sa ilalim ng napiling tab</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Taas ng mga top tab</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Ginagawang mas mataas o mas mababa ang glass sa paligid ng mga Home tab</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Ginagawang mas matangkad o mas maikli ang mga Home tab. Mananatili silang sapat ang taas para sa kanilang mga label</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Lapad ng mga top tab</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Pinapakitid ang mga Home tab patungo sa gitna</string>
   <string name="morphe_glass_navigation_bar_width_title">Lapad</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">I-disable ang screenshot popup</string>
   <string name="morphe_disable_screenshot_popup_summary">Hindi pinapagana ang popup na lumalabas kapag kumukuha ng screenshot</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Teksto ng search bar sa Home</string>
+  <string name="morphe_search_bar_text_summary">Ang teksto sa search bar sa itaas ng Home. Iwanan itong bakante para gamitin ang teksto ng Reddit</string>
   <string name="morphe_search_bar_height_title">Taas ng search bar sa Home</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (default)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Hindi ito maaaring i-off sa app. Ang pag-clear lamang ng app data ang makakapag-
   <string name="morphe_video_background_title">Nagpe-play sa likuran</string>
   <string name="morphe_video_background_text">I-tap para bumalik sa video</string>
   <string name="morphe_video_background_pause">I-pause</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Itago ang \"Mga video para sa iyo\" shelf</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Itago ang mga nakitang post</string>
   <string name="morphe_hide_viewed_posts_summary">Ang mga post na nakita mo habang naka-on ito ay aalisin sa susunod na mag-load ang feed ng Home, Following o Popular. Ang mga pahina na walang bagong post ay magpapanatili ng isang post, para patuloy na naglo-load ang feed. Ang listahan ng mga nakitang post ay mananatili sa iyong device, at ang pagpili ng Off ay bubura nito</string>
@@ -900,7 +919,7 @@ Hindi ito maaaring i-off sa app. Ang pag-clear lamang ng app data ang makakapag-
   <string name="morphe_appearance_section_post_cards_title">Feed at post card</string>
   <string name="morphe_appearance_post_cards_screen_summary">Istilo ng card, bilugang card, laki ng media, at tablet grid</string>
   <string name="morphe_appearance_section_shapes_title">Mga hugis at teksto</string>
-  <string name="morphe_appearance_shapes_screen_summary">Mga kanto, avatar at titulo</string>
+  <string name="morphe_appearance_shapes_screen_summary">Mga kanto, avatar, titulo at loading</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Mga tema, preview, at kulay</string>
   <string name="morphe_app_downgrade_dialog_message">"Ang installation na ito ng Reddit ay na-downgrade mula &lt;b&gt;%1$s&lt;/b&gt; patungong &lt;b&gt;%2$s&lt;/b&gt;

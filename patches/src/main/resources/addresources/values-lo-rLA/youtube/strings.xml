@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">ຂະໜາດປຸ່ມເລື່ອນ</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">ປັບໃຫ້ພໍດີກັບ seekbar</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">ຂະໜາດດັ້ງເດີມ</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">ແຍກຂະໜາດປຸ່ມເລື່ອນໃນໜ້າຈໍເຕັມ</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">ໃຊ້ຂະໜາດປຸ່ມເລື່ອນທີ່ແຕກຕ່າງກັນໃນໜ້າຈໍເຕັມ</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">ຂະໜາດປຸ່ມເລື່ອນໃນໜ້າຈໍເຕັມ</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">ປິດການນຳໃຊ້ທ່າທາງການຊອກຫາແບບລະອຽດ</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">ປິດໂໝດການຊອກຫາທີ່ຊັດເຈນ ເຊິ່ງຈະຖືກເປີດໃຊ້ເມື່ອດຶງແຖບຊອກຫາຂຶ້ນ</string>
@@ -1923,6 +1926,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_ai_button_title">ເຊື່ອງປຸ່ມ AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">ເຊື່ອງປ້າຍກຳກັບ \'ພາກສຽງອັດຕະໂນມັດ\'</string>
   <string name="morphe_hide_shorts_category_title">ເຊື່ອງ Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">ເຊື່ອງປ້າຍກຳກັບ \'ໄດ້ຮັບຄ່ານາຍໜ້າ\'</string>
   <string name="morphe_hide_shorts_effect_button_title">ເຊື່ອງປຸ່ມເອັບເຟັກ</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">ເຊື່ອງປ້າຍລິ້ງວິດີໂອ</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">ລຶບປຸ່ມລິງກ໌ວິດີໂອຕົວເຕັມທີ່ກ່ຽວຂ້ອງ ຢູ່ເໜືອຫົວຂໍ້ Shorts</string>
@@ -1938,6 +1942,7 @@ Second \"item\" text"</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">ເຊື່ອງແອນິເມຊັນນ້ຳພຸຂອງປຸ່ມຖືກໃຈ</string>
   <string name="morphe_hide_shorts_location_label_title">ເຊື່ອງປ້າຍບອກສະຖານທີ່</string>
+  <string name="morphe_hide_shorts_new_label_title">ເຊື່ອງປ້າຍກຳກັບ \'ໃໝ່\'</string>
   <string name="morphe_hide_shorts_new_posts_button_title">ເຊື່ອງປຸ່ມ \'ໂພສໃໝ່\'</string>
   <string name="morphe_hide_shorts_notifications_title">ເຊື່ອງໃນການແຈ້ງເຕືອນແບບ push</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">ເຊື່ອງປຸ່ມຊ້ອນທັບໃນຂະນະທີ່ຢຸດຊົ່ວຄາວ</string>
@@ -1950,6 +1955,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_subscriptions_title">ເຊື່ອງໃນຟີດການຕິດຕາມ</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">ເຊື່ອງປຸ່ມ \'ຊື້ Super Thanks\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">ເຊື່ອງສິນຄ້າທີ່ຖືກແທັກ</string>
+  <string name="morphe_hide_shorts_trending_label_title">ເຊື່ອງປ້າຍກຳກັບ \'ກຳລັງມາແຮງ\'</string>
   <string name="morphe_hide_shorts_upcoming_button_title">ເຊື່ອງປຸ່ມທີ່ກຳລັງຈະມາເຖິງ</string>
   <string name="morphe_hide_shorts_use_sound_button_title">ເຊື່ອງປຸ່ມ \'ໃຊ້ສຽງນີ້\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">ເຊື່ອງປຸ່ມ \'ໃຊ້ແມ່ແບບນີ້\'</string>
@@ -2192,6 +2198,8 @@ Second \"item\" text"</string>
   <string name="morphe_ryd_feed_likes_entry_count">ຈໍານວນຖືກໃຈ</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">ເປີເຊັນຖືກໃຈ</string>
   <string name="morphe_ryd_feed_likes_entry_both">ຈໍານວນ ແລະ ເປີເຊັນຖືກໃຈ</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">ເຊື່ອງຈຳນວນບໍ່ມັກໃນແຖບເຄື່ອງມືຂອງວິດີໂອ</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">ເຊື່ອງຈຳນວນການບໍ່ມັກຂອງປຸ່ມ Dislike. ຮູບແບບ Minimal ຍັງເຊື່ອງຈຳນວນການມັກນຳ ເນື່ອງຈາກ YouTube ບໍ່ສະແດງຈຳນວນຢູ່ບ່ອນນັ້ນ. ແຕ່ຈຳນວນການບໍ່ມັກຍັງຄົງສະແດງຢູ່ໃນລາຍລະອຽດຂອງວິດີໂອ</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">ບໍ່ມັກ</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Second \"item\" text"</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">ເປີດໃຊ້ໜ້າຈໍໂຫຼດແບບໄລ່ສີ</string>
   <string name="morphe_gradient_loading_screen_summary">ສະແດງພື້ນຫຼັງແບບໄລ່ສີໃນໜ້າຈໍກຳລັງໂຫລດ ແທນທີ່ຈະເປັນສີດຽວ</string>
+  <string name="morphe_seekbar_color_preset_title">ການຕັ້ງຄ່າສີ Seekbar ທີ່ກຳນົດໄວ້ລ່ວງໜ້າ</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">ກຳນົດເອງ</string>
+  <string name="morphe_seekbar_color_preset_entry_red">ສີແດງ</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">ສີຟ້າ</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">ສີຟ້າ / ສີຂຽວອ່ອນ</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">ສີຂຽວອ່ອນ</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">ສີມ່ວງ</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">ສີເຫຼືອງອຳພັນ</string>
+  <string name="morphe_seekbar_color_preset_entry_white">ສີຂາວ</string>
   <string name="morphe_seekbar_custom_color_title">ເປີດໃຊ້ສີແຖບເລື່ອນທີ່ກຳນົດເອງ</string>
   <string name="morphe_seekbar_custom_color_ai_hint">ສີຂອງແຖບຄວາມຄືບໜ້າຂອງວິດີໂອ, ເຊິ່ງໂດຍທົ່ວໄປແມ່ນສີແດງ</string>
   <string name="morphe_seekbar_custom_color_invalid">ຄ່າສີຂອງແຖບເລື່ອນ ບໍ່ຖືກຕ້ອງ</string>

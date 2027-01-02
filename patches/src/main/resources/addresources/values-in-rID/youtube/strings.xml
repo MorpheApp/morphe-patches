@@ -584,6 +584,9 @@ Info: Mungkin tidak berfungsi pada siaran langsung"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Ukuran thumb</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Sesuaikan seekbar</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Ukuran asli</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Ukuran thumb layar penuh terpisah</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Gunakan ukuran thumb yang berbeda di layar penuh</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Ukuran thumb layar penuh</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Nonaktifkan gerakan pencarian presisi</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Menonaktifkan mode pencarian presisi yang aktif saat menarik bilah pencarian</string>
@@ -1923,6 +1926,7 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_hide_shorts_ai_button_title">Sembunyikan tombol AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Sembunyikan label \'Disulih suara otomatis\'</string>
   <string name="morphe_hide_shorts_category_title">Sembunyikan Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Sembunyikan label \'Mendapat komisi\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Sembunyikan tombol Efek</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Sembunyikan label tautan video</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Hapus pil klip panjang terkait di atas judul Shorts</string>
@@ -1938,6 +1942,7 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Sembunyikan tombol Suka yang memancar</string>
   <string name="morphe_hide_shorts_location_label_title">Sembunyikan label lokasi</string>
+  <string name="morphe_hide_shorts_new_label_title">Sembunyikan label Baru</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Sembunyikan tombol \'Postingan baru\'</string>
   <string name="morphe_hide_shorts_notifications_title">Sembunyikan di notifikasi dorong</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Sembunyikan tombol hamparan terjeda</string>
@@ -1950,6 +1955,7 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_hide_shorts_subscriptions_title">Sembunyikan di feed Subscription</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Sembunyikan tombol \'Beli Super Thanks\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">Sembunyikan produk yang ditandai</string>
+  <string name="morphe_hide_shorts_trending_label_title">Sembunyikan label Trending</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Sembunyikan tombol Mendatang</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Sembunyikan tombol \'Gunakan suara ini\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">Sembunyikan tombol \'Gunakan template ini\'</string>
@@ -2192,6 +2198,8 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_ryd_feed_likes_entry_count">Jumlah suka</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Persentase suka</string>
   <string name="morphe_ryd_feed_likes_entry_both">Jumlah dan persentase suka</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Sembunyikan tidak suka di bilah tindakan video</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Menyembunyikan jumlah tidak suka pada tombol Tidak Suka. Tata letak Minimal juga menyembunyikan jumlah suka, karena YouTube tidak menampilkan jumlah di sana. Tidak suka tetap ditampilkan di deskripsi video</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Tidak suka</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Aktifkan layar pemuatan gradien</string>
   <string name="morphe_gradient_loading_screen_summary">Menampilkan latar belakang gradien pada layar pemuatan daripada warna solid</string>
+  <string name="morphe_seekbar_color_preset_title">Prasetel warna bilah geser</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Kustom</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Merah</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Biru</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Biru / Teal</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Teal</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Ungu</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Amber</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Putih</string>
   <string name="morphe_seekbar_custom_color_title">Aktifkan warna bilah geser khusus</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Warna bilah progres video, yang secara default berwarna merah</string>
   <string name="morphe_seekbar_custom_color_invalid">Nilai warna bilah geser tidak sah</string>

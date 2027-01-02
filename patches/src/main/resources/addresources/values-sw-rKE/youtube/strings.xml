@@ -584,6 +584,9 @@ Info: Inaweza isifanye kazi kwenye mitiririko ya moja kwa moja"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Ukubwa wa kishale</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Inafaa kwenye seekbar</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Ukubwa wa asili</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Tenganisha ukubwa wa kishikizo cha skrini nzima</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Tumia ukubwa tofauti wa kishikizo katika skrini nzima</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Ukubwa wa kishikizo cha skrini nzima</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Zima ishara ya utafutaji sahihi</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Huondoa hali ya utafutaji sahihi inayowashwa unapovuta juu ya bar ya utafutaji</string>
@@ -1923,6 +1926,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_hide_shorts_ai_button_title">Ficha kitufe cha AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ficha lebo ya \'Imeongezewa sauti kiotomatiki\'</string>
   <string name="morphe_hide_shorts_category_title">Ficha Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Ficha lebo ya \'Anapata kamisheni\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Ficha kitufe cha Athari</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Ficha lebo ya kiungo cha video</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Ondoa kidokezo cha klipu kamili inayohusiana hapo juu ya kichwa cha Shorts</string>
@@ -1938,6 +1942,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ficha uhuishaji wa chemchemi ya kitufe cha Like</string>
   <string name="morphe_hide_shorts_location_label_title">Ficha lebo ya eneo</string>
+  <string name="morphe_hide_shorts_new_label_title">Ficha lebo ya Mpya</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Ficha kitufe cha \'Posti mpya\'</string>
   <string name="morphe_hide_shorts_notifications_title">Ficha kwenye arifa za push</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ficha vitufe vya tabaka la kusimama</string>
@@ -1950,6 +1955,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_hide_shorts_subscriptions_title">Ficha katika feed ya Usajili</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Ficha kitufe cha \'Nunua Super Thanks\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">Ficha bidhaa zilizotagwa</string>
+  <string name="morphe_hide_shorts_trending_label_title">Ficha lebo ya Inayovuma</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Ficha kitufe cha Inayokuja</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Ficha kitufe cha \'Tumia sauti hii\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">Ficha kitufe cha \'Tumia kiolezo hiki\'</string>
@@ -2192,6 +2198,8 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_ryd_feed_likes_entry_count">Idadi ya vipendwa</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Asilimia ya vipendwa</string>
   <string name="morphe_ryd_feed_likes_entry_both">Idadi ya vipendwa na asilimia</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Ficha kutokupenda kwenye upau wa vitendo vya video</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Huficha idadi ya kutokupenda ya kitufe cha Kutokupenda. Mpangilio wa Minimal pia huficha idadi ya kupenda, kwani YouTube haionyeshi idadi hapo. Kutokupenda bado huonekana kwenye maelezo ya video</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Hazipendi</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Washa skrini ya kupakia ya gradient</string>
   <string name="morphe_gradient_loading_screen_summary">Inaonyesha mandhari ya rangi inayofifia kwenye skrini ya kupakia badala ya rangi moja</string>
+  <string name="morphe_seekbar_color_preset_title">Mpangilio wa rangi ya seekbar</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Maalum</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Nyekundu</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Bluu</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Bluu / Teal</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Rangi ya Teal</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Zambarau</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Rangi ya Amber</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Nyeupe</string>
   <string name="morphe_seekbar_custom_color_title">Washa rangi maalum ya seekbar</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Rangi ya upau wa maendeleo ya video, ambayo kwa kawaida ni nyekundu</string>
   <string name="morphe_seekbar_custom_color_invalid">Thamani ya rangi ya seekbar si sahihi</string>

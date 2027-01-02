@@ -584,6 +584,9 @@ Info: Fungerer kanskje ikke på direktesendinger"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Indikatorstørrelse</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Tilpass søkelinje</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Original størrelse</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Separat størrelse på glidebryter i fullskjerm</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Bruk en annen størrelse på glidebryteren i fullskjerm</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Størrelse på glidebryter i fullskjerm</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Deaktiver presis søking med gest</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Deaktiverer den presise søkemodusen som aktiveres når du drar opp søkefeltet</string>
@@ -1923,6 +1926,7 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_hide_shorts_ai_button_title">Skjul AI-knappen</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Skjul \'Auto-dubbed\'-etikett</string>
   <string name="morphe_hide_shorts_category_title">Skjul Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Skjul etiketten \"Tjener kommisjon\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Skjul effektknapp</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Skjul videolenke-etikett</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Fjern den relaterte pillen for video i full lengde over Shorts-tittelen</string>
@@ -1938,6 +1942,7 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Skjul Like-knappfontene</string>
   <string name="morphe_hide_shorts_location_label_title">Skjul stedslabel</string>
+  <string name="morphe_hide_shorts_new_label_title">Skjul etiketten \"Ny\"</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Skjul \'Nye innlegg\'-knappen</string>
   <string name="morphe_hide_shorts_notifications_title">Skjul i push-varsler</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Skjul pausede overleggsknapper</string>
@@ -1950,6 +1955,7 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_hide_shorts_subscriptions_title">Skjul i Abonnement-feed</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Skjul \'Kjøp Super Thanks\'-knappen</string>
   <string name="morphe_hide_shorts_tagged_products_title">Skjul merkede produkter</string>
+  <string name="morphe_hide_shorts_trending_label_title">Skjul etiketten \"Trender\"</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Skjul kommende knapp</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Skjul \'Bruk denne lyden\'-knappen</string>
   <string name="morphe_hide_shorts_use_template_button_title">Skjul \'Bruk denne malen\'-knappen</string>
@@ -2192,6 +2198,8 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_ryd_feed_likes_entry_count">Antall likes</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Prosentandel likes</string>
   <string name="morphe_ryd_feed_likes_entry_both">Antall likes og prosentandel</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Skjul misliker i videolinjen</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Skjuler antallet misliker på misliker-knappen. Minimal-oppsettet skjuler også antallet liker, ettersom YouTube ikke viser tall der. Misliker vises fortsatt i videobeskrivelsen</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Misliker</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Aktiver gradientlasteskjerm</string>
   <string name="morphe_gradient_loading_screen_summary">Viser en gradientbakgrunn på lasteskjermen i stedet for en solid farge</string>
+  <string name="morphe_seekbar_color_preset_title">Fargeforsetting for søkelinjen</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Egendefinert</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Rød</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Blå</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Blå / Turkis</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Turkis</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Lilla</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Rav</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Hvit</string>
   <string name="morphe_seekbar_custom_color_title">Aktiver tilpasset farge på søkelinjen</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Fargen på fremdriftslinjen for videoen, som er rød som standard</string>
   <string name="morphe_seekbar_custom_color_invalid">Ugyldig verdi for søkelinjefarge</string>

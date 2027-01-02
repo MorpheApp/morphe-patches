@@ -584,6 +584,9 @@ Eolas: Seans nach n-oibreoidh sé ar shruthanna beo"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Méid ordóige</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Feistigh an barra cuardaigh</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Méid bunaidh</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Méid thumb lánscáileáin ar unscaoil</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Úsáid méid thumb difriúil i lánscáileán</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Méid thumb lánscáileáin</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Díchumasaigh gotha ​​cuardaigh beacht</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Díchumasaíonn sé an modh cuardaigh bheacht a ghníomhaítear nuair a tharraingítear an barra cuardaigh suas</string>
@@ -1923,6 +1926,7 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <string name="morphe_hide_shorts_ai_button_title">Folaigh cnaipe IS</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Folaigh an lipéad \'Uath-dhubáilte\'</string>
   <string name="morphe_hide_shorts_category_title">Folaigh Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Folaigh lipéid \'Tuileann coimisiún\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Cnaipe Folaigh Éifeacht</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Folaigh lipéad nasc físe</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Bain an eilimint a bhaineann leis an bhfíseán iomlán, atá suite os cionn an teidil Shorts</string>
@@ -1938,6 +1942,7 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Folaigh an cnaipe Is maith liom \'beochan tobair\'</string>
   <string name="morphe_hide_shorts_location_label_title">Folaigh lipéad suímh</string>
+  <string name="morphe_hide_shorts_new_label_title">Folaigh lipéid Nua</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Folaigh an cnaipe \'Poist nua\'</string>
   <string name="morphe_hide_shorts_notifications_title">Folaigh i bhfógraí brú</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Folaigh cnaipí forleagan ar sos</string>
@@ -1950,6 +1955,7 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <string name="morphe_hide_shorts_subscriptions_title">Folaigh i mbeatha na Síntiúis</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Folaigh an cnaipe \'Ceannaigh Super Thanks\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">Folaigh táirgí clibeáilte</string>
+  <string name="morphe_hide_shorts_trending_label_title">Folaigh lipéid Treochta</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Folaigh an cnaipe \'at le teacht\'</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Folaigh cnaipe \'Úsáid an fuaime seo\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">Folaigh cnaipe \'Úsáid an teimpléad seo\'</string>
@@ -2192,6 +2198,8 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <string name="morphe_ryd_feed_likes_entry_count">Líon na moltaí</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Céatadán na moltaí</string>
   <string name="morphe_ryd_feed_likes_entry_both">Líon agus céatadán na moltaí</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Cuir miondealú ar na mí-bhéalaí sa bharra gníomhaíochta físeáin</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Cuireann sé comhartha cuilire ar uimhireacht na mí-bhéalaithe ar an gcnaipe Mí-bhéalaithe. Cuireann an leआउट mínimálach uimhireacht na béalaithe i bhfolach freis, mar nach taispeánann YouTube uimhreacha ansin. Taispeántar mí-bhéalaithe fós i searbhsúisean an fhíseáin</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Ní maith liom</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Cumasaigh scáileán luchtaithe</string>
   <string name="morphe_gradient_loading_screen_summary">Taispeánann sé cúlra grádáin ar an scáileán lódála in ionad dath soladach</string>
+  <string name="morphe_seekbar_color_preset_title">Roinne dath an bharra cuardaigh</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Custamach</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Dearg</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Gorm</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Gorm / Teal</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Téal</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Corcra</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Ómra</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Bán</string>
   <string name="morphe_seekbar_custom_color_title">Cumasaigh dath barra cuardaigh saincheaptha</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Dath an bharra dul chun cinn físeáin, atá dearg de réir réamhshocraithe</string>
   <string name="morphe_seekbar_custom_color_invalid">Luach datha barra cuardaigh neamhbhailí</string>

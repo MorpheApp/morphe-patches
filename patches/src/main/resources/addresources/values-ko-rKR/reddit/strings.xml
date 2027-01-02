@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">검색 결과 상단의 Reddit 답변 미리보기를 숨깁니다</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Ask (Reddit Answers) 버튼 숨기기</string>
-  <string name="morphe_hide_ask_button_summary">검색창에서 Ask (Reddit Answers) 버튼을 숨깁니다</string>
+  <string name="morphe_hide_ask_button_summary">검색창의 질문 버튼과 검색 결과의 질문 탭을 숨깁니다</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, 봇 및 고정된 댓글</string>
   <string name="morphe_automoderator_comments_entry_show">보기</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">지우기</string>
   <string name="morphe_post_card_buttons_entry_color">컬러</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">도형 및 제목 미리보기</string>
+  <string name="morphe_shapes_preview">도형, 제목 및 로딩 애니메이션 미리보기</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">모서리 스타일</string>
   <string name="morphe_corner_style_summary">상자, 사진, 시트 및 메뉴의 둥근 정도입니다. 원형 및 알약 모양 버튼은 그대로 유지됩니다</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit 기본값</string>
   <string name="morphe_title_style_entry_larger">더 크게</string>
   <string name="morphe_title_style_entry_expressive">표현력이 풍부한</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">로딩 스타일</string>
+  <string name="morphe_loading_style_summary">페이지를 로드하거나 새로 고치는 동안 표시되는 애니메이션</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit 기본값</string>
+  <string name="morphe_loading_style_entry_expressive">표현력이 풍부한</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">탭 스타일</string>
+  <string name="morphe_tab_style_summary">홈, 편지함 및 프로필 등에서 탭이 표시되는 방식입니다. \'채우기\'는 선택한 탭을 단색 알약 모양으로, 나머지를 부드러운 상자로 표시합니다. \'글래스 탭\'은 상단 바에 있을 때 홈 탭을 유리 캡슐 모양으로 표시합니다</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit 기본값</string>
+  <string name="morphe_tab_style_entry_filled">채우기</string>
+  <string name="morphe_tab_style_entry_glass">글래스 탭</string>
+  <string name="morphe_tab_style_entry_glass_filled">글래스 탭, 채우기</string>
+  <string name="morphe_tab_style_glass_note">상단 바의 홈 탭과 함께 표시됩니다. 색상, 효과 및 광택과 같은 글래스 자체의 설정은 \'바 스타일\'에서 지정합니다</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">게시물 버튼 스타일</string>
+  <string name="morphe_post_button_style_summary">게시물 하단 버튼의 모양입니다. \'Joined\'는 버튼 사이의 간격을 좁게 설정합니다. \'Tonal\'은 이미지 위를 포함하여 버튼을 부드러운 강조 색상으로 채웁니다</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit 기본값</string>
+  <string name="morphe_post_button_style_entry_joined">Joined</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Joined, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">고화질 아바타</string>
   <string name="morphe_high_quality_avatars_summary">사용자 아바타를 전체 해상도로 표시합니다</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">답장을 게시할 수 없습니다</string>
   <string name="morphe_comment_emoji_reply_more">더 많은 이모지</string>
   <string name="morphe_comment_emoji_reply_sent">%s에게 답장함</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">\'맞춤 동영상\' 선반 숨기기</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">피드 끝 프롬프트 숨기기</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">팔로잉 및 뉴스 피드 끝에서 더 많은 게시물을 탐색하라는 프롬프트를 숨깁니다</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">피드 위치 유지하기</string>
   <string name="morphe_keep_feed_position_summary">게시물, 이미지 또는 동영상을 열었다가 닫아도 피드가 원래 위치에 그대로 유지됩니다. 열린 게시물이 피드 맨 위로 이동하지 않습니다</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">접힌 페이지 헤더</string>
   <string name="morphe_collapsed_page_headers_summary">커뮤니티, 맞춤 피드 및 프로필이 상단 바로 접힌 헤더 상태로 열립니다. 위로 스크롤하여 헤더를 표시하세요</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">켜짐</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">사용 안함</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">모양, 크기 및 버튼</string>
   <string name="morphe_glass_navigation_bar_category_look">모양</string>
   <string name="morphe_glass_navigation_bar_category_size">크기 및 위치</string>
   <string name="morphe_glass_navigation_bar_category_buttons">버튼</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">틴트</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">프로스티드</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">상단 바의 홈 탭</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">홈 피드 탭이 메뉴와 아바타 사이의 캡슐에 표시됩니다</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">홈 피드 탭이 메뉴와 아바타 사이에 위치합니다</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">홈 피드 탭이 상단 바 아래에 표시됩니다</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">글래스 탭</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">홈 탭이 글래스 캡슐 형태이며, 선택된 탭에 필 모양의 표시가 나타납니다</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">홈 탭이 일반적인 형태이며, 선택된 탭 아래에 선이 표시됩니다</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">상단 탭 높이</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">홈 탭 주변의 글래스 높이를 조절합니다</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">홈 탭의 높이를 조절합니다. 레이블이 표시될 수 있는 최소 높이는 유지됩니다</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">상단 탭 너비</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">홈 탭의 너비를 중앙 쪽으로 좁힙니다</string>
   <string name="morphe_glass_navigation_bar_width_title">너비</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">스크린샷 팝업 비활성화하기</string>
   <string name="morphe_disable_screenshot_popup_summary">스크린샷 촬영 시 나타나는 팝업을 비활성화합니다</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">홈 검색창 텍스트</string>
+  <string name="morphe_search_bar_text_summary">홈 상단 검색창에 표시될 텍스트입니다. 빈칸으로 두면 Reddit 기본 텍스트가 사용됩니다</string>
   <string name="morphe_search_bar_height_title">홈 검색창 높이</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (기본값)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">백그라운드에서 재생 중</string>
   <string name="morphe_video_background_text">비디오로 돌아가려면 탭하세요</string>
   <string name="morphe_video_background_pause">일시 정지</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">\'맞춤 동영상\' 선반 숨기기</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">본 게시물 숨기기</string>
   <string name="morphe_hide_viewed_posts_summary">이 설정이 켜져 있는 동안 본 게시물은 다음번에 홈, 팔로잉 또는 인기 피드를 불러올 때 제외됩니다. 새 게시물이 없는 페이지는 피드 로딩 유지를 위해 게시물 하나를 유지합니다. 본 게시물 목록은 기기에 저장되며, \'끄기\'를 선택하면 목록이 삭제됩니다</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">피드 및 게시물 카드</string>
   <string name="morphe_appearance_post_cards_screen_summary">카드 스타일, 둥근 카드, 미디어 크기 및 태블릿 그리드</string>
   <string name="morphe_appearance_section_shapes_title">도형 및 텍스트</string>
-  <string name="morphe_appearance_shapes_screen_summary">모서리, 아바타 및 제목</string>
+  <string name="morphe_appearance_shapes_screen_summary">모서리, 아바타, 제목 및 로딩</string>
   <string name="morphe_appearance_section_theme_title">테마</string>
   <string name="morphe_appearance_theme_screen_summary">테마, 미리보기 및 색상</string>
   <string name="morphe_app_downgrade_dialog_message">"이 Reddit 앱은 &lt;b&gt;%1$s&lt;/b&gt;에서 &lt;b&gt;%2$s&lt;/b&gt; 버전으로 다운그레이드되었습니다

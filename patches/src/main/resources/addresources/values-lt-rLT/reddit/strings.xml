@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Slėpia „Reddit Answers“ peržiūrą paieškos rezultatų viršuje</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Paslėpti Klausti mygtuką</string>
-  <string name="morphe_hide_ask_button_summary">Paslepia Paklausti mygtuką paieškos juostoje</string>
+  <string name="morphe_hide_ask_button_summary">Paslepia mygtuką „Ask“ paieškos juostoje ir skirtuką „Ask“ paieškos rezultatuose</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, botas ir pritvirtinti komentarai</string>
   <string name="morphe_automoderator_comments_entry_show">Rodyti</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Valyti</string>
   <string name="morphe_post_card_buttons_entry_color">Spalva</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Figūrų ir pavadinimų peržiūra</string>
+  <string name="morphe_shapes_preview">Figūrų, pavadinimų ir įkėlimo animacijos peržiūra</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Kampų stilius</string>
   <string name="morphe_corner_style_summary">Kokia apvalus langai, nuotraukos, lapai ir meniu. Apvalūs apskritimai ir kapsulės pavidalo mygtukai lieka tokie pat</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit numatytasis</string>
   <string name="morphe_title_style_entry_larger">Didesnis</string>
   <string name="morphe_title_style_entry_expressive">Išraiškingas</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Įkėlimo stilius</string>
+  <string name="morphe_loading_style_summary">Animacija, rodoma puslapiams įkeliant arba atnaujinant</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit numatytais</string>
+  <string name="morphe_loading_style_entry_expressive">Išraiukingas</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Skirtukų stilius</string>
+  <string name="morphe_tab_style_summary">Kaip atrodo skirtukai, pavyzdžiui, „Pradžios“, „Gavestų“ puslapiuose ir profiliuose. „Užpildytas“ variantas pasirinktą skirtuką įdeda į pilną kapsulę, o kitus – į švelnias langelius. „Stikliniai skirtukai“ įdeda „Pradžios“ skirtukus į stiklinę kapsulę, kai jie yra viršutinėje juostoje</string>
+  <string name="morphe_tab_style_entry_reddit">„Reddit“ numatytasis</string>
+  <string name="morphe_tab_style_entry_filled">Užpildytas</string>
+  <string name="morphe_tab_style_entry_glass">Stiklinės skirtukai</string>
+  <string name="morphe_tab_style_entry_glass_filled">Stikliniai skirtukai, užpildyti</string>
+  <string name="morphe_tab_style_glass_note">Rodo kartu su „Pradžios“ skirtukais viršutinėje juostoje. Pats stiklas, pavyzdžiui, jo spalva, efektas ir blizgesys, nustatomi skiltyje „Juostos stilius“</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Įrašų mygtuko stilius</string>
+  <string name="morphe_post_button_style_summary">Kaip atrodo mygtukai po įrašais. \"Joined\" grupuoja juos mažais tarpais. \"Tonal\" taip pat užpildo juos švelnia akcentine spalva, taip pat ir ant nuotraukų</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit numatytasis</string>
+  <string name="morphe_post_button_style_entry_joined">Prisijungė</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Prisijungė, toninis</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Aukštos kokybės avatarai</string>
   <string name="morphe_high_quality_avatars_summary">Rodo vartotojų avatarus pilna raiška</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Nepavyko paskelbti atsakymo</string>
   <string name="morphe_comment_emoji_reply_more">Daugiau emocijų</string>
   <string name="morphe_comment_emoji_reply_sent">Atsakyta %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Slėpti „Vaizdo įrašai jums“ sekciją</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Paslepti pasiūlymą feed pabaigoje</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Paslepia pasiūlymus peržiūrėti daugiau įrašų „Following“ ir „News“ feed pabaigoje</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Išlaikyti srauto padėtį</string>
   <string name="morphe_keep_feed_position_summary">Išlaiko srautą toje pačioje padėtyje uždarius įrašą, paveikslėlį ar vaizdo įrašą, užuot perkėlus atidarytą įrašą į viršų</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Sutraukti puslapio antraštes</string>
   <string name="morphe_collapsed_page_headers_summary">Bendruomenės, pasirinkti srautai ir profiliai atsidaro su į viršutinę juostą sutraukta antrašte. Norėdami ją pamatyti, ritink aukštyn</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Įjungta</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Išjungta</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Išvaizda, dydis ir mygtukai</string>
   <string name="morphe_glass_navigation_bar_category_look">Išvaizda</string>
   <string name="morphe_glass_navigation_bar_category_size">Dydis ir padėtis</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Mygtukai</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Atspalvintas</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Matinis</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Pradžios ekrano skirtukai viršutinėje juostoje</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Pradžios ekrano naujienų srauto skirtukai yra kapsulėje tarp meniu ir avataro</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Pradžios ekrano naujienų srauto skirtukai yra tarp meniu ir avataro</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Pagrindinio srauto skirtelės yra po viršutine juosta</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Stiklinės skirtukai</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Pagrindiniai skirtukai yra stiklinėje kapsulėje, o pasirinktas skirtukas pažymėtas kapsulės forma</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Pagrindiniai skirtukai yra paprasti, o pasirinktas skirtukas pažymėtas linija po ja</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Viršutinių skirtukų aukštis</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Padidina arba mažina stiklo aukštį aplink „Pradžios“ skirtukus</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Nustato „Pradžios“ [_Home_] skirtukų aukštį. Jie išlieka pakankamai aukšti jų pavadinimams</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Viršutinių skirtukų plotis</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Susiaurina „Pradžios“ skirtukus link vidurio</string>
   <string name="morphe_glass_navigation_bar_width_title">Plotis</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Išjungti ekrano nuotraukos išokantį langą</string>
   <string name="morphe_disable_screenshot_popup_summary">Išjungia išokanį langą kuris pasirodo kai padarai ekrano nuotrauką</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">„Pradžios“ [_Home_] paieškos juostos tekstas</string>
+  <string name="morphe_search_bar_text_summary">Tekstas paieškos juostoje virš „Pradžios“ [_Home_] puslapio. Palikite šį lauką tuščią, jei norite naudoti „Reddit“ tekstą</string>
   <string name="morphe_search_bar_height_title">Pradžios ekrano paieškos juostos aukštis</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (numatytas)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ To programėlėje išjungti neįmanoma. Tai galima panaikinti tik išvalius prog
   <string name="morphe_video_background_title">Groja fone</string>
   <string name="morphe_video_background_text">Bakstelėkite, kad grįžtumėte prie vaizdo įrašo</string>
   <string name="morphe_video_background_pause">Pristabdyti</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Slėpti „Vaizdo įrašai jums“ sekciją</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Slėpti peržiūrėtus įrašus</string>
   <string name="morphe_hide_viewed_posts_summary">Įrašai, kuriuos peržiūrėjote įjungus šią funkciją, bus praleisti kitą kartą įkraunant „Pagrindinį“, „Sekamų“ arba „Populiarių“ naujienų srautą. Puslapiuose, kuriuose nėra naujų įrašų, išlieka vienas įrašas, kad srautas tęstų įkrovimą. Peržiūrėtų įrašų sąrašas išlieka jūsų įrenginyje, o pasirinkus „Išjungti“, jis išvalomas</string>
@@ -900,7 +919,7 @@ To programėlėje išjungti neįmanoma. Tai galima panaikinti tik išvalius prog
   <string name="morphe_appearance_section_post_cards_title">Srautas ir įrašų kortelės</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kortelių stilius, suapvalintos kortelės, medijos dydis ir planšetės tinklelis</string>
   <string name="morphe_appearance_section_shapes_title">Formos ir tekstas</string>
-  <string name="morphe_appearance_shapes_screen_summary">Kampai, avatarai ir pavadinimai</string>
+  <string name="morphe_appearance_shapes_screen_summary">Kampai, avatarai, pavadinimai ir įkrovimas</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Temos, peržiūra ir spalvos</string>
   <string name="morphe_app_downgrade_dialog_message">"Ši „Reddit“ instaliacija buvo pakeista į žemesnį lygį iš &lt;b&gt;%1$s&lt;/b&gt; į &lt;b&gt;%2$s&lt;/b&gt;

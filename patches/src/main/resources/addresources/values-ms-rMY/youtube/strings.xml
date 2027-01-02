@@ -584,6 +584,9 @@ Info: Mungkin tidak berfungsi pada strim langsung"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Saiz pemegang</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Muatkan seekbar</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Saiz asal</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Saiz thumb skrin penuh berasingan</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Gunakan saiz thumb yang berbeza dalam skrin penuh</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Saiz thumb skrin penuh</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Nyahaktifkan gerak isyarat pencarian tepat</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Nyahaktifkan mod pencarian tepat yang diaktifkan apabila menarik ke atas bar pencarian</string>
@@ -1923,6 +1926,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_hide_shorts_ai_button_title">Sorokkan butang AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Sorokkan label \'Alih suara automatik\'</string>
   <string name="morphe_hide_shorts_category_title">Sembunyikan Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Sorokkan label \'Peroleh komisen\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Sorokkan butang Kesan</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Sorokkan label pautan video</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Alih keluar pil klip panjang penuh yang berkaitan di atas tajuk Shorts</string>
@@ -1938,6 +1942,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Sorokkan animasi pancutan butang Suka</string>
   <string name="morphe_hide_shorts_location_label_title">Sorokkan label lokasi</string>
+  <string name="morphe_hide_shorts_new_label_title">Sorokkan label \'Baharu\'</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Sorokkan butang \'Hantaran baharu\'</string>
   <string name="morphe_hide_shorts_notifications_title">Sembunyikan dalam pemberitahuan tolak</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Sorokkan butang overlay jeda</string>
@@ -1950,6 +1955,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_hide_shorts_subscriptions_title">Sorokkan dalam suapan Langganan</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Sorokkan butang \'Beli Super Thanks\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">Sorokkan produk yang ditag</string>
+  <string name="morphe_hide_shorts_trending_label_title">Sorokkan label \'Trending\'</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Sorokkan butang Akan Datang</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Sorokkan butang \'Gunakan bunyi ini\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">Sorokkan butang \'Gunakan templat ini\'</string>
@@ -2192,6 +2198,8 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_ryd_feed_likes_entry_count">Kiraan suka</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Peratusan suka</string>
   <string name="morphe_ryd_feed_likes_entry_both">Kiraan suka dan peratusan</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Sembunyikan tidak suka dalam bar tindakan video</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Menyembunyikan jumlah tidak suka pada butang Tidak Suka. Tata letak Minimal juga menyembunyikan jumlah suka, kerana YouTube tidak memaparkan jumlah di sana. Tidak suka masih dipaparkan dalam huraian video</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Tidak suka</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Dayakan skrin pemuatan gradien</string>
   <string name="morphe_gradient_loading_screen_summary">Memaparkan latar belakang kecerunan pada skrin pemuatan berbanding warna pepejal</string>
+  <string name="morphe_seekbar_color_preset_title">Pratetap warna Seekbar</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Tersuai</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Merah</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Biru</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Biru / Teal</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Biru-hijau</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Ungu</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Ambar</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Putih</string>
   <string name="morphe_seekbar_custom_color_title">Dayakan warna seekbar tersuai</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Warna bar kemajuan video, yang secara lalai berwarna merah</string>
   <string name="morphe_seekbar_custom_color_invalid">Nilai warna seekbar tidak sah</string>

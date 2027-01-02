@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">የታም መጠን</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">ከሲክባር ጋር ያስማማ</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">ኦሪጅናል መጠን</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">የተለየ የሙሉ ስክሪን የ拇্ব መጠን</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">በሙሉ ስክሪን ውስጥ የተለየ የ拇্ব መጠን ይጠቀሙ</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">የሙሉ ስክሪን የ拇্ব መጠን</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">ትክክለኛ የፍለጋ እንቅስቃሴን አጥፋ</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">የፍለጋ አሞሌውን ወደ ላይ ሲጎትቱ የሚነቃውን ትክክለኛ የፍለጋ ዘዴ ያጠፋል</string>
@@ -1923,6 +1926,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_hide_shorts_ai_button_title">የAI ቁልፍን ደብቅ</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'በራስ-ሰር የተተረጎመ\' የሚለውን ምልክት ደብቅ</string>
   <string name="morphe_hide_shorts_category_title">Shorts ደብቅ</string>
+  <string name="morphe_hide_shorts_commission_label_title">\'ኮሚሽን ያገኛል\' የሚለውን ምልክት ደብቅ</string>
   <string name="morphe_hide_shorts_effect_button_title">የተፅዕኖ ቁልፍን ደብቅ</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">የቪዲዮ ሊንክ ሌብልን ደብቅ</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">ከShorts ርዕስ በላይ ያለውን ተዛማጅ ሙሉ ቪዲዮ ሊንክ ያስወግዱ</string>
@@ -1938,6 +1942,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">የላይክ ቁልፍ የፏፏቴ አኒሜሽንን ደብቅ</string>
   <string name="morphe_hide_shorts_location_label_title">የቦታ ምልክቱን ደብቅ</string>
+  <string name="morphe_hide_shorts_new_label_title">አዲስ የሚለውን ምልክት ደብቅ</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\'አዳዲስ ፖስቶችን\' ቁልፍ ደብቅ</string>
   <string name="morphe_hide_shorts_notifications_title">በፑሽ ማሳወቂያዎች ውስጥ ደብቅ</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">የቆመ የላይኛው ንብርብር ቁልፎችን ደብቅ</string>
@@ -1950,6 +1955,7 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_hide_shorts_subscriptions_title">በምዝገባዎች የይዘት ስርጭት ውስጥ ደብቅ</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">\'Super Thanks ግዛ\' የሚለውን ቁልፍ ደብቅ</string>
   <string name="morphe_hide_shorts_tagged_products_title">የተያያዙ ምርቶችን ደብቅ</string>
+  <string name="morphe_hide_shorts_trending_label_title">ተወዳጅ የሚለውን ምልክት ደብቅ</string>
   <string name="morphe_hide_shorts_upcoming_button_title">የሚመጡትን ቁልፍ ደብቅ</string>
   <string name="morphe_hide_shorts_use_sound_button_title">\'ይህንን ድምጽ ተጠቀም\' ቁልፍ ደብቅ</string>
   <string name="morphe_hide_shorts_use_template_button_title">\'ይህንን ቴምፕሌት ተጠቀም\' ቁልፍ ደብቅ</string>
@@ -2192,6 +2198,8 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <string name="morphe_ryd_feed_likes_entry_count">የመውደድ ብዛት</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">የመውደድ መቶኛ</string>
   <string name="morphe_ryd_feed_likes_entry_both">የመውደድ ብዛት እና መቶኛ</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">የቪዲዮውን የድርጊት አሞሌ ላይ የማይወዱትን ደብቅ</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">የማይወዱ ቁጥሩን ይደብቃል። Minimal ሌይአውትም የላይክ ቁጥሩን ይደብቃል፣ ምክንያቱም YouTube እዚያ ምንም ቁጥር አያሳይም። የማይወዱት ቁጥር አሁንም በቪዲዮው መግለጫ ውስጥ ይታያል</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">ያልወደዱት</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Discovery የቪዲዮ መታወቂያን እንጂ የ YouTube ኩኪዎችን 
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">ግራዲየንት የመጫኛ ስክሪንን አግብር</string>
   <string name="morphe_gradient_loading_screen_summary">በመጫኛ ስክሪኑ ላይ ከአንድ ወጥ ቀለም ይልቅ የቀለም ቅልቅል ዳራ ያሳያል</string>
+  <string name="morphe_seekbar_color_preset_title">የSeekbar የቀለም ቅድመ-ቅንጅት</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">ብጁ</string>
+  <string name="morphe_seekbar_color_preset_entry_red">ቀይ</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">ሰማያዊ</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">ሰማያዊ / ቲል</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">ቲል</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">ሐምራዊ</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">አምበር</string>
+  <string name="morphe_seekbar_color_preset_entry_white">ነጭ</string>
   <string name="morphe_seekbar_custom_color_title">ብጁ የፈላጊ አሞሌ ቀለም አግብር</string>
   <string name="morphe_seekbar_custom_color_ai_hint">በመደበኛነት ቀይ የሆነው የቪዲዮ ሂደት አሞሌ ቀለም</string>
   <string name="morphe_seekbar_custom_color_invalid">የተሳሳተ የሲክባር ቀለም ዋጋ</string>

@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Схаваць папярэдні прагляд адказаў Reddit у верхняй частцы вынікаў пошуку</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Схаваць кнопку «Спытаць»</string>
-  <string name="morphe_hide_ask_button_summary">Схавае кнопку «Спытаць» у палі пошуку</string>
+  <string name="morphe_hide_ask_button_summary">Схаваць кнопку \"Спытаць\" у панэлі пошуку і ўкладку \"Спытаць\" у выніках пошуку</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, боты і замацаваныя каментары</string>
   <string name="morphe_automoderator_comments_entry_show">Паказаць</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Ачысціць</string>
   <string name="morphe_post_card_buttons_entry_color">Колер</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Праглед фігур і загалоўкаў</string>
+  <string name="morphe_shapes_preview">Падагляд фігур, загалоўкаў і анімацыі загрузкі</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Стыль вугලікаў</string>
   <string name="morphe_corner_style_summary">Насколько закругленыя будуць скрыні, малюнкі, лісты і меню. Колы і кнопкі-пілюлі застаюцца без змен</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Стандартны Reddit</string>
   <string name="morphe_title_style_entry_larger">Большы</string>
   <string name="morphe_title_style_entry_expressive">Экспрэсіўны</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Стыль загрузкі</string>
+  <string name="morphe_loading_style_summary">Анімацыя, якая паказваецца падчас загрузкі або абнаўлення старонак</string>
+  <string name="morphe_loading_style_entry_reddit">Стандартны Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">Выразны</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Стыль ўкладок</string>
+  <string name="morphe_tab_style_summary">То, як выглядаюць ўкладкі, напрыклад, на Галоўнай старонцы, у Ўходных паведамленнях і ў профілях. Варыянт \"Заполнены\" размяшчае выбраную ўкладку ў сплочнай пілюлі, а астатнія — у мяккіх баксах. \"Шкляныя ўкладкі\" размяшчаюць ўкладкі Галоўнай старонкі ў шклянай капсуле, калі яны знаходзяцца ў верхнім панэлі</string>
+  <string name="morphe_tab_style_entry_reddit">Стандартны Reddit</string>
+  <string name="morphe_tab_style_entry_filled">Заполнены</string>
+  <string name="morphe_tab_style_entry_glass">Шкляныя ўкладкі</string>
+  <string name="morphe_tab_style_entry_glass_filled">Шкляныя ўкладкі, заполненыя</string>
+  <string name="morphe_tab_style_glass_note">Паказваецца разам з ўкладкамі Галоўнай старонкі ў верхняй панэлі. Сама шкло, напрыклад, яго колер, эфект і блеск, настраиваюцца ў Стылі панэлі</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Стыль кнопкаў пастоў</string>
+  <string name="morphe_post_button_style_summary">Як выглядаць кнопкі пад пастамі. «Злучаныя» групуюць іх з невялікімі праміжками. «Танальныя» таксама заліваюць іх мяккім акцэнтным колерам, у тым ліку паверх малюнкаў</string>
+  <string name="morphe_post_button_style_entry_reddit">Па deployment Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">Злучаныя</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Злучаныя, танальныя</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Выявы аватарў высокай якасці</string>
   <string name="morphe_high_quality_avatars_summary">Паказвае аватары карыстальнікаў у поўным разрозненні</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Не ўдалося апублікаваць адказ</string>
   <string name="morphe_comment_emoji_reply_more">Больш эмодзі</string>
   <string name="morphe_comment_emoji_reply_sent">Адказана %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Схаваць паліцу \"Відэа для вас\"</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Схаваць паведомленне ў канцы стужкі</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Схаваць паведамленні пра прагляд іншых публікацый у канцы стужак \"Падпіскі\" і \"Навіны\"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Захаваць пазіцыю стужкі</string>
   <string name="morphe_keep_feed_position_summary">Захоўвае стужку ў той жа пазіцыі пасля закрыцця паста, выявы або відэа, замест таго, каб перамясціць адкрыты паст уверх</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Згорнутыя загалоўкі старонкі</string>
   <string name="morphe_collapsed_page_headers_summary">Супольнасці, індывідуальныя стужкі і профілі адкрываюцца са згорнутым загалоўкам у верхняй панэлі. Пракруціце ўверх, каб паказаць яго</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Укл.</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Выкл.</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Выгляд, памер і кнопкі</string>
   <string name="morphe_glass_navigation_bar_category_look">Знешні выгляд</string>
   <string name="morphe_glass_navigation_bar_category_size">Памер і пазіцыя</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Кнопкі</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Тонаваны</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Матавы</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Укладкі галоўнай старонкі ў верхняй панэлі</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Укладкі стужкі галоўнай старонкі знаходзяцца ў капсуле паміж меню і аватарэм</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Укладкі галоўнай стужкі знаходзяцца паміж меню і аватаркай</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Укладкі галоўнай стужкі знаходзяцца пад верхняй панэллю</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Шкляныя ўкладкі</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Укладкі галоўнай старонкі знаходзяцца ў шклянай капсуле з пазначай на выбранай ўкладцы</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Укладкі галоўнай старонкі звычайныя, з лініяй пад выбранай ўкладкай</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Вышыня верхніх ўкладак</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Змяняе вышыню шкла вакол ўкладак галоўнай старонкі</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Зноўляе ўкладкі Галоўнай старонкі вышэйшымі або ніжэйшымі. Яны застаюцца дастаткова высокімі для сваіх пазначэнь</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Шырыня верхніх ўкладак</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Звужае ўкладкі галоўнай старонкі да цэнтра</string>
   <string name="morphe_glass_navigation_bar_width_title">Шырыня</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Адключыць ўсплывальнае акно скрыншота</string>
   <string name="morphe_disable_screenshot_popup_summary">Адключае ўсплывальнае акно, якое з\'яўляецца пры стварэнні скрыншота</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Тэкст пана пошуку на Галоўнай старонцы</string>
+  <string name="morphe_search_bar_text_summary">Тэкст у панэлі пошуку ў верхняй частцы Галоўнай старонкі. Застаўце гэтае поле пустым, каб выкарыстаць тэкст Reddit</string>
   <string name="morphe_search_bar_height_title">Вышыня паналі пошуку на галоўнай старонцы</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (па змаўчанні)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">Прайграванне ў фонавым рэжыме</string>
   <string name="morphe_video_background_text">Націсніце, каб вярнуцца да відэа</string>
   <string name="morphe_video_background_pause">Паўза</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Схаваць паліцу \"Відэа для вас\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Схаваць прагледзяныя пасты</string>
   <string name="morphe_hide_viewed_posts_summary">Пасты, якія вы прагледзелі, пакуль гэтая функцыя ўключана, будуць прапушчаны пры наступнай загрузцы стужкі «Галоўная», «Падпіскі» або «Папулярнае». Старонкі без новых пастоў пакідаюць адзін паст, каб стужка працягвала загружацца. Спіс прагледзяных пастоў застаецца на вашай прыладнасці, а выбар варыянта «Выключана» ачышчае яго</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">Стужка і карткі допісаў</string>
   <string name="morphe_appearance_post_cards_screen_summary">Стыль картак, закругленыя карткі, памер мультымедыя і сетка для планшэта</string>
   <string name="morphe_appearance_section_shapes_title">Формы і тэкст</string>
-  <string name="morphe_appearance_shapes_screen_summary">Куты, аватары і загалоўкі</string>
+  <string name="morphe_appearance_shapes_screen_summary">Куты, аватары, загалоўкі і загрузка</string>
   <string name="morphe_appearance_section_theme_title">Тэма</string>
   <string name="morphe_appearance_theme_screen_summary">Тэмы, перадпрагляд і колеры</string>
   <string name="morphe_app_downgrade_dialog_message">"Гэтая ўсталёўка Reddit была паніжана з &lt;b&gt;%1$s&lt;/b&gt; да &lt;b&gt;%2$s&lt;/b&gt;

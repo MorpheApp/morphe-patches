@@ -584,6 +584,9 @@ Bilgi: Canlı yayınlarda çalışmayabilir"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Tutamaç boyutu</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Zaman çubuğuna sığdır</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Orijinal boyut</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Ayrı tam ekran başparmak boyutu</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Tam ekranda farklı bir başparmak boyutu kullan</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Tam ekran başparmak boyutu</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Hassas sardırma hareketini devre dışı bırak</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Sardırma çubuğunu yukarı çekince etkinleşen hassas sardırma modunu devre dışı bırakır</string>
@@ -1923,6 +1926,7 @@ Sınırlamalar:
   <string name="morphe_hide_shorts_ai_button_title">Yapay zeka düğmesini gizle</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'Dublajlı\' etiketini gizle</string>
   <string name="morphe_hide_shorts_category_title">Shorts\'u gizle</string>
+  <string name="morphe_hide_shorts_commission_label_title">\'Komisyon kazanır\' etiketini gizle</string>
   <string name="morphe_hide_shorts_effect_button_title">Efekt düğmesini gizle</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Video bağlantısı etiketini gizle</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts başlığının üzerindeki ilgili tam uzunluktaki klip hapını kaldırın</string>
@@ -1938,6 +1942,7 @@ Sınırlamalar:
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Beğeni düğmesi çeşme animasyonunu gizle</string>
   <string name="morphe_hide_shorts_location_label_title">Konum etiketini gizle</string>
+  <string name="morphe_hide_shorts_new_label_title">Yeni etiketini gizle</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Yeni gönderiler düğmesini gizle</string>
   <string name="morphe_hide_shorts_notifications_title">Anlık bildirimlerde gizle</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Duraklama katmanı düğmelerini gizle</string>
@@ -1950,6 +1955,7 @@ Sınırlamalar:
   <string name="morphe_hide_shorts_subscriptions_title">Abonelikler akışında gizle</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Süper Teşekkürler düğmesini gizle</string>
   <string name="morphe_hide_shorts_tagged_products_title">Etiketli ürünleri gizle</string>
+  <string name="morphe_hide_shorts_trending_label_title">Trendler etiketini gizle</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Gelecek düğmesini gizle</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Bu sesi kullan düğmesini gizle</string>
   <string name="morphe_hide_shorts_use_template_button_title">Bu şablonu kullan düğmesini gizle</string>
@@ -2192,6 +2198,8 @@ Sınırlamalar:
   <string name="morphe_ryd_feed_likes_entry_count">Beğeni sayısı</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Beğeni yüzdesi</string>
   <string name="morphe_ryd_feed_likes_entry_both">Beğeni sayısı ve yüzdesi</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Video işlem çubuğunda beğenmemeleri gizle</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Beğenmeme butonunun beğenmeme sayısını gizler. Minimal düzen, YouTube orada sayı göstermediği için beğeni sayısını da gizler. Beğenmemeler hâlâ video açıklamasında gösterilir</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Beğenmeyenler</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Sınırlamalar:
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Gradyan yükleme ekranını etkinleştir</string>
   <string name="morphe_gradient_loading_screen_summary">Yükleme ekranında düz bir renk yerine degrade arka plan gösterir</string>
+  <string name="morphe_seekbar_color_preset_title">İlerleme çubuğu rengi önayarı</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Özel</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Kırmızı</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Mavi</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Mavi / Turkuaz</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Turkuaz</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Mor</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Kehribar</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Beyaz</string>
   <string name="morphe_seekbar_custom_color_title">Özel ilerleme çubuğu rengini etkinleştir</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Varsayılan olarak kırmızı olan video ilerleme çubuğunun rengi</string>
   <string name="morphe_seekbar_custom_color_invalid">İlerleme çubuğu renk değeri geçersiz</string>

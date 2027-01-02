@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Oculta la vista previa de Respuestas de Reddit en la parte superior de los resultados de búsqueda</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Ocultar botón Preguntar</string>
-  <string name="morphe_hide_ask_button_summary">Oculta el botón Preguntar en la barra de búsqueda</string>
+  <string name="morphe_hide_ask_button_summary">Oculta el botón Preguntar en la barra de búsqueda y la pestaña Preguntar en los resultados de búsqueda</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, bots y comentarios fijados</string>
   <string name="morphe_automoderator_comments_entry_show">Mostrar</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Borrar</string>
   <string name="morphe_post_card_buttons_entry_color">Color</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Vista previa de las formas y los títulos</string>
+  <string name="morphe_shapes_preview">Vista previa de las formas, los títulos y la animación de carga</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Estilo de esquina</string>
   <string name="morphe_corner_style_summary">Qué tan redondeados son los cuadros, imágenes, hojas y menús. Los círculos y los botones tipo píldora permanecen igual</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Predeterminado de Reddit</string>
   <string name="morphe_title_style_entry_larger">Más grande</string>
   <string name="morphe_title_style_entry_expressive">Expresivo</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Estilo de carga</string>
+  <string name="morphe_loading_style_summary">La animación que se muestra mientras las páginas se cargan o se actualizan</string>
+  <string name="morphe_loading_style_entry_reddit">Predeterminado de Reddit</string>
+  <string name="morphe_loading_style_entry_expressive">Expresivo</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Estilo de pestañas</string>
+  <string name="morphe_tab_style_summary">Cómo se ven las pestañas, como en Inicio, en la Bandeja de entrada y en los perfiles. \"Relleno\" coloca la pestaña seleccionada en una píldora sólida y las demás en cuadros suaves. \"Pestañas de cristal\" coloca las pestañas de Inicio en una cápsula de cristal cuando están en la barra superior</string>
+  <string name="morphe_tab_style_entry_reddit">Predeterminado de Reddit</string>
+  <string name="morphe_tab_style_entry_filled">Relleno</string>
+  <string name="morphe_tab_style_entry_glass">Pestañas de cristal</string>
+  <string name="morphe_tab_style_entry_glass_filled">Pestañas de cristal, relleno</string>
+  <string name="morphe_tab_style_glass_note">Se muestra con las pestañas de Inicio en la barra superior. El cristal en sí, como su color, efecto y brillo, se establece en el Estilo de barra</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Estilo del botón de publicación</string>
+  <string name="morphe_post_button_style_summary">Cómo se ven los botones debajo de las publicaciones. Los grupos unidos tienen espacios pequeños. Tonal también los rellena con un color de acento suave, también sobre las imágenes</string>
+  <string name="morphe_post_button_style_entry_reddit">Predeterminado de Reddit</string>
+  <string name="morphe_post_button_style_entry_joined">Unidos</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Unidos, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatares de alta calidad</string>
   <string name="morphe_high_quality_avatars_summary">Muestra los avatares de los usuarios en resolución completa</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">No se ha podido publicar la respuesta</string>
   <string name="morphe_comment_emoji_reply_more">Más emojis</string>
   <string name="morphe_comment_emoji_reply_sent">Respondido %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Ocultar sección \'Vídeos para ti\'</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Ocultar aviso al final del feed</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Oculta los avisos para explorar más publicaciones al final de los feeds de Siguiendo y Noticias</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Mantener posición del feed</string>
   <string name="morphe_keep_feed_position_summary">Mantiene el feed en la misma posición después de cerrar una publicación, una imagen o un vídeo, en lugar de mover la publicación abierta a la parte superior</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Encabezados de página contraídos</string>
   <string name="morphe_collapsed_page_headers_summary">Las comunidades, los feeds personalizados y los perfiles se abren con el encabezado contraído en la barra superior. Desplázate hacia arriba para mostrarlo</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Activado</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Desactivado</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Aspecto, tamaño y botones</string>
   <string name="morphe_glass_navigation_bar_category_look">Apariencia</string>
   <string name="morphe_glass_navigation_bar_category_size">Tamaño y posición</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Botones</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Tintado</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Esmerilado</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Pestañas de inicio en la barra superior</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Las pestañas del feed de Inicio están en una cápsula entre el menú y el avatar</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Las pestañas del feed de Inicio están entre el menú y el avatar</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Las pestañas del feed de Inicio están debajo de la barra superior</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Pestañas de cristal</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Las pestañas de Inicio están en una cápsula de cristal con una píldora en la pestaña seleccionada</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Las pestañas de Inicio son sencillas, con una línea debajo de la pestaña seleccionada</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Altura de las pestañas superiores</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Hace que el cristal alrededor de las pestañas de Inicio sea más alto o más corto</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Hace que las pestañas de Inicio sean más altas o más bajas. Se mantienen lo suficientemente altas para sus etiquetas</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Ancho de las pestañas superiores</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Estrecha las pestañas de Inicio hacia el centro</string>
   <string name="morphe_glass_navigation_bar_width_title">Anchura</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Desactivar ventana emergente de captura de pantalla</string>
   <string name="morphe_disable_screenshot_popup_summary">Desactiva la ventana emergente que aparece al tomar una captura de pantalla</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Texto de la barra de búsqueda de Inicio</string>
+  <string name="morphe_search_bar_text_summary">El texto de la barra de búsqueda en la parte superior de Inicio. Déjalo vacío para usar el texto de Reddit</string>
   <string name="morphe_search_bar_height_title">Altura de la barra de búsqueda de inicio</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (predeterminado)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Esto no se puede desactivar en la aplicación. Solo borrar los datos de la aplic
   <string name="morphe_video_background_title">Reproduciendo en segundo plano</string>
   <string name="morphe_video_background_text">Pulsa para volver al video</string>
   <string name="morphe_video_background_pause">Pausar</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Ocultar sección \'Vídeos para ti\'</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Ocultar publicaciones vistas</string>
   <string name="morphe_hide_viewed_posts_summary">Las publicaciones que veas mientras esto esté activado se omitirán la próxima vez que se cargue el feed de Inicio, Siguiendo o Popular. Las páginas sin publicaciones nuevas conservarán una publicación para que el feed pueda seguir cargando. La lista de publicaciones vistas permanece en tu dispositivo y seleccionar Desactivado la borra</string>
@@ -900,7 +919,7 @@ Esto no se puede desactivar en la aplicación. Solo borrar los datos de la aplic
   <string name="morphe_appearance_section_post_cards_title">Feed y tarjetas de publicaciones</string>
   <string name="morphe_appearance_post_cards_screen_summary">Estilo de tarjetas, tarjetas redondeadas, tamaño de medios y cuadrícula en tablet</string>
   <string name="morphe_appearance_section_shapes_title">Formas y texto</string>
-  <string name="morphe_appearance_shapes_screen_summary">Esquinas, avatares y títulos</string>
+  <string name="morphe_appearance_shapes_screen_summary">Esquinas, avatares, títulos y carga</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Temas, vista previa y colores</string>
   <string name="morphe_app_downgrade_dialog_message">"Esta instalación de Reddit se ha degradado de &lt;b&gt;%1$s&lt;/b&gt; a &lt;b&gt;%2$s&lt;/b&gt;

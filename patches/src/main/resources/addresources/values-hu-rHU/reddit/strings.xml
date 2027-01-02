@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Elrejti a Reddit Válaszok előnézetét a keresési eredmények tetején</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Ask gomb elrejtése</string>
-  <string name="morphe_hide_ask_button_summary">Elrejti az Ask gombot a keresősávban</string>
+  <string name="morphe_hide_ask_button_summary">Elrejti a Kérdés gombot a keresősávban és a Kérdés fület a keresési eredményekben</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerátor, botok és rögzített kommentek</string>
   <string name="morphe_automoderator_comments_entry_show">Mutasd</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Átlátszó</string>
   <string name="morphe_post_card_buttons_entry_color">Színes</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Az alakok és a címek előnézete</string>
+  <string name="morphe_shapes_preview">A formák, címek és a betöltési animáció előnézete</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Sarkok stílusa</string>
   <string name="morphe_corner_style_summary">Hogy mennyire legyenek lekerekítve a dobozok, képek, lapok és menük. A körök és a kapszul alakú gombok változatlanok maradnak</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit alapértelmezett</string>
   <string name="morphe_title_style_entry_larger">Nagyobb</string>
   <string name="morphe_title_style_entry_expressive">Kifejező</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Betöltési stílus</string>
+  <string name="morphe_loading_style_summary">Az animáció, amely az oldalak betöltése vagy frissítése közben jelenik meg</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit alapértelmezett</string>
+  <string name="morphe_loading_style_entry_expressive">Kifejező</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Fül stílusa</string>
+  <string name="morphe_tab_style_summary">A fülek megjelenése, például a Kezdőlapon, a Beérkezett üzenetekben és a profilokon. A „Kitöltött” opció egy egyszínes kapszulába helyezi a kijelölt fület, a többit pedig lágy keretes dobozokba. Az „Üvegfülek” opció egy üvegkapszulába helyezi a Kezdőlap füleit, ha azok a felső sávban vannak</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit alapértékelei</string>
+  <string name="morphe_tab_style_entry_filled">Kitöltött</string>
+  <string name="morphe_tab_style_entry_glass">Üvegfülek</string>
+  <string name="morphe_tab_style_entry_glass_filled">Üvegfülek, kitöltött</string>
+  <string name="morphe_tab_style_glass_note">A felső sávban lévő Kezdőlap füleknél látható. Magának az üvegnek a tulajdonságai, például a színe, az effektusa és a fénye a „Sáv stílusa” alatt állítható be</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Bejegyzés gombjainak stílusa</string>
+  <string name="morphe_post_button_style_summary">Hogyan nézzenek ki a bejegyzések alatti gombok. Az egyesített csoportok kis réseokkal vannak elválasztva. A Tonal változat puha hangsúlyszínnel tölti fel őket, még a képek felett is</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit alapértelmezett</string>
+  <string name="morphe_post_button_style_entry_joined">Egyesített</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Egyesített, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kiváló minőségű avatarok</string>
   <string name="morphe_high_quality_avatars_summary">A felhasználói avatarokat teljes felbontásban jeleníti meg</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Nem sikerült beküldeni a választ</string>
   <string name="morphe_comment_emoji_reply_more">További emojik</string>
   <string name="morphe_comment_emoji_reply_sent">Válasz küldve %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">\"Neked ajánlott videók\" polc elrejtése</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Híradag feeds végén megjelenő felszólítás elrejtése</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Elrejti a további bejegyzések böngészésére ösztönző felszólításokat a Követett és Hírek feeds végén</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Hírfolyam pozíciójának megtartása</string>
   <string name="morphe_keep_feed_position_summary">A hírfolyamot ugyanazon a pozíción tartja egy bejegyzés, kép vagy videó bezárása után, ahelyett, hogy a megnyitott bejegyzést a tetejére mozgatná</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Összezsavart oldalfejek</string>
   <string name="morphe_collapsed_page_headers_summary">A közösségek, egyedi hírfolyamok és profilok úgy nyílnak meg, hogy a fejléc összecsukódott a felső sávba. Görgess felfelé a megjelenítéséhez</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Be</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Ki</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Megjelenés, méret és gombok</string>
   <string name="morphe_glass_navigation_bar_category_look">Megjelenés</string>
   <string name="morphe_glass_navigation_bar_category_size">Méret és pozíció</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Gombok</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Színezett</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Matt</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Kezdőlap fülevek a felső sávban</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">A kezdőlap feed fülei egy kapszulában találhatók a menü és az avatar között</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">A kezdőoldal feed fülei a menü és az avatar között helyezkednek el</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">A kezdőoldal feed fülei a felső sáv alatt találhatók</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Üveges fülek</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">A Kezdőlap fülei egy üveges kapszulán helyezkednek el, a kiválasztott fülön pedig egy kapszul alakú jelzés látható</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">A Kezdőlap fülei egyszerűek, a kiválasztott fül alatt egy vonal jelzi a kijelölést</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Felső fülek magassága</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Magasabbá vagy alacsonyabbá teszi a kezdőképernyős füleket körülvevő üveg felületet</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Beállítja a Kezdőlap füleinek magasságát. A füleket mindig elég magasnak tartja a címkék megjelenítéséhez</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Felső fülek szélessége</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Szűkíti a kezdőképernyős füleket a középpont felé</string>
   <string name="morphe_glass_navigation_bar_width_title">Szélesség</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Képernyőfotó-felugró párbeszéd letiltása</string>
   <string name="morphe_disable_screenshot_popup_summary">Letiltja a képernyőfotó készítésekor megjelenő felugró párbeszédet</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Kezdőlap keresősáv szövege</string>
+  <string name="morphe_search_bar_text_summary">A Kezdőlap tetején található keresősáv szövege. Hagyja üresen, ha a Reddit alapértelmezett szövegét szeretné használni</string>
   <string name="morphe_search_bar_height_title">Kezdőoldal keresősáv magassága</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (alapértelmezett)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Ez az alkalmazáson belül nem kapcsolható ki. Csak az alkalmazás adatainak t�
   <string name="morphe_video_background_title">Lejátszás a háttérben</string>
   <string name="morphe_video_background_text">Koppintson a videóhoz való visszatéréshez</string>
   <string name="morphe_video_background_pause">Szünet</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">\"Neked ajánlott videók\" polc elrejtése</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Megtekintett bejegyzések elrejtése</string>
   <string name="morphe_hide_viewed_posts_summary">Amíg ez bekapcsolva van, a megtekintett bejegyzések nem jelennek meg a Kezdőlap, a Követett vagy a Népszerű feed betöltésekor. Azok az oldalak, ahol nincs új bejegyzés, egy bejegyzést megtartanak, hogy a feed továbbra is betöltődjön. A megtekintett bejegyzések listája az eszközödön marad, a Kikapcsolás választása pedig törli azt</string>
@@ -900,7 +919,7 @@ Ez az alkalmazáson belül nem kapcsolható ki. Csak az alkalmazás adatainak t�
   <string name="morphe_appearance_section_post_cards_title">Hírfolyam és bejegyzéskártyák</string>
   <string name="morphe_appearance_post_cards_screen_summary">Kártyastílus, lekerekített kártyák, médiaméret és táblagép-rács</string>
   <string name="morphe_appearance_section_shapes_title">Alakzatok és szöveg</string>
-  <string name="morphe_appearance_shapes_screen_summary">Sarkok, avatarok és címek</string>
+  <string name="morphe_appearance_shapes_screen_summary">Sarkok, avatárok, címek és betöltés</string>
   <string name="morphe_appearance_section_theme_title">Téma</string>
   <string name="morphe_appearance_theme_screen_summary">Témák, előnézet és színek</string>
   <string name="morphe_app_downgrade_dialog_message">"Ez a Reddit-telepítés a(z) &lt;b&gt;%1$s&lt;/b&gt; verzióról a(z) &lt;b&gt;%2$s&lt;/b&gt; verzióra lett visszaállítva

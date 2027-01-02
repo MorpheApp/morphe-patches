@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Sakriva Reddit Answers pregled na vrhu rezultata pretraživanja</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Sakrij tipku Pitaj</string>
-  <string name="morphe_hide_ask_button_summary">Skriva tipku Pitaj u traci za pretraživanje</string>
+  <string name="morphe_hide_ask_button_summary">Skriva gumb Pitaj u traci za pretraživanje i karticu Pitaj u rezultatima pretraživanja</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, botovi i prikvačeni komentari</string>
   <string name="morphe_automoderator_comments_entry_show">Prikaži</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Izbriši</string>
   <string name="morphe_post_card_buttons_entry_color">Boja</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Pregled oblika i naslova</string>
+  <string name="morphe_shapes_preview">Pregled oblika, naslova i animacije učitavanja</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Stil kutova</string>
   <string name="morphe_corner_style_summary">Koliko su zaobljeni okviri, slike, listovi i izbornici. Krugovi i gumbi u obliku pilule ostaju isti</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit zadano</string>
   <string name="morphe_title_style_entry_larger">Veće</string>
   <string name="morphe_title_style_entry_expressive">Ekspresivno</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Stil učitavanja</string>
+  <string name="morphe_loading_style_summary">Animacija koja se prikazuje tijekom učitavanja ili osvježavanja stranica</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit zadano</string>
+  <string name="morphe_loading_style_entry_expressive">Ekspresivno</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Stil kartica</string>
+  <string name="morphe_tab_style_summary">Izgled kartica, kao što je na Početnom zaslonu, u Inboxu i na profilima. Opcija „Ispunjeno“ stavlja odabranu karticu u čvrstu kapsulu, a ostale u meke okvire. „Staklene kartice“ stavljaju početne kartice na staklenu kapsulu kada su u gornjoj traci</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit zadano</string>
+  <string name="morphe_tab_style_entry_filled">Ispunjeno</string>
+  <string name="morphe_tab_style_entry_glass">Staklene kartice</string>
+  <string name="morphe_tab_style_entry_glass_filled">Staklene kartice, ispunjene</string>
+  <string name="morphe_tab_style_glass_note">Prikazuje se s početnim karticama u gornjoj traci. Samo staklo, kao što su boja, efekt i sjaj, postavljaju se u Stilu trake</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Stil gumba za objavu</string>
+  <string name="morphe_post_button_style_summary">Izgled gumba ispod objava. Spojene grupe imaju male razmake. Tonal ih također ispunjava mekom akcentnom bojom, čak i preko slika</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit zadano</string>
+  <string name="morphe_post_button_style_entry_joined">Spojeni</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Spojeni, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatari visoke kvalitete</string>
   <string name="morphe_high_quality_avatars_summary">Prikazuje korisničke avatare u punoj rezoluciji</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Nije bilo moguće objaviti odgovor</string>
   <string name="morphe_comment_emoji_reply_more">Više emojija</string>
   <string name="morphe_comment_emoji_reply_sent">Odgovoreno %s</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Sakrij policu \"Videozapisi za tebe\"</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Sakrij podsjetnik na kraju feeda</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">Skriva podsjetnike za pregled više objava na kraju feedova Praćenje i Vijesti</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Zadrži položaj u feedu</string>
   <string name="morphe_keep_feed_position_summary">Zadržava feed na istom položaju nakon zatvaranja objave, slike ili videozapisa, umjesto da otvorenu objavu pomakne na vrh</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Skupljena zaglavlja stranica</string>
   <string name="morphe_collapsed_page_headers_summary">Zajednice, prilagođeni feedovi i profili otvaraju se sa zaglavljem skupljenim u gornju traku. Pomaknite se prema gore kako biste ga prikazali</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Uključeno</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Isključeno</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Izgled, veličina i gumbi</string>
   <string name="morphe_glass_navigation_bar_category_look">Izgled</string>
   <string name="morphe_glass_navigation_bar_category_size">Veličina i položaj</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Gumbi</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Tonirano</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Zamagljenje</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Početne kartice u gornjoj traci</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Kartice početnog feeda nalaze se u kapsuli između izbornika i avatara</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Kartice početnog feeda nalaze se između izbornika i avatara</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Kartice početnog feeda nalaze se ispod gornje trake</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Staklene kartice</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Početne kartice nalaze se na staklenoj kapsuli s pilulom na odabranoj kartici</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Početne kartice su jednostavne, s linijom ispod odabrane kartice</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Visina gornjih kartica</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Čini staklo oko početnih kartica višim ili nižim</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Čini početne kartice višima ili nižima. Ostaju dovoljno visoke za svoje oznake</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Širina gornjih kartica</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Sužava početne kartice prema sredini</string>
   <string name="morphe_glass_navigation_bar_width_title">Širina</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Onemogući skočni prozor zaslona</string>
   <string name="morphe_disable_screenshot_popup_summary">Onemogućuje skočni prozor koji se pojavljuje prilikom snimanja zaslona</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Tekst trake za pretraživanje na Početnom ekranu</string>
+  <string name="morphe_search_bar_text_summary">Tekst u traci za pretraživanje na vrhu Početnog ekrana. Ostavite prazno kako biste koristili Redditov tekst</string>
   <string name="morphe_search_bar_height_title">Visina trake za pretraživanje na početnoj stranici</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (zadano)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije poni
   <string name="morphe_video_background_title">Reprodukcija u pozadini</string>
   <string name="morphe_video_background_text">Dodirnite za povratak na video</string>
   <string name="morphe_video_background_pause">Pauziraj</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Sakrij policu \"Videozapisi za tebe\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Sakrij pregledane objave</string>
   <string name="morphe_hide_viewed_posts_summary">Objave koje ste pregledali dok je ovo uključeno bit će izostavljene sljedeći put kada se učitaju feed Početna, Praćeni ili Popularno. Stranice bez novih objava zadržavaju jednu objavu kako bi se feed nastavio učitavati. Popis pregledanih objava ostaje na vašem uređaju, a odabirom Isključi on se briše</string>
@@ -900,7 +919,7 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije poni
   <string name="morphe_appearance_section_post_cards_title">Feed i kartice objava</string>
   <string name="morphe_appearance_post_cards_screen_summary">Stil kartica, zaobljene kartice, veličina medija i mreža za tablet</string>
   <string name="morphe_appearance_section_shapes_title">Oblici i tekst</string>
-  <string name="morphe_appearance_shapes_screen_summary">Kutovi, avatari i naslovi</string>
+  <string name="morphe_appearance_shapes_screen_summary">Kutovi, avatari, naslovi i učitavanje</string>
   <string name="morphe_appearance_section_theme_title">Tema</string>
   <string name="morphe_appearance_theme_screen_summary">Teme, pregled i boje</string>
   <string name="morphe_app_downgrade_dialog_message">"Ova instalacija Reddita vraćena je s &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;

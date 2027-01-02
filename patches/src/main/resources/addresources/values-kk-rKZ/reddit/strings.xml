@@ -45,7 +45,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_answers_preview_summary">Іздеу нәтижелерінің жоғарғы жағындағы Reddit жауаптарының алдын ала қарауын жасырады</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <string name="morphe_hide_ask_button_title">Сұрау түймесін жасыру</string>
-  <string name="morphe_hide_ask_button_summary">Іздеу жолағындағы Сұрау түймесін жасырады</string>
+  <string name="morphe_hide_ask_button_summary">Іздеу жолағындағы «Сұрау» батырмасын және іздеу нәтижелеріндегі «Сұрау» қойындысын жасырады</string>
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <string name="morphe_automoderator_comments_title">AutoModerator, бот және бекітілген пікірлер</string>
   <string name="morphe_automoderator_comments_entry_show">Көрсету</string>
@@ -98,7 +98,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_clear">Мөлдір</string>
   <string name="morphe_post_card_buttons_entry_color">Түсті</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
-  <string name="morphe_shapes_preview">Пішіндер мен тақырыптардың алдын ала қарауы</string>
+  <string name="morphe_shapes_preview">Пішіндердің, тақырыптардың және жүктеу анимациясының алдын ала қарауы</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
   <string name="morphe_corner_style_title">Бұрыштар стилі</string>
   <string name="morphe_corner_style_summary">Қораптардың, суреттердің, парақтардың және мәзірлердің қаншалықты дөңгелек болатыны. Дөңгелектер мен капсула тәрізді батырмалар өзгеріссіз қалады</string>
@@ -117,6 +117,25 @@ Second \"item\" text"</string>
   <string name="morphe_title_style_entry_reddit">Reddit әдепкі мәні</string>
   <string name="morphe_title_style_entry_larger">Үлкенірек</string>
   <string name="morphe_title_style_entry_expressive">Экспрессивті</string>
+  <!-- layout.loadingstyle.loadingStylePatch -->
+  <string name="morphe_loading_style_title">Жүктеу стилі</string>
+  <string name="morphe_loading_style_summary">Беттер жүктелгенде немесе жаңартылғанда көрсетілетін анимация</string>
+  <string name="morphe_loading_style_entry_reddit">Reddit әдепкі мәні</string>
+  <string name="morphe_loading_style_entry_expressive">Экспрессивті</string>
+  <!-- layout.tabstyle.tabStylePatch -->
+  <string name="morphe_tab_style_title">Вкладшалар стилі</string>
+  <string name="morphe_tab_style_summary">Вкладшалардың Басты бетте, Кіріс жәшігінде және профильдерде қалай көрінетіні. «Толықтырылған» нұсқасы таңдалған вкладшаны біртұтас капсулаға, ал қалғандарын жұмсақ қорапшаларға орналастырады. «Шыны вкладшалар» нұсқасы олар жоғарғы жолақта болғанда Басты бет вкладшаларын шыны капсулаға орналастырады</string>
+  <string name="morphe_tab_style_entry_reddit">Reddit әдепкі мәні</string>
+  <string name="morphe_tab_style_entry_filled">Толықтырылған</string>
+  <string name="morphe_tab_style_entry_glass">Шыны қойындылар</string>
+  <string name="morphe_tab_style_entry_glass_filled">Шыны вкладшалар, толықтырылған</string>
+  <string name="morphe_tab_style_glass_note">Жоғарғы жолақтағы Басты бет вкладшаларымен бірге көрсетіледі. Шынының өзі, мысалы, оның түсі, эффектісі және жылтыры «Жолақ стилі» бөлімінде орнатылады</string>
+  <!-- layout.postbuttonstyle.postButtonStylePatch -->
+  <string name="morphe_post_button_style_title">Жариялау түймесінің стилі</string>
+  <string name="morphe_post_button_style_summary">Жазбалар астындағы батырмалардың түрі. Біріктірілген топтар оларды кішігірім аралықтармен қосады. Tonal сонымен қатар оларды жұмсақ акцент түсімен, соның ішінде суреттердің үстінен де толтырады</string>
+  <string name="morphe_post_button_style_entry_reddit">Reddit әдепкі мәні</string>
+  <string name="morphe_post_button_style_entry_joined">Біріктірілген</string>
+  <string name="morphe_post_button_style_entry_joined_tonal">Біріктірілген, tonal</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Жоғары сапалы аватарлар</string>
   <string name="morphe_high_quality_avatars_summary">Пайдаланушы аватарларын толық ажыратымдылықта көрсетеді</string>
@@ -209,6 +228,10 @@ Second \"item\" text"</string>
   <string name="morphe_comment_emoji_reply_failed">Жауапты жіберу мүмкін болмады</string>
   <string name="morphe_comment_emoji_reply_more">Көбірек эмодзилер</string>
   <string name="morphe_comment_emoji_reply_sent">%s жауап берді</string>
+  <!-- layout.feedsections.hideFeedSectionsPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">\"Сіз үшін бейнелер\" сөресін жасыру</string>
+  <string name="morphe_hide_end_of_feed_prompt_title">Та feeds соңындағы нұсқауды жасыру</string>
+  <string name="morphe_hide_end_of_feed_prompt_summary">«Ізіледі» және «Жаңалықтар» feeds соңында көбірек жазбаларды қарау туралы нұсқауларды жасырады</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Лента позициясын сақтау</string>
   <string name="morphe_keep_feed_position_summary">Жазбаны, кескінді немесе бейнені жапқаннан кейін, ашылған жазбаны жоғарыға жылжытудың орнына, лентаны сол позициясында сақтайды</string>
@@ -238,8 +261,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapsed_page_headers_title">Жігілген бет тақырыптары</string>
   <string name="morphe_collapsed_page_headers_summary">Қауымдастықтар, жеке ленталар және профильдер тақырып жоғарғы жолаққа жігілген күйінде ашылады. Оны көрсету үшін жоғары жылжытыңыз</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Қосулы</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Өшірулі</string>
+  <string name="morphe_glass_navigation_bar_screen_summary">Көрінісі, өлшемі және батырмалары</string>
   <string name="morphe_glass_navigation_bar_category_look">Көрінісі</string>
   <string name="morphe_glass_navigation_bar_category_size">Көлемі мен орналасуы</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Түймелер</string>
@@ -309,13 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Түсті</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Шыңғылданған</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Жоғарғы панельдегі Басты бет қойындылары</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Басты бет лентасының қойындылары мәзір мен аватар арасындағы капсулада орналасқан</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Басты бет лентасының қойындылары мәзір мен аватардың арасында орналасады</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Басты лента қойындылары жоғарғы панельдің төменінде орналасқан</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Шыны қойындылар</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Басты бет қойындылары шыны капсулада орналасқан, ал таңдалған қойындыда капсула белгісі бар</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Басты бет қойындылары қарапайым, таңдалған қойындының астында сызық бар</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Жоғарғы қойындылардың биіктігі</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Басты бет қойындыларының айналасындағы шыныны биіктетеді немесе төмендетеді</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Басты бет қойындыларын биіктетеді немесе төмендетеді. Олар белгілері үшін жеткілікті биіктікте қалады</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Жоғарғы қойындылардың ені</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Басты бет қойындыларын ортасына қарай тарылтады</string>
   <string name="morphe_glass_navigation_bar_width_title">Ені</string>
@@ -529,6 +548,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_title">Скриншот терезесін өшіру</string>
   <string name="morphe_disable_screenshot_popup_summary">Скриншот жасағанда пайда болатын терезені өшіреді</string>
   <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_text_title">Басты беттегі іздеу жолағы мәтіні</string>
+  <string name="morphe_search_bar_text_summary">Басты беттің жоғарғы жағындағы іздеу жолағындағы мәтін. Reddit мәтінін қолдану үшін оны бос қалдырыңыз</string>
   <string name="morphe_search_bar_height_title">Басты беттің іздеу жолағының биіктігі</string>
   <string name="morphe_search_bar_height_entry_default">48 dp (әдепкі мәні)</string>
   <string name="morphe_search_bar_height_entry_compact">44 dp</string>
@@ -742,8 +763,6 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_title">Фонда ойнатылуда</string>
   <string name="morphe_video_background_text">Бейнеге қайту үшін түртіңіз</string>
   <string name="morphe_video_background_pause">Кідірту</string>
-  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">\"Сіз үшін бейнелер\" сөресін жасыру</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
   <string name="morphe_hide_viewed_posts_title">Көрілген жазбаларды жасыру</string>
   <string name="morphe_hide_viewed_posts_summary">Бұл қосулы болғанда көрген жазбаларыңыз Басты бет, Жазылымдар немесе Танымал лентасы жүктелгенде келесі жолы шықпайды. Жаңа жазбасы жоқ беттерде бір жазба сақталады, сонда лента жүктелуді жалғастырады. Көрілген жазбалар тізімі құрылғыңызда сақталады, ал \"Өшіру\" басылғанда ол тазаланады</string>
@@ -900,7 +919,7 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_post_cards_title">Лента және жазба карточкалары</string>
   <string name="morphe_appearance_post_cards_screen_summary">Карточка стилі, дөңгелектенген карточкалар, медиа өлшемі және планшет торы</string>
   <string name="morphe_appearance_section_shapes_title">Пішіндер мен мәтін</string>
-  <string name="morphe_appearance_shapes_screen_summary">Бұрыштар, аватарлар және тақырыптар</string>
+  <string name="morphe_appearance_shapes_screen_summary">Бұрыштар, аватарлар, тақырыптар және жүктеу</string>
   <string name="morphe_appearance_section_theme_title">Тақырып</string>
   <string name="morphe_appearance_theme_screen_summary">Тақырыптар, алдын ала қарау және түстер</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit-тің бұл нұсқасы &lt;b&gt;%1$s&lt;/b&gt; нұсқасынан &lt;b&gt;%2$s&lt;/b&gt; нұсқасына дейін төмендетілді

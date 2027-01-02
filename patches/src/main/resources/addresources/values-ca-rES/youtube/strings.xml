@@ -584,6 +584,9 @@ Info: Potser no funcioni en les retransmissions en directe"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Mida del marcador</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Ajustar a la barra de cerca</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Mida original</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Mida del polzeç de pantalla completa separada</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Utilitza una mida de polzeç diferent a pantalla completa</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Mida del polzeç a pantalla completa</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Desactiva el gest de desplaçament precís</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Desactiva el mode de desplaçament precís que s\'activa en arrossegar la barra de progressió cap amunt</string>
@@ -1923,6 +1926,7 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_hide_shorts_ai_button_title">Ocultar botó d\'IA</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Amaga l\'etiqueta \"Doblat automàticament\"</string>
   <string name="morphe_hide_shorts_category_title">Ocultar Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Ocultar l\'etiqueta \'Guanya comissió\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Amaga el botó d\'efectes</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Ocultar l\'etiqueta de l\'enllaç del vídeo</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Elimina la píndola del clip complet relacionat sobre el títol dels Shorts</string>
@@ -1938,6 +1942,7 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ocultar l\'animació de fontana del botó de M\'agrada</string>
   <string name="morphe_hide_shorts_location_label_title">Ocultar l\'etiqueta de ubicació</string>
+  <string name="morphe_hide_shorts_new_label_title">Ocultar l\'etiqueta de Nou</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Amaga el botó \"Noves publicacions\"</string>
   <string name="morphe_hide_shorts_notifications_title">Ocultar a les notificacions push</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ocultar els botons de la capa de pausa</string>
@@ -1950,6 +1955,7 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_hide_shorts_subscriptions_title">Amagar al feed de Subscripcions</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Amaga el botó \"Compra Super Thanks\"</string>
   <string name="morphe_hide_shorts_tagged_products_title">Ocultar els productes etiquetats</string>
+  <string name="morphe_hide_shorts_trending_label_title">Ocultar l\'etiqueta de Tendència</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Ocultar el botó de Pròximament</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Amaga el botó \"Utilitza aquest so\"</string>
   <string name="morphe_hide_shorts_use_template_button_title">Amaga el botó \"Utilitza aquesta plantilla\"</string>
@@ -2192,6 +2198,8 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_ryd_feed_likes_entry_count">Recompte de m\'agrada</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Percentatge de m\'agrada</string>
   <string name="morphe_ryd_feed_likes_entry_both">Recompte i percentatge de m\'agrada</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Oculta els \"no m\'agrada\" a la barra d\'accions del vídeo</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Oculta el recompte de \"no m\'agrada\" del botó de Dislike. El disseny minimal també oculta el recompte de \"m\'agrada\", ja que YouTube no en mostra cap allà. Els \"no m\'agrada\" es segueixen mostrant a la descripció del vídeo</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">No m\'agrada</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Habilitar la pantalla de càrrega amb degradat</string>
   <string name="morphe_gradient_loading_screen_summary">Mostra un fons degradat a la pantalla de càrrega en lloc d\'un color sòlid</string>
+  <string name="morphe_seekbar_color_preset_title">Preconfiguració del color de la barra de progressió</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Personalitzat</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Vermell</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Blau</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Blau / Verd blavós</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Verd blavós</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Lila</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Àmbar</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Blanc</string>
   <string name="morphe_seekbar_custom_color_title">Habilitar un color personalitzat per a la barra de progressió</string>
   <string name="morphe_seekbar_custom_color_ai_hint">El color de la barra de progrés del vídeo, que per defecte és vermell</string>
   <string name="morphe_seekbar_custom_color_invalid">Valor del color de la barra de progressió no vàlid</string>

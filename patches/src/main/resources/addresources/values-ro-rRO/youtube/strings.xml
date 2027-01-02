@@ -584,6 +584,9 @@ Info: S-ar putea să nu funcționeze pe transmisiuni live"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">Mărime indicator</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Ajustare bară de căutare</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Mărime originală</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">Dimensiune separată a cursorului în ecran complet</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">Utilizați o dimensiune diferită a cursorului în ecran complet</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">Dimensiune cursor ecran complet</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Dezactivează gestul de căutare precis</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Dezactivează modul de căutare precisă care se activează atunci când tragi de bara de căutare</string>
@@ -1925,6 +1928,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_hide_shorts_ai_button_title">Ascunde butonul AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ascunde eticheta \'Auto-dubbed\'</string>
   <string name="morphe_hide_shorts_category_title">Ascunde Shorts</string>
+  <string name="morphe_hide_shorts_commission_label_title">Ascunde eticheta \"Casteagă comision\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Ascunde butonul Efect</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Ascunde eticheta linkului video</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Elimină butonul cu clipul lung asociat de deasupra titlului Shorts</string>
@@ -1940,6 +1944,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ascunde animația fântână a butonului Like</string>
   <string name="morphe_hide_shorts_location_label_title">Ascunde eticheta locației</string>
+  <string name="morphe_hide_shorts_new_label_title">Ascunde eticheta Nou</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Ascunde butonul \'Postări noi\'</string>
   <string name="morphe_hide_shorts_notifications_title">Ascunde în notificările push</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ascunde butoanele de suprapunere din pauză</string>
@@ -1952,6 +1957,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_hide_shorts_subscriptions_title">Ascunde în fluxul Abonamente</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">Ascunde butonul \'Cumpără Super Mulțumiri\'</string>
   <string name="morphe_hide_shorts_tagged_products_title">Ascunde produsele etichetate</string>
+  <string name="morphe_hide_shorts_trending_label_title">Ascunde eticheta în Trend</string>
   <string name="morphe_hide_shorts_upcoming_button_title">Ascunde butonul Următor</string>
   <string name="morphe_hide_shorts_use_sound_button_title">Ascunde butonul \'Folosește acest sunet\'</string>
   <string name="morphe_hide_shorts_use_template_button_title">Ascunde butonul \'Folosește acest șablon\'</string>
@@ -2194,6 +2200,8 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_ryd_feed_likes_entry_count">Numărul de aprecieri</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">Procentul de aprecieri</string>
   <string name="morphe_ryd_feed_likes_entry_both">Numărul și procentul de aprecieri</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">Ascunde dislike-urile în bara de acțiuni a videoclipului</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">Ascunde numărul de dislike-uri al butonului Dislike. Layout-ul Minimal ascunde, de asemenea, numărul de like-uri, deoarece YouTube nu afișează numere acolo. Dislike-urile sunt în continuare afișate în descrierea videoclipului</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Dislike-uri</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2323,6 +2331,15 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Activează ecranul de încărcare gradient</string>
   <string name="morphe_gradient_loading_screen_summary">Afișează un fundal gradat pe ecranul de încărcare în loc de o culoare solidă</string>
+  <string name="morphe_seekbar_color_preset_title">Prestabilire culoare Seekbar</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">Personalizat</string>
+  <string name="morphe_seekbar_color_preset_entry_red">Roșu</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">Albastru</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">Albastru / Turcoaz</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">Turcoaz</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">Purpuriu</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">Chihlimbar</string>
+  <string name="morphe_seekbar_color_preset_entry_white">Alb</string>
   <string name="morphe_seekbar_custom_color_title">Activează culoarea barei de căutare personalizate</string>
   <string name="morphe_seekbar_custom_color_ai_hint">Culoarea barei de progres a videoclipului, care este roșie implicit</string>
   <string name="morphe_seekbar_custom_color_invalid">Valoare culoare bară căutare nevalidă</string>

@@ -584,6 +584,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_title">थंब आकार</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">सीकबार में फिट करें</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">ओरिजिनल आकार</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_title">अलग फुलस्क्रीन थंब आकार</string>
+  <string name="morphe_custom_seekbar_thumb_separate_fullscreen_summary">फुलस्क्रीन में एक अलग थंब आकार का उपयोग करें</string>
+  <string name="morphe_custom_seekbar_thumb_fullscreen_scale_type_title">फुलस्क्रीन थंब आकार</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">सटीक सीकिंग जेस्चर अक्षम करें</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">सीकबार को ऊपर खींचने पर सक्रिय होने वाले सटीक सीकिंग मोड को निष्क्रिय करता है</string>
@@ -1923,6 +1926,7 @@ CC बटन वर्तमान वीडियो के लिए विज
   <string name="morphe_hide_shorts_ai_button_title">AI बटन छुपाएं</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">शॉर्ट्स \'ऑटो-डब्ब्ड\' लेबल छुपाएं</string>
   <string name="morphe_hide_shorts_category_title">Shorts बटन छिपाएं</string>
+  <string name="morphe_hide_shorts_commission_label_title">\'कमीशन कमाएँ\' लेबल छिपाएँ</string>
   <string name="morphe_hide_shorts_effect_button_title">इफेक्ट बटन छिपाएं</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">वीडियो लिंक लेबल छुपाएं</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts टाइटल के ऊपर संबंधित फुल-लेंथ क्लिप पिल को हटाएँ</string>
@@ -1938,6 +1942,7 @@ CC बटन वर्तमान वीडियो के लिए विज
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">लाइक बटन का फव्वारा एनिमेशन छिपाएं</string>
   <string name="morphe_hide_shorts_location_label_title">स्थान लेबल छिपाएं</string>
+  <string name="morphe_hide_shorts_new_label_title">नया लेबल छिपाएँ</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\'नए पोस्ट\' बटन छुपाएं</string>
   <string name="morphe_hide_shorts_notifications_title">पुश नोटिफिकेशन में छुपाएं</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">पॉज्ड ओवरले बटन छिपाएं</string>
@@ -1950,6 +1955,7 @@ CC बटन वर्तमान वीडियो के लिए विज
   <string name="morphe_hide_shorts_subscriptions_title">सदस्यता फ़ीड में छुपाएं</string>
   <string name="morphe_hide_shorts_super_thanks_button_title">\'खरीदें सुपर धन्यवाद\' बटन छुपाएं</string>
   <string name="morphe_hide_shorts_tagged_products_title">टैग किए गए उत्पादों को छिपाएँ</string>
+  <string name="morphe_hide_shorts_trending_label_title">ट्रेंडिंग लेबल छिपाएँ</string>
   <string name="morphe_hide_shorts_upcoming_button_title">\'आगामी\' बटन छुपाएं</string>
   <string name="morphe_hide_shorts_use_sound_button_title">\'इस साउंड का उपयोग करें\' बटन छुपाएं</string>
   <string name="morphe_hide_shorts_use_template_button_title">\'इस टेम्पलेट का उपयोग करें\' बटन छुपाएं</string>
@@ -2192,6 +2198,8 @@ CC बटन वर्तमान वीडियो के लिए विज
   <string name="morphe_ryd_feed_likes_entry_count">लाइक गिनती</string>
   <string name="morphe_ryd_feed_likes_entry_percentage">लाइक प्रतिशत</string>
   <string name="morphe_ryd_feed_likes_entry_both">लाइक गिनती और प्रतिशत</string>
+  <string name="morphe_ryd_hide_action_bar_counts_title">वीडियो एक्शन बार में नापसंद को छिपाएं</string>
+  <string name="morphe_ryd_hide_action_bar_counts_summary">नापसंद बटन की नापसंद संख्या को छिपाता है। Minimal लेआउट लाइक संख्या को भी छिपा देता है, क्योंकि YouTube वहां कोई संख्या नहीं दिखाता है। नापसंद अब भी वीडियो विवरण में दिखाई देती हैं</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">नापसंद</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2321,6 +2329,15 @@ CC बटन वर्तमान वीडियो के लिए विज
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">ग्रेडिएंट लोडिंग स्क्रीन सक्षम करें</string>
   <string name="morphe_gradient_loading_screen_summary">लोडिंग स्क्रीन पर एक ठोस रंग के बजाय एक ग्रेडिएंट पृष्ठभूमि दिखाता है</string>
+  <string name="morphe_seekbar_color_preset_title">Seekbar कलर प्रीसेट</string>
+  <string name="morphe_seekbar_color_preset_entry_custom">कस्टम</string>
+  <string name="morphe_seekbar_color_preset_entry_red">लाल</string>
+  <string name="morphe_seekbar_color_preset_entry_blue">नीला</string>
+  <string name="morphe_seekbar_color_preset_entry_blue_teal">नीला / टील</string>
+  <string name="morphe_seekbar_color_preset_entry_teal">टील</string>
+  <string name="morphe_seekbar_color_preset_entry_purple">बैंगनी</string>
+  <string name="morphe_seekbar_color_preset_entry_amber">एम्बर</string>
+  <string name="morphe_seekbar_color_preset_entry_white">सफ़ेद</string>
   <string name="morphe_seekbar_custom_color_title">कस्टम सीकबार रंग सक्षम करें</string>
   <string name="morphe_seekbar_custom_color_ai_hint">वीडियो प्रोग्रेस बार का रंग, जो डिफ़ॉल्ट रूप से लाल होता है</string>
   <string name="morphe_seekbar_custom_color_invalid">अमान्य सीकबार रंग मान</string>
