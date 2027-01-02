@@ -850,3 +850,24 @@ internal object PlayFromMediaIdFingerprint : Fingerprint(
     parameters = listOf("Ljava/lang/String;", "Landroid/os/Bundle;"),
     filters = listOf(string("MSC: onPlayFromMediaId(). appPkg: '%s' mediaId: '%s'"))
 )
+
+// Google Maps media controls
+
+/** Creates the groups of startup tasks. The player tasks are in the group "watchCritical". */
+internal object StartupTasksFingerprint : Fingerprint(
+    name = "<init>",
+    returnType = "V",
+    filters = listOf(
+        string("watchCritical"),
+        methodCall(parameters = listOf("Ljava/lang/String;"), location = MatchAfterWithin(3)),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, location = MatchAfterWithin(3))
+    )
+)
+
+/** Lets the tasks of a startup group run. YTM calls this after the delay. */
+internal object RunStartupTasksFingerprint : Fingerprint(
+    definingClass = { StartupTasksFingerprint.instructionMatches.last().fieldReference.type },
+    returnType = "V",
+    parameters = listOf("I", "I", "Ljava/lang/Throwable;")
+)
