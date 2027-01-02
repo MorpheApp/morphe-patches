@@ -10,7 +10,7 @@ package app.morphe.extension.reddit.patches;
 import app.morphe.extension.reddit.settings.Settings;
 
 @SuppressWarnings("unused")
-public final class HideVideosForYouShelfPatch {
+public final class HideFeedSectionsPatch {
 
     /**
      * @return If this patch was included during patching.
@@ -27,4 +27,10 @@ public final class HideVideosForYouShelfPatch {
         return Settings.HIDE_VIDEOS_FOR_YOU_SHELF.get();
     }
 
+    /**
+     * Injection point.
+     */
+    public static boolean hideEndOfFeedPrompt() {
+        return Settings.HIDE_END_OF_FEED_PROMPT.get();
+    }
 }

@@ -264,6 +264,11 @@ Second \"item\" text"</string>
     <string name="morphe_comment_emoji_reply_more">More emojis</string>
     <string name="morphe_comment_emoji_reply_sent">Replied %s</string>
 
+    <!-- layout.feedsections.hideFeedSectionsPatch -->
+    <string name="morphe_hide_videos_for_you_shelf_title">Hide \'Videos for you\' shelf</string>
+    <string name="morphe_hide_end_of_feed_prompt_title">Hide end of feed prompt</string>
+    <string name="morphe_hide_end_of_feed_prompt_summary">Hides the prompts to browse more posts at the end of the Following and News feeds</string>
+
     <!-- layout.feedscroll.keepFeedPositionPatch -->
     <string name="morphe_keep_feed_position_title">Keep feed position</string>
     <string name="morphe_keep_feed_position_summary">Keeps the feed at the same position after closing a post, image or video, instead of moving the opened post to the top</string>
@@ -849,9 +854,6 @@ This cannot be turned off in the app. Only clearing the app data undoes it"</str
     <string name="morphe_video_background_title">Playing in the background</string>
     <string name="morphe_video_background_text">Tap to go back to the video</string>
     <string name="morphe_video_background_pause">Pause</string>
-
-    <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-    <string name="morphe_hide_videos_for_you_shelf_title">Hide \'Videos for you\' shelf</string>
 
     <!-- layout.viewedposts.hideViewedPostsPatch -->
     <string name="morphe_hide_viewed_posts_title">Hide viewed posts</string>
