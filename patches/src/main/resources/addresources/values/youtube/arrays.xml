@@ -871,6 +871,7 @@
         <item>@string/morphe_miniplayer_type_entry_2</item>
         <item>@string/morphe_miniplayer_type_entry_3</item>
         <item>@string/morphe_miniplayer_type_entry_7</item>
+        <item>@string/morphe_miniplayer_type_classic</item>
     </string-array>
     <string-array name="morphe_miniplayer_type_21_29_entry_values">
         <item>DISABLED</item>
@@ -878,6 +879,7 @@
         <item>MINIMAL_BAR</item>
         <item>MINIMAL_BAR_2</item>
         <item>MODERN_3</item>
+        <item>CLASSIC</item>
     </string-array>
     <string-array name="morphe_miniplayer_type_legacy_20_03_entries">
         <item>@string/morphe_miniplayer_type_entry_0</item>
@@ -900,6 +902,33 @@
         <item>MODERN_2</item>
         <item>MODERN_3</item>
         <item>MODERN_4</item>
+    </string-array>
+
+    <string-array name="morphe_miniplayer_classic_position_entries">
+        <item>@string/morphe_miniplayer_classic_position_footer</item>
+        <item>@string/morphe_miniplayer_classic_position_top_left</item>
+        <item>@string/morphe_miniplayer_classic_position_top_left_inset</item>
+        <item>@string/morphe_miniplayer_classic_position_top_right_inset</item>
+        <item>@string/morphe_miniplayer_classic_position_top_right</item>
+        <item>@string/morphe_miniplayer_classic_position_middle_left</item>
+        <item>@string/morphe_miniplayer_classic_position_middle_right</item>
+        <item>@string/morphe_miniplayer_classic_position_bottom_left</item>
+        <item>@string/morphe_miniplayer_classic_position_bottom_left_inset</item>
+        <item>@string/morphe_miniplayer_classic_position_bottom_right_inset</item>
+        <item>@string/morphe_miniplayer_classic_position_bottom_right</item>
+    </string-array>
+    <string-array name="morphe_miniplayer_classic_position_entry_values">
+        <item>FOOTER</item>
+        <item>TOP_LEFT</item>
+        <item>TOP_LEFT_INSET</item>
+        <item>TOP_RIGHT_INSET</item>
+        <item>TOP_RIGHT</item>
+        <item>MIDDLE_LEFT</item>
+        <item>MIDDLE_RIGHT</item>
+        <item>BOTTOM_LEFT</item>
+        <item>BOTTOM_LEFT_INSET</item>
+        <item>BOTTOM_RIGHT_INSET</item>
+        <item>BOTTOM_RIGHT</item>
     </string-array>
 
     <!-- layout.branding.header.changeHeaderPatch -->

@@ -8,6 +8,7 @@
 package app.morphe.extension.youtube.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.CLASSIC;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.DEFAULT;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.DISABLED;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.MINIMAL;
@@ -84,7 +85,14 @@ public final class MiniplayerPatch {
          *
          * @see MinimalMiniplayerPatch
          */
-        MINIMAL_BAR_2(null, 4);
+        MINIMAL_BAR_2(null, 4),
+        /**
+         * The whole video with a footer below it, and buttons in the footer or in the corners of the video.
+         * Built on Modern 4 as well.
+         *
+         * @see ClassicMiniplayerLayout
+         */
+        CLASSIC(null, 4);
 
         /**
          * Legacy tablet hook value.
@@ -223,7 +231,7 @@ public final class MiniplayerPatch {
      * the miniplayer is left at its untouched value no matter what the settings still hold.
      */
     private static final boolean MINIMAL_BAR_SELECTED =
-            CURRENT_TYPE == MINIMAL_BAR || CURRENT_TYPE == MINIMAL_BAR_2;
+            CURRENT_TYPE == MINIMAL_BAR || CURRENT_TYPE == MINIMAL_BAR_2 || CURRENT_TYPE == CLASSIC;
 
     private static final boolean DRAG_AND_DROP_ENABLED = CURRENT_TYPE.isModern()
             && (MINIMAL_BAR_SELECTED || !Settings.MINIPLAYER_DISABLE_DRAG_AND_DROP.get());
@@ -279,7 +287,7 @@ public final class MiniplayerPatch {
     private static boolean isDraggableMiniplayer() {
         MiniplayerType type = Settings.MINIPLAYER_TYPE.get();
 
-        return type.isModern() && type != MINIMAL_BAR && type != MINIMAL_BAR_2;
+        return type.isModern() && type != MINIMAL_BAR && type != MINIMAL_BAR_2 && type != CLASSIC;
     }
 
     /**
@@ -623,26 +631,52 @@ public final class MiniplayerPatch {
 
     public static final class MiniplayerMinimalBarAvailability extends MiniplayerTypeAvailability {
         public MiniplayerMinimalBarAvailability() {
-            super(MINIMAL_BAR, MINIMAL_BAR_2);
+            super(MINIMAL_BAR, MINIMAL_BAR_2, CLASSIC);
         }
     }
 
     /**
-     * The glass look of the minimal bar follows the glass navigation bar.
+     * The glass look of the minimal bar follows the glass navigation bar. A bar with a footer has no glass.
      */
     public static final class MiniplayerGlassAvailability extends MiniplayerTypeAvailability {
+        private static final Setting.Availability FOOTER = new MiniplayerFooterAvailability();
+
         public MiniplayerGlassAvailability() {
             super(MINIMAL_BAR, MINIMAL_BAR_2);
         }
 
         @Override
         public boolean isAvailable() {
-            return super.isAvailable() && GlassStyle.isShown(Settings.NAVIGATION_BAR_GLASS);
+            return super.isAvailable() && !FOOTER.isAvailable()
+                    && GlassStyle.isShown(Settings.NAVIGATION_BAR_GLASS);
         }
 
         @Override
         public List<Setting<?>> getParentSettings() {
-            return List.of(Settings.GLASS_STYLE, Settings.MINIPLAYER_TYPE, Settings.NAVIGATION_BAR_GLASS);
+            return List.of(Settings.GLASS_STYLE, Settings.MINIPLAYER_TYPE, Settings.MINIPLAYER_FOOTER,
+                    Settings.NAVIGATION_BAR_GLASS);
+        }
+    }
+
+    public static final class MiniplayerClassicAvailability extends MiniplayerTypeAvailability {
+        public MiniplayerClassicAvailability() {
+            super(CLASSIC);
+        }
+    }
+
+    /**
+     * The miniplayer has a footer below the video.
+     */
+    public static final class MiniplayerFooterAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            MiniplayerType type = Settings.MINIPLAYER_TYPE.get();
+            return type == CLASSIC || (type == MINIMAL_BAR_2 && Settings.MINIPLAYER_FOOTER.get());
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.MINIPLAYER_TYPE, Settings.MINIPLAYER_FOOTER);
         }
     }
 

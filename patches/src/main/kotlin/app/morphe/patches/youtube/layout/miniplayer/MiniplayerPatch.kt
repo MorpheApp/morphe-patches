@@ -23,8 +23,10 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutab
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
+import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.InputType
+import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
@@ -101,6 +103,7 @@ val miniplayerPatch = patch(
         commandRouterHookPatch,
         videoInformationPatch,
         fixProtoLibraryPatch,
+        mediaSessionHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -119,6 +122,13 @@ val miniplayerPatch = patch(
                     entriesKey = "morphe_miniplayer_type_21_29_entries",
                     entryValuesKey = "morphe_miniplayer_type_21_29_entry_values"
                 )
+                preferences += SwitchPreference("morphe_miniplayer_footer", summary = true)
+                preferences += TextPreference(
+                    "morphe_miniplayer_footer_width",
+                    tag = "app.morphe.extension.youtube.settings.preference.MiniplayerFooterWidthPreference",
+                    inputType = InputType.NUMBER
+                )
+                preferences += SwitchPreference("morphe_miniplayer_drag_corners", summary = true)
                 // TODO: Eventually remove this.
                 //       Tell stable users upgrading from 21.23 where the other miniplayers went.
                 if (!is_21_31_or_greater) {
@@ -152,6 +162,41 @@ val miniplayerPatch = patch(
         }
         if (!is_21_29_or_greater) {
             preferences += seekBarPreference("morphe_miniplayer_opacity", summaryKey = "morphe_opacity_summary")
+        }
+        if (is_21_29_or_greater) {
+            preferences += PreferenceCategory(
+                key = "morphe_miniplayer_classic_category",
+                titleKey = "morphe_miniplayer_type_classic",
+                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
+                preferences = setOf(
+                    SwitchPreference("morphe_miniplayer_classic_next"),
+                    ListPreference(
+                        key = "morphe_miniplayer_classic_next_position",
+                        entriesKey = "morphe_miniplayer_classic_position_entries",
+                        entryValuesKey = "morphe_miniplayer_classic_position_entry_values"
+                    ),
+                    SwitchPreference("morphe_miniplayer_classic_previous"),
+                    ListPreference(
+                        key = "morphe_miniplayer_classic_previous_position",
+                        entriesKey = "morphe_miniplayer_classic_position_entries",
+                        entryValuesKey = "morphe_miniplayer_classic_position_entry_values"
+                    ),
+                    SwitchPreference("morphe_miniplayer_classic_close"),
+                    ListPreference(
+                        key = "morphe_miniplayer_classic_close_position",
+                        entriesKey = "morphe_miniplayer_classic_position_entries",
+                        entryValuesKey = "morphe_miniplayer_classic_position_entry_values"
+                    ),
+                    ListPreference(
+                        key = "morphe_miniplayer_classic_play_position",
+                        entriesKey = "morphe_miniplayer_classic_position_entries",
+                        entryValuesKey = "morphe_miniplayer_classic_position_entry_values",
+                        tag = EXPLAINED_LIST_PREFERENCE
+                    ),
+                    SwitchPreference("morphe_miniplayer_classic_progress"),
+                    seekBarPreference("morphe_miniplayer_classic_opacity", summaryKey = "morphe_opacity_summary")
+                )
+            )
         }
         preferences += PreferenceCategory(
             key = "morphe_miniplayer_dragging_category",
