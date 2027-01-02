@@ -597,10 +597,12 @@ public final class TopBarPreview extends ScenePreview {
     private void layoutFilledBarTabRects() {
         final float insetX = TabStylePatch.BOX_INSET_X_DP * density;
         final float fontScale = getResources().getConfiguration().fontScale;
+        final float buttonHeightPx = GLASS_BUTTON_DP * density;
         for (int i = 0; i < tabCount; i++) {
             RectF tab = tabRects[i];
             RectF target = filledTabRects[i];
-            if (TabStylePatch.computeBounds(tab.width(), tab.height(), density, fontScale, boundsBuffer)) {
+            if (TabStylePatch.computeBounds(tab.width(), tab.height(), density, fontScale,
+                    topTabsHeightPercent, buttonHeightPx, boundsBuffer)) {
                 target.set(
                         tab.left + boundsBuffer[0],
                         tab.top + boundsBuffer[1],

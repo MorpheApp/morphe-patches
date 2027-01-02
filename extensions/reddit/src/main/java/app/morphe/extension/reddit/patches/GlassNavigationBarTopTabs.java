@@ -54,6 +54,8 @@ public final class GlassNavigationBarTopTabs {
     private static final DrawBehind CAPSULE_DRAW = new DrawBehind("drawCapsule", scope -> {
         if (isCapsuleActive()) {
             drawCapsule(scope);
+        } else if (isTopBarFilledActive()) {
+            tabsHeightPx = unpackSecond(scope.patch_getSize());
         }
     });
 
@@ -71,6 +73,9 @@ public final class GlassNavigationBarTopTabs {
             try {
                 if (isCapsuleActive()) {
                     drawSelectedPill(scope);
+                    return null;
+                }
+                if (isTopBarFilledActive() && drawFilledSelectedPill(scope)) {
                     return null;
                 }
             } catch (Exception ex) {
@@ -110,6 +115,8 @@ public final class GlassNavigationBarTopTabs {
     static final float CAPSULE_MARGIN_DP = 4;
     static final float TOP_BAR_GLASS_GAP_DP = 8;
     private static final float DEFAULT_TOP_BAR_BUTTON_DIAMETER_DP = 48;
+    private static final int TOP_TABS_HEIGHT_MAX_PERCENT = 140;
+    private static final float[] PILL_BOUNDS = new float[4];
     static final float SELECTED_PILL_INSET_X_DP = 2;
     static final float SELECTED_PILL_INSET_Y_DP = 4;
     private static final float TAB_CORNER_RADIUS_DP = 100;
@@ -172,6 +179,31 @@ public final class GlassNavigationBarTopTabs {
 
     private static boolean isCapsuleActive() {
         return ENABLED && GLASS_TABS;
+    }
+
+    private static boolean isTopBarFilledActive() {
+        return ENABLED && !isCapsuleActive() && TabStylePatch.isFilled();
+    }
+
+    static int getHeightPercent() {
+        return HEIGHT_PERCENT;
+    }
+
+    static float getButtonHeightPx(float density) {
+        final float buttonGlassPx = GlassNavigationBarPatch.getTopBarButtonGlassHeightPx();
+        return buttonGlassPx > 0
+                ? buttonGlassPx
+                : DEFAULT_TOP_BAR_BUTTON_DIAMETER_DP * density;
+    }
+
+    static float getFilledTabHeight(float tabHeightPx, float baseHeightPx, int percent, float buttonHeightPx) {
+        if (percent <= 100) {
+            return baseHeightPx;
+        }
+        final float start = baseHeightPx * 100f / percent;
+        final float fraction = Math.min(1f, (percent - 100f) / (TOP_TABS_HEIGHT_MAX_PERCENT - 100f));
+        final float target = start + (buttonHeightPx - start) * fraction;
+        return Math.min(tabHeightPx, Math.max(start, target));
     }
 
     /**
@@ -419,12 +451,17 @@ public final class GlassNavigationBarTopTabs {
 
         try {
             if (tabShape == null) {
-                tabShape = ComposeUtils.newRoundedCornerShape(TAB_CORNER_RADIUS_DP);
+                tabShape = ComposeUtils.newRoundedCornerShape(
+                        isTopBarFilledActive() ? TabStylePatch.BOX_CORNER_DP : TAB_CORNER_RADIUS_DP);
             }
 
             Object clipped = modifier.patch_clip(tabShape);
-            if (isCapsuleActive() && TabStylePatch.isFilled()) {
-                TabStylePatch.markGlassTab(clipped);
+            if (TabStylePatch.isFilled()) {
+                if (isCapsuleActive()) {
+                    TabStylePatch.markGlassTab(clipped);
+                } else {
+                    TabStylePatch.markTopBarTab(clipped);
+                }
             }
             return clipped;
         } catch (Exception ex) {
@@ -485,7 +522,8 @@ public final class GlassNavigationBarTopTabs {
 
         try {
             // Other tab rows use the same indicator.
-            if (isCapsuleActive() && pagerRef != null && pagerRef.get() == pager) {
+            if ((isCapsuleActive() || isTopBarFilledActive())
+                    && pagerRef != null && pagerRef.get() == pager) {
                 return modifier.patch_drawWithContent(SelectedPillDraw.INSTANCE);
             }
         } catch (Exception ex) {
@@ -552,5 +590,31 @@ public final class GlassNavigationBarTopTabs {
             }
         }
         GlassNavigationBarPatch.drawPill(scope, left, top, pillWidth, pillHeight, radius);
+    }
+
+    private static boolean drawFilledSelectedPill(ContentDrawScope scope) {
+        final long color = TabStylePatch.getSelectedColor();
+        if (color == 0L) {
+            return false;
+        }
+
+        final long size = scope.patch_getSize();
+        final float width = unpackFirst(size);
+        final float height = unpackSecond(size);
+        final float tabHeight = tabsHeightPx > 0 ? tabsHeightPx : height;
+        final float density = getDensity();
+        final float fontScale = Resources.getSystem().getConfiguration().fontScale;
+        if (!TabStylePatch.computeBounds(width, tabHeight, density, fontScale,
+                HEIGHT_PERCENT, getButtonHeightPx(density), PILL_BOUNDS)) {
+            return true;
+        }
+
+        final float pillWidth = PILL_BOUNDS[2] - PILL_BOUNDS[0];
+        final float pillHeight = PILL_BOUNDS[3] - PILL_BOUNDS[1];
+        // The indicator is at the bottom of the tab bar, so center the pill on the tab bar.
+        final float top = height - tabHeight / 2f - pillHeight / 2f;
+        final float radius = Math.min(pillWidth, pillHeight) / 2f;
+        GlassNavigationBarPatch.drawPill(scope, PILL_BOUNDS[0], top, pillWidth, pillHeight, radius, color);
+        return true;
     }
 }

@@ -46,4 +46,14 @@ public class GlassNavigationBarTopTabsTest {
         assertEquals(40f, GlassNavigationBarTopTabs.scaleTabRowHeight(40f, 80, false, false, 1f), DELTA);
         assertEquals(40f, GlassNavigationBarTopTabs.scaleTabRowHeight(40f, 80, false, false, 2f), DELTA);
     }
+
+    @Test
+    public void filledTabHeightGrowsToButtonHeight() {
+        assertEquals(25.9f, GlassNavigationBarTopTabs.getFilledTabHeight(37f, 25.9f, 80, 48f), DELTA);
+        assertEquals(28f, GlassNavigationBarTopTabs.getFilledTabHeight(40f, 28f, 100, 48f), DELTA);
+        assertEquals(38f, GlassNavigationBarTopTabs.getFilledTabHeight(48f, 33.6f, 120, 48f), DELTA);
+        assertEquals(48f, GlassNavigationBarTopTabs.getFilledTabHeight(52f, 36.4f, 140, 48f), DELTA);
+        assertEquals(44f, GlassNavigationBarTopTabs.getFilledTabHeight(44f, 30.8f, 140, 48f), DELTA);
+        assertEquals(26f, GlassNavigationBarTopTabs.getFilledTabHeight(52f, 36.4f, 140, 20f), DELTA);
+    }
 }

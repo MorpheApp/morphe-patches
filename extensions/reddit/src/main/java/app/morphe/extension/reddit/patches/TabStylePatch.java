@@ -81,6 +81,8 @@ public final class TabStylePatch {
 
     private static final Set<Object> GLASS_TABS =
             Collections.newSetFromMap(new WeakHashMap<>());
+    private static final Set<Object> TOP_BAR_TABS =
+            Collections.newSetFromMap(new WeakHashMap<>());
     private static long selectedColor;
 
     private static final Paint BOX_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -88,8 +90,10 @@ public final class TabStylePatch {
     private static final RectF CLIP_RECT = new RectF();
     private static final float[] SHAPE_BOUNDS = new float[4];
 
-    private static final TabClipDraw SELECTED_CLIP = new TabClipDraw(false);
-    private static final TabClipDraw UNSELECTED_BOX = new TabClipDraw(true);
+    private static final TabClipDraw SELECTED_CLIP = new TabClipDraw(false, false);
+    private static final TabClipDraw UNSELECTED_BOX = new TabClipDraw(true, false);
+    private static final TabClipDraw TOP_BAR_SELECTED_CLIP = new TabClipDraw(false, true);
+    private static final TabClipDraw TOP_BAR_UNSELECTED_BOX = new TabClipDraw(true, true);
 
     private static final class IndicatorPillDraw implements Function1<ContentDrawScope, Object> {
         private final long color;
@@ -132,9 +136,11 @@ public final class TabStylePatch {
         private static final int NOT_SAVED = -1;
 
         private final boolean drawBox;
+        private final boolean topBar;
 
-        TabClipDraw(boolean drawBox) {
+        TabClipDraw(boolean drawBox, boolean topBar) {
             this.drawBox = drawBox;
+            this.topBar = topBar;
         }
 
         @Override
@@ -148,7 +154,13 @@ public final class TabStylePatch {
                 final float h = unpackSecond(size);
                 final float density = ComposeUtils.getDensity();
                 final float fontScale = Resources.getSystem().getConfiguration().fontScale;
-                if (computeBounds(w, h, density, fontScale, SHAPE_BOUNDS)) {
+                final boolean hasBounds = topBar
+                        ? computeBounds(w, h, density, fontScale,
+                                GlassNavigationBarTopTabs.getHeightPercent(),
+                                GlassNavigationBarTopTabs.getButtonHeightPx(density),
+                                SHAPE_BOUNDS)
+                        : computeBounds(w, h, density, fontScale, SHAPE_BOUNDS);
+                if (hasBounds) {
                     CLIP_RECT.set(SHAPE_BOUNDS[0], SHAPE_BOUNDS[1], SHAPE_BOUNDS[2], SHAPE_BOUNDS[3]);
                     final float radius = drawBox
                             ? BOX_CORNER_DP * density
@@ -214,13 +226,21 @@ public final class TabStylePatch {
         return selectedColor;
     }
 
-    static void markGlassTab(@Nullable Object modifier) {
+    private static void markTab(Set<Object> set, @Nullable Object modifier) {
         if (modifier == null) {
             return;
         }
         // WeakHashMap keeps the old key instance on overwrite, so remove any equal entry first.
-        GLASS_TABS.remove(modifier);
-        GLASS_TABS.add(modifier);
+        set.remove(modifier);
+        set.add(modifier);
+    }
+
+    static void markGlassTab(@Nullable Object modifier) {
+        markTab(GLASS_TABS, modifier);
+    }
+
+    static void markTopBarTab(@Nullable Object modifier) {
+        markTab(TOP_BAR_TABS, modifier);
     }
 
     static int getBoxColor(boolean darkMode) {
@@ -246,13 +266,26 @@ public final class TabStylePatch {
      * @return False if the tab is too small for the insets.
      */
     static boolean computeBounds(float widthPx, float heightPx, float density, float fontScale, float[] out) {
+        return computeBounds(widthPx, heightPx, density, fontScale, 100, 0f, out);
+    }
+
+    static boolean computeBounds(float widthPx, float heightPx, float density, float fontScale,
+                                 int topTabsHeightPercent, float buttonHeightPx, float[] out) {
         final float insetX = BOX_INSET_X_DP * density;
         final float targetPx = Math.max(
                 heightPx * SHAPE_HEIGHT_FRACTION,
                 (TEXT_HEIGHT_DP * fontScale + TEXT_PAD_DP) * density);
-        final float insetY = Math.max(MIN_INSET_Y_DP * density, (heightPx - targetPx) / 2f);
-        if (widthPx <= insetX * 2f || heightPx <= insetY * 2f) {
+        final float baseInsetY = Math.max(MIN_INSET_Y_DP * density, (heightPx - targetPx) / 2f);
+        if (widthPx <= insetX * 2f || heightPx <= baseInsetY * 2f) {
             return false;
+        }
+        final float insetY;
+        if (topTabsHeightPercent > 100) {
+            final float filledHeightPx = GlassNavigationBarTopTabs.getFilledTabHeight(
+                    heightPx, heightPx - baseInsetY * 2f, topTabsHeightPercent, buttonHeightPx);
+            insetY = (heightPx - filledHeightPx) / 2f;
+        } else {
+            insetY = baseInsetY;
         }
         out[0] = insetX;
         out[1] = insetY;
@@ -324,6 +357,9 @@ public final class TabStylePatch {
         try {
             if (GLASS_TABS.contains(modifier)) {
                 return modifier;
+            }
+            if (TOP_BAR_TABS.contains(modifier)) {
+                return modifier.patch_drawWithContent(selected ? TOP_BAR_SELECTED_CLIP : TOP_BAR_UNSELECTED_BOX);
             }
             return modifier.patch_drawWithContent(selected ? SELECTED_CLIP : UNSELECTED_BOX);
         } catch (Exception ex) {
