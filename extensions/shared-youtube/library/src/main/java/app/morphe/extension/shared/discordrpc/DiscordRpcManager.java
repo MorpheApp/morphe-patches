@@ -405,7 +405,9 @@ final class DiscordRpcManager {
             State current = state;
             Track currentTrack = current.track;
             JSONObject activity = null;
-            if (currentTrack != null && (current.playing || !SharedYouTubeSettings.DISCORD_RPC_HIDE_WHEN_PAUSED.get())) {
+            if (currentTrack != null && (current.playing
+                    || SharedYouTubeSettings.DISCORD_RPC_FREEZE_WHEN_PAUSED.get()
+                    || !SharedYouTubeSettings.DISCORD_RPC_HIDE_WHEN_PAUSED.get())) {
                 Boolean excluded = isExcluded(currentTrack);
                 // Updates again when the check is done.
                 if (excluded == null) return;
