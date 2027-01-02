@@ -51,6 +51,7 @@ import app.morphe.extension.reddit.patches.PostSidePanelPatch.PanelWidth;
 import app.morphe.extension.reddit.patches.PrivateBrowsingModePatch.PrivateBrowsingMode;
 import app.morphe.extension.reddit.patches.QuickButtonsPatch.QuickButton;
 import app.morphe.extension.reddit.patches.RecentlyVisitedLimitPatch;
+import app.morphe.extension.reddit.patches.RoundedPostCardsPatch.FeedCardColor;
 import app.morphe.extension.reddit.patches.SanitizeSharingLinksPatch.CustomShareLinkDomainAvailability;
 import app.morphe.extension.reddit.patches.SanitizeSharingLinksPatch.ShareLinkDomain;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch.ViewCount;
@@ -126,6 +127,7 @@ public class Settings extends BaseSettings {
     public static final EnumSetting<ScrollSpeed> FEED_AUTO_SCROLL_SPEED = new EnumSetting<>("morphe_feed_auto_scroll_speed", ScrollSpeed.MEDIUM, parent(FEED_AUTO_SCROLL));
     public static final BooleanSetting SNAP_FEED_SCROLL = new BooleanSetting("morphe_snap_feed_scroll", FALSE);
     public static final BooleanSetting FEED_CARDS = new BooleanSetting("morphe_feed_cards", FALSE, true);
+    public static final EnumSetting<FeedCardColor> FEED_CARDS_COLOR = new EnumSetting<>("morphe_feed_cards_color", FeedCardColor.SHADED, true, parent(FEED_CARDS));
     public static final IntegerSetting FEED_CARDS_CORNER = new IntegerSetting("morphe_feed_cards_corner", 16, true, parent(FEED_CARDS));
     public static final IntegerSetting FEED_CARDS_SPACING = new IntegerSetting("morphe_feed_cards_spacing", 8, true, parent(FEED_CARDS));
     public static final BooleanSetting FEED_CARDS_STACKED = new BooleanSetting("morphe_feed_cards_stacked", FALSE, true, parent(FEED_CARDS));

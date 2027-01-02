@@ -28,6 +28,7 @@ import app.morphe.extension.reddit.patches.AppLook.Id;
 import app.morphe.extension.reddit.patches.AppLook.Part;
 import app.morphe.extension.reddit.patches.CornerStylePatch.CornerStyle;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassSearchButtonSide;
+import app.morphe.extension.reddit.patches.RoundedPostCardsPatch.FeedCardColor;
 import app.morphe.extension.reddit.patches.TabStylePatch.TabStyle;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeAccent;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
@@ -101,6 +102,7 @@ public class AppLooksTest {
         settings.add(Settings.SEE_THROUGH_STATUS_BAR_FADE);
         settings.add(Settings.POST_CARD_BUTTONS);
         settings.add(Settings.FEED_CARDS);
+        settings.add(Settings.FEED_CARDS_COLOR);
         settings.add(Settings.FEED_CARDS_CORNER);
         settings.add(Settings.FEED_CARDS_SPACING);
         settings.add(Settings.FEED_CARDS_STACKED);
@@ -503,6 +505,18 @@ public class AppLooksTest {
         Settings.FEED_CARDS.save(true);
         assertEquals(List.of(Settings.FEED_CARDS, Settings.FEED_CARDS_CORNER),
                 looks.getChangedExtras(mine));
+    }
+
+    @Test
+    public void builtInLooksSetFeedCardColorAndRedditResetsIt() {
+        AppLooks looks = allLooks();
+        for (Id id : List.of(Id.MATERIAL, Id.IOS, Id.ONE_UI, Id.COLOR_OS, Id.HARMONY_OS)) {
+            looks.apply(looks.getLook(id));
+            assertEquals(FeedCardColor.valueOf(id.name()), Settings.FEED_CARDS_COLOR.get());
+        }
+
+        looks.apply(looks.getLook(Id.REDDIT));
+        assertEquals(FeedCardColor.SHADED, Settings.FEED_CARDS_COLOR.get());
     }
 
     @Test

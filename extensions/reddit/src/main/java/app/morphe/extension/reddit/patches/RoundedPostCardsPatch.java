@@ -93,7 +93,29 @@ public final class RoundedPostCardsPatch {
         void patch_setRenderEffect(@Nullable Object effect);
     }
 
+    public enum FeedCardColor {
+        SHADED(null, null),
+        MATERIAL(null, null),
+        IOS(0xFFFFFFFF, 0xFF1C1C1E),
+        ONE_UI(0xFFFCFCFC, 0xFF171717),
+        COLOR_OS(0xFFFFFFFF, 0xFF1A1A1A),
+        HARMONY_OS(0xFFFFFFFF, 0xFF202224);
+
+        @Nullable
+        @ColorInt
+        final Integer light;
+        @Nullable
+        @ColorInt
+        final Integer dark;
+
+        FeedCardColor(@Nullable @ColorInt Integer light, @Nullable @ColorInt Integer dark) {
+            this.light = light;
+            this.dark = dark;
+        }
+    }
+
     private static final boolean ENABLED = Settings.FEED_CARDS.get();
+    private static final FeedCardColor CARD_COLOR = Settings.FEED_CARDS_COLOR.get();
     private static final boolean STACKED = ENABLED && Settings.FEED_CARDS_STACKED.get();
     private static final int CORNER_DP = ENABLED
             ? SeekBarPreference.clampToRange(Settings.FEED_CARDS_CORNER) : 0;
@@ -314,26 +336,34 @@ public final class RoundedPostCardsPatch {
     }
 
     @ColorInt
-    static int getCardColor(@ColorInt int argb) {
+    public static int getCardColor(@ColorInt int argb, FeedCardColor cardColor) {
         final int alpha = Color.alpha(argb);
         if (alpha == 0) {
             return argb;
         }
 
+        final boolean dark = isDarkCardColor(argb);
+        final Integer fixed = dark ? cardColor.dark : cardColor.light;
+        if (fixed != null) {
+            return ColorUtils.setAlphaComponent(fixed, alpha);
+        }
+
         int red = Color.red(argb);
         int green = Color.green(argb);
         int blue = Color.blue(argb);
-        if (isDarkCardColor(argb)) {
-            // Pure black cards of the AMOLED theme stay black instead of becoming gray.
-            if (red != 0 || green != 0 || blue != 0) {
+        if (dark) {
+            // Pure black stays black with the shaded style so AMOLED themes keep a pure black look.
+            if (cardColor != FeedCardColor.SHADED || red != 0 || green != 0 || blue != 0) {
                 red = Math.round(red + (255 - red) * DARK_CARD_LIFT);
                 green = Math.round(green + (255 - green) * DARK_CARD_LIFT);
                 blue = Math.round(blue + (255 - blue) * DARK_CARD_LIFT);
             }
-        } else {
+        } else if (cardColor == FeedCardColor.SHADED) {
             red = Math.round(red * LIGHT_CARD_FACTOR);
             green = Math.round(green * LIGHT_CARD_FACTOR);
             blue = Math.round(blue * LIGHT_CARD_FACTOR);
+        } else {
+            return argb;
         }
         return Color.argb(alpha, red, green, blue);
     }
@@ -360,7 +390,7 @@ public final class RoundedPostCardsPatch {
         }
 
         isDarkTheme = isDarkCardColor(argb);
-        return toComposeColor(getCardColor(argb));
+        return toComposeColor(getCardColor(argb, CARD_COLOR));
     }
 
     /**

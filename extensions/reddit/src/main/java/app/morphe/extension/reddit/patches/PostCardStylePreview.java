@@ -300,7 +300,7 @@ public final class PostCardStylePreview extends LivePreview {
             if (cardsEnabled) {
                 cardCornerDp = CornerStylePatch.getPreviewCornerSize(getValue(Settings.FEED_CARDS_CORNER));
                 cardSpacingDp = getValue(Settings.FEED_CARDS_SPACING);
-                cardColor = RoundedPostCardsPatch.getCardColor(backgroundColor);
+                cardColor = RoundedPostCardsPatch.getCardColor(backgroundColor, Settings.FEED_CARDS_COLOR.get());
                 cardDark = RoundedPostCardsPatch.isDarkCardColor(backgroundColor);
                 stacked = Settings.FEED_CARDS_STACKED.get();
                 stackCount = stacked ? getValue(Settings.FEED_CARDS_STACK_COUNT) : 0;

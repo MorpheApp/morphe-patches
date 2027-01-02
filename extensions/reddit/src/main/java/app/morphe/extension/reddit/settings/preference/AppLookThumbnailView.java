@@ -28,6 +28,7 @@ import app.morphe.extension.reddit.patches.CornerStylePatch.CornerStyle;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStyle;
 import app.morphe.extension.reddit.patches.PostButtonStylePatch.PostButtonStyle;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardStyle;
+import app.morphe.extension.reddit.patches.RoundedPostCardsPatch;
 import app.morphe.extension.reddit.patches.TabStylePatch.TabStyle;
 import app.morphe.extension.reddit.patches.ThemePatch.PreviewColors;
 import app.morphe.extension.reddit.settings.Settings;
@@ -198,9 +199,15 @@ final class AppLookThumbnailView extends CardThumbnailView {
 
         PostCardStyle cardStyle = look.valueOf(Settings.POST_CARD_STYLE);
         final int frontHillColor = dark ? 0xFF204338 : 0xFF477A65;
-        final int baseCardColor = separateCards && !(dark && colors.background() == colors.canvas())
-                ? colors.background()
-                : colors.boxes();
+        final int baseCardColor;
+        if (separateCards && look.sets(Settings.FEED_CARDS_COLOR)) {
+            baseCardColor = RoundedPostCardsPatch.getCardColor(
+                    colors.background(), look.valueOf(Settings.FEED_CARDS_COLOR));
+        } else if (separateCards && !(dark && colors.background() == colors.canvas())) {
+            baseCardColor = colors.background();
+        } else {
+            baseCardColor = colors.boxes();
+        }
         final int cardColor = cardStyle == PostCardStyle.MATCH
                 ? ColorUtils.blendARGB(baseCardColor, frontHillColor, dark ? 0.42f : 0.28f)
                 : baseCardColor;

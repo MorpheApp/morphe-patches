@@ -32,6 +32,7 @@ import app.morphe.extension.reddit.patches.LoadingStylePatch.LoadingStyle;
 import app.morphe.extension.reddit.patches.PostButtonStylePatch.PostButtonStyle;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardButtons;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardStyle;
+import app.morphe.extension.reddit.patches.RoundedPostCardsPatch.FeedCardColor;
 import app.morphe.extension.reddit.patches.TabStylePatch.TabStyle;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeAccent;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
@@ -91,27 +92,27 @@ public final class AppLooks {
                         TabStyle.FILLED, CornerStyle.EXPRESSIVE, TitleStyle.EXPRESSIVE,
                         LoadingStyle.EXPRESSIVE, PostButtonStyle.JOINED_TONAL, PostCardStyle.MATCH,
                         AvatarShape.REDDIT, ThemeColorPreset.WALLPAPER,
-                        125, 16, PostCardButtons.COLOR, false, true, null, null),
+                        125, 16, FeedCardColor.MATERIAL, PostCardButtons.COLOR, false, true, null, null),
                 createBuiltIn(Id.IOS, GlassNavigationBarPreset.IOS, true,
                         TabStyle.GLASS, CornerStyle.ROUNDER, TitleStyle.LARGER,
                         LoadingStyle.REDDIT, PostButtonStyle.REDDIT, PostCardStyle.FULL,
                         AvatarShape.REDDIT, ThemeColorPreset.AMOLED,
-                        100, 20, PostCardButtons.FROSTED, true, false, "#0088FF", "#F2F2F7"),
+                        100, 20, FeedCardColor.IOS, PostCardButtons.FROSTED, true, false, "#0088FF", "#F2F2F7"),
                 createBuiltIn(Id.ONE_UI, GlassNavigationBarPreset.ONE_UI, false,
                         TabStyle.FILLED, CornerStyle.EXPRESSIVE, TitleStyle.LARGER,
                         LoadingStyle.REDDIT, PostButtonStyle.JOINED, PostCardStyle.REDDIT,
                         AvatarShape.SOFT_SQUARE, ThemeColorPreset.AMOLED,
-                        100, 16, PostCardButtons.FROSTED, true, false, "#0381FE", "#F6F6F8"),
+                        100, 16, FeedCardColor.ONE_UI, PostCardButtons.FROSTED, true, false, "#0381FE", "#F6F6F8"),
                 createBuiltIn(Id.COLOR_OS, GlassNavigationBarPreset.COLOR_OS, true,
                         TabStyle.GLASS, CornerStyle.ROUNDER, TitleStyle.REDDIT,
                         LoadingStyle.REDDIT, PostButtonStyle.JOINED, PostCardStyle.FADE,
-                        AvatarShape.REDDIT, ThemeColorPreset.REDDIT,
-                        100, 18, PostCardButtons.FROSTED, true, false, null, null),
+                        AvatarShape.REDDIT, ThemeColorPreset.AMOLED,
+                        100, 18, FeedCardColor.COLOR_OS, PostCardButtons.FROSTED, true, false, null, "#F0F1F2"),
                 createBuiltIn(Id.HARMONY_OS, GlassNavigationBarPreset.HARMONY_OS, true,
                         TabStyle.GLASS, CornerStyle.REDDIT, TitleStyle.LARGER,
                         LoadingStyle.REDDIT, PostButtonStyle.REDDIT, PostCardStyle.FADE,
                         AvatarShape.SOFT_SQUARE, ThemeColorPreset.AMOLED,
-                        100, 16, PostCardButtons.FROSTED, true, false, "#0A59F7", "#F1F3F5")
+                        100, 16, FeedCardColor.HARMONY_OS, PostCardButtons.FROSTED, true, false, "#0A59F7", "#F1F3F5")
         );
     }
 
@@ -210,6 +211,7 @@ public final class AppLooks {
         }
         if (RoundedPostCardsPatch.isPatchIncluded()) {
             extras.add(Settings.FEED_CARDS);
+            extras.add(Settings.FEED_CARDS_COLOR);
             extras.add(Settings.FEED_CARDS_CORNER);
             extras.add(Settings.FEED_CARDS_SPACING);
             extras.add(Settings.FEED_CARDS_STACKED);
@@ -272,6 +274,7 @@ public final class AppLooks {
                                   ThemeColorPreset theme,
                                   int topTabsHeight,
                                   int feedCardsCorner,
+                                  FeedCardColor feedCardColor,
                                   PostCardButtons postCardButtons,
                                   boolean seeThroughStatusBar,
                                   boolean themeLogoAndUpvote,
@@ -295,6 +298,7 @@ public final class AppLooks {
         values.put(Settings.POST_CARD_STYLE, postCardStyle);
         values.put(Settings.POST_CARD_BUTTONS, postCardButtons);
         values.put(Settings.FEED_CARDS, true);
+        values.put(Settings.FEED_CARDS_COLOR, feedCardColor);
         values.put(Settings.FEED_CARDS_CORNER, feedCardsCorner);
         values.put(Settings.FEED_CARDS_SPACING, 8);
         values.put(Settings.SEE_THROUGH_STATUS_BAR, seeThroughStatusBar);

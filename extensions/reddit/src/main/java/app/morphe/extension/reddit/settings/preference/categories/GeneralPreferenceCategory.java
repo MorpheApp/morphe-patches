@@ -188,6 +188,7 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (RoundedPostCardsPatch.isPatchIncluded()) {
             addSwitches(group, Settings.FEED_CARDS);
+            addIndentedList(group, Settings.FEED_CARDS_COLOR);
             addIndentedPreference(group, new PreviewSeekBarPreference(
                     context,
                     Settings.FEED_CARDS_CORNER,

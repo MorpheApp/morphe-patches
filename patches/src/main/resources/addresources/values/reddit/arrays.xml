@@ -279,6 +279,24 @@
         <item>SOLID</item>
     </string-array>
 
+    <!-- layout.feedcards.roundedPostCardsPatch -->
+    <string-array name="morphe_feed_cards_color_entries">
+        <item>@string/morphe_feed_cards_color_entry_shaded</item>
+        <item>@string/morphe_feed_cards_color_entry_material</item>
+        <item>@string/morphe_feed_cards_color_entry_ios</item>
+        <item>@string/morphe_feed_cards_color_entry_one_ui</item>
+        <item>@string/morphe_feed_cards_color_entry_color_os</item>
+        <item>@string/morphe_feed_cards_color_entry_harmony_os</item>
+    </string-array>
+    <string-array name="morphe_feed_cards_color_entry_values" translatable="false">
+        <item>SHADED</item>
+        <item>MATERIAL</item>
+        <item>IOS</item>
+        <item>ONE_UI</item>
+        <item>COLOR_OS</item>
+        <item>HARMONY_OS</item>
+    </string-array>
+
     <!-- layout.postcardstyle.postCardStylePatch -->
     <string-array name="morphe_post_card_style_entries">
         <item>@string/morphe_post_card_style_entry_reddit</item>
