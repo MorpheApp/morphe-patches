@@ -30,7 +30,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_compact_skip_button_title">Κουμπί παράλειψης μικρότερου στυλ</string>
   <string name="morphe_sb_compact_skip_button_summary">Μειώνει το πλάτος του κουμπιού \"Παράλειψη\" για εξοικονόμηση χώρου</string>
   <string name="morphe_sb_auto_hide_skip_button_title">Αυτόματη απόκρυψη κουμπιού παράλειψης</string>
-  <string name="morphe_sb_auto_hide_skip_button_summary">Απόκρυψη του κουμπιού \"Παράλειψη\" μετά από λίγα δευτερόλεπτα αντί να παραμένει ορατό για όλη τη διάρκεια του τμήματος</string>
+  <string name="morphe_sb_auto_hide_skip_button_summary">Απόκρυψη του κουμπιού Παράλειψη μετά από λίγα δευτερόλεπτα αντί να παραμένει ορατό για όλη τη διάρκεια του τμήματος</string>
   <string name="morphe_sb_auto_hide_skip_button_duration_title">Διάρκεια κουμπιού παράλειψης</string>
   <string name="morphe_sb_auto_hide_skip_button_duration_summary">Ορίστε τη διάρκεια εμφάνισης των κουμπιών Παράλειψη</string>
   <string name="morphe_sb_toast_on_skip_summary">Εμφανίζει μια ειδοποίηση όταν ένα τμήμα παραλείπεται αυτόματα</string>
@@ -46,9 +46,9 @@ Second \"item\" text"</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
   <string name="morphe_sb_chapters_sheet_title">Κεφάλαια</string>
   <string name="morphe_sb_create_segment_category_title">Δημιουργία νέων τμημάτων</string>
-  <string name="morphe_sb_create_new_segment_step_summary">Ποσό αναζήτησης των κουμπιών ρύθμισης χρόνου (σε χιλιοστά του δευτερολέπτου)</string>
+  <string name="morphe_sb_create_new_segment_step_summary">Διάστημα αναζήτησης των κουμπιών ρύθμισης χρόνου (σε χιλιοστά του δευτερολέπτου)</string>
   <string name="morphe_sb_guidelines_title">Οδηγίες υποβολής</string>
-  <string name="morphe_sb_guidelines_summary">Οι οδηγίες περιέχουν κανόνες και συμβουλές σχετικά με την υποβολή τμημάτων</string>
+  <string name="morphe_sb_guidelines_summary">Οι οδηγίες περιέχουν κανόνες και συμβουλές σχετικά με την δημιουργία νέων τμημάτων</string>
   <string name="morphe_sb_guidelines_popup_title">Ακολουθήστε τις οδηγίες</string>
   <string name="morphe_sb_guidelines_popup_content">Διαβάστε τις οδηγίες του SponsorBlock πριν δημιουργήσετε νέα τμήματα</string>
   <string name="morphe_sb_guidelines_popup_already_read">Τις έχω διαβάσει</string>
@@ -56,7 +56,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_offline_segments_title">Αποθήκευση τμημάτων ληφθέντων βίντεο</string>
   <string name="morphe_sb_offline_segments_summary">Επιτρέπει την παράκαμψη τμημάτων ληφθέντων βίντεο κατά την εκτός σύνδεσης χρήση</string>
   <string name="morphe_sb_toast_on_connection_error_summary">Εμφανίζει μια ειδοποίηση όταν ο διακομιστής SponsorBlock δεν είναι διαθέσιμος</string>
-  <string name="morphe_sb_track_skip_count_title">Μετρητής παραλείψεων τμημάτων</string>
+  <string name="morphe_sb_track_skip_count_title">Ενεργοποίηση μετρητή παραλείψεων τμημάτων</string>
   <string name="morphe_sb_track_skip_count_summary">Στέλνει τις μετρήσεις παράλειψης στον πίνακα κατάταξης του SponsorBlock για να παρακολουθεί πόσος χρόνος εξοικονομείται</string>
   <string name="morphe_sb_min_segment_duration_title">Ελάχιστη διάρκεια τμήματος</string>
   <string name="morphe_sb_min_segment_duration_summary">Τμήματα μικρότερα από την καθορισμένη τιμή (σε δευτερόλεπτα) δεν θα εμφανίζονται ούτε θα παραλείπονται</string>
@@ -84,26 +84,26 @@ Second \"item\" text"</string>
   <string name="morphe_sb_settings_export_failed">Η εξαγωγή απέτυχε: %s</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"Οι ρυθμίσεις σας περιέχουν ένα ιδιωτικό αναγνωριστικό χρήστη SponsorBlock.
 
-Το αναγνωριστικό χρήστη σου είναι σαν κωδικός πρόσβασης και δεν πρέπει ποτέ να μοιράζεται"</string>
+Το αναγνωριστικό χρήστη σας είναι σαν κωδικός πρόσβασης και δεν πρέπει ποτέ να μοιράζεται"</string>
   <string name="morphe_sb_diff_segments_title">Αλλαγή συμπεριφοράς τμημάτων</string>
   <string name="morphe_sb_segments_sponsor">Χορηγός</string>
   <string name="morphe_sb_segments_sponsor_summary">Προωθητική καμπάνια επί πληρωμή, παραπομπές επί πληρωμή και άμεσες διαφημίσεις. Όχι για αυτοπροώθηση ή δωρεάν αναφορές σε σκοπούς/δημιουργούς/ιστοσελίδες/προϊόντα που τους αρέσουν</string>
-  <string name="morphe_sb_segments_selfpromo">Αυτοπροώθηση Αφιλοκερδώς</string>
-  <string name="morphe_sb_segments_selfpromo_summary">Παρόμοιο με το Sponsor, αλλά για μη αμειβόμενη αυτοπροώθηση. Περιλαμβάνει ενότητες σχετικά με εμπορεύματα, δωρεές ή πληροφορίες σχετικά με το με ποιον συνεργάστηκαν</string>
+  <string name="morphe_sb_segments_selfpromo">Αυτοπροώθηση / Αφιλοκερδώς</string>
+  <string name="morphe_sb_segments_selfpromo_summary">Παρόμοιο με το Χορηγία, αλλά για μη αμειβόμενη προώθηση ή αυτοπροώθηση. Περιλαμβάνει ενότητες σχετικά με εμπορεύματα, δωρεές ή πληροφορίες σχετικά με το με ποιον συνεργάστηκαν</string>
   <string name="morphe_sb_segments_interaction">Υπενθύμιση Αλληλεπίδρασης (Εγγραφή)</string>
   <string name="morphe_sb_segments_interaction_summary">Μια σύντομη υπενθύμιση για like, εγγραφή ή ακολούθηση στη μέση του περιεχομένου. Αν είναι μεγάλη ή αφορά κάτι συγκεκριμένο, θα πρέπει να ανήκει στην αυτοπροώθηση</string>
   <string name="morphe_sb_segments_highlight">Αποκορύφωμα</string>
   <string name="morphe_sb_segments_highlight_summary">Το μέρος του βίντεο που ψάχνουν οι περισσότεροι άνθρωποι</string>
   <string name="morphe_sb_segments_intro">Διάλειμμα/Εισαγωγή</string>
-  <string name="morphe_sb_segments_intro_summary">Χρονικό διάστημα χωρίς πραγματικό περιεχόμενο. Θα μπορούσε να είναι μια παύση, ένα στατικό καρέ ή μια επαναλαμβανόμενη κίνηση. Δεν περιλαμβάνει μεταβάσεις που περιέχουν πληροφορίες</string>
+  <string name="morphe_sb_segments_intro_summary">Χρονικό διάστημα χωρίς πραγματικό περιεχόμενο. Θα μπορούσε να είναι μια παύση, ένα στατικό καρέ ή ένα επαναλαμβανόμενο κινούμενο εφέ. Δεν περιλαμβάνει μεταβάσεις που περιέχουν πληροφορίες</string>
   <string name="morphe_sb_segments_outro">Τελική Οθόνη / Συντελεστές</string>
   <string name="morphe_sb_segments_outro_summary">Όταν εμφανίζονται οι συντελεστές ή τα προτεινόμενα βίντεο των καναλιών. Όχι για επίλογους που περιέχουν πληροφορίες</string>
-  <string name="morphe_sb_segments_hook">Έναρξη / Χαιρετισμοί</string>
+  <string name="morphe_sb_segments_hook">Δέλεαρ / Χαιρετισμοί</string>
   <string name="morphe_sb_segments_hook_summary">Αφηγηματικά τρέιλερ για το επερχόμενο βίντεο, χαιρετισμοί και αποχαιρετισμοί. Δεν περιλαμβάνει τμήματα που προσθέτουν επιπλέον περιεχόμενο</string>
   <string name="morphe_sb_segments_preview">Προεπισκόπηση / Περίληψη</string>
   <string name="morphe_sb_segments_preview_summary">Συλλογή από κλιπ που δείχνουν τι έρχεται ή τι συνέβη στο βίντεο ή σε άλλα βίντεο μιας σειράς, όπου όλες οι πληροφορίες επαναλαμβάνονται αλλού</string>
-  <string name="morphe_sb_segments_filler">Εφαπτομενικές Σκηνές / Αστεία</string>
-  <string name="morphe_sb_segments_filler_summary">Παρεμβατικές σκηνές ή αστεία που δεν είναι απαραίτητα για την κατανόηση του κύριου περιεχομένου του βίντεο. Δεν περιλαμβάνει τμήματα που παρέχουν πλαίσιο ή λεπτομέρειες υποβάθρου</string>
+  <string name="morphe_sb_segments_filler">Εκτός θέματος / Αστεία</string>
+  <string name="morphe_sb_segments_filler_summary">Εφαπτόμενες σκηνές ή αστεία που δεν είναι απαραίτητα για την κατανόηση του κύριου περιεχομένου του βίντεο. Δεν περιλαμβάνει τμήματα που παρέχουν πλαίσιο ή λεπτομέρειες υποβάθρου</string>
   <string name="morphe_sb_segments_nomusic">Μουσική: Τμήμα χωρίς μουσική</string>
   <string name="morphe_sb_segments_nomusic_summary">Μόνο για χρήση σε μουσικά βίντεο. Τμήματα μουσικών βίντεο χωρίς μουσική που δεν καλύπτονται ήδη από άλλη κατηγορία</string>
   <string name="morphe_sb_skip_button_compact">Παράλειψη</string>
@@ -113,12 +113,12 @@ Second \"item\" text"</string>
   <string name="morphe_sb_skip_button_interaction">Παράλειψη αλληλεπίδρασης</string>
   <string name="morphe_sb_skip_button_highlight">Μετάβαση στο αποκορύφωμα</string>
   <string name="morphe_sb_skip_button_intro_beginning">Παράλειψη εισαγωγής</string>
-  <string name="morphe_sb_skip_button_intro_middle">Παράλειψη διακοπής</string>
+  <string name="morphe_sb_skip_button_intro_middle">Παράλειψη διαλείμματος</string>
   <string name="morphe_sb_skip_button_outro">Παράλειψη επιλόγου</string>
-  <string name="morphe_sb_skip_button_hook">Παράλειψη έναρξης</string>
+  <string name="morphe_sb_skip_button_hook">Παράλειψη δέλεαρ</string>
   <string name="morphe_sb_skip_button_preview_beginning">Παράλειψη προεπισκόπησης</string>
   <string name="morphe_sb_skip_button_preview_end">Παράλειψη περίληψης</string>
-  <string name="morphe_sb_skip_button_filler">Παράλειψη παρέκβασης</string>
+  <string name="morphe_sb_skip_button_filler">Παράλειψη εφαπτόμενων</string>
   <string name="morphe_sb_skip_button_nomusic">Παράλειψη μη-μουσικού</string>
   <string name="morphe_sb_skip_button_unsubmitted">Παράλειψη τμήματος</string>
   <string name="morphe_sb_skipped_sponsor">Παραλείφθηκε ο χορηγός</string>
@@ -126,12 +126,12 @@ Second \"item\" text"</string>
   <string name="morphe_sb_skipped_interaction">Παραλείφθηκε η ενοχλητική υπενθύμιση</string>
   <string name="morphe_sb_skipped_highlight">Έγινε μετάβαση στο αποκορύφωμα</string>
   <string name="morphe_sb_skipped_intro_beginning">Παραλείφθηκε η εισαγωγή</string>
-  <string name="morphe_sb_skipped_intro_middle">Παραλείφθηκε η διακοπή</string>
+  <string name="morphe_sb_skipped_intro_middle">Παραλείφθηκε το διάλειμμα</string>
   <string name="morphe_sb_skipped_outro">Παραλείφθηκε ο επίλογος</string>
-  <string name="morphe_sb_skipped_hook">Παραλείφθηκε η έναρξη</string>
+  <string name="morphe_sb_skipped_hook">Παραλείφθηκε το δέλεαρ</string>
   <string name="morphe_sb_skipped_preview_beginning">Παραλείφθηκε η προεπισκόπηση</string>
   <string name="morphe_sb_skipped_preview_end">Παραλείφθηκε η περίληψη</string>
-  <string name="morphe_sb_skipped_filler">Παραλείφθηκε η παρέκβαση</string>
+  <string name="morphe_sb_skipped_filler">Παραλείφθηκε η σπατάλη χρόνου</string>
   <string name="morphe_sb_skipped_nomusic">Παραλείφθηκε τμήμα χωρίς μουσική</string>
   <string name="morphe_sb_skipped_unsubmitted">Παραλείφθηκε μη υποβληθέν τμήμα</string>
   <string name="morphe_sb_skipped_multiple_segments">Παραλείφθηκαν πολλαπλά τμήματα</string>
@@ -149,7 +149,7 @@ Second \"item\" text"</string>
 Υπάρχει ήδη"</string>
   <string name="morphe_sb_submit_succeeded">Το τμήμα υποβλήθηκε επιτυχώς</string>
   <!-- Notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="morphe_sb_sponsorblock_connection_failure_timeout">SponsorBlock προσωρινά μη διαθέσιμο (καθυστέρηση API)</string>
+  <string name="morphe_sb_sponsorblock_connection_failure_timeout">SponsorBlock προσωρινά μη διαθέσιμο (λήξη χρονικού οριού API)</string>
   <string name="morphe_sb_sponsorblock_connection_failure_status">SponsorBlock προσωρινά μη διαθέσιμο (κατάσταση %s)</string>
   <string name="morphe_sb_sponsorblock_connection_failure_generic">SponsorBlock προσωρινά μη διαθέσιμο</string>
   <string name="morphe_sb_vote_failed_timeout">Αδυναμία ψηφοφορίας για το τμήμα (χρονοκαθυστέρηση API)</string>
@@ -167,15 +167,15 @@ Second \"item\" text"</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Κλειδωμένο</string>
   <!-- Shown after the score of a segment that is hidden because the user downvoted it. -->
-  <string name="morphe_sb_vote_segment_hidden">Κρυμμένες</string>
+  <string name="morphe_sb_vote_segment_hidden">Κρυμμένο</string>
   <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
   <string name="morphe_sb_vote_chapter_title">Κεφάλαιο: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Επιλέξτε την κατηγορία του τμήματος</string>
   <string name="morphe_sb_new_segment_disabled_category">Η κατηγορία είναι απενεργοποιημένη στις ρυθμίσεις. Ενεργοποιήστε την κατηγορία για υποβολή</string>
   <string name="morphe_sb_new_segment_title">Νέο τμήμα SponsorBlock</string>
   <string name="morphe_sb_new_segment_create">Δημιουργία νέου τμήματος</string>
-  <string name="morphe_sb_new_segment_rewind">Πίσω</string>
-  <string name="morphe_sb_new_segment_forward">Εμπρός</string>
+  <string name="morphe_sb_new_segment_rewind">Βήμα πίσω</string>
+  <string name="morphe_sb_new_segment_forward">Βήμα εμπρός</string>
   <string name="morphe_sb_new_segment_preview">Προεπισκόπηση τμήματος</string>
   <string name="morphe_sb_new_segment_mark_start">Αρχή</string>
   <string name="morphe_sb_new_segment_mark_end">Τέλος</string>

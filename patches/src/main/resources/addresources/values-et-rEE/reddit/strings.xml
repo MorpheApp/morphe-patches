@@ -100,10 +100,10 @@ Second \"item\" text"</string>
   <!-- layout.shapes.customizeShapesAndTextPatch -->
   <string name="morphe_shapes_preview">Kujundite, pealkirjade ja laadimisanimatsiooni eelvaade</string>
   <!-- layout.cornerstyle.cornerStylePatch -->
-  <string name="morphe_corner_style_title">Nurga stiil</string>
+  <string name="morphe_corner_style_title">Nurgastiil</string>
   <string name="morphe_corner_style_summary">Kui ümarad on kastid, pildid, lehed ja menüüd. Ringid ja kapselnupud jäävad samaks</string>
   <string name="morphe_corner_style_entry_reddit">Reddit vaikeväärtus</string>
-  <string name="morphe_corner_style_entry_rounder">Ümaramaks</string>
+  <string name="morphe_corner_style_entry_rounder">Ümar</string>
   <string name="morphe_corner_style_entry_expressive">Ekspressiivne</string>
   <!-- layout.avatarshape.avatarShapePatch -->
   <string name="morphe_avatar_shape_title">Avatari kuju</string>
@@ -113,7 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_avatar_shape_entry_square">Ruut</string>
   <!-- layout.titlestyle.titleStylePatch -->
   <string name="morphe_title_style_title">Pealkirja stiil</string>
-  <string name="morphe_title_style_summary">Lehekülje pealkirjade ja üziside suuruse ja paksuse. Postituste pealkirjad jäävad samaks</string>
+  <string name="morphe_title_style_summary">Lehekülje pealkirjade ja päiside suurus ja paksus. Postituste pealkirjad jäävad samaks</string>
   <string name="morphe_title_style_entry_reddit">Reddit vaikeväärtus</string>
   <string name="morphe_title_style_entry_larger">Suurem</string>
   <string name="morphe_title_style_entry_expressive">Ekspressiivne</string>
@@ -123,15 +123,15 @@ Second \"item\" text"</string>
   <string name="morphe_loading_style_entry_reddit">Reddit vaikeväärtus</string>
   <string name="morphe_loading_style_entry_expressive">Ekspressiivne</string>
   <!-- layout.tabstyle.tabStylePatch -->
-  <string name="morphe_tab_style_title">Vahelehe stiil</string>
-  <string name="morphe_tab_style_summary">Kuidas vahelehed näevad välja, näiteks kodakuleväljal, postituskastis ja profiilides. \"Täidetud\" asetab valitud vahelehe tahokeetisse ja teised pehmetesse kastidesse. \"Klaasvahelehed\" asetab kodakulevälja vahelehed klaasikapslisse, kui need on ülalribas</string>
+  <string name="morphe_tab_style_title">Vahekaardi stiil</string>
+  <string name="morphe_tab_style_summary">Kuidas vahelehed näevad välja, näiteks kodu-vahelehel, postituskastis ja profiilides. \"Täidetud\" asetab valitud vahelehe täidetud kapslisse ja teised pehmetesse kastidesse. Klaasist vahelehed asetavad avalehe vahelehed klaaskapslile, kui need asuvad ülemisel ribal</string>
   <string name="morphe_tab_style_entry_reddit">Reddit vaikeväärtus</string>
   <string name="morphe_tab_style_entry_filled">Täidetud</string>
-  <string name="morphe_tab_style_entry_glass">Klaasist vahelehed</string>
+  <string name="morphe_tab_style_entry_glass">Klaasjas vahelehed</string>
   <string name="morphe_tab_style_entry_glass_filled">Klaasvahelehed, täidetud</string>
-  <string name="morphe_tab_style_glass_note">Kuvatakse koos kodakulevälja vahelehtedega ülalribas. Klaasi iseomadused, nagu värv, efekt ja sära, on määratud ribastiilis</string>
+  <string name="morphe_tab_style_glass_note">Kuvatakse koos kodu vahelehel ülalribas. Klaasi iseomadused, nagu värv, efekt ja sära, on määratud ribastiilis</string>
   <!-- layout.postbuttonstyle.postButtonStylePatch -->
-  <string name="morphe_post_button_style_title">Postitusnupu stiil</string>
+  <string name="morphe_post_button_style_title">Postitusnupustiil</string>
   <string name="morphe_post_button_style_summary">Kuidas postituste all olevad nupud näevad välja. \"Joined\" grupeerib need väikeste vahemikega. \"Tonal\" täidab need pehmeke aksentsvärviga, ka piltede kohal</string>
   <string name="morphe_post_button_style_entry_reddit">Reddit vaikeväärtus</string>
   <string name="morphe_post_button_style_entry_joined">Liitud</string>
@@ -331,10 +331,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Toonatud</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Matine</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Avalehe vahelehed ülarisribas</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Avalehe voo vahekuplad on menüü ja avatari vahel</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Avalehe vahelehed on menüü ja avatari vahel</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Avalehe voo vahekaardid asuvad ülariba all</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Ülemiste vahelehtede kõrgus</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Muudab avalehe vahekuplad kõrgemaks või madalamaks. Need jäävad piisavalt kõrgedeks, et nende märgid oleks nähtavad</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Muudab avalehe vahelehed kõrgemaks või madalamaks. Need jäävad piisavalt kõrgedeks, et nende märgid oleks nähtavad</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Ülemiste vahelehtede laius</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Koondab avalehe vahelehed keskosa suunas</string>
   <string name="morphe_glass_navigation_bar_width_title">Laius</string>
@@ -343,14 +343,14 @@ Second \"item\" text"</string>
   <string name="morphe_top_bar_preview_home">Ülemise riba eelvaade</string>
   <string name="morphe_top_bar_preview_scrolling">Staatusriba eelvaade</string>
   <string name="morphe_top_bar_preview_community">Kogukonna päisvaade</string>
-  <string name="morphe_home_tabs_preview">Avalehe voo vahekuvade eelvaade</string>
+  <string name="morphe_home_tabs_preview">Avalehe voo vahekaartide eelvaade</string>
   <string name="morphe_search_bar_preview">Otsinguriba eelvaade</string>
   <string name="morphe_home_tab_for_you">Sinu jaoks</string>
-  <string name="morphe_home_tab_following">Jälged</string>
+  <string name="morphe_home_tab_following">Jälgitavad</string>
   <string name="morphe_search_bar_preview_ask">Küsi</string>
-  <string name="morphe_post_buttons_preview">Postituse nuppude eelvaate</string>
-  <string name="morphe_post_details_preview">Postituste eelvaate voigus</string>
-  <string name="morphe_comment_preview">Komentaaride eelvaate</string>
+  <string name="morphe_post_buttons_preview">Postituse nuppude eelvaade</string>
+  <string name="morphe_post_details_preview">Voo postituste eelvaade</string>
+  <string name="morphe_comment_preview">Komentaaride eelvaade</string>
   <string name="morphe_preview_flair">Märgis</string>
   <string name="morphe_preview_views">1,2 tuhat vaatamist</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
@@ -706,7 +706,7 @@ Seda ei saa rakenduses pöörata. See taastub ainult rakenduse andmete tühistam
   <string name="morphe_theme_logo_title">Värvi Redditi logo</string>
   <string name="morphe_theme_logo_summary">Reddit logos kasutatakse oranži asemel aktsentvärvi. Kohandatud aktsentvärviga kasutatakse teie taustapildi peavärvi</string>
   <string name="morphe_theme_upvote_title">Häälete värv</string>
-  <string name="morphe_theme_upvote_summary">Hääletused kasutavad aktsentsvärvi asemel oranži</string>
+  <string name="morphe_theme_upvote_summary">Pluss-hääled kasutavad oranži asemel aktsentsvärvi</string>
   <string name="morphe_theme_cards_title">Teemad</string>
   <string name="morphe_theme_cards_hint">Ühe puudutusega määratakse kõik värvid</string>
   <string name="morphe_theme_card_theme">%s teema</string>
