@@ -42,6 +42,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.DrawableContainer;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.PlayerType;
 
 /**
  * All methods are called on the main thread.
@@ -83,10 +84,7 @@ public final class CustomSeekbarThumbPatch {
     private static final Drawable.Callback THUMB_CALLBACK = new Drawable.Callback() {
         @Override
         public void invalidateDrawable(@NonNull Drawable who) {
-            View view = seekbarViewRef.get();
-            if (view != null) {
-                view.postInvalidate();
-            }
+            invalidateSeekbar();
         }
 
         @Override
@@ -117,6 +115,17 @@ public final class CustomSeekbarThumbPatch {
     @Nullable
     private static String loadedFileName;
 
+    static {
+        // The seekbar draws again when its layout or the video time changes, but not when only
+        // the player type changes, so a paused video could keep the thumb size of the last type.
+        PlayerType.getOnChange().addObserver(type -> {
+            if (Settings.CUSTOM_SEEKBAR_THUMB.get()
+                    && Settings.CUSTOM_SEEKBAR_THUMB_SEPARATE_FULLSCREEN.get()) {
+                invalidateSeekbar();
+            }
+        });
+    }
+
     private CustomSeekbarThumbPatch() {}
 
     @SuppressWarnings("SameReturnValue")
@@ -129,7 +138,7 @@ public final class CustomSeekbarThumbPatch {
      * Each call loads a new drawable, as a drawable can only be in one view.
      * An animated image is started, and must be stopped when it is not used anymore.
      *
-     * @return The custom thumb with the size it has in the player seekbar,
+     * @return The custom thumb with the size it has in the player seekbar outside fullscreen,
      *         or null if no custom thumb is used.
      */
     @Nullable
@@ -267,12 +276,19 @@ public final class CustomSeekbarThumbPatch {
         canvas.drawCircle(cx, cy, radius, paint);
     }
 
+    private static ThumbScaleType getPlayerScaleType() {
+        return Settings.CUSTOM_SEEKBAR_THUMB_SEPARATE_FULLSCREEN.get()
+                && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_FULLSCREEN
+                ? Settings.CUSTOM_SEEKBAR_THUMB_FULLSCREEN_SCALE_TYPE.get()
+                : Settings.CUSTOM_SEEKBAR_THUMB_SCALE_TYPE.get();
+    }
+
     private static void drawThumb(Canvas canvas, Drawable thumb, float cx, float cy, float radius) {
         final int width = thumb.getIntrinsicWidth();
         final int height = thumb.getIntrinsicHeight();
 
         float scale = 1;
-        if (Settings.CUSTOM_SEEKBAR_THUMB_SCALE_TYPE.get() == ThumbScaleType.FIT_SEEKBAR) {
+        if (getPlayerScaleType() == ThumbScaleType.FIT_SEEKBAR) {
             scale = radius * FIT_SEEKBAR_HEIGHT_TO_RADIUS / height;
         }
         scale = Math.min(scale, (float) Dim.dp(MAX_THUMB_SIZE_DP) / Math.max(width, height));
@@ -421,7 +437,10 @@ public final class CustomSeekbarThumbPatch {
      */
     public static void reloadThumb() {
         loadedFileName = null;
+        invalidateSeekbar();
+    }
 
+    private static void invalidateSeekbar() {
         View view = seekbarViewRef.get();
         if (view != null) {
             view.postInvalidate();

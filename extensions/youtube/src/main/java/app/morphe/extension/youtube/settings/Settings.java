@@ -1145,6 +1145,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting CUSTOM_SEEKBAR_THUMB = new BooleanSetting("morphe_custom_seekbar_thumb", FALSE);
     public static final StringSetting CUSTOM_SEEKBAR_THUMB_FILE = new StringSetting("morphe_custom_seekbar_thumb_file", "", parent(CUSTOM_SEEKBAR_THUMB));
     public static final EnumSetting<ThumbScaleType> CUSTOM_SEEKBAR_THUMB_SCALE_TYPE = new EnumSetting<>("morphe_custom_seekbar_thumb_scale_type", ThumbScaleType.FIT_SEEKBAR, parent(CUSTOM_SEEKBAR_THUMB));
+    public static final BooleanSetting CUSTOM_SEEKBAR_THUMB_SEPARATE_FULLSCREEN = new BooleanSetting("morphe_custom_seekbar_thumb_separate_fullscreen", FALSE, parent(CUSTOM_SEEKBAR_THUMB));
+    public static final EnumSetting<ThumbScaleType> CUSTOM_SEEKBAR_THUMB_FULLSCREEN_SCALE_TYPE = new EnumSetting<>("morphe_custom_seekbar_thumb_fullscreen_scale_type", ThumbScaleType.ORIGINAL, parentsAll(CUSTOM_SEEKBAR_THUMB, CUSTOM_SEEKBAR_THUMB_SEPARATE_FULLSCREEN));
 
     // Shorts
     public static final BooleanSetting DISABLE_SHORTS_HORIZONTAL_SWIPING = new BooleanSetting("morphe_disable_shorts_horizontal_swiping", FALSE, true);
