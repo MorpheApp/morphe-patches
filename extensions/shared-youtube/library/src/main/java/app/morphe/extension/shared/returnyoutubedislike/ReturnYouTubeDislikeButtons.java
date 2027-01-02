@@ -810,7 +810,8 @@ public final class ReturnYouTubeDislikeButtons {
                 host.post(() -> addCountToUnlabeledLikeButton(host));
             }
             if ((!drawnByElement && !TextUtils.equals(current, label) && !TextUtils.equals(current, spokenLabel))
-                    || (hasOwnLabel() && !beside)) {
+                    || (hasOwnLabel() && !beside)
+                    || ActionBarCountVisibility.isCompactCountHidden(dislikeCountHidden, beside)) {
                 return;
             }
             String text = getText();

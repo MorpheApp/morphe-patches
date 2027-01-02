@@ -21,6 +21,12 @@ public class ActionBarCountVisibilityTest {
         assertFalse(ActionBarCountVisibility.isHidden(false, false, false));
     }
 
+    @Test public void compactBarHidesLikesTooWideBarKeepsThem() {
+        assertTrue(ActionBarCountVisibility.isCompactCountHidden(true, false));
+        assertFalse(ActionBarCountVisibility.isCompactCountHidden(true, true));
+        assertFalse(ActionBarCountVisibility.isCompactCountHidden(false, false));
+    }
+
     @Test public void hideLikeCountRemainsIndependent() {
         assertTrue(ActionBarCountVisibility.isHidden(true, true, false));
         assertFalse(ActionBarCountVisibility.isHidden(false, true, false));
