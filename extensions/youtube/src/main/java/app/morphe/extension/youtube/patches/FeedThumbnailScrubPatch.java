@@ -108,6 +108,8 @@ public final class FeedThumbnailScrubPatch {
     private static final int SIDE_CORNER_RADIUS_DP = 8;
     private static final int CLIPPED_IMAGE_WIDTH_TOLERANCE_DP = 8;
 
+    private static final long STILLS_REFRESH_DELAY_MS = 1_500L;
+
     private static final long MAXIMIZE_SEEK_RETRY_FIRST_DELAY_MS = 350L;
     private static final long MAXIMIZE_SEEK_RETRY_SECOND_DELAY_MS = 850L;
     private static final long MAXIMIZE_SEEK_DRIFT_TOLERANCE_MS = 3_000L;
@@ -437,31 +439,9 @@ public final class FeedThumbnailScrubPatch {
     }
 
     /**
-     * Shows the storyboard frame of the selected time, once the storyboard is known.
+     * @param stills The result to replace if YouTube now has a storyboard, or null for the first request.
      */
-    private static void requestSelectedFrame(int sessionId) {
-        StoryboardLevel level = activeLevel;
-        if (level == null) {
-            return;
-        }
-        // The card may not show a duration. Map the stills by position in that case too.
-        final long totalDurationMs = level.isSampled() ? 1000L : activeDurationSeconds * 1000L;
-        final long targetTimeMs = totalDurationMs > 0
-                ? Math.round(activeFraction * totalDurationMs)
-                : Math.round(activeFraction * Math.max(1, level.frameCount() - 1) * Math.max(1, level.intervalMs()));
-        requestFrameAtTime(sessionId, level, targetTimeMs, totalDurationMs);
-    }
-
-    // A pending fetch belongs to the video, but its delayed retry belongs to just one hold.
-    static boolean acceptsSpec(String videoId, @Nullable String currentVideoId, boolean scrubbing) {
-        return scrubbing && videoId.equals(currentVideoId);
-    }
-
-    static boolean canRefresh(int sessionId, int currentSessionId, boolean cancelling) {
-        return sessionId == currentSessionId && !cancelling;
-    }
-
-    private static void requestSpecAsync(String videoId, @Nullable SpecResult stillsToRefresh) {
+    private static void requestSpecAsync(String videoId, @Nullable SpecResult stills) {
         final long nowMs = System.currentTimeMillis();
         if (!FeedThumbnailStoryboard.beginSpecFetch(videoId, nowMs)) {
             // A fetch of an earlier scrub of the same video gives its result to this scrub when it ends.
@@ -473,10 +453,13 @@ public final class FeedThumbnailScrubPatch {
         }
         final float fraction = activeFraction;
         Utils.runOnBackgroundThread(() -> {
-            SpecResult fetched = stillsToRefresh;
+            // If the refresh fails then the thumbnails stay.
+            SpecResult fetched = stills;
             try {
-                fetched = FeedThumbnailStoryboard.fetchSpecNetwork(videoId, System.currentTimeMillis(),
-                        Utils.getContext().getCacheDir(), fraction, stillsToRefresh);
+                final long requestTimeMs = System.currentTimeMillis();
+                fetched = stills == null
+                        ? FeedThumbnailStoryboard.fetchSpecNetwork(videoId, requestTimeMs, fraction)
+                        : FeedThumbnailStoryboard.refreshStills(videoId, requestTimeMs, stills);
             } catch (Exception ex) {
                 RequestErrors.log("Storyboard spec request for " + videoId, ex);
             } finally {
@@ -484,17 +467,20 @@ public final class FeedThumbnailScrubPatch {
             }
             SpecResult result = fetched;
             Utils.runOnMainThread(() -> {
-                if (!acceptsSpec(videoId, activeVideoId, activeScrubbing)) return;
+                // The result is also used if the same video is held again before the request ends.
+                if (!activeScrubbing || !videoId.equals(activeVideoId)) {
+                    return;
+                }
                 if (result != null) {
                     final int sessionId = activeSessionId.get();
                     onSpecReady(sessionId, result);
-                    if (result.shouldRefresh(stillsToRefresh)) {
-                        // Keep the stills visible and only retry during this hold.
+                    if (stills == null && result.hasOnlyStills()) {
+                        // Try once more, but only if this hold still continues.
                         Utils.runOnMainThreadDelayed(() -> {
-                            if (canRefresh(sessionId, activeSessionId.get(), activeInCancelZone)) {
+                            if (sessionId == activeSessionId.get()) {
                                 requestSpecAsync(videoId, result);
                             }
-                        }, 1500);
+                        }, STILLS_REFRESH_DELAY_MS);
                     }
                 } else if (activeOverlay != null) {
                     activeOverlay.setLoading(false);
@@ -532,8 +518,15 @@ public final class FeedThumbnailScrubPatch {
         requestSelectedFrame(sessionId);
     }
 
-    private static void requestFrameAtTime(int sessionId, StoryboardLevel level, long timeMs, long totalDurationMs) {
-        FrameLocation location = level.frameAt(timeMs, totalDurationMs);
+    /**
+     * Shows the storyboard frame of the selected time, once the storyboard is known.
+     */
+    private static void requestSelectedFrame(int sessionId) {
+        StoryboardLevel level = activeLevel;
+        if (level == null) {
+            return;
+        }
+        FrameLocation location = level.frameAtFraction(activeFraction, activeDurationSeconds);
         if (location.frameIndex() == lastRequestedFrameIndex
                 && location.sheetUrl().equals(lastRequestedSheetUrl)) {
             return;
@@ -560,11 +553,10 @@ public final class FeedThumbnailScrubPatch {
             }
             return;
         }
-        fetchSheetAsync(sessionId, sheetUrl);
+        fetchSheetAsync(sheetUrl);
     }
 
-    private static void fetchSheetAsync(int sessionId, String sheetUrl) {
-        String videoId = activeVideoId;
+    private static void fetchSheetAsync(String sheetUrl) {
         Utils.runOnBackgroundThread(() -> {
             byte[] downloaded = null;
             try {
@@ -574,15 +566,11 @@ public final class FeedThumbnailScrubPatch {
             } finally {
                 FeedThumbnailStoryboard.finishSheetFetch(sheetUrl, downloaded, System.currentTimeMillis());
             }
-            final boolean ok = downloaded != null;
+            // Show the selected frame if it is in this image, or stop showing that it loads if the image failed.
+            // The selection can have changed since, to another time or video.
             Utils.runOnMainThread(() -> {
-                if (!activeScrubbing || (sessionId != activeSessionId.get() && (videoId == null || !videoId.equals(activeVideoId)))) {
-                    return;
-                }
-                if (ok) {
+                if (activeScrubbing) {
                     requestSelectedFrame(activeSessionId.get());
-                } else if (activeOverlay != null) {
-                    activeOverlay.setLoading(false);
                 }
             });
         });
@@ -594,10 +582,8 @@ public final class FeedThumbnailScrubPatch {
             return;
         }
         String neighborUrl = level.buildSheetUrl(neighborIndex);
-        // A drag may reach this sheet before it arrives. Refresh the selected
-        // frame on completion even if the finger has stopped moving.
         if (FeedThumbnailStoryboard.beginSheetFetch(neighborUrl, System.currentTimeMillis())) {
-            fetchSheetAsync(activeSessionId.get(), neighborUrl);
+            fetchSheetAsync(neighborUrl);
         }
     }
 

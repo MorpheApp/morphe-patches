@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6213
+ * https://github.com/MorpheApp/morphe-patches/pull/7438
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -16,18 +17,10 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.Closeable;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
-import java.net.Inet4Address;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.Proxy;
-import java.net.ProxySelector;
-import java.net.Socket;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
@@ -42,13 +35,12 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLSocketFactory;
-
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.innertube.utils.RequestLocale;
+import app.morphe.extension.shared.requests.PreferIpv4SocketFactory;
+import app.morphe.extension.shared.requests.RequestErrors;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.UrlEncoding;
 import app.morphe.extension.shared.utils.AtomicFiles;
@@ -87,11 +79,19 @@ final class FeedThumbnailStoryboard {
 
     private static final int MAX_CACHED_SPECS = 16;
     static final long SPEC_TTL_MS = 6 * 60 * 60 * 1000L;
+    private static final String SPEC_CACHE_FILE_NAME = "feed_storyboards.json";
     static final int MAX_CACHED_SHEET_BYTES = 2 * 1024 * 1024;
     private static final long NO_STORYBOARD_TTL_MS = 5 * 60 * 1000L;
     static final long SPEC_FAILURE_COOLDOWN_MS = 15_000L;
     static final long SHEET_FAILURE_COOLDOWN_MS = 10_000L;
     private static final int MAX_COOLDOWN_ENTRIES = 64;
+
+    private static final String LOGIN_REQUIRED_STATUS = "LOGIN_REQUIRED";
+
+    /** Every video has three public thumbnails, from about a quarter, half and three quarters of the video. */
+    private static final int STILL_COUNT = 3;
+    private static final int STILL_WIDTH = 320;
+    private static final int STILL_HEIGHT = 180;
 
     private static final Pattern DURATION_DIGITS_PATTERN =
             Pattern.compile("(\\d{1,2})(?:[:.](\\d{2}))(?:[:.](\\d{2}))?$");
@@ -141,9 +141,32 @@ final class FeedThumbnailStoryboard {
             String fileNamePattern,
             @Nullable String sigh
     ) {
-        // Public stills are separate, unsigned thumbnails, not time-accurate storyboard frames.
-        boolean isSampled() {
+        /**
+         * The public thumbnails of a video. Each is an image of its own, and none needs a signature.
+         */
+        static StoryboardLevel ofStills(String videoId) {
+            return new StoryboardLevel("https://i.ytimg.com/vi/" + videoId + "/mq", 0,
+                    STILL_WIDTH, STILL_HEIGHT, STILL_COUNT, 1, 1, 0, "", null);
+        }
+
+        boolean isStills() {
             return sigh == null;
+        }
+
+        boolean hasMoreFramesThanStills() {
+            return frameCount > STILL_COUNT;
+        }
+
+        /**
+         * @param fraction        Position in the video from 0 to 1.
+         * @param durationSeconds Length of the video, or 0 if not known.
+         */
+        FrameLocation frameAtFraction(float fraction, int durationSeconds) {
+            // Without a duration the frames are spread evenly over the video.
+            final long totalDurationMs = durationSeconds > 0
+                    ? durationSeconds * 1000L
+                    : frameCount * (intervalMs > 0 ? intervalMs : 1000L);
+            return frameAt(Math.round((double) fraction * totalDurationMs), totalDurationMs);
         }
 
         FrameLocation frameAt(long timeMs, long totalDurationMs) {
@@ -174,7 +197,7 @@ final class FeedThumbnailStoryboard {
         }
 
         String buildSheetUrl(int sheetIndex) {
-            if (isSampled()) {
+            if (isStills()) {
                 return baseUrl + (sheetIndex + 1) + ".jpg";
             }
             String resolved = baseUrl
@@ -199,7 +222,7 @@ final class FeedThumbnailStoryboard {
 
         int adjacentPrefetchSheetIndex(int frameIndex) {
             final int totalSheets = totalSheetCount();
-            if (isSampled() || totalSheets <= 1) {
+            if (isStills() || totalSheets <= 1) {
                 return -1;
             }
             final int framesPerSheet = columns * rows;
@@ -226,8 +249,8 @@ final class FeedThumbnailStoryboard {
             return level != null;
         }
 
-        boolean shouldRefresh(@Nullable SpecResult previous) {
-            return previous == null && level != null && level.isSampled();
+        boolean hasOnlyStills() {
+            return level != null && level.isStills();
         }
     }
 
@@ -363,12 +386,15 @@ final class FeedThumbnailStoryboard {
         }
     }
 
+    /**
+     * @return The selected time, marked as approximate if the level has only the public thumbnails.
+     */
     static String formatScrubPosition(@Nullable StoryboardLevel level, int seconds, int duration) {
         if (duration <= 0) {
             return "--:--";
         }
         String time = formatTimestamp(seconds);
-        return level != null && level.isSampled() ? "≈ " + time : time;
+        return level != null && level.isStills() ? "≈ " + time : time;
     }
 
     static String formatTimestamp(int totalSeconds) {
@@ -492,6 +518,12 @@ final class FeedThumbnailStoryboard {
                 || host.equals("youtube.com") || host.endsWith(".youtube.com");
     }
 
+    private static boolean isExpired(long fetchedAtMs, long ttlMs, long nowMs) {
+        final long ageMs = nowMs - fetchedAtMs;
+        // The age is negative if the clock was set back.
+        return ageMs < 0 || ageMs >= ttlMs;
+    }
+
     @Nullable
     static SpecResult getCachedSpec(String videoId, long nowMs) {
         synchronized (cacheLock) {
@@ -499,9 +531,15 @@ final class FeedThumbnailStoryboard {
             if (cached == null) {
                 return null;
             }
-            long age = nowMs - cached.fetchedAtMs;
-            if (age < 0 || age >= SPEC_TTL_MS || (cached.level == null ? age > NO_STORYBOARD_TTL_MS
-                    : cached.level.isSampled() && age >= SPEC_FAILURE_COOLDOWN_MS)) {
+            final long ttlMs;
+            if (!cached.hasStoryboard()) {
+                ttlMs = NO_STORYBOARD_TTL_MS;
+            } else if (cached.hasOnlyStills()) {
+                ttlMs = SPEC_FAILURE_COOLDOWN_MS;
+            } else {
+                ttlMs = SPEC_TTL_MS;
+            }
+            if (isExpired(cached.fetchedAtMs, ttlMs, nowMs)) {
                 specCache.remove(videoId);
                 return null;
             }
@@ -585,7 +623,7 @@ final class FeedThumbnailStoryboard {
                     sheetCacheTotalBytes -= eldest.getValue().length;
                     iterator.remove();
                 }
-            } else if (bytes == null) {
+            } else {
                 putBoundedCooldown(sheetFailureUntilMs, sheetUrl, nowMs + SHEET_FAILURE_COOLDOWN_MS);
             }
         }
@@ -621,63 +659,96 @@ final class FeedThumbnailStoryboard {
         }
     }
 
-    // Store only public storyboard specs, never titles, descriptions or account data.
-    // This runs on the spec worker, outside the lock used by touch events.
-    private static JSONArray readSpecs(File file) {
-        if (file.isFile() && file.length() <= MAX_SPEC_RESPONSE_BYTES) {
-            try {
-                return new JSONArray(StreamUtils.readText(file));
-            } catch (IOException | JSONException ex) {
-                Logger.printDebug(() -> "Unreadable storyboard cache: " + ex);
+    /**
+     * @return The file with the storyboards of the last videos, or null while incognito.
+     */
+    @Nullable
+    static File getSpecCacheFile() {
+        return AuthUtils.isIncognito()
+                ? null
+                : new File(Utils.getContext().getCacheDir(), SPEC_CACHE_FILE_NAME);
+    }
+
+    private static JSONArray readSpecs(File cacheFile) {
+        try {
+            if (cacheFile.exists()) {
+                return new JSONArray(StreamUtils.readText(cacheFile));
             }
+        } catch (IOException | JSONException ex) {
+            Logger.printException(() -> "readSpecs failure", ex);
         }
         return new JSONArray();
     }
 
-    private static synchronized void rememberSpec(File file, String videoId, JSONObject response, SpecResult result) {
-        if (!videoId.equals(JsonUtils.findString(response, "videoDetails", "videoId")) || result.durationSeconds <= 0
-                || result.level == null || result.level.frameCount <= 3 || AuthUtils.isIncognito()) return;
+    /**
+     * Saves only the storyboard and the duration, and nothing else of the video or the account.
+     */
+    private static synchronized void saveSpec(@Nullable File cacheFile, String videoId,
+                                              JSONObject response, SpecResult result) {
+        // Incognito mode can be turned on while the request runs.
+        if (cacheFile == null || AuthUtils.isIncognito()
+                || result.level == null || !result.level.hasMoreFramesThanStills() || result.durationSeconds <= 0
+                || !"OK".equals(getPlayabilityStatus(response))
+                || !videoId.equals(JsonUtils.findString(response, "videoDetails", "videoId"))) {
+            return;
+        }
         try {
-            String spec = JsonUtils.findString(response, "storyboards", "playerStoryboardSpecRenderer", "spec");
-            JSONArray saved = new JSONArray().put(new JSONObject().put("id", videoId).put("spec", spec)
-                    .put("duration", result.durationSeconds).put("time", result.fetchedAtMs));
-            for (JSONObject entry : JsonUtils.objects(readSpecs(file))) {
-                if (saved.length() == MAX_CACHED_SPECS) break;
-                if (videoId.equals(entry.optString("id"))) continue;
-                // Requests are timestamped at start and may finish out of order.
-                if (result.fetchedAtMs - entry.optLong("time") < SPEC_TTL_MS) saved.put(entry);
+            JSONArray saved = new JSONArray().put(new JSONObject()
+                    .put("id", videoId)
+                    .put("spec", findSpec(response))
+                    .put("duration", result.durationSeconds)
+                    .put("time", result.fetchedAtMs));
+            for (JSONObject entry : JsonUtils.objects(readSpecs(cacheFile))) {
+                if (saved.length() == MAX_CACHED_SPECS) {
+                    break;
+                }
+                // Requests can end in another order than they started, so an entry can be newer than this result.
+                if (!videoId.equals(entry.optString("id"))
+                        && result.fetchedAtMs - entry.optLong("time") < SPEC_TTL_MS) {
+                    saved.put(entry);
+                }
             }
-            AtomicFiles.writeText(file, saved.toString());
+            AtomicFiles.writeText(cacheFile, saved.toString());
         } catch (IOException | JSONException ex) {
-            Logger.printDebug(() -> "Could not cache storyboard: " + ex);
+            Logger.printException(() -> "saveSpec failure", ex);
         }
     }
 
+    /**
+     * @return The saved storyboard, or null if there is none or if its images are no longer available.
+     */
     @Nullable
-    private static SpecResult recoverSpec(File file, String videoId, long nowMs, float fraction) {
-        for (JSONObject entry : JsonUtils.objects(readSpecs(file))) {
-            if (!videoId.equals(entry.optString("id"))) continue;
-            long time = entry.optLong("time");
-            int duration = entry.optInt("duration");
-            if (time > nowMs || nowMs - time >= SPEC_TTL_MS || duration <= 0) return null;
+    private static SpecResult loadSavedSpec(@Nullable File cacheFile, String videoId, long nowMs, float fraction) {
+        if (cacheFile == null || AuthUtils.isIncognito()) {
+            return null;
+        }
+        for (JSONObject entry : JsonUtils.objects(readSpecs(cacheFile))) {
+            if (!videoId.equals(entry.optString("id"))) {
+                continue;
+            }
+            final long fetchedAtMs = entry.optLong("time");
+            final int durationSeconds = entry.optInt("duration");
             StoryboardLevel level = parseSpec(entry.optString("spec"));
-            if (level == null || level.frameCount <= 3) return null;
+            if (level == null || isExpired(fetchedAtMs, SPEC_TTL_MS, nowMs)) {
+                return null;
+            }
 
-            // A saved URL can expire independently. Check the selected sheet before
-            // replacing the three stills and reuse its bytes for the first draw.
-            long total = duration * 1000L;
-            String url = level.frameAt(Math.round(fraction * total), total).sheetUrl();
-            if (beginSheetFetch(url, nowMs)) {
+            // The signature of the images can expire earlier, so get the selected image first.
+            // It is then also ready to be shown.
+            String sheetUrl = level.frameAtFraction(fraction, durationSeconds).sheetUrl();
+            if (beginSheetFetch(sheetUrl, nowMs)) {
                 byte[] bytes = null;
                 try {
-                    bytes = fetchSheetNetwork(url);
+                    bytes = fetchSheetNetwork(sheetUrl);
                 } catch (IOException ex) {
-                    Logger.printDebug(() -> "Saved storyboard unavailable: " + ex.getMessage());
+                    RequestErrors.log("Saved storyboard sheet request", ex);
                 } finally {
-                    finishSheetFetch(url, bytes, nowMs);
+                    finishSheetFetch(sheetUrl, bytes, System.currentTimeMillis());
                 }
             }
-            return getCachedSheet(url) == null ? null : new SpecResult(level, duration, List.of(), time);
+            return getCachedSheet(sheetUrl) == null
+                    ? null
+                    : new SpecResult(level, durationSeconds, List.of(), fetchedAtMs);
         }
         return null;
     }
@@ -685,84 +756,99 @@ final class FeedThumbnailStoryboard {
     /**
      * Fetches storyboard metadata for {@code videoId} using an anonymous InnerTube request.
      * Requests the WEB spec first to unlock L3 (320x180) storyboards, falling back to ANDROID
-     * if WEB has no frames. Must be called off the main thread.
+     * if WEB has no storyboard. If both require a sign in then this uses a storyboard saved earlier,
+     * or else the public thumbnails. Must be called off the main thread.
+     *
+     * @param fraction Selected position in the video from 0 to 1.
      */
-    static SpecResult fetchSpecNetwork(String videoId, long nowMs) throws IOException, JSONException {
-        return fetchSpecNetwork(videoId, nowMs, null, 0);
-    }
-
-    static SpecResult fetchSpecNetwork(String videoId, long nowMs, @Nullable File cacheDir, float fraction)
-            throws IOException, JSONException {
-        return fetchSpecNetwork(videoId, nowMs, cacheDir, fraction, null);
-    }
-
-    // During a continuing hold, make just one more WEB request. A failed
-    // refresh must leave the visible stills and their original expiry intact.
-    static SpecResult fetchSpecNetwork(String videoId, long nowMs, @Nullable File cacheDir, float fraction,
-                                       @Nullable SpecResult stillsToRefresh) throws IOException, JSONException {
-        File cache = cacheDir == null || AuthUtils.isIncognito() || !VideoInformation.isVideoId(videoId)
-                ? null : new File(cacheDir, "feed_storyboards.json");
+    static SpecResult fetchSpecNetwork(String videoId, long nowMs, float fraction) throws IOException, JSONException {
+        File cacheFile = getSpecCacheFile();
         Locale locale = safeAppLocale();
         Exception webFailure = null;
-        boolean webLoginRequired = false;
+        boolean webRequiresLogin = false;
+        // Used only if ANDROID has no storyboard either.
         SpecResult webDetails = null;
         try {
-            JSONObject webResponse = executePlayerRequest(
-                    buildWebPayload(videoId, locale, nowMs),
-                    "1",
-                    WEB_CLIENT_VERSION,
-                    WEB_USER_AGENT
-            );
-            SpecResult webResult = parsePlayerStoryboardResponse(webResponse, nowMs);
-            String status = playabilityStatus(webResponse);
-            webLoginRequired = "LOGIN_REQUIRED".equals(status);
-            if (stillsToRefresh != null && (!"OK".equals(status) || webResult.level == null
-                    || webResult.level.frameCount <= 3)) return stillsToRefresh;
-            if (webResult.hasStoryboard()) {
-                if (cache != null && "OK".equals(status)) rememberSpec(cache, videoId, webResponse, webResult);
-                return webResult;
+            JSONObject response = requestWebPlayer(videoId, locale, nowMs);
+            SpecResult result = parsePlayerStoryboardResponse(response, nowMs);
+            if (result.hasStoryboard()) {
+                saveSpec(cacheFile, videoId, response, result);
+                return result;
             }
-            if ("OK".equals(status) && webResult.durationSeconds > 0) webDetails = webResult;
+            String status = getPlayabilityStatus(response);
+            webRequiresLogin = LOGIN_REQUIRED_STATUS.equals(status);
+            if ("OK".equals(status) && result.durationSeconds() > 0) {
+                webDetails = result;
+            }
         } catch (IOException | JSONException ex) {
-            if (stillsToRefresh != null) return stillsToRefresh;
             webFailure = ex;
             Logger.printDebug(() -> "WEB storyboard request fell back to ANDROID: " + ex.getMessage());
         }
 
+        SpecResult androidResult;
         try {
             String androidVersion = safeAppVersion();
-            JSONObject androidResponse = executePlayerRequest(
+            JSONObject response = executePlayerRequest(
                     buildAndroidPayload(videoId, locale, androidVersion),
                     "3",
                     androidVersion,
                     buildUserAgent(androidVersion)
             );
-            SpecResult result = parsePlayerStoryboardResponse(androidResponse, nowMs);
-            if (webDetails != null && !result.hasStoryboard()) return webDetails;
-            if (cache != null && "OK".equals(playabilityStatus(androidResponse))) {
-                rememberSpec(cache, videoId, androidResponse, result);
+            androidResult = parsePlayerStoryboardResponse(response, nowMs);
+            if (androidResult.hasStoryboard()) {
+                saveSpec(cacheFile, videoId, response, androidResult);
+                return androidResult;
             }
-            if (webLoginRequired && !result.hasStoryboard()
-                    && "LOGIN_REQUIRED".equals(playabilityStatus(androidResponse))
-                    && VideoInformation.isVideoId(videoId)) {
-                if (cache != null && !AuthUtils.isIncognito()) {
-                    SpecResult recovered = recoverSpec(cache, videoId, nowMs, fraction);
-                    if (recovered != null) return recovered;
-                }
-                // Both anonymous clients can be asked to sign in even for public videos.
-                // Use only the three public stills until the next metadata retry.
-                StoryboardLevel stills = new StoryboardLevel("https://i.ytimg.com/vi/" + videoId + "/mq",
-                        0, 320, 180, 3, 1, 1, 0, "", null);
-                return new SpecResult(stills, result.durationSeconds(), result.chapters(), nowMs);
+            if (webDetails != null) {
+                return webDetails;
             }
-            return result;
+            if (!webRequiresLogin || !LOGIN_REQUIRED_STATUS.equals(getPlayabilityStatus(response))) {
+                return androidResult;
+            }
         } catch (IOException | JSONException ex) {
-            if (webDetails != null) return webDetails;
+            if (webDetails != null) {
+                RequestErrors.log("ANDROID storyboard request for " + videoId, ex);
+                return webDetails;
+            }
             if (webFailure != null) {
                 ex.addSuppressed(webFailure);
             }
             throw ex;
         }
+
+        // YouTube can require a sign in for public videos too.
+        SpecResult saved = loadSavedSpec(cacheFile, videoId, nowMs, fraction);
+        return saved != null
+                ? saved
+                : new SpecResult(StoryboardLevel.ofStills(videoId), androidResult.durationSeconds(),
+                        androidResult.chapters(), nowMs);
+    }
+
+    /**
+     * Asks WEB once more for the storyboard of a video that has only the public thumbnails.
+     * Must be called off the main thread.
+     *
+     * @return The storyboard, or {@code stills} if there still is none.
+     */
+    static SpecResult refreshStills(String videoId, long nowMs, SpecResult stills) throws IOException, JSONException {
+        File cacheFile = getSpecCacheFile();
+        JSONObject response = requestWebPlayer(videoId, safeAppLocale(), nowMs);
+        SpecResult result = parsePlayerStoryboardResponse(response, nowMs);
+        if (result.level == null || !result.level.hasMoreFramesThanStills()) {
+            return stills;
+        }
+        saveSpec(cacheFile, videoId, response, result);
+        return result;
+    }
+
+    private static JSONObject requestWebPlayer(String videoId, Locale locale, long nowMs)
+            throws IOException, JSONException {
+        return executePlayerRequest(
+                buildWebPayload(videoId, locale, nowMs),
+                "1",
+                WEB_CLIENT_VERSION,
+                WEB_USER_AGENT
+        );
     }
 
     static int computeSignatureTimestamp(long nowMs) {
@@ -806,12 +892,8 @@ final class FeedThumbnailStoryboard {
             String userAgent
     ) throws IOException, JSONException {
         HttpURLConnection connection = Requester.openConnection(PLAYER_STORYBOARD_URL);
-        // Both anonymous metadata clients can lose storyboards on IPv6.
-        // Leave image downloads and all proxy transports on their original route.
-        if (connection instanceof HttpsURLConnection https
-                && !https.usingProxy() && isDirect(ProxySelector.getDefault())) {
-            https.setSSLSocketFactory(new StoryboardSocketFactory(https.getSSLSocketFactory()));
-        }
+        // For the same public video YouTube can require a sign in over IPv6, but not over IPv4.
+        PreferIpv4SocketFactory.apply(connection);
         connection.setRequestMethod("POST");
         connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
         connection.setReadTimeout(READ_TIMEOUT_MS);
@@ -836,87 +918,14 @@ final class FeedThumbnailStoryboard {
         }
     }
 
-    static boolean isDirect(@Nullable ProxySelector selector) {
-        return selector == null || List.of(Proxy.NO_PROXY).equals(selector.select(URI.create(PLAYER_STORYBOARD_URL)));
+    @Nullable
+    private static String getPlayabilityStatus(JSONObject response) {
+        return JsonUtils.findString(response, "playabilityStatus", "status");
     }
 
-    // Some dual-stack networks only return the full storyboard on IPv4.
-    // Android connects TCP before wrapping it in TLS. Keep that connection available
-    // until IPv4 connects, and leave TLS and hostname verification to the platform.
-    static class StoryboardSocketFactory extends SSLSocketFactory {
-        private final SSLSocketFactory delegate;
-
-        StoryboardSocketFactory(SSLSocketFactory delegate) {
-            this.delegate = delegate;
-        }
-
-        // Android keys pooled HTTPS connections by the TLS factory. Keep this
-        // route separate from normal requests, but reuse it across thumbnails.
-        @Override public boolean equals(Object obj) {
-            return obj instanceof StoryboardSocketFactory other && getClass() == other.getClass()
-                    && delegate == other.delegate;
-        }
-
-        @Override public int hashCode() {
-            return System.identityHashCode(delegate);
-        }
-
-        InetAddress[] resolve(String host) throws IOException {
-            return InetAddress.getAllByName(host);
-        }
-
-        @Nullable
-        static Inet4Address alternate(InetAddress peer, InetAddress[] addresses) {
-            Inet4Address ipv4 = null;
-            boolean direct = false;
-            for (InetAddress address : addresses) {
-                if (address.equals(peer)) direct = true;
-                if (ipv4 == null && address instanceof Inet4Address v4) ipv4 = v4;
-            }
-            return direct ? ipv4 : null;
-        }
-
-        @Override
-        public Socket createSocket(Socket socket, String host, int port, boolean autoClose) throws IOException {
-            if (autoClose && socket.getInetAddress() instanceof Inet6Address peer && socket.getPort() == port) {
-                Socket other = new Socket();
-                try {
-                    Inet4Address ipv4 = alternate(peer, resolve(host));
-                    if (ipv4 != null) {
-                        other.connect(new InetSocketAddress(ipv4, port), 1500);
-                        other.setSoTimeout(socket.getSoTimeout());
-                        Socket tls = delegate.createSocket(other, host, port, true);
-                        closeQuietly(socket);
-                        return tls;
-                    }
-                } catch (IOException ex) {
-                    Logger.printDebug(() -> "Storyboard IPv4 unavailable: " + ex.getMessage());
-                }
-                closeQuietly(other);
-            }
-            return delegate.createSocket(socket, host, port, autoClose);
-        }
-
-        @Override public String[] getDefaultCipherSuites() { return delegate.getDefaultCipherSuites(); }
-        @Override public String[] getSupportedCipherSuites() { return delegate.getSupportedCipherSuites(); }
-        @Override public Socket createSocket() throws IOException { return delegate.createSocket(); }
-        @Override public Socket createSocket(String host, int port) throws IOException {
-            return delegate.createSocket(host, port);
-        }
-        @Override public Socket createSocket(String host, int port, InetAddress local, int localPort) throws IOException {
-            return delegate.createSocket(host, port, local, localPort);
-        }
-        @Override public Socket createSocket(InetAddress host, int port) throws IOException {
-            return delegate.createSocket(host, port);
-        }
-        @Override public Socket createSocket(InetAddress host, int port, InetAddress local, int localPort) throws IOException {
-            return delegate.createSocket(host, port, local, localPort);
-        }
-    }
-
-    private static String playabilityStatus(JSONObject response) {
-        JSONObject playability = response.optJSONObject("playabilityStatus");
-        return playability == null ? "" : playability.optString("status");
+    @Nullable
+    private static String findSpec(JSONObject response) {
+        return JsonUtils.findString(response, "storyboards", "playerStoryboardSpecRenderer", "spec");
     }
 
     static SpecResult parsePlayerStoryboardResponse(JSONObject response, long nowMs) {
@@ -927,9 +936,8 @@ final class FeedThumbnailStoryboard {
             durationSeconds = Math.max(0, parseNonNegativeInt(videoDetails.optString("lengthSeconds", "0")));
             shortDescription = videoDetails.optString("shortDescription", null);
         }
-        String spec = JsonUtils.findString(response, "storyboards", "playerStoryboardSpecRenderer", "spec");
         List<Chapter> chapters = parseChapters(shortDescription, durationSeconds);
-        return new SpecResult(parseSpec(spec), durationSeconds, chapters, nowMs);
+        return new SpecResult(parseSpec(findSpec(response)), durationSeconds, chapters, nowMs);
     }
 
     static List<Chapter> parseChapters(@Nullable String shortDescription, int durationSeconds) {
@@ -1054,12 +1062,12 @@ final class FeedThumbnailStoryboard {
         }
     }
 
-    private static void closeQuietly(@Nullable Closeable stream) {
+    private static void closeQuietly(@Nullable InputStream stream) {
         if (stream != null) {
             try {
                 stream.close();
             } catch (IOException ex) {
-                Logger.printDebug(() -> "Failed to close storyboard resource: " + ex.getMessage());
+                Logger.printDebug(() -> "Failed to close storyboard error stream: " + ex.getMessage());
             }
         }
     }
