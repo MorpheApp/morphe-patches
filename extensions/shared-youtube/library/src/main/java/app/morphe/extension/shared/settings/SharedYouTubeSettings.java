@@ -242,6 +242,12 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final BooleanSetting DISCORD_RPC_LINK_TITLE = new BooleanSetting("morphe_discord_rpc_link_title", TRUE, false, parent(DISCORD_RPC_ENABLED));
     public static final BooleanSetting DISCORD_RPC_LINK_AUTHOR = new BooleanSetting("morphe_discord_rpc_link_author", FALSE, false, parent(DISCORD_RPC_ENABLED));
     public static final StringSetting DISCORD_RPC_EXCLUDED_AUTHORS = new StringSetting("morphe_discord_rpc_excluded_authors", "", false, parent(DISCORD_RPC_ENABLED));
+    public enum DiscordDisplayText { PLAYER_NAME, ARTIST_LINE, TITLE_LINE }
+
+    public static final EnumSetting<DiscordDisplayText> DISCORD_RPC_DISPLAY_TEXT = new EnumSetting<>("morphe_discord_rpc_display_text", DiscordDisplayText.PLAYER_NAME, false, parent(DISCORD_RPC_ENABLED));
+    public static final BooleanSetting DISCORD_RPC_FREEZE_WHEN_PAUSED = new BooleanSetting("morphe_discord_rpc_freeze_when_paused", TRUE, false, parent(DISCORD_RPC_ENABLED));
+    public static final BooleanSetting DISCORD_RPC_LINK_TITLE = new BooleanSetting("morphe_discord_rpc_link_title", TRUE, false, parent(DISCORD_RPC_ENABLED));
+    public static final BooleanSetting DISCORD_RPC_LINK_ARTIST = new BooleanSetting("morphe_discord_rpc_link_artist", FALSE, false, parent(DISCORD_RPC_ENABLED));
     public static final BooleanSetting DISCORD_RPC_HIDE_WHEN_PAUSED = new BooleanSetting("morphe_discord_rpc_hide_when_paused", TRUE, false, parent(DISCORD_RPC_ENABLED));
     public static final BooleanSetting DISCORD_RPC_ANIMATED_ARTWORK = new BooleanSetting("morphe_discord_rpc_animated_artwork", FALSE, false, new AnimatedArtworkAvailability());
     // YouTube Music only.
