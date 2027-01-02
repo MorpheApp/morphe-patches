@@ -14,6 +14,7 @@ import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
+import app.morphe.extension.reddit.patches.AutoTranslatePatch;
 import app.morphe.extension.reddit.patches.ChatBubblesPatch;
 import app.morphe.extension.reddit.patches.DisableNotificationSwipeDeletePatch;
 import app.morphe.extension.reddit.patches.EnableDebuggingPatch;
@@ -32,6 +33,7 @@ import app.morphe.extension.reddit.settings.preference.FeatureFlagsManagerPrefer
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 import app.morphe.extension.reddit.settings.preference.StringSettingPreference;
+import app.morphe.extension.reddit.settings.preference.TranslationLanguagePreference;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.patches.SettingsAssistantPatch;
 import app.morphe.extension.shared.settings.BaseSettings;
@@ -60,6 +62,8 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
     public void addPreferences(Context context) {
         addSection(context, "morphe_misc_section_morphe_title",
                 group -> addMorphePreferences(context, group));
+        addSection(context, "morphe_misc_section_translation_title",
+                group -> addTranslationPreferences(context, group));
         addSection(context, "morphe_misc_section_inbox_chat_title", this::addInboxAndChatPreferences);
         addSection(context, "morphe_misc_section_links_title", this::addLinksPreferences);
         addSection(context, "morphe_misc_section_sharing_title",
@@ -94,6 +98,13 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
 
         group.addPreference(new SortedListPreference(context, BaseSettings.MORPHE_LANGUAGE));
         addList(group, SharedSettings.PATCHES_UPDATE_NOTICE);
+    }
+
+    private void addTranslationPreferences(Context context, PreferenceGroup group) {
+        if (AutoTranslatePatch.isPatchIncluded()) {
+            addSwitches(group, Settings.AUTO_TRANSLATE_POSTS, Settings.AUTO_TRANSLATE_COMMENTS);
+            addIndentedPreference(group, new TranslationLanguagePreference(context));
+        }
     }
 
     private void addInboxAndChatPreferences(PreferenceGroup group) {

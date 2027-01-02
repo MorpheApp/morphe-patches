@@ -252,6 +252,10 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting VOLUME_KEY_NAVIGATION = new BooleanSetting("morphe_volume_key_navigation", FALSE);
 
     // Miscellaneous
+    public static final BooleanSetting AUTO_TRANSLATE_POSTS = new BooleanSetting("morphe_auto_translate_posts", FALSE);
+    public static final BooleanSetting AUTO_TRANSLATE_COMMENTS = new BooleanSetting("morphe_auto_translate_comments", FALSE);
+    public static final StringSetting TRANSLATION_LANGUAGE = new StringSetting("morphe_translation_language", "", true,
+            parentsAll(parent(AUTO_TRANSLATE_POSTS), parent(AUTO_TRANSLATE_COMMENTS)));
     public static final BooleanSetting ALLOW_VIDEO_DOWNLOADS = new BooleanSetting("morphe_allow_video_downloads", TRUE);
     public static final BooleanSetting AUTO_CAPTIONS = new BooleanSetting("morphe_auto_captions", FALSE, AutoCaptionsPatch::isSupported);
     public static final BooleanSetting AUTO_CAPTIONS_BUTTON = new BooleanSetting("morphe_auto_captions_button", TRUE, parent(AUTO_CAPTIONS));
