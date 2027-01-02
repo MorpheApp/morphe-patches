@@ -7,9 +7,6 @@
 
 package app.morphe.extension.shared.discordrpc;
 
-import android.os.Handler;
-import android.os.Looper;
-
 import android.media.session.PlaybackState;
 
 import androidx.annotation.Nullable;
@@ -70,6 +67,21 @@ public final class DiscordRpcPatch {
                         SharedYouTubeSettings.DISCORD_RPC_CUSTOM_ACTIVITY_NAME, track);
                 default -> track.title;
             };
+        }
+    }
+
+    /**
+     * Text of the presence that Discord shows below the user name in the member list.
+     */
+    public enum StatusText {
+        ACTIVITY_NAME(0),
+        FIRST_LINE(2),
+        SECOND_LINE(1);
+
+        final int displayType;
+
+        StatusText(int displayType) {
+            this.displayType = displayType;
         }
     }
 
@@ -144,36 +156,7 @@ public final class DiscordRpcPatch {
         Utils.verifyOnMainThread();
         DiscordRpcManager current = getManager();
         if (current != null) {
-            ++excludedCheckGeneration;
-            if (isExcludedAuthor(track.author)) {
-                current.clearPresence();
-                return;
-            }
-            java.util.Set<String> excludedIds = ExcludedAuthors.parseIds(
-                    SharedYouTubeSettings.DISCORD_RPC_EXCLUDED_AUTHOR_IDS.get());
-            if (excludedIds.isEmpty() || track.videoId == null || track.videoId.isEmpty()) {
-                current.onTrackChanged(track);
-                return;
-            }
-            // Clear right away and hold the presence until the author ID check
-            // finishes, so an excluded artist never flashes on the profile.
-            current.clearPresence();
-            final int generation = ++excludedCheckGeneration;
-            new Thread(() -> {
-                boolean excluded = ExcludedAuthors.matches(excludedIds,
-                        ExcludedAuthors.authorForVideo(track.videoId), track.author);
-                new Handler(Looper.getMainLooper()).post(() -> {
-                    // A newer track superseded this check.
-                    if (generation != excludedCheckGeneration) return;
-                    DiscordRpcManager manager = getManager();
-                    if (manager == null) return;
-                    if (excluded) {
-                        manager.clearPresence();
-                    } else {
-                        manager.onTrackChanged(track);
-                    }
-                });
-            }, "discord-rpc-excluded-check").start();
+            current.onTrackChanged(track);
         }
     }
 
@@ -257,16 +240,5 @@ public final class DiscordRpcPatch {
             manager.disconnect();
         }
         return null;
-    }
-
-    private static volatile int excludedCheckGeneration;
-
-    private static boolean isExcludedAuthor(String author) {
-        if (author == null || author.isBlank()) return false;
-        String excluded = SharedYouTubeSettings.DISCORD_RPC_EXCLUDED_AUTHORS.get();
-        for (String name : excluded.split("\\R")) {
-            if (!name.isBlank() && name.strip().equalsIgnoreCase(author.strip())) return true;
-        }
-        return false;
     }
 }

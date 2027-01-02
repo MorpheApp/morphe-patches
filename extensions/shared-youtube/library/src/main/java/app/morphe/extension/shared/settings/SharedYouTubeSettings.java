@@ -17,6 +17,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.discordrpc.DiscordRpcPatch.ActivityName;
 import app.morphe.extension.shared.discordrpc.DiscordRpcPatch.AnimatedArtworkAvailability;
 import app.morphe.extension.shared.discordrpc.DiscordRpcPatch.CustomActivityNameAvailability;
+import app.morphe.extension.shared.discordrpc.DiscordRpcPatch.StatusText;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch.AppRefreshType;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch.RefreshRateType;
 import app.morphe.extension.shared.patches.CommentTranslatePatch.TranslationStyle;
@@ -237,15 +238,11 @@ public class SharedYouTubeSettings extends BaseSettings {
             IS_YOUTUBE_MUSIC ? "{song.name}" : "{video.name}", false, parent(DISCORD_RPC_ENABLED));
     public static final StringSetting DISCORD_RPC_STATE_TEMPLATE = new StringSetting("morphe_discord_rpc_state_template",
             IS_YOUTUBE_MUSIC ? "{artist.name}" : "{channel.name}", false, parent(DISCORD_RPC_ENABLED));
-    public enum DiscordDisplayText { PLAYER_NAME, ARTIST_LINE, TITLE_LINE }
-
-    public static final EnumSetting<DiscordDisplayText> DISCORD_RPC_DISPLAY_TEXT = new EnumSetting<>("morphe_discord_rpc_display_text", DiscordDisplayText.PLAYER_NAME, false, parent(DISCORD_RPC_ENABLED));
-    public static final BooleanSetting DISCORD_RPC_FREEZE_WHEN_PAUSED = new BooleanSetting("morphe_discord_rpc_freeze_when_paused", TRUE, false, parent(DISCORD_RPC_ENABLED));
+    public static final EnumSetting<StatusText> DISCORD_RPC_STATUS_TEXT = new EnumSetting<>("morphe_discord_rpc_status_text", StatusText.ACTIVITY_NAME, false, parent(DISCORD_RPC_ENABLED));
     public static final BooleanSetting DISCORD_RPC_LINK_TITLE = new BooleanSetting("morphe_discord_rpc_link_title", TRUE, false, parent(DISCORD_RPC_ENABLED));
-    public static final BooleanSetting DISCORD_RPC_LINK_ARTIST = new BooleanSetting("morphe_discord_rpc_link_artist", FALSE, false, parent(DISCORD_RPC_ENABLED));
-    public static final BooleanSetting DISCORD_RPC_HIDE_WHEN_PAUSED = new BooleanSetting("morphe_discord_rpc_hide_when_paused", TRUE, false, parent(DISCORD_RPC_ENABLED));
+    public static final BooleanSetting DISCORD_RPC_LINK_AUTHOR = new BooleanSetting("morphe_discord_rpc_link_author", FALSE, false, parent(DISCORD_RPC_ENABLED));
     public static final StringSetting DISCORD_RPC_EXCLUDED_AUTHORS = new StringSetting("morphe_discord_rpc_excluded_authors", "", false, parent(DISCORD_RPC_ENABLED));
-    public static final StringSetting DISCORD_RPC_EXCLUDED_AUTHOR_IDS = new StringSetting("morphe_discord_rpc_excluded_author_ids", "", false, parent(DISCORD_RPC_ENABLED));
+    public static final BooleanSetting DISCORD_RPC_HIDE_WHEN_PAUSED = new BooleanSetting("morphe_discord_rpc_hide_when_paused", TRUE, false, parent(DISCORD_RPC_ENABLED));
     public static final BooleanSetting DISCORD_RPC_ANIMATED_ARTWORK = new BooleanSetting("morphe_discord_rpc_animated_artwork", FALSE, false, new AnimatedArtworkAvailability());
     // YouTube Music only.
     public static final BooleanSetting DISCORD_RPC_SHOW_ALBUM = new BooleanSetting("morphe_discord_rpc_show_album", FALSE, false, parent(DISCORD_RPC_ENABLED));
@@ -253,6 +250,8 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final StringSetting DISCORD_RPC_BUTTON_LABEL = new StringSetting("morphe_discord_rpc_button_label",
             IS_YOUTUBE_MUSIC ? "Listen on YouTube Music" : "Watch on YouTube", false, parentsAll(DISCORD_RPC_ENABLED, DISCORD_RPC_SHOW_BUTTONS));
     public static final BooleanSetting DISCORD_RPC_SHOW_TIMESTAMPS = new BooleanSetting("morphe_discord_rpc_show_timestamps", TRUE, false, parent(DISCORD_RPC_ENABLED));
+    public static final BooleanSetting DISCORD_RPC_TIMESTAMPS_WHEN_PAUSED = new BooleanSetting("morphe_discord_rpc_timestamps_when_paused", FALSE, false,
+            parentsAll(parent(DISCORD_RPC_ENABLED), parent(DISCORD_RPC_SHOW_TIMESTAMPS), parentNot(DISCORD_RPC_HIDE_WHEN_PAUSED)));
     public static final StringSetting DISCORD_RPC_ACCESS_TOKEN = new StringSetting("morphe_discord_rpc_access_token", "", false, ImportExport.EXCLUDE);
     public static final StringSetting DISCORD_RPC_REFRESH_TOKEN = new StringSetting("morphe_discord_rpc_refresh_token", "", false, ImportExport.EXCLUDE);
     public static final LongSetting DISCORD_RPC_TOKEN_EXPIRY = new LongSetting("morphe_discord_rpc_token_expiry", 0L, false, ImportExport.EXCLUDE);

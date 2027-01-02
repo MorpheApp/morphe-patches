@@ -9,7 +9,6 @@
 package app.morphe.patches.shared.interaction.discordrpc
 
 import app.morphe.patcher.patch.PatchDefinition
-import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataHook
@@ -17,6 +16,7 @@ import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
+import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
@@ -66,7 +66,14 @@ internal fun discordRpcPatch(
                 preferences = setOf(
                     SwitchPreference("morphe_discord_rpc_show_timestamps", summary = true),
                     SwitchPreference("morphe_discord_rpc_show_buttons", summary = true),
+                    SwitchPreference("morphe_discord_rpc_link_title", summary = true),
+                    SwitchPreference("morphe_discord_rpc_link_author", summary = true),
                     SwitchPreference("morphe_discord_rpc_hide_when_paused", summary = true),
+                    SwitchPreference("morphe_discord_rpc_timestamps_when_paused", summary = true),
+                    TextPreference(
+                        "morphe_discord_rpc_excluded_authors",
+                        inputType = InputType.TEXT_MULTI_LINE
+                    ),
                     SwitchPreference("morphe_discord_rpc_animated_artwork", summary = true),
                 ) + extraDisplayPreferences,
                 sorting = Sorting.UNSORTED
@@ -75,7 +82,6 @@ internal fun discordRpcPatch(
                 key = "morphe_discord_rpc_templates_category",
                 preferences = setOf(
                     ListPreference("morphe_discord_rpc_activity_name"),
-                    ListPreference("morphe_discord_rpc_display_text"),
                     TextPreference(
                         "morphe_discord_rpc_custom_activity_name",
                         summaryKey = "morphe_discord_rpc_placeholders_summary"
@@ -88,12 +94,8 @@ internal fun discordRpcPatch(
                         "morphe_discord_rpc_state_template",
                         summaryKey = "morphe_discord_rpc_placeholders_summary"
                     ),
-                    TextPreference("morphe_discord_rpc_button_label"),
-                    SwitchPreference("morphe_discord_rpc_freeze_when_paused", summary = true),
-                    SwitchPreference("morphe_discord_rpc_link_title", summary = true),
-                    SwitchPreference("morphe_discord_rpc_link_artist", summary = true),
-                    TextPreference("morphe_discord_rpc_excluded_authors"),
-                    TextPreference("morphe_discord_rpc_excluded_author_ids"),
+                    ListPreference("morphe_discord_rpc_status_text"),
+                    TextPreference("morphe_discord_rpc_button_label")
                 ),
                 sorting = Sorting.UNSORTED
             ),
