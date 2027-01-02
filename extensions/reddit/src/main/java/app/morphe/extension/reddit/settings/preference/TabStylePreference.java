@@ -15,7 +15,6 @@ import androidx.annotation.Nullable;
 
 import java.util.Arrays;
 
-import app.morphe.extension.reddit.patches.GlassNavigationBarPatch;
 import app.morphe.extension.reddit.patches.TabStylePatch;
 import app.morphe.extension.reddit.patches.TabStylePatch.TabStyle;
 import app.morphe.extension.reddit.settings.Settings;
@@ -31,7 +30,7 @@ public class TabStylePreference extends CustomDialogListPreference {
         super(context, Settings.TAB_STYLE);
 
         for (TabStyle style : TabStyle.values()) {
-            TabStyle supported = getSupportedStyle(style);
+            TabStyle supported = TabStylePatch.getSupportedStyle(style);
             if (style == supported) continue;
 
             // A list cannot show a value that has no entry.
@@ -40,19 +39,6 @@ public class TabStylePreference extends CustomDialogListPreference {
             }
             removeEntry(style.name());
         }
-    }
-
-    /**
-     * @return The style without the parts that the included patches or this app version do not support.
-     */
-    private static TabStyle getSupportedStyle(TabStyle style) {
-        final boolean filled = style.filled && TabStylePatch.isPatchIncluded();
-        final boolean glass = style.glass && GlassNavigationBarPatch.isPatchIncluded()
-                && GlassNavigationBarPatch.isSearchButtonSupported();
-        if (filled) {
-            return glass ? TabStyle.GLASS_FILLED : TabStyle.FILLED;
-        }
-        return glass ? TabStyle.GLASS : TabStyle.REDDIT;
     }
 
     @Override

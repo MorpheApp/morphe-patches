@@ -11,23 +11,11 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
-import androidx.annotation.ColorInt;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.graphics.ColorUtils;
 
@@ -38,12 +26,9 @@ import app.morphe.extension.reddit.patches.ThemeColorPreset;
 import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.patches.ThemePatch.PreviewColors;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.SettingsPreviewPreference;
-import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
-import app.morphe.extension.shared.ui.ViewDirection;
 
 /**
  * Theme cards that set every theme color at once, and a banner to restart the app
@@ -51,35 +36,16 @@ import app.morphe.extension.shared.ui.ViewDirection;
  */
 public final class ThemeCardsPreference extends SettingsPreviewPreference {
 
-    private static final int STOCK_LOGO_ORANGE = 0xFFFF4500;
-    private static final int CARD_WIDTH_DP = 84;
-    private static final int THUMBNAIL_HEIGHT_DP = 108;
     private static final int TITLE_ALPHA = Math.round(0.7f * 255);
-    private static final int BANNER_ALPHA = Math.round(0.12f * 255);
-
-    private static final View.AccessibilityDelegate BUTTON_DELEGATE = new View.AccessibilityDelegate() {
-        @Override
-        public void onInitializeAccessibilityNodeInfo(@NonNull View host, @NonNull AccessibilityNodeInfo info) {
-            super.onInitializeAccessibilityNodeInfo(host, info);
-            info.setClassName(Button.class.getName());
-        }
-    };
 
     private boolean darkMode;
     @Nullable
-    private LinearLayout applyBanner;
+    private RestartBanner restartBanner;
     @Nullable
-    private TextView applyBannerText;
-    @Nullable
-    private TextView applyButton;
+    private CardRow cardRow;
     private final List<CardEntry> cardEntries = new ArrayList<>();
 
-    private record CardEntry(
-            ThemeColorPreset preset,
-            LinearLayout card,
-            ThumbnailView thumbnail,
-            TextView label
-    ) {
+    private record CardEntry(ThemeColorPreset preset, CardRow.Card card, ThumbnailView thumbnail) {
     }
 
     public ThemeCardsPreference(Context context) {
@@ -101,94 +67,26 @@ public final class ThemeCardsPreference extends SettingsPreviewPreference {
         root.setPadding(0, Dim.dp8, 0, Dim.dp4);
 
         try {
-            applyBanner = createApplyBanner(context);
-            LinearLayout.LayoutParams bannerParams = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            bannerParams.setMargins(Dim.dp16, 0, Dim.dp16, Dim.dp8);
-            root.addView(applyBanner, bannerParams);
+            restartBanner = new RestartBanner(context, str("morphe_theme_apply_hint"));
+            root.addView(restartBanner);
 
-            LinearLayout header = new LinearLayout(context);
-            header.setOrientation(LinearLayout.HORIZONTAL);
-            header.setGravity(Gravity.CENTER_VERTICAL);
-            header.setPaddingRelative(Dim.dp16, 0, Dim.dp16, Dim.dp8);
-
-            TextView title = new TextView(context);
-            title.setText(str("morphe_theme_cards_title"));
-            title.setTextSize(13);
-            title.setTypeface(ThemePreviewPreference.MEDIUM_TYPEFACE);
-            title.setTextColor(RedditSettingsStyle.getSettingsTextColor());
-            title.setSingleLine(true);
-            title.setEllipsize(TextUtils.TruncateAt.END);
-            LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
-                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            titleParams.setMarginEnd(Dim.dp8);
-            header.addView(title, titleParams);
-
-            TextView hint = new TextView(context);
-            hint.setText(str("morphe_theme_cards_hint"));
-            hint.setTextSize(12);
-            hint.setTextColor(RedditSettingsStyle.getSettingsSecondaryTextColor());
-            hint.setGravity(Gravity.END);
-            hint.setSingleLine(true);
-            hint.setEllipsize(TextUtils.TruncateAt.END);
-            header.addView(hint, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-            root.addView(header, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-            HorizontalScrollView scrollView = new HorizontalScrollView(context);
-            scrollView.setHorizontalScrollBarEnabled(false);
-            scrollView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-
-            LinearLayout row = new LinearLayout(context);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setPaddingRelative(Dim.dp16, Dim.dp4, Dim.dp16, Dim.dp4);
-            row.setClipToPadding(false);
-
+            CardRow row = new CardRow(context,
+                    str("morphe_theme_cards_title"), str("morphe_theme_cards_hint"));
+            cardRow = row;
             cardEntries.clear();
-            final int cardWidth = Dim.dp(CARD_WIDTH_DP);
-            final int thumbHeight = Dim.dp(THUMBNAIL_HEIGHT_DP);
             for (ThemeColorPreset preset : ThemeColorPreset.values()) {
                 if (!preset.isAvailable()) {
                     continue;
                 }
-                LinearLayout card = new LinearLayout(context);
-                card.setOrientation(LinearLayout.VERTICAL);
-                card.setGravity(Gravity.CENTER_HORIZONTAL);
-                card.setClickable(true);
-                card.setFocusable(true);
                 String name = preset.getName();
+                ThumbnailView thumbnail = new ThumbnailView(context);
+                CardRow.Card card = row.addCard(thumbnail, name);
                 card.setContentDescription(str("morphe_theme_card_theme", name));
                 card.setAccessibilityDelegate(ThemePreviewPreference.CHECKABLE_DELEGATE);
                 card.setOnClickListener(v -> onCardClick(preset));
-
-                ThumbnailView thumbnail = new ThumbnailView(context);
-                card.addView(thumbnail, new LinearLayout.LayoutParams(cardWidth, thumbHeight));
-
-                TextView label = new TextView(context);
-                label.setText(name);
-                label.setTextSize(12);
-                label.setGravity(Gravity.CENTER);
-                label.setSingleLine(true);
-                label.setEllipsize(TextUtils.TruncateAt.END);
-                LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                labelParams.topMargin = Dim.dp4;
-                card.addView(label, labelParams);
-
-                LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
-                        cardWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
-                if (!cardEntries.isEmpty()) {
-                    cardParams.setMarginStart(Dim.dp8);
-                }
-                row.addView(card, cardParams);
-                cardEntries.add(new CardEntry(preset, card, thumbnail, label));
+                cardEntries.add(new CardEntry(preset, card, thumbnail));
             }
-
-            scrollView.addView(row, new ViewGroup.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            root.addView(scrollView, new LinearLayout.LayoutParams(
+            root.addView(row, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         } catch (Exception ex) {
@@ -210,257 +108,87 @@ public final class ThemeCardsPreference extends SettingsPreviewPreference {
         }
     }
 
-    private LinearLayout createApplyBanner(Context context) {
-        LinearLayout banner = new LinearLayout(context);
-        banner.setOrientation(LinearLayout.HORIZONTAL);
-        banner.setGravity(Gravity.CENTER_VERTICAL);
-        banner.setPadding(Dim.dp12, Dim.dp12, Dim.dp12, Dim.dp12);
-        banner.setVisibility(View.GONE);
-
-        applyBannerText = new TextView(context);
-        applyBannerText.setText(str("morphe_theme_apply_hint"));
-        applyBannerText.setTextSize(14);
-        applyBannerText.setMaxLines(2);
-        applyBannerText.setEllipsize(TextUtils.TruncateAt.END);
-        LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        textParams.setMarginEnd(Dim.dp12);
-        banner.addView(applyBannerText, textParams);
-
-        applyButton = new TextView(context);
-        applyButton.setText(str("morphe_theme_apply"));
-        applyButton.setTextSize(14);
-        applyButton.setTypeface(ThemePreviewPreference.MEDIUM_TYPEFACE);
-        applyButton.setMinimumHeight(Dim.dp36);
-        applyButton.setGravity(Gravity.CENTER);
-        applyButton.setPaddingRelative(Dim.dp(14), 0, Dim.dp(14), 0);
-        applyButton.setSingleLine(true);
-        applyButton.setEllipsize(TextUtils.TruncateAt.END);
-        applyButton.setClickable(true);
-        applyButton.setFocusable(true);
-        applyButton.setAccessibilityDelegate(BUTTON_DELEGATE);
-        applyButton.setOnClickListener(v -> {
-            try {
-                Utils.restartApp(context);
-            } catch (Exception ex) {
-                Logger.printException(() -> "applyTheme failure", ex);
-            }
-        });
-        banner.addView(applyButton, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        return banner;
-    }
-
-    private void updateApplyBanner(@ColorInt int textColor) {
-        if (applyBanner == null || applyBannerText == null || applyButton == null) {
-            return;
-        }
-        boolean pending = ThemePatch.isRestartNeeded();
-        applyBanner.setVisibility(pending ? View.VISIBLE : View.GONE);
-        if (!pending) {
-            return;
-        }
-        int accent = ThemePatch.getPreviewColors(darkMode, false).accentButton();
-        int settingsBg = RedditSettingsStyle.getSettingsBackgroundColor() | 0xFF000000;
-        int bannerBg = ColorUtils.compositeColors(
-                ColorUtils.setAlphaComponent(accent, BANNER_ALPHA), settingsBg);
-        applyBanner.setBackground(CustomDialog.createRoundedBackground(12, bannerBg));
-        applyBannerText.setTextColor(textColor);
-        applyButton.setBackground(CustomDialog.createRoundedBackground(18, accent));
-        double whiteContrast = ColorUtils.calculateContrast(Color.WHITE, accent);
-        double blackContrast = ColorUtils.calculateContrast(Color.BLACK, accent);
-        applyButton.setTextColor(whiteContrast >= blackContrast ? Color.WHITE : Color.BLACK);
-    }
-
     @Override
     protected void refresh() {
         try {
-            final int textColor = RedditSettingsStyle.getSettingsTextColor();
-            final int secondaryColor = RedditSettingsStyle.getSettingsSecondaryTextColor();
-            final int dividerColor = ThemePreviewPreference.getDividerColor(
-                    RedditSettingsStyle.getSettingsBackgroundColor(), textColor);
-            updateApplyBanner(textColor);
+            if (restartBanner != null) {
+                restartBanner.update(ThemePatch.isRestartNeeded());
+            }
+            View selectedCard = null;
             for (CardEntry entry : cardEntries) {
-                boolean selected = entry.preset.matches();
+                final boolean selected = entry.preset.matches();
+                if (selected) {
+                    selectedCard = entry.card;
+                }
                 entry.card.setSelected(selected);
-                entry.thumbnail.setState(
-                        entry.preset.getPreviewColors(darkMode),
-                        selected,
-                        textColor,
-                        dividerColor
-                );
-                entry.label.setTextColor(selected ? textColor : secondaryColor);
-                entry.label.setTypeface(selected
-                        ? ThemePreviewPreference.MEDIUM_TYPEFACE
-                        : Typeface.DEFAULT);
+                entry.thumbnail.setColors(entry.preset.getPreviewColors(darkMode));
+            }
+            if (cardRow != null) {
+                cardRow.setSelectedCard(selectedCard);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "refresh failure", ex);
         }
     }
 
-    private static final class ThumbnailView extends View {
-        private static final float OUTER_CORNER_DP = 14f;
-        private static final float SHEET_CORNER_DP = 16f;
-        private static final float BAND_HEIGHT_DP = 26f;
-        private static final float SELECTED_BORDER_DP = 3f;
-        private static final float DEFAULT_BORDER_DP = 1f;
-
-        private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-
-        private final Path clipPath = new Path();
-        private final Path sheetPath = new Path();
-        private final float[] sheetRadii = new float[8];
-
-        private final RectF cardRect = new RectF();
-        private final RectF logoDotRect = new RectF();
-        private final RectF headerPillRect = new RectF();
-        private final RectF sheetRect = new RectF();
-        private final RectF titleBarRect = new RectF();
-        private final RectF boxRect = new RectF();
-        private final RectF upvotePillRect = new RectF();
-        private final RectF outlinePillRect = new RectF();
-        private final RectF borderRect = new RectF();
-
-        private final float outerCorner = Dim.dp(OUTER_CORNER_DP);
-        private final float sheetCorner = Dim.dp(SHEET_CORNER_DP);
-        private final float selectedStrokeWidth = Dim.dp(SELECTED_BORDER_DP);
-        private final float defaultStrokeWidth = Dim.dp(DEFAULT_BORDER_DP);
-        private final float pillStrokeWidth = Dim.dp(1f);
+    private static final class ThumbnailView extends CardThumbnailView {
+        private final RectF rect = new RectF();
 
         @Nullable
         private PreviewColors colors;
-        private boolean selected;
-        @ColorInt
-        private int selectedBorderColor;
-        @ColorInt
-        private int defaultBorderColor;
 
         ThumbnailView(Context context) {
             super(context);
-            strokePaint.setStyle(Paint.Style.STROKE);
         }
 
-        void setState(PreviewColors colors, boolean selected,
-                      @ColorInt int selectedBorderColor, @ColorInt int defaultBorderColor) {
+        void setColors(PreviewColors colors) {
             this.colors = colors;
-            this.selected = selected;
-            this.selectedBorderColor = selectedBorderColor;
-            this.defaultBorderColor = defaultBorderColor;
             invalidate();
         }
 
         @Override
-        protected void onSizeChanged(int w, int h, int oldw, int oldh) {
-            super.onSizeChanged(w, h, oldw, oldh);
-            if (w <= 0 || h <= 0) {
+        void drawApp(Canvas canvas, float width, float height) {
+            PreviewColors colors = this.colors;
+            if (colors == null) {
                 return;
             }
+            final float pad = Dim.dp8;
+            final float right = width - pad;
+            final float barHeight = Dim.dp(TOP_BAR_HEIGHT_DP);
 
-            cardRect.set(0, 0, w, h);
-            clipPath.rewind();
-            clipPath.addRoundRect(cardRect, outerCorner, outerCorner, Path.Direction.CW);
+            // Top bar with the logo and the search bar.
+            canvas.drawColor(colors.canvas());
+            final float logoRadius = Dim.dp10 / 2f;
+            fillPaint.setColor(LOGO_COLOR);
+            canvas.drawCircle(pad + logoRadius, barHeight / 2f, logoRadius, fillPaint);
 
-            final float bandH = Dim.dp(BAND_HEIGHT_DP);
-            final float pad = Dim.dp(8f);
-            final float dotSize = Dim.dp(10f);
-            final float dotTop = (bandH - dotSize) / 2f;
-            logoDotRect.set(pad, dotTop, pad + dotSize, dotTop + dotSize);
+            final float searchTop = (barHeight - Dim.dp12) / 2f;
+            rect.set(pad + Dim.dp10 + Dim.dp(5f), searchTop, right, searchTop + Dim.dp12);
+            strokePaint.setStrokeWidth(Dim.dp1);
+            strokePaint.setColor(colors.outline());
+            drawPill(canvas, rect, strokePaint);
 
-            final float headerPillHeight = Dim.dp(12f);
-            final float headerPillTop = (bandH - headerPillHeight) / 2f;
-            headerPillRect.set(logoDotRect.right + Dim.dp(5f), headerPillTop,
-                    w - pad, headerPillTop + headerPillHeight);
+            rect.set(0, barHeight, width, height);
+            fillPaint.setColor(colors.background());
+            canvas.drawPath(getRoundedPath(rect, Dim.dp16, Dim.dp16, 0, 0), fillPaint);
 
-            sheetRect.set(0, bandH, w, h);
-            sheetRadii[0] = sheetCorner;
-            sheetRadii[1] = sheetCorner;
-            sheetRadii[2] = sheetCorner;
-            sheetRadii[3] = sheetCorner;
-            sheetPath.rewind();
-            sheetPath.addRoundRect(sheetRect, sheetRadii, Path.Direction.CW);
+            // Post with a title, an image and two buttons.
+            final float titleTop = barHeight + Dim.dp(9f);
+            rect.set(pad, titleTop, width - Dim.dp(22f), titleTop + Dim.dp6);
+            fillPaint.setColor(ColorUtils.setAlphaComponent(colors.foreground(), TITLE_ALPHA));
+            drawPill(canvas, rect, fillPaint);
 
-            final float titleTop = bandH + Dim.dp(9f);
-            titleBarRect.set(pad, titleTop, w - Dim.dp(22f), titleTop + Dim.dp(6f));
+            rect.set(pad, rect.bottom + Dim.dp6, right, height - Dim.dp24);
+            fillPaint.setColor(colors.boxes());
+            canvas.drawRoundRect(rect, Dim.dp8, Dim.dp8, fillPaint);
 
-            final float boxTop = titleBarRect.bottom + Dim.dp(6f);
-            final float boxBottom = h - Dim.dp(24f);
-            boxRect.set(pad, boxTop, w - pad, boxBottom);
-
-            final float pillTop = boxBottom + Dim.dp(6f);
-            final float pillBottom = pillTop + Dim.dp(11f);
-            upvotePillRect.set(pad, pillTop, pad + Dim.dp(26f), pillBottom);
-            outlinePillRect.set(upvotePillRect.right + Dim.dp(5f), pillTop,
-                    upvotePillRect.right + Dim.dp(31f), pillBottom);
-
-            if (ViewDirection.isRightToLeft(this)) {
-                mirror(logoDotRect, w);
-                mirror(headerPillRect, w);
-                mirror(titleBarRect, w);
-                mirror(boxRect, w);
-                mirror(upvotePillRect, w);
-                mirror(outlinePillRect, w);
-            }
-        }
-
-        private static void mirror(RectF rect, float width) {
-            rect.set(width - rect.right, rect.top, width - rect.left, rect.bottom);
-        }
-
-        @Override
-        protected void onDraw(@NonNull Canvas canvas) {
-            PreviewColors c = colors;
-            if (c == null || getWidth() <= 0 || getHeight() <= 0) {
-                return;
-            }
-
-            final int saveCount = canvas.save();
-            try {
-                canvas.clipPath(clipPath);
-
-                fillPaint.setColor(c.canvas());
-                canvas.drawRect(cardRect, fillPaint);
-
-                fillPaint.setColor(STOCK_LOGO_ORANGE);
-                canvas.drawOval(logoDotRect, fillPaint);
-
-                strokePaint.setStrokeWidth(pillStrokeWidth);
-                strokePaint.setColor(c.outline());
-                final float headerRadius = headerPillRect.height() / 2f;
-                canvas.drawRoundRect(headerPillRect, headerRadius, headerRadius, strokePaint);
-
-                fillPaint.setColor(c.background());
-                canvas.drawPath(sheetPath, fillPaint);
-
-                fillPaint.setColor(ColorUtils.setAlphaComponent(c.foreground(), TITLE_ALPHA));
-                final float titleRadius = titleBarRect.height() / 2f;
-                canvas.drawRoundRect(titleBarRect, titleRadius, titleRadius, fillPaint);
-
-                fillPaint.setColor(c.boxes());
-                final float boxRadius = Dim.dp(8f);
-                canvas.drawRoundRect(boxRect, boxRadius, boxRadius, fillPaint);
-
-                fillPaint.setColor(c.upvote());
-                final float actionRadius = upvotePillRect.height() / 2f;
-                canvas.drawRoundRect(upvotePillRect, actionRadius, actionRadius, fillPaint);
-
-                strokePaint.setColor(c.outline());
-                canvas.drawRoundRect(outlinePillRect, actionRadius, actionRadius, strokePaint);
-            } catch (Exception ex) {
-                Logger.printException(() -> "onDraw failure", ex);
-            } finally {
-                canvas.restoreToCount(saveCount);
-            }
-
-            final float strokeWidth = selected ? selectedStrokeWidth : defaultStrokeWidth;
-            final float inset = strokeWidth / 2f;
-            borderRect.set(inset, inset, getWidth() - inset, getHeight() - inset);
-            final float borderRadius = Math.max(0f, outerCorner - inset);
-            strokePaint.setStrokeWidth(strokeWidth);
-            strokePaint.setColor(selected ? selectedBorderColor : defaultBorderColor);
-            canvas.drawRoundRect(borderRect, borderRadius, borderRadius, strokePaint);
+            final float buttonTop = rect.bottom + Dim.dp6;
+            final float buttonWidth = Dim.dp(26f);
+            rect.set(pad, buttonTop, pad + buttonWidth, buttonTop + Dim.dp(11f));
+            fillPaint.setColor(colors.upvote());
+            drawPill(canvas, rect, fillPaint);
+            rect.offset(buttonWidth + Dim.dp(5f), 0);
+            drawPill(canvas, rect, strokePaint);
         }
     }
 }

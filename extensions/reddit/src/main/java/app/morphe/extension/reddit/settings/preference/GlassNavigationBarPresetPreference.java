@@ -16,14 +16,7 @@ import androidx.annotation.Nullable;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import app.morphe.extension.reddit.patches.GlassNavigationBarPatch;
-import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStrength;
-import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStyle;
-import app.morphe.extension.reddit.patches.HighContrastNavigationButtonsPatch;
-import app.morphe.extension.reddit.patches.TabStylePatch.TabStyle;
+import app.morphe.extension.reddit.patches.GlassNavigationBarPreset;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -42,170 +35,6 @@ import app.morphe.extension.shared.settings.preference.SelfUpdatingPreference;
  */
 @SuppressWarnings("deprecation")
 public final class GlassNavigationBarPresetPreference extends SelfUpdatingPreference {
-
-    private record PresetValue<T>(Setting<T> setting, T value) {
-    }
-
-    private static <T> PresetValue<T> value(Setting<T> setting, T value) {
-        return new PresetValue<>(setting, value);
-    }
-
-    /**
-     * Each preset sets the listed values, and all other preset settings to their defaults.
-     * Entry values of the preference are the names.
-     */
-    private enum Preset {
-        CUSTOM,
-        REDDIT,
-        IOS(
-                value(Settings.GLASS_NAVIGATION_BAR, true),
-                value(Settings.GLASS_NAVIGATION_BAR_STYLE, GlassStyle.FROSTED),
-                value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 60),
-                value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 90),
-                value(Settings.GLASS_NAVIGATION_BAR_POSITION, 16),
-                value(Settings.GLASS_NAVIGATION_BAR_SHINE, 70),
-                value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 40),
-                value(Settings.GLASS_NAVIGATION_BAR_GRAIN, 10),
-                value(Settings.GLASS_NAVIGATION_BAR_REFRACTION, 60),
-                value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true)
-        ),
-        MATERIAL(
-                value(Settings.GLASS_NAVIGATION_BAR, true),
-                value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 100),
-                value(Settings.GLASS_NAVIGATION_BAR_STRENGTH, GlassStrength.SOLID),
-                value(Settings.GLASS_NAVIGATION_BAR_HEIGHT, 115),
-                value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 90),
-                value(Settings.GLASS_NAVIGATION_BAR_POSITION, 16),
-                value(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON, true),
-                value(Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS, true)
-        ),
-        ONE_UI(
-                value(Settings.GLASS_NAVIGATION_BAR, true),
-                value(Settings.GLASS_NAVIGATION_BAR_STYLE, GlassStyle.FROSTED),
-                value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 85),
-                value(Settings.GLASS_NAVIGATION_BAR_STRENGTH, GlassStrength.BALANCED),
-                value(Settings.GLASS_NAVIGATION_BAR_BLUR, 80),
-                value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 90),
-                value(Settings.GLASS_NAVIGATION_BAR_POSITION, 12),
-                value(Settings.GLASS_NAVIGATION_BAR_SHINE, 60),
-                value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 30),
-                value(Settings.GLASS_NAVIGATION_BAR_REFRACTION, 10),
-                value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true)
-        ),
-        COLOR_OS(
-                value(Settings.GLASS_NAVIGATION_BAR, true),
-                value(Settings.GLASS_NAVIGATION_BAR_STYLE, GlassStyle.FROSTED),
-                value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 75),
-                value(Settings.GLASS_NAVIGATION_BAR_STRENGTH, GlassStrength.BALANCED),
-                value(Settings.GLASS_NAVIGATION_BAR_BLUR, 70),
-                value(Settings.GLASS_NAVIGATION_BAR_HEIGHT, 90),
-                value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 85),
-                value(Settings.GLASS_NAVIGATION_BAR_POSITION, 12),
-                value(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON, true),
-                value(Settings.GLASS_NAVIGATION_BAR_SHINE, 40),
-                value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 30),
-                value(Settings.GLASS_NAVIGATION_BAR_REFRACTION, 30),
-                value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true)
-        ),
-        HARMONY_OS(
-                value(Settings.GLASS_NAVIGATION_BAR, true),
-                value(Settings.GLASS_NAVIGATION_BAR_STYLE, GlassStyle.FROSTED),
-                value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 40),
-                value(Settings.GLASS_NAVIGATION_BAR_BLUR, 80),
-                value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 90),
-                value(Settings.GLASS_NAVIGATION_BAR_POSITION, 16),
-                value(Settings.GLASS_NAVIGATION_BAR_SHINE, 90),
-                value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 30),
-                value(Settings.GLASS_NAVIGATION_BAR_REFRACTION, 80),
-                value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true)
-        );
-
-        private final PresetValue<?>[] values;
-
-        Preset(PresetValue<?>... values) {
-            this.values = values;
-        }
-
-        @SuppressWarnings("unchecked")
-        <T> T valueFor(Setting<T> setting) {
-            for (PresetValue<?> presetValue : values) {
-                if (presetValue.setting == setting) {
-                    return (T) presetValue.value;
-                }
-            }
-            return setting.defaultValue;
-        }
-
-        void apply() {
-            for (Setting<?> setting : PRESET_SETTINGS) {
-                save(setting);
-            }
-            if (GlassNavigationBarPatch.isSearchButtonSupported()
-                    && valueFor(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON)
-                    && Settings.TAB_STYLE.get() == TabStyle.REDDIT) {
-                Settings.TAB_STYLE.save(TabStyle.GLASS);
-            }
-            AbstractPreferenceFragment.setRestartNeeded();
-        }
-
-        private <T> void save(Setting<T> setting) {
-            setting.save(valueFor(setting));
-        }
-
-        boolean matches() {
-            for (Setting<?> setting : PRESET_SETTINGS) {
-                if (!setting.get().equals(valueFor(setting))) {
-                    return false;
-                }
-            }
-            return true;
-        }
-
-        static Preset current() {
-            for (Preset preset : values()) {
-                if (preset != CUSTOM && preset.matches()) {
-                    return preset;
-                }
-            }
-            return CUSTOM;
-        }
-    }
-
-    /**
-     * The settings the presets set, leaving out those this app version or the included patches
-     * have no preference for.
-     */
-    private static final List<Setting<?>> PRESET_SETTINGS = new ArrayList<>(List.of(
-            Settings.GLASS_NAVIGATION_BAR,
-            Settings.GLASS_NAVIGATION_BAR_COLOR,
-            Settings.GLASS_NAVIGATION_BAR_STYLE,
-            Settings.GLASS_NAVIGATION_BAR_OPACITY,
-            Settings.GLASS_NAVIGATION_BAR_STRENGTH,
-            Settings.GLASS_NAVIGATION_BAR_BLUR,
-            Settings.GLASS_NAVIGATION_BAR_SHINE,
-            Settings.GLASS_NAVIGATION_BAR_READABILITY,
-            Settings.GLASS_NAVIGATION_BAR_GRAIN,
-            Settings.GLASS_NAVIGATION_BAR_REFRACTION,
-            Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS,
-            Settings.GLASS_NAVIGATION_BAR_HEIGHT,
-            Settings.GLASS_NAVIGATION_BAR_WIDTH,
-            Settings.GLASS_NAVIGATION_BAR_POSITION,
-            Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS,
-            Settings.GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY
-    ));
-
-    static {
-        if (GlassNavigationBarPatch.isLabelBesideIconSupported()) {
-            PRESET_SETTINGS.add(Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON);
-            PRESET_SETTINGS.add(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION);
-        }
-        if (GlassNavigationBarPatch.isSearchButtonSupported()) {
-            PRESET_SETTINGS.add(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON);
-        }
-        if (HighContrastNavigationButtonsPatch.isPatchIncluded()) {
-            PRESET_SETTINGS.add(Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS);
-        }
-    }
 
     private static final String KEY = "morphe_glass_navigation_bar_preset";
     private static final String MY_PRESET_VALUE = "MY";
@@ -251,9 +80,9 @@ public final class GlassNavigationBarPresetPreference extends SelfUpdatingPrefer
                             }
                             return;
                         }
-                        Preset preset = Preset.valueOf(value);
+                        GlassNavigationBarPreset preset = GlassNavigationBarPreset.valueOf(value);
                         // Custom only shows that the settings match no preset.
-                        if (preset != Preset.CUSTOM && !preset.matches()) {
+                        if (preset != GlassNavigationBarPreset.CUSTOM && !preset.matches()) {
                             preset.apply();
                         }
                     } catch (Exception ex) {
@@ -290,7 +119,7 @@ public final class GlassNavigationBarPresetPreference extends SelfUpdatingPrefer
 
     private int customInsertIndex() {
         for (int i = 0; i < entryValues.length; i++) {
-            if (Preset.CUSTOM.name().equals(entryValues[i].toString())) {
+            if (GlassNavigationBarPreset.CUSTOM.name().equals(entryValues[i].toString())) {
                 return i + 1;
             }
         }
@@ -322,7 +151,7 @@ public final class GlassNavigationBarPresetPreference extends SelfUpdatingPrefer
     private static void saveCurrentPreset() {
         try {
             JSONObject json = new JSONObject();
-            for (Setting<?> setting : PRESET_SETTINGS) {
+            for (Setting<?> setting : GlassNavigationBarPreset.SETTINGS) {
                 json.put(setting.key, String.valueOf(setting.get()));
             }
             Settings.GLASS_NAVIGATION_BAR_MY_PRESET.save(json.toString());
@@ -333,7 +162,7 @@ public final class GlassNavigationBarPresetPreference extends SelfUpdatingPrefer
     }
 
     private static void applySaved(JSONObject saved) {
-        for (Setting<?> setting : PRESET_SETTINGS) {
+        for (Setting<?> setting : GlassNavigationBarPreset.SETTINGS) {
             if (saved.has(setting.key)) {
                 try {
                     setting.saveFromString(saved.getString(setting.key));
@@ -357,7 +186,7 @@ public final class GlassNavigationBarPresetPreference extends SelfUpdatingPrefer
             return false;
         }
         try {
-            for (Setting<?> setting : PRESET_SETTINGS) {
+            for (Setting<?> setting : GlassNavigationBarPreset.SETTINGS) {
                 String expected = saved.has(setting.key)
                         ? saved.getString(setting.key)
                         : String.valueOf(setting.defaultValue);
@@ -373,10 +202,10 @@ public final class GlassNavigationBarPresetPreference extends SelfUpdatingPrefer
     }
 
     private static String currentValue(@Nullable JSONObject saved) {
-        Preset preset = Preset.current();
-        if (preset != Preset.CUSTOM) {
+        GlassNavigationBarPreset preset = GlassNavigationBarPreset.current();
+        if (preset != GlassNavigationBarPreset.CUSTOM) {
             return preset.name();
         }
-        return matchesSaved(saved) ? MY_PRESET_VALUE : Preset.CUSTOM.name();
+        return matchesSaved(saved) ? MY_PRESET_VALUE : GlassNavigationBarPreset.CUSTOM.name();
     }
 }

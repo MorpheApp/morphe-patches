@@ -27,6 +27,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
@@ -87,6 +88,14 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
             0xFF0000FF, 0xFFFF00FF, 0xFFFF0000
     };
 
+    static final View.AccessibilityDelegate BUTTON_DELEGATE = new View.AccessibilityDelegate() {
+        @Override
+        public void onInitializeAccessibilityNodeInfo(@NonNull View host, @NonNull AccessibilityNodeInfo info) {
+            super.onInitializeAccessibilityNodeInfo(host, info);
+            info.setClassName(Button.class.getName());
+        }
+    };
+
     static final View.AccessibilityDelegate CHECKABLE_DELEGATE = new View.AccessibilityDelegate() {
         @Override
         public void onInitializeAccessibilityNodeInfo(@NonNull View host, @NonNull AccessibilityNodeInfo info) {
@@ -137,6 +146,13 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
         }
     }
 
+    record ModeSwitch(LinearLayout view, TextView lightButton, TextView darkButton) {
+        void update(boolean dark) {
+            updateSwitchOption(lightButton, !dark);
+            updateSwitchOption(darkButton, dark);
+        }
+    }
+
     private record ChipViews(LinearLayout container, SwatchView dot, TextView title, TextView subtitle) {
     }
 
@@ -163,9 +179,7 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
     @Nullable
     private TextView comparePill;
     @Nullable
-    private TextView lightButton;
-    @Nullable
-    private TextView darkButton;
+    private ModeSwitch modeSwitch;
     @Nullable
     private ThemePreview preview;
 
@@ -319,22 +333,28 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
         compareParams.setMarginEnd(Dim.dp8);
         header.addView(compareWrapper, compareParams);
 
+        modeSwitch = createModeSwitch(context, this::setDarkMode);
+        header.addView(modeSwitch.view(), lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        return header;
+    }
+
+    static ModeSwitch createModeSwitch(Context context, Consumer<Boolean> onSelect) {
         LinearLayout switchTrack = new LinearLayout(context);
         switchTrack.setOrientation(LinearLayout.HORIZONTAL);
         switchTrack.setPadding(Dim.dp4, Dim.dp4, Dim.dp4, Dim.dp4);
         switchTrack.setBackground(CustomDialog.createRoundedBackground(
                 22, Utils.withAlpha(RedditSettingsStyle.getSettingsSecondaryTextColor(), TRACK_ALPHA)));
 
-        lightButton = createSwitchOption(context, str("morphe_theme_preview_light"), false);
-        darkButton = createSwitchOption(context, str("morphe_theme_preview_dark"), true);
+        TextView lightButton = createSwitchOption(context, str("morphe_theme_preview_light"), false, onSelect);
+        TextView darkButton = createSwitchOption(context, str("morphe_theme_preview_dark"), true, onSelect);
         switchTrack.addView(lightButton, lp(ViewGroup.LayoutParams.WRAP_CONTENT, Dim.dp36));
         switchTrack.addView(darkButton, lp(ViewGroup.LayoutParams.WRAP_CONTENT, Dim.dp36));
-        header.addView(switchTrack, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        return header;
+        return new ModeSwitch(switchTrack, lightButton, darkButton);
     }
 
-    private TextView createSwitchOption(Context context, String label, boolean dark) {
+    private static TextView createSwitchOption(Context context, String label, boolean dark,
+                                               Consumer<Boolean> onSelect) {
         TextView option = new TextView(context);
         option.setText(label);
         option.setTextSize(13);
@@ -342,7 +362,7 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
         option.setSingleLine(true);
         option.setEllipsize(TextUtils.TruncateAt.END);
         option.setPadding(Dim.dp12, 0, Dim.dp12, 0);
-        option.setOnClickListener(v -> setDarkMode(dark));
+        option.setOnClickListener(v -> onSelect.accept(dark));
         option.setAccessibilityDelegate(CHECKABLE_DELEGATE);
         return option;
     }
@@ -643,11 +663,9 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
     }
 
     private void updateSwitchState() {
-        if (lightButton == null || darkButton == null) {
-            return;
+        if (modeSwitch != null) {
+            modeSwitch.update(darkMode);
         }
-        updateSwitchOption(lightButton, !darkMode);
-        updateSwitchOption(darkButton, darkMode);
     }
 
     private static void updateSwitchOption(TextView option, boolean selected) {
@@ -981,8 +999,10 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
     }
 
     private void saveRole(Role role, ThemeBackground value) {
-        boolean changed = false;
         EnumSetting<ThemeBackground> previewSetting = role.enumSetting(darkMode);
+        final boolean enteringCustom = value == ThemeBackground.CUSTOM && previewSetting.get() != ThemeBackground.CUSTOM;
+        final int startColor = enteringCustom ? getSelectedRoleRawColor(getContext()) : 0;
+        boolean changed = false;
         if (previewSetting.get() != value) {
             previewSetting.save(value);
             changed = true;
@@ -996,20 +1016,29 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
                 otherSetting.save(otherValue);
                 changed = true;
             }
-            if (value == ThemeBackground.CUSTOM) {
-                int currentColor = ThemeBackground.CUSTOM.getColor(
-                        getContext(), darkMode, role.customSetting(darkMode));
-                saveCustom(role, currentColor);
-            }
+        }
+        if (value == ThemeBackground.CUSTOM && (enteringCustom || linked)) {
+            saveCustom(role, enteringCustom
+                    ? startColor
+                    : ThemeBackground.CUSTOM.getColor(getContext(), darkMode, role.customSetting(darkMode)));
         }
         if (changed) {
             AbstractPreferenceFragment.setRestartNeeded();
         }
     }
 
-    private static void saveAccent(ThemeAccent value) {
-        if (Settings.THEME_ACCENT.get() != value) {
-            Settings.THEME_ACCENT.save(value);
+    private void saveAccent(ThemeAccent value) {
+        ThemeAccent current = Settings.THEME_ACCENT.get();
+        if (current != value) {
+            if (value == ThemeAccent.CUSTOM) {
+                final int startColor = current == ThemeAccent.APP_DEFAULT && preview != null
+                        ? preview.getPartColor(Part.ACCENT)
+                        : current.getColor(getContext());
+                Settings.THEME_ACCENT.save(value);
+                saveCustom(Role.ACCENT, startColor);
+            } else {
+                Settings.THEME_ACCENT.save(value);
+            }
             AbstractPreferenceFragment.setRestartNeeded();
         }
     }

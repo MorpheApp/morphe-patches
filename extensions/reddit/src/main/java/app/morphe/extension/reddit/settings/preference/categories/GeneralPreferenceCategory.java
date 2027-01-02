@@ -13,7 +13,10 @@ import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
 import app.morphe.extension.reddit.patches.AppIconPatch;
+import app.morphe.extension.reddit.patches.AppLooks;
 import app.morphe.extension.reddit.patches.AvatarShapePatch;
+import app.morphe.extension.reddit.patches.ColorizeCommentIndentLinesPatch;
+import app.morphe.extension.reddit.patches.CommentPreview;
 import app.morphe.extension.reddit.patches.CornerStylePatch;
 import app.morphe.extension.reddit.patches.CustomFontPatch;
 import app.morphe.extension.reddit.patches.DisableScreenshotPopupPatch;
@@ -25,23 +28,20 @@ import app.morphe.extension.reddit.patches.HideExitHintPatch;
 import app.morphe.extension.reddit.patches.HideInAppToastsPatch;
 import app.morphe.extension.reddit.patches.HideSuspensionBannerPatch;
 import app.morphe.extension.reddit.patches.HighQualityAvatarsPatch;
-import app.morphe.extension.reddit.patches.ImmersiveModePatch;
 import app.morphe.extension.reddit.patches.LoadingStylePatch;
 import app.morphe.extension.reddit.patches.PostButtonStylePatch;
 import app.morphe.extension.reddit.patches.PostCardStylePatch;
 import app.morphe.extension.reddit.patches.PostCardStylePreview;
 import app.morphe.extension.reddit.patches.RemoveSubRedditDialogPatch;
 import app.morphe.extension.reddit.patches.RoundedPostCardsPatch;
-import app.morphe.extension.reddit.patches.SeeThroughStatusBarPatch;
 import app.morphe.extension.reddit.patches.ShapesPreview;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeColorRole;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
 import app.morphe.extension.reddit.patches.TitleStylePatch;
-import app.morphe.extension.reddit.patches.TopBarPreview;
-import app.morphe.extension.reddit.patches.TopBarPreview.Scene;
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.settings.preference.AppLookCardsPreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontFilePreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontTogglePreference;
 import app.morphe.extension.reddit.settings.preference.ForceSystemFontPreference;
@@ -49,6 +49,7 @@ import app.morphe.extension.reddit.settings.preference.LivePreviewPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.PreviewSeekBarPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeAccentPreference;
+import app.morphe.extension.reddit.settings.preference.ThemeAdvancedPreviewPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeCardsPreference;
 import app.morphe.extension.reddit.settings.preference.ThemePresetPreference;
 import app.morphe.extension.reddit.settings.preference.ThemePreviewPreference;
@@ -82,32 +83,36 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
                 FinerTextSizePatch.isPatchIncluded() ||
                 AppIconPatch.isPatchIncluded() ||
                 HighQualityAvatarsPatch.isPatchIncluded() ||
-                ImmersiveModePatch.isPatchIncluded() ||
-                SeeThroughStatusBarPatch.isPatchIncluded() ||
+                ColorizeCommentIndentLinesPatch.isPatchIncluded() ||
                 DisableScreenshotPopupPatch.isPatchIncluded() ||
                 RemoveSubRedditDialogPatch.isPatchIncluded() ||
                 HideInAppToastsPatch.isPatchIncluded() ||
                 HideExitHintPatch.isPatchIncluded() ||
-                HideSuspensionBannerPatch.isPatchIncluded();
+                HideSuspensionBannerPatch.isPatchIncluded() ||
+                AppearanceBars.getSettingsStatus();
     }
 
     @Override
     public void addPreferences(Context context) {
+        if (AppLooks.get().isAvailable()) {
+            addPreference(new AppLookCardsPreference(context));
+        }
         addSubPage(context, "morphe_appearance_theme_screen",
                 "morphe_appearance_section_theme_title", "morphe_appearance_theme_screen_summary",
                 group -> addThemePreferences(context, group));
-        addSubPage(context, "morphe_appearance_post_cards_screen",
-                "morphe_appearance_section_post_cards_title", "morphe_appearance_post_cards_screen_summary",
-                group -> addPostCardsPreferences(context, group));
         addSubPage(context, "morphe_appearance_shapes_screen",
                 "morphe_appearance_section_shapes_title", "morphe_appearance_shapes_screen_summary",
                 group -> addShapesPreferences(context, group));
-        addSection(context, "morphe_appearance_section_fonts_title",
-                group -> addFontsPreferences(context, group));
-        addSection(context, "morphe_appearance_section_icons_title",
-                group -> addIconsPreferences(context, group));
-        addSection(context, "morphe_general_section_screen_title",
-                group -> addScreenPreferences(context, group));
+        addSubPage(context, "morphe_appearance_post_cards_screen",
+                "morphe_appearance_section_post_cards_title", "morphe_appearance_post_cards_screen_summary",
+                group -> addPostCardsPreferences(context, group));
+        AppearanceBars bars = new AppearanceBars(this);
+        addSubPage(context, "morphe_appearance_tabs_screen",
+                "morphe_appearance_section_tabs_title", "morphe_appearance_tabs_screen_summary",
+                group -> bars.addTabsPreferences(context, group));
+        addSubPage(context, "morphe_navigation_bar_screen",
+                "morphe_navigation_bar_screen_title", "morphe_navigation_bar_page_summary",
+                group -> bars.addNavigationBarPreferences(context, group));
         addSection(context, "morphe_general_section_popups_banners_title", this::addPopupsAndBannersPreferences);
     }
 
@@ -121,6 +126,9 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
     }
 
     private void addAdvancedThemeColorPreferences(Context context, PreferenceGroup group) {
+        if (page != null) {
+            group.addPreference(new ThemeAdvancedPreviewPreference(context));
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             group.addPreference(new ThemeWallpaperPreference(context));
             addList(group, Settings.THEME_MATERIAL_YOU_STRENGTH);
@@ -180,6 +188,7 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (RoundedPostCardsPatch.isPatchIncluded()) {
             addSwitches(group, Settings.FEED_CARDS);
+            addIndentedList(group, Settings.FEED_CARDS_COLOR);
             addIndentedPreference(group, new PreviewSeekBarPreference(
                     context,
                     Settings.FEED_CARDS_CORNER,
@@ -210,6 +219,13 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
             }
         }
 
+        addSection(context, group, "morphe_appearance_section_feed_media_title",
+                section -> addFeedMediaPreferences(context, section));
+        addSection(context, group, "morphe_comments_screen_title",
+                section -> addCommentLinesPreferences(context, section));
+    }
+
+    private void addFeedMediaPreferences(Context context, PreferenceGroup group) {
         if (FullWidthFeedMediaPatch.isPatchIncluded()) {
             addSwitches(group, Settings.FULL_WIDTH_FEED_MEDIA);
         }
@@ -224,6 +240,15 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
         if (TabletGridFeedPatch.isPatchIncluded()) {
             addSwitches(group, Settings.TABLET_GRID_FEED);
             addIndentedList(group, Settings.TABLET_GRID_COLUMNS);
+        }
+    }
+
+    private void addCommentLinesPreferences(Context context, PreferenceGroup group) {
+        if (ColorizeCommentIndentLinesPatch.isPatchIncluded()) {
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_comment_lines_preview", CommentPreview::new));
+            addSwitches(group, Settings.COLORIZE_COMMENT_INDENT_LINES);
+            addIndentedList(group, Settings.COLORIZE_COMMENT_INDENT_LINES_PALETTE);
         }
     }
 
@@ -248,6 +273,11 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
         if (LoadingStylePatch.isPatchIncluded()) {
             addList(group, Settings.LOADING_STYLE);
         }
+
+        addSection(context, group, "morphe_appearance_section_fonts_title",
+                section -> addFontsPreferences(context, section));
+        addSection(context, group, "morphe_appearance_section_icons_title",
+                section -> addIconsPreferences(context, section));
     }
 
     private void addFontsPreferences(Context context, PreferenceGroup group) {
@@ -275,23 +305,6 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (HighQualityAvatarsPatch.isPatchIncluded()) {
             addSwitches(group, Settings.HIGH_QUALITY_AVATARS);
-        }
-    }
-
-    private void addScreenPreferences(Context context, PreferenceGroup group) {
-        if (ImmersiveModePatch.isPatchIncluded() || SeeThroughStatusBarPatch.isPatchIncluded()) {
-            group.addPreference(new LivePreviewPreference(
-                    context, "morphe_top_bar_preview_scrolling",
-                    ctx -> new TopBarPreview(ctx, Scene.SCROLLING)));
-        }
-
-        if (ImmersiveModePatch.isPatchIncluded()) {
-            addSwitches(group, Settings.IMMERSIVE_MODE);
-        }
-
-        if (SeeThroughStatusBarPatch.isPatchIncluded()) {
-            addSwitches(group, Settings.SEE_THROUGH_STATUS_BAR);
-            addIndentedSwitch(group, Settings.SEE_THROUGH_STATUS_BAR_FADE);
         }
     }
 

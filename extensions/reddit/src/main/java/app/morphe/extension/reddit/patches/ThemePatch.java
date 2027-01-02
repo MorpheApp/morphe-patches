@@ -760,9 +760,14 @@ public final class ThemePatch {
     }
 
     @ColorInt
+    private static int parseOpaqueColor(String color) {
+        return Color.parseColor(color) | Color.BLACK;
+    }
+
+    @ColorInt
     private static int parseCustomColor(StringSetting setting) {
         try {
-            return Color.parseColor(setting.get()) | Color.BLACK;
+            return parseOpaqueColor(setting.get());
         } catch (IllegalArgumentException ex) {
             Logger.printException(() -> "Invalid theme color: " + setting.key, ex);
             return Color.parseColor(setting.defaultValue);
@@ -906,6 +911,32 @@ public final class ThemePatch {
                 readColor(mode.getColor(ThemeColorRole.SECONDARY), mode.getCustomColor(ThemeColorRole.SECONDARY), dark),
                 dark);
         return getPreviewColors(colors, readAccentLab(preset.accent, preset.accentColor), dark);
+    }
+
+    /**
+     * @return The preview colors of {@code look}, or of the current settings if it keeps the colors.
+     */
+    public static PreviewColors getPreviewColors(AppLook look, boolean dark) {
+        if (!look.sets(ThemeColorRole.BACKGROUND.getSetting(dark))) {
+            return getPreviewColors(dark, !isPatchIncluded());
+        }
+        ThemeColors colors = ThemeColors.of(
+                readColor(look, ThemeColorRole.BACKGROUND, dark),
+                readColor(look, ThemeColorRole.CANVAS, dark),
+                readColor(look, ThemeColorRole.SECONDARY, dark),
+                dark);
+        ThemeAccent accent = look.valueOf(Settings.THEME_ACCENT);
+        return getPreviewColors(colors, readAccentLab(accent, accent == ThemeAccent.CUSTOM
+                ? parseOpaqueColor(look.valueOf(Settings.THEME_ACCENT_COLOR))
+                : 0), dark);
+    }
+
+    @Nullable
+    private static Integer readColor(AppLook look, ThemeColorRole role, boolean dark) {
+        ThemeBackground background = look.valueOf(role.getSetting(dark));
+        return readColor(background, background == ThemeBackground.CUSTOM
+                ? parseOpaqueColor(look.valueOf(role.getColorSetting(dark)))
+                : 0, dark);
     }
 
     private static PreviewColors getPreviewColors(ThemeColors colors, @Nullable double[][] ramp, boolean dark) {
