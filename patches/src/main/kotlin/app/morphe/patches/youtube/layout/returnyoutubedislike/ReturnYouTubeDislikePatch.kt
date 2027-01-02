@@ -20,6 +20,7 @@ import app.morphe.patches.shared.layout.returnyoutubedislike.hookLikeDislikeButt
 import app.morphe.patches.shared.layout.returnyoutubedislike.hookVoteRequests
 import app.morphe.patches.shared.layout.returnyoutubedislike.returnYouTubeDislikePreferences
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
+import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
@@ -86,6 +87,7 @@ val returnYouTubeDislikePatch = patch(
     execute {
         PreferenceScreen.RETURN_YOUTUBE_DISLIKE.addPreferences(
             *returnYouTubeDislikePreferences(
+                SwitchPreference("morphe_ryd_hide_action_bar_counts", summary = true),
                 ListPreference("morphe_ryd_feed_likes"),
                 ListPreference("morphe_ryd_feed_counts_position")
             )
