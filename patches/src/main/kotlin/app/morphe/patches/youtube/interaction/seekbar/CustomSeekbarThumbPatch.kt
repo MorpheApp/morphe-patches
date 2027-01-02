@@ -49,7 +49,11 @@ val customSeekbarThumbPatch = patch(
                 ),
                 ListPreference("morphe_custom_seekbar_thumb_scale_type"),
                 SwitchPreference("morphe_custom_seekbar_thumb_separate_fullscreen", summary = true),
-                ListPreference("morphe_custom_seekbar_thumb_fullscreen_scale_type")
+                ListPreference(
+                    key = "morphe_custom_seekbar_thumb_fullscreen_scale_type",
+                    entriesKey = "morphe_custom_seekbar_thumb_scale_type_entries",
+                    entryValuesKey = "morphe_custom_seekbar_thumb_scale_type_entry_values"
+                )
             )
         )
 
