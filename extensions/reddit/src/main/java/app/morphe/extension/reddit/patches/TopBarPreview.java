@@ -156,6 +156,7 @@ public final class TopBarPreview extends ScenePreview {
     private GlassLook glassLook;
     private boolean seeThrough;
     private boolean seeThroughFade;
+    private boolean avatarShown;
     private boolean collapsedHeader;
     private boolean showCreateButton;
     private boolean hideSearchBarLogo;
@@ -241,6 +242,8 @@ public final class TopBarPreview extends ScenePreview {
 
         collapsedHeader = CollapsedHeadersPatch.isPatchIncluded()
                 && Settings.COLLAPSED_PAGE_HEADERS.get();
+        avatarShown = !NavigationProfileButtonPatch.isPatchIncluded()
+                || HideNavigationButtonsPatch.isTabRemoved(HideNavigationButtonsPatch.TAB_PROFILE);
         showCreateButton = SubredditCreateButtonPatch.isPatchIncluded()
                 && HideNavigationButtonsPatch.isTabRemoved(HideNavigationButtonsPatch.TAB_POST)
                 && Settings.SUBREDDIT_CREATE_BUTTON.get();
@@ -408,15 +411,22 @@ public final class TopBarPreview extends ScenePreview {
             final float buttonSize = GLASS_BUTTON_DP * density;
             final float buttonTop = statusH + (rowH - buttonSize) / 2f;
             menuRect.set(pad, buttonTop, pad + buttonSize, buttonTop + buttonSize);
-            avatarRect.set(virtualWidth - pad - buttonSize, buttonTop, virtualWidth - pad, buttonTop + buttonSize);
-            final float avatarInset = GlassNavigationBarPatch.TOP_BAR_BUTTON_GLASS_EXTRA_DP * density;
-            avatarInnerRect.set(avatarRect);
-            avatarInnerRect.inset(avatarInset, avatarInset);
+            if (avatarShown) {
+                avatarRect.set(virtualWidth - pad - buttonSize, buttonTop, virtualWidth - pad, buttonTop + buttonSize);
+                final float avatarInset = GlassNavigationBarPatch.TOP_BAR_BUTTON_GLASS_EXTRA_DP * density;
+                avatarInnerRect.set(avatarRect);
+                avatarInnerRect.inset(avatarInset, avatarInset);
+            } else {
+                avatarRect.setEmpty();
+                avatarInnerRect.setEmpty();
+            }
 
             if (topTabsInBar) {
                 if (tabCount > 0) {
                     final float freeLeft = menuRect.right + GlassNavigationBarTopTabs.TOP_BAR_GLASS_GAP_DP * density;
-                    final float freeRight = avatarRect.left - GlassNavigationBarTopTabs.TOP_BAR_GLASS_GAP_DP * density;
+                    final float freeRight = avatarShown
+                            ? avatarRect.left - GlassNavigationBarTopTabs.TOP_BAR_GLASS_GAP_DP * density
+                            : virtualWidth - pad;
                     final float freeWidth = Math.max(0f, freeRight - freeLeft);
                     final float capsuleWidth = freeWidth * Math.min(topTabsWidthPercent, 100) / 100f;
                     final float capsuleLeft = freeLeft + (freeWidth - capsuleWidth) / 2f;
@@ -487,17 +497,24 @@ public final class TopBarPreview extends ScenePreview {
             final float topBarH = NORMAL_TOP_BAR_H_DP * density;
             menuRect.set(pad, statusH + 12f * density, pad + 24f * density, statusH + 36f * density);
 
-            final float avatarSize = 32f * density;
-            avatarRect.set(virtualWidth - pad - avatarSize, statusH + 8f * density,
-                    virtualWidth - pad, statusH + 40f * density);
-            final float ring = AvatarShapePatch.getPreviewRingInset(avatarSize, 2f * density);
-            avatarInnerRect.set(avatarRect.left + ring, avatarRect.top + ring,
-                    avatarRect.right - ring, avatarRect.bottom - ring);
+            final float fieldRight;
+            if (avatarShown) {
+                final float avatarSize = 32f * density;
+                avatarRect.set(virtualWidth - pad - avatarSize, statusH + 8f * density,
+                        virtualWidth - pad, statusH + 40f * density);
+                final float ring = AvatarShapePatch.getPreviewRingInset(avatarSize, 2f * density);
+                avatarInnerRect.set(avatarRect.left + ring, avatarRect.top + ring,
+                        avatarRect.right - ring, avatarRect.bottom - ring);
+                fieldRight = avatarRect.left - 8f * density;
+            } else {
+                avatarRect.setEmpty();
+                avatarInnerRect.setEmpty();
+                fieldRight = virtualWidth - pad;
+            }
 
-            final float gap = 8f * density;
             final float fieldH = SEARCH_FIELD_H_DP * searchBarScale * density;
             final float fieldTop = statusH + (topBarH - fieldH) / 2f;
-            searchFieldRect.set(48f * density, fieldTop, avatarRect.left - gap, fieldTop + fieldH);
+            searchFieldRect.set(48f * density, fieldTop, fieldRight, fieldTop + fieldH);
 
             layoutSearchFieldLogo();
             updateEllipsizedSearchLabel(false);
@@ -820,19 +837,23 @@ public final class TopBarPreview extends ScenePreview {
         canvas.drawRect(0f, statusH, virtualWidth, barBottom, fillPaint);
 
         drawGlassShape(canvas, menuRect, menuRect.height() / 2f);
-        drawGlassShape(canvas, avatarRect, avatarRect.height() / 2f);
+        if (avatarShown) {
+            drawGlassShape(canvas, avatarRect, avatarRect.height() / 2f);
+        }
 
         final int glassIconColor = glassDark ? Color.WHITE : Color.BLACK;
         final int glassAccentColor = glassDark == darkMode ? accentContentColor : glassIconColor;
         drawMenuLines(canvas, menuRect.centerX(), menuRect.centerY(), glassAccentColor);
 
-        fillPaint.setColor(accentContentColor);
-        canvas.drawOval(avatarInnerRect, fillPaint);
-        workRect.set(avatarInnerRect);
-        final float inset = AvatarShapePatch.getPreviewRingInset(avatarInnerRect.width(), 3f * density);
-        workRect.inset(inset, inset);
-        fillPaint.setColor(boxesColor);
-        AvatarShapePatch.drawPreviewAvatar(canvas, workRect, fillPaint);
+        if (avatarShown) {
+            fillPaint.setColor(accentContentColor);
+            canvas.drawOval(avatarInnerRect, fillPaint);
+            workRect.set(avatarInnerRect);
+            final float inset = AvatarShapePatch.getPreviewRingInset(avatarInnerRect.width(), 3f * density);
+            workRect.inset(inset, inset);
+            fillPaint.setColor(boxesColor);
+            AvatarShapePatch.drawPreviewAvatar(canvas, workRect, fillPaint);
+        }
 
         if (topTabsInBar) {
             if (tabCount == 0) {
@@ -919,10 +940,12 @@ public final class TopBarPreview extends ScenePreview {
         drawMenuLines(canvas, menuRect.centerX(), menuRect.centerY(), accentContentColor);
         drawSearchField(canvas, false);
 
-        fillPaint.setColor(accentContentColor);
-        canvas.drawOval(avatarRect, fillPaint);
-        fillPaint.setColor(boxesColor);
-        AvatarShapePatch.drawPreviewAvatar(canvas, avatarInnerRect, fillPaint);
+        if (avatarShown) {
+            fillPaint.setColor(accentContentColor);
+            canvas.drawOval(avatarRect, fillPaint);
+            fillPaint.setColor(boxesColor);
+            AvatarShapePatch.drawPreviewAvatar(canvas, avatarInnerRect, fillPaint);
+        }
 
         if (tabCount > 0) {
             drawPlainTabs(canvas);

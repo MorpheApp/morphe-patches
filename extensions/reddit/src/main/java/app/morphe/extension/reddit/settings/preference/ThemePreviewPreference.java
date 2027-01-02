@@ -137,6 +137,13 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
         }
     }
 
+    record ModeSwitch(LinearLayout view, TextView lightButton, TextView darkButton) {
+        void update(boolean dark) {
+            updateSwitchOption(lightButton, !dark);
+            updateSwitchOption(darkButton, dark);
+        }
+    }
+
     private record ChipViews(LinearLayout container, SwatchView dot, TextView title, TextView subtitle) {
     }
 
@@ -163,9 +170,7 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
     @Nullable
     private TextView comparePill;
     @Nullable
-    private TextView lightButton;
-    @Nullable
-    private TextView darkButton;
+    private ModeSwitch modeSwitch;
     @Nullable
     private ThemePreview preview;
 
@@ -319,22 +324,28 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
         compareParams.setMarginEnd(Dim.dp8);
         header.addView(compareWrapper, compareParams);
 
+        modeSwitch = createModeSwitch(context, this::setDarkMode);
+        header.addView(modeSwitch.view(), lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        return header;
+    }
+
+    static ModeSwitch createModeSwitch(Context context, Consumer<Boolean> onSelect) {
         LinearLayout switchTrack = new LinearLayout(context);
         switchTrack.setOrientation(LinearLayout.HORIZONTAL);
         switchTrack.setPadding(Dim.dp4, Dim.dp4, Dim.dp4, Dim.dp4);
         switchTrack.setBackground(CustomDialog.createRoundedBackground(
                 22, Utils.withAlpha(RedditSettingsStyle.getSettingsSecondaryTextColor(), TRACK_ALPHA)));
 
-        lightButton = createSwitchOption(context, str("morphe_theme_preview_light"), false);
-        darkButton = createSwitchOption(context, str("morphe_theme_preview_dark"), true);
+        TextView lightButton = createSwitchOption(context, str("morphe_theme_preview_light"), false, onSelect);
+        TextView darkButton = createSwitchOption(context, str("morphe_theme_preview_dark"), true, onSelect);
         switchTrack.addView(lightButton, lp(ViewGroup.LayoutParams.WRAP_CONTENT, Dim.dp36));
         switchTrack.addView(darkButton, lp(ViewGroup.LayoutParams.WRAP_CONTENT, Dim.dp36));
-        header.addView(switchTrack, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        return header;
+        return new ModeSwitch(switchTrack, lightButton, darkButton);
     }
 
-    private TextView createSwitchOption(Context context, String label, boolean dark) {
+    private static TextView createSwitchOption(Context context, String label, boolean dark,
+                                               Consumer<Boolean> onSelect) {
         TextView option = new TextView(context);
         option.setText(label);
         option.setTextSize(13);
@@ -342,7 +353,7 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
         option.setSingleLine(true);
         option.setEllipsize(TextUtils.TruncateAt.END);
         option.setPadding(Dim.dp12, 0, Dim.dp12, 0);
-        option.setOnClickListener(v -> setDarkMode(dark));
+        option.setOnClickListener(v -> onSelect.accept(dark));
         option.setAccessibilityDelegate(CHECKABLE_DELEGATE);
         return option;
     }
@@ -643,11 +654,9 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
     }
 
     private void updateSwitchState() {
-        if (lightButton == null || darkButton == null) {
-            return;
+        if (modeSwitch != null) {
+            modeSwitch.update(darkMode);
         }
-        updateSwitchOption(lightButton, !darkMode);
-        updateSwitchOption(darkButton, darkMode);
     }
 
     private static void updateSwitchOption(TextView option, boolean selected) {

@@ -51,6 +51,7 @@ import app.morphe.extension.reddit.settings.preference.LivePreviewPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.PreviewSeekBarPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeAccentPreference;
+import app.morphe.extension.reddit.settings.preference.ThemeAdvancedPreviewPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeCardsPreference;
 import app.morphe.extension.reddit.settings.preference.ThemePresetPreference;
 import app.morphe.extension.reddit.settings.preference.ThemePreviewPreference;
@@ -126,6 +127,9 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
     }
 
     private void addAdvancedThemeColorPreferences(Context context, PreferenceGroup group) {
+        if (page != null) {
+            group.addPreference(new ThemeAdvancedPreviewPreference(context));
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             group.addPreference(new ThemeWallpaperPreference(context));
             addList(group, Settings.THEME_MATERIAL_YOU_STRENGTH);

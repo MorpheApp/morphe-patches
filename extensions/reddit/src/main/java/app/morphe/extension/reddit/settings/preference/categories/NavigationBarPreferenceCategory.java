@@ -33,6 +33,7 @@ import app.morphe.extension.reddit.patches.NavigationLabelSizePatch;
 import app.morphe.extension.reddit.patches.NavigationProfileButtonPatch;
 import app.morphe.extension.reddit.patches.RecentlyVisitedLimitPatch;
 import app.morphe.extension.reddit.patches.SettingsInSidebarPatch;
+import app.morphe.extension.reddit.patches.SidebarPreview;
 import app.morphe.extension.reddit.patches.SubredditCreateButtonPatch;
 import app.morphe.extension.reddit.patches.TabStylePatch;
 import app.morphe.extension.reddit.patches.ThemePatch;
@@ -198,9 +199,6 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
 
         if (HideNavigationButtonsPatch.isPatchIncluded()) {
             group.addPreference(new NavigationBarTabsPreference(context));
-            if (NavigationProfileButtonPatch.isPatchIncluded()) {
-                group.addPreference(new NavigationProfileButtonPreference(context));
-            }
             if (SubredditCreateButtonPatch.isPatchIncluded()) {
                 addSwitches(group, Settings.SUBREDDIT_CREATE_BUTTON);
             }
@@ -308,6 +306,14 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             }
         }
 
+        if (HideNavigationButtonsPatch.isPatchIncluded()
+                && NavigationProfileButtonPatch.isPatchIncluded()) {
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_top_bar_preview_profile",
+                    ctx -> new TopBarPreview(ctx, Scene.HOME)));
+            group.addPreference(new NavigationProfileButtonPreference(context));
+        }
+
         if (CollapsedHeadersPatch.isPatchIncluded()) {
             group.addPreference(new LivePreviewPreference(
                     context, "morphe_top_bar_preview_community",
@@ -326,6 +332,8 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
         }
 
         if (CustomFeedsSidebarRowPatch.isPatchIncluded()) {
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_sidebar_preview", SidebarPreview::new));
             BooleanSettingPreference preference = new BooleanSettingPreference(
                     context,
                     Settings.CUSTOM_FEEDS_SIDEBAR_ROW
