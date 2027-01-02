@@ -86,12 +86,12 @@ internal fun hookVoteRequests(extensionClass: String) {
 /**
  * The Return YouTube Dislike settings of YouTube and YouTube Music.
  *
- * @param feedPreferences The settings of the counts on feed videos, after the dislike percentage.
+ * @param appPreferences The settings that only one of the apps has, after the dislike percentage.
  */
-internal fun returnYouTubeDislikePreferences(vararg feedPreferences: BasePreference) = arrayOf<BasePreference>(
+internal fun returnYouTubeDislikePreferences(vararg appPreferences: BasePreference) = arrayOf<BasePreference>(
     SwitchPreference("morphe_ryd_enabled"),
     SwitchPreference("morphe_ryd_dislike_percentage", summary = true),
-    *feedPreferences,
+    *appPreferences,
     SwitchPreference("morphe_ryd_estimated_like", summary = true),
     SwitchPreference("morphe_ryd_toast_on_connection_error", titleKey = "morphe_toast_on_connection_error_title", summary = true),
     screenInfoPreferenceCategory(

@@ -57,7 +57,11 @@ public class ReturnYouTubeDislikePatch {
 
     private static final Boolean RYD_ENABLED = Settings.RYD_ENABLED.get();
     private static final boolean HIDE_LIKE_COUNT = Settings.HIDE_LIKE_COUNT.get();
-    private static final boolean HIDE_ACTION_BAR_COUNTS = Settings.RYD_HIDE_ACTION_BAR_COUNTS.get();
+    /**
+     * If counts are drawn on the like and dislike buttons: the dislikes, and the likes of the compact action bar,
+     * where YouTube shows no counts. The like count of the other action bars is drawn by YouTube.
+     */
+    private static final boolean DRAW_BUTTON_COUNTS = RYD_ENABLED && !Settings.RYD_HIDE_ACTION_BAR_COUNTS.get();
 
     /**
      * RYD data for the current video on screen.
@@ -94,7 +98,7 @@ public class ReturnYouTubeDislikePatch {
     public static CharSequence onLithoTextLoaded(ContextInterface contextInterface, CharSequence original) {
         try {
             // Without the like count, the text would be taken for the likes of a video whose owner hid them.
-            if (!RYD_ENABLED || HIDE_LIKE_COUNT || HIDE_ACTION_BAR_COUNTS) {
+            if (!RYD_ENABLED || HIDE_LIKE_COUNT) {
                 return original;
             }
 
@@ -129,14 +133,13 @@ public class ReturnYouTubeDislikePatch {
     static {
         ReturnYouTubeDislikeButtons.setVideoDataSource(() -> currentVideoData);
         ReturnYouTubeDislikeButtons.setLikeCountHidden(HIDE_LIKE_COUNT);
-        ReturnYouTubeDislikeButtons.setDislikeCountHidden(HIDE_ACTION_BAR_COUNTS);
     }
 
     /**
      * Injection point.
      */
     public static void onYogaSetWidth(long nodePointer, float width) {
-        if (RYD_ENABLED) {
+        if (DRAW_BUTTON_COUNTS) {
             ReturnYouTubeDislikeButtons.onYogaSetWidth(nodePointer, width);
         }
     }
@@ -147,7 +150,9 @@ public class ReturnYouTubeDislikePatch {
     @Nullable
     public static CharSequence onComponentHostContentDescription(ViewGroup host,
                                                                  @Nullable CharSequence description) {
-        return ReturnYouTubeDislikeButtons.onComponentHostContentDescription(host, description);
+        return DRAW_BUTTON_COUNTS
+                ? ReturnYouTubeDislikeButtons.onComponentHostContentDescription(host, description)
+                : description;
     }
 
     //
@@ -260,7 +265,7 @@ public class ReturnYouTubeDislikePatch {
      * RenderNext moves its node views without laying them out, so the buttons are found from the root view.
      */
     public static void onRenderNextLayout(ViewGroup view) {
-        if (!RYD_ENABLED) {
+        if (!DRAW_BUTTON_COUNTS) {
             return;
         }
         try {
@@ -271,11 +276,7 @@ public class ReturnYouTubeDislikePatch {
             }
 
             byte[] element = RenderNextElementsPatch.getRootViewElement(root);
-            // Segmented (one/two-row) bars keep their like count; only the
-            // restored dislike augmentation is disabled there.
-            if (!HIDE_ACTION_BAR_COUNTS) {
-                RenderNextDislikeCount.onLayout(root);
-            }
+            RenderNextDislikeCount.onLayout(root);
 
             ActionBarLabels labels = NOT_ACTION_BAR;
             if (element != null) {
@@ -316,14 +317,8 @@ public class ReturnYouTubeDislikePatch {
             // beside the icon, and RenderNextDislikeCount shows the dislikes. The icon only buttons are about square.
             if ((index == LIKE_BUTTON_INDEX || index == DISLIKE_BUTTON_INDEX)
                     && child.getWidth() < 2 * child.getHeight()) {
-                // Icon-only compact/minimal bar: stock shows no counters under
-                // the thumbs, so hide the like count there too. Wide bars keep it.
-                if (HIDE_ACTION_BAR_COUNTS) {
-                    ReturnYouTubeDislikeButtons.clearElementButton(child);
-                } else {
-                    final boolean isLike = index == LIKE_BUTTON_INDEX;
-                    ReturnYouTubeDislikeButtons.setElementButton(child, isLike, isLike ? labels.like() : labels.dislike());
-                }
+                final boolean isLike = index == LIKE_BUTTON_INDEX;
+                ReturnYouTubeDislikeButtons.setElementButton(child, isLike, isLike ? labels.like() : labels.dislike());
                 continue;
             }
             ReturnYouTubeDislikeButtons.clearElementButton(child);
@@ -379,10 +374,10 @@ public class ReturnYouTubeDislikePatch {
      * for the dislikes, see {@link RenderNextDislikeCount}. Litho does not use this code.
      */
     public static void onNumberMeasured(TextPaint paint, String number) {
-        addedNumberWidth.remove();
-        if (!RYD_ENABLED || HIDE_ACTION_BAR_COUNTS) {
+        if (!DRAW_BUTTON_COUNTS) {
             return;
         }
+        addedNumberWidth.remove();
         try {
             ReturnYouTubeDislike videoData = currentVideoData;
             boolean isLikeCount = false;
@@ -499,8 +494,14 @@ public class ReturnYouTubeDislikePatch {
      * @return If the like count is hidden by emptying its texts, and must not be removed from the button.
      */
     public static boolean isLikeCountEmptied() {
-        return HIDE_LIKE_COUNT && RYD_ENABLED && isPatchIncluded();
+        return HIDE_LIKE_COUNT && DRAW_BUTTON_COUNTS && isPatchIncluded();
     }
+
+    /**
+     * If the like count entities are used, to make room for the dislikes or to replace the text of hidden likes.
+     */
+    private static final boolean USE_LIKE_COUNT_ENTITIES = DRAW_BUTTON_COUNTS
+            || (RYD_ENABLED && FORCE_RENDERNEXT && !HIDE_LIKE_COUNT);
 
     /**
      * Injection point.
@@ -514,7 +515,7 @@ public class ReturnYouTubeDislikePatch {
      * With 'Hide like count' the texts are emptied instead, see {@link #isLikeCountEmptied()}.
      */
     public static byte[] onLikeCountLoaded(int entityType, byte[] payload) {
-        if (entityType != LIKE_COUNT_ENTITY_TYPE || !RYD_ENABLED || payload == null) {
+        if (entityType != LIKE_COUNT_ENTITY_TYPE || !USE_LIKE_COUNT_ENTITIES || payload == null) {
             return payload;
         }
 
