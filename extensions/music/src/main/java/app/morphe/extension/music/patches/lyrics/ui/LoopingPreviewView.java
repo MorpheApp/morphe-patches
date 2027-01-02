@@ -14,6 +14,8 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 
+import java.util.Objects;
+
 /**
  * Preview of an animation style in the settings. Plays in a loop for as long as it can be seen.
  *
@@ -38,10 +40,10 @@ public abstract class LoopingPreviewView<T> extends View implements Choreographe
     }
 
     public final void setStyle(T newStyle) {
-        if (style != newStyle) {
+        if (!Objects.equals(style, newStyle)) {
             style = newStyle;
             onStyleChanged();
-            restartLoop();
+            invalidate();
         }
     }
 
