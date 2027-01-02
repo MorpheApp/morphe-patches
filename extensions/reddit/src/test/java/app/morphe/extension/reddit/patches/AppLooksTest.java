@@ -394,15 +394,80 @@ public class AppLooksTest {
     @Test
     public void builtInLooksIgnoreExtras() {
         AppLooks looks = allLooks();
-        Settings.NAVIGATION_ICON_SIZE.save(120);
+        Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE.save(GlassSearchButtonSide.START);
+        Settings.NAVIGATION_BAR_TABS.save("x");
         Settings.CUSTOM_FONT_FILE_PATH.save("/sdcard/font.ttf");
 
         looks.apply(looks.getLook(Id.IOS));
-        assertEquals(Integer.valueOf(120), Settings.NAVIGATION_ICON_SIZE.get());
+        assertEquals(GlassSearchButtonSide.START, Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE.get());
+        assertEquals("x", Settings.NAVIGATION_BAR_TABS.get());
         assertEquals("/sdcard/font.ttf", Settings.CUSTOM_FONT_FILE_PATH.get());
         AppLook current = looks.getCurrent();
         assertNotNull(current);
         assertEquals(Id.IOS, current.id);
+    }
+
+    @Test
+    public void builtInLooksSetTopTabsHeight() {
+        AppLooks looks = allLooks();
+        Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT.save(140);
+
+        looks.apply(looks.getLook(Id.MATERIAL));
+        assertEquals(Integer.valueOf(125), Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT.get());
+
+        looks.apply(looks.getLook(Id.IOS));
+        assertEquals(Integer.valueOf(100), Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT.get());
+    }
+
+    @Test
+    public void redditResetsLookSettingsAndExtrasExceptUserChoices() {
+        AppLooks looks = allLooks();
+        Set<Setting<?>> kept = Set.of(
+                Settings.NAVIGATION_BAR_TABS,
+                Settings.NAVIGATION_BAR_FAVORITE_SUBREDDIT,
+                Settings.NAVIGATION_BAR_CUSTOM_FEED,
+                Settings.NAVIGATION_BAR_CUSTOM_FEED_NAME,
+                Settings.CUSTOM_FONT_FILE_PATH
+        );
+
+        looks.apply(looks.getLook(Id.IOS));
+        assertTrue(Settings.FEED_CARDS.get());
+        assertEquals(Integer.valueOf(20), Settings.FEED_CARDS_CORNER.get());
+        assertEquals(ThemeAccent.CUSTOM, Settings.THEME_ACCENT.get());
+        assertEquals("#0088FF", Settings.THEME_ACCENT_COLOR.get());
+
+        looks.apply(looks.getLook(Id.REDDIT));
+        for (Setting<?> setting : allSettings) {
+            if (!kept.contains(setting)) {
+                assertEquals(setting.key, setting.defaultValue, setting.get());
+            }
+        }
+        for (Setting<?> setting : extraSettings) {
+            if (!kept.contains(setting)) {
+                assertEquals(setting.key, setting.defaultValue, setting.get());
+            }
+        }
+        AppLook current = looks.getCurrent();
+        assertNotNull(current);
+        assertEquals(Id.REDDIT, current.id);
+        assertFalse(looks.isRestartPending());
+    }
+
+    @Test
+    public void redditKeepsUserChoiceSettings() {
+        AppLooks looks = allLooks();
+        Settings.NAVIGATION_BAR_TABS.save("x");
+        Settings.NAVIGATION_BAR_FAVORITE_SUBREDDIT.save("pics");
+        Settings.NAVIGATION_BAR_CUSTOM_FEED.save("/user/me/m/feed");
+        Settings.NAVIGATION_BAR_CUSTOM_FEED_NAME.save("Feed");
+        Settings.CUSTOM_FONT_FILE_PATH.save("/sdcard/font.ttf");
+
+        looks.apply(looks.getLook(Id.REDDIT));
+        assertEquals("x", Settings.NAVIGATION_BAR_TABS.get());
+        assertEquals("pics", Settings.NAVIGATION_BAR_FAVORITE_SUBREDDIT.get());
+        assertEquals("/user/me/m/feed", Settings.NAVIGATION_BAR_CUSTOM_FEED.get());
+        assertEquals("Feed", Settings.NAVIGATION_BAR_CUSTOM_FEED_NAME.get());
+        assertEquals("/sdcard/font.ttf", Settings.CUSTOM_FONT_FILE_PATH.get());
     }
 
     @Test

@@ -28,6 +28,7 @@ import java.util.Set;
 import java.util.function.Function;
 
 import app.morphe.extension.reddit.patches.AppLook;
+import app.morphe.extension.reddit.patches.AppLook.Id;
 import app.morphe.extension.reddit.patches.AppLook.Part;
 import app.morphe.extension.reddit.patches.AppLooks;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch;
@@ -140,7 +141,7 @@ final class AppLookSheet {
         List<ChangeRow> rows = new ArrayList<>();
         for (Part part : looks.getChangedParts(look)) {
             rows.add(new ChangeRow(getPartTitle(part),
-                    getPartValue(part, Setting::get), getPartValue(part, look::valueOf)));
+                    getPartValue(part, Setting::get, null), getPartValue(part, look::valueOf, look)));
         }
         boolean barButtonsAdded = false;
         for (Setting<?> setting : looks.getChangedExtras(look)) {
@@ -152,7 +153,8 @@ final class AppLookSheet {
                     barButtonsAdded = true;
                 }
             } else if (setting instanceof StringSetting) {
-                rows.add(new ChangeRow(str(setting.key + "_title"), null, str("morphe_app_look_as_saved")));
+                rows.add(new ChangeRow(str(setting.key + "_title"), null,
+                        look.id == Id.REDDIT ? look.getName() : str("morphe_app_look_as_saved")));
             } else {
                 rows.add(new ChangeRow(str(setting.key + "_title"),
                         getValue(setting, setting.get()), getValue(setting, look.valueOf(setting))));
@@ -197,15 +199,20 @@ final class AppLookSheet {
 
     /**
      * @param values Value of each setting, either of the current settings or of the look.
+     * @param look   The look those values belong to, or null for the current settings.
      */
-    private static String getPartValue(Part part, Function<Setting<?>, Object> values) {
+    private static String getPartValue(Part part, Function<Setting<?>, Object> values,
+                                       @Nullable AppLook look) {
         return switch (part) {
             case BAR -> getBarValue(values);
             case SEARCH -> getSwitchValue((boolean) values.apply(Settings.GLASS_NAVIGATION_BAR)
                     && (boolean) values.apply(part.setting));
             case COLORS -> {
                 ThemeColorPreset preset = ThemeColorPreset.find(values);
-                yield preset != null ? preset.getName() : str("morphe_app_look_custom");
+                if (preset != null) {
+                    yield preset.getName();
+                }
+                yield look != null && look.id != Id.MINE ? look.getName() : str("morphe_app_look_custom");
             }
             default -> getValue(part.setting, values.apply(part.setting));
         };

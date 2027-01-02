@@ -30,23 +30,21 @@ public enum GlassNavigationBarPreset {
             value(Settings.GLASS_NAVIGATION_BAR, true),
             value(Settings.GLASS_NAVIGATION_BAR_STYLE, GlassStyle.FROSTED),
             value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 60),
-            value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 90),
-            value(Settings.GLASS_NAVIGATION_BAR_POSITION, 16),
+            value(Settings.GLASS_NAVIGATION_BAR_HEIGHT, 105),
             value(Settings.GLASS_NAVIGATION_BAR_SHINE, 70),
             value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 40),
             value(Settings.GLASS_NAVIGATION_BAR_GRAIN, 10),
             value(Settings.GLASS_NAVIGATION_BAR_REFRACTION, 60),
-            value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true)
+            value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true),
+            value(Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS, true)
     ),
     MATERIAL(
             value(Settings.GLASS_NAVIGATION_BAR, true),
             value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 100),
             value(Settings.GLASS_NAVIGATION_BAR_STRENGTH, GlassStrength.SOLID),
-            value(Settings.GLASS_NAVIGATION_BAR_HEIGHT, 115),
-            value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 90),
-            value(Settings.GLASS_NAVIGATION_BAR_POSITION, 16),
-            value(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON, true),
-            value(Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS, true)
+            value(Settings.GLASS_NAVIGATION_BAR_HEIGHT, 105),
+            value(Settings.GLASS_NAVIGATION_BAR_POSITION, 20),
+            value(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON, true)
     ),
     ONE_UI(
             value(Settings.GLASS_NAVIGATION_BAR, true),
@@ -59,34 +57,38 @@ public enum GlassNavigationBarPreset {
             value(Settings.GLASS_NAVIGATION_BAR_SHINE, 60),
             value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 30),
             value(Settings.GLASS_NAVIGATION_BAR_REFRACTION, 10),
-            value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true)
+            value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true),
+            value(Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS, true)
     ),
     COLOR_OS(
             value(Settings.GLASS_NAVIGATION_BAR, true),
             value(Settings.GLASS_NAVIGATION_BAR_STYLE, GlassStyle.FROSTED),
-            value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 75),
+            value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 70),
             value(Settings.GLASS_NAVIGATION_BAR_STRENGTH, GlassStrength.BALANCED),
             value(Settings.GLASS_NAVIGATION_BAR_BLUR, 70),
-            value(Settings.GLASS_NAVIGATION_BAR_HEIGHT, 90),
-            value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 85),
+            value(Settings.GLASS_NAVIGATION_BAR_HEIGHT, 95),
             value(Settings.GLASS_NAVIGATION_BAR_POSITION, 12),
             value(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON, true),
             value(Settings.GLASS_NAVIGATION_BAR_SHINE, 40),
             value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 30),
             value(Settings.GLASS_NAVIGATION_BAR_REFRACTION, 30),
-            value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true)
+            value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true),
+            value(Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS, true)
     ),
     HARMONY_OS(
             value(Settings.GLASS_NAVIGATION_BAR, true),
             value(Settings.GLASS_NAVIGATION_BAR_STYLE, GlassStyle.FROSTED),
-            value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 40),
+            value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 60),
+            value(Settings.GLASS_NAVIGATION_BAR_STRENGTH, GlassStrength.BALANCED),
             value(Settings.GLASS_NAVIGATION_BAR_BLUR, 80),
+            value(Settings.GLASS_NAVIGATION_BAR_HEIGHT, 95),
             value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 90),
-            value(Settings.GLASS_NAVIGATION_BAR_POSITION, 16),
+            value(Settings.GLASS_NAVIGATION_BAR_POSITION, 8),
             value(Settings.GLASS_NAVIGATION_BAR_SHINE, 90),
-            value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 30),
+            value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 50),
             value(Settings.GLASS_NAVIGATION_BAR_REFRACTION, 80),
-            value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true)
+            value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true),
+            value(Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS, true)
     );
 
     static final List<Setting<?>> ALL_SETTINGS = List.of(

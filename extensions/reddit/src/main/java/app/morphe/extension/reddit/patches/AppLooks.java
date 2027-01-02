@@ -30,6 +30,7 @@ import app.morphe.extension.reddit.patches.AvatarShapePatch.AvatarShape;
 import app.morphe.extension.reddit.patches.CornerStylePatch.CornerStyle;
 import app.morphe.extension.reddit.patches.LoadingStylePatch.LoadingStyle;
 import app.morphe.extension.reddit.patches.PostButtonStylePatch.PostButtonStyle;
+import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardButtons;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardStyle;
 import app.morphe.extension.reddit.patches.TabStylePatch.TabStyle;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeAccent;
@@ -45,6 +46,15 @@ import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragmen
  * The built-in looks and the look saved by the user.
  */
 public final class AppLooks {
+
+    // User choices that are not part of a look.
+    private static final Set<Setting<?>> USER_CHOICE_SETTINGS = Set.of(
+            Settings.NAVIGATION_BAR_TABS,
+            Settings.NAVIGATION_BAR_FAVORITE_SUBREDDIT,
+            Settings.NAVIGATION_BAR_CUSTOM_FEED,
+            Settings.NAVIGATION_BAR_CUSTOM_FEED_NAME,
+            Settings.CUSTOM_FONT_FILE_PATH
+    );
 
     @Nullable
     private static AppLooks instance;
@@ -67,7 +77,7 @@ public final class AppLooks {
     /**
      * @param supported         Settings of every look that the included patches and this app version
      *                          have a preference for. All other settings are never changed or compared.
-     * @param supportedExtras   Same for the settings that only My look has.
+     * @param supportedExtras   Same for the extra settings of a look.
      * @param supportedTabStyle Replaces a tab style with the closest supported one.
      */
     AppLooks(Set<Setting<?>> supported, Set<Setting<?>> supportedExtras,
@@ -76,30 +86,32 @@ public final class AppLooks {
         this.supportedExtras = supportedExtras;
         this.supportedTabStyle = supportedTabStyle;
         this.builtIn = List.of(
-                createBuiltIn(Id.REDDIT, GlassNavigationBarPreset.REDDIT, false,
-                        TabStyle.REDDIT, CornerStyle.REDDIT, TitleStyle.REDDIT,
-                        LoadingStyle.REDDIT, PostButtonStyle.REDDIT, PostCardStyle.REDDIT,
-                        AvatarShape.REDDIT, ThemeColorPreset.REDDIT),
+                createRedditLook(),
                 createBuiltIn(Id.MATERIAL, GlassNavigationBarPreset.MATERIAL, true,
                         TabStyle.FILLED, CornerStyle.EXPRESSIVE, TitleStyle.EXPRESSIVE,
                         LoadingStyle.EXPRESSIVE, PostButtonStyle.JOINED_TONAL, PostCardStyle.MATCH,
-                        AvatarShape.REDDIT, ThemeColorPreset.WALLPAPER),
+                        AvatarShape.REDDIT, ThemeColorPreset.WALLPAPER,
+                        125, 16, PostCardButtons.COLOR, false, true, null, null),
                 createBuiltIn(Id.IOS, GlassNavigationBarPreset.IOS, true,
-                        TabStyle.GLASS, CornerStyle.ROUNDER, TitleStyle.REDDIT,
+                        TabStyle.GLASS, CornerStyle.ROUNDER, TitleStyle.LARGER,
                         LoadingStyle.REDDIT, PostButtonStyle.REDDIT, PostCardStyle.FULL,
-                        AvatarShape.REDDIT, ThemeColorPreset.AMOLED),
+                        AvatarShape.REDDIT, ThemeColorPreset.AMOLED,
+                        100, 20, PostCardButtons.FROSTED, true, false, "#0088FF", "#F2F2F7"),
                 createBuiltIn(Id.ONE_UI, GlassNavigationBarPreset.ONE_UI, false,
                         TabStyle.FILLED, CornerStyle.EXPRESSIVE, TitleStyle.LARGER,
                         LoadingStyle.REDDIT, PostButtonStyle.JOINED, PostCardStyle.REDDIT,
-                        AvatarShape.SOFT_SQUARE, ThemeColorPreset.AMOLED),
+                        AvatarShape.SOFT_SQUARE, ThemeColorPreset.AMOLED,
+                        100, 16, PostCardButtons.FROSTED, true, false, "#0381FE", "#F6F6F8"),
                 createBuiltIn(Id.COLOR_OS, GlassNavigationBarPreset.COLOR_OS, true,
                         TabStyle.GLASS, CornerStyle.ROUNDER, TitleStyle.REDDIT,
                         LoadingStyle.REDDIT, PostButtonStyle.JOINED, PostCardStyle.FADE,
-                        AvatarShape.REDDIT, ThemeColorPreset.REDDIT),
+                        AvatarShape.REDDIT, ThemeColorPreset.REDDIT,
+                        100, 18, PostCardButtons.FROSTED, true, false, null, null),
                 createBuiltIn(Id.HARMONY_OS, GlassNavigationBarPreset.HARMONY_OS, true,
-                        TabStyle.GLASS, CornerStyle.ROUNDER, TitleStyle.REDDIT,
+                        TabStyle.GLASS, CornerStyle.REDDIT, TitleStyle.LARGER,
                         LoadingStyle.REDDIT, PostButtonStyle.REDDIT, PostCardStyle.FADE,
-                        AvatarShape.SOFT_SQUARE, ThemeColorPreset.REDDIT)
+                        AvatarShape.SOFT_SQUARE, ThemeColorPreset.AMOLED,
+                        100, 16, PostCardButtons.FROSTED, true, false, "#0A59F7", "#F1F3F5")
         );
     }
 
@@ -233,6 +245,16 @@ public final class AppLooks {
         return extras;
     }
 
+    private AppLook createRedditLook() {
+        Map<Setting<?>, Object> values = new HashMap<>();
+        for (Setting<?> setting : getMineSettings()) {
+            if (!USER_CHOICE_SETTINGS.contains(setting)) {
+                values.put(setting, setting.defaultValue);
+            }
+        }
+        return new AppLook(Id.REDDIT, values);
+    }
+
     /**
      * @param searchButton If the look has the search button beside the glass bar,
      *                     which not every navigation bar preset of the same name has.
@@ -247,7 +269,14 @@ public final class AppLooks {
                                   PostButtonStyle postButtonStyle,
                                   PostCardStyle postCardStyle,
                                   AvatarShape avatarShape,
-                                  ThemeColorPreset theme) {
+                                  ThemeColorPreset theme,
+                                  int topTabsHeight,
+                                  int feedCardsCorner,
+                                  PostCardButtons postCardButtons,
+                                  boolean seeThroughStatusBar,
+                                  boolean themeLogoAndUpvote,
+                                  @Nullable String accent,
+                                  @Nullable String lightCanvas) {
         Map<Setting<?>, Object> values = new HashMap<>();
         for (Setting<?> setting : GlassNavigationBarPreset.ALL_SETTINGS) {
             values.put(setting, bar.valueFor(setting));
@@ -256,6 +285,7 @@ public final class AppLooks {
         if (searchButton) {
             values.put(Settings.GLASS_NAVIGATION_BAR_TOP_TABS, true);
         }
+        values.put(Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT, topTabsHeight);
         // A style that is only partly supported is reduced, so that no other style is left in use.
         values.put(Settings.TAB_STYLE, supportedTabStyle.apply(tabStyle));
         values.put(Settings.CORNER_STYLE, cornerStyle);
@@ -263,15 +293,32 @@ public final class AppLooks {
         values.put(Settings.LOADING_STYLE, loadingStyle);
         values.put(Settings.POST_BUTTON_STYLE, postButtonStyle);
         values.put(Settings.POST_CARD_STYLE, postCardStyle);
+        values.put(Settings.POST_CARD_BUTTONS, postCardButtons);
+        values.put(Settings.FEED_CARDS, true);
+        values.put(Settings.FEED_CARDS_CORNER, feedCardsCorner);
+        values.put(Settings.FEED_CARDS_SPACING, 8);
+        values.put(Settings.SEE_THROUGH_STATUS_BAR, seeThroughStatusBar);
+        values.put(Settings.SEE_THROUGH_STATUS_BAR_FADE, true);
+        values.put(Settings.THEME_LOGO, themeLogoAndUpvote);
+        values.put(Settings.THEME_UPVOTE, themeLogoAndUpvote);
         values.put(Settings.AVATAR_SHAPE, avatarShape);
-        // Below Android 12 the wallpaper theme is not available, and the look keeps the colors.
-        if (theme.isAvailable()) {
-            for (ThemeColorPreset.PresetValue<?> presetValue : theme.values) {
-                values.put(presetValue.setting(), presetValue.value());
-            }
+        // Below Android 12 the wallpaper theme is not available; use Reddit instead so another look's colors never stay.
+        ThemeColorPreset usedTheme = theme.isAvailable() ? theme : ThemeColorPreset.REDDIT;
+        for (ThemeColorPreset.PresetValue<?> presetValue : usedTheme.values) {
+            values.put(presetValue.setting(), presetValue.value());
+        }
+        if (accent != null) {
+            values.put(Settings.THEME_ACCENT, ThemeAccent.CUSTOM);
+            values.put(Settings.THEME_ACCENT_COLOR, accent);
+        } else {
+            values.put(Settings.THEME_ACCENT, usedTheme.accent);
+        }
+        if (lightCanvas != null) {
+            values.put(ThemeColorRole.CANVAS.getSetting(false), ThemeBackground.CUSTOM);
+            values.put(ThemeColorRole.CANVAS.getColorSetting(false), lightCanvas);
         }
 
-        values.keySet().retainAll(supported);
+        values.keySet().retainAll(getMineSettings());
         return new AppLook(id, values);
     }
 
@@ -350,7 +397,7 @@ public final class AppLooks {
     }
 
     /**
-     * @return The settings only My look has that change after applying {@code look},
+     * @return The extra settings that change after applying {@code look},
      *         without those that do nothing because their parent setting is off.
      */
     public List<Setting<?>> getChangedExtras(AppLook look) {
@@ -576,8 +623,7 @@ public final class AppLooks {
     }
 
     /**
-     * Removes the look of the user. If it is in use, the Reddit look is applied,
-     * which keeps the extras.
+     * Removes the look of the user. If it is in use, the Reddit look is applied.
      */
     public void removeMine() {
         if (isMineInUse()) {

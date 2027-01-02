@@ -188,16 +188,22 @@ final class AppLookThumbnailView extends CardThumbnailView {
     private void drawPost(Canvas canvas, AppLook look, PreviewColors colors, float width, float height) {
         CornerStyle cornerStyle = look.valueOf(Settings.CORNER_STYLE);
         final float top = Dim.dp(TOP_BAR_HEIGHT_DP);
-        final float sheetRadius = Dim.dp(CornerStylePatch.getCornerSize(8f, cornerStyle));
-        rect.set(0, top, width, height);
-        fillPaint.setColor(colors.background());
-        canvas.drawPath(getRoundedPath(rect, sheetRadius, sheetRadius, 0, 0), fillPaint);
+        final boolean separateCards = look.sets(Settings.FEED_CARDS) && look.valueOf(Settings.FEED_CARDS);
+        if (!separateCards) {
+            final float sheetRadius = Dim.dp(CornerStylePatch.getCornerSize(8f, cornerStyle));
+            rect.set(0, top, width, height);
+            fillPaint.setColor(colors.background());
+            canvas.drawPath(getRoundedPath(rect, sheetRadius, sheetRadius, 0, 0), fillPaint);
+        }
 
         PostCardStyle cardStyle = look.valueOf(Settings.POST_CARD_STYLE);
         final int frontHillColor = dark ? 0xFF204338 : 0xFF477A65;
-        final int cardColor = cardStyle == PostCardStyle.MATCH
-                ? ColorUtils.blendARGB(colors.boxes(), frontHillColor, dark ? 0.42f : 0.28f)
+        final int baseCardColor = separateCards && !(dark && colors.background() == colors.canvas())
+                ? colors.background()
                 : colors.boxes();
+        final int cardColor = cardStyle == PostCardStyle.MATCH
+                ? ColorUtils.blendARGB(baseCardColor, frontHillColor, dark ? 0.42f : 0.28f)
+                : baseCardColor;
         final float cardRadius = Math.min(Dim.dp(14f), Dim.dp(CornerStylePatch.getCornerSize(6f, cornerStyle)));
         card.set(pad, top + Dim.dp6, width - pad, height - Dim.dp(25f));
         fillPaint.setColor(cardColor);
