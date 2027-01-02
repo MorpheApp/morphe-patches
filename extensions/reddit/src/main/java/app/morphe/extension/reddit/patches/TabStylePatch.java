@@ -189,6 +189,19 @@ public final class TabStylePatch {
         return false; // Modified during patching.
     }
 
+    /**
+     * @return The style without the parts that the included patches or this app version do not support.
+     */
+    public static TabStyle getSupportedStyle(TabStyle style) {
+        final boolean filled = style.filled && isPatchIncluded();
+        final boolean glass = style.glass && GlassNavigationBarPatch.isPatchIncluded()
+                && GlassNavigationBarPatch.isSearchButtonSupported();
+        if (filled) {
+            return glass ? TabStyle.GLASS_FILLED : TabStyle.FILLED;
+        }
+        return glass ? TabStyle.GLASS : TabStyle.REDDIT;
+    }
+
     static boolean isFilled() {
         return FILLED;
     }

@@ -761,8 +761,13 @@ public final class ThemePatch {
 
     @ColorInt
     private static int parseCustomColor(StringSetting setting) {
+        return parseCustomColor(setting.get(), setting);
+    }
+
+    @ColorInt
+    private static int parseCustomColor(String value, StringSetting setting) {
         try {
-            return Color.parseColor(setting.get()) | Color.BLACK;
+            return Color.parseColor(value) | Color.BLACK;
         } catch (IllegalArgumentException ex) {
             Logger.printException(() -> "Invalid theme color: " + setting.key, ex);
             return Color.parseColor(setting.defaultValue);
@@ -900,12 +905,62 @@ public final class ThemePatch {
 
     static PreviewColors getPreviewColors(ThemeColorPreset preset, boolean dark) {
         ThemeColorPreset.ModeColors mode = preset.getModeColors(dark);
-        ThemeColors colors = ThemeColors.of(
-                readColor(mode.getColor(ThemeColorRole.BACKGROUND), mode.getCustomColor(ThemeColorRole.BACKGROUND), dark),
-                readColor(mode.getColor(ThemeColorRole.CANVAS), mode.getCustomColor(ThemeColorRole.CANVAS), dark),
-                readColor(mode.getColor(ThemeColorRole.SECONDARY), mode.getCustomColor(ThemeColorRole.SECONDARY), dark),
+        return getPreviewColors(
+                mode.getColor(ThemeColorRole.BACKGROUND), mode.getCustomColor(ThemeColorRole.BACKGROUND),
+                mode.getColor(ThemeColorRole.CANVAS), mode.getCustomColor(ThemeColorRole.CANVAS),
+                mode.getColor(ThemeColorRole.SECONDARY), mode.getCustomColor(ThemeColorRole.SECONDARY),
+                preset.accent, preset.accentColor,
                 dark);
-        return getPreviewColors(colors, readAccentLab(preset.accent, preset.accentColor), dark);
+    }
+
+    /**
+     * @return The preview colors for {@code look}, or the current settings if the look has no theme values.
+     */
+    public static PreviewColors getPreviewColors(AppLook look, boolean dark) {
+        if (!isPatchIncluded()) {
+            return getPreviewColors(ThemeColorPreset.REDDIT, dark);
+        }
+        if (!look.sets(ThemeColorRole.BACKGROUND.getSetting(dark))) {
+            return getPreviewColors(dark, false);
+        }
+        ThemeBackground bg = look.valueOf(ThemeColorRole.BACKGROUND.getSetting(dark));
+        ThemeBackground canvas = look.valueOf(ThemeColorRole.CANVAS.getSetting(dark));
+        ThemeBackground secondary = look.valueOf(ThemeColorRole.SECONDARY.getSetting(dark));
+        ThemeAccent accent = look.sets(Settings.THEME_ACCENT)
+                ? look.valueOf(Settings.THEME_ACCENT)
+                : Settings.THEME_ACCENT.get();
+        final int accentColor = look.sets(Settings.THEME_ACCENT_COLOR)
+                ? parseCustomColor(look.valueOf(Settings.THEME_ACCENT_COLOR), Settings.THEME_ACCENT_COLOR)
+                : (accent == ThemeAccent.CUSTOM ? parseCustomColor(Settings.THEME_ACCENT_COLOR) : 0);
+        return getPreviewColors(
+                bg, parseRoleColor(look, ThemeColorRole.BACKGROUND, bg, dark),
+                canvas, parseRoleColor(look, ThemeColorRole.CANVAS, canvas, dark),
+                secondary, parseRoleColor(look, ThemeColorRole.SECONDARY, secondary, dark),
+                accent, accentColor,
+                dark);
+    }
+
+    private static PreviewColors getPreviewColors(ThemeBackground background, @ColorInt int backgroundColor,
+                                                  ThemeBackground canvas, @ColorInt int canvasColor,
+                                                  ThemeBackground secondary, @ColorInt int secondaryColor,
+                                                  ThemeAccent accent, @ColorInt int accentColor,
+                                                  boolean dark) {
+        ThemeColors colors = ThemeColors.of(
+                readColor(background, backgroundColor, dark),
+                readColor(canvas, canvasColor, dark),
+                readColor(secondary, secondaryColor, dark),
+                dark);
+        return getPreviewColors(colors, readAccentLab(accent, accentColor), dark);
+    }
+
+    @ColorInt
+    private static int parseRoleColor(AppLook look, ThemeColorRole role,
+                                      ThemeBackground background, boolean dark) {
+        if (background != ThemeBackground.CUSTOM) {
+            return 0;
+        }
+        StringSetting colorSetting = role.getColorSetting(dark);
+        return parseCustomColor(look.valueOf(colorSetting), colorSetting);
     }
 
     private static PreviewColors getPreviewColors(ThemeColors colors, @Nullable double[][] ramp, boolean dark) {

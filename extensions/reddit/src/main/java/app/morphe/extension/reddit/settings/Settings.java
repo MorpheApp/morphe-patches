@@ -139,6 +139,8 @@ public class Settings extends BaseSettings {
     public static final EnumSetting<TitleStyle> TITLE_STYLE = new EnumSetting<>("morphe_title_style", TitleStyle.REDDIT, true);
     public static final EnumSetting<LoadingStyle> LOADING_STYLE = new EnumSetting<>("morphe_loading_style", LoadingStyle.REDDIT, true);
     public static final EnumSetting<TabStyle> TAB_STYLE = new EnumSetting<>("morphe_tab_style", TabStyle.REDDIT, true);
+    public static final StringSetting APP_LOOK_SELECTED = new StringSetting("morphe_app_look_selected", "");
+    public static final StringSetting APP_LOOK_MINE = new StringSetting("morphe_app_look_mine", "");
     public static final BooleanSetting FEED_FOLLOWS_SWIPE = new BooleanSetting("morphe_feed_follows_swipe", TRUE);
     public static final FloatSetting FEED_MEDIA_MAX_HEIGHT = new FloatSetting("morphe_feed_media_max_height", 1.33f);
     public static final BooleanSetting FINER_TEXT_SIZE = new BooleanSetting("morphe_finer_text_size", FALSE, true);

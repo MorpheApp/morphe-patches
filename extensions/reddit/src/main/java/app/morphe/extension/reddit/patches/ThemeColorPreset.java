@@ -12,10 +12,12 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.os.Build;
 
 import androidx.annotation.ColorInt;
+import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Function;
 
 import app.morphe.extension.reddit.patches.ThemePatch.PreviewColors;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeAccent;
@@ -23,7 +25,6 @@ import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeColorRole;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.settings.Setting;
-import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
 
 /**
  * A theme that sets every theme color at once.
@@ -82,16 +83,15 @@ public enum ThemeColorPreset {
         }
     }
 
-    private record PresetValue<T>(Setting<T> setting, T value) {
+    record PresetValue<T>(Setting<T> setting, T value) {
         void save() {
             setting.save(value);
         }
 
-        boolean matches() {
-            T current = setting.get();
+        boolean matches(Object current) {
             // Custom colors can be saved in lower case.
             return value instanceof String color
-                    ? color.equalsIgnoreCase((String) current)
+                    ? current instanceof String other && color.equalsIgnoreCase(other)
                     : value.equals(current);
         }
     }
@@ -109,7 +109,7 @@ public enum ThemeColorPreset {
      * The settings this theme sets. Apply and match use the same list, so a theme
      * is always marked after it is applied.
      */
-    private final List<PresetValue<?>> values = new ArrayList<>();
+    final List<PresetValue<?>> values = new ArrayList<>();
 
     ThemeColorPreset(ModeColors light, ModeColors dark, ThemeAccent accent, @ColorInt int accentColor) {
         this.light = light;
@@ -141,7 +141,9 @@ public enum ThemeColorPreset {
     }
 
     private static String toColorString(@ColorInt int color) {
-        return ColorPickerPreference.getColorString(color, false);
+        // ColorPickerPreference.getColorString() loads resources that do not exist in unit tests.
+        // Not the locale of the device, which can format digits that Color.parseColor() rejects.
+        return String.format(Locale.US, "#%06X", color & 0x00FFFFFF);
     }
 
     ModeColors getModeColors(boolean darkMode) {
@@ -169,9 +171,26 @@ public enum ThemeColorPreset {
         }
     }
 
+    /**
+     * @return The first available theme whose values all match {@code values}, or null.
+     */
+    @Nullable
+    public static ThemeColorPreset find(Function<Setting<?>, Object> values) {
+        for (ThemeColorPreset preset : values()) {
+            if (preset.isAvailable() && preset.matches(values)) {
+                return preset;
+            }
+        }
+        return null;
+    }
+
     public boolean matches() {
+        return matches(Setting::get);
+    }
+
+    private boolean matches(Function<Setting<?>, Object> reader) {
         for (PresetValue<?> value : values) {
-            if (!value.matches()) {
+            if (!value.matches(reader.apply(value.setting))) {
                 return false;
             }
         }

@@ -54,7 +54,7 @@ public final class CornerStylePatch {
         return false; // Modified during patching.
     }
 
-    static float getCornerSize(float dp, CornerStyle style) {
+    public static float getCornerSize(float dp, CornerStyle style) {
         if (style == CornerStyle.REDDIT || Float.isNaN(dp) || dp <= MIN_DP || dp >= MAX_DP) {
             return dp;
         }

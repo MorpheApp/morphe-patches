@@ -11,18 +11,12 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -38,10 +32,8 @@ import app.morphe.extension.reddit.patches.ThemeColorPreset;
 import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.patches.ThemePatch.PreviewColors;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.SettingsPreviewPreference;
-import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewDirection;
 
@@ -52,26 +44,13 @@ import app.morphe.extension.shared.ui.ViewDirection;
 public final class ThemeCardsPreference extends SettingsPreviewPreference {
 
     private static final int STOCK_LOGO_ORANGE = 0xFFFF4500;
-    private static final int CARD_WIDTH_DP = 84;
-    private static final int THUMBNAIL_HEIGHT_DP = 108;
     private static final int TITLE_ALPHA = Math.round(0.7f * 255);
-    private static final int BANNER_ALPHA = Math.round(0.12f * 255);
-
-    private static final View.AccessibilityDelegate BUTTON_DELEGATE = new View.AccessibilityDelegate() {
-        @Override
-        public void onInitializeAccessibilityNodeInfo(@NonNull View host, @NonNull AccessibilityNodeInfo info) {
-            super.onInitializeAccessibilityNodeInfo(host, info);
-            info.setClassName(Button.class.getName());
-        }
-    };
 
     private boolean darkMode;
     @Nullable
-    private LinearLayout applyBanner;
+    private RestartBanner restartBanner;
     @Nullable
-    private TextView applyBannerText;
-    @Nullable
-    private TextView applyButton;
+    private CardRow cardRow;
     private final List<CardEntry> cardEntries = new ArrayList<>();
 
     private record CardEntry(
@@ -101,94 +80,30 @@ public final class ThemeCardsPreference extends SettingsPreviewPreference {
         root.setPadding(0, Dim.dp8, 0, Dim.dp4);
 
         try {
-            applyBanner = createApplyBanner(context);
+            restartBanner = new RestartBanner(context, str("morphe_theme_apply_hint"));
             LinearLayout.LayoutParams bannerParams = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             bannerParams.setMargins(Dim.dp16, 0, Dim.dp16, Dim.dp8);
-            root.addView(applyBanner, bannerParams);
+            root.addView(restartBanner, bannerParams);
 
-            LinearLayout header = new LinearLayout(context);
-            header.setOrientation(LinearLayout.HORIZONTAL);
-            header.setGravity(Gravity.CENTER_VERTICAL);
-            header.setPaddingRelative(Dim.dp16, 0, Dim.dp16, Dim.dp8);
-
-            TextView title = new TextView(context);
-            title.setText(str("morphe_theme_cards_title"));
-            title.setTextSize(13);
-            title.setTypeface(ThemePreviewPreference.MEDIUM_TYPEFACE);
-            title.setTextColor(RedditSettingsStyle.getSettingsTextColor());
-            title.setSingleLine(true);
-            title.setEllipsize(TextUtils.TruncateAt.END);
-            LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
-                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            titleParams.setMarginEnd(Dim.dp8);
-            header.addView(title, titleParams);
-
-            TextView hint = new TextView(context);
-            hint.setText(str("morphe_theme_cards_hint"));
-            hint.setTextSize(12);
-            hint.setTextColor(RedditSettingsStyle.getSettingsSecondaryTextColor());
-            hint.setGravity(Gravity.END);
-            hint.setSingleLine(true);
-            hint.setEllipsize(TextUtils.TruncateAt.END);
-            header.addView(hint, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-            root.addView(header, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-            HorizontalScrollView scrollView = new HorizontalScrollView(context);
-            scrollView.setHorizontalScrollBarEnabled(false);
-            scrollView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-
-            LinearLayout row = new LinearLayout(context);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setPaddingRelative(Dim.dp16, Dim.dp4, Dim.dp16, Dim.dp4);
-            row.setClipToPadding(false);
-
+            CardRow row = new CardRow(context,
+                    str("morphe_theme_cards_title"), str("morphe_theme_cards_hint"));
+            cardRow = row;
             cardEntries.clear();
-            final int cardWidth = Dim.dp(CARD_WIDTH_DP);
-            final int thumbHeight = Dim.dp(THUMBNAIL_HEIGHT_DP);
             for (ThemeColorPreset preset : ThemeColorPreset.values()) {
                 if (!preset.isAvailable()) {
                     continue;
                 }
-                LinearLayout card = new LinearLayout(context);
-                card.setOrientation(LinearLayout.VERTICAL);
-                card.setGravity(Gravity.CENTER_HORIZONTAL);
-                card.setClickable(true);
-                card.setFocusable(true);
                 String name = preset.getName();
+                ThumbnailView thumbnail = new ThumbnailView(context);
+                TextView label = row.createLabel(context, name);
+                LinearLayout card = row.addCard(thumbnail, label);
                 card.setContentDescription(str("morphe_theme_card_theme", name));
                 card.setAccessibilityDelegate(ThemePreviewPreference.CHECKABLE_DELEGATE);
                 card.setOnClickListener(v -> onCardClick(preset));
-
-                ThumbnailView thumbnail = new ThumbnailView(context);
-                card.addView(thumbnail, new LinearLayout.LayoutParams(cardWidth, thumbHeight));
-
-                TextView label = new TextView(context);
-                label.setText(name);
-                label.setTextSize(12);
-                label.setGravity(Gravity.CENTER);
-                label.setSingleLine(true);
-                label.setEllipsize(TextUtils.TruncateAt.END);
-                LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                labelParams.topMargin = Dim.dp4;
-                card.addView(label, labelParams);
-
-                LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
-                        cardWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
-                if (!cardEntries.isEmpty()) {
-                    cardParams.setMarginStart(Dim.dp8);
-                }
-                row.addView(card, cardParams);
                 cardEntries.add(new CardEntry(preset, card, thumbnail, label));
             }
-
-            scrollView.addView(row, new ViewGroup.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            root.addView(scrollView, new LinearLayout.LayoutParams(
+            root.addView(row, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         } catch (Exception ex) {
@@ -210,69 +125,6 @@ public final class ThemeCardsPreference extends SettingsPreviewPreference {
         }
     }
 
-    private LinearLayout createApplyBanner(Context context) {
-        LinearLayout banner = new LinearLayout(context);
-        banner.setOrientation(LinearLayout.HORIZONTAL);
-        banner.setGravity(Gravity.CENTER_VERTICAL);
-        banner.setPadding(Dim.dp12, Dim.dp12, Dim.dp12, Dim.dp12);
-        banner.setVisibility(View.GONE);
-
-        applyBannerText = new TextView(context);
-        applyBannerText.setText(str("morphe_theme_apply_hint"));
-        applyBannerText.setTextSize(14);
-        applyBannerText.setMaxLines(2);
-        applyBannerText.setEllipsize(TextUtils.TruncateAt.END);
-        LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        textParams.setMarginEnd(Dim.dp12);
-        banner.addView(applyBannerText, textParams);
-
-        applyButton = new TextView(context);
-        applyButton.setText(str("morphe_theme_apply"));
-        applyButton.setTextSize(14);
-        applyButton.setTypeface(ThemePreviewPreference.MEDIUM_TYPEFACE);
-        applyButton.setMinimumHeight(Dim.dp36);
-        applyButton.setGravity(Gravity.CENTER);
-        applyButton.setPaddingRelative(Dim.dp(14), 0, Dim.dp(14), 0);
-        applyButton.setSingleLine(true);
-        applyButton.setEllipsize(TextUtils.TruncateAt.END);
-        applyButton.setClickable(true);
-        applyButton.setFocusable(true);
-        applyButton.setAccessibilityDelegate(BUTTON_DELEGATE);
-        applyButton.setOnClickListener(v -> {
-            try {
-                Utils.restartApp(context);
-            } catch (Exception ex) {
-                Logger.printException(() -> "applyTheme failure", ex);
-            }
-        });
-        banner.addView(applyButton, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        return banner;
-    }
-
-    private void updateApplyBanner(@ColorInt int textColor) {
-        if (applyBanner == null || applyBannerText == null || applyButton == null) {
-            return;
-        }
-        boolean pending = ThemePatch.isRestartNeeded();
-        applyBanner.setVisibility(pending ? View.VISIBLE : View.GONE);
-        if (!pending) {
-            return;
-        }
-        int accent = ThemePatch.getPreviewColors(darkMode, false).accentButton();
-        int settingsBg = RedditSettingsStyle.getSettingsBackgroundColor() | 0xFF000000;
-        int bannerBg = ColorUtils.compositeColors(
-                ColorUtils.setAlphaComponent(accent, BANNER_ALPHA), settingsBg);
-        applyBanner.setBackground(CustomDialog.createRoundedBackground(12, bannerBg));
-        applyBannerText.setTextColor(textColor);
-        applyButton.setBackground(CustomDialog.createRoundedBackground(18, accent));
-        double whiteContrast = ColorUtils.calculateContrast(Color.WHITE, accent);
-        double blackContrast = ColorUtils.calculateContrast(Color.BLACK, accent);
-        applyButton.setTextColor(whiteContrast >= blackContrast ? Color.WHITE : Color.BLACK);
-    }
-
     @Override
     protected void refresh() {
         try {
@@ -280,9 +132,15 @@ public final class ThemeCardsPreference extends SettingsPreviewPreference {
             final int secondaryColor = RedditSettingsStyle.getSettingsSecondaryTextColor();
             final int dividerColor = ThemePreviewPreference.getDividerColor(
                     RedditSettingsStyle.getSettingsBackgroundColor(), textColor);
-            updateApplyBanner(textColor);
+            if (restartBanner != null) {
+                restartBanner.update(ThemePatch.isRestartNeeded(), textColor);
+            }
+            View selectedCard = null;
             for (CardEntry entry : cardEntries) {
                 boolean selected = entry.preset.matches();
+                if (selected) {
+                    selectedCard = entry.card;
+                }
                 entry.card.setSelected(selected);
                 entry.thumbnail.setState(
                         entry.preset.getPreviewColors(darkMode),
@@ -295,17 +153,17 @@ public final class ThemeCardsPreference extends SettingsPreviewPreference {
                         ? ThemePreviewPreference.MEDIUM_TYPEFACE
                         : Typeface.DEFAULT);
             }
+            if (cardRow != null) {
+                cardRow.setSelected(selectedCard);
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "refresh failure", ex);
         }
     }
 
     private static final class ThumbnailView extends View {
-        private static final float OUTER_CORNER_DP = 14f;
         private static final float SHEET_CORNER_DP = 16f;
         private static final float BAND_HEIGHT_DP = 26f;
-        private static final float SELECTED_BORDER_DP = 3f;
-        private static final float DEFAULT_BORDER_DP = 1f;
 
         private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -324,10 +182,10 @@ public final class ThemeCardsPreference extends SettingsPreviewPreference {
         private final RectF outlinePillRect = new RectF();
         private final RectF borderRect = new RectF();
 
-        private final float outerCorner = Dim.dp(OUTER_CORNER_DP);
+        private final float outerCorner = Dim.dp(CardRow.OUTER_CORNER_DP);
         private final float sheetCorner = Dim.dp(SHEET_CORNER_DP);
-        private final float selectedStrokeWidth = Dim.dp(SELECTED_BORDER_DP);
-        private final float defaultStrokeWidth = Dim.dp(DEFAULT_BORDER_DP);
+        private final float selectedStrokeWidth = Dim.dp(CardRow.SELECTED_BORDER_DP);
+        private final float defaultStrokeWidth = Dim.dp(CardRow.DEFAULT_BORDER_DP);
         private final float pillStrokeWidth = Dim.dp(1f);
 
         @Nullable

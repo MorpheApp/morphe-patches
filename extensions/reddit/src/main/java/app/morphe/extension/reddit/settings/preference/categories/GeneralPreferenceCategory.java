@@ -13,6 +13,7 @@ import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
 import app.morphe.extension.reddit.patches.AppIconPatch;
+import app.morphe.extension.reddit.patches.AppLooks;
 import app.morphe.extension.reddit.patches.AvatarShapePatch;
 import app.morphe.extension.reddit.patches.CornerStylePatch;
 import app.morphe.extension.reddit.patches.CustomFontPatch;
@@ -42,6 +43,7 @@ import app.morphe.extension.reddit.patches.TitleStylePatch;
 import app.morphe.extension.reddit.patches.TopBarPreview;
 import app.morphe.extension.reddit.patches.TopBarPreview.Scene;
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.settings.preference.AppLookCardsPreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontFilePreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontTogglePreference;
 import app.morphe.extension.reddit.settings.preference.ForceSystemFontPreference;
@@ -93,6 +95,9 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
 
     @Override
     public void addPreferences(Context context) {
+        if (AppLooks.get().isAvailable()) {
+            addPreference(new AppLookCardsPreference(context));
+        }
         addSubPage(context, "morphe_appearance_theme_screen",
                 "morphe_appearance_section_theme_title", "morphe_appearance_theme_screen_summary",
                 group -> addThemePreferences(context, group));

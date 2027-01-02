@@ -34,7 +34,7 @@ public final class AvatarShapePatch {
         SOFT_SQUARE(SOFT_SQUARE_PERCENT),
         SQUARE(SQUARE_PERCENT);
 
-        final int cornerPercent;
+        public final int cornerPercent;
 
         AvatarShape(int cornerPercent) {
             this.cornerPercent = cornerPercent;
