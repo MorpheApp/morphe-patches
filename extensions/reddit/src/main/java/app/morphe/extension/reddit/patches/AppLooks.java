@@ -7,6 +7,7 @@
 
 package app.morphe.extension.reddit.patches;
 
+import android.graphics.Color;
 import android.os.Build;
 
 import androidx.annotation.Nullable;
@@ -15,12 +16,11 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.function.UnaryOperator;
 
@@ -42,100 +42,77 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 
 /**
- * Built-in looks, My look, matching and applying.
+ * The built-in looks and the look saved by the user.
  */
 public final class AppLooks {
-
-    static final List<Setting<?>> ALL_BAR_SETTINGS = List.of(
-            Settings.GLASS_NAVIGATION_BAR,
-            Settings.GLASS_NAVIGATION_BAR_COLOR,
-            Settings.GLASS_NAVIGATION_BAR_STYLE,
-            Settings.GLASS_NAVIGATION_BAR_OPACITY,
-            Settings.GLASS_NAVIGATION_BAR_STRENGTH,
-            Settings.GLASS_NAVIGATION_BAR_BLUR,
-            Settings.GLASS_NAVIGATION_BAR_SHINE,
-            Settings.GLASS_NAVIGATION_BAR_READABILITY,
-            Settings.GLASS_NAVIGATION_BAR_GRAIN,
-            Settings.GLASS_NAVIGATION_BAR_REFRACTION,
-            Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS,
-            Settings.GLASS_NAVIGATION_BAR_HEIGHT,
-            Settings.GLASS_NAVIGATION_BAR_WIDTH,
-            Settings.GLASS_NAVIGATION_BAR_POSITION,
-            Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS,
-            Settings.GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY,
-            Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON,
-            Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION,
-            Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON,
-            Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS
-    );
 
     @Nullable
     private static AppLooks instance;
 
     private final Set<Setting<?>> supported;
     private final Set<Setting<?>> supportedExtras;
-    private final boolean themeSupported;
+    private final UnaryOperator<TabStyle> supportedTabStyle;
     private final List<AppLook> builtIn;
 
-    @Nullable
-    private String cachedMineRaw;
+    private String cachedMineJson = "";
     @Nullable
     private AppLook cachedMine;
+
+    /**
+     * The settings before the first look that needs a restart was applied.
+     */
     @Nullable
-    private Map<Setting<?>, Object> valuesBeforeApply;
+    private AppLook lookBeforeRestart;
 
-    AppLooks(Set<Setting<?>> supported, boolean themeSupported) {
-        this(supported, Collections.emptySet(), themeSupported);
-    }
-
-    AppLooks(Set<Setting<?>> supported, Set<Setting<?>> supportedExtras, boolean themeSupported) {
-        this(supported, supportedExtras, themeSupported, UnaryOperator.identity());
-    }
-
-    private AppLooks(Set<Setting<?>> supported, Set<Setting<?>> supportedExtras,
-                     boolean themeSupported, UnaryOperator<TabStyle> supportedTabStyle) {
-        this.supported = Collections.unmodifiableSet(new LinkedHashSet<>(supported));
-        this.supportedExtras = Collections.unmodifiableSet(new LinkedHashSet<>(supportedExtras));
-        this.themeSupported = themeSupported;
+    /**
+     * @param supported         Settings of every look that the included patches and this app version
+     *                          have a preference for. All other settings are never changed or compared.
+     * @param supportedExtras   Same for the settings that only My look has.
+     * @param supportedTabStyle Replaces a tab style with the closest supported one.
+     */
+    AppLooks(Set<Setting<?>> supported, Set<Setting<?>> supportedExtras,
+             UnaryOperator<TabStyle> supportedTabStyle) {
+        this.supported = supported;
+        this.supportedExtras = supportedExtras;
+        this.supportedTabStyle = supportedTabStyle;
         this.builtIn = List.of(
-                buildBuiltIn(Id.REDDIT, GlassNavigationBarPreset.REDDIT, null,
+                createBuiltIn(Id.REDDIT, GlassNavigationBarPreset.REDDIT, false,
                         TabStyle.REDDIT, CornerStyle.REDDIT, TitleStyle.REDDIT,
                         LoadingStyle.REDDIT, PostButtonStyle.REDDIT, PostCardStyle.REDDIT,
-                        AvatarShape.REDDIT, ThemeColorPreset.REDDIT, supportedTabStyle),
-                buildBuiltIn(Id.MATERIAL, GlassNavigationBarPreset.MATERIAL, null,
+                        AvatarShape.REDDIT, ThemeColorPreset.REDDIT),
+                createBuiltIn(Id.MATERIAL, GlassNavigationBarPreset.MATERIAL, true,
                         TabStyle.FILLED, CornerStyle.EXPRESSIVE, TitleStyle.EXPRESSIVE,
                         LoadingStyle.EXPRESSIVE, PostButtonStyle.JOINED_TONAL, PostCardStyle.MATCH,
-                        AvatarShape.REDDIT, ThemeColorPreset.WALLPAPER, supportedTabStyle),
-                buildBuiltIn(Id.IOS, GlassNavigationBarPreset.IOS, Boolean.TRUE,
+                        AvatarShape.REDDIT, ThemeColorPreset.WALLPAPER),
+                createBuiltIn(Id.IOS, GlassNavigationBarPreset.IOS, true,
                         TabStyle.GLASS, CornerStyle.ROUNDER, TitleStyle.REDDIT,
                         LoadingStyle.REDDIT, PostButtonStyle.REDDIT, PostCardStyle.FULL,
-                        AvatarShape.REDDIT, ThemeColorPreset.AMOLED, supportedTabStyle),
-                buildBuiltIn(Id.ONE_UI, GlassNavigationBarPreset.ONE_UI, null,
+                        AvatarShape.REDDIT, ThemeColorPreset.AMOLED),
+                createBuiltIn(Id.ONE_UI, GlassNavigationBarPreset.ONE_UI, false,
                         TabStyle.FILLED, CornerStyle.EXPRESSIVE, TitleStyle.LARGER,
                         LoadingStyle.REDDIT, PostButtonStyle.JOINED, PostCardStyle.REDDIT,
-                        AvatarShape.SOFT_SQUARE, ThemeColorPreset.AMOLED, supportedTabStyle),
-                buildBuiltIn(Id.COLOR_OS, GlassNavigationBarPreset.COLOR_OS, null,
+                        AvatarShape.SOFT_SQUARE, ThemeColorPreset.AMOLED),
+                createBuiltIn(Id.COLOR_OS, GlassNavigationBarPreset.COLOR_OS, true,
                         TabStyle.GLASS, CornerStyle.ROUNDER, TitleStyle.REDDIT,
                         LoadingStyle.REDDIT, PostButtonStyle.JOINED, PostCardStyle.FADE,
-                        AvatarShape.REDDIT, ThemeColorPreset.REDDIT, supportedTabStyle),
-                buildBuiltIn(Id.HARMONY_OS, GlassNavigationBarPreset.HARMONY_OS, Boolean.TRUE,
+                        AvatarShape.REDDIT, ThemeColorPreset.REDDIT),
+                createBuiltIn(Id.HARMONY_OS, GlassNavigationBarPreset.HARMONY_OS, true,
                         TabStyle.GLASS, CornerStyle.ROUNDER, TitleStyle.REDDIT,
                         LoadingStyle.REDDIT, PostButtonStyle.REDDIT, PostCardStyle.FADE,
-                        AvatarShape.SOFT_SQUARE, ThemeColorPreset.REDDIT, supportedTabStyle)
+                        AvatarShape.SOFT_SQUARE, ThemeColorPreset.REDDIT)
         );
     }
 
     public static AppLooks get() {
-        AppLooks current = instance;
-        if (current == null) {
-            current = createDefault();
-            instance = current;
+        if (instance == null) {
+            instance = new AppLooks(getSupportedSettings(), getSupportedExtras(),
+                    TabStylePatch::getSupportedStyle);
         }
-        return current;
+        return instance;
     }
 
-    private static AppLooks createDefault() {
-        Set<Setting<?>> supported = new LinkedHashSet<>();
+    private static Set<Setting<?>> getSupportedSettings() {
+        Set<Setting<?>> supported = new HashSet<>();
         final boolean barIncluded = GlassNavigationBarPatch.isPatchIncluded();
         final boolean barSearchSupported = barIncluded && GlassNavigationBarPatch.isSearchButtonSupported();
         if (barIncluded) {
@@ -167,69 +144,7 @@ public final class AppLooks {
         if (AvatarShapePatch.isPatchIncluded()) {
             supported.add(Settings.AVATAR_SHAPE);
         }
-        Set<Setting<?>> supportedExtras = new LinkedHashSet<>();
-        if (barSearchSupported) {
-            supportedExtras.add(Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE);
-            supportedExtras.add(Settings.GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH);
-            supportedExtras.add(Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT);
-        }
-        if (HideNavigationButtonsPatch.isPatchIncluded()) {
-            supportedExtras.add(Settings.NAVIGATION_BAR_TABS);
-            supportedExtras.add(Settings.NAVIGATION_BAR_FAVORITE_SUBREDDIT);
-            supportedExtras.add(Settings.NAVIGATION_BAR_CUSTOM_FEED);
-            supportedExtras.add(Settings.NAVIGATION_BAR_CUSTOM_FEED_NAME);
-        }
-        if (NavigationIconSizePatch.isPatchIncluded()) {
-            supportedExtras.add(Settings.NAVIGATION_ICON_SIZE);
-        }
-        if (NavigationLabelSizePatch.isPatchIncluded()) {
-            supportedExtras.add(Settings.NAVIGATION_LABEL_SIZE);
-        }
-        if (HideSearchBarLogoPatch.isPatchIncluded()) {
-            supportedExtras.add(Settings.HIDE_SEARCH_BAR_LOGO);
-        }
-        if (CustomizeSearchBarPatch.isPatchIncluded()) {
-            supportedExtras.add(Settings.SEARCH_BAR_TEXT);
-            supportedExtras.add(Settings.SEARCH_BAR_HEIGHT);
-            supportedExtras.add(Settings.SEARCH_BAR_OUTLINE);
-        }
-        if (ImmersiveModePatch.isPatchIncluded()) {
-            supportedExtras.add(Settings.IMMERSIVE_MODE);
-        }
-        if (SeeThroughStatusBarPatch.isPatchIncluded()) {
-            supportedExtras.add(Settings.SEE_THROUGH_STATUS_BAR);
-            supportedExtras.add(Settings.SEE_THROUGH_STATUS_BAR_FADE);
-        }
-        if (PostCardStylePatch.isPatchIncluded()) {
-            supportedExtras.add(Settings.POST_CARD_BUTTONS);
-        }
-        if (RoundedPostCardsPatch.isPatchIncluded()) {
-            supportedExtras.add(Settings.FEED_CARDS);
-            supportedExtras.add(Settings.FEED_CARDS_CORNER);
-            supportedExtras.add(Settings.FEED_CARDS_SPACING);
-            supportedExtras.add(Settings.FEED_CARDS_STACKED);
-            supportedExtras.add(Settings.FEED_CARDS_STACK_COUNT);
-            supportedExtras.add(Settings.FEED_CARDS_STACK_DIM_AMOUNT);
-            if (RoundedPostCardsPatch.isStackBlurSupported()) {
-                supportedExtras.add(Settings.FEED_CARDS_STACK_BLUR_AMOUNT);
-            }
-        }
-        if (FullWidthFeedMediaPatch.isPatchIncluded()) {
-            supportedExtras.add(Settings.FULL_WIDTH_FEED_MEDIA);
-        }
-        if (ColorizeCommentIndentLinesPatch.isPatchIncluded()) {
-            supportedExtras.add(Settings.COLORIZE_COMMENT_INDENT_LINES);
-            supportedExtras.add(Settings.COLORIZE_COMMENT_INDENT_LINES_PALETTE);
-        }
-        if (CustomFontPatch.isPatchIncluded()) {
-            supportedExtras.add(Settings.CUSTOM_FONT);
-            supportedExtras.add(Settings.CUSTOM_FONT_FILE_PATH);
-        }
-        if (ForceSystemFontPatch.isPatchIncluded()) {
-            supportedExtras.add(Settings.FORCE_SYSTEM_FONT);
-        }
-        final boolean themeSupported = ThemePatch.isPatchIncluded();
-        if (themeSupported) {
+        if (ThemePatch.isPatchIncluded()) {
             for (ThemeColorRole role : ThemeColorRole.values()) {
                 for (boolean dark : new boolean[]{false, true}) {
                     supported.add(role.getSetting(dark));
@@ -239,139 +154,217 @@ public final class AppLooks {
             if (ThemePatch.isAccentSupported()) {
                 supported.add(Settings.THEME_ACCENT);
                 supported.add(Settings.THEME_ACCENT_COLOR);
-                supportedExtras.add(Settings.THEME_UPVOTE);
+            }
+        }
+        return supported;
+    }
+
+    private static Set<Setting<?>> getSupportedExtras() {
+        Set<Setting<?>> extras = new LinkedHashSet<>();
+        if (GlassNavigationBarPatch.isPatchIncluded() && GlassNavigationBarPatch.isSearchButtonSupported()) {
+            extras.add(Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE);
+            extras.add(Settings.GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH);
+            extras.add(Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT);
+        }
+        if (HideNavigationButtonsPatch.isPatchIncluded()) {
+            extras.add(Settings.NAVIGATION_BAR_TABS);
+            extras.add(Settings.NAVIGATION_BAR_FAVORITE_SUBREDDIT);
+            extras.add(Settings.NAVIGATION_BAR_CUSTOM_FEED);
+            extras.add(Settings.NAVIGATION_BAR_CUSTOM_FEED_NAME);
+        }
+        if (NavigationIconSizePatch.isPatchIncluded()) {
+            extras.add(Settings.NAVIGATION_ICON_SIZE);
+        }
+        if (NavigationLabelSizePatch.isPatchIncluded()) {
+            extras.add(Settings.NAVIGATION_LABEL_SIZE);
+        }
+        if (HideSearchBarLogoPatch.isPatchIncluded()) {
+            extras.add(Settings.HIDE_SEARCH_BAR_LOGO);
+        }
+        if (CustomizeSearchBarPatch.isPatchIncluded()) {
+            extras.add(Settings.SEARCH_BAR_TEXT);
+            extras.add(Settings.SEARCH_BAR_HEIGHT);
+            extras.add(Settings.SEARCH_BAR_OUTLINE);
+        }
+        if (ImmersiveModePatch.isPatchIncluded()) {
+            extras.add(Settings.IMMERSIVE_MODE);
+        }
+        if (SeeThroughStatusBarPatch.isPatchIncluded()) {
+            extras.add(Settings.SEE_THROUGH_STATUS_BAR);
+            extras.add(Settings.SEE_THROUGH_STATUS_BAR_FADE);
+        }
+        if (PostCardStylePatch.isPatchIncluded()) {
+            extras.add(Settings.POST_CARD_BUTTONS);
+        }
+        if (RoundedPostCardsPatch.isPatchIncluded()) {
+            extras.add(Settings.FEED_CARDS);
+            extras.add(Settings.FEED_CARDS_CORNER);
+            extras.add(Settings.FEED_CARDS_SPACING);
+            extras.add(Settings.FEED_CARDS_STACKED);
+            extras.add(Settings.FEED_CARDS_STACK_COUNT);
+            extras.add(Settings.FEED_CARDS_STACK_DIM_AMOUNT);
+            if (RoundedPostCardsPatch.isStackBlurSupported()) {
+                extras.add(Settings.FEED_CARDS_STACK_BLUR_AMOUNT);
+            }
+        }
+        if (FullWidthFeedMediaPatch.isPatchIncluded()) {
+            extras.add(Settings.FULL_WIDTH_FEED_MEDIA);
+        }
+        if (ColorizeCommentIndentLinesPatch.isPatchIncluded()) {
+            extras.add(Settings.COLORIZE_COMMENT_INDENT_LINES);
+            extras.add(Settings.COLORIZE_COMMENT_INDENT_LINES_PALETTE);
+        }
+        if (CustomFontPatch.isPatchIncluded()) {
+            extras.add(Settings.CUSTOM_FONT);
+            extras.add(Settings.CUSTOM_FONT_FILE_PATH);
+        }
+        if (ForceSystemFontPatch.isPatchIncluded()) {
+            extras.add(Settings.FORCE_SYSTEM_FONT);
+        }
+        if (ThemePatch.isPatchIncluded()) {
+            if (ThemePatch.isAccentSupported()) {
+                extras.add(Settings.THEME_UPVOTE);
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                supportedExtras.add(Settings.THEME_LOGO);
-                supportedExtras.add(Settings.THEME_MATERIAL_YOU_STRENGTH);
+                extras.add(Settings.THEME_LOGO);
+                extras.add(Settings.THEME_MATERIAL_YOU_STRENGTH);
             }
         }
-        return new AppLooks(supported, supportedExtras, themeSupported, TabStylePatch::getSupportedStyle);
+        return extras;
     }
 
-    private AppLook buildBuiltIn(Id id,
-                                 GlassNavigationBarPreset barPreset,
-                                 @Nullable Boolean searchOverride,
-                                 TabStyle tabStyle,
-                                 CornerStyle cornerStyle,
-                                 TitleStyle titleStyle,
-                                 LoadingStyle loadingStyle,
-                                 PostButtonStyle postButtonStyle,
-                                 PostCardStyle postCardStyle,
-                                 AvatarShape avatarShape,
-                                 ThemeColorPreset theme,
-                                 UnaryOperator<TabStyle> supportedTabStyle) {
-        Map<Setting<?>, Object> map = new LinkedHashMap<>();
-        for (Setting<?> setting : ALL_BAR_SETTINGS) {
-            if (!supported.contains(setting)) {
-                continue;
-            }
-            if (setting == Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON && searchOverride != null) {
-                map.put(setting, searchOverride);
-            } else {
-                map.put(setting, barPreset.valueFor(setting));
-            }
+    /**
+     * @param searchButton If the look has the search button beside the glass bar,
+     *                     which not every navigation bar preset of the same name has.
+     */
+    private AppLook createBuiltIn(Id id,
+                                  GlassNavigationBarPreset bar,
+                                  boolean searchButton,
+                                  TabStyle tabStyle,
+                                  CornerStyle cornerStyle,
+                                  TitleStyle titleStyle,
+                                  LoadingStyle loadingStyle,
+                                  PostButtonStyle postButtonStyle,
+                                  PostCardStyle postCardStyle,
+                                  AvatarShape avatarShape,
+                                  ThemeColorPreset theme) {
+        Map<Setting<?>, Object> values = new HashMap<>();
+        for (Setting<?> setting : GlassNavigationBarPreset.ALL_SETTINGS) {
+            values.put(setting, bar.valueFor(setting));
         }
-
-        final boolean barOn = barPreset.valueFor(Settings.GLASS_NAVIGATION_BAR);
-        final boolean searchOn = searchOverride != null
-                ? searchOverride
-                : barPreset.valueFor(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON);
-        if (barOn && searchOn && supported.contains(Settings.GLASS_NAVIGATION_BAR_TOP_TABS)) {
-            map.put(Settings.GLASS_NAVIGATION_BAR_TOP_TABS, Boolean.TRUE);
+        values.put(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON, searchButton);
+        if (searchButton) {
+            values.put(Settings.GLASS_NAVIGATION_BAR_TOP_TABS, true);
         }
-
-        if (supported.contains(Settings.TAB_STYLE) && tabStyle == supportedTabStyle.apply(tabStyle)) {
-            map.put(Settings.TAB_STYLE, tabStyle);
-        }
-        putIfSupported(map, Settings.CORNER_STYLE, cornerStyle);
-        putIfSupported(map, Settings.TITLE_STYLE, titleStyle);
-        putIfSupported(map, Settings.LOADING_STYLE, loadingStyle);
-        putIfSupported(map, Settings.POST_BUTTON_STYLE, postButtonStyle);
-        putIfSupported(map, Settings.POST_CARD_STYLE, postCardStyle);
-        putIfSupported(map, Settings.AVATAR_SHAPE, avatarShape);
-
-        if (themeSupported && theme.isAvailable()) {
+        // A style that is only partly supported is reduced, so that no other style is left in use.
+        values.put(Settings.TAB_STYLE, supportedTabStyle.apply(tabStyle));
+        values.put(Settings.CORNER_STYLE, cornerStyle);
+        values.put(Settings.TITLE_STYLE, titleStyle);
+        values.put(Settings.LOADING_STYLE, loadingStyle);
+        values.put(Settings.POST_BUTTON_STYLE, postButtonStyle);
+        values.put(Settings.POST_CARD_STYLE, postCardStyle);
+        values.put(Settings.AVATAR_SHAPE, avatarShape);
+        // Below Android 12 the wallpaper theme is not available, and the look keeps the colors.
+        if (theme.isAvailable()) {
             for (ThemeColorPreset.PresetValue<?> presetValue : theme.values) {
-                if (supported.contains(presetValue.setting())) {
-                    map.put(presetValue.setting(), presetValue.value());
-                }
+                values.put(presetValue.setting(), presetValue.value());
             }
         }
 
-        return new AppLook(id, map);
+        values.keySet().retainAll(supported);
+        return new AppLook(id, values);
     }
 
-    private <T> void putIfSupported(Map<Setting<?>, Object> map, Setting<T> setting, T value) {
-        if (supported.contains(setting)) {
-            map.put(setting, value);
-        }
-    }
-
+    /**
+     * @return If the included patches have at least two parts to combine.
+     */
     public boolean isAvailable() {
         int parts = 0;
-        for (Setting<?> setting : ALL_BAR_SETTINGS) {
-            if (setting != Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON && supported.contains(setting)) {
+        if (supported.contains(Settings.GLASS_NAVIGATION_BAR)
+                || supported.contains(Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS)) {
+            parts++;
+        }
+        if (supported.contains(Settings.THEME_LIGHT)) {
+            parts++;
+        }
+        for (Part part : Part.values()) {
+            if (part.setting != null && supported.contains(part.setting)) {
                 parts++;
-                break;
             }
         }
-        if (supported.contains(Settings.TAB_STYLE)) parts++;
-        if (supported.contains(Settings.CORNER_STYLE)) parts++;
-        if (supported.contains(Settings.TITLE_STYLE)) parts++;
-        if (supported.contains(Settings.LOADING_STYLE)) parts++;
-        if (supported.contains(Settings.POST_BUTTON_STYLE)) parts++;
-        if (supported.contains(Settings.POST_CARD_STYLE)) parts++;
-        if (supported.contains(Settings.AVATAR_SHAPE)) parts++;
-        if (themeSupported) parts++;
         return parts >= 2;
     }
 
+    /**
+     * @return The built-in looks, with My look after the first if it is saved.
+     */
     public List<AppLook> getAvailableLooks() {
+        List<AppLook> looks = new ArrayList<>(builtIn);
         AppLook mine = getMine();
-        List<AppLook> looks = new ArrayList<>(builtIn.size() + (mine != null ? 1 : 0));
-        for (AppLook look : builtIn) {
-            looks.add(look);
-            if (look.id == Id.REDDIT && mine != null) {
-                looks.add(mine);
-            }
+        if (mine != null) {
+            looks.add(Id.MINE.ordinal(), mine);
         }
         return looks;
     }
 
-    public AppLook getBuiltIn(Id id) {
-        for (AppLook look : builtIn) {
+    /**
+     * @return The look, or null if it is My look and none is saved.
+     */
+    @Nullable
+    public AppLook getLook(Id id) {
+        for (AppLook look : getAvailableLooks()) {
             if (look.id == id) {
                 return look;
             }
         }
-        throw new IllegalArgumentException("Not a built-in look: " + id);
-    }
-
-    public List<Part> getChangedParts(AppLook look) {
-        List<Part> parts = new ArrayList<>();
-        collectChanges(look, parts);
-        return parts;
-    }
-
-    public List<Setting<?>> getChangedExtras(AppLook look) {
-        List<Setting<?>> changed = new ArrayList<>();
-        for (Setting<?> setting : supportedExtras) {
-            if (look.sets(setting)
-                    && setting.isAvailable()
-                    && !Objects.equals(setting.get(), look.valueOf(setting))) {
-                changed.add(setting);
-            }
-        }
-        return changed;
+        return null;
     }
 
     public boolean matches(AppLook look) {
         return getChangedParts(look).isEmpty() && getChangedExtras(look).isEmpty();
     }
 
+    /**
+     * @return The parts that look different after applying {@code look}.
+     */
+    public List<Part> getChangedParts(AppLook look) {
+        final boolean barNow = look.sets(Settings.GLASS_NAVIGATION_BAR) && Settings.GLASS_NAVIGATION_BAR.get();
+        final boolean barAfter = look.valueOf(Settings.GLASS_NAVIGATION_BAR);
+        final boolean searchNow = barNow && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
+        final boolean searchAfter = barAfter && look.valueOf(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON);
+
+        List<Part> changed = new ArrayList<>();
+        for (Part part : Part.values()) {
+            final boolean partChanged = switch (part) {
+                case BAR -> isBarChanged(look, barNow || barAfter);
+                case SEARCH -> look.sets(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON) && searchNow != searchAfter;
+                case HOME_TABS -> searchAfter && isChanged(look, Settings.GLASS_NAVIGATION_BAR_TOP_TABS);
+                case COLORS -> isColorsChanged(look);
+                default -> isChanged(look, part.setting);
+            };
+            if (partChanged) {
+                changed.add(part);
+            }
+        }
+        return changed;
+    }
+
+    /**
+     * @return The settings only My look has that change after applying {@code look},
+     *         without those that do nothing because their parent setting is off.
+     */
+    public List<Setting<?>> getChangedExtras(AppLook look) {
+        List<Setting<?>> changed = new ArrayList<>();
+        for (Setting<?> setting : supportedExtras) {
+            if (setting.isAvailable() && isChanged(look, setting)) {
+                changed.add(setting);
+            }
+        }
+        return changed;
+    }
+
     public boolean needsRestart(AppLook look) {
-        if (collectChanges(look, null)) {
+        if (!getChangedParts(look).isEmpty()) {
             return true;
         }
         for (Setting<?> setting : getChangedExtras(look)) {
@@ -382,276 +375,197 @@ public final class AppLooks {
         return false;
     }
 
-    private boolean collectChanges(AppLook look, @Nullable List<Part> parts) {
-        boolean restart = false;
-        final boolean hasBarSetting = isActive(look, Settings.GLASS_NAVIGATION_BAR);
-        final boolean barNow = hasBarSetting && Settings.GLASS_NAVIGATION_BAR.get();
-        final boolean barLook = hasBarSetting && look.valueOf(Settings.GLASS_NAVIGATION_BAR);
-        final boolean bothBarsOff = hasBarSetting && !barNow && !barLook;
-
-        boolean barChanged = false;
-        for (Setting<?> setting : ALL_BAR_SETTINGS) {
-            if (setting == Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON || !isActive(look, setting)) {
-                continue;
-            }
-            if (bothBarsOff && setting != Settings.GLASS_NAVIGATION_BAR
-                    && setting != Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS) {
-                continue;
-            }
-            if (!Objects.equals(setting.get(), look.valueOf(setting))) {
-                barChanged = true;
-                if (setting.rebootApp) {
-                    restart = true;
-                }
-            }
-        }
-        if (barChanged && parts != null) {
-            parts.add(Part.BAR);
-        }
-
-        if (!bothBarsOff && isActive(look, Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON)) {
-            final boolean searchNow = (!hasBarSetting || barNow)
-                    && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
-            final boolean searchLook = (!hasBarSetting || barLook)
-                    && look.valueOf(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON);
-            if (searchNow != searchLook) {
-                if (parts != null) {
-                    parts.add(Part.SEARCH);
-                }
-                if (Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.rebootApp) {
-                    restart = true;
-                }
-            }
-        }
-
-        if (!bothBarsOff && barLook
-                && isActive(look, Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON)
-                && look.valueOf(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON)
-                && isActive(look, Settings.GLASS_NAVIGATION_BAR_TOP_TABS)
-                && !Objects.equals(Settings.GLASS_NAVIGATION_BAR_TOP_TABS.get(),
-                look.valueOf(Settings.GLASS_NAVIGATION_BAR_TOP_TABS))) {
-            if (parts != null) {
-                parts.add(Part.HOME_TABS);
-            }
-            if (Settings.GLASS_NAVIGATION_BAR_TOP_TABS.rebootApp) {
-                restart = true;
-            }
-        }
-
-        restart |= checkPart(look, parts, Part.TABS, Settings.TAB_STYLE);
-        restart |= checkPart(look, parts, Part.CORNERS, Settings.CORNER_STYLE);
-        restart |= checkPart(look, parts, Part.TITLES, Settings.TITLE_STYLE);
-        restart |= checkPart(look, parts, Part.LOADING, Settings.LOADING_STYLE);
-        restart |= checkPart(look, parts, Part.BUTTONS, Settings.POST_BUTTON_STYLE);
-        restart |= checkPart(look, parts, Part.CARDS, Settings.POST_CARD_STYLE);
-        restart |= checkPart(look, parts, Part.AVATARS, Settings.AVATAR_SHAPE);
-
-        if (isColorsChanged(look)) {
-            if (parts != null) {
-                parts.add(Part.COLORS);
-            }
-            restart = true;
-        }
-
-        return restart;
+    /**
+     * @return If the settings differ from those before the first look was applied.
+     */
+    public boolean isRestartPending() {
+        return lookBeforeRestart != null && needsRestart(lookBeforeRestart);
     }
 
-    private boolean checkPart(AppLook look, @Nullable List<Part> parts, Part part, Setting<?> setting) {
-        if (!isActive(look, setting) || Objects.equals(setting.get(), look.valueOf(setting))) {
-            return false;
-        }
-        if (parts != null) {
-            parts.add(part);
-        }
-        return setting.rebootApp;
+    private static boolean isChanged(AppLook look, Setting<?> setting) {
+        return look.sets(setting) && !setting.get().equals(look.valueOf(setting));
     }
 
-    private boolean isColorsChanged(AppLook look) {
-        if (!themeSupported) {
-            return false;
+    /**
+     * @param glassShown If the glass bar is on now or with the look. Otherwise its settings do nothing.
+     */
+    private static boolean isBarChanged(AppLook look, boolean glassShown) {
+        if (isChanged(look, Settings.GLASS_NAVIGATION_BAR)
+                || isChanged(look, Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS)) {
+            return true;
         }
+        if (glassShown) {
+            for (Setting<?> setting : GlassNavigationBarPreset.ALL_SETTINGS) {
+                if (setting != Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON && isChanged(look, setting)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean isColorsChanged(AppLook look) {
         for (ThemeColorRole role : ThemeColorRole.values()) {
             for (boolean dark : new boolean[]{false, true}) {
-                if (isColorChoiceChanged(look, role.getSetting(dark), role.getColorSetting(dark),
+                if (isColorChanged(look, role.getSetting(dark), role.getColorSetting(dark),
                         ThemeBackground.CUSTOM)) {
                     return true;
                 }
             }
         }
-        return isColorChoiceChanged(look, Settings.THEME_ACCENT, Settings.THEME_ACCENT_COLOR,
-                ThemeAccent.CUSTOM);
+        return isColorChanged(look, Settings.THEME_ACCENT, Settings.THEME_ACCENT_COLOR, ThemeAccent.CUSTOM);
     }
 
-    private <T extends Enum<T>> boolean isColorChoiceChanged(AppLook look,
-                                                             Setting<T> choiceSetting,
-                                                             Setting<String> colorSetting,
-                                                             T customValue) {
-        if (!isActive(look, choiceSetting)) {
-            return false;
-        }
-        T current = choiceSetting.get();
-        T target = look.valueOf(choiceSetting);
-        if (!current.equals(target)) {
-            return true;
-        }
-        if (current == customValue && isActive(look, colorSetting)) {
-            return !colorSetting.get().equalsIgnoreCase(look.valueOf(colorSetting));
-        }
-        return false;
+    /**
+     * The custom color only counts while it is used. It can be saved in lower case.
+     */
+    private static <T> boolean isColorChanged(AppLook look, Setting<T> setting,
+                                              Setting<String> colorSetting, T custom) {
+        return isChanged(look, setting)
+                || look.sets(colorSetting) && setting.get() == custom
+                && !colorSetting.get().equalsIgnoreCase(look.valueOf(colorSetting));
     }
 
-    private boolean isActive(AppLook look, Setting<?> setting) {
-        return supported.contains(setting) && look.sets(setting);
-    }
-
+    /**
+     * @return The look in use, or null if the settings match none. Looks can have the same values,
+     *         and then the one selected last is used.
+     */
     @Nullable
     public AppLook getCurrent() {
-        String selectedName = Settings.APP_LOOK_SELECTED.get();
-        if (!selectedName.isEmpty()) {
-            AppLook selected = findByIdName(selectedName);
-            if (selected != null) {
-                if (matches(selected)) {
-                    return selected;
-                }
-                // Keep a My look with only extra changes from matching an identical built-in look.
-                if (selected.id == Id.MINE && getChangedParts(selected).isEmpty()) {
-                    return null;
-                }
-            }
-        }
+        // My look with only other extras must not be taken for a built-in look with the same parts.
         AppLook mine = getMine();
-        if (mine != null && matches(mine)) {
-            return mine;
+        if (mine != null && Settings.APP_LOOK_SELECTED.get() == Id.MINE
+                && !matches(mine) && getChangedParts(mine).isEmpty()) {
+            return null;
         }
-        for (AppLook look : builtIn) {
+        AppLook current = null;
+        for (AppLook look : getAvailableLooks()) {
             if (matches(look)) {
-                return look;
+                if (look.id == Settings.APP_LOOK_SELECTED.get()) {
+                    return look;
+                }
+                if (current == null) {
+                    current = look;
+                }
             }
         }
-        return null;
-    }
-
-    @Nullable
-    private AppLook findByIdName(String name) {
-        if (Id.MINE.name().equals(name)) {
-            return getMine();
-        }
-        for (AppLook look : builtIn) {
-            if (look.id.name().equals(name)) {
-                return look;
-            }
-        }
-        return null;
+        return current;
     }
 
     public void apply(AppLook look) {
-        final boolean restart = needsRestart(look);
-        if (restart && valuesBeforeApply == null) {
-            Map<Setting<?>, Object> snapshot = new LinkedHashMap<>();
-            recordRebootValues(snapshot, supported);
-            recordRebootValues(snapshot, supportedExtras);
-            valuesBeforeApply = snapshot;
-        }
-        for (Setting<?> setting : supported) {
-            if (look.sets(setting)) {
-                saveSetting(look, setting);
+        // Must be checked before the settings are saved.
+        final boolean restartNeeded = needsRestart(look);
+        if (restartNeeded && lookBeforeRestart == null) {
+            Map<Setting<?>, Object> values = new HashMap<>();
+            for (Setting<?> setting : getMineSettings()) {
+                values.put(setting, setting.get());
             }
+            lookBeforeRestart = new AppLook(Id.MINE, values);
         }
-        for (Setting<?> setting : supportedExtras) {
-            if (look.sets(setting)) {
-                saveSetting(look, setting);
-            }
-        }
-        Settings.APP_LOOK_SELECTED.save(look.id.name());
-        if (restart) {
+        look.save();
+        select(look);
+        if (restartNeeded) {
             AbstractPreferenceFragment.setRestartNeeded();
         }
     }
 
-    private static void recordRebootValues(Map<Setting<?>, Object> snapshot, Set<Setting<?>> settings) {
-        for (Setting<?> setting : settings) {
-            if (setting.rebootApp) {
-                snapshot.put(setting, setting.get());
-            }
-        }
-    }
-
-    public boolean isRestartPending() {
-        Map<Setting<?>, Object> before = valuesBeforeApply;
-        if (before == null) {
-            return false;
-        }
-        for (Map.Entry<Setting<?>, Object> entry : before.entrySet()) {
-            if (!Objects.equals(entry.getValue(), entry.getKey().get())) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static <T> void saveSetting(AppLook look, Setting<T> setting) {
-        setting.save(look.valueOf(setting));
-    }
-
     public void select(AppLook look) {
-        Settings.APP_LOOK_SELECTED.save(look.id.name());
+        Settings.APP_LOOK_SELECTED.save(look.id);
     }
 
+    /**
+     * @return The look saved by the user, or null if none is saved.
+     */
     @Nullable
     public AppLook getMine() {
-        String raw = Settings.APP_LOOK_MINE.get();
-        if (raw.isEmpty()) {
-            cachedMineRaw = raw;
-            cachedMine = null;
-            return null;
-        }
-        if (raw.equals(cachedMineRaw)) {
-            return cachedMine;
-        }
-        cachedMineRaw = raw;
-        try {
-            JSONObject json = new JSONObject(raw);
-            Map<Setting<?>, Object> values = new LinkedHashMap<>();
-            for (Setting<?> setting : supported) {
-                values.put(setting, parseValue(json, setting));
-            }
-            for (Setting<?> setting : supportedExtras) {
-                if (json.has(setting.key)) {
-                    values.put(setting, parseValue(json, setting));
-                }
-            }
-            cachedMine = new AppLook(Id.MINE, values);
-        } catch (JSONException ex) {
-            Logger.printException(() -> "Invalid saved app look", ex);
-            cachedMine = null;
+        String json = Settings.APP_LOOK_MINE.get();
+        if (!json.equals(cachedMineJson)) {
+            cachedMineJson = json;
+            cachedMine = json.isEmpty() ? null : parseMine(json);
         }
         return cachedMine;
     }
 
-    public boolean saveMine() {
+    @Nullable
+    private AppLook parseMine(String jsonString) {
         try {
-            JSONObject json = new JSONObject();
+            JSONObject json = new JSONObject(jsonString);
+            Map<Setting<?>, Object> values = new HashMap<>();
             for (Setting<?> setting : supported) {
-                json.put(setting.key, String.valueOf(setting.get()));
+                // Settings that did not exist when the look was saved had no effect.
+                values.put(setting, json.has(setting.key)
+                        ? parseValue(setting, json.getString(setting.key))
+                        : setting.defaultValue);
             }
             for (Setting<?> setting : supportedExtras) {
-                json.put(setting.key, String.valueOf(setting.get()));
+                // A look saved without an extra does not change it.
+                if (json.has(setting.key)) {
+                    values.put(setting, parseValue(setting, json.getString(setting.key)));
+                }
             }
-            Settings.APP_LOOK_MINE.save(json.toString());
-            Settings.APP_LOOK_SELECTED.save(Id.MINE.name());
-            return true;
+            // The look can be saved with other patches or another app version.
+            values.computeIfPresent(Settings.TAB_STYLE,
+                    (setting, style) -> supportedTabStyle.apply((TabStyle) style));
+            return new AppLook(Id.MINE, values);
         } catch (JSONException ex) {
-            Logger.printException(() -> "Failed to save app look", ex);
-            return false;
+            Logger.printException(() -> "Invalid saved app look", ex);
+            return null;
         }
     }
 
-    public boolean isMineChanged() {
-        return getMine() != null
-                && getCurrent() == null
-                && Id.MINE.name().equals(Settings.APP_LOOK_SELECTED.get());
+    /**
+     * @return The value, or the default if it is invalid, such as an enum value that no longer exists.
+     */
+    private Object parseValue(Setting<?> setting, String value) {
+        try {
+            if (setting.defaultValue instanceof Boolean) {
+                return Boolean.valueOf(value);
+            }
+            if (setting.defaultValue instanceof Integer) {
+                return Integer.valueOf(value);
+            }
+            if (setting.defaultValue instanceof Enum<?> enumValue) {
+                return Enum.valueOf(enumValue.getDeclaringClass(), value);
+            }
+            // Only the strings of the extras are not colors.
+            if (supported.contains(setting)) {
+                Color.parseColor(value);
+            }
+            return value;
+        } catch (IllegalArgumentException ex) {
+            Logger.printException(() -> "Invalid value of saved app look: " + setting.key + ": " + value, ex);
+            return setting.defaultValue;
+        }
     }
 
+    private Set<Setting<?>> getMineSettings() {
+        Set<Setting<?>> settings = new HashSet<>(supported);
+        settings.addAll(supportedExtras);
+        return settings;
+    }
+
+    /**
+     * Saves the current settings as the look of the user, and selects it.
+     */
+    public void saveMine() {
+        Map<String, String> values = new HashMap<>();
+        for (Setting<?> setting : getMineSettings()) {
+            values.put(setting.key, setting.get().toString());
+        }
+        Settings.APP_LOOK_MINE.save(new JSONObject(values).toString());
+        Settings.APP_LOOK_SELECTED.save(Id.MINE);
+    }
+
+    /**
+     * @return If the look of the user was selected last, and the settings changed since then.
+     */
+    public boolean isMineChanged() {
+        return Settings.APP_LOOK_SELECTED.get() == Id.MINE && isUpdateAvailable();
+    }
+
+    /**
+     * @return If a look of the user is saved, and the settings match none of the looks.
+     */
     public boolean isUpdateAvailable() {
         return getMine() != null && getCurrent() == null;
     }
@@ -661,57 +575,16 @@ public final class AppLooks {
         return current != null && current.id == Id.MINE;
     }
 
+    /**
+     * Removes the look of the user. If it is in use, the Reddit look is applied,
+     * which keeps the extras.
+     */
     public void removeMine() {
         if (isMineInUse()) {
-            apply(getBuiltIn(Id.REDDIT));
-        } else if (Id.MINE.name().equals(Settings.APP_LOOK_SELECTED.get())) {
+            apply(builtIn.get(0));
+        } else if (Settings.APP_LOOK_SELECTED.get() == Id.MINE) {
             Settings.APP_LOOK_SELECTED.resetToDefault();
         }
         Settings.APP_LOOK_MINE.resetToDefault();
-    }
-
-    @SuppressWarnings("unchecked")
-    private static <T> T parseValue(JSONObject json, Setting<T> setting) {
-        if (!json.has(setting.key) || json.isNull(setting.key)) {
-            return setting.defaultValue;
-        }
-        Object opt = json.opt(setting.key);
-        if (opt == null || JSONObject.NULL.equals(opt)) {
-            return setting.defaultValue;
-        }
-        Object def = setting.defaultValue;
-        if (def instanceof String) {
-            return opt instanceof String string ? (T) string : setting.defaultValue;
-        }
-        String raw = opt instanceof String string ? string : String.valueOf(opt);
-        if (def instanceof Boolean) {
-            if ("true".equals(raw)) {
-                return (T) Boolean.TRUE;
-            }
-            if ("false".equals(raw)) {
-                return (T) Boolean.FALSE;
-            }
-            return setting.defaultValue;
-        }
-        if (def instanceof Integer) {
-            try {
-                return (T) Integer.valueOf(raw);
-            } catch (NumberFormatException ex) {
-                return setting.defaultValue;
-            }
-        }
-        if (def instanceof Enum<?> enumDefault) {
-            return (T) parseEnum(raw, enumDefault);
-        }
-        return setting.defaultValue;
-    }
-
-    private static Enum<?> parseEnum(String name, Enum<?> fallback) {
-        for (Enum<?> value : fallback.getDeclaringClass().getEnumConstants()) {
-            if (value.name().equals(name)) {
-                return value;
-            }
-        }
-        return fallback;
     }
 }

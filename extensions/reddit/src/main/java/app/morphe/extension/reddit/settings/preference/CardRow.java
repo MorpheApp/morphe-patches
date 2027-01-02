@@ -8,6 +8,7 @@
 package app.morphe.extension.reddit.settings.preference;
 
 import android.content.Context;
+import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
@@ -25,17 +26,56 @@ import app.morphe.extension.shared.ui.Dim;
  */
 final class CardRow extends LinearLayout {
 
-    static final int CARD_WIDTH_DP = 84;
-    static final int THUMBNAIL_HEIGHT_DP = 108;
-    static final float OUTER_CORNER_DP = 14f;
-    static final float SELECTED_BORDER_DP = 3f;
-    static final float DEFAULT_BORDER_DP = 1f;
+    private static final int CARD_WIDTH_DP = 84;
+    private static final int THUMBNAIL_HEIGHT_DP = 108;
+
+    /**
+     * Thumbnail with a label below it.
+     */
+    static final class Card extends LinearLayout {
+        private final TextView label;
+
+        private Card(Context context, View thumbnail, CharSequence labelText) {
+            super(context);
+            setOrientation(VERTICAL);
+            setClickable(true);
+            setFocusable(true);
+            addView(thumbnail, new LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, Dim.dp(THUMBNAIL_HEIGHT_DP)));
+
+            label = new TextView(context);
+            label.setText(labelText);
+            label.setTextSize(12);
+            label.setGravity(Gravity.CENTER);
+            // Large text does not fit in one line.
+            label.setMaxLines(2);
+            label.setEllipsize(TextUtils.TruncateAt.END);
+            LayoutParams labelParams = new LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            labelParams.topMargin = Dim.dp4;
+            addView(label, labelParams);
+        }
+
+        void setLabel(CharSequence text) {
+            label.setText(text);
+        }
+
+        /**
+         * The thumbnail is selected with the card.
+         */
+        @Override
+        public void setSelected(boolean selected) {
+            super.setSelected(selected);
+            label.setTextColor(selected
+                    ? RedditSettingsStyle.getSettingsTextColor()
+                    : RedditSettingsStyle.getSettingsSecondaryTextColor());
+            label.setTypeface(selected ? ThemePreviewPreference.MEDIUM_TYPEFACE : Typeface.DEFAULT);
+        }
+    }
 
     private final TextView hint;
     private final HorizontalScrollView scrollView;
     private final LinearLayout row;
-    private final int cardWidth = Dim.dp(CARD_WIDTH_DP);
-    private final int thumbHeight = Dim.dp(THUMBNAIL_HEIGHT_DP);
 
     @Nullable
     private View lastSelected;
@@ -94,39 +134,20 @@ final class CardRow extends LinearLayout {
         hint.setText(text);
     }
 
-    TextView createLabel(Context context, CharSequence text) {
-        TextView label = new TextView(context);
-        label.setText(text);
-        label.setTextSize(12);
-        label.setGravity(Gravity.CENTER);
-        label.setSingleLine(true);
-        label.setEllipsize(TextUtils.TruncateAt.END);
-        return label;
-    }
-
-    LinearLayout addCard(View thumbnail, TextView label) {
-        LinearLayout card = new LinearLayout(getContext());
-        card.setOrientation(VERTICAL);
-        card.setGravity(Gravity.CENTER_HORIZONTAL);
-        card.setClickable(true);
-        card.setFocusable(true);
-
-        card.addView(thumbnail, new LayoutParams(cardWidth, thumbHeight));
-
-        LayoutParams labelParams = new LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        labelParams.topMargin = Dim.dp4;
-        card.addView(label, labelParams);
-
-        LayoutParams cardParams = new LayoutParams(cardWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
+    Card addCard(View thumbnail, CharSequence labelText) {
+        Card card = new Card(getContext(), thumbnail, labelText);
+        LayoutParams params = new LayoutParams(Dim.dp(CARD_WIDTH_DP), ViewGroup.LayoutParams.WRAP_CONTENT);
         if (row.getChildCount() > 0) {
-            cardParams.setMarginStart(Dim.dp8);
+            params.setMarginStart(Dim.dp8);
         }
-        row.addView(card, cardParams);
+        row.addView(card, params);
         return card;
     }
 
-    void setSelected(@Nullable View card) {
+    /**
+     * Scrolls to the card if it is not the one selected before.
+     */
+    void setSelectedCard(@Nullable View card) {
         if (card == lastSelected) {
             return;
         }

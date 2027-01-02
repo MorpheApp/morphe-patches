@@ -181,6 +181,9 @@ public final class GlassNavigationBarTopTabs {
         return ENABLED && GLASS_TABS;
     }
 
+    /**
+     * @return If the tabs are in the top bar without glass, and the selected tab is in a solid pill.
+     */
     private static boolean isTopBarFilledActive() {
         return ENABLED && !isCapsuleActive() && TabStylePatch.isFilled();
     }
@@ -189,6 +192,9 @@ public final class GlassNavigationBarTopTabs {
         return HEIGHT_PERCENT;
     }
 
+    /**
+     * @return The height of the glass of the top bar buttons, or the default if it is not drawn yet.
+     */
     static float getButtonHeightPx(float density) {
         final float buttonGlassPx = GlassNavigationBarPatch.getTopBarButtonGlassHeightPx();
         return buttonGlassPx > 0
@@ -196,6 +202,10 @@ public final class GlassNavigationBarTopTabs {
                 : DEFAULT_TOP_BAR_BUTTON_DIAMETER_DP * density;
     }
 
+    /**
+     * @param baseHeightPx Height of the pill and boxes if they only grow with the tab.
+     * @return The height, which above 100 percent grows until it is the button height at the maximum percent.
+     */
     static float getFilledTabHeight(float tabHeightPx, float baseHeightPx, int percent, float buttonHeightPx) {
         if (percent <= 100) {
             return baseHeightPx;
@@ -538,10 +548,8 @@ public final class GlassNavigationBarTopTabs {
     }
 
     private static float getTabsAreaDp() {
-        final float buttonGlassPx = GlassNavigationBarPatch.getTopBarButtonGlassHeightPx();
-        final float topBarButtonDiameterDp = buttonGlassPx > 0
-                ? buttonGlassPx / getDensity()
-                : DEFAULT_TOP_BAR_BUTTON_DIAMETER_DP;
+        final float density = getDensity();
+        final float topBarButtonDiameterDp = getButtonHeightPx(density) / density;
         return Math.max(0, GlassNavigationBarPatch.getScreenWidthDp()
                 - 2 * (topBarButtonDiameterDp + GlassNavigationBarPatch.TOP_BAR_BUTTON_GLASS_EXTRA_DP
                         + TOP_BAR_GLASS_GAP_DP));
@@ -592,6 +600,9 @@ public final class GlassNavigationBarTopTabs {
         GlassNavigationBarPatch.drawPill(scope, left, top, pillWidth, pillHeight, radius);
     }
 
+    /**
+     * @return False if the color of the pill is not known yet.
+     */
     private static boolean drawFilledSelectedPill(ContentDrawScope scope) {
         final long color = TabStylePatch.getSelectedColor();
         if (color == 0L) {

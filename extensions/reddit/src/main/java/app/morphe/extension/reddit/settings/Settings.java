@@ -21,6 +21,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.reddit.patches.AppLook;
 import app.morphe.extension.reddit.patches.AutoCaptionsPatch;
 import app.morphe.extension.reddit.patches.AutoCaptionsPatch.CaptionEngineType;
 import app.morphe.extension.reddit.patches.AutoModeratorCommentsPatch.AutoModeratorComments;
@@ -139,7 +140,7 @@ public class Settings extends BaseSettings {
     public static final EnumSetting<TitleStyle> TITLE_STYLE = new EnumSetting<>("morphe_title_style", TitleStyle.REDDIT, true);
     public static final EnumSetting<LoadingStyle> LOADING_STYLE = new EnumSetting<>("morphe_loading_style", LoadingStyle.REDDIT, true);
     public static final EnumSetting<TabStyle> TAB_STYLE = new EnumSetting<>("morphe_tab_style", TabStyle.REDDIT, true);
-    public static final StringSetting APP_LOOK_SELECTED = new StringSetting("morphe_app_look_selected", "");
+    public static final EnumSetting<AppLook.Id> APP_LOOK_SELECTED = new EnumSetting<>("morphe_app_look_selected", AppLook.Id.REDDIT);
     public static final StringSetting APP_LOOK_MINE = new StringSetting("morphe_app_look_mine", "");
     public static final BooleanSetting FEED_FOLLOWS_SWIPE = new BooleanSetting("morphe_feed_follows_swipe", TRUE);
     public static final FloatSetting FEED_MEDIA_MAX_HEIGHT = new FloatSetting("morphe_feed_media_max_height", 1.33f);

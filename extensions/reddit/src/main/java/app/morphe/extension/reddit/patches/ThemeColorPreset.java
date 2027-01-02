@@ -83,6 +83,9 @@ public enum ThemeColorPreset {
         }
     }
 
+    /**
+     * Value a preset gives to a setting.
+     */
     record PresetValue<T>(Setting<T> setting, T value) {
         void save() {
             setting.save(value);
@@ -91,7 +94,7 @@ public enum ThemeColorPreset {
         boolean matches(Object current) {
             // Custom colors can be saved in lower case.
             return value instanceof String color
-                    ? current instanceof String other && color.equalsIgnoreCase(other)
+                    ? color.equalsIgnoreCase((String) current)
                     : value.equals(current);
         }
     }

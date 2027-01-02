@@ -22,6 +22,7 @@ import org.junit.Test;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.UnaryOperator;
 
 import app.morphe.extension.reddit.patches.AppLook.Id;
 import app.morphe.extension.reddit.patches.AppLook.Part;
@@ -60,7 +61,7 @@ public class AppLooksTest {
     }
 
     private static Set<Setting<?>> createAllSettings() {
-        Set<Setting<?>> settings = new LinkedHashSet<>(AppLooks.ALL_BAR_SETTINGS);
+        Set<Setting<?>> settings = new LinkedHashSet<>(GlassNavigationBarPreset.ALL_SETTINGS);
         settings.add(Settings.GLASS_NAVIGATION_BAR_TOP_TABS);
         settings.add(Settings.TAB_STYLE);
         settings.add(Settings.CORNER_STYLE);
@@ -119,49 +120,62 @@ public class AppLooksTest {
     }
 
     private static AppLooks allLooks() {
-        return new AppLooks(allSettings, extraSettings, true);
+        return new AppLooks(allSettings, extraSettings, UnaryOperator.identity());
     }
 
     @Test
-    public void applyingEveryBuiltInLookMatchesAndSetsExpectedTabStyle() {
+    public void everyBuiltInLookIsInUseAfterApplyingIt() {
         AppLooks looks = allLooks();
-        Id[] ids = {
-                Id.REDDIT, Id.MATERIAL, Id.IOS, Id.ONE_UI, Id.COLOR_OS, Id.HARMONY_OS
-        };
-        TabStyle[] expectedTabs = {
-                TabStyle.REDDIT, TabStyle.FILLED, TabStyle.GLASS,
-                TabStyle.FILLED, TabStyle.GLASS, TabStyle.GLASS
-        };
-
-        for (int i = 0; i < ids.length; i++) {
-            AppLook look = looks.getBuiltIn(ids[i]);
+        for (Id id : Id.values()) {
+            if (id == Id.MINE) continue;
+            AppLook look = looks.getLook(id);
             looks.apply(look);
             AppLook current = looks.getCurrent();
             assertNotNull(current);
-            assertEquals(ids[i], current.id);
+            assertEquals(id, current.id);
             assertTrue(looks.getChangedParts(look).isEmpty());
-            assertEquals(expectedTabs[i], Settings.TAB_STYLE.get());
         }
+    }
+
+    @Test
+    public void tabStyleIsReducedToTheSupportedParts() {
+        // Only filled tabs are supported.
+        AppLooks looks = new AppLooks(allSettings, extraSettings,
+                style -> style.filled ? TabStyle.FILLED : TabStyle.REDDIT);
+
+        looks.apply(looks.getLook(Id.MATERIAL));
+        assertEquals(TabStyle.FILLED, Settings.TAB_STYLE.get());
+
+        AppLook ios = looks.getLook(Id.IOS);
+        assertTrue(looks.getChangedParts(ios).contains(Part.TABS));
+        looks.apply(ios);
+        assertEquals(TabStyle.REDDIT, Settings.TAB_STYLE.get());
+
+        Settings.TAB_STYLE.save(TabStyle.GLASS_FILLED);
+        looks.saveMine();
+        AppLook mine = looks.getMine();
+        assertNotNull(mine);
+        assertEquals(TabStyle.FILLED, mine.valueOf(Settings.TAB_STYLE));
     }
 
     @Test
     public void barPresetsAndLooksShareValues() {
         AppLooks looks = allLooks();
 
-        looks.apply(looks.getBuiltIn(Id.MATERIAL));
+        looks.apply(looks.getLook(Id.MATERIAL));
         assertEquals(GlassNavigationBarPreset.MATERIAL, GlassNavigationBarPreset.current());
 
-        looks.apply(looks.getBuiltIn(Id.IOS));
+        looks.apply(looks.getLook(Id.IOS));
         assertEquals(GlassNavigationBarPreset.IOS, GlassNavigationBarPreset.find(Setting::get, false));
     }
 
     @Test
     public void mineWithSameValuesAsBuiltInStaysSelectedUntilBuiltInIsSelected() {
         AppLooks looks = allLooks();
-        AppLook material = looks.getBuiltIn(Id.MATERIAL);
+        AppLook material = looks.getLook(Id.MATERIAL);
 
         looks.apply(material);
-        assertTrue(looks.saveMine());
+        looks.saveMine();
 
         AppLook current = looks.getCurrent();
         assertNotNull(current);
@@ -176,20 +190,20 @@ public class AppLooksTest {
     @Test
     public void mineChangedTracksEditsOnlyWhenMineIsSelected() {
         AppLooks looks = allLooks();
-        AppLook oneUi = looks.getBuiltIn(Id.ONE_UI);
+        AppLook oneUi = looks.getLook(Id.ONE_UI);
 
         looks.apply(oneUi);
         Settings.CORNER_STYLE.save(CornerStyle.ROUNDER);
         assertFalse(looks.isMineChanged());
 
         looks.apply(oneUi);
-        assertTrue(looks.saveMine());
+        looks.saveMine();
         assertFalse(looks.isMineChanged());
 
         Settings.CORNER_STYLE.save(CornerStyle.ROUNDER);
         assertTrue(looks.isMineChanged());
 
-        assertTrue(looks.saveMine());
+        looks.saveMine();
         assertFalse(looks.isMineChanged());
         AppLook current = looks.getCurrent();
         assertNotNull(current);
@@ -199,7 +213,7 @@ public class AppLooksTest {
     @Test
     public void updateAvailableTracksCustomSetupFromAnotherLook() {
         AppLooks looks = allLooks();
-        AppLook ios = looks.getBuiltIn(Id.IOS);
+        AppLook ios = looks.getLook(Id.IOS);
 
         assertFalse(looks.isUpdateAvailable());
         looks.apply(ios);
@@ -207,8 +221,8 @@ public class AppLooksTest {
         assertNull(looks.getCurrent());
         assertFalse(looks.isUpdateAvailable());
 
-        looks.apply(looks.getBuiltIn(Id.ONE_UI));
-        assertTrue(looks.saveMine());
+        looks.apply(looks.getLook(Id.ONE_UI));
+        looks.saveMine();
 
         looks.apply(ios);
         assertFalse(looks.isUpdateAvailable());
@@ -217,7 +231,7 @@ public class AppLooksTest {
         assertTrue(looks.isUpdateAvailable());
         assertFalse(looks.isMineChanged());
 
-        assertTrue(looks.saveMine());
+        looks.saveMine();
         assertFalse(looks.isUpdateAvailable());
         AppLook current = looks.getCurrent();
         assertNotNull(current);
@@ -227,10 +241,10 @@ public class AppLooksTest {
     @Test
     public void removingMineInUseAppliesRedditAndNotInUseKeepsOtherSettings() {
         AppLooks looks = allLooks();
-        AppLook ios = looks.getBuiltIn(Id.IOS);
+        AppLook ios = looks.getLook(Id.IOS);
 
         looks.apply(ios);
-        assertTrue(looks.saveMine());
+        looks.saveMine();
         assertTrue(looks.isMineInUse());
 
         looks.removeMine();
@@ -240,8 +254,8 @@ public class AppLooksTest {
         assertEquals(Id.REDDIT, current.id);
 
         looks.apply(ios);
-        assertTrue(looks.saveMine());
-        AppLook colorOs = looks.getBuiltIn(Id.COLOR_OS);
+        looks.saveMine();
+        AppLook colorOs = looks.getLook(Id.COLOR_OS);
         looks.apply(colorOs);
         assertFalse(looks.isMineInUse());
 
@@ -282,7 +296,7 @@ public class AppLooksTest {
     @Test
     public void barOffInBothIgnoresOtherBarSettingsButComparesHighContrast() {
         AppLooks looks = allLooks();
-        AppLook reddit = looks.getBuiltIn(Id.REDDIT);
+        AppLook reddit = looks.getLook(Id.REDDIT);
 
         Settings.GLASS_NAVIGATION_BAR.save(false);
         Settings.GLASS_NAVIGATION_BAR_OPACITY.save(42);
@@ -297,7 +311,7 @@ public class AppLooksTest {
     @Test
     public void customColorComparesOnlyWhenBothChoicesAreCustomIgnoringCase() {
         AppLooks looks = allLooks();
-        AppLook reddit = looks.getBuiltIn(Id.REDDIT);
+        AppLook reddit = looks.getLook(Id.REDDIT);
 
         Settings.THEME_LIGHT.save(ThemeBackground.APP_DEFAULT);
         Settings.THEME_LIGHT_COLOR.save("#112233");
@@ -307,7 +321,7 @@ public class AppLooksTest {
         Settings.THEME_LIGHT_COLOR.save("#AAbbCC");
         Settings.THEME_ACCENT.save(ThemeAccent.CUSTOM);
         Settings.THEME_ACCENT_COLOR.save("#1122aa");
-        assertTrue(looks.saveMine());
+        looks.saveMine();
 
         Settings.THEME_LIGHT_COLOR.save("#aaBBcc");
         Settings.THEME_ACCENT_COLOR.save("#1122AA");
@@ -322,8 +336,8 @@ public class AppLooksTest {
     @Test
     public void unsupportedSettingsAreNotAppliedComparedOrListed() {
         Set<Setting<?>> partial = Set.of(Settings.CORNER_STYLE, Settings.TITLE_STYLE);
-        AppLooks looks = new AppLooks(partial, false);
-        AppLook material = looks.getBuiltIn(Id.MATERIAL);
+        AppLooks looks = new AppLooks(partial, Set.of(), UnaryOperator.identity());
+        AppLook material = looks.getLook(Id.MATERIAL);
 
         assertFalse(material.sets(Settings.TAB_STYLE));
         assertFalse(material.sets(Settings.GLASS_NAVIGATION_BAR));
@@ -348,7 +362,7 @@ public class AppLooksTest {
         AppLooks looks = allLooks();
         Settings.GLASS_NAVIGATION_BAR.save(true);
         Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.save(true);
-        assertTrue(looks.saveMine());
+        looks.saveMine();
 
         Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE.save(GlassSearchButtonSide.START);
         AppLook mine = looks.getMine();
@@ -364,14 +378,14 @@ public class AppLooksTest {
     @Test
     public void mineMatchingBuiltInWithChangedExtraReturnsNullUntilSaved() {
         AppLooks looks = allLooks();
-        looks.apply(looks.getBuiltIn(Id.MATERIAL));
-        assertTrue(looks.saveMine());
+        looks.apply(looks.getLook(Id.MATERIAL));
+        looks.saveMine();
 
         Settings.NAVIGATION_BAR_TABS.save("-Chat");
         assertNull(looks.getCurrent());
         assertTrue(looks.isMineChanged());
 
-        assertTrue(looks.saveMine());
+        looks.saveMine();
         AppLook current = looks.getCurrent();
         assertNotNull(current);
         assertEquals(Id.MINE, current.id);
@@ -383,7 +397,7 @@ public class AppLooksTest {
         Settings.NAVIGATION_ICON_SIZE.save(120);
         Settings.CUSTOM_FONT_FILE_PATH.save("/sdcard/font.ttf");
 
-        looks.apply(looks.getBuiltIn(Id.IOS));
+        looks.apply(looks.getLook(Id.IOS));
         assertEquals(Integer.valueOf(120), Settings.NAVIGATION_ICON_SIZE.get());
         assertEquals("/sdcard/font.ttf", Settings.CUSTOM_FONT_FILE_PATH.get());
         AppLook current = looks.getCurrent();
@@ -395,7 +409,7 @@ public class AppLooksTest {
     public void mineWithoutExtrasIgnoresThemUntilResaved() {
         AppLooks looks = allLooks();
         Settings.APP_LOOK_MINE.save(new JSONObject().toString());
-        Settings.APP_LOOK_SELECTED.save(Id.MINE.name());
+        Settings.APP_LOOK_SELECTED.save(Id.MINE);
 
         Settings.NAVIGATION_ICON_SIZE.save(120);
         assertFalse(looks.isMineChanged());
@@ -406,7 +420,7 @@ public class AppLooksTest {
         looks.apply(mine);
         assertEquals(Integer.valueOf(120), Settings.NAVIGATION_ICON_SIZE.get());
 
-        assertTrue(looks.saveMine());
+        looks.saveMine();
         Settings.NAVIGATION_ICON_SIZE.save(90);
         assertTrue(looks.isMineChanged());
     }
@@ -414,7 +428,7 @@ public class AppLooksTest {
     @Test
     public void disabledChildExtraIsIgnoredWhenParentIsOff() {
         AppLooks looks = allLooks();
-        assertTrue(looks.saveMine());
+        looks.saveMine();
 
         Settings.FEED_CARDS_CORNER.save(24);
         AppLook mine = looks.getMine();
@@ -431,10 +445,10 @@ public class AppLooksTest {
         AppLooks looks = allLooks();
         assertFalse(looks.isRestartPending());
 
-        looks.apply(looks.getBuiltIn(Id.IOS));
+        looks.apply(looks.getLook(Id.IOS));
         assertTrue(looks.isRestartPending());
 
-        looks.apply(looks.getBuiltIn(Id.REDDIT));
+        looks.apply(looks.getLook(Id.REDDIT));
         assertFalse(looks.isRestartPending());
     }
 }

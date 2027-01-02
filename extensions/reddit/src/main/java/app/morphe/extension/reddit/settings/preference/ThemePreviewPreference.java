@@ -27,6 +27,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
@@ -85,6 +86,14 @@ public final class ThemePreviewPreference extends SettingsPreviewPreference {
     private static final int[] RAINBOW_COLORS = {
             0xFFFF0000, 0xFFFFFF00, 0xFF00FF00, 0xFF00FFFF,
             0xFF0000FF, 0xFFFF00FF, 0xFFFF0000
+    };
+
+    static final View.AccessibilityDelegate BUTTON_DELEGATE = new View.AccessibilityDelegate() {
+        @Override
+        public void onInitializeAccessibilityNodeInfo(@NonNull View host, @NonNull AccessibilityNodeInfo info) {
+            super.onInitializeAccessibilityNodeInfo(host, info);
+            info.setClassName(Button.class.getName());
+        }
     };
 
     static final View.AccessibilityDelegate CHECKABLE_DELEGATE = new View.AccessibilityDelegate() {

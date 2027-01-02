@@ -9,11 +9,12 @@ package app.morphe.extension.reddit.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import java.util.Collections;
-import java.util.LinkedHashMap;
+import androidx.annotation.Nullable;
+
 import java.util.Locale;
 import java.util.Map;
 
+import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.settings.Setting;
 
 /**
@@ -31,28 +32,47 @@ public final class AppLook {
         HARMONY_OS
     }
 
+    /**
+     * What the user sees as one setting of a look.
+     */
     public enum Part {
-        BAR,
-        SEARCH,
-        HOME_TABS,
-        TABS,
-        CORNERS,
-        TITLES,
-        LOADING,
-        BUTTONS,
-        CARDS,
-        AVATARS,
-        COLORS
+        BAR(null),
+        SEARCH(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON),
+        HOME_TABS(Settings.GLASS_NAVIGATION_BAR_TOP_TABS),
+        TABS(Settings.TAB_STYLE),
+        CORNERS(Settings.CORNER_STYLE),
+        TITLES(Settings.TITLE_STYLE),
+        LOADING(Settings.LOADING_STYLE),
+        BUTTONS(Settings.POST_BUTTON_STYLE),
+        CARDS(Settings.POST_CARD_STYLE),
+        AVATARS(Settings.AVATAR_SHAPE),
+        COLORS(null);
+
+        /**
+         * Null if the part is more than one setting.
+         */
+        @Nullable
+        public final Setting<?> setting;
+
+        Part(@Nullable Setting<?> setting) {
+            this.setting = setting;
+        }
     }
 
     public final Id id;
     private final Map<Setting<?>, Object> values;
 
+    /**
+     * @param values Value of each setting this look sets, without the settings that are not supported.
+     */
     AppLook(Id id, Map<Setting<?>, Object> values) {
         this.id = id;
-        this.values = Collections.unmodifiableMap(new LinkedHashMap<>(values));
+        this.values = values;
     }
 
+    /**
+     * @return The value of this look, or the default if it does not set the setting.
+     */
     @SuppressWarnings("unchecked")
     public <T> T valueOf(Setting<T> setting) {
         Object value = values.get(setting);
@@ -61,6 +81,16 @@ public final class AppLook {
 
     public boolean sets(Setting<?> setting) {
         return values.containsKey(setting);
+    }
+
+    void save() {
+        for (Setting<?> setting : values.keySet()) {
+            save(setting);
+        }
+    }
+
+    private <T> void save(Setting<T> setting) {
+        setting.save(valueOf(setting));
     }
 
     public String getName() {

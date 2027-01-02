@@ -269,6 +269,9 @@ public final class TabStylePatch {
         return computeBounds(widthPx, heightPx, density, fontScale, 100, 0f, out);
     }
 
+    /**
+     * Same for a tab in the top bar, which gets as high as the buttons beside it at the maximum percent.
+     */
     static boolean computeBounds(float widthPx, float heightPx, float density, float fontScale,
                                  int topTabsHeightPercent, float buttonHeightPx, float[] out) {
         final float insetX = BOX_INSET_X_DP * density;
@@ -279,14 +282,8 @@ public final class TabStylePatch {
         if (widthPx <= insetX * 2f || heightPx <= baseInsetY * 2f) {
             return false;
         }
-        final float insetY;
-        if (topTabsHeightPercent > 100) {
-            final float filledHeightPx = GlassNavigationBarTopTabs.getFilledTabHeight(
-                    heightPx, heightPx - baseInsetY * 2f, topTabsHeightPercent, buttonHeightPx);
-            insetY = (heightPx - filledHeightPx) / 2f;
-        } else {
-            insetY = baseInsetY;
-        }
+        final float insetY = (heightPx - GlassNavigationBarTopTabs.getFilledTabHeight(
+                heightPx, heightPx - baseInsetY * 2f, topTabsHeightPercent, buttonHeightPx)) / 2f;
         out[0] = insetX;
         out[1] = insetY;
         out[2] = widthPx - insetX;

@@ -10,12 +10,12 @@ package app.morphe.extension.reddit.patches;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 import java.util.function.Function;
 
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStrength;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStyle;
 import app.morphe.extension.reddit.patches.TabStylePatch.TabStyle;
+import app.morphe.extension.reddit.patches.ThemeColorPreset.PresetValue;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
@@ -89,43 +89,45 @@ public enum GlassNavigationBarPreset {
             value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true)
     );
 
-    private record PresetValue<T>(Setting<T> setting, T value) {
-    }
+    static final List<Setting<?>> ALL_SETTINGS = List.of(
+            Settings.GLASS_NAVIGATION_BAR,
+            Settings.GLASS_NAVIGATION_BAR_COLOR,
+            Settings.GLASS_NAVIGATION_BAR_STYLE,
+            Settings.GLASS_NAVIGATION_BAR_OPACITY,
+            Settings.GLASS_NAVIGATION_BAR_STRENGTH,
+            Settings.GLASS_NAVIGATION_BAR_BLUR,
+            Settings.GLASS_NAVIGATION_BAR_SHINE,
+            Settings.GLASS_NAVIGATION_BAR_READABILITY,
+            Settings.GLASS_NAVIGATION_BAR_GRAIN,
+            Settings.GLASS_NAVIGATION_BAR_REFRACTION,
+            Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS,
+            Settings.GLASS_NAVIGATION_BAR_HEIGHT,
+            Settings.GLASS_NAVIGATION_BAR_WIDTH,
+            Settings.GLASS_NAVIGATION_BAR_POSITION,
+            Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS,
+            Settings.GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY,
+            Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON,
+            Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION,
+            Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON,
+            Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS
+    );
 
     /**
-     * The settings the presets set, leaving out those this app version or the included patches
-     * have no preference for.
+     * {@link #ALL_SETTINGS} without those this app version or the included patches have no preference for.
      */
     public static final List<Setting<?>> SETTINGS;
 
     static {
-        List<Setting<?>> settings = new ArrayList<>(List.of(
-                Settings.GLASS_NAVIGATION_BAR,
-                Settings.GLASS_NAVIGATION_BAR_COLOR,
-                Settings.GLASS_NAVIGATION_BAR_STYLE,
-                Settings.GLASS_NAVIGATION_BAR_OPACITY,
-                Settings.GLASS_NAVIGATION_BAR_STRENGTH,
-                Settings.GLASS_NAVIGATION_BAR_BLUR,
-                Settings.GLASS_NAVIGATION_BAR_SHINE,
-                Settings.GLASS_NAVIGATION_BAR_READABILITY,
-                Settings.GLASS_NAVIGATION_BAR_GRAIN,
-                Settings.GLASS_NAVIGATION_BAR_REFRACTION,
-                Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS,
-                Settings.GLASS_NAVIGATION_BAR_HEIGHT,
-                Settings.GLASS_NAVIGATION_BAR_WIDTH,
-                Settings.GLASS_NAVIGATION_BAR_POSITION,
-                Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS,
-                Settings.GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY
-        ));
-        if (GlassNavigationBarPatch.isLabelBesideIconSupported()) {
-            settings.add(Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON);
-            settings.add(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION);
+        List<Setting<?>> settings = new ArrayList<>(ALL_SETTINGS);
+        if (!GlassNavigationBarPatch.isLabelBesideIconSupported()) {
+            settings.remove(Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON);
+            settings.remove(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION);
         }
-        if (GlassNavigationBarPatch.isSearchButtonSupported()) {
-            settings.add(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON);
+        if (!GlassNavigationBarPatch.isSearchButtonSupported()) {
+            settings.remove(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON);
         }
-        if (HighContrastNavigationButtonsPatch.isPatchIncluded()) {
-            settings.add(Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS);
+        if (!HighContrastNavigationButtonsPatch.isPatchIncluded()) {
+            settings.remove(Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS);
         }
         SETTINGS = Collections.unmodifiableList(settings);
     }
@@ -143,8 +145,8 @@ public enum GlassNavigationBarPreset {
     @SuppressWarnings("unchecked")
     public <T> T valueFor(Setting<T> setting) {
         for (PresetValue<?> presetValue : values) {
-            if (presetValue.setting == setting) {
-                return (T) presetValue.value;
+            if (presetValue.setting() == setting) {
+                return (T) presetValue.value();
             }
         }
         return setting.defaultValue;
@@ -167,26 +169,18 @@ public enum GlassNavigationBarPreset {
     }
 
     public boolean matches() {
-        for (Setting<?> setting : SETTINGS) {
-            if (!setting.get().equals(valueFor(setting))) {
-                return false;
-            }
-        }
-        return true;
+        return matches(Setting::get, true);
     }
 
     /**
-     * @param values              Reads the current value of each setting.
+     * @param values              Reads the value of each setting.
      * @param compareSearchButton False to ignore {@link Settings#GLASS_NAVIGATION_BAR_SEARCH_BUTTON}.
      * @return The first preset matching {@code values}, or {@link #CUSTOM} if none matches.
      */
     public static GlassNavigationBarPreset find(Function<Setting<?>, Object> values,
                                                 boolean compareSearchButton) {
         for (GlassNavigationBarPreset preset : values()) {
-            if (preset == CUSTOM) {
-                continue;
-            }
-            if (preset.matches(values, compareSearchButton)) {
+            if (preset != CUSTOM && preset.matches(values, compareSearchButton)) {
                 return preset;
             }
         }
@@ -198,7 +192,7 @@ public enum GlassNavigationBarPreset {
             if (!compareSearchButton && setting == Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON) {
                 continue;
             }
-            if (!Objects.equals(values.apply(setting), valueFor(setting))) {
+            if (!values.apply(setting).equals(valueFor(setting))) {
                 return false;
             }
         }

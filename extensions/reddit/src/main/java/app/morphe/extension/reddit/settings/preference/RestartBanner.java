@@ -15,13 +15,9 @@ import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.annotation.ColorInt;
-import androidx.annotation.NonNull;
 import androidx.core.graphics.ColorUtils;
 
 import app.morphe.extension.reddit.patches.ThemePatch;
@@ -37,14 +33,6 @@ final class RestartBanner extends LinearLayout {
 
     private static final int BANNER_ALPHA = Math.round(0.12f * 255);
 
-    private static final View.AccessibilityDelegate BUTTON_DELEGATE = new View.AccessibilityDelegate() {
-        @Override
-        public void onInitializeAccessibilityNodeInfo(@NonNull View host, @NonNull AccessibilityNodeInfo info) {
-            super.onInitializeAccessibilityNodeInfo(host, info);
-            info.setClassName(Button.class.getName());
-        }
-    };
-
     private final TextView messageView;
     private final TextView applyButton;
 
@@ -54,6 +42,11 @@ final class RestartBanner extends LinearLayout {
         setGravity(Gravity.CENTER_VERTICAL);
         setPadding(Dim.dp12, Dim.dp12, Dim.dp12, Dim.dp12);
         setVisibility(View.GONE);
+
+        LayoutParams params = new LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.setMargins(Dim.dp16, 0, Dim.dp16, Dim.dp8);
+        setLayoutParams(params);
 
         messageView = new TextView(context);
         messageView.setText(text);
@@ -75,7 +68,7 @@ final class RestartBanner extends LinearLayout {
         applyButton.setEllipsize(TextUtils.TruncateAt.END);
         applyButton.setClickable(true);
         applyButton.setFocusable(true);
-        applyButton.setAccessibilityDelegate(BUTTON_DELEGATE);
+        applyButton.setAccessibilityDelegate(ThemePreviewPreference.BUTTON_DELEGATE);
         applyButton.setOnClickListener(v -> {
             try {
                 Utils.restartApp(context);
@@ -87,7 +80,7 @@ final class RestartBanner extends LinearLayout {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
-    void update(boolean pending, @ColorInt int textColor) {
+    void update(boolean pending) {
         setVisibility(pending ? View.VISIBLE : View.GONE);
         if (!pending) {
             return;
@@ -97,7 +90,7 @@ final class RestartBanner extends LinearLayout {
         int bannerBg = ColorUtils.compositeColors(
                 ColorUtils.setAlphaComponent(accent, BANNER_ALPHA), settingsBg);
         setBackground(CustomDialog.createRoundedBackground(12, bannerBg));
-        messageView.setTextColor(textColor);
+        messageView.setTextColor(RedditSettingsStyle.getSettingsTextColor());
         applyButton.setBackground(CustomDialog.createRoundedBackground(18, accent));
         double whiteContrast = ColorUtils.calculateContrast(Color.WHITE, accent);
         double blackContrast = ColorUtils.calculateContrast(Color.BLACK, accent);

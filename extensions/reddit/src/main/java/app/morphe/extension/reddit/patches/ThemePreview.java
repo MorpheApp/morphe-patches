@@ -374,7 +374,7 @@ public final class ThemePreview extends View {
      * @return White or black, whichever is easier to read on the background.
      */
     @ColorInt
-    static int getContentColor(@ColorInt int background) {
+    public static int getContentColor(@ColorInt int background) {
         return ColorUtils.calculateLuminance(background) < DARK_LUMINANCE ? Color.WHITE : Color.BLACK;
     }
 
