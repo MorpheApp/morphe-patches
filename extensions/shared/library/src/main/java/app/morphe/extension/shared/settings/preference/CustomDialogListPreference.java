@@ -521,6 +521,14 @@ public class CustomDialogListPreference extends ListPreference implements Settin
         }
     }
 
+    /**
+     * @return The hint of a search bar above the list, or null for no search bar.
+     */
+    @Nullable
+    protected String getSearchHint() {
+        return null;
+    }
+
     @Override
     protected void showDialog(Bundle state) {
         CharSequence[] entryValues = getEntryValues();
@@ -542,7 +550,8 @@ public class CustomDialogListPreference extends ListPreference implements Settin
                             setSummary(originalEntries[position]);
                         }
                     }
-                }
+                },
+                null, null, true, getSearchHint()
         );
 
         // Add a listener to clear when the dialog is closed in any way.

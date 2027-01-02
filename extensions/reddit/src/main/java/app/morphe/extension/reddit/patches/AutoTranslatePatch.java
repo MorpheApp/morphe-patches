@@ -7,343 +7,350 @@
 
 package app.morphe.extension.reddit.patches;
 
-import android.app.Activity;
-import android.os.Handler;
-import android.os.Looper;
 import android.os.SystemClock;
 
 import androidx.annotation.Nullable;
 
-import java.lang.ref.WeakReference;
-import java.util.IllformedLocaleException;
+import java.util.Collections;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.WeakHashMap;
+import java.util.Set;
 
-import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.PostIds;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import kotlin.jvm.functions.Function0;
 
+/**
+ * Clicks the Translate buttons of Reddit when they are drawn. Everything here runs on the main thread.
+ */
+@SuppressWarnings("unused")
 public final class AutoTranslatePatch {
-    private AutoTranslatePatch() {
-    }
 
+    /**
+     * App models and click handlers that have the id of a post or comment.
+     */
     public interface Item {
+        // Methods are added during patching.
+        @Nullable
         String patch_getTranslationId();
     }
 
-    public interface LegacyBar {
+    /**
+     * Post models with a credit bar that has no Translate button of its own.
+     */
+    public interface LegacyCreditBar {
+        // Methods are added during patching.
         Enum<?> patch_getTranslationState();
+    }
+
+    // Names of the app enum values.
+    private static final String STATE_TRANSLATE = "ClickableTranslate";
+    private static final String STATE_SHOW_ORIGINAL = "ClickableRevert";
+    private static final String STATE_TRANSLATED = "Translated";
+
+    private static final long CLICK_INTERVAL_MILLISECONDS = 100;
+
+    private static final Queue queue = new Queue();
+    private static boolean queueRunning;
+
+    private AutoTranslatePatch() {
     }
 
     public static boolean isPatchIncluded() {
         return false; // Modified during patching.
     }
 
-    public static String translationHeader(String header) {
-        try {
-            // Reddit applies this header to the entire response, including both posts and comments.
-            if (!Settings.TRANSLATION_LANGUAGE.isAvailable()) return header;
-            return targetHeader(header, Settings.TRANSLATION_LANGUAGE.get());
-        } catch (Exception ex) {
-            Logger.printException(() -> "translationHeader failure", ex);
-            return header;
-        }
+    private static boolean isEnabled(boolean post) {
+        return (post ? Settings.AUTO_TRANSLATE_POSTS : Settings.AUTO_TRANSLATE_COMMENTS).get();
     }
 
-    static String targetHeader(String header, String language) {
-        if (language.isEmpty() || !("enabled".equals(header) || "enabled, initiated".equals(header))) {
-            return header;
-        }
+    /**
+     * Injection point.
+     */
+    public static String translationHeader(String header) {
         try {
-            Locale locale = new Locale.Builder().setLanguageTag(language.trim()).build();
-            if (!locale.getLanguage().isEmpty()) return "enabled, seo, " + locale.toLanguageTag();
-        } catch (IllformedLocaleException ex) {
-            Logger.printDebug(() -> "Invalid translation language");
+            // The header applies to the whole response, which can have both posts and comments.
+            if (Settings.TRANSLATION_LANGUAGE.isAvailable()) {
+                return withLanguage(header, Settings.TRANSLATION_LANGUAGE.get());
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "translationHeader failure", ex);
         }
         return header;
     }
 
+    /**
+     * @return The header to translate to a language, or the same header if translation is turned off in Reddit,
+     *         a language is already set, or the language is empty or not valid.
+     */
+    static String withLanguage(String header, String language) {
+        if (!header.equals("enabled") && !header.equals("enabled, initiated")) return header;
+
+        String languageTag = Locale.forLanguageTag(language).toLanguageTag();
+        return languageTag.equals("und") ? header : "enabled, seo, " + languageTag;
+    }
+
+    /**
+     * Injection point.
+     */
     @Nullable
-    public static Function0<?> post(@Nullable Object model, @Nullable Enum<?> state, @Nullable Function0<?> click) {
-        return bind(model, state == null ? null : state.name(), click, true, false);
+    public static Function0<?> post(Enum<?> state, @Nullable Function0<?> click) {
+        return bind(click, state.name(), click, true, false);
     }
 
+    /**
+     * Injection point.
+     */
     @Nullable
-    public static Function0<?> detail(@Nullable Object model, @Nullable Enum<?> state, @Nullable Function0<?> click) {
-        return bind(model, state == null ? null : state.name(), click, true, true);
+    public static Function0<?> postDetail(Item post, Enum<?> state, @Nullable Function0<?> click) {
+        return bind(post, state.name(), click, true, true);
     }
 
-    private record Credit(@Nullable String id, boolean detail) {}
-
-    // A credit bar can show a static indicator. Remember only the id here, and
-    // wait for the actual Translate button before scheduling any work.
-    public static void rememberCreditBarId(@Nullable String id, @Nullable Function0<?> click) {
-        if (click != null && Settings.AUTO_TRANSLATE_POSTS.get()) Queue.creditBarIds.put(click, new Credit(id, false));
-    }
-
-    public static void rememberDetailId(@Nullable String id, @Nullable Function0<?> click) {
-        if (click != null && Settings.AUTO_TRANSLATE_POSTS.get()) Queue.creditBarIds.put(click, new Credit(id, true));
-    }
-
+    /**
+     * Injection point.
+     */
     @Nullable
-    public static Function0<?> creditBar(boolean showOriginal, @Nullable Function0<?> click) {
-        return bind(null, showOriginal ? "ClickableRevert" : "ClickableTranslate", click, true, false);
+    public static Function0<?> comment(Enum<?> state, @Nullable Function0<?> click) {
+        return bind(click, state.name(), click, false, false);
     }
 
+    /**
+     * Injection point.
+     */
     @Nullable
-    public static Function0<?> comment(@Nullable Object model, @Nullable Enum<?> state, @Nullable Function0<?> click) {
-        return bind(model, state == null ? null : state.name(), click, false, false);
+    public static Function0<?> legacyCreditBar(LegacyCreditBar post, @Nullable Function0<?> click) {
+        return bind(click, post.patch_getTranslationState().name(), click, true, false);
     }
 
-    // Compose may pass the previous handler back when restarting a group.
+    /**
+     * Injection point.
+     */
     @Nullable
-    private static Function0<?> bind(@Nullable Object model, @Nullable String state, @Nullable Function0<?> click, boolean post, boolean detail) {
+    public static Function0<?> feedCreditBarClick(Item post, @Nullable Function0<?> click) {
+        return creditBarClick(post, click, false);
+    }
+
+    /**
+     * Injection point.
+     */
+    @Nullable
+    public static Function0<?> detailCreditBarClick(Item post, @Nullable Function0<?> click) {
+        return creditBarClick(post, click, true);
+    }
+
+    /**
+     * Adds the id of the post to the click handler, and leaves the rest to {@link #creditBarButton},
+     * because a credit bar can also show a static indicator that has no button.
+     */
+    @Nullable
+    private static Function0<?> creditBarClick(Item post, @Nullable Function0<?> click, boolean detail) {
         try {
-            if (click == null || state == null) return click;
-            if (click instanceof Action action) {
-                if (model == click) model = action.original;
-                click = action.original;
-            }
-            if (!(post ? Settings.AUTO_TRANSLATE_POSTS.get() : Settings.AUTO_TRANSLATE_COMMENTS.get())) return click;
-            String id;
-            if (model instanceof Item item) id = item.patch_getTranslationId();
-            else if (model == null && post) {
-                Credit credit = Queue.creditBarIds.get(click);
-                if (credit == null) return click;
-                id = credit.id;
-                detail = credit.detail;
-            } else return click;
-            if (id == null || id.isEmpty()) return click;
-            String key = post ? PostIds.withPrefix(id) : id;
-            final boolean translate = "ClickableTranslate".equals(state);
-            final boolean revert = "ClickableRevert".equals(state);
-            if (!translate) Queue.requests.cancel(key, detail);
-            if (!translate && !revert) return click;
+            if (click == null || !isEnabled(true)) return click;
 
-            // Compose checks the handler by identity. Neither side of this cache should retain a screen.
-            WeakReference<Action> ref = Queue.handlers.get(click);
-            Action action = ref == null ? null : ref.get();
-            if (action == null || action.original != click || action.revert != revert
-                    || action.post != post || action.detail != detail || !action.key.equals(key)) {
-                action = new Action(key, click, post, revert, detail);
-                Queue.handlers.put(click, new WeakReference<>(action));
+            String id = post.patch_getTranslationId();
+            if (id != null && !id.isEmpty()) {
+                return new Click(PostIds.withPrefix(id), click, true, detail, false);
             }
-            if (translate) Queue.schedule(action);
-            return action;
         } catch (Exception ex) {
-            Logger.printException(() -> "bind translation failure", ex);
+            Logger.printException(() -> "creditBarClick failure", ex);
+        }
+        return click;
+    }
+
+    /**
+     * Injection point.
+     */
+    @Nullable
+    public static Function0<?> creditBarButton(boolean showOriginal, @Nullable Function0<?> click) {
+        return bind(click, showOriginal ? STATE_SHOW_ORIGINAL : STATE_TRANSLATE, click, true, false);
+    }
+
+    /**
+     * Queues the click of a Translate button.
+     *
+     * @param item Has the id of the post or comment, unless the click handler is already a {@link Click}.
+     * @return The click handler for the button to use.
+     */
+    @Nullable
+    private static Function0<?> bind(@Nullable Object item, String state, @Nullable Function0<?> click,
+                                     boolean post, boolean detail) {
+        try {
+            String id = null;
+            if (click instanceof Click bound) {
+                // Set for the credit bar, or Compose is drawing only the button again.
+                click = bound.original;
+                id = bound.id;
+                detail = bound.detail;
+            }
+            if (click == null || !isEnabled(post)) return click;
+
+            if (id == null && item instanceof Item model) {
+                id = model.patch_getTranslationId();
+                if (id != null && !id.isEmpty() && post) id = PostIds.withPrefix(id);
+            }
+            if (id == null || id.isEmpty()) return click;
+
+            final boolean showOriginal = state.equals(STATE_SHOW_ORIGINAL);
+            Click bound = new Click(id, click, post, detail, showOriginal);
+            if (state.equals(STATE_TRANSLATE)) {
+                queue.add(bound);
+                if (!queueRunning && !queue.isEmpty()) {
+                    queueRunning = true;
+                    Utils.runOnMainThread(AutoTranslatePatch::clickNext);
+                }
+                return bound;
+            }
+
+            queue.remove(bound, showOriginal || state.equals(STATE_TRANSLATED));
+            return showOriginal ? bound : click;
+        } catch (Exception ex) {
+            Logger.printException(() -> "bind failure", ex);
             return click;
         }
     }
 
-    static final class Action implements Function0<Object> {
-        final String key;
-        final Function0<?> original;
-        final boolean post;
-        final boolean revert;
-        final boolean detail;
-
-        Action(String key, Function0<?> original, boolean post, boolean revert) {
-            this(key, original, post, revert, false);
+    private static void clickNext() {
+        if (queue.isEmpty()) {
+            queueRunning = false;
+            return;
         }
 
-        Action(String key, Function0<?> original, boolean post, boolean revert, boolean detail) {
-            this.detail = detail;
-            this.key = key;
-            this.original = original;
-            this.post = post;
-            this.revert = revert;
+        try {
+            Click next = queue.next(SystemClock.uptimeMillis());
+            if (next != null && isEnabled(next.post)) next.original.invoke();
+        } catch (Exception ex) {
+            Logger.printException(() -> "clickNext failure", ex);
+        }
+        Utils.runOnMainThreadDelayed(AutoTranslatePatch::clickNext, CLICK_INTERVAL_MILLISECONDS);
+    }
+
+    /**
+     * Click handler of a Translate or Show original button, which remembers what the user picked.
+     *
+     * @param detail If the button is of the opened post, and not of the post in a feed.
+     */
+    record Click(String id, Function0<?> original, boolean post, boolean detail, boolean showOriginal)
+            implements Function0<Object> {
+
+        /**
+         * A feed and the opened post are translated separately.
+         */
+        String key() {
+            return detail ? detailKey(id) : id;
+        }
+
+        static String detailKey(String id) {
+            return id + "_detail";
         }
 
         @Override
         public Object invoke() {
-            Queue.requests.manual(key, revert, SystemClock.uptimeMillis());
+            queue.clickedByUser(this, SystemClock.uptimeMillis());
             return original.invoke();
         }
     }
 
+    /**
+     * The Translate buttons to click, and what was already clicked.
+     */
     static final class Queue {
-        private static final long SPACING_MS = 100;
-        static final Map<Function0<?>, Credit> creditBarIds = new WeakHashMap<>();
-        static final Map<Function0<?>, WeakReference<Action>> handlers = new WeakHashMap<>();
-        static final Requests requests = new Requests();
-        private static final Handler main = new Handler(Looper.getMainLooper());
-        static boolean scheduled;
+        /**
+         * With fast scrolling only the newest buttons are still on screen.
+         */
+        static final int MAX_WAITING = 10;
+        static final int MAX_ATTEMPTS = 2;
+        static final long RETRY_MILLISECONDS = 5000;
+        private static final int MAX_REMEMBERED = 2048;
 
-        static void schedule(Action action) {
-            scheduleRetry(requests.enqueue(action, SystemClock.uptimeMillis()));
-            start();
+        private record Attempts(int count, long retryTime) {
         }
 
-        private static void scheduleRetry(@Nullable Attempt attempt) {
-            if (attempt == null) return;
-            var activity = new WeakReference<>(RedditActivityHook.getFrontActivity());
-            main.postAtTime(() -> {
-                if (canRetry(activity.get(), RedditActivityHook.getFrontActivity())) {
-                    requests.retry(attempt);
-                    start();
-                }
-            }, attempt.until);
+        private final Map<String, Click> waiting = new LinkedHashMap<>();
+        private final Map<String, Attempts> attempts = Utils.createSizeRestrictedMap(MAX_REMEMBERED);
+        private final Set<String> keepOriginal
+                = Collections.newSetFromMap(Utils.createSizeRestrictedMap(MAX_REMEMBERED));
+
+        boolean isEmpty() {
+            return waiting.isEmpty();
         }
 
-        static boolean canRetry(@Nullable Activity expected, @Nullable Activity front) {
-            return expected != null && expected == front && expected.hasWindowFocus();
-        }
-
-        private static void start() {
-            if (!scheduled && !requests.pending.isEmpty()) {
-                scheduled = true;
-                main.post(Queue::dispatch);
-            }
-        }
-
-        static void dispatch() {
-            if (requests.pending.isEmpty()) {
-                scheduled = false;
+        void add(Click click) {
+            String key = click.key();
+            Attempts previous = attempts.get(key);
+            if (keepOriginal.contains(click.id)
+                    || (previous != null && previous.count >= MAX_ATTEMPTS)
+                    || (!click.detail && waiting.containsKey(Click.detailKey(click.id)))) {
                 return;
             }
-            scheduleRetry(requests.dispatch(SystemClock.uptimeMillis()));
-            main.postDelayed(Queue::dispatch, SPACING_MS);
-        }
-    }
 
-    // A retry must not keep a screen alive or reuse a handler after Show original.
-    static final class Attempt {
-        final String key;
-        final long until;
-        final boolean detail;
-        final boolean automatic;
-        boolean retried;
-        boolean failed;
-        @Nullable WeakReference<Action> retry;
+            // Replaces the button in the feed if the post was opened, and moves a button drawn again to the end.
+            waiting.remove(click.id);
+            waiting.remove(key);
+            waiting.put(key, click);
 
-        Attempt(String key, long until, boolean detail, boolean automatic) {
-            this.key = key;
-            this.until = until;
-            this.detail = detail;
-            this.automatic = automatic;
-        }
-
-        @Nullable
-        Attempt defer(Action action) {
-            if (!automatic || retried || detail != action.detail) return null;
-            final boolean first = retry == null;
-            if (first || retry.get() != action) retry = new WeakReference<>(action);
-            return first ? this : null;
-        }
-    }
-
-    static final class Requests {
-        static final long RETRY_MS = 5000;
-        static final int MAX_ITEMS = 2048;
-        static final int MAX_PENDING = 10;
-        @Nullable private String openPost;
-        // A flurry of newer buttons means an old retry is unlikely to still be on screen.
-        private final Map<String, Boolean> latestButtons = new LinkedHashMap<>(16, 0.75f, true) {
-            @Override
-            protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
-                return size() > MAX_PENDING;
-            }
-        };
-        private final Map<String, Attempt> recent = new LinkedHashMap<>(64, 0.75f, true) {
-            @Override
-            protected boolean removeEldestEntry(Map.Entry<String, Attempt> eldest) {
-                return size() > MAX_ITEMS;
-            }
-        };
-        // Rebinding an existing item refreshes its position for eviction while scrolling.
-        final Map<String, Action> pending = new LinkedHashMap<>(16, 0.75f, true);
-
-        @Nullable
-        Attempt enqueue(Action action, long now) {
-            String key = action.key;
-            if (action.detail) open(key);
-            else latestButtons.put(key, true);
-            Attempt last = recent.get(key);
-            if (last != null && now < last.until) {
-                // Only a new detail screen or a replacement for a failed handler can bypass the cooldown.
-                final boolean opened = action.detail && last.automatic && !last.detail;
-                final boolean replaced = last.failed && last.detail == action.detail
-                        && last.retry != null && last.retry.get() != action;
-                if (!opened && !replaced) return last.defer(action);
-            }
-            Action queued = pending.get(key);
-            if (queued != null && queued.detail && !action.detail) return null;
-            if (queued == null || queued.detail != action.detail) recent.remove(key);
-            put(action);
-            return null;
-        }
-
-        private void open(String key) {
-            if (key.equals(openPost)) return;
-            if (openPost != null) {
-                Action old = pending.get(openPost);
-                if (old != null && old.detail) pending.remove(openPost);
-                Attempt last = recent.get(openPost);
-                if (last != null && last.detail) recent.remove(openPost);
-            }
-            openPost = key;
-        }
-
-        private void put(Action action) {
-            pending.put(action.key, action);
-            if (pending.size() > MAX_PENDING) pending.remove(next(false));
-        }
-
-        // Keep an opened post ahead of the backlog of feed items and replies.
-        private String next(boolean detail) {
-            for (Action action : pending.values()) {
-                if (action.detail == detail) return action.key;
-            }
-            return pending.keySet().iterator().next();
-        }
-
-        void retry(Attempt attempt) {
-            String key = attempt.key;
-            if (recent.get(key) != attempt || attempt.retried || attempt.retry == null) return;
-            if (attempt.detail ? !key.equals(openPost) : !latestButtons.containsKey(key)) return;
-            Action action = attempt.retry.get();
-            if (action == null) return;
-            attempt.retried = true;
-            put(action);
-        }
-
-        @Nullable
-        Attempt dispatch(long now) {
-            String key = next(true);
-            Action action = pending.remove(key);
-            Attempt last = recent.get(key);
-            Attempt attempt = new Attempt(key, now + RETRY_MS, action.detail, true);
-            attempt.retried = last != null && last.retried;
-            try {
-                if (action.post ? Settings.AUTO_TRANSLATE_POSTS.get() : Settings.AUTO_TRANSLATE_COMMENTS.get()) {
-                    recent.put(key, attempt);
-                    action.original.invoke();
+            if (waiting.size() > MAX_WAITING) {
+                Iterator<Click> oldest = waiting.values().iterator();
+                while (oldest.hasNext()) {
+                    if (!oldest.next().detail) {
+                        oldest.remove();
+                        break;
+                    }
                 }
-            } catch (Exception ex) {
-                attempt.failed = true;
-                Logger.printException(() -> "auto-translate failure", ex);
-                return attempt.defer(action);
             }
-            return null;
         }
 
-        void cancel(String key, boolean detail) {
-            if (detail) open(key);
-            Attempt last = recent.get(key);
-            Action queued = pending.get(key);
-            if (!detail && (queued != null ? queued.detail : last != null && last.detail)) return;
-            pending.remove(key);
-            if (last != null && last.until != Long.MAX_VALUE) recent.remove(key);
+        /**
+         * @param translated If the item is translated. Otherwise the button is only hidden, which Reddit
+         *                   also does if the translation failed, so the attempts still count.
+         */
+        void remove(Click click, boolean translated) {
+            waiting.remove(click.key());
+            if (translated) attempts.remove(click.key());
         }
 
-        void manual(String key, boolean revert, long now) {
-            pending.remove(key);
-            recent.put(key, new Attempt(key, revert ? Long.MAX_VALUE : now + RETRY_MS, false, false));
+        void clickedByUser(Click click, long now) {
+            waiting.remove(click.id);
+            waiting.remove(Click.detailKey(click.id));
+            if (click.showOriginal) {
+                keepOriginal.add(click.id);
+            } else {
+                keepOriginal.remove(click.id);
+                addAttempt(click, now);
+            }
+        }
+
+        /**
+         * @return The button to click now. The opened post is first, then the oldest button.
+         */
+        @Nullable
+        Click next(long now) {
+            Click next = null;
+            for (Click click : waiting.values()) {
+                Attempts previous = attempts.get(click.key());
+                if (previous != null && now < previous.retryTime) continue;
+
+                if (click.detail) {
+                    next = click;
+                    break;
+                }
+                if (next == null) next = click;
+            }
+
+            if (next != null) {
+                waiting.remove(next.key());
+                addAttempt(next, now);
+            }
+            return next;
+        }
+
+        private void addAttempt(Click click, long now) {
+            Attempts previous = attempts.get(click.key());
+            final int count = previous == null ? 1 : previous.count + 1;
+            attempts.put(click.key(), new Attempts(count, now + RETRY_MILLISECONDS));
         }
     }
 }

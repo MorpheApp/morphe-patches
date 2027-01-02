@@ -15,165 +15,258 @@ import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
-import app.morphe.patches.reddit.misc.version.is_2026_44_0_or_greater
-import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_50_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import java.util.logging.Logger
 
-private const val EXTENSION = "Lapp/morphe/extension/reddit/patches/AutoTranslatePatch;"
-private const val LEGACY_BAR = "Lapp/morphe/extension/reddit/patches/AutoTranslatePatch\$LegacyBar;"
-private const val ITEM = "Lapp/morphe/extension/reddit/patches/AutoTranslatePatch\$Item;"
+private const val EXTENSION_CLASS = "Lapp/morphe/extension/reddit/patches/AutoTranslatePatch;"
+private const val EXTENSION_ITEM_INTERFACE =
+    "Lapp/morphe/extension/reddit/patches/AutoTranslatePatch\$Item;"
+private const val EXTENSION_LEGACY_CREDIT_BAR_INTERFACE =
+    "Lapp/morphe/extension/reddit/patches/AutoTranslatePatch\$LegacyCreditBar;"
 
 @Suppress("unused")
 val autoTranslatePatch = patch(
     name = "Auto-translate",
-    description = "Adds options to automatically translate posts and comments using Reddit's Translate button and choose the translation language. This patch works with Reddit 2026.24.0 and newer."
+    description = "Adds options to automatically translate posts and comments using Reddit's Translate button " +
+        "and choose the translation language. This patch works with Reddit 2026.24.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
+
     dependsOn(settingsPatch, versionCheckPatch)
 
     execute {
         if (!is_2026_24_0_or_greater) {
-            Logger.getLogger(this::class.java.name).info("Auto-translate requires Reddit 2026.24.0 or newer.")
-            return@execute
+            return@execute Logger.getLogger(this::class.java.name).info(
+                "'Auto-translate' requires Reddit 2026.24.0 or newer"
+            )
         }
 
-        fun addItemId(id: FieldReference, container: FieldReference? = null) {
-            val capture = container?.definingClass ?: id.definingClass
-            ItemClickFingerprint(capture).matchAll().forEach { match ->
-                val field = match.instructionMatches.first().fieldReference
+        // region Add the id of the post or comment to the app models.
+
+        val headerId = MetadataHeaderElementToStringFingerprint.instructionMatches.last().fieldReference
+        val postCard = if (is_2026_40_0_or_greater) {
+            PostCardHeaderFingerprint(headerId.definingClass)
+        } else {
+            PostCardHeaderLegacyFingerprint(headerId.definingClass)
+        }
+        val postCardHeader = postCard.instructionMatches.first().fieldReference
+        postCard.classDef.addPatchInterface(
+            EXTENSION_ITEM_INTERFACE,
+            "patch_getTranslationId",
+            """
+                iget-object v0, p0, $postCardHeader
+                iget-object v0, v0, $headerId
+                return-object v0
+            """
+        )
+
+        val classicPostId = ClassicPostElementToStringFingerprint.instructionMatches.last().fieldReference
+        ClassicPostElementToStringFingerprint.classDef.addPatchInterface(
+            EXTENSION_ITEM_INTERFACE,
+            "patch_getTranslationId",
+            classicPostId
+        )
+
+        val commentId = CommentHeaderViewStateToStringFingerprint.instructionMatches.last().fieldReference
+        CommentHeaderViewStateToStringFingerprint.classDef.addPatchInterface(
+            EXTENSION_ITEM_INTERFACE,
+            "patch_getTranslationId",
+            commentId
+        )
+
+        val postDetailMetadata = if (is_2026_40_0_or_greater) {
+            PostUnitMetadataToStringFingerprint
+        } else {
+            PostUnitMetadataToStringLegacyFingerprint
+        }
+        val postDetailId = postDetailMetadata.instructionMatches.last().fieldReference
+        postDetailMetadata.classDef.addPatchInterface(
+            EXTENSION_ITEM_INTERFACE,
+            "patch_getTranslationId",
+            postDetailId
+        )
+
+        // The click handler of a button only holds the model of its post or comment.
+        // Other handlers of the same model also match, but never reach the extension.
+        listOf(
+            postCardHeader.definingClass,
+            classicPostId.definingClass,
+            commentId.definingClass
+        ).forEach { model ->
+            ModelClickFingerprint(model).matchAll().forEach { match ->
                 match.classDef.addPatchInterface(
-                    ITEM,
+                    EXTENSION_ITEM_INTERFACE,
                     "patch_getTranslationId",
                     """
-                        iget-object v0, p0, $field
-                        ${if (container == null) "" else "iget-object v0, v0, $container"}
-                        iget-object v0, v0, $id
+                        iget-object v0, p0, ${match.instructionMatches.first().fieldReference}
+                        invoke-interface { v0 }, $EXTENSION_ITEM_INTERFACE->patch_getTranslationId()Ljava/lang/String;
+                        move-result-object v0
                         return-object v0
                     """
                 )
             }
         }
 
-        val legacy = !is_2026_40_0_or_greater
-        val headerId = ItemIdFingerprint("MetadataHeaderElement(linkId=").instructionMatches.last().fieldReference
-        val cardModel = HeaderComponentFingerprint(headerId.definingClass, legacy)
-        val component = cardModel.instructionMatches.first().fieldReference
-        addItemId(headerId, component)
-        val classicModel = ItemIdFingerprint("ClassicPostElement(linkId=")
-        val classicId = classicModel.instructionMatches.last().fieldReference
-        addItemId(classicId)
-        addItemId(ItemIdFingerprint("CommentHeaderViewState(commentIdWithKind=").instructionMatches.last().fieldReference)
+        // endregion
 
-        // Hook the indicators when drawn, including when Compose reuses a click handler.
-        fun hook(name: String, model: String, state: String, click: String, staticFlag: String? = null) = """
-            ${if (staticFlag != null) "if-nez $staticFlag, :skip_auto_translate" else ""}
-            move-object/from16 t0, $model
-            move-object/from16 t1, $state
-            move-object/from16 t2, $click
-            invoke-static/range { t0 .. t2 }, $EXTENSION->$name(Ljava/lang/Object;Ljava/lang/Enum;$CLICK)$CLICK
-            move-result-object $click
-            ${if (staticFlag != null) ":skip_auto_translate\nnop" else ""}
-        """
+        // region Hook the buttons where they are drawn, as Compose can draw one again without its caller.
 
-        val extraFlag = is_2026_44_0_or_greater
-        val postClick = if (extraFlag) "p6" else "p5"
-        // The static indicator has no Translate / Show original button.
-        PostIndicatorFingerprint(extraFlag).method.addInstructions(
-            0, hook("post", postClick, "p0", postClick, if (extraFlag) "p2" else null)
-        )
-        CommentIndicatorFingerprint.method.addInstructions(0, hook("comment", "p2", "p0", "p2"))
-
-        val metadata = ItemIdFingerprint(", linkIdWithKind=", skipUrl = legacy)
-        val id = metadata.instructionMatches.last().fieldReference
-        metadata.classDef.addPatchInterface(ITEM, "patch_getTranslationId", id)
-
-        // Credit bar callbacks may capture only the action and an event sink. Read the
-        // post id from the enclosing card, classic post or detail model instead.
-        val revert = if (is_2026_46_0_or_greater) {
-            CreditBarActionFingerprint.instructionMatches.last().fieldReference
-        } else null
-
-        fun hookCreditBar(fingerprint: Fingerprint) {
-            val cast = fingerprint.instructionMatches.last()
-            val click = "v${cast.instruction.registersUsed.first()}"
-            val bind = if (revert != null) {
-                val remember = if (fingerprint is CreditBarDetailFingerprint) "rememberDetailId" else "rememberCreditBarId"
-                """
-                    invoke-interface/range { p0 .. p0 }, $ITEM->patch_getTranslationId()Ljava/lang/String;
-                    move-result-object t0
-                    move-object/from16 t1, $click
-                    invoke-static/range { t0 .. t1 }, $EXTENSION->$remember(Ljava/lang/String;$CLICK)V
-                """
-            } else {
-                // Older credit bars pass a normal post click and no separate action.
-                """
-                    invoke-interface/range { p0 .. p0 }, $LEGACY_BAR->patch_getTranslationState()Ljava/lang/Enum;
-                    move-result-object t1
-                    move-object/from16 t0, $click
-                    move-object/from16 t2, $click
-                    invoke-static/range { t0 .. t2 }, $EXTENSION->post(Ljava/lang/Object;Ljava/lang/Enum;$CLICK)$CLICK
-                    move-result-object $click
-                """
-            }
-            fingerprint.method.addInstructions(cast.index + 1, bind)
-        }
-
-        if (is_2026_40_0_or_greater) {
-            val card = CreditBarFeedFingerprint(headerId.definingClass, true, revert?.definingClass)
-            val classic = CreditBarFeedFingerprint(classicId.definingClass, false, revert?.definingClass)
-            val type = if (revert == null) LEGACY_BAR else ITEM
-            val getter = if (revert == null) "patch_getTranslationState" else "patch_getTranslationId"
-            val cardField = if (revert == null) card.instructionMatches[1].fieldReference else headerId
-            val classicField = if (revert == null) classic.instructionMatches.first().fieldReference else classicId
-            cardModel.classDef.addPatchInterface(
-                type, getter,
-                """
-                    iget-object v0, p0, $component
-                    iget-object v0, v0, $cardField
-                    return-object v0
-                """
-            )
-            classicModel.classDef.addPatchInterface(type, getter, classicField)
-            hookCreditBar(card)
-            hookCreditBar(classic)
-        }
-        if (revert != null) {
-            hookCreditBar(CreditBarDetailFingerprint(id.definingClass, revert.definingClass))
-            CreditBarButtonFingerprint(revert.definingClass).method.addInstructions(
+        if (is_2026_50_0_or_greater) {
+            // The static indicator has no Translate or Show original button.
+            PostIndicatorFingerprint.method.addInstructions(
                 0,
                 """
-                    move-object/from16 t0, p0
-                    iget-boolean t0, t0, $revert
-                    move-object/from16 t1, p3
-                    invoke-static/range { t0 .. t1 }, $EXTENSION->creditBar(Z$CLICK)$CLICK
+                    if-nez p2, :static_indicator
+                    invoke-static { p0, p6 }, $EXTENSION_CLASS->post(Ljava/lang/Enum;$FUNCTION0_TYPE)$FUNCTION0_TYPE
+                    move-result-object p6
+                    :static_indicator
+                    nop
+                """
+            )
+        } else {
+            PostIndicatorLegacyFingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-static { p0, p5 }, $EXTENSION_CLASS->post(Ljava/lang/Enum;$FUNCTION0_TYPE)$FUNCTION0_TYPE
+                    move-result-object p5
+                """
+            )
+        }
+
+        CommentIndicatorFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p0, p2 }, $EXTENSION_CLASS->comment(Ljava/lang/Enum;$FUNCTION0_TYPE)$FUNCTION0_TYPE
+                move-result-object p2
+            """
+        )
+
+        // The click handler of an opened post has no id, so hook the caller of the indicator,
+        // where the second parameter is the metadata of the post.
+        val indicatorClass = CommentIndicatorFingerprint.classDef.type
+        val postDetail = if (is_2026_40_0_or_greater) {
+            PostDetailFingerprint(postDetailId.definingClass, indicatorClass)
+        } else {
+            PostDetailLegacyFingerprint(postDetailId.definingClass, indicatorClass)
+        }
+        postDetail.let {
+            val call = it.instructionMatches.last()
+            val registers = call.instruction.registersUsed
+            val stateRegister = registers[0]
+
+            if (is_2026_50_0_or_greater) {
+                val staticRegister = registers[2]
+                val clickRegister = registers[3]
+                it.method.addInstructions(
+                    call.index,
+                    """
+                        if-nez v$staticRegister, :static_indicator
+                        invoke-static { p1, v$stateRegister, v$clickRegister }, $EXTENSION_CLASS->postDetail(${EXTENSION_ITEM_INTERFACE}Ljava/lang/Enum;$FUNCTION0_TYPE)$FUNCTION0_TYPE
+                        move-result-object v$clickRegister
+                        :static_indicator
+                        nop
+                    """
+                )
+            } else {
+                val clickRegister = registers[2]
+                it.method.addInstructions(
+                    call.index,
+                    """
+                        invoke-static { p1, v$stateRegister, v$clickRegister }, $EXTENSION_CLASS->postDetail(${EXTENSION_ITEM_INTERFACE}Ljava/lang/Enum;$FUNCTION0_TYPE)$FUNCTION0_TYPE
+                        move-result-object v$clickRegister
+                    """
+                )
+            }
+        }
+
+        // endregion
+
+        // region Hook the credit bar, which some posts show in place of the indicator.
+
+        // The click handler of a credit bar has no id either. Hook it where Compose created or reused it,
+        // in the methods of the models that have the id.
+        fun hookCreditBarClick(fingerprint: Fingerprint, extensionMethod: String, modelInterface: String) {
+            val cast = fingerprint.instructionMatches.last()
+            val clickRegister = cast.instruction.registersUsed.first()
+            fingerprint.method.addInstructions(
+                cast.index + 1,
+                """
+                    invoke-static { p0, v$clickRegister }, $EXTENSION_CLASS->$extensionMethod($modelInterface$FUNCTION0_TYPE)$FUNCTION0_TYPE
+                    move-result-object v$clickRegister
+                """
+            )
+        }
+
+        if (is_2026_50_0_or_greater) {
+            val showOriginal = CreditBarTranslateActionToStringFingerprint.instructionMatches.last().fieldReference
+            val actionType = showOriginal.definingClass
+
+            hookCreditBarClick(
+                CreditBarCardFingerprint(headerId.definingClass, actionType),
+                "feedCreditBarClick",
+                EXTENSION_ITEM_INTERFACE
+            )
+            hookCreditBarClick(
+                CreditBarClassicFingerprint(classicPostId.definingClass, actionType),
+                "feedCreditBarClick",
+                EXTENSION_ITEM_INTERFACE
+            )
+            hookCreditBarClick(
+                CreditBarDetailFingerprint(postDetailId.definingClass, actionType),
+                "detailCreditBarClick",
+                EXTENSION_ITEM_INTERFACE
+            )
+
+            CreditBarButtonFingerprint(actionType).method.addInstructions(
+                0,
+                """
+                    iget-boolean t0, p0, $showOriginal
+                    invoke-static { t0, p3 }, $EXTENSION_CLASS->creditBarButton(Z$FUNCTION0_TYPE)$FUNCTION0_TYPE
                     move-result-object p3
                 """
             )
+        } else if (is_2026_40_0_or_greater) {
+            // The credit bars of 2026.40.0 have no Translate button of their own,
+            // and use the click handler of the indicator.
+            val card = CreditBarCardLegacyFingerprint(headerId.definingClass)
+            postCard.classDef.addPatchInterface(
+                EXTENSION_LEGACY_CREDIT_BAR_INTERFACE,
+                "patch_getTranslationState",
+                """
+                    iget-object v0, p0, $postCardHeader
+                    iget-object v0, v0, ${card.instructionMatches[1].fieldReference}
+                    return-object v0
+                """
+            )
+
+            val classic = CreditBarClassicLegacyFingerprint(classicPostId.definingClass)
+            ClassicPostElementToStringFingerprint.classDef.addPatchInterface(
+                EXTENSION_LEGACY_CREDIT_BAR_INTERFACE,
+                "patch_getTranslationState",
+                classic.instructionMatches.first().fieldReference
+            )
+
+            hookCreditBarClick(card, "legacyCreditBar", EXTENSION_LEGACY_CREDIT_BAR_INTERFACE)
+            hookCreditBarClick(classic, "legacyCreditBar", EXTENSION_LEGACY_CREDIT_BAR_INTERFACE)
         }
 
-        PostDetailFingerprint(id.definingClass, extraFlag, legacy).let {
-            val call = it.instructionMatches.last()
-            val args = call.instruction.registersUsed
-            val click = args[if (extraFlag) 3 else 2]
-            val staticFlag = if (extraFlag) "v${args[2]}" else null
-            it.method.addInstructions(call.index, hook("detail", "p1", "v${args[0]}", "v$click", staticFlag))
-        }
+        // endregion
 
         TranslationHeaderFingerprint.let {
             val call = it.instructionMatches.last()
-            val value = call.instruction.registersUsed[2]
+            val valueRegister = call.instruction.registersUsed[2]
             it.method.addInstructions(
                 call.index,
                 """
-                    invoke-static { v$value }, $EXTENSION->translationHeader(Ljava/lang/String;)Ljava/lang/String;
-                    move-result-object v$value
+                    invoke-static { v$valueRegister }, $EXTENSION_CLASS->translationHeader(Ljava/lang/String;)Ljava/lang/String;
+                    move-result-object v$valueRegister
                 """
             )
         }
-        setExtensionIsPatchIncluded(EXTENSION)
+
+        setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }
 }
