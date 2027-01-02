@@ -39,7 +39,7 @@ public final class AnimationPreviewView extends LoopingPreviewView<AnimationPrev
             List<WordTimestamp> out = new ArrayList<>(tokens.length);
             for (int i = 0; i < tokens.length; i++) {
                 out.add(new WordTimestamp(tokens[i],
-                        starts[i] * (WORD_LOOP_MS / 1000.0), ends[i] * (WORD_LOOP_MS / 1000.0),
+                        starts[i] * (STEP_MS / 1000.0), ends[i] * (STEP_MS / 1000.0),
                         i < tokens.length - 1, false, null));
             }
             return out;
@@ -48,16 +48,17 @@ public final class AnimationPreviewView extends LoopingPreviewView<AnimationPrev
 
     private static final SampleLine[] SAMPLE_LINES = {
             new SampleLine("Feel the rhythm",
-                    new double[]{0.10, 0.30, 0.45}, new double[]{0.30, 0.45, 0.90}),
+                    new double[]{0.25, 0.42, 0.56}, new double[]{0.42, 0.56, 0.92}),
             new SampleLine("Move with the beat",
-                    new double[]{0.10, 0.30, 0.45, 0.60}, new double[]{0.30, 0.45, 0.60, 0.90}),
+                    new double[]{0.25, 0.40, 0.52, 0.65}, new double[]{0.40, 0.52, 0.65, 0.92}),
             new SampleLine("Let the music play",
-                    new double[]{0.10, 0.25, 0.40, 0.65}, new double[]{0.25, 0.40, 0.65, 0.90}),
+                    new double[]{0.25, 0.38, 0.52, 0.72}, new double[]{0.38, 0.52, 0.72, 0.92}),
             new SampleLine("Fade into the night",
-                    new double[]{0.10, 0.30, 0.50, 0.62}, new double[]{0.30, 0.50, 0.62, 0.90})
+                    new double[]{0.25, 0.42, 0.58, 0.68}, new double[]{0.42, 0.58, 0.68, 0.92})
     };
 
-    private static final long WORD_LOOP_MS = 5200L;
+    /** Duration of each line step; shared by scroll motion and word highlight timings. */
+    static final long STEP_MS = 2600L;
     private static final float UNSUNG_ALPHA = 0.38f;
     private static final float TEXT_SIZE_SP = 17f;
     private static final float LINE_SPACING_DP = 36f;
@@ -65,14 +66,22 @@ public final class AnimationPreviewView extends LoopingPreviewView<AnimationPrev
     private static final int LINES_AFTER = 3;
     private static final float SPRING_TENSION = 1.35f;
 
+    /**
+     * @param stepMs        Time from one line to the next.
+     * @param scrollMs      Time a line moves within a step.
+     * @param staggerMs     Delay of a line after the one above it.
+     * @param activeScale   Scale of the centered active line.
+     * @param inactiveScale Scale of inactive lines.
+     * @param inactiveAlpha Base alpha of inactive lines.
+     */
     private record Motion(long stepMs, long scrollMs, long staggerMs,
                           float activeScale, float inactiveScale, float inactiveAlpha) {
 
         static Motion of(LyricsScrollAnimation style) {
             return switch (style) {
-                case SIMPLE -> new Motion(2600, 240, 0, 1f, 0.86f, 0.38f);
-                case SPRING -> new Motion(2600, 560, 75, 1.06f, 0.86f, 0.38f);
-                case RELAXED -> new Motion(2600, 820, 95, 1f, 1f, 0.44f);
+                case SIMPLE -> new Motion(STEP_MS, 240, 0, 1f, 0.86f, 0.38f);
+                case SPRING -> new Motion(STEP_MS, 560, 75, 1.06f, 0.86f, 0.38f);
+                case RELAXED -> new Motion(STEP_MS, 820, 95, 1f, 1f, 0.44f);
             };
         }
     }
@@ -84,9 +93,19 @@ public final class AnimationPreviewView extends LoopingPreviewView<AnimationPrev
 
     @Nullable
     private WordSweepAnimator[] animators;
+    @Nullable
+    private Layout[] staticLayouts;
     private int builtForWidth = -1;
-    private long lastWordPosMs = Long.MIN_VALUE;
+    private int lastActiveStep = Integer.MIN_VALUE;
     private boolean wordHighlightEnabled = true;
+
+    static int sampleLineCount() {
+        return SAMPLE_LINES.length;
+    }
+
+    static List<WordTimestamp> sampleWordTimings(int lineIndex) {
+        return SAMPLE_LINES[lineIndex].wordTimings();
+    }
 
     public void setWordHighlightEnabled(boolean enabled) {
         if (wordHighlightEnabled != enabled) {
@@ -104,13 +123,19 @@ public final class AnimationPreviewView extends LoopingPreviewView<AnimationPrev
         textPaint.setTextSize(textSizePx);
         textPaint.setColor(Color.WHITE);
         linePaint.set(textPaint);
-        linePaint.setTextAlign(Paint.Align.CENTER);
     }
 
     @Override
     protected void onStyleChanged() {
         motion = Motion.of(getStyle().scroll());
-        rebuildAnimators();
+        if (animators != null) {
+            WordHighlightMode wordMode = getStyle().word();
+            for (WordSweepAnimator animator : animators) {
+                animator.setModeOverride(wordMode);
+            }
+        } else {
+            rebuildAnimators();
+        }
     }
 
     @Override
@@ -123,15 +148,18 @@ public final class AnimationPreviewView extends LoopingPreviewView<AnimationPrev
 
     private void rebuildAnimators() {
         releaseAnimators();
-        lastWordPosMs = Long.MIN_VALUE;
+        lastActiveStep = Integer.MIN_VALUE;
         builtForWidth = getWidth();
         if (builtForWidth <= 0) {
             return;
         }
         int widthPx = Math.max(1, builtForWidth - Dim.dp(24));
         animators = new WordSweepAnimator[SAMPLE_LINES.length];
+        staticLayouts = new Layout[SAMPLE_LINES.length];
         for (int i = 0; i < SAMPLE_LINES.length; i++) {
             SampleLine sample = SAMPLE_LINES[i];
+            staticLayouts[i] = WordAnimationUtils.createStaticLayout(
+                    sample.text(), linePaint, widthPx, Layout.Alignment.ALIGN_CENTER, false);
             WordSweepAnimator created = new WordSweepAnimator(
                     sample.text(),
                     sample.wordTimings(),
@@ -162,6 +190,7 @@ public final class AnimationPreviewView extends LoopingPreviewView<AnimationPrev
             }
             animators = null;
         }
+        staticLayouts = null;
     }
 
     @Override
@@ -178,20 +207,6 @@ public final class AnimationPreviewView extends LoopingPreviewView<AnimationPrev
         final long stepElapsed = elapsed % motion.stepMs();
         final float centerX = getWidth() * 0.5f;
         final float centerY = getHeight() * 0.5f;
-        final float baselineOffset = -(linePaint.ascent() + linePaint.descent()) * 0.5f;
-
-        int activeLine = Integer.MIN_VALUE;
-        float bestFocus = 0f;
-        for (int line = -LINES_BEFORE; line <= LINES_AFTER; line++) {
-            final long delay = (line + LINES_BEFORE) * motion.staggerMs();
-            final float progress = Math.max(0f, Math.min(1f,
-                    (float) (stepElapsed - delay) / motion.scrollMs()));
-            final float focus = Math.max(0f, 1f - Math.abs(line + 1 - ease(progress)));
-            if (focus > bestFocus) {
-                bestFocus = focus;
-                activeLine = line;
-            }
-        }
 
         for (int line = -LINES_BEFORE; line <= LINES_AFTER; line++) {
             final long delay = (line + LINES_BEFORE) * motion.staggerMs();
@@ -210,36 +225,53 @@ public final class AnimationPreviewView extends LoopingPreviewView<AnimationPrev
             linePaint.setAlpha(Math.round(alpha * 255f));
             canvas.save();
             canvas.scale(scale, scale, centerX, y);
-            WordSweepAnimator animator = wordHighlightEnabled
-                    && line == activeLine && bestFocus > 0.35f && animators != null
-                    ? animators[index] : null;
-            if (animator != null) {
-                long wordPos = elapsed % WORD_LOOP_MS;
-                if (wordPos < lastWordPosMs) {
-                    animator.reset();
-                }
-                lastWordPosMs = wordPos;
-                float leftX = (getWidth() - animator.measuredWidth) * 0.5f;
-                float topY = y - animator.measuredHeight * 0.5f;
-                canvas.save();
-                canvas.translate(leftX, topY);
-                animator.draw(
-                        canvas,
-                        wordPos,
-                        true,
-                        false,
-                        Color.WHITE,
-                        Color.WHITE,
-                        UNSUNG_ALPHA * alpha,
-                        1.0f,
-                        true,
-                        SystemClock.uptimeMillis());
-                canvas.restore();
-            } else {
-                canvas.drawText(SAMPLE_LINES[index].text(), centerX, y + baselineOffset, linePaint);
-            }
+            drawLineContent(canvas, index, line == 0, step, stepElapsed, y, alpha);
             canvas.restore();
         }
+    }
+
+    private void drawLineContent(
+            Canvas canvas,
+            int index,
+            boolean isActiveStepLine,
+            int step,
+            long stepElapsed,
+            float y,
+            float alpha) {
+        // Always render the active step line (line == 0) via WordSweepAnimator from stepElapsed == 0
+        // so it never flashes when crossing a focus threshold mid-scroll.
+        WordSweepAnimator animator = wordHighlightEnabled && isActiveStepLine && animators != null
+                ? animators[index] : null;
+        if (animator != null) {
+            if (step != lastActiveStep) {
+                animator.reset();
+                lastActiveStep = step;
+            }
+            drawCentered(canvas, animator.measuredWidth, animator.measuredHeight, y, () ->
+                    animator.draw(
+                            canvas,
+                            stepElapsed,
+                            true,
+                            false,
+                            Color.WHITE,
+                            Color.WHITE,
+                            UNSUNG_ALPHA * alpha,
+                            1.0f,
+                            true,
+                            SystemClock.uptimeMillis()));
+        } else if (staticLayouts != null) {
+            Layout layout = staticLayouts[index];
+            drawCentered(canvas, layout.getWidth(), layout.getHeight(), y, () -> layout.draw(canvas));
+        }
+    }
+
+    private void drawCentered(Canvas canvas, int contentWidth, int contentHeight, float centerY, Runnable draw) {
+        float leftX = (getWidth() - contentWidth) * 0.5f;
+        float topY = centerY - contentHeight * 0.5f;
+        canvas.save();
+        canvas.translate(leftX, topY);
+        draw.run();
+        canvas.restore();
     }
 
     private float ease(float progress) {
