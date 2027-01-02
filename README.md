@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.9.0-dev.9](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.9)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;354 patches total
+> **[v2.9.0-dev.10](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.10)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;356 patches total
 <details>
 <summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;83 patches</summary>
 <br>
@@ -304,7 +304,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;110 patches</summary>
+<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;112 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -331,8 +331,8 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Custom font](#custom-font) | Adds an option to replace Reddit Sans / Roboto with a custom TTF or OTF font file at runtime. |  |
 | [Customize navigation bar](#customize-navigation-bar) | Adds options to restyle the bottom navigation bar, or the side rail on tablets, as a floating translucent or solid capsule. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Customize post layout](#customize-post-layout) | Adds options to show or hide the view count of posts, to move the vote and comment buttons of posts to the right side, to swap the vote and comment buttons, to hide the username, user avatar, subreddit icon and mod badges in the header of posts in the feeds, to hide the whole header of posts that show the author, and to hide the menu button of posts in the feeds. Moving and swapping the buttons works with Reddit 2026.39.0 and newer, and the header options work with Reddit 2026.24.0 and newer. While a header option is on, Reddit 2026.47.0 and newer show the header layout of the home feed in feeds that would use the newer credit bar layout. |  |
-| [Customize search bar](#customize-search-bar) | Adds options to change the height and outline of the home search bar. |  |
-| [Customize shapes and text](#customize-shapes-and-text) | Adds options to make the corners of boxes, pictures, sheets and menus rounder, to show round user and community pictures as soft squares or squares, and to make page titles and headings larger and bolder. Changing the shape of the pictures works with Reddit 2026.24.0 and newer. |  |
+| [Customize search bar](#customize-search-bar) | Adds options to change the text, height and outline of the home search bar. |  |
+| [Customize shapes and text](#customize-shapes-and-text) | Adds options to make the corners of boxes, pictures, sheets and menus rounder, to show round user and community pictures as soft squares or squares, to make page titles and headings larger and bolder, and to replace the loading and refresh animations with Material 3 Expressive shapes. Changing the shape of the pictures works with Reddit 2026.24.0 and newer. |  |
 | [Default video quality](#default-video-quality) | Adds options to set the default video quality on Wi-Fi and mobile networks. |  |
 | [Disable bottom bar auto-hide](#disable-bottom-bar-auto-hide) | Adds options to keep the bottom navigation bar visible while scrolling, and to turn this on or off by swiping up or down on the bar. |  |
 | [Disable home feed auto-refresh](#disable-home-feed-auto-refresh) | Adds an option to stop the home feed from reloading and jumping to the top when you return to the app. |  |
@@ -355,17 +355,17 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Full width feed media](#full-width-feed-media) | Adds an option to show images and videos edge to edge in the feed and post details, without side padding and rounded corners. |  |
 | [Full-screen reply](#full-screen-reply) | Adds an option to write replies in the older full-screen editor, which shows the comment you are replying to with a button to quote it. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Hide Answers preview](#hide-answers-preview) | Adds an option to hide the Reddit Answers preview at the top of search results. |  |
-| [Hide Ask button](#hide-ask-button) | Adds an option to hide Ask button in the search bar. |  |
+| [Hide Ask button](#hide-ask-button) | Adds an option to hide the Ask button in the search bar and the Ask tab in search results. |  |
 | [Hide Reddit search](#hide-reddit-search) | Permanently hides the Reddit search in the contextual menu. This patch does not work with root mounting |  |
 | [Hide Related Posts section](#hide-related-posts-section) | Adds an option to hide the 'Related Posts' section below the comments of a post. |  |
 | [Hide Trending shelves](#hide-trending-shelves) | Adds an option to hide the Trending shelves from feed and search suggestions. |  |
-| [Hide Videos for you shelf](#hide-videos-for-you-shelf) | Adds an option to hide the 'Videos for you' shelf in the home feed. This patch works with Reddit 2026.40.0 and newer. |  |
 | [Hide ads](#hide-ads) | Adds options to hide ads. |  |
 | [Hide comment flairs and badges](#hide-comment-flairs-and-badges) | Adds options to hide user avatars, user flairs and community badges next to the authors of comments. |  |
 | [Hide communities shelf](#hide-communities-shelf) | Adds an option to hide the related or suggested communities shelf in subreddits. |  |
 | [Hide community highlights](#hide-community-highlights) | Adds an option to hide the Community highlights section at the top of subreddits. |  |
 | [Hide community menu badge](#hide-community-menu-badge) | Adds an option to hide the red dot on the community menu button. |  |
 | [Hide exit hint](#hide-exit-hint) | Adds an option to hide the "swipe again to exit" hint when pressing back on the home feed. |  |
+| [Hide feed sections](#hide-feed-sections) | Adds options to hide the 'Videos for you' shelf in the home feed, and the prompts to browse more posts at the end of the Following and News feeds. This patch works with Reddit 2026.40.0 and newer. |  |
 | [Hide home tabs](#hide-home-tabs) | Adds options to hide the For You, Following and Popular tabs of the home feed. This patch works with Reddit 2026.40.0 and later. |  |
 | [Hide in-app toasts](#hide-in-app-toasts) | Adds an option to hide Reddit's in-app toast messages. |  |
 | [Hide interactive posts](#hide-interactive-posts) | Adds an option to hide game and other interactive app posts from the home feed and other recommended feeds. |  |
@@ -393,6 +393,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Open links externally](#open-links-externally) | Adds an option to always open links in your browser instead of with the in-app-browser. |  |
 | [Open system share sheet](#open-system-share-sheet) | Adds an option to always open the system share sheet instead of the in-app share sheet. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Permanently disable NSFW content](#permanently-disable-nsfw-content) | Adds an option to permanently disable NSFW content and NSFW search results. This patch works with Reddit 2026.40.0 and newer. |  |
+| [Post button style](#post-button-style) | Adds an option to group the buttons below posts with small gaps and optional tonal fills. This patch works with Reddit 2026.40.0 and newer. |  |
 | [Post card style](#post-card-style) | Adds an option to restyle feed posts with a picture, gallery or video so the media blends into the title and the action buttons float over it as glass. This patch works with Reddit 2026.50.0 and newer. |  |
 | [Post quick buttons](#post-quick-buttons) | Adds options to choose the two buttons on the right of the bar below posts (Repost, Share, Download, Copy link, Copy text, Award, Save, Follow post or Hide), or to hide them. This patch works with Reddit 2026.40.0 and newer. |  |
 | [Post side panel](#post-side-panel) | Adds options to open posts in a panel next to the feed on wide tablet screens, or in a bottom sheet over the feed on narrower screens. |  |
@@ -419,6 +420,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Subreddit filters](#subreddit-filters) | Adds an option to hide feed posts from subreddits with a name that matches a regular expression. Posts are not hidden inside the subreddit itself. |  |
 | [Swipe posts](#swipe-posts) | Adds an option to swipe posts in the feed left or right to save, hide, mark as viewed or run another action. This patch works with Reddit 2026.40.0 and newer. |  |
 | [Swipe up for comments](#swipe-up-for-comments) | Adds an option to open the comments by swiping up in the media viewer, and to swipe sideways for the next post. This patch works with Reddit 2026.24.0 and newer. |  |
+| [Tab style](#tab-style) | Adds an option to put the selected tab in a solid pill and the other tabs in soft boxes. This patch works with Reddit 2026.40.0 and newer. |  |
 | [Tablet grid feed](#tablet-grid-feed) | Adds an option to show feeds as a grid with 2 or 3 columns on tablets. |  |
 | [Theme](#theme) | Adds options to change the background, secondary background and accent colors of the light and dark themes, to use the wallpaper colors, and to color the Reddit logo. This patch works with Reddit 2026.37.0 and newer. |  |
 | [Video picture-in-picture](#video-picture-in-picture) | Adds options to continue a playing full screen video in a small window or in the background when you leave the app. This patch works with Reddit 2026.40.0 and newer. |  |
