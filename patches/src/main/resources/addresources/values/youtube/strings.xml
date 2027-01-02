@@ -2248,6 +2248,22 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <!-- layout.player.buttons.muteVideoButtonPatch -->
     <string name="morphe_mute_video_button_title">Show Mute button</string>
 
+    <!-- layout.player.chapters.moveChapterTitlePatch -->
+    <string name="morphe_move_chapter_title_above_timestamp_title">Move chapter title</string>
+    <string name="morphe_move_chapter_title_above_timestamp_summary">Moves the chapter title above the video time in portrait. Choose its landscape position separately</string>
+    <string name="morphe_chapter_title_landscape_position_title">Chapter title in landscape</string>
+    <string name="morphe_chapter_title_landscape_position_portrait_only">Keep original position (move in portrait only)</string>
+    <string name="morphe_chapter_title_landscape_position_above_time">Above video time</string>
+    <string name="morphe_chapter_title_landscape_position_beside_actions">Beside fullscreen quick actions</string>
+    <string name="morphe_swap_chapter_title_quick_actions_title">Swap chapter title and quick actions</string>
+    <string name="morphe_swap_chapter_title_quick_actions_summary">In landscape, moves Like, Dislike, Share and other quick actions between the video time and player controls. The chapter title takes their place</string>
+    <string name="morphe_wrap_chapter_title_beside_actions_title">Wrap chapter title to two lines</string>
+    <string name="morphe_wrap_chapter_title_beside_actions_summary">Allows up to two lines when the chapter title is beside fullscreen quick actions and there is sufficient vertical space</string>
+    <string name="morphe_adaptive_chapter_title_size_title">Adaptive chapter title size</string>
+    <string name="morphe_adaptive_chapter_title_size_summary">Enlarges the chapter title when there is enough horizontal and vertical space beside fullscreen quick actions</string>
+    <string name="morphe_maximize_chapter_title_height_title">Maximize chapter title height</string>
+    <string name="morphe_maximize_chapter_title_height_summary">Uses the full available quick-actions row height. When off, matches the vertical bounds of the neighboring action buttons</string>
+
     <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
     <string name="morphe_disable_fullscreen_dragged_down_gesture_title">Disable landscape swipe-down gesture</string>
     <string name="morphe_disable_fullscreen_gestures_title">Fullscreen gestures</string>

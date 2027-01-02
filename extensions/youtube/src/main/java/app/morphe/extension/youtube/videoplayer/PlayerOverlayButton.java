@@ -44,6 +44,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.HidePlayerOverlayButtonsPatch;
 import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
+import app.morphe.extension.youtube.patches.MoveChapterTitlePatch;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -268,10 +269,10 @@ public class PlayerOverlayButton {
             if (lastMarginEnd == reservedWidth) return;
             lastMarginEnd = reservedWidth;
 
-            if (container.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params) {
+            if (MoveChapterTitlePatch.timeRowParams(container) instanceof ViewGroup.MarginLayoutParams params) {
                 if (params.getMarginEnd() == reservedWidth) return;
                 params.setMarginEnd(reservedWidth);
-                container.setLayoutParams(params);
+                if (params == container.getLayoutParams()) container.setLayoutParams(params);
             }
         }
     }
