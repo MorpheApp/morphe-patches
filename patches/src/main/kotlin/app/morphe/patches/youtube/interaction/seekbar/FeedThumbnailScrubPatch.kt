@@ -12,6 +12,7 @@ import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.youtube.interaction.feedactions.feedVideoActionsHookPatch
+import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.loadvideo.loadVideoHookPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
@@ -35,6 +36,8 @@ internal val feedThumbnailScrubPatch = patch(
         sharedExtensionPatch,
         settingsPatch,
         addResourcesPatch,
+        // Keep the storyboard cache off disk while browsing incognito.
+        authHookPatch,
         // Gives the touches of the feed cards to the extension.
         feedVideoActionsHookPatch,
         // Opens the video at the selected time.
