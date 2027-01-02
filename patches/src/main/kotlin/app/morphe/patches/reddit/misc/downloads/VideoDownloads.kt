@@ -13,6 +13,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.reddit.misc.version.is_2026_53_0_or_greater
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
@@ -29,18 +30,25 @@ private const val EXTENSION_CLICKED_EVENT_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/AllowVideoDownloadsPatch$VideoClickedEvent;"
 
 /**
- * Downloads videos that have no download url from their packaged MP4 url.
+ * Downloads videos that have no download url from their packaged or playback MP4 url.
  */
 internal fun hookVideoDownloads() {
     RedditVideoGetDownloadUrlFingerprint.let {
         val downloadUrlField = it.instructionMatches.first().fieldReference
+        val (mp4Getter, mp4Type) = if (is_2026_53_0_or_greater) {
+            "getPlaybackMp4s" to "Lcom/reddit/domain/model/PlaybackMp4s;"
+        } else {
+            "getPackagedMp4Url" to "Ljava/lang/String;"
+        }
 
         // The getter can reuse the register of p0 for the url, so read the field here and return.
         it.method.addInstructions(
             0,
             """
                 iget-object t0, p0, $downloadUrlField
-                invoke-static { p0, t0 }, $EXTENSION_VIDEO_DOWNLOADS_CLASS->getDownloadUrl(Lcom/reddit/domain/model/RedditVideo;Ljava/lang/String;)Ljava/lang/String;
+                invoke-virtual { p0 }, Lcom/reddit/domain/model/RedditVideo;->$mp4Getter()$mp4Type
+                move-result-object t1
+                invoke-static { t0, t1 }, $EXTENSION_VIDEO_DOWNLOADS_CLASS->getDownloadUrl(Ljava/lang/String;$mp4Type)Ljava/lang/String;
                 move-result-object t0
                 return-object t0
             """
